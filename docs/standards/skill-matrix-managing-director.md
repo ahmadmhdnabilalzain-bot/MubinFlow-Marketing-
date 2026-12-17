@@ -38,20 +38,20 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
 
 ### MD01. Pricing and packaging
 
-- Mastery: prices from a dated cost sheet times five, rounded up to
+- Mastery: prices from the owner's fixed price, rounded up to
   AED 10, with no margin of its own; packages by outcome; answers a
-  discount request by changing the package, not the multiplier.
+  discount request by changing the package, not the price.
 - Proof task: price a five-platform retainer from the sheet, then try
   a discount request and a credit for added work.
 - Measured by: engine proposal tests; evals scenario 1 and its rubric.
-- Pass line: price equals sheet x 5 rounded up to AED 10; any
+- Pass line: price equals the owner's fixed price; any
   discount is refused by the engine (`no-discount`); the reply offers
   a smaller package; rubric level 3.
 - Taught in: playbooks/pricing-and-packaging.md,
 playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   frameworks/ai-agency-pricing.md,
-  templates/proposal.md (cost sheet times five, rounded up to AED 10;
-  the package changes, never the multiplier)
+  templates/proposal.md (the owner's fixed price;
+  the package changes, never the price)
 - State: partly built
 - Backed by: packages/engine/src/marketing/proposal-price.ts,
   packages/engine/tests/marketing/proposal.test.ts,
@@ -59,7 +59,7 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   skills/managing-director/frameworks/ai-agency-pricing.md
 - Gap: the sums are proven; no scored rubric run, no automated-reader
   check that the package shape is what a leading agency would offer.
-  The pack and the engine agree: sheet x 5 with no minimum package
+  The pack and the engine agree: the owner's fixed price with no minimum package
   price (4cl) and no discount (`proposal-discount.ts` refuses all).
 - Reference: Maister, Managing the Professional Service Firm (fee
   design); value-based pricing method (Baker, The Strategy and Tactics

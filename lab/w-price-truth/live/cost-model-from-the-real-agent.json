@@ -1,0 +1,150 @@
+{
+  "client": "demo-bakery",
+  "envelope": {
+    "artifact": "cost-model",
+    "client": "demo-bakery",
+    "version": 1,
+    "date": "2026-12-06",
+    "author": "costing-analyst",
+    "status": "in-review",
+    "builtFrom": [],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Plans not readable by this role; standard piece costs used. Confirm against signed plans",
+        "owner": "operations-manager",
+        "due": "2026-12-18"
+      },
+      {
+        "item": "Sums done by hand, no calculator tool; re-check",
+        "owner": "operations-manager",
+        "due": "2026-12-18"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Use the fixed prices in the proposal, no VAT shown",
+        "by": "2026-12-18"
+      },
+      {
+        "to": "managing-director",
+        "next": "Sign off the model; no item is over half its price",
+        "by": "2026-12-18"
+      },
+      {
+        "to": "project-manager",
+        "next": "Read the mix of 16 pieces a month before the plan is set",
+        "by": "2026-12-18"
+      }
+    ]
+  },
+  "period": "2026-12",
+  "key": "k1",
+  "body": {
+    "package": "Noor Salon (fictional): website once; logo-identity once; social-package-1 a month (weekly post, carousel, motion reel, cinematic reel; 4 weeks; English and Arabic). AED; USD 1 = AED 3.6725; rates read 2026-12-14.",
+    "lines": [
+      {
+        "line": "Static post, 4 generations x USD 0.113",
+        "item": "social-package-1",
+        "count": 4,
+        "unitPrice": "1.66",
+        "cost": "6.64",
+        "rateDate": "2026-12-14",
+        "source": "two-part-costing.md"
+      },
+      {
+        "line": "Carousel, 5 slides x 4 generations",
+        "item": "social-package-1",
+        "count": 4,
+        "unitPrice": "8.30",
+        "cost": "33.20",
+        "rateDate": "2026-12-14",
+        "source": "two-part-costing.md"
+      },
+      {
+        "line": "Motion-graphics reel 45 s with audio and GPU render",
+        "item": "social-package-1",
+        "count": 4,
+        "unitPrice": "34.32",
+        "cost": "137.28",
+        "rateDate": "2026-12-14",
+        "source": "two-part-costing.md"
+      },
+      {
+        "line": "Cinematic reel 45 s, about 120 s Seedance at USD 1 (owner's figure)",
+        "item": "social-package-1",
+        "count": 4,
+        "unitPrice": "458.16",
+        "cost": "1832.64",
+        "rateDate": "2026-12-14",
+        "source": "two-part-costing.md"
+      },
+      {
+        "line": "Agents' work, a month of package 1 (USD 45.78)",
+        "item": "social-package-1",
+        "count": 1,
+        "unitPrice": "168.13",
+        "cost": "168.13",
+        "rateDate": "2026-12-14",
+        "source": "two-part-costing.md"
+      },
+      {
+        "line": "Website, full scope (USD 141.00) [estimate]",
+        "item": "website",
+        "count": 1,
+        "unitPrice": "517.82",
+        "cost": "517.82",
+        "rateDate": "2026-12-14",
+        "source": "service-costs.md"
+      },
+      {
+        "line": "Logo package whole (USD 157.97) [estimate]",
+        "item": "logo-identity",
+        "count": 1,
+        "unitPrice": "580.14",
+        "cost": "580.14",
+        "rateDate": "2026-12-14",
+        "source": "service-costs.md"
+      }
+    ],
+    "items": [
+      {
+        "item": "social-package-1",
+        "count": 1,
+        "price": "5000.00",
+        "cost": "2177.89",
+        "costOverHalf": false
+      },
+      {
+        "item": "website",
+        "count": 1,
+        "price": "2000.00",
+        "cost": "517.82",
+        "costOverHalf": false
+      },
+      {
+        "item": "logo-identity",
+        "count": 1,
+        "price": "1500.00",
+        "cost": "580.14",
+        "costOverHalf": false
+      }
+    ],
+    "totals": {
+      "costTotal": "3275.85",
+      "price": "8500.00",
+      "margin": "5224.15"
+    },
+    "apart": [
+      {
+        "item": "Ad spend: client, direct, none in this order",
+        "amount": "0.00"
+      },
+      {
+        "item": "Domain and card printing: the client's own",
+        "amount": "0.00"
+      }
+    ]
+  }
+}

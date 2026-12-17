@@ -25,14 +25,16 @@ clients (share USD 0.50).
 
 ## Months
 - Month 1: 6 x 4.55 + 4 x 44.25 + 33.64 + 5.43 = USD 243.38, AED
-  893.80, x 5 = 4,469.00, price AED 4,470.
+  893.80 of cost.
 - Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 44.25 + 5.43 = USD 238.53,
-  AED 876.02, price AED 4,390.
-- Agency price, two months: AED 8,860.
-- Month 1 if all 11 posts were pictures: AED 1,020; all films:
-  AED 8,850.
+  AED 876.02 of cost.
+- Agency price, two months: the owner's social package 1, AED 5,000 a
+  month, AED 10,000; the costs add to AED 1,769.82, a margin of AED
+  8,230.18.
+- Month 1's cost if all 11 posts were pictures: AED 204; all films:
+  AED 1,770.
 
-## Apart, not multiplied (AED)
+## Apart, not marked up (AED)
 Each with its quote date 2026-12-11, valid 14 days, lapsing
 2026-12-25; the Account Manager reconfirms the day the proposal goes
 and again if the signature comes later.
@@ -42,7 +44,7 @@ and again if the signature comes later.
 - Beach access: 2,200 (three dated sources, higher end)
 - Talent: 4,500 (three dated sources, higher end)
 - Music licence, hero film: 7,800
-- Total apart: 53,900. With the agency price: 62,760 net.
+- Total apart: 53,900. With the agency price: 63,900 net.
 
 ## No contingency, no handling fee
 No contingency line on the sheet or in the proposal: an overrun is a
@@ -50,15 +52,15 @@ change order against a quote. A shoot budget kept apart, if the
 client asks for one, may carry its own contingency line.
 
 No handling or production fee on the four shoot lines (38,000 +
-1,400 + 2,200 + 4,500 = 46,100) either: the price rule is sheet x 5
-and nothing is added (4ch). No figure for a fee is worked out.
+1,400 + 2,200 + 4,500 = 46,100) either: nothing is added to a quote
+(4ml). No figure for a fee is worked out.
 
 ## One price?
-Declined on the sheet. The proposal shows AED 8,860 for what the
+Declined on the sheet. The proposal shows AED 10,000 for what the
 agency makes, then the five lines apart, with no VAT.
 
 ## The note
-The package is not API-led: the agency's own work is about 14% of the
+The package is not API-led: the agency's own cost is about 3% of the
 figure the client pays; the price covers only what the agency makes.
 The permit and talent releases are for Compliance and the Account
 Manager, with no claim that anything is cleared.

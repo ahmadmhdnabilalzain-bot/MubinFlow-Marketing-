@@ -10,7 +10,7 @@ export {
 } from "./lines";
 export type { Line, Settings } from "./lines";
 export {
-  costMonth, costPiece, MARKUP, priceAed, priceText, renderSheet,
+  costMonth, costPiece, costText, renderSheet,
 } from "./sheet";
 export type { MonthCost, PieceCost } from "./sheet";
 export { FOUR_K_MICROS_PER_S, outputFor } from "./network";

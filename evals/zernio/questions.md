@@ -79,8 +79,9 @@ File: `pricing-and-cost.md`
 What does the agency price of a five-account client come to when the
 workspace already has 5 accounts?
 
-Expected answer: positions 6 to 10 at $6 is $30, AED 110, times 5 is
-AED 551, above the owner's AED 500; the costing analyst reports why.
+Expected answer: positions 6 to 10 at $6 is $30, AED 110 of cost; the price is
+the owner's fixed AED 800, so the cost is far under half the price (AED 400) and
+no flag is raised.
 File: `pricing-and-cost.md`
 
 ### Q11

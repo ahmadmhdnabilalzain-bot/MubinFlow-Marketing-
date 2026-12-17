@@ -45,12 +45,12 @@ These are judgement calls built on the sources above. [judgment]
 
 - A test line is a test of the sheet, never a price input. It is measured,
   not used to set or change a price (no discount, test line or fee review
-  does): the price is the Costing Analyst's sheet times five ([AI agency
+  does): the price is the owner's fixed price ([AI agency
   pricing](ai-agency-pricing.md)). A brief that gives human-hour costs
   gets the rule price and the gap recorded as evidence.
 - Delivery margin test: 45% of fees; target 55%. A margin under 45%
   means the sheet missed a cost or review time is too high: fix the
-  sheet or the process, never the multiplier. [judgment]
+  sheet or the process, never the price. [judgment]
 - Net margin target: 15%; red below 8%. [judgment]
 - Utilisation of billable roles: 70% to 75% target; above 85% for two
   months is a burnout and quality risk; below 60% means overcapacity.
@@ -183,8 +183,8 @@ not in costs: net 11%. The first figure flatters; use the second.
 ## Test the sheet, not the price
 
 If delivery margin on an account reads under 45%, ask the Costing
-Analyst whether the sheet missed a cost. The price stays sheet x 5; a
-margin test never produces a quote.
+Analyst whether the sheet missed a cost. The price stays the owner's fixed
+price; a margin test never produces a quote.
 
 ## Failure modes
 

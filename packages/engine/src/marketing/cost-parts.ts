@@ -57,13 +57,13 @@ export function marketingCostFault(row: Parted, today: string,
 export const marketingPartsTotal = (row: Parted): number =>
   row.parts.reduce((n, p) => n + (p.micros ?? 0), 0);
 
-/** The price in fils of one finished piece of a row: its cost for the
- * units asked (seconds of film; otherwise the row's own length) times
- * the multiplier, at the rate. Null when it cannot be money. */
-export function marketingPiecePriceFils(row: Row, lengthSeconds:
-  number | undefined, multiplier: number, rate: bigint): number | null {
+/** Our cost in fils of one finished piece of a row: its cost for the
+ * units asked (seconds of film; otherwise the row's own length), at the
+ * rate. A cost only, never a price (4ml). Null when it cannot be
+ * money. */
+export function marketingPieceCostFils(row: Row, lengthSeconds:
+  number | undefined, rate: bigint): number | null {
   const units = row.per === "second" ? (lengthSeconds ?? row.defaultLength)
     : row.defaultLength;
-  return marketingUsdToFils(marketingPartsTotal(row) * units, rate,
-    multiplier);
+  return marketingUsdToFils(marketingPartsTotal(row) * units, rate);
 }

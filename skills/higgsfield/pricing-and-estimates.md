@@ -142,4 +142,5 @@ discounts. Measure with `/estimate` and keep the table.
 - A batch near the month's ceiling: cut variants before cutting the
   tier; the owner decides any top-up.
 - Not suited: quoting a client from a plan page; plan prices are the
-  agency's own cost, not the client's price (price is cost x 5, 4gr).
+  agency's own cost, not the client's price (price is the owner's fixed price,
+  4ml).

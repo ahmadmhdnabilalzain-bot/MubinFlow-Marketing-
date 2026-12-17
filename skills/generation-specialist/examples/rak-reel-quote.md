@@ -11,8 +11,9 @@ invented.
 1. Reserve. Cost sheet unit: AED 8.40 a shot at one attempt. Two
    attempts: 14 x 2 x 8.40 = AED 235.20. This is the worst case the
    plan may spend. It is not the quote.
-2. Price. One line per kept shot: 8.40 / 0.9 = 9.33, x 5 = AED 46.67.
-   14 kept shots: AED 653.38. No line for a spare attempt.
+2. Cost. One line per kept shot: 8.40 / 0.9 = AED 9.33. 14 kept
+   shots: AED 130.62 of cost, shown with the margin against the
+   owner's price. No line for a spare attempt.
 3. Observed rate. The audit shows 0.6 accepted per shot on this look.
    Cost per accepted shot: 8.40 / 0.6 = 14.00. The rule allows 9.33.
    Gap: 4.67 a shot, 65.33 across 14, the agency's. The quote does

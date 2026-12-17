@@ -28,13 +28,15 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 - RunPod GPU time: none in this mix
 
 Total: USD 229.22. In AED: 841.81.
-Times five: AED 4,209.05. Selling price, rounded up to AED 10:
-**AED 4,210** a month, no VAT charged.
+Price: none. This mix is not in the owner's price table, so it has no
+price: the owner sets it (4ml). The sheet shows the cost; set against
+social package 1 at AED 5,000 a month the margin is AED 4,158.19, and the
+flag line is half that price, AED 2,500.
 
-## How the price moves
-- All pictures and carousels (9 and 8): AED 1,600.
-- As assumed: AED 4,210.
-- All 17 films: AED 7,160.
+## How the cost moves
+- All pictures and carousels (9 and 8): AED 320.
+- As assumed: AED 841.81.
+- All 17 films: AED 1,432.
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.

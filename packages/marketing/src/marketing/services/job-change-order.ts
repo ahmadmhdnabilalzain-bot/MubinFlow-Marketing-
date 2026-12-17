@@ -1,9 +1,9 @@
 // A change beyond the one free revision, or that is not a revision at
 // all (LEDGER 4ea): it is quoted as a change order, paid, and only then
 // does a round open. How a change order is priced is an OPEN owner
-// decision (LEDGER 4ml): the caller gives the price in fils, and no
-// multiplier is applied here. The payment is the client's own sign-up order,
-// paid at the quoted price. Nothing opens a round on an unpaid one.
+// decision (LEDGER 4ml, 4mm): the owner sets the price in fils and it
+// is used as given. The payment is the client's own sign-up order, paid
+// at the quoted price. Nothing opens a round on an unpaid one.
 import {
   marketingChangeOrderKey, type MarketingJobBy, type MarketingJobChangeOrder,
 } from "@payroll/contract";

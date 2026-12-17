@@ -1,7 +1,7 @@
 // The operator's settings, read from the Store (the fixture is the
-// first seed only) and changed by one service: the multiplier and the
-// other settings, the cost table's rows, each client's daily budget,
-// the study fee and the vendors' limits. Only an operator may change
+// first seed only) and changed by one service: the settings, the
+// cost table's rows, each client's daily budget, the study fee and
+// the vendors' limits. Only an operator may change
 // anything, and every change is an entry in the operator's audit trail.
 import { createHash } from "node:crypto";
 import {

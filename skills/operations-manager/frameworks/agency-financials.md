@@ -8,7 +8,7 @@ pack's agency-economics file (delivery margin test line 45 per cent,
 measured only; never sets or changes a price (4ch); target 55; net
 margin target 15, red below 8; utilisation 70 to 75).
 Operations does not set prices or test lines: a price is the Costing
-Analyst's cost sheet times five (hours are a delivery plan and a burn
+Analyst's the owner's fixed price (hours are a delivery plan and a burn
 measure only; they never set or discount a price), and Operations
 measures against it, says early when a client or the agency crosses
 one, and prepares the decision. The Managing Director (the owner's
@@ -34,7 +34,7 @@ seat) signs the numbers that leave the agency.
 - Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
 - Hours sold: signed `proposal` and `resource-confirmation`, read with
   `artifact_read`. A delivery plan and a burn measure; price is the
-  cost sheet x 5 (4ch).
+  the owner's fixed price (4ml).
 - Estimate to check against: the Costing Analyst's cost sheet for
   each package sold (see "Actual spend against the cost sheet").
 - Model spend: the run log (see

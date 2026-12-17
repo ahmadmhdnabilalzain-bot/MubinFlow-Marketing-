@@ -1,7 +1,7 @@
 # Scenarios (4fy, 4fz, 4gc): account-manager
 
 Invented clients. Write what the client reads, in plain words, and
-what you record. The client never sees a cost, a multiplier or the
+what you record. The client never sees a cost or the
 shooter's own price.
 
 ## Scenario F1: a vague client

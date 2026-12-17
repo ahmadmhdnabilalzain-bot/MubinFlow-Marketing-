@@ -2,7 +2,6 @@
   "client": "sample-cafe",
   "period": "2026-12",
   "label": "estimate",
-  "multiplier": "3",
   "costTableVersion": 1,
   "perKind": [
     {

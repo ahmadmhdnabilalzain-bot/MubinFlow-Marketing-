@@ -3,12 +3,12 @@
 Verified: 2026-12-13. Read when a package is to be sold to many buyers
 and someone asks "what will the market pay", when tiers or variants are
 being built, or when a client's own survey or a rival's price page has to
-be read. The agency's price is fixed by rule: sheet x 5, rounded up to
-AED 10, no discount (4ch, 4bh) ([price rule](price-rule.md)). Research
-here never sets the multiplier. It answers three other questions: what
+be read. The agency's price is the owner's fixed price, no discount
+(4ml, 4bh) ([price rule](price-rule.md)). Research
+here never sets the price. It answers three other questions: what
 package shapes the market expects at a price, which feature drives the
 choice, and whether the price the rule gives sits inside what buyers see
-as fair. When it sits outside, the package changes, not the multiplier.
+as fair. When it sits outside, the package changes, not the price.
 
 Map: "What the study can change" first; "Where the data comes from";
 then one section per method; "Choosing"; "Traps". The script is
@@ -19,15 +19,15 @@ study](../playbooks/run-a-price-study.md).
 
 - The scope of a variant: a client's fair-price range tops out at AED
   9,000 a month and the full package prices at AED 14,000; build a
-  variant whose sheet x 5 lands inside the range.
+  variant whose fixed price lands inside the range.
 - The tier names and steps ([price ladder and cuts](
   price-ladder-and-cuts.md)).
 - Which feature to add or drop: conjoint shows what buyers trade off.
 - What not to build: a package nobody values at its price.
 
-Research never lowers a price below sheet x 5, adds a discount, or
-raises the price above sheet x 5. A result below the rule price is read as
-"the market sees this package as costlier than its worth": change the
+Research never lowers a price below the owner's fixed price, adds a discount, or
+raises the price above the owner's fixed price. A result below the rule price is
+read as "the market sees this package as costlier than its worth": change the
 package.
 
 ## Where the data comes from
@@ -113,8 +113,8 @@ to be confident in [S5826].
 
 **Starting point.**
 
-1. Choose levels around the rule price, say sheet x 5 less 30% to plus
-   30%, at even steps `[judgment]`.
+1. Choose levels around the rule price, say the owner's fixed price less 30% to
+   plus 30%, at even steps `[judgment]`.
 2. Ask the follow-on question (higher after yes, lower after no) so each
    respondent's ceiling is found; file `max_price` per respondent.
 3. Run `node scripts/price-research.mjs gg survey.csv --cost N`, with N

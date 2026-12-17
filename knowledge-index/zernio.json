@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"264e2200ac",
+   "hash":"07a1060f3e",
    "tags":[
    "read","post","client","accounts","platform","media","time","comments"
   ],"sections":[
@@ -161,7 +161,7 @@
   ]},
   {"file":
    "examples-b2b-gym.md",
-   "hash":"b5e7266036",
+   "hash":"85083ecb22",
    "tags":[
    "posts","page","clients","linkedin","times","account","document",
    "week"
@@ -173,7 +173,7 @@
   ]},
   {"file":
    "examples-cafe-clinic.md",
-   "hash":"0c672e38dc",
+   "hash":"539aaa7c8b",
    "tags":[
    "comments","posts","replies","instagram","platforms","accounts",
    "clients","clinic"
@@ -306,18 +306,17 @@
   ]},
   {"file":
    "pricing-and-cost.md",
-   "hash":"230b68f537",
+   "hash":"4e4e4f3ddf",
    "tags":[
-   "accounts","cost","client","counts","bills","checking","month",
-   "posting"
+   "accounts","cost","client","counts","price","bills","month","client's"
   ],"sections":[
    [1,1,"Pricing and the cost of a client's month"],
    [5,2,"When to read"],
-   [11,2,"Map"],
-   [16,2,"What Zernio charges"],
-   [40,2,"The cost of one client"],
-   [63,2,"The owner's check"],
-   [79,2,"Failure modes"]
+   [12,2,"Map"],
+   [17,2,"What Zernio charges"],
+   [41,2,"The cost of one client"],
+   [66,2,"The cost check"],
+   [82,2,"Failure modes"]
   ]},
   {"file":
    "rate-limits-and-caps.md",

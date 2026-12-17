@@ -41,7 +41,7 @@ export function priceProblems(p) {
     }
   }
   if (p.talentMultiplier !== 1.2) out.push('talent is x 1.2');
-  if (p.otherMultiplier !== 5) out.push('the fallback is x 5');
+  if ('otherMultiplier' in p) out.push('no fallback multiplier (4ml)');
   return out;
 }
 

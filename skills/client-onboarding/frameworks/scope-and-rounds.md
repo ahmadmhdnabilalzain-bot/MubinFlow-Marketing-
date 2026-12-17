@@ -76,15 +76,15 @@ additions to it [judgment].
 
 ## Price and revision rules (owner rules; you quote them, you never set them)
 
-- Price is the costing analyst's cost sheet x 5, in AED. Hours data
+- Price is the owner's fixed price, in AED. Hours data
   inform capacity and cost, never the price. No discount, no margin
   floor, no retention offer.
 - If internal hours show a cost the sheet leaves out (onboarding time
   itself), flag it to the account manager as a cost line to add to the
   sheet, with the evidence. Never put it in a quote yourself.
 - One free revision with clear, workable feedback, inside the signed
-  brief. A new direction or a reopened brief is a change order at sheet
-  x 5, paid before work starts.
+  brief. A new direction or a reopened brief is a change order at the owner's
+  price, paid before work starts.
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].
 - For any price or revision question: quote the rule, then pass to the
@@ -98,7 +98,7 @@ additions to it [judgment].
    brief already says; a reopen changes goal, scope or direction.
 3. Apply the free revision to clear, workable feedback on delivered
    work, once.
-4. Quote the rest as a change order at sheet x 5, paid first.
+4. Quote the rest as a change order at the owner's price, paid first.
 5. No refund of work done or in progress.
 6. Tell the account manager of the risk of losing the client, with
    the quoted lines, so the account manager decides how to hold them.

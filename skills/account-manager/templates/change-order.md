@@ -27,7 +27,7 @@ section.
 ## Change
 What is added, removed or moved: deliverables; hours; price (AED); dates
 (YYYY-MM-DD). Hours are a delivery plan only; the price is the costing analyst's
-sheet x 5, with the sheet reference.
+the owner's fixed price, with the sheet reference.
 
 ## Effect
 Four labelled lines: schedule (dates moved); resources (hours, people);

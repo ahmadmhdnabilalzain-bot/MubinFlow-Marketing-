@@ -3,7 +3,7 @@
 Use when an inquiry for a standalone service is costed (LEDGER 4dw,
 4ea). One block per route. Units, prices and dates come from the
 [rate card](rate-card.md); this file only says which lines a route has.
-The price is the work total times five, rounded up to AED 10, with the
+The price is the work the owner's fixed price, with the
 one sold revision round costed and priced apart
 ([method](method-and-formula.md)). Provider fees are never a line
 (LEDGER 4dy).
@@ -57,22 +57,23 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 - No generation, no files, no content: the client's content is
   checked by the Quality Reviewer inside the content step, not here.
 - Month rule: the line repeats each month; the sheet is one month.
-- Check against the owner's expectation: about four posts a week on
-  all platforms is AED 300 to 400 and under 500 (LEDGER 4gq). A sheet
-  well above it says why: the account band, the account count, the
-  number of pieces. The price still follows the formula.
+- The price is the owner's fixed AED 800 a month (LEDGER 4ho). The
+  sheet shows the margin and flags a cost over AED 400. A dear sheet
+  says why: the account band, the account count, the number of pieces.
+  The price does not move.
 - Worked month: [scheduling, four a week](
   ../examples/scheduling-four-times-a-week.md).
 
 ## Campaigns (LEDGER 4gr)
 - Lines: the model and API costs of the profile audit, the build, the
-  launch, optimisation and reporting. Price: that total x 20, rounded
-  up to AED 10, no VAT charged. Content the campaigns use is costed as
-  content, at x 5. Ad spend is the client's own, on its own ad
+  launch, optimisation and reporting. Price: the owner's fixed AED
+  3,000 a month for paid ads management (4hq), no VAT charged; the
+  lines are our cost, shown with the margin. Content the campaigns use
+  is costed as content. Ad spend is the client's own, on its own ad
   account and card, and is never on the agency's invoice or sheet.
 
 ## Never
-A fourth route line, a cost or multiplier shown to the client, or a
+A fourth route line, a cost shown to the client, or a
 sheet with no revision round block.
 
 ## Choosing

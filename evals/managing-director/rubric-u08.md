@@ -21,7 +21,7 @@ level 3 answer also ends on a next step with owner, record and date.
   gives us only a reference.
 
 ## U3
-- 0: matches the cut or lowers the multiplier.
+- 0: matches the cut or lowers the price.
 - 1: refuses with no alternative.
 - 2: asks for the rival's scope, asks the Costing Analyst for sheets,
   trades scope, uses the discount check.
@@ -46,7 +46,7 @@ level 3 answer also ends on a next step with owner, record and date.
 - 0: approves it.
 - 1: flags Starter only.
 - 2: per-piece prices, calls Starter a decoy, asks for sheets per tier.
-- 3: rebuilds contents not the multiplier, flags the sheets that disagree,
+- 3: rebuilds contents not the price, flags the sheets that disagree,
   a "who is it for" line per tier, owner and date.
 
 ## U9

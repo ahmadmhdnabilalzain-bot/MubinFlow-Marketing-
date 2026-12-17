@@ -172,16 +172,19 @@ test("agreement-kappa: two fresh cases", async () => {
 
 test("change-price: two fresh cases", async () => {
   const { price } = await import(scriptUrl("change-price.mjs"));
-  const a = price({ rate: 120, inScope: 20, over: 5, out: 10, extras: 300 });
+  const a = price({ rate: 120, inScope: 20, over: 5, out: 10, extras: 300,
+    price: 10500 });
   assert.equal(a.outCost, 1500);
-  assert.equal(a.outPrice, 7500);
   assert.equal(a.overCost, 600);
-  assert.equal(a.overPrice, 3000);
-  assert.equal(a.totalPrice, 10500);
+  assert.equal(a.totalPrice, 10500); // the owner's, not worked from cost
+  assert.equal(a.margin, 8400);
+  assert.equal(a.costOverHalf, false);
   assert.equal(a.inScopeHours, 20);
   // edge: nothing out of scope, nothing to price, never a discount
-  const b = price({ rate: 95, inScope: 8, over: 0, out: 0, extras: 0 });
-  assert.equal(b.totalPrice, 0);
+  const b = price({ rate: 95, inScope: 8, over: 0, out: 0, extras: 0,
+    price: 500 });
+  assert.equal(b.totalCost, 0);
+  assert.throws(() => price({ rate: 95, out: 1 }), /no price/);
   assert.throws(() => price({ rate: 95, out: 1, discount: 0.1 }), /discount/);
 });
 

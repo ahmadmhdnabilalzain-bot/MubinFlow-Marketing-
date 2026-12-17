@@ -189,12 +189,12 @@ File: frameworks/proposal-and-sow-anatomy.
 
 ### QD36-md31 [selection]
 Q: A client says AI made it cheaper, asking the old human-hour rate. Reply?
-Key: The sheet already shows the cost; price is the cost sheet times five, not
+Key: The sheet already shows the cost; price is the owner's fixed price, not
 the old rate.
 File: playbooks/ai-package-pricing.
 
 ### QD36-md32 [expert]
-Q: Why not cut the multiplier to win?
+Q: Why not cut the price to win?
 Key: It leaves no room for rework and breaks the rule that price is cost times
 five.
 File: playbooks/ai-package-pricing.

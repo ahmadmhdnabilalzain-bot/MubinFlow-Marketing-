@@ -29,7 +29,7 @@ permits: [UAE market](../../uae-market/SKILL.md).
    defined as a number (for example cost per approved piece at or below
    the 45% test, or two further paying clients).
 4. **Cost.** Ask the Costing Analyst for a sheet at pilot volume; price is
-   sheet total x 5 ([AI package pricing](ai-package-pricing.md)).
+   the owner's fixed price ([AI package pricing](ai-package-pricing.md)).
    Done when the line's delivery margin at pilot volume is written.
 5. **Decide at 90 days:** add to the catalogue, extend the pilot once,
    or stop. Write the decision with its reversal trigger ([decision

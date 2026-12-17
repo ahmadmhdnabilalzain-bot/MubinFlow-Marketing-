@@ -17,9 +17,10 @@ figure; the agency charges none, so no back-out either way.
 
 ## 2. Ceiling
 - The figure is as stated: 6,000. Dividing by 1.05 would waste AED 290.
-- Ceiling price AED 6,000; ceiling cost AED 1,200.00 = USD 326.75.
-Method: ceiling price = largest multiple of 10 not above the figure;
-cost = that / 5 / 3.6725.
+- The owner's table decides what fits: social package 1 at AED 5,000 a
+  month fits under 6,000; package 2 at AED 8,000 does not. No price is
+  worked back from the budget (4ml).
+Method: the budget is the ceiling; pick the table item that fits.
 
 ## 3. The brief costed
 Per post (USD): picture 4.55; carousel 4.92; film of 20 s 47.87
@@ -27,26 +28,26 @@ Per post (USD): picture 4.55; carousel 4.92; film of 20 s 47.87
 39.83; Claude 7.46, four stills 0.44, voice, music, read 0.15).
 Month lines 5.43.
 - 5 x 4.55 + 3 x 4.92 + 8 x 47.87 + 5.43 = USD 425.94.
-- AED 1,564.28; x 5 = 7,821.40; price AED 7,830.
-- No VAT is charged. Over the budget by AED 1,830.
-It does not fit.
-Method: cost the brief first, then say yes or no.
+- AED 1,564.28 of cost. Price: the owner's AED 5,000, no VAT. Margin
+  AED 3,435.72; the cost is 31% of the price, under the flag line of
+  AED 2,500.
+It fits. Method: cost the brief first, then set the table price
+beside it and say yes or no.
 
-## 4. Options that fit
-One swap at a time, price after each: 7 films and 6 pictures
-AED 7,030; 6 films and 7 pictures AED 6,240; both over.
+## 4. Options
+The brief fits as written, so no cut is needed. Two cheaper shapes,
+shown for the margin only; the price stays AED 5,000:
 - A: 8 pictures, 3 carousels, 5 films of 20 s (16 posts): USD
-  295.97, AED 1,086.93, price AED 5,440, no VAT.
+  295.97, AED 1,086.93 of cost.
 - B: 5 pictures, 3 carousels, 6 films of 15 s (one people, one
-  hero, one plate; 14 posts): USD 285.90, AED 1,049.98, price AED
-  5,250, no VAT.
+  hero, one plate; 14 posts): USD 285.90, AED 1,049.98 of cost.
 Method: change the film seconds, then the film count, then the post
-mix; stop when two options sit at or under the ceiling.
+mix; a cheaper shape widens the margin and never lowers the price.
 
 ## 5. Recommendation
-A. It keeps every film whole, with its faces shot, and has more
-posts. The multiplier, the model, the pass rate and the Claude runs
-are as for the brief.
+The brief as written, at AED 5,000. It keeps every film whole, with
+its faces shot. The model, the pass rate and the Claude runs are as
+for the brief.
 Method: recommend on what the client keeps, in one sentence.
 
 ## 6. The voice artist
@@ -62,13 +63,13 @@ sits in a service line.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، ولا نحتسب ضريبة قيمة مضافة.
+سعر الباقة ٥٬٠٠٠ درهم، ولا نحتسب ضريبة قيمة مضافة.
 أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
 بعرضه قبل البدء.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
 films of 20 seconds each, in Arabic and English. The package is AED
-5,440, and we charge no VAT. The
+5,000, and we charge no VAT. The
 voice artist's fee is paid separately at the artist's quote, which
 we will send before work starts.
 Method: counts and price from the proposal digit for digit, no

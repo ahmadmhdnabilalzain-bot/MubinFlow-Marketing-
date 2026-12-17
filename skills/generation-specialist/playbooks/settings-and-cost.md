@@ -81,9 +81,9 @@ observed rate. The reserve and the price are two numbers.
 1. Write the reserve: the worst case the plan may spend, two attempts
    per asset. It is the agency's exposure, never the client's figure.
    Done when it is a number with its date.
-2. Write the price as one line per kept shot: the cost sheet's unit
-   cost / 0.9, then x 5, in AED (`LEDGER.md` 4de, 4ch). Spare attempts
-   are not billed, and no line is written attempt by attempt. Done
+2. Write the cost as one line per kept shot: the cost sheet's unit
+   cost / 0.9, in AED (`LEDGER.md` 4de, 4ml); the price is the owner's. Spare
+   attempts are not billed, and no line is written attempt by attempt. Done
    when the quote has one line per kept shot and no attempt line.
 3. Read the observed accept rate to decide whether the job is ready
    and how to move by risk. It never changes the price. If the cost
@@ -91,7 +91,7 @@ observed rate. The reserve and the price are two numbers.
    0.9, the gap is the agency's: one line to the Creative Director for
    the managing director (4gi), never into the quote. Done when the gap
    is in that line and the quote is unchanged.
-4. A shoot is the shooter's price lines + 20% (4gc), not x 5. A
+4. A shoot is the shooter's price lines + 20% (4gc), not cost times a number. A
    licence or a stock plate is a pass-through at cost (4ch). Done
    when each line carries its own rule.
 5. Run `node skills/generation-specialist/scripts/price-line.mjs

@@ -313,7 +313,7 @@
   ]},
   {"file":
    "cover-hours-nadra-optics.md",
-   "hash":"84a3c94906",
+   "hash":"17ae2e7871",
    "tags":[
    "hours","week","check","list","agent","contact","cover","funds"
   ],"sections":[
@@ -508,9 +508,9 @@
   ]},
   {"file":
    "contact-hours-matrix-and-cover-gap.md",
-   "hash":"2458122ca3",
+   "hash":"f035ac2cbd",
    "tags":[
-   "hours","line","duty","costing","matrix","weekly","window","client's"
+   "hours","line","duty","matrix","weekly","window","client's","costing"
   ],"sections":[
    [1,1,"Out-of-hours matrix from contact hours, and the cover g…"],
    [9,2,"Step 0: Which hours count"],

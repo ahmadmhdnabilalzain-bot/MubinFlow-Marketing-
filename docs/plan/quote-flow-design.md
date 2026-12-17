@@ -74,7 +74,7 @@ CA as the acceptance step; add one data file, no new artifact.
 ### B1. Phases and parallel groups
 
 Agents start as their needs are met; code only starts them, fetches,
-stores and does the x5 (4hf).
+stores and does the margin arithmetic (4hf, 4ml).
 - P0 Intake: client-brief (client-onboarding) from the straight
   questions, site and profile.
 - P1 Study, all in parallel, each needs only the brief: assessment-
@@ -91,7 +91,8 @@ stores and does the x5 (4hf).
   production-plan (film-producer, sound lines from sound-designer),
   generation-plan (GS: the final prompts, Opus).
 - P4 Costing: cost-model (costing-analyst) from the generation-plans;
-  the calculator does x5 and the 13 and 9 subsets.
+  the calculator shows the margin against the fixed prices and the 13 and 9
+  subsets.
 - P5 Quote: agency-recommendation (AM): three packages, price, what
   the client gets. Needs cost-model signed.
 - P6 Acceptance: the client chooses a tier and approves strategy,
@@ -204,7 +205,7 @@ generate.
 - `skills/costing-analyst/playbooks/estimate-a-package.md` (Inputs)
   "the client's plan of post types if one exists"; the plan now always
   exists. `skills/costing-analyst/SKILL.md:25` "The Managing Director
-  quotes your total times five".
+  quotes your the owner's fixed price".
 - `skills/costing-analyst/frameworks/token-budgets.md` "Model: ...
   Fable 5.2, USD 8 in and 40 out" and "none is chosen to save money on
   a line": both conflict with 4hg.
@@ -273,7 +274,7 @@ brief becomes a 5,000-token client digest on every turn; the site read
 re-read in every later turn. No counted run exists for the producer
 plan, sound lines, brief and package shape: the nearest run is used. A
 review or sign-off is the counted review decision (9 turns). Fetching,
-storing and x5 are plumbing: no model call.
+storing and the margin arithmetic are plumbing: no model call.
 
 One-off per client (agents, model calls, USD):
 - P0 brief: 1, 8, 0.60.
@@ -301,11 +302,11 @@ acceptance (finishing, passes, QC, scheduling):
 - After acceptance per piece: carousel 25 calls, 0.59; film 56, 1.47.
 
 Quote work once per client: 320 + 1,397 = 1,717 calls, USD 53.21 (about
-AED 195 at 3.6725), of which Opus 225 calls, USD 12.71. At x5 about AED
-980. The 13 and 9 packages add no planning; how that cost is spread
-over the three prices is the lead's rule (4hg: a fixed average per
-package). Generation spend (footage, GPU, voice) is separate and priced
-from the plans.
+AED 195 at 3.6725), of which Opus 225 calls, USD 12.71. Against the owner's
+fixed prices that cost is a small share of one month. The 13 and 9 packages add
+no planning; how that cost is spread over the three prices is the lead's rule
+(4hg: a fixed average per package). Generation spend (footage, GPU, voice) is
+separate and priced from the plans.
 
 Caveats: counted runs are per post and re-read the whole pack each
 turn; one run for several pieces would cut this. Opus has no counted

@@ -31,7 +31,7 @@ key, secret or client fact is written here.
 
 Owner rules in force: the service posts and nothing else (LEDGER
 4gq); the agency answers comments and DMs only on a client's yes (4hr); client
-content is released by the client first; price is cost x 5 (4gr);
+content is released by the client first; price is the owner's fixed price (4ml);
 nothing goes to the owner, the managing director settles (4gi).
 
 ## How to use it
@@ -99,7 +99,7 @@ nothing goes to the owner, the managing director settles (4gi).
 - [Analytics](analytics.md): read for the monthly check, best hours or
   before-and-after numbers.
 - [Pricing and cost](pricing-and-cost.md): read when costing a client
-  or checking the owner's AED 300 to 400.
+  or checking its cost against half the fixed price.
 - [Limits against the native apps](limits-against-native.md): read
   before promising a format, a sticker, a link or an edit.
 - [Advanced methods](advanced-methods.md): read when designing or

@@ -275,7 +275,7 @@
   ]},
   {"file":
    "operations-and-changes.md",
-   "hash":"15f0927ea9",
+   "hash":"85033d0a4d",
    "tags":[
    "models","requests","billing","webhook","keys","usage","account",
    "clients"
@@ -290,7 +290,7 @@
    [91,2,"What changed lately (changelog, read 2026-12-10) [S62]"],
    [113,2,"Habit"],
    [118,2,"Choosing"],
-   [136,2,"Traps"]
+   [137,2,"Traps"]
   ]},
   {"file":
    "other-picture-models.md",
@@ -328,7 +328,7 @@
   ]},
   {"file":
    "pricing-and-estimates.md",
-   "hash":"77a934e932",
+   "hash":"fcc7e8eb5d",
    "tags":[
    "credits","price","quote","second","units","page","plans","read"
   ],"sections":[

@@ -16,6 +16,7 @@ const orders: [MarketingFixedItem, number][] = [
 for (const [item, costAed] of orders) {
   const quoted = table.items.find((i: { id: string }) => i.id === item).price;
   const okFixed = marketingCheckFixedLine(item, quoted * 100);
+  // 4ml: no price is cost times a number; any such amount is refused
   const wrong5 = marketingCheckFixedLine(item, costAed * 5 * 100);
   const wrong20 = marketingCheckFixedLine(item, costAed * 20 * 100);
   const flag = marketingMarginFlag(item, costAed * 100);
@@ -25,6 +26,6 @@ for (const [item, costAed] of orders) {
 }
 const t = marketingTalentPriceFils(100_000);
 console.log("talent AED 1,000 ->", (t ?? 0) / 100, "AED client price");
-console.log(JSON.stringify(marketingProposalPrice({ rate, pieces: [],
+console.log(JSON.stringify(marketingProposalPrice({ rate, items: [],
   talent: [{ label: "ugc creator", payoutFils: 100_000 }] })));
 console.log(JSON.stringify(marketingCheckFixedLine("whatsapp-marketing", 1)));

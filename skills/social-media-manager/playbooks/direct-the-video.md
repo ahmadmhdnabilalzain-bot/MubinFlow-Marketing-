@@ -54,7 +54,7 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 6. Review: watch on a phone with sound off, then on. Use the
    [brief review](../checklists/video-brief-review.md). One free
    revision round with clear, workable feedback; any further round is
-   a change order at cost sheet x 5; the Creative Director signs off
+   a change order at the owner's price; the Creative Director signs off
    the `video-brief`.
 7. Deliver the one master, then each platform's size of it (see
    [make assets](produce-video-and-graphic.md)).

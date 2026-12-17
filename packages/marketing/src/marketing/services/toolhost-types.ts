@@ -72,7 +72,8 @@ export type MarketingToolOptions = {
   looks?: number;
   /** Looks at rivals' websites one task may make; the contract's. */
   rivalLooks?: number;
-  /** The multiplier and today's rate, for sizing a plan. None: no
+  /** Today's rate and the owner's piece prices, for sizing a plan and
+   * checking a tier's prices (4ml). None: no
    * sizing, and nothing is enforced by it. */
   pricing?: MarketingPricing;
   /** The speed test of a page, for `site_speed`; none: not connected. */

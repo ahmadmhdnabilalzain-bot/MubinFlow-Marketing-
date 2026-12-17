@@ -45,7 +45,7 @@ total and not multiplied; each has a validity.
 One sheet a month, the apart list with validities, the note.
 
 ## Failure modes
-All seconds priced as generated; a supplier's quote times five; a
+All seconds priced as generated; a supplier's quote with a margin; a
 hidden contingency; a fee added without the owner's say.
 
 ## Effort
@@ -56,7 +56,7 @@ About an hour with the quotes in hand.
   piece with no shoot (the post mix) or a shoot only (field-work
   playbook).
 - Permits and licences stay at the issuer's figure; services take
-  three dated sources; the agency's work is x 5; the shoot adds 20%
-  to the shooter's price (4gc). A shoot budget kept apart
+  three dated sources; the agency's work is the owner's fixed price; the shoot
+  adds 20% to the shooter's price (4gc). A shoot budget kept apart
   may hold a contingency line sized by the P80 range
   ([contingency](../library/m5/contingency-sizing.md)).

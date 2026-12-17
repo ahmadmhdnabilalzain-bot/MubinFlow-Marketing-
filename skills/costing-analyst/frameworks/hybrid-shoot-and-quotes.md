@@ -56,10 +56,10 @@ exists only in a shoot budget kept apart from the sheet
 ## No handling fee
 For a supplier's quote (the client's production house, a permit, a
 licence) a handling or production fee is a margin by another name,
-and the price rule is sheet x 5 with nothing added (LEDGER 4ch). The
-costing desk adds no fee, leaves no line for one and works out no
+and the price rule is the owner's fixed price with nothing added (LEDGER 4ml).
+The costing desk adds no fee, leaves no line for one and works out no
 figure for one. A client who asks why: those lines are passed on at
-cost. The sheet stays cost x 5.
+cost. The sheet stays the owner's fixed price.
 
 The one exception is the shoot the agency arranges through its own
 shooters: the owner's rule is the shooter's price + 20% (LEDGER 4gc),
@@ -68,10 +68,10 @@ owner's rule, not the desk's, and nothing else gets a margin: no
 other real-world service, no supplier quote, no permit.
 
 ## One price on the sheet
-The sheet is internal and the price is the agency's cost x 5. The
+The sheet is internal and the price is the owner's fixed price. The
 proposal shows the agency price, then the apart lines at cost, then
 the total, with no VAT. One "all-in" figure on the sheet would
-put third-party money into a x 5 total or hide it; it is declined,
+put third-party money into a fixed-price total or hide it; it is declined,
 and the proposal shows the two parts.
 
 ## What to tell the Managing Director and the owner
@@ -100,7 +100,7 @@ and the proposal shows the two parts.
 
 ## Choosing
 - Plates generated, hero shot on location: this file (supplier quotes
-  at cost, agency work x 5, no contingency on the sheet). All
+  at cost, agency work at the owner's price, no contingency on the sheet). All
   generated: the [post mix](../playbooks/cost-the-post-mix.md). All
   shot: the [field-work card](field-work-card.md).
 - A supplier whose quote lapses before the proposal: reconfirm; the

@@ -108,7 +108,7 @@ export interface SpecOutput {
 }
 
 export interface PriceOutput {
-  costAedMicros: number; priceAed: number; floor: boolean; text: string;
+  costAedMicros: number; floor: boolean; text: string;
 }
 
 /** Every step's output; a stopped chain holds the steps that ran. */

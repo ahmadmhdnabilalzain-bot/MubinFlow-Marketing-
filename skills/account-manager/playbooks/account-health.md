@@ -64,13 +64,14 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   cash: payment is in advance, so hold new work until paid; keep the work
   that drives the client's results running to the paid end [judgment].
 - Over-serviced account (hours above the sheet for three months): move the
-  extras to change orders at sheet x 5, with the data, before the renewal.
+  extras to change orders at the owner's price, with the data, before the
+  renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by inviting the next level to the review.
 - Champion leaves: meet the successor within 10 working days, re-pitch the value
   with the results record; see [roster review](roster-review.md).
-- Client asks for a discount to renew: none is given; renew at the new sheet x 5
-  or a smaller package (see
+- Client asks for a discount to renew: none is given; renew at the owner's fixed
+  price or a smaller package (see
   [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
 - Upsell while results are behind: fix first; offer only a diagnostic.
 

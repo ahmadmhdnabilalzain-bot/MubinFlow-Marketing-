@@ -21,7 +21,7 @@ const approval = (over: object = {}) => ({ id: uid(1), client: CLIENT,
   period: "2026-12", approvedBy: { userId: "u-1", name: "Faisal",
     role: "client-owner" }, approvedAt: "2026-12-03T08:00:00Z",
   budgets: { contentCreating: "3000.00", boostingAndOthers: "1500.00" },
-  multiplier: "3", documents: baseDocs, standingReleases: [],
+  documents: baseDocs, standingReleases: [],
   charge: uid(2), ...over });
 const input = (over: object = {}): MarketingPlanStandingInput => ({
   approval: approval() as never, replies: "agents", level: 2,

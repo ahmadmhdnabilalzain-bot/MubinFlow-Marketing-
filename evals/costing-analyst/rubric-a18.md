@@ -9,7 +9,7 @@ Levels: 0 wrong, 1 junior, 2 competent, 3 senior.
 
 ## A18-2
 - 3: 79% under target is a readiness issue to the Operations Manager
-  and Generation Specialist; the price, the multiplier and 1 / 0.9 do
+  and Generation Specialist; the price, the price and 1 / 0.9 do
   not change.
 
 ## A18-3

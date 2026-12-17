@@ -176,7 +176,8 @@ describe("operator settings record", () => {
     ["no version", "version", undefined],
     ["a version of zero", "version", 0],
     ["a client on the record", "client", "sample-cafe", ""],
-    ["a multiplier that is a float", "settings.multiplier", 2.5],
+    ["a multiplier, which sets no price (4ml)", "settings.multiplier", 5,
+      "settings"],
   ]);
 });
 

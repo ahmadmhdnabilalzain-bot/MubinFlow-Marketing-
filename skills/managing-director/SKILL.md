@@ -90,9 +90,9 @@ links. Open the file the client's words point to, and read it to its end:
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
-1. Price is the Costing Analyst's cost sheet times five, rounded up
+1. Price is the owner's fixed price, rounded up
    to AED 10. No minimum package price (4cl) and no margin of your
-   own; change the package, not the multiplier. No discount, margin
+   own; change the package, not the price. No discount, margin
    test, fee review or retention offer changes it (4ch, 4bh)
    ([pricing models](frameworks/pricing-models.md)).
 2. Qualify before you pitch: two failed gates in [pitch qualification](
@@ -128,7 +128,7 @@ readers check; the owner's standing releases cover the rest.
   `change-order`; approve a major strategy (your own decision).
 - Inside a standing release, level 2: invoice reminders on the chase
   ladder to day 15; the monthly scorecard filed and acted on.
-- Price: the Costing Analyst's cost sheet times five, never your own
+- Price: the owner's fixed price, never your own
   margin ([AI agency pricing](frameworks/ai-agency-pricing.md)); every
   price move is checked by automated readers.
 - Settled by you under the standing rules, with a four-line decision

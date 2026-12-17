@@ -121,7 +121,7 @@ describe("8. the carry across two switches", () => {
     period: "2026-12", approvedBy: { userId: "u", name: "F",
       role: "client-owner" }, approvedAt: "2026-12-03T08:00:00Z",
     budgets: { contentCreating: "3000.00", boostingAndOthers: "1500.00" },
-    multiplier: "3", documents: docs, standingReleases: [],
+    documents: docs, standingReleases: [],
     charge: uid(2) } as never, replies: "agents" as const };
   const made = (level: 1 | 2) => {
     const r = marketingStandingFromPlan({ ...plan, level,

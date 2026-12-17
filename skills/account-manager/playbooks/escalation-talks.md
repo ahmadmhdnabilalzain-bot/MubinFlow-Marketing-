@@ -56,7 +56,8 @@ client has already been told.
   for the impact. Own it if it was ours; state facts without blame if it was
   theirs or a platform's.
 - Compensation: no credit, free audit, discount or free work is offered
-  (price is sheet x 5, 4ch). The remedy is the fix and a prevention step.
+  (price is the owner's fixed price, 4ml). The remedy is the fix and a
+  prevention step.
 - Client demands someone's removal: listen, do not promise; the Managing
   Director decides. Offer extra senior attention.
 - Client is angry in a group chat: move to a call within the hour; do not argue

@@ -45,8 +45,8 @@ File: `frameworks/price-research.md`
 Level: basic
 Can price research change the agency's price?
 
-Expected answer: Not the multiplier: price stays sheet x 5, rounded up to AED
-10, no discount. Research changes the package: variants, tiers, features.
+Expected answer: Not the price: price stays the owner's fixed price, rounded up
+to AED 10, no discount. Research changes the package: variants, tiers, features.
 File: `frameworks/price-research.md`
 
 ### Q6
@@ -96,7 +96,7 @@ the price a month on a 6-month term, and what is the cause of the fall?
 
 Expected answer: Sheet 1,200 + 6 x 2,400 = 15,600; price 78,000; 13,000 a
 month. The fall from 18,000 for one month is the set-up spread, not a
-discount; the monthly run stays 2,400 x 5 = 12,000.
+discount; the monthly run stays AED 12,000.
 File: `frameworks/discount-ladder.md`
 
 ### Q12

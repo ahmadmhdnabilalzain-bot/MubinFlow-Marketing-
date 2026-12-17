@@ -1,20 +1,23 @@
-// A recommendation's prices are the cost of the work times the
-// operator's multiplier, in AED, and a client reads no model, provider
-// or tool. Each piece line carries its price; each service apart from
+// A recommendation's prices are the owner's (4ml), never the cost of
+// the work times a number: a service apart from content is priced from
+// the owner's fixed table, a piece line from the owner's price of that
+// kind, and where the owner has set none the tier is refused with "no
+// price: the owner sets it". A client reads no model, provider or
+// tool. Each piece line carries its price; each service apart from
 // content carries its own monthly price; the pieces of a tier, a month
 // of them, are its content sum. Every tier states its prices (4bo): a
 // tier that cannot be priced is refused, never shown with prices to
 // follow. Where there is no price list or no cost table nothing is
 // enforced, as for the sizing.
 import {
-  marketingCostFault, marketingFilsToMoney, marketingMoneyToFils,
-  marketingPartsTotal, marketingPiecePriceFils, marketingRateScaled,
-  marketingUsdToFils,
+  MARKETING_NO_PRICE_TEXT, marketingCostFault, marketingFilsToMoney,
+  marketingFixedPriceFils, marketingMoneyToFils,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_LIFECYCLE, marketingClientWordIn,
 } from "@payroll/contract";
-import type { MarketingCostTable } from "@payroll/contract";
+import type { MarketingContentKind, MarketingCostTable }
+  from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import type { MarketingToolEnv } from "./toolhost-types";
 
@@ -25,13 +28,17 @@ type Service = { service: string; workId: string;
 export type PricedTier = { tier: string; monthlyContent: string;
   plan: Piece[]; services?: Service[] };
 
+/** The services apart from content that the fixed table prices by the
+ * month (4ho). Any other has no price. */
+const SERVICE_ITEM: Record<string, string> = { search: "seo-geo" };
+
 const fils = (m: string) => marketingMoneyToFils(m) ?? -1;
 const money = (n: number | null) =>
   n === null ? "?" : marketingFilsToMoney(n) ?? "?";
 
 type Table = MarketingCostTable;
 type Ctx = { table: Table; today: string; sample: boolean;
-  multiplier: number; rate: bigint };
+  owner: Partial<Record<MarketingContentKind, number>> };
 
 /** The first part of a cost that cannot price this tier, or null. */
 function faultOf(t: PricedTier, c: Ctx): string | null {
@@ -55,13 +62,14 @@ function faultOf(t: PricedTier, c: Ctx): string | null {
 function linesOf(t: PricedTier, c: Ctx): string | null {
   let week = 0;
   for (const x of t.plan) {
-    const row = c.table.rows.find((r) => r.kind === x.kind)!;
-    const each = marketingPiecePriceFils(row, x.lengthSeconds,
-      c.multiplier, c.rate);
-    if (each === null || each !== fils(x.priceEach ?? "")) {
+    const each = c.owner[x.kind as MarketingContentKind];
+    if (each === undefined) {
       return `the ${t.tier} tier prices a ${x.presents} at AED `
-        + `${x.priceEach}; its cost times ${c.multiplier} is AED `
-        + money(each);
+        + `${x.priceEach}: ${x.kind} has ${MARKETING_NO_PRICE_TEXT}`;
+    }
+    if (each !== fils(x.priceEach ?? "")) {
+      return `the ${t.tier} tier prices a ${x.presents} at AED `
+        + `${x.priceEach}; the owner's price is AED ${money(each)}`;
     }
     week += each * x.perWeek;
   }
@@ -72,22 +80,25 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
       + "is the sum of its lines";
   }
   for (const s of t.services ?? []) {
-    const w = c.table.works!.find((x) => x.id === s.workId)!;
-    const price = marketingUsdToFils(marketingPartsTotal(w), c.rate,
-      c.multiplier);
-    if (price === null || price !== fils(s.priceMonthly ?? "")) {
+    const item = SERVICE_ITEM[s.service];
+    const fixed = item === undefined ? null : marketingFixedPriceFils(item);
+    if (!fixed?.ok) {
       return `the ${t.tier} tier prices ${s.service} at AED `
-        + `${s.priceMonthly} a month; its cost times ${c.multiplier} `
-        + `is AED ${money(price)}`;
+        + `${s.priceMonthly}: ${s.service} has ${MARKETING_NO_PRICE_TEXT}`;
+    }
+    if (fixed.fils !== fils(s.priceMonthly ?? "")) {
+      return `the ${t.tier} tier prices ${s.service} at AED `
+        + `${s.priceMonthly} a month; the owner's price is AED `
+        + money(fixed.fils);
     }
   }
   return null;
 }
 
-/** The refusal for a tier whose prices are not its cost times the
- * multiplier, or whose content sum is not the sum of its pieces, or
- * that is priced from a cost not yet set; or null. No tier is shown
- * without its prices (4bo). */
+/** The refusal for a tier whose prices are not the owner's, or whose
+ * content sum is not the sum of its pieces, or that is priced from a
+ * cost not yet set; or null. No tier is shown without its prices
+ * (4bo). */
 export async function marketingPriceCheck(env: MarketingToolEnv,
   tx: MarketingStoreOps, tiers: readonly PricedTier[]):
   Promise<string | null> {
@@ -95,12 +106,11 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
   const l = await tx.list(env.run.client, "cost-table");
   const table = l.ok ? l.records.map((r) => r.record)
     .sort((a, b) => b.version - a.version)[0] : undefined;
-  const rate = p ? marketingRateScaled(p.rate) : null;
   const prof = await tx.get(env.run.client, "profile", env.run.client);
-  if (!p || !table || rate === null) return null;
-  const c: Ctx = { table, today: p.rate.date, rate,
+  if (!p || !table) return null;
+  const c: Ctx = { table, today: p.rate.date,
     sample: prof.ok && prof.record.sample === true,
-    multiplier: p.multiplier };
+    owner: p.ownerPriceFils ?? {} };
   for (const t of tiers) {
     const fault = faultOf(t, c);
     if (fault) {
@@ -108,8 +118,27 @@ export async function marketingPriceCheck(env: MarketingToolEnv,
         + "shown with its total price and is not written until it can "
         + "be priced";
     }
-    const why = fault ? null : linesOf(t, c);
+    const why = linesOf(t, c);
     if (why) return why;
+  }
+  return null;
+}
+
+export type SoldItem = { item: string; count: number; price: string };
+
+/** The refusal for a cost model that prices an item at anything but
+ * the owner's fixed price times its count, or that sells an item with
+ * no price (4ml): a price is never worked out from cost. */
+export function marketingCostModelPriceCheck(items: readonly SoldItem[]):
+  string | null {
+  for (const x of items) {
+    const fixed = marketingFixedPriceFils(x.item);
+    if (!fixed.ok) return `the cost model sells ${x.item}: ${fixed.message}`;
+    if (fils(x.price) !== fixed.fils * x.count) {
+      return `the cost model prices ${x.item} at AED ${x.price}; the `
+        + `owner's price is AED ${money(fixed.fils * x.count)} for `
+        + `${x.count}: a price is never the cost times a number`;
+    }
   }
   return null;
 }

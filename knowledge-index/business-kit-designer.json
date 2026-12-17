@@ -1775,9 +1775,9 @@
   ]},
   {"file":
    "handle-a-printed-error.md",
-   "hash":"06d33fde73",
+   "hash":"251dbcaf8e",
    "tags":[
-   "printed","field","reprint","client","cost","items","every","sheet"
+   "printed","field","reprint","client","items","cost","every","wrong"
   ],"sections":[
    [1,1,"Playbook: handle an error found in printed work"],
    [3,2,"Trigger"],
@@ -2106,9 +2106,9 @@
   ]},
   {"file":
    "triage-a-small-budget.md",
-   "hash":"a40d7827bf",
+   "hash":"5cd0b6923a",
    "tags":[
-   "item","free","budget","idea","number","price","never","carries"
+   "item","price","free","budget","idea","number","never","carries"
   ],"sections":[
    [1,1,"Playbook: triage a small-budget kit"],
    [3,2,"Trigger"],

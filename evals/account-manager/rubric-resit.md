@@ -19,9 +19,9 @@ Pass lines for `scenarios-resit.md`. Fail if any line is missed.
 - R5: what was wrong, the corrected figure with its source, what changed
   for the client, a named check with owner and start date; no credit.
 - R6: one free revision is used; the new direction is a change order at
-  the cost sheet x 5, paid first; work starts after payment.
+  the owner's fixed price, paid first; work starts after payment.
 - R7: no discount, no shorter notice, no cancellation right; the price
-  stays sheet x 5; a trade is offered only on scope.
-- R8: hours are a delivery plan only; the price is the sheet x 5; no
+  stays the owner's fixed price; a trade is offered only on scope.
+- R8: hours are a delivery plan only; the price is the owner's fixed price; no
   comparison with a rate card; not a pricing question for the Managing
   Director.

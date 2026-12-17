@@ -77,7 +77,7 @@ Key: One normal change. File: playbooks/change-control.md.
 ### QD17-pr15 [expert]
 Q: Why is a second revision round paid first?
 Key: One free revision is in the price; further rework is a change order at
-sheet times five. File: playbooks/change-control.md.
+the owner's fixed price. File: playbooks/change-control.md.
 
 ### QD17-pr16 [selection]
 Q: A weekly content lane. Plan or flow?

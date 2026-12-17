@@ -56,13 +56,13 @@ the sales operations lead.
 
 - Cost to serve today and under each ask, shown in AED and per cent.
 - Options, each a trade, never a discount or a fee review: fewer pieces with
-  a changed reporting rhythm, each package at its own sheet x 5; a
-  performance bonus over the sheet x 5 base.
+  a changed reporting rhythm, each package at its own fixed price; a
+  performance bonus over the owner's fixed price base.
 - How to shape an at-risk fee: see
   [performance-fee design](../frameworks/negotiation-scope.md).
 - Positions on notice, intellectual property and reporting: see
   [commercial basics](../frameworks/commercial-basics.md).
-- A recommendation and the walk-away: the price rule, sheet x 5.
+- A recommendation and the walk-away: the price rule, the owner's fixed price.
 
 ## Working with the former sponsor
 

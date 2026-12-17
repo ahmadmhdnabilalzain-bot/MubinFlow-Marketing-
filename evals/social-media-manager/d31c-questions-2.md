@@ -175,8 +175,8 @@ File: playbooks/content-package-handoff.md
 A client asks to cancel a prepaid service. What is the response?
 
 Expected: State the term (payment in advance is final) and offer an
-alternative: move work to later dates inside scope, or an add-on at cost sheet
-x 5; the managing-director agent settles other cases.
+alternative: move work to later dates inside scope, or an add-on at the owner's
+price; the managing-director agent settles other cases.
 
 File: owner-terms.md
 

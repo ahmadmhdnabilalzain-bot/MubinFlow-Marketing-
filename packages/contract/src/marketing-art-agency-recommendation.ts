@@ -87,8 +87,9 @@ const Piece = z.strictObject({
   /** Seconds, for a film. */
   lengthSeconds: z.number().int().min(1).max(600).optional(),
   perWeek: z.number().int().min(1),
-  /** The price of one piece in AED: its cost times the multiplier.
-   * Always stated (4bo): no tier shows "prices to follow". */
+  /** The price of one piece in AED, the owner's (4ml): never its cost
+   * times a number. Always stated (4bo): no tier shows "prices to
+   * follow". */
   priceEach: Money,
   reason: marketingProse(200),
 });

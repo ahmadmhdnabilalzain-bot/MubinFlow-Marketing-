@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Both clients are invented. Times are Gulf Standard Time (UTC plus 4).
-Prices use cost x 5 (4gr); the ladder is [S5].
+Prices use the owner's fixed price (4ml); the ladder is [S5].
 
 ## Example 1: Sidra Roastery, Dubai (café)
 

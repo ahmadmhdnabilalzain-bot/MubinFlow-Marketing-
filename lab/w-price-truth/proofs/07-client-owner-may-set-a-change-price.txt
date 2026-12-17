@@ -1,0 +1,22 @@
+fault: client-owner-may-set-a-change-price
+file: packages/marketing/src/marketing/services/billing-order.ts
+planted:
+  const w = await who(e, i.session, i.client,
+    ["client-owner", "operator"]); // FAULT
+  if (!w.ok) return w;
+  const held = await load(e, i.client, i.order);
+  if (!held.ok) return held;
+  const had = 
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/billing-order.test.ts > service order: moves, change orders, revision, refund > a change order has no price unless the operator gives one (4ml)
+AssertionError: expected { ok: true, change: { …(4) } } to match object { ok: false }
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+
+verdict: CAUGHT

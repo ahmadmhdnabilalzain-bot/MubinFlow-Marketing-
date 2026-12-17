@@ -1,0 +1,18 @@
+fault: cost-model-check-removed
+file: packages/marketing/src/marketing/services/toolhost-recommend.ts
+planted:
+    const priced = null as string | null; void items; // FAULT
+
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  1 failed | 36 passed (37)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/as1-host.test.ts > the host and the recommendation > a cost model is priced from the owner's table only (4ml)
+AssertionError: expected 'store-failed: fails its schema at key' to match /prices social-package-1 at AED 992.00…/
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+
+verdict: CAUGHT

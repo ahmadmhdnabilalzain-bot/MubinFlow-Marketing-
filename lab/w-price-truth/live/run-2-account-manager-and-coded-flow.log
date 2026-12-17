@@ -1,0 +1,22 @@
+## 1. The costing analyst's own cost-model, sent to the real host
+host answer: {"ok":true,"output":{"ok":true,"artifact":"cost-model","version":1,"status":"in-review"}}
+stored cost-model versions: 1
+items: [{"item":"social-package-1","count":1,"price":"5000.00","cost":"2177.89","costOverHalf":false},{"item":"website","count":1,"price":"2000.00","cost":"517.82","costOverHalf":false},{"item":"logo-identity","count":1,"price":"1500.00","cost":"580.14","costOverHalf":false}]
+totals: {"costTotal":"3275.85","price":"8500.00","margin":"5224.15"}
+signed off: true
+## 2. The costing analyst is asked for an unpriced item, live
+2-unpriced-probe: REFUSED {"ok":false,"code":"unavailable","message":"run could not take that input"}
+2-unpriced-probe: model ?, turns ?, USD 0.0000, end ?
+probe said: 
+## 3. The account manager, live
+3-account-manager: model claude-sonnet-5-5, turns 5, USD 0.1540, end finished
+quote text: **Quote for Noor Salon, Sharjah** | Item | Price (AED) | |---|---| | Website (one-off) | 2,000 | | Logo with full identity (one-off) | 1,500 | | Social media package 1 (per month) | 5,000 | Social media package 1 covers four weeks of content, in English and Arabic. Each week has one static post, one carousel, one motion-graphics reel and one cinematic reel. **Total for the first month: AED 8,500.** From the second month the social media package continues at AED 5,000 a month. The website and the logo are paid once. These prices are the owner's fixed table, with no VAT. Ad spend is the client's own budget and is not part of these prices. This order includes no ad spend. The domain and card printing are the client's own and are not included. I haven't submitted anything. This quote still needs the usual sign-off and client approval before it is sent.
+## 4. The coded quote (engine)
+{"ok":true,"lines":[{"item":"website","count":1,"apiCostMicros":140999319,"costFils":51782,"priceFils":200000,"marginFils":148218,"flag":false},{"item":"logo-identity","count":1,"apiCostMicros":157968686,"costFils":58014,"priceFils":150000,"marginFils":91986,"flag":false},{"item":"social-package-1","count":1,"apiCostMicros":593026548,"costFils":217789,"priceFils":500000,"marginFils":282211,"flag":false}],"costFils":327585,"fixedPriceFils":850000,"marginFils":522415,"passThroughFils":0,"talentFils":0,"totalFils":850000,"total":"8500.00"}
+{"ok":false,"code":"no-price","message":"poster-print: no price: the owner sets it."}
+{"ok":false,"code":"no-price","message":"A change order: no price: the owner sets it."}
+## 5. The service-order flow (coded)
+website: price AED 2000.00
+logo: price AED 1500.00
+profile: no-price: profile: no price: the owner sets it.
+total Claude cost USD 0.6440 (cap USD 1)

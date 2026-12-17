@@ -36,7 +36,11 @@ export const MarketingOrderPayIn = z.object({
 /** A change order is quoted. Free: reason. */
 export const MarketingOrderQuoteIn = z.object({
   session: token, client, order: id, id, reason: free(300),
+  /** Our cost of the work: shown with the margin, never the price. */
   workMicros: micros,
+  /** The owner's price in whole fils. Missing or 0: no price (4ml). */
+  priceFils: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
+    .optional(),
 });
 /** A quoted change order is paid. Free: none. */
 export const MarketingOrderChangeIn = z.object({

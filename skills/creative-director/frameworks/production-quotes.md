@@ -34,7 +34,7 @@ base is the lines still open to change, not the whole total
 2. Contingency is a line on the cost sheet, priced from the open lines
    only: the cost of the likely second attempts (a second post round,
    a weather day), at most two attempts per component (4k). It is not
-   a percentage [judgment]; the price stays cost sheet x 5, so no
+   a percentage [judgment]; the price stays the owner's fixed price, so no
    percentage padding is added on top.
 3. Never put contingency on itself, on media, or on a line that is
    itself a reserve. Never let a supplier's line read "a percentage of
@@ -94,7 +94,7 @@ down, not the lines up [judgment].
    in every option.
 2. Contingency is a line on the cost sheet: the cost of the likely
    second attempts, within the 4k limit of two attempts per
-   component. It sits inside cost sheet x 5. No percentage padding on
+   component. It sits inside the owner's fixed price. No percentage padding on
    the price.
 3. Commitments plus lines plus contingency must equal the stated
    basis. Show the sum.
@@ -170,8 +170,8 @@ in 4K (cost-sheet line AED 2,200 more). Reserve AED 9,000 of a
 
 - Contingency from the open base: fits any quote with a mix of fixed and
   day-rated lines. Near alternative, a flat percentage: why not, it
-  pads fixed lines and the price rule (cost times 5) already holds the
-  margin.
+  pads fixed lines and the price rule (the owner's fixed price) already holds
+  the margin.
 - Take out contingency in the headline first: fits a supplier quote
   with an unclear total; ask for the pre-contingency figure.
 - A saving that depends on scope: write the scope with it, or the

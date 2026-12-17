@@ -2,9 +2,9 @@
 
 Verified: 2026-12-13. Read when a client asks "what will we get for
 this", a fee tied to results is proposed, a client asks why the price
-went up, or a renewal approaches. The price rule is fixed: sheet x 5,
-rounded up to AED 10, no discount, no other uplift (4ch). Value work
-here chooses and sells the package; it never raises the multiplier.
+went up, or a renewal approaches. The price rule is fixed: the owner's fixed
+price, no discount, no other uplift (4ml). Value work
+here chooses and sells the package; it never raises the price.
 
 Map: "The value test" first; "Willingness to pay" for research;
 "Price rises" for renewals and rate changes; "Choosing" last.
@@ -23,7 +23,7 @@ client's numbers and compare it with the price.
 3. Incremental gross profit over the SOW term = extra customers x
    value per customer x margin.
 4. Value ratio = incremental gross profit over the term / the package
-   price (the sheet x 5), media excluded.
+   price (the owner's fixed price), media excluded.
 5. Decision: ratio at or above 3 at the low end of the range `[judgment]`
    goes forward as proposed. Between 1 and 3, offer a smaller scope or a
    longer measurement window. Below 1, say so and propose a paid
@@ -45,7 +45,7 @@ Trap: a ratio built on the high end. Show the low end first.
 ## Fees tied to results
 
 Existing guidance holds ([pricing models](pricing-models.md)): base fee
-from the sheet x 5, a bonus on a tiered target, a cap, a locked
+from the owner's fixed price, a bonus on a tiered target, a cap, a locked
 definition, window and data source. Add three checks:
 
 - The data source is the client's own system (a booked job), written
@@ -65,7 +65,7 @@ and lost proposals and from structured price research
 Gabor-Granger and conjoint, with a script). Three rules:
 
 1. Research tells which package shape to build and which variants to
-   offer; it does not move the multiplier.
+   offer; it does not move the price.
 2. A sample of agency clients is small. Use research for packages sold
    to many buyers (a standard content tier, a website package), not for
    a single enterprise deal.
@@ -80,8 +80,8 @@ count in the package). The rise is communicated as a new sheet.
 
 1. **Trigger**: the costing analyst's refresh shows a changed rate on a
    line, or the package changed.
-2. **New sheet and price**: sheet x 5 on the new sheet; the percentage
-   rise follows from it and is not set first.
+2. **New sheet and price**: the owner's fixed price on the new sheet; the
+   percentage rise follows from it and is not set first.
 3. **Notice**: at least 60 days before renewal `[judgment]`, with the old
    and new sheets side by side, the cause line by line (a model price, a
    permit fee), and two alternatives: the same price with a smaller
@@ -101,12 +101,12 @@ either. Show them apart.
 
 When the client threatens to leave over a rise, the hold-or-concede test
 in [pricing under pressure](pricing-under-pressure.md) section 2 applies;
-the answer is the smaller scope, never a smaller multiplier.
+the answer is the smaller scope, never a smaller price.
 
 ## Choosing
 
-- **Package at sheet x 5 with a value test**: fits most briefs. Misfit:
-  a client with no baseline; run a diagnostic first.
+- **Package at the owner's fixed price with a value test**: fits most briefs.
+  Misfit: a client with no baseline; run a diagnostic first.
 - **Base plus tiered bonus**: fits a client with a trusted data source
   and a sales process that converts. Misfit: seasonal or regulated
   business.
