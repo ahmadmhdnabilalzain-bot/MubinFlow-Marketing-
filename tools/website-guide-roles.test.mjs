@@ -28,3 +28,30 @@ test('a role off the website path does not', () => {
     .split('\n').slice(0, 120).join('\n');
   assert.doesNotMatch(head, /skills\/website-guide/);
 });
+
+// Every council seat and every role named on a website step holds the
+// guide (LEDGER 4lp): none is left out because its pack omits it.
+const SEATS = [...fs.readFileSync('packages/runner/src/council-members.ts',
+  'utf8').matchAll(/claude\(\s*"[\w-]+",\s*"([\w-]+)"/g)].map((m) => m[1]);
+
+test('every council seat is on the website path and holds the guide', () => {
+  assert.ok(SEATS.length >= 3, `seats found: ${SEATS}`);
+  for (const s of SEATS) {
+    assert.ok(WEBSITE_ROLES.includes(s), `${s} is not a website role`);
+    const head = fs.readFileSync(`agents/${s}/agent.md`, 'utf8')
+      .split('\n---\n')[0];
+    assert.match(head, /skills\/website-guide"/, s);
+  }
+});
+
+test('every role named on a website step is a website role', () => {
+  const svc = JSON.parse(fs.readFileSync('org/services.json', 'utf8'))
+    .services.find((s) => s.id === 'website');
+  const arts = JSON.parse(fs.readFileSync('org/artifacts.json', 'utf8'))
+    .artifacts.filter((a) => svc.artifacts.includes(a.id));
+  const named = new Set(arts.flatMap((a) => [a.producer, a.signOff,
+    ...(a.reviewers ?? [])]));
+  assert.ok(named.size >= 10);
+  assert.deepEqual([...named].filter((r) => !WEBSITE_ROLES.includes(r)),
+    []);
+});

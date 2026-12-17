@@ -109,3 +109,11 @@ test('planted: not five against five', () => {
   assert.match(benchProblems('bench.json', file(r)).join(),
     /not five of ours against five of theirs/);
 });
+
+test('the benchmark holds the owner\'s five by name (4lk)', () => {
+  const five = theirFive(fs.readFileSync(
+    'docs/references/owner-concepts/gemini-five.md', 'utf8'));
+  assert.deepEqual(five.map((c) => c.title.replace(/^The /, '')), [
+    'Constellation Core', 'Sovereign Campus', 'Spatial App Dock',
+    'Bilingual Multiverse', 'Unified Governance Prism']);
+});

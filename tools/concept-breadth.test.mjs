@@ -239,3 +239,16 @@ test('awaiting the owner\'s go needs the bench, and a whole five', () => {
   assert.match(refusals(own, rec({ reviewFile: GOOD }), four, [],
     'creative-director').join(), /4 approved, 5 needed/);
 });
+
+test('a hero-scene concept (picture only) is not a design (4lj)', () => {
+  const scene = (i) => ({ id: `c${i}`, centralIdea: `idea ${W[i]}`,
+    device: `device ${W[i]}`, composition: `comp ${W[i]}`,
+    world: `world ${W[i]}`, prompt: `a hero picture ${W[i]}`,
+    status: i < 5 ? 'approved' : 'rejected', rejectedWhy: 'no' });
+  const out = bad(Array.from({ length: 8 }, (_x, i) => scene(i)));
+  for (const k of ['lookAndFeel', 'layout', 'palette', 'pagePicture']) {
+    assert.match(out, new RegExp(`concept c0: no ${k}; a concept is a whole`
+      + ' page design'), k);
+  }
+  assert.equal(bad(eight()), '');
+});
