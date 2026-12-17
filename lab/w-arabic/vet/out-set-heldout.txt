@@ -1,0 +1,166 @@
+
+== rules ran=true 
+caught 8/27 {"hamza":[0,6],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[4,6],"punct":[4,4]}
+false alarms 0 on 39 good lines
+  missed: hamza: ارسل لنا اسم الشركة.
+  missed: hamza: ان لم تصل الرسالة فأعد المحاولة.
+  missed: hamza: نامل أن يعجبك التصميم.
+  missed: hamza: هذه اسعار الباقات الشهرية.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: hamza: الى اللقاء في الاجتماع القادم.
+  missed: ta-marbuta: نقدم لك خطه واضحه للحمله.
+  missed: ta-marbuta: هذه الباقه تناسب المتاجر الصغيرة.
+  missed: ta-marbuta: انتهت مرحله التصميم.
+  missed: ta-marbuta: سنرسل لك فاتوره رسمية.
+  missed: ta-marbuta: يصل التقرير في نهايه الشهر.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: هذا الباقة مناسبة لك.
+  missed: agreement: الخطة الجديد أرخص من السابقة.
+  missed: agreement: هذان الصورتان جاهزتان.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: agreement: المهام الكبير تحتاج فريقا.
+  missed: dialect: كيف تبغى نبدأ؟
+  missed: dialect: بنخبرك لما يصير الموقع جاهز.
+
+== hunspell ran=true 
+caught 10/27 {"hamza":[4,6],"ta-marbuta":[3,5],"agreement":[0,6],"dialect":[3,6],"punct":[0,4]}
+false alarms 0 on 39 good lines
+  missed: hamza: ارسل لنا اسم الشركة.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: ta-marbuta: نقدم لك خطه واضحه للحمله.
+  missed: ta-marbuta: انتهت مرحله التصميم.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: هذا الباقة مناسبة لك.
+  missed: agreement: الخطة الجديد أرخص من السابقة.
+  missed: agreement: هذان الصورتان جاهزتان.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: agreement: المهام الكبير تحتاج فريقا.
+  missed: dialect: كيف تبغى نبدأ؟
+  missed: dialect: ليش ما وصلني الرد؟
+  missed: dialect: وين ألقى ملف الشعار؟
+  missed: punct: اكتب اسمك, ثم اضغط إرسال.
+  missed: punct: ما اسم شركتك ?
+  missed: punct: هناك خياران; اختر أحدهما.
+  missed: punct: اضغط على "تأكيد" للمتابعة.
+
+== languagetool ran=true 
+caught 14/27 {"hamza":[4,6],"ta-marbuta":[3,5],"agreement":[3,6],"dialect":[3,6],"punct":[1,4]}
+false alarms 5 on 39 good lines
+  alarm: نقدم لك خطة واضحة للحملة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه
+  alarm: سنرسل لك فاتورة رسمية. -> AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن يقال "وَرقة الحساب" أو  "بَيَانُ الحساب"
+  alarm: الخطة الجديدة أرخص من السابقة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه
+  alarm: أنهينا مراجعة الصفحة الرئيسية. -> wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل قل شيء  رئيس و حاجة رئيسة،
+        أن كلمة "رئيس" أو "رئيسة" من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا قول "(رأيتُ الرجل العظيمي)" أو "(رأيتُ المرأة العظيمية)"
+        "الرئيسة"
+      
+  alarm: يتغير الموعد بحسب جدول الفريق. -> worduse_0067_bihasabi: 
+        ويفضل أن يقال:
+        "حَسَبَ"
+        "تَبَعاً لـِ"
+        "طِبْقاً لـِ"
+        "وَفْقاً لـِ"
+        "بمقتضى"
+        "بمُوْجب"
+        "بناءً على"
+        "استناداً إلى"
+        "عملاً بـ"
+        "انطلاقاً من"
+        (ترجمة غير صحيحة لـ According to)
+        حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.
+      
+  missed: hamza: ارسل لنا اسم الشركة.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: ta-marbuta: نقدم لك خطه واضحه للحمله.
+  missed: ta-marbuta: انتهت مرحله التصميم.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: agreement: المهام الكبير تحتاج فريقا.
+  missed: dialect: كيف تبغى نبدأ؟
+  missed: dialect: ليش ما وصلني الرد؟
+  missed: dialect: وين ألقى ملف الشعار؟
+  missed: punct: اكتب اسمك, ثم اضغط إرسال.
+  missed: punct: هناك خياران; اختر أحدهما.
+  missed: punct: اضغط على "تأكيد" للمتابعة.
+
+== camel ran=true 
+caught 12/27 {"hamza":[2,6],"ta-marbuta":[3,5],"agreement":[4,6],"dialect":[3,6],"punct":[0,4]}
+false alarms 2 on 39 good lines
+  alarm: هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic
+  alarm: تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective
+  missed: hamza: ارسل لنا اسم الشركة.
+  missed: hamza: ان لم تصل الرسالة فأعد المحاولة.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: hamza: الى اللقاء في الاجتماع القادم.
+  missed: ta-marbuta: انتهت مرحله التصميم.
+  missed: ta-marbuta: سنرسل لك فاتوره رسمية.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: dialect: كيف تبغى نبدأ؟
+  missed: dialect: وين ألقى ملف الشعار؟
+  missed: dialect: استنى شوي من فضلك.
+  missed: punct: اكتب اسمك, ثم اضغط إرسال.
+  missed: punct: ما اسم شركتك ?
+  missed: punct: هناك خياران; اختر أحدهما.
+  missed: punct: اضغط على "تأكيد" للمتابعة.
+
+== camel+dialect-model ran=true 
+caught 17/27 {"hamza":[3,6],"ta-marbuta":[4,5],"agreement":[4,6],"dialect":[6,6],"punct":[0,4]}
+false alarms 14 on 39 good lines
+  alarm: هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic
+  alarm: انتهت مرحلة التصميم. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: سنرسل لك فاتورة رسمية. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: يصل التقرير في نهاية الشهر. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: الحملات الناجحة تحتاج إلى وقت. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: الخطة الجديدة أرخص من السابقة. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: المهام الكبيرة تحتاج فريقا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: هذا السعر مناسب جدا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: انتظر قليلا من فضلك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: يمكنك تعديل النص قبل الاعتماد. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: سيصلك رابط الدفع عبر البريد الإلكتروني. -> dialect: reads as Gulf of Aden Arabic, not Modern Standard Arabic
+  alarm: تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective
+  alarm: يرجى إرسال الشعار بصيغة عالية الجودة. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: تعرض الصفحة بيانات الاتصال بوضوح. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  missed: hamza: ان لم تصل الرسالة فأعد المحاولة.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: hamza: الى اللقاء في الاجتماع القادم.
+  missed: ta-marbuta: سنرسل لك فاتوره رسمية.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: punct: اكتب اسمك, ثم اضغط إرسال.
+  missed: punct: ما اسم شركتك ?
+  missed: punct: هناك خياران; اختر أحدهما.
+  missed: punct: اضغط على "تأكيد" للمتابعة.
+
+== all together ran=true 
+caught 21/27 {"hamza":[4,6],"ta-marbuta":[4,5],"agreement":[4,6],"dialect":[5,6],"punct":[4,4]}
+false alarms 7 on 39 good lines
+  alarm: هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic
+  alarm: نقدم لك خطة واضحة للحملة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه
+  alarm: سنرسل لك فاتورة رسمية. -> AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن يقال "وَرقة الحساب" أو  "بَيَانُ الحساب"
+  alarm: الخطة الجديدة أرخص من السابقة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه
+  alarm: تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective
+  alarm: أنهينا مراجعة الصفحة الرئيسية. -> wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل قل شيء  رئيس و حاجة رئيسة،
+        أن كلمة "رئيس" أو "رئيسة" من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا قول "(رأيتُ الرجل العظيمي)" أو "(رأيتُ المرأة العظيمية)"
+        "الرئيسة"
+      
+  alarm: يتغير الموعد بحسب جدول الفريق. -> worduse_0067_bihasabi: 
+        ويفضل أن يقال:
+        "حَسَبَ"
+        "تَبَعاً لـِ"
+        "طِبْقاً لـِ"
+        "وَفْقاً لـِ"
+        "بمقتضى"
+        "بمُوْجب"
+        "بناءً على"
+        "استناداً إلى"
+        "عملاً بـ"
+        "انطلاقاً من"
+        (ترجمة غير صحيحة لـ According to)
+        حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.
+      
+  missed: hamza: ارسل لنا اسم الشركة.
+  missed: hamza: سنراجع الطلب ونوكد الموعد.
+  missed: ta-marbuta: انتهت مرحله التصميم.
+  missed: agreement: الحملات الناجح تحتاج إلى وقت.
+  missed: agreement: اخترنا أربعة صور جديدة.
+  missed: dialect: كيف تبغى نبدأ؟

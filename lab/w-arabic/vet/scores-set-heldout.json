@@ -1,0 +1,324 @@
+[
+ {
+  "tool": "rules",
+  "caught": {
+   "hamza": [
+    0,
+    6
+   ],
+   "ta-marbuta": [
+    0,
+    5
+   ],
+   "agreement": [
+    0,
+    6
+   ],
+   "dialect": [
+    4,
+    6
+   ],
+   "punct": [
+    4,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ارسل لنا اسم الشركة.",
+   "hamza: ان لم تصل الرسالة فأعد المحاولة.",
+   "hamza: نامل أن يعجبك التصميم.",
+   "hamza: هذه اسعار الباقات الشهرية.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "hamza: الى اللقاء في الاجتماع القادم.",
+   "ta-marbuta: نقدم لك خطه واضحه للحمله.",
+   "ta-marbuta: هذه الباقه تناسب المتاجر الصغيرة.",
+   "ta-marbuta: انتهت مرحله التصميم.",
+   "ta-marbuta: سنرسل لك فاتوره رسمية.",
+   "ta-marbuta: يصل التقرير في نهايه الشهر.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: هذا الباقة مناسبة لك.",
+   "agreement: الخطة الجديد أرخص من السابقة.",
+   "agreement: هذان الصورتان جاهزتان.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "agreement: المهام الكبير تحتاج فريقا.",
+   "dialect: كيف تبغى نبدأ؟",
+   "dialect: بنخبرك لما يصير الموقع جاهز."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   8,
+   27
+  ],
+  "falseAlarms": 0,
+  "goodLines": 39,
+  "ran": true
+ },
+ {
+  "tool": "hunspell",
+  "caught": {
+   "hamza": [
+    4,
+    6
+   ],
+   "ta-marbuta": [
+    3,
+    5
+   ],
+   "agreement": [
+    0,
+    6
+   ],
+   "dialect": [
+    3,
+    6
+   ],
+   "punct": [
+    0,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ارسل لنا اسم الشركة.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "ta-marbuta: نقدم لك خطه واضحه للحمله.",
+   "ta-marbuta: انتهت مرحله التصميم.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: هذا الباقة مناسبة لك.",
+   "agreement: الخطة الجديد أرخص من السابقة.",
+   "agreement: هذان الصورتان جاهزتان.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "agreement: المهام الكبير تحتاج فريقا.",
+   "dialect: كيف تبغى نبدأ؟",
+   "dialect: ليش ما وصلني الرد؟",
+   "dialect: وين ألقى ملف الشعار؟",
+   "punct: اكتب اسمك, ثم اضغط إرسال.",
+   "punct: ما اسم شركتك ?",
+   "punct: هناك خياران; اختر أحدهما.",
+   "punct: اضغط على \"تأكيد\" للمتابعة."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   10,
+   27
+  ],
+  "falseAlarms": 0,
+  "goodLines": 39,
+  "ran": true
+ },
+ {
+  "tool": "languagetool",
+  "caught": {
+   "hamza": [
+    4,
+    6
+   ],
+   "ta-marbuta": [
+    3,
+    5
+   ],
+   "agreement": [
+    3,
+    6
+   ],
+   "dialect": [
+    3,
+    6
+   ],
+   "punct": [
+    1,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ارسل لنا اسم الشركة.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "ta-marbuta: نقدم لك خطه واضحه للحمله.",
+   "ta-marbuta: انتهت مرحله التصميم.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "agreement: المهام الكبير تحتاج فريقا.",
+   "dialect: كيف تبغى نبدأ؟",
+   "dialect: ليش ما وصلني الرد؟",
+   "dialect: وين ألقى ملف الشعار؟",
+   "punct: اكتب اسمك, ثم اضغط إرسال.",
+   "punct: هناك خياران; اختر أحدهما.",
+   "punct: اضغط على \"تأكيد\" للمتابعة."
+  ],
+  "alarms": [
+   "نقدم لك خطة واضحة للحملة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه",
+   "سنرسل لك فاتورة رسمية. -> AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن يقال \"وَرقة الحساب\" أو  \"بَيَانُ الحساب\"",
+   "الخطة الجديدة أرخص من السابقة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه",
+   "أنهينا مراجعة الصفحة الرئيسية. -> wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      ",
+   "يتغير الموعد بحسب جدول الفريق. -> worduse_0067_bihasabi: \n        ويفضل أن يقال:\n        \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        \"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n        (ترجمة غير صحيحة لـ According to)\n        حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n      "
+  ],
+  "caughtAll": [
+   14,
+   27
+  ],
+  "falseAlarms": 5,
+  "goodLines": 39,
+  "ran": true
+ },
+ {
+  "tool": "camel",
+  "caught": {
+   "hamza": [
+    2,
+    6
+   ],
+   "ta-marbuta": [
+    3,
+    5
+   ],
+   "agreement": [
+    4,
+    6
+   ],
+   "dialect": [
+    3,
+    6
+   ],
+   "punct": [
+    0,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ارسل لنا اسم الشركة.",
+   "hamza: ان لم تصل الرسالة فأعد المحاولة.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "hamza: الى اللقاء في الاجتماع القادم.",
+   "ta-marbuta: انتهت مرحله التصميم.",
+   "ta-marbuta: سنرسل لك فاتوره رسمية.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "dialect: كيف تبغى نبدأ؟",
+   "dialect: وين ألقى ملف الشعار؟",
+   "dialect: استنى شوي من فضلك.",
+   "punct: اكتب اسمك, ثم اضغط إرسال.",
+   "punct: ما اسم شركتك ?",
+   "punct: هناك خياران; اختر أحدهما.",
+   "punct: اضغط على \"تأكيد\" للمتابعة."
+  ],
+  "alarms": [
+   "هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic",
+   "تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective"
+  ],
+  "caughtAll": [
+   12,
+   27
+  ],
+  "falseAlarms": 2,
+  "goodLines": 39,
+  "ran": true
+ },
+ {
+  "tool": "camel+dialect-model",
+  "caught": {
+   "hamza": [
+    3,
+    6
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    4,
+    6
+   ],
+   "dialect": [
+    6,
+    6
+   ],
+   "punct": [
+    0,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ان لم تصل الرسالة فأعد المحاولة.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "hamza: الى اللقاء في الاجتماع القادم.",
+   "ta-marbuta: سنرسل لك فاتوره رسمية.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "punct: اكتب اسمك, ثم اضغط إرسال.",
+   "punct: ما اسم شركتك ?",
+   "punct: هناك خياران; اختر أحدهما.",
+   "punct: اضغط على \"تأكيد\" للمتابعة."
+  ],
+  "alarms": [
+   "هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic",
+   "انتهت مرحلة التصميم. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "سنرسل لك فاتورة رسمية. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "يصل التقرير في نهاية الشهر. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "الحملات الناجحة تحتاج إلى وقت. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "الخطة الجديدة أرخص من السابقة. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "المهام الكبيرة تحتاج فريقا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "هذا السعر مناسب جدا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "انتظر قليلا من فضلك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "يمكنك تعديل النص قبل الاعتماد. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "سيصلك رابط الدفع عبر البريد الإلكتروني. -> dialect: reads as Gulf of Aden Arabic, not Modern Standard Arabic",
+   "تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective",
+   "يرجى إرسال الشعار بصيغة عالية الجودة. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "تعرض الصفحة بيانات الاتصال بوضوح. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic"
+  ],
+  "caughtAll": [
+   17,
+   27
+  ],
+  "falseAlarms": 14,
+  "goodLines": 39,
+  "ran": true
+ },
+ {
+  "tool": "all together",
+  "caught": {
+   "hamza": [
+    4,
+    6
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    4,
+    6
+   ],
+   "dialect": [
+    5,
+    6
+   ],
+   "punct": [
+    4,
+    4
+   ]
+  },
+  "missed": [
+   "hamza: ارسل لنا اسم الشركة.",
+   "hamza: سنراجع الطلب ونوكد الموعد.",
+   "ta-marbuta: انتهت مرحله التصميم.",
+   "agreement: الحملات الناجح تحتاج إلى وقت.",
+   "agreement: اخترنا أربعة صور جديدة.",
+   "dialect: كيف تبغى نبدأ؟"
+  ],
+  "alarms": [
+   "هذه أسعار الباقات الشهرية. -> unknown to the lexicon of Modern Standard Arabic",
+   "نقدم لك خطة واضحة للحملة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه",
+   "سنرسل لك فاتورة رسمية. -> AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن يقال \"وَرقة الحساب\" أو  \"بَيَانُ الحساب\"",
+   "الخطة الجديدة أرخص من السابقة. -> AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي يختطها الإنسان لنفسه",
+   "تُحسب الضريبة وفق الأنظمة المعمول بها. -> agreement: plural noun with a masculine singular adjective",
+   "أنهينا مراجعة الصفحة الرئيسية. -> wrong_adj_use: لا تقل  شيء رئيسي  أو حاجة رئيسية بل قل شيء  رئيس و حاجة رئيسة،\n        أن كلمة \"رئيس\" أو \"رئيسة\" من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة العظيمية)\"\n        \"الرئيسة\"\n      ",
+   "يتغير الموعد بحسب جدول الفريق. -> worduse_0067_bihasabi: \n        ويفضل أن يقال:\n        \"حَسَبَ\"\n        \"تَبَعاً لـِ\"\n        \"طِبْقاً لـِ\"\n        \"وَفْقاً لـِ\"\n        \"بمقتضى\"\n        \"بمُوْجب\"\n        \"بناءً على\"\n        \"استناداً إلى\"\n        \"عملاً بـ\"\n        \"انطلاقاً من\"\n        (ترجمة غير صحيحة لـ According to)\n        حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك: أي على وفاقه وعدده.\n      "
+  ],
+  "caughtAll": [
+   21,
+   27
+  ],
+  "falseAlarms": 7,
+  "goodLines": 39,
+  "ran": true
+ }
+]

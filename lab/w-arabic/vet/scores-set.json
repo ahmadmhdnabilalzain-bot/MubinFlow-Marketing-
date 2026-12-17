@@ -1,0 +1,297 @@
+[
+ {
+  "tool": "rules",
+  "caught": {
+   "hamza": [
+    0,
+    7
+   ],
+   "ta-marbuta": [
+    0,
+    5
+   ],
+   "agreement": [
+    0,
+    6
+   ],
+   "dialect": [
+    6,
+    6
+   ],
+   "punct": [
+    5,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "hamza: اذا ظهرت رسالة خطأ فأخبرنا.",
+   "hamza: سنرسل اليك رابط التأكيد.",
+   "hamza: هذا السوال شائع بين العملاء.",
+   "hamza: مسؤل الحساب سيتواصل معك.",
+   "hamza: انت من يختار التصميم.",
+   "hamza: إبدأ من لوحة التحكم.",
+   "ta-marbuta: هذه الصفحه جاهزه للنشر.",
+   "ta-marbuta: أرسلنا لك رساله تأكيد.",
+   "ta-marbuta: اختر الخدمه المناسبه لشركتك.",
+   "ta-marbuta: تمت العمليه بنجاح.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: الصفحات الجديدة جاهز للنشر.",
+   "agreement: هذا الخطوة سهلة.",
+   "agreement: الرسالة الجديد وصلت إلى بريدك.",
+   "agreement: هذا السجلان مطلوبان.",
+   "agreement: أضفنا ثلاث سجلات جديدة.",
+   "agreement: وصلوا الرسائل إلى العملاء."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   11,
+   29
+  ],
+  "falseAlarms": 0,
+  "goodLines": 41,
+  "ran": true
+ },
+ {
+  "tool": "hunspell",
+  "caught": {
+   "hamza": [
+    5,
+    7
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    0,
+    6
+   ],
+   "dialect": [
+    2,
+    6
+   ],
+   "punct": [
+    0,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "hamza: انت من يختار التصميم.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: الصفحات الجديدة جاهز للنشر.",
+   "agreement: هذا الخطوة سهلة.",
+   "agreement: الرسالة الجديد وصلت إلى بريدك.",
+   "agreement: هذا السجلان مطلوبان.",
+   "agreement: أضفنا ثلاث سجلات جديدة.",
+   "agreement: وصلوا الرسائل إلى العملاء.",
+   "dialect: شو تبي تسوي الحين؟",
+   "dialect: أبغى أشوف الموقع الحين.",
+   "dialect: وش تحتاج من المساعدة؟",
+   "dialect: هذا زين مرة.",
+   "punct: أضف السجل, ثم احفظ.",
+   "punct: هل تم الحفظ?",
+   "punct: أدخل القيمة; ثم اختر حفظ.",
+   "punct: انتظر ساعة , ثم أخبرنا.",
+   "punct: اختر \"حفظ\" ثم اخرج."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   11,
+   29
+  ],
+  "falseAlarms": 0,
+  "goodLines": 41,
+  "ran": true
+ },
+ {
+  "tool": "languagetool",
+  "caught": {
+   "hamza": [
+    6,
+    7
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    2,
+    6
+   ],
+   "dialect": [
+    2,
+    6
+   ],
+   "punct": [
+    2,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: الرسالة الجديد وصلت إلى بريدك.",
+   "agreement: هذا السجلان مطلوبان.",
+   "agreement: أضفنا ثلاث سجلات جديدة.",
+   "agreement: وصلوا الرسائل إلى العملاء.",
+   "dialect: شو تبي تسوي الحين؟",
+   "dialect: أبغى أشوف الموقع الحين.",
+   "dialect: وش تحتاج من المساعدة؟",
+   "dialect: هذا زين مرة.",
+   "punct: أضف السجل, ثم احفظ.",
+   "punct: أدخل القيمة; ثم اختر حفظ.",
+   "punct: اختر \"حفظ\" ثم اخرج."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   16,
+   29
+  ],
+  "falseAlarms": 0,
+  "goodLines": 41,
+  "ran": true
+ },
+ {
+  "tool": "camel",
+  "caught": {
+   "hamza": [
+    4,
+    7
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    4,
+    6
+   ],
+   "dialect": [
+    4,
+    6
+   ],
+   "punct": [
+    0,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "hamza: سنرسل اليك رابط التأكيد.",
+   "hamza: انت من يختار التصميم.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: الصفحات الجديدة جاهز للنشر.",
+   "agreement: وصلوا الرسائل إلى العملاء.",
+   "dialect: أبغى أشوف الموقع الحين.",
+   "dialect: هذا زين مرة.",
+   "punct: أضف السجل, ثم احفظ.",
+   "punct: هل تم الحفظ?",
+   "punct: أدخل القيمة; ثم اختر حفظ.",
+   "punct: انتظر ساعة , ثم أخبرنا.",
+   "punct: اختر \"حفظ\" ثم اخرج."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   16,
+   29
+  ],
+  "falseAlarms": 0,
+  "goodLines": 41,
+  "ran": true
+ },
+ {
+  "tool": "camel+dialect-model",
+  "caught": {
+   "hamza": [
+    6,
+    7
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    4,
+    6
+   ],
+   "dialect": [
+    6,
+    6
+   ],
+   "punct": [
+    1,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: الصفحات الجديدة جاهز للنشر.",
+   "agreement: وصلوا الرسائل إلى العملاء.",
+   "punct: أضف السجل, ثم احفظ.",
+   "punct: هل تم الحفظ?",
+   "punct: انتظر ساعة , ثم أخبرنا.",
+   "punct: اختر \"حفظ\" ثم اخرج."
+  ],
+  "alarms": [
+   "هذا السؤال شائع بين العملاء. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "مسؤول الحساب سيتواصل معك. -> dialect: reads as Levant Arabic, not Modern Standard Arabic",
+   "أرسلنا لك رسالة تأكيد. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "اختر الخدمة المناسبة لشركتك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "على العميل حفظ السجل. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "هذه الخطوة سهلة. -> dialect: reads as Gulf of Aden Arabic, not Modern Standard Arabic",
+   "الرسالة الجديدة وصلت إلى بريدك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "هذا جيد جدا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "أدخل القيمة؛ ثم اختر حفظ. -> dialect: reads as Nile Basin Arabic, not Modern Standard Arabic",
+   "انتظر ساعة، ثم أخبرنا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic",
+   "يرجى مراجعة المسودة قبل النشر. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic"
+  ],
+  "caughtAll": [
+   21,
+   29
+  ],
+  "falseAlarms": 11,
+  "goodLines": 41,
+  "ran": true
+ },
+ {
+  "tool": "all together",
+  "caught": {
+   "hamza": [
+    6,
+    7
+   ],
+   "ta-marbuta": [
+    4,
+    5
+   ],
+   "agreement": [
+    5,
+    6
+   ],
+   "dialect": [
+    6,
+    6
+   ],
+   "punct": [
+    5,
+    5
+   ]
+  },
+  "missed": [
+   "hamza: اضف السجل ثم احفظ التغيير.",
+   "ta-marbuta: علي العميل حفظ السجل.",
+   "agreement: وصلوا الرسائل إلى العملاء."
+  ],
+  "alarms": [],
+  "caughtAll": [
+   26,
+   29
+  ],
+  "falseAlarms": 0,
+  "goodLines": 41,
+  "ran": true
+ }
+]
