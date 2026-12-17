@@ -1,6 +1,6 @@
 // Code-made social posts, carousels and stories (LEDGER 4nt, 4nm).
-export { renderSlide as marketingRenderSlide, launch as marketingLaunch }
-  from "./render";
+export { renderSlide as marketingRenderSlide, launch as marketingLaunch,
+  chromiumReady as marketingChromiumReady } from "./render";
 export { pageOf as marketingPageOf } from "./page";
 export { familyOf as marketingFamilyOf,
   familiesOf as marketingFamiliesOf, FAMILIES as MARKETING_FAMILIES }

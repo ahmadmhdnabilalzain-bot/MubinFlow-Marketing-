@@ -3,19 +3,22 @@
 // families look unlike each other, and the guards catch real faults.
 import fs from "node:fs";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe as d, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
 import { FAMILIES, familyOf } from "../src/families";
 import { pageOf } from "../src/page";
-import { launch, renderSlide } from "../src/render";
+import { chromiumReady, launch, renderSlide } from "../src/render";
 import { renderSet } from "../src/set";
 import { MARKETING_ROLES, MARKETING_SHAPES, type FamilyDef,
   type MarketingRole, type SlideInput } from "../src/types";
 import { AR, BRAND, EN, input, photo, tmp } from "./kit";
 
 let b: Browser;
-beforeAll(async () => { b = await launch(); });
-afterAll(async () => { await b.close(); });
+beforeAll(async () => { if (chromiumReady()) b = await launch(); });
+afterAll(async () => { await b?.close(); });
+
+// Without a Chromium the pictures cannot be made: skip, as site-look does.
+const describe = chromiumReady() ? d : d.skip;
 
 const shapeOf = (r: MarketingRole) => r === "story" ? "9:16" as const
   : "4:5" as const;

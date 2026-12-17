@@ -1,7 +1,8 @@
 // The social path of stills (LEDGER 4nt, 4nm): a template family lays
 // the slide, at the network's size, and a spill stops the piece.
 import fs from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe as d, expect, it } from "vitest";
+import { marketingChromiumReady } from "@payroll/marketing-social-templates";
 import { getProfile } from "@payroll/marketing-delivery-profiles";
 import type { PieceSpec } from "@payroll/marketing-spec-cost";
 import { localOcr, makePiece, ocrReady, type SocialRef } from "../src";
@@ -25,6 +26,9 @@ async function make(spec: PieceSpec, net: string, w: number, h: number,
       comparison: recordedRefs(spec.kind === "story" ? "picture" : spec.kind,
         w, h) }, w, h), s);
 }
+
+// Without a Chromium the templates cannot be rendered: skip.
+const describe = marketingChromiumReady() ? d : d.skip;
 
 describe("social templates in stills", () => {
   it("lays a carousel by a family, at the feed size", async () => {

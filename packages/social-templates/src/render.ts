@@ -48,6 +48,9 @@ const AUDIT = `(() => {
   return out;
 })()`;
 
+/** Whether a Chromium is here to render with (tests skip without). */
+export const chromiumReady = (): boolean => findChromium() !== null;
+
 export async function launch(): Promise<Browser> {
   const exe = findChromium();
   if (!exe) throw new Error("social templates: no Chromium to render with");
