@@ -9,6 +9,7 @@ import { mainColours } from "./palette";
 import { waitReady } from "./ready";
 import { imagesLanded, readHeight, slowScroll, toTop, walkInner }
   from "./scroll";
+import { captureScrollSet } from "./scroll-set";
 import { sizeOf, type Locked, type Scene, type SizeName } from "./scene";
 import type { Section, ViewResult } from "./types";
 
@@ -33,7 +34,8 @@ async function bringIn(sc: Scene, vh: number) {
 
 /** Takes every picture of a size; `out` is the capture's folder. */
 export async function captureView(l: Locked, sc: Scene, size: SizeName,
-  out: string): Promise<ViewResult> {
+  out: string, o: { scrollSet?: boolean; scrollCap?: number } = {}):
+  Promise<ViewResult> {
   const s = sizeOf(size), page = sc.page;
   const { consent, state } = await bringIn(sc, s.h);
   const first = await page.screenshot({ type: "png" });
@@ -66,6 +68,8 @@ export async function captureView(l: Locked, sc: Scene, size: SizeName,
     sections.push(sec);
   }
   await page.evaluate(releaseFixed);
+  const scroll = o.scrollSet && s.phone ? await captureScrollSet(page, out,
+    size, Math.min(height, MAX_HEIGHT), o.scrollCap) : undefined;
   const colours = await mainColours(l.browser, first);
   return { size, viewport: { w: s.w, h: s.h }, pageHeightPx: height,
     truncated: height > MAX_HEIGHT,
@@ -74,5 +78,5 @@ export async function captureView(l: Locked, sc: Scene, size: SizeName,
       dismissedWith: consent.dismissedWith }, fixedElementsHeld: held,
     ready: state.ready, loaderOnly: state.loaderOnly,
     sectionsSkipped: skipped,
-    firstScreenColours: colours };
+    firstScreenColours: colours, ...(scroll ? { scroll } : {}) };
 }

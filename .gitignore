@@ -62,3 +62,7 @@ lab/w-app-design/refs/
 lab/w-app-design/ui/
 lab/w-app-design/ui-pick/
 lab/w-app-design/live/**/*.webm
+
+# w-judge-scroll: captured references stay in the private repository
+# (LEDGER 4mg, 4nx); their hashes are in lab/w-judge-scroll/refs.sha256.
+lab/w-judge-scroll/refs/

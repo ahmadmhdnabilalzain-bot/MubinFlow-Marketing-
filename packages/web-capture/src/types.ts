@@ -31,6 +31,11 @@ export type CaptureOptions = {
   /** Sign in as this made-up person of our own app first (needs
    * allowLocal and a localhost address; refused anywhere else). */
   demoSignIn?: string;
+  /** On the phone view: the pictures as a person scrolls it (viewports
+   * down the page, each strip moved, each fold opened). */
+  scrollSet?: boolean;
+  /** The most pictures in that set (default 12). */
+  scrollCap?: number;
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
 };
@@ -53,6 +58,17 @@ export type AssetItem = {
   section: number | null; loaded: boolean; file?: string; note?: string;
 };
 
+/** One picture of the phone as scrolled: a viewport down the page, a
+ * strip (its positions stacked top to bottom), or a fold opened. */
+export type SetPart = { kind: "viewport" | "strip" | "fold";
+  file: string; at: number; label: string };
+
+export type ScrollSet = { viewport: { w: number; h: number };
+  cap: number; parts: SetPart[];
+  found: { strips: number; folds: number };
+  /** What the cap left out, by kind. */
+  left: { viewports: number; strips: number; folds: number } };
+
 export type ViewResult = {
   size: string; viewport: { w: number; h: number };
   pageHeightPx: number; truncated: boolean;
@@ -67,6 +83,8 @@ export type ViewResult = {
   /** Section pictures left out because the page had grown shorter. */
   sectionsSkipped: number;
   firstScreenColours: { hex: string; share: number }[];
+  /** The phone as scrolled; only when asked, on a phone-size view. */
+  scroll?: ScrollSet;
 };
 
 export type Manifest = {

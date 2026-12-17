@@ -46,7 +46,7 @@ async function run(url: string, o: CaptureOptions, out: string,
     for (const [i, size] of sizes.entries()) {
       const sc = await openScene(l, o, url, size, hosts, gate, ms);
       try {
-        const v = await captureView(l, sc, size, out);
+        const v = await captureView(l, sc, size, out, o);
         views.push(v);
         if (sc.langNote) langNotes.push(`${size}: ${sc.langNote}`);
         if (i === 0) measures = await readMeasures(sc.page);

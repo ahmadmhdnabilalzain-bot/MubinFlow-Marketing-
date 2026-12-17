@@ -13,6 +13,10 @@
 // (recording and lab figures), --probe a visual-probe.mjs folder (hover,
 // focus, menu, the phone at 390 and 360), --film the rendered mp4 of a
 // story or an ad. Without them each of those is a gap and fails.
+// A --capture folder made with `capture.mjs --scroll-set` also gives the
+// phone as a person scrolls it (screens, swipe strips, folds opened); the
+// references' sets are in their evidence (aspects.phone.phoneSet). Every
+// side is given the set or none is: a mix is refused (phone-set.mjs).
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';

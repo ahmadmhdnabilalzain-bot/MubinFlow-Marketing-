@@ -19,9 +19,16 @@ import {
   type MarketingInteractionFacts, type MarketingMotionFacts,
   type MarketingPhoneFacts, type MarketingSpeedMeasure,
 } from "./floor-live";
+import {
+  MARKETING_PHONE_SET_NOTE, marketingPhoneSetFair, marketingPhoneSetFiles,
+  marketingPhoneSetLine, type MarketingPhoneSet,
+} from "./floor-phone-set";
 import { marketingEnsureReferences } from "./references";
 
-type Shot<F> = { facts: F; files: MarketingFloorFile[] };
+/** `set`: the phone as a person scrolls it (floor-phone-set.ts); given
+ * to every side or to none. */
+type Shot<F> = { facts: F; files: MarketingFloorFile[];
+  set?: MarketingPhoneSet };
 type Per<T> = { ours: T | null; refs: Record<string, T | null> };
 export type MarketingLiveInput = {
   motion?: Per<Shot<MarketingMotionFacts>>;
@@ -54,6 +61,12 @@ const ASK: Record<string, string> = {
     + "reading size of type, spacing and how well it uses a small "
     + "screen. Measured facts follow; they are true.",
 };
+const ASK_SET = "phone: each piece's phone view is an ordered set of "
+  + "pictures, in the order a person scrolls it (below). Judge whether "
+  + "the main message and the main action are in the first screen, the "
+  + "reading size of type, spacing, how well a small screen is used, and "
+  + "how the strips (swiped) and folds (opened) read once seen. Measured "
+  + "facts follow; they are true.";
 
 const ok = (v: unknown): v is number => typeof v === "number" && v >= 0
   && v <= 10;
@@ -68,18 +81,25 @@ function parse(answer: string, letters: string[], a: string) {
   return j as Record<string, Record<string, number>>;
 }
 
-type Cand = { who: string; files: MarketingFloorFile[]; facts: string };
+type Cand = { who: string; files: MarketingFloorFile[]; facts: string;
+  set?: MarketingPhoneSet };
 async function askBatch(d: MarketingLiveDeps, a: MarketingLiveAspect,
   group: Cand[]) {
   const order = d.shuffle(group);
   const letters = order.map((_, k) => LABELS[k] as string);
-  const files = order.flatMap((c, k) => c.files.map((f, n) => ({
-    name: `${LABELS[k]}-${n + 1}.${f.name.split(".").pop()}`,
-    bytes: f.bytes })));
+  const files = order.flatMap((c, k) => c.set
+    ? marketingPhoneSetFiles(LABELS[k] as string, c.set)
+    : c.files.map((f, n) => ({
+      name: `${LABELS[k]}-${n + 1}.${f.name.split(".").pop()}`,
+      bytes: f.bytes })));
+  const sets = order.some((c) => c.set);
   const task = [`${order.length} pieces of one kind, unlabelled; you are `
     + "not told whose any is. Score each from 0 to 10, as a senior "
-    + `practitioner would, never as a beginner. ${ASK[a]}`,
-  ...order.map((c, k) => `${LABELS[k]}: ${c.facts}`),
+    + `practitioner would, never as a beginner. ${sets ? ASK_SET
+      : ASK[a]}`, ...(sets ? [MARKETING_PHONE_SET_NOTE] : []),
+  ...order.map((c, k) => `${LABELS[k]}: ${c.facts}`
+    + (c.set ? `\n${marketingPhoneSetLine(LABELS[k] as string, c.set)}`
+      : "")),
   `Reply with one JSON object only: {"A": {"${a}": n}, ...} for every `
     + "letter."].join("\n");
   const r = await d.judge({ task, files });
@@ -185,15 +205,21 @@ async function asked(d: MarketingLiveDeps, r: MarketingLiveResult,
     gap(r, id, a, a === "motion" ? "has no recording held"
       : "has no phone picture held");
   }
+  const setOf = (id: string) => (p?.refs[id] as Shot<unknown> | null)?.set;
+  const sets = a === "phone" && marketingPhoneSetFair(ours.set,
+    Object.fromEntries(held.map((id) => [id, setOf(id)])), held);
   const why = factsOf(a, ours.facts, "");
   if (why) r.notes.push(`${a}: ours holds at ${cap}: ${why}`);
   let low: number | undefined;
   for (let at = 0; at < Math.max(held.length, 1); at += BATCH) {
     const group = held.slice(at, at + BATCH);
     const got = await askBatch(d, a, [{ who: "ours", files: ours.files,
-      facts: factsOf(a, ours.facts, "nothing measured is wrong") },
+      facts: factsOf(a, ours.facts, "nothing measured is wrong"),
+      ...(sets && ours.set ? { set: ours.set } : {}) },
     ...group.map((id) => ({ who: id, files: (p?.refs[id] as Shot<unknown>)
-      .files, facts: "no measured facts held for this one" }))]);
+      .files, facts: "no measured facts held for this one",
+    ...(sets && setOf(id) ? { set: setOf(id) as MarketingPhoneSet }
+      : {}) }))]);
     r.costUsd += got.cost; r.model = got.model;
     low = lower(low, got.scores.get("ours") as number);
     for (const id of group) (r.refs[id] as Scores)[a] = got.scores.get(id)

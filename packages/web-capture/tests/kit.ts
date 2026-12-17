@@ -108,6 +108,39 @@ document.getElementById("r").innerHTML="<h1>Late page</h1><p>"
 +"Real words arrive after a short wait. ".repeat(10)+"</p>"
 +"<a href=/a>A</a> <a href=/b>B</a> <a href=/c>C</a>";},1500);
 </script></body></html>`;
+/** A phone page with a swipe strip of three tier cards (scroll-snap),
+ * a closed receipt (details), a closed menu (aria-expanded), a sticky
+ * bar, and tall bands so it takes several screens. */
+const SET = `<!doctype html><html lang="en"><head><title>Plan</title>${VP}
+<style>body{margin:0;font-family:Arial}.band{height:700px;padding:20px}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+padding:0 20px}.card{flex:0 0 300px;height:220px;scroll-snap-align:start;
+color:#fff;font-size:28px;padding:16px;box-sizing:border-box}
+.bar{position:sticky;top:0;background:#123;color:#fff;padding:12px}
+#more{display:none;background:#fe9;padding:20px}#more.on{display:block}
+details[open]>div{height:260px;background:#cfc}</style></head><body>
+<div class="bar">Sticky bar</div>
+<section class="band"><h1>Plans</h1>
+<div class="strip" id="tiers"><div class="card" style="background:#a33">
+First tier</div><div class="card" style="background:#3a3">Middle tier
+</div><div class="card" style="background:#33a">Last tier</div></div></section>
+<section class="band"><h2>Receipt</h2><details><summary>Receipt</summary>
+<div>Line items inside the fold</div></details>
+<button id="menu" aria-expanded="false">More</button>
+<div id="more">Opened by the button</div></section>
+<section class="band"><h2>End</h2></section>
+<script>const mark=(n)=>{new Image().src="/mark/"+n};
+document.querySelector("details").addEventListener("toggle",e=>
+mark("receipt-"+(e.target.open?"open":"closed")));
+document.getElementById("menu").addEventListener("click",e=>{
+const b=e.currentTarget,on=b.getAttribute("aria-expanded")!=="true";
+b.setAttribute("aria-expanded",String(on));mark("menu-"+(on?"open":"closed"));
+document.getElementById("more").classList.toggle("on",on);});</script>
+</body></html>`;
+const PLAIN = `<!doctype html><html lang="en"><head><title>Plain</title>${VP}
+<style>body{margin:0}.band{height:1000px;padding:20px}</style></head><body>
+<section class="band"><h1>No strip, no fold</h1></section>
+<section class="band"><h2>Two screens at least</h2></section></body></html>`;
 const twin = (lang: string, other: string, label: string) =>
   `<!doctype html><html lang="${lang}"><head><title>${lang}</title>${VP}
 <link rel="alternate" hreflang="${other}" href="/${other}">
@@ -131,6 +164,9 @@ export async function site(): Promise<Site> {
     if (u === "/purple") return send("text/html", PURPLE);
     if (u === "/loader") return send("text/html", LOADER);
     if (u === "/inner") return send("text/html", INNER);
+    if (u.startsWith("/mark/")) return send("image/png", PNG);
+    if (u === "/set") return send("text/html", SET);
+    if (u === "/plain") return send("text/html", PLAIN);
     if (u === "/late") return send("text/html", LATE);
     if (u === "/en") return send("text/html", twin("en", "ar", "العربية"));
     if (u === "/ar") return send("text/html", twin("ar", "en", "English"));

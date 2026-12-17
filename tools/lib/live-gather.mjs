@@ -13,6 +13,7 @@ import {
 import {
   captureFilm, motionOf, oursInteraction, oursPhone, oursSpeed,
 } from './live-ours.mjs';
+import { oursPhoneSet, refPhoneSet } from './phone-set.mjs';
 
 const bytes = (f) => ({ name: path.basename(f),
   bytes: new Uint8Array(fs.readFileSync(f)) });
@@ -24,9 +25,20 @@ async function refMotion(e, id, root, refDir, tmp) {
 }
 
 function refPhone(e, root, refDir) {
-  const files = phonePictures(e).map((p) => heldFile(p, root, refDir))
-    .filter(Boolean).map(bytes);
-  return files.length > 0 ? { facts: null, files } : null;
+  const set = refPhoneSet(e, (p) => heldFile(p, root, refDir));
+  const files = set ? set.parts.slice(0, 2).map((x) => x.file)
+    : phonePictures(e).map((p) => heldFile(p, root, refDir))
+      .filter(Boolean).map(bytes);
+  return files.length > 0 ? { facts: null, files,
+    ...(set ? { set } : {}) } : null;
+}
+
+/** Ours: the probe's phone widths and first screens, and the set of the
+ * capture folder when it was made with --scroll-set. */
+function phoneOurs(ours) {
+  const p = ours.probe ? oursPhone(ours.probe) : null;
+  const set = ours.capture ? oursPhoneSet(ours.capture) : null;
+  return p && set ? { ...p, set } : p;
 }
 
 /** The input of `marketingLiveJudge`: `ours` is { capture, probe, film }
@@ -63,7 +75,7 @@ export async function gatherLive({ ids, ours, aspects, m, root, refDir,
     if (why.every(Boolean)) out.absent.speed = why[0];
   }
   if (has('phone')) {
-    out.phone = { ours: ours.probe ? oursPhone(ours.probe) : null,
+    out.phone = { ours: phoneOurs(ours),
       refs: per((e) => (e ? refPhone(e, root, refDir) : null)) };
   }
   fs.rmSync(tmp, { recursive: true, force: true });

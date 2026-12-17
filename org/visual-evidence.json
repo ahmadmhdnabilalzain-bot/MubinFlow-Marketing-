@@ -21000,7 +21000,88 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/linear/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-07-viewport.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-08-strip.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-09-strip.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-10-fold.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-11-fold.png",
+      "lab/w-judge-scroll/refs/linear/scroll/phone-12-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "1688px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3376px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5064px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5908px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "7596px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "8651px of 9495px",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-07-viewport.png"
+      },
+      {
+       "kind": "strip",
+       "label": "With Linear’s context and coor",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-08-strip.png"
+      },
+      {
+       "kind": "strip",
+       "label": "Every month that we’ve used Li",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-09-strip.png"
+      },
+      {
+       "kind": "fold",
+       "label": "a button",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-10-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Project options",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-11-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Workspace menu",
+       "path": "lab/w-judge-scroll/refs/linear/scroll/phone-12-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "7 screens down 9495px, 2 strips, 3 folds opened.",
+      "Found by structure: 2 snap strips, 4 closed folds; cap 12.",
+      "Left out by the cap: 5 screens, 0 strips, 1 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"
@@ -21138,7 +21219,88 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-07-strip.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-08-strip.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-09-strip.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-10-fold.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-11-fold.png",
+      "lab/w-judge-scroll/refs/stripe/scroll/phone-12-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "2532px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5064px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "8440px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "10972px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "13447px of 14291px",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "strip",
+       "label": "Atlassian selects Stripe to cr",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-07-strip.png"
+      },
+      {
+       "kind": "strip",
+       "label": "Contact informationEmailPaymen",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-08-strip.png"
+      },
+      {
+       "kind": "strip",
+       "label": "GuideWhat is recurring billing",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-09-strip.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Toggle navigation menu",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-10-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Toggle navigation menu",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-11-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Toggle navigation menu",
+       "path": "lab/w-judge-scroll/refs/stripe/scroll/phone-12-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "6 screens down 14291px, 3 strips, 3 folds opened.",
+      "Found by structure: 3 snap strips, 8 closed folds; cap 12.",
+      "Left out by the cap: 11 screens, 0 strips, 5 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"
@@ -21276,7 +21438,70 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/notion/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-07-strip.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-08-fold.png",
+      "lab/w-judge-scroll/refs/notion/scroll/phone-09-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "844px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "1688px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "2532px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3376px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3668px of 4512px",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "strip",
+       "label": "Customer workspaces",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-07-strip.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Open navigation",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-08-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "English (US)",
+       "path": "lab/w-judge-scroll/refs/notion/scroll/phone-09-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "6 screens down 4512px, 1 strips, 2 folds opened.",
+      "Found by structure: 1 snap strips, 2 closed folds; cap 12.",
+      "Left out by the cap: 0 screens, 0 strips, 0 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"
@@ -21414,7 +21639,82 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-07-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-08-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-09-viewport.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-10-fold.png",
+      "lab/w-judge-scroll/refs/vercel/scroll/phone-11-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "844px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "1688px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "2532px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3376px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "4220px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5064px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-07-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5908px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-08-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "6252px of 7096px",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-09-viewport.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Open menu",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-10-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Filters",
+       "path": "lab/w-judge-scroll/refs/vercel/scroll/phone-11-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "9 screens down 7096px, 0 strips, 2 folds opened.",
+      "Found by structure: 0 snap strips, 2 closed folds; cap 12.",
+      "Left out by the cap: 0 screens, 0 strips, 0 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"
@@ -21542,7 +21842,88 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-07-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-08-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-09-viewport.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-10-fold.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-11-fold.png",
+      "lab/w-judge-scroll/refs/mercury/scroll/phone-12-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "1688px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3376px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5064px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "7596px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "9284px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "10972px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-07-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "12660px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-08-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "14348px of 15192px",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-09-viewport.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Business",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-10-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Solutions",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-11-fold.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Resources",
+       "path": "lab/w-judge-scroll/refs/mercury/scroll/phone-12-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "9 screens down 15192px, 0 strips, 3 folds opened.",
+      "Found by structure: 0 snap strips, 11 closed folds; cap 12.",
+      "Left out by the cap: 9 screens, 0 strips, 8 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"
@@ -21660,7 +22041,88 @@
      "absent": "the crops show the content area, not the menus"
     },
     "phone": {
-     "absent": "the crops are desktop UI; no phone view is published"
+     "pictures": [
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-01-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-02-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-03-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-04-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-05-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-06-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-07-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-08-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-09-viewport.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-10-strip.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-11-strip.png",
+      "lab/w-judge-scroll/refs/feedbird/scroll/phone-12-fold.png"
+     ],
+     "phoneSet": [
+      {
+       "kind": "viewport",
+       "label": "0px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-01-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "1688px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-02-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "3376px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-03-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "5064px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-04-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "6752px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-05-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "7596px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-06-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "9284px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-07-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "10972px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-08-viewport.png"
+      },
+      {
+       "kind": "viewport",
+       "label": "12138px of 12982px",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-09-viewport.png"
+      },
+      {
+       "kind": "strip",
+       "label": "Customer reviews Verified4.6ou",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-10-strip.png"
+      },
+      {
+       "kind": "strip",
+       "label": ".fbe-vplayer .fbe-vplay:hover ",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-11-strip.png"
+      },
+      {
+       "kind": "fold",
+       "label": "Menu",
+       "path": "lab/w-judge-scroll/refs/feedbird/scroll/phone-12-fold.png"
+      }
+     ],
+     "notes": [
+      "The public page at 390 x 844, as a person scrolls it:",
+      "9 screens down 12982px, 2 strips, 1 folds opened.",
+      "Found by structure: 2 snap strips, 1 closed folds; cap 12.",
+      "Left out by the cap: 7 screens, 0 strips, 0 folds."
+     ]
     },
     "forms": {
      "absent": "no form is shown in these crops"

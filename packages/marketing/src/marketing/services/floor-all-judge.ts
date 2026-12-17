@@ -16,6 +16,10 @@ import {
   type MarketingVisualEvidence,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
+import {
+  MARKETING_PHONE_SET_NOTE, marketingPhoneSetFair, marketingPhoneSetFiles,
+  type MarketingPhoneSet,
+} from "./floor-phone-set";
 import { marketingEnsureReferences } from "./references";
 import {
   marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
@@ -84,7 +88,7 @@ const scoresOf = (r: Row): MarketingFloorScores => Object.fromEntries(
 /** The brief for a client app screen: product UI beside product UI,
  * never a website beside an app (the first comparison, set against
  * marketing pages, is superseded; LEDGER 4nt, 4nz). */
-export const APP_BRIEF = [
+export const MARKETING_APP_BRIEF = [
   "These are screens of software products (product UI), not websites. "
     + "Ours is a screenshot of one screen of a client app; the others "
     + "are product screens or renders the products publish themselves, "
@@ -98,12 +102,12 @@ export const APP_BRIEF = [
 
 /** The task: the candidates, blind, and the form of the answer. */
 export function marketingVisualTask(kind: string, n: number,
-  names: string[]): string {
+  names: string[], phoneSets = false): string {
   const more = extrasOf(kind);
   const form = [...POINTS.map((c) => `"${c}": n${c === "navigation"
     ? " or null" : ""}`), ...more.map((c) => `"${c}": n or null`)]
     .join(", ");
-  return [...(kind === "app-screen" ? APP_BRIEF : []),
+  return [...(kind === "app-screen" ? MARKETING_APP_BRIEF : []),
     `${n} pieces of one kind (${kind}), unlabelled; you are not `
     + "told whose any is. Files by letter:", ...names,
   "Score each from 0 to 10 on type (families, scale, rhythm), colour "
@@ -123,7 +127,10 @@ export function marketingVisualTask(kind: string, n: number,
     + '"originality" (0 to 10) is how far it goes beyond what is common '
     + "in its field; a copy of another scores low. Reply with one JSON "
     + `object only: {"A": {${form}, "originality": n}, ...} for every `
-    + "letter."].join("\n");
+    + "letter.", ...(phoneSets ? [MARKETING_PHONE_SET_NOTE + " The files "
+    + "named -pNN- are that set, in order, after each piece's own "
+    + "pictures; judge the piece's phone from them."] : [])]
+    .join("\n");
 }
 
 type Call = { text: string; costUsd: number };
@@ -143,6 +150,28 @@ async function ask(d: MarketingVisualJudgeDeps, task: string,
       cost: r.costUsd + again.costUsd, model: again.model };
   }
 }
+
+type PhoneSets = Map<string, MarketingPhoneSet> | null;
+
+/** The phone sets given to the judge (the same ones the live judge
+ * reads), by candidate; null when no one has one. Ours and every
+ * reference are given one, or none is: a mix throws. A reference the
+ * evidence marks absent on the phone has none to give. */
+function phoneSets(i: MarketingVisualJudgeInput, ids: string[]): PhoneSets {
+  const p = i.live?.phone;
+  const shown = ids.filter((id) => i.evidence[id]?.aspects?.phone
+    !== "absent");
+  const refs = Object.fromEntries(shown.map((id) => [id,
+    p?.refs[id]?.set]));
+  if (!marketingPhoneSetFair(p?.ours?.set, refs, shown)) return null;
+  return new Map([["ours", p?.ours?.set as MarketingPhoneSet],
+    ...shown.map((id): [string, MarketingPhoneSet] => [id,
+      p?.refs[id]?.set as MarketingPhoneSet])]);
+}
+const setFiles = (s: PhoneSets, who: string, letter: string) => {
+  const one = s?.get(who);
+  return one ? marketingPhoneSetFiles(letter, one) : [];
+};
 
 const liveOf = (s: MarketingLiveResult["ours"] | undefined) =>
   Object.fromEntries(Object.entries(s ?? {}).map(([k, v]) => [k, v ?? null]));
@@ -166,6 +195,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     + `${i.kind} has pictures (org/visual-evidence.json): capture them, `
     + "or the lead marks them unreachable; nothing is judged");
   const extras = extrasOf(i.kind);
+  const sets = phoneSets(i, ids);
   const refs = new Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>();
   let ours: Row = {}; let oursOr: number | null = null;
@@ -175,12 +205,12 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     const order = d.shuffle([{ who: "ours", files: i.ours },
       ...group.map((id) => ({ who: id, files: i.pictures[id] ?? [] }))]);
     const letters = order.map((_, k) => LABELS[k] as string);
-    const files = order.flatMap((e, k) => e.files.map((f, n) => ({
+    const files = order.flatMap((e, k) => [...e.files.map((f, n) => ({
       name: `${LABELS[k]}-${n + 1}.${f.name.split(".").pop()}`,
-      bytes: f.bytes })));
+      bytes: f.bytes })), ...setFiles(sets, e.who, LABELS[k] as string)]);
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
-        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`));
+        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`), sets !== null);
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model;
     order.forEach((e, k) => {

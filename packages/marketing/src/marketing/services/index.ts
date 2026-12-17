@@ -125,6 +125,7 @@ export * from "./references";
 export * from "./floor-all-judge";
 export * from "./floor-live";
 export * from "./floor-live-judge";
+export * from "./floor-phone-set";
 export * from "./job-launch";
 export * from "./job-delivery";
 export * from "./step-agents";

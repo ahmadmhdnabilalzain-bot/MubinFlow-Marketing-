@@ -39,7 +39,11 @@ function picturesOf(e) {
   const aspectPictures = [];
   for (const [a, v] of Object.entries(e?.aspects ?? {})) {
     const ps = list(v?.pictures).filter((p) => typeof p === 'string');
-    if (ps.length > 0) { aspects[a] = 'pictures'; aspectPictures.push(...ps); }
+    // The phone set goes to the judge in order, as a set (phone-set.mjs),
+    // not a second time among the pictures.
+    const inSet = new Set(list(v?.phoneSet).map((x) => x?.path));
+    if (ps.length > 0) { aspects[a] = 'pictures';
+      aspectPictures.push(...ps.filter((p) => !inSet.has(p))); }
     else if (typeof v?.absent === 'string' && v.absent.trim()) {
       aspects[a] = 'absent';
     }
