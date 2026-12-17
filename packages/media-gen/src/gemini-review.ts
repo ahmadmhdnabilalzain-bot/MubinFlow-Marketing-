@@ -25,7 +25,12 @@ import type { Failure, Http } from "./types";
 export const GEMINI_REVIEW_MODEL = "gemini-4-neon";
 export const REVIEW_REQUEST_LIMIT = 20 * 1024 * 1024;
 /** The thinking level and the output limit of every review, judge and
- * gate call: org/gemini-limits.json is the one place they are set. */
+ * gate call: org/gemini-limits.json is the one place they are set.
+ * Measured 17 Dec (lab/w-gemini-cache/probe): a thinkingConfig on the
+ * request stops Neon's implicit cache from reading a repeated prompt,
+ * and without it a repeat 1 s or 4 s later is read from the cache. The
+ * limit is kept: it saves about USD 0.15 a call in thinking tokens,
+ * the cache about USD 0.03 on an 11k packet. */
 export const REVIEW_GENERATION_CONFIG = {
   thinkingConfig: { thinkingLevel: limits.thinkingLevel },
   maxOutputTokens: limits.maxOutputTokens,

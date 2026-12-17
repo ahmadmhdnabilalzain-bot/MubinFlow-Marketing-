@@ -18,3 +18,17 @@ Claude seats in run 2 (Agent SDK figures): USD 0.524; run 2 total 0.78.
 Cached share: 0% on both, against the 10% baseline. No call logged
 `cachedTokens`. Thinking tokens: not split out in the log (they are in
 the output column).
+
+## Why 0% cached (probe, 17 Dec; raw in probe/probe-1.txt, probe-2.txt)
+
+- The relay passes `cachedContentTokenCount`; implicit caching works
+  on a repeated prompt 4 s later (13 141 of 15 198) and 1 s later
+  (3 810 of 5 867) when the request has no `thinkingConfig`.
+- With `thinkingConfig {thinkingLevel: low}` the same repeat read
+  nothing from the cache. So the council's 0% comes from the thinking
+  limit, not from the order of the prompt or the gap between rounds.
+- Kept: the limit. Low thinking saves about USD 0.15 a call on Neon
+  (about 9 900 thinking tokens at USD 15 a million); the cache would
+  save about USD 0.03 a call on an 11k-token packet. The stable-first
+  order stays, so the cache works the day the model allows both.
+- Probe cost: USD 0.18 of the job's USD 0.20 cap.

@@ -4,7 +4,7 @@ import { gatedFetch, withUsage } from "../../../tools/lib/usage.mjs";
 const URL_ = "https://mf-gemini-relay.mubinflow.workers.dev/"
   + "generativelanguage.googleapis.com/v1beta/models/"
   + "gemini-4-neon:generateContent";
-const text = (salt) => Array.from({ length: 330 }, (_, i) =>
+const text = (salt) => Array.from({ length: 130 }, (_, i) =>
   `Note ${salt}-${i}: the physio clinic room ${i * 7 + 3} keeps ` +
   `towel stock ${(i * 31) % 97}, bed ${(i * 17) % 53}, and a sign on ` +
   `door ${(i * 13) % 41} for patients arriving at ${(i % 12) + 1}.`)
@@ -27,6 +27,10 @@ const ask = (salt, thinking) => withUsage({ job: "INT-cache-probe",
     r.status, JSON.stringify(j.usageMetadata ?? j).slice(0, 400));
 });
 const salt = process.argv[2];
-await ask(`${salt}A`, false); await new Promise((r) => setTimeout(r, 4000));
-await ask(`${salt}A`, false); await ask(`${salt}B`, true);
-await new Promise((r) => setTimeout(r, 4000)); await ask(`${salt}B`, true);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+if (process.argv[3] === "two") {
+  // (a) thinkingLevel low: same bytes twice, 4 s apart
+  await ask(`${salt}B`, true); await wait(4000); await ask(`${salt}B`, true);
+  // (b) no thinking config: same bytes twice, 1 s apart
+  await ask(`${salt}C`, false); await wait(1000); await ask(`${salt}C`, false);
+}
