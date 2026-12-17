@@ -3692,6 +3692,121 @@
    [111,2,"Quality gate"]
   ]}
  ]},
+ {"dir":"library/floor","files":[
+  {"file":
+   "added-automotive.md",
+   "hash":"841fd1a01c",
+   "tags":[
+   "phone","offer","cards","buttons","menu","model","scroll","search"
+  ],"sections":[
+   [1,1,"Floor additions: Automotive"],
+   [14,2,"The floor for automotive"],
+   [33,2,"The three sites"],
+   [35,3,"Rivian (rivian.com)"],
+   [79,3,"Lucid (lucidmotors.com)"],
+   [121,3,"Turo (turo.com)"],
+   [163,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-beauty-salons.md",
+   "hash":"88ed93a62b",
+   "tags":[
+   "booking","phone","product","shops","menu","button","first","links"
+  ],"sections":[
+   [1,1,"Floor additions: Beauty salons"],
+   [15,2,"The floor for beauty salons"],
+   [36,2,"The three sites"],
+   [38,3,"Blind Barber (blindbarber.com)"],
+   [89,3,"Pall Mall Barbers (pallmallbarbers.com)"],
+   [136,3,"Aya Salon (ayasalon.com)"],
+   [182,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-education.md",
+   "hash":"2daccd54d3",
+   "tags":[
+   "buttons","links","menu","card","phone","film","first","load"
+  ],"sections":[
+   [1,1,"Floor additions: Education"],
+   [15,2,"The floor for education"],
+   [32,2,"The three sites"],
+   [34,3,"NYU Abu Dhabi (nyuad.nyu.edu)"],
+   [82,3,"Hyper Island (hyperisland.com)"],
+   [127,3,"Le Wagon (lewagon.com)"],
+   [178,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-fitness-wellness.md",
+   "hash":"fe961b49f6",
+   "tags":[
+   "club","phone","button","menu","motion","type","book","films"
+  ],"sections":[
+   [1,1,"Floor additions: Fitness and wellness"],
+   [14,2,"The floor for fitness and wellness"],
+   [32,2,"The three sites"],
+   [34,3,"Equinox (equinox.com)"],
+   [83,3,"Remedy Place (remedyplace.com)"],
+   [132,3,"Third Space (thirdspace.london)"],
+   [179,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-home-services.md",
+   "hash":"68529206b6",
+   "tags":[
+   "button","phone","menu","review","book","service","first","cards"
+  ],"sections":[
+   [1,1,"Floor additions: Home services"],
+   [15,2,"The floor for home services"],
+   [33,2,"The three sites"],
+   [35,3,"Orkin (orkin.com)"],
+   [82,3,"Fantastic Services (fantasticservices.com)"],
+   [128,3,"Bellhop (bellhop.com)"],
+   [171,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-hotels-hospitality.md",
+   "hash":"67ac630067",
+   "tags":[
+   "film","phone","menu","reserve","button","paints","checked","colour"
+  ],"sections":[
+   [1,1,"Floor additions: Hotels and hospitality"],
+   [14,2,"The floor for hotels and hospitality"],
+   [33,2,"The three sites"],
+   [35,3,"Jumeirah (jumeirah.com)"],
+   [79,3,"Edition Hotels (editionhotels.com)"],
+   [122,3,"1 Hotels (1hotels.com)"],
+   [168,2,"What we did not check"]
+  ]},
+  {"file":
+   "added-sources-c.md",
+   "hash":"1ecb51a1fe",
+   "tags":[
+   "https","dropped","first","paint","kept","capture","desktop","refused"
+  ],"sections":[
+   [1,1,"Added floor: sites looked at (part c)"],
+   [14,2,"beauty-salons"],
+   [51,2,"fitness-wellness"],
+   [79,2,"hotels-hospitality"],
+   [116,2,"travel-tourism"],
+   [142,2,"education"],
+   [168,2,"automotive"],
+   [198,2,"home-services"]
+  ]},
+  {"file":
+   "added-travel-tourism.md",
+   "hash":"458cd496fc",
+   "tags":[
+   "card","phone","trip","search","hero","layout","load","menu"
+  ],"sections":[
+   [1,1,"Floor additions: Travel and tourism"],
+   [15,2,"The floor for travel and tourism"],
+   [34,2,"The three sites"],
+   [36,3,"Abercrombie & Kent (abercrombiekent.com)"],
+   [85,3,"Intrepid Travel (intrepidtravel.com)"],
+   [129,3,"Visit Dubai (visitdubai.com)"],
+   [174,2,"What we did not check"]
+  ]}
+ ]},
  {"dir":"library/j10","files":[
   {"file":
    "award-jury-model.md",
