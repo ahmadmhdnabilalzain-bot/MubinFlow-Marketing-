@@ -36,3 +36,9 @@ export function gatedHttp(r: {
   body?: string | undefined; bytes?: Uint8Array | undefined;
 }): Promise<{ status: number; headers: Record<string, string>;
   body: Uint8Array }>;
+/** One metered call of a command-line model (LEDGER 4mm): the cap is
+ * held against `estimateUsd` before `run`; the line is added whether the
+ * call worked or not. `run` returns the cost it reports. */
+export function gatedCommand<T extends { costUsd: number; units?: object;
+  requestId?: string }>(spec: { provider: string; model: string;
+  estimateUsd: number }, run: () => Promise<T>): Promise<T>;

@@ -50,9 +50,22 @@ describe("a review from Gemini 4 Neon", () => {
         "..", "org", "gemini-limits.json"), "utf8"));
       expect(body(s.seen[0]!).generationConfig).toEqual({
         thinkingConfig: { thinkingLevel: lim.thinkingLevel },
-        maxOutputTokens: lim.maxOutputTokens });
+        maxOutputTokens: lim.councilCeilings.perPhase.review
+          .maxOutputTokens });
       expect(lim.thinkingLevel).toMatch(/^(low|medium|high|xhigh)$/);
     });
+  it("takes a lower limit on the answer, never a higher one", async () => {
+    const s = scripted(() => answer("ok"));
+    const c = { http: s.http, key: "" };
+    await geminiReview(c, { phase: "review", system: "s", task: "t",
+      maxOutputTokens: 5000 });
+    await geminiReview(c, { phase: "review", system: "s", task: "t2",
+      maxOutputTokens: 9_000_000 });
+    const [a, b] = s.seen.map((q) => body(q).generationConfig);
+    expect(a.maxOutputTokens).toBe(5000);
+    expect(b.maxOutputTokens).toBeLessThanOrEqual(16384);
+    expect(a.thinkingConfig).toBeDefined();
+  });
   it("two reviews of one picture set share all but the question",
     async () => {
       const s = scripted(() => answer("ok"));

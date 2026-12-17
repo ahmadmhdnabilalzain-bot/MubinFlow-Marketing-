@@ -30,6 +30,9 @@ export const MARKETING_COUNCIL_BACKS = 6;
 /** Each member drafts two. */
 export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
 export const MARKETING_COUNCIL_DRAFTS_MAX = 2;
+/** Slips a run may absorb: any 5xx retry, repair turn or failed ask
+ * counts one, shared by all seats; the third holds the run (LEDGER 4mq). */
+export const MARKETING_COUNCIL_FAILURES_MAX = 2;
 /** Refill rounds a run may hold when the bans leave fewer than five. */
 export const MARKETING_COUNCIL_REFILLS_MAX = 2;
 
@@ -71,7 +74,18 @@ export const MarketingCouncilFloor = z.strictObject({
     url: z.url() })).min(1),
   criteria: z.strictObject({ status: z.enum(["pending", "written"]),
     files: z.array(marketingData(200)) }),
+  /** The guidelines the makers follow and the gate checks (LEDGER 4mj):
+   * the general ones and the sector's own, one plain sentence each. */
+  guidelines: z.strictObject({ status: z.enum(["pending", "written"]),
+    items: z.array(z.strictObject({ id: marketingData(60),
+      sentence: marketingData(260), check: marketingData(20) })).max(200),
+  }).default({ status: "pending", items: [] }),
 }).superRefine((f, ctx) => {
+  if ((f.guidelines.status === "written") !== (f.guidelines.items.length
+    > 0)) {
+    ctx.addIssue({ code: "custom", path: ["guidelines"],
+      message: "guidelines are written exactly when items are given" });
+  }
   if ((f.criteria.status === "written") !== (f.criteria.files.length > 0)) {
     ctx.addIssue({ code: "custom", path: ["criteria"],
       message: "criteria are written exactly when files are named" });
@@ -241,6 +255,9 @@ export const MarketingCouncilRun = z.strictObject({
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
   repairs: z.array(MarketingCouncilRepair).optional(),
+  /** Slips used against the run's budget; written when any was used. */
+  failureBudget: z.strictObject({ limit: z.number().int().min(0),
+    used: z.number().int().min(0), held: z.boolean() }).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
   limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),

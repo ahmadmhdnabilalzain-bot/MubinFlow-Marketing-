@@ -5,7 +5,60 @@
   "thinkingSavingMicros": 148500,
   "cacheMinTokens": 4096,
   "cacheWindowMinutes": 5,
-  "creativePhases": ["brainstorm", "draft", "concept-draft"],
-  "checkingPhases": ["review", "refill-review", "distinct", "bench",
-    "floor-judge", "media-review", "concept-bench", "floor-guideline"]
+  "creativePhases": [
+    "brainstorm",
+    "draft",
+    "concept-draft"
+  ],
+  "checkingPhases": [
+    "review",
+    "refill-review",
+    "distinct",
+    "bench",
+    "floor-judge",
+    "media-review",
+    "concept-bench",
+    "floor-guideline"
+  ],
+  "councilCeilings": {
+    "note": [
+      "Per-ask ceilings of the council's Gemini seat (LEDGER 4mq): 1.5 x",
+      "the largest output measured for the phase in lab/lead-family-",
+      "council, lead-family-council2, lead-family-council3 and",
+      "lab/w-gemini-cache/runs/invented (members.jsonl joined to",
+      "usage.jsonl by cost). The phase's calls are asked with this",
+      "maxOutputTokens; a cut answer is a shape slip (one repair, inside",
+      "the failure budget). Refill drafts use draft, refill reviews use",
+      "review. The sizes of the prompts the ceilings are priced against",
+      "are in packages/marketing/src/marketing/services/council-worst.ts."
+    ],
+    "factor": 1.5,
+    "perPhase": {
+      "brainstorm": {
+        "measuredOut": 5753,
+        "maxOutputTokens": 8630,
+        "from": "lead-family-council (full thinking)"
+      },
+      "draft": {
+        "measuredOut": 11764,
+        "maxOutputTokens": 17646,
+        "from": "lead-family-council (full thinking)"
+      },
+      "review": {
+        "measuredOut": 5520,
+        "maxOutputTokens": 8280,
+        "from": "lead-family-council (no thinking limit: the cache case)"
+      },
+      "distinct": {
+        "measuredOut": 9505,
+        "maxOutputTokens": 14258,
+        "from": "lead-family-council (full thinking)"
+      },
+      "bench": {
+        "measuredOut": 620,
+        "maxOutputTokens": 930,
+        "from": "w-gemini-cache (invented)"
+      }
+    }
+  }
 }

@@ -11,7 +11,8 @@ import {
 
 /** The council's floor for a business sector, from the names of the files
  * in skills/web-developer/library/floor/ (none yet: criteria pending). */
-export function buildCouncilFloor(sector: string, names: string[]):
+export function buildCouncilFloor(sector: string, names: string[],
+  guidelines: MarketingCouncilFloor["guidelines"]["items"] = []):
   MarketingCouncilFloor {
   const id = marketingFloorSectorOf(sector);
   const files = names.filter((n) => {
@@ -22,5 +23,7 @@ export function buildCouncilFloor(sector: string, names: string[]):
     sites: marketingFloorFor(sector).map((s) => ({ name: s.name,
       url: s.url })),
     criteria: { status: files.length > 0 ? "written" : "pending",
-      files } });
+      files },
+    guidelines: { status: guidelines.length > 0 ? "written" : "pending",
+      items: guidelines } });
 }

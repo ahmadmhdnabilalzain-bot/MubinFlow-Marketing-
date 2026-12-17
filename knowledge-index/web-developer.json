@@ -4019,16 +4019,16 @@
   ]},
   {"file":
    "industrial.md",
-   "hash":"2527eab2f2",
+   "hash":"be240c02b7",
    "tags":[
-   "phone","product","first","layout","speed","film","links","load"
+   "phone","product","first","layout","links","speed","film","load"
   ],"sections":[
    [1,1,"Floor additions: industrial (manufacturing, trading, su…"],
    [13,2,"The floor for this sector"],
    [29,2,"mcmaster.com (industrial supply catalogue) [S47348]"],
    [60,2,"ega.ae (UAE aluminium producer) [S47349]"],
-   [97,2,"hilti.com (construction and industrial tools) [S47350]"],
-   [131,2,"Dropped candidates"]
+   [98,2,"hilti.com (construction and industrial tools) [S47350]"],
+   [132,2,"Dropped candidates"]
   ]},
   {"file":
    "interiors-architecture.md",
