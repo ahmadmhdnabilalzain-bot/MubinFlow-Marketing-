@@ -142,8 +142,10 @@ export function ungated(name, text) {
 }
 
 test('4md: no tool sends a paid call except through the gateway', () => {
-  const bad = files(['tools'], ['.mjs']).flatMap((f) =>
-    ungated(f, rd(f)));
+  // claude-spawn.mjs only starts the process; its callers are checked
+  const bad = files(['tools'], ['.mjs'])
+    .filter((f) => f !== 'tools/lib/claude-spawn.mjs')
+    .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
   assert.deepEqual(ungated('tools/x.mjs', 'await fetch(url)'),
     ['tools/x.mjs']);

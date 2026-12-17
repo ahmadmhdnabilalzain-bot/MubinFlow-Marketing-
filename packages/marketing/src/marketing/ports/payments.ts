@@ -1,6 +1,8 @@
 // Payments: save a card (the provider's reference only), charge,
-// refund, read a charge and verify a signed event. Charging and
-// refunding take the billing capability: only billing holds it.
+// read a charge and verify a signed event. Charging takes the billing
+// capability: only billing holds it. There is no refund and no credit
+// call (LEDGER 4no): a reversal the provider reports is read, never
+// issued.
 import type { MarketingBillingCapability } from "./capability";
 import type {
   MarketingPaymentEvent, MarketingProviderCharge,
@@ -32,10 +34,6 @@ export interface MarketingPayments {
   /** Charges a saved card once for an idempotency key. */
   charge(cap: MarketingBillingCapability, client: string, input: {
     idempotencyKey: string; cardRef: string; amount: string;
-  }): R<{ charge: MarketingProviderCharge }>;
-  /** Gives money back, once for an idempotency key. */
-  refund(cap: MarketingBillingCapability, client: string, input: {
-    idempotencyKey: string; providerRef: string; amount: string;
   }): R<{ charge: MarketingProviderCharge }>;
   /** Reads a charge. */
   readCharge(client: string, providerRef: string):

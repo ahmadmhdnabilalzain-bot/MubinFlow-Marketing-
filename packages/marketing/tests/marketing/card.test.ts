@@ -124,8 +124,6 @@ describe("a card number is refused wherever text or a key is taken", () => {
         c.publish(w, client, { idempotencyKey: f, post }),
         p.charge(b, client, { idempotencyKey: f, cardRef: "card_1",
           amount: "1.00" }),
-        p.refund(b, client, { idempotencyKey: f, providerRef: "ch_1",
-          amount: "1.00" }),
         p.charge(b, client, { idempotencyKey: "bill-0001", cardRef: f,
           amount: "1.00" }),
         p.readCharge(client, f),

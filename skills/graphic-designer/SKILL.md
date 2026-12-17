@@ -246,5 +246,5 @@ Role files: [UAE angle](uae.md) (RTL, season), [Tools](tools.md),
 [ffmpeg](../ffmpeg/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
 [website order](../industry-playbooks/website-order.md).
-Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.
+Load [taste](../taste/SKILL.md), [reference first](../taste/reference-first.md).
 - [J10](library/j10/index.md): signs. [M7](library/m7/index.md): briefs.

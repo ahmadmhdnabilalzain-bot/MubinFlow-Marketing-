@@ -7091,3 +7091,10 @@ The owner's words are in
   pricing, about, blog article, contact, footer and menus), phone and
   desktop, first screen and full page, with motion recorded, not one
   home page and one sample.
+
+- **4nw** (2026-12-17) Owner, on the rival pictures their local
+  session committed to the public branch `claude/owner-captures`:
+  "Delete branch after". Meaning: once the study holds those pictures
+  untracked (checked against `lab/owner-captures/pictures.sha256`),
+  the lead deletes that branch from the public repository. A one-off
+  approval; 4mg already rules that no rival picture is committed.

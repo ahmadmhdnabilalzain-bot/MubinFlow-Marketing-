@@ -5,12 +5,14 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingCloseStep, marketingDoneAdjustment,
-  marketingFileLiveCheck, marketingFinalApproval, marketingJobFolder,
+  marketingFileLiveCheck, marketingFileSiteBar, marketingFinalApproval,
+  marketingJobFolder,
   marketingLogEvent,
   marketingMemoryStore, marketingOpenJob, marketingRecordHosting,
   marketingStartJobStep, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
 import { passFloor } from "./floor-kit";
+import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
 // The pack example builds from versions up to 9, so ours start at 10.
@@ -62,6 +64,15 @@ const live = (w: W, version: number, ok = true) => marketingFileLiveCheck(
     version, at: w.now(), https: ok, dnsPointsAtHost: true,
     pages: [{ path: "/", status: ok ? 200 : 404, matchesBuild: ok }],
     passed: ok });
+const WIN = Array.from({ length: 21 }, (_, i) => [String(i + 1),
+  ["win", "tie", "win"]]);
+const bar = (w: W, version: number, o: { fail?: string;
+  cold?: boolean } = {}) => marketingFileSiteBar(w.env, agent,
+  { client: C, jobNumber: w.job, version, at: w.now(),
+    results: REQUIRED_CHECKS.map((id) => ({ id,
+      status: id === o.fail ? "FAIL" : "PASS", evidence: "measured" })),
+    cold: { sites: ["a", "b", "c"], scores: Object.fromEntries(
+      o.cold === false ? [] : WIN) } } as never);
 const close = (w: W) => marketingCloseStep(w.env, w.k, agent, "approved");
 const reason = async (w: W) => {
   const r = await close(w);
@@ -124,6 +135,33 @@ describe("the launch does not close", () => {
   });
 });
 
+describe("the site bar gate (4el, 4iq)", () => {
+  it("a build with a failing required check is not launched", async () => {
+    const w = await world();
+    await build(w, V1); await hosting(w); await approve(w, V1);
+    await live(w, V1); await bar(w, V1, { fail: "overflow" });
+    expect(await reason(w)).toContain('site_check fails "overflow"');
+  });
+  it("a build the cold review does not win is not launched", async () => {
+    const w = await world();
+    await build(w, V1); await hosting(w); await approve(w, V1);
+    await live(w, V1); await bar(w, V1, { cold: false });
+    expect(await reason(w)).toContain("is not won or tied");
+  });
+  it("a build with no site bar filed is not launched", async () => {
+    const w = await world();
+    await build(w, V1); await hosting(w); await approve(w, V1);
+    await live(w, V1);
+    expect(await reason(w)).toContain("site bar was not checked");
+  });
+  it("a bar filed for an older version does not count", async () => {
+    const w = await world();
+    await build(w, V2); await hosting(w); await approve(w, V2);
+    await live(w, V2); await bar(w, V1);
+    expect(await reason(w)).toContain("site bar was not checked");
+  });
+});
+
 describe("a client with no domain or host yet", () => {
   const none = (w: W) => marketingRecordHosting(w.env, { client: C,
     jobNumber: w.job, host: "none-yet", registrar: "none",
@@ -134,7 +172,7 @@ describe("a client with no domain or host yet", () => {
       await build(w, V1); await none(w); await approve(w, V1);
       await live(w, V1);
       expect(await reason(w)).toContain("no domain and host recorded");
-      await hosting(w);
+      await hosting(w); await bar(w, V1);
       expect((await close(w)).ok).toBe(true);
     });
 });
@@ -150,6 +188,7 @@ describe("the launch closes", () => {
       jobNumber: w.job, round: 1 }, "Phone number set larger")).ok)
       .toBe(true);
     expect((await approve(w, V1)).ok).toBe(true);
+    expect((await bar(w, V1)).ok).toBe(true);
     expect((await live(w, V1)).ok).toBe(true);
     expect((await close(w)).ok).toBe(true);
     const end = await marketingLogEvent(w.env, { client: C, job: w.job,

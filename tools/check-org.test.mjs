@@ -55,7 +55,7 @@ const SERVICES = { services: ['always', 'organic-social', 'paid',
   (id) => ({ id, available: id !== 'agency-only',
     ...(id === 'always' ? { artifacts: ['plan'] }
       : { artifacts: [], partOf: 'always' }) })),
-  routes: ['marketing', 'website', 'logo', 'profile', 'content',
+  routes: ['marketing', 'website', 'logo', 'profile', 'content', 'ugc',
     'scheduling', 'campaigns', 'all-in-one',
     'all-in-one-plus-rework'].map((id) => ({
     id, name: id, available: false, pendingLead: 'boss', rounds: 1,

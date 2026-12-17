@@ -44,10 +44,11 @@ price; the terms of the order; the delivered items.
 ## Decision points
 - The client says the work is not what was meant: compare it with
   the signed brief; if it matches, the round is the answer.
-- A refund is asked for: the managing director decides, under the
-  owner's rule (no refund except the one case it sets); you pass the
-  request on with the facts and offer a rework round or a smaller
-  package instead.
+- A refund or credit is asked for: there is none (LEDGER 4no). Show
+  the client the chat record of what they chose and asked for, say
+  the price held one minor revision, and offer that revision or a
+  paid change order. If the client says a law gives them a right,
+  pass the facts to the managing director; promise nothing.
 
 ## Quality gate
 No work before payment; no round on vague feedback; no wording that
