@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:me.job",
  "textHash": [
-  "0e4811ed0382067141b16c67d7a83d1ef61ee5331e1fa0d61b5b",
-  "abbec43afa5f"
+  "aec03ad8c8891f187e83759774c9d7b115a5c5d32f55dd5a74aa",
+  "0d07bf328992"
  ],
  "lines": [
   {
@@ -216,18 +216,80 @@
    "id": "me.job.connect.picture",
    "ar": "صورة هذه الشاشة",
    "en": "Picture of this screen"
+  },
+  {
+   "id": "me.job.token.label",
+   "ar": "رمز Cloudflare",
+   "en": "Cloudflare token"
+  },
+  {
+   "id": "me.job.token.hint",
+   "ar": "هنا فقط وليس في المحادثة. نتلفه عند الانتهاء.",
+   "en": [
+    "Only here, never in the chat. We destroy it when ",
+    "done."
+   ]
+  },
+  {
+   "id": "me.job.token.hours",
+   "ar": "كم من الوقت يمكننا استخدامه؟",
+   "en": "How long may we use it?"
+  },
+  {
+   "id": "me.job.token.h24",
+   "ar": "24 ساعة",
+   "en": "24 hours"
+  },
+  {
+   "id": "me.job.token.open",
+   "ar": "حتى أسحبه بنفسي",
+   "en": "Until I take it away"
+  },
+  {
+   "id": "me.job.token.send",
+   "ar": "اربط موقعي",
+   "en": "Connect my site"
+  },
+  {
+   "id": "me.job.token.deleted",
+   "ar": "تم ربط موقعك. يمكنك الآن حذف الرمز.",
+   "en": [
+    "Your site is connected. You can delete the token ",
+    "now."
+   ]
   }
  ],
- "date": "2026-12-17T01:23:11.629Z",
- "verdict": "approved",
+ "date": "2026-12-17T02:52:05.791Z",
+ "verdict": "held",
+ "heldBecause": [
+  "the arabic-second seat did not answer: seat exited ",
+  "1: usage refused: job INT-w-arabic-opus: this call ",
+  "is about USD 0.4000, USD 1.7730 is spent and the ",
+  "cap is USD 2.0000\nusage refused: job ",
+  "INT-w-arabic-opus: this call is about USD 0.4000, ",
+  "USD 1.7730 is spent and the cap is USD 2.0000\n"
+ ],
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "accf5d31626e7f5595121d51f310c14d3d9039552c62b877bfbf",
-    "788730421821"
+    "84890360877f621d62e30d79f4d5ce76d58ce6a4b466e1c0df79",
+    "9846b82d2620"
    ],
-   "engineFaults": [],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "me.job.token.h24",
+     "excerpt": "٢٤",
+     "message": [
+      "numerals-general: the general figure ٢٤ is in ",
+      "Arabic-Indic digits; the brand sheet asks for ",
+      "Western digits"
+     ],
+     "fix": "24",
+     "ref": "F1"
+    }
+   ],
    "tools": [
     {
      "tool": "languagetool",
@@ -244,7 +306,7 @@
         "يجتمع ساكنان\n: \"مسجلًا\"\n      "
        ],
        "fix": "مسجلًا",
-       "ref": "F1"
+       "ref": "F2"
       },
       {
        "source": "languagetool",
@@ -257,7 +319,7 @@
         "تهاونًا بها"
        ],
        "fix": "قاصدًا",
-       "ref": "F2"
+       "ref": "F3"
       },
       {
        "source": "languagetool",
@@ -270,7 +332,19 @@
         "تهاونًا بها"
        ],
        "fix": "قاصدًا",
-       "ref": "F3"
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.token.hours",
+       "excerpt": "كم من الوقت",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من الوقت كم\"\n\n      "
+       ],
+       "fix": "من الوقت كم",
+       "ref": "F5"
       }
      ]
     },
@@ -284,152 +358,29 @@
        "excerpt": "بـ",
        "message": "spelling: the lexicon writes this word as ب",
        "fix": "ب",
-       "ref": "F4"
+       "ref": "F6"
       },
       {
        "source": "camel",
        "line": "me.job.connect.link",
        "excerpt": "الرابط",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F5"
+       "ref": "F7"
       }
      ]
     }
    ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "family": "claude",
-     "model": "claude-sonnet-5-5",
-     "verdict": "pass",
-     "faults": [],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "placing the tanwin fath on the alif (مسجّلاً) is ",
-        "standard, accepted spelling. The checker's ",
-        "preferred position is a style choice, not an error."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "«مباشرة» here means \"live\" or \"directly\", which is ",
-        "correct and common MSA usage. The checker's ",
-        "suggestion «قاصدًا» (\"intentionally\") would change ",
-        "the meaning."
-       ]
-      },
-      {
-       "ref": "F3",
-       "because": "same as F2; «مباشرة» correctly renders \"live\"."
-      },
-      {
-       "ref": "F4",
-       "because": [
-        "«بـ» is the preposition ب written with a tatweel ",
-        "before the placeholder. It reads correctly and is ",
-        "only a typographic variant, so it is not a fault."
-       ]
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "«الرابط» (\"the link\") is a normal MSA word and the ",
-        "usual term in web interfaces. The lexicon simply ",
-        "lacks it."
-       ]
-      }
-     ],
-     "at": "2026-12-17T01:22:15.141Z"
-    },
-    {
-     "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "me.job.hosting.done",
-       "fault": [
-        "\"تم التسجيل\" means registration was done, which ",
-        "misleads the reader next to \"المسجّل\" (registrar); ",
-        "English says \"Recorded\"."
-       ],
-       "fix": "سُجّل: {host}."
-      },
-      {
-       "line": "me.job.approve.done",
-       "fault": [
-        "\"وافقت\" without vocalisation reads identically to ",
-        "third-person feminine \"she approved\"; \"وافقتَ\" or ",
-        "\"لقد وافقت\" is needed, or better still, mark the ",
-        "second person clearly so it matches \"You approved\". ",
-        "Wait — let us fix cleanly with vocalisation on the ",
-        "ta."
-       ],
-       "fix": "وافقتَ على النسخة {v}."
-      }
-     ],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "placing tanwin al-fath over the alif (\"مسجّلاً\") vs ",
-        "before it (\"مسجّلًا\") is an accepted orthographic ",
-        "convention in Modern Standard Arabic, not a fault."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "\"مباشرة\" here renders \"live\" (directly / on the ",
-        "live network), not \"intentionally\", so the ",
-        "checker's rule does not apply."
-       ]
-      },
-      {
-       "ref": "F3",
-       "because": [
-        "\"مباشرة\" here renders \"live\" (directly / on the ",
-        "live network), not \"intentionally\", so the ",
-        "checker's rule does not apply."
-       ]
-      },
-      {
-       "ref": "F4",
-       "because": [
-        "\"بـ\" with tatweel and a space before the ",
-        "placeholder \"{provider}\" is standard Arabic ",
-        "practice when attaching an inseparable preposition ",
-        "to a non-Arabic token."
-       ]
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "\"الرابط\" is the universally established Modern ",
-        "Standard Arabic term for a web link."
-       ]
-      }
-     ],
-     "at": "2026-12-17T01:22:23.159Z"
-    }
-   ],
+   "reviews": [],
    "rewrittenBy": {
     "seat": "writer",
-    "family": "claude",
     "model": "claude-sonnet-5-5"
    }
   },
   {
    "n": 1,
    "textHash": [
-    "0e4811ed0382067141b16c67d7a83d1ef61ee5331e1fa0d61b5b",
-    "abbec43afa5f"
+    "aec03ad8c8891f187e83759774c9d7b115a5c5d32f55dd5a74aa",
+    "0d07bf328992"
    ],
    "engineFaults": [],
    "tools": [
@@ -475,6 +426,18 @@
        ],
        "fix": "قاصدًا",
        "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.token.hours",
+       "excerpt": "كم من الوقت",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من الوقت كم\"\n\n      "
+       ],
+       "fix": "من الوقت كم",
+       "ref": "F4"
       }
      ]
     },
@@ -488,14 +451,14 @@
        "excerpt": "بـ",
        "message": "spelling: the lexicon writes this word as ب",
        "fix": "ب",
-       "ref": "F4"
+       "ref": "F5"
       },
       {
        "source": "camel",
        "line": "me.job.connect.link",
        "excerpt": "الرابط",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F5"
+       "ref": "F6"
       }
      ]
     }
@@ -504,7 +467,6 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
@@ -512,99 +474,52 @@
       {
        "ref": "F1",
        "because": [
-        "«مسجّلاً» with the fathatan on the alif is accepted ",
-        "standard orthography. Placing it on the preceding ",
-        "letter is a different convention, not an error."
+        "«مسجّلاً» carries a shadda, and placing the tanwin ",
+        "on the lam before the alif is an accepted way to ",
+        "write it. The checker's suggestion is a style ",
+        "preference, not a spelling fault."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "«مباشرةً» in the sense of \"live\" is accepted Modern ",
-        "Standard Arabic usage, and it matches the English ",
-        "\"live\". The checker's objection is a purist ",
-        "preference."
+        "«مباشرة» is correct here as an adverb meaning ",
+        "\"live\" or \"directly\". The checker's rule concerns ",
+        "\"المباشرة\" in the sense of \"intention\", which this ",
+        "line does not use."
        ]
       },
       {
        "ref": "F3",
-       "because": "same as F2. «مباشرة» is correct for \"live\"."
+       "because": "same as F2, and the meaning matches \"checked live\"."
       },
       {
        "ref": "F4",
        "because": [
-        "the tatweel in «بـ» before the Latin placeholder ",
-        "{provider} is a normal way to attach the prefix to ",
-        "a Latin word. The line is correct and the ",
-        "placeholder is untouched."
+        "«كم من الوقت» is a standard question form in MSA. ",
+        "The interrogative «كم» takes the first position, so ",
+        "the checker's rule on beginning with an indefinite ",
+        "noun does not apply."
        ]
       },
       {
        "ref": "F5",
        "because": [
-        "«الرابط» is a standard, common Modern Standard ",
-        "Arabic word for \"link\". The lexicon gap is not a ",
-        "fault."
+        "«بـ» with a tatweel before the Latin placeholder ",
+        "{provider} is a conventional way to show a prefix ",
+        "attached to a non-Arabic word. It is not a spelling ",
+        "error a reader would notice."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«الرابط» is a correct, common MSA word for \"link\". ",
+        "The lexicon simply lacks it."
        ]
       }
      ],
-     "at": "2026-12-17T01:23:03.406Z"
-    },
-    {
-     "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
-     "verdict": "pass",
-     "faults": [],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "Placing tanwin al-fath on the alif (مسجّلاً) or on ",
-        "the preceding letter (مسجّلًا) are both accepted ",
-        "orthographic conventions in Modern Standard Arabic; ",
-        "this is a style choice, not an error."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "مباشرة here accurately translates \"live\" (in real ",
-        "time / on the live site), not \"intentionally\"; the ",
-        "checker's rule and suggestion (قاصدًا) misread the ",
-        "context."
-       ]
-      },
-      {
-       "ref": "F3",
-       "because": [
-        "As in F2, مباشرة means \"live\" (on the live site), ",
-        "not \"intentionally\", so the checker's rule does not ",
-        "apply."
-       ]
-      },
-      {
-       "ref": "F4",
-       "because": [
-        "Writing the inseparable preposition بـ with a ",
-        "tatweel and space before a Latin or bracketed ",
-        "placeholder ({provider}) is standard Arabic ",
-        "typesetting so the letter displays its initial form ",
-        "cleanly without breaking the placeholder token."
-       ]
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "الرابط is the established, universally understood ",
-        "Modern Standard Arabic term for a web \"link\"; its ",
-        "absence from a classical lexicon is a dictionary ",
-        "gap, not a fault."
-       ]
-      }
-     ],
-     "at": "2026-12-17T01:23:11.629Z"
+     "at": "2026-12-17T02:51:53.659Z"
     }
    ]
   }

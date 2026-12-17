@@ -68,24 +68,19 @@ describe("the CAMeL runner", () => {
 });
 
 describe("the review seats follow org/runtime.json", () => {
-  it("takes the editor's row and the other family's model", async () => {
+  const m = { "arabic-editor": "claude-sonnet-5-5" };
+  it("takes the editor's row and the arabic-second seat", async () => {
     const { marketingRuntimeSeats } = await import("../src/seats-live");
-    const m = { "arabic-editor": "claude-sonnet-5-5",
-      "creative-director": "gemini-4-neon" };
-    expect(marketingRuntimeSeats({ models: m })).toEqual({
-      editor: { family: "claude", model: "claude-sonnet-5-5" },
-      second: { family: "gemini", model: "gemini-4-neon" } });
     expect(marketingRuntimeSeats({ models: m, seats: {
-      "arabic-second-reviewer": "gemini-4-x" } }).second.model)
-      .toBe("gemini-4-x");
-    expect(marketingRuntimeSeats({ models: { "arabic-editor":
-      "gemini-4-neon", a: "claude-sonnet-5-5" } }).second.family)
-      .toBe("claude");
+      "arabic-second": "claude-opus-5-5" } })).toEqual({
+      editor: "claude-sonnet-5-5", second: "claude-opus-5-5" });
   });
-  it("refuses a file with no model of the other family", async () => {
-    const { marketingRuntimeSeats } = await import("../src/seats-live");
-    expect(() => marketingRuntimeSeats({ models: {
-      "arabic-editor": "claude-sonnet-5-5", a: "claude-opus-5-5" } }))
-      .toThrow(/other family/);
-  });
+  it("refuses a file with no second seat, or the same model twice",
+    async () => {
+      const { marketingRuntimeSeats } = await import("../src/seats-live");
+      expect(() => marketingRuntimeSeats({ models: m })).toThrow(
+        /no arabic-second/);
+      expect(() => marketingRuntimeSeats({ models: m, seats: {
+        "arabic-second": "claude-sonnet-5-5" } })).toThrow(/different model/);
+    });
 });

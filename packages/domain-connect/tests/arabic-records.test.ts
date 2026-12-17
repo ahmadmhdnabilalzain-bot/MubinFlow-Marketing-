@@ -31,15 +31,16 @@ describe("the filed Arabic records", () => {
     expect(r.ok && r.lang).toBe("ar");
     expect(r.ok && r.arabicHeld).toBeUndefined();
   });
-  it("every record was made by two reviewers of two model families", () => {
-    for (const [id] of subjects) {
-      const rec = MARKETING_ARABIC_RECORDS[id] as { rounds: { reviews: {
-        family: string; model: string }[] }[] };
-      const last = rec.rounds[rec.rounds.length - 1]!.reviews;
-      expect(last.map((v) => v.family).sort()).toEqual(["claude", "gemini"]);
-      expect(last.map((v) => v.model).join()).toMatch(/gemini-4-/);
-    }
-  });
+  it("every record was made by the editor and an Opus second check",
+    () => {
+      for (const [id] of subjects) {
+        const rec = MARKETING_ARABIC_RECORDS[id] as { rounds: { reviews: {
+          model: string }[] }[] };
+        const last = rec.rounds[rec.rounds.length - 1]!.reviews;
+        expect(last.map((v) => v.model)).toEqual(["claude-sonnet-5-5",
+          "claude-opus-5-5"]);
+      }
+    });
 });
 
 describe("the guide of the hosting next step", () => {

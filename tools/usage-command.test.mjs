@@ -1,0 +1,68 @@
+// A paid call made by the Claude command line goes through the gateway
+// too (LEDGER 4mn): cap checked first, a line in usage.jsonl either way.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { beforeEach, test } from "node:test";
+import {
+  gatedCommand, readUsage, UsageRefusal, withUsage, writeCap,
+} from "./lib/usage.mjs";
+import { aliasOf, parse } from "./claude-seat.mjs";
+
+let root, dir;
+const as = (fn) => withUsage({ job: "INT-test", step: "gate-1",
+  role: "arabic-seat", root }, fn);
+const spec = { provider: "anthropic", model: "claude-opus-5-5",
+  estimateUsd: 0.4 };
+
+beforeEach(() => {
+  root = fs.mkdtempSync(path.join(os.tmpdir(), "usage-cmd-"));
+  dir = path.join(root, "internal", "INT-test");
+  fs.mkdirSync(dir, { recursive: true });
+  writeCap(dir, 1);
+});
+
+test("a call is recorded with its model and the cost reported", async () => {
+  await as(() => gatedCommand(spec, async () => ({ costUsd: 0.1234,
+    units: { tokensIn: 10, tokensOut: 5 }, requestId: "s1" })));
+  const [l] = readUsage(dir);
+  assert.equal(l.provider, "anthropic");
+  assert.equal(l.model, "claude-opus-5-5");
+  assert.equal(l.costUsd, 0.1234);
+  assert.equal(l.kind, "models");
+  assert.equal(l.outcome, "ok");
+});
+
+test("a call that would pass the cap is not run", async () => {
+  let ran = false;
+  const two = () => gatedCommand(spec, async () => {
+    ran = true;
+    return { costUsd: 0.7 };
+  });
+  await as(two);
+  ran = false;
+  await assert.rejects(as(two), UsageRefusal);
+  assert.equal(ran, false);
+});
+
+test("a failed call is recorded at cost unknown, and the error stays",
+  async () => {
+    await assert.rejects(as(() => gatedCommand(spec, async () => {
+      throw new Error("claude exited 1");
+    })), /claude exited 1/);
+    assert.equal(readUsage(dir)[0].costUsd, "unknown");
+  });
+
+test("a call with no job is refused", async () => {
+  await assert.rejects(withUsage({ root }, () => gatedCommand(spec,
+    async () => ({ costUsd: 0 }))), UsageRefusal);
+});
+
+test("the seat tool reads its arguments and maps a model to an alias", () => {
+  assert.equal(aliasOf("claude-opus-5-5"), "opus");
+  assert.equal(aliasOf("claude-sonnet-5-5"), "sonnet");
+  assert.throws(() => parse(["--model", "m"]), /bad argument|required/);
+  assert.equal(parse(["--model", "m", "--task", "t", "--out", "o", "--job",
+    "INT-x", "--step", "s"]).job, "INT-x");
+});

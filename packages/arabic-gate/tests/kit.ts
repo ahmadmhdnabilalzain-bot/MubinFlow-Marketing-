@@ -18,10 +18,10 @@ export const failing = (line: string, fix?: string) =>
   + (fix ? ` | FIX: ${fix}` : "");
 
 /** A seat that answers from a script, one answer for each ask. */
-export function seat(name: string, family: "claude" | "gemini",
+export function seat(name: string, model: "sonnet" | "opus",
   answers: string[]): MarketingSeat & { asked: string[] } {
   const asked: string[] = [];
-  return { seat: name, family, model: `${family}-test`, asked,
+  return { seat: name, model: `${model}-test`, asked,
     ask: async (task) => {
       asked.push(task);
       const a = answers[Math.min(asked.length - 1, answers.length - 1)];

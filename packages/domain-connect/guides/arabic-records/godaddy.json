@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "godaddy",
  "textHash": [
-  "1d0a658d5cb089dddc04cbc0f632c5c7b0ce0c5fc868058fe14f",
-  "ead3d9b0b690"
+  "441aa514e80689cfb95953d18dd4b73e8c452998d79508a95aa6",
+  "f45c96759f05"
  ],
  "lines": [
   {
@@ -50,7 +50,7 @@
   {
    "id": "godaddy.verify",
    "ar": [
-    "إذا طلبت جودادي رمز تحقق (بسبب Domain Protection) ",
+    "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») ",
     "فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى."
    ],
    "en": [
@@ -71,72 +71,11 @@
   }
  ],
  "known": "جودادي",
- "date": "2026-12-17T00:47:10.456Z",
+ "date": "2026-12-17T02:46:01.936Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
-   "textHash": [
-    "b70a9436dea8d17e4b191090d7ae09d747f59961a8246762cb29",
-    "a6bbcdedaf8c"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": []
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": []
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "family": "claude",
-     "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "godaddy.pick-domain",
-       "fault": [
-        "\"Domain Settings\" is a screen label, but it is in ",
-        "parentheses after a translation instead of in « »."
-       ],
-       "fix": "اختر {domain} لفتح صفحة «Domain Settings»."
-      },
-      {
-       "line": "godaddy.add-record",
-       "fault": [
-        "the field and menu names Type, Name, Value and TTL ",
-        "are translated or left bare. The house rule ",
-        "requires the Latin label in « ». The \"النوع\" menu ",
-        "and the fields \"الاسم\" and \"القيمة\" are translated. ",
-        "TTL is Latin but is not in « »."
-       ],
-       "fix": [
-        "اختر «Add New Record» ثم اختر {type} من القائمة ",
-        "«Type». «Name»: {name}. «Value»: {value}. «TTL»: ",
-        "اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save»."
-       ]
-      }
-     ],
-     "clears": [],
-     "at": "2026-12-17T00:46:46.529Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "family": "claude",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
    "textHash": [
     "1d0a658d5cb089dddc04cbc0f632c5c7b0ce0c5fc868058fe14f",
     "ead3d9b0b690"
@@ -158,22 +97,79 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:47:05.261Z"
+     "at": "2026-12-17T02:45:19.151Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "godaddy.verify",
+       "fault": [
+        "«Domain Protection» is a name GoDaddy's screen ",
+        "shows, but it is written without « ». This breaks ",
+        "the house rule for screen labels, and other screen ",
+        "names in this set, such as «Domain Portfolio», are ",
+        "quoted."
+       ],
+       "fix": [
+        "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») ",
+        "فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-17T02:45:31.983Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "441aa514e80689cfb95953d18dd4b73e8c452998d79508a95aa6",
+    "f45c96759f05"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:47:10.456Z"
+     "at": "2026-12-17T02:45:52.532Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:46:01.936Z"
     }
    ]
   }

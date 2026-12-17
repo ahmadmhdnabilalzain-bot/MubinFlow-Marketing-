@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.hosted",
  "textHash": [
-  "160de3105c5d1cae6df1e8a1260a16a460ebe49f3c343af8f6ff",
-  "f4d6520a6d22"
+  "7d34bfc749eeaab5b99732b4e19587926c3d5c1e2ec898bf7267",
+  "751b94732dcb"
  ],
  "lines": [
   {
@@ -28,12 +28,20 @@
   },
   {
    "id": "signup.hosted.fail",
-   "ar": "أفشل الدفع",
+   "ar": "إفشال الدفع",
    "en": "Fail the payment"
   }
  ],
- "date": "2026-12-17T01:12:32.636Z",
- "verdict": "approved",
+ "date": "2026-12-17T02:50:48.414Z",
+ "verdict": "held",
+ "heldBecause": [
+  "the arabic-second seat did not answer: seat exited ",
+  "1: usage refused: job INT-w-arabic-opus: this call ",
+  "is about USD 0.4000, USD 1.6603 is spent and the ",
+  "cap is USD 2.0000\nusage refused: job ",
+  "INT-w-arabic-opus: this call is about USD 0.4000, ",
+  "USD 1.6603 is spent and the cap is USD 2.0000\n"
+ ],
  "rounds": [
   {
    "n": 0,
@@ -58,22 +66,51 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "signup.hosted.fail",
+       "fault": "إفشال الدفع"
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-17T02:50:22.260Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "7d34bfc749eeaab5b99732b4e19587926c3d5c1e2ec898bf7267",
+    "751b94732dcb"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T01:12:27.500Z"
-    },
-    {
-     "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
-     "verdict": "pass",
-     "faults": [],
-     "clears": [],
-     "at": "2026-12-17T01:12:32.636Z"
+     "at": "2026-12-17T02:50:36.266Z"
     }
    ]
   }

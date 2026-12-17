@@ -32,8 +32,8 @@ const FAULTS = [
     GS + 'record.ts', '    if (!v) out.push(`no ${role} review`);',
     '    if (!v && role === "editor") out.push(`no ${role} review`);\n    else if (!v) { /* skipped */ }',
     G('record.test.ts')],
-  ['both reviews may be of one model family',
-    GS + 'record.ts', 'if (by.editor && by.second && by.editor.family === by.second.family) {',
+  ['both reviews may be of one model',
+    GS + 'record.ts', 'if (by.editor && by.second && by.editor.model === by.second.model) {',
     'if (false) {', G('record.test.ts')],
   ['a held record passes',
     GS + 'record.ts', 'if (r.verdict !== "approved") out.push("the record is held");',
@@ -74,6 +74,23 @@ const FAULTS = [
     GS + 'tool-languagetool.ts', 'return { tool: "languagetool", ran: false,',
     'return { tool: "languagetool", ran: true, findings: [],', G('tools.test.ts')],
 ];
+FAULTS.push(
+  ['the Arabic second check is named as a Gemini model in runtime.json',
+    'org/runtime.json', '"arabic-second": "claude-opus-5-5"',
+    '"arabic-second": "gemini-4-neon"', 'node --test tools/arabic-seats.test.mjs'],
+  ['Arabic code reaches the Gemini relay',
+    GS + 'seats-live.ts', '// The live seats (LEDGER 4me, 4mn).',
+    '// The live seats via tools/gemini-review.mjs (LEDGER 4me, 4mn).',
+    'node --test tools/arabic-seats.test.mjs'],
+  ['the second seat is fixed in code, not read from runtime.json',
+    GS + 'seats-live.ts', 'const second = runtime.seats?.["arabic-second"];',
+    'const second = runtime.seats?.["arabic-second"] ?? "claude-opus-5-5";',
+    'node --test tools/arabic-seats.test.mjs'],
+  ['a command call is run past the job cap',
+    'tools/lib/usage.mjs', '  checkCap(c, dir, e, r.provider);\n  if (c.order) writeOrderId(dir, c.order);\n  const order = readOrderId(dir);\n  let a;',
+    '  if (c.order) writeOrderId(dir, c.order);\n  const order = readOrderId(dir);\n  let a;',
+    'node --test tools/usage-command.test.mjs'],
+);
 const sh = (cmd) => spawnSync('bash', ['-c', cmd], { cwd: root,
   encoding: 'utf8' });
 const tail = (r) => (r.stdout + r.stderr).split('\n').filter((l) =>

@@ -9,8 +9,8 @@ import { CLEAN, LINES, NOW, PASS, rewrite, seat } from "./kit";
 
 async function good(): Promise<MarketingArabicRecord> {
   const r = await marketingArabicApproved({ subject: "t", lines: LINES },
-    { editor: seat("e", "claude", [PASS]), second: seat("s", "gemini",
-      [PASS]), writer: seat("w", "claude", [rewrite("a", "x")]),
+    { editor: seat("e", "sonnet", [PASS]), second: seat("s", "opus",
+      [PASS]), writer: seat("w", "sonnet", [rewrite("a", "x")]),
     now: NOW, runTools: async () => CLEAN });
   return r.record;
 }
@@ -61,11 +61,11 @@ describe("a record passes only for its own text", () => {
     r.rounds[0]!.reviews[1]!.verdict = "faults";
     expect(marketingArabicRecordPasses(r, LINES)).toBe(false);
   });
-  it("does not pass when both reviews are of one family", async () => {
+  it("does not pass when both reviews are of one model", async () => {
     const r = copy(await good());
-    r.rounds[0]!.reviews[1]!.family = "claude";
+    r.rounds[0]!.reviews[1]!.model = "sonnet-test";
     expect(marketingArabicRecordProblems(r, LINES)).toContain(
-      "both reviews are from one model family");
+      "both reviews are from one model");
   });
   it("does not pass when a required checker did not run", async () => {
     const r = copy(await good());

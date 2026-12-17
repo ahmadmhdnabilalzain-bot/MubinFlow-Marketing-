@@ -1,7 +1,7 @@
 // `marketingArabicApproved` (LEDGER 4me): a fixed Arabic text, with its
 // English source, is approved only when the engine's checks and the
 // local checkers leave nothing open, the Arabic editor passes it, and a
-// second reviewer from the other model family passes it. A review that
+// second reviewer on a different model passes it. A review that
 // finds faults sends them to the writer; after two rewrites a text that
 // still fails is held. Every round, every verdict and every model is
 // kept in the record.
@@ -21,12 +21,10 @@ import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 
-type Family = MarketingArabicReview["family"];
 /** A seat: who answers, on which model, and how a task reaches it.
  * `pauseMs` is the wait before a second try (a gateway may time out). */
-export type MarketingSeat = { seat: string; family: Family;
-  model: string; ask: (task: string) => Promise<string>;
-  pauseMs?: number };
+export type MarketingSeat = { seat: string; model: string;
+  ask: (task: string) => Promise<string>; pauseMs?: number };
 /** Words a checker may not judge (a brand's Arabic spelling). */
 const norm = (w: string) => w.replace(/[\u064B-\u0652\u0640]/gu, "");
 
@@ -94,7 +92,7 @@ async function review(role: "editor" | "second", s: MarketingSeat,
     fault: `${f.ref} was neither cleared nor put right: ${f.message}`,
     ...(f.fix ? { fix: f.fix } : {}) }));
   const faults = [...a.faults, ...open];
-  return { role, seat: s.seat, family: s.family, model: s.model,
+  return { role, seat: s.seat, model: s.model,
     verdict: a.verdict === "pass" && faults.length === 0 ? "pass"
       : "faults", faults, clears: a.clears, at: now() };
 }
@@ -158,8 +156,8 @@ export async function marketingArabicApproved(
     known?: readonly string[] },
   d: MarketingApprovalDeps,
 ): Promise<MarketingApprovalResult> {
-  if (d.editor.family === d.second.family) {
-    throw new Error("the second reviewer must be of the other model family");
+  if (d.editor.model === d.second.model) {
+    throw new Error("the second reviewer must be on a different model");
   }
   const now = d.now ?? (() => new Date().toISOString());
   let lines = input.lines.map((l) => ({ ...l }));
@@ -188,7 +186,7 @@ export async function marketingArabicApproved(
     const next = parseRewrite(await d.writer.ask(rewriteTask(lines,
       r.faults)), lines, new Set(r.faults.map((f) => f.line)));
     if (!next) { held = "the writer answered in no readable form"; break; }
-    r.round.rewrittenBy = { seat: d.writer.seat, family: d.writer.family,
+    r.round.rewrittenBy = { seat: d.writer.seat,
       model: d.writer.model };
     drift = next.flatMap((l, i) => marketingRewriteDrift(
       input.lines[i]!, l));

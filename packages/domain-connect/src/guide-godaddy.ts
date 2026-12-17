@@ -37,8 +37,8 @@ export const GUIDE_GODADDY: Guide = {
       + "(shown only when Domain Protection is on)",
     text: { en: "If GoDaddy asks for a code (Domain Protection), enter "
       + "the code it sends you, then save again.",
-    ar: "إذا طلبت جودادي رمز تحقق (بسبب Domain Protection) فأدخل "
-      + "الرمز الذي ترسله لك ثم احفظ مرة أخرى." } },
+    ar: "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») فأدخل الرمز "
+      + "الذي ترسله لك ثم احفظ مرة أخرى." } },
     { id: "tell-us", source: 0, screen: "None needed (a message in our "
       + "chat)",
     text: { en: "Most changes work within an hour but can take up to 48 "

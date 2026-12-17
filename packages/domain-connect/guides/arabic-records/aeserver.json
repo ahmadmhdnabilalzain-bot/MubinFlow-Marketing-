@@ -79,7 +79,7 @@
   }
  ],
  "known": "إيه|إي|سيرفر",
- "date": "2026-12-17T00:58:42.353Z",
+ "date": "2026-12-17T02:48:29.183Z",
  "verdict": "approved",
  "rounds": [
   {
@@ -105,22 +105,20 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:58:37.712Z"
+     "at": "2026-12-17T02:48:21.820Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:58:42.353Z"
+     "at": "2026-12-17T02:48:29.183Z"
     }
    ]
   }

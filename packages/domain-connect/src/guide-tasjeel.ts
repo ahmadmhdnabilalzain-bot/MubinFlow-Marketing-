@@ -76,8 +76,8 @@ export const GUIDE_TASJEEL_CPANEL: Guide = {
       + "Add Record form filled in",
     text: { en: "Click + Add Record. Type: {type}. Name: {name}. "
       + "Value: {value}. Click Add Record.",
-    ar: "اضغط «+ Add Record». النوع: {type}. الاسم: {name}. "
-      + "القيمة: {value}. ثم اضغط «Add Record»." } },
+    ar: "اضغط «‎+ Add Record». «Type»: {type}. «Name»: {name}. «Value»: "
+      + "{value}. ثم اضغط «Add Record»." } },
     tell,
   ],
 };

@@ -1,14 +1,12 @@
 // The record of an Arabic review (LEDGER 4me), filed beside the text.
 // A fixed Arabic text is served only when its record passes: it names
 // this exact text (by hash), the checkers that ran, both reviewers
-// (one Claude, one Gemini), and their verdicts. Pure: no tool runs
+// (two Claude models), and their verdicts. Pure: no tool runs
 // here, so a server can read a record without any checker installed.
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { MarketingArabicLine } from "./types";
 
-export const MARKETING_ARABIC_FAMILIES = ["claude", "gemini"] as const;
-const Family = z.enum(MARKETING_ARABIC_FAMILIES);
 const Finding = z.strictObject({
   ref: z.string().min(1).max(20),
   source: z.string().min(1).max(40),
@@ -22,7 +20,7 @@ const Fault = z.strictObject({ line: z.string().min(1).max(80),
   fault: z.string().min(1).max(2000), fix: z.string().max(5000).optional() });
 const Review = z.strictObject({
   role: z.enum(["editor", "second"]), seat: z.string().min(1).max(80),
-  family: Family, model: z.string().min(1).max(120),
+  model: z.string().min(1).max(120),
   verdict: z.enum(["pass", "faults"]),
   faults: z.array(Fault).max(200), clears: z.array(Clear).max(500),
   at: z.string().min(10).max(40),
@@ -37,7 +35,7 @@ const Round = z.strictObject({
   reviews: z.array(Review).max(2),
   /** The writer's note on the round that followed, if any. */
   rewrittenBy: z.strictObject({ seat: z.string().max(80),
-    family: Family, model: z.string().max(120) }).optional(),
+    model: z.string().max(120) }).optional(),
 });
 export const MarketingArabicRecord = z.strictObject({
   version: z.literal(1),
@@ -126,8 +124,8 @@ export function marketingArabicRecordProblems(
       out.push(`the ${role} review failed`);
     }
   }
-  if (by.editor && by.second && by.editor.family === by.second.family) {
-    out.push("both reviews are from one model family");
+  if (by.editor && by.second && by.editor.model === by.second.model) {
+    out.push("both reviews are from one model");
   }
   if (last.engineFaults.length > 0) out.push("engine faults are open");
   for (const t of MARKETING_ARABIC_REQUIRED_TOOLS) {

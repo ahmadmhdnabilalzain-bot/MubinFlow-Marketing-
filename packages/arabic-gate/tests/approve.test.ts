@@ -13,9 +13,9 @@ const run = (d: {
   editor?: string[]; second?: string[]; writer?: string[];
   tools?: MarketingToolRun[]; lines?: typeof LINES;
 }) => {
-  const editor = seat("arabic-editor", "claude", d.editor ?? [PASS]);
-  const second = seat("second", "gemini", d.second ?? [PASS]);
-  const writer = seat("writer", "claude", d.writer ?? [rewrite("a", "x")]);
+  const editor = seat("arabic-editor", "sonnet", d.editor ?? [PASS]);
+  const second = seat("second", "opus", d.second ?? [PASS]);
+  const writer = seat("writer", "sonnet", d.writer ?? [rewrite("a", "x")]);
   const p = marketingArabicApproved({ subject: "t", lines: d.lines ?? LINES },
     { editor, second, writer, now: NOW,
       runTools: async () => d.tools ?? CLEAN });
@@ -31,8 +31,8 @@ describe("marketingArabicApproved", () => {
     expect(second.asked).toHaveLength(1);
     expect(writer.asked).toHaveLength(0);
     expect(marketingArabicRecordPasses(r.record, r.lines)).toBe(true);
-    expect(r.record.rounds[0]!.reviews.map((v) => v.family))
-      .toEqual(["claude", "gemini"]);
+    expect(r.record.rounds[0]!.reviews.map((v) => v.model))
+      .toEqual(["sonnet-test", "opus-test"]);
   });
 
   it("asks the second reviewer only after the editor passes", async () => {
@@ -56,7 +56,7 @@ describe("marketingArabicApproved", () => {
       expect(r.record.rounds[0]!.rewrittenBy?.seat).toBe("writer");
     });
 
-  it("blocks when the second reviewer from the other family fails",
+  it("blocks when the second check on the stronger model fails",
     async () => {
       const { p } = run({ second: [failing("b")],
         writer: [rewrite("b", "اختر {domain} لفتح الصفحة.")] });
@@ -64,7 +64,7 @@ describe("marketingArabicApproved", () => {
       expect(r.approved).toBe(false);
       expect(r.record.verdict).toBe("held");
       const last = r.record.rounds.at(-1)!;
-      expect(last.reviews.at(-1)!.family).toBe("gemini");
+      expect(last.reviews.at(-1)!.model).toBe("opus-test");
       expect(marketingArabicRecordPasses(r.record, r.lines)).toBe(false);
     });
 
@@ -79,13 +79,13 @@ describe("marketingArabicApproved", () => {
     expect(r.record.heldBecause).toMatch(/after 2 rewrites/);
   });
 
-  it("refuses two seats of one family", async () => {
+  it("refuses two seats of one model", async () => {
     const same = marketingArabicApproved({ subject: "t", lines: LINES },
-      { editor: seat("e", "claude", [PASS]),
-        second: seat("s", "claude", [PASS]),
-        writer: seat("w", "claude", [""]), now: NOW,
+      { editor: seat("e", "sonnet", [PASS]),
+        second: seat("s", "sonnet", [PASS]),
+        writer: seat("w", "sonnet", [""]), now: NOW,
         runTools: async () => CLEAN });
-    await expect(same).rejects.toThrow(/other model family/);
+    await expect(same).rejects.toThrow(/different model/);
   });
 
   it("holds when a required checker could not run", async () => {
@@ -149,9 +149,9 @@ describe("a rewrite may not flip a negation or a figure", () => {
       LINES[1]!];
     const stray = [{ ...lines[0]!, ar: "لا يمكن حفظ السجل الآن, ثم 48." },
       LINES[1]!];
-    const w = seat("w", "claude", [rewrite("a", bad[0]!.ar)]);
+    const w = seat("w", "sonnet", [rewrite("a", bad[0]!.ar)]);
     const r = await marketingArabicApproved({ subject: "t", lines: stray },
-      { editor: seat("e", "claude", [PASS]), second: seat("s", "gemini",
+      { editor: seat("e", "sonnet", [PASS]), second: seat("s", "opus",
         [PASS]), writer: w, now: NOW, runTools: async () => CLEAN });
     expect(r.approved).toBe(false);
     const drift = r.record.rounds[1]!.engineFaults.map((f) => f.message);
@@ -166,8 +166,8 @@ describe("what the gate does with a checker's finding and a seat", () => {
     findings: [finding] }, CLEAN[1]!];
   const go = (editor: string[], known?: string[]) => marketingArabicApproved(
     { subject: "t", lines: LINES, ...(known ? { known } : {}) },
-    { editor: seat("e", "claude", editor), second: seat("s", "gemini",
-      ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w", "claude",
+    { editor: seat("e", "sonnet", editor), second: seat("s", "opus",
+      ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w", "sonnet",
       ["LINE a: x"]), now: NOW, runTools: async () => tools });
 
   it("does not show a known word to the reviewers", async () => {
@@ -177,22 +177,22 @@ describe("what the gate does with a checker's finding and a seat", () => {
     expect(r.record.known).toBe("جودادي");
   });
   it("asks a reviewer again for the findings it left unanswered", async () => {
-    const e = seat("e", "claude", [PASS, "VERDICT: pass\nCLEAR F1: brand"]);
+    const e = seat("e", "sonnet", [PASS, "VERDICT: pass\nCLEAR F1: brand"]);
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
-      { editor: e, second: seat("s", "gemini",
-        ["VERDICT: pass\nCLEAR F1: brand"]), writer: seat("w", "claude",
+      { editor: e, second: seat("s", "opus",
+        ["VERDICT: pass\nCLEAR F1: brand"]), writer: seat("w", "sonnet",
         ["LINE a: x"]), now: NOW, runTools: async () => tools });
     expect(e.asked).toHaveLength(2);
     expect(e.asked[1]).toContain("F1 unanswered");
     expect(r.approved).toBe(true);
   });
   it("holds the text, and does not pass it, when a seat is down", async () => {
-    const down: MarketingSeat = { seat: "second-reviewer", family: "gemini",
+    const down: MarketingSeat = { seat: "second-reviewer",
       model: "g", pauseMs: 0,
       ask: async () => { throw new Error("HTTP 524"); } };
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
-      { editor: seat("e", "claude", [PASS]), second: down,
-        writer: seat("w", "claude", ["LINE a: x"]), now: NOW,
+      { editor: seat("e", "sonnet", [PASS]), second: down,
+        writer: seat("w", "sonnet", ["LINE a: x"]), now: NOW,
         runTools: async () => CLEAN });
     expect(r.approved).toBe(false);
     expect(r.record.heldBecause).toMatch(
@@ -202,12 +202,12 @@ describe("what the gate does with a checker's finding and a seat", () => {
     expect(r.record.rounds[0]!.reviews).toHaveLength(1);
   });
   it("does not count a clear with no reference or no reason", async () => {
-    const e = seat("e", "claude", ["VERDICT: pass\nCLEAR: brand\nCLEAR F1: x",
+    const e = seat("e", "sonnet", ["VERDICT: pass\nCLEAR: brand\nCLEAR F1: x",
       "VERDICT: pass\nCLEAR F1: a brand name"]);
     const r = await marketingArabicApproved({ subject: "t", lines: LINES },
-      { editor: e, second: seat("s", "gemini",
+      { editor: e, second: seat("s", "opus",
         ["VERDICT: pass\nCLEAR F1: a brand name"]), writer: seat("w",
-        "claude", ["LINE a: x"]), now: NOW, runTools: async () => tools });
+        "sonnet", ["LINE a: x"]), now: NOW, runTools: async () => tools });
     expect(e.asked).toHaveLength(2);
     expect(MarketingArabicRecord.safeParse(r.record).success).toBe(true);
     expect(r.approved).toBe(true);

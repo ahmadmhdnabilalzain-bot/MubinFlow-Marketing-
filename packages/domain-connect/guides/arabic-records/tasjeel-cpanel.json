@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "tasjeel-cpanel",
  "textHash": [
-  "192623b04025b18fec99acbe867323448e47691ab95bdb97a5e0",
-  "cdd2efd8aee6"
+  "6a2981ab2c57a10d6328baf98758ba5777ee504697e069f7ee4d",
+  "cc3fb92aac93"
  ],
  "lines": [
   {
@@ -41,8 +41,8 @@
   {
    "id": "tasjeel-cpanel.add-record",
    "ar": [
-    "اضغط «+ Add Record». النوع: {type}. الاسم: {name}. ",
-    "القيمة: {value}. ثم اضغط «Add Record»."
+    "اضغط «‎+ Add Record». «Type»: {type}. «Name»: ",
+    "{name}. «Value»: {value}. ثم اضغط «Add Record»."
    ],
    "en": [
     "Click + Add Record. Type: {type}. Name: {name}. ",
@@ -62,7 +62,7 @@
   }
  ],
  "known": "استضافة|تسجيل",
- "date": "2026-12-17T00:58:20.246Z",
+ "date": "2026-12-17T02:48:02.340Z",
  "verdict": "approved",
  "rounds": [
   {
@@ -100,7 +100,6 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
@@ -108,29 +107,222 @@
       {
        "ref": "F1",
        "because": [
-        "The suggested خِطَّة (a plot of land) is the wrong ",
-        "sense. Here the word means a hosting plan, which is ",
-        "correctly spelled خطة (خُطّة, \"plan\"), so the ",
-        "checker's homophone rule is a false positive."
+        "\"خطة\" (plan, as in a hosting plan) is the correct ",
+        "word here. The checker's suggestion خِطَّة is only ",
+        "the vowelled form of the same word, and the ",
+        "homophone it cites (خِطة, a plot of land) does not ",
+        "fit the context."
        ]
       }
      ],
-     "at": "2026-12-17T00:56:46.631Z"
+     "at": "2026-12-17T02:46:41.374Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "tasjeel-cpanel.add-record",
+       "fault": [
+        "اضغط «+ Add Record». «Type»: {type}. «Name»: ",
+        "{name}. «Value»: {value}. ثم اضغط «Add Record». ",
+        "CLEAR F1 [tasjeel-cpanel.sign-in] \"خطة\" here is ",
+        "خُطّة, meaning \"plan\", which is the right word for ",
+        "\"hosting plan\". The checker's rule is about خِطّة, ",
+        "a plot of land, which does not fit this context. ",
+        "The word is correctly spelt without vowel marks, so ",
+        "no change is needed."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the spelling is correct. The checker objects only ",
+        "to the vowelling: خِطّة (a plot of land someone ",
+        "marks out) versus خُطّة (a plan). In \"خطة ",
+        "الاستضافة\" the context clearly means a hosting ",
+        "plan. The line carries no vowel marks, so a reader ",
+        "will not misread it and nothing needs changing."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:46:59.903Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "5af94b1239bbf4d142ddfcefd5180811a5d96b486dd7e2637bc4",
+    "4d26f0076a27"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "tasjeel-cpanel.sign-in",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [
       {
        "ref": "F1",
-       "because": "Unvowelled خطة is clear; خِطَّة is land."
+       "because": [
+        "\"خطة\" (plan) is the correct word for a hosting ",
+        "plan. The checker's suggestion \"خِطَّة\" is the same ",
+        "word with vowel marks, and the \"land one marks out ",
+        "for oneself\" sense it cites does not apply here."
+       ]
       }
      ],
-     "at": "2026-12-17T00:58:20.245Z"
+     "at": "2026-12-17T02:47:18.001Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "tasjeel-cpanel.add-record",
+       "fault": [
+        "in a right-to-left line, the leading \"+\" sits ",
+        "between the opening « and the Latin \"Add Record\". ",
+        "The bidi algorithm gives it the paragraph ",
+        "direction, so it displays after the label (\"Add ",
+        "Record +\"), not before it as the screen shows. This ",
+        "breaks the house rule that labels appear exactly as ",
+        "on screen."
+       ],
+       "fix": [
+        "اضغط «‎+ Add Record». «Type»: {type}. «Name»: ",
+        "{name}. «Value»: {value}. ثم اضغط «Add Record». (A ",
+        "U+200E left-to-right mark goes straight after the ",
+        "first «, before \"+\".)"
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خطة\" here is خُطّة, meaning \"plan\", which is the ",
+        "correct word for \"hosting plan\". The undiacritised ",
+        "spelling is identical, so nothing needs changing. ",
+        "The suggestion of خِطّة (\"plot of land\") is a false ",
+        "homophone match."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:47:38.202Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "6a2981ab2c57a10d6328baf98758ba5777ee504697e069f7ee4d",
+    "cc3fb92aac93"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "tasjeel-cpanel.sign-in",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خطة» here means \"plan\" (خطة الاستضافة), which is ",
+        "the correct spelling for that sense. The checker's ",
+        "homophone rule is about the other word, الخِطة, a ",
+        "plot of land, so the suggestion does not apply."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:47:54.221Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خطة\" here is خُطّة, a hosting plan, which is right ",
+        "for the English \"hosting plan\". The rule's sense, ",
+        "خِطّة as a parcel of land, does not apply, so this ",
+        "is a false positive and no change is needed."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:48:02.340Z"
     }
    ]
   }

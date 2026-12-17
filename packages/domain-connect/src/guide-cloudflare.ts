@@ -32,8 +32,8 @@ export const GUIDE_CLOUDFLARE: Guide = {
     text: { en: "Check that the new records appear in the list. If a "
       + "record with the same name was already there, do not change it: "
       + "tell us first.",
-    ar: "تأكد من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل "
-      + "بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا أولًا." } },
+    ar: "تحقق من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل بالاسم "
+      + "نفسه من قبل فلا تغيّره، بل أخبرنا أولًا." } },
     { id: "tell-us", source: 0, screen: "None needed (a message in our "
       + "chat)",
     text: { en: "Tell us in the chat that you have saved. We then check "

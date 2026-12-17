@@ -75,7 +75,7 @@
    ]
   }
  ],
- "date": "2026-12-17T00:45:02.713Z",
+ "date": "2026-12-17T02:44:07.371Z",
  "verdict": "approved",
  "rounds": [
   {
@@ -101,22 +101,20 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:44:36.403Z"
+     "at": "2026-12-17T02:44:00.767Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:45:02.713Z"
+     "at": "2026-12-17T02:44:07.371Z"
     }
    ]
   }

@@ -71,63 +71,11 @@
   }
  ],
  "known": "تسجيل",
- "date": "2026-12-17T00:47:51.085Z",
+ "date": "2026-12-17T02:46:25.375Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
-   "textHash": [
-    "6e4d1b242776a97e709c837f0dd36fa68f74e8a97c931a808e9f",
-    "1f760d268218"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": []
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": []
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "family": "claude",
-     "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "tasjeel.add-record",
-       "fault": [
-        "The three field names Name, Type and Value are ",
-        "labels on the provider's screen, but the Arabic ",
-        "translates them as الاسم, النوع and القيمة. This ",
-        "breaks the house rule that screen labels stay in ",
-        "Latin inside « »."
-       ],
-       "fix": [
-        "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: ",
-        "{type}. «Value»: {value}."
-       ]
-      }
-     ],
-     "clears": [],
-     "at": "2026-12-17T00:47:27.773Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "family": "claude",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
    "textHash": [
     "6e0cfe2f57bb5c12e9919c62309e6d369c0b7713a74ec57ab824",
     "e990e795d66b"
@@ -149,22 +97,20 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:47:44.744Z"
+     "at": "2026-12-17T02:46:18.405Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T00:47:51.085Z"
+     "at": "2026-12-17T02:46:25.375Z"
     }
    ]
   }

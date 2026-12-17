@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.checkout",
  "textHash": [
-  "df768d77be8d5e3b0a81f5c61410ed87aa7ed4e01e24367b5c96",
-  "a256cd7d7cd1"
+  "34f7edb1303bab820fc8098ef6cefc3946033c9d37ca20409822",
+  "c3056aa08938"
  ],
  "lines": [
   {
@@ -169,7 +169,7 @@
   },
   {
    "id": "signup.checkout.progress.of",
-   "ar": "اكتملت {done} من {all} خطوة",
+   "ar": "اكتملت الخطوات: {done} من {all}",
    "en": "{done} of {all} steps done"
   },
   {
@@ -273,207 +273,11 @@
    "en": "Choose a tier"
   }
  ],
- "date": "2026-12-17T01:21:42.458Z",
+ "date": "2026-12-17T02:50:05.405Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
-   "textHash": [
-    "d3fa0eb97499c231ae9d8aa68696f80bcbc179c4445d229e81ca",
-    "a841874283a5"
-   ],
-   "engineFaults": [
-    {
-     "source": "engine",
-     "line": "signup.checkout.questions.document",
-     "excerpt": "{name}",
-     "message": [
-      "latin-start: the piece starts with a Latin word, so ",
-      "the line is set left to right and the Arabic ends ",
-      "on the wrong side; put a right-to-left mark first"
-     ],
-     "fix": "‏{name}",
-     "ref": "F1"
-    }
-   ],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.provider.stripe",
-       "excerpt": "تُدخل بطاقتك",
-       "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
-       ],
-       "fix": "بطاقتك تُدخل",
-       "ref": "F2"
-      },
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.service.coming.search-optimisation",
-       "excerpt": "قريباً",
-       "message": [
-        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
-        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
-        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
-        "يجتمع ساكنان\n: \"قريبًا\"\n      "
-       ],
-       "fix": "قريبًا",
-       "ref": "F3"
-      },
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.service.coming.email-and-messaging",
-       "excerpt": "قريباً",
-       "message": [
-        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
-        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
-        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
-        "يجتمع ساكنان\n: \"قريبًا\"\n      "
-       ],
-       "fix": "قريبًا",
-       "ref": "F4"
-      },
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.service.coming.conversion",
-       "excerpt": "قريباً",
-       "message": [
-        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
-        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
-        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
-        "يجتمع ساكنان\n: \"قريبًا\"\n      "
-       ],
-       "fix": "قريبًا",
-       "ref": "F5"
-      },
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.service.coming.logo-identity",
-       "excerpt": "قريباً",
-       "message": [
-        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
-        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
-        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
-        "يجتمع ساكنان\n: \"قريبًا\"\n      "
-       ],
-       "fix": "قريبًا",
-       "ref": "F6"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "signup.checkout.noTiers",
-       "excerpt": "باقاتك",
-       "message": "spelling: the lexicon writes this word as بأقاتك",
-       "fix": "بأقاتك",
-       "ref": "F7"
-      }
-     ]
-    }
-   ],
-   "reviews": [],
-   "rewrittenBy": {
-    "seat": "writer",
-    "family": "claude",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "5b1cb285e983e44a5034ebe266eebdb6fd38dbc5b6fc10d45680",
-    "48e4e6faeb6d"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.provider.stripe",
-       "excerpt": "تُدخل بطاقتك",
-       "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
-       ],
-       "fix": "بطاقتك تُدخل",
-       "ref": "F1"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "signup.checkout.noTiers",
-       "excerpt": "باقاتك",
-       "message": "spelling: the lexicon writes this word as بأقاتك",
-       "fix": "بأقاتك",
-       "ref": "F2"
-      }
-     ]
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "family": "claude",
-     "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "signup.checkout.held",
-       "fault": "تتوقف الأعمال التي تنفق مبالغ حتى يُدفع هذا الشهر."
-      }
-     ],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "the rule applies to a sentence that starts with an ",
-        "indefinite noun. Here the sentence starts with the ",
-        "verb \"تُدخل\", with the object \"بطاقتك\" after it, so ",
-        "the word order is correct and the suggested change ",
-        "is not needed."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "\"باقة\" is correctly spelled with alif and no hamza. ",
-        "\"بأقاتك\" is the checker's mistake, and the written ",
-        "form \"باقاتك\" is correct."
-       ]
-      }
-     ],
-     "at": "2026-12-17T01:21:08.464Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "family": "claude",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 2,
    "textHash": [
     "df768d77be8d5e3b0a81f5c61410ed87aa7ed4e01e24367b5c96",
     "a256cd7d7cd1"
@@ -517,7 +321,6 @@
     {
      "role": "editor",
      "seat": "arabic-editor",
-     "family": "claude",
      "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
@@ -525,51 +328,171 @@
       {
        "ref": "F1",
        "because": [
-        "the rule about starting with an indefinite noun ",
-        "does not apply. \"تُدخل\" is the verb and \"بطاقتك\" is ",
-        "its subject or object, a definite noun with a ",
-        "pronoun suffix, so the order is correct Arabic and ",
-        "there is nothing to fix."
+        "The sentence begins with the verb «تُدخل» (you ",
+        "enter), with «بطاقتك» as its object, so it does not ",
+        "begin with an indefinite noun. The checker's rule ",
+        "does not apply, and the reordering it suggests ",
+        "would only change the style."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"باقاتك\" is the correct standard spelling. \"بأقاتك\" ",
-        "has a hamza that the word does not take, so the ",
-        "lexicon suggestion is wrong."
+        "«باقاتك» is the correct spelling of the plural of ",
+        "«باقة». The suggested «بأقاتك» is not an Arabic ",
+        "word, so the lexicon entry is the error."
        ]
       }
      ],
-     "at": "2026-12-17T01:21:36.573Z"
+     "at": "2026-12-17T02:48:54.967Z"
     },
     {
      "role": "second",
-     "seat": "second-reviewer",
-     "family": "gemini",
-     "model": "gemini-4-carbon",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "signup.checkout.progress.of",
+       "fault": [
+        "the counted noun is fixed in the singular after a ",
+        "placeholder number. It reads wrongly for 2 and for ",
+        "3 to 10, for example «اكتملت 3 من 9 خطوة», where ",
+        "Arabic needs «خطوتين» or «خطوات». A reader will ",
+        "notice this."
+       ],
+       "fix": "اكتملت الخطوات: {done} من {all}"
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«تُدخل بطاقتك» is a verbal sentence (passive verb, ",
+        "then its subject). It is not a nominal sentence ",
+        "that opens with an indefinite subject. «بطاقتك» is ",
+        "also definite through the suffix. The rule does not ",
+        "apply, and the suggested «بطاقتك تُدخل» would be ",
+        "worse."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«باقاتك» is the correct plural of «باقة» with the ",
+        "suffix. The root is ب و ق and there is no hamza. ",
+        "«بأقاتك» is not a word, so the lexicon's suggestion ",
+        "is wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:49:12.212Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "34f7edb1303bab820fc8098ef6cefc3946033c9d37ca20409822",
+    "c3056aa08938"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.provider.stripe",
+       "excerpt": "تُدخل بطاقتك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
+       ],
+       "fix": "بطاقتك تُدخل",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "signup.checkout.noTiers",
+       "excerpt": "باقاتك",
+       "message": "spelling: the lexicon writes this word as بأقاتك",
+       "fix": "بأقاتك",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [
       {
        "ref": "F1",
        "because": [
-        "«تُدخل بطاقتك» is a valid verbal clause starting ",
-        "with the present verb «تُدخِلُ» (or passive ",
-        "«تُدخَلُ»); LanguageTool misparsed the verb as an ",
-        "indefinite noun subject."
+        "The sentence is verbal, with the verb «تُدخل» first ",
+        "and «بطاقتك» as its object. The rule about an ",
+        "indefinite noun starting a sentence does not apply, ",
+        "and the suggested «بطاقتك تُدخل» would be worse. ",
+        "This is a false positive."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "«باقاتك» (plural of «باقة» with possessive suffix, ",
-        "\"your tiers\") is spelled accurately without hamza; ",
-        "the tool misread it as «بِأَوقاتِكَ»."
+        "«باقاتك» is the correct standard spelling, with a ",
+        "plain alif and no hamza, since the word is «باقة». ",
+        "The form «بأقاتك» that the lexicon suggests would ",
+        "be a misspelling, so this is a false positive."
        ]
       }
      ],
-     "at": "2026-12-17T01:21:42.458Z"
+     "at": "2026-12-17T02:49:38.046Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"تُدخل بطاقتك\" is a verbal sentence, a passive verb ",
+        "followed by its subject. The rule against opening ",
+        "with an indefinite noun does not apply: the ",
+        "sentence opens with a verb, and \"بطاقتك\" is ",
+        "definite through the possessive. The suggested ",
+        "\"بطاقتك تُدخل\" is no correction."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"باقاتك\" is the regular plural of \"باقة\" (tier), ",
+        "which has no hamza. \"بأقاتك\" is not a word, so the ",
+        "checker's lexicon is wrong here."
+       ]
+      }
+     ],
+     "at": "2026-12-17T02:50:05.405Z"
     }
    ]
   }

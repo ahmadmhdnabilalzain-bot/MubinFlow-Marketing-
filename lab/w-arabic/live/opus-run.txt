@@ -1,0 +1,40 @@
+common: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/common.json
+plain: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/plain.json
+cloudflare: APPROVED, 2 round(s), 1 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/cloudflare.json
+  cloudflare.check-list
+    was: تأكد من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا أولًا.
+    now: تحقق من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا أولًا.
+  applied cloudflare.check-list in guide-cloudflare.ts
+godaddy: APPROVED, 2 round(s), 1 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/godaddy.json
+  godaddy.verify
+    was: إذا طلبت جودادي رمز تحقق (بسبب Domain Protection) فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى.
+    now: إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى.
+  applied godaddy.verify in guide-godaddy.ts
+tasjeel: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel.json
+tasjeel-cpanel: APPROVED, 3 round(s), 1 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel-cpanel.json
+  tasjeel-cpanel.add-record
+    was: اضغط «+ Add Record». النوع: {type}. الاسم: {name}. القيمة: {value}. ثم اضغط «Add Record».
+    now: اضغط «‎+ Add Record». «Type»: {type}. «Name»: {name}. «Value»: {value}. ثم اضغط «Add Record».
+  applied tasjeel-cpanel.add-record in guide-tasjeel.ts
+aeserver: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/aeserver.json
+messages:ar:signup.checkout: APPROVED, 2 round(s), 1 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
+  signup.checkout.progress.of
+    was: اكتملت {done} من {all} خطوة
+    now: اكتملت الخطوات: {done} من {all}
+  applied signup.checkout.progress.of in ar.json
+messages:ar:signup.hosted: HELD, 2 round(s), 1 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.hosted.json
+  signup.hosted.fail
+    was: أفشل الدفع
+    now: إفشال الدفع
+  held: the arabic-second seat did not answer: seat exited 1: usage refused: job INT-w-arabic-opus: this call is about USD 0.4000, USD 1.6603 is spent and the cap is USD 2.0000
+usage refused: job INT-w-arabic-opus: this call is about USD 0.4000, USD 1.6603 is spent and the cap is USD 2.0000
+
+  applied signup.hosted.fail in ar.json
+messages:ar:me.job: HELD, 2 round(s), 1 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json
+  me.job.token.h24
+    was: ٢٤ ساعة
+    now: 24 ساعة
+  held: the arabic-second seat did not answer: seat exited 1: usage refused: job INT-w-arabic-opus: this call is about USD 0.4000, USD 1.7730 is spent and the cap is USD 2.0000
+usage refused: job INT-w-arabic-opus: this call is about USD 0.4000, USD 1.7730 is spent and the cap is USD 2.0000
+
+  applied me.job.token.h24 in ar.json

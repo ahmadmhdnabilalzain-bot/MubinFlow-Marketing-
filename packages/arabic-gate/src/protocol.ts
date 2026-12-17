@@ -38,7 +38,7 @@ export function reviewTask(role: "editor" | "second",
     `${x.ref} [${x.line}] (${x.source}) "${x.excerpt}": ${x.message}`
     + (x.fix ? ` (suggests: ${x.fix})` : "")).join("\n");
   return `You are the ${role === "editor" ? "Arabic editor" : "second "
-    + "reviewer, from another model family,"} of a fixed Arabic text a `
+    + "reviewer, on a stronger model,"} of a fixed Arabic text a `
     + `client will read. ${RULES}\n\nThe text:\n${show(lines)}\n\n`
     + `Findings of the checkers run on this machine (each must be a CLEAR `
     + `with a reason, or a FAULT):\n${f}\n\nAnswer only in these lines: `

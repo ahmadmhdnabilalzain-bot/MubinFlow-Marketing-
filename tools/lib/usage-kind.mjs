@@ -11,6 +11,7 @@ export function kindOf(line) {
   switch (line?.provider) {
     case 'elevenlabs': return 'voice';
     case 'runpod': return 'hosting';
+    case 'anthropic': return 'models';
     case 'google':
       return VIDEO.test(model) ? 'video'
         : PICTURE.test(model) ? 'pictures' : 'models';

@@ -3,7 +3,8 @@
 // record beside the text. The checkers run on this machine first
 // (LanguageTool as a local server, CAMeL Tools through
 // ARABIC_TOOLS_PYTHON); then the arabic-editor seat (Claude), then the
-// second reviewer (Gemini, through the metered gateway).
+// second check (Claude Opus); every seat is metered by
+// tools/claude-seat.mjs through tools/lib/usage.mjs.
 //   node tools/arabic-gate.mjs list
 //   node tools/arabic-gate.mjs lines <subject>
 //   node tools/arabic-gate.mjs verify   (do the filed records pass?)
@@ -114,13 +115,12 @@ async function run(subject, f) {
   const known = await knownOf(subject);
   const rt = gate.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
     path.join(ROOT, "org/runtime.json"), "utf8")));
-  const seat = (name, role, m) => m.family === "claude"
-    ? gate.marketingClaudeSeat(name, { ...o, role }, m.model)
-    : gate.marketingGeminiSeat(name, { ...o, role }, m.model);
+  const seat = (name, role, model) => gate.marketingClaudeSeat(name,
+    { ...o, role }, model);
   const r = await gate.marketingArabicApproved({ subject, lines, known }, {
     editor: seat("arabic-editor", "arabic-editor", rt.editor),
-    second: seat("second-reviewer", "arabic-editor", rt.second),
-    writer: gate.marketingClaudeSeat("writer", { ...o, role: "copywriter" }),
+    second: seat("arabic-second", "arabic-editor", rt.second),
+    writer: seat("writer", "copywriter", rt.editor),
   });
   const out = f.out ?? (subject.startsWith("messages:")
     ? path.join(ROOT, "apps/web/src/messages/arabic-records") : RECORDS);

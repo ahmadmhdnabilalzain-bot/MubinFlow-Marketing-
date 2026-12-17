@@ -12,8 +12,8 @@ import {
 import { MARKETING_GUIDES } from "../src/guide";
 import { marketingPlainArabicLines } from "../src/plain";
 
-const seat = (family: "claude" | "gemini"): MarketingSeat => ({
-  seat: `test-${family}`, family, model: `${family}-test`,
+const seat = (model: "sonnet" | "opus"): MarketingSeat => ({
+  seat: `test-${model}`, model: `${model}-test`,
   ask: async () => "VERDICT: pass" });
 const clean = async () => [
   { tool: "languagetool" as const, ran: true as const, findings: [] },
@@ -23,7 +23,7 @@ export async function recordFor(
   subject: string, lines: MarketingArabicLine[],
 ): Promise<unknown> {
   const r = await marketingArabicApproved({ subject, lines }, {
-    editor: seat("claude"), second: seat("gemini"), writer: seat("claude"),
+    editor: seat("sonnet"), second: seat("opus"), writer: seat("sonnet"),
     runTools: clean, now: () => "2026-12-17T09:00:00+04:00" });
   if (!r.approved) throw new Error(`test record held: ${subject}: `
     + `${r.record.heldBecause}`);

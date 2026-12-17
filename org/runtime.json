@@ -1,7 +1,7 @@
 {
   "note": "Opus: MD, prompt writers (4hg), client agents (4lf).",
   "seats": {
-    "arabic-second-reviewer": "gemini-4-neon"
+    "arabic-second": "claude-opus-5-5"
   },
   "models": {
     "managing-director": "claude-opus-5-5",

@@ -64,9 +64,9 @@ describe("a guide in Arabic needs a passing record", () => {
     failed.rounds.at(-1).reviews[1].verdict = "faults";
     expect(held(ask({ ...all, godaddy: failed })).lang).toBe("en");
   });
-  it("does not serve a record with both reviews from one family", () => {
+  it("does not serve a record with both reviews from one model", () => {
     const one = JSON.parse(JSON.stringify(all["godaddy"]));
-    one.rounds.at(-1).reviews[1].family = "claude";
+    one.rounds.at(-1).reviews[1].model = "sonnet-test";
     expect(held(ask({ ...all, godaddy: one })).lang).toBe("en");
   });
   it("leaves English alone, with or without records", () => {
