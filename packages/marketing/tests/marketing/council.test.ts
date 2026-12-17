@@ -11,6 +11,9 @@ import {
 import {
   choose, similar,
 } from "../../src/marketing/services/council-gates";
+import {
+  assignStatements,
+} from "../../src/marketing/services/council-assign";
 import { readPairs } from "../../src/marketing/services/council-distinct";
 import {
   brandProblems, conceptProblems, councilConcepts,
@@ -255,8 +258,9 @@ describe("the website knowledge core", () => {
     expect(marketingBuildCouncilCore(FILES, { sector: "software",
       stage: "concept" }).hash).toBe(core.hash);
     expect(core.hash).toMatch(/^[a-f0-9]{64}$/);
-    // Spacing is not a chosen section, yet its id may be cited
-    expect(core.ruleIds).toContain("G11");
+    // Spacing is not a chosen section: its ids may not be cited
+    expect(core.ruleIds).not.toContain("G11");
+    expect(core.ruleIds).toContain("G1");
   });
   it("refuses a root without the never list", () => {
     expect(() => marketingBuildCouncilCore(FILES.slice(0, 2),
@@ -568,4 +572,48 @@ describe("an answer with a key more than asked", () => {
     const r = await run(m);
     expect(r.status).toBe("accepted");
   });
+});
+
+describe("each draft slot has its own statement", () => {
+  const ids = ["alpha", "beta", "gamma"];
+  it("deals six different statements to six slots", () => {
+    const got = assignStatements(input, ids, 2, seeded());
+    const all = [...got.values()].flat();
+    expect(all).toHaveLength(6);
+    expect(new Set(all).size).toBe(6);
+    expect([...got.keys()]).toEqual(ids);
+    expect(all.every((s) => input.statements.some((x) => x.id === s)))
+      .toBe(true);
+  });
+  it("refuses fewer statements than slots", () => {
+    expect(() => assignStatements({ ...input,
+      statements: input.statements.slice(0, 5) }, ids, 2, seeded()))
+      .toThrow(/needs its own/);
+  });
+  it("tells each member its own statements, and only those", async () => {
+    const m = three();
+    await run(m);
+    const dealt = m.map((x) => /order: ([S0-9, ]+)\./.exec(x.calls.find(
+      (c) => c.phase === "draft")!.prompt.replace(/\s+/g, " "))![1]!);
+    expect(new Set(dealt.join(", ").split(", ")).size).toBe(6);
+  });
+  it("drops a draft that is not on its given statement", async () => {
+    const m = three();
+    m[0] = member("alpha", { vendor: "anthropic", text: (p) => p === "draft"
+      ? JSON.stringify({ concepts: [1, 2].map((n) => ({
+        ...JSON.parse(draftOf("alpha", n)), statement: "S8" })) })
+      : undefined });
+    const r = await run(m);
+    const why = r.dropped.filter((d) => d.drafter === "alpha")
+      .map((d) => d.why).join(" | ");
+    expect(why).toMatch(/is not the statement given/);
+    expect(r.drafts.some((d) => d.drafter === "alpha")).toBe(false);
+  });
+  it("refuses a council with fewer statements than draft slots",
+    async () => {
+      const r = await marketingRunCouncil({ ...input, statements:
+        input.statements.slice(0, 5) }, three());
+      expect(r.status).toBe("refused");
+      expect(r.refusedWhy).toMatch(/needs its own/);
+    });
 });

@@ -6624,3 +6624,54 @@ The owner's words are in
   while 4j stands. The account's public profile describes only the
   quotes marketplace today; widening it to the MubinFlow services is
   the owner's call (asked 17 Dec).
+
+### 4mg. A floor of 47 reference sites (owner, 17 Dec)
+
+- **Owner**: gave 47 sites (Granola, Baseten, Voiceflow, Harvey,
+  Glean, Clay, Linear, Decagon, Sierra, Lindy, Relevance AI, Dust,
+  LangChain, Raycast, Oura, Polène, Arc'teryx, Unimatic, Aardvark
+  Book Club, Merit Beauty, Gorgias, Daydream, Delta Cafés, Casa
+  Malka, UND NY, Thunderbuns, FineDine, Nothing, Daylight, Shift5,
+  Seasats, Attio, Cal.com, ALH Law, Podhurst, Bick Law, One Medical,
+  Tia, Parsley Health, Maven Clinic, Northwestern Medicine, Compass,
+  Agent Frank, C2 Montréal, and three Awwwards sites: BBF, OFFF Forum,
+  Susie Jay) as "our minimum standard... a reference which we can
+  never go below".
+- **Meaning**: the 4dw set is the ceiling we reach for; this set is
+  the floor. No concept and no built site may be judged below the
+  floor sites of its sector. Studied for technique in our own words,
+  never copied; no picture of theirs is committed.
+- **Decided by the lead**: the list lives in code, grouped by sector
+  (software and AI, consumer goods, food and drink, law, health,
+  property, events and culture), so the council and the reviewers
+  load the floor sites of the client's sector. A floor gate compares,
+  blind, our concept pictures and our built pages with live captures
+  of the sector's floor sites; the judge seat on gemini-4-carbon must
+  find ours at least equal on named criteria (type, layout,
+  imagery, motion, content clarity, speed), or the work goes back.
+  A sector with no floor site uses the whole set.
+
+- **4mh** (2026-12-17) The owner noted that the 47 floor sites (4mg)
+  do not cover every sector. Lead's call: workers w-floor-c and
+  w-floor-d find three sites per missing sector at the level of the
+  owner's set, studied the same way, kept under floor/added/. Each
+  added site must pass the floor gate against the owner's set (at
+  least their median) or is dropped. Added sites only raise the bar
+  and never replace the owner's 47. Until a sector has its own, the
+  whole owner set is its floor.
+
+- **4mi** (2026-12-17) Owner: "the references are not just for the
+  pictures. its about the layout, colors combination, menus,
+  animation,,etc". The floor (4mg, 4mh) covers the whole site: type,
+  colour combination, layout, navigation and menus, imagery, motion
+  and animation, interaction, content clarity, speed and the phone
+  experience. Studies, the makers' inputs and the floor gate all use
+  these ten points; built pages are judged on all ten.
+
+- **4mj** (2026-12-17) Owner: "an agent studies them all and from
+  that it comes up with a list of stuff that need to be considered.
+  basically guidelines". The creative director's agent turns every
+  floor study into guidelines: general ones on the ten points (4mi)
+  and extra ones per sector, each checkable and backed by the sites.
+  A second agent of the other family checks them. The makers work
+  from them and the floor gate marks each one met or not met.
