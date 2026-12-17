@@ -1,5 +1,8 @@
 {
-  "note": "Gemini review, judge and gate calls; the meter caps on this.",
+  "note": "Gemini review/judge/gate calls; the meter caps on this.",
   "thinkingLevel": "low",
-  "maxOutputTokens": 16384
+  "maxOutputTokens": 16384,
+  "thinkingSavingMicros": 148500,
+  "cacheMinTokens": 4096,
+  "cacheWindowMinutes": 5
 }

@@ -34,3 +34,12 @@ Two more, planted by hand in real files, then removed:
   (tools/council-flow.test.mjs). Removed; test passes.
   Found with it: an order with no business read used to run the whole
   council and be refused only at the record step.
+
+Per-call choice (packages/media-gen/src/review-config.ts), planted by
+hand and removed:
+
+- **the cache never wins** (`const cache = false`): `a 78k read,
+  repeated within minutes: the cache wins` fails.
+- **the cache always wins** (`const cache = true`): `a first call has no
+  history`, `the council's 11k packet` and `a 78k read repeated after
+  the window` fail.

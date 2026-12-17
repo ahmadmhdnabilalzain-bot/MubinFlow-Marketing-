@@ -32,3 +32,16 @@ the output column).
   save about USD 0.03 a call on an 11k-token packet. The stable-first
   order stays, so the cache works the day the model allows both.
 - Probe cost: USD 0.18 of the job's USD 0.20 cap.
+
+## The choice per call (lead's rule, in code)
+
+`reviewConfig` (packages/media-gen/src/review-config.ts): a call goes
+without `thinkingConfig` when the start it shares with a request of
+the last 5 minutes is at least 4 096 tokens and reading it from the
+cache saves more than the thinking limit does:
+prefix tokens x (3.00 - 0.15) micros > 148 500 micros (9 900 thinking
+tokens x 15). Break-even: about 52 000 prefix tokens. The council's
+11k packet saves about 31 000: thinking limit. The floor study
+(about 78 000) saves about 222 000: cache. The figure, the minimum
+and the window are in org/gemini-limits.json. Tests pin both cases.
+Probe numbers: above and probe/probe-1.txt, probe-2.txt.

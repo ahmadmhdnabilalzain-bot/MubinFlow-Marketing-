@@ -13,8 +13,8 @@
 import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
-import limits from "../../../org/gemini-limits.json" with { type: "json" };
 import { GOOGLE_BASE } from "./google-common";
+import { reviewConfig, type SentRequest } from "./review-config";
 import { type PriceTable, priceOf } from "./prices";
 import { GOOGLE_USAGE_PRICES } from "./prices-google-text";
 import { viaRelay } from "./relay";
@@ -24,17 +24,6 @@ import type { Failure, Http } from "./types";
  * (LEDGER 4mk); a test pins this equal to it. */
 export const GEMINI_REVIEW_MODEL = "gemini-4-neon";
 export const REVIEW_REQUEST_LIMIT = 20 * 1024 * 1024;
-/** The thinking level and the output limit of every review, judge and
- * gate call: org/gemini-limits.json is the one place they are set.
- * Measured 17 Dec (lab/w-gemini-cache/probe): a thinkingConfig on the
- * request stops Neon's implicit cache from reading a repeated prompt,
- * and without it a repeat 1 s or 4 s later is read from the cache. The
- * limit is kept: it saves about USD 0.15 a call in thinking tokens,
- * the cache about USD 0.03 on an 11k packet. */
-export const REVIEW_GENERATION_CONFIG = {
-  thinkingConfig: { thinkingLevel: limits.thinkingLevel },
-  maxOutputTokens: limits.maxOutputTokens,
-};
 /** The relay refuses a call with no User-Agent. */
 export const REVIEW_USER_AGENT = "mubinflow-marketing-review/1";
 
@@ -60,7 +49,8 @@ const MIMES: Record<string, string> = {
 
 /** One file to look at or hear. */
 export type ReviewFile = { name: string; bytes: Uint8Array };
-export type ReviewContext = { http: Http; key: string; relay?: string };
+export type ReviewContext = { http: Http; key: string; relay?: string;
+  now?: () => number };
 export type ReviewInput = {
   system: string; task: string; files?: ReviewFile[];
 };
@@ -97,6 +87,10 @@ function parts(i: ReviewInput): object[] | Failure {
   return out;
 }
 
+/** The requests of the last minutes, for the cache-or-thinking choice. */
+const sent: SentRequest[] = [];
+const KEEP = 8;
+
 /** Asks Gemini 4 Neon once and returns its answer with the cost. */
 export async function geminiReview(c: ReviewContext, i: ReviewInput):
 Promise<ReviewResult> {
@@ -105,6 +99,11 @@ Promise<ReviewResult> {
   if (!Array.isArray(p)) return p;
   const base = `${GOOGLE_BASE}/models/${GEMINI_REVIEW_MODEL}`
     + ":generateContent";
+  const now = (c.now ?? Date.now)();
+  const pick = reviewConfig(GEMINI_REVIEW_MODEL, i.system, p, sent, now);
+  sent.push({ at: now, model: GEMINI_REVIEW_MODEL, system: i.system,
+    parts: p });
+  if (sent.length > KEEP) sent.shift();
   let res;
   try {
     res = await c.http({ method: "POST",
@@ -115,7 +114,7 @@ Promise<ReviewResult> {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: i.system }] },
         contents: [{ role: "user", parts: p }],
-        generationConfig: REVIEW_GENERATION_CONFIG }) });
+        generationConfig: pick.config }) });
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");
