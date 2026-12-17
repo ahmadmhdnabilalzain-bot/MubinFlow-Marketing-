@@ -81,14 +81,13 @@
   {
     "id": "4hb",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "skills/ppc-specialist/scripts/platform-flag.mjs",
       "skills/ppc-specialist/scripts/check-meta-build.test.mjs",
+      "skills/ppc-specialist/scripts/platform-flag.mjs",
       "org/release-policy/never.json",
       "packages/engine/src/marketing/flags-routes.ts"
-    ],
-    "fix": "Add a QR-without-number test; check organic posts too"
+    ]
   },
   {
     "id": "4hc",
@@ -197,13 +196,14 @@
   {
     "id": "4hn",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "packages/engine/tests/marketing/spend-monthly-u09.test.ts",
+      "packages/contract/tests/service-plan-monthly-u09.test.ts",
       "packages/contract/src/marketing-art-service-plan.ts",
       "packages/engine/src/marketing/spend-watch.ts",
       "org/release-policy/never.json"
-    ],
-    "fix": "Store the monthly figure at intake; refuse spend above it"
+    ]
   },
   {
     "id": "4ho",
@@ -238,12 +238,12 @@
   {
     "id": "4hr",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "packages/connect-meta/tests/dm-webhook-u09.test.ts",
       "packages/connect-meta/src/dm-ops.ts",
       "org/release-policy/never.json"
-    ],
-    "fix": "Add the webhook handler, loop guard and a timing test"
+    ]
   },
   {
     "id": "4hs",
@@ -258,21 +258,23 @@
   {
     "id": "4ht",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u09.test.mjs: 4ht/4hu/4hw logo package checks",
+      "org/logo-package.json",
       "skills/logo-designer/playbooks/hand-over.md",
       "tools/lib/build-role.mjs"
-    ],
-    "fix": "Logo package steps as artifacts in org/ with a test"
+    ]
   },
   {
     "id": "4hu",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u09.test.mjs: 4ht/4hu/4hw logo package checks",
+      "org/logo-package.json",
       "skills/logo-designer/playbooks/hand-over.md"
-    ],
-    "fix": "Same fix as 4ht"
+    ]
   },
   {
     "id": "4hv",
@@ -286,12 +288,12 @@
   {
     "id": "4hw",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/logo-designer/playbooks/hand-over.md",
-      "tools/lib/build-role.mjs"
-    ],
-    "fix": "validate-pack: need a client-must-give list"
+      "tools/rules-u09.test.mjs: 4hw no must-give section, no deliverable",
+      "org/logo-package.json",
+      "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md"
+    ]
   },
   {
     "id": "4hx",

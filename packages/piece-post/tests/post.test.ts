@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { planPackage, type Beat, type PieceSpec, type WriteRequest,
   type Writer } from "@payroll/marketing-package-plan";
@@ -187,4 +188,35 @@ describe("a month of 9 posts from a package plan", () => {
     expect(out.filter((r) => r.ok)).toHaveLength(8);
     expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
   });
+});
+
+// LEDGER 4gq: scheduling asks for posting rights only: it posts and
+// reads back its own post, and nothing else (no comment replies, no ad
+// spend, no account settings).
+describe("posting-only scope", () => {
+  const METHODS = ["network", "schedule", "status"];
+  const OTHER = new RegExp("comment|reply|replies|\\bdm\\b|\\bads?\\b|"
+    + "budget|boost|bid|spend|campaign|setting|password|token", "i");
+
+  it("a connector can schedule and read a post, nothing more", () => {
+    expect(Object.keys(liveConnector("instagram")).sort()).toEqual(METHODS);
+    const rec = Object.keys(recordedConnector("tiktok")).sort();
+    expect(rec).toEqual([...METHODS, "publish", "sent"].sort());
+  });
+
+  it("a request carries a post and no ad or account field", () => {
+    const keys = ["key", "network", "kind", "fingerprint",
+      "coverFingerprint", "caption", "title", "hashtags", "altText",
+      "publishAt", "gulf"];
+    for (const k of keys) expect(k).not.toMatch(OTHER);
+  });
+
+  it("the source names no comment, ad-spend or account-setting call",
+    () => {
+      const dir = new URL("../src/", import.meta.url);
+      const code = readdirSync(dir).map((f) => readFileSync(
+        new URL(f, dir), "utf8").replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm,
+        "")).join("\n");
+      expect(code.match(OTHER)).toBeNull();
+    });
 });

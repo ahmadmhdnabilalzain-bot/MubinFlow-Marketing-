@@ -2,6 +2,7 @@
 // records in the shape the existing alarms use, with the figures shown.
 // The figures come from the rows; nothing here is written by an agent.
 import { marketingAnswerBy } from "./figures-alarms";
+import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { mapSpendCampaigns } from "./spend-campaign-map";
 import type { CampaignLookup, SpendMapCode } from "./spend-campaign-map";
@@ -10,7 +11,7 @@ import type { SpendAlarmStore } from "./spend-alarm-store";
 import type { SpendAlarm, SpendAlarmKind, SpendDay, SpendFinding,
   SpendPlan, SpendRules } from "./spend-watch-types";
 import { SPEND_RULES } from "./spend-watch-types";
-import { campaignDays } from "./spend-watch-math";
+import { campaignDays, fmt, minor, sumDays } from "./spend-watch-math";
 import { checkDaily, checkLifetime, checkNoResults, checkPace, checkRise }
   from "./spend-watch-checks";
 
@@ -94,4 +95,20 @@ export async function spendWatchStored(client: string,
     spendFindings(plans, mapped.rows, today, rules), raisedAt, open);
   await storeSpendAlarms(host.store, client, alarms);
   return { ok: true, alarms };
+}
+
+/** The client's own monthly figure (LEDGER 4hn): the agency refuses a
+ * spend that would take the month above it. `monthly` and `ask` are in
+ * major units; `month` is YYYY-MM; the rows are the month's day rows. */
+export function spendWithinMonthly(monthly: number, month: string,
+  rows: readonly SpendDay[], ask: number):
+  { ok: true; left: number } | MarketingRefusal<"over-monthly-figure"> {
+  const spent = sumDays(rows.filter((r) => r.date.startsWith(month))).spend;
+  const left = minor(monthly) - spent;
+  if (!(monthly > 0) || ask < 0 || minor(ask) > left) {
+    return marketingRefuse("over-monthly-figure",
+      `${fmt(spent)} spent of the client's ${fmt(minor(monthly))} for `
+      + `${month}; ${fmt(minor(ask))} more is refused.`);
+  }
+  return { ok: true, left: (left - minor(ask)) / 100 };
 }

@@ -53,3 +53,49 @@ export function metaDm(ctx: MetaCtx): MetaDm {
     replyDm: act("reply"), privateReply: act("private"),
   };
 }
+
+// LEDGER 4hr: a comment or message reaches the worker as a webhook
+// event, which is routed here at once: answered by the community
+// manager within the details the client confirmed (4gj), or sent to
+// the client and the account manager, or ignored (loop guard).
+export const ANSWER_WITHIN_MS = 15 * 60_000;
+
+export type HookEvent = { id: string; kind: "comment" | "message";
+  platform: DmPlat; senderId: string; ownId: string; text: string;
+  echo?: boolean; receivedAt: string };
+export type HookRoute =
+  | { action: "answer"; dueBy: string }
+  | { action: "escalate"; why: string; dueBy: string }
+  | { action: "ignore"; why: "own-message" | "echo" | "duplicate"
+    | "our-reply" };
+
+const ESCALATE: [string, RegExp][] = [
+  ["complaint", /complain|unacceptable|worst|scam|شكوى|شكوي|احتيال/i],
+  ["refund", /refund|money back|chargeback|استرجاع|استرداد/i],
+  ["health", /medical|doctor|allerg|side effect|pregnan|طبي|حساسية/i],
+  ["legal", /lawyer|legal|sue\b|court|محامي|قانون|محكمة/i],
+  ["price-or-offer",
+    /\b(price|cost|discount|offer|how much)\b|كم السعر|سعر|خصم|عرض/i],
+  ["angry", /!{3,}|\b(angry|furious|disgusting|terrible)\b|غاضب|سيء/i],
+];
+
+/** Where an event goes. `seen` holds event ids already routed; `sent`
+ * holds the ids of the messages the agency itself sent. Both are
+ * updated here. The deadline is 15 minutes after receipt, any hour. */
+export function routeHook(e: HookEvent, seen: Set<string>,
+  sent: ReadonlySet<string>): HookRoute {
+  if (e.senderId === e.ownId) return { action: "ignore", why: "own-message" };
+  if (e.echo === true) return { action: "ignore", why: "echo" };
+  if (sent.has(e.id)) return { action: "ignore", why: "our-reply" };
+  if (seen.has(e.id)) return { action: "ignore", why: "duplicate" };
+  seen.add(e.id);
+  const dueBy = new Date(Date.parse(e.receivedAt) + ANSWER_WITHIN_MS)
+    .toISOString();
+  const hit = ESCALATE.find(([, re]) => re.test(e.text));
+  return hit ? { action: "escalate", why: hit[0], dueBy }
+    : { action: "answer", dueBy };
+}
+
+/** True when an answer is owed and the 15 minutes have passed. */
+export const answerLate = (dueBy: string, now: string) =>
+  Date.parse(now) > Date.parse(dueBy);

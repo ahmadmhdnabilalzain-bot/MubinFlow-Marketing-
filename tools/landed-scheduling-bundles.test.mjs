@@ -111,3 +111,19 @@ test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
   assert.match(bundle, /never appears on the agency's invoice/);
 });
+
+test('no pack prices campaign work at x 20; the price is the sheet (4gr)',
+  () => {
+    const x20 = /campaign[^.\n]{0,80}(\bx|×|times) ?20\b/i;
+    const prices = JSON.parse(read('org/prices.json'));
+    const ads = (prices.items ?? prices.prices ?? prices)
+      .find((p) => p.id === 'paid-ads');
+    assert.equal(ads.price, 3000);
+    for (const pack of ['costing-analyst', 'ppc-specialist',
+      'account-manager', 'performance-lead', 'client-onboarding']) {
+      for (const p of walk(path.join(root, 'skills', pack))) {
+        const text = fs.readFileSync(p, 'utf8').replace(/\n(?=\S)/g, ' ');
+        assert.doesNotMatch(text, x20, p);
+      }
+    }
+  });

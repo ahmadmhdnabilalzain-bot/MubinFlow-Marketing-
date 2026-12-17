@@ -1301,18 +1301,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ge",
-  "grade": "text only",
-  "unit": "U09",
-  "plan": [
-   "brief model linter"
-  ],
-  "files": [
-   "tools/rules-u09.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4gh",
   "grade": "text only",
   "unit": "U01",
@@ -1394,10 +1382,11 @@
   "grade": "text only",
   "unit": "U09",
   "plan": [
-   "see 4go"
+   "build connect-zernio package (out of unit files)"
   ],
   "files": [
-   "tools/rules-u09.test.mjs"
+   "tools/rules-u09.test.mjs",
+   "tools/landed-t1.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1406,49 +1395,11 @@
   "grade": "missing",
   "unit": "U09",
   "plan": [
-   "build connect-zernio"
+   "build connect-zernio package (out of unit files)"
   ],
   "files": [
+   "tools/rules-u09.test.mjs",
    "tools/landed-t1.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gq",
-  "grade": "partial",
-  "unit": "U09",
-  "plan": [
-   "test posting-only scope"
-  ],
-  "files": [
-   "tools/landed-scheduling-bundles.test.mjs",
-   "tools/landed-t1.test.mjs",
-   "packages/piece-post/tests/post.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gr",
-  "grade": "conflict",
-  "unit": "U09",
-  "plan": [
-   "repin to 4hq price"
-  ],
-  "files": [
-   "tools/landed-scheduling-bundles.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gs",
-  "grade": "partial",
-  "unit": "U09",
-  "plan": [
-   "check evals for practicals"
-  ],
-  "files": [
-   "tools/landed-web-w4.test.mjs",
-   "tools/landed-web-w5.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -1490,21 +1441,6 @@
    "tools/landed-f3.test.mjs",
    "tools/landed-f1.test.mjs",
    "tools/landed-blender-mastery.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4hb",
-  "grade": "partial",
-  "unit": "U09",
-  "plan": [
-   "Add a QR-without-number test; check organic posts too"
-  ],
-  "files": [
-   "skills/ppc-specialist/scripts/platform-flag.mjs",
-   "skills/ppc-specialist/scripts/check-meta-build.test.mjs",
-   "org/release-policy/never.json",
-   "packages/engine/src/marketing/flags-routes.ts"
   ],
   "due": "2026-12-20"
  },
@@ -1562,57 +1498,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4hn",
-  "grade": "partial",
-  "unit": "U09",
-  "plan": [
-   "Store the monthly figure at intake; refuse spend above it"
-  ],
-  "files": [
-   "packages/contract/src/marketing-art-service-plan.ts",
-   "packages/engine/src/marketing/spend-watch.ts",
-   "org/release-policy/never.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4hr",
-  "grade": "partial",
-  "unit": "U09",
-  "plan": [
-   "Add the webhook handler, loop guard and a timing test"
-  ],
-  "files": [
-   "packages/connect-meta/src/dm-ops.ts",
-   "org/release-policy/never.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ht",
-  "grade": "text only",
-  "unit": "U09",
-  "plan": [
-   "Logo package steps as artifacts in org/ with a test"
-  ],
-  "files": [
-   "tools/lib/build-role.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4hu",
-  "grade": "text only",
-  "unit": "U09",
-  "plan": [
-   "Same fix as 4ht"
-  ],
-  "files": [
-   "tools/rules-u09.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4hv",
   "grade": "text only",
   "unit": "U10",
@@ -1621,18 +1506,6 @@
   ],
   "files": [
    "tools/rules-u10.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4hw",
-  "grade": "text only",
-  "unit": "U09",
-  "plan": [
-   "validate-pack: need a client-must-give list"
-  ],
-  "files": [
-   "tools/lib/build-role.mjs"
   ],
   "due": "2026-12-20"
  },

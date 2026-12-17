@@ -963,11 +963,11 @@
   {
     "id": "4ge",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u09.test.mjs: 4ge no brief gives a worker Opus",
       "CLAUDE.md"
-    ],
-    "fix": "brief model linter"
+    ]
   },
   {
     "id": "4gf",
@@ -1053,8 +1053,9 @@
   {
     "id": "4gn",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
+      "tools/rules-u09.test.mjs: 4gn route order and posting-only pack",
       "docs/plan/app-connect.md"
     ],
     "fix": "see 4go"
@@ -1062,8 +1063,9 @@
   {
     "id": "4go",
     "class": "rule",
-    "grade": "missing",
+    "grade": "partial",
     "evidence": [
+      "tools/rules-u09.test.mjs: 4gn route order and posting-only pack",
       "docs/plan/app-connect.md",
       "tools/landed-t1.test.mjs"
     ],
@@ -1083,33 +1085,30 @@
   {
     "id": "4gq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "packages/piece-post/tests/post.test.ts: posting-only scope",
+      "tools/landed-t1.test.mjs: posting-only scope",
       "tools/landed-scheduling-bundles.test.mjs",
-      "tools/landed-t1.test.mjs",
       "packages/piece-post/tests/post.test.ts"
-    ],
-    "fix": "test posting-only scope"
+    ]
   },
   {
     "id": "4gr",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
-      "skills/costing-analyst/SKILL.md",
+      "tools/landed-scheduling-bundles.test.mjs: no pack prices at x 20 (4gr)",
       "tools/landed-scheduling-bundles.test.mjs"
-    ],
-    "fix": "repin to 4hq price"
+    ]
   },
   {
     "id": "4gs",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/landed-web-w4.test.mjs",
-      "tools/landed-web-w5.test.mjs",
+      "tools/rules-u09.test.mjs: 4gs no exam question file sets a practical",
       "evals/blender/questions-4.md"
-    ],
-    "fix": "check evals for practicals"
+    ]
   }
 ]

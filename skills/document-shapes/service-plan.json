@@ -17,8 +17,8 @@
       "milestones": {"$ref": "#/$defs/__schema26"},
       "approvals": {"$ref": "#/$defs/__schema28"},
       "price": {"$ref": "#/$defs/__schema30"},
-      "apartLines": {"$ref": "#/$defs/__schema31"},
-      "hostType": {"$ref": "#/$defs/__schema32"}
+      "apartLines": {"$ref": "#/$defs/__schema32"},
+      "hostType": {"$ref": "#/$defs/__schema33"}
     },
     "required": [
       "route",
@@ -561,7 +561,7 @@
       "__schema30": {
         "type": "object",
         "properties": {
-          "amount": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
+          "amount": {"$ref": "#/$defs/__schema31"},
           "currency": {"type": "string", "const": "AED"},
           "sheetDate": {"$ref": "#/$defs/__schema2"},
           "paidInFull": {"type": "boolean", "const": true},
@@ -576,20 +576,22 @@
         ],
         "additionalProperties": false
       },
-      "__schema31": {
+      "__schema31": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
+      "__schema32": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
             "item": {"type": "string", "minLength": 1, "maxLength": 160},
             "paidBy": {"type": "string", "const": "client"},
-            "note": {"type": "string", "minLength": 1, "maxLength": 300}
+            "note": {"type": "string", "minLength": 1, "maxLength": 300},
+            "monthly": {"$ref": "#/$defs/__schema31"}
           },
           "required": ["item", "paidBy", "note"],
           "additionalProperties": false
         }
       },
-      "__schema32": {"type": "string", "minLength": 1, "maxLength": 120}
+      "__schema33": {"type": "string", "minLength": 1, "maxLength": 120}
     }
   }
 }
