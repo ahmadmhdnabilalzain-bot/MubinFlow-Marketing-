@@ -144,6 +144,18 @@ describe("a round back changes few guidelines", () => {
     expect(readFloorPatch(JSON.stringify({ general: many.slice(0, 5) }),
       base).general[0]!.sentence).toMatch(/Changed 0/);
   });
+  it("moves a guideline given in another list, never keeps it twice", () => {
+    const base = goodDraft(studyOf(floorRoot()).sites);
+    const sector = base.sectors[0]!;
+    const g = sector.guidelines[0]!;
+    const out = readFloorPatch(JSON.stringify({ general: [{ ...g,
+      sites: base.general[0]!.sites }] }), base);
+    const ids = [...out.general, ...out.sectors.flatMap(
+      (s) => s.guidelines)].map((x) => x.id);
+    expect(ids.filter((id) => id === g.id)).toHaveLength(1);
+    expect(out.general.some((x) => x.id === g.id)).toBe(true);
+    expect(out.sectors.some((s) => s.sector === sector.sector)).toBe(false);
+  });
   it("puts the points sent back and the counts on the first page", () => {
     const study = studyOf(floorRoot());
     const base = goodDraft(study.sites);

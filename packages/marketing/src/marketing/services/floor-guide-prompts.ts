@@ -246,10 +246,15 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
       .join("; "));
   }
   const p = r.data;
+  // an id the writer gives in another list moves there: it is not kept
+  // in the list it was in as well (run 10: "the id is used twice")
+  const given = new Set([...p.general, ...p.sectors.flatMap(
+    (x) => x.guidelines)].map((g) => g.id));
   const put = (own: MarketingFloorGuideline[],
-    by: MarketingFloorGuideline[]) => [...own.map((g) =>
-    by.find((x) => x.id === g.id) ?? g), ...by.filter((x) =>
-    !own.some((g) => g.id === x.id))].filter((g) => !p.drop.includes(g.id));
+    by: MarketingFloorGuideline[]) => [...own.flatMap((g) =>
+    by.find((x) => x.id === g.id) ?? (given.has(g.id) ? [] : [g])),
+  ...by.filter((x) => !own.some((g) => g.id === x.id))].filter(
+    (g) => !p.drop.includes(g.id));
   const sectors = base.sectors.map((s) => ({ sector: s.sector,
     guidelines: put(s.guidelines, p.sectors.find(
       (x) => x.sector === s.sector)?.guidelines ?? []) }));
