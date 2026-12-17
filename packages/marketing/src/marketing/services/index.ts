@@ -126,6 +126,7 @@ export * from "./step-agents";
 export * from "./job-adjust";
 export * from "./job-change-order";
 export * from "./adjust-chat";
+export * from "./help-ticket";
 export * from "./job-launch-gate";
 export { marketingFloorGuidelines } from "./floor-guide";
 export type {

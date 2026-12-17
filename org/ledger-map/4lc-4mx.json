@@ -529,9 +529,16 @@
   {
     "id": "4np",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-assisted-connect"
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/assisted-login.test.ts",
+      "packages/domain-connect/tests/assisted-run.test.ts",
+      "packages/domain-connect/tests/assisted-path.test.ts",
+      "packages/domain-connect/tests/assisted-mock.test.ts",
+      "apps/web/tests/help-assisted.test.ts",
+      "lab/claude/w-assisted-connect/live-run.md"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nq",

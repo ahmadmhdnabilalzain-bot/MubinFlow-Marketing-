@@ -785,21 +785,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4np",
-  "grade": "missing",
-  "unit": "w-assisted-connect",
-  "plan": [
-   "Assisted sign-in path (secure one-time form, encrypted, deleted",
-   "after use, never in prompts or logs) and a help widget (4np)."
-  ],
-  "files": [
-   "packages/domain-connect",
-   "apps/web"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nq",
   "grade": "missing",
   "unit": "w-no-refunds",

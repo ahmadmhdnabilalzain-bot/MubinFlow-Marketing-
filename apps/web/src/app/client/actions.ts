@@ -10,6 +10,7 @@ import { POSTING } from "../../lib/platforms";
 import { marketingRequestRevision } from
   "@payroll/marketing/marketing";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
+import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
 import { services } from "../../server/services";
@@ -241,4 +242,18 @@ export async function disconnectPlatform(f: FormData) {
   const r = await (await kit()).connect.unlink({ client: seat.client,
     platform });
   back(to, r.ok ? { ok: true } : r);
+}
+
+/** The help widget (LEDGER 4np): "I'm stuck" or "Raise a complaint"
+ * opens a ticket on the job and sends the client back to the page they
+ * were on, with a note that it was sent. */
+export async function sendHelp(f: FormData) {
+  const seat = await requireClientPerson();
+  const page = text(f, "page").split(/[?#]/)[0] ?? "/client";
+  const r = await helpRaise(seat, seat.client, f);
+  const to = page.startsWith("/client") ? page : "/client";
+  const u = new URL(to, "http://x");
+  u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
+    : "failed");
+  redirect(withoutBase(u.pathname) + u.search);
 }
