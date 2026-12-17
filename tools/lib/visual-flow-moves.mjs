@@ -5,10 +5,16 @@ import fs from 'node:fs';
 import { logoJobProblems } from './brand-source.mjs';
 import { motionChoiceProblems } from './order-wiring.mjs';
 import { pickProblems } from './step-loop.mjs';
+import { keepShown } from './option-keep.mjs';
+
+const MOTIONS = ['static', '3d', 'animated'];
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2)
   + '\n');
+
+/** The moment of a pick or choice: its own date, else now. */
+const nowOf = (rec) => (rec?.at ?? new Date().toISOString());
 
 export function logo(file, recFile) {
   const order = read(file);
@@ -36,8 +42,9 @@ export function pick(file, pickFile) {
     process.exitCode = 1;
     return;
   }
-  order.picks = [...(order.picks ?? []), p];
-  write(file, order);
+  const kept = keepShown({ ...order, picks: [...(order.picks ?? []), p] },
+    'website-concept-pictures', p.order, p.pick, nowOf(p));
+  write(file, kept);
   console.log(`RECORDED the ${p.by?.role}'s pick ${p.pick}`);
 }
 
@@ -50,9 +57,10 @@ export function motion(file, choiceFile) {
     process.exitCode = 1;
     return;
   }
-  order.motion = c;
-  order.signed = [...new Set([...order.signed, 'website-motion-choice'])];
-  write(file, order);
+  const kept = keepShown({ ...order, motion: c, signed: [...new Set([
+    ...order.signed, 'website-motion-choice'])] }, 'website-motion-choice',
+  MOTIONS, c.motion, nowOf(c));
+  write(file, kept);
   console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
 }
 

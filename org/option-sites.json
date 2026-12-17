@@ -1,0 +1,357 @@
+{
+ "ledger": [
+  "4nz"
+ ],
+ "note": [
+  "Every place that shows a client or the owner a set of options",
+  "and takes a pick from it. Each keeps the whole set shown and the",
+  "pick in one append-only record (MarketingShownOptions: client,",
+  "order, step, shown, picked, at): in the create-only `shown-options`",
+  "collection, or in `order.shown` of the flow tools' order file.",
+  "`keeps` is the call the export must make. exempt names an export",
+  "that looks like a choice but shows no set to anyone, with why.",
+  "A name may be a line or lines. tools/option-keep.test.mjs holds",
+  "the list and the code together."
+ ],
+ "sites": [
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "toolhost-docs-submit.ts",
+   "export": "marketingToolSubmit",
+   "keeps": "marketingKeepShownOptions",
+   "shows": [
+    "every document that shows options: the owner's concepts,",
+    "the client's pictures with the pick, the logo routes,",
+    "the motion choice, the recommendation's tiers"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "queue-document.ts",
+   "export": "marketingChooseDocument",
+   "keeps": "marketingKeepShownOptions",
+   "shows": "the recommendation's tiers and none; the client's pick"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "lesson-concept.ts",
+   "export": "marketingOwnerDrop",
+   "keeps": "marketingShownByDocument",
+   "shows": [
+    "the concepts the owner is shown on our own site; the",
+    "drop keeps every one"
+   ]
+  },
+  {
+   "dir": "tools",
+   "file": "drop-concepts.mjs",
+   "export": "dropConcepts",
+   "keeps": "marketingShownOptions",
+   "shows": "the concepts the owner is shown; filed as a showing"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "visual-flow-moves.mjs",
+   "export": "pick",
+   "keeps": "keepShown",
+   "shows": "the pictures the client or owner sees and the pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "visual-flow-moves.mjs",
+   "export": "motion",
+   "keeps": "keepShown",
+   "shows": "static, 3d or animated, and the choice"
+  }
+ ],
+ "exempt": [
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "council-gates.ts",
+   "export": "choose",
+   "why": [
+    "the council takes five of its own drafts; none is shown",
+    "before the five are approved"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "floor-judge.ts",
+   "export": "marketingFloorPick",
+   "why": [
+    "which reference sites the floor judge looks at; no",
+    "client sees them"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "orchestrator-order.ts",
+   "export": "marketingDropUnsoldSteps",
+   "why": "steps the order does not include; not options shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "plan-shown.ts",
+   "export": "MarketingPlanShown",
+   "why": [
+    "the hash of each document the plan screen showed; no set",
+    "to pick from"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "queue-silence.ts",
+   "export": "marketingStampShown",
+   "why": "stamps that a notice was shown; not an option set"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "records-cost.ts",
+   "export": "marketingCostShown",
+   "why": "a price shown to the owner; not an option set"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "sampling-pick.ts",
+   "export": "samplingPick",
+   "why": [
+    "which pieces the operator samples for a check; no client",
+    "sees the set"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "setup-input.ts",
+   "export": "MarketingSetupChoicesIn",
+   "why": [
+    "the client's settings (languages, mix); a form, not a",
+    "set of options shown"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "MarketingShownOptions",
+   "why": "the record itself"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingShownOptionsKey",
+   "why": "the record's key"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingShownOptions",
+   "why": "builds the record"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingKeepShownOptions",
+   "why": "the keeper itself"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingShownOptionsOf",
+   "why": "reads the record"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingEverShown",
+   "why": "reads the record"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingShownByDocument",
+   "why": "reads what a document shows"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "marketingTierChoice",
+   "why": "builds the tier showing"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "toolhost-render-ledger.ts",
+   "export": "marketingRenderDrop",
+   "why": [
+    "removes a stored request sheet no render job uses; not",
+    "an option"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "toolhost-review.ts",
+   "export": "marketingAttentionShown",
+   "why": "reads which attention points were shown to a reviewer"
+  },
+  {
+   "dir": "tools",
+   "file": "check-picture-plan.mjs",
+   "export": "pickSize",
+   "why": "chooses an image size for a plan; not shown as a set"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "floor-gate.mjs",
+   "export": "floorShownProblems",
+   "why": [
+    "checks that what is shown passed the floor; keeps",
+    "nothing"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "floor-gate.mjs",
+   "export": "picturesShown",
+   "why": [
+    "reads the set a document is shown with; the keeping is",
+    "at pick"
+   ]
+  },
+  {
+   "dir": "tools/lib",
+   "file": "option-keep.mjs",
+   "export": "keepShown",
+   "why": "the order file's keeper"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "order-wiring.mjs",
+   "export": "motionChoiceProblems",
+   "why": "checks a motion choice; the keeping is at motion"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "order-wiring.mjs",
+   "export": "shortlistOf",
+   "why": "reads the shortlist; the keeping is at pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "routes.mjs",
+   "export": "routeOptional",
+   "why": "which steps a route may leave out; not options shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "step-loop.mjs",
+   "export": "chosenProblems",
+   "why": "checks the director's winner; the keeping is at submit"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "step-loop.mjs",
+   "export": "pickProblems",
+   "why": "checks a pick; the keeping is at pick"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "visual-floor.mjs",
+   "export": "visualShownProblems",
+   "why": [
+    "checks that what is shown passed the floor; keeps",
+    "nothing"
+   ]
+  },
+  {
+   "dir": "packages/social-templates/src",
+   "file": "pick.ts",
+   "export": "pickFamily",
+   "why": [
+    "assigns a family by a hash of the client; no set is",
+    "shown"
+   ]
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "checks.ts",
+   "export": "paletteSvg",
+   "why": "draws a palette check sheet; no pick"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "checks.ts",
+   "export": "palettePdf",
+   "why": "draws a palette check sheet; no pick"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "checks.ts",
+   "export": "palettePng",
+   "why": "draws a palette check sheet; no pick"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "letterforms.ts",
+   "export": "drawnOptions",
+   "why": [
+    "draws the marks; what is shown is kept at logo-routes",
+    "submit"
+   ]
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "masters.ts",
+   "export": "pickMaster",
+   "why": "chooses a file format of a kit; not options shown"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "masters.ts",
+   "export": "pickVector",
+   "why": "chooses a file format of a kit; not options shown"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "pairs.ts",
+   "export": "pickText",
+   "why": "chooses a text colour on a ground; not options shown"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "svg.ts",
+   "export": "variantHex",
+   "why": "a colour variant in a drawing; not options shown"
+  },
+  {
+   "dir": "apps/web/src/app/client",
+   "file": "actions.ts",
+   "export": "saveChoices",
+   "why": "the client's settings form; not a set of options shown"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "job-delivery.ts",
+   "export": "MARKETING_HOST_CHOICES",
+   "why": [
+    "a form answer from a fixed list (host); each answer is",
+    "logged in the job history, not a set of designs"
+   ]
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "shown-options.ts",
+   "export": "MARKETING_OPTION_DOCUMENTS",
+   "why": "reads what a document shows"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "order-wiring.mjs",
+   "export": "BUILT_ON_PICK",
+   "why": "the steps that build on the pick; not options shown"
+  },
+  {
+   "dir": "packages/brand-kit/src",
+   "file": "types.ts",
+   "export": "VARIANTS",
+   "why": "the colour variants of a drawn mark; not options shown"
+  }
+ ]
+}
