@@ -26,3 +26,17 @@
   Gemini run scored such a picture 0.
 - `fixtures/review.md`: the stand-in review file of the review-gate
   tests (it replaces a Gemini review file the gate no longer accepts).
+
+## Run 2, after merging w-no-reskin (lead's note)
+
+Third paid call, job total USD 0.769 of the USD 1 cap (USD 0.247 this
+call, `claude-opus-5-5`; answer in `verdict-c1.json.answers.txt`, the
+earlier one in `answers-before-merge.txt`). With the re-skin question
+and originality in the judge's task, Opus answered both in the asked
+form: originality A 6, B 8, C 5, ours (D) 8; re-skin "no" for all three
+floor sites, with a reason each. It again scored `null` for ours on
+type and layout (a hero picture with no words or page), so the judge
+refused: "floor judge: ours has no score for type, layout", and no
+verdict was written. The gate's rule needs a number for every criterion
+of ours; whether a words-free picture should be judged on those
+criteria is the lead's call (floor-judge.ts, not mine).
