@@ -771,20 +771,18 @@
   {
     "id": "4fk",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fk: no mark sheet or marking key is tracked"
+    ]
   },
   {
     "id": "4fl",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fl: the lead step \"check the toolbox\" stays"
+    ]
   },
   {
     "id": "4fm",
@@ -799,20 +797,19 @@
   {
     "id": "4fn",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fn: no brief asks for the fast mode",
+      "tools/claude-only.test.mjs"
+    ]
   },
   {
     "id": "4fo",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fo: report only when done"
+    ]
   },
   {
     "id": "4fp",
@@ -831,18 +828,19 @@
     "evidence": [
       "tools/landed-g4.test.mjs",
       "tools/landed-h5.test.mjs",
-      "tools/landed-blender-b3.test.mjs"
+      "tools/landed-blender-b3.test.mjs",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "repo-wide UAE-only check"
   },
   {
     "id": "4fr",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "CLAUDE.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fr: Opus is for the named set",
+      "tools/claude-only.test.mjs"
+    ]
   },
   {
     "id": "4fs",
@@ -851,7 +849,8 @@
     "evidence": [
       "apps/web/src/app/client",
       "apps/web/src/app/operator",
-      "apps/web/src/app/sign-up"
+      "apps/web/src/app/sign-up",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "see 4ft"
   },
@@ -863,7 +862,8 @@
       "apps/web/tests/sign-in-code.test.ts",
       "apps/web/tests/auth.test.ts",
       "packages/engine/tests/marketing/silence.test.ts",
-      "packages/marketing/tests/marketing/services/release-silence.test.ts"
+      "packages/marketing/tests/marketing/services/release-silence.test.ts",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "wire stage final and the 5 day and 24 h revision times"
   },
@@ -879,11 +879,10 @@
   {
     "id": "4fv",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "none"
+      "tools/rules-u08.test.mjs: 4fv: keeps the order, gate closed"
+    ]
   },
   {
     "id": "4fw",
@@ -901,7 +900,8 @@
     "grade": "partial",
     "evidence": [
       "packages/spec-cost/tests/spec-cost.test.ts",
-      "packages/engine/tests/marketing/cost-parts.test.ts"
+      "packages/engine/tests/marketing/cost-parts.test.ts",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
   },
@@ -911,7 +911,8 @@
     "grade": "text only",
     "evidence": [
       "evals/client-onboarding/rubric-4fy.md",
-      "evals/account-manager/rubric-4fy.md"
+      "evals/account-manager/rubric-4fy.md",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "recorded intake eval"
   },
@@ -921,7 +922,8 @@
     "grade": "partial",
     "evidence": [
       "skills/quality-reviewer/scripts/creator-price.test.mjs",
-      "evals/client-onboarding/rubric-4fy.md"
+      "evals/client-onboarding/rubric-4fy.md",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "test media source field"
   },
@@ -930,7 +932,8 @@
     "class": "rule",
     "grade": "missing",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.mjs"
+      "skills/quality-reviewer/scripts/creator-price.mjs",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "build creator sign-up"
   },
@@ -946,7 +949,8 @@
     "class": "rule",
     "grade": "missing",
     "evidence": [
-      "skills/quality-reviewer/scripts/creator-price.mjs"
+      "skills/quality-reviewer/scripts/creator-price.mjs",
+      "tools/rules-u08.test.mjs"
     ],
     "fix": "build shooter sign-up"
   },
