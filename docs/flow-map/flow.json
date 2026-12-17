@@ -985,7 +985,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "gemini-4-carbon",
+      "model": "gemini-4-neon",
       "packs": [
         "creative-director",
         "blender",

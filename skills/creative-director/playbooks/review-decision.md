@@ -131,10 +131,10 @@ Each decline names a criterion from the critique order and a change
 the maker can make. "Make it better", "more premium", "pop" and
 "feels off" are rejected as reasons.
 
-## Pictures, films and sound: Gemini 4 Carbon judges
+## Pictures, films and sound: Gemini 4 Neon judges
 
 When the work to judge is a picture, a clip or a sound, the judgement is
-made by Gemini 4 Carbon (`gemini-4-carbon`), which sees and hears, not by
+made by Gemini 4 Neon (`gemini-4-neon`), which sees and hears, not by
 the worker. LEDGER 4kc. Through `tools/gemini-review.mjs`:
 
 1. Write the task as a file: what to judge, the business read, the kill

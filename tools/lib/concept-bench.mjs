@@ -3,10 +3,16 @@
 // strength, suite fit, distinctness and premium feel. Our set reaches
 // "awaiting owner go" only when it is not beaten overall. Pure parts:
 // the judge's call is in tools/concept-bench.mjs.
+import { readFileSync } from 'node:fs';
+
 const list = (v) => (Array.isArray(v) ? v : []);
 
 export const CRITERIA = ['idea', 'suite', 'distinct', 'premium'];
-export const MODEL = 'gemini-4-carbon';
+// The judge's model: org/runtime.json is the one place it is set
+// (LEDGER 4mk), the creative director's seat.
+export const MODEL = JSON.parse(readFileSync(
+  new URL('../../org/runtime.json', import.meta.url), 'utf8'))
+  .models['creative-director'];
 const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
 
 /** A repeatable shuffle (mulberry32) so a run can be replayed. */

@@ -50,7 +50,7 @@ test('4kc: a creative judgement needs a gemini-review file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   const good = path.join(dir, 'ok.md');
   fs.writeFileSync(good, reviewFile({ text: 'Fine.', inputTokens: 1,
-    outputTokens: 1, thoughtTokens: 0 }, 'gemini-4-carbon', '0.0100'));
+    outputTokens: 1, thoughtTokens: 0 }, 'gemini-4-neon', '0.0100'));
   const wrong = path.join(dir, 'wrong.md');
   fs.writeFileSync(wrong, 'Fine.\nModel: other\n');
   const r = (o) => rec({ role: 'creative-director', kind: 'review',
@@ -61,7 +61,7 @@ test('4kc: a creative judgement needs a gemini-review file', () => {
   assert.match(judgementProblems(r({ reviewFile: path.join(dir, 'no.md') }),
     rd)[0], /does not exist/);
   assert.match(judgementProblems(r({ reviewFile: wrong }), rd)[0],
-    /not a Gemini 4 Carbon/);
+    /not a gemini-4-neon/);
   assert.match(judgementProblems(rec({ judgement: 'picture' }), rd)[0],
     /no gemini-review file/);
   assert.deepEqual(judgementProblems(rec(), rd), []);

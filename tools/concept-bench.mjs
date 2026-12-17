@@ -1,6 +1,6 @@
 // The blind bench (LEDGER 4lk): our five approved concepts and the owner's
 // five (docs/references/owner-concepts/gemini-five.md), shuffled with the
-// labels removed, scored by Gemini 4 Carbon on idea strength, suite fit,
+// labels removed, scored by Gemini 4 Neon on idea strength, suite fit,
 // distinctness and premium feel. The call is paid, so it goes through the
 // usage gateway (job, step, cap). The record it writes is what the concept
 // step reads before "awaiting owner go".

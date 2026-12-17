@@ -174,7 +174,7 @@ test('a new site needs no study, strategy, brand or direction', () => {
 
 // --- the taste review (LEDGER 4kc) on the concept step ---
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GOOD = 'lab/gaps/U03/review.md';
+const GOOD = 'lab/lead-neon/review.md';
 const order = { signed: CHAIN, orderVersion: 1, job: 'client',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };
@@ -201,7 +201,7 @@ test('a missing or non-Gemini review file does not stand', () => {
   fs.writeFileSync(badFile, 'Model: some-other-model\nCost: USD 0.01\n');
   assert.match(judged({ kind: 'sign-off',
     reviewFile: path.relative(root, badFile) })[0],
-  /is not a Gemini 4 Carbon review with its cost/);
+  /is not a gemini-4-neon review with its cost/);
 });
 
 test('an approval by a role other than the director needs it too', () => {
