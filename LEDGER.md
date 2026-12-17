@@ -6667,3 +6667,11 @@ The owner's words are in
   and animation, interaction, content clarity, speed and the phone
   experience. Studies, the makers' inputs and the floor gate all use
   these ten points; built pages are judged on all ten.
+
+- **4mj** (2026-12-17) Owner: "an agent studies them all and from
+  that it comes up with a list of stuff that need to be considered.
+  basically guidelines". The creative director's agent turns every
+  floor study into guidelines: general ones on the ten points (4mi)
+  and extra ones per sector, each checkable and backed by the sites.
+  A second agent of the other family checks them. The makers work
+  from them and the floor gate marks each one met or not met.
