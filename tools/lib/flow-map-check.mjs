@@ -1,6 +1,8 @@
 // What makes the flow map wrong (LEDGER 4ln): a stale file, a role
 // whose pack is missing or fails, a step with no gate in code.
 
+import { isUnwired } from './flow-map-probe.mjs';
+
 /** Why a built map cannot stand; [] when it can. */
 export function mapProblems(map) {
   const out = [];
@@ -9,12 +11,39 @@ export function mapProblems(map) {
     for (const a of s.artifacts.filter((x) => !x.inCatalogue)) {
       out.push(`${at}: artifact ${a.id} is not in the catalogue`);
     }
-    if (s.inCode && s.gates.length === 0) {
-      out.push(`${at}: no gate in code refuses it when skipped`);
+    if (s.requirements.length === 0) {
+      out.push(`${at}: no requirement of the ledger is listed`);
     }
-    if (!s.inCode && !s.reason) out.push(`${at}: not in code, no reason`);
+    for (const r of s.requirements) {
+      if (!r.proven && r.probes.length === 0 && !r.gap) {
+        out.push(`${at}: requirement ${r.id} has no probe and no gap text`);
+      }
+      for (const p of r.probes.filter(() => !r.soft)) {
+        for (const why of p.problems.filter((x) => !isUnwired(x))) {
+          out.push(`${at}: requirement ${r.id}: ${why}`);
+        }
+      }
+    }
+    if (s.inCode && !s.requirements.every((r) => r.proven)) {
+      out.push(`${at}: marked in code but a requirement is not proven`);
+    }
     for (const g of s.gates.filter((x) => !x.found)) {
       out.push(`${at}: gate ${g.fn} is not exported by ${g.file}`);
+    }
+  }
+  const els = [...(map.graph?.nodes ?? []).map((x) => [x.id, x]),
+    ...(map.graph?.edges ?? []).map((x) => [`${x.from} to ${x.to}`, x])];
+  for (const [id, el] of els) {
+    for (const q of el.proof) {
+      if (q.soft) continue;
+      for (const why of q.probes.flatMap((p) => p.problems)
+        .filter((x) => !isUnwired(x))) {
+        out.push(`graph ${id}: requirement ${q.id}: ${why}`);
+      }
+    }
+    if (el.proof.length === 0 && el.kind !== 'end'
+      && el.kind !== 'next' && el.kind !== 'approval' && el.from) {
+      out.push(`graph ${id}: a ${el.kind} arrow with no proof`);
     }
   }
   for (const [role, r] of Object.entries(map.roles)) {

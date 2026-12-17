@@ -1,32 +1,425 @@
 {
   "flow": "website",
-  "source": "LEDGER 4lm, 4ln",
-  "note": "text over 56 characters is a list of lines",
+  "source": "LEDGER 4lm, 4lo, 4lu, 4ln",
+  "note": "text over 48 characters is a list of lines",
   "steps": [
     {
       "order": 1,
       "id": "sign-up",
       "title": "Client signs up and picks the service",
-      "inCode": false,
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "signup-mobile",
+          "ledger": "4lm 1",
+          "text": "the client signs up with a mobile number",
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/signup/src/flow.ts",
+              "fn": "normalMobile",
+              "test": "packages/signup/tests/mobile-gate.test.ts",
+              "label": "packages/signup/src/flow.ts normalMobile",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "signup-order",
+          "ledger": "4lm 1, 4lt",
+          "text": [
+            "sign-up turns the choice into an order with",
+            "lines and a price"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/signup/src/order.ts",
+              "fn": "buildOrder",
+              "test": "packages/signup/tests/parts.test.ts",
+              "label": "packages/signup/src/order.ts buildOrder",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "signup-service",
+          "ledger": "4lm 1",
+          "text": [
+            "the client picks the service and the pick opens",
+            "the website job, once a month; a service shown",
+            "as coming is not orderable"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/signup/src/flow.ts",
+              "fn": "createFlow",
+              "test": "packages/signup/tests/parts.test.ts",
+              "says": "the pick opens the website job",
+              "label": "packages/signup/src/flow.ts createFlow",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
       "clientSees": "the sign-up page",
       "inStepLoop": false,
-      "gates": [],
-      "reason": [
-        "4lm 1: no sign-up or service-pick code exists; the",
-        "website service is only a row in org/services.json"
-      ]
+      "gates": []
     },
     {
       "order": 2,
       "id": "intake",
       "title": "Intake chat gathers the brief, site studied",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "intake-chat",
+          "ledger": "4lm 1, 4lq",
+          "text": [
+            "a chat that asks until the brief is enough,",
+            "handed over only with the reviewer's yes"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts"
+              ],
+              "fn": "marketingChatProblems",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts marketingChatProblems"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-sign.ts"
+              ],
+              "fn": "marketingSignIntake",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-sign.ts marketingSignIntake"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-agent",
+          "ledger": "4lq",
+          "text": [
+            "the chat agent runs with the intake tool set and",
+            "the full packs"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/runner/src/intake-agents.ts",
+              "fn": "runnerIntakeAgent",
+              "test": "packages/runner/tests/intake-agents.test.ts",
+              "label": [
+                "packages/runner/src/intake-agents.ts",
+                "runnerIntakeAgent"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-reviewer",
+          "ledger": "4lq",
+          "text": [
+            "a second agent reads the draft brief cold and",
+            "judges it enough or not"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/runner/src/intake-agents.ts",
+              "fn": "runnerIntakeReviewer",
+              "test": "packages/runner/tests/intake-agents.test.ts",
+              "label": [
+                "packages/runner/src/intake-agents.ts",
+                "runnerIntakeReviewer"
+              ],
+              "problems": []
+            },
+            {
+              "file": "tools/lib/intake-gate.mjs",
+              "fn": "signedIntakeProblems",
+              "test": "tools/visual-flow-intake.test.mjs",
+              "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-site",
+          "ledger": "4lm 2",
+          "text": [
+            "an upgrade cannot be handed over without the",
+            "survey of the client's site"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts"
+              ],
+              "fn": "marketingChatProblems",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts marketingChatProblems"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-scenario",
+          "ledger": "4ls",
+          "text": [
+            "the intake records upgrade or new and the",
+            "reviewer judges that scenario"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts"
+              ],
+              "fn": "marketingChatProblems",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat-fields.ts marketingChatProblems"
+              ],
+              "problems": []
+            },
+            {
+              "file": "tools/lib/intake-gate.mjs",
+              "fn": "intakeProblems",
+              "test": "tools/visual-flow-intake.test.mjs",
+              "label": "tools/lib/intake-gate.mjs intakeProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-brand",
+          "ledger": "4lu",
+          "text": [
+            "the brand source is recorded: an existing brand",
+            "confirmed by the client, or none"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "sourceShapeProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs sourceShapeProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "brandConditions",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs brandConditions",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/intake-gate.mjs",
+              "fn": "signedIntakeProblems",
+              "test": "tools/visual-flow-intake.test.mjs",
+              "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-logo-first",
+          "ledger": "4lu",
+          "text": [
+            "with no brand, no concept starts until a logo",
+            "job is delivered and approved"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "brandStartProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs brandStartProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "nextStep",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs nextStep",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-brand-kept",
+          "ledger": "4lu",
+          "text": [
+            "every concept and design keeps the recorded logo",
+            "and colours"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "conceptBrandProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs conceptBrandProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/brand-source.mjs",
+              "fn": "designBrandProblems",
+              "test": "tools/brand-source.test.mjs",
+              "label": "tools/lib/brand-source.mjs designBrandProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-site-first",
+          "ledger": "4lz",
+          "text": [
+            "the chat settles whether the client has a",
+            "website before anything else is taken"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat.ts"
+              ],
+              "fn": "marketingIntakeChat",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "says": "ask first whether the client has a",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat.ts marketingIntakeChat"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-upgrade-brand",
+          "ledger": "4lx",
+          "text": [
+            "an upgrade recorded with no brand is refused",
+            "unless the survey found no logo on the site"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat.ts"
+              ],
+              "fn": "marketingIntakeChat",
+              "test": [
+                "packages/marketing/tests/marketing/services/",
+                "intake-chat.test.ts"
+              ],
+              "says": "a client with a site has a logo",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "intake-chat.ts marketingIntakeChat"
+              ],
+              "problems": []
+            },
+            {
+              "file": "tools/lib/intake-gate.mjs",
+              "fn": "signedIntakeProblems",
+              "test": "tools/visual-flow-intake.test.mjs",
+              "says": "an upgrade has a logo on its site",
+              "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "intake-own-site",
+          "ledger": "4lm",
+          "text": [
+            "our own site skips the chat only with a recorded",
+            "stand-in brief"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/intake-gate.mjs",
+              "fn": "intakeProblems",
+              "test": "tools/visual-flow-intake.test.mjs",
+              "label": "tools/lib/intake-gate.mjs intakeProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "account-manager",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "client-onboarding",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "operations-manager",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "web-developer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "client-brief",
@@ -37,6 +430,7 @@
           "signOff": "account-manager",
           "reviewers": [],
           "needs": [],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         },
@@ -51,19 +445,48 @@
           "needs": [
             "client-brief (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         }
       ],
+      "passes": [
+        {
+          "artifact": "client-brief",
+          "to": [
+            "strategy-chain",
+            "council",
+            "concepts"
+          ]
+        },
+        {
+          "artifact": "assessment-website",
+          "to": [
+            "strategy-chain"
+          ]
+        }
+      ],
+      "records": [],
       "roles": [
         "account-manager",
         "client-onboarding",
         "operations-manager",
         "web-developer"
       ],
-      "clientSees": "the intake questions; approves the brief",
+      "clientSees": "the intake chat; confirms the brief",
       "inStepLoop": false,
       "gates": [
+        {
+          "file": "tools/lib/intake-gate.mjs",
+          "fn": "intakeProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/visual-flow-init.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
         {
           "file": "tools/lib/step-gates.mjs",
           "fn": "orderFileProblems",
@@ -119,16 +542,6 @@
             "tools/check-org.mjs"
           ]
         }
-      ],
-      "note": [
-        "4lm 2: the site is studied in the chat; the code makes",
-        "it a signed assessment that the website brief needs"
-      ],
-      "notInCode": [
-        [
-          "the intake chat itself: no chat code in this repository;",
-          "the brief is a document an agent writes"
-        ]
       ]
     },
     {
@@ -136,12 +549,58 @@
       "id": "strategy-chain",
       "title": "Strategy, brand and direction signed",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "chain-signed",
+          "ledger": "4lc",
+          "text": [
+            "strategy, brand and direction are signed before",
+            "the concepts"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "chainProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs chainProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "account-manager",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "arabic-editor",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "marketing-strategist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "operations-manager",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "research-dossier",
           "inCatalogue": true,
-          "name": "Market, competitor, audience and keyword research",
+          "name": [
+            "Market, competitor, audience and keyword",
+            "research"
+          ],
           "stage": "strategy",
           "producer": "marketing-strategist",
           "signOff": "account-manager",
@@ -149,6 +608,7 @@
           "needs": [
             "client-brief (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         },
@@ -159,11 +619,14 @@
           "stage": "strategy",
           "producer": "marketing-strategist",
           "signOff": "account-manager",
-          "reviewers": [],
+          "reviewers": [
+            "creative-director"
+          ],
           "needs": [
             "client-brief (signed-off)",
             "research-dossier (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         },
@@ -174,8 +637,11 @@
           "stage": "production",
           "producer": "creative-director",
           "signOff": "account-manager",
-          "reviewers": [],
+          "reviewers": [
+            "arabic-editor"
+          ],
           "needs": [],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         },
@@ -193,28 +659,61 @@
             "research-dossier (signed-off)",
             "brand-guidelines (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         },
         {
           "id": "website-brief",
           "inCatalogue": true,
-          "name": "Website brief: goals, pages, audience, proof, limits",
+          "name": [
+            "Website brief: goals, pages, audience, proof,",
+            "limits"
+          ],
           "stage": "strategy",
           "producer": "account-manager",
           "signOff": "operations-manager",
-          "reviewers": [],
+          "reviewers": [
+            "marketing-strategist"
+          ],
           "needs": [
             "assessment-website (signed-off)",
             "client-brief (signed-off)",
             "marketing-strategy (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         }
       ],
+      "passes": [
+        {
+          "artifact": "research-dossier",
+          "to": []
+        },
+        {
+          "artifact": "marketing-strategy",
+          "to": []
+        },
+        {
+          "artifact": "brand-guidelines",
+          "to": []
+        },
+        {
+          "artifact": "creative-direction",
+          "to": []
+        },
+        {
+          "artifact": "website-brief",
+          "to": [
+            "build"
+          ]
+        }
+      ],
+      "records": [],
       "roles": [
         "account-manager",
+        "arabic-editor",
         "creative-director",
         "marketing-strategist",
         "operations-manager"
@@ -244,23 +743,250 @@
             "tools/check-org.mjs"
           ]
         }
-      ],
-      "note": "in code, not named in 4lm"
+      ]
     },
     {
       "order": 4,
       "id": "council",
-      "title": "A council of agents on different models brainstorms",
-      "inCode": false,
+      "title": [
+        "A council of agents on different models",
+        "brainstorms"
+      ],
+      "inCode": true,
+      "status": "proven",
       "actors": [],
-      "artifacts": [],
-      "roles": [],
+      "requirements": [
+        {
+          "id": "council-mix",
+          "ledger": "4lm 3",
+          "text": [
+            "a council of at least three members on two",
+            "vendors"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "councilProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs councilProblems",
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/contract/src/",
+                "marketing-art-council-record.ts"
+              ],
+              "fn": "MarketingCouncilRecord",
+              "test": [
+                "packages/contract/tests/",
+                "marketing-art-council-record.test.ts"
+              ],
+              "label": [
+                "packages/contract/src/",
+                "marketing-art-council-record.ts",
+                "MarketingCouncilRecord"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "council-run",
+          "ledger": "4lm 3",
+          "text": [
+            "code runs the council: one call per member on",
+            "its own model, held to the time limit"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "council-run.ts"
+              ],
+              "fn": "marketingRunCouncil",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "council.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "council-run.ts marketingRunCouncil"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "council-slots",
+          "ledger": "4ly",
+          "text": [
+            "each of the five draft slots is given its own",
+            "statement, so the drafts differ by design"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "council-assign.ts"
+              ],
+              "fn": "assignStatements",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "council.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "council-assign.ts assignStatements"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "council-seats",
+          "ledger": "4ly",
+          "text": [
+            "the seats are a Gemini creative director and two",
+            "Sonnet agents, none cheap"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/runner/src/council-members.ts",
+              "fn": "marketingCouncilMembers",
+              "test": "packages/runner/tests/council-members.test.ts",
+              "label": [
+                "packages/runner/src/council-members.ts",
+                "marketingCouncilMembers"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "distinct-judge",
+          "ledger": "4ly",
+          "text": [
+            "a judge among the seats names any two of the",
+            "five that are the same design, and the council",
+            "goes back to drafting"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "council-distinct.ts"
+              ],
+              "fn": "readPairs",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "council.test.ts"
+              ],
+              "says": "the judge of distinctness",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "council-distinct.ts readPairs"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "council-knowledge",
+          "ledger": "4lp",
+          "text": [
+            "every member carries the shared website pack and",
+            "the core do's and don'ts"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "pack": "website-guide",
+              "test": "tools/flow-map.test.mjs",
+              "label": "pack skills/website-guide",
+              "problems": []
+            },
+            {
+              "file": "packages/runner/src/council-core.ts",
+              "fn": "marketingReadCouncilCore",
+              "test": "packages/runner/tests/council-core.test.ts",
+              "label": [
+                "packages/runner/src/council-core.ts",
+                "marketingReadCouncilCore"
+              ],
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "operations-manager",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "quality-reviewer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "council-record",
+          "inCatalogue": true,
+          "name": [
+            "Concept council: members, notes, drafts, the",
+            "five, timing"
+          ],
+          "stage": "production",
+          "producer": "creative-director",
+          "signOff": "operations-manager",
+          "reviewers": [
+            "quality-reviewer"
+          ],
+          "needs": [
+            "client-brief (signed-off)"
+          ],
+          "needsRecords": [],
+          "clientApproval": "none",
+          "release": false
+        }
+      ],
+      "passes": [
+        {
+          "artifact": "council-record",
+          "to": [
+            "concepts"
+          ]
+        }
+      ],
+      "records": [],
+      "roles": [
+        "creative-director",
+        "operations-manager",
+        "quality-reviewer"
+      ],
       "clientSees": "nothing",
-      "inStepLoop": false,
-      "gates": [],
-      "reason": [
-        "4lm 3: one agent (the creative director, one model)",
-        "writes the concepts; no council or model mix exists"
+      "inStepLoop": true,
+      "gates": [
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "councilProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
       ]
     },
     {
@@ -268,7 +994,61 @@
       "id": "concepts",
       "title": "Five landing concepts drafted",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "concepts-five",
+          "ledger": "4lm 4",
+          "text": "five distinct concepts, each cited and reviewed",
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "conceptProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs conceptProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "conceptReviewProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs conceptReviewProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "concepts-time",
+          "ledger": "4lm 4",
+          "text": [
+            "a council run recorded as longer than 300",
+            "seconds is refused (the time is recorded by the",
+            "caller; no timer runs in code)"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "councilProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs councilProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "marketing-strategist",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "website-concept",
@@ -277,19 +1057,36 @@
           "stage": "production",
           "producer": "creative-director",
           "signOff": "creative-director",
-          "reviewers": [],
+          "reviewers": [
+            "marketing-strategist"
+          ],
           "needs": [
             "client-brief (signed-off)",
             "council-record (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         }
       ],
-      "roles": [
-        "creative-director"
+      "passes": [
+        {
+          "artifact": "website-concept",
+          "to": [
+            "pictures",
+            "details"
+          ]
+        }
       ],
-      "clientSees": "no concept on a client job (the director approves)",
+      "records": [],
+      "roles": [
+        "creative-director",
+        "marketing-strategist"
+      ],
+      "clientSees": [
+        "no concept on a client job (the director",
+        "approves)"
+      ],
       "inStepLoop": true,
       "gates": [
         {
@@ -320,6 +1117,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/concept-loop.mjs",
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -359,12 +1157,6 @@
             "tools/visual-flow.mjs"
           ]
         }
-      ],
-      "notInCode": [
-        [
-          "the 1 to 2 minute (5 at most) limit of 4lm 4: no timer",
-          "or limit on the concept step"
-        ]
       ]
     },
     {
@@ -372,30 +1164,132 @@
       "id": "pictures",
       "title": "Prompts, then the five pictures made",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "pictures-prompts",
+          "ledger": "4lm 5",
+          "text": [
+            "the picture plan the generation specialist",
+            "writes is checked for prompts and sizes"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/check-picture-plan.mjs",
+              "fn": "checkPlan",
+              "test": "tools/check-picture-plan.test.mjs",
+              "label": "tools/check-picture-plan.mjs checkPlan",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pictures-make",
+          "ledger": "4lm 5",
+          "text": [
+            "paid picture calls go through the metered",
+            "gateway: a job number and a step are needed"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/usage.mjs",
+              "fn": "gatedFetch",
+              "test": "tools/usage.test.mjs",
+              "label": "tools/lib/usage.mjs gatedFetch",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pictures-director",
+          "ledger": "4lo",
+          "text": [
+            "the creative director shortlists; only the",
+            "shortlist reaches the client"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "shortlistOf",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs shortlistOf",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "sendProblems",
+              "test": "tools/visual-flow-send.test.mjs",
+              "label": "tools/lib/step-loop.mjs sendProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "generation-specialist",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "marketing-strategist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "quality-reviewer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "website-concept-pictures",
           "inCatalogue": true,
-          "name": "Website concept pictures: five concepts, one chosen",
+          "name": [
+            "Website concept pictures: five concepts, one",
+            "chosen"
+          ],
           "stage": "production",
           "producer": "generation-specialist",
           "signOff": "creative-director",
           "reviewers": [
+            "quality-reviewer",
+            "marketing-strategist",
             "creative-director"
           ],
           "needs": [
             "website-concept (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         }
       ],
+      "passes": [
+        {
+          "artifact": "website-concept-pictures",
+          "to": [
+            "details"
+          ]
+        }
+      ],
+      "records": [],
       "roles": [
         "creative-director",
-        "generation-specialist"
+        "generation-specialist",
+        "marketing-strategist",
+        "quality-reviewer"
       ],
-      "clientSees": "a watermarked preview only, until paid and approved",
+      "clientSees": [
+        "a watermarked preview only, until paid and",
+        "approved"
+      ],
       "inStepLoop": true,
       "gates": [
         {
@@ -414,6 +1308,7 @@
           "fn": "approvalProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/frame-lines.mjs",
             "tools/visual-flow.mjs"
           ],
@@ -437,6 +1332,7 @@
           "fn": "chosenProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -473,12 +1369,43 @@
       "id": "client-pick",
       "title": "The client picks one picture",
       "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "pick-binding",
+          "ledger": "4lo",
+          "text": [
+            "the client's pick is binding: every later design",
+            "step builds it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "pickProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs pickProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "designBuildProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs designBuildProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
-      "clientSees": "the five previews, puts them in order",
+      "clientSees": "the previews the director passed; picks one",
       "inStepLoop": false,
       "gates": [
         {
@@ -486,7 +1413,19 @@
           "fn": "pickProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/visual-flow-moves.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "designBuildProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -498,33 +1437,216 @@
       "order": 8,
       "id": "motion-choice",
       "title": "Static, 3D or animated asked",
-      "inCode": false,
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "motion-choice",
+          "ledger": "4lm 6, 4lo",
+          "text": [
+            "the client chooses static, 3D or animated after",
+            "the pick"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "motionChoiceProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs motionChoiceProblems",
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/contract/src/",
+                "marketing-art-website-motion-choice.ts"
+              ],
+              "fn": "MarketingWebsiteMotionChoice",
+              "test": [
+                "packages/contract/tests/",
+                "marketing-art-website-motion-choice.test.ts"
+              ],
+              "label": [
+                "packages/contract/src/",
+                "marketing-art-website-motion-choice.ts",
+                "MarketingWebsiteMotionChoice"
+              ],
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
       "clientSees": "the question",
       "inStepLoop": false,
-      "gates": [],
-      "reason": [
-        "4lm 6: website-motion is a make step; no question to the",
-        "client and no static, 3D or animated choice is recorded"
+      "gates": [
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "motionChoiceProblems",
+          "found": true,
+          "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/visual-flow-moves.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        }
       ]
     },
     {
       "order": 9,
       "id": "payment",
       "title": "The client pays, then the build starts",
-      "inCode": false,
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "pay-gate",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build is refused until the job's own order",
+            "is paid; another order's payment does not count"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "payProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs payProblems",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-invoice",
+          "ledger": "4mf",
+          "text": [
+            "the checkout asks for an invoice in the seller's",
+            "name (no tax line) and the paid order keeps the",
+            "invoice id and link"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/pay-stripe/src/index.ts",
+              "fn": "sessionForm",
+              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+              "says": "asks Stripe for an invoice naming the seller",
+              "label": "packages/pay-stripe/src/index.ts sessionForm",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/callback.ts",
+              "fn": "handleCallback",
+              "test": "packages/signup/tests/proof.test.ts",
+              "says": "providerInvoice",
+              "label": "packages/signup/src/callback.ts handleCallback",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-link",
+          "ledger": "4lo, 4lt",
+          "text": [
+            "the build gate reads the payment of the job's",
+            "own order from the sign-up book; another order's",
+            "payment does not release it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingMayBuild",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "says": "is not released by another order",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingMayBuild"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts"
+              ],
+              "fn": "marketingOrderFacts",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-delivery.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-delivery.ts marketingOrderFacts"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "pay-order",
+          "ledger": "4lt",
+          "text": [
+            "each metered call carries its order id and the",
+            "margin is shown per order"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/usage.mjs",
+              "fn": "writeOrderId",
+              "test": "tools/usage-order.test.mjs",
+              "label": "tools/lib/usage.mjs writeOrderId",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/order-usage.mjs",
+              "fn": "orderUsage",
+              "test": "tools/order-margin.test.mjs",
+              "label": "tools/lib/order-usage.mjs orderUsage",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
       "clientSees": "the invoice and the payment page",
       "inStepLoop": false,
       "gates": [
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "payProblems",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
         {
           "file": "tools/lib/step-loop.mjs",
           "fn": "sendProblems",
@@ -536,12 +1658,6 @@
             "tools/visual-flow.mjs"
           ]
         }
-      ],
-      "reason": [
-        "4lo: no payment code and no gate refuses the build or",
-        "the set before payment; only the order.paid flag of",
-        "tools/visual-flow.mjs, read by sendProblems for clean",
-        "pictures"
       ]
     },
     {
@@ -549,23 +1665,83 @@
       "id": "details",
       "title": "Copy, visual set and design details",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "details-agency",
+          "ledger": "4lm 7",
+          "text": [
+            "the agency leads banners, buttons and details;",
+            "the client is not asked"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "row": "website-design",
+              "key": "clientApproval",
+              "value": "none",
+              "test": "tools/flow-rows.test.mjs",
+              "label": "row website-design clientApproval none",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "arabic-editor",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "copywriter",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "cro-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "generation-specialist",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "graphic-designer",
+          "model": "claude-opus-5-5"
+        },
+        {
+          "role": "gulf-reader",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "quality-reviewer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "website-copy",
           "inCatalogue": true,
           "name": [
-            "Website copy: every page, English and Modern Standard",
-            "Arabic"
+            "Website copy: every page, English and Modern",
+            "Standard Arabic"
           ],
           "stage": "production",
           "producer": "copywriter",
           "signOff": "creative-director",
-          "reviewers": [],
+          "reviewers": [
+            "arabic-editor",
+            "gulf-reader"
+          ],
           "needs": [
             "website-concept (signed-off)",
             "arabic-brand-sheet (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "always",
           "release": true
         },
@@ -577,37 +1753,71 @@
           "producer": "generation-specialist",
           "signOff": "creative-director",
           "reviewers": [
-            "creative-director"
+            "creative-director",
+            "quality-reviewer"
           ],
           "needs": [
             "website-concept-pictures (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         },
         {
           "id": "website-design",
           "inCatalogue": true,
-          "name": "Website page design, built around the approved pictures",
+          "name": [
+            "Website page design, built around the approved",
+            "pictures"
+          ],
           "stage": "production",
           "producer": "graphic-designer",
           "signOff": "creative-director",
           "reviewers": [
+            "quality-reviewer",
+            "cro-specialist",
             "creative-director"
           ],
           "needs": [
             "website-visuals (signed-off)",
             "website-copy (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         }
       ],
+      "passes": [
+        {
+          "artifact": "website-copy",
+          "to": [
+            "build"
+          ]
+        },
+        {
+          "artifact": "website-visuals",
+          "to": [
+            "build"
+          ]
+        },
+        {
+          "artifact": "website-design",
+          "to": [
+            "motion",
+            "build"
+          ]
+        }
+      ],
+      "records": [],
       "roles": [
+        "arabic-editor",
         "copywriter",
         "creative-director",
+        "cro-specialist",
         "generation-specialist",
-        "graphic-designer"
+        "graphic-designer",
+        "gulf-reader",
+        "quality-reviewer"
       ],
       "clientSees": "copy is approved by the client; the rest is not",
       "inStepLoop": false,
@@ -628,6 +1838,7 @@
           "fn": "approvalProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/frame-lines.mjs",
             "tools/visual-flow.mjs"
           ],
@@ -638,6 +1849,17 @@
         {
           "file": "tools/lib/step-loop.mjs",
           "fn": "openPoints",
+          "found": true,
+          "calledBy": [
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "designBuildProblems",
           "found": true,
           "calledBy": [
             "tools/visual-flow.mjs"
@@ -664,7 +1886,46 @@
       "id": "motion",
       "title": "Motion built on the approved design",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "motion-build",
+          "ledger": "4lm 6",
+          "text": [
+            "motion is built only when the client chose 3D or",
+            "animated"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/order-wiring.mjs",
+              "fn": "onlyWhenProblems",
+              "test": "tools/order-wiring.test.mjs",
+              "label": "tools/lib/order-wiring.mjs onlyWhenProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "cro-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "quality-reviewer",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "web-developer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "website-motion",
@@ -674,18 +1935,30 @@
           "producer": "web-developer",
           "signOff": "creative-director",
           "reviewers": [
+            "quality-reviewer",
+            "cro-specialist",
             "creative-director"
           ],
           "needs": [
             "website-design (signed-off)",
             "website-motion-choice (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         }
       ],
+      "passes": [
+        {
+          "artifact": "website-motion",
+          "to": []
+        }
+      ],
+      "records": [],
       "roles": [
         "creative-director",
+        "cro-specialist",
+        "quality-reviewer",
         "web-developer"
       ],
       "clientSees": "nothing until the build",
@@ -707,7 +1980,19 @@
           "fn": "approvalProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/frame-lines.mjs",
+            "tools/visual-flow.mjs"
+          ],
+          "runners": [
+            "tools/visual-flow.mjs"
+          ]
+        },
+        {
+          "file": "tools/lib/order-wiring.mjs",
+          "fn": "onlyWhenProblems",
+          "found": true,
+          "calledBy": [
             "tools/visual-flow.mjs"
           ],
           "runners": [
@@ -721,7 +2006,61 @@
       "id": "build",
       "title": "The website is built",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "build-done",
+          "ledger": "4lm 8",
+          "text": [
+            "the build starts only after the signed steps and",
+            "ends on a finished record"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "doneProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs doneProblems",
+              "problems": []
+            },
+            {
+              "file": "tools/lib/step-loop.mjs",
+              "fn": "startProblems",
+              "test": "tools/website-flow.test.mjs",
+              "label": "tools/lib/step-loop.mjs startProblems",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "creative-director",
+          "model": "gemini-4-carbon"
+        },
+        {
+          "role": "cro-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "operations-manager",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "quality-reviewer",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "seo-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "web-developer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "website-build",
@@ -730,7 +2069,12 @@
           "stage": "execution",
           "producer": "web-developer",
           "signOff": "operations-manager",
-          "reviewers": [],
+          "reviewers": [
+            "quality-reviewer",
+            "cro-specialist",
+            "seo-specialist",
+            "creative-director"
+          ],
           "needs": [
             "website-copy (signed-off)",
             "website-visuals (signed-off)",
@@ -739,12 +2083,26 @@
             "website-brief (signed-off)",
             "website-motion-choice (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         }
       ],
+      "passes": [
+        {
+          "artifact": "website-build",
+          "to": [
+            "live-deploy"
+          ]
+        }
+      ],
+      "records": [],
       "roles": [
+        "creative-director",
+        "cro-specialist",
         "operations-manager",
+        "quality-reviewer",
+        "seo-specialist",
         "web-developer"
       ],
       "clientSees": "a staging link",
@@ -777,6 +2135,7 @@
           "fn": "patchProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/step-gates.mjs"
           ],
           "runners": [
@@ -790,29 +2149,374 @@
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
       "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "hosting-ask",
+          "ledger": "4lo",
+          "text": [
+            "where the site is hosted is asked and recorded",
+            "on the job"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts"
+              ],
+              "fn": "marketingRecordHosting",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-launch.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts marketingRecordHosting"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "hosting-connect",
+          "ledger": "4lo",
+          "text": [
+            "a way to connect and host on Cloudflare, a UAE",
+            "registrar, GoDaddy or other"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "packages/site-deploy/src/connect.ts",
+              "fn": "connectPath",
+              "test": "packages/site-deploy/tests/connect.test.ts",
+              "label": "packages/site-deploy/src/connect.ts connectPath",
+              "problems": [
+                [
+                  "packages/site-deploy/src/connect.ts connectPath:",
+                  "no code of the flow calls it, only tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "a way to connect and host on Cloudflare, a UAE",
+            "registrar, GoDaddy or other:",
+            "packages/site-deploy/src/connect.ts connectPath:",
+            "no code of the flow calls it, only tests"
+          ]
+        },
+        {
+          "id": "host-grant",
+          "ledger": "4mb",
+          "text": [
+            "the client presses one link and grants access",
+            "(Domain Connect, OAuth, scoped token, invite or",
+            "manual steps), with a scope and an expiry"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/link.ts",
+              "fn": "marketingGrantLink",
+              "test": "packages/domain-connect/tests/link.test.ts",
+              "label": [
+                "packages/domain-connect/src/link.ts",
+                "marketingGrantLink"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingOpenGrant",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingOpenGrant"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "the client presses one link and grants access",
+            "(Domain Connect, OAuth, scoped token, invite or",
+            "manual steps), with a scope and an expiry:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingOpenGrant: no code of the flow calls",
+            "it, only tests"
+          ]
+        },
+        {
+          "id": "host-set",
+          "ledger": "4mb",
+          "text": [
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingAuthorise",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingAuthorise"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingRecordChange",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingRecordChange"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingRecordChange: no code of the flow calls",
+            "it, only tests"
+          ]
+        },
+        {
+          "id": "guide-have",
+          "ledger": "4mb",
+          "text": [
+            "the provider is found from the domain's name",
+            "servers and the route and steps are chosen for",
+            "it"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/discover.ts",
+              "fn": "marketingDiscover",
+              "test": "packages/domain-connect/tests/discover.test.ts",
+              "label": [
+                "packages/domain-connect/src/discover.ts",
+                "marketingDiscover"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/guide.ts",
+              "fn": "marketingGuideByNameServers",
+              "test": "packages/domain-connect/tests/guide.test.ts",
+              "label": [
+                "packages/domain-connect/src/guide.ts",
+                "marketingGuideByNameServers"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/route.ts",
+              "fn": "marketingRoute",
+              "test": "packages/domain-connect/tests/route.test.ts",
+              "label": [
+                "packages/domain-connect/src/route.ts",
+                "marketingRoute"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "guide-build",
+          "ledger": "4mb",
+          "text": [
+            "a provider with no guide gets one built from its",
+            "help pages, checked and kept"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4mb: no code builds, checks or keeps a provider",
+            "guide yet"
+          ]
+        },
+        {
+          "id": "host-guide",
+          "ledger": "4mb",
+          "text": [
+            "until providers approve us, the client gets that",
+            "provider's guide (English and Arabic, their",
+            "exact records, a picture per step)"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/guide.ts",
+              "fn": "marketingSetupGuide",
+              "test": "packages/domain-connect/tests/guide.test.ts",
+              "label": [
+                "packages/domain-connect/src/guide.ts",
+                "marketingSetupGuide"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "host-verify",
+          "ledger": "4mb",
+          "text": [
+            "the agent checks the DNS records and the live",
+            "site and says what is wrong"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/site-deploy/src/resolve-check.ts",
+              "fn": "recordProblems",
+              "test": "packages/site-deploy/tests/live.test.ts",
+              "label": [
+                "packages/site-deploy/src/resolve-check.ts",
+                "recordProblems"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/site-deploy/src/live-check.ts",
+              "fn": "liveCheck",
+              "test": "packages/site-deploy/tests/live.test.ts",
+              "label": "packages/site-deploy/src/live-check.ts liveCheck",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "host-revoke",
+          "ledger": "4mb",
+          "text": [
+            "the grant is revoked or left to expire when the",
+            "job is delivered"
+          ],
+          "proven": false,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/grant.ts",
+              "fn": "marketingRevoke",
+              "test": "packages/domain-connect/tests/grant.test.ts",
+              "label": [
+                "packages/domain-connect/src/grant.ts",
+                "marketingRevoke"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/check.ts",
+              "fn": "marketingCloseGrant",
+              "test": "packages/domain-connect/tests/check.test.ts",
+              "label": [
+                "packages/domain-connect/src/check.ts",
+                "marketingCloseGrant"
+              ],
+              "problems": [
+                [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
+            }
+          ],
+          "gap": [
+            "the grant is revoked or left to expire when the",
+            "job is delivered:",
+            "packages/domain-connect/src/check.ts",
+            "marketingCloseGrant: no code of the flow calls",
+            "it, only tests"
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
       "clientSees": "the hosting question",
       "inStepLoop": false,
-      "gates": [],
-      "reason": [
-        "4lo: no hosting question, no connection code and no",
-        "record of the host (Cloudflare, a UAE registrar,",
-        "GoDaddy)"
-      ]
+      "gates": []
     },
     {
       "order": 14,
       "id": "adjustments",
       "title": "Minor adjustments asked in the chat",
       "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
+      "requirements": [
+        {
+          "id": "adjust-record",
+          "ledger": "4lo",
+          "text": [
+            "each adjustment round is asked and done on a",
+            "record"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts"
+              ],
+              "fn": "marketingAskAdjustment",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-launch.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts marketingAskAdjustment"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "adjust-chat",
+          "ledger": "4lo",
+          "text": [
+            "the client asks in the chat and the agent fixes",
+            "it"
+          ],
+          "proven": false,
+          "probes": [],
+          "gap": [
+            "4lo: the client asks on a job-page form",
+            "(askChange), not in the chat, and no code has an",
+            "agent make the fix"
+          ]
+        }
+      ],
+      "agents": [],
       "artifacts": [],
+      "passes": [],
+      "records": [],
       "roles": [],
       "clientSees": "the fixes, in the chat",
       "inStepLoop": false,
@@ -822,17 +2526,13 @@
           "fn": "patchProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/flow-graph-reqs.mjs",
             "tools/lib/step-gates.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
           ]
         }
-      ],
-      "reason": [
-        "4lo: no adjustment loop in the chat; patch rounds are",
-        "logged on a step record (patchProblems) and change-order",
-        "is a scope change, not a chat fix"
       ]
     },
     {
@@ -840,7 +2540,127 @@
       "id": "live-deploy",
       "title": "QA, final approval, then deployed live",
       "inCode": true,
+      "status": "proven",
       "actors": [],
+      "requirements": [
+        {
+          "id": "live-needs",
+          "ledger": "4lo",
+          "text": [
+            "the launch needs the hosting record, the final",
+            "approval and a live check recorded"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "row": "website-launch",
+              "key": "needsRecords",
+              "value": "final-approval",
+              "test": "tools/flow-rows.test.mjs",
+              "label": "row website-launch needsRecords final-approval",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "live-record-calls",
+          "ledger": "4lo",
+          "text": [
+            "the client's final approval and the live check",
+            "are filed by code the flow calls"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts"
+              ],
+              "fn": "marketingFinalApproval",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-launch.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts marketingFinalApproval"
+              ],
+              "problems": []
+            },
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts"
+              ],
+              "fn": "marketingFileLiveCheck",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "job-launch.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "job-launch.ts marketingFileLiveCheck"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "live-check",
+          "ledger": "4lo",
+          "text": "the live site is checked after the deploy",
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/site-deploy/src/live-check.ts",
+              "fn": "liveCheck",
+              "test": "packages/site-deploy/tests/live.test.ts",
+              "label": "packages/site-deploy/src/live-check.ts liveCheck",
+              "problems": []
+            }
+          ]
+        },
+        {
+          "id": "live-publish",
+          "ledger": "4lo",
+          "text": [
+            "the site is deployed live, not only files handed",
+            "over"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/site-deploy/src/golive.ts",
+              "fn": "goLive",
+              "test": "packages/site-deploy/tests/golive.test.ts",
+              "label": "packages/site-deploy/src/golive.ts goLive",
+              "problems": []
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "role": "cro-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "operations-manager",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "project-manager",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "seo-specialist",
+          "model": "claude-sonnet-5-5"
+        },
+        {
+          "role": "web-developer",
+          "model": "claude-sonnet-5-5"
+        }
+      ],
       "artifacts": [
         {
           "id": "qa-report",
@@ -849,18 +2669,25 @@
           "stage": "execution",
           "producer": "web-developer",
           "signOff": "operations-manager",
-          "reviewers": [],
+          "reviewers": [
+            "seo-specialist",
+            "cro-specialist"
+          ],
           "needs": [
             "landing-page-build (draft)",
             "measurement-plan (signed-off)"
           ],
+          "needsRecords": [],
           "clientApproval": "none",
           "release": false
         },
         {
           "id": "website-launch",
           "inCatalogue": true,
-          "name": "Website launch: go-live sign-off and client approval",
+          "name": [
+            "Website launch: go-live sign-off and client",
+            "approval"
+          ],
           "stage": "execution",
           "producer": "project-manager",
           "signOff": "operations-manager",
@@ -870,13 +2697,35 @@
             "qa-report (signed-off)",
             "usage-report (signed-off)"
           ],
+          "needsRecords": [
+            "hosting-record",
+            "final-approval",
+            "live-check"
+          ],
           "clientApproval": "always",
           "release": true
         }
       ],
+      "passes": [
+        {
+          "artifact": "qa-report",
+          "to": []
+        },
+        {
+          "artifact": "website-launch",
+          "to": []
+        }
+      ],
+      "records": [
+        "hosting-record",
+        "final-approval",
+        "live-check"
+      ],
       "roles": [
+        "cro-specialist",
         "operations-manager",
         "project-manager",
+        "seo-specialist",
         "web-developer"
       ],
       "clientSees": "approves the launch",
@@ -915,15 +2764,3249 @@
             "tools/check-org.mjs"
           ]
         }
-      ],
-      "notInCode": [
-        [
-          "the deploy itself: nothing in tools/ publishes the site;",
-          "website-launch is a signed record"
-        ]
       ]
     }
   ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "start",
+        "kind": "step",
+        "label": "Inquiry and sign-up",
+        "step": "sign-up",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "signup-mobile",
+            "ledger": "4lm 1",
+            "text": "the client signs up with a mobile number",
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/signup/src/flow.ts normalMobile",
+                "test": "packages/signup/tests/mobile-gate.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "signup-order",
+            "ledger": "4lm 1, 4lt",
+            "text": [
+              "sign-up turns the choice into an order with",
+              "lines and a price"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/signup/src/order.ts buildOrder",
+                "test": "packages/signup/tests/parts.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "signup-service",
+            "ledger": "4lm 1",
+            "text": [
+              "the client picks the service and the pick opens",
+              "the website job, once a month; a service shown",
+              "as coming is not orderable"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/signup/src/flow.ts createFlow",
+                "test": "packages/signup/tests/parts.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "kind": "step",
+        "label": "Intake chat opens",
+        "actors": [],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "intake-chat",
+            "ledger": "4lm 1, 4lq",
+            "text": [
+              "a chat that asks until the brief is enough,",
+              "handed over only with the reviewer's yes"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat-fields.ts marketingChatProblems"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat-sign.ts marketingSignIntake"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-agent",
+            "ledger": "4lq",
+            "text": [
+              "the chat agent runs with the intake tool set and",
+              "the full packs"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/runner/src/intake-agents.ts",
+                  "runnerIntakeAgent"
+                ],
+                "test": "packages/runner/tests/intake-agents.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "site",
+        "kind": "decision",
+        "label": "Has a website?",
+        "actors": [],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "site-decision",
+            "ledger": "4ls",
+            "text": [
+              "the intake records upgrade or new, and the",
+              "lifecycle holds the survey for an upgrade"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs jobConditions",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-scenario",
+            "ledger": "4ls",
+            "text": [
+              "the intake records upgrade or new and the",
+              "reviewer judges that scenario"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat-fields.ts marketingChatProblems"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs intakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-site-first",
+            "ledger": "4lz",
+            "text": [
+              "the chat settles whether the client has a",
+              "website before anything else is taken"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "brand",
+        "kind": "step",
+        "label": "Brand read from the site; client confirms",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "assessment-website"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "intake-site",
+            "ledger": "4lm 2",
+            "text": [
+              "an upgrade cannot be handed over without the",
+              "survey of the client's site"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat-fields.ts marketingChatProblems"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-brand-kept",
+            "ledger": "4lu",
+            "text": [
+              "every concept and design keeps the recorded logo",
+              "and colours"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs conceptBrandProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs designBrandProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-upgrade-brand",
+            "ledger": "4lx",
+            "text": [
+              "an upgrade recorded with no brand is refused",
+              "unless the survey found no logo on the site"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "logo",
+        "kind": "decision",
+        "label": "Has a logo?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "logo-decision",
+            "ledger": "4lu",
+            "text": [
+              "the brand source is existing or none, and none",
+              "sets the brand-is-none condition"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-brand",
+            "ledger": "4lu",
+            "text": [
+              "the brand source is recorded: an existing brand",
+              "confirmed by the client, or none"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs sourceShapeProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "logo-job",
+        "kind": "step",
+        "label": "Logo service first: brief, routes, final logo",
+        "col": 1,
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "logo-brief",
+          "logo-routes"
+        ],
+        "agents": [
+          {
+            "role": "arabic-editor",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "gulf-reader",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "logo-designer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "intake-logo-first",
+            "ledger": "4lu",
+            "text": [
+              "with no brand, no concept starts until a logo",
+              "job is delivered and approved"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandStartProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gather",
+        "kind": "step",
+        "label": "Intake chat gathers the requirements",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "intake-reviewer",
+            "ledger": "4lq",
+            "text": [
+              "a second agent reads the draft brief cold and",
+              "judges it enough or not"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/runner/src/intake-agents.ts",
+                  "runnerIntakeReviewer"
+                ],
+                "test": "packages/runner/tests/intake-agents.test.ts",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "intake-own-site",
+            "ledger": "4lm",
+            "text": [
+              "our own site skips the chat only with a recorded",
+              "stand-in brief"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/intake-gate.mjs intakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "enough",
+        "kind": "decision",
+        "label": "Reviewer: enough to build?",
+        "actors": [],
+        "artifacts": [
+          "client-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "client-onboarding",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "enough-decision",
+            "ledger": "4lq",
+            "text": [
+              "a second agent's yes or no on the brief decides",
+              "whether the chat hands over"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "strategy",
+        "kind": "step",
+        "label": "Strategy, brand and direction",
+        "step": "strategy-chain",
+        "actors": [],
+        "artifacts": [
+          "research-dossier",
+          "marketing-strategy",
+          "brand-guidelines",
+          "creative-direction",
+          "website-brief"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "arabic-editor",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "marketing-strategist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "chain-signed",
+            "ledger": "4lc",
+            "text": [
+              "strategy, brand and direction are signed before",
+              "the concepts"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs chainProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "council",
+        "kind": "step",
+        "label": "Council on different models",
+        "step": "council",
+        "seats": true,
+        "actors": [],
+        "artifacts": [
+          "council-record"
+        ],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "council-mix",
+            "ledger": "4lm 3",
+            "text": [
+              "a council of at least three members on two",
+              "vendors"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs councilProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/contract/src/",
+                  "marketing-art-council-record.ts",
+                  "MarketingCouncilRecord"
+                ],
+                "test": [
+                  "packages/contract/tests/",
+                  "marketing-art-council-record.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-run",
+            "ledger": "4lm 3",
+            "text": [
+              "code runs the council: one call per member on",
+              "its own model, held to the time limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-run.ts marketingRunCouncil"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-slots",
+            "ledger": "4ly",
+            "text": [
+              "each of the five draft slots is given its own",
+              "statement, so the drafts differ by design"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-assign.ts assignStatements"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-seats",
+            "ledger": "4ly",
+            "text": [
+              "the seats are a Gemini creative director and two",
+              "Sonnet agents, none cheap"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/runner/src/council-members.ts",
+                  "marketingCouncilMembers"
+                ],
+                "test": "packages/runner/tests/council-members.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-knowledge",
+            "ledger": "4lp",
+            "text": [
+              "every member carries the shared website pack and",
+              "the core do's and don'ts"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "pack skills/website-guide",
+                "test": "tools/flow-map.test.mjs",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/runner/src/council-core.ts",
+                  "marketingReadCouncilCore"
+                ],
+                "test": "packages/runner/tests/council-core.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "distinct",
+        "kind": "decision",
+        "label": "Judge: are the five distinct?",
+        "seats": true,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "concepts",
+        "kind": "step",
+        "label": "Five concepts, drafted fast",
+        "step": "concepts",
+        "actors": [],
+        "artifacts": [
+          "website-concept"
+        ],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "marketing-strategist",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "concepts-five",
+            "ledger": "4lm 4",
+            "text": "five distinct concepts, each cited and reviewed",
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs conceptProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/step-loop.mjs conceptReviewProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "concepts-time",
+            "ledger": "4lm 4",
+            "text": [
+              "a council run recorded as longer than 300",
+              "seconds is refused (the time is recorded by the",
+              "caller; no timer runs in code)"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs councilProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pictures",
+        "kind": "step",
+        "label": "Prompts and the five pictures",
+        "step": "pictures",
+        "actors": [],
+        "artifacts": [
+          "website-concept-pictures"
+        ],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "generation-specialist",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "marketing-strategist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pictures-prompts",
+            "ledger": "4lm 5",
+            "text": [
+              "the picture plan the generation specialist",
+              "writes is checked for prompts and sizes"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/check-picture-plan.mjs checkPlan",
+                "test": "tools/check-picture-plan.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pictures-make",
+            "ledger": "4lm 5",
+            "text": [
+              "paid picture calls go through the metered",
+              "gateway: a job number and a step are needed"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/usage.mjs gatedFetch",
+                "test": "tools/usage.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "premium",
+        "kind": "decision",
+        "label": "Director: premium?",
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pictures-loop",
+            "ledger": "4kq",
+            "text": [
+              "a picture that is not premium cannot be chosen:",
+              "it returns"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs chosenProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shortlist",
+        "kind": "step",
+        "label": "Shortlist to the client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pictures-director",
+            "ledger": "4lo",
+            "text": [
+              "the creative director shortlists; only the",
+              "shortlist reaches the client"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs shortlistOf",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/step-loop.mjs sendProblems",
+                "test": "tools/visual-flow-send.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pick",
+        "kind": "step",
+        "label": "Client picks one",
+        "step": "client-pick",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "pick-binding",
+            "ledger": "4lo",
+            "text": [
+              "the client's pick is binding: every later design",
+              "step builds it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs pickProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/order-wiring.mjs designBuildProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "motion-choice",
+        "kind": "step",
+        "label": "Static, 3D or animated",
+        "step": "motion-choice",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "website-motion-choice"
+        ],
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "motion-choice",
+            "ledger": "4lm 6, 4lo",
+            "text": [
+              "the client chooses static, 3D or animated after",
+              "the pick"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs motionChoiceProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/contract/src/",
+                  "marketing-art-website-motion-choice.ts",
+                  "MarketingWebsiteMotionChoice"
+                ],
+                "test": [
+                  "packages/contract/tests/",
+                  "marketing-art-website-motion-choice.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "kind": "step",
+        "label": "Client pays the order",
+        "step": "payment",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "pay-gate",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build is refused until the job's own order",
+              "is paid; another order's payment does not count"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs payProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-invoice",
+            "ledger": "4mf",
+            "text": [
+              "the checkout asks for an invoice in the seller's",
+              "name (no tax line) and the paid order keeps the",
+              "invoice id and link"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/pay-stripe/src/index.ts sessionForm",
+                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/callback.ts handleCallback",
+                "test": "packages/signup/tests/proof.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-link",
+            "ledger": "4lo, 4lt",
+            "text": [
+              "the build gate reads the payment of the job's",
+              "own order from the sign-up book; another order's",
+              "payment does not release it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingMayBuild"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-delivery.ts marketingOrderFacts"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-delivery.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-order",
+            "ledger": "4lt",
+            "text": [
+              "each metered call carries its order id and the",
+              "margin is shown per order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/usage.mjs writeOrderId",
+                "test": "tools/usage-order.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/order-usage.mjs orderUsage",
+                "test": "tools/order-margin.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "details",
+        "kind": "step",
+        "label": "Copy, visuals, design details",
+        "step": "details",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "website-copy",
+          "website-visuals",
+          "website-design"
+        ],
+        "agents": [
+          {
+            "role": "arabic-editor",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "copywriter",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "cro-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "generation-specialist",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "graphic-designer",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "gulf-reader",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "details-agency",
+            "ledger": "4lm 7",
+            "text": [
+              "the agency leads banners, buttons and details;",
+              "the client is not asked"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "row website-design clientApproval none",
+                "test": "tools/flow-rows.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "build",
+        "kind": "step",
+        "label": "Build, with motion when chosen",
+        "step": "build",
+        "actors": [],
+        "artifacts": [
+          "website-build"
+        ],
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "gemini-4-carbon"
+          },
+          {
+            "role": "cro-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "seo-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "build-done",
+            "ledger": "4lm 8",
+            "text": [
+              "the build starts only after the signed steps and",
+              "ends on a finished record"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs doneProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/step-loop.mjs startProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "motion-build",
+            "ledger": "4lm 6",
+            "text": [
+              "motion is built only when the client chose 3D or",
+              "animated"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs onlyWhenProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hosting",
+        "kind": "step",
+        "label": "Client names the hosting provider",
+        "step": "hosting",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "hosting-ask",
+            "ledger": "4lo",
+            "text": [
+              "where the site is hosted is asked and recorded",
+              "on the job"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingRecordHosting"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-launch.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "hosting-connect",
+            "ledger": "4lo",
+            "text": [
+              "a way to connect and host on Cloudflare, a UAE",
+              "registrar, GoDaddy or other"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": "packages/site-deploy/src/connect.ts connectPath",
+                "test": "packages/site-deploy/tests/connect.test.ts",
+                "problems": [
+                  [
+                    "packages/site-deploy/src/connect.ts connectPath:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "a way to connect and host on Cloudflare, a UAE",
+              "registrar, GoDaddy or other:",
+              "packages/site-deploy/src/connect.ts connectPath:",
+              "no code of the flow calls it, only tests"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "guide-have",
+        "kind": "decision",
+        "label": "Guide for this provider?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "guide-have",
+            "ledger": "4mb",
+            "text": [
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "guide-build",
+        "kind": "step",
+        "label": [
+          "Guide built from the provider's help pages,",
+          "checked, kept"
+        ],
+        "beside": "guide-have",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "guide-build",
+            "ledger": "4mb",
+            "text": [
+              "a provider with no guide gets one built from its",
+              "help pages, checked and kept"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code builds, checks or keeps a provider",
+              "guide yet"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-guide",
+        "kind": "step",
+        "label": [
+          "The provider's guide and its steps, with",
+          "pictures, sent"
+        ],
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "host-guide",
+            "ledger": "4mb",
+            "text": [
+              "until providers approve us, the client gets that",
+              "provider's guide (English and Arabic, their",
+              "exact records, a picture per step)"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingSetupGuide"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-ok",
+        "kind": "decision",
+        "label": "Records and site right?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "project-manager",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "host-verify",
+            "ledger": "4mb",
+            "text": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/site-deploy/src/resolve-check.ts",
+                  "recordProblems"
+                ],
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/live-check.ts liveCheck",
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "host-grant",
+        "kind": "step",
+        "label": "One link: the client grants access",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-grant",
+            "ledger": "4mb",
+            "text": [
+              "the client presses one link and grants access",
+              "(Domain Connect, OAuth, scoped token, invite or",
+              "manual steps), with a scope and an expiry"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/link.ts",
+                  "marketingGrantLink"
+                ],
+                "test": "packages/domain-connect/tests/link.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the client presses one link and grants access",
+              "(Domain Connect, OAuth, scoped token, invite or",
+              "manual steps), with a scope and an expiry:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-set",
+        "kind": "step",
+        "label": "Agent sets the DNS and hosting",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-set",
+            "ledger": "4mb",
+            "text": [
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingAuthorise"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingRecordChange: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingRecordChange: no code of the flow calls",
+              "it, only tests"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "host-check",
+        "kind": "step",
+        "label": "Live check of the site",
+        "actors": [],
+        "artifacts": [
+          "qa-report"
+        ],
+        "agents": [
+          {
+            "role": "cro-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "seo-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "live-check",
+            "ledger": "4lo",
+            "text": "the live site is checked after the deploy",
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/site-deploy/src/live-check.ts liveCheck",
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "host-revoke",
+        "kind": "step",
+        "label": "Grant revoked or expired",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "host-revoke",
+            "ledger": "4mb",
+            "text": [
+              "the grant is revoked or left to expire when the",
+              "job is delivered"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRevoke"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant"
+                ],
+                "test": "packages/domain-connect/tests/check.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/check.ts",
+                    "marketingCloseGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the grant is revoked or left to expire when the",
+              "job is delivered:",
+              "packages/domain-connect/src/check.ts",
+              "marketingCloseGrant: no code of the flow calls",
+              "it, only tests"
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
+        "id": "changes",
+        "kind": "decision",
+        "label": "Client wants changes?",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "changes-loop",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment is a logged patch round, flagged",
+              "past the limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-gates.mjs patchProblems",
+                "test": "tools/flow-gates.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "adjust",
+        "kind": "step",
+        "label": "Adjustment through the chat",
+        "step": "adjustments",
+        "beside": "changes",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "adjust-record",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment round is asked and done on a",
+              "record"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingAskAdjustment"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-launch.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "adjust-chat",
+            "ledger": "4lo",
+            "text": [
+              "the client asks in the chat and the agent fixes",
+              "it"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4lo: the client asks on a job-page form",
+              "(askChange), not in the chat, and no code has an",
+              "agent make the fix"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "live",
+        "kind": "step",
+        "label": "QA, deploy live, live check",
+        "step": "live-deploy",
+        "actors": [
+          "client"
+        ],
+        "artifacts": [
+          "qa-report",
+          "website-launch"
+        ],
+        "agents": [
+          {
+            "role": "cro-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "operations-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "project-manager",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "seo-specialist",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "live-needs",
+            "ledger": "4lo",
+            "text": [
+              "the launch needs the hosting record, the final",
+              "approval and a live check recorded"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "row website-launch needsRecords final-approval",
+                "test": "tools/flow-rows.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "live-record-calls",
+            "ledger": "4lo",
+            "text": [
+              "the client's final approval and the live check",
+              "are filed by code the flow calls"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingFinalApproval"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-launch.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingFileLiveCheck"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-launch.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "live-publish",
+            "ledger": "4lo",
+            "text": [
+              "the site is deployed live, not only files handed",
+              "over"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/site-deploy/src/golive.ts goLive",
+                "test": "packages/site-deploy/tests/golive.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "end",
+        "kind": "end",
+        "label": "Delivered",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": []
+      },
+      {
+        "id": "ok-brief",
+        "kind": "approval",
+        "label": "Client confirms the brief",
+        "parent": "gather",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-brief-client",
+            "ledger": "4lm 1",
+            "text": "the client confirms the brief",
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-brand",
+        "kind": "approval",
+        "label": "Client confirms the brand",
+        "parent": "brand",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-brand-client",
+            "ledger": "4lx",
+            "text": [
+              "an existing brand counts only when the client",
+              "confirmed it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-review",
+        "kind": "approval",
+        "label": "Reviewer's yes",
+        "parent": "enough",
+        "by": "account-manager",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-brief-reviewer",
+            "ledger": "4lq",
+            "text": "the reviewer's yes is recorded with the brief",
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-logo",
+        "kind": "approval",
+        "label": "Client approves the logo",
+        "parent": "logo-job",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-logo-client",
+            "ledger": "4lu",
+            "text": "the client approves the logo routes",
+            "proven": true,
+            "probes": [
+              {
+                "label": "row logo-routes clientApproval always",
+                "test": "tools/flow-rows.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-pictures",
+        "kind": "approval",
+        "label": "Director approves pictures",
+        "parent": "pictures",
+        "by": "creative-director",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-pictures-director",
+            "ledger": "4lo",
+            "text": [
+              "the creative director alone approves the",
+              "pictures"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs approvalProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-pick",
+        "kind": "approval",
+        "label": "Client picks (binding)",
+        "parent": "pick",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-pick-client",
+            "ledger": "4lo",
+            "text": "the client's pick is recorded",
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs pickProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-motion",
+        "kind": "approval",
+        "label": "Client chooses motion",
+        "parent": "motion-choice",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-motion-client",
+            "ledger": "4lo",
+            "text": "the client makes the motion choice",
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs motionChoiceProblems",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-copy",
+        "kind": "approval",
+        "label": "Client approves the copy",
+        "parent": "details",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-copy-client",
+            "ledger": "4lm 7",
+            "text": "the client approves the copy",
+            "proven": true,
+            "probes": [
+              {
+                "label": "row website-copy clientApproval always",
+                "test": "tools/flow-rows.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-grant",
+        "kind": "approval",
+        "label": "Client grants access",
+        "parent": "host-grant",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "ok-grant-client",
+            "ledger": "4mb",
+            "text": [
+              "the client's grant is recorded with its scope",
+              "and expiry"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant"
+                ],
+                "test": "packages/domain-connect/tests/grant.test.ts",
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "the client's grant is recorded with its scope",
+              "and expiry: packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-final",
+        "kind": "approval",
+        "label": "Client's final approval",
+        "parent": "live",
+        "by": "client",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-final-client",
+            "ledger": "4lo",
+            "text": "the client's final approval is recorded",
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingFinalApproval"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "job-launch.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ok-launch",
+        "kind": "approval",
+        "label": "Launch sign-off",
+        "parent": "live",
+        "by": "operations-manager",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "ok-launch-ops",
+            "ledger": "4lo",
+            "text": "the operations manager signs off the launch",
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "catalogue website-launch signOff",
+                  "operations-manager"
+                ],
+                "test": "tools/flow-rows.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "start",
+        "to": "open",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "open",
+        "to": "site",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "site",
+        "to": "brand",
+        "kind": "yes",
+        "label": "yes: upgrade",
+        "reqs": [
+          "site-decision"
+        ],
+        "proof": [
+          {
+            "id": "site-decision",
+            "ledger": "4ls",
+            "text": [
+              "the intake records upgrade or new, and the",
+              "lifecycle holds the survey for an upgrade"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs jobConditions",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "site",
+        "to": "logo",
+        "kind": "no",
+        "label": "no: new site",
+        "reqs": [
+          "site-decision"
+        ],
+        "proof": [
+          {
+            "id": "site-decision",
+            "ledger": "4ls",
+            "text": [
+              "the intake records upgrade or new, and the",
+              "lifecycle holds the survey for an upgrade"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/order-wiring.mjs jobConditions",
+                "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "brand",
+        "to": "gather",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "logo",
+        "to": "gather",
+        "kind": "yes",
+        "label": "yes: keep the brand",
+        "reqs": [
+          "logo-decision"
+        ],
+        "proof": [
+          {
+            "id": "logo-decision",
+            "ledger": "4lu",
+            "text": [
+              "the brand source is existing or none, and none",
+              "sets the brand-is-none condition"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandConditions",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "logo",
+        "to": "logo-job",
+        "kind": "no",
+        "label": "no logo: logo first",
+        "reqs": [
+          "intake-logo-first"
+        ],
+        "proof": [
+          {
+            "id": "intake-logo-first",
+            "ledger": "4lu",
+            "text": [
+              "with no brand, no concept starts until a logo",
+              "job is delivered and approved"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/brand-source.mjs brandStartProblems",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/brand-source.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "logo-job",
+        "to": "gather",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "gather",
+        "to": "enough",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "enough",
+        "to": "gather",
+        "kind": "loop",
+        "label": "reviewer says no: its gaps go back to the chat",
+        "reqs": [
+          "enough-loop"
+        ],
+        "proof": [
+          {
+            "id": "enough-loop",
+            "ledger": "4lq",
+            "text": [
+              "on a no, the reviewer's gaps go back to the chat",
+              "agent, which asks again"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "enough",
+        "to": "strategy",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "enough-decision"
+        ],
+        "proof": [
+          {
+            "id": "enough-decision",
+            "ledger": "4lq",
+            "text": [
+              "a second agent's yes or no on the brief decides",
+              "whether the chat hands over"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "intake-chat.ts marketingIntakeChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/services/",
+                  "intake-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/intake-gate.mjs signedIntakeProblems",
+                "test": "tools/visual-flow-intake.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "strategy",
+        "to": "council",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "council",
+        "to": "distinct",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "distinct",
+        "to": "council",
+        "kind": "loop",
+        "label": "a pair is named: back to drafting",
+        "reqs": [
+          "distinct-judge"
+        ],
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "distinct",
+        "to": "concepts",
+        "kind": "yes",
+        "label": "yes: five distinct",
+        "reqs": [
+          "distinct-judge"
+        ],
+        "proof": [
+          {
+            "id": "distinct-judge",
+            "ledger": "4ly",
+            "text": [
+              "a judge among the seats names any two of the",
+              "five that are the same design, and the council",
+              "goes back to drafting"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-distinct.ts readPairs"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "concepts",
+        "to": "council",
+        "kind": "loop",
+        "label": "concept refused: redraft",
+        "reqs": [
+          "concepts-loop"
+        ],
+        "proof": [
+          {
+            "id": "concepts-loop",
+            "ledger": "4kz",
+            "text": [
+              "a concept set with unfit concepts, open comments",
+              "or fewer than five approved is refused until",
+              "fixed or replaced"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs conceptLoopProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "concepts",
+        "to": "pictures",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pictures",
+        "to": "premium",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "premium",
+        "to": "pictures",
+        "kind": "loop",
+        "label": "not premium: made again",
+        "reqs": [
+          "pictures-loop"
+        ],
+        "proof": [
+          {
+            "id": "pictures-loop",
+            "ledger": "4kq",
+            "text": [
+              "a picture that is not premium cannot be chosen:",
+              "it returns"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs chosenProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "premium",
+        "to": "shortlist",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "pictures-loop"
+        ],
+        "proof": [
+          {
+            "id": "pictures-loop",
+            "ledger": "4kq",
+            "text": [
+              "a picture that is not premium cannot be chosen:",
+              "it returns"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-loop.mjs chosenProblems",
+                "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "shortlist",
+        "to": "pick",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pick",
+        "to": "motion-choice",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "motion-choice",
+        "to": "pay",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pay",
+        "to": "details",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "details",
+        "to": "build",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "build",
+        "to": "hosting",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "hosting",
+        "to": "host-grant",
+        "kind": "next",
+        "label": "after providers approve us",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "hosting",
+        "to": "guide-have",
+        "kind": "next",
+        "label": "today: until then",
+        "reqs": [
+          "guide-have"
+        ],
+        "proof": [
+          {
+            "id": "guide-have",
+            "ledger": "4mb",
+            "text": [
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "guide-have",
+        "to": "host-guide",
+        "kind": "yes",
+        "label": "yes: send it",
+        "reqs": [
+          "guide-have"
+        ],
+        "proof": [
+          {
+            "id": "guide-have",
+            "ledger": "4mb",
+            "text": [
+              "the provider is found from the domain's name",
+              "servers and the route and steps are chosen for",
+              "it"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/discover.ts",
+                  "marketingDiscover"
+                ],
+                "test": "packages/domain-connect/tests/discover.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide.ts",
+                  "marketingGuideByNameServers"
+                ],
+                "test": "packages/domain-connect/tests/guide.test.ts",
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/route.ts",
+                  "marketingRoute"
+                ],
+                "test": "packages/domain-connect/tests/route.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "guide-have",
+        "to": "guide-build",
+        "kind": "no",
+        "label": "no guide yet",
+        "reqs": [
+          "guide-build"
+        ],
+        "proof": [
+          {
+            "id": "guide-build",
+            "ledger": "4mb",
+            "text": [
+              "a provider with no guide gets one built from its",
+              "help pages, checked and kept"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mb: no code builds, checks or keeps a provider",
+              "guide yet"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "guide-build",
+        "to": "host-guide",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-guide",
+        "to": "host-ok",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-ok",
+        "to": "host-guide",
+        "kind": "loop",
+        "label": "wrong: the client is told what to fix",
+        "reqs": [
+          "verify-loop"
+        ],
+        "proof": [
+          {
+            "id": "verify-loop",
+            "ledger": "4mb",
+            "text": [
+              "records or site wrong: the client is told what",
+              "is wrong and does the step again"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/plain.ts",
+                  "marketingPlainProblems"
+                ],
+                "test": "packages/domain-connect/tests/plain.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "host-ok",
+        "to": "host-check",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "host-verify"
+        ],
+        "proof": [
+          {
+            "id": "host-verify",
+            "ledger": "4mb",
+            "text": [
+              "the agent checks the DNS records and the live",
+              "site and says what is wrong"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/site-deploy/src/resolve-check.ts",
+                  "recordProblems"
+                ],
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/live-check.ts liveCheck",
+                "test": "packages/site-deploy/tests/live.test.ts",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "host-grant",
+        "to": "host-set",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-set",
+        "to": "host-check",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-check",
+        "to": "host-revoke",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-revoke",
+        "to": "changes",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "changes",
+        "to": "adjust",
+        "kind": "yes",
+        "label": "yes",
+        "reqs": [
+          "changes-loop"
+        ],
+        "proof": [
+          {
+            "id": "changes-loop",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment is a logged patch round, flagged",
+              "past the limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-gates.mjs patchProblems",
+                "test": "tools/flow-gates.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "adjust",
+        "to": "changes",
+        "kind": "loop",
+        "label": "patch round done: client looks again",
+        "reqs": [
+          "changes-loop"
+        ],
+        "proof": [
+          {
+            "id": "changes-loop",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment is a logged patch round, flagged",
+              "past the limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-gates.mjs patchProblems",
+                "test": "tools/flow-gates.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "changes",
+        "to": "live",
+        "kind": "no",
+        "label": "no: final version agreed",
+        "reqs": [
+          "changes-loop"
+        ],
+        "proof": [
+          {
+            "id": "changes-loop",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment is a logged patch round, flagged",
+              "past the limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-gates.mjs patchProblems",
+                "test": "tools/flow-gates.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "live",
+        "to": "end",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "gather",
+        "to": "ok-brief",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "brand",
+        "to": "ok-brand",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "enough",
+        "to": "ok-review",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "logo-job",
+        "to": "ok-logo",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pictures",
+        "to": "ok-pictures",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "pick",
+        "to": "ok-pick",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "motion-choice",
+        "to": "ok-motion",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "details",
+        "to": "ok-copy",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "host-grant",
+        "to": "ok-grant",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "live",
+        "to": "ok-final",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "live",
+        "to": "ok-launch",
+        "kind": "approval",
+        "proof": [],
+        "state": "proven"
+      }
+    ]
+  },
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
@@ -940,6 +6023,23 @@
         "uae-market",
         "website-guide",
         "zernio"
+      ],
+      "websiteGuide": true
+    },
+    "arabic-editor": {
+      "agentFile": "agents/arabic-editor/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "arabic-editor",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "website-guide"
       ],
       "websiteGuide": true
     },
@@ -1017,6 +6117,25 @@
       ],
       "websiteGuide": true
     },
+    "cro-specialist": {
+      "agentFile": "agents/cro-specialist/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "cro-specialist",
+        "ai-search",
+        "app-marketing",
+        "compliance",
+        "design-foundations",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "uae-market",
+        "website-guide"
+      ],
+      "websiteGuide": true
+    },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
       "model": "claude-opus-5-5",
@@ -1083,6 +6202,24 @@
       ],
       "websiteGuide": true
     },
+    "gulf-reader": {
+      "agentFile": "agents/gulf-reader/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "gulf-reader",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "social-listening",
+        "taste",
+        "uae-market",
+        "website-guide"
+      ],
+      "websiteGuide": true
+    },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
       "model": "claude-sonnet-5-5",
@@ -1135,6 +6272,51 @@
         "measurement",
         "out-of-home",
         "platform-specs",
+        "uae-market",
+        "website-guide"
+      ],
+      "websiteGuide": true
+    },
+    "quality-reviewer": {
+      "agentFile": "agents/quality-reviewer/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "quality-reviewer",
+        "blender",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "ffmpeg",
+        "gemini",
+        "higgsfield",
+        "industry-playbooks",
+        "measurement",
+        "media-generation",
+        "out-of-home",
+        "platform-specs",
+        "taste",
+        "uae-market",
+        "video-editing",
+        "video-production",
+        "website-guide"
+      ],
+      "websiteGuide": true
+    },
+    "seo-specialist": {
+      "agentFile": "agents/seo-specialist/agent.md",
+      "model": "claude-sonnet-5-5",
+      "packs": [
+        "seo-specialist",
+        "ai-search",
+        "app-marketing",
+        "compliance",
+        "document-shapes",
+        "ecommerce",
+        "google-data",
+        "industry-playbooks",
+        "measurement",
+        "platform-specs",
+        "taste",
         "uae-market",
         "website-guide"
       ],
@@ -1205,6 +6387,23 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "arabic-editor": {
+      "id": "arabic-editor",
+      "path": "skills/arabic-editor",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 9,
+        "frameworks": 22,
+        "playbooks": 20,
+        "named": {
+          "count": 1,
+          "files": [
+            "library/m1/arabic-search-rules.md"
+          ]
         }
       }
     },
@@ -1290,6 +6489,28 @@
         "named": {
           "count": 0,
           "files": []
+        }
+      }
+    },
+    "cro-specialist": {
+      "id": "cro-specialist",
+      "path": "skills/cro-specialist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 28,
+        "playbooks": 22,
+        "named": {
+          "count": 3,
+          "files": [
+            [
+              "library/f5/",
+              "growthbook-decisions-bandits-holdouts.md"
+            ],
+            "library/f5/multivariate-and-bandits.md",
+            "playbooks/wireframe-and-component-rules.md"
+          ]
         }
       }
     },
@@ -1540,6 +6761,21 @@
         }
       }
     },
+    "gulf-reader": {
+      "id": "gulf-reader",
+      "path": "skills/gulf-reader",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 14,
+        "playbooks": 6,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "higgsfield": {
       "id": "higgsfield",
       "path": "skills/higgsfield",
@@ -1690,6 +6926,36 @@
         "checklists": 6,
         "frameworks": 18,
         "playbooks": 22,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "quality-reviewer": {
+      "id": "quality-reviewer",
+      "path": "skills/quality-reviewer",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 13,
+        "frameworks": 27,
+        "playbooks": 21,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "seo-specialist": {
+      "id": "seo-specialist",
+      "path": "skills/seo-specialist",
+      "exists": true,
+      "validation": "PASS",
+      "rules": {
+        "checklists": 2,
+        "frameworks": 33,
+        "playbooks": 34,
         "named": {
           "count": 0,
           "files": []
@@ -1871,105 +7137,105 @@
   },
   "gaps": [
     {
-      "step": "sign-up",
-      "gap": [
-        "4lm 1: no sign-up or service-pick code exists; the",
-        "website service is only a row in org/services.json"
-      ]
-    },
-    {
       "step": "intake",
       "gap": [
-        "the intake chat itself: no chat code in this repository;",
-        "the brief is a document an agent writes"
-      ]
-    },
-    {
-      "step": "intake",
-      "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "tools/visual-flow.mjs does not run this step",
+        "through the step loop; only static checks apply"
       ]
     },
     {
       "step": "strategy-chain",
       "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "council",
-      "gap": [
-        "4lm 3: one agent (the creative director, one model)",
-        "writes the concepts; no council or model mix exists"
-      ]
-    },
-    {
-      "step": "concepts",
-      "gap": [
-        "the 1 to 2 minute (5 at most) limit of 4lm 4: no timer",
-        "or limit on the concept step"
-      ]
-    },
-    {
-      "step": "motion-choice",
-      "gap": [
-        "4lm 6: website-motion is a make step; no question to the",
-        "client and no static, 3D or animated choice is recorded"
-      ]
-    },
-    {
-      "step": "payment",
-      "gap": [
-        "4lo: no payment code and no gate refuses the build or",
-        "the set before payment; only the order.paid flag of",
-        "tools/visual-flow.mjs, read by sendProblems for clean",
-        "pictures"
+        "tools/visual-flow.mjs does not run this step",
+        "through the step loop; only static checks apply"
       ]
     },
     {
       "step": "details",
       "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "tools/visual-flow.mjs does not run this step",
+        "through the step loop; only static checks apply"
       ]
     },
     {
       "step": "build",
       "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "tools/visual-flow.mjs does not run this step",
+        "through the step loop; only static checks apply"
       ]
     },
     {
       "step": "hosting",
+      "requirement": "hosting-connect",
+      "ledger": "4lo",
       "gap": [
-        "4lo: no hosting question, no connection code and no",
-        "record of the host (Cloudflare, a UAE registrar,",
-        "GoDaddy)"
+        "a way to connect and host on Cloudflare, a UAE",
+        "registrar, GoDaddy or other:",
+        "packages/site-deploy/src/connect.ts connectPath:",
+        "no code of the flow calls it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-grant",
+      "ledger": "4mb",
+      "gap": [
+        "the client presses one link and grants access",
+        "(Domain Connect, OAuth, scoped token, invite or",
+        "manual steps), with a scope and an expiry:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingOpenGrant: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-set",
+      "ledger": "4mb",
+      "gap": [
+        "the agent changes DNS and hosting only through",
+        "an active grant, every change logged:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingRecordChange: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "guide-build",
+      "ledger": "4mb",
+      "gap": [
+        "4mb: no code builds, checks or keeps a provider",
+        "guide yet"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-revoke",
+      "ledger": "4mb",
+      "gap": [
+        "the grant is revoked or left to expire when the",
+        "job is delivered:",
+        "packages/domain-connect/src/check.ts",
+        "marketingCloseGrant: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {
       "step": "adjustments",
+      "requirement": "adjust-chat",
+      "ledger": "4lo",
       "gap": [
-        "4lo: no adjustment loop in the chat; patch rounds are",
-        "logged on a step record (patchProblems) and change-order",
-        "is a scope change, not a chat fix"
+        "4lo: the client asks on a job-page form",
+        "(askChange), not in the chat, and no code has an",
+        "agent make the fix"
       ]
     },
     {
       "step": "live-deploy",
       "gap": [
-        "the deploy itself: nothing in tools/ publishes the site;",
-        "website-launch is a signed record"
-      ]
-    },
-    {
-      "step": "live-deploy",
-      "gap": [
-        "tools/visual-flow.mjs does not run this step through the",
-        "step loop; only static checks apply"
+        "tools/visual-flow.mjs does not run this step",
+        "through the step loop; only static checks apply"
       ]
     },
     {
@@ -1996,43 +7262,49 @@
     {
       "pack": "external/explainer-default",
       "gap": [
-        "a role loads skills/external/explainer-default, which",
-        "org/packs.json does not list: not validated"
+        "a role loads skills/external/explainer-default,",
+        "which org/packs.json does not list: not",
+        "validated"
       ]
     },
     {
       "pack": "external/explainer-engaging",
       "gap": [
-        "a role loads skills/external/explainer-engaging, which",
-        "org/packs.json does not list: not validated"
+        "a role loads skills/external/explainer-engaging,",
+        "which org/packs.json does not list: not",
+        "validated"
       ]
     },
     {
       "pack": "external/explainer-high-energy",
       "gap": [
-        "a role loads skills/external/explainer-high-energy,",
-        "which org/packs.json does not list: not validated"
+        "a role loads",
+        "skills/external/explainer-high-energy, which",
+        "org/packs.json does not list: not validated"
       ]
     },
     {
       "pack": "external/lottiefiles-motion-design",
       "gap": [
-        "a role loads skills/external/lottiefiles-motion-design,",
-        "which org/packs.json does not list: not validated"
+        "a role loads skills/external/",
+        "lottiefiles-motion-design, which org/packs.json",
+        "does not list: not validated"
       ]
     },
     {
       "pack": "external/product-launch-motion",
       "gap": [
-        "a role loads skills/external/product-launch-motion,",
-        "which org/packs.json does not list: not validated"
+        "a role loads",
+        "skills/external/product-launch-motion, which",
+        "org/packs.json does not list: not validated"
       ]
     },
     {
       "pack": "external/sound-effects",
       "gap": [
-        "a role loads skills/external/sound-effects, which",
-        "org/packs.json does not list: not validated"
+        "a role loads skills/external/sound-effects,",
+        "which org/packs.json does not list: not",
+        "validated"
       ]
     }
   ]

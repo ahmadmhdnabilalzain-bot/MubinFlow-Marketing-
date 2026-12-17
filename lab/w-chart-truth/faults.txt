@@ -1,0 +1,31 @@
+== baseline
+flow map is current
+== fault 1: delete the export councilProblems
+PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
+PROBLEM step council: requirement council-mix: tools/lib/order-wiring.mjs councilProblems: tools/lib/order-wiring.mjs does not export councilProblems
+PROBLEM step council: gate councilProblems is not exported by tools/lib/order-wiring.mjs
+-- removed:
+flow map is current
+== fault 2: rename the test that proves payProblems
+PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
+PROBLEM step council: requirement council-mix: tools/lib/order-wiring.mjs councilProblems: test file tools/order-wiring.test.mjs is missing
+PROBLEM step concepts: requirement concepts-time: tools/lib/order-wiring.mjs councilProblems: test file tools/order-wiring.test.mjs is missing
+-- removed:
+flow map is current
+== fault 5: a graph element: unexport chosenProblems (premium loop)
+PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
+PROBLEM graph premium: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+PROBLEM graph premium to pictures: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+PROBLEM graph premium to shortlist: requirement pictures-loop: tools/lib/step-loop.mjs chosenProblems: tools/lib/step-loop.mjs does not export chosenProblems
+-- removed:
+flow map is current
+== fault 6: a function nothing calls (unwired) is a gap, not proof
+11
+== fault 3: edit flow.json by hand
+PROBLEM docs/flow-map/flow.json differs from what the code gives: run node tools/flow-map.mjs
+-- regenerated:
+flow map is current
+== fault 4: edit index.html by hand
+PROBLEM docs/flow-map/index.html differs from docs/flow-map/flow.json: run node tools/flow-map-html.mjs
+-- regenerated:
+flow map page is current
