@@ -30,8 +30,9 @@ faults, live run output path, cost, what is left.
 
 # w-gemini-cache: pay the cached rate wherever the bytes repeat
 
-Start after the lead's message that the Neon switch (LEDGER 4mk) has
-landed on `claude/keen-hawking-l3f8cw`; merge it first.
+The Neon switch (LEDGER 4mk) has landed on
+`claude/keen-hawking-l3f8cw` (21bce6071). The Gemini relay is closed
+(status 423); ask the lead to open it for your live run only.
 
 ## What the lead measured (17 Dec)
 
@@ -74,7 +75,27 @@ landed on `claude/keen-hawking-l3f8cw`; merge it first.
    Tests: a planted answer with cached tokens is priced at the cached
    rate and logged; remove the cached row from the fixture and see the
    test fail.
-4. Live proof on Neon, same day: one council run for the invented
+4. Thinking limit. Neon spent about 9,900 thinking tokens on one
+   small review (lab/lead-neon/run.md): USD 0.23 against 0.02 on
+   Carbon. Set a thinking budget on review, judge and gate calls,
+   from one setting in org/runtime.json; a test fails if a review
+   call goes out without it.
+5. The meter tells the truth (owner: "i need to know the actual cost
+   first properly"):
+   - a write-ahead "pending" line before every paid call, closed by
+     the answer line, so a killed run leaves a record;
+   - a call that ends in 524, 5xx, a time-out or an abort is logged
+     at its full likely cost (prompt plus the call's output limit),
+     never "unknown"; Google keeps generating after the relay gives up;
+   - the job cap holds against that full likely cost, so a call whose
+     worst case passes the cap is refused before it is sent
+     (lab/lead-neon: an estimate of 0.11 let a 0.23 call pass a 0.20
+     cap);
+   - a test fails if code in packages/*/src, tools or apps reaches a
+     relay host or generativelanguage outside the gated wrappers, or
+     if a live test reads an API key itself.
+   Plant each fault, see it fail, remove it.
+6. Live proof on Neon, same day: one council run for the invented
    physio clinic (as `lab/w-council` did). File its usage.jsonl and a
    short table: calls, input, cached, cost, against the 10% baseline.
    Budget: at most USD 1.50 for the run; stop and report past it.
