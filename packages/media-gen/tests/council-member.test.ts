@@ -23,6 +23,16 @@ describe("the Gemini council member", () => {
     expect(s.seen[0]!.url).toContain(`${RELAY}/generativelanguage`);
     expect(s.seen[0]!.headers["x-goog-api-key"]).toBeUndefined();
   });
+  it("never sends a call without the thinking and output limits",
+    async () => {
+      const s = scripted(() => reply);
+      const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,
+        relay: RELAY, job: "INT-council" });
+      await m.ask(ask());
+      const g = JSON.parse(s.seen[0]!.body ?? "{}").generationConfig;
+      expect(g.thinkingConfig.thinkingLevel).toBeTruthy();
+      expect(g.maxOutputTokens).toBeGreaterThan(0);
+    });
   it("throws with the provider's words when no answer comes", async () => {
     const s = scripted(() => json(401, {}));
     const m = marketingGeminiCouncilMember({ id: "gemini", http: s.http,

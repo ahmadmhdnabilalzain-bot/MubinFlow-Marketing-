@@ -37,6 +37,10 @@ const RUNPOD_FREE = /\/(cancel|status|health|stream|purge-queue)\b/;
 export const IMAGE_TOKENS = { "1K": 1120, "2K": 1680, "4K": 3780,
   "8K": 11340 };
 const DEFAULT_OUT_TOKENS = 2000;
+/** The most a Gemini text call may write when the request sets no
+ * `maxOutputTokens`: thinking counts in it. The cap is held against
+ * this, never against the 2000 a typical answer is guessed at. */
+export const MAX_OUT_TOKENS = 65_536;
 const IMAGE_PART_TOKENS = 1120;
 
 export const priceRow = (key) => PRICES[key] ?? null;
@@ -113,10 +117,10 @@ function googleOut(r, model) {
     const size = cfg.imageConfig?.imageSize ?? "1K";
     const images = cfg.candidateCount ?? 1;
     return { image: (IMAGE_TOKENS[size] ?? IMAGE_TOKENS["1K"]) * images,
-      text: 500, images };
+      text: 500, worst: 500, images };
   }
   return { image: 0, text: cfg.maxOutputTokens ?? DEFAULT_OUT_TOKENS,
-    images: 0 };
+    worst: cfg.maxOutputTokens ?? MAX_OUT_TOKENS, images: 0 };
 }
 
 function googleEstimate(r, model) {
@@ -134,8 +138,15 @@ function googleEstimate(r, model) {
     + o.text * priceRow(outText).micros
     + (o.image ? o.image * priceRow(`google/${model}:out-image`).micros
       : 0);
-  return { micros, units: { tokensIn: t, tokensOut: o.text + o.image,
-    images: o.images }, rows, basis: "estimate" };
+  // the worst case: the whole prompt, then the output limit, thinking
+  // included (Google goes on writing after the relay gives up)
+  const worstMicros = t * priceRow(rows[0]).micros
+    + o.worst * priceRow(outText).micros
+    + (o.image ? o.image * priceRow(`google/${model}:out-image`).micros
+      : 0);
+  return { micros, worstMicros, units: { tokensIn: t,
+    tokensOut: o.text + o.image, images: o.images }, rows,
+  basis: "estimate" };
 }
 
 const minutes = (ms) => Math.max(ms / 60000, 1);
@@ -199,10 +210,11 @@ export function estimateCall(r) {
   return { ...e, model };
 }
 
-/** The number to hold a cap against: the estimate, or the provider's
+/** The number to hold a cap against: the worst case (the whole
+ * prompt and the output limit), else the estimate, else the provider's
  * fallback when no price row is known (a call is never held at 0). */
 export function capMicros(e, provider) {
-  return e.micros ?? FALLBACK_MICROS[provider];
+  return e.worstMicros ?? e.micros ?? FALLBACK_MICROS[provider];
 }
 
 function googleActual(r, e, j) {
@@ -213,22 +225,27 @@ function googleActual(r, e, j) {
     .filter((d) => d.modality === "IMAGE")
     .reduce((a, d) => a + (d.tokenCount ?? 0), 0);
   const outAll = (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0);
+  // tool-use prompt tokens (search, fetch) are input tokens
+  const promptAll = (u.promptTokenCount ?? 0)
+    + (u.toolUsePromptTokenCount ?? 0);
   const inRow = priceRow(`google/${model}:in`);
   const outRow = priceRow(`google/${model}:out`)
     ?? priceRow(`google/${model}:out-text`);
-  if (!inRow || !outRow) return { units: { tokensIn: u.promptTokenCount,
+  if (!inRow || !outRow) return { units: { tokensIn: promptAll,
     tokensOut: outAll }, micros: null };
   const imgRow = priceRow(`google/${model}:out-image`);
   // tokens read from the cache are priced at the cached row, when the
   // table holds one; the rest of the prompt at the input row
   const cacheRow = priceRow(`google/${model}:cached`);
-  const cached = cacheRow ? Math.min(u.cachedContentTokenCount ?? 0,
-    u.promptTokenCount ?? 0) : 0;
-  const micros = ((u.promptTokenCount ?? 0) - cached) * inRow.micros
+  const seen = Math.min(u.cachedContentTokenCount ?? 0, promptAll);
+  const cached = cacheRow ? seen : 0;
+  const micros = (promptAll - cached) * inRow.micros
     + cached * (cacheRow?.micros ?? 0) + (outAll - image) * outRow.micros
     + (imgRow ? image * imgRow.micros : 0);
-  return { micros, units: { tokensIn: u.promptTokenCount,
-    tokensOut: outAll, ...(image ? { imageTokens: image } : {}) } };
+  return { micros, units: { tokensIn: promptAll, tokensOut: outAll,
+    ...(seen ? { cachedTokens: seen } : {}),
+    ...(image ? { imageTokens: image } : {}) },
+  rows: [...e.rows, ...(cached ? [`google/${model}:cached`] : [])] };
 }
 
 function parseJson(buf) {

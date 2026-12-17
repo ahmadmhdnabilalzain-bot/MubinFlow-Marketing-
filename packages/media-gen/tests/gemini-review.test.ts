@@ -32,12 +32,54 @@ describe("a review from Gemini 4 Neon", () => {
       expect(b.system_instruction.parts[0].text)
         .toBe("You are the director.");
       const ps = b.contents[0].parts;
-      expect(ps[0]).toEqual({ text: "Judge these." });
-      expect(ps[1].inline_data.mime_type).toBe("image/jpeg");
-      expect(ps[1].inline_data.data).toBe("AQID");
-      expect(ps[2].inline_data.mime_type).toBe("audio/wav");
+      // the files that repeat first, the question that changes last
+      expect(ps[0].inline_data.mime_type).toBe("image/jpeg");
+      expect(ps[0].inline_data.data).toBe("AQID");
+      expect(ps[1].inline_data.mime_type).toBe("audio/wav");
+      expect(ps[2]).toEqual({ text: "Judge these." });
       expect(r).toMatchObject({ ok: true, text: "Ranked: r2.",
         inputTokens: 1000, outputTokens: 200, thoughtTokens: 300 });
+    });
+  it("limits thinking and output on every call, from the one file",
+    async () => {
+      const s = scripted(() => answer("ok"));
+      await geminiReview({ http: s.http, key: "" },
+        { system: "s", task: "t" });
+      const lim = JSON.parse(readFileSync(path.join(__dirname, "..", "..",
+        "..", "org", "gemini-limits.json"), "utf8"));
+      expect(body(s.seen[0]!).generationConfig).toEqual({
+        thinkingConfig: { thinkingLevel: lim.thinkingLevel },
+        maxOutputTokens: lim.maxOutputTokens });
+      expect(lim.thinkingLevel).toMatch(/^(low|medium|high|xhigh)$/);
+    });
+  it("two reviews of one picture set share all but the question",
+    async () => {
+      const s = scripted(() => answer("ok"));
+      const c = { http: s.http, key: "" };
+      const files = [PIC, { name: "r2.png", bytes: new Uint8Array(900)
+        .fill(7) }];
+      await geminiReview(c, { system: "Role.", task: "Is r1 on brief?",
+        files });
+      await geminiReview(c, { system: "Role.", task: "Which is boldest, "
+        + "and why?", files });
+      const [a = "", b = ""] = s.seen.map((q) => q.body ?? "");
+      const stable = a.indexOf('"text":"Is r1');
+      let n = 0;
+      while (a[n] === b[n]) n += 1;
+      // everything before the question is the same bytes
+      expect(n).toBeGreaterThanOrEqual(stable);
+    });
+  it("prices cached tokens at the cached rate and counts tool-use input",
+    async () => {
+      const s = scripted(() => answer("ok", { promptTokenCount: 1000,
+        toolUsePromptTokenCount: 500, cachedContentTokenCount: 1200,
+        candidatesTokenCount: 100 }));
+      const r: any = await geminiReview({ http: s.http, key: "" },
+        { system: "s", task: "t" });
+      expect(r.inputTokens).toBe(1500);
+      expect(r.cachedTokens).toBe(1200);
+      expect(r.costUsd).toBeCloseTo(300 * 3e-6 + 1200 * 0.15e-6
+        + 100 * 15e-6, 9);
     });
   it("prices input at 3 and output with thinking at 15 a million",
     async () => {

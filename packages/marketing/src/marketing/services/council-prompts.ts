@@ -171,6 +171,28 @@ export function draftPrompt(i: MarketingCouncilInput,
     .join("\n");
 }
 
+/** A draft as the reviewers see it: a neutral label, no drafter. It
+ * opens with the same packet as rounds 1 and 2, so a member's cache
+ * reads that block again; what changes (the drafts, the question)
+ * comes after it. */
+export function reviewPrompt(i: MarketingCouncilInput,
+  kept: MarketingBrandKept, shown: { label: string;
+    draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
+  const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
+    ({ label, ...c }));
+  const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
+  return [packet(i, kept, reads), "",
+    data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
+    "", ...(reads ? [`The drafts cite: ${cited.join(", ")}.`, ""] : []),
+    `Round 3, cross-review. Back the best ${backs} drafts, best`,
+    `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
+    "ones as a set: whole designs that differ from each other, bold,",
+    "right for the client, totally different (no two share a statement,",
+    "idea or belief), no screen in more than two. Answer",
+    `{"backs": [${backs} labels], "comment": a paragraph of at most`,
+    "80 words}."].join("\n");
+}
+
 /** The core as a reviewer sees it: the never list and the cited items. */
 function reviewCore(i: MarketingCouncilInput, drafts: MarketingCouncilDraft[],
   reads: boolean): string {
@@ -185,20 +207,6 @@ function reviewCore(i: MarketingCouncilInput, drafts: MarketingCouncilDraft[],
 const hidden = (shown: { label: string; draft: MarketingCouncilDraft }[]) =>
   shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
-
-/** A draft as the reviewers see it: a neutral label, no drafter. */
-export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
-  draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
-  return [reviewCore(i, shown.map((x) => x.draft), reads), "",
-    data("drafts, drafter hidden", JSON.stringify(hidden(shown), null, 1)),
-    "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
-    `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
-    "ones as a set: whole designs that differ from each other, bold,",
-    "right for the client, totally different (no two share a statement,",
-    "idea or belief), no screen in more than two. Answer",
-    `{"backs": [${backs} labels], "comment": a paragraph of at most`,
-    "80 words}."].join("\n");
-}
 
 /** The review of refill drafts only: each is backed or rejected. */
 export function refillReviewPrompt(i: MarketingCouncilInput, shown: {

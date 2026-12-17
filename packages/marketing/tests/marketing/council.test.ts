@@ -56,6 +56,20 @@ describe("the council's happy path", () => {
     const p = m[0]!.calls.find((c) => c.phase === "review")!.prompt;
     expect(p).not.toMatch(/alpha-\d|beta-\d|gamma-\d|"drafter"|"id"/);
   });
+  it("opens rounds 1, 2 and 3 with the same block, for the cache",
+    async () => {
+      const m = three();
+      await run(m);
+      for (const seat of m) {
+        const [one, two, three3] = ["brainstorm", "draft", "review"]
+          .map((ph) => seat.calls.find((c) => c.phase === ph)!.prompt);
+        // the packet is the block before round 1's question
+        const stable = one!.slice(0, one!.indexOf("\n\nRound 1"));
+        expect(stable.length).toBeGreaterThan(500);
+        expect(two!.startsWith(stable)).toBe(true);
+        expect(three3!.startsWith(stable)).toBe(true);
+      }
+    });
   it("shows the bench no hint of which set is which", async () => {
     const m = three();
     await run(m);

@@ -14,7 +14,9 @@ import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
 import { GOOGLE_BASE } from "./google-common";
+import { reviewConfig, type SentRequest } from "./review-config";
 import { type PriceTable, priceOf } from "./prices";
+import { GOOGLE_USAGE_PRICES } from "./prices-google-text";
 import { viaRelay } from "./relay";
 import type { Failure, Http } from "./types";
 
@@ -47,13 +49,15 @@ const MIMES: Record<string, string> = {
 
 /** One file to look at or hear. */
 export type ReviewFile = { name: string; bytes: Uint8Array };
-export type ReviewContext = { http: Http; key: string; relay?: string };
+export type ReviewContext = { http: Http; key: string; relay?: string;
+  now?: () => number };
 export type ReviewInput = {
   system: string; task: string; files?: ReviewFile[];
 };
 export type ReviewResult = {
   ok: true; text: string; model: string; inputTokens: number;
-  outputTokens: number; thoughtTokens: number; costUsd: number;
+  outputTokens: number; thoughtTokens: number; cachedTokens: number;
+  costUsd: number;
 } | Failure;
 
 /** The media type of a file name, or null when it is not accepted. */
@@ -62,9 +66,11 @@ export function reviewMime(name: string): string | null {
   return MIMES[ext] ?? null;
 }
 
-/** The request parts, or the reason the files cannot go. */
+/** The request parts, or the reason the files cannot go. The bytes
+ * that repeat come first (the files), the question that changes comes
+ * last, so Gemini's cache reads the files whatever is asked. */
 function parts(i: ReviewInput): object[] | Failure {
-  const out: object[] = [{ text: i.task }];
+  const out: object[] = [];
   let size = i.system.length + i.task.length;
   for (const f of i.files ?? []) {
     const mime = reviewMime(f.name);
@@ -75,9 +81,15 @@ function parts(i: ReviewInput): object[] | Failure {
     size += data.length;
     out.push({ inline_data: { mime_type: mime, data } });
   }
-  return size > REVIEW_REQUEST_LIMIT - 8192 ? refuse("gemini takes 20 MB "
-    + "a request inline: the files and text are too large") : out;
+  if (size > REVIEW_REQUEST_LIMIT - 8192) return refuse("gemini takes "
+    + "20 MB a request inline: the files and text are too large");
+  out.push({ text: i.task });
+  return out;
 }
+
+/** The requests of the last minutes, for the cache-or-thinking choice. */
+const sent: SentRequest[] = [];
+const KEEP = 8;
 
 /** Asks Gemini 4 Neon once and returns its answer with the cost. */
 export async function geminiReview(c: ReviewContext, i: ReviewInput):
@@ -87,6 +99,11 @@ Promise<ReviewResult> {
   if (!Array.isArray(p)) return p;
   const base = `${GOOGLE_BASE}/models/${GEMINI_REVIEW_MODEL}`
     + ":generateContent";
+  const now = (c.now ?? Date.now)();
+  const pick = reviewConfig(GEMINI_REVIEW_MODEL, i.system, p, sent, now);
+  sent.push({ at: now, model: GEMINI_REVIEW_MODEL, system: i.system,
+    parts: p });
+  if (sent.length > KEEP) sent.shift();
   let res;
   try {
     res = await c.http({ method: "POST",
@@ -96,7 +113,8 @@ Promise<ReviewResult> {
         ...(c.relay === undefined ? { "x-goog-api-key": c.key } : {}) },
       body: JSON.stringify({
         system_instruction: { parts: [{ text: i.system }] },
-        contents: [{ role: "user", parts: p }] }) });
+        contents: [{ role: "user", parts: p }],
+        generationConfig: pick.config }) });
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");
@@ -124,13 +142,20 @@ function read(body: Uint8Array): ReviewResult {
   const u = j.usageMetadata;
   if (typeof u?.promptTokenCount !== "number") return providerWords(
     "google: the answer had no token counts, so no cost");
-  const inputTokens: number = u.promptTokenCount;
+  // tool-use prompt tokens are input; tokens read from the cache are
+  // priced at the cached row (the table of the usage meter)
+  const inputTokens: number = u.promptTokenCount
+    + (u.toolUsePromptTokenCount ?? 0);
+  const cached: number = Math.min(u.cachedContentTokenCount ?? 0,
+    inputTokens);
   const thoughtTokens: number = u.thoughtsTokenCount ?? 0;
   const outputTokens: number = u.candidatesTokenCount ?? 0;
   const m = GEMINI_REVIEW_MODEL;
-  const micros = priceOf(GEMINI_REVIEW_PRICES, `${m}:in`, inputTokens)
+  const micros = priceOf(GEMINI_REVIEW_PRICES, `${m}:in`,
+    inputTokens - cached)
+    + priceOf(GOOGLE_USAGE_PRICES, `${m}:cached`, cached)
     + priceOf(GEMINI_REVIEW_PRICES, `${m}:out`,
       outputTokens + thoughtTokens);
   return { ok: true, text, model: m, inputTokens, outputTokens,
-    thoughtTokens, costUsd: micros / 1_000_000 };
+    thoughtTokens, cachedTokens: cached, costUsd: micros / 1_000_000 };
 }
