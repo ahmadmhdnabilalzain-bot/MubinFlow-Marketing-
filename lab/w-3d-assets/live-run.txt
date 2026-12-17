@@ -1,0 +1,76 @@
+live run 2026-12-17: node tools/asset-3d.mjs all
+built perfume-plinth: 1796 tris, 219548 B
+built cosmetic-jar-plinth: 1536 tris, 179296 B
+built watch-plinth: 2412 tris, 220268 B
+built gift-box-plinth: 2460 tris, 238872 B
+built mabkhara-plinth: 1664 tris, 110244 B
+built serum-dropper-plinth: 1376 tris, 168644 B
+built knot-form: 5472 tris, 191728 B
+built stacked-rings: 10080 tris, 240012 B
+built faceted-gem: 272 tris, 20856 B
+built triple-arch: 1212 tris, 119576 B
+built orbit-form: 7200 tris, 244876 B
+built coffee-cup-saucer: 1568 tris, 47852 B
+built dallah-pot: 2880 tris, 129948 B
+built date-bowl: 3600 tris, 121436 B
+built croissant: 3240 tris, 161012 B
+built cafe-table: 480 tris, 94364 B
+built coffee-bags: 3816 tris, 490684 B
+built floor-lamp: 528 tris, 80244 B
+built woven-stool: 352 tris, 153916 B
+built potted-plant: 2372 tris, 146888 B
+built pendant-cluster: 1704 tris, 113536 B
+built phone-stand: 1420 tris, 190900 B
+built laptop-open: 1476 tris, 269564 B
+built tablet-stand: 1764 tris, 233812 B
+built earbuds-case: 2832 tris, 77308 B
+built smart-speaker: 576 tris, 153732 B
+built mashrabiya-panel: 1704 tris, 262168 B
+built arch-gateway: 580 tris, 64688 B
+built wind-tower: 1816 tris, 186904 B
+built dome-pavilion: 1632 tris, 44780 B
+built tower-trio: 312 tris, 48032 B
+built env-studio: 3812 tris, 200388 B
+built env-desert-dusk: 11560 tris, 378816 B
+built env-coast: 4264 tris, 326448 B
+built env-city-night: 5908 tris, 599908 B
+built env-interior: 9436 tris, 642116 B
+rendered perfume-plinth
+rendered cosmetic-jar-plinth
+rendered watch-plinth
+rendered gift-box-plinth
+rendered mabkhara-plinth
+rendered serum-dropper-plinth
+rendered knot-form
+rendered stacked-rings
+rendered faceted-gem
+rendered triple-arch
+rendered orbit-form
+rendered coffee-cup-saucer
+rendered dallah-pot
+rendered date-bowl
+rendered croissant
+rendered cafe-table
+rendered coffee-bags
+rendered floor-lamp
+rendered woven-stool
+rendered potted-plant
+rendered pendant-cluster
+rendered phone-stand
+rendered laptop-open
+rendered tablet-stand
+rendered earbuds-case
+rendered smart-speaker
+rendered mashrabiya-panel
+rendered arch-gateway
+rendered wind-tower
+rendered dome-pavilion
+rendered tower-trio
+rendered env-studio
+rendered env-desert-dusk
+rendered env-coast
+rendered env-city-night
+rendered env-interior
+
+ffprobe loop durations (s):
+     36 12.000000
