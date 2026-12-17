@@ -24,6 +24,9 @@ export type ChangeRequest = {
   recordType?: string; value?: string;
 };
 export type Decision = { ok: true } | { ok: false; refusal: string };
+/** A stricter rule a caller adds on top of the gate: a reason to
+ * refuse, or nothing. It can only narrow what the grant allows. */
+export type ExtraRule = (c: ChangeRequest) => string | undefined;
 
 const NEED: Record<MarketingDnsChangeKind, MarketingGrantScope> = {
   "record-set": "records", "record-remove": "records",
@@ -86,7 +89,7 @@ function recordRefusal(c: ChangeRequest) {
 
 /** May the agent make this change under this grant, now? */
 export function marketingAuthorise(
-  g: MarketingHostGrant, c: ChangeRequest, now: Date,
+  g: MarketingHostGrant, c: ChangeRequest, now: Date, extra?: ExtraRule,
 ): Decision {
   const s = marketingGrantState(g, now);
   if (s !== "active") return { ok: false, refusal: `the grant is ${s}` };
@@ -101,15 +104,16 @@ export function marketingAuthorise(
     const why = recordRefusal(c);
     if (why) return { ok: false, refusal: why };
   }
-  return { ok: true };
+  const more = extra?.(c);
+  return more ? { ok: false, refusal: more } : { ok: true };
 }
 
 /** The decision, written as the next line of the change log. */
 export function marketingRecordChange(
   log: readonly MarketingDnsChange[], g: MarketingHostGrant,
-  c: ChangeRequest, now: Date,
+  c: ChangeRequest, now: Date, extra?: ExtraRule,
 ): { log: MarketingDnsChange[]; decision: Decision } {
-  const decision = marketingAuthorise(g, c, now);
+  const decision = marketingAuthorise(g, c, now, extra);
   const mine = log.filter((l) => l.grant === g.id);
   const entry = MarketingDnsChange.parse({
     grant: g.id, jobNumber: g.jobNumber, seq: mine.length + 1,

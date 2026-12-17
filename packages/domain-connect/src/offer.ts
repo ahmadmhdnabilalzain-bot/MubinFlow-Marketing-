@@ -31,8 +31,6 @@ export function marketingOffer(
   const now: Offer[] = [];
   if (provider.id === "cloudflare") now.push({ method: "scoped-token",
     note: "a token you create from our pre-filled link, DNS edit, expiring" });
-  if (provider.id === "godaddy") now.push({ method: "delegate-invite",
-    note: "GoDaddy's Delegate Access: you invite us, and can remove us" });
   now.push(guide);
   return { now, afterTemplate: dcOffered
     ? `${provider.name} offers Domain Connect: one link and one approval`

@@ -17,6 +17,8 @@ import type { MarketingStoreOps } from "../ports/store";
 import { marketingStartJobStep, type MarketingJobEnv } from "./job";
 import { marketingAskAdjustment, marketingRecordHosting }
   from "./job-launch";
+import { marketingStepAgent, type MarketingStepAgent }
+  from "./step-agents";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Env = MarketingJobEnv;
@@ -115,7 +117,8 @@ export type MarketingHostingAnswer = { host: MarketingHostChoice;
  * files no domain and returns the steps to buy one. */
 export async function marketingHostingAnswered(env: Env, client: string,
   job: string, by: MarketingJobBy, a: MarketingHostingAnswer):
-  A<{ steps: readonly { id: string; en: string }[] }> {
+  A<{ steps: readonly { id: string; en: string }[];
+    receivedBy: MarketingStepAgent }> {
   if (!MARKETING_HOST_CHOICES.includes(a.host)) {
     return marketingRefuse("bad-host", "that host is not one we know");
   }
@@ -127,8 +130,8 @@ export async function marketingHostingAnswered(env: Env, client: string,
     host: a.host, registrar: a.registrar || "not yet chosen",
     ...(none || !a.domain ? {} : { domain: a.domain }),
     dnsHolder: a.dnsHolder, at: env.now(), by });
-  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [] })
-    : r;
+  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [],
+    receivedBy: marketingStepAgent("hosting-answer") }) : r;
 }
 
 /** The client asks for a change: the round is recorded, and its one
