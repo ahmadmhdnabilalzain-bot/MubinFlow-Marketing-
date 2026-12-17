@@ -4,19 +4,21 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/marketing/tests/marketing/no-refund.test.ts: no tool, action, port call, billing service or source defines or calls a refund or credit",
-      "packages/contract/tests/marketing-product-billing.test.ts: a charge holds no refund list and is never refunded",
-      "packages/contract/tests/marketing-product-round5.test.ts: a dropped piece is replaced, never refunded",
-      "packages/engine/tests/marketing/proposal.test.ts: a change order never pays money back",
-      "packages/marketing/tests/marketing/services/paid-request.test.ts: the paid selection is sealed, never changed, and delivery reads it",
-      "packages/marketing/tests/marketing/services/billing-more.test.ts: a provider's reversal is only a notice",
-      "packages/signup/tests/terms-plain.test.ts: terms missing a plain point refuse sign-up",
-      "apps/web/tests/terms-plain.test.ts: every plain point in English and Arabic",
-      "packages/host-prod/tests/hw1.test.ts: service terms are set only with every plain point, en and ar",
+      "packages/marketing/tests/marketing/no-refund.test.ts",
+      "packages/contract/tests/marketing-product-billing.test.ts",
+      "packages/contract/tests/marketing-product-round5.test.ts",
+      "packages/engine/tests/marketing/proposal.test.ts",
+      "packages/marketing/tests/marketing/services/paid-request.test.ts",
+      "packages/marketing/tests/marketing/services/billing-more.test.ts",
+      "packages/signup/tests/terms-plain.test.ts",
+      "apps/web/tests/terms-plain.test.ts",
+      "packages/host-prod/tests/hw1.test.ts",
       "packages/marketing/src/marketing/services/paid-request.ts",
       "packages/signup/src/terms-plain.ts",
-      "lab/w-no-refunds/README.md"
+      "lab/w-no-refunds/README.md",
+      "lab/w-no-refunds/planted-faults.txt",
+      "lab/w-no-refunds/live-run.txt"
     ],
-    "fix": "The lead files the Arabic review record of signup.terms with tools/arabic-gate.mjs (the checkers are not on the worker's machine); until then the Arabic shows in English"
+    "fix": "The lead files the Arabic record of signup.terms (arabic-gate)"
   }
 ]

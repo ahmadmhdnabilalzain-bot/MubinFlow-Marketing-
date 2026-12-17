@@ -31,10 +31,13 @@ AssertionError: expected [ Array(1) ] to deeply equal []
  Test Files  1 passed (1)
       Tests  5 passed (5)
 
-=== PLANT: a refund choice for a dropped piece
- Test Files  1 passed (1)
-      Tests  109 passed (109)
---- removed: 1 files differ from commit
+=== PLANT: a refund choice for a dropped piece (second run, test tightened)
+     × refuses a refund choice, with or without its refund fields 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing-product-round5.test.ts > dropped piece decision > refuses a refund choice, with or without its refund fields
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 108 passed (109)
  Test Files  1 passed (1)
       Tests  109 passed (109)
 
