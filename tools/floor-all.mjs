@@ -13,6 +13,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashedPictures } from './check-visual-evidence.mjs';
+import {
+  ensureReferences, evidencePictures,
+} from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
@@ -64,15 +67,19 @@ export function picturesOf(kind, evidence, base = root) {
   return { pictures: out, evidence: seen };
 }
 
-async function main(argv) {
+export async function main(argv) {
   const a = parseArgs(argv);
+  const ev = evidenceNow();
+  await ensureReferences({ pack: ['creative-director'],
+    guidelines: true, evidence: true, pictures: evidencePictures(ev,
+      referencesOf(a.kind), root) });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
   const seat = seatModel();
-  const { pictures, evidence } = picturesOf(a.kind, evidenceNow());
+  const { pictures, evidence } = picturesOf(a.kind, ev);
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: a.job, step: 'floor-all',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,

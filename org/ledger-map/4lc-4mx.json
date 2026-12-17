@@ -636,8 +636,12 @@
   {
     "id": "4ny",
     "class": "rule",
-    "grade": "partial",
-    "evidence": ["tools/references.test.mjs"],
-    "fix": "w-references-wired: gates and judges fetch or refuse"
+    "grade": "enforced",
+    "evidence": [
+      "tools/reference-consumers.test.mjs",
+      "tools/ensure-references.test.mjs",
+      "tools/references.test.mjs",
+      "packages/marketing/tests/marketing/references.test.ts"
+    ]
   }
 ]

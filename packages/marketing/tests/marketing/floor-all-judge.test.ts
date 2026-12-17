@@ -101,4 +101,10 @@ describe("the judge beside the whole list", () => {
     expect(() => marketingVisualParse("{}", ["A"])).toThrow();
     expect(() => marketingVisualParse("no", ["A"])).toThrow("no scores");
   });
+  it("refuses a reference whose pictures were not given (4ny)", async () => {
+    const [first] = ids;
+    const partial = { ...pictures, [first as string]: [] };
+    await expect(run(() => 9, { pictures: partial })).rejects
+      .toThrow(new RegExp(`references missing: pictures of .*${first}`));
+  });
 });

@@ -26,6 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
+import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
@@ -233,9 +234,21 @@ export function judgementProblems(rec, read) {
     + `${REVIEW_MODEL} review with its cost`];
 }
 
-async function main() {
+/** What the judge is sent, as repository pictures and outside files. */
+export function sentNeeds(names, cwd = process.cwd()) {
+  const inside = (f) => path.relative(ROOT, path.resolve(cwd, f));
+  const rel = names.map((f) => [f, inside(f)]);
+  return { pictures: rel.filter(([, r]) => !r.startsWith(".."))
+    .map(([, r]) => r.split(path.sep).join("/")),
+  files: rel.filter(([, r]) => r.startsWith("..")).map(([f]) =>
+    path.resolve(cwd, f)) };
+}
+
+export async function main() {
   const a = parseArgs(process.argv.slice(2));
   const bar = checkPremium(a.kit, a.refs);
+  await ensureReferences({ pack: [a.role],
+    ...sentNeeds([...a.media, ...(bar ? a.refs : [])]) });
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
@@ -244,7 +257,8 @@ async function main() {
     + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE;
   const sendNames = [...a.media, ...(bar ? a.refs : [])];
   const files = sendNames.map((f) => ({ name: path.basename(f),
-    bytes: new Uint8Array(readHeld(process.cwd(), f)) }));
+    bytes: new Uint8Array(readHeld(ROOT,
+      path.resolve(process.cwd(), f))) }));
   let c;
   try {
     c = await withUsage({ job: a.job, step: a.step, role: a.role },

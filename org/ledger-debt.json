@@ -772,20 +772,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
- },
- {
-  "id": "4ny",
-  "grade": "partial",
-  "unit": "w-references-wired",
-  "plan": [
-   "Held: a pull tool with hash checks. Left: every gate, judge and",
-   "maker fetches its references and knowledge before acting and",
-   "refuses on a missing one, with a test that finds them all (4ny)."
-  ],
-  "files": [
-   "tools/lib/references.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
  }
 ]

@@ -19,6 +19,7 @@ import {
   marketingFloorSectorOf, marketingFloorSpeed,
   type MarketingFloorCriterion, type MarketingFloorScores,
 } from "@payroll/contract";
+import { marketingEnsureReferences } from "./references";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
@@ -272,6 +273,8 @@ async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
 /** Judges ours beside three floor sites and returns the verdict. */
 export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   i: MarketingFloorJudgeInput): Promise<MarketingFloorVerdict> {
+  marketingEnsureReferences({ pack: ["creative-director"],
+    guidelines: true });
   const { got: caps, sites, notes } = await captureThree(d, i.sector);
   const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },
     ...caps]);
