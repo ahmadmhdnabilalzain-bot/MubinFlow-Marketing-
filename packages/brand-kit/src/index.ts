@@ -7,7 +7,8 @@ export { contrast } from "./colour";
 export { loadRegistry } from "./fonts";
 export { masterFor, pickMaster } from "./masters";
 export type { Check } from "./checks";
-export { shape, fontRecord, type Shaped } from "./fonts";
+export { shape, fontRecord, fontFile, webFace, type Shaped, type WebFace }
+  from "./fonts";
 export { place, type Cmd } from "./geometry";
 export { pathOps } from "./pdf";
 export { checkFrame, checkPiece, type SafeReport } from "./safe-check";
@@ -32,3 +33,8 @@ export { shadowTokens } from "./shadows";
 export { captureTokens, cssSources } from "./capture-tokens";
 export { designMd, type DesignExtras } from "./design-md";
 export { COVERS, coverFiles, inkOutside } from "./covers";
+export { coverPhotoFiles, coverFit, scrim, readJpg, weakShare }
+  from "./cover-photo";
+export { DEVICES, deviceShapes, deviceSvg, mixHex, type DeviceKind }
+  from "./device";
+export { render as renderLayers, encodePng } from "./raster";

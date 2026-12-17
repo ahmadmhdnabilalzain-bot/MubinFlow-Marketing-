@@ -82,13 +82,18 @@ void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
 float hit;vec3 v;vec3 q=ray(p,hit,v,.03);
 vec3 bg=mix(u_c[0],pal(1.)*.3,smoothstep(1.5,-.2,length(p)))*.8;
+vec2 cp=(p+vec2(.0,1.05))*vec2(.62,2.6);
+float caus=exp(-dot(cp,cp)*1.6)*(.5+.5*sin(cp.x*14.+u_time));
+bg+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*caus*.55;
+bg*=1.-.4*exp(-dot(cp*vec2(1.,1.4),cp)*3.);
 vec3 n=nrm(q,.03);
 vec3 c=vec3(glassAt(q,v,1.36).r,glassAt(q,v,1.5).g,glassAt(q,v,1.64).b);
 float nv=max(dot(-v,n),0.);
 float f=pow(1.-nv,4.);
 vec3 rf=env(reflect(v,n));
 vec3 col=mix(c*.95,rf,.08+.6*f);
-col+=vec3(1.)*smoothstep(.07,.0,abs(nv-.12))*.25;
+col+=vec3(1.)*smoothstep(.07,.0,abs(nv-.12))*.45;
+col+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*pow(1.-nv,6.)*.5;
 col+=vec3(1.)*pow(max(dot(reflect(v,n),
 normalize(vec3(-.4,.7,.6))),0.),90.)*.9;
 col=1.-exp(-col*1.15);

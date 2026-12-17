@@ -8,18 +8,22 @@ Verified: 2026-12-17
 
 ## What is in it
 
-`packages/site-shaders` holds seven effects, written by us in WebGL
+`packages/site-shaders` holds twelve effects, written by us in WebGL
 (no GSAP, no three.js): `orb` (plasma orb), `blob` (soft metal blob),
 `glass` (chromatic glass sphere), `gallery` (curved 3D card gallery),
 `tunnel` (fold tunnel slider), `chroma` (gallery with chromatic blur
-at the edges) and `film` (film-thumbnail cards).
+at the edges) and `film` (film-thumbnail cards); and five card and
+light effects: `tilt` (3D tilt card), `beams` (light beams), `marquee`
+(3D marquee), `wobble` (wobble card) and `carousel` (cards carousel).
+The last five are our own versions of effects Aceternity UI shows; we
+copy nothing of it (LEDGER 4ni).
 
 ## How to use one
 
 1. Pick the effect for the client's idea, not the other way round.
 2. Give it the client's brand colours (two to six hex values).
 3. For the card effects, give it the client's own pictures as one
-   1024 px square atlas, three cards by two, on the site's own origin.
+   2048 px square atlas, four cards by three, on the site's own origin.
 4. Export with `marketingExportEffect`: one snippet, no library, no
    request. It carries its still.
 5. Check the still, the reduced-motion stop, the low-power fallback

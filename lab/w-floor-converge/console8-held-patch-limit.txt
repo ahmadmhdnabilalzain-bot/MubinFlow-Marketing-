@@ -1,0 +1,3 @@
+worst case USD 18.90 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 14.68), 15 planned writer calls
+spent so far USD 17.77; the job's cap USD 25 does not hold Claude seats (LEDGER 4nd)
+HELD for the operator: the writer gave no usable answer: Error: 13 changes; a round back changes at most 12 guidelines

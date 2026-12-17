@@ -27,7 +27,8 @@ export type MarketingActAnswer<T extends object> =
 
 /** The ports these services are built over. */
 export type MarketingActPorts = Pick<MarketingPorts,
-  "store" | "identity" | "audit" | "notify" | "clock">;
+  "store" | "identity" | "audit" | "notify" | "clock"
+  | "visualEvidence">;
 
 /** A refusal of these services. */
 export const marketingActRefuse = (

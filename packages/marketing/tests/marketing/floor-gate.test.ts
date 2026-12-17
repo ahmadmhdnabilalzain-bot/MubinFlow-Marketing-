@@ -42,17 +42,17 @@ const why = (r: { ok: boolean; message?: string }) =>
 describe("the final approval needs a passing floor verdict", () => {
   it("refuses with no verdict at all", async () => {
     const w = await world();
-    expect(why(await approve(w, 1))).toContain("no passing floor verdict");
+    expect(why(await approve(w, 1))).toContain("no passing verdict");
   });
   it("refuses a page that fell short, and says it went back", async () => {
     const w = await world();
     expect((await file(w, { ours: 4 })).ok).toBe(true);
-    expect(why(await approve(w, 1))).toContain("v1 has no passing floor");
+    expect(why(await approve(w, 1))).toContain("v1 has no passing verdict");
   });
   it("refuses a verdict of another version of the build", async () => {
     const w = await world();
     await passFloor(w.env, C, w.job, 1);
-    expect(why(await approve(w, 2))).toContain("v2 has no passing floor");
+    expect(why(await approve(w, 2))).toContain("v2 has no passing verdict");
   });
   it("accepts once the very version passed", async () => {
     const w = await world();
@@ -81,7 +81,7 @@ describe("the rounds of a page", () => {
     const third = await file(w, { round: 3, ours: 4 });
     expect(third.ok).toBe(true);
     expect(why(await file(w, { round: 4 as 3, ours: 8 }))).toContain("<=3");
-    expect(why(await approve(w, 1))).toContain("no passing floor verdict");
+    expect(why(await approve(w, 1))).toContain("no passing verdict");
   });
 });
 

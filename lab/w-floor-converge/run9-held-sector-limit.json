@@ -1,0 +1,27 @@
+{
+ "status": "held",
+ "why": "the writer gave no usable answer: Error: sector consumer would have 14 guidelines after your changes, at most 10: drop 4 of its ids (layout-hero-product-card, nav-shop-tools-header, nav-family-helper, content-cost-shipping-faq, content-named-quotes, content-edition-stock, img-packshot-studio, motion-product-film, content-footer-region-payment, phone-brand-and-cart, consumer-one-picture, consumer-cart-in-header, consumer-price-on-cards, consumer-lcp) or add fewer",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [
+    "nav-short-menu: cites polene-paris.com, which is not in the study files"
+   ],
+   "refused": [],
+   "costUsd": 0,
+   "checked": false,
+   "dropped": []
+  },
+  {
+   "round": 1,
+   "problems": [
+    "the writer gave no usable answer: Error: sector consumer would have 14 guidelines after your changes, at most 10: drop 4 of its ids (layout-hero-product-card, nav-shop-tools-header, nav-family-helper, content-cost-shipping-faq, content-named-quotes, content-edition-stock, img-packshot-studio, motion-product-film, content-footer-region-payment, phone-brand-and-cart, consumer-one-picture, consumer-cart-in-header, consumer-price-on-cards, consumer-lcp) or add fewer"
+   ],
+   "refused": [],
+   "costUsd": 0.260465,
+   "checked": false,
+   "dropped": []
+  }
+ ],
+ "costUsd": 0.260465
+}

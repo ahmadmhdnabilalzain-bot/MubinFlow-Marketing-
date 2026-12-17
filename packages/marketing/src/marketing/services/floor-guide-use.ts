@@ -6,10 +6,10 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { repoRoot } from "../memory/repo-root";
+import { MARKETING_FLOOR_DIR } from "./floor-guide-study";
 import {
-  MARKETING_FLOOR_DIR, MARKETING_FLOOR_GUIDELINES_JSON,
-} from "./floor-guide-study";
-import { marketingFloorGuidelinesFor } from "./floor-guide-write";
+  marketingFloorGuidelinesFor, MARKETING_FLOOR_TWIN,
+} from "./floor-guide-write";
 
 export type MarketingFloorGuidelineItem = {
   id: string; sentence: string; check: string };
@@ -19,8 +19,7 @@ export type MarketingFloorGuidelineItem = {
 export function marketingFloorGuidelinesInUse(sector: string,
   kind: "pictures" | "page" | "any" = "any", root: string = repoRoot(),
   floorDir: string = MARKETING_FLOOR_DIR): MarketingFloorGuidelineItem[] {
-  if (!existsSync(path.join(root, floorDir,
-    MARKETING_FLOOR_GUIDELINES_JSON))) return [];
+  if (!existsSync(path.join(root, MARKETING_FLOOR_TWIN))) return [];
   return marketingFloorGuidelinesFor(sector, root, floorDir).guidelines
     .filter((g) => kind !== "pictures" || g.check === "picture")
     .map((g) => ({ id: g.id, sentence: g.sentence, check: g.check }));

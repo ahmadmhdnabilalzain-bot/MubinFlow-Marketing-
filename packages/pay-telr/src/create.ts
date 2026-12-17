@@ -60,13 +60,16 @@ string | null {
  * the cancel address: the shopper sees the same way out. */
 export function sessionBody(i: CheckoutInput, o: {
   store: string; authKey: string; test: boolean; webhookUrl?: string;
+  /** `auth` for a hold (LEDGER 4nq); absent: the store's own default. */
+  trantype?: "auth";
 }): string {
   const description = i.lines.map((l) => l.description).join(", ")
     .slice(0, DESC_MAX) || "Payment";
   return JSON.stringify({ method: "create", store: Number(o.store),
     authkey: o.authKey,
     order: { cartid: cartIdOf(i), test: o.test ? "1" : "0",
-      amount: majorOf(i.amount), currency: "AED", description },
+      amount: majorOf(i.amount), currency: "AED", description,
+      ...(o.trantype ? { trantype: o.trantype } : {}) },
     return: { authorised: i.successUrl, declined: i.cancelUrl,
       cancelled: i.cancelUrl },
     ...(o.webhookUrl ? { webhooks: [{ url: o.webhookUrl }] } : {}) });
@@ -97,7 +100,8 @@ R<Made & { ref: string }, PayCode> {
     ? `Telr said: ${said}` : `Telr answered ${res.status}.`, secrets));
 }
 
-export async function createPage(o: TelrOptions, i: CheckoutInput):
+export async function createPage(o: TelrOptions, i: CheckoutInput,
+  trantype?: "auth"):
 Promise<R<Made & { ref: string }, PayCode>> {
   const [store, authKey] = await Promise.all([o.store(), o.authKey()]);
   if (!store || !authKey) return refuse("not-connected",
@@ -112,7 +116,8 @@ Promise<R<Made & { ref: string }, PayCode>> {
     res = await http({ method: "POST", url: API, headers: {
       "content-type": "application/json", accept: "application/json" },
     body: sessionBody(i, { store, authKey, test: o.mode !== "live",
-      ...(o.webhookUrl ? { webhookUrl: o.webhookUrl } : {}) }) });
+      ...(o.webhookUrl ? { webhookUrl: o.webhookUrl } : {}),
+      ...(trantype ? { trantype } : {}) }) });
   } catch {
     return refuse("timeout", "Telr did not answer.");
   }

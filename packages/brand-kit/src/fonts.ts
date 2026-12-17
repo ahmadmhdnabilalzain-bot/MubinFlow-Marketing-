@@ -24,6 +24,28 @@ export function loadRegistry(): Registry {
   return JSON.parse(readFileSync(join(FONT_DIR, "registry.json"), "utf8"));
 }
 
+/** The font file of a registered face, as it is on disk (to embed). */
+export function fontFile(id: string): Buffer {
+  return readFileSync(join(FONT_DIR, fontRecord(id).file));
+}
+
+export type WebFace = { family: string; script: "latin" | "arabic";
+  unicodeRange: string; bytes: Buffer };
+
+/** The variable web face (woff2, weights 100 to 900) of a script, cut
+ * to that script, for pages that embed their type. Unmodified; the OFL
+ * text and the source sit in fonts/web. */
+export function webFace(script: "latin" | "arabic"): WebFace {
+  const dir = join(FONT_DIR, "web");
+  const src = JSON.parse(readFileSync(join(dir, "SOURCE.json"), "utf8"))
+    .files as { file: string; family: string; script: string;
+      unicodeRange: string[] }[];
+  const f = src.find((x) => x.script === script);
+  if (!f) throw new Error(`no web face for ${script}`);
+  return { family: f.family, script, unicodeRange: f.unicodeRange.join(""),
+    bytes: readFileSync(join(dir, f.file)) };
+}
+
 export function fontRecord(id: string): FontRecord {
   const f = loadRegistry().fonts.find((x) => x.id === id);
   if (!f) throw new Error(`font ${id} is not in the registry`);

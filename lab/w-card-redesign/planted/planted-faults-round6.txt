@@ -1,0 +1,29 @@
+== PLANT portrait always framed at the bottom (face slides under the band)
+FAIL  tests/card-band.test.ts > the portrait is framed on the face > derives the position from the stored face and clamps it
+FAIL  tests/card-band.test.ts > the portrait is framed on the face > puts the face in the top half of the visible picture, below the band
+Tests  2 failed | 76 passed (78)
+== PLANT portrait always framed at the top (face too low)
+FAIL  tests/card-band.test.ts > the portrait is framed on the face > derives the position from the stored face and clamps it
+Tests  1 failed | 77 passed (78)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT face box not stored (default framing used)
+FAIL  tests/card-band.test.ts > the portrait is framed on the face > puts the face in the top half of the visible picture, below the band
+Tests  1 failed | 77 passed (78)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT large mark painted in a hex, not the page primary (panel in dark mode)
+FAIL  tests/card-band.test.ts > the large mark is whole, in its true colour, on the band > emits the primary shapes with the page variable, not a hex
+FAIL  tests/card-band.test.ts > the large mark is whole, in its true colour, on the band > paints the primary parts with the page's primary, light and dark
+Tests  2 failed | 76 passed (78)
+== PLANT no quiet zone: repeat runs under the logo pill
+FAIL  tests/card-band.test.ts > the repeat is quiet and clear of the logo > is at half the earlier strength, with a hole for the logo pill
+Tests  1 failed | 77 passed (78)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT repeat back at full strength
+FAIL  tests/card-band.test.ts > the repeat is quiet and clear of the logo > is at half the earlier strength, with a hole for the logo pill
+Tests  1 failed | 77 passed (78)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== PLANT no quiet zone (redone after making the hit test real: the shade rect had been swallowing the hits)
+FAIL  tests/card-band.test.ts > the repeat is quiet and clear of the logo > is at half the earlier strength, with a hole for the logo pill
+FAIL  tests/card-band.test.ts > the repeat is quiet and clear of the logo > keeps every repeat point 16 px from the pill at 340 px
+FAIL  tests/card-band.test.ts > the repeat is quiet and clear of the logo > keeps every repeat point 16 px from the pill at 390 px
+Tests  3 failed | 15 passed (18)

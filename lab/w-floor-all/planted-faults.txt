@@ -1,0 +1,26 @@
+PLANTED contract: a pass allowed while a reference is not seen: tests FAILED (good)
+  restored: tests pass
+PLANTED contract: pass of another version accepted: tests FAILED (good)
+  restored: tests pass
+PLANTED contract: stale/missing-reference pass accepted: tests FAILED (good)
+  restored: tests pass
+PLANTED contract: pass with no reference judged: tests FAILED (good)
+  restored: tests pass
+PLANTED marketing: final approval without the whole-list gate: tests FAILED (good)
+  restored: tests pass
+PLANTED marketing: client approve/release without the gate: tests FAILED (good)
+  restored: tests pass
+PLANTED marketing: a verdict that left out a reference is filed: tests FAILED (good)
+  restored: tests pass
+PLANTED tools: send without the whole-list verdict: tests FAILED (good)
+  restored: tests pass
+PLANTED tools: sign-off without the whole-list verdict: tests FAILED (good)
+  restored: tests pass
+PLANTED tools: owner-show stages without a pass: tests FAILED (good)
+  restored: tests pass
+PLANTED tools: owner-show accepts a verdict of another picture: tests FAILED (good)
+  restored: tests pass
+4nu fault (category and aspect reading removed): tests FAILED (good)
+  restored: pass
+4nu fault 2 (aspect falls ignored in pass): tests FAILED (good)
+  restored: pass

@@ -13,10 +13,12 @@ export type View = {
   social: { network: string; handle: string }[];
   hours?: string; about: string; services: string[];
   people: { name: string; title: string; phone?: string;
-    email?: string; photo?: string }[];
+    email?: string; photo?: string; photoLarge?: string;
+    photoFace?: { x: number; y: number; w: number; h: number } }[];
   credentials: { kind: string; name: string; body: string;
     number?: string }[];
   held: string[]; sector: DataSheet["sector"];
+  cover?: string; work?: string[];
 };
 
 type Both = { en: string; ar?: string | undefined };
@@ -48,6 +50,8 @@ function who(p: Person, lang: Lang, miss: string[]) {
   if (p.phone) o.phone = p.phone;
   if (p.email) o.email = p.email;
   if (p.photo) o.photo = p.photo;
+  if (p.photoLarge) o.photoLarge = p.photoLarge;
+  if (p.photoFace) o.photoFace = p.photoFace;
   return o;
 }
 
@@ -99,6 +103,8 @@ export function viewOf(s: DataSheet, lang: Lang): View {
       .map((x) => who(x, lang, miss)),
     credentials: creds(s.credentials, lang, miss),
     held: heldList(s) };
+  if (s.cover) v.cover = s.cover;
+  if (s.work.length) v.work = s.work;
   if (s.tradeName) v.tradeName = p(s.tradeName, "trade name");
   if (live(s.address.status)) v.address = p(s.address, "address");
   const lic = licenceLine(s, lang, miss);

@@ -1,0 +1,143 @@
+=== PLANT: post takes the payment instead of holding it
+     × authorises the sum and takes nothing 48ms
+     × takes it once, for the first creator 9ms
+     × waits until the deadline, then releases; nothing was debited 7ms
+     × tells the client they were not charged, never of a refund 5ms
+--- removed
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+
+=== PLANT: a lapse lets a taken payment go (operator rule broken)
+     × never lets a taken payment go: it goes to the operator 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+--- removed
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+=== PLANT: a deadline longer than the hold is allowed
+     × is refused when the deadline outlasts the hold 13ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+--- removed
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+
+=== PLANT: a second silence is only a warning again
+     × a first strike is a warning and a second a ban 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+--- removed
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+=== PLANT: stripe hold page without manual capture
+     × is a session that authorises only 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+--- removed
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+
+=== PLANT: stripe release goes to a refund address
+     × release cancels the intent: a hold let go, not a refund 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+--- removed
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+
+=== PLANT: telr hold page asks for a sale
+     × asks Telr for an auth, not a sale 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+--- removed
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+
+=== PLANT: telr release sent as a refund
+     × release posts a release, never a void or a refund 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+--- removed
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+
+=== PLANT: a lapsed request that is not let go (contract)
+     × lapses only with its hold let go, never taken 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+--- removed
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+=== PLANT: a price row per month
+not ok 1 - 4nr: no price is per month
+# pass 4
+# fail 1
+--- removed
+# pass 5
+# fail 0
+
+=== PLANT: a page that sells a plan a month
+not ok 2 - 4nr: the pages offer no monthly plan, in English or Arabic
+# pass 4
+# fail 1
+--- removed
+# pass 5
+# fail 0
+
+=== PLANT: an Arabic subscription line
+not ok 2 - 4nr: the pages offer no monthly plan, in English or Arabic
+# pass 4
+# fail 1
+--- removed
+# pass 5
+# fail 0
+
+=== PLANT: terms offering a subscription
+not ok 4 - 4nr: the terms and the sign-up words offer no monthly plan
+# pass 4
+# fail 1
+--- removed
+# pass 5
+# fail 0
+
+=== PLANT: the monthly order fallback back in the gate
+     × holds the build when no order is named, whatever is paid 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+--- removed
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+
+# Two plants first passed (a weak test, then a plant that still released):
+# the tests were tightened and the plants redone.
+=== PLANT: a banned creator may accept
+     × a banned creator cannot take any request 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+--- removed
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+
+=== PLANT: no deadline sweep releases (hold never let go)
+     × waits until the deadline, then releases; nothing was debited 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+--- removed
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+

@@ -24,7 +24,6 @@ import {
   marketingWeekPeriod,
 } from "./common";
 import type { MarketingRefusal } from "./common";
-import { marketingMonthOrder } from "./pay-gate";
 import {
   MarketingStartOptionsShape,
   marketingCurrent,
@@ -199,7 +198,7 @@ function options(f: F, week: string | null, over: Partial<Options> = {}):
   Options {
   return { scope: f.scope, period: f.period, conditions: f.conditions,
     ...(week === null ? {} : { week }),
-    order: f.order ?? marketingMonthOrder(f.client, f.period),
+    ...(f.order === undefined ? {} : { order: f.order }),
     ...(f.orders === undefined ? {} : { orders: f.orders }),
     ...(f.ownSite === undefined ? {} : { ownSite: f.ownSite }), ...over };
 }

@@ -23,6 +23,20 @@ export const LABELS = {
   hours: { en: "Opening hours", ar: "ساعات العمل" },
   saveContact: { en: "Save contact", ar: "حفظ جهة الاتصال" },
   scanToSave: { en: "Scan to save", ar: "امسح للحفظ" },
+  share: { en: "Share", ar: "مشاركة" },
+  map: { en: "Map", ar: "الخريطة" },
+  quote: { en: "Request a quote", ar: "اطلب عرض سعر" },
+  book: { en: "Book an appointment", ar: "احجز موعداً" },
+  menu: { en: "See the menu", ar: "تصفّح القائمة" },
+  consult: { en: "Book a consultation", ar: "احجز استشارة" },
+  ourServices: { en: "What we do", ar: "ما نقدمه" },
+  ourWork: { en: "Our work", ar: "أعمالنا" },
+  viaMail: { en: "By email", ar: "عبر البريد" },
+  viaWeb: { en: "Online", ar: "عبر الموقع" },
+  viaWhatsApp: { en: "On WhatsApp", ar: "عبر واتساب" },
+  viaPhone: { en: "By phone", ar: "عبر الهاتف" },
+  mailAct: { en: "Email", ar: "البريد" },
+  webAct: { en: "Website", ar: "الموقع" },
 } as const;
 
 export type LabelId = keyof typeof LABELS;

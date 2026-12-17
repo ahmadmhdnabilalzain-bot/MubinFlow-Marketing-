@@ -1,6 +1,7 @@
 // Letterhead with a text block, and the certificate. Both use the
 // shared header and footer or the same lockup, never a second mark.
-import { type Identity, lockupSvg } from "@payroll/marketing-brand-kit";
+import { type Identity, deviceSvg, lockupSvg }
+  from "@payroll/marketing-brand-kit";
 import { lockupFor } from "./design";
 import { type Doc, H, M, W } from "./forms-doc";
 import { COL, footer, header } from "./forms-head";
@@ -43,17 +44,20 @@ export function letterPage(d: Doc, id: Identity, f: Letter, views: View[],
   footer(d, views);
 }
 
-function frame(d: Doc): void {
-  const a = 9, t = 0.8, p = d.t.primary;
-  d.rect(a, a, W - 2 * a, t, p);
-  d.rect(a, H - a - t, W - 2 * a, t, p);
-  d.rect(a, a, t, H - 2 * a, p);
-  d.rect(W - a - t, a, t, H - 2 * a, p);
+function frame(d: Doc, id: Identity): void {
+  d.logo(deviceSvg(id, "crop", W, H, d.t.paper, 0.07), 0, 0, W, H);
+  const line = (a: number, t: number, c: string) => {
+    d.rect(a, a, W - 2 * a, t, c); d.rect(a, H - a - t, W - 2 * a, t, c);
+    d.rect(a, a, t, H - 2 * a, c); d.rect(W - a - t, a, t, H - 2 * a, c);
+  };
+  line(7, 1.6, d.t.primary);
+  line(10.5, 0.5, d.t.accent);
 }
+
 
 export function certificatePage(d: Doc, id: Identity, f: Cert,
   views: View[], lang: FormLang): void {
-  frame(d);
+  frame(d, id);
   const lk = lockupFor(id, lang === "ar" ? "ar" : "en");
   const w = 56, h = Math.min(22, (w * lk.height) / lk.width);
   d.logo(lockupSvg(id, lk, "colour"), (W - w) / 2, 30, w, h);

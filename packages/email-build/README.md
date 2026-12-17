@@ -22,6 +22,18 @@ const bad = failures(checkEmail(r));     // [] when every check passes
 link or `{{merge_tag}}`). Links must be https, mailto, tel or a merge
 tag. Anything else is refused with the path of the fault.
 
+## Premium blocks
+
+`header` (brand, logo, optional light-on-dark logo, view-online link),
+`hero` (full-width picture, eyebrow, headline, text, button), `feature`
+(picture beside words, `flip` swaps sides), `stats` (2 or 3 figures),
+`quote`, and a fuller `footer` (brand, text, links, unsubscribe). They
+are table HTML with inline styles. Dark mode is one `<style>` block
+(`prefers-color-scheme`) that `checkEmail` reads back to prove every
+text colour holds 4.5:1; phones get a stacked layout under 520 px.
+Pictures must be https; host them where the sending tool can reach
+them. Samples: `lab/w-motion-email-visual/`.
+
 ## Right to left
 
 `lang: "ar"` sets `lang="ar" dir="rtl"` on the document, makes

@@ -1,0 +1,75 @@
+--- claude-opus-5-5, USD 0.36225320000000005
+```json
+{
+  "A": {
+    "type": 8,
+    "colour": 6,
+    "layout": 4,
+    "navigation": 7,
+    "imagery": 1,
+    "motion": 5,
+    "interaction": 6,
+    "clarity": 8,
+    "phone": 5,
+    "originality": 6
+  },
+  "B": {
+    "type": 3,
+    "colour": 5,
+    "layout": 2,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": 3,
+    "clarity": 3,
+    "phone": 1,
+    "originality": 5,
+    "absent": {
+      "navigation": "an age gate covers the page; no menu, footer or route to an action is shown"
+    }
+  },
+  "C": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": 3,
+    "clarity": 7,
+    "phone": null,
+    "originality": 3,
+    "absent": {
+      "navigation": "single motion-graphic stills with no menu, links or footer",
+      "motion": "only still frames are supplied, with no film",
+      "phone": "no phone capture of a page; the vertical frames are video stills"
+    }
+  },
+  "D": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": 8,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": 6,
+    "clarity": 8,
+    "phone": 7,
+    "originality": 3
+  },
+  "reskin": {
+    "A": {
+      "yes": false,
+      "reason": "Centred chat-search hero with a sidebar and a black footer; it does not share C's corner arcs, low-left headline or overlay frames."
+    },
+    "B": {
+      "yes": false,
+      "reason": "A full-bleed product photograph under a centred age-gate box, a composition unrelated to C's templates."
+    },
+    "D": {
+      "yes": false,
+      "reason": "A multi-section property site with a photo hero, card rows, link grids and a legal footer; it does not keep C's composition."
+    }
+  }
+}
+```

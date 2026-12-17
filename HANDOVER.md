@@ -1,6 +1,27 @@
 # Handover
 
-## Latest state (17 December 2026, 15:25 UTC)
+## Latest state (17 December 2026, 16:55 UTC)
+
+- Rival media lives in the private repository
+  `ahmadmhdnabilalzain-bot/MubinFlow-References` (4nx), same paths as
+  here; `node tools/references.mjs pull` fetches by hash (589 held).
+  The w-visual-evidence pictures (shots.sha256) are being re-captured
+  on the lead's machine, then pushed with `references.mjs push`.
+  Some workers' add_repo is refused by auto mode; the lead pushes.
+- 4ny: every maker, gate and judge loads its pack, guidelines,
+  evidence and pictures first or refuses; unit w-references-wired
+  running (session_013JoX2dwjkCuH9KE9XfCV9B).
+- PR 53 squash-merged to main as 8cca3c412 (floor guidelines, UGC
+  hold, effects, 15-aspect gate). PR 54 open (reference study).
+- Worker branches with rival pictures in history are squash-merged.
+- Running: w-card-redesign round 7, w-social-templates.
+- To brief: motion and phone judge (pages, stories, ads cannot pass
+  until it exists); app-visual follow-up; capture unit (cookie reject,
+  HorizonX home, vowels.ae); 4nr data model (period, not month).
+- Owner: delete branch `claude/owner-captures` on GitHub (the proxy
+  refuses deletes); prices after measured costs.
+
+## Earlier state (17 December 2026, 15:25 UTC)
 
 Integration branch `claude/keen-hawking-l3f8cw`; PR 51 to main is
 squash-merged only (rival pictures sit in branch history, 4mg).

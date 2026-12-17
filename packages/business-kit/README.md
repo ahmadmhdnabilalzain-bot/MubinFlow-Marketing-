@@ -133,3 +133,13 @@ rows). Files: `forms*.ts`; tests: `tests/forms*.test.ts`.
   two-phone scan of a printed proof is a human step.
 - The Ghostscript branch is not exercised on a host without it.
 - Google Docs and Slides copies (upload and convert) are not built.
+
+## Digital card page
+
+`card-page.ts` writes one phone page per person and language: a cover
+and colours derived from the identity (light and dark, text pairs held
+at 4.5:1 by `card-style.ts`), a round portrait or a monogram, inline SVG
+icon actions (`card-icons.ts`), social links, a sticky save-contact bar
+and a share sheet holding the QR. CSS only, motion off under reduced
+motion, laid out with logical sides so Arabic mirrors. `card-check.ts`
+reads the written page back and refuses it on any broken rule.

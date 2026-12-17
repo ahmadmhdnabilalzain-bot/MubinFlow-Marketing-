@@ -1,0 +1,20 @@
+{
+ "note": [
+  "Which references the live run of 17 Dec had pictures for.",
+  "Captured the same day with tools/capture.mjs --phone-only; the",
+  "pictures are theirs and are not committed (LEDGER 4mg). vowels.ae",
+  "showed only a loader, so it was not seen."
+ ],
+ "judged": [
+  "brandcrowd.com",
+  "blinq.me",
+  "hihello.com",
+  "skyne.com",
+  "marrow.red",
+  "aimstyle.com"
+ ],
+ "notSeen": [
+  "vowels.ae"
+ ],
+ "capturedFirstScreen": "phone-first.png of each site"
+}

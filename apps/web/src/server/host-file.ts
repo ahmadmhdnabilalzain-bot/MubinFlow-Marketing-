@@ -8,6 +8,7 @@ import type { DevPerson, HostKit, RunNote, ToolNote } from "./kit";
 import { realClock } from "./clock";
 import { noConnect, scriptedConnect } from "./connect";
 import { buildServices } from "./services-build";
+import { withEvidence } from "./visual-evidence";
 
 type Ev = Record<string, any>;
 
@@ -76,7 +77,7 @@ export async function openFileKit(folder: string):
   if (!r.ok) return { error: `${r.code}: ${r.message}` };
   const { host } = r;
   return {
-    ports: host.ports,
+    ports: withEvidence(host.ports),
     capabilities: { billing: host.capabilities.billing,
       adapter: host.capabilities.adapter, link: host.capabilities.link,
       run: host.capabilities.run },

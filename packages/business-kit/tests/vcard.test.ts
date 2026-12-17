@@ -19,9 +19,9 @@ describe("vcard 4.0", () => {
   it("carries both names under one ALTID", () => {
     const fn = get("FN");
     expect(fn.map((p) => p.params.LANGUAGE)).toEqual(["en", "ar"]);
-    expect(fn[1]!.value).toBe("سارة المثال");
+    expect(fn[1]!.value).toBe("مريم الحوسني");
     expect(fn[0]!.params.ALTID).toBe(fn[1]!.params.ALTID);
-    expect(get("NICKNAME")[0]!.value).toBe("سارة المثال");
+    expect(get("NICKNAME")[0]!.value).toBe("مريم الحوسني");
   });
   it("writes phones as tel URIs with no spaces", () => {
     expect(get("TEL")[0]!.value).toBe("tel:+971501111111");

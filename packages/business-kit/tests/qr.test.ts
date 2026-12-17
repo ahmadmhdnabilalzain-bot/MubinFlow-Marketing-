@@ -5,7 +5,7 @@ import { KitRefused } from "../src/types";
 describe("qr", () => {
   it("reads back a site address and a vCard with Arabic", () => {
     for (const text of ["https://kuthban.example",
-      "BEGIN:VCARD\nFN:سارة المثال\nEND:VCARD"]) {
+      "BEGIN:VCARD\nFN:مريم الحوسني\nEND:VCARD"]) {
       const svg = qrSvg(encode(text));
       expect(scanBack(svg, text)).toEqual({ ok: true, got: text });
     }
