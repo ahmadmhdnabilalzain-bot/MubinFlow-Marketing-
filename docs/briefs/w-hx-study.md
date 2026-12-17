@@ -49,25 +49,18 @@ Owner rule 4oa: the lead must confirm to the owner that our agents can
 do anything HorizonX claims to do, however complex and advanced the
 designs are. Leave nothing out because it is hard.
 
-## Parts (your start message names yours; file sets never overlap)
-The site map is capped; use the sitemap index instead:
-`https://horizonx.so/sitemap.xml` lists sub-sitemaps (counts on 17 Dec):
-- part a: sitemap-products-sounds.xml (4853).
-- part b: sitemap-products-code.xml (476), -ui-ux (163),
-  -design-systems (31), -vibe-coding (16).
-- part d: sitemap-editors.xml (456), sitemap-tools.xml (397): the live
-  editors, their controls, ranges and exports.
-- part c: everything else: -3d-models (520), -3d-environments (33),
-  -game-assets (121), -assets (65), -branding (16), -icons (12),
-  icon-topics (20), collections (110), static (84), blog (99),
-  community (46), locales (59), categories (6), the /mcp and /docs
-  agent interface (tools, inputs, outputs), figma-plugin, download
-  formats, pricing and licence terms, and every claim the site makes
-  about what it or its agent interface can do (home, what-is-horizonx,
-  about-us, faqs, compare, mcp, docs, vibecoding): one row per claim,
-  family `claim`, with the quoted words, the page, and our holder or
-  gap. Part c owns `org/horizonx-catalogue/sitemap.json` (every URL of
-  every sub-sitemap) and the test in step 5.
+## Parts (final ownership, set by the lead on 17 Dec, 20:24)
+Master list: https://horizonx.so/llms-catalog.txt (13,390 URLs).
+- part a: the first 3156 of the sorted /explore URLs (6313 in all).
+- part b: the rest of /explore, from .../explore/low-dwarf-upset-04-voice.
+- part d: the URLs in sitemap-editors.xml and sitemap-tools.xml that
+  are not /explore URLs.
+- part c: every other catalogue URL, including the shader and cursor
+  editors outside the editors sitemap, the machine files, the agent
+  interface (/mcp, /docs), and every claim the site makes (one row per
+  claim, family `claim`, quoted words, page, our holder or gap). Part
+  c owns `org/horizonx-catalogue/sitemap.json` and the test that every
+  catalogue URL lands in exactly one part.
 Rows for every URL are made by script; for sounds, the capture is the
 preview audio plus its measured length, loudness and character.
 
