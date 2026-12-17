@@ -7036,3 +7036,26 @@ The owner's words are in
   of ours against theirs, reviewed by the lead by eye. Text facts
   (prices, features) are secondary. A rival that blocks capture is
   marked "not seen", never scored as beaten.
+
+- **4nt** (2026-12-17) Owner: "from now on never generate or build
+  for me anything that has visuals below any of the whole reference
+  list that i shared. its totally un acceptable. and the agents
+  should also thinking like beginners". Read as: the agents think
+  like beginners now, and must not. Meaning:
+  1. The floor is the whole reference list, not three sites: every
+     rival and reference site the owner has named (website design,
+     SEO, logo and business kit, social, HorizonX), grouped by the
+     kind of work. Every visual piece we make (page, concept, logo,
+     kit file, card page, post, story, ad, report, deck, guide,
+     email) is judged beside the references of its kind and must be
+     at or above every one of them (4mg rules: every point at least
+     the best reference; aesthetics, usability and originality above
+     it by the margin).
+  2. Nothing visual is shown to the owner or a client, or delivered,
+     without a passing verdict; this holds for the lead too.
+  3. Every agent that makes or reviews visual work thinks and checks
+     as the senior practitioner the references show: it names the
+     references it is measured against before it starts, compares
+     its draft to them before hand-off, and rejects its own
+     beginner-level work (plain lists, default type, stock layouts,
+     no imagery, weak hierarchy).

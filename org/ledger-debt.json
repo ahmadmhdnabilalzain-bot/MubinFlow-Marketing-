@@ -985,5 +985,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nt",
+  "grade": "missing",
+  "unit": "w-floor-all",
+  "plan": [
+   "Every visual piece judged against the whole reference list of",
+   "its kind; nothing shown or delivered without a pass; senior packs."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/floor-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
