@@ -7,7 +7,7 @@
       "id": "social-package-1",
       "name": "Social media package 1",
       "price": 5000,
-      "per": "month",
+      "per": "package",
       "ledger": [
         "4hj"
       ]
@@ -16,7 +16,7 @@
       "id": "social-package-2",
       "name": "Social media package 2",
       "price": 8000,
-      "per": "month",
+      "per": "package",
       "ledger": [
         "4hj"
       ]
@@ -25,7 +25,7 @@
       "id": "seo-geo",
       "name": "SEO, GEO, AEO, AIO and SXO",
       "price": 1500,
-      "per": "month",
+      "per": "package",
       "ledger": [
         "4ho",
         "4ip"
@@ -35,7 +35,7 @@
       "id": "scheduling",
       "name": "Scheduling",
       "price": 800,
-      "per": "month",
+      "per": "package",
       "ledger": [
         "4ho"
       ]
@@ -44,7 +44,7 @@
       "id": "paid-ads",
       "name": "Paid ads management with replies",
       "price": 3000,
-      "per": "month",
+      "per": "package",
       "ledger": [
         "4hq"
       ]

@@ -6,7 +6,11 @@ import { colourOf, lockupFor } from "./design";
 import { place } from "@payroll/marketing-brand-kit";
 import type { Lang } from "./types";
 
-export type Page = { w: number; h: number; items: Item[] };
+/** `deco` is background art drawn after the ground (items[0]) and clipped
+ * to `clip` (x, y, w, h), so a pattern that runs past the bleed never
+ * reaches the slug where the printer's marks are. */
+export type Page = { w: number; h: number; items: Item[]; deco?: Item[];
+  clip?: [number, number, number, number] };
 
 export const MM = 72 / 25.4;
 export const mm = (v: number): number => v * MM;
@@ -19,16 +23,30 @@ export function rect(x: number, y: number, w: number, h: number,
 }
 
 /** The identity's own lockup, scaled to a height; never redrawn.
- * `reversed` sets it all in one light colour for a dark ground. */
+ * `reversed` is the light colour for a dark ground: the wordmark and
+ * the largest mark shape take it, and any other mark shape keeps the
+ * brand's accent, so a mark never goes blank (a square with a round
+ * hole knocked out of it). */
 export function lockupItems(id: Identity, lang: Lang, x: number, y: number,
   height: number, reversed?: string, rightEdge = false):
   { items: Item[]; width: number } {
   const lk = lockupFor(id, lang);
   const k = height / lk.height;
   const at = rightEdge ? x - lk.width * k : x;
+  const marks = lk.items.filter((i) => i.part === "mark");
+  const area = (i: typeof marks[number]) => {
+    const b = bbox_(i.cmds)!;
+    return (b.x1 - b.x0) * (b.y1 - b.y0);
+  };
+  const big = marks.reduce<typeof marks[number] | undefined>(
+    (m, i) => !m || area(i) > area(m) ? i : m, undefined);
+  const accent = id.palette.find((c) => c.role === "accent") ??
+    id.palette.find((c) => c.role === "secondary");
   const items = lk.items.map((i) => ({
     cmds: place(i.cmds, k, at, y),
-    hex: reversed ?? colourOf(id, i.colour) }));
+    hex: reversed === undefined ? colourOf(id, i.colour) :
+      i.part === "mark" && i !== big && accent ? accent.hex.toUpperCase() :
+        reversed }));
   return { items, width: lk.width * k };
 }
 
@@ -62,8 +80,12 @@ export function opsOf(cmds: Cmd[]): string {
 
 /** Page content, y flipped so the page reads top to bottom. */
 export function pageOps(p: Page): string {
-  const body = p.items.map((i) => `${rgbOp(i.hex)}\n${opsOf(i.cmds)}\nf`);
-  return [`1 0 0 -1 0 ${f(p.h)} cm`, ...body].join("\n");
+  const fill = (i: Item) => `${rgbOp(i.hex)}\n${opsOf(i.cmds)}\nf`;
+  const [first, ...rest] = p.items;
+  const deco = p.deco?.length ? ["q", ...(p.clip ? [`${p.clip.map(f)
+    .join(" ")} re W n`] : []), ...p.deco.map(fill), "Q"] : [];
+  return [`1 0 0 -1 0 ${f(p.h)} cm`, ...(first ? [fill(first)] : []),
+    ...deco, ...rest.map(fill)].join("\n");
 }
 
 export const extent = (p: Page) => bbox_(p.items.flatMap((i) => i.cmds));

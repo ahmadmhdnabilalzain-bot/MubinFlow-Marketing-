@@ -814,7 +814,9 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: one free revision on clear feedback; reshoot is a change
-  order paid first; no refund and no credit on any service (4no)
+  order paid first; no refund and no credit on any service (4no);
+  a UGC payment is held, taken on a creator's acceptance, or let go
+  at the deadline (4nq)
 
 ## S40306
 - title: About conversion windows (worked example, interaction March 1)

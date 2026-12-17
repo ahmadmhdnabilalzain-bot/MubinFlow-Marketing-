@@ -28,7 +28,7 @@ describe("the checker", () => {
         .toEqual(["general-speed"]);
       if (out.status === "accepted") expect(out.guidelines.rounds).toBe(1);
     });
-  it("holds it for the operator after two rounds back, writing nothing",
+  it("holds it for the operator after four rounds back, writing nothing",
     async () => {
       const root = floorRoot();
       const sites = studyOf(root).sites;
@@ -38,13 +38,13 @@ describe("the checker", () => {
       const out = await marketingFloorGuidelines({ root, writer: w,
         checker: c });
       expect(out.status).toBe("held");
-      expect(w.calls).toHaveLength(3);
+      expect(w.calls).toHaveLength(5);
       expect(c.calls.slice(-2).every((k) => k.prompt.includes(
         "each of 2 items"))).toBe(true);
-      expect(out.costUsd).toBeCloseTo((3 + c.calls.length) * 0.5);
-      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+      expect(out.costUsd).toBeCloseTo((5 + c.calls.length) * 0.5);
+      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
         .toBe(false);
-      expect(existsSync(path.join(root, FLOOR, "guidelines.md")))
+      expect(existsSync(path.join(root, FLOOR, "guidelines-general.md")))
         .toBe(false);
     });
   it("holds a run whose checker leaves a guideline without a verdict",
@@ -60,7 +60,7 @@ describe("the checker", () => {
       if (out.status === "held") {
         expect(out.why).toMatch(/no verdict for|which is no guideline/);
       }
-      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
         .toBe(false);
     });
   it("holds a run whose checker refuses without a reason", async () => {

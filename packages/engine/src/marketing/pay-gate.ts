@@ -1,9 +1,10 @@
 // The payment gate (LEDGER 4ez, step 11): nothing that spends runs, and
-// no preview shows, until the client's month is paid. Payment is by
+// no preview shows, until the client's order is paid. Payment is by
 // order (LEDGER 4lt): a unit asks whether its own order is paid, and
-// another order's payment never counts. A monthly plan is one order
-// per month, so a month maps to its order.
-import { marketingMonthOrderId } from "@payroll/contract";
+// another order's payment never counts. There is no monthly plan
+// (LEDGER 4nr): a job or a package names its own order, and a unit
+// with no order waits. `MonthPayment` below is the older month-keyed
+// reading, still used by the orchestrator, and is left to be replaced.
 
 /** What the gate knows of one client's month. */
 export type MonthPayment = {
@@ -38,10 +39,6 @@ export function previewsShown(m: MonthPayment | null | undefined):
 /** What the gate knows of one order. */
 export type OrderPayment = { id: string; paid: boolean;
   note?: string | undefined };
-
-/** The order of a client's month: the monthly plan is one order a
- * month, so the month maps to this id. */
-export const marketingMonthOrder = marketingMonthOrderId;
 
 /** Is this order paid? Only its own payment counts: no order named, an
  * order nobody knows, or one unpaid is held, and says why. */

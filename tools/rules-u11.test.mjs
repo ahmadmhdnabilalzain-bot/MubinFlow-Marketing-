@@ -279,7 +279,10 @@ const PRICE_PRINT = '30ffaae8469533ba';
  * multiplier. */
 export async function priceFingerprint(prices) {
   const { createHash } = await import('node:crypto');
-  const rows = prices.items.map((i) => [i.id, i.price, i.per])
+  // LEDGER 4nr: the period "month" became "package" in name only; the
+  // figures and ids are what is locked, so the old name is kept here.
+  const rows = prices.items.map((i) => [i.id, i.price,
+    i.per === 'package' ? 'month' : i.per])
     .sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return createHash('sha256').update(JSON.stringify(rows)).digest('hex')
     .slice(0, 16);

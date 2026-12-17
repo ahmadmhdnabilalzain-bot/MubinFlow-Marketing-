@@ -3951,6 +3951,241 @@
    [255,2,"Sources"]
   ]},
   {"file":
+   "guidelines-automotive.md",
+   "hash":"358b4f8297",
+   "tags":[
+   "sites","gate","page-capture","turo","price","rivian","showing",
+   "every"
+  ],"sections":[
+   [1,1,"Floor guidelines: automotive"],
+   [10,2,"Sector: automotive"]
+  ]},
+  {"file":
+   "guidelines-beauty-salons.md",
+   "hash":"81277fb110",
+   "tags":[
+   "gate","sites","pallmallbarbers","picture","ayasalon","booking",
+   "blindbarber","colour"
+  ],"sections":[
+   [1,1,"Floor guidelines: beauty-salons"],
+   [10,2,"Sector: beauty-salons"]
+  ]},
+  {"file":
+   "guidelines-construction.md",
+   "hash":"8000ba4a96",
+   "tags":[
+   "site","arup","gate","laingorourke","alec","page-capture","phone",
+   "picture"
+  ],"sections":[
+   [1,1,"Floor guidelines: construction"],
+   [10,2,"Sector: construction"]
+  ]},
+  {"file":
+   "guidelines-consultancy.md",
+   "hash":"f492ffc368",
+   "tags":[
+   "gate","sites","kearney","ideo","phone","picture","content","face"
+  ],"sections":[
+   [1,1,"Floor guidelines: consultancy"],
+   [10,2,"Sector: consultancy"]
+  ]},
+  {"file":
+   "guidelines-consumer.md",
+   "hash":"a54b5da356",
+   "tags":[
+   "gate","sites","product","page-capture","polene-paris","picture",
+   "arcteryx","card"
+  ],"sections":[
+   [1,1,"Floor guidelines: consumer"],
+   [10,2,"Sector: consumer"]
+  ]},
+  {"file":
+   "guidelines-education.md",
+   "hash":"901a8ce18c",
+   "tags":[
+   "gate","lewagon","sites","page-capture","hyperisland","nyuad",
+   "buttons","content"
+  ],"sections":[
+   [1,1,"Floor guidelines: education"],
+   [10,2,"Sector: education"]
+  ]},
+  {"file":
+   "guidelines-events.md",
+   "hash":"8ef3dc639f",
+   "tags":[
+   "gate","sites","events","jongjeonglee","offforum","wedding",
+   "c2montreal","film"
+  ],"sections":[
+   [1,1,"Floor guidelines: events"],
+   [10,2,"Sector: events"]
+  ]},
+  {"file":
+   "guidelines-fashion-jewellery.md",
+   "hash":"900dd7f9c1",
+   "tags":[
+   "gate","sites","mejuri","ounass","picture","tiffany","phone","colour"
+  ],"sections":[
+   [1,1,"Floor guidelines: fashion-jewellery"],
+   [10,2,"Sector: fashion-jewellery"]
+  ]},
+  {"file":
+   "guidelines-finance.md",
+   "hash":"1bf699b6cc",
+   "tags":[
+   "gate","sites","wise","stripe","page-capture","ziina","action","sits"
+  ],"sections":[
+   [1,1,"Floor guidelines: finance"],
+   [10,2,"Sector: finance"]
+  ]},
+  {"file":
+   "guidelines-fitness-wellness.md",
+   "hash":"d638fd4769",
+   "tags":[
+   "gate","remedyplace","sites","equinox","page-capture","first","never",
+   "picture"
+  ],"sections":[
+   [1,1,"Floor guidelines: fitness-wellness"],
+   [10,2,"Sector: fitness-wellness"]
+  ]},
+  {"file":
+   "guidelines-food-drink.md",
+   "hash":"44e4ed8af7",
+   "tags":[
+   "gate","sites","page-capture","content","thunderbuns","casamalka",
+   "page","back"
+  ],"sections":[
+   [1,1,"Floor guidelines: food-drink"],
+   [10,2,"Sector: food-drink"]
+  ]},
+  {"file":
+   "guidelines-general.md",
+   "hash":"4d3b3a8c34",
+   "tags":[
+   "site","gate","picture","page-capture","phone","every","first","turo"
+  ],"sections":[
+   [1,1,"Floor guidelines: every site"],
+   [10,2,"General: every site"],
+   [12,3,"type"],
+   [25,3,"colour"],
+   [40,3,"layout"],
+   [60,3,"navigation"],
+   [79,3,"imagery"],
+   [93,3,"motion"],
+   [109,3,"interaction"],
+   [128,3,"content"],
+   [143,3,"speed"],
+   [156,3,"phone"]
+  ]},
+  {"file":
+   "guidelines-hardware.md",
+   "hash":"33628b7edf",
+   "tags":[
+   "gate","sites","nothing","page","seasats","tech","daylightcomputer",
+   "picture"
+  ],"sections":[
+   [1,1,"Floor guidelines: hardware"],
+   [10,2,"Sector: hardware"]
+  ]},
+  {"file":
+   "guidelines-health.md",
+   "hash":"96b4cdc240",
+   "tags":[
+   "gate","sites","page","asktia","first","health","page-capture",
+   "parsleyhealth"
+  ],"sections":[
+   [1,1,"Floor guidelines: health"],
+   [10,2,"Sector: health"]
+  ]},
+  {"file":
+   "guidelines-home-services.md",
+   "hash":"17803824a5",
+   "tags":[
+   "gate","sites","orkin","button","fantasticservices","page-capture",
+   "phone","bellhop"
+  ],"sections":[
+   [1,1,"Floor guidelines: home-services"],
+   [10,2,"Sector: home-services"]
+  ]},
+  {"file":
+   "guidelines-hotels-hospitality.md",
+   "hash":"37a5c48820",
+   "tags":[
+   "gate","sites","jumeirah","editionhotels","page-capture","checked",
+   "colour","phone"
+  ],"sections":[
+   [1,1,"Floor guidelines: hotels-hospitality"],
+   [10,2,"Sector: hotels-hospitality"]
+  ]},
+  {"file":
+   "guidelines-industrial.md",
+   "hash":"fb081edf1a",
+   "tags":[
+   "gate","sites","hilti","mcmaster","first","page-capture","product",
+   "step"
+  ],"sections":[
+   [1,1,"Floor guidelines: industrial"],
+   [10,2,"Sector: industrial"]
+  ]},
+  {"file":
+   "guidelines-interiors-architecture.md",
+   "hash":"b2d1f6a1ba",
+   "tags":[
+   "gate","sites","phone","picture","pictures","study","colour","entries"
+  ],"sections":[
+   [1,1,"Floor guidelines: interiors-architecture"],
+   [10,2,"Sector: interiors-architecture"]
+  ]},
+  {"file":
+   "guidelines-law.md",
+   "hash":"ba7cc26ac6",
+   "tags":[
+   "gate","sites","alhlaw","podhurst","page-capture","bicklawllp","phone",
+   "button"
+  ],"sections":[
+   [1,1,"Floor guidelines: law"],
+   [10,2,"Sector: law"]
+  ]},
+  {"file":
+   "guidelines-logistics.md",
+   "hash":"cd8a57a348",
+   "tags":[
+   "gate","sites","dpworld","flexport","project44","layout",
+   "page-capture","picture"
+  ],"sections":[
+   [1,1,"Floor guidelines: logistics"],
+   [10,2,"Sector: logistics"]
+  ]},
+  {"file":
+   "guidelines-property.md",
+   "hash":"6cbad0df0b",
+   "tags":[
+   "gate","sites","agentfrank","compass","first","picture","page-capture",
+   "property"
+  ],"sections":[
+   [1,1,"Floor guidelines: property"],
+   [10,2,"Sector: property"]
+  ]},
+  {"file":
+   "guidelines-software.md",
+   "hash":"b0656861c1",
+   "tags":[
+   "gate","sites","baseten","page-capture","text","voiceflow","action",
+   "content"
+  ],"sections":[
+   [1,1,"Floor guidelines: software"],
+   [10,2,"Sector: software"]
+  ]},
+  {"file":
+   "guidelines-travel-tourism.md",
+   "hash":"f2f5b4a342",
+   "tags":[
+   "gate","intrepidtravel","sites","study","cards","carries","files",
+   "floor"
+  ],"sections":[
+   [1,1,"Floor guidelines: travel-tourism"],
+   [10,2,"Sector: travel-tourism"]
+  ]},
+  {"file":
    "hardware.md",
    "hash":"88cd174f3a",
    "tags":[
@@ -4010,12 +4245,13 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a66ae29f68",
+   "hash":"6d9010ce38",
    "tags":[
-   "industrial","owner's","sector","sites","software","automotive",
-   "concept","construction"
+   "industrial","software","automotive","construction","consultancy",
+   "consumer","education","events"
   ],"sections":[
-   [1,1,"Floor sites: the least a page may be"]
+   [1,1,"Floor sites: the least a page may be"],
+   [36,2,"Guidelines"]
   ]},
   {"file":
    "industrial.md",
@@ -4925,27 +5161,27 @@
   ]},
   {"file":
    "index.md",
-   "hash":"b935373d27",
+   "hash":"6f253da8a8",
    "tags":[
    "page","await","const","files","path","window","browser","console"
   ],"sections":[
    [1,1,"W1: real-time 3D on the web (index)"],
-   [22,2,"Methods (each: decision rule, default, when to depart, …"],
-   [45,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
-   [50,2,"Tools, libraries, questions"],
-   [58,2,"Reference: the check script that ran"],
-   [125,2,"Known gaps"]
+   [24,2,"Methods (each: decision rule, default, when to depart, …"],
+   [47,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
+   [52,2,"Tools, libraries, questions"],
+   [60,2,"Reference: the check script that ran"],
+   [127,2,"Known gaps"]
   ]},
   {"file":
    "our-effects-library.md",
-   "hash":"939d411ef8",
+   "hash":"3984241131",
    "tags":[
-   "effects","card","still","gallery","client's","tunnel","blob","blur"
+   "card","effects","still","gallery","client's","tunnel","beams","blob"
   ],"sections":[
    [1,1,"Our live effects library"],
    [9,2,"What is in it"],
-   [17,2,"How to use one"],
-   [28,2,"Rules built in"]
+   [21,2,"How to use one"],
+   [32,2,"Rules built in"]
   ]},
   {"file":
    "repos-w1.md",
@@ -4960,6 +5196,18 @@
    [98,2,"The asset pipeline"],
    [124,2,"What the verdicts add up to"],
    [132,2,"Choosing"]
+  ]},
+  {"file":
+   "shadcn-base-layer.md",
+   "hash":"6ac3f753c1",
+   "tags":[
+   "notice","shadcn","library","component","site","allowed","build",
+   "carry"
+  ],"sections":[
+   [1,1,"shadcn/ui as our base component layer"],
+   [7,2,"Why it is allowed"],
+   [14,2,"How a site uses it"],
+   [26,2,"What it is not"]
   ]}
  ]},
  {"dir":"library/w2","files":[

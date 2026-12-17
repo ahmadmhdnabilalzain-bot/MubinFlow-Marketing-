@@ -1,7 +1,12 @@
 import type { Anim, Ease } from "../runtime";
 import { directionOf, esc, type Direction } from "../tokens";
 
-export type Common = { dir?: Direction; duration?: number };
+export type Common = {
+  dir?: Direction;
+  duration?: number;
+  /** A local picture used as the background plate. */
+  image?: string;
+};
 
 export function dirFor(opts: Common, ...texts: string[]): Direction {
   return opts.dir ?? directionOf(texts.join(" "));

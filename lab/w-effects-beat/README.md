@@ -20,3 +20,10 @@ What was run, with the real tools, today (LEDGER 4kg):
   every rival; where it refused a heavy page or timed out (HorizonX,
   Lusion, Unicorn Studio, Aceternity) the stills came from
   `tools/lib/effects-shoot.mjs` instead.
+
+Unit w-effects-beat-2 (same day): `tools/card-art.mjs` made the twelve
+card pictures of the atlas (Nano Banana 3 through the relay, job
+INT-card-art; usage in `jobs/internal/INT-card-art/usage.jsonl`) and
+rounds 4 and 5 of the beat check judged twelve effects against
+HorizonX, Aceternity UI and others. Pairs from rounds before 5 keep only
+the judge's answers.

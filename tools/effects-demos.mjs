@@ -73,6 +73,9 @@ font-size:17px;letter-spacing:.14em;opacity:.85}
 .c b{position:absolute;left:28px;bottom:72px;font-size:112px;
 font-weight:700;letter-spacing:-.055em;line-height:.9;
 text-shadow:0 2px 24px rgba(0,0,0,.3)}
+.c::after{content:'';position:absolute;inset:50% 0 0;
+background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.c i,.c u,.c b,.c span{z-index:2}
 .c span{position:absolute;left:30px;bottom:30px;font-size:20px;
 font-weight:500;opacity:.85}`;
 
@@ -81,7 +84,15 @@ font-weight:500;opacity:.85}`;
 async function writeAtlas(m, file) {
   const { launch } = await import('./lib/effects-shoot.mjs');
   const cells = [];
+  const art = (i) => path.join(DEMO_DIR, 'art',
+    `${String(i + 1).padStart(2, '0')}.jpg`);
   for (const [i, [name, hexes, t, id]] of CELLS.entries()) {
+    if (fs.existsSync(art(i))) {
+      // our picture from tools/card-art.mjs, in place of the shader render
+      cells.push(`data:image/jpeg;base64,${fs.readFileSync(art(i))
+        .toString('base64')}`);
+      continue;
+    }
     const f = await m.renderFrame(name, hexes, CELL, t, { scroll: id });
     if (!f) throw new Error('no software WebGL: cannot make the atlas');
     const ppm = `${file}.${i}.ppm`;

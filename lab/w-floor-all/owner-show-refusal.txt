@@ -1,0 +1,2 @@
+REFUSED floor of the whole list: card-page card-en-390 sha256:b17c837c8bb7d111 has no passing verdict; it is not shown to the owner
+exit 1

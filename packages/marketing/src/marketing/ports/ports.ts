@@ -1,4 +1,5 @@
 // The seventeen ports together: what a service is built over.
+import type { MarketingVisualEvidence } from "@payroll/contract";
 import type { MarketingAudit } from "./audit";
 import type { MarketingClock } from "./clock";
 import type { MarketingConnector } from "./connector";
@@ -31,4 +32,8 @@ export type MarketingPorts = {
   publicFigures: MarketingPublicFigures;
   /** Scroll films; absent means not configured. */
   film?: MarketingFilmPort;
+  /** The pictures filed for each reference of the floor (LEDGER 4nt,
+   * org/visual-evidence.json), read at the edge. Absent means none is
+   * seen, and then no visual piece can pass the floor. */
+  visualEvidence?: MarketingVisualEvidence;
 };

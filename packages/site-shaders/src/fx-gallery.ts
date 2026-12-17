@@ -6,7 +6,7 @@
 import { ART } from "./fx-art";
 
 const SCENE = `${ART}
-const float R=1.2;const float K=.95;const float F=.33;const float CW=.17;
+const float R=1.2;const float K=.95;const float F=.29;const float CW=.17;
 const float GAP=.026;const float CH=.27;const float Y0=.08;
 vec4 gal(vec2 p,float curve){
 float rr=R*curve;
@@ -25,7 +25,7 @@ float id=floor(u);float fx=fract(u);
 vec2 cuv=vec2((fx*cw-GAP*.5)/CW,(q.y-Y0*curve)/(CH*gs)+.5);
 vec2 hs=vec2(CW,CH*gs)*.5;vec2 d=abs((cuv-.5)*vec2(CW,CH*gs))-hs+.04;
 float sdf=length(max(d,0.))+min(max(d.x,d.y),0.)-.04;
-float m=smoothstep(.006,-.006,sdf);
+float m=smoothstep(.0035,-.0035,sdf);
 vec3 col=face(cuv,id);
 float gl=smoothstep(.0,1.,1.-cuv.y)*.1;
 col+=gl*smoothstep(.6,.0,abs(cuv.x-.3-.5*sin(id)))*.6;

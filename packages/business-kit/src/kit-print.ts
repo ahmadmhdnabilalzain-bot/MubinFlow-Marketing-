@@ -58,9 +58,9 @@ export async function cards(id: Identity, front: View, back: View,
   const out: Made[] = [];
   for (let i = 0; i < front.people.length; i++) {
     const n = i + 1;
-    const f = cardFace(id, front, i);
+    const f = cardFace(id, front, i, { face: "front" });
     const b = cardFace(id, back, i, plan ? { qr: plan.qr,
-      qrSideMm: plan.sideMm } : {});
+      qrSideMm: plan.sideMm, face: "back" } : { face: "back" });
     out.push(...await printFiles(`card-${n}-front-${front.lang}`, f,
       `${front.people[i]!.name} card front`, false, notes),
     ...await printFiles(`card-${n}-back-${back.lang}`, b,

@@ -19,8 +19,9 @@ import {
   floorSectorsPrompt, floorWriterPrompt,
 } from "./floor-guide-prompts";
 import {
-  floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
-  marketingFloorCheckerCallUsd, marketingFloorMaxOut,
+  floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_GATE_FIXES_MAX,
+  MARKETING_FLOOR_LIMITS, marketingFloorCheckerCallUsd,
+  marketingFloorMaxOut,
 } from "./floor-guide-limits";
 import { MARKETING_FLOOR_CHECK_BATCH_CHARS } from "./floor-guide-check";
 import {
@@ -113,7 +114,8 @@ export function floorWorstCaseUsd(plan: FloorCall[], p: FloorPrices,
   const first = plan.filter((c) => c.kind !== "revision"
     && !saved.has(floorPromptKey(c.prompt)));
   const back = plan.filter((c) => c.kind === "revision").flatMap((c) =>
-    Array<FloorCall>(MARKETING_FLOOR_ROUNDS_BACK_MAX).fill(c));
+    Array<FloorCall>(MARKETING_FLOOR_ROUNDS_BACK_MAX
+      + MARKETING_FLOOR_GATE_FIXES_MAX).fill(c));
   const dearest = Math.max(0, ...plan.map(cost), ...checker);
   return [...first, ...back].reduce((t, c) => t + cost(c), 0)
     + checker.reduce((t, c) => t + c, 0) + L.failureBudget * dearest;

@@ -685,20 +685,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4ni",
-  "grade": "missing",
-  "unit": "w-effects-beat",
-  "plan": [
-   "shadcn/ui is the library's base with its MIT notice; Aceternity",
-   "is a studied rival, no code of it in the tree; tests hold both."
-  ],
-  "files": [
-   "org/design-rivals.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nj",
   "grade": "partial",
   "unit": "w-seo-beat",
@@ -729,20 +715,6 @@
    "org/brand-rivals.json",
    "org/brand-matrix.json",
    "tools/brand-rivals.test.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4nl",
-  "grade": "missing",
-  "unit": "w-effects-beat",
-  "plan": [
-   "The blueprint's 13 capability rows, 12 project scores and six",
-   "hard gates held in code with a failing test per gap (4nl)."
-  ],
-  "files": [
-   "docs/direction/horizonx-blueprint.md"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -785,43 +757,18 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4nq",
-  "grade": "missing",
-  "unit": "w-no-refunds",
-  "plan": [
-   "UGC payment held on an open request, released when a creator",
-   "accepts, reversed if none by the deadline; no refund path (4nq)."
-  ],
-  "files": [
-   "packages/engine/src/marketing/billing-rules.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nr",
-  "grade": "missing",
-  "unit": "w-no-refunds",
+  "grade": "partial",
+  "unit": "w-pay-hold-monthly",
   "plan": [
-   "No monthly plan anywhere: pay gate, sizing, terms, packs and",
-   "pages sell per job and package; a test fails on a monthly offer (4nr)."
+   "Done: price rows per package, pages and terms, the order gate with no",
+   "monthly fallback, a test on the offer surfaces. Left: the sign-up",
+   "order keyed by month, the orchestrator's month gate and plan sizing,",
+   "costing and sales pack text (4nr)."
   ],
   "files": [
-   "packages/engine/src/marketing/pay-gate.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4nt",
-  "grade": "missing",
-  "unit": "w-floor-all",
-  "plan": [
-   "Every visual piece judged against the whole reference list of",
-   "its kind; nothing shown or delivered without a pass; senior packs."
-  ],
-  "files": [
-   "packages/marketing/src/marketing/services/floor-gate.ts"
+   "packages/signup/src/flow.ts",
+   "packages/marketing/src/marketing/services/pay-month.ts"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -850,6 +797,21 @@
   ],
   "files": [
    "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4ny",
+  "grade": "partial",
+  "unit": "w-references-wired",
+  "plan": [
+   "Held: a pull tool with hash checks. Left: every gate, judge and",
+   "maker fetches its references and knowledge before acting and",
+   "refuses on a missing one, with a test that finds them all (4ny)."
+  ],
+  "files": [
+   "tools/lib/references.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

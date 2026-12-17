@@ -156,6 +156,8 @@ export const GOOGLE_ROUTES = [
   'packages/media-gen/src/stt-gemini.ts',
   'tools/lib/usage-meter.mjs', 'tools/lib/gemini-role.mjs',
   'tools/lib/no-gemini-arabic.mjs',
+  // the card pictures of the demo atlas: Nano Banana 3, a picture route
+  'tools/card-art.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',

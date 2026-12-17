@@ -15,7 +15,9 @@ async function open(file, order) {
     { allowInsideRepository: true });
   if (!r.ok) throw new Error(`${r.code}: ${r.message}`);
   const store = r.host.ports.store;
-  const env = { store, now: () => new Date().toISOString() };
+  const { evidenceNow } = await import('./visual-floor.mjs');
+  const env = { store, now: () => new Date().toISOString(),
+    evidence: evidenceNow() };
   const client = order.client;
   const at = env.now();
   await store.create('operator-own', 'client-number',
@@ -63,6 +65,12 @@ export async function deliveryCommand(cmd, file, arg, opts) {
         { kind: 'agent', id: 'creative-director' },
         { ...v, client: w.client, jobNumber: w.job });
       say(r, `FILED floor ${v.subject} round ${v.round} on the job`);
+    } else if (cmd === 'file-visual-floor') {
+      const v = JSON.parse(fs.readFileSync(arg, 'utf8'));
+      const r = await w.m.marketingFileVisualVerdict(w.env,
+        { ...v, client: w.client });
+      say(r, `FILED visual floor ${v.kind} ${v.subject} ${v.version} on `
+        + 'the job');
     } else if (cmd === 'adjust') {
       const a = JSON.parse(fs.readFileSync(arg, 'utf8'));
       const r = a.round

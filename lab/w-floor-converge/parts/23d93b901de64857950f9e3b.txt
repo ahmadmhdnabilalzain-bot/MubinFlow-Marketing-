@@ -1,0 +1,5 @@
+{"general":[],"sectors":[],"drop":[]}
+
+I changed and dropped nothing. The round-2 message did not show me my last draft or the list of points sent back, so I had no guideline ids to fix. I did not want to invent changes. If you resend the sent-back ids and their `sites left` lines, I will answer them.
+
+Files opened: the client-brief packet, pages 1 and 3 only. Page 17 returned "no such page". I did not open any pack files.

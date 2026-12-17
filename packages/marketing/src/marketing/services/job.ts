@@ -9,6 +9,7 @@ import {
   type MarketingJobEvent, type MarketingJobEventKind,
   type MarketingJobReview, type MarketingJobTest, type MarketingOrderFile,
   type MarketingStepPoint, type MarketingStepRecord,
+  type MarketingVisualEvidence,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
@@ -17,7 +18,9 @@ import type { MarketingStore, MarketingStoreOps } from "../ports/store";
 import { marketingLaunchProblems } from "./job-launch-gate";
 
 /** What the job functions need: the Store and the time. */
-export type MarketingJobEnv = { store: MarketingStore; now: () => string };
+export type MarketingJobEnv = { store: MarketingStore; now: () => string;
+  /** The pictures filed per floor reference (LEDGER 4nt). */
+  evidence?: MarketingVisualEvidence };
 type Env = MarketingJobEnv;
 type By = MarketingJobBy;
 type Key = MarketingStepKey;

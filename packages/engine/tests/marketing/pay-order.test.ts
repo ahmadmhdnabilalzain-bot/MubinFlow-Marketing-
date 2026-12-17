@@ -4,14 +4,15 @@ import type { MarketingArtifactId } from "@payroll/contract";
 import type { MarketingHave } from "../../src/marketing/gates";
 import { marketingCanStart } from "../../src/marketing/gates";
 import {
-  marketingMonthOrder, orderPaid, type OrderPayment,
+  orderPaid, type OrderPayment,
 } from "../../src/marketing/pay-gate";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import type { MarketingHaveDoc } from "../../src/marketing/lifecycle";
 
 // LEDGER 4lt: payment is by order. The build waits for its own order;
-// another order's payment never counts; a month maps to its order.
+// another order's payment never counts. There is no monthly order (4nr):
+// a job or a package names its own order, or the build waits.
 const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
 const core: MarketingHave[] = ["website-copy", "website-visuals",
   "website-design", "measurement-plan", "website-brief",
@@ -39,9 +40,6 @@ describe("orderPaid", () => {
     expect(orderPaid("zed-site", [A]).ok).toBe(false);
     expect(orderPaid("acme-site", undefined).ok).toBe(false);
   });
-  it("maps a month to the client's order of that month", () => {
-    expect(marketingMonthOrder("c-0001", "2026-12")).toBe("c-0001-2026-12");
-  });
 });
 
 describe("the build reads the job's order", () => {
@@ -65,7 +63,7 @@ describe("the build reads the job's order", () => {
   });
 });
 
-describe("a monthly plan maps its month to its order", () => {
+describe("a job or a package names its own order (4nr)", () => {
   const needs = marketingLifecycleRow("website-build")!.needs;
   const docs: MarketingHaveDoc[] = needs.map((n) => ({
     artifact: n.artifact, version: 1, status: "signed-off" as const,
@@ -78,21 +76,16 @@ describe("a monthly plan maps its month to its order", () => {
     return r.steps.some((s) => s.kind === "start"
       && s.artifact === "website-build");
   };
-  it("starts the build when the client's order of the month is paid",
-    () => {
-      expect(startsBuild([{ id: "walk-client-2026-12", paid: true }]))
-        .toBe(true);
-    });
-  it("holds it when that month is unpaid, or another's is paid", () => {
-    expect(startsBuild([{ id: "walk-client-2026-12", paid: false }]))
-      .toBe(false);
-    expect(startsBuild([{ id: "walk-client-2026-11", paid: true }]))
-      .toBe(false);
-    expect(startsBuild([{ id: "other-client-2026-12", paid: true }]))
+  it("holds the build when no order is named, whatever is paid", () => {
+    expect(startsBuild([{ id: "walk-client-2026-12", paid: true }]))
       .toBe(false);
   });
-  it("lets a named order stand in for the month's", () => {
+  it("starts it when the job's own order is paid, and only then", () => {
     expect(startsBuild([{ id: "walk-client-site", paid: true }],
       "walk-client-site")).toBe(true);
+    expect(startsBuild([{ id: "walk-client-site", paid: false }],
+      "walk-client-site")).toBe(false);
+    expect(startsBuild([{ id: "other-site", paid: true }],
+      "walk-client-site")).toBe(false);
   });
 });

@@ -14,6 +14,8 @@ export type Piece = {
   anims: Anim[];
   duration: number;
   dir: Direction;
+  /** Local picture files the piece uses, copied beside the clip. */
+  assets?: string[];
 };
 
 export type Clip = {
@@ -69,7 +71,8 @@ ${p.css}
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0"
+<div id="root"${p.dir === "rtl" ? ' class="rtl"' : ""}
+ data-composition-id="main" data-start="0"
  data-duration="${p.duration}" data-width="${w}" data-height="${h}"
  data-fps="${fps}">
 ${p.html}

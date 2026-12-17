@@ -180,7 +180,7 @@ async function document(p: Ports, input: unknown, releasing: boolean):
   const said = i.proof ?? `signed in as ${seat.signer.userId}`;
   const args = { client: i.client, signer: seat.signer, today: day.date,
     artifact: i.artifact, version: i.version, period: i.period,
-    key: i.key, tier: i.tier,
+    key: i.key, tier: i.tier, visualEvidence: p.visualEvidence,
     proof: choosing ? `Tier chosen: ${i.tier}. ${said}` : said };
   const tx = await marketingTx(p.store, i.client, (s) => choosing
     ? marketingChooseDocument(s, args) : releasing

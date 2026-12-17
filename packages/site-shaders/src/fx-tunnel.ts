@@ -28,11 +28,12 @@ float mz=smoothstep(inner.y,inner.y+.012,zf)
 *smoothstep(1.-inner.y,1.-inner.y-.012,zf);
 float lit=mix(1.05,.58,half1);
 float crease=smoothstep(.0,.2,abs(zf-.5))*.35+.65;
-vec3 fc=face(vec2(pu.x,zf*.5+half1*.5),id);
+vec2 fu=side?vec2(wall<.5?1.-zf:zf,pu.x):vec2(pu.x,wall<2.5?1.-zf:zf);
+vec3 fc=face(fu,id);
 fc*=lit*(.72+.28*crease);
 fc+=pal(id+1.)*.08*(1.-half1)*(wall<1.5?1.:.5);
 float fog=exp(-(t-1.)*.16);
-vec3 wallc=mix(u_c[0],pal(1.),.22)*mix(.97,.7,step(lum(u_c[0]),.5));
+vec3 wallc=u_c[0]*mix(.96,.55,step(lum(u_c[0]),.5));
 vec3 col=mix(wallc,fc,mx*mz);
 col=mix(u_c[0],col,clamp(fog,0.,1.));
 float dk=step(lum(u_c[0]),.5);
