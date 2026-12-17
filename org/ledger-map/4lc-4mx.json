@@ -545,9 +545,14 @@
   {
     "id": "4ns",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by workers w-visual-evidence, w-card-redesign"
+    "grade": "enforced",
+    "evidence": [
+      "tools/visual-evidence.test.mjs",
+      "test: 4ns a notSeen rival can never be scored as beaten",
+      "test: 4ns a looks row cannot be held without a side-by-side",
+      "test: 4ns a rival without an entry fails"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nt",

@@ -973,20 +973,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4ns",
-  "grade": "missing",
-  "unit": "w-visual-evidence",
-  "plan": [
-   "Every rival has captured pictures or notSeen; a visual row",
-   "cannot be held or beaten without a side-by-side and lead review."
-  ],
-  "files": [
-   "org/visual-evidence.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nt",
   "grade": "missing",
   "unit": "w-floor-all",
