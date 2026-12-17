@@ -255,8 +255,9 @@ describe("the website knowledge core", () => {
     expect(marketingBuildCouncilCore(FILES, { sector: "software",
       stage: "concept" }).hash).toBe(core.hash);
     expect(core.hash).toMatch(/^[a-f0-9]{64}$/);
-    // Spacing is not a chosen section, yet its id may be cited
-    expect(core.ruleIds).toContain("G11");
+    // Spacing is not a chosen section: its ids may not be cited
+    expect(core.ruleIds).not.toContain("G11");
+    expect(core.ruleIds).toContain("G1");
   });
   it("refuses a root without the never list", () => {
     expect(() => marketingBuildCouncilCore(FILES.slice(0, 2),
