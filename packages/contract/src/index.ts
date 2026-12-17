@@ -132,6 +132,7 @@ export * from "./marketing-figures";
 export * from "./marketing-floor";
 export * from "./marketing-floor-guidelines";
 export * from "./marketing-floor-verdict";
+export * from "./marketing-floor-all";
 export * from "./marketing-hidden-names";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";

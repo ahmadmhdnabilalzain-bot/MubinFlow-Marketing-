@@ -1,0 +1,173 @@
+{
+ "note": [
+  "The whole reference list of LEDGER 4nt, by kind of work. A",
+  "visual piece is judged beside every reference of its kind that",
+  "has pictures in org/visual-evidence.json; one without pictures",
+  "is not seen and blocks a pass until captured or listed in",
+  "unreachable by the lead. No picture of theirs is committed."
+ ],
+ "ledger": ["4nt", "4mg", "4ns"],
+ "kinds": ["page", "concept", "logo", "kit", "card-page", "post",
+  "story", "ad", "report", "deck", "guide", "email"],
+ "unreachable": [],
+ "artifacts": {
+  "website-concept-pictures": "concept",
+  "website-build": "page",
+  "landing-page-build": "page",
+  "logo-routes": "logo",
+  "business-kit": "kit",
+  "email-campaign": "email",
+  "design-deliverable": "post",
+  "video-deliverable": "story",
+  "social-report": "report",
+  "ranking-report": "report",
+  "paid-report": "report",
+  "performance-report": "report",
+  "client-report": "report",
+  "lifecycle-report": "report"
+ },
+ "groups": [
+ {
+  "id": "website",
+  "kinds": ["page", "concept", "email"],
+  "source": "MARKETING_FLOOR_SITES, horizonx.so",
+  "references": [
+   {"id": "granola-ai", "url": "https://granola.ai"},
+   {"id": "baseten-co", "url": "https://baseten.co"},
+   {"id": "voiceflow-com", "url": "https://voiceflow.com"},
+   {"id": "harvey-ai", "url": "https://harvey.ai"},
+   {"id": "glean-com", "url": "https://glean.com"},
+   {"id": "clay-com", "url": "https://clay.com"},
+   {"id": "linear-app", "url": "https://linear.app"},
+   {"id": "decagon-ai", "url": "https://decagon.ai"},
+   {"id": "sierra-ai", "url": "https://sierra.ai"},
+   {"id": "lindy-ai", "url": "https://lindy.ai"},
+   {"id": "relevanceai-com", "url": "https://relevanceai.com"},
+   {"id": "dust-tt", "url": "https://dust.tt"},
+   {"id": "langchain-com", "url": "https://langchain.com"},
+   {"id": "raycast-com", "url": "https://raycast.com"},
+   {"id": "gorgias-com", "url": "https://gorgias.com"},
+   {"id": "attio-com", "url": "https://attio.com"},
+   {"id": "cal-com", "url": "https://cal.com"},
+   {"id": "nothing-tech", "url": "https://nothing.tech"},
+   {"id": "daylightcomputer-com", "url": "https://daylightcomputer.com"},
+   {"id": "shift5-io", "url": "https://shift5.io"},
+   {"id": "seasats-com", "url": "https://seasats.com"},
+   {"id": "ouraring-com", "url": "https://ouraring.com"},
+   {"id": "eng-polene-paris-com", "url": "https://eng.polene-paris.com"},
+   {"id": "arcteryx-com", "url": "https://arcteryx.com"},
+   {"id": "unimaticwatches-com", "url": "https://unimaticwatches.com"},
+   {"id": "aardvarkbookclub-com", "url": "https://aardvarkbookclub.com"},
+   {"id": "meritbeauty-com", "url": "https://meritbeauty.com"},
+   {"id": "daydream-ing", "url": "https://daydream.ing"},
+   {"id": "und-ny-com", "url": "https://und-ny.com"},
+   {"id": "deltacafes-com", "url": "https://deltacafes.com"},
+   {"id": "casamalka-com", "url": "https://casamalka.com"},
+   {"id": "thunderbuns-nl", "url": "https://thunderbuns.nl"},
+   {"id": "finedinemenu-com-en", "url": "https://finedinemenu.com/en/"},
+   {"id": "alhlaw-com", "url": "https://alhlaw.com"},
+   {"id": "podhurst-com", "url": "https://podhurst.com"},
+   {"id": "bicklawllp-com", "url": "https://bicklawllp.com"},
+   {"id": "onemedical-com", "url": "https://onemedical.com"},
+   {"id": "asktia-com", "url": "https://asktia.com"},
+   {"id": "parsleyhealth-com", "url": "https://parsleyhealth.com"},
+   {"id": "mavenclinic-com", "url": "https://mavenclinic.com"},
+   {"id": "nm-org", "url": "https://nm.org"},
+   {"id": "compass-com", "url": "https://compass.com"},
+   {"id": "agentfrank-ae", "url": "https://agentfrank.ae"},
+   {"id": "c2montreal-com", "url": "https://c2montreal.com"},
+   {"id": "awwwards-com-sites-bbf", "url": "https://awwwards.com/sites/bbf"},
+   {
+    "id": "awwwards-com-sites-offfforum",
+    "url": "https://awwwards.com/sites/offfforum"
+   },
+   {
+    "id": "awwwards-com-sites-susie-jay-a-journey-of-love",
+    "url": "https://awwwards.com/sites/susie-jay-a-journey-of-love"
+   },
+   {"id": "horizonx-so", "url": "https://horizonx.so"}
+  ]
+ },
+ {
+  "id": "seo",
+  "kinds": ["report", "guide"],
+  "source": "org/seo-rivals.json",
+  "references": [
+   {"id": "seosherpa", "url": "https://seosherpa.com"},
+   {"id": "ayrank", "url": "https://ayrank.com"},
+   {"id": "digitalgravity", "url": "https://digitalgravity.ae"},
+   {"id": "seotechexperts", "url": "https://seotechexperts.ae"},
+   {"id": "mutant", "url": "https://mutant.ae"}
+  ]
+ },
+ {
+  "id": "brand",
+  "kinds": ["logo", "kit", "card-page", "deck"],
+  "source": "org/brand-rivals.json",
+  "references": [
+   {"id": "looka.com", "url": "https://looka.com", "kinds": ["logo", "kit"]},
+   {
+    "id": "brandmark.io",
+    "url": "https://brandmark.io",
+    "kinds": ["logo", "kit"]
+   },
+   {
+    "id": "brandcrowd.com",
+    "url": "https://www.brandcrowd.com",
+    "kinds": ["logo", "kit", "card-page", "deck"]
+   },
+   {
+    "id": "blinq.me",
+    "url": "https://blinq.me",
+    "kinds": ["kit", "card-page"]
+   },
+   {
+    "id": "hihello.com",
+    "url": "https://www.hihello.com",
+    "kinds": ["kit", "card-page"]
+   },
+   {
+    "id": "skyne.com",
+    "url": "https://skyne.com",
+    "kinds": ["logo", "kit", "card-page", "deck"]
+   },
+   {
+    "id": "marrow.red",
+    "url": "https://www.marrow.red",
+    "kinds": ["logo", "kit", "card-page", "deck"]
+   },
+   {
+    "id": "vowels.ae",
+    "url": "https://vowels.ae",
+    "kinds": ["logo", "kit", "card-page", "deck"]
+   },
+   {
+    "id": "aimstyle.com",
+    "url": "https://www.aimstyle.com",
+    "kinds": ["logo", "kit", "card-page", "deck"]
+   }
+  ]
+ },
+ {
+  "id": "social",
+  "kinds": ["post", "story", "ad"],
+  "source": "org/social-rivals.json",
+  "references": [
+   {"id": "feedbird", "url": "https://feedbird.com"},
+   {"id": "mixbloom", "url": "https://mixbloom.com"},
+   {"id": "lyfemarketing", "url": "https://lyfemarketing.com"},
+   {"id": "99dollarsocial", "url": "https://99dollarsocial.com"},
+   {"id": "superside", "url": "https://superside.com"},
+   {"id": "vaynermedia", "url": "https://vaynermedia.com"},
+   {"id": "wearesocial", "url": "https://wearesocial.com"},
+   {"id": "jellyfish", "url": "https://jellyfish.com"},
+   {"id": "monks", "url": "https://monks.com"},
+   {"id": "whalar", "url": "https://whalar.com"},
+   {"id": "viralnation", "url": "https://viralnation.com"},
+   {"id": "ignitesocialmedia", "url": "https://ignitesocialmedia.com"},
+   {"id": "ogilvy", "url": "https://ogilvy.com"},
+   {"id": "edelman", "url": "https://edelman.com"}
+  ]
+ }
+ ]
+}

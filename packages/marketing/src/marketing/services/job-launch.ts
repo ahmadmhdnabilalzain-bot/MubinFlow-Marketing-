@@ -9,7 +9,7 @@ import { marketingRoundKey } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
-import { marketingFloorPageProblems } from "./floor-gate";
+import { marketingVisualProblems } from "./floor-gate";
 
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
@@ -79,7 +79,8 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
 
 /** The client's approval of the final version, written once. Only the
  * client gives it (4lo): an agent's record of it is refused. It is also
- * refused until the page has passed the floor gate (4mg). */
+ * refused until the page has passed the floor beside the whole
+ * reference list (4nt). */
 export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   a: MarketingFinalApproval): A {
   if (by.kind !== "client") {
@@ -87,8 +88,9 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
       "only the client approves the final version"));
   }
   return env.store.transaction(a.client, async (tx) => {
-    const floor = await marketingFloorPageProblems(tx, a.client,
-      a.jobNumber, a.version);
+    const floor = await marketingVisualProblems(tx, a.client,
+      { kind: "page", subject: a.jobNumber, version: `v${a.version}` },
+      env.evidence, "put to the client for approval");
     if (floor.length > 0) {
       return marketingRefuse("floor-gate", floor.join("; "));
     }

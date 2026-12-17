@@ -1,0 +1,213 @@
+// The floor is the whole reference list (LEDGER 4nt): every visual piece
+// we make is judged beside every reference of its kind and must be at or
+// above all of them (the 4mg rules, against the best of them). The list
+// is org/reference-floor.json; the pictures of each reference are filed
+// in org/visual-evidence.json. A reference with no pictures is "not
+// seen": it blocks a pass until it is captured or the lead lists it as
+// unreachable. Nothing is shown to the owner or a client, or delivered,
+// without a passing verdict of that piece's own version. Figures are
+// computed by code, never trusted (LEDGER 4lc).
+import { z } from "zod";
+import { Timestamp, text } from "./primitives";
+import {
+  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SUMMARIES,
+  MarketingFloorScores, marketingFloorCompare,
+} from "./marketing-floor-verdict";
+import floor from "../../../org/reference-floor.json";
+
+export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
+  "card-page", "post", "story", "ad", "report", "deck", "guide",
+  "email"] as const;
+export type MarketingFloorPieceKind = typeof MARKETING_FLOOR_PIECE_KINDS[number];
+export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);
+
+export type MarketingReference = { id: string; url: string; group: string;
+  kinds: readonly MarketingFloorPieceKind[] };
+
+type RefRow = { id: string; url: string; kinds?: string[] };
+/** Every reference, with the kinds of work it judges. */
+export const MARKETING_REFERENCES: readonly MarketingReference[] =
+  floor.groups.flatMap((g) => (g.references as RefRow[]).map((r) => ({
+    id: r.id, url: r.url, group: g.id,
+    kinds: (r.kinds ?? g.kinds) as MarketingFloorPieceKind[] })));
+
+/** The references a kind of piece is judged beside. */
+export const marketingReferencesOf = (kind: MarketingFloorPieceKind) =>
+  MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind));
+
+/** The visual kind of a document's artifact; null where it has none. */
+export const marketingVisualKindOf = (artifact: string):
+  MarketingFloorPieceKind | null => {
+  const k = (floor.artifacts as Record<string, string>)[artifact];
+  return MarketingFloorPieceKind.safeParse(k).data ?? null;
+};
+
+/** The pictures filed for each reference: id to picture paths. */
+export type MarketingVisualEvidence = Readonly<Record<string,
+  readonly string[]>>;
+
+/** Reads org/visual-evidence.json as it stands: references as an object
+ * by id or a list of rows, each with `pictures`. Rows with no picture
+ * are left out, so a reference with none is "not seen". */
+export function marketingVisualEvidenceOf(raw: unknown):
+  MarketingVisualEvidence {
+  const refs = (raw as { references?: unknown } | null)?.references;
+  const rows: [string, unknown][] = Array.isArray(refs)
+    ? refs.map((r) => [String((r as { id?: unknown }).id), r])
+    : Object.entries(refs ?? {});
+  const out: Record<string, string[]> = {};
+  for (const [id, r] of rows) {
+    const p = (r as { pictures?: unknown } | null)?.pictures;
+    const pics = Array.isArray(p) ? p.filter((x) => typeof x === "string")
+      : [];
+    if (pics.length > 0) out[id] = pics;
+  }
+  return out;
+}
+
+/** The references the lead marked unreachable. */
+export const MARKETING_UNREACHABLE: readonly string[] = floor.unreachable;
+
+/** What a piece of this kind is judged beside now: `judge` has pictures,
+ * `notSeen` has none and is not marked unreachable. */
+export function marketingVisualState(kind: MarketingFloorPieceKind,
+  evidence: MarketingVisualEvidence,
+  unreachable: readonly string[] = MARKETING_UNREACHABLE) {
+  const all = marketingReferencesOf(kind).map((r) => r.id);
+  return { judge: all.filter((id) => (evidence[id] ?? []).length > 0),
+    notSeen: all.filter((id) => (evidence[id] ?? []).length === 0
+      && !unreachable.includes(id)) };
+}
+
+const Score = z.number().min(0).max(10).nullable();
+const Summary = z.strictObject({ aesthetics: Score, usability: Score,
+  originality: Score });
+const shape = {
+  kind: MarketingFloorPieceKind,
+  /** The piece: a document's key (or artifact), or a site's job. */
+  subject: text(1, 120),
+  /** The piece's version, as the gate asks for it; a pass of another
+   * version does not stand for this one. */
+  version: text(1, 60),
+  judge: text(1, 80),
+  costUsd: z.number().min(0),
+  /** Every reference of the kind that has pictures, each judged. */
+  references: z.array(z.strictObject({ id: text(1, 80),
+    scores: MarketingFloorScores, originality: Score })).max(100),
+  /** References of the kind with no pictures: "not seen". */
+  notSeen: z.array(text(1, 80)).max(100),
+  ours: MarketingFloorScores, oursOriginality: Score,
+  best: MarketingFloorScores,
+  summary: z.strictObject({ ours: Summary, best: Summary }),
+  oursOverall: z.number().min(0).max(10),
+  falls: z.array(z.strictObject({ criterion: z.enum([
+    ...MARKETING_FLOOR_CRITERIA, ...MARKETING_FLOOR_SUMMARIES]),
+  ours: z.number(), floor: z.number() })),
+  skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
+  notes: z.array(text(1, 300)).max(12),
+  outcome: z.enum(["pass", "fail"]),
+  at: Timestamp,
+};
+type Shape = z.infer<z.ZodObject<typeof shape>>;
+
+const same = (a: unknown, b: unknown) =>
+  JSON.stringify(a) === JSON.stringify(b);
+
+/** Why a verdict's figures do not follow from its scores; []. */
+export function marketingVisualFigureProblems(v: Shape): string[] {
+  const c = marketingFloorCompare(v.ours, v.references.map((r) => r.scores),
+    { ours: v.oursOriginality, floor: v.references.map((r) =>
+      r.originality) });
+  const out: string[] = [];
+  if (!same(c.best, v.best)) out.push("best is not the highest");
+  if (!same(c.summary, v.summary)) out.push("summary is not what the "
+    + "scores give");
+  if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
+  if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
+  if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
+    + "not judged");
+  const pass = c.falls.length === 0 && v.notSeen.length === 0
+    && v.references.length > 0;
+  if (v.outcome !== (pass ? "pass" : "fail")) out.push("the outcome does "
+    + "not follow from the falls, the references not seen and the count "
+    + "of references judged");
+  if (c.skipped.length === MARKETING_FLOOR_CRITERIA.length) {
+    out.push("ours was not judged on any point");
+  }
+  return out;
+}
+
+/** Why the references named are not of this kind, or are named twice. */
+export function marketingVisualListProblems(v: Shape): string[] {
+  const own = marketingReferencesOf(v.kind).map((r) => r.id);
+  const ids = [...v.references.map((r) => r.id), ...v.notSeen];
+  const out: string[] = [];
+  if (new Set(ids).size !== ids.length) out.push("a reference is listed "
+    + "twice");
+  const odd = ids.filter((id) => !own.includes(id));
+  if (odd.length > 0) out.push(`not references of ${v.kind}: `
+    + odd.join(", "));
+  return out;
+}
+
+const check = (v: Shape, ctx: z.RefinementCtx) => {
+  for (const message of [...marketingVisualListProblems(v),
+    ...marketingVisualFigureProblems(v)]) {
+    ctx.addIssue({ code: "custom", path: [], message });
+  }
+};
+
+/** One verdict of the floor beside the whole reference list. */
+export const MarketingVisualVerdict = z.strictObject(shape)
+  .superRefine(check);
+export type MarketingVisualVerdict = z.infer<typeof MarketingVisualVerdict>;
+
+/** As filed on a client's job or order: written once, never changed. */
+export const MarketingVisualFiled = z.strictObject({
+  client: text(1, 80), ...shape }).superRefine(check);
+export type MarketingVisualFiled = z.infer<typeof MarketingVisualFiled>;
+
+export const marketingVisualKey = (v: { kind: string; subject: string;
+  version: string; at: string }) =>
+  `${v.kind}/${v.subject}/${v.version}/${v.at}`;
+
+/** Why a verdict does not cover the references that have pictures now:
+ * each must be judged, each without pictures must be named not seen. */
+export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
+  | "references" | "notSeen">, evidence: MarketingVisualEvidence,
+unreachable?: readonly string[]): string[] {
+  const now = marketingVisualState(v.kind, evidence, unreachable);
+  const have = v.references.map((r) => r.id);
+  const out: string[] = [];
+  const missing = now.judge.filter((id) => !have.includes(id));
+  if (missing.length > 0) out.push("not judged beside: "
+    + missing.join(", "));
+  const unseen = now.notSeen.filter((id) => !v.notSeen.includes(id)
+    && !have.includes(id));
+  if (unseen.length > 0) out.push("not seen and not named: "
+    + unseen.join(", "));
+  return out;
+}
+
+type Row = Pick<Shape, "kind" | "subject" | "version" | "outcome"
+  | "references" | "notSeen">;
+
+/** Why a piece may not be shown or delivered: no verdict that passed
+ * for this kind, subject and version beside every reference that has
+ * pictures now. `at` says what is about to happen. */
+export function marketingVisualShownProblems(verdicts: Row[],
+  want: { kind: MarketingFloorPieceKind; subject: string; version: string },
+  evidence: MarketingVisualEvidence, at: string,
+  unreachable?: readonly string[]): string[] {
+  const name = `${want.kind} ${want.subject} ${want.version}`;
+  const own = verdicts.filter((v) => v.kind === want.kind
+    && v.subject === want.subject && v.version === want.version
+    && v.outcome === "pass");
+  if (own.length === 0) return [`floor of the whole list: ${name} has no `
+    + `passing verdict; it is not ${at}`];
+  const gaps = own.map((v) => marketingVisualCoverageProblems(v, evidence,
+    unreachable));
+  if (gaps.some((g) => g.length === 0)) return [];
+  return [`floor of the whole list: the passing verdict of ${name} is `
+    + `out of date (${gaps[0]?.join("; ")}); it is not ${at}`];
+}
