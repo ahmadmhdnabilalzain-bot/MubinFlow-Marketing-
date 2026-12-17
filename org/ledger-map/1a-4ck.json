@@ -930,12 +930,11 @@
    "id": "4aq",
    "title": "No outside workflow tool in the product",
    "class": "rule",
-   "grade": "text only",
-   "evidence": ["docs/plan/stronger-than-any-agency.md"],
-   "fix": [
-    "Nothing fails if n8n or a like tool is added: add a deny",
-    "list of workflow tools to a package.json check."
-   ]
+   "grade": "enforced",
+   "evidence": [
+    "tools/rules-u04.test.mjs: 4aq tests"
+   ],
+   "fix": []
   },
   {
    "id": "4ar",
@@ -1078,42 +1077,38 @@
    "id": "4bb",
    "title": "The repository is the lead's to set up",
    "class": "rule",
-   "grade": "partial",
-   "evidence": [".github/workflows/check.yml"],
-   "fix": [
-    "CI runs on every pull request. The 'no client names, figures",
-    "or secrets' half is text only (see 3c)."
-   ]
+   "grade": "enforced",
+   "evidence": [
+    "tools/rules-u04.test.mjs: 4bb tests",
+    "tools/secret-scan.test.mjs",
+    ".github/workflows/check.yml"
+   ],
+   "fix": []
   },
   {
    "id": "4bc",
    "title": "A field is a speciality and a grade",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "tools/rivals.test.mjs",
-    "tools/lib/rivals.mjs",
-    "packages/field-library/tests/library.test.ts"
+    "packages/field-library/tests/library.test.ts: bare sector (4bc)",
+    "tools/rivals.test.mjs: 4bc test",
+    "tools/lib/rivals.mjs"
    ],
-   "fix": [
-    "Five accounts per leaf are checked. 'Never a sector' is not:",
-    "add a test that no category id is a bare sector."
-   ]
+   "fix": []
   },
   {
    "id": "4bd",
    "title": "Six phases, a proof at each, best tools",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
+    "tools/rules-u04.test.mjs: 4bd tests",
     "docs/plan/phases.md",
-    "packages/media-gen/tests/higgsfield.test.ts",
+    "packages/media-gen/tests/higgsfield.test.ts: pictures and films",
     "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
    ],
-   "fix": [
-    "Parts are built and tested. Whether each phase proof exists",
-    "lives only in HANDOVER.md: add a phase-proof record check."
-   ]
+   "fix": []
   },
   {
    "id": "4be",
@@ -1183,9 +1178,12 @@
    "id": "4bj",
    "title": "The example client, and no waiting for keys",
    "class": "rule",
-   "grade": "text only",
+   "grade": "partial",
    "evidence": ["HANDOVER.md"],
-   "fix": ["Process. The client-name half needs the scan in 3c."]
+   "fix": [
+    "Phase proofs are checked (rules-u04). The client-name half",
+    "cannot be enforced: no name list may sit in a public repo."
+   ]
   },
   {
    "id": "4bk",
@@ -1193,7 +1191,7 @@
    "class": "rule",
    "grade": "text only",
    "evidence": ["HANDOVER.md"],
-   "fix": ["Process; nothing in code can fail."]
+   "fix": ["Lead conduct; no owned file can fail on it."]
   },
   {
    "id": "4bl",

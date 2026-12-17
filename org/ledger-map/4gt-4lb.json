@@ -109,12 +109,12 @@
   {
     "id": "4he",
     "class": "rule",
-    "grade": "text only",
+    "grade": "partial",
     "evidence": [
       "docs/plan/quote-flow-design.md",
       "tools/rivals.test.mjs"
     ],
-    "fix": "Add proposal prerequisites to org/lifecycle and test them"
+    "fix": "Stored study tested; proposal prerequisites in U01 files remain"
   },
   {
     "id": "4hf",
@@ -183,7 +183,7 @@
       "tools/lib/rivals.mjs",
       "org/category-rivals.json"
     ],
-    "fix": "Build the ten studies; allow per-emirate rows for legal"
+    "fix": "Structure and per-emirate rows tested; ten studies pending"
   },
   {
     "id": "4hm",

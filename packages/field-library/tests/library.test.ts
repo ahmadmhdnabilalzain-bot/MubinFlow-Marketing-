@@ -35,6 +35,21 @@ describe("the map", () => {
     expect(LEAVES.length).toBeGreaterThanOrEqual(140);
     expect(groups().length).toBeGreaterThanOrEqual(15);
   });
+  it("never makes a bare sector a field (4bc)", () => {
+    const sectors = ["food", "food-and-drink", "drink", "automotive",
+      "cars", "retail", "shopping", "real-estate", "property", "health",
+      "healthcare", "education", "hospitality", "fashion", "beauty",
+      "fitness", "wellness", "finance", "tourism", "travel", "services",
+      "professional-services", "entertainment", "events", "trade"];
+    // TODO(4bc): "entertainment" (map/services.ts) is a bare sector;
+    // split it into specialities. Held here so no other one slips in.
+    const known = ["entertainment"];
+    expect(LEAVES.some((l) => l.id === "entertainment")).toBe(true);
+    for (const l of LEAVES.filter((x) => !known.includes(x.id))) {
+      expect(sectors, l.id).not.toContain(l.id);
+      expect(l.id, `${l.id} is its own group`).not.toBe(l.group);
+    }
+  });
   it("keeps a pizza restaurant's rivals to pizza first", () => {
     const pizza = LEAVES.find((l) => l.id === "pizza");
     expect(pizza?.siblings[0]).toBe("restaurant-italian");

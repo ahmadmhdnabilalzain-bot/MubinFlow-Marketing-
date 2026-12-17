@@ -57,6 +57,13 @@ describe("the catalogue as data", () => {
       expect(m.page).toMatch(/^https:\/\/(docs|dash)\.higgsfield\.ai\//);
     }
   });
+  it("serves pictures and films, the two kinds the owner named (4bd)",
+    () => {
+      const kinds = new Set(HF_MODELS.map((m) => m.kind));
+      expect(kinds.has("picture")).toBe(true);
+      expect(kinds.has("film-words")).toBe(true);
+      expect(kinds.has("film-picture")).toBe(true);
+    });
   it("says which named models the interface serves", () => {
     expect(hfModel("bytedance/seedance-2.5/text-to-video")).toBeDefined();
     const gone = HF_NOT_SERVED.map((x) => x.name);

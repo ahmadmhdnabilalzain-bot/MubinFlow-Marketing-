@@ -7,6 +7,13 @@ const KEBAB = /^[a-z]+(-[a-z]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const HANDLE = /^@[A-Za-z0-9._]+$/;
 const FIVE = 5;
+// 4bc: an account is placed by speciality and grade, never a sector.
+const GRADES = ['luxury', 'premium', 'mid', 'value', 'not known'];
+// 4hl: the study is reasoning, not a sum.
+const STUDY = ['whoLeads', 'whyTheyWin', 'engagement',
+  'contentAndHooks', 'howWeDoBetter'];
+export const EMIRATES = ['abu-dhabi', 'dubai', 'sharjah', 'ajman',
+  'umm-al-quwain', 'ras-al-khaimah', 'fujairah'];
 
 const text = (v) => typeof v === 'string' && v.trim() !== '';
 
@@ -20,8 +27,32 @@ function accountProblems(at, accounts) {
       out.push(`${at}: handle "${a?.handle}" is not an @handle`);
     }
     if (!text(a?.reason)) out.push(`${at}: ${a?.handle} has no reason`);
+    if (!text(a?.speciality)) {
+      out.push(`${at}: ${a?.handle} has no speciality`);
+    }
+    if (!GRADES.includes(a?.grade)) {
+      out.push(`${at}: ${a?.handle} grade "${a?.grade}" is not one of `
+        + GRADES.join(', '));
+    }
   }
   return out;
+}
+
+function studyProblems(at, study) {
+  if (!study || typeof study !== 'object') return [`${at}: no study`];
+  return STUDY.filter((k) => !text(study[k]))
+    .map((k) => `${at}: study has no ${k}`);
+}
+
+function emirateProblems(at, e, root) {
+  const per = (root.perEmirate ?? []).includes(e.category);
+  if (e.emirate === undefined) {
+    return per ? [`${at}: needs an emirate row`] : [];
+  }
+  if (!per) return [`${at}: emirate rows are only for ${
+    (root.perEmirate ?? []).join(', ') || 'no category'}`];
+  return EMIRATES.includes(e.emirate) ? []
+    : [`${at}: emirate "${e.emirate}" is not an emirate`];
 }
 
 function freshProblems(at, e, root, now) {
@@ -38,19 +69,23 @@ function freshProblems(at, e, root, now) {
 }
 
 function entryProblems(e, root, now) {
-  const at = `category-rivals ${e.category}`;
+  const at = `category-rivals ${e.category}${
+    e.emirate ? ` (${e.emirate})` : ''}`;
   const accounts = Array.isArray(e.accounts) ? e.accounts : null;
   if (!KEBAB.test(e.category ?? '')) {
     return [`category-rivals "${e.category}" is not a kebab-case id`];
   }
   if (!accounts) return [`${at}: accounts is not a list`];
+  const where = emirateProblems(at, e, root);
   if (e.pending !== undefined) {
     return [
+      ...where,
       ...(text(e.pending) ? [] : [`${at}: pending has no note`]),
       ...(accounts.length ? [`${at}: pending but holds accounts`] : []),
     ];
   }
-  const out = accountProblems(at, accounts);
+  const out = [...where, ...accountProblems(at, accounts),
+    ...studyProblems(at, e.study)];
   if (e.signedBy !== root.signedBy) {
     out.push(`${at}: signedBy must be ${root.signedBy}`);
   }
@@ -63,14 +98,18 @@ export function checkRivals(file, now = Date.now()) {
   if (!Number.isInteger(file.staleAfterDays) || file.staleAfterDays < 1) {
     out.push('category-rivals: staleAfterDays is not a positive integer');
   }
+  for (const c of file.perEmirate ?? []) {
+    if (!KEBAB.test(c)) out.push(`category-rivals: perEmirate "${c}" bad`);
+  }
   const cats = Array.isArray(file.categories) ? file.categories : [];
   if (!cats.length) out.push('category-rivals: no categories');
   const seen = new Set();
   for (const e of cats) {
-    if (seen.has(e.category)) {
+    const key = `${e.category}/${e.emirate ?? ''}`;
+    if (seen.has(key)) {
       out.push(`category-rivals ${e.category}: listed twice`);
     }
-    seen.add(e.category);
+    seen.add(key);
     out.push(...entryProblems(e, file, now));
   }
   return out;

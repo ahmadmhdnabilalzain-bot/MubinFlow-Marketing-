@@ -377,19 +377,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4aq",
-  "grade": "text only",
-  "unit": "U04",
-  "plan": [
-   "Nothing fails if n8n or a like tool is added: add a deny list of",
-   "workflow tools to a package.json check."
-  ],
-  "files": [
-   "tools/rules-u04.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ar",
   "grade": "partial",
   "unit": "U03",
@@ -422,53 +409,13 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4bb",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "CI runs on every pull request. The 'no client names, figures or",
-   "secrets' half is text only (see 3c)."
-  ],
-  "files": [
-   ".github/workflows/check.yml"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4bc",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Five accounts per leaf are checked. 'Never a sector' is not: add a",
-   "test that no category id is a bare sector."
-  ],
-  "files": [
-   "tools/rivals.test.mjs",
-   "tools/lib/rivals.mjs",
-   "packages/field-library/tests/library.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4bd",
-  "grade": "partial",
-  "unit": "U04",
-  "plan": [
-   "Parts are built and tested. Whether each phase proof exists lives",
-   "only in HANDOVER.md: add a phase-proof record check."
-  ],
-  "files": [
-   "packages/media-gen/tests/higgsfield.test.ts",
-   "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4bj",
-  "grade": "text only",
+  "grade": "partial",
   "unit": "U04",
   "plan": [
-   "Process. The client-name half needs the scan in 3c."
+   "Every phase proof is on the owner's company (rules-u04).",
+   "Cannot be enforced in owned files: the client's name stays out",
+   "of the repository, so no list exists to scan for (3c)."
   ],
   "files": [
    "tools/rules-u04.test.mjs"
@@ -480,7 +427,9 @@
   "grade": "text only",
   "unit": "U04",
   "plan": [
-   "Process; nothing in code can fail."
+   "Conduct of the lead; nothing in owned files can fail.",
+   "The phase plan lists what waits on a key (rules-u04); two",
+   "phases (2, 5) have no such list in docs/plan/phases.md."
   ],
   "files": [
    "tools/rules-u04.test.mjs"
@@ -1510,10 +1459,12 @@
  },
  {
   "id": "4he",
-  "grade": "text only",
+  "grade": "partial",
   "unit": "U04",
   "plan": [
-   "Add proposal prerequisites to org/lifecycle and test them"
+   "Stored study is read, not searched (rivals.test). Still",
+   "open: proposal prerequisites in org/lifecycle/onboarding.json",
+   "(U01 owns it): proposal needs [] and sits before the costing."
   ],
   "files": [
    "tools/rivals.test.mjs"
@@ -1552,7 +1503,9 @@
   "grade": "partial",
   "unit": "U04",
   "plan": [
-   "Build the ten studies; allow per-emirate rows for legal"
+   "Studies' structure and per-emirate legal rows are",
+   "enforced (rivals.test). Still open: the ten studies are",
+   "pending; they need live account data and a reasoned study."
   ],
   "files": [
    "tools/rivals.test.mjs",

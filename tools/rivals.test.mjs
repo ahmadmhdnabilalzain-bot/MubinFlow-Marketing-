@@ -1,14 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { checkRivals } from './lib/rivals.mjs';
 
 const NOW = Date.parse('2026-12-14');
 const five = ['a', 'b', 'c', 'd', 'e'].map((h) => ({
-  handle: `@${h}`, reason: 'steady reach' }));
-const read = (o = {}) => ({ category: 'cafes', accounts: five,
+  handle: `@${h}`, reason: 'steady reach', speciality: 'pizza',
+  grade: 'mid' }));
+const study = { whoLeads: 'x', whyTheyWin: 'x', engagement: 'x',
+  contentAndHooks: 'x', howWeDoBetter: 'x' };
+const read = (o = {}) => ({ category: 'cafes', accounts: five, study,
   readOn: '2026-12-01', signedBy: 'marketing-strategist', ...o });
 const file = (...cats) => ({ market: 'Dubai', staleAfterDays: 45,
-  signedBy: 'marketing-strategist', categories: cats });
+  signedBy: 'marketing-strategist', perEmirate: ['legal'],
+  categories: cats });
 const has = (f, needle) => assert.ok(
   checkRivals(f, NOW).some((p) => p.includes(needle)), needle);
 
@@ -52,4 +57,60 @@ test('a repeated category and a bad handle fail', () => {
 
 test('the market must be Dubai', () => {
   has({ ...file(read()), market: 'Abu Dhabi' }, 'market is Dubai');
+});
+
+test('4bc: an account with no speciality or a sector grade fails', () => {
+  const bad = (o) => file(read({ accounts: [{ ...five[0], ...o },
+    ...five.slice(1)] }));
+  has(bad({ speciality: '' }), 'has no speciality');
+  has(bad({ grade: 'food and drink' }), 'is not one of');
+  assert.deepEqual(checkRivals(file(read({ accounts: [{ ...five[0],
+    grade: 'not known' }, ...five.slice(1)] })), NOW), []);
+});
+
+test('4hl: a stored study needs the five parts of the reasoning', () => {
+  has(file(read({ study: undefined })), 'no study');
+  has(file(read({ study: { ...study, whyTheyWin: ' ' } })),
+    'study has no whyTheyWin');
+});
+
+test('4hl: legal rows are per emirate, others have none', () => {
+  const legal = (o = {}) => read({ category: 'legal', emirate: 'sharjah',
+    ...o });
+  assert.deepEqual(checkRivals(file(legal(),
+    legal({ emirate: 'dubai' })), NOW), []);
+  has(file(legal({ emirate: undefined })), 'needs an emirate row');
+  has(file(legal({ emirate: 'narnia' })), 'is not an emirate');
+  has(file(read({ emirate: 'dubai' })), 'emirate rows are only for');
+  has(file(legal(), legal()), 'listed twice');
+});
+
+const real = JSON.parse(fs.readFileSync(
+  new URL('../org/category-rivals.json', import.meta.url), 'utf8'));
+
+test('4hl: the stored file passes today, so a stale entry fails CI', () => {
+  assert.deepEqual(checkRivals(real), []);
+});
+
+test('4hl: the ten sector studies exist, legal per emirate', () => {
+  const ids = new Set(real.categories.map((c) => c.category));
+  assert.ok(ids.size >= 11, `only ${ids.size} categories`);
+  const legal = real.categories.filter((c) => c.category
+    === 'legal-services').map((c) => c.emirate).sort();
+  assert.deepEqual(legal, ['abu-dhabi', 'ajman', 'dubai', 'fujairah',
+    'ras-al-khaimah', 'sharjah', 'umm-al-quwain']);
+  assert.deepEqual(real.perEmirate, ['legal-services']);
+});
+
+test('4he: the quote flow reads the stored study, not a search', () => {
+  const root = new URL('../', import.meta.url);
+  const dir = new URL('skills/trend-analyst/playbooks/', root);
+  const text = fs.readFileSync(new URL('refresh-category-rivals.md', dir),
+    'utf8');
+  assert.match(text, /category-rivals/);
+  const onb = JSON.parse(fs.readFileSync(
+    new URL('org/lifecycle/onboarding.json', root), 'utf8'));
+  assert.ok(onb.order.includes('proposal'));
+  assert.ok(onb.artifacts['cost-model'].feeds.includes('proposal'),
+    'the costing feeds the proposal');
 });

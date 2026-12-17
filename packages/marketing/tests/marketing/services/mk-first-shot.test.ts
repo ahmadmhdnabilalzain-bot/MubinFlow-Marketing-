@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  MARKETING_FIRST_SHOT_AIM, MARKETING_FIRST_SHOT_ALARM,
   marketingDeliveryBlock, marketingFirstShotReport,
   marketingMemoryShotLedger,
 } from "../../../src/marketing";
@@ -119,6 +120,17 @@ describe("right first time: the read part", () => {
       expect(marketingFirstShotReport(rows).status).toBe("meets-aim");
       expect(marketingFirstShotReport(rows.map((r, i) => i < 15 ? r
         : { ...r, outcome: "waste" as const })).status).toBe("alarm");
+    });
+  it("pins nine in ten as the aim; a redone fifth is not an alarm (4bd)",
+    () => {
+      expect(MARKETING_FIRST_SHOT_AIM).toBe(0.9);
+      expect(MARKETING_FIRST_SHOT_ALARM).toBe(0.8);
+      const bulk = (waste: number) => marketingFirstShotReport(
+        Array.from({ length: 20 }, (_, i) =>
+          row(`b${i}`, i < 20 - waste ? "used" : "waste")));
+      expect(bulk(2).status).toBe("meets-aim");
+      expect(bulk(4).status).toBe("below-aim");
+      expect(bulk(5).status).toBe("alarm");
     });
 });
 
