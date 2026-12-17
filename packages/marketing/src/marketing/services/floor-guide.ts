@@ -24,6 +24,9 @@ import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
   type MarketingFloorStudy,
 } from "./floor-guide-study";
+import {
+  floorDraftInParts, MARKETING_FLOOR_ONE_CALL_CHARS,
+} from "./floor-guide-parts";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingFloorGuidelinesIn = {
@@ -35,6 +38,9 @@ export type MarketingFloorGuidelinesIn = {
   /** The instant now, ISO; a test sets its own. */
   now?: () => string;
   signal?: AbortSignal;
+  /** A study longer than this is drafted in parts; a test sets it. */
+  oneCallChars?: number;
+  batchChars?: number;
 };
 
 /** What one round did, kept so a held run can be read. */
@@ -75,21 +81,32 @@ type Step =
 async function oneRound(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, r: MarketingFloorRound,
   back: FloorBack | undefined, signal: AbortSignal): Promise<Step> {
-  let text = "";
   // a call that gets no answer (a relay timeout on a long draft) is
   // tried once more; the round is not used up, and a second silence
   // holds the run
-  for (let go = 0; go < 2 && text === ""; go += 1) {
-    try {
-      const w = await ask(i.writer, "draft", FLOOR_WRITER_SYSTEM,
-        floorWriterPrompt(study, back), signal);
-      r.costUsd += w.costUsd; text = w.text;
-    } catch (e) {
-      r.problems.push(`the writer gave no answer: ${String(e)}`);
+  const call = async (prompt: string): Promise<string> => {
+    for (let go = 0; ; go += 1) {
+      try {
+        const w = await ask(i.writer, "draft", FLOOR_WRITER_SYSTEM, prompt,
+          signal);
+        r.costUsd += w.costUsd;
+        return w.text;
+      } catch (e) {
+        if (go === 1) throw e;
+      }
     }
+  };
+  let text: string;
+  try {
+    const parts = back === undefined && study.files.reduce((n, f) =>
+      n + f.text.length, 0) > (i.oneCallChars
+      ?? MARKETING_FLOOR_ONE_CALL_CHARS);
+    text = parts ? await floorDraftInParts(study, call, i.batchChars)
+      : await call(floorWriterPrompt(study, back));
+  } catch (e) {
+    r.problems.push(`the writer gave no answer: ${String(e)}`);
+    return { next: "held", why: r.problems[0] as string };
   }
-  if (text === "") return { next: "held", why: r.problems.at(-1) as string };
-  r.problems.length = 0;
   let draft: MarketingFloorDraft;
   try {
     draft = back?.base === undefined ? readFloorDraft(text)

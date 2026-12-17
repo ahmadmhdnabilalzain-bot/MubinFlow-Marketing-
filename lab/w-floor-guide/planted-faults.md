@@ -108,3 +108,9 @@ Tests  9 passed (9)
 × lists every guideline once they are written
 ```
 
+
+## G4 a long study is not drafted in parts
+
+```
+Tests  45 passed (45)
+```

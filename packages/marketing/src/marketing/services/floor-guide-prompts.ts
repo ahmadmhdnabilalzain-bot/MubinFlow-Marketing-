@@ -77,6 +77,31 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
       + PATCH_SHAPE;
 }
 
+/** The general guidelines alone, from the whole study (a draft in
+ * parts, LEDGER 4mj). */
+export function floorGeneralPrompt(s: MarketingFloorStudy): string {
+  return `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}\n\n`
+    + "Round 1: write only the general guidelines now (the sectors come "
+    + `later). ${TODO}{"general":[{"id":"type-body-size","point":"type",`
+    + '"sentence":"...","sites":["id1","id2"],"check":"page-capture"}]}';
+}
+
+/** The extra guidelines of some sectors, from their files alone. */
+export function floorSectorsPrompt(b: { sectors: string[];
+  files: MarketingFloorFile[];
+  sites: { id: string; sector: string; name: string }[] },
+general: unknown[]): string {
+  const list = (general as { id?: string; sentence?: string }[]).map(
+    (g) => `- ${g.id}: ${g.sentence}`).join("\n");
+  return `${RULES}\n\nSITE IDS:\n${b.sites.map((x) =>
+    `- ${x.id} (${x.sector}): ${x.name}`).join("\n")}\n\n`
+    + `${filesText(b.files)}\n\nGENERAL GUIDELINES ALREADY WRITTEN (do `
+    + `not repeat them):\n${list}\n\nRound 1: write only the extra `
+    + `guidelines of these sectors: ${b.sectors.join(", ")}. Each rests `
+    + `on sites of its own sector. ${TODO}{"sectors":[{"sector":"law",`
+    + '"guidelines":[{...same shape...}]}]}';
+}
+
 /** The checker's question: the files, the guidelines, one verdict each. */
 export function floorCheckerPrompt(s: MarketingFloorStudy,
   draft: MarketingFloorDraft): string {

@@ -24,7 +24,11 @@ export type MarketingFloorStudy = {
 };
 
 const OUTPUT = new Set([MARKETING_FLOOR_GUIDELINES_MD]);
-const SITE = /^#{2,3} (.+?) \((https?:\/\/[^)\s]+)\)/;
+const DOMAIN = "(?:www\\.)?[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)+(?:/[^)\\s]*)?";
+/** `## domain (what it is) [S47330]`: the added sectors' other form. */
+const TAGGED = new RegExp(`^#{2,3} (${DOMAIN}) \\(.*\\) \\[S\\d+\\]`, "i");
+const SITE = new RegExp("^#{2,3} (.+?) \\((?:https?://)?((?:www\\.)?"
+  + "[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)+(?:/[^)\\s]*)?)\\)", "i");
 
 const walk = (dir: string, rel = ""): string[] =>
   readdirSync(path.join(dir, rel), { withFileTypes: true })
@@ -51,9 +55,12 @@ export function marketingFloorSitesIn(f: MarketingFloorFile):
   const sector = marketingFloorSectorOf(f.path);
   return f.text.split("\n").flatMap((line) => {
     const m = SITE.exec(line);
-    if (m === null) return [];
-    return [{ id: marketingFloorSiteId(m[2] as string), sector,
-      name: (m[1] as string).trim(), file: f.path }];
+    const t = m === null ? TAGGED.exec(line) : null;
+    const hit = m !== null ? { name: m[1], at: m[2] }
+      : t !== null ? { name: t[1], at: t[1] } : null;
+    if (hit === null) return [];
+    return [{ id: marketingFloorSiteId(`https://${hit.at}`), sector,
+      name: (hit.name as string).trim(), file: f.path }];
   });
 }
 

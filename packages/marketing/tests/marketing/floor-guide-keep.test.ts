@@ -110,3 +110,57 @@ describe("the guidelines a sector must meet", () => {
     expect(s.guidelines).toHaveLength(MARKETING_FLOOR_POINTS.length);
   });
 });
+
+describe("a long study is drafted in parts", () => {
+  const partial = (sites: { id: string; sector: string }[]) =>
+    (_n: number, c: { prompt: string }) => {
+      const d = goodDraft(sites);
+      const asked = /guidelines of these sectors: ([^.]+)\./
+        .exec(c.prompt)?.[1]?.split(", ");
+      return JSON.stringify(asked === undefined ? { general: d.general }
+        : { sectors: d.sectors.filter((s) => asked.includes(s.sector)) });
+    };
+  it("asks for the general set, then each batch from its own files",
+    async () => {
+      const root = floorRoot();
+      const study = studyOf(root);
+      const w = writerOn(partial(study.sites));
+      const c = checkerOn((_, k) => verdicts(k.prompt));
+      const out = await marketingFloorGuidelines({ root, writer: w,
+        checker: c, oneCallChars: 0, batchChars: 1 });
+      expect(out.status).toBe("accepted");
+      expect(w.calls).toHaveLength(4);
+      expect(w.calls[0]!.prompt).toContain("write only the general");
+      for (const f of study.files) {
+        expect(w.calls[0]!.prompt).toContain(f.text);
+      }
+      const art = study.files.find((f) => f.path === "art.md")!;
+      const type = study.files.find((f) => f.path === "type.md")!;
+      const sector = w.calls.slice(1).find((k) =>
+        k.prompt.includes("these sectors: art."))!;
+      expect(sector.prompt).toContain(art.text);
+      expect(sector.prompt).not.toContain(type.text);
+      expect(c.calls).toHaveLength(1);
+      if (out.status === "accepted") {
+        expect(out.guidelines.sectors).toHaveLength(3);
+      }
+    });
+  it("keeps a short study to one call", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const w = writerOn(() => JSON.stringify(goodDraft(sites)));
+    await marketingFloorGuidelines({ root, writer: w,
+      checker: checkerOn((_, k) => verdicts(k.prompt)) });
+    expect(w.calls).toHaveLength(1);
+  });
+  it("holds the run when a part gets no answer twice", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const f = partial(sites);
+    const w = writerOn((n, c) => n >= 1 ? new Error("HTTP 524") : f(n, c));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: checkerOn(() => "{}"), oneCallChars: 0 });
+    expect(out.status).toBe("held");
+    expect(w.calls).toHaveLength(3);
+  });
+});
