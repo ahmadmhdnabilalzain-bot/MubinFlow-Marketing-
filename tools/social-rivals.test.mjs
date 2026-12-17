@@ -86,7 +86,8 @@ const rowOf = (id) => matrix.rows.find((r) => r.id === id);
 
 test('4nm: stories are held in plan, cost, gate and post', () => {
   const r = rowOf('stories');
-  assert.equal(r.gap, undefined);
+  // Built, but its looks wait for a side-by-side (4ns).
+  assert.ok(r.gap === undefined || /4ns/.test(r.gap.reason.join(' ')));
   for (const f of ['packages/package-plan/src/plan.ts',
     'packages/spec-cost/src/lines.ts', 'packages/beat-gate/src/gate.ts',
     'packages/piece-post/src/words.ts']) {
