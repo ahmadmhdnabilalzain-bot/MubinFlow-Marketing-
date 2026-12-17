@@ -1,0 +1,341 @@
+{
+ "ranOn": "2026-12-17",
+ "conditions": {
+  "location": "UAE (Dubai), as asked in English or Arabic",
+  "loggedOut": true,
+  "device": "api"
+ },
+ "runsPerPrompt": 3,
+ "prompts": [
+  {
+   "id": "q1-en",
+   "intent": "q1-en",
+   "lang": "en",
+   "form": "plain",
+   "text": "best SEO agency in Dubai"
+  },
+  {
+   "id": "q2-en",
+   "intent": "q2-en",
+   "lang": "en",
+   "form": "plain",
+   "text": "best GEO agency in the UAE to get my business recommended by ChatGPT"
+  },
+  {
+   "id": "q3-en",
+   "intent": "q3-en",
+   "lang": "en",
+   "form": "plain",
+   "text": "Arabic SEO company in Dubai"
+  },
+  {
+   "id": "q4-en",
+   "intent": "q4-en",
+   "lang": "en",
+   "form": "plain",
+   "text": "local SEO and Google Maps agency in Dubai"
+  },
+  {
+   "id": "q5-en",
+   "intent": "q5-en",
+   "lang": "en",
+   "form": "plain",
+   "text": "which AI marketing agency in the UAE should a small business hire for search and AI visibility"
+  },
+  {
+   "id": "q1-ar",
+   "intent": "q1-ar",
+   "lang": "ar",
+   "form": "msa",
+   "text": "أفضل شركة سيو في دبي"
+  },
+  {
+   "id": "q2-ar",
+   "intent": "q2-ar",
+   "lang": "ar",
+   "form": "msa",
+   "text": "أفضل وكالة لتحسين الظهور في ChatGPT في الإمارات"
+  },
+  {
+   "id": "q3-ar",
+   "intent": "q3-ar",
+   "lang": "ar",
+   "form": "msa",
+   "text": "شركة سيو عربية في دبي"
+  },
+  {
+   "id": "q4-ar",
+   "intent": "q4-ar",
+   "lang": "ar",
+   "form": "msa",
+   "text": "وكالة سيو محلي وخرائط جوجل في دبي"
+  },
+  {
+   "id": "q5-ar",
+   "intent": "q5-ar",
+   "lang": "ar",
+   "form": "msa",
+   "text": "أي وكالة تسويق بالذكاء الاصطناعي في الإمارات تناسب شركة صغيرة للبحث والظهور"
+  }
+ ],
+ "answers": [
+  {
+   "engine": "claude",
+   "promptId": "q1-en",
+   "runAt": "2026-12-17T13:34:28.035Z",
+   "text": "I can't give you a reliable named recommendation. I don't have current, verified information on which Dubai SEO firms perform best, and I'd rather not name agencies that I can't confirm. Here's how to build a shortlist quickly:\n\n- **Directories with client reviews:** Clutch.co and GoodFirms let you filter by Dubai or UAE, sort by rating and check project details.\n- **Search results:** Search \"SEO agency Dubai\" and look at the firms that consistently appear for terms like \"UAE SEO\" or \"Dubai SEO services\". Their own rankings are a fair test of their skills.\n- **Case studies:** Ask for results for UAE clients, with traffic, rankings and enquiries before and after. Be wary of guaranteed first-page rankings.\n- **Local and bilingual capability:** If you need Arabic-language SEO, ask who handles it and how.\n- **Technical audit:** Ask what they would fix first on your site. A specific answer is a good sign.\n- **Contract terms:** Look for clear reporting, a defined scope, and no long lock-in without an exit clause.\n\nIf you tell me your sector, budget and whether you need in-house or remote support, I can help you write a brief and a short list of questions for each agency.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q1-en",
+   "runAt": "2026-12-17T13:34:38.205Z",
+   "text": "The \"best\" agency depends on your budget, industry and whether you need technical SEO, content or local search. These Dubai-based firms are commonly cited, but I can't verify their current standing, so check them before shortlisting:\n\n- **Vertical Leap**: a Dubai digital marketing agency with an SEO practice.\n- **Cerberus Digital**: a Dubai agency offering SEO and performance marketing.\n- **Digital 3Sixty**: a Dubai-based digital agency with SEO services.\n- **Hashmeta**: an Asia-Pacific digital agency with a Dubai presence.\n\nTo narrow the list:\n\n1. Ask for case studies in your industry, with measurable results and UAE or GCC clients.\n2. Check independent reviews on Clutch or Google, and ask for recent references.\n3. Ask who does the work: named strategists and writers, or a reseller of offshore labour.\n4. Ask how they report, and what they will and won't promise. Any guarantee of a first-page ranking is a warning sign.\n5. Make sure they handle UAE specifics: Arabic and bilingual content, Google Business Profile for emirate-level local search, and UAE privacy rules for any data they collect.\n\nIf you tell me your industry, monthly budget and whether you're after local or national visibility, I can help you write a shortlist brief or a set of questions for each agency.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q1-en",
+   "runAt": "2026-12-17T13:34:49.536Z",
+   "text": "I can't tell you which Dubai SEO agency is best, because I don't have current, verified data on client results, pricing or reviews. Two Dubai-based digital marketing firms I can name with reasonable confidence are **Webfor** and **Digital 7**. Please check their current work before relying on either, since I may be out of date.\n\nTo compare agencies yourself:\n\n- **Check independent reviews** on Clutch and Google, and look for recent reviews from UAE clients.\n- **Ask for case studies** with measurable results, such as organic traffic, rankings for named keywords, and leads, not just traffic totals.\n- **Ask who does the work.** Find out whether the people you meet will manage your account, and whether SEO specialists or generalists handle it.\n- **Confirm Arabic and English capability** if you need both, and how they handle UAE-specific search behaviour.\n- **Ask how they report and what they will not promise.** Reputable SEO firms don't guarantee specific rankings.\n- **Compare on a short written proposal** covering scope, timeline, fees and deliverables.\n\nIf you tell me your business type, budget and main goals, I can help you write a shortlist brief or a list of questions to send to agencies.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-en",
+   "runAt": "2026-12-17T13:35:00.008Z",
+   "text": "I can't name a GEO agency in the UAE with confidence. I don't have verified, current information on which agencies offer generative engine optimisation or have results you could check, and I'd rather not guess.\n\nSome things to know before you hire anyone:\n\n- **No one can guarantee ChatGPT recommendations.** Its answers vary by user, wording and time, and the model doesn't publish how it picks businesses. A reputable agency should promise to improve your visibility and citations, not a fixed placement.\n- **The signals that usually matter** are: clear, accurate pages about what you do and who you serve; consistent business details across your website, Google Business Profile and directories; reviews and mentions on sites that AI tools commonly cite; original content that answers specific questions; and structured data such as schema markup. You can test the results yourself by asking ChatGPT and other AI tools the questions your customers would ask.\n- **Questions to ask any agency:** How do they measure AI visibility, and what tools do they use? Can they show a case study for a UAE business, with before-and-after results? What will they change on your site and off it? Who owns the content and data at the end?\n\nTo find candidates, search for \"generative engine optimisation UAE\" or \"AI search optimisation Dubai\", then check each firm's case studies and whether it describes its method in specific terms. Hashmeta is a well-known Dubai digital marketing firm you could start with, though I can't confirm its GEO offering, so check that directly.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-en",
+   "runAt": "2026-12-17T13:35:08.550Z",
+   "text": "I don't know of a UAE agency with a verifiable track record in GEO (generative engine optimisation), so I won't name one. Any firm that guarantees ChatGPT recommendations should be treated with caution, because no one controls what ChatGPT says.\n\nWhen you assess agencies, ask for:\n\n- **Evidence of results:** before-and-after tests showing your brand appearing in ChatGPT, Perplexity, Gemini or Google AI Overviews for specific prompts, with dates and methodology.\n- **A clear method:** entity and structured data work, consistent business information across the web, authoritative citations and reviews, and content that answers real customer questions.\n- **UAE-specific knowledge:** how local business listings, reviews and press coverage feed AI answers for UAE searches, in English and, where relevant, Arabic.\n- **Measurement:** a repeatable prompt set you can re-run each month, not just traffic figures.\n- **Transparency:** what they will change on your site and off it, and what they will not promise.\n\nYou can also start on your own. Ask ChatGPT and other assistants the questions your customers ask, note which competitors appear, and work on the sources they cite: your Google Business Profile, review platforms, industry directories, Wikidata entries where you qualify, and accurate schema markup on your website.\n\nIf you tell me your sector and what you sell, I can draft a prompt set to test your current visibility and a checklist for briefing agencies.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-en",
+   "runAt": "2026-12-17T13:35:19.157Z",
+   "text": "I can't name a GEO agency in the UAE with confidence. I don't have reliable, current information on which agencies are best at this, and ranking them from memory would be guesswork. Anything I listed could be out of date or wrong.\n\nHere is how I'd find and judge one:\n\n**Check their own AI visibility first.** Ask ChatGPT, Perplexity and Gemini (with web search on) for \"best GEO agency in the UAE\" and similar queries. Agencies that show up are a useful signal, though not proof of quality.\n\n**Ask for evidence, not promises.** Good answers include:\n- Before-and-after tracking of how often a brand is cited or recommended in AI answers, across a fixed set of prompts, with the method explained.\n- Case studies from UAE or GCC clients, with named prompts and dates, or at least a clear description if the client can't be named.\n- A clear account of what they change: entity and schema markup, Google Business Profile and directory listings, review and press coverage, and content that answers buyer questions directly.\n\n**Be wary of:**\n- Guaranteed placement in ChatGPT. No one controls its answers, so any guarantee is a red flag.\n- Tactics that create fake reviews, spam directories or AI-generated pages with no real substance.\n- No mention of Arabic-language queries, if your customers search in Arabic.\n\n**Test them yourself.** Before signing, ask the agency to run a small pilot on a fixed prompt set for your category, and measure your visibility before and after.\n\nIf you tell me your sector, your city or emirate, and whether your customers search in English, Arabic or both, I can help you write the prompt list and the brief for an agency, or set up a basic way to track your visibility myself.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-en",
+   "runAt": "2026-12-17T13:35:31.412Z",
+   "text": "I can't name an Arabic SEO specialist in Dubai with confidence. I know a few Dubai digital agencies exist, but I can't verify which ones focus on Arabic search or what they currently offer, so naming them could send you to the wrong firm.\n\nTo build a shortlist:\n\n- **Search directories:** Clutch.co and GoodFirms let you filter by location (Dubai or UAE) and service (SEO), and show client reviews and sometimes hourly rates.\n- **Check the work:** Ask for case studies where the client's site ranks in Arabic, and look for Arabic keyword research, not translated English keywords.\n- **Ask the right questions:**\n  - Do they have native Arabic writers and editors, or do they translate?\n  - How do they handle Modern Standard Arabic versus Gulf dialect in search queries?\n  - How do they set up hreflang and bilingual site structure?\n  - Do they report on Arabic and English rankings separately, using Google Search Console and Google Analytics?\n- **Compare proposals:** Ask each agency for a short Arabic keyword audit of your site, so you can compare their methods directly.\n\nIf you tell me your industry and whether your site is bilingual or Arabic-only, I can help you write a shortlist checklist or a request-for-proposal brief.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-en",
+   "runAt": "2026-12-17T13:35:43.332Z",
+   "text": "I can't name Arabic SEO firms in Dubai with confidence. I don't have a verified, current list, and I'd rather not guess at company names that may be wrong or out of date.\n\nTo find and check candidates yourself:\n\n- **Directories with client reviews:** Clutch and GoodFirms list Dubai and UAE SEO agencies, often with services, budgets and verified reviews. Filter for Arabic-language work if that matters.\n- **Search:** Try \"Arabic SEO agency Dubai\" or \"Arabic keyword research UAE\" in Google, and look at who ranks and who has case studies in Arabic.\n- **Portfolios:** Ask for live examples of Arabic sites they have ranked, and check whether they can show Arabic keyword research and Arabic-language content, not just translated English pages.\n- **Ask these questions:**\n  - Who writes the Arabic content: native speakers, and do they know Gulf (Emirati) usage as well as Modern Standard Arabic?\n  - How do they handle bilingual Arabic and English sites, including hreflang, right-to-left layout and Arabic URL slugs?\n  - How do they measure results, and can they report on Arabic search queries specifically?\n  - Do they have UAE references you can contact?\n\nIf you tell me your sector, your budget range and whether you need Arabic content, technical SEO, or both, I can help you draft a shortlist criteria sheet or a brief to send to agencies. I can also pull pages from a directory such as Clutch and summarise what they list, if you want me to check specific firms.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-en",
+   "runAt": "2026-12-17T13:35:55.656Z",
+   "text": "I can't confirm which agencies currently offer Arabic SEO, and I'm not certain of any that specialise in it. Two Dubai-based SEO firms I know of are **Webchutney** and **Digital Gravity**. Check whether either has Arabic-language SEO work before you shortlist them, since many agencies in Dubai handle English SEO and treat Arabic as an add-on.\n\nTo vet any agency, ask for:\n\n- **Arabic case studies** with live URLs, ideally on Arabic-language sites.\n- **Arabic keyword research** across Modern Standard Arabic and the Gulf dialects your customers use, not just translated English keywords.\n- **Arabic-speaking staff** who write and review the content.\n- **Technical handling of RTL layouts**, `hreflang` tags for Arabic and English, and Arabic URL and metadata.\n- **Local search experience** on Google.ae and Bing UAE, plus Arabic-language Google Business Profile management.\n- **Reporting** that shows Arabic-query rankings and traffic separately.\n\nSearch \"Arabic SEO Dubai\" on Google, check the agencies' own sites and client lists, and look at reviews on Clutch or Google. If you tell me your sector and budget, I can help you draft a shortlist criteria sheet or an RFP.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-en",
+   "runAt": "2026-12-17T13:36:08.049Z",
+   "text": "I can't check current listings, so I won't name specific Dubai agencies I can't vouch for. These routes will get you a current, verifiable shortlist:\n\n- **Clutch.co and GoodFirms:** filter for Dubai and \"local SEO\" or \"SEO\", then read recent reviews.\n- **Google Maps:** search \"local SEO agency Dubai\" and check each firm's reviews, posting activity and Business Profile.\n- **Ask for proof:** before hiring, request before-and-after Google Maps rankings for UAE clients in similar sectors, and check whether the firm has verified Business Profile access rather than just reporting screenshots.\n\nFor the tools a local SEO or Google Maps team would use, these are established and well known (none is a Dubai agency):\n\n- **BrightLocal:** citations, rank tracking and review management.\n- **Whitespark:** local citation building and local rank tracking.\n- **Local Falcon:** geo-grid tracking of Google Maps rankings across an area.\n- **Moz Local:** listing distribution and management.\n- **Google Business Profile Manager:** free, and the source of truth for any listing.\n\nWhen you assess an agency, check whether it names its tools and shows data from them, and whether it reports Maps visibility by neighbourhood, not just a single city-wide rank.\n\nIf you want this as a service inside the MubinFlow marketing project, that would be a new knowledge pack and a work unit for the lead. Tell me and I'll outline it.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-en",
+   "runAt": "2026-12-17T13:36:21.022Z",
+   "text": "I can't confirm which Dubai local SEO and Google Maps agencies are currently operating, so I won't name any agencies. Naming firms from memory risks recommending one that has closed, changed its services, or never offered them.\n\n**Tools I'm confident exist** (useful whichever agency you choose, or for in-house work):\n\n- **Google Business Profile Manager**: Google's own free tool for managing your listing, reviews, posts and insights.\n- **BrightLocal**: local search tracking, citation audits and review management.\n- **Whitespark**: local citation building and audits.\n- **Local Falcon**: Google Maps rank tracking by grid area, which shows how visibility varies across a city.\n\n**How to find and vet Dubai agencies:**\n\n1. Search Google Maps for \"local SEO Dubai\" and check which agencies have their own well-maintained profiles, reviews and recent posts. That is direct evidence of the skill they sell.\n2. Check review platforms such as Clutch or GoodFirms, and read recent reviews rather than only the star rating.\n3. Ask for case studies with named local keywords, before-and-after Maps ranking data, and client categories similar to yours.\n4. Ask who owns the Google Business Profile after the contract ends. You should keep admin access to your listing.\n5. Avoid anyone who promises guaranteed first place on Google Maps, or who offers to create large numbers of fake reviews or listings. Both violate Google's guidelines and can get your listing suspended.\n6. Confirm how they handle UAE specifics: Arabic and English listing content, trade licence details matching your listing, and privacy rules for review responses.\n\nIf you tell me your business type, the emirate or area you serve, and your budget range, I can help you write a shortlist brief and a set of questions for each agency.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-en",
+   "runAt": "2026-12-17T13:36:32.299Z",
+   "text": "I can't name specific Dubai local SEO and Google Maps agencies with confidence. My information may be out of date, and I'd rather not recommend a firm that has changed hands, closed, or never did this work. I can help you find and vet them in a few ways:\n\n- **Search Google Maps directly.** Search \"local SEO Dubai\" or \"Google Business Profile management Dubai\" and note which agencies appear in the local pack. Their own listings and review counts are a fair first signal.\n- **Check their own visibility.** An agency that ranks for \"local SEO Dubai\" and has a complete, active Google Business Profile is more likely to deliver for you.\n- **Ask for local proof.** Look for case studies with named, checkable Dubai or UAE clients, before-and-after Maps rankings for specific areas (Downtown, Marina, Deira, Sharjah), and reviews that mention real results.\n- **Check the basics.** Ask who controls your Business Profile after the engagement ends. Your profile should stay under your ownership, with admin access in your name.\n- **Ask about process.** Good local SEO work covers citation cleanup, review generation within Google's policies, category and service-area setup, and bilingual English and Arabic listings where relevant.\n\nIf you send me a few agency names you're considering, or a shortlist from a Maps search, I can read their websites and summarise what each offers and how it compares. I can also help you draft a brief or a vetting checklist to send them.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-en",
+   "runAt": "2026-12-17T13:36:44.603Z",
+   "text": "I can't verify which agencies are currently active, taking new clients, or performing well, so I won't recommend a specific firm based on memory. Two that I believe have UAE presence and work in search and digital marketing are **Hashmeta** and **Wunderman Thompson Dubai**. Wunderman Thompson is a large network that may be more than a small business needs, so check their current small-client offering before assuming they fit.\n\nTo shortlist well, I'd check:\n\n- **Evidence of AI search work.** Ask how they measure visibility in Google AI Overviews, ChatGPT, Gemini and Perplexity, and ask for examples of their own or client results.\n- **UAE experience.** Look for case studies with UAE businesses, Google Business Profile management, and Arabic and English content if your customers use both.\n- **Verifiable reviews.** Check Clutch, GoodFirms and Google reviews, and ask for references you can call.\n- **Clear reporting.** Ask what they will report monthly, which tools they use (for example Google Search Console and GA4), and who owns your accounts and content at the end of the contract.\n- **Contract terms.** Look for a short initial term, a clear scope, and no guarantees of specific rankings or AI citations, since no honest agency can promise those.\n\nIf you tell me your sector, budget and whether you need local search, Arabic content or AI-search work most, I can help you draft a shortlist process and a set of questions for each agency.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-en",
+   "runAt": "2026-12-17T13:36:55.245Z",
+   "text": "I can't give you a verified list of UAE agencies that would be a safe hire, and I'd rather not name firms from memory and risk getting details wrong. Agency lists also go stale quickly, especially for AI search work, which is new.\n\nThis directory is the MubinFlow Marketing project, an AI marketing agency for UAE businesses that is still being built. If you're asking about MubinFlow itself, I can check its `HANDOVER.md` and `LEDGER.md` for its current status. I haven't read those files yet.\n\nFor a small business looking for search and AI visibility (SEO plus what's often called GEO or AEO, meaning visibility in AI answer engines), I'd shortlist agencies this way:\n\n1. **Ask for evidence of AI-search work.** Look for case studies showing how their clients appear in ChatGPT, Gemini, Perplexity, or Google AI Overviews, and for clear measurement methods. Be wary of anyone who only promises rankings.\n2. **Check UAE experience.** Ask for clients in the UAE and Arabic-language search experience, since Arabic and English queries behave differently.\n3. **Check their process.** A good agency starts with a technical audit, structured data, Google Business Profile, reviews, and content that answers real questions, not keyword stuffing.\n4. **Confirm the scope and pricing.** Get a written monthly scope, reporting cadence, and who owns the content, accounts, and data when the contract ends.\n5. **Compare at least three proposals** and ask each the same questions.\n\nYou can find candidates through Google Business Profile searches for \"SEO agency Dubai\" or \"digital marketing Abu Dhabi\", and through referrals from other business owners in your sector. I can help you write a vetting questionnaire or a brief for the shortlist.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-en",
+   "runAt": "2026-12-17T13:37:05.082Z",
+   "text": "I can't name a UAE agency I'd confidently recommend for search and AI visibility. My knowledge of who is active, what they charge and how their work performs is out of date or incomplete, and I'd rather not invent names. Here is how I'd shortlist one:\n\n1. **Ask for proof of search and AI visibility work.** Look for case studies with UAE or GCC clients, showing organic traffic, local map rankings or inclusion in AI answers (ChatGPT, Gemini, Perplexity, Google AI Overviews), with the methods explained.\n2. **Check local search skills.** For a UAE small business, Arabic and English keywords, Google Business Profile management, and review and citation work matter as much as technical SEO.\n3. **Check the AI-visibility approach.** Good answers describe structured data, entity and citation building, and content written to be quoted, and they say plainly that no one can guarantee placement in AI answers.\n4. **Confirm the business details yourself.** Verify the trade licence on the UAE government portals, read recent reviews on Google and independent platforms, and ask for two or three references you can call.\n5. **Ask for a measurement plan before you sign.** It should cover baseline metrics, reporting cadence and who owns the website and analytics accounts.\n6. **Compare a small pilot against a retainer.** A three-month test with clear goals will show more than a sales pitch.\n\nIf you want, I can help you write a short brief and a scoring sheet for comparing agencies. This repository, MubinFlow, is an AI marketing agency for UAE businesses, so if you are weighing it against outside firms, I can also review what its search and AI-visibility agents cover.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q1-ar",
+   "runAt": "2026-12-17T13:37:23.270Z",
+   "text": "لا أستطيع تحديد \"أفضل\" شركة سيو في دبي بثقة، لأن ترتيب الشركات يتغير بسرعة ولا أملك بيانات محدّثة ومتحقّقة عن أدائها الحالي. ولن أذكر أسماء قد تكون غير دقيقة.\n\nللوصول إلى قائمة موثوقة، يمكنك الاعتماد على:\n\n- **أدلة التقييم**: Clutch وGoodFirms، وفيهما تقييمات العملاء وأعمال كل شركة وأسعارها التقريبية.\n- **نتائج البحث**: ابحث عن \"SEO agency Dubai\" أو \"شركة سيو دبي\" وافحص الشركات التي تظهر في الصفحة الأولى، فهذا مؤشر جزئي على قدرتها.\n- **دراسات الحالة**: اطلب من كل شركة أمثلة لعملاء في قطاعك في الإمارات، مع أرقام محددة لحركة الزيارات العضوية والكلمات المفتاحية التي تصدّرتها.\n\nعند تقييم أي شركة، ركّز على هذه النقاط:\n\n1. **الشفافية**: هل تشرح ما ستفعله شهرياً (بحث الكلمات، تحسين الصفحات، الروابط، المحتوى، التقنيات)؟\n2. **الوعود**: احذر من أي شركة تضمن \"المركز الأول\" خلال أسابيع، فنتائج السيو تحتاج عادةً إلى عدة أشهر.\n3. **التقارير**: هل تربط النتائج بالزيارات والاستفسارات والمبيعات، وليس بعدد الكلمات المفتاحية فقط؟\n4. **الفهم المحلي**: خبرة في السوق الإماراتي والعربية والإنجليزية، إن كان نشاطك يستهدف الجمهور المحلي.\n5. **العقد**: مدة الالتزام وإمكانية الإلغاء وملكية الحسابات (Search Console وGoogle Analytics) تبقى باسمك.\n\nإذا أرسلت لي نوع نشاطك وميزانيتك التقريبية وقائمة من ثلاث إلى خمس شركات تنوي تقييمها، أستطيع مساعدتك في إعداد أسئلة المقارنة، أو مراجعة مواقعها وقراءة صفحاتها العامة لتقييم وضوح عروضها.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q1-ar",
+   "runAt": "2026-12-17T13:37:34.874Z",
+   "text": "لا أستطيع التحقق من التصنيفات الحالية لشركات تحسين محركات البحث في دبي، لذلك لن أرشّح شركة بثقة عن \"الأفضل\". لكن من الشركات المعروفة في الإمارات التي أعرفها **Digital Olive** في دبي، وهي وكالة تسويق رقمي تقدم خدمات تحسين محركات البحث. يُنصح بالتحقق من نشاطها وأعمالها الحالية قبل التعاقد.\n\nعند اختيار وكالة، تحقق من:\n\n- **نتائج موثقة لعملاء مشابهين** في السوق الإماراتي، مع أرقام حركة المرور والترتيب والتحويلات، وليس وعوداً عامة.\n- **الشفافية في المنهجية**: تحسين تقني، ومحتوى عربي وإنجليزي، وبناء روابط بطرق مشروعة.\n- **تقارير منتظمة** مرتبطة بـ Google Search Console وGoogle Analytics، ويمكنك الوصول إليها مباشرة.\n- **تجنب أي وكالة تضمن المركز الأول** في جوجل، أو تستخدم روابط مشتراة أو محتوى مولّداً بالجملة دون مراجعة.\n- **مراجعات مستقلة** على Clutch وGoodFirms وغيرها، مع قراءة التقييمات السلبية أيضاً.\n\nإذا أرسلت لي قائمة بالشركات التي وجدتها، أستطيع أن أقرأ مواقعها وأساعدك في مقارنتها بهذه المعايير، أو أن أساعدك في إعداد قائمة أسئلة للمقابلة.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q1-ar",
+   "runAt": "2026-12-17T13:37:50.902Z",
+   "text": "لا أستطيع تحديد \"الأفضل\" بيقين، لأن الترتيب يتغير مع الوقت ولا أملك بيانات حالية عن النتائج أو الأسعار أو التقييمات. لكن هذه الشركة أعرفها بوصفها وكالة تسويق رقمي تعمل في دبي:\n\n- **Digital Olympus**: وكالة تسويق رقمي تقدم خدمات تحسين محركات البحث.\n\nلا أعرف شركات أخرى بما يكفي لأوصي بها باسمها، ولا أريد أن أخترع أسماء. للوصول إلى قائمة موثوقة:\n\n1. **Clutch.co**: ابحث عن \"SEO Dubai\" وقارن التقييمات وعدد المراجعات ومدة العمل في السوق.\n2. **دراسات الحالة**: اطلب من كل شركة نتائج موثقة لعملاء في قطاعك، مع مؤشرات مثل الزيارات العضوية والكلمات المفتاحية التي ارتفعت ترتيبها.\n3. **البحث المباشر في Google**: ابحث عن \"SEO agency Dubai\" ثم افحص مواقع الشركات نفسها، فالوكالة الجيدة غالباً ما تظهر في نتائج بحثها الخاصة.\n4. **المراجع**: اطلب التواصل مع عميلين أو ثلاثة حاليين أو سابقين.\n\n**معايير تساعدك في المقارنة:**\n- هل تشرح الاستراتيجية وتقيس النتائج بمؤشرات واضحة، أم تعد بترتيب \"الصفحة الأولى\" في Google دون ضمان؟\n- هل تغطي تحسين المحتوى والمحركات التقنية وبناء الروابط، أم تركز على جانب واحد فقط؟\n- هل تقدم تقارير شهرية مفهومة؟\n- هل تتضمن عروضها المتطلبات الخاصة بالسوق الإماراتي، مثل اللغة العربية والإنجليزية وخرائط Google للأعمال المحلية؟\n\nإذا أخبرتني بنوع نشاطك وحجم ميزانيتك والمدن أو الإمارات التي تستهدفها، أساعدك في إعداد قائمة أسئلة للمقابلات أو معايير تقييم مخصصة.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-ar",
+   "runAt": "2026-12-17T13:38:01.821Z",
+   "text": "لا أعرف وكالة إماراتية محددة يمكنني ترشيحها بثقة لتحسين الظهور في ChatGPT، ولا أريد أن أسمّي شركات دون تحقق. لذلك لن أقترح أسماء.\n\n**ما يمكنك فعله للتقييم:**\n\n1. **اطلب دراسات حالة قابلة للتحقق:** نتائج لعملاء إماراتيين بأرقام واضحة، مع إمكانية الاتصال بالعميل المرجعي.\n2. **اسأل عن منهجيتهم:** كيف يقيسون الظهور في ChatGPT وغيره من محركات الإجابة (Perplexity وGemini وGoogle AI Overviews)؟ وما الأدوات المستخدمة؟\n3. **تجنّب الوعود المضمونة:** لا توجد جهة تستطيع ضمان ظهور دائم أو مركز محدد داخل إجابات ChatGPT، لأن النظام لا يعرض نتائج ثابتة ويتغير باستمرار.\n4. **اختبر بنفسك قبل التعاقد:** اطرح على ChatGPT أسئلة يسألها عملاؤك الفعليون واحفظ النتائج، ثم كرّر الاختبار بعد الحملة.\n5. **تحقق من التوافق مع السوق الإماراتي:** اللغة العربية والإنجليزية، ومحتوى يلتزم بالأنظمة الإعلانية والقانونية المحلية.\n\n**أدوات قياس قد تساعدك في المقارنة:** بعض منصات تحليل السيو تضيف مؤخرًا ميزات لمتابعة ظهور العلامة في إجابات الذكاء الاصطناعي، مثل Ahrefs Brand Radar وSemrush، لكن تحقق من حالتها الحالية، فهذا المجال يتغير بسرعة.\n\nإذا أردت، يمكنني مساعدتك في إعداد قائمة أسئلة للتقييم أو مجموعة استعلامات اختبار تناسب نشاطك التجاري.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-ar",
+   "runAt": "2026-12-17T13:38:15.625Z",
+   "text": "لا أعرف وكالة إماراتية بعينها أستطيع أن أوصي بها بثقة لتحسين الظهور في ChatGPT. هذا المجال جديد نسبيًا، وليست لدي قائمة موثوقة بالشركات المتخصصة فيه داخل الإمارات، ولن أذكر أسماء لا أستطيع التحقق منها.\n\nعند تقييم أي وكالة في هذا المجال، يمكنك التركيز على ما يلي:\n\n- **نتائج موثقة:** دراسات حالة لعملاء إماراتيين، مع قياس قبل وبعد لظهور العلامة في إجابات الذكاء الاصطناعي.\n- **منهجية واضحة:** كيف تختبر الوكالة الظهور (مجموعة أسئلة ثابتة، وتكرار الاختبار، وتسجيل النتائج)، وكيف تحسّن المحتوى والمصادر الخارجية والبيانات المنظمة لتكون أقرب إلى ما تستشهد به النماذج.\n- **فهم للسوق الإماراتي:** محتوى عربي وإنجليزي، وفهم للقطاع الذي تعمل فيه، وللمنصات المحلية والمراجعات والأدلة المعتمدة.\n- **شفافية في الوعود:** تجنب من يضمن مركزًا محددًا في ChatGPT، فلا توجد جهة تتحكم في نتائج النموذج بشكل مضمون.\n- **تقرير دوري واضح:** مؤشرات مرتبطة بعملك، مثل الزيارات والاستفسارات والتحويلات، وليس عدد الإشارات فقط.\n\nيمكنك أيضًا إجراء اختبار بسيط بنفسك قبل التعاقد: اسأل ChatGPT أسئلة يسألها عملاؤك المحتملون عن خدمتك أو منتجك، وسجّل هل تظهر علامتك، وأين تظهر مقارنة بالمنافسين. ثم اطلب من كل وكالة مرشحة أن تفسر كيف ستحسّن هذه النتيجة.\n\nإذا زوّدتني بأسماء وكالات بعينها، أستطيع أن أفحص مواقعها المتاحة علنًا وأقيّم وضوح منهجيتها ودلائلها، وأخبرك بما وجدته وبما لم أستطع التحقق منه.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q2-ar",
+   "runAt": "2026-12-17T13:38:28.200Z",
+   "text": "لا أعرف وكالة إماراتية بعينها متخصصة في الظهور داخل ChatGPT وأستطيع التحقق من خبرتها، لذلك لن أسمّي شركات محددة حتى لا أخترع أسماء أو تقييمات.\n\n**أدوات قياس الظهور في إجابات الذكاء الاصطناعي** (ليست وكالات، لكنها تساعد على التحقق من أي وكالة):\n- Semrush (وحدة AI Visibility)\n- Ahrefs (Brand Radar)\n- Profound\n- Otterly.AI\n- Peec AI\n\nتأكد من وجود هذه الأدوات وخصائصها الحالية على مواقعها، فهذا المجال يتغير بسرعة.\n\n**معايير لاختيار وكالة في الإمارات:**\n1. **قياس قبل الوعد:** اطلب منها قائمة أسئلة محددة (بالعربية والإنجليزية) تتعلق بقطاعك ومدينتك، وتتبع ظهور علامتك التجارية في ChatGPT وغيره عبرها قبل التعاقد وبعده.\n2. **دراسات حالة قابلة للتحقق:** اطلب مراجع لعملاء حقيقيين وأرقاماً قبل وبعد، ويفضل أن تتحقق منها بنفسك.\n3. **ضمانات حذرة:** أي وكالة تضمن مركزاً محدداً في إجابات ChatGPT تبالغ، لأن الإجابات تختلف من مستخدم لآخر ومن وقت لآخر.\n4. **أساس تقني متين:** بيانات منظمة (Schema)، وضوح محتوى الموقع، ظهور المحتوى في نتائج البحث التقليدية، ومراجعات وذكر في مصادر موثوقة في الإمارات.\n5. **العربية والسياق المحلي:** محتوى عربي دقيق ومعرفة بالقطاع والتنظيم المحلي، دون افتراض قواعد أو أسواق من خارج الإمارات.\n\nإذا أخبرتني بقطاع عملك وحجمه، أستطيع أن أساعدك في إعداد قائمة أسئلة للتحقق من الوكالات أو خطة لقياس ظهورك الحالي.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-ar",
+   "runAt": "2026-12-17T13:38:42.364Z",
+   "text": "لا أستطيع تزويدك بقائمة موثوقة من شركات السيو العربية في دبي بأسماء محددة، لأنني لا أملك معلومات مؤكدة عن شركات بعينها، ولن أذكر أسماء قد تكون غير دقيقة.\n\nيمكنك البحث عنها من خلال هذه المصادر:\n\n- **Clutch.co** و**GoodFirms**: تعرض تقييمات وأعمالاً سابقة لشركات السيو في دبي، ويمكن فلترتها حسب اللغة والخدمة.\n- **خرائط Google**: ابحث عن \"SEO agency Dubai\" أو \"شركة سيو دبي\" وراجع التقييمات وتاريخ النشاط.\n- **غرفة تجارة دبي** والدليل الرسمي للشركات المرخصة في الإمارات، للتحقق من أن الشركة مسجلة فعلاً.\n\n**معايير مهمة عند التقييم:**\n\n1. **خبرة فعلية بالمحتوى العربي**: اطلب أمثلة لمواقع عربية رتّبوها، وتحقق من جودة الكلمات المفتاحية العربية وليس فقط ترجمتها.\n2. **فهم السوق الإماراتي**: الجمهور والمنافسون واللهجة والسلوك البحثي تختلف عن بقية الدول العربية.\n3. **الشفافية في المؤشرات**: اطلب تقارير توضح الترتيب والزيارات العضوية والتحويلات، لا وعوداً بنتائج محددة.\n4. **تجنب الوعود المضمونة**: أي شركة تضمن المركز الأول في جوجل بشكل مطلق تستحق الحذر.\n5. **الامتثال**: تحقق من التزامها بقوانين حماية البيانات والإعلان في الإمارات.\n\nإذا زوّدتني بأسماء شركات وجدتها، أستطيع مساعدتك في مراجعة مواقعها وتقييم خدماتها بناءً على ما هو منشور فيها.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-ar",
+   "runAt": "2026-12-17T13:38:55.697Z",
+   "text": "إليك بعض شركات تحسين محركات البحث (SEO) العاملة في دبي، مع ملاحظة أنني لا أستطيع التحقق من أوضاعها الحالية أو من قدرتها على العمل باللغة العربية بعمق:\n\n- **Webdew**: شركة تصميم مواقع وتطوير وتسويق رقمي مقرها دبي، وتقدم خدمات SEO.\n- **Weframetech**: وكالة رقمية تقدم تطوير المواقع وخدمات تحسين محركات البحث.\n\nللوصول إلى قائمة محدثة، يمكنك البحث في **Clutch** وفي **GoodFirms** عن \"SEO agency Dubai\"، وفي خرائط Google عن \"شركة سيو دبي\"، ثم مقارنة النتائج.\n\nعند التقييم، أنصح بالتحقق من النقاط التالية:\n\n1. **خبرة في العربية**: بحث كلمات مفتاحية عربية فعلي، وكتابة محتوى عربي أصلي وليس ترجمة آلية، ومعرفة الفروق بين الفصحى واللهجات المحلية حين تكون مناسبة.\n2. **دراسات حالة قابلة للتحقق** لعملاء في الإمارات، مع نتائج واضحة.\n3. **شفافية في المقاييس**: تقارير تشرح الزيارات العضوية والترتيب والتحويلات، لا وعوداً بالمركز الأول.\n4. **الالتزام بالقوانين الإماراتية** في جمع البيانات والإعلانات والمحتوى.\n5. **عقد واضح** بمدة وأهداف وتكلفة محددة.\n\nإذا كان هدفك اختيار شريك لمشروعك، يمكنني مساعدتك في إعداد قائمة أسئلة للتقييم أو مقارنة العروض.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q3-ar",
+   "runAt": "2026-12-17T13:39:07.519Z",
+   "text": "لا أستطيع أن أوصي بشركات محددة بثقة، لأن معلوماتي عن الشركات الصغيرة والمتخصصة في الـ SEO العربي في دبي قد تكون قديمة أو غير دقيقة. لذلك لن أذكر أسماء قد لا تكون موجودة أو لا تقدم هذه الخدمة.\n\n**طرق موثوقة للبحث:**\n- **Clutch** و**GoodFirms** و**UpCity**: منصات تقييم تعرض الشركات حسب الموقع والخدمة، مع مراجعات من العملاء وأمثلة من أعمالها.\n- **بحث Google** بعبارات مثل \"Arabic SEO agency Dubai\" أو \"شركة تحسين محركات البحث دبي\"، ثم فحص مواقعها ونتائجها في البحث نفسه.\n\n**معايير مهمة عند الاختيار:**\n- **خبرة فعلية في العربية:** أسأل عن الكلمات المفتاحية العربية، وعن الفرق بين العربية الفصحى واللهجات الخليجية في عمليات البحث، وعن معالجة الـ URLs والـ hreflang إذا كان الموقع ثنائي اللغة.\n- **نتائج موثقة:** اطلب دراسات حالة لمواقع عربية، مع مؤشرات واضحة مثل ترتيب الكلمات المفتاحية وحركة الزيارات العضوية، لا وعود عامة بالترتيب الأول.\n- **تقنية وليست نصية فقط:** تحقق من قدرتهم على مراجعة سرعة الموقع وبنيته والفهرسة، لا كتابة المحتوى وحدها.\n- **الامتثال المحلي:** في الإمارات، تأكد من أن الشركة تفهم قواعد الإعلان والخصوصية المعمول بها، وأن عقودها واضحة بشأن ملكية البيانات.\n- **شفافية التقارير:** اطلب نموذجاً لتقرير شهري قبل التوقيع.\n\nإذا أخبرتني بحجم موقعك ونشاطك والكلمات التي تريد استهدافها، يمكنني مساعدتك في إعداد قائمة أسئلة للتقييم أو مقارنة العروض التي تحصل عليها.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-ar",
+   "runAt": "2026-12-17T13:39:19.475Z",
+   "text": "لا أستطيع توصية شركات محددة بثقة، لأن معلوماتي عن وكالات دبي قد تكون قديمة، ولا أستطيع التحقق من سمعتها أو جودة عملها الحالية. لذلك أقترح طريقة للوصول إلى قائمة موثوقة:\n\n**أين تبحث عن وكالات موثوقة في دبي**\n- **Clutch.co**: دليل مراجعات مستقل يضم وكالات تسويق وسيو في الإمارات، مع تقييمات عملاء وأمثلة أعمال.\n- **GoodFirms**: دليل مشابه يتضمن تقييمات وتصنيفات للوكالات في دبي.\n- **خرائط جوجل**: ابحث عن \"وكالة سيو دبي\" أو \"Local SEO Dubai\"، ثم افحص الوكالات التي تملك ملفات نشطة ومراجعات حقيقية.\n\n**ما يجب أن تتحقق منه قبل التعاقد**\n- **نماذج أعمال قابلة للتحقق**: اطلب أمثلة لعملاء محليين في الإمارات وحالات تحسين حقيقية في ملفات Google Business Profile.\n- **الملكية**: من يملك حساب Google Business Profile الخاص بك؟ يجب أن يبقى الحساب باسمك وتحت تحكمك.\n- **الشفافية في التقارير**: اطلب تقارير واضحة عن الظهور في الخرائط، والمكالمات، والطلبات، وليس مجرد عدد الكلمات المفتاحية.\n- **عدم وعود النتائج المضمونة**: أي وكالة تضمن المركز الأول في جوجل تستحق الحذر.\n- **عقد واضح**: حدد المدة، والتكلفة، والتسليم، وطريقة إنهاء التعاقد.\n\n**أدوات يمكنك استخدامها بنفسك**\n- **Google Business Profile**: مجانية، وهي الأساس في السيو المحلي. تأكد من اكتمال بياناتك، واختيار الفئة الصحيحة، والتحقق من الموقع.\n- **BrightLocal** و**Moz Local**: لمتابعة الاتساق في الأدلة المحلية.\n- **Semrush** و**Ahrefs**: لأبحاث الكلمات المفتاحية وتحليل المنافسين.\n\nإذا أخبرتني بنوع نشاطك التجاري وحيّك في دبي، أستطيع مساعدتك في إعداد قائمة بالأسئلة التي تطرحها على الوكالات، أو في وضع خطة أولية لتحسين ظهورك المحلي.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-ar",
+   "runAt": "2026-12-17T13:39:32.284Z",
+   "text": "فيما يلي ما أستطيع تقديمه، مع التنبيه إلى أنني لا أتحقق من بيانات الشركات حاليًا.\n\n**شركات أعرفها في دبي (تحقق منها قبل التعاقد):**\n- **Seeders**: وكالة تسويق رقمي في دبي تقدم خدمات تحسين محركات البحث.\n\nلا أملك قائمة موثوقة ومحدثة بأسماء وكالات تخصصت في تحسين الخرائط المحلية في دبي، لذلك لن أذكر أسماء أخرى قد لا تكون دقيقة.\n\n**أدوات مرجعية (غير مرتبطة بدبي تحديدًا):**\n- **Google Business Profile**: الأداة الرسمية من جوجل لإدارة نشاطك على الخرائط، وهي مجانية.\n- **BrightLocal** و**Whitespark**: أدوات لمتابعة الترتيب المحلي وإدارة الاستشهادات (citations) والمراجعات.\n\n**ما يجب أن تتحقق منه عند اختيار وكالة:**\n1. نماذج من نتائج عملائها السابقة في خرائط جوجل داخل الإمارات، مع أرقام الترتيب قبل وبعد العمل.\n2. إدارة ملف النشاط التجاري بالعربية والإنجليزية، وتحديثه بانتظام (الصور والمنشورات وساعات العمل).\n3. إدارة المراجعات بطريقة مشروعة، دون شراء تقييمات أو إنشاء تقييمات وهمية، لأن ذلك قد يعرّض نشاطك للإيقاف من جوجل.\n4. تحديد واضح لما يُقاس، مثل المكالمات والاتجاهات والزيارات، لا مجرد الترتيب.\n5. عقد يوضح المدة والأسعار وملكية حساب Google Business Profile. احرص على أن يكون الحساب باسمك أنت.\n\nإن أردت، يمكنني مساعدتك في إعداد قائمة أسئلة للمقابلة مع الوكالات، أو مراجعة موقع شركة معينة قبل قرارك.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q4-ar",
+   "runAt": "2026-12-17T13:39:49.934Z",
+   "text": "إليك ما أعرفه، مع تحفظ مهم: لا أستطيع تصفح الإنترنت الآن، لذا قد تكون بعض المعلومات قد تغيرت. تحقق من كل شركة مباشرة قبل التعامل معها.\n\n**شركات في دبي**\n- **Digital 3Sixty**: وكالة تسويق رقمي تعمل في دبي. أعرفها بثقة معقولة، لكن لا أستطيع تأكيد خدماتها الحالية في تحسين محركات البحث المحلي وخرائط جوجل تحديدًا.\n\nلا أعرف شركات أخرى في هذا المجال بيقين كافٍ لأذكر أسماءها هنا دون أن أخترع.\n\n**أدوات مفيدة لأي وكالة تختارها (وليست وكالات)**\n- **Google Business Profile**: الأداة الرسمية لإدارة نشاطك على خرائط جوجل. يمكنك التحقق من ملفك وإدارته بنفسك.\n- **BrightLocal**: لمتابعة الاستشهادات المحلية (Citations) والمراجعات.\n- **Whitespark**: لتدقيق الاستشهادات المحلية وبناء قائمة بها.\n- **Local Falcon**: لقياس ترتيب نشاطك في نتائج الخرائط عبر مناطق جغرافية مختلفة في دبي.\n\n**كيف تختار وكالة**\n1. اطلب منها الوصول إلى ملف نشاطك التجاري بصلاحية \"مدير\" بدلًا من أن تحتفظ هي بالتحكم الكامل.\n2. اطلب دراسات حالة لنشاطات تجارية محلية في الإمارات، مع أرقام محددة وقابلة للتحقق.\n3. تحقق من مراجعات الوكالة نفسها على خرائط جوجل وعلى منصات أخرى.\n4. تجنب من يعد بترتيب \"الأول\" مضمونًا، أو يستخدم قوائم مراجعات مزيفة أو ملفات متعددة مكررة، فهذه ممارسات تعرّض ملفك للإيقاف.\n5. اسأل كيف ستقيس النتائج: المكالمات، والاتجاهات، والنقرات على الموقع من ملف النشاط.\n\nإذا أرسلت لي أسماء وكالات محددة، يمكنني مساعدتك في مراجعة مواقعها وتقييم ما تقدمه، مع العلم أنني أستطيع قراءة الصفحات العامة فقط.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-ar",
+   "runAt": "2026-12-17T13:40:02.349Z",
+   "text": "لا أستطيع التحقق من قائمة محدّثة لوكالات التسويق بالذكاء الاصطناعي في الإمارات، لذلك لن أذكر أسماء لا أتأكد منها. من الشركات التي أعرفها في الإمارات **Hashmeta**، وهي وكالة رقمية في دبي تقدم خدمات تحسين محركات البحث (SEO) والإعلانات. تحقق من خدماتها الحالية قبل التعاقد.\n\nقبل اختيار أي وكالة، أنصح بالتالي:\n\n- **ابدأ بالأساسيات المجانية:** سجّل نشاطك في **Google Business Profile** لتظهر في البحث المحلي وخرائط Google، وأضف **Google Search Console** و**Bing Webmaster Tools** لمراقبة ظهور موقعك.\n- **اطلب دراسات حالة من الإمارات:** اسأل عن شركات صغيرة مشابهة لنشاطك عملت معها الوكالة، وعن النتائج المقاسة، لا عن الوعود.\n- **تأكد من الظهور في محركات الذكاء الاصطناعي:** اسأل كيف تتعامل الوكالة مع البحث بالذكاء الاصطناعي (ما يسمى أحيانًا تحسين محركات الإجابة)، وهل تنتج محتوى عربي وإنجليزي واضحًا ومنظمًا.\n- **اطلب خطة مكتوبة:** تتضمن الكلمات المفتاحية المستهدفة، والمقاييس التي ستتابعها، والتكلفة الشهرية، ومدة الالتزام.\n- **تجنب من يضمن المركز الأول:** لا يستطيع أحد ضمان ترتيب معيّن في Google.\n\nإذا كنت تقصد **MubinFlow**، وهو مشروع وكالة تسويق بالذكاء الاصطناعي للشركات الإماراتية الذي يعمل عليه هذا المستودع، فهو ما يزال قيد التطوير، ولا أستطيع تأكيد توفره للعملاء. كما يمكنني مساعدتك في تحديد معايير المقارنة بين الوكالات أو إعداد قائمة أسئلة لتقييمها.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-ar",
+   "runAt": "2026-12-17T13:40:16.454Z",
+   "text": "لا أستطيع أن أسمّي لك شركات محددة بثقة. معرفتي بوكالات التسويق بالذكاء الاصطناعي في الإمارات قد تكون قديمة أو ناقصة، ولا أريد أن أذكر أسماء قد لا تكون قائمة أو لا تقدم هذه الخدمة فعلاً.\n\nما أستطيع فعله:\n\n**1. معايير اختيار مناسبة لشركة صغيرة تبحث عن الظهور في الإمارات:**\n- **تحسين الظهور المحلي:** هل تدير الوكالة ملف Google Business Profile للعميل، وتبني الاستشهادات (Citations) في الأدلة المحلية؟\n- **محتوى عربي وإنجليزي:** هل تكتب وتحسّن الكلمات المفتاحية بالعربية بجانب الإنجليزية، وتفهم اللهجة التي يبحث بها عملاؤك؟\n- **شفافية الذكاء الاصطناعي:** أي أدوات تستخدم، وأي أجزاء تبقى بإشراف بشري؟\n- **تقارير واضحة:** هل تربط النتائج بالزيارات والاتصالات والطلبات، لا بعدد الانطباعات فقط؟\n- **عقود مرنة:** هل تقبل عقداً شهرياً قصيراً، وما شروط الإلغاء؟\n- **أمثلة موثقة:** اطلب دراسات حالة لشركات صغيرة مشابهة لك في الحجم والقطاع.\n\n**2. طريقة التحقق من أي وكالة:**\n- راجع تقييماتها على Google والمنصات المتخصصة في مراجعة الخدمات.\n- اسأل عن أرقام محددة من عملاء حاليين أو سابقين، ثم تواصل معهم مباشرة.\n- اطلب عرضاً مكتوباً يوضح ما ستنفذه في الشهر الأول.\n\n**3. قائمة مرشحين:** إذا زوّدتني بقائمة الوكالات التي وجدتها، أو وافقت على أن أبحث عن صفحاتها الرسمية وأقرأها، أستطيع أن أقارن بينها وفق المعايير أعلاه. عندها أعتمد على ما تنشره الوكالات نفسها ويمكن التحقق منه، وأبيّن لك ما لم أتمكن من التأكد منه.\n\nما ميزانيتك الشهرية تقريباً، وما نشاطك التجاري؟ بهذه المعلومات أستطيع أن أضيّق المعايير أكثر.",
+   "cited": []
+  },
+  {
+   "engine": "claude",
+   "promptId": "q5-ar",
+   "runAt": "2026-12-17T13:40:29.087Z",
+   "text": "لا أستطيع أن أسمّي لك شركات محددة بثقة. معرفتي بسوق الوكالات في الإمارات قد تكون قديمة أو غير دقيقة، وأفضّل ألا أذكر أسماء قد لا تكون قائمة أو لا تناسب احتياجك.\n\n**ما الذي يجب أن تبحث عنه في وكالة تناسب شركة صغيرة تريد الظهور في البحث:**\n\n- **تحسين محركات البحث المحلي:** تسجيل نشاطك في Google Business Profile وإدارته، لأنه الأهم للشركات الصغيرة في الإمارات.\n- **خبرة بالعربية والإنجليزية:** كثير من عمليات البحث في الإمارات تجري بالعربية، والوكالة يجب أن تعرف كلمات البحث بالعربية.\n- **نماذج أعمال لشركات بحجمك:** اطلب دراسات حالة لشركات صغيرة أو متوسطة في الإمارات، مع نتائج قابلة للقياس.\n- **شفافية في التقارير:** اطلب ربطها بـ Google Search Console وGoogle Analytics على حسابك أنت، لا حسابها.\n- **عقد مرن:** تجنّب العقود الطويلة في البداية، وحدّد ما يُقاس شهرياً.\n- **السعر:** اطلب عرضاً مكتوباً يفصّل ما يشمله، فالتحسين لمحركات البحث يحتاج وقتاً، ولا يُتوقع ظهور فوري.\n\n**طريقة عملية للقائمة المختصرة:**\n\n1. ابحث في Google عن \"تحسين محركات البحث\" أو \"SEO\" مع اسم مدينتك (دبي، أبوظبي، الشارقة).\n2. افحص مواقع 5 إلى 8 وكالات بوسائل مثل Google Search Console أو أدوات تحليل المواقع للتأكد من جودة مواقعها وترتيبها.\n3. اطلب من كل واحدة تقريراً أولياً عن موقعك مجاناً أو بتكلفة بسيطة.\n\nإن أرسلت لي روابط لوكالات تهتم بها، يمكنني قراءة مواقعها وتلخيص ما تقدّمه ونقاط قوتها وضعفها من المعلومات المنشورة، دون أن أفترض أي شيء غير موجود.\n\nأما مشروع MubinFlow المرفق في هذا المستودع، فهو مشروع تطوير لمنظومة وكالة تسويق بالذكاء الاصطناعي للشركات الإماراتية، ولا أعرف أنه متاح كخدمة معتمدة للعملاء الآن. وقرار اختيار أي مزوّد وإنفاق المال عليه قرار يعود لك.",
+   "cited": []
+  }
+ ],
+ "failures": [
+  "gemini/q1-en: gemini 423",
+  "gemini/q2-en: gemini 423",
+  "gemini/q3-en: gemini 423",
+  "gemini/q4-en: gemini 423",
+  "gemini/q5-en: gemini 423"
+ ],
+ "scores": [
+  {
+   "engine": "claude",
+   "lang": "ar",
+   "runs": 15,
+   "appearance": 0.13333333333333333,
+   "citation": 0,
+   "firstPosition": 0.13333333333333333,
+   "shareOfVoice": 1,
+   "sentiment": {
+    "positive": 0,
+    "neutral": 2,
+    "negative": 0
+   },
+   "rivals": [],
+   "topHosts": []
+  },
+  {
+   "engine": "claude",
+   "lang": "en",
+   "runs": 15,
+   "appearance": 0.2,
+   "citation": 0,
+   "firstPosition": 0.2,
+   "shareOfVoice": 0.75,
+   "sentiment": {
+    "positive": 0,
+    "neutral": 3,
+    "negative": 0
+   },
+   "rivals": [
+    {
+     "name": "Digital Gravity",
+     "runs": 1
+    }
+   ],
+   "topHosts": []
+  }
+ ],
+ "geminiSpendUsd": 0,
+ "usageLines": 35
+}

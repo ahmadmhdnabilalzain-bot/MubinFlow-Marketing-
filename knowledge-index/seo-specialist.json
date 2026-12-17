@@ -635,9 +635,9 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"67e52c7b53",
+   "hash":"cf66b10442",
    "tags":[
-   "time","data","s17025","delay","first","image","parts","poor"
+   "data","time","first","field","poor","s17025","delay","good"
   ],"sections":[
    [1,1,"Framework: Core Web Vitals"],
    [8,2,"The three metrics and thresholds"],
@@ -647,8 +647,9 @@
    [58,2,"LCP broken into four parts (web.dev, read 2026-12-14)"],
    [76,2,"INP broken into three parts"],
    [87,2,"Choosing"],
-   [103,2,"UAE notes"],
-   [110,2,"Worked mini-example"]
+   [103,2,"Reading vitals in one visit with our own tool"],
+   [114,2,"UAE notes"],
+   [121,2,"Worked mini-example"]
   ]},
   {"file":
    "crawl-render-index.md",
@@ -1731,9 +1732,9 @@
   ]},
   {"file":
    "competitive-gap-analysis.md",
-   "hash":"14ee4d3eea",
+   "hash":"83514f61e0",
    "tags":[
-   "rival","pages","client","link","tool","type","data","ranked"
+   "rival","pages","client","tool","link","data","type","ranked"
   ],"sections":[
    [1,1,"Playbook: competitive gap and market analysis"],
    [10,2,"What a senior decides"],
@@ -1742,15 +1743,16 @@
    [48,2,"Step 3: link gap"],
    [62,2,"Step 4: technical and experience teardown"],
    [78,2,"Step 5: read the market"],
-   [86,2,"Step 6: deliver"],
-   [94,2,"Rules and limits"],
-   [108,2,"Tools and how this agent gets the result"],
-   [121,2,"Settings and data limits, read 2026-12-14"],
-   [133,2,"Advanced methods"],
-   [148,2,"Choosing"],
-   [158,2,"Failure modes"],
-   [166,2,"Worked example: Daleel Home Care"],
-   [178,2,"Effort"]
+   [86,2,"Step 5b: benchmark rival agencies and their own sites"],
+   [110,2,"Step 6: deliver"],
+   [118,2,"Rules and limits"],
+   [132,2,"Tools and how this agent gets the result"],
+   [145,2,"Settings and data limits, read 2026-12-14"],
+   [157,2,"Advanced methods"],
+   [172,2,"Choosing"],
+   [182,2,"Failure modes"],
+   [190,2,"Worked example: Daleel Home Care"],
+   [202,2,"Effort"]
   ]},
   {"file":
    "content-gap-brief.md",

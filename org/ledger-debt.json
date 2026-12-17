@@ -832,15 +832,17 @@
  },
  {
   "id": "4nj",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-seo-beat",
   "plan": [
-   "Five search rivals and a capability matrix in code; a test",
-   "fails on any rival row we neither hold nor list as a gap (4nj)."
+   "Rivals, matrix and the 30-day test stand. Open gaps remain",
+   "in org/seo-matrix.json: case studies, reviews, live AI engines",
+   "(paid Gemini calls closed), and the own-site basics."
   ],
   "files": [
    "org/seo-rivals.json",
-   "org/seo-matrix.json"
+   "org/seo-matrix.json",
+   "tools/seo-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

@@ -466,9 +466,14 @@
   {
     "id": "4nj",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-seo-beat"
+    "grade": "partial",
+    "evidence": [
+      "tools/seo-rivals.test.mjs: rivals, matrix, 30-day table",
+      "tools/lib/seo-rivals.mjs",
+      "org/seo-rivals.json",
+      "org/seo-matrix.json"
+    ],
+    "fix": "close the open gaps in org/seo-matrix.json"
   },
   {
     "id": "4nk",
