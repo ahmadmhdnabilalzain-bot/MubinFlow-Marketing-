@@ -1,0 +1,6 @@
+fault1 (letterforms): flipped bar winding -> 'winds every stroke the same way' FAILED (1 of 5); restored -> 5 of 5 pass
+fault2 (guide misuse): art box measured before the transform -> 'measures the transformed artwork' FAILED; restored -> 7 of 7 pass (the clip test alone did not catch it: the checker trusts the art box, so the transform test guards that)
+fault3 (photo cover scrim): inside opacity 0.82 -> 0.2: 2 of 3 tests FAILED (contrast on white photo; thin scrim caught); restored -> 3 of 3 pass
+fault4 (forms band): band draw removed -> quotation/invoice/letterhead en+ar band tests FAILED (8); restored -> pass. (certificate frame test added after, same pattern)
+fault5 (deck rail side): rail always on right -> 'mirrors the Arabic deck' FAILED; restored -> 7 of 7 pass
+fault6 (print device clip): clip operator 'W' dropped -> 'clips the device to the bleed box' FAILED; restored -> 11 of 11 pass

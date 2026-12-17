@@ -6,7 +6,11 @@ import { colourOf, lockupFor } from "./design";
 import { place } from "@payroll/marketing-brand-kit";
 import type { Lang } from "./types";
 
-export type Page = { w: number; h: number; items: Item[] };
+/** `deco` is background art drawn after the ground (items[0]) and clipped
+ * to `clip` (x, y, w, h), so a pattern that runs past the bleed never
+ * reaches the slug where the printer's marks are. */
+export type Page = { w: number; h: number; items: Item[]; deco?: Item[];
+  clip?: [number, number, number, number] };
 
 export const MM = 72 / 25.4;
 export const mm = (v: number): number => v * MM;
@@ -62,8 +66,12 @@ export function opsOf(cmds: Cmd[]): string {
 
 /** Page content, y flipped so the page reads top to bottom. */
 export function pageOps(p: Page): string {
-  const body = p.items.map((i) => `${rgbOp(i.hex)}\n${opsOf(i.cmds)}\nf`);
-  return [`1 0 0 -1 0 ${f(p.h)} cm`, ...body].join("\n");
+  const fill = (i: Item) => `${rgbOp(i.hex)}\n${opsOf(i.cmds)}\nf`;
+  const [first, ...rest] = p.items;
+  const deco = p.deco?.length ? ["q", ...(p.clip ? [`${p.clip.map(f)
+    .join(" ")} re W n`] : []), ...p.deco.map(fill), "Q"] : [];
+  return [`1 0 0 -1 0 ${f(p.h)} cm`, ...(first ? [fill(first)] : []),
+    ...deco, ...rest.map(fill)].join("\n");
 }
 
 export const extent = (p: Page) => bbox_(p.items.flatMap((i) => i.cmds));

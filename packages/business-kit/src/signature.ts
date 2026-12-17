@@ -52,12 +52,15 @@ function block(id: Identity, v: View, i: number, t: Tokens,
     `border="0" dir="${v.dir}" lang="${v.lang}" style="max-width:600px;` +
     `font-family:${font};color:${t.ink};` +
     `text-align:${rtl ? "right" : "left"}">` +
-    `<tr>${rtl ? "" : img}<td style="vertical-align:top"><table ` +
+    `<tr>${rtl ? "" : img}<td style="vertical-align:top;` +
+    `border-${rtl ? "right" : "left"}:3px solid ${t.accent};` +
+    `padding:2px ${rtl ? "12px 2px 0" : "0 2px 12px"}"><table ` +
     `role="presentation" cellpadding="0" cellspacing="0" border="0">` +
-    `<tr><td style="font-size:15px;line-height:20px;font-weight:bold;` +
+    `<tr><td style="font-size:17px;line-height:22px;font-weight:bold;` +
     `color:${t.primary}">${esc(p.name)}</td></tr>` +
-    `<tr><td style="font-size:12px;line-height:18px">${esc(p.title)}, ` +
-    `${esc(v.name)}</td></tr>${cells}</table></td>` +
+    `<tr><td style="font-size:12px;line-height:18px;color:${t.ink};` +
+    `padding-bottom:6px">${esc(p.title)}, ` +
+    `<b>${esc(v.name)}</b></td></tr>${cells}</table></td>` +
     `${rtl ? img : ""}</tr></table>`;
 }
 

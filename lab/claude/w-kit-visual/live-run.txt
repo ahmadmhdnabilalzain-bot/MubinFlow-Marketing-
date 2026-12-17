@@ -1,0 +1,28 @@
+Live run, w-kit-visual, 17 Dec 2026 (LEDGER 4kg). Real tools, made-up
+brands (Sidra Tea House, Kuthban Contracting), nothing sent to anyone.
+
+Pictures: 4 made through the Google relay, Nano Banana 3, 1K, job folder
+INT-kit-visual (cap file {"capUsd":100}), script make-pictures.mjs:
+tea-wide, tea-square, tea-detail, build-wide. No people, no lettering.
+FINDING: tools/lib/usage.mjs did not meter these calls. Its paid-call
+test (usage-meter.mjs GOOGLE_PAID) only knows ":generateContent" style
+paths; the Interactions path used by packages/media-gen
+(/v1beta/interactions) is treated as free, so no usage.jsonl line was
+written and the guard cap did not apply. Cost is therefore unmeasured
+here (4 pictures at 1K). Out of my scope (tools/lib); for the lead.
+
+Brand kit (live-brand.mts): buildKitFull on Sidra with the tea picture:
+334 files, 0 failing checks, 5 photo covers (cover-safe-box and
+cover-photo-contrast pass). Guide: 13 pages (guide.html in the kit has
+the words and device art; guide-photos.html adds the pictures). All 8
+misuse cells inside their view boxes (test) and screenshot at 1280 and
+390 wide. Six drawn wordmark options for "Sidra" in letterform-options.
+
+Business kit (live-business.mts): buildBusinessKit on Kuthban with the
+build picture and four forms: 29 files, 0 failing checks (palette,
+inside-the-page, kashida, print bleed, pdf, pptx, docx, qr, signature).
+Arabic and both-language forms rendered through renderForm.
+
+Pictures for lead review: side-by-side/*.jpg (before | after | a
+reference). Nothing here claims to match or beat a reference.
+Left unchanged: app icon, avatars, logo files (not redrawn).

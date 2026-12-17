@@ -1,7 +1,8 @@
 // The part every form shares: the lockup, the sender's lines from the
 // gated data sheet, and a footer of licence and tax registration
 // numbers under their field labels.
-import { type Identity, lockupSvg } from "@payroll/marketing-brand-kit";
+import { type Identity, deviceSvg, lockupSvg }
+  from "@payroll/marketing-brand-kit";
 import { lockupFor } from "./design";
 import { type Doc, H, M, W } from "./forms-doc";
 import { FORM_LABELS } from "./forms-labels";
@@ -17,30 +18,38 @@ export function senderLines(v: View): string[] {
 }
 
 /** One sender block; `slot` is where it sits when there are two. */
-function block(d: Doc, v: View, x: number, w: number, end: boolean): void {
-  [v.name, ...senderLines(v)].forEach((s, k) => d.text(s, x, M + k * 4.4,
-    w, 4.4, { size: k === 0 ? 9 : 7.5, head: k === 0,
+function block(d: Doc, v: View, x: number, w: number, end: boolean,
+  colour: string): void {
+  [v.name, ...senderLines(v)].forEach((s, k) => d.text(s, x, 11 + k * 4.4,
+    w, 4.4, { size: k === 0 ? 9 : 7.5, head: k === 0, colour,
       align: end ? "end" : "start" }));
 }
 
-/** Lockup at the start edge, sender lines beside it. Returns the y
- *  where the body of the form begins. */
+const BAND = 38;
+
+/** A full-width band of the main colour carrying the brand device,
+ *  the reversed lockup and the sender's lines. Returns the y where the
+ *  body of the form begins. */
 export function header(d: Doc, id: Identity, views: View[],
   lang: FormLang): number {
+  d.logo(deviceSvg(id, "orbit", W, BAND, d.t.primary, 0.2), 0, 0, W, BAND);
   const lk = lockupFor(id, lang === "ar" ? "ar" : "en");
   const w = 46, h = Math.min(18, (w * lk.height) / lk.width);
-  d.logo(lockupSvg(id, lk, "colour"), M, M, w, h);
-  if (views.length === 1) block(d, views[0]!, W - M - 70, 70, true);
+  d.logo(lockupSvg(id, lk, "reversed"), M, (BAND - h) / 2, w, h);
+  const ink = d.onFill(d.t.primary);
+  if (views.length === 1) block(d, views[0]!, W - M - 70, 70, true, ink);
   else {
-    block(d, views[0]!, M + 56, 52, false);
-    block(d, views[1]!, W - M - 52, 52, true);
+    block(d, views[0]!, M + 56, 52, false, ink);
+    block(d, views[1]!, W - M - 52, 52, true, ink);
   }
-  d.rule(M, M + 26, COL, d.t.primary);
+  d.rect(0, BAND, W, 1.2, d.t.accent);
   return M + 32;
 }
 
 /** Licence and registration numbers, each under its field label. */
 export function footer(d: Doc, views: View[]): void {
+  d.rect(0, H - 4, W, 4, d.t.primary);
+  d.rect(0, H - 5.2, W, 1.2, d.t.accent);
   d.rule(M, H - M - 6, COL, d.t.primary);
   views.forEach((v, i) => {
     const parts = [

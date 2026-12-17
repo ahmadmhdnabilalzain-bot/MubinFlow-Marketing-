@@ -1,0 +1,69 @@
+// The brand guide: thirteen pages, the misuse page never clips, the
+// signed story is used when there is one, and the type is embedded.
+import { describe, expect, it } from "vitest";
+import { guideHtml } from "../src/guide";
+import { type Cell, clipFree, misuseCells } from "../src/guide-misuse";
+import { layout, lockupNames } from "../src/lockups";
+import { drawnOptions } from "../src/letterforms";
+import { sidra } from "./brands";
+
+const lockups = (id: typeof sidra) =>
+  lockupNames(id).map((n) => layout(id, n));
+
+describe("brand guide", () => {
+  const html = guideHtml(sidra, lockups(sidra));
+
+  it("is thirteen pages, in order, each with a number", () => {
+    expect(html.match(/<section class="page/g)).toHaveLength(13);
+    for (let i = 1; i <= 13; i++) expect(html).toContain(`id="p${i}"`);
+    expect(html).toContain("13 / 13");
+  });
+
+  it("embeds the brand's own fonts, not a system face", () => {
+    expect(html).toContain("@font-face");
+    expect(html).toContain('font-family:"inter-bold"');
+  });
+
+  it("never lets a misuse example clip", () => {
+    const wide = { ...sidra, wordmark: { ...sidra.wordmark,
+      latin: drawnOptions("Sidra Tea House", "green")[2]!.line } };
+    for (const id of [sidra, wide]) {
+      const lk = layout(id, "horizontal");
+      const cells = misuseCells(id, lk);
+      expect(cells).toHaveLength(8);
+      for (const c of cells) expect(clipFree(c), c.label).toBe(true);
+    }
+  });
+
+  it("measures the transformed artwork, not the original", () => {
+    const lk = layout(sidra, "horizontal");
+    const by = (l: string) => misuseCells(sidra, lk)
+      .find((c) => c.label.startsWith(l))!;
+    const plain = lk.content.x1 - lk.content.x0;
+    const stretched = by("stretch");
+    expect(stretched.art.x1 - stretched.art.x0).toBeGreaterThan(plain * 1.5);
+    const turned = by("rotate");
+    expect(turned.art.y1 - turned.art.y0).toBeGreaterThan(
+      lk.content.y1 - lk.content.y0);
+  });
+
+  it("the clip check itself fails on a cell that overflows", () => {
+    const bad: Cell = { label: "x", svg: "", art: { x0: 0, y0: 0, x1: 100,
+      y1: 10 }, view: [0, 0, 60, 10] };
+    expect(clipFree(bad)).toBe(false);
+  });
+
+  it("sets no overflow:hidden on a misuse figure", () => {
+    const rule = /\.no\{[^}]*\}/.exec(html)![0];
+    expect(rule).not.toMatch(/overflow/);
+  });
+
+  it("uses the signed story and values when given", () => {
+    const id = { ...sidra, story: { line: "Tea, slowly made.",
+      body: "A house for loose-leaf tea.", values: ["Patience", "Care"] } };
+    const g = guideHtml(id, lockups(id));
+    expect(g).toContain("Tea, slowly made.");
+    expect(g).toContain("Patience");
+    expect(html).not.toContain("Tea, slowly made.");
+  });
+});
