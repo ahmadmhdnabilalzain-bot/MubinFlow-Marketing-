@@ -80,7 +80,9 @@ test('4 the script runs and its test sits beside it', () => {
   const r = simulate([{ name: 'a', low: 1, likely: 2, high: 4 }],
     { runs: 2000, seed: 3 });
   assert.ok(r.pAt >= r.base);
-  assert.equal(rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]).price, 20);
+  assert.equal(rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]).aed, 3.67);
+  assert.equal('price' in rebuildSheet([{ name: 'x', qty: 1, unitUsd: 1 }]),
+    false); // a cost only, never a price (4ml)
   const t = rd(path.join(DIR, 'scripts/cost-simulate.test.mjs'));
   assert.ok((t.match(/^test\(/gm) || []).length >= 2);
   assert.match(t, /edge/);

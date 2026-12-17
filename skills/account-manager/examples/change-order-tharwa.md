@@ -21,7 +21,7 @@ newsletter and lead-generation ads". Scope line source: proposal, Scope of work.
 
 Added: five videos with Arabic subtitles, delivered 2026-11-28. Hours: 5 videos
 at 6 hours is 30, plus 5 subtitle files at 1.5 hours is 7.5, so 37.5 hours. The
-costing analyst's sheet x 5 gives AED 12,000. Hessa reviews each script
+the owner's fixed price gives AED 12,000. Hessa reviews each script
 (45 minutes). The November newsletter moves one week.
 
 ## Effect

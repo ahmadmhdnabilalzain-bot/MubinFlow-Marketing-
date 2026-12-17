@@ -22,19 +22,18 @@ No VAT charged. One month: four weeks, 16 pieces.
   report run)
 
 Total: USD 38.71. In AED: 142.16.
-Times five: AED 710.81. Selling price, rounded up to AED 10:
-**AED 720** a month, plain AED, no VAT charged
-([price](../frameworks/client-price-and-vat.md)).
+Price: the owner's fixed **AED 800** a month for scheduling (LEDGER
+4ho), plain AED, no VAT charged
+([price](../frameworks/client-price-and-vat.md)). Margin AED 657.84;
+the cost is 18% of the price, under the flag line of AED 400.
 
-## Check against the owner's range (LEDGER 4gq)
-The owner expects about AED 300 to 400, under 500. This sheet is
-above it, and the reasons are two:
+## Where the cost comes from
 - The band: at the agency's first ten accounts each costs USD 6.
   At the 11 to 100 band (USD 3) the same month is USD 23.71, AED
-  87.08, times five 435.37, price **AED 440**: under 500.
-- The Claude runs: USD 8.71, about AED 160 of the price, in both.
-The price stays the formula's: nothing is lowered to meet the range.
-The sheet is re-estimated when the agency's account count passes 10.
+  87.08 of cost.
+- The Claude runs: USD 8.71, about AED 32 of the cost, in both.
+The price stays the owner's: nothing is worked out from the cost. The
+sheet is re-estimated when the agency's account count passes 10.
 
 ## Apart, at cost, not multiplied
 - Ad spend: none in this service. Permits, licences, printing: none.

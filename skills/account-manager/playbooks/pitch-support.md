@@ -134,4 +134,4 @@ target with a stated baseline of 8. Submitted Wednesday 11:00.
 - Tender with a fixed template: follow it exactly; no creative extras.
 - Prospect asks for free spec work: decline and offer the paid
   discovery scope instead.
-- Price is the cost sheet times five; no discount to win.
+- Price is the owner's fixed price; no discount to win.

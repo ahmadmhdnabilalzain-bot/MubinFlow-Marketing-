@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-// Prices a change call by call and dates its first preview.
-// Usage: change-order.mjs <lines.json>. Rules: price = cost x 5; a
-// generation line carries cost / 0.9 first (4de); pass-through lines
-// are charged at cost; first preview at least 5 days before due, the
-// client has 48 hours, silence approves (4ft).
+// Costs a change call by call, adds the owner's price and dates its
+// first preview. Usage: change-order.mjs <lines.json>. Rules: the price
+// of the change is the owner's, given as `price` in the file, never
+// the cost times a number (4ea, 4ml); a generation line carries cost /
+// 0.9 first (4de); pass-through lines are charged at cost; first
+// preview at least 5 days before due, the client has 48 hours, silence
+// approves (4ft).
 import fs from 'node:fs';
 
 const DAY = 86400000;
@@ -27,7 +29,7 @@ export function priceLine(line) {
   const base = lineCost(line);
   const kind = line.kind || 'cost';
   const cost = kind === 'generation' ? base.cost / 0.9 : base.cost;
-  const price = kind === 'passthrough' ? cost : cost * 5;
+  const price = kind === 'passthrough' ? cost : 0;
   return { name: line.name, kind, how: base.how, cost: round(cost),
     price: round(price) };
 }
@@ -41,11 +43,14 @@ export function previewDate(due, today, prepDays = 0) {
 }
 
 export function order(input) {
+  if (!(input.price > 0)) throw new Error('no price: the owner sets it');
   const lines = input.lines.map(priceLine);
-  const total = round(lines.reduce((a, l) => a + l.price, 0));
+  const apart = round(lines.reduce((a, l) => a + l.price, 0));
+  const total = round(input.price + apart);
   const cost = round(lines.reduce((a, l) => a + l.cost, 0));
   const date = previewDate(input.due, input.today, input.prepDays || 0);
-  return { lines, cost, total, date };
+  return { lines, cost, price: input.price, apart, total,
+    margin: round(input.price - (cost - apart)), date };
 }
 
 const isMain = process.argv[1] &&
@@ -57,10 +62,12 @@ if (isMain) {
   }
   const r = order(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
   for (const l of r.lines) {
-    console.log(`${l.name} [${l.kind}, ${l.how}]: cost ${l.cost} -> ` +
-      `price ${l.price}`);
+    console.log(`${l.name} [${l.kind}, ${l.how}]: cost ${l.cost}` +
+      (l.kind === 'passthrough' ? ' (charged at cost)' : ''));
   }
-  console.log(`cost ${r.cost} AED; change order ${r.total} AED, paid first`);
+  console.log(`cost ${r.cost} AED; owner's price ${r.price} AED, ` +
+    `margin ${r.margin} AED`);
+  console.log(`change order ${r.total} AED, paid first`);
   const d = r.date;
   console.log(`latest first preview ${d.latest}; earliest ${d.earliest}`);
   if (d.met) console.log(`silence approves 48 hours after the preview`);

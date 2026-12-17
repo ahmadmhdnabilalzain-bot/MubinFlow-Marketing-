@@ -1,8 +1,9 @@
 // Steps 7 to 10: the plan the study moved, the media spec with its
-// takes, the cost sheet and the price (cost x 5, next AED 10).
+// takes, the cost sheet and the cost line of the price step. The price
+// itself is the owner's fixed price, never worked out from cost (4ml).
 import { BeatsRefused, planMix, planPackage, total }
   from "@payroll/marketing-package-plan";
-import { coverShot, costMonth, outputFor, planShots, priceText }
+import { coverShot, costMonth, costText, outputFor, planShots }
   from "@payroll/marketing-spec-cost";
 import { KINDS } from "./bars";
 import { studyFindings } from "./findings";
@@ -44,11 +45,11 @@ export function makeSpec(p: PlanOutput, s: ChainSeams): SpecOutput {
   }) };
 }
 
-/** Step 10: the cost sheet and price, from the specs of step 7. */
+/** Step 10: the cost sheet and the cost to show beside the owner's
+ * fixed price, from the specs of step 7. */
 export function makeCost(p: PlanOutput, s: ChainSeams) {
   const cost = costMonth(p.specs, s.settings);
   const price: PriceOutput = { costAedMicros: cost.costAedMicros,
-    priceAed: cost.priceAed, floor: cost.floor,
-    text: priceText(cost.priceAed, cost.floor) };
+    floor: cost.floor, text: costText(cost.costAedMicros, cost.floor) };
   return { cost, price };
 }

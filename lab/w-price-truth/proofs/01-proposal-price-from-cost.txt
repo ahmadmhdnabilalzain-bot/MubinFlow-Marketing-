@@ -1,0 +1,21 @@
+fault: proposal-price-from-cost
+file: packages/engine/src/marketing/proposal-price.ts
+planted:
+const priceFils = Math.round(cost.fils * 5) * count; // FAULT
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  3 failed | 22 passed (25)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/proposal.test.ts > proposal price (4ml: never cost times a number) > sells an item at its fixed price whatever it costs
+AssertionError: expected +0 to be 200000 // Object.is equality
+ FAIL  tests/marketing/proposal.test.ts > proposal price (4ml: never cost times a number) > shows the cost, the margin and the flag, and sets no price
+AssertionError: expected { ok: true, lines: [ { …(7) } ], …(7) } to match object { ok: true, costFils: 441, …(2) }
+ FAIL  tests/marketing/proposal.test.ts > proposal price (4ml: never cost times a number) > multiplies the fixed price by the count, not the cost
+AssertionError: expected +0 to be 3000 // Object.is equality
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+
+verdict: CAUGHT

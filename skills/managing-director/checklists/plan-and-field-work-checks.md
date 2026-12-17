@@ -25,8 +25,8 @@ is a row under Open items with owner and date; the work is returned.
 - [ ] The one free revision is stated as never including a reshoot.
 
 ## Field-work lines (the rules set)
-- [ ] A shoot is the shooter's price + 20%, never x 5; before the
-      sign-up exists the shooter's price is the higher end of at least
+- [ ] A shoot is the shooter's price + 20%, never cost times a number; before
+      the sign-up exists the shooter's price is the higher end of at least
       three named, dated UAE sources.
 - [ ] A quote far from AED 2,000 (a 2-hour Dubai venue session) or AED
       4,000 (a product set of 20 items, 5 in 360) is flagged and
@@ -34,7 +34,7 @@ is a row under Open items with owner and date; the work is returned.
 - [ ] Other real-world services (models, voice-over, stylists, drone,
       permits, travel, extra hours, a second location, items beyond the
       set, licences, printing) are each their own line at the higher
-      end of three named, dated UAE sources: no x 5, no margin.
+      end of three named, dated UAE sources: no cost times a number, no margin.
 - [ ] Influencer fees are at cost; ad spend is the client's own, on
       no line or total; outside talent is their
       price x 1.2, flat (LEDGER 4hp).
@@ -42,9 +42,9 @@ is a row under Open items with owner and date; the work is returned.
       names what is missing; nothing is guessed.
 - [ ] A reshoot is a change order, paid first.
 - [ ] The client page shows one total per line: no shooter price, no
-      20%, no multiplier.
+      20%, no cost.
 - [ ] No decision waits: the rules above decide it.
 
-A package with the shoot priced x 5, a guessed line, a format asked of
-the client, or a source left open is returned, never signed with a
+A package with the shoot marked up by a multiple, a guessed line, a format asked
+of the client, or a source left open is returned, never signed with a
 note to fix later.

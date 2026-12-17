@@ -29,7 +29,7 @@ test('F1 brief: Latin run, budget, question order, route reasons', () => {
   const p = 'playbooks/creative-brief.md';
   has(p, 'Latin run', 'isolate step for Latin in Arabic');
   has(p, 'left-to-right isolate', 'isolate wording');
-  has(p, 'cost sheet x 5', 'budget read as media plus agency price');
+  has(p, "the owner's price", 'budget read as media plus agency price');
   has(p, 'share is left for media', 'media share stated');
   has(p, 'scope and what is being made come first', 'question order');
   has(p, 'with its reason', 'format recommended with reason');

@@ -250,8 +250,8 @@ One idea, six pieces from a half-day shoot. `small-budget-ideas.md`.
 
 Why is contingency not a percentage?
 
-It is a cost-sheet line priced from open lines; the price rule cost times 5
-holds the margin. `production-quotes.md`.
+It is a cost-sheet line priced from open lines; the price rule the owner's fixed
+price holds the margin. `production-quotes.md`.
 
 ### Q77 (expert)
 

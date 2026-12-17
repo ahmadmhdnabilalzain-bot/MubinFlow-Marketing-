@@ -33,8 +33,8 @@ first two follow.
 7. **Fees and billing**: fee, billing date, payment term, VAT shown
    separately, currency, late-payment position.
 8. **Change control**: how extra work is raised, priced and approved;
-   extra work is a change order, sheet x 5, paid first; who can approve on
-   the client side.
+   extra work is a change order, the owner's price, paid first; who can approve
+   on the client side.
 9. **Governance**: named contacts, meeting rhythm, reporting date,
    escalation route, and the AI-use statement from
    [AI-operated agency](ai-operated-agency.md).
@@ -47,7 +47,7 @@ first two follow.
 - Every deliverable has a count. An uncounted deliverable is unlimited.
 - One free revision with clear, workable feedback (4ea). A rework or a
   new direction is a change order.
-- A change order is quoted from a new sheet, sheet x 5, and paid first
+- A change order is quoted from a new sheet, the owner's price, and paid first
   before work starts.
 - Media spend is never in the fee line and is never held by the agency
   ([media money](media-money-and-transparency.md)).
@@ -87,7 +87,7 @@ on any draft that carries a way out:
    fees by milestone, or renewal as a new agreement.
 4. **Pay-when-paid: decline.** Payment follows the contract dates, not
    the client's own collections. A longer term is priced only by a new
-   sheet x 5, never a finance charge.
+   the owner's fixed price, never a finance charge.
 5. **End with what the memo cannot judge as law**, each point tagged
    [unverified]; counsel reads the final words.
 
@@ -98,7 +98,7 @@ Worked (invented): an Abu Dhabi logistics client, AED 38,000 a month,
 |---|---|---|
 | 4.2 | 30-day exit, either side: a cancellation right | Decline; 12 months |
 | 6.1 | Pay when the client is paid | Decline: net 30 |
-| 6.3 | Net 90 | Net 30; longer only on a new sheet x 5 |
+| 6.3 | Net 90 | Net 30; longer only on the owner's fixed price |
 | 9.1 | Liability unlimited | Counsel [unverified] |
 
 Reply to the client: "We cannot accept the 30-day exit in 4.2 because
@@ -131,7 +131,7 @@ agency's starting positions; you settle them and record the decision.
   paid in the last 12 months, or three months' fees for a short
   contract; no indirect loss; counsel settles; insurance if held.
 - **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
-  fee (the sheet times five) plus a capped bonus on bookings or sales
+  fee (the owner's fixed price) plus a capped bonus on bookings or sales
   from the client's own system.
 - **Net 90 or net 120.** Position: refuse. Fall-back: net 30, or the
   first month in advance; if held, price the financing.
@@ -145,7 +145,7 @@ agency's starting positions; you settle them and record the decision.
 Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
 100% at risk on a fee of AED 2,400,000 a year means the agency may do
 the work and receive nothing, on a result the buyer's rates, rooms and
-website control. Fall-back: base AED 2,400,000 (the sheet times five),
+website control. Fall-back: base AED 2,400,000 (the owner's fixed price),
 bonus of up to 10% of base (AED 240,000) paid on room nights booked
 through the client's own booking system above a locked baseline, with
 the definition, the window and the data owner written down before
@@ -182,7 +182,7 @@ client type.
 A retainer of AED 9,000 a month includes "twelve LinkedIn posts, one
 monthly report, one 45-minute call". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
-two extra carousels is a change order from a new sheet, sheet x 5,
+two extra carousels is a change order from a new sheet, the owner's price,
 paid first and approved by the named client contact before work starts.
 
 ## Failure modes

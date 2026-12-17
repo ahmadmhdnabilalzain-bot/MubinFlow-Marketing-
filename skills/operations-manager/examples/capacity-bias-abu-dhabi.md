@@ -52,6 +52,6 @@ per cent.
 The gap on the mean ratio is 29.6 hours. An approved freelancer at
 AED 190 an hour for 30 hours is AED 5,700 of cost, not a price; the
 lead reviews 15 per cent of it, 4.5 hours. The new client's own work is
-priced from its cost sheet x 5 (4ch), with no discount. The Managing
+priced at the owner's fixed price (4ml), with no discount. The Managing
 Director settles the spend. Without cover, say the new date and do not
 sign the proposal.

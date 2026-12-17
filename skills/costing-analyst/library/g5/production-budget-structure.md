@@ -4,8 +4,8 @@ Verified: 2026-12-13
 
 A shoot is priced on a sectioned form so that every dirham has one
 home and a supplier quote can be matched to one line. The pack's
-own price rule (cost x 5) covers API cost only; a shoot is a quote
-line apart ([pass-through](../../frameworks/pass-through-lines.md)).
+own price rule (the owner's fixed price) covers API cost only; a shoot is a
+quote line apart ([pass-through](../../frameworks/pass-through-lines.md)).
 
 ## When to use, and when not
 

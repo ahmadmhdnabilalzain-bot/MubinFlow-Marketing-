@@ -48,7 +48,7 @@ File: playbooks/monthly-variance-check.md
 ### D7-Q97 (expert)
 What does a study change?
 
-Expected: The package, never the multiplier.
+Expected: The package, never the price.
 
 File: playbooks/run-a-price-study.md
 
@@ -148,7 +148,7 @@ File: library/g5/production-budget-structure.md
 ### D7-Q111 (selection)
 Fee on a supplier quote?
 
-Expected: No handling fee and no x 5 on a quote.
+Expected: No handling fee and no cost times a number on a quote.
 
 File: library/g5/production-budget-structure.md
 

@@ -17,8 +17,8 @@ they leave no lever, so any concession is your own invention [judgment].
    the signed brief. A vague point is returned to the client for
    clarification before the revision starts.
 3. **A full rework, a new direction, a second round or a second
-   version** of a deliverable is a change order, priced at cost sheet
-   x 5 (AED) and paid before work starts.
+   version** of a deliverable is a change order, priced at the owner's price
+   (AED) and paid before work starts.
 4. **A cut budget or cut hours restate the real quote.** Show the
    hours or cost the work needs beside the hours offered. Never absorb
    a round into a reserve.
@@ -32,8 +32,8 @@ they leave no lever, so any concession is your own invention [judgment].
   one change, and says a second round is a change order.
 - A re-review of the changed range after one clear revision is part
   of that revision; a further look is a change order.
-- You do not quote or waive a price: say "change order, cost sheet
-  x 5, paid first" and send the line to the account manager by role.
+- You do not quote or waive a price: say "change order, the owner's
+  price, paid first" and send the line to the account manager by role.
 
 ## Worked case (fictional)
 A client of a lighting shop writes mid-month: stop the work, refund

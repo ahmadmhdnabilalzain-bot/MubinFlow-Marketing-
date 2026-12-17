@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d090c43cc3",
+   "hash":"b27d4dd394",
    "tags":[
    "mark","reading","frameworks","logo","playbooks","file","arabic",
    "routes"
@@ -895,9 +895,9 @@
   ]},
   {"file":
    "fees.md",
-   "hash":"da5d6d6f60",
+   "hash":"a3705a1781",
    "tags":[
-   "scope","price","hourly","cost","fixed","right","agency","roll-out"
+   "price","scope","hourly","costing","fixed","right","agency","roll-out"
   ],"sections":[
    [1,1,"Framework: fee models, scope and value for a logo job"],
    [5,2,"When to use"],
@@ -1009,9 +1009,9 @@
   ]},
   {"file":
    "run-a-refresh-audit.md",
-   "hash":"6e3b8075fd",
+   "hash":"dfdd37dfd0",
    "tags":[
-   "mark","reason","audit","line","sheet","test","decision","list"
+   "mark","reason","audit","line","test","decision","list","sheet"
   ],"sections":[
    [1,1,"Playbook: audit a mark and decide refresh, evolve or re…"],
    [9,2,"Steps"],
@@ -1457,10 +1457,9 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"c1aa97ed6a",
+   "hash":"452a9d101b",
    "tags":[
-   "mark","client","name","costing","client's","brief","orders",
-   "revision"
+   "mark","client","name","client's","costing","brief","orders","price"
   ],"sections":[
    [1,1,"Playbook: open the job"],
    [3,2,"Trigger"],

@@ -7,7 +7,7 @@ signed scope; revision rounds pass the count; a client asks for a date
 earlier than planned; margin on a client falls under the test line
 (a measure, not a price).
 
-Price is the cost sheet x 5 (4ch). Hours are a delivery plan and a burn
+Price is the owner's fixed price (4ml). Hours are a delivery plan and a burn
 measure only; they never set or discount a price.
 
 **Who owns what.** The account manager owns the client conversation and
@@ -71,7 +71,7 @@ would have stopped it [S82].
    estimate.
 2. Cost = hours x loaded rate (see
    [agency financials](../frameworks/agency-financials.md)) plus tools,
-   model spend and freelancers. Price is the new cost sheet x 5 (4ch); the
+   model spend and freelancers. Price is the owner's fixed price (4ml); the
    account manager carries it to the client.
 3. Capacity: does the added load keep every person, agent and
    releaser at or under 80 per cent in each affected week? If not,
@@ -89,8 +89,8 @@ would have stopped it [S82].
       scope, in scope but over volume, out of scope. Done when each
       hour has one label and the scope line it rests on.
    2. Out-of-scope hours x the loaded hourly cost, plus model and
-      freelancer cost, is the cost sheet; the price is the cost sheet
-      x 5, in AED (4ch). Done when an AED figure stands next to the
+      freelancer cost, is the cost sheet; the price is the owner's,
+      in AED (4ml). Done when an AED figure stands next to the
       hours. Show the margin lost at cost only as contrast.
    3. Hours in scope but over a volume cap are priced the same way;
       say which part is which.
@@ -104,7 +104,7 @@ would have stopped it [S82].
 
 - No signature, no start. There is no goodwill cap and no free extra:
   one free revision on clear feedback is in the price; anything more is
-  a change order at cost sheet x 5, paid first.
+  a change order at the owner's price, paid first.
 - Emergency (a wrong claim live, a legal request): protect first, price
   after; log the hours and send the change order within two working
   days [judgment].
@@ -133,7 +133,7 @@ cap, a different delivery model).
   the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
 - Price: the extra work gets a new cost sheet (the 11 hours at AED 130
   loaded = AED 1,430 of cost, plus any tool or model spend); the client
-  price is that cost sheet x 5 (4ch), AED 7,150 for this change. The
+  price is the owner's fixed price (4ml), AED 7,150 for this change. The
   hours table is the delivery plan, not the price. Margin on the line,
   measured only, fell from 48.0 to 28.9 per cent (cost 3,900 then 5,330
   against AED 7,500).
@@ -156,7 +156,7 @@ anything. Fixed shape, one page, in this order:
 2. **Cause:** which change was taken without an order, and in which
    round or week. Name the approvals-trail rows, not a person.
 3. **Effect:** extra hours and AED (cost of the hours, and the price a
-   signed order would have carried, cost sheet x 5).
+   signed order would have carried, the owner's fixed price).
 4. **Prevention:** the one change to the process, with owner and date.
    One change only, so the result can be read.
 5. **Check row:** the metric that shows it worked, its baseline, the
@@ -205,7 +205,7 @@ and no free round. One change, one check.
   them free. Catch with the weekly burn.
 - Counting hours without rounds: the cause is lost. Always split.
 - A change priced at cost: the margin on the extra work is zero. Price
-  by a new cost sheet x 5 (4ch). No discount.
+  by the owner's fixed price (4ml). No discount.
 - Starting work "to keep the client happy" on a verbal yes: a verbal yes
   is not a signature (see the account-manager pack on approvals).
 
@@ -217,8 +217,8 @@ Pick the handling by what the extra work is [judgment].
 
 - **Inside the package's counts**: Do it, record it. Why not the others: A
   change order for a counted item insults the client.
-- **Over the count, small, first time**: A written change order at sheet x 5,
-  paid first. Why not the others: Free work sets the price at nothing.
+- **Over the count, small, first time**: A written change order at the owner's
+  price, paid first. Why not the others: Free work sets the price at nothing.
 - **A new direction on approved work**: New sheet and a re-baseline. Why not
   the others: Rework inside the old price spends the buffer.
 - **Repeating over-count**: Re-package the retainer by a new sheet. Why not

@@ -94,9 +94,9 @@ judder risk. Choice (a): retime 24 to 25 fps with frame blending (a 4
 per cent change, inside the 3 to 8 per cent range of [speed and
 time](../frameworks/speed-and-time.md)) and check the pan frame by
 frame: it passes. Shot 3 drifts at its end and will not loop: choice
-(b) fails because the shorter loop drops the product. Write the priced
-regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9 x 5
-= AED 10.00, ours because the shot failed our own check; a client who
+(b) fails because the shorter loop drops the product. Write the costed
+regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9
+= AED 2.00, ours because the shot failed our own check; a client who
 asks for new content pays it as a change order, paid first.
 
 ## Decision points

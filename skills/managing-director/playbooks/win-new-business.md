@@ -47,7 +47,7 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
 
 ## Decision points
 
-- A tender: bid if the cost sheet times five can win, the scoring rewards
+- A tender: bid if the owner's fixed price can win, the scoring rewards
   quality, and registration is in place (see [UAE angle](../uae.md)).
   Method, contact rules and the clarification letter:
   [tender response](tender-response.md).

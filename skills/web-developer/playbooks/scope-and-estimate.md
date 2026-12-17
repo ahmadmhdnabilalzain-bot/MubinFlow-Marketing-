@@ -1,7 +1,7 @@
 # Playbook: scope, estimate and prioritise a web project
 
 Decision rule: estimate in hours as a range, show the base and each
-overhead. Price is the fixed AED 2,000 (4ho), else cost sheet x 5, no
+overhead. Price is the fixed AED 2,000 (4ho), else the owner's fixed price, no
 discount; hours are only a delivery plan.
 
 Map: sizing from "A sizing scale"; overheads and contingency from step
@@ -9,7 +9,7 @@ Map: sizing from "A sizing scale"; overheads and contingency from step
 from "A flagship build calendar"; changes from "Change requests".
 
 **Fixed price and full scope (LEDGER 4ho)**: a website sells at AED 2,000,
-with no VAT charged, replacing x 5 for this service. The estimate lists, in both
+with no VAT charged, never cost times a number. The estimate lists, in both
 languages: every page written well, terms and privacy pages (the client's
 adviser reads them; no claim of compliance), at least three client rounds
 of changes, configuration (DNS, redirects, caching and proxy on
@@ -31,7 +31,7 @@ operations-manager; the agent invents no figures).
 a range and assumptions, risks, and the acceptance list.
 
 The agent estimates effort and gives a range. Price is the cost
-sheet x 5, with no discount (4ch); hours are only a delivery plan.
+the owner's fixed price, with no discount (4ml); hours are only a delivery plan.
 Contracts and deadlines are the operations-manager's and the owner's.
 [judgment]
 
@@ -126,18 +126,18 @@ change request. [judgment]
    the hours as a reserve line, not spread through items.
 3. **Total hours** = base plus overheads. Low case uses the low end of
    each range, high case the high end.
-4. **Price is cost sheet x 5; hours are only a delivery plan.** The
-   price is the costing analyst's API cost sheet x 5 in AED, with no
+4. **Price is the owner's fixed price; hours are only a delivery plan.** The
+   price is the owner's fixed price in AED, with no
    discount (4ch); one free revision, then a change order (4ea). Hours
    size the delivery plan and the contingency reserve; they are never
    multiplied by a rate or a margin to make a price. If a brief gives
-   hours or people costs, quote sheet x 5, name the gap, raise it with
-   the operations-manager.
+   hours or people costs, quote the owner's fixed price, name the gap, raise it
+   with the operations-manager.
 
 Invented worked case: base 120 hours. Low case: meetings 18, QA 24,
 management 12, contingency 18, so 72 more and 192 hours in all. High
 case: 24, 30, 18, 30, so 102 more and 222 in all. These are the
-delivery plan: 192 to 222 hours. The price is the cost sheet x 5 for
+delivery plan: 192 to 222 hours. The price is the owner's fixed price for
 the stated scope, whatever the hours; if the sheet says AED 4,000 the
 price is AED 20,000 (invented). The hours do not change it.
 

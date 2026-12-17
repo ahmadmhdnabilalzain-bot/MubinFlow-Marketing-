@@ -6,7 +6,7 @@ client's own card, and never on the agency's quotation or invoice
 information, outside every total.
 
 Use for what is listed beside the sheet total, at what it costs the
-agency, never multiplied by five (owner, LEDGER 4ch).
+agency, never marked up (owner, LEDGER 4ml).
 
 ## The three
 - Permits and licences from authorities (a filming permit, a media
@@ -18,7 +18,7 @@ agency, never multiplied by five (owner, LEDGER 4ch).
 Real-world services the agency arranges (a shoot, models, a
 voice-over artist, a stylist, drone, travel) are not "at cost". Each
 is priced on the [field-work card](field-work-card.md): the higher
-end of three dated UAE sources, its own line outside the x 5 total; a
+end of three dated UAE sources, its own line outside the fixed-price total; a
 shoot adds the owner's 20% (4gc). Statutory fees (permits, government
 licences) are priced at the issuer's published figure, one dated
 source; printing and other bought-in services use the three-source
@@ -28,8 +28,8 @@ keep the quote's validity and lapse date. Fewer than three readable:
 no line, and the quotation waits.
 
 ## Rules
-- At cost and outside the total: the price is cost x 5 plus these at
-  cost, shown separately in the proposal.
+- At cost and outside the total: the price is the owner's fixed price plus these
+  at cost, shown separately in the proposal.
 - By default a package uses the agency's own services (Higgsfield,
   ElevenLabs and the like), so it has no licence line. Add one only
   when the client asks for something that needs a licence. Done when
@@ -68,12 +68,12 @@ Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
 ## Choosing
-- Apart, never x 5: permits (issuer's figure), third-party
+- Apart, never cost times a number: permits (issuer's figure), third-party
   licences (rights holder's quote), printing (three dated sources).
-  On the sheet at x 5: the agency's own API work. On the field-work
+  On the sheet at the fixed price: the agency's own API work. On the field-work
   card: shoots and real-world services (shooter's price + 20%).
 - A licence the client asked for: an apart line with the issuer's
   quote and its dates. A track the agency's own music tool makes: no
   licence line (the card prices the generation).
 - Near alternative, folding a small licence into a service line:
-  tidier, but the quote would be multiplied by five; refused.
+  tidier, but the quote would be marked up; refused.

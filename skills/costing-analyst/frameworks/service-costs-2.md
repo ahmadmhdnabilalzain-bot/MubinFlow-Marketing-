@@ -8,7 +8,7 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Daily monitoring, Meta, TikTok, Google: paid media S, 30 x 0.300 = 9.00
 - Dashboard refresh and comparisons, weekly: analyst S, 4 x 0.618 = 2.47
 - Adjustments every 3 to 4 days: paid media S, 8 x 0.618 = 4.94
-- Per-ad set-up, 2 runs a ad x 20*: paid media S, 40 x 0.500 = 20.00
+- Per-ad set-up, 2 runs a ad, 20 ads*: paid media S, 40 x 0.500 = 20.00
 - Variant copy, 2 a ad*: copywriter S, 20 x 0.863 = 17.26
 - Arabic edit of variants*: arabic editor S, 20 x 0.361 = 7.22
 - Creative plan, 1 a ad*: graphic des. O, 20 x 0.590 = 11.80

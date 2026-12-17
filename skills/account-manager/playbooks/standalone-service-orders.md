@@ -58,7 +58,7 @@ A dated reply to the client and a note to the project manager.
 
 ## Failure modes
 Starting a round on "make it better"; treating a rework as a
-revision; quoting cost or multiplier; closing a job as undeliverable
+revision; quoting cost; closing a job as undeliverable
 (there is no such outcome: escalate to the managing director).
 
 ## Effort

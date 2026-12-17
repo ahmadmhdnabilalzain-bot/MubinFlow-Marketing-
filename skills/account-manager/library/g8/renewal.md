@@ -92,8 +92,8 @@ silence in meetings. Responses:
 Price discipline: none of the save plays sells below the cost sheet
 price in [account financials](../../frameworks/account-financials.md).
 A renewal may trade scope, timing or format; it never trades the
-rate, and a longer term earns no lower fee (4ch: price is cost x 5).
-Scope, timing or format moves; the price floor stays.
+rate, and a longer term earns no lower fee (4ml: price is the owner's fixed
+price). Scope, timing or format moves; the price floor stays.
 
 ## Choosing
 

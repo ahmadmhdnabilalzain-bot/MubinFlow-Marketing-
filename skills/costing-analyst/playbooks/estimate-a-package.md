@@ -33,13 +33,13 @@ durations, months); the client's plan of post types if one exists; the
    section "Monthly lines over a project term" first when the project
    is shorter than a month or crosses months. Done when the share
    names its basis and each line its kind and month count.
-7. Total, convert, multiply by five, round up
-   ([formula](../frameworks/method-and-formula.md)). Done when the
-   sheet shows USD, AED, times five and the rounded price.
+7. Total and convert ([formula](../frameworks/method-and-formula.md)),
+   then show the owner's fixed price, the margin and the half-price
+   flag. Done when the sheet shows USD, AED, the price and the margin.
 8. List the apart lines at cost. Done when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
    [field-work card](../frameworks/field-work-card.md); done when each
-   such line is its own line, outside the x 5 total.
+   such line is its own line, outside the fixed-price total.
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
@@ -49,19 +49,18 @@ durations, months); the client's plan of post types if one exists; the
   **All in one plus full rework** = all in one plus logo and brand
   identity (a full rebrand).
 - Cost each service on its own sheet at its own formula
-  ([service lines](../frameworks/service-route-lines.md)); round each
-  service's price up to AED 10 on its own sheet; the bundle price is
-  the sum of those prices. No bundle discount (LEDGER 4ch, 4cl).
-- **Campaigns are x 20, not x 5** (LEDGER 4gr): the campaigns
-  service's own cost lines (profile audit, build, launch, optimise,
-  report) are summed and multiplied by 20, then rounded up to AED 10.
-  The campaigns line sits at x 20 inside the bundle sum. Content the
-  campaigns use stays at x 5.
+  ([service lines](../frameworks/service-route-lines.md)); each
+  service's price is its own fixed price; the bundle price is the sum
+  of those prices. No bundle discount (LEDGER 4cl, 4ml).
+- **Campaigns are paid ads management** (LEDGER 4hq, 4ml): AED 3,000 a
+  month with the daily replies, never worked from the campaigns
+  service's cost lines (profile audit, build, launch, optimise,
+  report). Those lines are our cost, shown with the margin.
 - Ad spend is the client's own money on its own ad account and never
   appears on the agency's invoice. Other pass-throughs stay at cost,
   outside the sum ([apart](../frameworks/pass-through-lines.md)).
 - A client who wants less is sold fewer services, never a lower
-  multiplier. Done when the bundle sheet lists each service, its
+  price. Done when the bundle sheet lists each service, its
   price, and the sum, and the sum equals the parts.
 
 ## Decision points
@@ -74,7 +73,7 @@ durations, months); the client's plan of post types if one exists; the
 - An unverified rate above 10% of the total: tell the Operations
   Manager, who tells the Managing Director before the quote goes anywhere.
 - The client asks for a lower price: change the package (fewer films,
-  shorter, fewer languages); never the multiplier.
+  shorter, fewer languages); never the price.
 
 ## Quality gate
 Checklist passes; the sheet reproduces its own total from its lines.

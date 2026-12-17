@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"038d3d32a9",
+   "hash":"b4708a0082",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [33,2,"Two checks before you write"],
-   [46,2,"Task words, then file"],
-   [74,2,"Operating principles"],
-   [97,2,"Definition of done"],
-   [104,2,"Acting alone"],
-   [124,2,"Escalate"],
-   [133,2,"Router"]
+   [34,2,"Two checks before you write"],
+   [47,2,"Task words, then file"],
+   [75,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [105,2,"Acting alone"],
+   [125,2,"Escalate"],
+   [134,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -593,10 +593,10 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"1125db37e5",
+   "hash":"ecede18d80",
    "tags":[
-   "piece","client","client's","photos","needed","product","shoot",
-   "videos"
+   "piece","client","client's","photos","costed","needed","product",
+   "shoot"
   ],"sections":[
    [1,1,"Media source for each piece, and the field-work questio…"],
    [6,2,"Map"],
@@ -672,7 +672,7 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"b716cacdf3",
+   "hash":"d104a1d91d",
    "tags":[
    "question","content","first","clients","margin","post","sector",
    "permit"
@@ -720,10 +720,10 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"7b778729f7",
+   "hash":"3ae27a1e11",
    "tags":[
    "rounds","accounts","proposal","manager","brief","change","counts",
-   "client"
+   "price"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [11,2,"What a senior does, and refuses"],
@@ -1274,7 +1274,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"2abc48b7f2",
+   "hash":"263a0a5271",
    "tags":[
    "client","questions","intake","answer","brief","done","client's",
    "accounts"

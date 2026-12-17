@@ -1,7 +1,11 @@
 # Method and formula
 
-Use for every sheet. Rule: selling price = estimated total API cost of
-the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
+Use for every sheet. Rule (owner, LEDGER 4ml): the selling price is
+never cost times a number. It is the owner's fixed price (4hj, 4ho,
+4hq) or outside talent at their price plus 20% (4hp); an item in
+neither has no price: the owner sets it. The sheet works out the
+estimated total API cost of the exact package to show the margin and
+flag a cost over half the price. No minimum price (4cl).
 
 ## The six steps
 1. Take the package as offered: deliverables, counts, languages,
@@ -17,8 +21,9 @@ the exact package x 5 (owner, LEDGER 4ch). No minimum price (4cl).
    [rate card](rate-card.md): provider, model, unit, price, currency,
    date, source. Done when no line lacks one.
 5. Total in USD, convert to AED at the stated rate and date
-   ([currency](currency-and-rounding.md)), multiply by five, round up
-   to the next AED 10. Done when the sheet shows each stage.
+   ([currency](currency-and-rounding.md)), then set beside it the
+   owner's fixed price, the margin and the half-price flag. Done when
+   the sheet shows each stage.
 6. List the apart lines ([apart](pass-through-lines.md)). Done when
    each is at cost and outside the total.
 
@@ -50,10 +55,14 @@ The number of platforms never multiplies the generation lines.
   ([GPU lines](gpu-render-lines.md)).
 - Total (USD) = sum of lines, shared lines at their share.
 - Total (AED) = total (USD) x rate.
-- Price (AED) = ceiling of (total AED x 5 / 10) x 10; no VAT is added.
+- Price (AED) = the owner's fixed price of the item, never a function
+  of the total; no VAT is added. An item not in the table: no price.
+- Margin (AED) = price less total AED; flag when total AED x 2 > price.
 
 Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
-Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.
+Total AED 439.89 for the month's mix; set against social package 1 at
+AED 5,000 the margin is AED 4,560.11 and the cost is under half the
+price, so there is no flag.
 
 ## What the formula never does
 - Adds a margin, a risk buffer or a discount: uncertainty goes into
@@ -61,9 +70,9 @@ Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.
   moves only when the package does.
 - Floors a small package: a small mix prices small.
 - Adds a line for the one free revision: it is on the agency and the
-  x 5 covers it (LEDGER 4gg); an extra round is a change order, paid
+  fixed price covers it (LEDGER 4gg); an extra round is a change order, paid
   first, and its own line.
-- Prices on a stated average post: a film costs about five times a
+- Costs on a stated average post: a film costs several times a
   picture on the worked sheets; use the mix.
 
 ## When the standard move is wrong
@@ -85,7 +94,7 @@ Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.
   ../playbooks/cost-a-multi-month-package.md).
 - A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md);
   a shoot the agency arranges: [field-work card](
-  field-work-card.md), shooter's price + 20%, never x 5.
+  field-work-card.md), shooter's price + 20%, never cost times a number.
 
 ## Check first when a sheet looks wrong
 A free-revision line (remove it); mix typed wrongly (films counted
@@ -97,8 +106,9 @@ Guidance for the agency's pricing, not legal or tax advice.
 
 ## Choosing
 - Fits: a package of the agency's own API work. Does not fit: a
-  shoot or a licence (the apart lines); a campaign (x 20, its own
-  sheet); a bundle (one sheet per service, summed prices).
+  shoot or a licence (the apart lines); a campaign (paid ads
+  management, AED 3,000, its own sheet); a bundle (one sheet per service, summed
+  prices).
 - Round once per sheet and sum sheets for months. Near alternative, a
   blended per-post price: quick; wrong for a mixed plan.
 - A line with no rate: price empty, tagged, the sheet incomplete. An

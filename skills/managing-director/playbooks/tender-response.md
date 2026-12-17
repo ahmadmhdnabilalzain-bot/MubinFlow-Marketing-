@@ -30,22 +30,22 @@ the scope as written, [pitch qualification](
 4. **Read the scoring as a price list.** A weight is what the buyer
    will pay for. Work out what each point costs you:
    - Fee 40%: usually scored against the lowest bid or the incumbent.
-     Compute your fee from the sheet (times five) and the fee a rival
-     could charge. If the gap is the multiplier, accept the lost
+     Take your fee from the owner (no price: the owner sets it) and
+     the fee a rival could charge. If the gap is the price, accept the lost
      points; never cut it.
    - Creative spec 30%: unpaid spec is refused (step 6).
    - Team and references 30%: win these; they cost no margin.
    Done when each weighted line shows the points you expect and why.
 5. **Price from the sheet, then test the invitation's own fee form.**
-   Sheet total times five, rounded up to AED 10, per month and per
+   The owner's fixed price, per month and per
    year. If the buyer asks for a percentage of media, show your fee as
    a percentage of media beside theirs: fee over media. Then show the
    rival's number beside yours: its fee less your sheet cost over its
-   fee. You never match it; the price stays sheet x 5. Done when the
-   four figures sit side by side.
+   fee. You never match it; the price stays the owner's fixed price. Done when
+   the four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
    (a) a method and credentials session, free, with no ideas shown;
-   (b) a paid pitch, priced sheet x 5 and paid in advance;
+   (b) a paid pitch, priced at the owner's fixed price and paid in advance;
    (c) a paid diagnostic. Ideas stay the agency's until paid. Done
    when the reply says so in one sentence (see Paid-pitch terms below).
 7. **Write the clarification letter.** One letter to procurement, in
@@ -78,9 +78,9 @@ the scope as written, [pitch qualification](
 
 ## Paid-pitch terms
 
-- A pitch fee stated up front, covering the work asked. The sheet's
-  lines, times five, are the quote; a token fee is spec work with a label.
-- Paid in advance and kept; a later project is a separate sheet x 5.
+- A pitch fee stated up front, covering the work asked. The owner's
+  price for it is the quote; a token fee is spec work with a label.
+- Paid in advance and kept; a later project is a separate price, the owner's.
 - The work stays the agency's property until paid; on payment the
   buyer receives a licence for the work as shown, not the thinking.
 - No more than three routes, no scripts or storyboards beyond the
@@ -90,7 +90,7 @@ the scope as written, [pitch qualification](
 
 ## Numbers
 
-Sheet times five per month and per year; fee over media; rival fee less
+The owner's fixed price per month and per year; fee over media; rival fee less
 your cost over its fee; share of concentration after the win;
 float (see [media money](
 ../frameworks/media-money-and-transparency.md)). Worked example:
@@ -109,7 +109,7 @@ A qualification record, a decision, a terms table, a reply of at most
 
 ## Failure modes
 
-- Cutting the multiplier to win fee points, then losing money.
+- Cutting the price to win fee points, then losing money.
 - A cold call to a director "to understand the brief".
 - Accepting float because the scoring rewards a low fee.
 - Answering the spec to be polite: the work is then the buyer's.

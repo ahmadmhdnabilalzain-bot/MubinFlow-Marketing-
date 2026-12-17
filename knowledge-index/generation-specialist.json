@@ -269,13 +269,13 @@
   ]},
   {"file":
    "late-sign-film.md",
-   "hash":"46991949b8",
+   "hash":"f0f42ff914",
    "tags":[
-   "change","cost","sign","generation","plate","composite","goes","route"
+   "change","cost","sign","generation","plate","composite","goes","order"
   ],"sections":[
    [1,1,"Example: a late sign change (fictional)"],
    [10,2,"Method, step by step"],
-   [26,2,"The finished output"]
+   [27,2,"The finished output"]
   ]},
   {"file":
    "najma-website-visuals.md",
@@ -326,13 +326,13 @@
   ]},
   {"file":
    "rak-reel-quote.md",
-   "hash":"660a4c3ef2",
+   "hash":"b96301afd0",
    "tags":[
-   "shot","line","accepted","attempt","cost","kept","quote","reel"
+   "shot","cost","line","accepted","attempt","kept","quote","reel"
   ],"sections":[
    [1,1,"Example: pricing a resort reel (fictional)"],
    [9,2,"Method, step by step"],
-   [25,2,"The finished output"]
+   [26,2,"The finished output"]
   ]},
   {"file":
    "rimal-film-three-shots.md",
@@ -1937,7 +1937,7 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"418bef2da9",
+   "hash":"584d9b2a70",
    "tags":[
    "change","consent","cost","label","first","client","line","never"
   ],"sections":[
@@ -2328,7 +2328,7 @@
   ]},
   {"file":
    "settings-and-cost.md",
-   "hash":"be1fafddd9",
+   "hash":"5005002ea5",
    "tags":[
    "costs","attempt","estimate","line","never","asset","default","done"
   ],"sections":[

@@ -48,4 +48,4 @@ small (reason 1). Places: 6 fascia, 18 vehicles, uniforms, stamps.
 Size sheet: fails at 16 px. Recognition: 6 of 6 fleet buyers name it
 [invented]. Scores: use 0, fit 1, equity high. Decision: refresh.
 Roll-out: 6 fascia, 18 vehicles; the change is priced at the
-cost sheet times 5 by the Costing Analyst. Sources S8213, S8214.
+the owner's fixed price by the Costing Analyst. Sources S8213, S8214.

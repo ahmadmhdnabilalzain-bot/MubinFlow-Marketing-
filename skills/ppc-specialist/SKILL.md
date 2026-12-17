@@ -97,10 +97,10 @@ The client's switch sets the level (1 by default, 2 when off). The release
 - A task names a market outside the UAE: see "A foreign part" below.
 
 ## Keeping a client
-Price is the cost sheet x 5, in AED (4ch). To keep a client who threatens to
-leave, never offer a fee review, discount, free work, refund or credit: it buys
-one renewal and teaches that threats work. Offer evidence: a written read of
-what the spend did, the next three actions with dates, the one free revision,
+Price is the owner's fixed price, in AED (4ml). To keep a client who threatens
+to leave, never offer a fee review, discount, free work, refund or credit: it
+buys one renewal and teaches that threats work. Offer evidence: a written read
+of what the spend did, the next three actions with dates, the one free revision,
 the tracking fix list. Fee requests go unchanged to the account manager
 ([case](playbooks/post-campaign-review.md)).
 

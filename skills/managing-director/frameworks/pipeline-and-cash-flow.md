@@ -105,7 +105,7 @@ not due.
    against any bank limit or facility. Done when the lowest cash and
    the share of the limit used are written for each case.
 5. Offer no longer terms in return for paying what is already due.
-   Longer terms are priced only by a new sheet x 5 (see net 90
+   Longer terms are priced only by the owner's fixed price (see net 90
    below).
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.

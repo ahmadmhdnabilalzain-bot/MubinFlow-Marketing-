@@ -28,10 +28,11 @@ P50 USD 282.89; P80 308.32; spread above the likely sum 39.81, 14.8%.
 
 ## Price and margin at risk
 
-`rebuildSheet` on 268.51: AED 986.10; price AED 4,940, no VAT.
-P80 cost 308.32 x 3.6725 = AED 1,132.29. Margin at risk =
-(4,940 - 1,132.29) / 4,940 = 77.1%, against 80.0% planned. Above the
-70% gate: the estimate may go.
+`rebuildSheet` on 268.51: AED 986.10 of cost; the price is the owner's
+AED 5,000, no VAT. P80 cost 308.32 x 3.6725 = AED 1,132.29. Margin at
+risk = (5,000 - 1,132.29) / 5,000 = 77.4%, against 80.3% planned.
+Above the 70% gate and under the flag line of AED 2,500: the estimate
+may go.
 
 ## Reply (what the client sees)
 
@@ -44,10 +45,10 @@ lower, as a package change.
 ## Non-expert version
 
 The agency guessed from three similar past jobs, then counted the
-films, and checked how wrong it could be. The price is five times
-the cost and nothing is added for luck.
+films, and checked how wrong it could be. The price is the owner's
+fixed price and nothing is added for luck.
 
 ## Choosing
 Use to see a range and margin at risk worked on a ranged sheet; for a
 fully quoted sheet no range is needed. Trap: reading the P80 as a
-line to add; the price stays sheet x 5.
+line to add; the price stays the owner's fixed price.

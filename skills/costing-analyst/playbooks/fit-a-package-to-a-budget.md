@@ -3,7 +3,7 @@
 ## Trigger
 A client states what the agency may charge: "AED 4,800, VAT
 included", "no more than AED 500". The costing desk finds a package
-that fits and a price that follows cost x 5.
+that fits and a price that follows the owner's fixed price.
 
 ## Inputs
 The brief as written, in the client's digits; the card; the
@@ -31,7 +31,7 @@ the [Arabic line](../frameworks/arabic-client-line.md).
 
 ## Decision points
 - The Managing Director wants all items kept: change the shot count,
-  the seconds or the language set, never the multiplier, tier,
+  the seconds or the language set, never the price, tier,
   pass rate or Claude steps.
 - The Managing Director wants a licence "in the package": no. It is
   apart, at the issuer's quote, and the client is told now.
@@ -56,10 +56,10 @@ Twenty minutes for a brief, ten for a revised budget.
 ## Choosing
 - Fits: a stated ceiling, gross or net. Does not fit: an open brief
   (estimate first); a client who asks for a discount on a fixed
-  package (the answer is a smaller package, same multiplier).
+  package (the answer is a smaller package, same fixed price).
 - Order of changes: shot count, then seconds, then languages, then
   months. The cheapest to remove without breaking the brief goes
-  first; never the multiplier, tier or pass rate.
+  first; never the price, tier or pass rate.
 - Near alternative, a price cut with the package unchanged: refused
   (4ch); the sheet would no longer reproduce its own total.
 - Two options, not five: one that keeps the film, one that keeps the

@@ -1,7 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { median, topQuarter } from "@payroll/marketing-beat-gate";
 import { planMix, POSTS, BASE_MIX } from "@payroll/marketing-package-plan";
-import { priceAed } from "@payroll/marketing-spec-cost";
 import { runSocialChain, type ChainRecord } from "../src";
 import { world } from "./world";
 
@@ -133,7 +132,7 @@ describe("steps 7 and 8: the plan is moved by the study", () => {
   });
 });
 
-describe("steps 9 and 10: spec, cost, price", () => {
+describe("steps 9 and 10: spec, cost, the cost beside the price", () => {
   it("specifies shots and takes for the planned pieces", () => {
     expect(rec.spec.pieces.map((p) => p.id))
       .toEqual(rec.plan.specs.map((s) => s.id));
@@ -154,20 +153,16 @@ describe("steps 9 and 10: spec, cost, price", () => {
       expect([p.width, p.height]).toEqual([1080, 1920]);
     }
   });
-  it("prices every piece at cost x 5 up to the next AED 10", () => {
-    let sum = 0;
+  it("shows each piece's cost and sets no price from it (4ml)", () => {
     for (const p of rec.cost.pieces) {
       const lines = p.lines.reduce((n, l) => n + l.aedMicros, 0);
       expect(p.costAedMicros).toBe(lines);
-      const want = Math.ceil(lines * 5 / 1e6 / 10 - 1e-9) * 10;
-      expect(p.priceAed).toBe(want);
-      expect(p.priceAed).toBe(priceAed(lines));
-      sum += want;
+      expect(p).not.toHaveProperty("priceAed");
     }
-    expect(rec.price.priceAed).toBe(sum);
+    expect(rec.price).not.toHaveProperty("priceAed");
     expect(rec.price.costAedMicros).toBe(rec.cost.pieces
       .reduce((n, p) => n + p.costAedMicros, 0));
-    expect(rec.price.text).toMatch(/AED \d+$|^from AED \d+$/);
+    expect(rec.price.text).toMatch(/AED \d+\.\d{2}$/);
   });
 });
 

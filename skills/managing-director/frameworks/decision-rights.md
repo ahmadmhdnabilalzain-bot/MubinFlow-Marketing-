@@ -84,7 +84,7 @@ blocks. A week totalling exactly AED 1,200 would pass.
 
 ## Price moves
 
-The price is the Costing Analyst's total API cost times five; you do
+The price is the Costing Analyst's total The owner's fixed price; you do
 not set a margin. Every price move is your decision, on a new sheet. A
 change of package or rate means a new sheet, not a negotiated figure.
 

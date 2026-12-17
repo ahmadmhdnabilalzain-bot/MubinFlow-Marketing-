@@ -29,7 +29,7 @@ and measuring.
    creator's own voice; scripts kill authenticity.
 5. Review: against the brief and the claims list; one free revision
    round with clear, workable feedback, any further round a change
-   order at cost sheet x 5; the
+   order at the owner's fixed price; the
    client approves before posting. Keep raw files and the version
    posted.
 6. Rights and use: organic posting by the creator; use on the brand's

@@ -2,9 +2,9 @@
 
 Version 2, 2026-12-11 (round 58 finishing pass).
 Owner directions: `LEDGER.md` 4en (mastery, a
-measured proof per skill), 4ch (price is five times API cost) and 4cl
-(no minimum price). The shape is the one in `skill-matrix-web.md`;
-read its "How to read it".
+measured proof per skill), 4ml (no price is cost times a number; prices are the
+owner's) and 4cl (no minimum price). The shape is the one in
+`skill-matrix-web.md`; read its "How to read it".
 
 ## How to read it
 
@@ -18,7 +18,7 @@ Reference standards are public methods, read for technique only.
 Tools named here:
 
 - **proposal price** (`packages/engine/src/marketing/proposal-price.ts`):
-  the cost sheet times five, pass-through at cost. It holds no
+  the owner's fixed price, pass-through at cost. It holds no
   discount floor.
 - **proposal discount** (`proposal-discount.ts`): refuses every
   discount (`no-discount`); the margin is a measure, never a price.
@@ -46,16 +46,20 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
 
 ## Rows
 
-### K01. Price from cost
+### K01. Price from the owner's table, cost for the margin
 
-- Mastery: the selling price is five times the API cost, in whole
-  fils, with no minimum, and every line of the sheet adds to it. The
+- Mastery: the selling price is the owner's fixed price, never worked
+  from the API cost; cost is summed in whole fils, with no minimum, and
+  every line of the sheet adds to it, to show the margin and flag a
+  cost over half the price. The
   engine refuses every discount; there is no floor.
-- Proof task: price a 12 post package from a fixture cost sheet and
-  add one resize per extra platform.
+- Proof task: quote a salon (website, logo, social package 1) from a
+  fixture cost sheet; show the fixed prices, the cost and the margin,
+  and add one resize per extra platform to the cost.
 - Measured by: the proposal price function and its tests.
-- Pass line: total equals 5 times the sheet to the fil; 0 fils lost
-  or gained across lines; a piece with no cost is refused.
+- Pass line: each price equals the table's price to the fil; the cost
+  adds up with 0 fils lost or gained across lines; an item not in the
+  table is refused `no-price`.
 - State: built
 - Taught in: SKILL.md (principle 5), frameworks/method-and-formula.md,
   frameworks/pass-through-lines.md,
@@ -64,8 +68,7 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   packages/engine/tests/marketing/proposal.test.ts,
   skills/costing-analyst/frameworks/method-and-formula.md
 - Gap: none for the arithmetic.
-- Reference: the cost-plus pricing method, with the owner's own
-  multiplier (4ch).
+- Reference: the owner's fixed price table (4hj, 4ho, 4hq, 4ml).
 
 ### K02. Rate card and its age
 
@@ -234,8 +237,8 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   packages/signup/tests/parts.test.ts,
   packages/engine/src/marketing/money-views.ts,
   packages/engine/tests/marketing/money-views.test.ts
-- Gap: none for the arithmetic. The multiplier of K01 and the tier
-  prices are not read from each other by any check.
+- Gap: none for the arithmetic. The tier prices and the fixed table are
+  compared by the quote check.
 
 ### K11. Media rates and reach planning
 

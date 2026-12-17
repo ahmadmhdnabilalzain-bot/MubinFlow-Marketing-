@@ -14,7 +14,9 @@ Arabic text alone, and clear every flag before the brief goes out.
 ## Budget
 
 - Stated budget: AED 60,000, read as media plus the agency price.
-- Cost sheet for the creative: AED 7,000. Price: 7,000 x 5 = AED 35,000.
+- Cost sheet for the creative: AED 7,000, shown with the margin only.
+  The creative is not in the owner's table, so it has no price: the
+  owner sets it. For this brief the owner set AED 35,000.
 - Left for media: 60,000 - 35,000 = AED 25,000, 42 per cent.
 - No discount or floor moves the price (4ch).
 

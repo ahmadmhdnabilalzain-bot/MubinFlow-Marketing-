@@ -1,7 +1,7 @@
 # What the client is charged: tiers and month, no VAT (K10)
 
 The sheet is cost. The client sees amounts and pieces, never cost or
-the multiplier (LEDGER 4bh). The agency charges no VAT (LEDGER 4io):
+the price (LEDGER 4bh). The agency charges no VAT (LEDGER 4io):
 every price the client sees is a plain AED amount, with no VAT line
 and no "+5% VAT". If the business registers later, the owner says so.
 
@@ -14,7 +14,7 @@ and no "+5% VAT". If the business registers later, the owner says so.
 - No floating point: money moves as whole fils.
 
 ## What the sheet does about VAT
-Nothing. The sheet and the x 5 price carry no VAT, and the proposal
+Nothing. The sheet and the fixed price carry no VAT, and the proposal
 adds none. VAT that a supplier charges the agency stays a cost line
 on the sheet where the supplier's quote carries it; it is never
 passed on to the client as VAT.
@@ -28,7 +28,7 @@ under it, rounded down to AED 10
 ## When the client asks for one figure
 "Just give me one total including the ad budget", "all-in", "everything
 included". Do not give one. Show two labelled lines:
-1. Package price, in plain AED (sheet x 5, rounded up to AED 10).
+1. Package price, in plain AED (the owner's fixed price).
    No VAT is charged.
 2. Apart items at cost, listed and dated: permits, licences,
    printing, each as quoted on its date. Ad spend is no line; the
@@ -55,10 +55,10 @@ position (the UAE standard rate is 5% [S13]); that is the client's
 matter and their adviser's. It is not the agency's price.
 
 ## Steps
-1. Take the price: package price (cost x 5) plus lines at cost.
+1. Take the price: package price (the owner's fixed price) plus lines at cost.
 2. Show it as one plain AED amount; no VAT line.
-3. Check the package price still equals sheet x 5; the tier prices
-   and the multiplier are not read from each other by any check, so
+3. Check the package price still equals the owner's fixed price; the tier prices
+   and the price are not read from each other by any check, so
    compare by hand.
 
 Guidance for the agency's pricing, not legal or tax advice; check the primary

@@ -69,7 +69,7 @@ test('F1: SKILL.md price lines carry the shoot rule', () => {
     'no revision line', '4gg']) {
     assert.ok(t.includes(w), `SKILL.md Price lines is missing "${w}"`);
   }
-  has('tools.md', 'x 5 does not apply to a shoot', 'worked sum note');
+  has('tools.md', 'A shoot is the shooter', 'worked sum note');
   const router = norm(read('SKILL.md').split('## Router')[1]);
   const price = router.slice(router.indexOf('[Price, quote'),
     router.indexOf('[Plan check]'));
@@ -141,7 +141,7 @@ test('qc playbook: re-approval follows 4ft, preview five days out', () => {
 test('price-lines: each kind by its rule, edge cases', () => {
   const r = priceLines([
     { name: 'sessions', kind: 'shoot', cost: 1000, qty: 3 },
-    { name: 'card', kind: 'generated', cost: 9, qty: 1 },
+    { name: 'card', kind: 'generated', cost: 9, qty: 1, price: 50 },
     { name: 'permit', kind: 'pass-through', cost: 250 },
   ]);
   assert.equal(r.byKind.shoot, 3600);

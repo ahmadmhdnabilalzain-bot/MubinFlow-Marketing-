@@ -3,7 +3,7 @@
 ## When to use it
 Use it on every piece, from the day the brief is taken to the day the
 preview goes out. The one free revision per piece is on the agency
-(LEDGER 4gg): the cost x 5 covers it and no sheet carries a line for
+(LEDGER 4gg): the owner's fixed price covers it and no sheet carries a line for
 it. The agency's margin is kept by not needing it. Each step below
 is a standard studio practice; none rests on a statistic. Run them in
 this order, because each one is cheaper than the one after it.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   classOf, costMonth, costPiece, coverShot, editHours, MAX_CLIP_S,
-  pieceLines, planShots, planningRate, priceAed, priceText, renderSheet,
+  pieceLines, planShots, planningRate, costText, renderSheet,
   takesFor, toAed,
 } from "../src";
 import { outputFor } from "../src";
@@ -98,36 +98,25 @@ describe("cost", () => {
   });
 });
 
-describe("price", () => {
-  it("is cost x 5 rounded up to the next AED 10", () => {
-    expect(priceAed(1_000_000)).toBe(10);      // 5 -> 10
-    expect(priceAed(2_000_000)).toBe(10);      // 10 stays
-    expect(priceAed(2_000_001)).toBe(20);      // 10.000005 -> 20
-    expect(priceAed(7_300_000)).toBe(40);      // 36.5 -> 40
-  });
-  it("has no minimum", () => {
-    expect(priceAed(0)).toBe(0);
-    expect(priceAed(1)).toBe(10);
-  });
-  it("is a fifth of the cost plus at most AED 10", () => {
-    const p = costPiece(REEL, SET);
-    const raw = p.costAedMicros * 5 / 1e6;
-    expect(p.priceAed).toBeGreaterThanOrEqual(raw);
-    expect(p.priceAed - raw).toBeLessThan(10);
-    expect(p.priceAed % 10).toBe(0);
+describe("the sheet shows cost, never a price (4ml)", () => {
+  it("holds no price and no multiplier of cost", () => {
+    const p: any = costPiece(REEL, SET);
+    expect(p).not.toHaveProperty("priceAed");
+    const m: any = costMonth([REEL, CAROUSEL], SET);
+    expect(m).not.toHaveProperty("priceAed");
+    expect(renderSheet(m)).not.toMatch(/price/i);
   });
   it("shows a floor", () => {
     const p = costPiece(REEL, SET);
     expect(p.floor).toBe(true);
-    expect(priceText(p.priceAed, p.floor)).toMatch(/^from AED /);
+    expect(costText(p.costAedMicros, p.floor)).toMatch(/^from AED /);
     const m = costMonth([REEL, CAROUSEL], SET);
     expect(m.floor).toBe(true);
     expect(renderSheet(m)).toContain("(floor)");
-    expect(renderSheet(m)).toContain("price from AED");
+    expect(renderSheet(m)).toContain("cost from AED");
   });
-  it("a month is the sum of its piece prices", () => {
+  it("a month's cost is the sum of its pieces' costs", () => {
     const m = costMonth([REEL, CAROUSEL, PICTURE], SET);
-    expect(m.priceAed).toBe(m.pieces.reduce((n, p) => n + p.priceAed, 0));
     expect(m.costAedMicros).toBe(
       m.pieces.reduce((n, p) => n + p.costAedMicros, 0));
   });

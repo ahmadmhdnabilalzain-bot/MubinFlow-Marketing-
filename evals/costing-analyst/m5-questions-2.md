@@ -103,8 +103,8 @@ File: library/m5/analogy-and-parametric.md
 A client demands value pricing for a measurable outcome (extra covers). What
 does the analyst do?
 
-Expected: Report the counted value figure to the owner; the price stays sheet
-x 5, the owner decides.
+Expected: Report the counted value figure to the owner; the price stays the
+owner's fixed price, the owner decides.
 
 File: library/m5/pricing-strategy-methods.md
 
@@ -155,7 +155,7 @@ File: library/m5/margin-bridge-and-dashboards.md
 A client calls an extra reel a 'small tweak'. Absorb, re-count or change
 order?
 
-Expected: Change order: its own sheet x 5, paid before work starts; no
+Expected: Change order: its own fixed price, paid before work starts; no
 discount.
 
 File: library/m5/quote-validity-and-change-orders.md

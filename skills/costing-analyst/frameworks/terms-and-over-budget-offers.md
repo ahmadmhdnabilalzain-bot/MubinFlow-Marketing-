@@ -17,7 +17,7 @@ the Account Manager can use.
   brief. The Account Manager checks it and asks the client to clarify
   a vague point before the round starts.
 - A full rework, a new direction or a change to the brief is not a
-  revision. It is a change order at cost x 5 (LEDGER 4ch), paid
+  revision. It is a change order at the owner's price (LEDGER 4ml), paid
   before work starts.
 - A route count is a scope: logo routes are three built and two shown
   ([route lines](service-route-lines.md)). More is a change of scope
@@ -26,8 +26,8 @@ the Account Manager can use.
   closed undeliverable.
 
 ## Answer each ask
-- **"Budget AED 500, no more"**: the price is cost x 5; there is no
-  minimum and no padding up to an offer. A price below the budget is
+- **"Budget AED 500, no more"**: the price is the owner's fixed price; there is
+  no minimum and no padding up to an offer. A price below the budget is
   the price; a price above it is a fit problem
   ([reverse costing](reverse-costing-and-vat.md)). The desk never
   quotes the offer because it was offered: that would be a new
@@ -47,32 +47,31 @@ the Account Manager can use.
 - **"She says AED 500 is firm"**: a client's firm figure is a data
   point. If the sheet's price is lower, the price stands; if it is
   higher, change the package (fewer uses, fewer options, one
-  language) and re-cost; do not move the multiplier or round up to the
+  language) and re-cost; do not move the price or round up to the
   offer.
 
 ## When the quantum is bigger than the cost
 A one-image job can have a sheet of a few fils, and the round-up to
-the next AED 10 is then larger than the whole cost.
+the owner's price is then larger than the whole cost.
 1. Compute the sheet and the round-up effect and show both. Do not
    change the rounding rule (owner, 4ch).
 2. Say what drives cost on a tiny job: reviewer time and rounds, not
    tokens. Unlimited rounds are the real cost.
 3. Propose, do not only ask: one revision on clear feedback inside the
-   price; each further round a change order at sheet x 5, paid first
+   price; each further round a change order at the owner's price, paid first
    (4ea); send it to the Operations Manager to set.
 4. The Managing Director hears the effect in one line.
-Worked: a one-image job, sheet USD 0.04 (AED 0.15); x 5 = AED 0.73;
-price AED 10; the round-up is AED 9.27, 63 times the sheet. A client
-asks for five rounds: one is in the price; rounds two to five are four
-change orders, each at its own sheet x 5, rounded up, paid first.
-Line to the Managing Director: "On a AED 0.15 sheet the AED 10 step is
-nearly all of the price; the cost is review time, so rounds are
-limited by change order."
+Worked: a one-image job, sheet USD 0.04 (AED 0.15). It is not in the
+owner's table, so it has no price: the owner sets it. A client asks for
+five rounds: one is in the price; rounds two to five are four change
+orders, each at the owner's price, paid first.
+Line to the Managing Director: "On a AED 0.15 sheet the cost is review
+time, not tokens, so rounds are limited by change order."
 
 ## Order of the reply
 1. What is missing: the usage list, the languages, the must-keeps.
    The inquiry is asked, never guessed.
-2. What the price will follow: cost x 5, no minimum.
+2. What the price will follow: the owner's fixed price, no minimum.
 3. What the terms are, in the words above.
 4. What goes to the Managing Director (route count, a budget set by
    the client) and to the owner (any new rule).
@@ -80,7 +79,7 @@ limited by change order."
 ## What the client sees
 Counts and a price: "a logo with three explored routes and two
 shown, one revision, AED [price], paid in advance". Never the cost,
-the multiplier, the sheet or a provider's name.
+the price, the sheet or a provider's name.
 
 ## Failure modes
 - Pricing a thin inquiry from a guess.
@@ -93,4 +92,4 @@ the multiplier, the sheet or a provider's name.
   unlimited changes, a refund, a rush): answer what is priced and hand
   the rest up in the Account Manager's words.
 - A budget: [reverse costing](reverse-costing-and-vat.md), a smaller
-  scope. A rush: not sold; no rush multiplier is invented.
+  scope. A rush: not sold; no rush price is invented.

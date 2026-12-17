@@ -4,7 +4,7 @@ Verified: 2026-12-13. Read when drafting or reviewing a master services
 agreement (MSA), a statement of work (SOW), a change order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
 advance is final, one revision round, fixed term and no auto-renewal
-(4ea); price is the cost sheet x 5 and no discount (4ch); nothing goes
+(4ea); price is the owner's fixed price and no discount (4ml); nothing goes
 to the owner (4gi). Where a rule below would breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
 
@@ -108,7 +108,7 @@ alternatives do not fit.
 - **Framework agreement with call-off orders**: a large buyer with a
   procurement team that wants a rate schedule and orders as needed. The
   law now folds the framework's basic terms into each order [S5801], so
-  price the rate schedule from the sheet x 5 and never below it.
+  price the rate schedule from the owner's fixed price and never below it.
 - **Performance-linked fee**: only with a baseline, a data source both
   trust and a cap; see [pricing models](pricing-models.md). Misfit: a
   regulated sector where outcome promises are restricted.
@@ -118,7 +118,7 @@ Why not the others, in one line each, goes into the deal memo.
 ## Change orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a change order. It is quoted from a new sheet x 5, rounded up
+brief, is a change order. It is quoted from the owner's price, rounded up
 to AED 10, and paid before work starts (4ch, 4ea).
 
 Starting point, six steps:

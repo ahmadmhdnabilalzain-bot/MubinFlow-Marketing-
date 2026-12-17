@@ -4,7 +4,7 @@ Verified: 2026-12-14.
 
 Use when: the budget or retainer falls ("half the budget", "cut the
 retainer", "same results for less"). Not for: pricing a new scope;
-price is the cost sheet x 5 in AED.
+price is the owner's fixed price in AED.
 
 ## Why a floor
 
@@ -20,7 +20,7 @@ the client must still be told what happened. Name that sum first.
    (weekly indexing and ranking checks), the technical-blocker minimum
    (anything that keeps a revenue page out of the index or off the
    fast path), and reporting. Their sum, in hours and in AED at cost
-   sheet x 5, is the floor.
+   the owner's fixed price, is the floor.
 2. **Cut in this order**, and state what each cut loses in a range:
    new pages first, then outreach and link work, then refreshes
    (revenue pages last). Say what the client will not get and when the
@@ -31,7 +31,7 @@ the client must still be told what happened. Name that sum first.
    met; only holding position is possible") and raise it with the
    performance-lead, who passes it to the managing director. Write it as
    a note in Open items; nothing waits for a call.
-4. **No discount and no re-pricing.** Price stays cost sheet x 5. The
+4. **No discount and no re-pricing.** Price stays the owner's fixed price. The
    scope shrinks; the rate does not. Offer no retention deal, no
    margin cut and no free extras to keep the work.
 5. **Hold the honest range under pressure.** If the client asks for the

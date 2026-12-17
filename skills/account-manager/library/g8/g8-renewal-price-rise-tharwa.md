@@ -30,8 +30,8 @@ week. C: AED 19,800, full scope, with the invoice date moved to the
 
 The sponsor asks for 5%. The account manager asks "how would we make this
 work for the budget you have?" and offers B or C. The rate is the sheet
-price (cost x 5, 4ch) and is not traded, whatever the term: a longer term
-earns no lower fee. What moves is scope, timing or format. The
+price (the owner's fixed price, 4ml) and is not traded, whatever the term: a
+longer term earns no lower fee. What moves is scope, timing or format. The
 managing-director agent settles any exception; none is offered first.
 
 ## What the example shows

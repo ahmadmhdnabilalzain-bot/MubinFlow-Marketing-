@@ -36,7 +36,7 @@ planning.md.
 
 ### QD17-op7 [selection]
 Q: A client asks one extra post over the count, first time. Handling?
-Key: A written change order at sheet times five, paid first. File:
+Key: A written change order at the owner's price, paid first. File:
 playbooks/scope-and-change-orders.md.
 
 ### QD17-op8 [expert]

@@ -1,0 +1,20 @@
+fault: service-price-from-cost
+file: packages/engine/src/marketing/service-rules.ts
+planted:
+  const price = marketingFilsToMoney(cost.fils * 5); // FAULT
+
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/service-rules.test.ts > service price (4ml: the owner's table, never cost x n) > is the fixed price of the route, whatever the sheet costs
+AssertionError: expected { ok: true, price: '55.10', …(4) } to match object { ok: true, price: '2000.00', …(1) }
+ FAIL  tests/marketing/service-rules.test.ts > service price (4ml: the owner's table, never cost x n) > shows the cost, the margin and the half-price flag
+AssertionError: expected { ok: true, price: '5508.75', …(4) } to match object { price: '2000.00', flag: true }
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+
+verdict: CAUGHT

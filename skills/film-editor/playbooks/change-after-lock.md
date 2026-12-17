@@ -48,15 +48,15 @@ The editor never sets a price. State the class, name the cost lines and
 hand the numbers to the Creative Director, who takes the price to the
 `account-manager` and any labour gap to the managing director; say
 "prepared, stopped". [judgment] Price = the `costing-analyst`'s cost
-sheet x 5, in AED, no discount (LEDGER 4ch). One free revision is on the
-agency, on clear feedback inside the signed brief, with no revision line
+the owner's fixed price, in AED, no discount (LEDGER 4ml). One free revision is
+on the agency, on clear feedback inside the signed brief, with no revision line
 on the quote (4ea, 4gg); vague feedback goes back for clarification
 first and does not use it. A different direction, or a reorder of locked
 shots, is a change order, paid first, no cancellation (4ea). Price it
 call by call:
 
 1. List every call the change makes: one generation line per kept shot
-   (unit cost / 0.9, then x 5, 4de); voice and music lines; still and
+   (unit cost / 0.9, 4de); voice and music lines; still and
    animation lines for new cards; grade, sound and composite re-runs;
    edit time. Name any line a shortcut would drop (an end card). Done
    when each call is a row with its quantity.

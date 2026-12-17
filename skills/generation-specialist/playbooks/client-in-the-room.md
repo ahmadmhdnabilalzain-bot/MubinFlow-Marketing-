@@ -42,7 +42,7 @@ two attempts.
    changing: attempts used, reserve left, new estimate from the host, the
    date it moves. A change after the plan is signed is a new plan version,
    signed again. A late change that needs a composite route is
-   costed: stock at cost, the generation line at unit cost / 0.9 x 5,
+   costed: stock at cost, the generation line at unit cost / 0.9,
    and edit time; this composite route costed is a change order paid
    first, not a free revision (4gg, 4ea). Check the deadline against
    that route before saying it cannot be done, and flag a landmark's
@@ -137,7 +137,7 @@ Manager says it.
    AI", "Visual created with AI", the same in Arabic after the automated
    read-back. The agency labels first; the platform's label is a second
    layer.
-4. A later takedown or re-export is a change order at cost sheet x 5, in
+4. A later takedown or re-export is a change order at the owner's price, in
    AED, paid first (`LEDGER.md` 4ch, 4ea). State the figure from the
    cost sheet; no revision line is added to the quote.
 5. Payment is final: no refund, no cancellation. One free revision is
@@ -151,7 +151,7 @@ asks for the "made with AI" line to go. Note for the Account Manager:
 "The label stays; the file also carries its credential, which we do not
 remove. We can word it lightly: 'Pictures created with AI'. If you want
 the label moved or a new export after launch, that is a change order at
-cost sheet x 5, paid first. Your payment is final; your one free
+the owner's fixed price, paid first. Your payment is final; your one free
 revision stays open for clear feedback. The talent layer: no real
 person appears, so no consent is needed here. You receive the files and
 the provenance log." Never promise the platform will not label.

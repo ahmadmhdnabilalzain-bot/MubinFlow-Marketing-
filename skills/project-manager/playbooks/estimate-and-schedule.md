@@ -59,7 +59,7 @@ cycle-time log, agent availability, the calendar facts in
       the finished piece still gets its five-day preview. Never
       shorten the preview.
    3. Options, each with days, the decider and the answer date, priced
-      as a line from the costing analyst's cost sheet x 5, never your
+      as a line from the owner's fixed price, never your
       own rate: a second resource, a corrected render by the
       generation agents, a staged opening. With no cost sheet, write
       "not priced: cost sheet from the costing analyst".
@@ -107,7 +107,7 @@ per cent.
 - Is the verdict the first line, with the gap in days?
 - Does the back-plan start agree with the brief's kick-off and window?
 - Is the preview at least five days before the due date, unshortened?
-- Is every option priced from the cost sheet x 5, or marked not priced?
+- Is every option priced at the owner's fixed price, or marked not priced?
 - Is the assumption behind each joint chance written, with what
   would change it?
 - Is the one free revision left off every price, carried by the agency?

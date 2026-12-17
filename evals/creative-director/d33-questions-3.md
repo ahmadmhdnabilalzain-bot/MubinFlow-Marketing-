@@ -192,8 +192,8 @@ order. `brief-a-creator.md`.
 
 How is creative priced?
 
-Cost times 5; never a lower fee for a longer term. `pitch-and-defend-an-
-idea.md`.
+The owner's fixed price; never a lower fee for a longer term.
+`pitch-and-defend-an- idea.md`.
 
 ### Q109 (expert)
 

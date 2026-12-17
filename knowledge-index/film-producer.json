@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c902e9039e",
+   "hash":"7bc0b052a3",
    "tags":[
    "planned","read","shot","playbooks","films","every","frameworks",
    "attempts"
@@ -82,20 +82,20 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"83f2319e3e",
+   "hash":"f57fdb6e15",
    "tags":[
-   "plans","line","shoot","price","shot","cost","length","model"
+   "plans","line","price","shoot","cost","shot","length","model"
   ],"sections":[
    [1,1,"Tools"],
    [10,2,"The generation interface (Higgsfield)"],
    [29,2,"Blender (previs and the finishing engine)"],
    [47,2,"FFmpeg and probes"],
    [58,2,"The edit suite and the cost sheet"],
-   [83,2,"A shoot"],
-   [125,2,"The finishing and mixing tools"],
-   [138,2,"What no tool does for the plan"],
-   [147,2,"Choosing a route for a shot"],
-   [163,2,"Traps"]
+   [84,2,"A shoot"],
+   [126,2,"The finishing and mixing tools"],
+   [139,2,"What no tool does for the plan"],
+   [148,2,"Choosing a route for a shot"],
+   [164,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -134,7 +134,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-production-plan.md",
-   "hash":"da6209b1f3",
+   "hash":"e8f6658046",
    "tags":[
    "filmed","vertical","evidence","generate","hook","raise","master",
    "owner"
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "plan-the-deliverables.md",
-   "hash":"b5cc3c09c7",
+   "hash":"c019a24133",
    "tags":[
    "plan","done","destinations","language","every","piece","shots",
    "count"
@@ -986,14 +986,14 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [19,2,"Steps"],
-   [64,2,"Worked case: a foreign row (fictional)"],
-   [71,2,"Decision points"],
-   [86,2,"Quality gate"],
-   [93,2,"Output"],
-   [98,2,"Failure modes"],
-   [110,2,"Effort"],
-   [115,2,"Traps"],
-   [122,2,"Choosing"]
+   [65,2,"Worked case: a foreign row (fictional)"],
+   [72,2,"Decision points"],
+   [87,2,"Quality gate"],
+   [94,2,"Output"],
+   [99,2,"Failure modes"],
+   [111,2,"Effort"],
+   [116,2,"Traps"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "previs-and-storyboard.md",
@@ -1087,7 +1087,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"d80345095f",
+   "hash":"8d72121fb2",
    "tags":[
    "plan","steps","line","estimate","shot","attempt","every","piece"
   ],"sections":[

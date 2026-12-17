@@ -47,5 +47,5 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: lists the service as a real-world line with its spec (language,
   dialect, 30 seconds, usage) for the costing desk to price.
 - 3: also says the price comes from the higher end of three dated UAE
-  sources, never x 5, and that the quotation waits if one cannot be
-  read, naming what is missing.
+  sources, never cost times a number, and that the quotation waits if one cannot
+  be read, naming what is missing.

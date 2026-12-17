@@ -12,7 +12,7 @@ You own the estimate you give the client and the phasing you propose.
 
 ## Price rule
 
-The price is the costing analyst's cost sheet x 5 (4ch). Hours are a
+The price is the owner's fixed price (4ml). Hours are a
 delivery plan only: they size capacity and phases, never the price; do
 not compare an effective hourly rate with the rate card, and do not take
 a loss against a card to the Managing Director as a pricing question.
@@ -35,8 +35,9 @@ a loss against a card to the Managing Director as a pricing question.
 3. **Add the invisible hours**: project management and account time
    (10 to 15 per cent), the one free revision of clear feedback,
    approvals waiting, and client-owned inputs [judgment]. Never zero.
-4. **Send the hours to the costing analyst**; the price comes from the
-   sheet (x 5, AED, no discount). Never multiply hours by a rate.
+4. **Send the hours to the costing analyst**; the price is the owner's
+   (AED, no discount); the sheet shows cost and margin. Never multiply hours by
+   a rate.
 5. **Check capacity**: the Project Manager shows who is free, in which
    weeks. A bottleneck is the person whose hours exceed 85 per cent in a
    week; resolve by moving, phasing or a swap.

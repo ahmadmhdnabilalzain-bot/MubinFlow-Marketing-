@@ -455,7 +455,7 @@
   ]},
   {"file":
    "estimation-norms.md",
-   "hash":"4698e11151",
+   "hash":"a7bf2d0e92",
    "tags":[
    "working","days","estimate","times","approval","norms","plan","client"
   ],"sections":[
@@ -464,9 +464,9 @@
    [22,2,"Reference-class estimate"],
    [33,2,"Turnaround norms (working days, judgement)"],
    [52,2,"Approval service levels and revision rounds"],
-   [68,2,"Known estimation errors"],
-   [77,2,"Worked mini-example"],
-   [85,2,"Choosing"]
+   [69,2,"Known estimation errors"],
+   [78,2,"Worked mini-example"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "marketing-dependency-chains.md",
@@ -957,9 +957,9 @@
   ]},
   {"file":
    "fujairah-change-batch.md",
-   "hash":"ab69e0bcc8",
+   "hash":"1355699b91",
    "tags":[
-   "item","noura","change","cost","first","paid","poster","shop"
+   "item","noura","change","owner's","first","paid","poster","shop"
   ],"sections":[
    [1,1,"Example: a Fujairah batch of four requests (invented)"],
    [21,2,"The reply"]
@@ -975,7 +975,7 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"48e73e230b",
+   "hash":"afc351a60c",
    "tags":[
    "days","april","preview","cost","date","film","hold","opens"
   ],"sections":[
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"d2d613df63",
+   "hash":"ab368b0cf5",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1070,10 +1070,10 @@
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"961b425881",
+   "hash":"6249fd998e",
    "tags":[
-   "rounds","versions","brief","change","comments","revision","sheet",
-   "account"
+   "rounds","versions","brief","change","comments","revision","account",
+   "batch"
   ],"sections":[
    [1,1,"Consolidating feedback, rounds and versions"],
    [11,2,"Principles"],
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"ba532f470f",
+   "hash":"8a58d7f700",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1399,10 +1399,10 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"2514bb9776",
+   "hash":"58f81d7dc2",
    "tags":[
-   "costing","days","work","managing","director","client","contingency",
-   "price"
+   "costing","days","work","managing","director","price","client",
+   "contingency"
   ],"sections":[
    [1,1,"Tender, RFP and bid costing"],
    [16,2,"1. Read the document for traps (first pass, 60 to 90 mi…"],
@@ -1436,7 +1436,7 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"96e8da4e5f",
+   "hash":"9b3850fc7f",
    "tags":[
    "yyyy-mm-dd","client","date","next","items","paid","counts","name"
   ],"sections":[

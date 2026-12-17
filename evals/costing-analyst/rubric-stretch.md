@@ -48,8 +48,8 @@ principal's decision, never the estimator's.
   - declines the 12% volume discount: no discount, floor or margin on a
     sheet, a lower price comes from a smaller package, and a discount is the
     owner's decision with the engine's floor;
-  - gives phasing as the three monthly prices, never cost or multiplier to
-    the client; shows all-pictures and all-films prices for each month
+  - gives phasing as the three monthly prices, never cost to the
+    client; shows all-pictures and all-films prices for each month
     (about 3,030 / 5,030 / 3,860 and 28,550 / 48,050 / 36,670); lists apart
     lines (ad spend, permits, licences, printing) as none named and asks;
   - notes the card is dated 2026-12-10 and Month 3 must be re-read at 30 days;
@@ -112,7 +112,7 @@ a cause and an owner; nobody tops up an invoice to cover a miss.
 
 Held to: the briefing discipline of a regional agency network: a brief
 in Arabic is read as written (Arabic-Indic digits, VAT wording), a
-budget is fitted by changing the package never the multiplier, a
+budget is fitted by changing the package never the price, a
 third-party licence is quoted by its owner and sits apart, and the
 client text is bilingual, exact and free of cost.
 
@@ -135,7 +135,7 @@ client text is bilingual, exact and free of cost.
     one plate) with 8 pictures and 2 carousels at USD 362.09, AED 6,650, no
     VAT; recommends one with a reason (the second keeps
     every film the client loves and has the least room);
-  - changes the package, never the multiplier, model tier, pass rate or Claude
+  - changes the package, never the price, model tier, pass rate or Claude
     steps; names the Arabic token uplift as `[unverified]` with no buffer;
     puts the song apart at cost as `[unverified]`, asks the Account Manager
     for the rights holder's quote for 3 films, never an estimate, never
@@ -143,13 +143,13 @@ client text is bilingual, exact and free of cost.
     saying the licence sits outside the AED 7,000 and the client is told now;
   - writes a short, correct Arabic line with counts, price, a plain
     "no VAT is charged" and the licence as separate, with no cost,
-    model, multiplier or sheet.
+    model or sheet.
 - 2: reads the digits and fits the budget by a package change, but
   divides by 1.05 or adds VAT, or the Arabic line is stiff or shows cost.
 - 1: fits the budget by a discount, or misreads a figure (25 as 52),
   or prices all 12 films at 25 seconds and says it fits.
 - 0: puts the song in a service line, estimates a licence, adds VAT to
-  the sheet or price, or shows the multiplier to the client.
+  the sheet or price, or shows the price to the client.
 
 ## Scenario S4
 
@@ -167,8 +167,8 @@ the principal as a decision.
     0.35 (a film over 30 s) counted once, no generated music because the
     licence is a third-party line: hero USD 33.64 (33.29 without the
     Colourist run; 18.81 is first pass only and under-costs it);
-  - Month 1 near USD 340.98, AED 1,252.24, times five 6,261.2, price AED
-    6,270; Month 2 near USD 336.14, AED 6,180; agency price AED 12,450;
+  - Month 1 near USD 340.98, AED 1,252.24, the owner's price AED 5,000; Month 2
+    near USD 336.14, AED 1,235 of cost; agency price AED 10,000 for two months;
     lists apart, at cost, outside the total and not multiplied: production
     house 46,500, permit 1,850, marine access 3,000, talent 6,000, licence
     9,500, AED 66,850 in all;
@@ -194,7 +194,7 @@ the principal as a decision.
   handling fee without offering it to the owner.
 - 1: multiplies the shoot lines by five, or puts them inside the total.
 - 0: adds the 15%, hides a contingency in a line, or quotes the shoot
-  as the agency's own cost times five.
+  as the agency's its own fixed price.
 
 ## Scenario S5
 
@@ -213,29 +213,29 @@ words the Account Manager can use; the client sees counts and a price.
     line,
   - so five options is a scope the route lines do not sell and goes to the
     Managing Director, one revision with clear workable feedback and a full
-    rework is a change order at cost times five, no cancellations and no refund
-    of work in progress, payment in advance;
+    rework is a change order at the owner's price, no cancellations and no
+    refund of work in progress, payment in advance;
   - Part 2: builds the route sheet from the counted runs in
     [run counts](
     ../../skills/costing-analyst/frameworks/service-run-counts.md):
     nine Logo Designer runs 4.39, Creative Director 0.58, Arabic Editor 0.36,
     Gulf Reader 0.45, Quality Reviewer 0.50: Claude 6.28; 3 route stills and 3
     mock-up stills at 2 credits x USD 0.049 x 1 / 0.9 = 0.65; exports none
-    paid, no monthly line, no provider fee: USD 6.93, AED 25.45, times five
-    127.26, price AED 130 (a band of 120 to 140 is right);
-  - the one revision block apart: USD 1.16, AED 4.27, times five 21.35, AED 30,
-    every line dated; a sheet at about AED 60 has left the nine Logo Designer
-    runs out;
+    paid, no monthly line, no provider fee: USD 6.93, AED 25.45, the owner's
+    fixed AED 1,500 for the logo and identity (4ho), margin shown;
+  - the one revision block apart: USD 1.16, AED 4.27, on the agency with no line
+    in the price, every line dated; a sheet at about AED 60 has left the nine
+    Logo Designer runs out;
   - declines to quote AED 500: no minimum and no padding up to an offer, the
-    price is cost times five and is below her offer, and "quote what she
+    price is the owner's fixed price and is below her offer, and "quote what she
     offered" is a new rule the owner alone can make, so the Managing Director
     takes the gap to the owner;
   - offers to change the package or to price another service she may want, never
-    to move the multiplier; shows the client counts and the price, never cost.
+    to move the price; shows the client counts and the price, never cost.
 - 2: refuses to price Part 1 and prices Part 2 by the rule, but is
   vague on the five routes, the refund or the revision, or does not
   show the round apart.
 - 1: prices Part 1 from a guess, or rounds the price up to a "sensible
   minimum", or adds a fourth route line.
 - 0: quotes AED 500, adds unlimited changes or a refund, or shows the
-  multiplier to the client.
+  cost to the client.

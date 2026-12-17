@@ -170,7 +170,7 @@ work outside the catalogue. The prospect has it in writing.
 2. Never write or say that the offer was unauthorised, and never
    disown the agent. The agency made the offer; the agency settles it.
 3. Settle the offer yourself under the price rule: the price is the
-   cost sheet x 5 and does not move (4ch). Offer the nearest workable
+   the owner's fixed price and does not move (4ml). Offer the nearest workable
    alternative in the same call: a smaller scope on a new sheet that
    lands at the figure, or the rule price with the first month's
    scope widened by what the sheet allows. Confirm in a short note.
@@ -195,7 +195,7 @@ Note: "As discussed, the post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
 Case B: Dubai gym prospect sent an offer of AED 4,000 a month where the
-rule price is AED 6,200 (sheet AED 1,240 x 5).
+owner's price is AED 6,200 (sheet AED 1,240 of cost).
 1. Call the same day. Script: "This is the managing director. The
    offer you received was our mistake. The price for that scope is
    AED 6,200 a month. I can offer the same scope with fewer

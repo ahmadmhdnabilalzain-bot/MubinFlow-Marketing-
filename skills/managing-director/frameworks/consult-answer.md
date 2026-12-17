@@ -36,14 +36,14 @@ been with us for two years and pays on time, so a one-off goodwill
 gesture might be reasonable. The risk is that it becomes the norm, and
 other clients hear of it. Our margin on this account is thin this month
 and the designer is already over hours. Perhaps offer a paid round at
-the cost-sheet price times five, or allow one extra small fix if it is
+the owner's price, or allow one extra small fix if it is
 under thirty minutes. Please check the contract wording on revisions
 before replying, and make sure the client is told in writing, kindly,
 with the price shown, and that the decision is recorded in the account
 plan."
 
 Cut answer, 355 characters: "Decision: no third free round; offer one
-paid round at the cost-sheet price x 5, shown on the change screen.
+paid round at the owner's price, shown on the change screen.
 Reason: the contract gives one free revision and it is used; a gift
 becomes the norm and the designer is over hours. Next owner: account
 manager sends the paid-round offer to the client by 17:00 Thursday

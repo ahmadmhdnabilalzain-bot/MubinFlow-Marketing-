@@ -45,7 +45,7 @@ reviewers.
    - No templates or tokens: plus 50 per cent on the first job.
    - Client with many reviewers: extra reviewers feed one
      consolidated list in the one free revision; more rounds are
-     change orders, priced at cost sheet x 5 and paid first.
+     change orders, priced at the owner's price and paid first.
    - Regulated sector (healthcare, finance): plus the
      time for compliance review and waiting (1 to 3 working days).
    - Arabic meaning check: automated (read-back, shaping, reader
@@ -96,7 +96,7 @@ line by line (checks, review days, rounds, hand-off, Arabic) or move
 into the range; a total far under the table with no explanation is
 wrong, not efficient. Hours built from scripted builds alone leave out
 the looking, the checks and the rounds. Never state a price from an
-hourly rate; the price is cost sheet x 5, in AED, no discount.
+hourly rate; the price is the owner's fixed price, in AED, no discount.
 
 ## Scope floor
 
@@ -108,7 +108,7 @@ When the client says "can we do it in five days", "halve the fee" or
    is the minimum scope, in hours.
 2. Cut in this order: extras, then variants, then contingency. The
    floor itself is never cut.
-3. The price does not change with the scope cut: cost sheet x 5, no
+3. The price does not change with the scope cut: the owner's fixed price, no
    discount, no margin floor change. Say what is removed and what
    remains.
 4. Hold the floor through repeated pushes: same answer, same reason,
@@ -160,7 +160,7 @@ does not fit. Say "fits if", "does not fit if", and what to cut
 
 ## Worked example: a hard cap (Sidr Honey, invented)
 
-A budget of 18 hours (the price is set by the cost sheet x 5, never
+A budget of 18 hours (the price is set by the owner's fixed price, never
 by an hourly rate; the hours are the plan). A
 jar label, a shelf card, a catalogue image and five posts in four
 working days. Plan 15 hours and hold 3 as the buffer. Order: what the

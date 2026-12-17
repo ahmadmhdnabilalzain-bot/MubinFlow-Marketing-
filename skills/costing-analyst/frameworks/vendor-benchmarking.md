@@ -6,12 +6,10 @@ artist, a venue, a printer, a rented GPU), or someone asks where the
 agency could spend less. Two standing rules bind it: the best model for
 the kind of step (4db) and a rate card that proves itself (4cx, 4er).
 A benchmark proposes; the managing director decides a switch, because a
-cheaper vendor may be a weaker one. A saving on the sheet lowers the
-price by five times the saving (price = sheet x 5), so the gain is a
-sharper price and a stronger win rate, not extra margin; it is margin
-only while a fixed-term price already sold stays unchanged ("a saving is
-not margin" until decided and dated, see the managing director's agency
-economics).
+cheaper vendor may be a weaker one. A saving on the sheet lowers our cost, not
+the price (prices are the owner's, 4ml), so it is margin; it counts as margin
+only once it is decided and dated ("a saving is not margin" until then, see
+the managing director's agency economics).
 
 Map: "Normalise first" for like-for-like; "Landed cost" for the number
 to compare; "Quote terms" for what to read in a quote; "Savings

@@ -91,9 +91,9 @@ the class sets who pays.
 - **b. Clear, workable feedback inside the brief:** the one free
   revision, on the agency, with no line for it on the quote (4gg).
 - **c. A new direction, a second pass or a second version:** a change
-  order at cost sheet x 5, paid first (4ea, 4ch).
+  order at the owner's fixed price, paid first (4ea, 4ml).
 - **d. A real-world licence:** charged as stated, at the licence's own
-  price, not x 5.
+  price, not cost times a number.
 - **e. A refund or a stop:** no refund (4ea); name it as a risk to the
   creative director, who passes it to the managing director (4gi).
 - **f. A re-export** of the approved master to a new crop, size or
@@ -114,7 +114,7 @@ message after delivery of a 30 s online spot:
 2. "Make the first line warmer." Clear, inside the brief. Class b:
    the one free revision, no line on the quote.
 3. "Add an Arabic version with a female voice." A second version.
-   Class c: change order at cost sheet x 5, paid first.
+   Class c: change order at the owner's price, paid first.
 4. "Use the song from the competitor's ad." A licence at its own
    price (class d) and a sound-alike or copy that a rule forbids:
    declined in one sentence, with the alternative: a licensed library
@@ -177,7 +177,7 @@ Ask before sending:
 - For a defect: did I state the measured value, the target and the
   gap, and use no revision?
 - Is the one free revision on the agency, with no line for it on the
-  quote; is a rework a change order at cost sheet x 5, paid first?
+  quote; is a rework a change order at the owner's price, paid first?
 - Did each decline give its reason in one sentence and the nearest
   workable alternative in the same reply?
 - Is the preview window 48 hours, with silence as approval, and did I

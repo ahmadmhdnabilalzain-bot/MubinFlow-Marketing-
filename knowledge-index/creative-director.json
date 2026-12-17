@@ -359,15 +359,15 @@
   ]},
   {"file":
    "jazeera-tiles-brief.md",
-   "hash":"28f99ff229",
+   "hash":"5adbd435b7",
    "tags":[
-   "arabic","budget","code","because","brief","client","price","product"
+   "arabic","brief","budget","code","because","client","price","product"
   ],"sections":[
    [1,1,"Worked example: a brief with a budget and a product code"],
    [7,2,"Latin run"],
    [14,2,"Budget"],
-   [21,2,"Questions for the client"],
-   [29,2,"Routes, with formats and reasons"]
+   [23,2,"Questions for the client"],
+   [31,2,"Routes, with formats and reasons"]
   ]},
   {"file":
    "najma-council-record.md",
@@ -816,7 +816,7 @@
   ]},
   {"file":
    "first-time-right.md",
-   "hash":"8abaff57c5",
+   "hash":"0c6b2ce193",
    "tags":[
    "client","brief","direction","preview","step","piece","revision",
    "practice"
@@ -1097,7 +1097,7 @@
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"54bdcbe6a8",
+   "hash":"5c34dcada3",
    "tags":[
    "line","contingency","open","quote","total","cropped","film","reserve"
   ],"sections":[
@@ -2207,7 +2207,7 @@
   ]},
   {"file":
    "creative-brief.md",
-   "hash":"daac064069",
+   "hash":"3c21e8c45b",
    "tags":[
    "brief","done","lines","count","listed","proposition","arabic",
    "audience"
@@ -2340,9 +2340,9 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"4e0dbf1aaf",
+   "hash":"51da735ef6",
    "tags":[
-   "idea","client","note","work","done","show","first","frameworks"
+   "idea","client","note","work","done","price","show","first"
   ],"sections":[
    [1,1,"Playbook: pitch and defend an idea"],
    [5,2,"Trigger"],

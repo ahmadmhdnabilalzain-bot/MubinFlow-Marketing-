@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f35558c8d6",
+   "hash":"5cab252b0c",
    "tags":[
    "frameworks","playbooks","read","pages","library","checklists","build",
    "sites"
@@ -5708,9 +5708,9 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"ed3212f600",
+   "hash":"d29b16096f",
    "tags":[
-   "hours","cost","page","price","content","contingency","plan","working"
+   "hours","price","fixed","page","content","contingency","cost","plan"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
    [38,2,"Steps"],

@@ -49,24 +49,22 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /posted against planned/);
 });
 
-test('the costing example arithmetic is right', () => {
+test('the costing example shows cost, the fixed price and the margin', () => {
   const t = read(SHEET);
   const rate = 3.6725;
-  const ceil10 = (aed) => Math.ceil((aed * 5) / 10) * 10;
   const claude = 0.847 + 16 * 0.453 + 0.618;
-  for (const [band, price] of [[6, 720], [3, 440]]) {
+  for (const [band, aed] of [[6, 142.16], [3, 87.08]]) {
     const usd = Math.round((5 * band + claude) * 100) / 100;
-    assert.equal(ceil10(usd * rate), price);
+    assert.ok(Math.abs(usd * rate - aed) <= 0.011, `${band}: ${usd * rate}`);
   }
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
   assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
-  assert.match(t, /Times five: AED 710\.81/);
-  assert.match(t, /\*\*AED 720\*\*/);
-  assert.match(t, /\*\*AED 440\*\*/);
+  assert.match(t, /fixed \*\*AED 800\*\* a month/);
+  assert.match(t, /Margin AED 657\.84/);
   assert.match(t, /no VAT charged/i);
-  assert.doesNotMatch(t, /gross AED 756/);
-  assert.ok(720 > 500 && 440 < 500, 'the check names both sides');
+  assert.doesNotMatch(t, /gross AED 756|Times five/);
+  assert.ok(142.16 * 2 < 800, 'the cost is under half the fixed price');
 });
 
 test('each pack service list names all three new offers', () => {

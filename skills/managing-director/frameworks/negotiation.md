@@ -3,10 +3,10 @@
 Verified: 2026-12-13. Read before any call, meeting or email thread in
 which a client or buyer pushes terms: scope, term, payment, liability,
 exclusivity, rights or a rival's price. The price itself is not
-negotiable: it is the cost sheet x 5, rounded up to AED 10, with no
+negotiable: it is the owner's fixed price, with no
 discount (4ch). What can move is what the price buys. The agency's
 reply to every ask is a trade or a clear refusal with the nearest
-workable alternative, never a bare no and never a lower multiplier
+workable alternative, never a bare no and never a lower price
 (4gi); [pricing under pressure](pricing-under-pressure.md) holds the
 price cases, this file the craft.
 
@@ -18,14 +18,14 @@ rhythm; "Choosing" for which move fits.
 
 1. **Walk-away and alternatives.** Write the agency's best alternative
    to a deal (BATNA) and the point past which a deal is worse than
-   none. For this agency the floor is the sheet x 5 and the standing
+   none. For this agency the floor is the owner's fixed price and the standing
    terms; there is no lower price to hide. The counterpart's best
    alternative is a rival agency, an in-house hire or doing nothing:
    estimate it from the brief's budget and urgency [S5820].
 2. **The zone of agreement.** It exists only if the client's ceiling is
    at or above the agency's floor. If the brief's budget is below the
-   sheet x 5 of the smallest sensible package, there is no zone; do not
-   haggle. Reshape instead: a smaller package priced by its own sheet,
+   the owner's fixed price of the smallest sensible package, there is no zone;
+   do not haggle. Reshape instead: a smaller package priced by its own sheet,
    or a paid diagnostic ([pitch qualification](pitch-qualification.md)).
 3. **Interests behind the position.** "Cut the fee 20%" usually hides
    one of: board approval limit, comparison with a rival, fear of
@@ -49,7 +49,7 @@ rhythm; "Choosing" for which move fits.
   build one (the costing analyst's price ladder file names the shapes
   to avoid).
 - When to depart: where the client has already named a figure, do not
-  counter it. Return the closest package whose sheet x 5 sits at or
+  counter it. Return the closest package whose fixed price sits at or
   below it, and name what it leaves out.
 - Trap: justifying the price by hours. The price is not hours; say
   what the package contains and what the checks do.
@@ -64,7 +64,7 @@ Rule: nothing is conceded alone. Every move is "if you ..., then we
   across more months; one language instead of two; a lighter report; a
   later start; a slower turnaround; a case-study right; reference
   calls; named-contact access.
-- **Never given**: a lower multiplier, a free extra round, a refund,
+- **Never given**: a lower price, a free extra round, a refund,
   cancellation, an uncapped liability, exclusivity for free, work
   before the advance, accounts held in the agency's name.
 - **Asked in return**: a longer term, a named single approver, a larger
@@ -133,6 +133,6 @@ answer is the board's approval limit of AED 14,000 a month. The
 costing analyst issues a sheet for the same strategy and posts without
 the monthly film: AED 2,760, price AED 13,800. The reply offers that
 package at AED 13,800, with the film back as a change order at its own
-sheet x 5 when the board raises the limit, and asks for a six-month
-term in return. No discount was given: the package changed, and each
-price is its own sheet x 5.
+the owner's fixed price when the board raises the limit, and asks for a
+six-month term in return. No discount was given: the package changed, and each
+price is its own fixed price.

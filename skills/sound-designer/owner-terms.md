@@ -18,7 +18,7 @@ invention and is never made.
    on the delivered work, inside the signed brief. A vague point goes
    back to the client for clarification before the round starts.
 3. A full rework, a new direction, a second round or a second version
-   of a deliverable is a change order, priced at cost sheet x 5 in AED
+   of a deliverable is a change order, priced at the owner's price in AED
    and paid before work starts.
 4. When a budget or the hours are cut, restate the real quote: show the
    hours or cost the work needs next to the hours offered. Never absorb

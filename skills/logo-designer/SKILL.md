@@ -130,7 +130,7 @@ The owner quoted no automated task for this role. The default holds.
 
 - Creative Director first, who passes it on: a fee far below cost or
   a step failing after both routes (`outside-policy`; say "prepared,
-  stopped"; price stays cost sheet x 5), feedback outside the brief,
+  stopped"; price stays the owner's fixed price), feedback outside the brief,
   a field of clichés.
 - `gulf-reader`, `arabic-editor` (via the Creative Director): Arabic.
 - Account Manager, reason `other`, summary "Client's words:": a

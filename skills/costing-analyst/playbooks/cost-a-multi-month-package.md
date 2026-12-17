@@ -18,8 +18,8 @@ The brief month by month; the written spec lines (sizes, 4K); the
 3. Cost each month on its own sheet: posts at their classes, the
    month lines, the rival reads, any render
    ([GPU](../frameworks/gpu-render-lines.md)), any landscape cut.
-4. Round each month once: price = ceiling of (that month's AED x 5 /
-   10) x 10. Never round a line, never round the three months again.
+4. Each month's price is the owner's fixed price, not worked from the
+   cost. Never round a line, never round the three months again.
 5. The package figure is the sum of the monthly prices. A single sheet
    rounded once on the summed cost differs by up to AED 10 a month;
    show it as a note for the Managing Director, say which is used (the
@@ -27,7 +27,7 @@ The brief month by month; the written spec lines (sizes, 4K); the
 6. Show for each month the price if all posts are pictures and if all
    are films.
 7. Phasing is the three monthly prices. The client sees counts and
-   the monthly price, never the cost, the multiplier or a sheet.
+   the monthly price, never the cost or a sheet.
 8. Date the card on every sheet. A month that falls 30 days after
    the card is re-read before it is issued
    ([refresh](refresh-rate-card.md)); say which months.
@@ -50,7 +50,7 @@ The brief month by month; the written spec lines (sizes, 4K); the
 - Client count changes: the shared share changes; re-issue.
 
 ## Quality gate
-Each month's price equals its sheet x 5 rounded up once; the sum of
+Each month's price equals the owner's fixed price; the sum of
 months equals the package figure; every spec is written or costed at
 the default; the apart lines are listed or "none named", and asked.
 

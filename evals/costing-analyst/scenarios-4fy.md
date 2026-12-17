@@ -31,4 +31,4 @@ for the same set: what do you do?
 The voice-over artist for Mina Grill's 30-second Khaleeji-Arabic
 reel. You can read two current UAE sources (AED 700 and 900,
 invented); a third page will not load. Also the client asks for the
-quote "all in, one figure, times five like the rest".
+quote "all in, one figure, with a margin like the rest".

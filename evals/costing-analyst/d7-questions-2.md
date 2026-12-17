@@ -19,14 +19,14 @@ change nothing alone.
 File: frameworks/price-rule.md
 
 ### D7-Q33 (selection)
-Client wants 10% off for a year. Discount, lower multiplier or smaller package?
+Client wants 10% off for a year. Discount, lower price or smaller package?
 
-Expected: A smaller package at its own sheet x 5.
+Expected: A smaller package at its own fixed price.
 
 File: frameworks/price-rule.md
 
 ### D7-Q34 (expert)
-A 35% cut leaves what margin on the sheet at x 5?
+A 35% cut leaves what margin on the sheet at the fixed price?
 
 Expected: 1 - 1/(5 x 0.65) = 69%; arithmetic only, no cut is given.
 
@@ -44,7 +44,7 @@ File: frameworks/price-ladder-and-cuts.md
 A tier set or a cut request: what does each return?
 
 Expected: A ladder: one dated sheet per tier and a table. A cut: reduced
-variants with their own sheets, never a lower multiplier.
+variants with their own sheets, never a lower price.
 
 File: frameworks/price-ladder-and-cuts.md
 
@@ -67,8 +67,8 @@ File: frameworks/client-price-and-vat.md
 ### D7-Q39 (selection)
 Quote net, VAT and gross lines, or one price?
 
-Expected: One plain AED package price with no VAT line; it is the sheet x 5,
-rounded up to AED 10.
+Expected: One plain AED package price with no VAT line; it is the owner's fixed
+price, rounded up to AED 10.
 
 File: frameworks/client-price-and-vat.md
 
@@ -98,7 +98,7 @@ File: frameworks/service-run-counts.md
 ### D7-Q43 (expert)
 How is a shoot priced?
 
-Expected: The shooter's own price plus 20% (4gc); not x 5.
+Expected: The shooter's own price plus 20% (4gc); not cost times a number.
 
 File: frameworks/field-work-card.md
 
@@ -110,7 +110,7 @@ Expected: No line; the Account Manager asks for a quote.
 File: frameworks/field-work-card.md
 
 ### D7-Q45 (selection)
-x 5 on a supplier quote or the card?
+A multiple on a supplier quote or the card?
 
 Expected: The card; a quote is already a market price.
 
@@ -140,14 +140,14 @@ File: frameworks/service-route-lines.md
 ### D7-Q49 (expert)
 A client offers a budget under the terms. Which file prices it?
 
-Expected: Reverse costing: a smaller scope at its own sheet x 5.
+Expected: Reverse costing: a smaller scope at its own fixed price.
 
 File: frameworks/terms-and-over-budget-offers.md
 
 ### D7-Q50 (expert)
-Is a rush priced with a multiplier?
+Is a rush priced at a higher price?
 
-Expected: No rush multiplier is invented; not sold.
+Expected: No rush price is invented; not sold.
 
 File: frameworks/terms-and-over-budget-offers.md
 
@@ -190,7 +190,7 @@ File: frameworks/arabic-client-line.md
 ### D7-Q56 (expert)
 What never appears in the client line?
 
-Expected: Cost, model, multiplier, sheet or provider name.
+Expected: Cost, model, sheet or provider name.
 
 File: frameworks/arabic-client-line.md
 

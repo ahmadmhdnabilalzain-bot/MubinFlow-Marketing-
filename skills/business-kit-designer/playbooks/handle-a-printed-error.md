@@ -50,7 +50,7 @@ cut-off, the date and hour the pieces are needed.
    address is ours or can be repointed at no print cost; and a sticker,
    listed and refused with the reason and its cost shown beside it, so
    the client sees why not. Costs are the printer's quote; our own work
-   is cost sheet x 5, AED, no discount (4ch). An option that lands
+   is the owner's fixed price, AED, no discount (4ml). An option that lands
    after the event is not an option. Mark the recommended row; the
    client chooses among costed options. The cut-off hour is part of
    the plan.
