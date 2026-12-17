@@ -90,9 +90,9 @@ and `.../run-adjust.mts <out>`.
 `apps/web/src/server/job-change.ts`, reached from the client's job page
 (`client/job/[job]`, acts `adjustSay`, `quoteChange`, `payChange`,
 `startChange` in `data/mine-job.ts`): the chat after delivery; a change
-order opened by the chat is quoted at the OWNER's price
-(`MARKETING_CHANGE_ORDER_PRICE_FILS`; none set: "no price: the owner
-sets it" and the job waits, LEDGER 4mm); its sign-up order
+order opened by the chat is quoted at the price the owner set for it
+on `/operator/changes` (stored on the record as `ownerPriceFils`; none
+set: "no price: the owner sets it" and the job waits, LEDGER 4mm); its sign-up order
 `change-<job>-<n>` is paid on the existing checkout path (`flow.pay`);
 `startChange` then pays the change order and opens the round.
 `tests/job-change.test.ts` drives all of it through `jobAct` with the
@@ -101,9 +101,7 @@ the runner's account manager when `MARKETING_CHAT_MODEL` is set.
 
 ## Open
 
-- The operator's own way to set or show the owner's price: only the
-  environment variable exists.
-- The Arabic of the new page strings (`me.job.adjust`, `me.job.change`,
+- The Arabic of the new page strings (`me.job.adjust`, `me.job.change`, `operator.changeOrders`,
   `signup.checkout.tier.change`) is mine and has not passed the Arabic
   gate (LEDGER 4me).
 - The make and review agents of a real change are not run live.

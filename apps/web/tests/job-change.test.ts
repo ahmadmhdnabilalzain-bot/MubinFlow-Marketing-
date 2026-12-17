@@ -8,6 +8,9 @@ import {
   type MarketingAdjustAgent, type MarketingAdjustAgentTurn,
 } from "@payroll/marketing/marketing";
 import { jobAct, jobOf } from "../src/server/data/mine-job";
+import {
+  setChangeOrderPrice, waitingChanges,
+} from "../src/server/data/change-orders";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { CLIENT, jobWorld } from "./job-world";
@@ -16,7 +19,6 @@ type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
 beforeAll(async () => { w = await jobWorld(); }, 120_000);
 afterAll(async () => {
-  delete process.env["MARKETING_CHANGE_ORDER_PRICE_FILS"];
   await w?.kit.close();
 });
 const form = (o: Record<string, string>) => {
@@ -87,10 +89,8 @@ describe("the adjustment chat on the job page", () => {
 });
 
 describe("a second change is a paid change order", () => {
-  const price = "MARKETING_CHANGE_ORDER_PRICE_FILS";
   it("opens a change order, not a round, and waits for the owner's "
     + "price", async () => {
-    delete process.env[price];
     script([ASK("make the logo larger", "logo"), YES]);
     await say("now the logo");
     expect((await say("yes")).ok).toBe(true);
@@ -117,18 +117,45 @@ describe("a second change is a paid change order", () => {
       form({ n: "1" }));
     expect(r.ok).toBe(false);
   });
-  it("with the owner's price it is quoted and its order is made",
+  it("the owner's page lists it as waiting for a price", async () => {
+    const r = await waitingChanges(w.operator);
+    expect(r.ok && r.value.map((c) => [c.client, c.n, c.state]))
+      .toEqual([[CLIENT, 1, "awaiting-quote"]]);
+  });
+  it("a client may not read the page or set a price", async () => {
+    const r = await waitingChanges(w.owner);
+    expect(!r.ok && r.code).toBe("wrong-role");
+    const s = await setChangeOrderPrice(w.owner, CLIENT, w.job, 1, "50");
+    expect(s).toMatchObject({ ok: false, code: "wrong-role" });
+    expect((await view()).changeOrders[0]?.ownerPriceFils).toBeUndefined();
+  });
+  it("a price must be AED with at most two decimals", async () => {
+    for (const bad of ["", "0", "0.00", "-5", "12.345", "abc", "1e3"]) {
+      const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
+        bad);
+      expect(r.ok).toBe(false);
+    }
+    expect((await view()).changeOrders[0]?.state).toBe("awaiting-quote");
+  });
+  it("the owner sets the price: it is quoted and its order is made",
     async () => {
-      process.env[price] = "5000";
-      const r = await jobAct(w.owner, CLIENT, w.job, "quoteChange",
-        form({ n: "1" }));
+      const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
+        "50");
       expect(r.ok ? "" : r.message).toBe("");
       const co = (await view()).changeOrders[0];
-      expect(co).toMatchObject({ state: "quoted", priceFils: 5000 });
-      const o = await w.w.book.order(CLIENT, `change-${w.job.toLowerCase()}-1`);
-      expect(o).toMatchObject({ netFils: 5000, state: "awaiting-payment",
-        tier: "change" });
+      expect(co).toMatchObject({ state: "quoted", priceFils: 5000,
+        ownerPriceFils: 5000 });
+      const o = await w.w.book.order(CLIENT,
+        `change-${w.job.toLowerCase()}-1`);
+      expect(o).toMatchObject({ netFils: 5000, tier: "change",
+        state: "awaiting-payment" });
     });
+  it("a quoted price cannot be set again", async () => {
+    const r = await setChangeOrderPrice(w.operator, CLIENT, w.job, 1,
+      "1");
+    expect(r.ok).toBe(false);
+    expect((await view()).changeOrders[0]?.priceFils).toBe(5000);
+  });
   it("an unpaid order starts no round", async () => {
     const r = await jobAct(w.owner, CLIENT, w.job, "startChange",
       form({ n: "1" }));
