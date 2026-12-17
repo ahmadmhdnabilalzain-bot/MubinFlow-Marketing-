@@ -9358,3 +9358,318 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-17
 - tier: X
 - supports: first screen, section order, type, colour, speed
+
+## S47301
+- title: Oura home page, studied for technique
+- publisher: Oura (site owner)
+- url: https://ouraring.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.3 s,
+  first paint 0.7 s, largest paint 0.9 s, layout shift 0, 138 requests;
+  counted video 0, canvas 0, keyframes 12, reduced-motion rules 1
+
+## S47302
+- title: Polène home page, studied for technique
+- publisher: Polène (site owner)
+- url: https://eng.polene-paris.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 10.2 s,
+  first paint 1.5 s, largest paint 1.5 s, layout shift 0.015, 289 requests;
+  counted video 2, canvas 0, keyframes 20, reduced-motion rules 38
+
+## S47303
+- title: Arc'teryx home page, studied for technique
+- publisher: Arc'teryx (site owner)
+- url: https://arcteryx.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 7.9 s,
+  first paint 2.3 s, largest paint 3.2 s, layout shift 0.009, 242 requests;
+  counted video 1, canvas 0, keyframes 11, reduced-motion rules 3
+
+## S47304
+- title: Unimatic home page, studied for technique
+- publisher: Unimatic (site owner)
+- url: https://unimaticwatches.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 4.2 s,
+  first paint 1.1 s, largest paint 1.1 s, layout shift 0, 245 requests;
+  counted video 0, canvas 0, keyframes 34, reduced-motion rules 13
+
+## S47305
+- title: Aardvark Book Club home page, studied for technique
+- publisher: Aardvark Book Club (site owner)
+- url: https://aardvarkbookclub.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 1.1 s, largest paint 2.8 s, layout shift 0, 77 requests;
+  counted video 0, canvas 2, keyframes 1, reduced-motion rules 0
+
+## S47306
+- title: Merit home page, studied for technique
+- publisher: Merit (site owner)
+- url: https://meritbeauty.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 4.6 s,
+  first paint 1.6 s, largest paint 4.0 s, layout shift 0, 431 requests;
+  counted video 0, canvas 0, keyframes 82, reduced-motion rules 28
+
+## S47307
+- title: Daydream home page, studied for technique
+- publisher: Daydream (site owner)
+- url: https://daydream.ing
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 0.6 s,
+  first paint 0.2 s, largest paint 0.2 s, layout shift 0, 235 requests;
+  counted video 0, canvas 0, keyframes 5, reduced-motion rules 0
+
+## S47308
+- title: UnD home page, studied for technique
+- publisher: UnD (site owner)
+- url: https://und-ny.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 2.1 s,
+  first paint 1.3 s, largest paint 1.3 s, layout shift 0.024, 81 requests;
+  counted video 30, canvas 0, keyframes 4, reduced-motion rules 1
+
+## S47309
+- title: Delta Cafés home page, studied for technique
+- publisher: Delta Cafés (site owner)
+- url: https://deltacafes.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 3.1 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0, 202 requests;
+  counted video 11, canvas 5, keyframes 5, reduced-motion rules 0
+
+## S47310
+- title: Casa Malka home page, studied for technique
+- publisher: Casa Malka (site owner)
+- url: https://casamalka.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 7.9 s,
+  first paint 1.8 s, largest paint 2.1 s, layout shift 0, 146 requests;
+  counted video 1, canvas 0, keyframes 1, reduced-motion rules 0
+
+## S47311
+- title: Thunderbuns home page, studied for technique
+- publisher: Thunderbuns (site owner)
+- url: https://thunderbuns.nl
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.9 s, largest paint 1.0 s, layout shift 0.058, 39 requests;
+  counted video 0, canvas 2, keyframes 16, reduced-motion rules 11
+
+## S47312
+- title: FineDine home page, studied for technique
+- publisher: FineDine (site owner)
+- url: https://finedinemenu.com/en/
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.9 s,
+  first paint 1.7 s, largest paint 1.7 s, layout shift 0, 94 requests;
+  counted video 0, canvas 0, keyframes 12, reduced-motion rules 2
+
+## S47313
+- title: ALH Law Group home page, studied for technique
+- publisher: ALH Law Group (site owner)
+- url: https://alhlaw.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.6 s,
+  first paint 0.9 s, largest paint 0.9 s, layout shift 0, 41 requests;
+  counted video 1, canvas 0, keyframes 6, reduced-motion rules 1
+
+## S47314
+- title: Podhurst Orseck home page, studied for technique
+- publisher: Podhurst Orseck (site owner)
+- url: https://podhurst.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 0.9 s, largest paint 1.2 s, layout shift 0.167, 38 requests;
+  counted video 0, canvas 0, keyframes 9, reduced-motion rules 3
+
+## S47315
+- title: Bick Law home page, studied for technique
+- publisher: Bick Law (site owner)
+- url: https://bicklawllp.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 1.2 s, largest paint 1.5 s, layout shift 0.049, 52 requests;
+  counted video 0, canvas 0, keyframes 163, reduced-motion rules 0
+
+## S47316
+- title: One Medical home page, studied for technique
+- publisher: One Medical (site owner)
+- url: https://onemedical.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: the page answered 403 to our reader; nothing was seen or
+  recorded
+
+## S47317
+- title: Tia home page, studied for technique
+- publisher: Tia (site owner)
+- url: https://asktia.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.4 s, largest paint 0.4 s, layout shift 0, 212 requests;
+  counted video 0, canvas 0, keyframes 27, reduced-motion rules 4
+
+## S47318
+- title: Parsley Health home page, studied for technique
+- publisher: Parsley Health (site owner)
+- url: https://parsleyhealth.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0.042, 87 requests;
+  counted video 0, canvas 0, keyframes 21, reduced-motion rules 0
+
+## S47319
+- title: Maven Clinic home page, studied for technique
+- publisher: Maven Clinic (site owner)
+- url: https://mavenclinic.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.6 s,
+  first paint 1.0 s, largest paint 1.0 s, layout shift 0.018, 109 requests;
+  counted video 0, canvas 4, keyframes 23, reduced-motion rules 3
+
+## S47320
+- title: Northwestern Medicine home page, studied for technique
+- publisher: Northwestern Medicine (site owner)
+- url: https://nm.org
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 3.1 s,
+  first paint 1.2 s, largest paint 1.9 s, layout shift 0.059, 86 requests;
+  counted video 0, canvas 0, keyframes 11, reduced-motion rules 3
+
+## S47321
+- title: Compass home page, studied for technique
+- publisher: Compass (site owner)
+- url: https://compass.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.8 s, largest paint 0.8 s, layout shift 0, 65 requests;
+  counted video 0, canvas 0, keyframes 8, reduced-motion rules 0
+
+## S47322
+- title: Agent Frank home page, studied for technique
+- publisher: Agent Frank (site owner)
+- url: https://agentfrank.ae
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.7 s,
+  first paint 1.5 s, largest paint 1.6 s, layout shift 0.001, 80 requests;
+  counted video 0, canvas 0, keyframes 14, reduced-motion rules 26
+
+## S47323
+- title: BBF home page, studied for technique
+- publisher: BBF (site owner)
+- url: https://bbf.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.7 s,
+  first paint 0.8 s, largest paint 0.8 s, layout shift 0, 52 requests;
+  counted video 7, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47324
+- title: C2 Montréal home page, studied for technique
+- publisher: C2 Montréal (site owner)
+- url: https://c2montreal.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.2 s,
+  first paint none recorded, largest paint none recorded, layout shift 0, 15
+  requests; counted video 1, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47325
+- title: OFFF Forum home page, studied for technique
+- publisher: OFFF Forum (site owner)
+- url: https://www.offforum.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.0 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0, 74 requests;
+  counted video 0, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47326
+- title: Susie & Jay wedding site home page, studied for technique
+- publisher: Susie & Jay wedding site (site owner)
+- url: https://wedding.jongjeonglee.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.3 s,
+  first paint 0.6 s, largest paint 0.6 s, layout shift 0.408, 52 requests;
+  counted video 3, canvas 2, keyframes 6, reduced-motion rules 0
+
+## S47327
+- title: BBF on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/bbf
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: nomination page: highlights list (home scroll, menu, page
+  transition, loader) and the site it presents
+
+## S47328
+- title: OFFF Forum on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/offfforum
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: Site of the Day, Oct 2026: highlights list (schedule, line-up,
+  gallery, 404) and the site it presents
+
+## S47329
+- title: Susie & Jay wedding site on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/susie-jay-a-journey-of-love
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: Honorable Mention, Jun 2026: description of 3D motion, RSVP and
+  gallery, and the site it presents
