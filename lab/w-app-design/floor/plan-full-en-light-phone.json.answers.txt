@@ -1,0 +1,79 @@
+--- claude-opus-5-5, USD 0.4889716
+{"A": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 5, "navigation": 6, "copy": 4, "icons": 5, "texture": 6, "templates": 6, "forms": 3, "arabic": 2, "originality": 5}, "B": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 7, "icons": 8, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 7}, "C": {"type": 8, "colour": 7, "layout": 7, "imagery": 7, "clarity": 7, "navigation": 5, "copy": 7, "icons": 7, "texture": 7, "templates": 7, "forms": 7, "arabic": null, "originality": 7}, "D": {"type": 7, "colour": 7, "layout": 8, "imagery": 6, "clarity": 8, "navigation": 6, "copy": 7, "icons": 7, "texture": 6, "templates": 8, "forms": 8, "arabic": null, "originality": 6}}
+--- claude-opus-5-5, USD 0.5044636
+```json
+{"A": {"type": 6, "colour": 5, "layout": 6, "imagery": 4, "clarity": 5, "navigation": 6, "copy": 6, "icons": 6, "texture": 4, "templates": 5, "forms": 4, "arabic": null, "originality": 3},
+ "B": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 8, "navigation": null, "copy": 7, "icons": 7, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 7},
+ "C": {"type": 6, "colour": 6, "layout": 5, "imagery": 3, "clarity": 5, "navigation": 6, "copy": 4, "icons": 5, "texture": 5, "templates": 6, "forms": 2, "arabic": 1, "originality": 5},
+ "D": {"type": 8, "colour": 8, "layout": 8, "imagery": 6, "clarity": 8, "navigation": 7, "copy": 7, "icons": 7, "texture": 8, "templates": 7, "forms": 5, "arabic": null, "originality": 6}}
+```
+--- claude-opus-5-5, USD 0.0250396
+{"A": {"motion": 4}}
+--- claude-opus-5-5, USD 0.0233836
+{"A": {"phone": 5}}
+--- claude-opus-5-5, USD 0.4797396
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 8, "icons": 8, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 7}, "B": {"type": 8, "colour": 8, "layout": 7, "imagery": 8, "clarity": 7, "navigation": 6, "copy": 7, "icons": 7, "texture": 8, "templates": 7, "forms": 7, "arabic": null, "originality": 8}, "C": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 5, "icons": 6, "texture": 5, "templates": 6, "forms": 3, "arabic": 2, "originality": 5}, "D": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 8, "navigation": 7, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 8, "arabic": null, "originality": 6}}
+--- claude-opus-5-5, USD 0.5083636
+```json
+{
+  "A": {"type": 7, "colour": 7, "layout": 8, "imagery": 7, "clarity": 9, "navigation": 6, "copy": 7, "icons": 7, "texture": 7, "templates": 8, "forms": 7, "arabic": null, "originality": 6},
+  "B": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 6, "icons": 7, "texture": 8, "templates": 7, "forms": 6, "arabic": null, "originality": 6},
+  "C": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 5, "navigation": 6, "copy": 4, "icons": 6, "texture": 5, "templates": 5, "forms": 3, "arabic": 1, "originality": 4},
+  "D": {"type": 6, "colour": 4, "layout": 6, "imagery": 4, "clarity": 5, "navigation": 6, "copy": 6, "icons": 6, "texture": 4, "templates": 5, "forms": 4, "arabic": null, "originality": 3}
+}
+```
+--- claude-opus-5-5, USD 0.011658
+{"A": {"motion": 5}}
+--- claude-opus-5-5, USD 0.0108494
+{"A": {"phone": 5}}
+--- claude-opus-5-5, USD 0.4747716
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 8, "icons": 8, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 7}, "B": {"type": 8, "colour": 8, "layout": 9, "imagery": 7, "clarity": 9, "navigation": 7, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 9, "arabic": null, "originality": 6}, "C": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 6, "copy": 8, "icons": 7, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 8}, "D": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 5, "icons": 5, "texture": 5, "templates": 6, "forms": 3, "arabic": 1, "originality": 4}}
+--- claude-opus-5-5, USD 0.5042716
+{"A": {"type": 7, "colour": 7, "layout": 8, "imagery": 6, "clarity": 9, "navigation": 7, "copy": 8, "icons": 7, "texture": 6, "templates": 8, "forms": 7, "arabic": null, "originality": 6}, "B": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 6, "icons": 7, "texture": 8, "templates": 7, "forms": 5, "arabic": null, "originality": 7}, "C": {"type": 7, "colour": 5, "layout": 6, "imagery": 5, "clarity": 5, "navigation": 6, "copy": 6, "icons": 6, "texture": 5, "templates": 6, "forms": 5, "arabic": null, "originality": 4}, "D": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 4, "icons": 5, "texture": 6, "templates": 6, "forms": 3, "arabic": 2, "originality": 5}}
+--- claude-opus-5-5, USD 0.011294
+{"A": {"motion": 5}}
+--- claude-opus-5-5, USD 0.0122694
+{"A": {"phone": 5}}
+--- claude-opus-5-5, USD 0.47627959999999997
+```json
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 6, "clarity": 8, "navigation": 7, "copy": 7, "icons": 8, "texture": 6, "templates": 8, "forms": 9, "arabic": null, "originality": 5}, "B": {"type": 8, "colour": 7, "layout": 8, "imagery": 6, "clarity": 7, "navigation": 7, "copy": 7, "icons": 8, "texture": 7, "templates": 8, "forms": 7, "arabic": null, "originality": 6}, "C": {"type": 6, "colour": 5, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 6, "icons": 6, "texture": 5, "templates": 5, "forms": 3, "arabic": 1, "originality": 5}, "D": {"type": 8, "colour": 7, "layout": 7, "imagery": 7, "clarity": 7, "navigation": 5, "copy": 7, "icons": 7, "texture": 7, "templates": 7, "forms": 6, "arabic": null, "originality": 7}}
+```
+--- claude-opus-5-5, USD 0.5014836
+```json
+{"A": {"type": 8, "colour": 8, "layout": 9, "imagery": 7, "clarity": 9, "navigation": 7, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 8, "arabic": null, "originality": 7}, "B": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 5, "icons": 6, "texture": 5, "templates": 6, "forms": 2, "arabic": 1, "originality": 5}, "C": {"type": 8, "colour": 6, "layout": 7, "imagery": 6, "clarity": 7, "navigation": 7, "copy": 7, "icons": 7, "texture": 6, "templates": 7, "forms": 6, "arabic": null, "originality": 5}, "D": {"type": 9, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 7, "copy": 7, "icons": 8, "texture": 9, "templates": 8, "forms": 7, "arabic": null, "originality": 8}}
+```
+--- claude-opus-5-5, USD 0.0253876
+{"A": {"motion": 4}}
+--- claude-opus-5-5, USD 0.0246036
+{"A": {"phone": 5}}
+--- claude-opus-5-5, USD 0.4776396
+```json
+{
+  "A": {"type": 8, "colour": 8, "layout": 8, "imagery": 6, "clarity": 7, "navigation": 7, "copy": 7, "icons": 8, "texture": 7, "templates": 8, "forms": 7, "arabic": null, "originality": 7},
+  "B": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 8, "navigation": 7, "copy": 8, "icons": 7, "texture": 6, "templates": 8, "forms": 8, "arabic": null, "originality": 6},
+  "C": {"type": 8, "colour": 8, "layout": 7, "imagery": 8, "clarity": 7, "navigation": 6, "copy": 7, "icons": 7, "texture": 8, "templates": 7, "forms": 7, "arabic": null, "originality": 8},
+  "D": {"type": 6, "colour": 5, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 5, "icons": 6, "texture": 4, "templates": 5, "forms": 3, "arabic": 2, "originality": 5}
+}
+```
+--- claude-opus-5-5, USD 0.5000716000000001
+{"A": {"type": 7, "colour": 6, "layout": 7, "imagery": 5, "clarity": 7, "navigation": 7, "copy": 7, "icons": 7, "texture": 5, "templates": 6, "forms": 6, "arabic": null, "originality": 5},
+"B": {"type": 9, "colour": 8, "layout": 8, "imagery": 7, "clarity": 7, "navigation": 7, "copy": 6, "icons": 7, "texture": 8, "templates": 7, "forms": 6, "arabic": null, "originality": 7},
+"C": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 9, "navigation": 6, "copy": 8, "icons": 7, "texture": 7, "templates": 8, "forms": 8, "arabic": null, "originality": 7},
+"D": {"type": 6, "colour": 5, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 6, "copy": 5, "icons": 6, "texture": 5, "templates": 5, "forms": 3, "arabic": 1, "originality": 5}}
+--- claude-opus-5-5, USD 0.012410000000000001
+{"A": {"motion": 5}}
+--- claude-opus-5-5, USD 0.0110854
+{"A": {"phone": 5}}
+--- claude-opus-5-5, USD 0.4781516
+```json
+{"A": {"type": 6, "colour": 5, "layout": 4, "imagery": 3, "clarity": 5, "navigation": 6, "copy": 4, "icons": 6, "texture": 4, "templates": 5, "forms": 2, "arabic": 1, "originality": 5},
+"B": {"type": 8, "colour": 7, "layout": 8, "imagery": 6, "clarity": 7, "navigation": 7, "copy": 7, "icons": 8, "texture": 7, "templates": 8, "forms": 7, "arabic": null, "originality": 7},
+"C": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 5, "copy": 8, "icons": 8, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 8},
+"D": {"type": 8, "colour": 8, "layout": 9, "imagery": 7, "clarity": 9, "navigation": 8, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 9, "arabic": null, "originality": 6}}
+```
+--- claude-opus-5-5, USD 0.5026236000000001
+{"A": {"type": 7, "colour": 5, "layout": 6, "imagery": 5, "clarity": 6, "navigation": 7, "copy": 7, "icons": 7, "texture": 4, "templates": 6, "forms": 5, "arabic": null, "originality": 4}, "B": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 9, "navigation": 7, "copy": 8, "icons": 7, "texture": 8, "templates": 8, "forms": 7, "arabic": null, "originality": 7}, "C": {"type": 9, "colour": 8, "layout": 8, "imagery": 7, "clarity": 8, "navigation": 8, "copy": 7, "icons": 7, "texture": 8, "templates": 7, "forms": 6, "arabic": null, "originality": 7}, "D": {"type": 6, "colour": 5, "layout": 5, "imagery": 3, "clarity": 6, "navigation": 6, "copy": 5, "icons": 6, "texture": 5, "templates": 5, "forms": 3, "arabic": 2, "originality": 5}}
+--- claude-opus-5-5, USD 0.010978
+{"A": {"motion": 5}}
+--- claude-opus-5-5, USD 0.013697399999999998
+{"A": {"phone": 5}}

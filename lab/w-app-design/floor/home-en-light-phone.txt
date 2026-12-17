@@ -1,0 +1,44 @@
+(node:8665) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+floor of the whole list app-screen home-en-light-phone: fail; ours 5.78; beside 6 references, not seen 0; summaries {"aesthetics":5.2,"usability":6.5,"originality":5} against best {"aesthetics":8.25,"usability":8.67,"originality":7}; cost USD 3.0295900000000002
+  falls short: type 6 < 9
+  falls short: colour 6 < 8
+  falls short: layout 5 < 8
+  falls short: navigation 7 < 8
+  falls short: imagery 5 < 8
+  falls short: interaction 7 < 10
+  falls short: clarity 6 < 9
+  falls short: aesthetics 5.2 < 9.25
+  falls short: usability 6.5 < 9.67
+  falls short: originality 5 < 8
+  not judged: appui-linear:motion
+  not judged: appui-stripe:motion
+  not judged: appui-notion:motion
+  not judged: appui-vercel:motion
+  not judged: appui-mercury:motion
+  not judged: appui-feedbird:motion
+  not judged: ours:speed
+  not judged: appui-linear:speed
+  not judged: appui-stripe:speed
+  not judged: appui-notion:speed
+  not judged: appui-vercel:speed
+  not judged: appui-mercury:speed
+  not judged: appui-feedbird:speed
+  not judged: appui-linear:phone
+  not judged: appui-stripe:phone
+  not judged: appui-notion:phone
+  not judged: appui-vercel:phone
+  not judged: appui-mercury:phone
+  not judged: appui-feedbird:phone
+  note: motion: appui-linear has no recording held
+  note: motion: appui-stripe has no recording held
+  note: motion: appui-notion has no recording held
+  note: motion: appui-vercel has no recording held
+  note: motion: appui-mercury has no recording held
+  note: motion: appui-feedbird has no recording held
+  note: motion: ours holds at 8: 1 dead stop(s)
+  note: speed: ours has no lab figures (none)
+  note: speed: appui-linear has no figures
+  note: speed: appui-stripe has no figures
+  note: speed: appui-notion has no figures
+  note: speed: appui-vercel has no figures

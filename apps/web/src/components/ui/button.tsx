@@ -4,16 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/cn";
 
 const button = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap "
-  + "rounded-xl text-sm font-medium transition-colors min-h-11 px-4 "
+  "press inline-flex items-center justify-center gap-2 whitespace-nowrap "
+  + "rounded-2xl text-sm font-semibold transition-all min-h-11 px-5 "
   + "disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
   { variants: { variant: {
-    solid: "bg-accent text-accent-ink hover:bg-accent/90",
-    quiet: "bg-wash text-ink hover:bg-line",
-    outline: "border border-line bg-card text-ink hover:bg-wash",
-    danger: "bg-bad text-white hover:bg-bad/90",
-    ghost: "text-ink-2 hover:bg-wash" },
-  size: { md: "", sm: "min-h-9 px-3 text-[13px]" } },
+    solid: "bg-accent text-accent-ink hover:-translate-y-0.5 hover:shadow-lg "
+      + "shadow-[inset_0_1px_0_var(--edge-top),"
+      + "0_10px_20px_-12px_var(--color-accent)]",
+    quiet: "bg-sunk text-ink hover:bg-line",
+    outline: "bg-card text-ink shadow-[0_0_0_1px_var(--color-line),"
+      + "inset_0_1px_0_var(--edge-top)] hover:shadow-[0_0_0_1px_"
+      + "var(--color-accent)]",
+    danger: "bg-bad text-accent-ink hover:brightness-110",
+    ghost: "text-ink-2 hover:bg-sunk" },
+  size: { md: "", sm: "min-h-9 px-3.5 text-[13px]" } },
   defaultVariants: { variant: "solid", size: "md" } });
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement>

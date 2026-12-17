@@ -1,0 +1,55 @@
+(node:4940) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+floor of the whole list app-screen home-en-light-desktop: fail; ours 5.67; beside 9 references, not seen 0; summaries {"aesthetics":5.75,"usability":5.5,"originality":3} against best {"aesthetics":8.5,"usability":8,"originality":8}; cost USD 2.7485228
+  falls short: type 6 < 9
+  falls short: colour 6 < 9
+  falls short: layout 6 < 9
+  falls short: navigation 6 < 8
+  falls short: imagery 5 < 8
+  falls short: clarity 5 < 9
+  falls short: aesthetics 5.75 < 9.5
+  falls short: usability 5.5 < 9
+  falls short: originality 3 < 9
+  not judged: ours:motion
+  not judged: app-linear:motion
+  not judged: app-stripe:motion
+  not judged: app-notion:motion
+  not judged: app-vercel:motion
+  not judged: app-mercury:motion
+  not judged: app-arc:motion
+  not judged: app-framer:motion
+  not judged: app-feedbird:motion
+  not judged: app-99dollarsocial:motion
+  not judged: ours:interaction
+  not judged: ours:speed
+  not judged: app-linear:speed
+  not judged: app-stripe:speed
+  not judged: app-notion:speed
+  not judged: app-vercel:speed
+  not judged: app-mercury:speed
+  not judged: app-arc:speed
+  not judged: app-framer:speed
+  not judged: app-feedbird:speed
+  not judged: app-99dollarsocial:speed
+  not judged: ours:phone
+  not judged: app-linear:phone
+  not judged: app-stripe:phone
+  not judged: app-notion:phone
+  not judged: app-vercel:phone
+  not judged: app-mercury:phone
+  not judged: app-arc:phone
+  not judged: app-framer:phone
+  not judged: app-feedbird:phone
+  not judged: app-99dollarsocial:phone
+  note: motion: ours was not measured
+  note: motion: app-linear was not judged
+  note: motion: app-stripe was not judged
+  note: motion: app-notion was not judged
+  note: motion: app-vercel was not judged
+  note: motion: app-mercury was not judged
+  note: motion: app-arc was not judged
+  note: motion: app-framer was not judged
+  note: motion: app-feedbird was not judged
+  note: motion: app-99dollarsocial was not judged
+  note: interaction: ours has no probe facts
+  note: speed: ours has no lab figures (none)

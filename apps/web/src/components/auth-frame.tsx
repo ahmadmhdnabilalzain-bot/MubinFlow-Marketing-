@@ -11,23 +11,23 @@ export async function AuthFrame({ brand, title, lead, children, narrow }:
   const t = await getTranslations("shell");
   const mark = <span aria-hidden className={
     "grid size-9 place-items-center rounded-xl bg-accent font-bold "
-    + "text-accent-ink shadow-sm lg:bg-white/15 lg:backdrop-blur"
+    + "text-accent-ink shadow-sm lg:bg-deep-ink/15 lg:backdrop-blur"
   }>M</span>;
   return <div className="min-h-dvh lg:grid lg:grid-cols-[5fr_6fr]">
     <aside className={
-      "brand-panel hidden flex-col justify-between p-12 text-white lg:flex"
+      "brand-panel hidden flex-col justify-between p-12 text-deep-ink lg:flex"
     }>
       <div className="flex items-center gap-3 text-lg font-semibold">
         {mark}{brand}</div>
       <div>
         <p className="max-w-md text-4xl font-semibold leading-tight "
           >{t("brandLine")}</p>
-        <ul className="mt-8 grid max-w-md gap-3 text-white/90">
+        <ul className="mt-8 grid max-w-md gap-3 text-deep-ink/90">
           {(["point1", "point2", "point3"] as const).map((k) =>
             <li key={k} className="flex items-start gap-3">
               <span aria-hidden className={
                 "mt-0.5 grid size-6 shrink-0 place-items-center "
-                + "rounded-full bg-white/15"
+                + "rounded-full bg-deep-ink/15"
               }><Check size={14} /></span>{t(k)}</li>)}
         </ul>
       </div>

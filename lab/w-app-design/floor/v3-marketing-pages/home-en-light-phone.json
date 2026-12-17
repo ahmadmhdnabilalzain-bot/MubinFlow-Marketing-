@@ -1,0 +1,409 @@
+{
+  "kind": "app-screen",
+  "subject": "home-en-light-phone",
+  "version": "sha256:66e6caa45e282ea3",
+  "judge": "claude-opus-5-5",
+  "costUsd": 2.7413748,
+  "references": [
+    {
+      "id": "app-linear",
+      "scores": {
+        "type": 9,
+        "colour": 8,
+        "layout": 9,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "app-stripe",
+      "scores": {
+        "type": 8,
+        "colour": 9,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 9,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "app-notion",
+      "scores": {
+        "type": 9,
+        "colour": 8,
+        "layout": 9,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "app-vercel",
+      "scores": {
+        "type": 8,
+        "colour": 7,
+        "layout": 7,
+        "navigation": 8,
+        "imagery": 6,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 7,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 6
+    },
+    {
+      "id": "app-mercury",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "app-arc",
+      "scores": {
+        "type": 9,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 9,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 9
+    },
+    {
+      "id": "app-framer",
+      "scores": {
+        "type": 8,
+        "colour": 7,
+        "layout": 8,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "app-feedbird",
+      "scores": {
+        "type": 7,
+        "colour": 6,
+        "layout": 7,
+        "navigation": 8,
+        "imagery": 6,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 5
+    },
+    {
+      "id": "app-99dollarsocial",
+      "scores": {
+        "type": 7,
+        "colour": 7,
+        "layout": 7,
+        "navigation": 8,
+        "imagery": 7,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 9,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 3
+    }
+  ],
+  "notSeen": [],
+  "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": 7,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 4,
+  "aspects": {
+    "copy": {
+      "ours": 4,
+      "refs": {
+        "app-linear": 8,
+        "app-stripe": 8,
+        "app-notion": 9,
+        "app-vercel": 6,
+        "app-mercury": 8,
+        "app-arc": 9,
+        "app-framer": 8,
+        "app-feedbird": 7,
+        "app-99dollarsocial": 7
+      }
+    },
+    "icons": {
+      "ours": 6,
+      "refs": {
+        "app-linear": 9,
+        "app-stripe": 7,
+        "app-notion": 8,
+        "app-vercel": 7,
+        "app-mercury": 7,
+        "app-arc": 7,
+        "app-framer": 7,
+        "app-feedbird": 6,
+        "app-99dollarsocial": 6
+      }
+    },
+    "texture": {
+      "ours": 5,
+      "refs": {
+        "app-linear": 7,
+        "app-stripe": 8,
+        "app-notion": 7,
+        "app-vercel": 6,
+        "app-mercury": 8,
+        "app-arc": 8,
+        "app-framer": 7,
+        "app-feedbird": 5,
+        "app-99dollarsocial": 6
+      }
+    },
+    "templates": {
+      "ours": 5,
+      "refs": {
+        "app-linear": 9,
+        "app-stripe": 8,
+        "app-notion": 8,
+        "app-vercel": 6,
+        "app-mercury": 8,
+        "app-arc": 8,
+        "app-framer": 8,
+        "app-feedbird": 7,
+        "app-99dollarsocial": 7
+      }
+    },
+    "forms": {
+      "ours": 2,
+      "refs": {
+        "app-linear": null,
+        "app-stripe": 8,
+        "app-notion": null,
+        "app-vercel": 6,
+        "app-mercury": 7,
+        "app-arc": null,
+        "app-framer": 6,
+        "app-feedbird": 7,
+        "app-99dollarsocial": null
+      }
+    },
+    "arabic": {
+      "ours": 1,
+      "refs": {
+        "app-linear": null,
+        "app-stripe": null,
+        "app-notion": null,
+        "app-vercel": null,
+        "app-mercury": null,
+        "app-arc": null,
+        "app-framer": null,
+        "app-feedbird": null,
+        "app-99dollarsocial": null
+      }
+    }
+  },
+  "aspectFalls": [
+    {
+      "aspect": "copy",
+      "ours": 4,
+      "floor": 9
+    },
+    {
+      "aspect": "icons",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "aspect": "texture",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "aspect": "templates",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "aspect": "forms",
+      "ours": 2,
+      "floor": 8
+    }
+  ],
+  "liveAbsent": {},
+  "liveGaps": [
+    "ours:motion",
+    "app-linear:motion",
+    "app-stripe:motion",
+    "app-notion:motion",
+    "app-vercel:motion",
+    "app-mercury:motion",
+    "app-arc:motion",
+    "app-framer:motion",
+    "app-feedbird:motion",
+    "app-99dollarsocial:motion",
+    "ours:interaction",
+    "ours:speed",
+    "app-linear:speed",
+    "app-stripe:speed",
+    "app-notion:speed",
+    "app-vercel:speed",
+    "app-mercury:speed",
+    "app-arc:speed",
+    "app-framer:speed",
+    "app-feedbird:speed",
+    "app-99dollarsocial:speed",
+    "ours:phone",
+    "app-linear:phone",
+    "app-stripe:phone",
+    "app-notion:phone",
+    "app-vercel:phone",
+    "app-mercury:phone",
+    "app-arc:phone",
+    "app-framer:phone",
+    "app-feedbird:phone",
+    "app-99dollarsocial:phone"
+  ],
+  "liveExcused": [],
+  "best": {
+    "type": 9,
+    "colour": 9,
+    "layout": 9,
+    "navigation": 8,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 9,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 5.75,
+      "usability": 6,
+      "originality": 4
+    },
+    "best": {
+      "aesthetics": 8.5,
+      "usability": 8.5,
+      "originality": 9
+    }
+  },
+  "oursOverall": 5.83,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "colour",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "layout",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "navigation",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "criterion": "clarity",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 5.75,
+      "floor": 9.5
+    },
+    {
+      "criterion": "usability",
+      "ours": 6,
+      "floor": 9.5
+    },
+    {
+      "criterion": "originality",
+      "ours": 4,
+      "floor": 10
+    }
+  ],
+  "skipped": [
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "notes": [
+    "motion: ours was not measured",
+    "motion: app-linear was not judged",
+    "motion: app-stripe was not judged",
+    "motion: app-notion was not judged",
+    "motion: app-vercel was not judged",
+    "motion: app-mercury was not judged",
+    "motion: app-arc was not judged",
+    "motion: app-framer was not judged",
+    "motion: app-feedbird was not judged",
+    "motion: app-99dollarsocial was not judged",
+    "interaction: ours has no probe facts",
+    "speed: ours has no lab figures (none)"
+  ],
+  "outcome": "fail",
+  "at": "2026-12-17T19:28:58.765Z"
+}

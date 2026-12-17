@@ -14,7 +14,7 @@ const QUICK = ["femaleVoice", "maleVoice", "music", "colour", "words",
 export async function Unpaid({ month }: { month: string }) {
   const t = await getTranslations("me.revise");
   return <p className={
-    "mt-3 flex items-start gap-2 rounded-xl bg-wash p-4 text-sm"
+    "mt-3 flex items-start gap-2 rounded-xl bg-sunk p-4 text-sm"
   }><LockKeyhole size={16} aria-hidden className="mt-0.5" />
     {t("unpaid", { month })}</p>;
 }
@@ -34,7 +34,7 @@ export async function Revise({ view, post, action, to }: {
     <details className="group" open={left.minor > 0}>
       <summary className={"flex min-h-11 cursor-pointer items-center "
         + "gap-2 rounded-xl px-3 text-sm font-medium text-ink-2 "
-        + "hover:bg-wash"}><Wrench size={16} aria-hidden />
+        + "hover:bg-sunk"}><Wrench size={16} aria-hidden />
         {t("minor")} <span data-testid="minor-left"
           className="ms-auto text-xs">{t("left", { n: left.minor })}
         </span></summary>
@@ -57,7 +57,7 @@ export async function Revise({ view, post, action, to }: {
     <details className="group">
       <summary className={"flex min-h-11 cursor-pointer items-center "
         + "gap-2 rounded-xl px-3 text-sm font-medium text-ink-2 "
-        + "hover:bg-wash"}><RefreshCw size={16} aria-hidden />
+        + "hover:bg-sunk"}><RefreshCw size={16} aria-hidden />
         {t("full")} <span data-testid="full-left"
           className="ms-auto text-xs">{t("fullLeft", { n: left.full,
             of: left.pieces })}</span></summary>

@@ -48,7 +48,7 @@ export async function NoteView({ note }: { note: FiguresView["note"] }) {
           <Badge>{t(`learning.${f.strength}`)}</Badge>
           <span className="text-xs text-ink-2">{t("learning.rests",
             { n: f.posts })}</span></div>
-        <p className="mt-1 text-sm">{f.says}</p></li>)}
+        <p dir="auto" className="mt-1 text-sm">{f.says}</p></li>)}
     </ul></Card>;
 }
 
@@ -60,22 +60,28 @@ export async function AlarmsView({ alarms, operator }:
   if (alarms.length === 0) {
     return <Empty compact Icon={Inbox} title={t("alarms.none")} />;
   }
-  return <ul className="grid gap-3">{alarms.map((a) =>
-    <li key={`${a.kind}/${a.subject}`}><Card data-testid="alarm"
-      data-open={a.open}>
+  return <ol className="relative grid gap-6 ps-7 before:absolute
+    before:inset-y-2 before:start-[.6rem] before:w-px before:bg-line">
+    {alarms.map((a) => <li key={`${a.kind}/${a.subject}`}
+      data-testid="alarm" data-open={a.open} className="relative">
+      <span aria-hidden className={`absolute -start-[1.65rem] top-1.5
+        size-3.5 rounded-full ring-4 ring-[var(--ground)] ${a.open
+        ? "bg-deep-glow shadow-[0_0_0_2px_var(--color-accent)]"
+        : "bg-ink-3"}`} />
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={a.open ? "warn" : "accent"}>
           {t(`alarms.kind.${a.kind}`)}</Badge>
-        <span className="text-xs text-ink-2">
-          {dateTime(locale, a.raisedAt)}</span>
+        <time className="text-xs text-ink-2">
+          {dateTime(locale, a.raisedAt)}</time>
         {operator && a.escalated ? <Badge tone="bad">
           {t("alarms.escalated")}</Badge> : null}</div>
-      <p className="mt-2 text-sm">{a.words}</p>
-      <p className="mt-2 text-sm text-ink-2"><strong>
-        {t("alarms.doing")}: </strong>{a.answer
+      <p dir="auto" className="mt-2 max-w-2xl">{a.words}</p>
+      <p className="mt-1 max-w-2xl text-sm text-ink-2"><strong>
+        {t("alarms.doing")}: </strong><span dir="auto">{a.answer
         ? `${t(`alarms.${a.answer.kind}`)}: ${a.answer.words}`
-        : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}</p>
+        : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}
+      </span></p>
       {operator && a.figures ? <p lang="en" dir="ltr"
         className="mt-1 text-xs text-ink-2">{a.figures}</p> : null}
-    </Card></li>)}</ul>;
+    </li>)}</ol>;
 }

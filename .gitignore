@@ -55,3 +55,10 @@ lab/w-app-visual-2/shots/
 
 # w-hx study: rival media stay private (4mg, 4nx); the lists are committed.
 lab/w-hx-*/shots/
+
+# w-app-design: captured references stay in the private repository
+# (LEDGER 4mg, 4nx); their hashes are in lab/w-app-design/*.sha256.
+lab/w-app-design/refs/
+lab/w-app-design/ui/
+lab/w-app-design/ui-pick/
+lab/w-app-design/live/**/*.webm

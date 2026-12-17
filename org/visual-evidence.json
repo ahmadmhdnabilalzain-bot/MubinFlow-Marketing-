@@ -19371,6 +19371,2318 @@
      "load."
     ]
    }
+  },
+  {
+   "id": "app-linear",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://linear.app",
+   "pictures": [
+    "lab/w-app-design/refs/linear-home/desktop-first.png",
+    "lab/w-app-design/refs/linear-home/desktop-full.png",
+    "lab/w-app-design/refs/linear-home/phone-first.png",
+    "lab/w-app-design/refs/linear-home/phone-full.png",
+    "lab/w-app-design/refs/linear-pricing/desktop-first.png",
+    "lab/w-app-design/refs/linear-pricing/desktop-full.png",
+    "lab/w-app-design/refs/linear-pricing/phone-first.png",
+    "lab/w-app-design/refs/linear-pricing/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://linear.app",
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-home/desktop-full.png",
+      "lab/w-app-design/refs/linear-home/phone-first.png",
+      "lab/w-app-design/refs/linear-home/phone-full.png"
+     ]
+    },
+    {
+     "label": "pricing",
+     "kind": "pricing",
+     "url": "https://linear.app",
+     "pictures": [
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-full.png",
+      "lab/w-app-design/refs/linear-pricing/phone-first.png",
+      "lab/w-app-design/refs/linear-pricing/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: Linear – Plan, build, and review software",
+      "description: Linear is the product development system for "
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-full.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 372 KB",
+      "11 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"Inter Variable\",",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":413},{\"px\":9999,\"n\":"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #08090a, #ffffff, #f7f8f8",
+      "accent: #5e6ad2"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-full.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 8819 px tall",
+      "11 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 372 KB",
+      "11 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-full.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 372 KB",
+      "11 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-full.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 372 KB",
+      "11 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/desktop-first.png",
+      "lab/w-app-design/refs/linear-pricing/desktop-first.png",
+      "lab/w-app-design/refs/linear-home/phone-first.png",
+      "lab/w-app-design/refs/linear-home/phone-full.png",
+      "lab/w-app-design/refs/linear-pricing/phone-first.png",
+      "lab/w-app-design/refs/linear-pricing/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 9",
+      "header text: Product Resources Customers Pricing Now Conta"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/linear-home/phone-first.png",
+      "lab/w-app-design/refs/linear-home/phone-full.png",
+      "lab/w-app-design/refs/linear-pricing/phone-first.png",
+      "lab/w-app-design/refs/linear-pricing/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 9495 px tall at 390",
+      "13 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-stripe",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://stripe.com",
+   "pictures": [
+    "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+    "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+    "lab/w-app-design/refs/stripe-billing/phone-first.png",
+    "lab/w-app-design/refs/stripe-billing/phone-full.png",
+    "lab/w-app-design/refs/stripe-payments/desktop-first.png",
+    "lab/w-app-design/refs/stripe-payments/desktop-full.png",
+    "lab/w-app-design/refs/stripe-payments/phone-first.png",
+    "lab/w-app-design/refs/stripe-payments/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "billing",
+     "kind": "home",
+     "url": "https://stripe.com",
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+      "lab/w-app-design/refs/stripe-billing/phone-first.png",
+      "lab/w-app-design/refs/stripe-billing/phone-full.png"
+     ]
+    },
+    {
+     "label": "payments",
+     "kind": "payments",
+     "url": "https://stripe.com",
+     "pictures": [
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-full.png",
+      "lab/w-app-design/refs/stripe-payments/phone-first.png",
+      "lab/w-app-design/refs/stripe-payments/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: Stripe Billing | Recurring Payments & Subscription ",
+      "description: Power your subscriptions with Stripe Billing."
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 1839 KB",
+      "15 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"sohne-var\",\"fami",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":914},{\"px\":6,\"n\":101"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #ffffff, #f8fafd, #50617a",
+      "accent: #533afd"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 10724 px tall",
+      "15 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 1839 KB",
+      "15 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 1839 KB",
+      "15 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-full.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 1839 KB",
+      "15 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/desktop-first.png",
+      "lab/w-app-design/refs/stripe-payments/desktop-first.png",
+      "lab/w-app-design/refs/stripe-billing/phone-first.png",
+      "lab/w-app-design/refs/stripe-billing/phone-full.png",
+      "lab/w-app-design/refs/stripe-payments/phone-first.png",
+      "lab/w-app-design/refs/stripe-payments/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 8",
+      "header text: Products Solutions Developers Resources Prici"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/stripe-billing/phone-first.png",
+      "lab/w-app-design/refs/stripe-billing/phone-full.png",
+      "lab/w-app-design/refs/stripe-payments/phone-first.png",
+      "lab/w-app-design/refs/stripe-payments/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 14267 px tall at 390",
+      "28 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-notion",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://www.notion.com",
+   "pictures": [
+    "lab/w-app-design/refs/notion-home/desktop-first.png",
+    "lab/w-app-design/refs/notion-home/desktop-full.png",
+    "lab/w-app-design/refs/notion-home/phone-first.png",
+    "lab/w-app-design/refs/notion-home/phone-full.png",
+    "lab/w-app-design/refs/notion-product/desktop-first.png",
+    "lab/w-app-design/refs/notion-product/desktop-full.png",
+    "lab/w-app-design/refs/notion-product/phone-first.png",
+    "lab/w-app-design/refs/notion-product/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://www.notion.com",
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-home/desktop-full.png",
+      "lab/w-app-design/refs/notion-home/phone-first.png",
+      "lab/w-app-design/refs/notion-home/phone-full.png"
+     ]
+    },
+    {
+     "label": "product",
+     "kind": "product",
+     "url": "https://www.notion.com",
+     "pictures": [
+      "lab/w-app-design/refs/notion-product/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-full.png",
+      "lab/w-app-design/refs/notion-product/phone-first.png",
+      "lab/w-app-design/refs/notion-product/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: A shared brain for your team and agents | Notion",
+      "description: Notion is where your company’s knowledge and "
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-full.png",
+      "lab/w-app-design/refs/notion-product/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 2625 KB",
+      "8 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"Die Grotesk\",\"fa",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":743},{\"px\":8,\"n\":273"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #ffffff, #000000, #f6f5f4",
+      "accent: none read"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-full.png",
+      "lab/w-app-design/refs/notion-product/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 4820 px tall",
+      "8 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 2625 KB",
+      "8 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-full.png",
+      "lab/w-app-design/refs/notion-product/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 2625 KB",
+      "8 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-full.png",
+      "lab/w-app-design/refs/notion-product/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 2625 KB",
+      "8 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/desktop-first.png",
+      "lab/w-app-design/refs/notion-product/desktop-first.png",
+      "lab/w-app-design/refs/notion-home/phone-first.png",
+      "lab/w-app-design/refs/notion-home/phone-full.png",
+      "lab/w-app-design/refs/notion-product/phone-first.png",
+      "lab/w-app-design/refs/notion-product/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 1",
+      "header text: See this page in your preferred language. Cha"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/notion-home/phone-first.png",
+      "lab/w-app-design/refs/notion-home/phone-full.png",
+      "lab/w-app-design/refs/notion-product/phone-first.png",
+      "lab/w-app-design/refs/notion-product/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 4604 px tall at 390",
+      "7 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-vercel",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://vercel.com",
+   "pictures": [
+    "lab/w-app-design/refs/vercel-home/desktop-first.png",
+    "lab/w-app-design/refs/vercel-home/desktop-full.png",
+    "lab/w-app-design/refs/vercel-home/phone-first.png",
+    "lab/w-app-design/refs/vercel-home/phone-full.png",
+    "lab/w-app-design/refs/vercel-templates/desktop-first.png",
+    "lab/w-app-design/refs/vercel-templates/desktop-full.png",
+    "lab/w-app-design/refs/vercel-templates/phone-first.png",
+    "lab/w-app-design/refs/vercel-templates/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://vercel.com",
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-home/desktop-full.png",
+      "lab/w-app-design/refs/vercel-home/phone-first.png",
+      "lab/w-app-design/refs/vercel-home/phone-full.png"
+     ]
+    },
+    {
+     "label": "templates",
+     "kind": "templates",
+     "url": "https://vercel.com",
+     "pictures": [
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-full.png",
+      "lab/w-app-design/refs/vercel-templates/phone-first.png",
+      "lab/w-app-design/refs/vercel-templates/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: Agentic Infrastructure - Vercel",
+      "description: The autonomous stack for every app and agent."
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-full.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 2501 KB",
+      "9 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"GeistSans\",\"fami",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":387},{\"px\":33554400,"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #171717, #f9f9f9, #fafafa",
+      "accent: #0072f5"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-full.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 5930 px tall",
+      "9 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 2501 KB",
+      "9 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-full.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 2501 KB",
+      "9 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-full.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 2501 KB",
+      "9 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/desktop-first.png",
+      "lab/w-app-design/refs/vercel-templates/desktop-first.png",
+      "lab/w-app-design/refs/vercel-home/phone-first.png",
+      "lab/w-app-design/refs/vercel-home/phone-full.png",
+      "lab/w-app-design/refs/vercel-templates/phone-first.png",
+      "lab/w-app-design/refs/vercel-templates/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 30",
+      "header text: Products Resources Enterprise Pricing Get a D"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/vercel-home/phone-first.png",
+      "lab/w-app-design/refs/vercel-home/phone-full.png",
+      "lab/w-app-design/refs/vercel-templates/phone-first.png",
+      "lab/w-app-design/refs/vercel-templates/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 6921 px tall at 390",
+      "10 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-mercury",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://mercury.com",
+   "pictures": [
+    "lab/w-app-design/refs/mercury-home/desktop-first.png",
+    "lab/w-app-design/refs/mercury-home/desktop-full.png",
+    "lab/w-app-design/refs/mercury-home/phone-first.png",
+    "lab/w-app-design/refs/mercury-home/phone-full.png",
+    "lab/w-app-design/refs/mercury-pricing/desktop-first.png",
+    "lab/w-app-design/refs/mercury-pricing/desktop-full.png",
+    "lab/w-app-design/refs/mercury-pricing/phone-first.png",
+    "lab/w-app-design/refs/mercury-pricing/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://mercury.com",
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-home/desktop-full.png",
+      "lab/w-app-design/refs/mercury-home/phone-first.png",
+      "lab/w-app-design/refs/mercury-home/phone-full.png"
+     ]
+    },
+    {
+     "label": "pricing",
+     "kind": "pricing",
+     "url": "https://mercury.com",
+     "pictures": [
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-full.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-first.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: Online Business Banking For Startups, Small Busines",
+      "description: Everything you do with money. All in one plac"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-full.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 4521 KB",
+      "14 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"arcadia\",\"famili",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":734},{\"px\":12,\"n\":28"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #171721, #ededf3, #c3c3cc",
+      "accent: #5266eb"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-full.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 11697 px tall",
+      "14 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 4521 KB",
+      "14 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-full.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 4521 KB",
+      "14 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-full.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 4521 KB",
+      "14 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/desktop-first.png",
+      "lab/w-app-design/refs/mercury-pricing/desktop-first.png",
+      "lab/w-app-design/refs/mercury-home/phone-first.png",
+      "lab/w-app-design/refs/mercury-home/phone-full.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-first.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 0",
+      "header text: the capture holds no manifest for this page"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/mercury-home/phone-first.png",
+      "lab/w-app-design/refs/mercury-home/phone-full.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-first.png",
+      "lab/w-app-design/refs/mercury-pricing/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 15192 px tall at 390",
+      "22 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-arc",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://arc.net",
+   "pictures": [
+    "lab/w-app-design/refs/arc-home/desktop-first.png",
+    "lab/w-app-design/refs/arc-home/desktop-full.png",
+    "lab/w-app-design/refs/arc-home/phone-first.png",
+    "lab/w-app-design/refs/arc-home/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://arc.net",
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png",
+      "lab/w-app-design/refs/arc-home/desktop-full.png",
+      "lab/w-app-design/refs/arc-home/phone-first.png",
+      "lab/w-app-design/refs/arc-home/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: A farewell to Arc",
+      "description: Arc is sunsetting on December 22, 2026. What "
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 1791 KB",
+      "10 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"Exposure VAR\",\"f",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":346},{\"px\":8,\"n\":105"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #ffffff, #000000, #0b0b0b",
+      "accent: #ffa832"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 6102 px tall",
+      "10 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 1791 KB",
+      "10 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 1791 KB",
+      "10 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 1791 KB",
+      "10 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/desktop-first.png",
+      "lab/w-app-design/refs/arc-home/phone-first.png",
+      "lab/w-app-design/refs/arc-home/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 0",
+      "header text: the capture holds no manifest for this page"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/arc-home/phone-first.png",
+      "lab/w-app-design/refs/arc-home/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 7252 px tall at 390",
+      "14 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-framer",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://www.framer.com",
+   "pictures": [
+    "lab/w-app-design/refs/framer-home/desktop-first.png",
+    "lab/w-app-design/refs/framer-home/desktop-full.png",
+    "lab/w-app-design/refs/framer-home/phone-first.png",
+    "lab/w-app-design/refs/framer-home/phone-full.png",
+    "lab/w-app-design/refs/framer-pricing/desktop-first.png",
+    "lab/w-app-design/refs/framer-pricing/desktop-full.png",
+    "lab/w-app-design/refs/framer-pricing/phone-first.png",
+    "lab/w-app-design/refs/framer-pricing/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://www.framer.com",
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-home/desktop-full.png",
+      "lab/w-app-design/refs/framer-home/phone-first.png",
+      "lab/w-app-design/refs/framer-home/phone-full.png"
+     ]
+    },
+    {
+     "label": "pricing",
+     "kind": "pricing",
+     "url": "https://www.framer.com",
+     "pictures": [
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-full.png",
+      "lab/w-app-design/refs/framer-pricing/phone-first.png",
+      "lab/w-app-design/refs/framer-pricing/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: Framer: Free website builder and AI design agent",
+      "description: The free website builder with a design agent "
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-full.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight 6680 KB",
+      "15 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {\"headings\":{\"family\":\"GT Walsheim Medi",
+      "corner radius: {\"common\":[{\"px\":0,\"n\":1034},{\"px\":8,\"n\":22"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: #000000, #ffffff, #111111",
+      "accent: #0099ff"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-full.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page 12438 px tall",
+      "15 sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight 6680 KB",
+      "15 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-full.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight 6680 KB",
+      "15 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-full.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight 6680 KB",
+      "15 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/desktop-first.png",
+      "lab/w-app-design/refs/framer-pricing/desktop-first.png",
+      "lab/w-app-design/refs/framer-home/phone-first.png",
+      "lab/w-app-design/refs/framer-home/phone-full.png",
+      "lab/w-app-design/refs/framer-pricing/phone-first.png",
+      "lab/w-app-design/refs/framer-pricing/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 0",
+      "header text: the capture holds no manifest for this page"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-design/refs/framer-home/phone-first.png",
+      "lab/w-app-design/refs/framer-home/phone-full.png",
+      "lab/w-app-design/refs/framer-pricing/phone-first.png",
+      "lab/w-app-design/refs/framer-pricing/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page 12080 px tall at 390",
+      "13 sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-feedbird",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://feedbird.com",
+   "pictures": [
+    "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png",
+    "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png",
+    "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-first.png",
+    "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "plan builder",
+     "kind": "home",
+     "url": "https://feedbird.com",
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-first.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: the capture holds no manifest for this page",
+      "description: the capture holds no manifest for this page"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {}",
+      "corner radius: {}"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: the capture holds no manifest for this p",
+      "accent: none read"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page ? px tall",
+      "? sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/desktop-first.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-first.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 0",
+      "header text: the capture holds no manifest for this page"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-first.png",
+      "lab/w-app-visual-2/rivals/feedbird.com-pricing/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page ? px tall at 390",
+      "? sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "app-99dollarsocial",
+   "source": "app",
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://99dollarsocial.com",
+   "pictures": [
+    "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png",
+    "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png",
+    "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-first.png",
+    "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-full.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "plan card",
+     "kind": "home",
+     "url": "https://99dollarsocial.com",
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-first.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-full.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png"
+     ],
+     "notes": [
+      "headline and calls to action",
+      "title: the capture holds no manifest for this page",
+      "description: the capture holds no manifest for this page"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png"
+     ],
+     "notes": [
+      "pictures and product shots down the page",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png"
+     ],
+     "notes": [
+      "type scale and pairing",
+      "fonts as computed: {}",
+      "corner radius: {}"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png"
+     ],
+     "notes": [
+      "palette and surface colours",
+      "palette by share: the capture holds no manifest for this p",
+      "accent: none read"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png"
+     ],
+     "notes": [
+      "grid, rhythm and density",
+      "desktop page ? px tall",
+      "? sections at 1440 wide"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png"
+     ],
+     "notes": [
+      "icon style and use",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png"
+     ],
+     "notes": [
+      "surface, depth, glow, grain",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-full.png"
+     ],
+     "notes": [
+      "repeated cards and sections",
+      "page weight ? KB",
+      "0 measured sections"
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/desktop-first.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-first.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-full.png"
+     ],
+     "notes": [
+      "header and phone navigation",
+      "header links: 0",
+      "header text: the capture holds no manifest for this page"
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-first.png",
+      "lab/w-app-visual-2/rivals/99dollarsocial.com/phone-full.png"
+     ],
+     "notes": [
+      "the page at 390 wide",
+      "phone page ? px tall at 390",
+      "? sections on the phone"
+     ]
+    },
+    "forms": {
+     "absent": "no form among the captured public pages"
+    },
+    "arabic": {
+     "absent": "English-only public pages; no Arabic or RTL view"
+    },
+    "motion": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "interaction": {
+     "absent": "captured as still pictures; no recording was made"
+    },
+    "speed": {
+     "absent": "captured as still pictures; no recording was made"
+    }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "appui-linear",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://linear.app",
+   "pictures": [
+    "lab/w-app-design/ui-pick/linear/1.png",
+    "lab/w-app-design/ui-pick/linear/2.png",
+    "lab/w-app-design/ui-pick/linear/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://linear.app",
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-stripe",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://stripe.com/billing",
+   "pictures": [
+    "lab/w-app-design/ui-pick/stripe/1.png",
+    "lab/w-app-design/ui-pick/stripe/2.png",
+    "lab/w-app-design/ui-pick/stripe/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://stripe.com/billing",
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-notion",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://www.notion.com/product",
+   "pictures": [
+    "lab/w-app-design/ui-pick/notion/1.png",
+    "lab/w-app-design/ui-pick/notion/2.png",
+    "lab/w-app-design/ui-pick/notion/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://www.notion.com/product",
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-vercel",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://vercel.com/templates",
+   "pictures": [
+    "lab/w-app-design/ui-pick/vercel/1.png",
+    "lab/w-app-design/ui-pick/vercel/2.png",
+    "lab/w-app-design/ui-pick/vercel/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://vercel.com/templates",
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-mercury",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://mercury.com",
+   "pictures": [
+    "lab/w-app-design/ui-pick/mercury/1.png",
+    "lab/w-app-design/ui-pick/mercury/2.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://mercury.com",
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-feedbird",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://feedbird.com/pricing",
+   "pictures": [
+    "lab/w-app-design/ui-pick/feedbird/1.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://feedbird.com/pricing",
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
   }
- ]
+ ],
+ "notSeenUi": {
+  "arc": "no product screen on its public page (black video frames)",
+  "framer": "one video still under a consent banner; no clean crop",
+  "99dollarsocial": "its pages show the posts it makes, not a UI"
+ }
 }

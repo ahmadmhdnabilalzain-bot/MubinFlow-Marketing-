@@ -5,6 +5,7 @@ import { Button } from "../../../components/ui/button";
 import { Bot, MessagesSquare, Paperclip } from "lucide-react";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { pageTitle } from "../../../lib/page-title";
 import { viewChat } from "../../../server/chat";
 import { requireClientPerson } from "../../../server/seat";
@@ -23,10 +24,9 @@ export default async function Chat({ searchParams }: {
   const view = await viewChat(seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === "website").at(-1);
-  return <div className="rise">
-    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
-    <p className="mt-1 text-ink-2">{t("lead")}</p>
-    <div className="mt-4"><Notice q={q} /></div>
+  return <div className="stagger mx-auto max-w-3xl">
+    <ScreenHero art="ribbon" title={t("title")} lead={t("lead")} />
+    <Notice q={q} />
     {!view ? (website ? <Card data-testid="chat-none">
       <form action={startChat} className="grid gap-3">
         <input type="hidden" name="order" value={website.id} />
@@ -35,19 +35,24 @@ export default async function Chat({ searchParams }: {
       </form></Card> : <Empty Icon={MessagesSquare} testId="chat-none"
       title={t("noOrderTitle")} lead={t("noOrder")} />)
       : <div className="grid gap-3">
-      <ol className="grid gap-3" data-testid="chat-turns">
+      <ol className="grid gap-5" data-testid="chat-turns">
         {view.turns.map((x, i) => {
           const agent = x.from === "agent";
-          return <li key={i} className={"flex flex-col gap-1 "
-            + (agent ? "me-10 items-start" : "ms-10 items-end")}>
-            <span className={"flex items-center gap-1.5 text-xs "
-              + "font-medium text-ink-3"}>
-              {agent ? <Bot size={14} aria-hidden /> : null}
-              {agent ? t("agent") : t("you")}</span>
-            <p dir="auto" className={"max-w-full whitespace-pre-line "
-              + "rounded-2xl px-4 py-3 "
-              + (agent ? "rounded-ss-md bg-wash"
-                : "rounded-se-md bg-accent-wash")}>{x.text}</p>
+          return <li key={i} className={"flex items-end gap-2.5 "
+            + (agent ? "me-8 sm:me-16" : "ms-8 flex-row-reverse sm:ms-16")}>
+            <span aria-hidden className={"grid size-8 shrink-0 "
+              + "place-items-center rounded-full text-xs font-semibold "
+              + (agent ? "chip" : "bg-ink text-paper")}>
+              {agent ? <Bot size={16} /> : t("you").slice(0, 1)}</span>
+            <div className={"flex min-w-0 flex-col gap-1 "
+              + (agent ? "items-start" : "items-end")}>
+              <span className="text-xs font-medium text-ink-3">
+                {agent ? t("agent") : t("you")}</span>
+              <p dir="auto" className={"max-w-full whitespace-pre-line "
+                + "rounded-3xl px-4 py-3 shadow-sm "
+                + (agent ? "rounded-es-lg surface"
+                  : "rounded-ee-lg bg-accent text-accent-ink")}>
+                {x.text}</p></div>
           </li>;
         })}
       </ol>

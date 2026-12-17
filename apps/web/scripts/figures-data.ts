@@ -82,7 +82,10 @@ export function postRecords(t: string) {
 
 const VERDICTS = ["ahead", "as-expected", "behind", "too-few-to-judge"];
 export function judgements() {
-  return Array.from({ length: 12 }, (_, i) => i + 1).map((p) => {
+  // A judgement is made on the 72 hour reading, so only a post whose
+  // 72 hours have passed (posted two days apart, from the second back)
+  // has one.
+  return Array.from({ length: 11 }, (_, i) => i + 2).map((p) => {
     const verdict = VERDICTS[p % 4] as string;
     const few = verdict === "too-few-to-judge";
     return { client: CLIENT, post: id(p), platform: "instagram",

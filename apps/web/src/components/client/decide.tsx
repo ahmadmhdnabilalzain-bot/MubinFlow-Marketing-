@@ -15,7 +15,7 @@ export async function NoBox({ about, to }: { about: About; to: string }) {
   return <details className="group mt-3">
     <summary className={
       "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl "
-      + "px-3 text-sm font-medium text-ink-2 hover:bg-wash"
+      + "px-3 text-sm font-medium text-ink-2 hover:bg-sunk"
     }><MessageSquareWarning size={16} aria-hidden />{t("no")}</summary>
     <form action={sayNo} className="mt-2 grid gap-2">
       <input type="hidden" name="type" value={about.type} />

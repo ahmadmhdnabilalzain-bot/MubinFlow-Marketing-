@@ -51,7 +51,7 @@ export default async function Checkout({ params, searchParams }: {
     {w.provider === "stripe" ? <p className="text-xs text-ink-3"
       data-testid="provider">{t("provider.stripe")}</p> : null}
     {order?.notices.map((n, i) => <p key={i} role="status"
-      className="rounded-xl bg-wash px-4 py-3 text-sm">{n.text}</p>)}
+      className="rounded-xl bg-sunk px-4 py-3 text-sm">{n.text}</p>)}
     {study && fee !== null ? <StudyFee client={client} order={study}
       fee={w.showAed(fee)} /> : null}
     {progress ? <Progress p={progress} /> : null}
@@ -68,7 +68,7 @@ export default async function Checkout({ params, searchParams }: {
       </p>)}
       {names.map((n) => <button key={n} name="tier" value={n}
         className={"min-h-11 rounded-xl border border-line px-3 "
-          + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}
+          + "text-start hover:bg-sunk"}>{t(`tier.${n}` as never)}
       </button>)}
     </form>}</Card>
     {order ? <Card data-testid="order">

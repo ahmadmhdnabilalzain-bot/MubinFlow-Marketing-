@@ -13,7 +13,7 @@ export function Meter({ label, used, limit, tone, shown }: {
     </div>
     <div role="meter" aria-label={label} aria-valuemin={0}
       aria-valuemax={limit} aria-valuenow={used}
-      className="mt-1 h-2 overflow-hidden rounded-full bg-wash">
+      className="mt-1 h-2 overflow-hidden rounded-full bg-sunk">
       <div className={cn("h-full rounded-full", tone === "ok"
         ? "bg-accent" : tone === "warn" ? "bg-warn" : "bg-bad")}
       style={{ width: `${pct}%` }} />

@@ -29,7 +29,9 @@ const { dismissConsent } = layout;
 const host = new URL(url).hostname.toLowerCase();
 const hosts = [host, host.replace(/^www\./, ''),
   `www.${host.replace(/^www\./, '')}`];
-const o = a.includes('--local') ? { allowLocal: true } : {};
+const dm = a.indexOf('--demo-signin');
+const o = { ...(a.includes('--local') ? { allowLocal: true } : {}),
+  ...(dm >= 0 ? { demoSignIn: a[dm + 1] } : {}) };
 const gate = gateM.makeGate();
 
 async function openAt(l, size) {
@@ -124,7 +126,10 @@ register();
 const l = await scene.lockedBrowser(o);
 const facts = { url, readOn: new Date().toISOString().slice(0, 10) };
 try {
-  const no = await steps.robotsVerdict(l, o, url, hosts, gate, 30000);
+  // Our own demo app (local, signed in as a made-up person) is not a
+  // site to ask robots.txt about; any other address is refused first.
+  const no = o.demoSignIn ? null
+    : await steps.robotsVerdict(l, o, url, hosts, gate, 30000);
   if (no !== null) throw new Error(no);
   await desktop(l, facts);
   await phone(l, facts);

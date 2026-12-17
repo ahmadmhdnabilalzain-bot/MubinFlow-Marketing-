@@ -14,6 +14,14 @@ describe("what a client may read", () => {
     expect(out).not.toMatch(/rival/i);
     expect(out).toContain("a similar business");
   });
+  it("shows no handle and no internal note about a rival", () => {
+    const t = "We moved the next reel to the evening. Do not copy "
+      + "@rivalbakes.";
+    const out = scrubForClient(t, ["rivalbakes"]);
+    expect(out).toBe("We moved the next reel to the evening.");
+    expect(scrubForClient("Reach rose, unlike @rivalbakes.",
+      ["rivalbakes"])).toBe("Reach rose, unlike a similar business.");
+  });
   it("drops a sentence that says how the work was made (4bn)", () => {
     const t = "Reach rose. Seven agents worked on this. It cost us AED 40. "
       + "Machine time was 12 minutes. Visits held.";

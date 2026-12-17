@@ -200,6 +200,10 @@
       "plan": "My plan and prices",
       "orders": "Orders and invoices",
       "hello": "Welcome, {name}",
+      "reviewNow": "Review now",
+      "nextUp": "Next for your approval",
+      "open": "Open",
+      "ofSix": "of 6 steps",
       "clear": "Everything is on track. Nothing needs you right now."
     },
     "setup": {
@@ -463,6 +467,7 @@
         "notRead": "Not read",
         "none": "Every day in this period was read."
       },
+      "morePosts": "Show {n} more posts",
       "notGiven": "Not given by the platform",
       "mark": {
         "1h": "1 hour",
@@ -576,6 +581,7 @@
       "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total",
+      "means": "What this means",
       "seoNote": "SEO: Ranking in",
       "seoMore": "Google search results.",
       "geoNote": "GEO: Being named in the",
@@ -599,6 +605,7 @@
         "piece": "{present} on {platform}",
         "pieceSeconds": "{present} on {platform}, {n} seconds",
         "boosting": "Boosting of published pieces",
+        "seoGeo": "SEO, GEO, AEO, AIO and SXO",
         "study": "Study of your business and its recommendation"
       }
     },
@@ -613,6 +620,13 @@
       "yours": "Your tier",
       "perPackage": "for one package",
       "version": "From recommendation {n}",
+      "viz": {
+        "spend": "Where one package goes",
+        "timeline": "Where your order stands",
+        "chosen": "Chosen",
+        "payment": "Payment",
+        "month": "Your month"
+      },
       "orderState": {
         "awaiting-payment": "Waiting for payment",
         "payment-failed": "Payment did not go through",

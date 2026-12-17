@@ -12,6 +12,7 @@ import {
 } from "../../site-look/src/session";
 import { signInWall, WALL_WORDS } from "../../site-look/src/wall";
 import type { Gate } from "./gate";
+import { demoSignIn } from "./demo-signin";
 import { followLang } from "./lang";
 import { LCP_SCRIPT } from "./measures";
 import type { CaptureOptions } from "./types";
@@ -89,6 +90,7 @@ export async function openPage(l: Locked, o: CaptureOptions, url: string,
   await context.addInitScript("window.__name = window.__name2 = "
     + "(f) => f;");
   await context.addInitScript(LCP_SCRIPT);
+  await demoSignIn(context, url, o, o.chromium ?? findChromium() ?? "");
   const page = await context.newPage();
   const net = await watch(context, page, makeGuard(hosts,
     o.allowLocal ? { allowLocal: true } : {}));

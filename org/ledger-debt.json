@@ -804,6 +804,26 @@
   ],
   "files": [
    "docs/briefs/w-hx-study.md"
+   ],
+   "due": "2026-12-19",
+   "added": "2026-12-17"
+  },
+  {
+  "id": "4nt",
+  "grade": "partial",
+  "unit": "w-app-design",
+  "plan": [
+   "The client app is redesigned (tokens, fonts, surfaces, screens) and",
+   "an app-screen floor kind is in place, but the screens are not yet",
+   "at or above the app reference set on the floor gate (home scored",
+   "6.2 against 8 to 9). Next: raise every screen to the floor, record",
+   "motion, probe and speed for ours and for the references, and file",
+   "the Arabic gate record for me.help. The 4ei look pin waits for the",
+   "owner's approval of the new look."
+  ],
+  "files": [
+   "apps/web/src/app/globals.css",
+   "lab/w-app-design/direction.md"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

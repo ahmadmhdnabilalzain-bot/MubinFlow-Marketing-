@@ -20,15 +20,17 @@ export async function FiguresBody({ v, operator, base }:
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   return <>
-    <nav aria-label={t("spanLabel")} className="mt-4 flex flex-wrap gap-2">
-      {SPANS.map((s) => <Link key={s} href={`${base}?span=${s}`}
-        aria-current={s === v.span ? "page" : undefined}
-        className={`inline-flex min-h-11 items-center rounded-full border
-          px-4 text-sm ${s === v.span ? "border-accent bg-accent-wash"
-          + " text-accent" : "border-line text-ink-2"}`}>
-        {t(`span${s}`)}</Link>)}
-      <span className={"w-full text-xs text-ink-2 sm:ms-auto sm:w-auto "
-        + "sm:self-center"}>
+    <nav aria-label={t("spanLabel")} className={
+      "flex flex-wrap items-center gap-3"}>
+      <span className="surface inline-flex gap-1 rounded-2xl p-1">
+        {SPANS.map((s) => <Link key={s} href={`${base}?span=${s}`}
+          aria-current={s === v.span ? "page" : undefined}
+          className={`press inline-flex min-h-11 items-center rounded-xl
+            px-4 text-sm font-semibold transition-colors ${s === v.span
+            ? "bg-accent text-accent-ink" : "text-ink-2 hover:bg-sunk"}`}>
+          {t(`span${s}`)}</Link>)}
+      </span>
+      <span className="text-xs text-ink-2 sm:ms-auto">
         {t("asOf", { day: dayOf(locale, v.today) })}</span>
     </nav>
     {v.alarms.length > 0 ? <>

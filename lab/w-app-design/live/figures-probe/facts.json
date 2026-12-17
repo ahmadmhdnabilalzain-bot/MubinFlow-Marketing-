@@ -1,0 +1,93 @@
+{
+ "url": "http://127.0.0.1:3101/client/figures",
+ "readOn": "2026-12-17",
+ "desktop": {
+  "svg": 7,
+  "smallImages": 0,
+  "iconFont": 0,
+  "images": 3,
+  "videos": 0,
+  "canvas": 0,
+  "forms": [
+   [
+    "Tell us in your own words"
+   ],
+   [
+    "Tell us in your own words"
+   ]
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "hreflang": [],
+  "repeatedBlock": 8,
+  "shadows": 27,
+  "blurs": 2,
+  "gradients": 5,
+  "grain": 0,
+  "transitions": 12,
+  "nav": [
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up",
+   "Last 30 days",
+   "Last 90 days",
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up"
+  ],
+  "dropdowns": 0
+ },
+ "focus": {
+  "visible": true,
+  "ring": true,
+  "shadow": true,
+  "bg": "rgba(0, 0, 0, 0)",
+  "color": "rgb(16, 21, 28)",
+  "tag": "A"
+ },
+ "hover": {
+  "text": "Last 30 days",
+  "before": {
+   "bg": "rgb(16, 21, 28)",
+   "color": "rgb(244, 246, 248)",
+   "shadow": "none",
+   "transform": "none",
+   "border": "rgb(244, 246, 248)",
+   "opacity": "1"
+  },
+  "after": {
+   "bg": "rgb(16, 21, 28)",
+   "color": "rgb(244, 246, 248)",
+   "shadow": "none",
+   "transform": "matrix(1, 0, 0, 1, 0, -2)",
+   "border": "rgb(244, 246, 248)",
+   "opacity": "1"
+  }
+ },
+ "desktopDropdown": false,
+ "phoneMenu": false,
+ "phoneWidths": [
+  {
+   "width": 390,
+   "overflow": false,
+   "targets": 13,
+   "smallTargets": 0,
+   "minFontPx": 11,
+   "bodyFontPx": 14,
+   "headline": true,
+   "action": true
+  },
+  {
+   "width": 360,
+   "overflow": false,
+   "targets": 13,
+   "smallTargets": 0,
+   "minFontPx": 11,
+   "bodyFontPx": 14,
+   "headline": true,
+   "action": true
+  }
+ ]
+}

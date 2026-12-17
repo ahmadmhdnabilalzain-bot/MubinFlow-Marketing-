@@ -23,7 +23,7 @@ import floor from "../../../org/reference-floor.json";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
   "card-page", "post", "story", "ad", "report", "deck", "guide",
-  "email"] as const;
+  "email", "app-screen"] as const;
 export type MarketingFloorPieceKind =
   typeof MARKETING_FLOOR_PIECE_KINDS[number];
 export const MarketingFloorPieceKind = z.enum(MARKETING_FLOOR_PIECE_KINDS);

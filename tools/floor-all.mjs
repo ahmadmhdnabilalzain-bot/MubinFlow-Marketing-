@@ -22,12 +22,13 @@ import {
   ensureReferences, evidencePictures,
 } from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
+import { medianCriteria, medianRun } from './lib/floor-median.mjs';
 import {
-  evidenceNow, pictureVersion, referencesOf,
+  evidenceNow, pictureVersion, productUiProblems, referencesOf,
 } from './lib/visual-floor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
+const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed', '--runs',
   '--capture', '--probe', '--film'];
 
 export function parseArgs(argv) {
@@ -76,6 +77,10 @@ export function picturesOf(kind, evidence, base = root) {
 export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
+  const bad = productUiProblems(a.kind, JSON.parse(fs.readFileSync(
+    process.env.MF_VISUAL_EVIDENCE ?? path.join(root,
+      'org/visual-evidence.json'), 'utf8')));
+  if (bad.length > 0) throw new Error(bad.join('; '));
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: evidencePictures(ev,
       referencesOf(a.kind), root) });
@@ -102,11 +107,24 @@ export async function main(argv) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await m.marketingVisualJudge({ judge, now: () =>
-    new Date().toISOString(), shuffle: shuffler(a.seed === undefined
-      ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
-    version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
-    evidence, live });
+  const once = (seed) => m.marketingVisualJudge({ judge, now: () =>
+    new Date().toISOString(), shuffle: shuffler(seed) }, { kind: a.kind,
+    subject: a.subject, version: pictureVersion(a.ours[0]),
+    ours: a.ours.map(file), pictures, evidence, live });
+  const runs = Number(a.runs ?? 1);
+  const base = a.seed === undefined ? undefined : Number(a.seed);
+  const all = [];
+  for (let i = 0; i < runs; i++) {
+    all.push(await once(base === undefined ? undefined : base + i));
+  }
+  // Seed noise (about 0.3): the verdict kept is the median run by
+  // overall; every run and the median per criterion go beside it.
+  const v = medianRun(all);
+  if (runs > 1) fs.writeFileSync(`${a.out}.runs.json`, JSON.stringify(
+    { runs: all.map((r) => ({ oursOverall: r.oursOverall,
+      outcome: r.outcome, costUsd: r.costUsd })),
+    medians: medianCriteria(all) }, null, 2) + '\n');
+  v.costUsd = all.reduce((t, r) => t + (r.costUsd ?? 0), 0);
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `

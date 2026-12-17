@@ -4,19 +4,19 @@
 // folder), never into the repository. It loads TypeScript itself, so
 // it runs with plain node after `pnpm install --frozen-lockfile`:
 //   node tools/capture.mjs <url> [--out dir] [--phone-only] [--video]
-//     [--assets] [--lang ar|en] [--local]
+//     [--assets] [--lang ar|en] [--local] [--demo-signin person]
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const USAGE = 'usage: capture.mjs <url> [--out dir] [--phone-only] '
-  + '[--video] [--assets] [--lang ar|en] [--local]';
+  + '[--video] [--assets] [--lang ar|en] [--local] [--demo-signin person]';
 const a = process.argv.slice(2);
 if (a.includes('--help') || a.includes('-h')) {
   console.log(USAGE);
   process.exit(0);
 }
 const url = a.find((x) => !x.startsWith('--')
-  && !['--out', '--lang'].includes(a[a.indexOf(x) - 1]));
+  && !['--out', '--lang', '--demo-signin'].includes(a[a.indexOf(x) - 1]));
 const at = a.indexOf('--out');
 const out = at >= 0 ? a[at + 1] : undefined;
 const lg = a.indexOf('--lang');
@@ -29,6 +29,8 @@ if (!url) {
   console.error(USAGE);
   process.exit(2);
 }
+const dm = a.indexOf('--demo-signin');
+const demo = dm >= 0 ? a[dm + 1] : undefined;
 const { register } = await import('tsx/esm/api');
 register();
 const { capture } = await import(pathToFileURL(path.join(
@@ -38,7 +40,8 @@ const r = await capture(url, { ...(out ? { out } : {}),
   ...(lang ? { lang } : {}),
   phoneOnly: a.includes('--phone-only'), video: a.includes('--video'),
   assets: a.includes('--assets'),
-  ...(a.includes('--local') ? { allowLocal: true } : {}) });
+  ...(a.includes('--local') ? { allowLocal: true } : {}),
+  ...(demo ? { demoSignIn: demo, ignoreRobots: true } : {}) });
 if (!r.ok) {
   console.error(`${r.status}: ${r.why}`);
   process.exit(1);

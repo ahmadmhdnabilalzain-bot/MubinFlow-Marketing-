@@ -1,0 +1,258 @@
+{
+  "source": "computed styles of the page, and its first screen",
+  "colour": {
+    "page": "#e4e7e9",
+    "background": "#f4f6f8",
+    "text": "#10151c",
+    "accent": "#f7c948",
+    "themeColour": "#F4F6F8",
+    "palette": [
+      {
+        "hex": "#f4f6f8",
+        "share": 0.723,
+        "asBackground": 0.953,
+        "asText": 0.264
+      },
+      {
+        "hex": "#10151c",
+        "share": 0.12,
+        "asBackground": 0,
+        "asText": 0.359
+      },
+      {
+        "hex": "#5b6471",
+        "share": 0.096,
+        "asBackground": 0,
+        "asText": 0.288
+      },
+      {
+        "hex": "#aeb7c4",
+        "share": 0.021,
+        "asBackground": 0.002,
+        "asText": 0.06
+      },
+      {
+        "hex": "#f7c948",
+        "share": 0.013,
+        "asBackground": 0.02,
+        "asText": 0
+      },
+      {
+        "hex": "#f5f5f5",
+        "share": 0.009,
+        "asBackground": 0.014,
+        "asText": 0
+      },
+      {
+        "hex": "#434c59",
+        "share": 0.009,
+        "asBackground": 0,
+        "asText": 0.026
+      },
+      {
+        "hex": "#f6e5bb",
+        "share": 0.003,
+        "asBackground": 0.005,
+        "asText": 0
+      },
+      {
+        "hex": "#cfd2d5",
+        "share": 0.002,
+        "asBackground": 0.003,
+        "asText": 0
+      },
+      {
+        "hex": "#675a37",
+        "share": 0.001,
+        "asBackground": 0,
+        "asText": 0.004
+      }
+    ],
+    "firstScreen": [
+      {
+        "hex": "#e4e7e8",
+        "share": 0.364
+      },
+      {
+        "hex": "#11151b",
+        "share": 0.202
+      },
+      {
+        "hex": "#242c37",
+        "share": 0.159
+      },
+      {
+        "hex": "#39434c",
+        "share": 0.094
+      },
+      {
+        "hex": "#57636c",
+        "share": 0.084
+      },
+      {
+        "hex": "#6b7984",
+        "share": 0.032
+      }
+    ]
+  },
+  "font": {
+    "headings": {
+      "family": "display",
+      "families": [
+        "display"
+      ],
+      "sizes": [
+        20,
+        24,
+        72
+      ],
+      "weights": [
+        650
+      ],
+      "share": 1
+    },
+    "body": {
+      "family": "text",
+      "families": [
+        "text",
+        "display"
+      ],
+      "sizes": [
+        9,
+        12,
+        14,
+        15,
+        16,
+        18,
+        72
+      ],
+      "weights": [
+        400,
+        500,
+        600,
+        650
+      ],
+      "share": 0.99
+    },
+    "buttons": {
+      "family": "text",
+      "families": [
+        "text"
+      ],
+      "sizes": [
+        14
+      ],
+      "weights": [
+        400
+      ],
+      "share": 1
+    }
+  },
+  "buttons": [
+    {
+      "bg": "",
+      "color": "#434c59",
+      "radius": 12,
+      "padX": 10,
+      "padY": 0,
+      "size": 14,
+      "weight": 400,
+      "border": "",
+      "example": "العربية",
+      "count": 1
+    },
+    {
+      "bg": "",
+      "color": "#434c59",
+      "radius": 12,
+      "padX": 6,
+      "padY": 0,
+      "size": 14,
+      "weight": 400,
+      "border": "",
+      "example": "NNoor Owner",
+      "count": 1
+    },
+    {
+      "bg": "#f7c948",
+      "color": "#10151c",
+      "radius": 16,
+      "padX": 24,
+      "padY": 0,
+      "size": 16,
+      "weight": 600,
+      "border": "",
+      "example": "Go to payment",
+      "count": 1
+    }
+  ],
+  "links": [
+    {
+      "color": "#434c59",
+      "decoration": "none",
+      "weight": 500,
+      "count": 4,
+      "area": 13061.125
+    }
+  ],
+  "radius": {
+    "common": [
+      {
+        "px": 0,
+        "n": 122
+      },
+      {
+        "px": 12,
+        "n": 7
+      },
+      {
+        "px": 16,
+        "n": 4
+      },
+      {
+        "px": 28,
+        "n": 3
+      },
+      {
+        "px": 20,
+        "n": 2
+      }
+    ],
+    "pill": false
+  },
+  "spacing": {
+    "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      32,
+      40
+    ],
+    "base": 4
+  },
+  "logo": {
+    "src": "http://127.0.0.1:3101/_next/static/media/mubinflow-wordmark-ink.2erdv9k_epubx.svg",
+    "alt": "",
+    "svg": ""
+  },
+  "favicons": [
+    {
+      "href": "http://127.0.0.1:3101/icon.svg?icon.438zkgesef94e.svg",
+      "sizes": "any",
+      "rel": "icon"
+    },
+    {
+      "href": "http://127.0.0.1:3101/apple-icon.png?apple-icon.1d9q_7xyy1anp.png",
+      "sizes": "180x180",
+      "rel": "apple-touch-icon"
+    }
+  ],
+  "shareImage": null
+}

@@ -25,13 +25,13 @@ export default async function Piece({ params, searchParams }: {
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const { post, ask, view } = r.value;
   const here = `/client/piece/${post.id}`;
-  return <div className="rise mx-auto max-w-md">
+  return <div className="stagger mx-auto max-w-md">
     <Link href="/client/waiting" className={
       "mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink-2"
     }><ArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
       {t("back")}</Link>
     <div className="mb-3 flex items-center gap-2">
-      <h1 className="text-xl font-semibold tracking-tight">{t("title")}
+      <h1 className="display text-2xl">{t("title")}
       </h1>
       <Badge tone={ask ? "warn" : "neutral"}>
         {ask ? t("asked") : t(`stateLabel.${post.state}` as never)}
