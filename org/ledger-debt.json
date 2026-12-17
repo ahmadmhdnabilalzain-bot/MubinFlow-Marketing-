@@ -999,5 +999,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nu",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Each reference studied on every aspect with evidence; a category",
+   "closes only by a code-made certificate that the gate and agents use."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

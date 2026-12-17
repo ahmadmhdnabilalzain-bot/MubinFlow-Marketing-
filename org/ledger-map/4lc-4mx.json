@@ -555,5 +555,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by workers w-floor-all, w-senior-bar"
+  },
+  {
+    "id": "4nu",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by workers w-visual-evidence, w-floor-all"
   }
 ]
