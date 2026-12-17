@@ -34,17 +34,18 @@ const skill = (o: SeatOptions) => fs.readFileSync(path.join(o.repo,
 
 /** The models of the two review seats, from org/runtime.json: the
  * arabic-editor's own row, and the other family's seat, which is the
- * row `arabic-second-reviewer` or else the agency's Gemini row
+ * `seats.arabic-second-reviewer` entry or else the agency's Gemini row
  * (creative-director). The seats follow the file, never a fixed name. */
 export function marketingRuntimeSeats(runtime: { models: Record<string,
-  string> }): { editor: { family: "claude" | "gemini"; model: string };
+  string>; seats?: Record<string, string> }): {
+  editor: { family: "claude" | "gemini"; model: string };
   second: { family: "claude" | "gemini"; model: string } } {
   const fam = (m: string) => m.startsWith("gemini") ? "gemini" as const
     : "claude" as const;
   const editor = runtime.models["arabic-editor"];
   if (!editor) throw new Error("org/runtime.json has no arabic-editor row");
   const other = fam(editor) === "claude" ? "gemini" : "claude";
-  const second = runtime.models["arabic-second-reviewer"]
+  const second = runtime.seats?.["arabic-second-reviewer"]
     ?? Object.values(runtime.models).find((m) => fam(m) === other);
   if (!second || fam(second) === fam(editor)) throw new Error(
     "org/runtime.json has no model of the other family for the second "

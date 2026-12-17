@@ -75,7 +75,7 @@ describe("the review seats follow org/runtime.json", () => {
     expect(marketingRuntimeSeats({ models: m })).toEqual({
       editor: { family: "claude", model: "claude-sonnet-5-5" },
       second: { family: "gemini", model: "gemini-4-neon" } });
-    expect(marketingRuntimeSeats({ models: { ...m,
+    expect(marketingRuntimeSeats({ models: m, seats: {
       "arabic-second-reviewer": "gemini-4-x" } }).second.model)
       .toBe("gemini-4-x");
     expect(marketingRuntimeSeats({ models: { "arabic-editor":
