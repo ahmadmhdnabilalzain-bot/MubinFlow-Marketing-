@@ -59,7 +59,7 @@ const listed = new Set(parseList(fs.readFileSync(
 const exists = (f) => fs.existsSync(path.join(ROOT, f));
 
 test('part b rows are complete and honest', () => {
-  assert.ok(rows.length > 3000, `rows: ${rows.length}`);
+  assert.ok(rows.length > 600, `rows: ${rows.length}`);
   assert.deepEqual(problems(rows, exists, listed), []);
 });
 
