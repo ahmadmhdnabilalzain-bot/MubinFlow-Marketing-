@@ -1,0 +1,184 @@
+// The floor gate's judge (LEDGER 4mg): blind, in an order a caller can
+// fix, ours against three floor sites; code compares and decides.
+import { describe, expect, it } from "vitest";
+import {
+  marketingFloorJudge, marketingFloorPick,
+  type MarketingFloorCapture, type MarketingFloorJudgeDeps,
+} from "../../src/marketing";
+
+const enc = new TextEncoder();
+const cap = (who: string, lcp: number | null = 1000):
+  MarketingFloorCapture => ({ files: [
+  { name: "desktop.png", bytes: enc.encode(who) },
+  { name: "phone.png", bytes: enc.encode(who) },
+  { name: "film.mp4", bytes: enc.encode(who) }],
+measures: lcp === null ? null : { lcpMs: lcp, loadMs: 2000 } });
+
+type Table = Record<string, Record<string, number | null>>;
+const at = (n: number) => ({ type: n, layout: n, imagery: n, motion: n,
+  clarity: n });
+
+/** A judge that reads whose each letter is from the bytes it was sent,
+ * as a real judge could not, and scores from `table`; `seen` keeps what
+ * it was shown. */
+function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
+  extra: Record<string, unknown> = {}): MarketingFloorJudgeDeps["judge"] {
+  return async ({ task, files }) => {
+    seen.push({ names: files.map((f) => f.name), task });
+    const out: Record<string, unknown> = {};
+    for (const f of files) {
+      const who = new TextDecoder().decode(f.bytes);
+      out[f.name[0] as string] = { ...(table[who] ?? at(5)), ...extra };
+    }
+    return { text: JSON.stringify(out), costUsd: 0.25 };
+  };
+}
+
+const keep = <T>(a: T[]) => a;
+const flip = <T>(a: T[]) => [...a].reverse();
+type Deps = MarketingFloorJudgeDeps;
+const deps = (table: Table, shuffle = keep as Deps["shuffle"],
+  seen: { names: string[]; task: string }[] = []): Deps => ({
+  capture: async (url) => cap(url), shuffle,
+  judge: judgeOf(table, seen), now: () => "2026-12-17T09:00:00.000Z" });
+const run = (d: MarketingFloorJudgeDeps, o: Partial<{ round: number;
+  kind: "pictures" | "page"; sector: string; subject: string;
+  ours: MarketingFloorCapture }> = {}) => marketingFloorJudge(d,
+  { job: "INT-floor", kind: "page", subject: "v1", round: 1,
+    sector: "software", ours: cap("ours"), ...o });
+
+const SITES = marketingFloorPick("software", keep).map((s) => s.url);
+const floorAt = (...n: number[]) => Object.fromEntries(SITES.map((u, i) =>
+  [u, at(n[i] ?? 6)]));
+
+describe("ours against the lowest floor site", () => {
+  it("is refused when it falls below the lowest on one criterion",
+    async () => {
+      const v = await run(deps({ ...floorAt(6, 7, 8),
+        ours: { ...at(9), layout: 5 } }));
+      expect(v.falls).toEqual([{ criterion: "layout", ours: 5, floor: 6 }]);
+      expect(v.outcome).toBe("back");
+    });
+  it("is refused when it is above the lowest everywhere but below the "
+    + "median overall", async () => {
+    const v = await run(deps({ ...floorAt(5, 8, 8), ours: at(6) }));
+    expect(v.falls.map((f) => f.criterion)).toEqual(["overall"]);
+    expect(v.outcome).toBe("back");
+  });
+  it("passes when it is at least equal to the lowest and the median",
+    async () => {
+      const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
+      expect(v.falls).toEqual([]);
+      expect(v.outcome).toBe("pass");
+    });
+  it("is held for the operator after the two returns", async () => {
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(2) }),
+      { round: 3 });
+    expect(v.outcome).toBe("held");
+  });
+  it("records the judge seat's model and cost", async () => {
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
+    expect(v.judge).toBe("gemini-4-carbon");
+    expect(v.costUsd).toBe(0.25);
+  });
+});
+
+describe("the judge sees four, blind, in an order a caller fixes", () => {
+  it("uses the injected order, and the verdict follows whoever is where",
+    async () => {
+      const table = { ...floorAt(6, 7, 8), ours: { ...at(9), type: 3 } };
+      const a = await run(deps(table, keep));
+      const b = await run(deps(table, <T>(x: T[]) =>
+        x.length === 4 ? flip(x) : x));
+      expect(a.shown).not.toEqual(b.shown);
+      expect([...a.shown].sort()).toEqual([...b.shown].sort());
+      expect(a.falls).toEqual(b.falls);
+      expect(a.falls[0]?.criterion).toBe("type");
+    });
+  it("names nothing: no file, no letter and no task says whose", async () => {
+    const seen: { names: string[]; task: string }[] = [];
+    await run(deps({ ...floorAt(), ours: at(7) }, flip, seen));
+    const all = JSON.stringify(seen);
+    for (const w of ["ours", "linear", "raycast", "cal.com", "http"]) {
+      expect(all.toLowerCase()).not.toContain(w);
+    }
+    expect(seen[0]?.names).toHaveLength(12);
+  });
+  it("keeps the same four whatever the order, three of the sector's",
+    () => {
+      expect(marketingFloorPick("law", flip)).toHaveLength(3);
+      expect(new Set(marketingFloorPick("law", keep).map((s) => s.sector)))
+        .toEqual(new Set(["law"]));
+    });
+  it("tops up from the rest of the set where a sector has fewer than three",
+    () => {
+      const p = marketingFloorPick("property", keep);
+      expect(p).toHaveLength(3);
+      expect(new Set(p.map((s) => s.url)).size).toBe(3);
+      expect(p.filter((s) => s.sector === "property")).toHaveLength(2);
+    });
+});
+
+describe("a floor site that cannot be captured", () => {
+  it("is replaced by the next, and the verdict says so", async () => {
+    const d = deps({ ...floorAt(6, 7, 8), ours: at(7) });
+    const bad = SITES[0] as string;
+    d.capture = async (url) => {
+      if (url === bad) throw new Error("capture: refused: too heavy");
+      return cap(url);
+    };
+    const v = await run(d);
+    expect(v.floor.map((f) => f.url)).not.toContain(bad);
+    expect(v.floor).toHaveLength(3);
+    expect(v.notes.join(" ")).toContain(`${bad} was not captured`);
+  });
+  it("stops the judgement when fewer than three can be captured",
+    async () => {
+      const d = deps({});
+      let n = 0;
+      d.capture = async (url) => {
+        if (n++ > 1) throw new Error("capture: failed");
+        return cap(url);
+      };
+      await expect(run(d)).rejects.toThrow("fewer than three");
+    });
+});
+
+describe("speed and motion", () => {
+  it("takes speed from the capture's measures, never from the model",
+    async () => {
+      const d = deps({ ...floorAt(), ours: at(7) });
+      d.judge = judgeOf({ ...floorAt(), ours: at(7) }, [], { speed: 0 });
+      const slow: MarketingFloorCapture = { ...cap("ours", 6000) };
+      const v = await run(d, { ours: slow });
+      expect(v.ours.speed).toBe(0);
+      expect(v.floor[0]?.scores.speed).toBe(10);
+    });
+  it("refuses a page whose capture has no measures", async () => {
+    await expect(run(deps({ ...floorAt(), ours: at(7) }),
+      { ours: cap("ours", null) })).rejects.toThrow("measured speed");
+  });
+  it("leaves motion and speed unjudged for a still picture", async () => {
+    const still = { files: [{ name: "page.png", bytes: enc.encode("ours") }] };
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }),
+      { kind: "pictures", subject: "concept-1", ours: still });
+    expect(v.ours.motion).toBeNull();
+    expect(v.ours.speed).toBeNull();
+    expect(v.skipped).toEqual(["motion", "speed"]);
+    expect(v.outcome).toBe("pass");
+  });
+});
+
+describe("a bad answer is refused loudly", () => {
+  it("when a letter has no scores", async () => {
+    const d = deps({});
+    d.judge = async () => ({ text: JSON.stringify({ A: at(5), B: at(5) }),
+      costUsd: 0.1 });
+    await expect(run(d)).rejects.toThrow("C.type");
+  });
+  it("when a score is not 0 to 10", async () => {
+    const d = deps({});
+    d.judge = judgeOf({}, [], { type: 11 });
+    await expect(run(d)).rejects.toThrow("not 0 to 10");
+  });
+});

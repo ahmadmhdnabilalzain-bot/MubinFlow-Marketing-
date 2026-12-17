@@ -2,7 +2,8 @@
 // the way a model would, with nothing paid. Used by the council tests.
 import type { MarketingCouncilInput } from "@payroll/contract";
 import {
-  marketingBuildCouncilCore, type MarketingCouncilAsk,
+  marketingBuildCouncilCore, marketingBuildCouncilFloor,
+  type MarketingCouncilAsk,
   type MarketingCouncilMember,
 } from "../../src/marketing";
 
@@ -37,6 +38,7 @@ export const BRAND = {
 
 export const input: MarketingCouncilInput = {
   core, brandSource: BRAND,
+  floor: marketingBuildCouncilFloor("software", []),
   job: "INT-council-test", brief: "A UAE software suite for businesses.",
   websiteStudy: "The current site is one long page with one product.",
   statements: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ id: `S${n}`,

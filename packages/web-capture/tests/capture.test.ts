@@ -43,6 +43,17 @@ describe("pictures", () => {
   });
 });
 
+describe("speed measures (LEDGER 4mg)", () => {
+  it("records the load time and the bytes of the first view", () => {
+    expect(m.measures?.loadMs).toBeGreaterThan(0);
+    expect(m.measures?.transferKb).toBeGreaterThan(0);
+  });
+  it("records the largest paint, or null where the page has none", () => {
+    const v = m.measures?.lcpMs;
+    expect(v === null || (v as number) > 0).toBe(true);
+  });
+});
+
 describe("sections", () => {
   it("cuts header, hero, bands and footer with their parts", () => {
     const sec = m.views[0]!.sections;

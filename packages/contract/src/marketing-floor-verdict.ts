@@ -1,0 +1,201 @@
+// The floor gate's verdict (LEDGER 4mg): our picture or page judged blind
+// beside live captures of three floor sites of its sector. Ours must be
+// at least equal to the lowest floor site on every criterion and to
+// their median overall; otherwise the work goes back to its maker, at
+// most twice, and is then held for the operator. Everything here is
+// computed by code from the scores; a stored verdict whose figures do not
+// follow from its scores is refused, never trusted (LEDGER 4lc).
+import { z } from "zod";
+import { Timestamp, text } from "./primitives";
+import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingFloorSector } from "./marketing-floor";
+
+export const MARKETING_FLOOR_CRITERIA = ["type", "layout", "imagery",
+  "motion", "clarity", "speed"] as const;
+export type MarketingFloorCriterion =
+  typeof MARKETING_FLOOR_CRITERIA[number];
+/** Scored by the judge seat; speed comes from the capture's measures. */
+export const MARKETING_FLOOR_JUDGED = ["type", "layout", "imagery",
+  "motion", "clarity"] as const;
+/** The judge seat: the creative director's, on Google's strongest model
+ * (LEDGER 4ly). */
+export const MARKETING_FLOOR_JUDGE_MODEL = "gemini-4-carbon";
+export const MARKETING_FLOOR_SITES_SHOWN = 3;
+/** The first judgement and the two returns the maker is given. */
+export const MARKETING_FLOOR_ROUNDS_MAX = 3;
+
+const Score = z.number().min(0).max(10).nullable();
+/** A score from 0 to 10 for each criterion; null where it was not
+ * judged (a still picture has no film and no load time). */
+export const MarketingFloorScores = z.strictObject({
+  type: Score, layout: Score, imagery: Score, motion: Score,
+  clarity: Score, speed: Score });
+export type MarketingFloorScores = z.infer<typeof MarketingFloorScores>;
+
+const mean = (v: number[]) => v.length === 0 ? 0
+  : Math.round(v.reduce((a, b) => a + b, 0) / v.length * 100) / 100;
+
+/** A page's speed from the capture's measures, 0 to 10: the largest
+ * paint, else the load. Null when neither was measured. */
+export function marketingFloorSpeed(m: { lcpMs: number | null;
+  loadMs: number | null }): number | null {
+  const [v, fast, slow] = m.lcpMs !== null ? [m.lcpMs, 1200, 6000]
+    : m.loadMs !== null ? [m.loadMs, 2000, 8000] : [null, 0, 0];
+  if (v === null) return null;
+  const s = 10 * (slow - Math.min(Math.max(v, fast), slow)) / (slow - fast);
+  return Math.round(s * 10) / 10;
+}
+
+export type MarketingFloorFall = { criterion: MarketingFloorCriterion
+  | "overall"; ours: number; floor: number };
+export type MarketingFloorComparison = {
+  lowest: MarketingFloorScores; median: number; oursOverall: number;
+  falls: MarketingFloorFall[]; skipped: MarketingFloorCriterion[] };
+
+/** The criteria compared: those ours was judged on. */
+const judged = (ours: MarketingFloorScores) =>
+  MARKETING_FLOOR_CRITERIA.filter((c) => ours[c] !== null);
+
+const median = (v: number[]) => [...v].sort((a, b) => a - b)[
+  Math.floor(v.length / 2)] ?? 0;
+
+/** Ours against the floor sites' scores: the lowest of the floor on each
+ * criterion, the median overall, and what falls short. */
+export function marketingFloorCompare(ours: MarketingFloorScores,
+  floor: MarketingFloorScores[]): MarketingFloorComparison {
+  const used = judged(ours);
+  const lowest = { ...Object.fromEntries(MARKETING_FLOOR_CRITERIA.map(
+    (c) => [c, null])) } as MarketingFloorScores;
+  const falls: MarketingFloorFall[] = [];
+  for (const c of used) {
+    const seen = floor.map((f) => f[c]).filter((x): x is number =>
+      x !== null);
+    if (seen.length === 0) continue;
+    lowest[c] = Math.min(...seen);
+    if ((ours[c] as number) < lowest[c]) falls.push({ criterion: c,
+      ours: ours[c] as number, floor: lowest[c] });
+  }
+  const over = (s: MarketingFloorScores) => mean(used.map((c) => s[c])
+    .filter((x): x is number => x !== null));
+  const mid = median(floor.map(over));
+  const mine = over(ours);
+  if (mine < mid) falls.push({ criterion: "overall", ours: mine,
+    floor: mid });
+  return { lowest, median: mid, oursOverall: mine, falls,
+    skipped: MARKETING_FLOOR_CRITERIA.filter((c) => !used.includes(c)) };
+}
+
+/** What the verdict says to do: pass, send the work back to its maker
+ * (a picture to the generation step, a page to the make step), or hold
+ * it for the operator once the returns are used. */
+export function marketingFloorOutcome(falls: unknown[], round: number):
+  "pass" | "back" | "held" {
+  if (falls.length === 0) return "pass";
+  return round < MARKETING_FLOOR_ROUNDS_MAX ? "back" : "held";
+}
+
+const Url = z.url();
+const shape = {
+  jobNumber: z.string().regex(/^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/),
+  kind: z.enum(["pictures", "page"]),
+  /** A concept id for a picture, `v<n>` for the build's version n. */
+  subject: text(1, 120),
+  round: z.number().int().min(1).max(MARKETING_FLOOR_ROUNDS_MAX),
+  sector: z.union([MarketingFloorSector, z.literal("all")]),
+  judge: z.literal(MARKETING_FLOOR_JUDGE_MODEL),
+  costUsd: z.number().min(0),
+  /** The order the four were shown in, blind: "ours" or a floor
+   * site's address, first to last. */
+  shown: z.array(z.union([z.literal("ours"), Url])).length(4),
+  ours: MarketingFloorScores,
+  floor: z.array(z.strictObject({ url: Url, scores: MarketingFloorScores }))
+    .length(MARKETING_FLOOR_SITES_SHOWN),
+  lowest: MarketingFloorScores,
+  median: z.number().min(0).max(10),
+  oursOverall: z.number().min(0).max(10),
+  falls: z.array(z.strictObject({
+    criterion: z.enum([...MARKETING_FLOOR_CRITERIA, "overall"]),
+    ours: z.number(), floor: z.number() })),
+  skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
+  /** What the judge was not given (a film too large to send). */
+  notes: z.array(text(1, 300)).max(12),
+  outcome: z.enum(["pass", "back", "held"]),
+  at: Timestamp,
+};
+type Shape = { [K in keyof typeof shape]: z.infer<typeof shape[K]> };
+
+/** Why a verdict's figures do not follow from its scores; []. */
+export function marketingFloorFigureProblems(v: Shape): string[] {
+  const c = marketingFloorCompare(v.ours, v.floor.map((f) => f.scores));
+  const same = (a: unknown, b: unknown) =>
+    JSON.stringify(a) === JSON.stringify(b);
+  const out: string[] = [];
+  if (!same(c.lowest, v.lowest)) out.push("lowest is not the lowest");
+  if (c.median !== v.median) out.push("median is not the median");
+  if (c.oursOverall !== v.oursOverall) out.push("overall is not the mean");
+  if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
+  if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
+    + "not judged");
+  if (v.outcome !== marketingFloorOutcome(c.falls, v.round)) {
+    out.push("the outcome does not follow from the falls and the round");
+  }
+  const want = ["ours", ...v.floor.map((f) => f.url)].sort();
+  if (!same([...v.shown].sort(), want) || new Set(v.shown).size !== 4) {
+    out.push("shown is ours and the three floor sites, each once");
+  }
+  return out;
+}
+
+const check = (v: Shape, ctx: z.RefinementCtx) => {
+  for (const message of marketingFloorFigureProblems(v)) {
+    ctx.addIssue({ code: "custom", path: [], message });
+  }
+  if (v.kind === "page" && !/^v\d+$/.test(v.subject)) {
+    ctx.addIssue({ code: "custom", path: ["subject"],
+      message: "a page's subject is the build version, v<n>" });
+  }
+};
+
+/** One verdict of the floor gate. */
+export const MarketingFloorVerdict = z.strictObject(shape)
+  .superRefine(check);
+export type MarketingFloorVerdict = z.infer<typeof MarketingFloorVerdict>;
+
+/** A verdict as filed on a client's job. Key: job, kind, subject and
+ * round. Written once. */
+export const MarketingFloorFiled = z.strictObject({
+  client: MarketingClientId, ...shape }).superRefine(check);
+export type MarketingFloorFiled = z.infer<typeof MarketingFloorFiled>;
+
+export const marketingFloorKey = (v: { jobNumber: string; kind: string;
+  subject: string; round: number }) =>
+  `${v.jobNumber}/${v.kind}/${v.subject}/r${v.round}`;
+
+type Row = Pick<MarketingFloorVerdict, "kind" | "subject" | "round"
+  | "outcome">;
+
+/** Why a verdict may not follow the ones before it: rounds run one by
+ * one from 1, each after a "back", and nothing follows a pass or a hold. */
+export function marketingFloorRoundProblems(prior: Row[], next: Row):
+  string[] {
+  const same = prior.filter((p) => p.kind === next.kind
+    && p.subject === next.subject).sort((a, b) => a.round - b.round);
+  const out: string[] = [];
+  if (next.round !== same.length + 1) {
+    out.push(`floor gate: round ${next.round} of ${next.subject} follows `
+      + `${same.length} earlier round(s); rounds run one by one`);
+  }
+  if (same.some((p) => p.outcome !== "back")) {
+    out.push(`floor gate: ${next.subject} was already passed or held`);
+  }
+  return out;
+}
+
+/** Why work may not be shown: each subject needs a verdict that passed.
+ * `at` says what is about to happen ("shown to the client"). */
+export function marketingFloorShownProblems(verdicts: Row[],
+  kind: Row["kind"], subjects: string[], at: string): string[] {
+  return subjects.filter((s) => !verdicts.some((v) => v.kind === kind
+    && v.subject === s && v.outcome === "pass")).map((s) =>
+    `floor gate: ${s} has no passing floor verdict; it is not ${at}`);
+}

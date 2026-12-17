@@ -16,7 +16,9 @@ export {
   marketingClaudeCouncilMember, type MarketingClaudeMemberConfig,
 } from "./council-member";
 export { marketingCheckCouncilSeats } from "./council-seats";
-export { marketingReadCouncilCore } from "./council-core";
+export {
+  marketingReadCouncilCore, marketingReadCouncilFloor,
+} from "./council-core";
 export {
   INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
   runnerIntakeReviewer,

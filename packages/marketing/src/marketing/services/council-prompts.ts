@@ -50,9 +50,24 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
     + "the owner's do's and don'ts; item ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
     kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
+  data("the floor of this sector: no concept may be judged below these "
+    + "sites", floorText(i)),
   data("signed client brief", i.brief),
   data("study of the client's website", i.websiteStudy
       ?? "There is no current website.")].join("\n\n");
+}
+
+/** The floor sites of the client's sector and what the study of them
+ * says a page must at least do (LEDGER 4mg). */
+export function floorText(i: MarketingCouncilInput): string {
+  const f = i.floor;
+  return [`sector: ${f.sector}`, "floor sites (study their technique, "
+    + "never copy their brand, words or pictures):",
+  ...f.sites.map((s) => `- ${s.name} ${s.url}`),
+  f.criteria.status === "pending"
+    ? "criteria: pending; the study files are not written yet."
+    : ["criteria files, read whole with `read`:", ...f.criteria.files
+      .map((x) => `- ${x}`)].join("\n")].join("\n");
 }
 
 /** The fonts and tone of an existing brand, as the intake recorded them. */

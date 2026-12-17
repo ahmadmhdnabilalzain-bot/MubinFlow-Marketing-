@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { sendProblems } from './lib/step-loop.mjs';
 import { makePreview } from './lib/watermark.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { passRow } from './lib/floor-testkit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/visual-flow.mjs');
@@ -23,7 +24,7 @@ fs.writeFileSync(preview, (await makePreview(PIC, 'C-0042-J007')).jpeg);
 
 const flow = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8' });
 const send = (file, ...more) => flow('send', order, file, '--job',
-  'C-0042-J007', ...more);
+  'C-0042-J007', '--concept', 'c0', ...more);
 
 test('the rule, alone', () => {
   const base = { to: 'client', marked: false, ownSite: false,
@@ -38,6 +39,9 @@ test('the rule, alone', () => {
 
 test('the flow refuses a clean original before paid and approved', () => {
   flow('init', order, '--signed', 'brand-guidelines', '--intake', intake);
+  const o = JSON.parse(fs.readFileSync(order, 'utf8'));
+  o.floor = [passRow('pictures', 'c0')];
+  fs.writeFileSync(order, JSON.stringify(o));
   const r = send(PIC);
   assert.equal(r.status, 1);
   assert.match(r.stdout, /REFUSED send: a clean original/);

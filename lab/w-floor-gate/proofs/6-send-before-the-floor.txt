@@ -1,0 +1,13 @@
+fault planted in tools/lib/floor-gate.mjs
+  - 'if (!seenByPeople(to, ownSite)) return [];'
+  + 'return [];'
+
+with the fault: exit 1
+not ok 5 - no picture reaches the client or the owner without a verdict
+not ok 6 - the send command refuses before the floor, even a preview
+# pass 8
+# fail 2
+
+fault removed: exit 0
+# pass 10
+# fail 0

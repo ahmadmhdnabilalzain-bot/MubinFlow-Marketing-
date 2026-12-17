@@ -55,6 +55,7 @@ import {
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
+  MarketingFloorFiled, marketingFloorKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -232,6 +233,8 @@ export const MARKETING_COLLECTIONS = {
   "job-grant": def(MarketingHostGrant, (r) => r.id),
   "job-dns-change": def(MarketingDnsChange,
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
+  // The floor gate's verdicts, round by round (LEDGER 4mg).
+  "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
 } as const;
 
 /** The name of a collection. */

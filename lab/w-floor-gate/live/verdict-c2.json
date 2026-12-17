@@ -1,0 +1,104 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "pictures",
+  "subject": "c2",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.062464,
+  "shown": [
+    "https://lindy.ai",
+    "https://voiceflow.com",
+    "https://gorgias.com",
+    "ours"
+  ],
+  "ours": {
+    "type": 1,
+    "layout": 2,
+    "imagery": 2,
+    "motion": null,
+    "clarity": 0,
+    "speed": null
+  },
+  "floor": [
+    {
+      "url": "https://lindy.ai",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 7,
+        "motion": 6,
+        "clarity": 9,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://gorgias.com",
+      "scores": {
+        "type": 7,
+        "layout": 5,
+        "imagery": 7,
+        "motion": 6,
+        "clarity": 8,
+        "speed": 10
+      }
+    },
+    {
+      "url": "https://voiceflow.com",
+      "scores": {
+        "type": 7,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 8,
+        "speed": 10
+      }
+    }
+  ],
+  "lowest": {
+    "type": 7,
+    "layout": 5,
+    "imagery": 7,
+    "motion": null,
+    "clarity": 8,
+    "speed": null
+  },
+  "median": 7.75,
+  "oursOverall": 1.25,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 1,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 2,
+      "floor": 5
+    },
+    {
+      "criterion": "imagery",
+      "ours": 2,
+      "floor": 7
+    },
+    {
+      "criterion": "clarity",
+      "ours": 0,
+      "floor": 8
+    },
+    {
+      "criterion": "overall",
+      "ours": 1.25,
+      "floor": 7.75
+    }
+  ],
+  "skipped": [
+    "motion",
+    "speed"
+  ],
+  "notes": [
+    "https://harvey.ai was not captured and was replaced: capture of https://harvey.ai: refused: the page is heavier than a look may load"
+  ],
+  "outcome": "back",
+  "at": "2026-12-17T01:18:38.068Z"
+}

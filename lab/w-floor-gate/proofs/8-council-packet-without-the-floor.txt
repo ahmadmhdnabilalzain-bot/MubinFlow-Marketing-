@@ -1,0 +1,22 @@
+fault planted in packages/marketing/src/marketing/services/council-prompts.ts
+  - 'data("the floor of this sector: no concept may be judged below these "\n    + "sites", floorText(i)),'
+  + ''
+
+with the fault: exit 1
+     × software: names every site of the sector 16ms
+     × software: names every floor file on disk for it, or says the criteria are pending 3ms
+     × hardware: names every site of the sector 2ms
+     × hardware: names every floor file on disk for it, or says the criteria are pending 1ms
+     × consumer: names every site of the sector 1ms
+     × consumer: names every floor file on disk for it, or says the criteria are pending 1ms
+     × food-drink: names every site of the sector 1ms
+     × food-drink: names every floor file on disk for it, or says the criteria are pending 1ms
+     × law: names every site of the sector 2ms
+     × law: names every floor file on disk for it, or says the criteria are pending 1ms
+     × health: names every site of the sector 1ms
+     × health: names every floor file on disk for it, or says the criteria are pending 1ms
+     × property: names every site of the sector 1ms
+     × property: names every floor file on disk for it, or says the criteria are pending 1ms
+
+fault removed: exit 0
+      Tests  17 passed (17)

@@ -1,0 +1,14 @@
+fault planted in packages/contract/src/marketing-floor-verdict.ts
+  - 'if ((ours[c] as number) < lowest[c])'
+  + 'if (false)'
+
+with the fault: exit 1
+     × is refused when it falls below the lowest on one criterion 11ms
+     × uses the injected order, and the verdict follows whoever is where 1ms
+      Tests  2 failed | 14 passed (16)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/floor-judge.test.ts > ours against the lowest floor site > is refused when it falls below the lowest on one criterion
+ FAIL  tests/marketing/floor-judge.test.ts > the judge sees four, blind, in an order a caller fixes > uses the injected order, and the verdict follows whoever is where
+
+fault removed: exit 0
+      Tests  16 passed (16)
