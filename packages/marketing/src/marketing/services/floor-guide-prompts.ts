@@ -91,6 +91,10 @@ export const FLOOR_PATCH_SHAPE = `{"general":[${GUIDELINE}],`
   + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}],`
   + '"drop":["ids to remove"]}';
 
+const LIMITS = `At most ${MARKETING_FLOOR_GENERAL_MAX} general and `
+  + `${MARKETING_FLOOR_SECTOR_MAX} per sector, counted AFTER the changes: `
+  + "to add to a full sector, drop as many of its ids.";
+
 /** The writer's question; `back` is what the last round refused. */
 export function floorWriterPrompt(s: MarketingFloorStudy,
   back?: FloorBack): string {
@@ -104,10 +108,10 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
   const above = "your last draft and the points sent back are above.";
   return back.base === undefined
     ? `${head}\n\n${sent}Round 2: ${above} Fix every point and answer `
-      + `with the whole JSON object again.\n${ask}`
+      + `with the whole JSON object again. ${LIMITS}\n${ask}`
     : `${head}\n\n${sent}Round 2: ${above} Answer with only the `
       + "guidelines you change or add (same id replaces; a new id adds) "
-      + `and the ids to drop, nothing else.\n${TODO}${KEYS}`
+      + `and the ids to drop, nothing else. ${LIMITS}\n${TODO}${KEYS}`
       + FLOOR_PATCH_SHAPE;
 }
 
@@ -242,8 +246,26 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
     throw new Error(`${changed} changes; a round back changes at most `
       + `${MARKETING_FLOOR_LIMITS.patchMax} guidelines`);
   }
-  return MarketingFloorDraft.parse({ general: put(base.general, p.general),
-    sectors: sectors.filter((s) => s.guidelines.length > 0) });
+  const merged = { general: put(base.general, p.general),
+    sectors: sectors.filter((s) => s.guidelines.length > 0) };
+  const over = floorOverLimits(merged);
+  if (over.length > 0) throw new Error(over.join("; ").slice(0, 1400));
+  return MarketingFloorDraft.parse(merged);
+}
+
+/** One plain line for each part over its limit, naming its ids. */
+function floorOverLimits(d: { general: MarketingFloorGuideline[];
+  sectors: { sector: string; guidelines: MarketingFloorGuideline[] }[] }):
+  string[] {
+  const line = (name: string, gs: MarketingFloorGuideline[],
+    max: number) => `${name} would have ${gs.length} guidelines after `
+    + `your changes, at most ${max}: drop ${gs.length - max} of its ids `
+    + `(${gs.map((g) => g.id).join(", ")}) or add fewer`;
+  return [...(d.general.length > MARKETING_FLOOR_GENERAL_MAX
+    ? [line("general", d.general, MARKETING_FLOOR_GENERAL_MAX)] : []),
+  ...d.sectors.filter((s) => s.guidelines.length
+    > MARKETING_FLOOR_SECTOR_MAX).map((s) => line(`sector ${s.sector}`,
+    s.guidelines, MARKETING_FLOOR_SECTOR_MAX))];
 }
 
 /** A repair turn (LEDGER 4mq): the answer that slipped and what was

@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { MARKETING_FLOOR_SECTOR_MAX } from "@payroll/contract";
 import type { MarketingCouncilMember } from "./council-types";
 import { marketingFloorGuidelines } from "./floor-guide";
 import { marketingFloorMaxOut } from "./floor-guide-limits";
@@ -52,6 +53,14 @@ function sectors(prompt: string) {
   return asked.map((sector, k) => ({ sector, guidelines: [gl(
     `rh-${sector}-first`, "layout", [(sites.find((s) => s.sector === sector)
       ?? sites[0] as { id: string }).id], k)] }));
+}
+
+/** A patch that fills the first site's sector past its limit. */
+function overfill(prompt: string) {
+  const site = sitesOf(prompt)[0] as { id: string; sector: string };
+  return { sectors: [{ sector: site.sector, guidelines: Array.from(
+    { length: MARKETING_FLOOR_SECTOR_MAX }, (_, k) => gl(
+      `rh-${site.sector}-extra-${k}`, "layout", [site.id], k)) }] };
 }
 
 export type Rehearsal = { ok: boolean; problems: string[];
@@ -123,13 +132,22 @@ export async function marketingFloorRehearse(i: { root: string;
     let refused = false;
     const w2: Script = { n: 0, calls: [], limits: [] };
     const c2: Script = { n: 0, calls: [], limits: [] };
-    const second = await run(seat("anthropic", i.writerModel, w2, (_n, p) =>
-      /only the guidelines you change/.test(p) ? JSON.stringify({
-        general: [gl("rh-type-0", "type", sitesOf(p).slice(0, 2).map(
-          (s) => s.id), 0, "Body text is fixed to be plainly readable now.")]
-      }) : /write only the general/.test(p) ? JSON.stringify({
+    let known = ""; // a repair turn lists no sites: use the last list
+    const say2 = (_n: number, p: string): string => {
+      if (sitesOf(p).length > 0) known = p;
+      const fix = /would have \d+ guide/.test(p);
+      if (fix || /only the guidelines you change/.test(p)) {
+        return JSON.stringify({ general: [gl("rh-type-0", "type",
+          sitesOf(known).slice(0, 2).map((s) => s.id), 0,
+          "Body text is fixed to be plainly readable now.")],
+        ...(fix ? {} : overfill(p)) });
+      }
+      return /write only the general/.test(p) ? JSON.stringify({
         general: general(sitesOf(p)) }) : JSON.stringify({
-        sectors: sectors(p) })), seat("anthropic", i.checkerModel, c2,
+        sectors: sectors(p) });
+    };
+    const second = await run(seat("anthropic", i.writerModel, w2, say2),
+      seat("anthropic", i.checkerModel, c2,
     (_n, p) => {
       const sent = /GUIDELINES:\n(\{.*\})\n/.exec(p)?.[1];
       if (sent !== undefined) ids = idsOf(sent);
@@ -147,6 +165,9 @@ export async function marketingFloorRehearse(i: { root: string;
     need(second.status === "accepted", "the run resumes, a checker slip "
       + "is repaired and a refusal goes back as a revision",
     second.status === "held" ? second.why : second.status);
+    need(w2.calls.some((p) => /would have \d+ guide/.test(p)),
+      "a patch over a sector's limit is repaired",
+      "no repair turn named the sector's count");
     need(w2.calls.length > 0 && !w2.calls.some((p) =>
       /write only the general/.test(p)), "kept parts are not asked again",
     "the general part was asked again");
