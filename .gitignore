@@ -22,7 +22,7 @@ lab/w-effects-beat/rivals/
 lab/w-effects-beat/pairs*/*/rival-*.png
 
 # Rival pictures are never committed (LEDGER 4mg); their sha256 list is.
-lab/w-visual-evidence/shots/
+lab/w-visual-evidence/s/
 lab/*/rivals/*.png
 lab/*/rivals/*.webp
 lab/*/rivals/*.jpg
@@ -32,6 +32,10 @@ lab/owner-captures/**/*.webp
 lab/owner-captures/**/*.png
 lab/owner-captures/**/*.jpg
 lab/owner-captures/**/*.mp4
+# Rival pictures and clips stay out of git (4mg); sha256 lists are
+# lab/w-visual-evidence/*.sha256.
+lab/w-visual-evidence/s/
+lab/w-visual-evidence/v/
 
 # Pictures of rival sites studied for the beat check are never committed
 # (LEDGER 4mg, 4mt); their hashes are in lab/w-effects-beat/rivals.sha256.
