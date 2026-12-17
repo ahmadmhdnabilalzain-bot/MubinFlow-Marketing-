@@ -30,13 +30,23 @@ cancelled. Example values: A record, name @, value 192.0.2.10.
 | godaddy.add-record | captured | Filled in, then Cancel. |
 | godaddy.verify | skipped | Appears only on Save. Not pressed. |
 | godaddy.tell-us | skipped | Chat step, no screen. |
-| tasjeel.* | skipped | Not signed in. No sign-up made. |
-| tasjeel-cpanel.* | skipped | Not signed in. No sign-up made. |
+| tasjeel.sign-in | captured | Empty sign-in form, before sign-in. |
+| tasjeel.pick-domain | captured | One row of My Domains, own domain. |
+| tasjeel.open-dns | captured | Left menu of the domain page. |
+| tasjeel.zone | skipped | A zone already exists; no question. |
+| tasjeel.add-record | captured | Row filled in, page then left. |
+| tasjeel.save | captured | Nearest: buttons shown, not pressed. |
+| tasjeel.tell-us | skipped | Chat step, no screen. |
+| tasjeel-cpanel.* | skipped | No active cPanel plan for our domain. |
 | aeserver.* | skipped | Not signed in; bot check on sign-in. |
 
-The Tasjeel and AEserver rows cover every id except the chat steps
-(tell-us), which need no screen. The AEserver sign-in sits behind a
-"Performing security verification" page. That was not completed.
+AEserver: the sign-in sits behind a "Performing security
+verification" page. That was not completed.
+Tasjeel cPanel: the only cPanel plan in the account is cancelled and
+is not for our domain, so there was nothing to open.
+Tasjeel pictures are crops that leave out the account name, the
+support pin and the other domains. The pick-domain picture is a single
+row, so the list heading is not in it.
 
 ## Differences: Cloudflare (guide read 2026-12-16)
 
@@ -86,6 +96,35 @@ The Tasjeel and AEserver rows cover every id except the chat steps
   Cancel" discards the form. Nothing was saved.
 - verify: not reached. It would follow Save, and Save was not
   pressed.
+
+## Differences: Tasjeel.ae (guide read 2026-12-16)
+
+- Sign-in: the page is titled "Secure Client Login" with "Email
+  Address", "Password", "Forgot?" and a "Login" button. After login
+  the dashboard shows a notice advising two-factor authentication.
+  No code was asked for at login.
+- Pick domain: the My Domains list shows each domain as a link, plus
+  a "Manage" button per row. Both work. The page opened is titled
+  "Managing <domain>". I reached the list by its address, not by the
+  "Domains" menu, so the menu path was not tested.
+- Open DNS: the left menu "Manage" holds "Overview", "Auto Renew",
+  "Nameservers", "Contact Information", "Private Nameservers", "DNS
+  Management", "Manage DNS" and "Get EPP Code". "DNS Management"
+  matches the guide. "Manage DNS" below it is plain text, not a link.
+- The page it opens is "DNS Manager" ("BusyRack DNS Manager"). It
+  shows a warning: "Your domain name doesn't have the same
+  nameservers as NS records in this zone." The guide does not
+  mention it.
+- Zone: a zone already existed, so "Create DNS zone?" never showed.
+- Add record: the form is a section "Add a new DNS record" at the
+  bottom of a long list. Columns are "Host Name", "TTL", "Type",
+  "Value" in that order. The guide says Name, Type, Value. The host
+  box has the domain as a suffix. TTL starts at 14440, Type at A, and
+  the value box is labelled "Address/Value:".
+- Buttons: "+ Add More" and "Save Changes". A second "Save Changes"
+  sits under the existing records, next to "Reset DNS Zone!" and
+  "Delete DNS Zone!". The guide does not say which one to press.
+- Nothing was saved: the row was typed in, then the page was left.
 
 ## Other providers
 
