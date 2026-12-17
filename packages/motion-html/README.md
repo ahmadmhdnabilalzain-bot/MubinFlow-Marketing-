@@ -13,6 +13,15 @@ const piece = kineticType(brand, { text: "Make it move", duration: 3 });
 await renderPiece(piece, brand, { out: "out/clip.mp4", format: "9:16" });
 ```
 
+## The look (LEDGER 4nt)
+
+Every premium template shares `templates/scene.ts`: an optional picture
+plate (`image`, a local file) with a scrim and a slow push-in, a ring
+device taken from the mark's circle, the brand mark drawn in shape by
+shape on a spring (never replaced by the name), and words that rise out
+of masked lines on an exponential ease with a short blur. Samples and
+stills: `lab/w-motion-email-visual/`.
+
 ## How it works
 
 - A template returns a `Piece`: markup, CSS, and a list of animations.
@@ -26,7 +35,8 @@ await renderPiece(piece, brand, { out: "out/clip.mp4", format: "9:16" });
 ## Choices worth knowing
 
 - No GSAP. Its licence is not one we may add; our own runtime covers
-  opacity, move, scale, rotate and a wipe from the reading start edge.
+  opacity, move, scale, rotate, blur and a wipe from the reading start
+  edge, with linear, out, expo, spring and smooth eases.
 - Arabic is split by word, never by letter, so joined forms survive.
   Direction follows the text, or is set with `dir`. Wipes and slides
   mirror for right to left.
