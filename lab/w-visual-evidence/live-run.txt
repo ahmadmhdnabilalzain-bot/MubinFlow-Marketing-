@@ -1,0 +1,57 @@
+# Live run, 2026-12-17: visual evidence gate (LEDGER 4ns)
+
+Captures: tools/capture.mjs on 29 rivals and references, home and one page of shown work, phone and desktop. Pictures: lab/w-visual-evidence/shots/.
+Not seen (bot check or 403, never got round): looka.com, lyfemarketing, vowels.ae. horizonx home and /explore refused by the capture size guard; six other horizonx pages captured.
+
+## Real repository
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+
+## Planted faults (each fails, then removed, passes)
+=== clean
+--- before any fault
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+--- FAULT 1: a picture deleted from disk
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+  visual evidence feedbird: picture lab/w-visual-evidence/shots/feedbird/home-desktop-first.webp is missing
+exit 1
+--- removed fault 1
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+--- FAULT 2: rival mutant has no entry
+visual evidence: 28 rivals, 25 seen, 3 notSeen
+  rival mutant has no visual evidence
+exit 1
+--- removed fault 2
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+--- FAULT 3: card page row held with no side-by-side
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+  brand row digital-card-page: a looks row needs an existing side-by-side picture to be held
+  brand row digital-card-page: a looks row needs a leadReviewed date
+exit 1
+--- removed fault 3
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+--- FAULT 4: notSeen rival looka.com scored as beaten
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+  brand row digital-card-page: beaten looka.com but not seen
+exit 1
+--- removed fault 4
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+--- FAULT 5: looks row loses its visual flag
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+  brand row digital-card-page is about looks (card page) and lacks visual: true
+exit 1
+--- removed fault 5
+visual evidence: 29 rivals, 26 seen, 3 notSeen
+visual evidence: ok
+exit 0
+?? org/visual-evidence.json

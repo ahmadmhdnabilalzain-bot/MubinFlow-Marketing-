@@ -34,6 +34,8 @@ export interface ChainInput {
   minRivals?: number;
   /** Extra ranked rivals kept in reserve against a wall (default 2). */
   spare?: number;
+  /** Stories sold beside the package count (default 0; LEDGER 4nm). */
+  stories?: number;
 }
 
 /** Every outside service, behind its interface. */

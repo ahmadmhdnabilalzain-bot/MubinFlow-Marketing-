@@ -15,6 +15,8 @@ export const BASE_MIX: Record<PackageId, Mix> = {
 
 export const FILM_SECONDS = 20;
 export const SLIDES = 5;
+/** Frames in one story: a short run of 9:16 stills. */
+export const STORY_FRAMES = 3;
 
 /** Share of a package that the study may move, at most. */
 const MOVE_SHARE = 0.2;

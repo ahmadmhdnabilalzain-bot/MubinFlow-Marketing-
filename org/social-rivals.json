@@ -1,0 +1,472 @@
+{
+ "note": [
+  "Public pages only, read 2026-12-17 (LEDGER 4nm).",
+  "Nothing bought, no sign-up, no contact. Figures are the rivals' own.",
+  "Raw reads: lab/w-social-beat/rivals/."
+ ],
+ "readOn": "2026-12-17",
+ "rivals": [
+  {
+   "id": "feedbird",
+   "host": "feedbird.com",
+   "kind": "managed-social-at-a-price",
+   "read": [
+    "/",
+    "/pricing/",
+    "/all-services/"
+   ],
+   "offers": {
+    "postsPerMonth": "10 at entry; add-ons by service",
+    "platforms": [
+     "Instagram",
+     "TikTok",
+     "Facebook",
+     "LinkedIn",
+     "YouTube",
+     "Pinterest"
+    ],
+    "video": "short-form videos, UGC videos by vetted creators",
+    "community": "none stated",
+    "paid": "ad creative (static and video)",
+    "creators": "UGC videos with usage rights",
+    "listening": "none stated",
+    "reporting": "monthly review call",
+    "turnaround": "full batch in about a week",
+    "approval": "dashboard review, two revision rounds, then publish"
+   },
+   "plans": [
+    "Social posts from USD 99 a month for 10 posts",
+    "Short-form video and email design from USD 149",
+    "Ad creative and SEO blogs from USD 99",
+    "No contract; 14-day refund of the first month"
+   ],
+   "claims": [
+    "20,000+ businesses served",
+    "4.6 of 5 from 800+ reviews"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "mixbloom",
+   "host": "mixbloom.com",
+   "kind": "managed-social-white-label",
+   "read": [
+    "/",
+    "/pricing"
+   ],
+   "offers": {
+    "postsPerMonth": "8, 12 or 16 by plan",
+    "platforms": [
+     "Facebook",
+     "Instagram",
+     "X",
+     "LinkedIn",
+     "TikTok",
+     "YouTube",
+     "Google Business"
+    ],
+    "video": "reels and short videos inside the post count",
+    "community": "none stated",
+    "paid": "none stated",
+    "creators": "none stated",
+    "listening": "none stated",
+    "reporting": "white-label dashboard",
+    "turnaround": "not stated",
+    "approval": "white-label approval dashboard, unlimited revisions"
+   },
+   "plans": [
+    "Starter 8, mid 12, Scale 16 posts a month, per client",
+    "Prices not in the page text read"
+   ],
+   "claims": [],
+   "notRead": [
+    "price figures"
+   ]
+  },
+  {
+   "id": "lyfemarketing",
+   "host": "lyfemarketing.com",
+   "kind": "managed-social-agency",
+   "read": [
+    "/",
+    "/pricing/"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "short video management and advertising",
+    "community": "none stated",
+    "paid": "social advertising",
+    "creators": "none stated",
+    "listening": "none stated",
+    "reporting": "not stated",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Social media marketing USD 750 to 7,000 a month (their guide)",
+    "Social advertising USD 650 to 2,500 a month",
+    "Short video management USD 1,350 to 1,500 a month"
+   ],
+   "claims": [
+    "4,079 businesses in 13 years"
+   ],
+   "notRead": [
+    "social service page"
+   ]
+  },
+  {
+   "id": "99dollarsocial",
+   "host": "99dollarsocial.com",
+   "kind": "managed-social-at-a-price",
+   "read": [
+    "/",
+    "/pricing"
+   ],
+   "offers": {
+    "postsPerMonth": "10 to 30 by plan",
+    "platforms": [
+     "Instagram",
+     "Facebook",
+     "LinkedIn",
+     "X",
+     "Pinterest",
+     "TikTok",
+     "YouTube",
+     "Google Business"
+    ],
+    "video": "15 to 45 second videos: 4, 8 or 12 a month as add-ons",
+    "community": "none stated",
+    "paid": "from USD 397 a month plus setup",
+    "creators": "none stated",
+    "listening": "none stated",
+    "reporting": "not stated",
+    "turnaround": "first posts in 7 to 10 business days",
+    "approval": "approve, edit or comment in one place"
+   },
+   "plans": [
+    "Plans from USD 99 a month for 10 posts; channels USD 10 each",
+    "Videos USD 99, 189, 269; stories USD 49, 89, 129",
+    "Carousels USD 5 each; blogs from USD 49; emails from USD 149",
+    "Instagram growth add-on USD 129; 14-day money back"
+   ],
+   "claims": [
+    "same entry price since 2012"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "superside",
+   "host": "superside.com",
+   "kind": "creative-as-a-service",
+   "read": [
+    "/",
+    "/pricing"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated; by task",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "motion, film and 3D on high-impact projects",
+    "community": "none stated",
+    "paid": "ad concepts, performance analytics",
+    "creators": "none stated",
+    "listening": "competitor insights",
+    "reporting": "performance analytics in the app",
+    "turnaround": "live in days; fixed price per task shown first",
+    "approval": "brief, create, review and measure in one app"
+   },
+   "plans": [
+    "Pro from USD 499 a month, self-serve",
+    "Teams from USD 6,000 a month",
+    "Enterprise and fixed-scope projects on quote"
+   ],
+   "claims": [
+    "400+ global brands"
+   ],
+   "notRead": [
+    "social service page"
+   ]
+  },
+  {
+   "id": "vaynermedia",
+   "host": "vaynermedia.com",
+   "kind": "global-agency",
+   "read": [
+    "/"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "social-first, not itemised"
+    ],
+    "video": "creative and content",
+    "community": "none stated",
+    "paid": "media planning and buying",
+    "creators": "influencer and talent",
+    "listening": "analytics: sentiment and social signals",
+    "reporting": "analytics beyond dashboards",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Creative, media, strategy, integrated, consulting",
+    "Commerce including live shopping; influencer and talent"
+   ],
+   "claims": [
+    "live shopping reaches 70% of Gen Z (their figure)"
+   ],
+   "notRead": [
+    "/services (empty page)"
+   ]
+  },
+  {
+   "id": "wearesocial",
+   "host": "wearesocial.com",
+   "kind": "global-agency",
+   "read": [
+    "/us/"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "social-first"
+    ],
+    "video": "campaign films",
+    "community": "none stated",
+    "paid": "not stated",
+    "creators": "influencer marketing",
+    "listening": "community and culture study",
+    "reporting": "not stated",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Socially-led creative and influencer marketing"
+   ],
+   "claims": [
+    "1,200+ people"
+   ],
+   "notRead": [
+    "/what-we-do (empty page)"
+   ]
+  },
+  {
+   "id": "jellyfish",
+   "host": "jellyfish.com",
+   "kind": "global-agency",
+   "read": [
+    "/en-us/"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "AI studios production",
+    "community": "none stated",
+    "paid": "media with predictive plans and bidding",
+    "creators": "AI influencer work shown",
+    "listening": "none stated",
+    "reporting": "data and platform tooling",
+    "turnaround": "assets 55% faster (their figure)",
+    "approval": "preflight testing before launch"
+   },
+   "plans": [
+    "AI studios, preflight creative testing, media and data"
+   ],
+   "claims": [
+    "thousands of assets 55% faster with AI platform"
+   ],
+   "notRead": [
+    "social service page (404)"
+   ]
+  },
+  {
+   "id": "monks",
+   "host": "monks.com",
+   "kind": "global-agency",
+   "read": [
+    "/",
+    "/solutions/social"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "social-first"
+    ],
+    "video": "films and virtual events",
+    "community": "none stated",
+    "paid": "media service line",
+    "creators": "none stated",
+    "listening": "none stated",
+    "reporting": "data service line",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Social end to end experiences; content studio; AI"
+   ],
+   "claims": [
+    "one case: 2.05 million viewers"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "whalar",
+   "host": "whalar.com",
+   "kind": "creator-agency",
+   "read": [
+    "/",
+    "/what-we-do"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "TikTok and others"
+    ],
+    "video": "creator-made",
+    "community": "community study",
+    "paid": "not stated",
+    "creators": "creator partnerships and co-creation",
+    "listening": "culture and community listening",
+    "reporting": "measurement and analytics team",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Creator campaigns built on communities and culture"
+   ],
+   "claims": [
+    "Nielsen found ROI of USD 2.41 (their figure)"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "viralnation",
+   "host": "viralnation.com",
+   "kind": "creator-agency",
+   "read": [
+    "/",
+    "/services"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "in-house social production",
+    "community": "community management",
+    "paid": "paid social",
+    "creators": "influencer marketing, talent",
+    "listening": "SocialAI signals",
+    "reporting": "measurement and attribution",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Nine service lines: influencer, creative, experiential, community,",
+    "paid, measurement, AI discovery, consulting, talent"
+   ],
+   "claims": [
+    "85B+ views in 2025 (their figure)"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "ignitesocialmedia",
+   "host": "ignitesocialmedia.com",
+   "kind": "social-agency",
+   "read": [
+    "/",
+    "/services/"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "content development",
+    "community": "monitoring and moderation",
+    "paid": "ad buying",
+    "creators": "influencer programmes",
+    "listening": "social listening",
+    "reporting": "custom reports and ROI",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Twelve service lines incl. crisis, promotions, consulting"
+   ],
+   "claims": [
+    "access to 20M influencer profiles (their figure)"
+   ],
+   "notRead": []
+  },
+  {
+   "id": "ogilvy",
+   "host": "ogilvy.com",
+   "kind": "global-network",
+   "read": [
+    "/",
+    "/ideas search"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "not stated",
+    "community": "none stated",
+    "paid": "not stated",
+    "creators": "not stated",
+    "listening": "not stated",
+    "reporting": "not stated",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Global creative, PR and social; social commerce experiences"
+   ],
+   "claims": [],
+   "notRead": [
+    "/service/social and /what-we-do/social (404)"
+   ]
+  },
+  {
+   "id": "edelman",
+   "host": "edelman.com",
+   "kind": "global-network",
+   "read": [
+    "/",
+    "/expertise"
+   ],
+   "offers": {
+    "postsPerMonth": "not stated",
+    "platforms": [
+     "not itemised"
+    ],
+    "video": "not stated",
+    "community": "none stated",
+    "paid": "not stated",
+    "creators": "not stated",
+    "listening": "trust research",
+    "reporting": "not stated",
+    "turnaround": "not stated",
+    "approval": "not stated"
+   },
+   "plans": [
+    "Communications, trust research, case-led campaigns"
+   ],
+   "claims": [
+    "trust research published for about 25 years"
+   ],
+   "notRead": [
+    "no social service page found"
+   ]
+  }
+ ]
+}

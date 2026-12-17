@@ -728,30 +728,35 @@
  },
  {
   "id": "4nj",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-seo-beat",
   "plan": [
-   "Five search rivals and a capability matrix in code; a test",
-   "fails on any rival row we neither hold nor list as a gap (4nj)."
+   "Rivals, matrix and the 30-day test stand. Open gaps remain",
+   "in org/seo-matrix.json: case studies, reviews, live AI engines",
+   "(paid Gemini calls closed), and the own-site basics."
   ],
   "files": [
    "org/seo-rivals.json",
-   "org/seo-matrix.json"
+   "org/seo-matrix.json",
+   "tools/seo-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
  },
  {
   "id": "4nk",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-brand-beat",
   "plan": [
-   "Nine logo and business-kit rivals and a capability matrix in",
-   "code; a test fails on any rival row we neither hold nor list (4nk)."
+   "The rule and its test stand (tools/brand-rivals.test.mjs). Open",
+   "gaps, each named with its unit in org/brand-matrix.json: logo",
+   "editor, mock-up scenes, wallet pass, card scan, card analytics,",
+   "contact enrichment."
   ],
   "files": [
    "org/brand-rivals.json",
-   "org/brand-matrix.json"
+   "org/brand-matrix.json",
+   "tools/brand-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -772,30 +777,136 @@
  },
  {
   "id": "4nm",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-social-beat",
   "plan": [
-   "Fourteen social media rivals and a capability matrix in code;",
-   "a test fails on any rival row we neither hold nor list (4nm)."
+   "Rivals, matrix and measured table filed and tested.",
+   "Stories and the live selling show are closed. Seven rows stay",
+   "open in org/social-matrix.json: price, refund (declined),",
+   "no-contract, white-label, creator rates, PR, talent. All but",
+   "the refund need an owner decision."
   ],
   "files": [
    "org/social-rivals.json",
-   "org/social-matrix.json"
+   "org/social-matrix.json",
+   "org/social-measure.json",
+   "tools/social-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
  },
  {
   "id": "4nn",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-plan-gap",
   "plan": [
-   "Gap map of the repository against the master build plan, a",
-   "ranked backlog, and a test that every plan section has a row (4nn)."
+   "The map, the gap document and the test are held. The build is the",
+   "ranked backlog U1 to U18 in docs/plan/master-plan-gap.md, built by",
+   "unit once the lead settles the conflicts C1 to C12 listed there."
   ],
   "files": [
    "docs/plan/master-plan-gap.md",
-   "org/master-plan-map.json"
+   "org/master-plan-map.json",
+   "tools/master-plan-map.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4no",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "No credit or refund path any agent can take; terms state it in",
+   "en and ar; the order chat keeps the selection as proof (4no)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/billing-rules.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4np",
+  "grade": "missing",
+  "unit": "w-assisted-connect",
+  "plan": [
+   "Assisted sign-in path (secure one-time form, encrypted, deleted",
+   "after use, never in prompts or logs) and a help widget (4np)."
+  ],
+  "files": [
+   "packages/domain-connect",
+   "apps/web"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nq",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "UGC payment held on an open request, released when a creator",
+   "accepts, reversed if none by the deadline; no refund path (4nq)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/billing-rules.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nr",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "No monthly plan anywhere: pay gate, sizing, terms, packs and",
+   "pages sell per job and package; a test fails on a monthly offer (4nr)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/pay-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nt",
+  "grade": "missing",
+  "unit": "w-floor-all",
+  "plan": [
+   "Every visual piece judged against the whole reference list of",
+   "its kind; nothing shown or delivered without a pass; senior packs."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/floor-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nu",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Each reference studied on every aspect with evidence; a category",
+   "closes only by a code-made certificate that the gate and agents use."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nv",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every public page kind of each reference captured, phone and",
+   "desktop, with motion; a check fails on a reference with one page."
+  ],
+  "files": [
+   "org/visual-evidence.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

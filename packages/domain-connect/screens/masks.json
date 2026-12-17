@@ -1,0 +1,141 @@
+{
+ "note": [
+  "Per screen: covers (drawn over our details, in source pixels) and",
+  "marks (red boxes, in source pixels of the covered picture).",
+  "Run: node tools/domain-connect.mjs mask --from <dir of originals>"
+ ],
+ "scale": 2,
+ "textOnly": [
+  "cloudflare.intro", "cloudflare.sign-in", "cloudflare.log-in",
+  "cloudflare.pick-domain", "cloudflare.menu-dns", "cloudflare.tell-us",
+  "godaddy.intro", "godaddy.open-site", "godaddy.add-find",
+  "godaddy.add-open", "godaddy.verify", "godaddy.verify-save",
+  "godaddy.check-list", "godaddy.tell-us", "tasjeel.intro",
+  "tasjeel.domains-menu", "tasjeel.my-domains", "tasjeel.zone",
+  "tasjeel.add-more", "tasjeel.tell-us"
+ ],
+ "screens": {
+  "cloudflare.open-dns": {
+   "covers": [
+    { "box": [8, 6, 350, 32], "fill": "#fafafa",
+     "text": "DNS records for yourdomain.ae", "size": 20, "bold": true }
+   ],
+   "marks": {
+    "title": [8, 6, 350, 32],
+    "add": [538, 148, 73, 30]
+   }
+  },
+  "cloudflare.add-record": {
+   "covers": [
+    { "box": [12, 44, 165, 16], "fill": "#ffffff",
+     "text": "yourdomain.ae points to your value.", "size": 9 },
+    { "box": [20, 127, 70, 14], "fill": "#ffffff",
+     "text": "your value", "size": 8 }
+   ],
+   "marks": {
+    "type": [12, 85, 36, 23],
+    "name": [75, 82, 344, 24],
+    "value": [12, 122, 184, 24],
+    "proxy": [198, 128, 82, 22],
+    "save": [12, 186, 60, 26]
+   }
+  },
+  "cloudflare.check-list": {
+   "covers": [
+    { "box": [2, 76, 625, 68], "fill": "#ffffff",
+     "text": "Your records are listed here.", "size": 14, "align": "center" }
+   ],
+   "marks": {
+    "list": [2, 56, 625, 88],
+    "columns": [2, 57, 625, 20]
+   }
+  },
+  "godaddy.sign-in": {
+   "covers": [
+    { "box": [2, 33, 553, 53], "fill": "#ffffff" },
+    { "box": [362, 0, 176, 56], "fill": "#ffffff" }],
+   "marks": {
+    "title": [2, 6, 158, 30]
+   }
+  },
+  "godaddy.pick-domain": {
+   "covers": [
+    { "box": [2, 54, 545, 52], "fill": "#ffffff" },
+    { "box": [2, 28, 140, 26], "fill": "#ffffff",
+     "text": "yourdomain.ae", "size": 18 }],
+   "marks": {
+    "title": [2, 28, 140, 26]
+   }
+  },
+  "godaddy.open-dns": {
+   "covers": [
+    { "box": [2, 54, 545, 52], "fill": "#ffffff" },
+    { "box": [2, 28, 140, 26], "fill": "#ffffff",
+     "text": "yourdomain.ae", "size": 18 }],
+   "marks": {
+    "dns-tab": [75, 113, 56, 30],
+    "subtab": [4, 150, 90, 38]
+   }
+  },
+  "godaddy.add-record": {
+   "covers": [
+    { "box": [284, 90, 70, 16], "fill": "#ffffff",
+     "text": "your value", "size": 9 }
+   ],
+   "marks": {
+    "type": [10, 80, 84, 36],
+    "name": [99, 80, 172, 36],
+    "value": [276, 80, 172, 36],
+    "save": [462, 156, 40, 24]
+   }
+  },
+  "tasjeel.sign-in": {
+   "covers": [],
+   "marks": {
+    "title": [20, 20, 180, 30],
+    "login": [22, 197, 177, 34]
+   }
+  },
+  "tasjeel.pick-domain": {
+   "covers": [
+    { "box": [30, 8, 100, 20], "fill": "#ffffff",
+     "text": "yourdomain.ae", "size": 11 },
+    { "box": [203, 8, 56, 20], "fill": "#ffffff",
+     "text": "" }
+   ],
+   "marks": {
+    "manage": [465, 4, 52, 28]
+   }
+  },
+  "tasjeel.open-dns": {
+   "covers": [],
+   "marks": {
+    "dns-mgmt": [3, 128, 92, 24]
+   }
+  },
+  "tasjeel.add-record": {
+   "covers": [
+    { "box": [116, 76, 68, 18], "fill": "#f3f5fa",
+     "text": ".yourdomain.ae.", "size": 9 },
+    { "box": [608, 76, 50, 18], "fill": "#ffffff",
+     "text": "your value", "size": 9 }
+   ],
+   "marks": {
+    "host": [17, 70, 102, 28],
+    "type": [391, 70, 87, 28],
+    "value": [603, 70, 102, 28]
+   }
+  },
+  "tasjeel.save": {
+   "covers": [
+    { "box": [116, 76, 68, 18], "fill": "#f3f5fa",
+     "text": ".yourdomain.ae.", "size": 9 },
+    { "box": [608, 76, 50, 18], "fill": "#ffffff",
+     "text": "your value", "size": 9 }
+   ],
+   "marks": {
+    "save": [65, 113, 73, 30]
+   }
+  }
+ }
+}

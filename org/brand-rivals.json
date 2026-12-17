@@ -1,0 +1,261 @@
+{
+ "note": [
+  "The nine logo, brand and business-kit rivals (LEDGER",
+  "4nk). Public facts only: nothing bought, signed up for",
+  "or contacted."
+ ],
+ "ledger": "4nk",
+ "staleAfterDays": 90,
+ "rivals": [
+  {
+   "id": "looka.com",
+   "url": "https://looka.com",
+   "readOn": "2026-12-17",
+   "kind": "logo maker",
+   "pagesRead": [
+    "looka.com/pricing (public search excerpt)",
+    "looka.com/logo-maker (excerpt)",
+    "logo.com comparison guide (third party)"
+   ],
+   "notes": [
+    "Site is behind a bot check, so pages were not fetched by",
+    "us; facts are from public search excerpts and a",
+    "third-party guide. Nothing was bypassed."
+   ],
+   "delivers": [
+    "PNG, SVG, EPS and PDF logo files",
+    [
+     "15+ logo versions, colour options, transparent",
+     "background"
+    ],
+    "unlimited changes after purchase",
+    [
+     "brand kit of 300+ templates: business cards, social",
+     "profiles and posts, email signatures, letterheads,",
+     "invoices"
+    ],
+    "brand guidelines: logo, palette, type",
+    "website builder on a higher plan"
+   ],
+   "prices": [
+    "logo only $20 to $72 once; brand kit about $96 a year",
+    "(as published, varies between pages)"
+   ],
+   "turnaround": "instant",
+   "arabic": "not shown"
+  },
+  {
+   "id": "brandmark.io",
+   "url": "https://brandmark.io",
+   "readOn": "2026-12-17",
+   "kind": "logo maker",
+   "pagesRead": [
+    "brandmark.io/",
+    "brandmark.io/pricing/"
+   ],
+   "notes": "Pay once, tools for life.",
+   "delivers": [
+    "PNG and vector logo files",
+    "source files",
+    "unlimited design revisions",
+    "brand guidelines",
+    "one-page website",
+    "business card designs",
+    "social media designs",
+    "presentation designs",
+    [
+     "up to 10 hand-crafted concepts and font download on the",
+     "top package"
+    ]
+   ],
+   "prices": "prices shown on the live pricing page only; not copied",
+   "turnaround": "instant",
+   "arabic": "not shown"
+  },
+  {
+   "id": "brandcrowd.com",
+   "url": "https://www.brandcrowd.com",
+   "readOn": "2026-12-17",
+   "kind": "logo maker and template market",
+   "pagesRead": [
+    "brandcrowd.com/ (home)",
+    "public search excerpts on pricing"
+   ],
+   "notes": "/pricing returned 404; prices from public excerpts.",
+   "delivers": [
+    "logo templates in high resolution and vector",
+    "business card maker",
+    [
+     "social covers, posts and stories for Facebook,",
+     "Instagram, YouTube, LinkedIn"
+    ],
+    "unlimited edits on paid plans",
+    "matching brand assets from the logo"
+   ],
+   "prices": [
+    "from about $4 a month billed yearly; logo package $65",
+    "once"
+   ],
+   "turnaround": "instant",
+   "arabic": "not shown"
+  },
+  {
+   "id": "blinq.me",
+   "url": "https://blinq.me",
+   "readOn": "2026-12-17",
+   "kind": "digital business card",
+   "pagesRead": [
+    "blinq.me/",
+    "blinq.me/pricing"
+   ],
+   "notes": [
+    "Plan prices are in page scripts not shown to a plain",
+    "read."
+   ],
+   "delivers": [
+    "digital card shared by QR, tap, link or wallet",
+    "logo inside the QR",
+    [
+     "contact capture by scanning badges, paper cards, QR",
+     "codes, LinkedIn"
+    ],
+    "AI contact enrichment and notes",
+    "CRM sync (HubSpot, Salesforce, Dynamics 365)",
+    "team admin with templates and locked fields",
+    "email signatures and virtual backgrounds",
+    "event lead tracking",
+    "MCP connection for AI tools"
+   ],
+   "prices": [
+    "Premium for individuals, Business for teams; amounts not",
+    "read"
+   ],
+   "turnaround": "instant",
+   "arabic": "not shown"
+  },
+  {
+   "id": "hihello.com",
+   "url": "https://www.hihello.com",
+   "readOn": "2026-12-17",
+   "kind": "digital business card",
+   "pagesRead": [
+    "hihello.com/",
+    "hihello.com/pricing"
+   ],
+   "notes": "Prices read from the public pricing page.",
+   "delivers": [
+    "digital card by QR, widget, email, SMS, WhatsApp",
+    "Apple and Google Wallet",
+    "personal email signature",
+    "virtual backgrounds",
+    "paper card and badge scans",
+    "NFC",
+    "CRM integration (HubSpot, Salesforce)",
+    "company directory",
+    "event lead capture and ROI view"
+   ],
+   "prices": "from $5 to $8 per user a month, billed monthly or yearly",
+   "turnaround": "instant",
+   "arabic": "not shown"
+  },
+  {
+   "id": "skyne.com",
+   "url": "https://skyne.com",
+   "readOn": "2026-12-17",
+   "kind": "brand studio, Dubai",
+   "pagesRead": [
+    "skyne.com/ (public excerpt)"
+   ],
+   "notes": [
+    "Site is behind a bot check; facts from public search",
+    "excerpts only. Nothing was bypassed."
+   ],
+   "delivers": [
+    "brand strategy and positioning",
+    "brand architecture",
+    "naming",
+    "brand identity",
+    "rebranding",
+    "packaging design",
+    "innovation consultancy"
+   ],
+   "prices": "not public",
+   "turnaround": "not public",
+   "arabic": "Dubai studio; Arabic not detailed"
+  },
+  {
+   "id": "marrow.red",
+   "url": "https://www.marrow.red",
+   "readOn": "2026-12-17",
+   "kind": "brand studio, Dubai",
+   "pagesRead": [
+    "marrow.red/",
+    "marrow.red/work/"
+   ],
+   "notes": [
+    "Agency; case studies are shown work, studied and not",
+    "copied."
+   ],
+   "delivers": [
+    "brand strategy and storytelling",
+    "branding",
+    "content creation",
+    "packaging design",
+    "online environments and e-commerce",
+    "performance marketing",
+    "PR and events",
+    "campaigns",
+    "spatial design"
+   ],
+   "prices": "not public",
+   "turnaround": "not public",
+   "arabic": "not shown"
+  },
+  {
+   "id": "vowels.ae",
+   "url": "https://vowels.ae",
+   "readOn": "2026-12-17",
+   "kind": "brand studio, Dubai",
+   "pagesRead": [
+    "vowels.ae/",
+    "vowels.ae/services"
+   ],
+   "notes": [
+    "Eight named services; real estate and consultancy work",
+    "shown."
+   ],
+   "delivers": [
+    "logo design",
+    "brand strategy",
+    "brand naming",
+    "brand guidelines",
+    "web design",
+    "packaging design",
+    "rebranding",
+    "company profile"
+   ],
+   "prices": "not public",
+   "turnaround": "not public",
+   "arabic": "not shown"
+  },
+  {
+   "id": "aimstyle.com",
+   "url": "https://www.aimstyle.com",
+   "readOn": "2026-12-17",
+   "kind": "brand studio, Dubai",
+   "pagesRead": [
+    "aimstyle.com/",
+    "aimstyle.com/services"
+   ],
+   "notes": "Services page renders in a browser; home page text read.",
+   "delivers": [
+    "branding strategy",
+    "visual identity",
+    "digital experiences"
+   ],
+   "prices": "not public",
+   "turnaround": "not public",
+   "arabic": "Dubai studio; Arabic not detailed"
+  }
+ ]
+}

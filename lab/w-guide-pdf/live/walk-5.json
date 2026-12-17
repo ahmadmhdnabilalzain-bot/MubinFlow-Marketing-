@@ -1,0 +1,23 @@
+[
+ {
+  "id": "cloudflare",
+  "costUsd": 0.068432,
+  "model": "claude-sonnet-5-5",
+  "guesses": 1,
+  "final": "1"
+ },
+ {
+  "id": "godaddy",
+  "costUsd": 0.027920499999999997,
+  "model": "claude-sonnet-5-5",
+  "guesses": 0,
+  "final": "none"
+ },
+ {
+  "id": "tasjeel",
+  "costUsd": 0.0187939,
+  "model": "claude-sonnet-5-5",
+  "guesses": 2,
+  "final": "2"
+ }
+]

@@ -1,5 +1,6 @@
 // The shared shapes of round 63, copied exactly from the brief.
-export type PieceKind = "reel" | "motion" | "carousel" | "picture";
+export type PieceKind = "reel" | "motion" | "carousel" | "picture"
+  | "story";
 
 /** One piece of the month, as planned. */
 export interface PieceSpec {

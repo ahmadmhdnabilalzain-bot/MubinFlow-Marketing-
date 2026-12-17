@@ -1,0 +1,1 @@
+web: First argument to Readability constructor should be a document object.

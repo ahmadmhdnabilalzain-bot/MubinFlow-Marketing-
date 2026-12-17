@@ -48,8 +48,11 @@ describe("a guide per provider", () => {
       const r = marketingSetupGuide(g.id, D, RECS, lang, { arabicRecords });
       if (!r.ok) throw new Error(r.refusal);
       for (const rec of RECS) {
-        expect(r.steps.some((s) => s.text.includes(rec.value)
-          && s.text.includes(rec.type))).toBe(true);
+        expect(r.steps.some((s) => s.text.includes(rec.value))).toBe(true);
+        const picked = ["cloudflare", "godaddy", "tasjeel"].includes(g.id);
+        expect(r.steps.some((s) => picked
+          ? new RegExp(`(choose|اختر) ${rec.type}\\b`).test(s.text)
+          : s.text.includes(rec.type))).toBe(true);
       }
     }
   });
@@ -62,9 +65,10 @@ describe("a guide per provider", () => {
   });
   it("writes the root name the way each provider does", () => {
     const t = marketingSetupGuide("tasjeel", D, RECS, "en");
-    expect(t.ok && t.html).toContain("leave the box empty");
+    expect(t.ok && t.html).toContain("Leave the box &quot;Host Name&quot; "
+      + "empty");
     const c = marketingSetupGuide("cloudflare", D, RECS, "en");
-    expect(c.ok && c.html).toContain("Name: @.");
+    expect(c.ok && c.html).toContain("type @.");
   });
 });
 

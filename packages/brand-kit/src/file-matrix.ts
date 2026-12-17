@@ -6,6 +6,7 @@
 import { JPG_WIDTHS } from "./jpg";
 import { type LockupName, VARIANTS } from "./types";
 import { AVATARS } from "./social";
+import { COVERS } from "./covers";
 import { IOS_SIZES } from "./app-icons";
 import { WEBP_WIDTHS } from "./webp";
 
@@ -55,6 +56,11 @@ export const MATRIX: Row[] = [
     status: "made", paths: (slug) => AVATARS.flatMap((a) =>
       ["light", "dark"].map((s) =>
         `social/${slug}-${a.platform}-${a.px}-${s}.png`)) },
+  { id: "social-covers", use: "cover and header banners",
+    spec: "horizontal lockup inside the crop-safe box, light and dark",
+    status: "made", paths: (slug) => COVERS.flatMap((c) =>
+      ["light", "dark"].map((s) =>
+        `social/${slug}-${c.platform}-${c.w}x${c.h}-${s}.png`)) },
   { id: "pdf-x3", use: "print", spec: "CMYK, named profile, marked PDF/X-3",
     status: "gs", paths: printed("x3") },
   { id: "pdf-x4", use: "print with transparency",

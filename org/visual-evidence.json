@@ -1,0 +1,1283 @@
+{
+ "ledger": "4ns",
+ "capturedOn": "2026-12-17",
+ "note": [
+  "Rival visuals captured with tools/capture.mjs (home and one",
+  "page of shown work, desktop and phone). Pictures are in",
+  "lab/w-visual-evidence/shots/. Notes say what looks good;",
+  "written by eye from the pictures. A site that blocks capture",
+  "is notSeen with the reason and is never scored as beaten."
+ ],
+ "entries": [
+  {
+   "id": "looka.com",
+   "source": "brand",
+   "notSeen": {
+    "reason": [
+     "Behind a sign-in or bot check; the page showed a sign-in form",
+     "over its content. Not got round."
+    ]
+   },
+   "pages": []
+  },
+  {
+   "id": "brandmark.io",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://brandmark.io",
+     "pictures": [
+      "lab/w-visual-evidence/shots/brandmark.io/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "pricing (work shows on the home page)",
+     "url": "https://brandmark.io/pricing/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/brandmark.io/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/brandmark.io/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Warm yellow hero with a big two-tone wordmark and a person in a",
+     "pink VR headset."
+    ],
+    "Dark pill button gives one clear action on the yellow.",
+    [
+     "Colour bands change as you scroll: yellow, pale blue,",
+     "periwinkle, then a customer grid."
+    ],
+    [
+     "Product demo shows an editable business card with small tool",
+     "chips around it."
+    ],
+    [
+     "Latest customer creations appear as a mosaic of coloured logo",
+     "tiles."
+    ]
+   ]
+  },
+  {
+   "id": "brandcrowd.com",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://www.brandcrowd.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/brandcrowd.com/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.brandcrowd.com/business-cards",
+     "pictures": [
+      "lab/w-visual-evidence/shots/brandcrowd.com/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/brandcrowd.com/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Black hero with scattered logo, post and card samples on cream",
+     "tiles; the product is the picture."
+    ],
+    [
+     "Business card page shows a fanned stack of finished cards on a",
+     "dark floor."
+    ],
+    [
+     "A strip of pill filters (logo, website, social, print) leads to",
+     "the many makers."
+    ],
+    [
+     "Each maker is a repeated left-text, right-device pattern; very",
+     "consistent."
+    ],
+    "Single red call-to-action colour on every page."
+   ]
+  },
+  {
+   "id": "blinq.me",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://blinq.me",
+     "pictures": [
+      "lab/w-visual-evidence/shots/blinq.me/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/blinq.me/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/blinq.me/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/blinq.me/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://blinq.me/case-studies",
+     "pictures": [
+      "lab/w-visual-evidence/shots/blinq.me/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/blinq.me/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/blinq.me/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/blinq.me/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Warm cream page with a heavy serif headline and a coral and",
+     "near-black pair of buttons."
+    ],
+    [
+     "Real, warm candid photography of people meeting; feels human,",
+     "not stock."
+    ],
+    [
+     "Feature blocks put a digital card inside a saturated coral or",
+     "pink flat panel, so the card is the hero."
+    ],
+    [
+     "Hand-and-card illustrations in flat colour add personality",
+     "without clutter."
+    ],
+    [
+     "Customer-story page is a dark rounded panel with a large quote",
+     "and one illustrated hand."
+    ]
+   ]
+  },
+  {
+   "id": "hihello.com",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://www.hihello.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/hihello.com/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/hihello.com/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/hihello.com/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/hihello.com/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.hihello.com/customer-stories",
+     "pictures": [
+      "lab/w-visual-evidence/shots/hihello.com/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/hihello.com/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/hihello.com/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/hihello.com/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Hero is a large digital-card portrait in a phone-style frame",
+     "with contact icons."
+    ],
+    [
+     "Violet-to-orange gradient on headline words gives one",
+     "recognisable brand device."
+    ],
+    "Logo wall and review-badge row follow the hero for trust.",
+    "Soft rounded cards and pastel tints keep a friendly, light feel.",
+    [
+     "Customer-story page features one large rounded card with a logo",
+     "tile."
+    ]
+   ]
+  },
+  {
+   "id": "skyne.com",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://skyne.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/skyne.com/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/skyne.com/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/skyne.com/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/skyne.com/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://skyne.com/branding-agency-cases/bakeandgo",
+     "pictures": [
+      "lab/w-visual-evidence/shots/skyne.com/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/skyne.com/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/skyne.com/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/skyne.com/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Whole page is saturated orange, with a thin white sans headline;",
+     "instantly recognisable."
+    ],
+    [
+     "Home is a dense mosaic of finished identity pictures in many",
+     "colours, so the portfolio is the page."
+    ],
+    [
+     "Arabic and Latin logos sit side by side in the mosaic, proving",
+     "bilingual work."
+    ],
+    [
+     "Case page opens full-bleed on a landscape photograph, a large",
+     "logo and one glass info card."
+    ],
+    [
+     "Tile photos mix logo boards, interiors, portraits and product",
+     "shots at one small size."
+    ]
+   ]
+  },
+  {
+   "id": "marrow.red",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://www.marrow.red",
+     "pictures": [
+      "lab/w-visual-evidence/shots/marrow.red/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/marrow.red/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/marrow.red/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/marrow.red/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.marrow.red/work/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/marrow.red/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/marrow.red/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/marrow.red/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/marrow.red/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Crisp white page with a bold red disc mark and a high-contrast",
+     "display serif."
+    ],
+    [
+     "Red top bar and red pill buttons repeat one brand colour",
+     "throughout."
+    ],
+    [
+     "Home shows a grid of real brand-identity project photographs:",
+     "signage, stationery, books."
+    ],
+    [
+     "Black full-height panel beside a sports photograph gives the",
+     "page a strong rhythm."
+    ],
+    [
+     "Work page opens on a long serif statement, then coloured project",
+     "tiles."
+    ]
+   ]
+  },
+  {
+   "id": "vowels.ae",
+   "source": "brand",
+   "notSeen": {
+    "reason": [
+     "Behind a bot check: the page only showed \"Please wait while your",
+     "request is being verified\". Not got round."
+    ]
+   },
+   "pages": []
+  },
+  {
+   "id": "aimstyle.com",
+   "source": "brand",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://www.aimstyle.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/aimstyle.com/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.aimstyle.com/project/114",
+     "pictures": [
+      "lab/w-visual-evidence/shots/aimstyle.com/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/aimstyle.com/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Cinematic full-screen gradient hero with a silhouette and an",
+     "animated, letter-by-letter headline."
+    ],
+    "Floating frosted-glass pill navigation over the picture.",
+    [
+     "Home gallery is a staggered two-column of brand boards: logo,",
+     "car, stationery."
+    ],
+    [
+     "Boards use dramatic colour per client (yellow, midnight blue,",
+     "aqua) so each reads differently."
+    ],
+    [
+     "Case page is a plain white page with one framed board of the",
+     "logo and car."
+    ]
+   ]
+  },
+  {
+   "id": "feedbird",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://feedbird.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/feedbird/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/feedbird/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/feedbird/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/feedbird/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://feedbird.com/case-studies/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/feedbird/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/feedbird/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/feedbird/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/feedbird/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Hero right side is a drifting wall of vertical real social",
+     "posts, so the work is the hero image."
+    ],
+    [
+     "Blue accent on the key phrase and on the main button against",
+     "pale grey."
+    ],
+    [
+     "Three-step process shown as small interface cards rather than",
+     "icons."
+    ],
+    [
+     "'Truly great content, not AI slop' gallery is a clean grid of",
+     "tall post tiles with filter tabs."
+    ],
+    [
+     "Customer-story page leads with a featured card: colour block",
+     "with initials, headline figure and result numbers."
+    ]
+   ]
+  },
+  {
+   "id": "mixbloom",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://mixbloom.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/mixbloom/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/mixbloom/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/mixbloom/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/mixbloom/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.mixbloom.com/case-studies/looky-social",
+     "pictures": [
+      "lab/w-visual-evidence/shots/mixbloom/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/mixbloom/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/mixbloom/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/mixbloom/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Clean white page with one bright blue accent and dark navy",
+     "headline."
+    ],
+    [
+     "Hero is a tilted collage of post cards and cursor stickers;",
+     "playful, but only one picture."
+    ],
+    "Process steps in a light card grid with small line icons.",
+    [
+     "Case page is a plain text layout with an 'At a glance' list and",
+     "a sticky side card; little imagery."
+    ]
+   ]
+  },
+  {
+   "id": "lyfemarketing",
+   "source": "social",
+   "notSeen": {
+    "reason": [
+     "The site answered 403 to a plain visit (bot check). Not got",
+     "round."
+    ]
+   },
+   "pages": []
+  },
+  {
+   "id": "99dollarsocial",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://99dollarsocial.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/99dollarsocial/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://99dollarsocial.com/examples",
+     "pictures": [
+      "lab/w-visual-evidence/shots/99dollarsocial/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/99dollarsocial/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    "Warm cream page with one orange accent used for every button.",
+    [
+     "Large friendly serif-italic accents inside a clean sans",
+     "headline."
+    ],
+    [
+     "Hero shows a real post inside a phone frame, so the product is",
+     "the picture."
+    ],
+    [
+     "Work page: category filter chips over a card grid of real client",
+     "posts."
+    ],
+    [
+     "Posts sit in uniform white cards with a small client header;",
+     "reads as proof."
+    ]
+   ]
+  },
+  {
+   "id": "superside",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://superside.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/superside/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/superside/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/superside/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/superside/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.superside.com/our-work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/superside/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/superside/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/superside/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/superside/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Huge uppercase single-weight headline on an off-white field;",
+     "very confident."
+    ],
+    [
+     "Hero mosaic of mixed crops (3D object, portrait, phone) shows",
+     "range at once."
+    ],
+    [
+     "Few colours on the chrome so the client work supplies all the",
+     "colour."
+    ],
+    "Work page opens on a large framed video, not a grid.",
+    [
+     "Pill buttons in near-black, one filled and one outlined,",
+     "consistent everywhere."
+    ]
+   ]
+  },
+  {
+   "id": "vaynermedia",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://vaynermedia.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/vaynermedia/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://vaynermedia.com/work/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/vaynermedia/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/vaynermedia/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Full-bleed dark video hero with a bold condensed uppercase",
+     "headline."
+    ],
+    [
+     "Single purple accent band and scrolling ticker give motion",
+     "without clutter."
+    ],
+    [
+     "Work page is a dark carousel of tightly cropped, high-energy",
+     "photos."
+    ],
+    [
+     "Heavy condensed type reads loud and young on phone as well as",
+     "desktop."
+    ]
+   ]
+  },
+  {
+   "id": "wearesocial",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://wearesocial.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/wearesocial/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/wearesocial/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/wearesocial/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/wearesocial/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://wearesocial.com/us/our-work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/wearesocial/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/wearesocial/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/wearesocial/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/wearesocial/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Hard red and black with a wide uppercase headline; unmistakable",
+     "brand colour."
+    ],
+    [
+     "Home alternates a dark video hero with white editorial blocks",
+     "and a red case panel."
+    ],
+    [
+     "Case panel pairs large cut-out imagery with a short red text",
+     "column."
+    ],
+    "Work page opens on a large photograph under a plain filter bar.",
+    [
+     "Report cards use bold graphic covers in a consistent two-up",
+     "grid."
+    ]
+   ]
+  },
+  {
+   "id": "jellyfish",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://jellyfish.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/jellyfish/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/jellyfish/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/jellyfish/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/jellyfish/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.jellyfish.com/en-gb/success/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/jellyfish/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/jellyfish/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/jellyfish/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/jellyfish/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Black page with a gold flowing line-art wave as the hero image;",
+     "dramatic and calm."
+    ],
+    [
+     "One tall condensed gold headline word, 'Move.', carries the",
+     "whole first screen."
+    ],
+    [
+     "Gold is the only colour, used for headline, body highlight and",
+     "the pill button."
+    ],
+    [
+     "Phone keeps the same hierarchy: headline, then short gold text,",
+     "no clutter."
+    ]
+   ]
+  },
+  {
+   "id": "monks",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://monks.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/monks/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/monks/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/monks/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/monks/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.monks.com/work-inventory",
+     "pictures": [
+      "lab/w-visual-evidence/shots/monks/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/monks/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/monks/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/monks/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Full-bleed cinematic photo hero with a light serif headline over",
+     "the picture."
+    ],
+    [
+     "Work page sets a large serif statement with a hand-drawn circle",
+     "accent on the key word."
+    ],
+    [
+     "Quiet warm-grey ground with black pill controls; images carry",
+     "the colour."
+    ],
+    [
+     "Four-up service strip uses tall photographic tiles with small",
+     "numbers."
+    ],
+    "Case grid starts with close-cropped editorial photography."
+   ]
+  },
+  {
+   "id": "whalar",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://whalar.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/whalar/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/whalar/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/whalar/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/whalar/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://whalar.com/work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/whalar/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/whalar/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/whalar/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/whalar/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Full-width looping video hero with duotone-edged people and",
+     "acid-yellow headline."
+    ],
+    [
+     "Neon yellow announcement bar against black is the single loud",
+     "brand colour."
+    ],
+    [
+     "Work page uses tall condensed uppercase titles with pill",
+     "filters."
+    ],
+    [
+     "Rounded-corner video frames give the case pages a distinct shape",
+     "language."
+    ]
+   ]
+  },
+  {
+   "id": "viralnation",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://viralnation.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/viralnation/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/viralnation/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/viralnation/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/viralnation/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.viralnation.com/case-study/e.l.f-cosmetics",
+     "pictures": [
+      "lab/w-visual-evidence/shots/viralnation/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/viralnation/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/viralnation/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/viralnation/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Deep navy ground with a single warm accent dot after each",
+     "headline."
+    ],
+    [
+     "Hero pairs a phone mockup with floating labelled nodes that",
+     "explain the system."
+    ],
+    "Logo strip and big-number stats row sit directly under the hero.",
+    [
+     "Case page opens on a full-bleed portrait with a headline over it",
+     "and three large result figures."
+    ],
+    "Alternating dark and white bands give a clear reading rhythm."
+   ]
+  },
+  {
+   "id": "ignitesocialmedia",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://ignitesocialmedia.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ignitesocialmedia/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.ignitesocialmedia.com/case-studies/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ignitesocialmedia/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/ignitesocialmedia/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Warm cream ground with one saffron-yellow accent on buttons, bar",
+     "and logo."
+    ],
+    [
+     "Hero is a row of real vertical social posts, so the offer is",
+     "shown as pictures."
+    ],
+    [
+     "Result figures sit in dark tiles right under the hero for fast",
+     "proof."
+    ],
+    "Service cards pair a real post thumbnail with a short line each.",
+    "Case list is filterable by service and platform with chip tags."
+   ]
+  },
+  {
+   "id": "ogilvy",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://ogilvy.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ogilvy/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ogilvy/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ogilvy/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/ogilvy/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.ogilvy.com/work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ogilvy/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ogilvy/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ogilvy/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/ogilvy/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Saturated red home with a large serif wordmark over a scatter of",
+     "work thumbnails."
+    ],
+    [
+     "The work itself is the navigation: the home is a picture grid,",
+     "not text."
+    ],
+    [
+     "Work page is an edge-to-edge mosaic of film stills of mixed",
+     "sizes."
+    ],
+    [
+     "Serif logo and body, almost no UI chrome; the pictures carry the",
+     "page."
+    ],
+    [
+     "On phone the work becomes a single stacked column of large",
+     "stills."
+    ]
+   ]
+  },
+  {
+   "id": "edelman",
+   "source": "social",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://edelman.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/edelman/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/edelman/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/edelman/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/edelman/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.edelman.com/work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/edelman/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/edelman/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/edelman/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/edelman/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Rotating full-width hero with a deep blue gradient and bright",
+     "blue controls."
+    ],
+    [
+     "Home moves from report hero to a carousel of work cards with a",
+     "clear caption under each."
+    ],
+    "Serif headlines over a sans body give an editorial feel.",
+    [
+     "Work page opens on a dark hero with one large documentary photo",
+     "and caption card."
+    ],
+    "Blue and navy bands break the long page into clear sections."
+   ]
+  },
+  {
+   "id": "seosherpa",
+   "source": "seo",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://seosherpa.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/seosherpa/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/seosherpa/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/seosherpa/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/seosherpa/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://seosherpa.com/seo-case-studies/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/seosherpa/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/seosherpa/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/seosherpa/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/seosherpa/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Deep purple hero with a bold mountain illustration and one green",
+     "accent for arrows and the band."
+    ],
+    [
+     "Yellow underline on the key headline phrase and yellow buttons",
+     "pull the eye to the offer."
+    ],
+    [
+     "Big figures (billion, wins, reviews) sit under the hero as",
+     "proof."
+    ],
+    [
+     "Case studies are colour-coded tiles, each with a logo, a",
+     "headline figure and a photo strip."
+    ],
+    [
+     "Real team and founder photographs bring human warmth to a",
+     "technical subject."
+    ]
+   ]
+  },
+  {
+   "id": "ayrank",
+   "source": "seo",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://ayrank.com",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ayrank/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ayrank/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ayrank/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/ayrank/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://www.ayrank.com/case-studies",
+     "pictures": [
+      "lab/w-visual-evidence/shots/ayrank/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/ayrank/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/ayrank/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/ayrank/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "White page with one huge red headline, 'Cited by AI', as the",
+     "whole hero."
+    ],
+    [
+     "A dark dashboard mock-up rising from a pastel glow shows the",
+     "product, not a stock picture."
+    ],
+    [
+     "Thin light type, generous space and a single red accent read as",
+     "modern software."
+    ],
+    [
+     "Rounded card grid sets out the problem in short boxes with small",
+     "icons."
+    ]
+   ]
+  },
+  {
+   "id": "digitalgravity",
+   "source": "seo",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://digitalgravity.ae",
+     "pictures": [
+      "lab/w-visual-evidence/shots/digitalgravity/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://digitalgravity.ae/case-studies/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/digitalgravity/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/digitalgravity/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Hero is a looping glowing purple light-ring video; strong first",
+     "impression on dark."
+    ],
+    "Black ground with violet accent keeps every case image vivid.",
+    [
+     "Case cards show device mock-ups with one big percentage result",
+     "under each."
+    ],
+    [
+     "Work page opens on large laptop-on-black product renders, one",
+     "per project."
+    ],
+    "Filter row by service and industry sits above the work grid."
+   ]
+  },
+  {
+   "id": "seotechexperts",
+   "source": "seo",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://seotechexperts.ae",
+     "pictures": [
+      "lab/w-visual-evidence/shots/seotechexperts/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://seotechexperts.ae/case-study/",
+     "pictures": [
+      "lab/w-visual-evidence/shots/seotechexperts/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/seotechexperts/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Orange and black on white; a skyline photo with floating proof",
+     "badges in the hero."
+    ],
+    [
+     "Review and award figures sit in small white cards directly under",
+     "the headline."
+    ],
+    [
+     "SEO, AEO and GEO explained in a three-column picture-and-table",
+     "block."
+    ],
+    [
+     "Work page is a dense tile grid of site screenshots with category",
+     "and location filters."
+    ]
+   ]
+  },
+  {
+   "id": "mutant",
+   "source": "seo",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "home",
+     "url": "https://mutant.ae",
+     "pictures": [
+      "lab/w-visual-evidence/shots/mutant/home-desktop-first.webp",
+      "lab/w-visual-evidence/shots/mutant/home-desktop-full.webp",
+      "lab/w-visual-evidence/shots/mutant/home-phone-first.webp",
+      "lab/w-visual-evidence/shots/mutant/home-phone-full.webp"
+     ]
+    },
+    {
+     "label": "shown work",
+     "url": "https://mutant.ae/work",
+     "pictures": [
+      "lab/w-visual-evidence/shots/mutant/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/mutant/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/mutant/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/mutant/work-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Warm paper-cream ground with a high-contrast serif headline;",
+     "very editorial."
+    ],
+    [
+     "A red cut-out cow with a hand-lettered 'LOOK!' adds a playful,",
+     "memorable device."
+    ],
+    [
+     "Photo strip of moody cropped images directly under the hero sets",
+     "the tone."
+    ],
+    [
+     "Mono-spaced small caps for filters and labels contrast with the",
+     "serif display."
+    ],
+    "Arabic toggle is a visible pill in the header on every page."
+   ]
+  },
+  {
+   "id": "horizonx",
+   "source": "blueprint",
+   "date": "2026-12-17",
+   "pages": [
+    {
+     "label": "template page",
+     "url": "https://horizonx.so/explore/alder-stone",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/work-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/work-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/work-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/work-phone-full.webp"
+     ]
+    },
+    {
+     "label": "collections index",
+     "url": "https://horizonx.so/collections",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/collections-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/collections-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/collections-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/collections-phone-full.webp"
+     ]
+    },
+    {
+     "label": "design system page",
+     "url": "https://horizonx.so/explore/margin",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/margin-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/margin-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/margin-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/margin-phone-full.webp"
+     ]
+    },
+    {
+     "label": "template page",
+     "url": "https://horizonx.so/explore/maison-arc-gallery",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/maison-arc-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/maison-arc-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/maison-arc-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/maison-arc-phone-full.webp"
+     ]
+    },
+    {
+     "label": "tool page",
+     "url": "https://horizonx.so/tools/plasma-orb",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/plasma-orb-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/plasma-orb-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/plasma-orb-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/plasma-orb-phone-full.webp"
+     ]
+    },
+    {
+     "label": "template page",
+     "url": "https://horizonx.so/explore/kurage-dashboard",
+     "pictures": [
+      "lab/w-visual-evidence/shots/horizonx/kurage-desktop-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/kurage-desktop-full.webp",
+      "lab/w-visual-evidence/shots/horizonx/kurage-phone-first.webp",
+      "lab/w-visual-evidence/shots/horizonx/kurage-phone-full.webp"
+     ]
+    }
+   ],
+   "notes": [
+    [
+     "Library pages show the real working piece large above the fold,",
+     "not a flat thumbnail."
+    ],
+    [
+     "Quiet white shell with thin type and one black button, so each",
+     "demo supplies the colour."
+    ],
+    [
+     "Collections page uses uniform rounded preview cards, one per",
+     "design, with counts."
+    ],
+    [
+     "Dark template demos (museum hall, jellyfish) show strong art",
+     "direction and motion."
+    ],
+    [
+     "Tool page puts a live 3D glass orb in the centre with a slim",
+     "controls panel at the side."
+    ],
+    [
+     "Design-system page previews tokens, type and components as a",
+     "tidy specimen board."
+    ]
+   ]
+  }
+ ]
+}

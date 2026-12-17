@@ -1,0 +1,342 @@
+{
+ "note": [
+  "Measured 2026-12-17 on an invented UAE case: Nursery Nook,",
+  "a baby furniture shop. Recorded shop and accounts; nothing posted.",
+  "Claude wrote each piece; the plan checker accepted every one.",
+  "AED 3.6725 to the USD. Rival figures are their own public ones."
+ ],
+ "measuredOn": "2026-12-17",
+ "runFile": "lab/w-social-beat/measure/run-2026-12-17.json",
+ "case": "Nursery Nook (invented, Dubai)",
+ "claude": {
+  "calls": 56,
+  "costUsd": 1.2863,
+  "model": "claude-sonnet-5-5"
+ },
+ "ours": {
+  "twice-a-week": {
+   "pieces": 9,
+   "kinds": {
+    "reel": 2,
+    "motion": 2,
+    "carousel": 2,
+    "picture": 3
+   },
+   "studiedPosts": 180,
+   "priceAed": 2610,
+   "planMinutes": 3
+  },
+  "four-a-week": {
+   "pieces": 17,
+   "kinds": {
+    "reel": 3,
+    "motion": 5,
+    "carousel": 4,
+    "picture": 5
+   },
+   "studiedPosts": 180,
+   "priceAed": 4960,
+   "planMinutes": 4
+  },
+  "daily": {
+   "pieces": 30,
+   "kinds": {
+    "reel": 5,
+    "motion": 10,
+    "carousel": 7,
+    "picture": 8
+   },
+   "studiedPosts": 180,
+   "priceAed": 9020,
+   "planMinutes": 7
+  }
+ },
+ "formats": "reels, motion, carousels, pictures",
+ "rows": [
+  {
+   "rival": "feedbird",
+   "entry": {
+    "posts": "10 posts",
+    "price": "USD 99 (AED 364)",
+    "formats": "posts, carousels, stories"
+   },
+   "top": {
+    "posts": "custom build",
+    "price": "not published",
+    "formats": "adds video, UGC, ads"
+   },
+   "weBeat": [
+    "rivals' 180 posts studied before the plan",
+    "UAE shop and rivals read before the plan",
+    "community, listening and paid in the same agency"
+   ],
+   "notYet": [
+    "entry price",
+    "refund promise",
+    "UGC with usage rights as a product"
+   ]
+  },
+  {
+   "rival": "mixbloom",
+   "entry": {
+    "posts": "8 posts",
+    "price": "per client, not in page text",
+    "formats": "static, reels, stories"
+   },
+   "top": {
+    "posts": "16 posts",
+    "price": "per client, not in page text",
+    "formats": "same formats"
+   },
+   "weBeat": [
+    "measured beat bars against local rivals"
+   ],
+   "notYet": [
+    "agency white-label dashboard",
+    "unlimited revisions promise"
+   ]
+  },
+  {
+   "rival": "lyfemarketing",
+   "entry": {
+    "posts": "not stated",
+    "price": "USD 750 a month (their guide)",
+    "formats": "posts"
+   },
+   "top": {
+    "posts": "not stated",
+    "price": "USD 7,000 a month (their guide)",
+    "formats": "posts, video, ads"
+   },
+   "weBeat": [
+    "our month costs less than their guide's mid range",
+    "plan and price shown before work starts"
+   ],
+   "notYet": [
+    "a named account team in the UAE"
+   ]
+  },
+  {
+   "rival": "99dollarsocial",
+   "entry": {
+    "posts": "10 posts",
+    "price": "USD 99 (AED 364)",
+    "formats": "posts"
+   },
+   "top": {
+    "posts": "30 posts",
+    "price": "plan price not in text",
+    "formats": "adds video, stories, email"
+   },
+   "weBeat": [
+    "daily plan carries 30 pieces with 15 films and motion",
+    "rival-beating bars"
+   ],
+   "notYet": [
+    "entry price",
+    "add-on shop for blogs and email",
+    "first posts in 7 to 10 days is stated; ours is not"
+   ]
+  },
+  {
+   "rival": "superside",
+   "entry": {
+    "posts": "by task",
+    "price": "USD 499 a month",
+    "formats": "ads, decks, motion"
+   },
+   "top": {
+    "posts": "unlimited variants",
+    "price": "on quote",
+    "formats": "film, 3D, brand models"
+   },
+   "weBeat": [
+    "social plan to priced shot list in minutes",
+    "community and listening beside the creative"
+   ],
+   "notYet": [
+    "brand models at scale",
+    "forward-deployed engineers"
+   ]
+  },
+  {
+   "rival": "vaynermedia",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "creative, media, commerce"
+   },
+   "top": {
+    "posts": "integrated",
+    "price": "on quote",
+    "formats": "adds influencer and talent"
+   },
+   "weBeat": [
+    "priced month and rivals study per client"
+   ],
+   "notYet": [
+    "talent representation"
+   ]
+  },
+  {
+   "rival": "wearesocial",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "campaign work"
+   },
+   "top": {
+    "posts": "global campaigns",
+    "price": "on quote",
+    "formats": "adds influencer"
+   },
+   "weBeat": [
+    "UAE only focus",
+    "priced month on request"
+   ],
+   "notYet": [
+    "large campaign production",
+    "1,200 people of depth"
+   ]
+  },
+  {
+   "rival": "jellyfish",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "AI studio assets"
+   },
+   "top": {
+    "posts": "integrated",
+    "price": "on quote",
+    "formats": "adds media and data"
+   },
+   "weBeat": [
+    "beat gate tests pieces against rivals before they go"
+   ],
+   "notYet": [
+    "predictive media planning tools",
+    "bidding platform"
+   ]
+  },
+  {
+   "rival": "monks",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "social end to end"
+   },
+   "top": {
+    "posts": "global",
+    "price": "on quote",
+    "formats": "adds content studio and AI"
+   },
+   "weBeat": [
+    "priced month on request"
+   ],
+   "notYet": [
+    "virtual events at scale"
+   ]
+  },
+  {
+   "rival": "ogilvy",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "creative, PR, social"
+   },
+   "top": {
+    "posts": "global network",
+    "price": "on quote",
+    "formats": "adds PR"
+   },
+   "weBeat": [
+    "UAE only focus"
+   ],
+   "notYet": [
+    "earned media and PR"
+   ]
+  },
+  {
+   "rival": "edelman",
+   "entry": {
+    "posts": "not sold by plan",
+    "price": "on quote",
+    "formats": "communications"
+   },
+   "top": {
+    "posts": "global network",
+    "price": "on quote",
+    "formats": "trust research"
+   },
+   "weBeat": [
+    "social work priced and shown per piece"
+   ],
+   "notYet": [
+    "earned media and PR",
+    "trust research programme"
+   ]
+  },
+  {
+   "rival": "whalar",
+   "entry": {
+    "posts": "campaign",
+    "price": "on quote",
+    "formats": "creator content"
+   },
+   "top": {
+    "posts": "global campaigns",
+    "price": "on quote",
+    "formats": "creator networks"
+   },
+   "weBeat": [
+    "creator scoring and briefs held in packs"
+   ],
+   "notYet": [
+    "creator network and rate data"
+   ]
+  },
+  {
+   "rival": "viralnation",
+   "entry": {
+    "posts": "campaign",
+    "price": "on quote",
+    "formats": "creator and paid"
+   },
+   "top": {
+    "posts": "nine service lines",
+    "price": "on quote",
+    "formats": "adds experiential, talent"
+   },
+   "weBeat": [
+    "community, listening, paid and reports in one agency"
+   ],
+   "notYet": [
+    "creator rate database",
+    "experiential shows",
+    "talent representation"
+   ]
+  },
+  {
+   "rival": "ignitesocialmedia",
+   "entry": {
+    "posts": "a la carte",
+    "price": "on quote",
+    "formats": "twelve service lines"
+   },
+   "top": {
+    "posts": "full service",
+    "price": "on quote",
+    "formats": "adds crisis and promotions"
+   },
+   "weBeat": [
+    "crisis playbooks held",
+    "UAE rivals read for every plan"
+   ],
+   "notYet": [
+    "20M influencer profile database",
+    "promotions engine"
+   ]
+  }
+ ]
+}

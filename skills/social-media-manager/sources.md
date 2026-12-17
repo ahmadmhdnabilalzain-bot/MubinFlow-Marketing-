@@ -3033,3 +3033,15 @@ page was opened.
   conform to the specifications for a Reels cover photo." and for
   thumb_offset "The default value is 0, which is the first frame of
   the video or reel."
+
+## S41001
+- title: About changes to Shops and checkout on Facebook and Instagram
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1314349509894768
+- published: 2025-09
+- retrieved: 2026-12-17
+- tier: P
+- supports: as of September 2025 Shops on Facebook and Instagram use
+  website checkout and customers go to the seller's own website to pay.
+  Verbatim: "customers are now directed to your own website to
+  complete the purchase."
