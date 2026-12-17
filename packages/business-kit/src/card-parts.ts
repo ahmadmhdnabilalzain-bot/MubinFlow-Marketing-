@@ -101,3 +101,17 @@ export function work(id: Identity, v: View): string {
     label("ourWork", L))}</h2><div class="work s" style="--n:4">` +
     `${strip.join("")}</div>` : "");
 }
+
+/** Where the eyes should sit in the large portrait's box (of its height),
+ * and the source and box shapes (height over width). */
+export const EYES_AT = 0.33, SOURCE_RATIO = 4 / 3, BOX_RATIO = 1;
+
+/** object-position (percent, vertical) that puts the eyes at EYES_AT of
+ * the box, from the stored face box; the eyes sit 40% down the face. */
+export function framePosition(face?: { y: number; h: number }): number {
+  if (!face) return 14;
+  const eyes = face.y + 0.4 * face.h;
+  const spare = 1 - BOX_RATIO / SOURCE_RATIO;       // share of the picture cut
+  const off = eyes - EYES_AT * BOX_RATIO / SOURCE_RATIO;
+  return Math.round(Math.min(1, Math.max(0, off / spare)) * 100);
+}

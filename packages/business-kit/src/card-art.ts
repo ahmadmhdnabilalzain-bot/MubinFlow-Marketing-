@@ -20,7 +20,8 @@ const num = (n: number) => String(Math.round(n * 100) / 100);
 
 function shapeSvg(s: Shape, fill: (id: string) => string,
   flat?: string): string {
-  const f = `fill="${flat ?? fill(s.fill)}"`;
+  const c = flat ?? fill(s.fill);
+  const f = c.startsWith("var(") ? `style="fill:${c}"` : `fill="${c}"`;
   if ("rect" in s) {
     const [x, y, w, h] = s.rect;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${f}/>`;
@@ -36,8 +37,29 @@ function shapeSvg(s: Shape, fill: (id: string) => string,
   return `<path d="${esc(s.d)}" ${f}/>`;
 }
 
-const mark = (id: Identity, flat?: string) => id.mark.shapes.map((s) =>
-  shapeSvg(s, (c) => colourOf(id, c), flat)).join("");
+const mark = (id: Identity, flat?: string, onBand = false) =>
+  id.mark.shapes.map((s) => shapeSvg(s, (c) => onBand && c === primaryId(id)
+    ? "var(--c1)" : colourOf(id, c), flat)).join("");
+/** The mark's primary parts are painted with the page's primary
+ * variable, so the mark keeps its true colour in light and dark. */
+const primaryId = (id: Identity): string =>
+  (id.palette.find((c) => c.role === "primary") ?? id.palette[0]!).id;
+
+/** Rectangle [x, y, w, h] in the art's units that the repeat must keep
+ * clear of: the logo pill plus 18 px (16 asked, 2 spare), worked out for a phone 340 px
+ * wide (the narrowest we design for), where the art is smallest. */
+export function quietRect(rtl: boolean, aspect: number,
+  kind: "band" | "cover"): [number, number, number, number] {
+  const u = kind === "band" ? 340 / 430 : 1, tall = kind === "band" ? 60 : 50;
+  const lh = kind === "band" ? 38 : 32, side = kind === "band" ? 20 : 16;
+  const pw = aspect * lh + (kind === "band" ? 36 : 28);
+  const slack = kind === "band" ? 0 : 20;
+  const qw = Math.min(430, (side + pw + 18) / u + slack);
+  const top = kind === "band" ? 168 * 0.15 : 16;
+  const qy = Math.max(0, top - 18 / u);
+  const qh = top + (tall + 18) / u - qy;
+  return [rtl ? 430 - qw : 0, qy, qw, qh];
+}
 
 /** The art, in a w x h box, built from the client's mark: the mark
  * repeated in a half-drop grid (tone on tone), one large mark bleeding
@@ -45,34 +67,42 @@ const mark = (id: Identity, flat?: string) => id.mark.shapes.map((s) =>
  * of the mark on the ring. One rhythm, two motifs; `rtl` puts the large
  * mark on the left so the page mirrors. */
 export function artBody(id: Identity, w: number, h: number,
-  rtl: boolean): string {
-  const g = id.mark.grid, m = 44, pitch = 64, M = h * 1.25;
-  const cx = rtl ? M * 0.18 : w - M * 0.18, cy = h * 0.46;
+  rtl: boolean, quiet?: [number, number, number, number]): string {
+  const g = id.mark.grid, m = 44, pitch = 64, M = h * 0.8;
+  const cx = rtl ? M * 0.3 : w - M * 0.3, cy = h * 0.52;
   const at = (x: number, y: number, size: number, flat?: string) =>
     `<g transform="translate(${num(x - size / 2)} ${num(y - size / 2)}) ` +
-    `scale(${num(size / g)})">${mark(id, flat)}</g>`;
+    `scale(${num(size / g)})">${mark(id, flat, !flat)}</g>`;
   const sat = (rtl ? -1 : 1) * -0.6;       // angle of the small copy
   const r = M * 0.74, sx = cx + r * Math.cos(Math.PI + sat),
     sy = cy + r * Math.sin(Math.PI + sat);
+  const hole = quiet ? ` M${num(quiet[0])} ${num(quiet[1])}h${num(quiet[2])}` +
+    `v${num(quiet[3])}h-${num(quiet[2])}Z` : "";
+  const ring = colourOf(id, id.palette.find((c) => c.role === "accent")?.id
+    ?? primaryId(id));
   return `<defs><pattern id="mk" width="${pitch}" height="${pitch * 2}" ` +
-    `patternUnits="userSpaceOnUse"><g opacity=".1">` +
+    `patternUnits="userSpaceOnUse"><g opacity=".05">` +
     `${at(m / 2 + 4, m / 2 + 4, m, "#FFFFFF")}` +
     `${at(m / 2 + 4 + pitch / 2, m / 2 + 4 + pitch, m, "#FFFFFF")}` +
-    `</g></pattern></defs><rect width="${w}" height="${h}" ` +
-    `fill="url(#mk)"/><circle cx="${num(cx)}" cy="${num(cy)}" r="${num(r)}" ` +
-    `fill="none" stroke="${colourOf(id, id.palette.find((c) =>
-      c.role === "accent")?.id ?? id.palette[0]!.id)}" stroke-width="1.6" ` +
+    `</g></pattern><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset=".2" stop-color="#000" stop-opacity="0"/><stop ` +
+    `offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>` +
+    `</defs><path id="repeat" fill-rule="evenodd" fill="url(#mk)" ` +
+    `d="M0 0H${w}V${h}H0Z${hole}"/><circle cx="${num(cx)}" cy="${num(cy)}" ` +
+    `r="${num(r)}" fill="none" stroke="${ring}" stroke-width="1.6" ` +
     `opacity=".75"/><circle cx="${num(cx)}" cy="${num(cy)}" ` +
     `r="${num(M * 0.92)}" fill="none" stroke="#FFFFFF" stroke-width="1" ` +
-    `opacity=".25"/><g id="hero" opacity=".96">${at(cx, cy, M)}</g>` +
-    `${at(sx, sy, M * 0.2)}`;
+    `opacity=".25"/><g id="hero">${at(cx, cy, M)}</g>` +
+    `${at(sx, sy, M * 0.2)}<rect width="${w}" height="${h}" ` +
+    `fill="url(#sh)" pointer-events="none"/>`;
 }
 
 /** The cover's art (cover-led page). */
-export function coverArt(id: Identity, rtl = false): string {
+export function coverArt(id: Identity, rtl = false, aspect = 3): string {
   return `<svg class="art" viewBox="0 0 430 232" ` +
     `preserveAspectRatio="xMidYMid slice" aria-hidden="true" ` +
-    `focusable="false">${artBody(id, 430, 232, rtl)}</svg>`;
+    `focusable="false">${artBody(id, 430, 232, rtl, quietRect(rtl, aspect,
+      "cover"))}</svg>`;
 }
 
 const STEP = { low: 26, high: 8 };
@@ -95,7 +125,7 @@ export const cutSvg = (c: Cut, cls = "cut"): string =>
 /** The portrait-led page's brand band: one svg, 430 x 168, whose lower
  * edge is the cut turned upside down; the art runs to that edge because
  * the band's own outline is the only clip. */
-export function bandSvg(id: Identity, rtl: boolean): string {
+export function bandSvg(id: Identity, rtl: boolean, aspect = 3): string {
   const flat = BAND_FLAT, k = (168 - flat) / 40;
   const flip = rtl ? `translate(430 168) scale(-4.3 -${k})` :
     `translate(0 168) scale(4.3 -${k})`;
@@ -104,7 +134,8 @@ export function bandSvg(id: Identity, rtl: boolean): string {
     `<rect width="430" height="${flat}"/><path transform="${flip}" ` +
     `d="${CUTS[cutOf(id)]}"/></clipPath></defs><g clip-path="url(#bc)">` +
     `<rect width="430" height="168" style="fill:var(--c2)"/>` +
-    `${artBody(id, 430, 168, rtl)}</g></svg>`;
+    `${artBody(id, 430, 168, rtl, quietRect(rtl, aspect, "band"))}` +
+    `</g></svg>`;
 }
 
 /** A work-strip tile with no picture: the mark, cropped and turned. */

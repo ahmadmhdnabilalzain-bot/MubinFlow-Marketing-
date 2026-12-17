@@ -14,6 +14,8 @@ const fact = z.object({ value: text, status }).strict();
 const bothFact = z.object({ en: text, ar: text.optional(), status })
   .strict();
 
+const unit = z.number().min(0).max(1);
+
 const person = z.object({
   name: both, title: both,
   phone: text.optional(), email: z.string().email().optional(),
@@ -23,6 +25,10 @@ const person = z.object({
   /** A large 3:4 portrait for the portrait-led page (2x of 390 wide). */
   photoLarge: z.string().max(160_000).regex(
     /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
+  /** Where the face sits in the large portrait, as fractions of its
+   * width and height: the page frames the picture on it. */
+  photoFace: z.object({ x: unit, y: unit, w: unit, h: unit }).strict()
+    .optional(),
   status,
 }).strict();
 

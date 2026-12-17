@@ -13,8 +13,8 @@ import { bandSvg, coverArt, cutOf, cutSvg } from "./card-art";
 import { cardCss } from "./card-style";
 import { drawn } from "./card-type";
 import { ICONS } from "./card-icons";
-import { contactRows, featured, portrait, socials, tagline, work }
-  from "./card-parts";
+import { contactRows, featured, framePosition, portrait, socials, tagline,
+  work } from "./card-parts";
 import { lockupFor, tokensOf } from "./design";
 import type { View } from "./gate";
 import { label } from "./labels";
@@ -46,17 +46,22 @@ export function layoutFor(v: View, i: number): Layout {
 
 function header(id: Identity, v: View, p: View["people"][number],
   layout: Layout): string {
-  const logo = `<div class="logo">${lockupSvg(id, lockupFor(id, v.lang),
+  const logo0 = `<div class="logo">${lockupSvg(id, lockupFor(id, v.lang),
     "colour")}</div>`;
+  const logo = logo0;
   const rtl = v.dir === "rtl", big = p.photoLarge ?? p.photo;
+  const lk = lockupSvg(id, lockupFor(id, v.lang), "colour");
+  const m = /width="([\d.]+)" height="([\d.]+)"/.exec(lk);
+  const aspect = m ? Number(m[1]) / Number(m[2]) : 3;
   if (layout === "portrait" && big) {
-    return `<header class="hero"><div class="bandw">${bandSvg(id, rtl)}` +
-      `${logo}</div><div class="bigw"><img class="big" src="${big}" ` +
-      `alt="${esc(p.name)}" width="780" height="936"></div>` +
+    return `<header class="hero"><div class="bandw">` +
+      `${bandSvg(id, rtl, aspect)}${logo}</div><div class="bigw"><img class="big" src="${big}" ` +
+      `style="object-position:50% ${framePosition(p.photoFace)}%" ` +
+      `alt="${esc(p.name)}" width="780" height="1040"></div>` +
       `${cutSvg(cutOf(id), "cut big-cut")}</header>`;
   }
   const cover = v.cover ? `<img src="${v.cover}" alt="" width="430" ` +
-    `height="232"><div class="tint"></div>` : coverArt(id, rtl);
+    `height="232"><div class="tint"></div>` : coverArt(id, rtl, aspect);
   return `<header class="cover">${cover}${cutSvg(cutOf(id))}${logo}` +
     `</header>`;
 }

@@ -119,3 +119,16 @@ Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.
   only on the portrait-led page (`photoLarge`).
 - Hyphens: tabular figures are set on numbers only, not on running text.
 - Planted faults: `planted/planted-faults-round5.txt`.
+
+## Round 6
+
+- Portrait frame: the sheet stores the face box with the large portrait
+  (`photoFace`); the page frames the 1:1 picture on it (`framePosition`),
+  eyes at a third of the picture, face below the band and in the top half
+  of the visible picture (Chromium test, three kits).
+- Large mark: whole, in the page's own primary (CSS variable, so light
+  and dark agree), cropped only slightly off the inline-end edge; no
+  slab. Band and cover are painted in the darker brand colour.
+- Repeat at half strength, with a hole for the logo pill plus 18 px
+  (hit-tested in Chromium at 390 and 340 px wide, both languages).
+- Planted faults: `planted/planted-faults-round6.txt`.

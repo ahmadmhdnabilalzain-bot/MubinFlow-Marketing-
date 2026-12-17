@@ -178,10 +178,17 @@ import { rawSheet } from "./fixtures";
 const pic = (n: string): string => "data:image/jpeg;base64," +
   readFileSync(new URL(`./assets/${n}.jpg`, import.meta.url))
     .toString("base64");
+// Where the face sits in each large portrait (fractions), read by eye.
+const FACES: Record<string, object> = {
+  contracting: { x: 0.40, y: 0.275, w: 0.22, h: 0.20 },
+  clinic: { x: 0.39, y: 0.17, w: 0.24, h: 0.24 },
+  cafe: { x: 0.40, y: 0.26, w: 0.21, h: 0.24 },
+};
 const withPictures = (s: object, c: string) => {
   const r = JSON.parse(JSON.stringify(s));
   r.people[0].photo = pic(`${c}-portrait`);
   r.people[0].photoLarge = pic(`${c}-portrait-large`);
+  r.people[0].photoFace = FACES[c];
   r.cover = pic(`${c}-cover`);
   r.work = ["w1", "w2", "w3"].map((k) => pic(`${c}-${k}`));
   return r;

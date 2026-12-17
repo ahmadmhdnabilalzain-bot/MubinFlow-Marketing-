@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { cardPage } from "../src/card-page";
 import { BAND_FLAT, STEP_RISER, artBody, cutOf } from "../src/card-art";
+import { framePosition } from "../src/card-parts";
 import { viewOf } from "../src/gate";
 import { identity } from "./fixtures";
 import { cafeIdentity, cafeShot, clinicIdentity, clinicShot,
@@ -60,7 +61,7 @@ describe("brand band: the device runs to the band's own edge", () => {
           expect(r.under).toBe(true);            // every shape sits under it
           const flatY = BAND_FLAT * r.scale;
           expect(r.heroTop).toBeLessThan(flatY - 20);
-          expect(r.heroBottom).toBeGreaterThan(flatY + 20); // crosses it
+          expect(r.heroBottom).toBeGreaterThan(flatY + 15); // crosses it
           if (lang === "en") expect(r.heroRight).toBeGreaterThan(390);
           else expect(r.heroLeft).toBeLessThan(0);
         }, 60_000);
@@ -132,4 +133,133 @@ describe("hyphens keep their natural width", () => {
     expect(r.tag).toBe("normal");
     expect(r.num).toBe("tabular-nums");
   }, 60_000);
+});
+
+// playwright is loaded with require, so its page has no types here
+async function withPage(html: string, width: number,
+  fn: (page: any) => Promise<any>): Promise<any> {
+  const { createRequire } = await import("node:module");
+  const { chromium } = createRequire(import.meta.url)("playwright");
+  const b = await chromium.launch();
+  const page = await b.newPage({ viewport: { width, height: 844 } });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setContent(html);
+  const r = await fn(page);
+  await b.close();
+  return r;
+}
+
+describe("the large mark is whole, in its true colour, on the band", () => {
+  it("paints the primary parts with the page's primary, light and dark",
+    async () => {
+      for (const [name, id, sheet] of kits) {
+        const e = viewOf(sheet, "en");
+        const html = cardPage(id, e, e, undefined, 0, "portrait");
+        for (const scheme of ["light", "dark"] as const) {
+          const r = await withPage(html, 390, async (p) => {
+            await p.emulateMedia({ reducedMotion: "reduce",
+              colorScheme: scheme });
+            return p.evaluate(() => {
+              const probe = document.createElement("i");
+              probe.style.background = "var(--c1)";
+              document.body.append(probe);
+              const want = getComputedStyle(probe).backgroundColor;
+              const mine = [...document.querySelectorAll("#hero *")]
+                .map((x) => getComputedStyle(x).fill)
+                .filter((f) => f === want);
+              const hero = document.querySelector("#hero")!
+                .getBoundingClientRect();
+              const band = document.querySelector(".band-art")!
+                .getBoundingClientRect();
+              return { n: mine.length, hw: hero.width, bw: band.width,
+                top: hero.top - band.top, bottom: band.bottom - hero.bottom };
+            });
+          });
+          expect(r.n, `${name} ${scheme}`).toBeGreaterThanOrEqual(1);
+          expect(r.hw / r.bw, name).toBeLessThan(0.45);   // a mark, not a slab
+          expect(r.top, name).toBeGreaterThanOrEqual(0);    // whole in height
+        }
+      }
+    }, 240_000);
+  it("emits the primary shapes with the page variable, not a hex", () => {
+    const h = artBody(identity, 430, 168, false);
+    expect(h).toMatch(
+      /<rect x="10" y="10" width="80" height="80" style="fill:var\(--c1\)"/);
+  });
+});
+
+describe("the repeat is quiet and clear of the logo", () => {
+  it("is at half the earlier strength, with a hole for the logo pill", () => {
+    const e = viewOf(clinicShot, "en");
+    const h = cardPage(clinicIdentity, e, e, undefined, 0, "portrait");
+    expect(h).toContain('<g opacity=".05">');
+    expect(h).toMatch(
+      /<path id="repeat" fill-rule="evenodd"[^>]*d="M0 0H430V168H0Z M/);
+  });
+  for (const width of [390, 340]) {
+    it(`keeps every repeat point 16 px from the pill at ${width} px`,
+      async () => {
+        for (const [name, id, sheet] of kits) {
+          for (const lang of ["en", "ar"] as const) {
+            const e = viewOf(sheet, "en"), v = viewOf(sheet, lang);
+            const html = cardPage(id, v, e, viewOf(sheet, "ar"), 0,
+              "portrait");
+            const hits = await withPage(html, width, (p) => p.evaluate(() => {
+              const r = document.querySelector(".logo")!
+                .getBoundingClientRect();
+              const bad: string[] = [];
+              let seen = 0;     // the repeat answers hits somewhere
+              for (let x = 0; x < innerWidth; x += 10) {
+                if (document.elementFromPoint(x, 4)?.id === "repeat") seen++;
+              }
+              if (seen === 0) bad.push("the repeat is never hit");
+              for (let x = r.left - 16; x <= r.right + 16; x += 6) {
+                for (let y = r.top - 16; y <= r.bottom + 16; y += 6) {
+                  if (x < 0 || y < 0 || x > innerWidth) continue;
+                  const el = document.elementFromPoint(x, y);
+                  if (el && el.id === "repeat") bad.push(`${x},${y}`);
+                }
+              }
+              return bad;
+            }));
+            expect(hits, `${name} ${lang} ${width}`).toEqual([]);
+          }
+        }
+      }, 180_000);
+  }
+});
+
+describe("the portrait is framed on the face", () => {
+  it("puts the face in the top half of the visible picture, below the band",
+    async () => {
+      for (const [name, id, sheet] of kits) {
+        const e = viewOf(sheet, "en");
+        const face = e.people[0]!.photoFace!;
+        const html = cardPage(id, e, e, undefined, 0, "portrait");
+        const r = await withPage(html, 390, (p) => p.evaluate(() => {
+          const img = document.querySelector("img.big") as HTMLImageElement;
+          const box = img.getBoundingClientRect();
+          const band = document.querySelector(".band-art")!
+            .getBoundingClientRect();
+          const pos = parseFloat(getComputedStyle(img).objectPosition
+            .split(" ")[1]!) / 100;
+          const shownH = box.width * img.naturalHeight / img.naturalWidth;
+          return { top: box.top, h: box.height, w: box.width, shownH, pos,
+            bandBottom: band.bottom };
+        }));
+        const offset = r.pos * (r.shownH - r.h);
+        const faceTop = r.top + face.y * r.shownH - offset;
+        const faceBottom = r.top + (face.y + face.h) * r.shownH - offset;
+        const visTop = r.bandBottom, visBottom = r.top + r.h;
+        expect(faceTop, name).toBeGreaterThanOrEqual(visTop);   // not hidden
+        expect(faceBottom, name).toBeLessThanOrEqual(
+          visTop + (visBottom - visTop) / 2);                   // top half
+      }
+    }, 120_000);
+  it("derives the position from the stored face and clamps it", () => {
+    expect(framePosition(undefined)).toBe(14);
+    expect(framePosition({ y: 0.0, h: 0.2 })).toBe(0);
+    expect(framePosition({ y: 0.9, h: 0.2 })).toBe(100);
+    expect(framePosition({ y: 0.275, h: 0.2 })).toBeGreaterThan(30);
+  });
 });

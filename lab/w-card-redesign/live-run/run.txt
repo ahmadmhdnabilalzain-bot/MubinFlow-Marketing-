@@ -1,10 +1,10 @@
-run 2026-12-17T15:45:12.261Z through buildBusinessKit
-contracting card/1-en.html 269528 bytes card-page:1-en=ok gate:card-1-en=ok
-contracting card/1-ar.html 494659 bytes card-page:1-ar=ok gate:card-1-ar=ok
+run 2026-12-17T15:57:06.439Z through buildBusinessKit
+contracting card/1-en.html 269494 bytes card-page:1-en=ok gate:card-1-en=ok
+contracting card/1-ar.html 494625 bytes card-page:1-ar=ok gate:card-1-ar=ok
 contracting: 55 kit checks, 0 failing
-clinic card/1-en.html 243630 bytes card-page:1-en=ok gate:card-1-en=ok
-clinic card/1-ar.html 468683 bytes card-page:1-ar=ok gate:card-1-ar=ok
+clinic card/1-en.html 243941 bytes card-page:1-en=ok gate:card-1-en=ok
+clinic card/1-ar.html 468996 bytes card-page:1-ar=ok gate:card-1-ar=ok
 clinic: 55 kit checks, 0 failing
-cafe card/1-en.html 285336 bytes card-page:1-en=ok gate:card-1-en=ok
-cafe card/1-ar.html 508771 bytes card-page:1-ar=ok gate:card-1-ar=ok
+cafe card/1-en.html 285302 bytes card-page:1-en=ok gate:card-1-en=ok
+cafe card/1-ar.html 508737 bytes card-page:1-ar=ok gate:card-1-ar=ok
 cafe: 55 kit checks, 0 failing
