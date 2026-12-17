@@ -1,39 +1,42 @@
 # Handover
 
-## Latest state (17 December 2026, night)
+## Latest state (17 December 2026, afternoon)
 
 Read this first; the older sections below stay valid where this does
 not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
 
-- Owner rules added tonight: 4ml (no x5 price; prices are the owner's
-  fixed AED), 4mm (no pricing until real cost is measured), 4mn (Opus
-  checks Arabic; Gemini never sees Arabic), 4mo (Gemini only for the
-  creative director), 4mp (SEO may use Neon only after a filed blind
-  comparison proves it better than Sonnet), 4mq (a paid run starts
-  only after a passing rehearsal, input checks, a cap over the worst
-  case, and repair and resume on; the code refuses otherwise).
-- Gemini relay `mf-gemini-relay` has a `PAID` switch (plain_text
-  binding). It stays "off"; the lead opens it for one named run with
-  a cap in the job's `cap.json`, then closes it.
-- Creative director on `gemini-4-neon` (4mk). Implicit caching works;
-  thinking settings defeat it, so creative phases send none and
-  checking phases follow the price rule in `org/gemini-limits.json`.
-- Council: refill rounds, Arabic stripped for Gemini seats, one repair
-  turn per slip, a run-wide failure budget of 2, resume from
-  `answers/`, `--rehearse` and `--preflight`, and the 4mq gate.
-  Floor guidelines (`tools/floor-guidelines.mjs`) have the same.
-- Runs filed: `lab/lead-family-council` (refused, overlap),
-  `council2`, `council3a`, `council3b` (each refused by one seat's
-  slip; these led to repair and the gate). `lab/lead-family-council4`
-  is rehearsed with a preflight worst case of USD 5.78 under a USD 6
-  cap: it waits for the owner's yes before the live run.
-- Floor guidelines run: worst case USD 8.60, expected about 4; it
-  waits for the owner's yes after the council run.
-- Next: SEO bake-off (4mp); move viewer-av consumers to frames read
-  by Claude; mf-google-relay needs a PAID switch.
+- Models (4na, 4nb, 4nc; supersede 4mk, 4mo, 4mp): every seat that
+  reasons, judges or decides is Claude, for good. Creative director on
+  `claude-opus-5-5`. Google only for pictures (Nano Banana), films,
+  speech-to-text and ai-visibility measurement; `tools/lib/
+  gemini-role.mjs` and `tools/claude-only.test.mjs` enforce it. Haiku
+  only on `mechanicalSeats` in `org/runtime.json` (empty today).
+  Claude cannot hear: a person checks sound. Gemini relay PAID off.
+- Owner rules today: 4mr, 4ms (floor guidelines are a flow step before
+  the council; general guidelines are the design standard for every
+  client, sector ones extra), 4mt (no re-skin of a floor site: layout
+  fingerprint plus the judge's re-skin question), 4mw (per point at
+  least the best floor site; aesthetics, usability, originality each
+  best + margin, `org/floor-margin.json`), 4mx (no owner rule stays in
+  the ledger only: `tools/ledger-map.test.mjs`; a new rule may wait on
+  `org/ledger-debt.json` two days at most), 4my, 4mz (Claude costs
+  approved within a cap over the worst case), 4mu, 4mv (facts).
+- Floor guidelines run (`lab/lead-floor-guide`, job INT-floor-guide):
+  Sonnet writes, Opus checks; every paid answer is kept in `parts/`
+  (writer and checker) so a restart pays nothing twice. Spent USD
+  10.71 so far. Held in round 2 (a patch over a sector's limit of 10);
+  the fix is in progress, then rehearse, preflight, rerun.
+- Floor gate judge on Claude: re-skin and originality answered live;
+  a null score for ours is being allowed only with a stated reason
+  (never layout or colour).
+- Council `lab/lead-family-council4`: Claude-only worst case USD 7.57;
+  the cap goes over it once the floor guidelines are written.
+- Domain guides: five providers written; real screenshots come from
+  the owner's local session (branch `claude/guide-screens`).
+- Chart: `docs/flow-map/index.html`, 39 of 49 proven; the 10 partial
+  lack an agent read from code, plus a test of the hosting connect.
 - Open owner items: prices for items outside the fixed table, the
-  change-order price (owner page `/operator/changes`). Stripe's public
-  description is done (4my, 4mz).
+  change-order price (owner page `/operator/changes`).
 
 ## START HERE (15 December 2026: second move to another account, 4jl)
 
