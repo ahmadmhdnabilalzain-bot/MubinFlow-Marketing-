@@ -1741,18 +1741,18 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"bbaefc06bd",
+   "hash":"132489b1e7",
    "tags":[
-   "film","arabic","read","check","clipped","finding","judge","motion"
+   "film","arabic","read","page","check","clipped","finding","judge"
   ],"sections":[
    [1,1,"Playbook: judge a film of a page"],
    [5,2,"Trigger"],
-   [15,2,"What a film settles and what it does not"],
-   [27,2,"Steps"],
-   [76,2,"A hero with a scroll-driven scene"],
-   [102,2,"Choosing"],
-   [111,2,"Accept rows"],
-   [118,2,"Failure modes"]
+   [18,2,"What a film settles and what it does not"],
+   [30,2,"Steps"],
+   [80,2,"A hero with a scroll-driven scene"],
+   [106,2,"Choosing"],
+   [115,2,"Accept rows"],
+   [122,2,"Failure modes"]
   ]},
   {"file":
    "review-a-website.md",

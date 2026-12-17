@@ -262,6 +262,20 @@ describe("through the host's keys", () => {
     expect(s.seen.map((r) => r.url.startsWith(RELAY))).toEqual(
       [false, true]);
   });
+  it("never sends Arabic to Gemini: no transcriber for Arabic",
+    async () => {
+      for (const o of [{ language: "ar" as const }, {}]) {
+        const s = scripted((r) => r.url.includes("elevenlabs")
+          ? json(200, AR_ANSWER) : json(500, {}));
+        const out: any = await speechToTextChecked({ ...gate,
+          keys: await keys(true), http: s.http, geminiRelay: RELAY },
+        AUDIO, o);
+        expect(out.ok).toBe(true);
+        expect(out.checkFailed).toContain("no transcriber for Arabic");
+        expect(out.check).toBeUndefined();
+        expect(s.seen.every((q) => !q.url.startsWith(RELAY))).toBe(true);
+      }
+    });
   it("keeps Scribe's words when the second reading fails", async () => {
     const s = scripted((r) => r.url.includes("elevenlabs")
       ? json(200, EN_ANSWER) : json(500, { error: { message: "down" } }));

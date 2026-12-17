@@ -996,7 +996,7 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"376ed48de3",
+   "hash":"726a4652eb",
    "tags":[
    "image","layered","model","inputs","mask","text","edits","alpha"
   ],"sections":[
@@ -1399,7 +1399,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"5c68e5d706",
+   "hash":"b1d263403f",
    "tags":[
    "arabic","voice","line","accent","elevenlabs","read","tests","english"
   ],"sections":[
@@ -2414,7 +2414,7 @@
   ]},
   {"file":
    "talking-head-lip-sync.md",
-   "hash":"ce5379fc49",
+   "hash":"7bdada8f54",
    "tags":[
    "arabic","clip","sync","model","check","face","mouth","voice"
   ],"sections":[
@@ -2423,11 +2423,11 @@
    [12,2,"Inputs"],
    [19,2,"Choosing: pick by input type (searched 2026-12-10)"],
    [49,2,"Steps"],
-   [115,2,"Sync model, speaker and limits (read 2026-12-11)"],
-   [142,2,"Decision points"],
-   [150,2,"Quality gate"],
-   [158,2,"Failure modes"],
-   [165,2,"Effort"]
+   [114,2,"Sync model, speaker and limits (read 2026-12-11)"],
+   [141,2,"Decision points"],
+   [149,2,"Quality gate"],
+   [157,2,"Failure modes"],
+   [164,2,"Effort"]
   ]},
   {"file":
    "trailer-plates.md",

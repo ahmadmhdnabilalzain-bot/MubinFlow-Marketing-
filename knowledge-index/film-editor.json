@@ -170,7 +170,7 @@
  {"dir":"checklists","files":[
   {"file":
    "caption-check.md",
-   "hash":"6e3be19985",
+   "hash":"d5557468fc",
    "tags":[
    "caption","arabic","line","files","words","digit","every","item"
   ],"sections":[
@@ -627,7 +627,7 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"564d5fc7ac",
+   "hash":"04b4f12a91",
    "tags":[
    "frames","voice","mouth","arabic","starts","phrase","picture","line"
   ],"sections":[
@@ -638,10 +638,10 @@
    [71,3,"Worked example (fictional, Rimal Roastery, 24 fps, 360 …"],
    [96,2,"Sync of a visible mouth (case B)"],
    [123,2,"Subtitles and on-screen text in the Arabic version"],
-   [149,2,"What does not change, and what does"],
-   [158,2,"Failure modes"],
-   [171,2,"Check before delivery"],
-   [181,2,"Choosing"]
+   [150,2,"What does not change, and what does"],
+   [159,2,"Failure modes"],
+   [172,2,"Check before delivery"],
+   [182,2,"Choosing"]
   ]},
   {"file":
    "reading-time.md",
@@ -1296,7 +1296,7 @@
   ]},
   {"file":
    "auto-captions.md",
-   "hash":"4f40660ff9",
+   "hash":"be8a5a7dd1",
    "tags":[
    "word","line","route","check","captions","times","arabic","reading"
   ],"sections":[
@@ -1348,7 +1348,7 @@
   ]},
   {"file":
    "captions-by-shape.md",
-   "hash":"8dcb32dada",
+   "hash":"570ab4d52a",
    "tags":[
    "line","shape","arabic","captions","render","letters","needed","event"
   ],"sections":[
@@ -1810,7 +1810,7 @@
   ]},
   {"file":
    "words-and-captions.md",
-   "hash":"95c4f7d859",
+   "hash":"6d25af72a3",
    "tags":[
    "line","arabic","file","captions","digit","latin","every","render"
   ],"sections":[

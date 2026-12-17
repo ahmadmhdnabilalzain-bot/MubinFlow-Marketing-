@@ -38,8 +38,8 @@ set; streaming sends an event with `event_type: "error"` [S14].
 `image_recitation`, `image_other`, `content_blocked`: change the input
 and try again; do not retry the same input [S14]. A `BlockedReason.OTHER`
 may mean the terms are breached or the content is unsupported [S10].
-`language` means an unsupported language blocked the request: relevant
-for Arabic Omni prompts (`arabic-and-gulf.md`) [S14][S1].
+`language` means an unsupported language blocked the request: which is
+why no prompt holds Arabic (`arabic-and-gulf.md`) [S14][S1].
 `recitation` is cured by a more unique prompt [S10]. `no_image`: the
 model made no image [S14].
 

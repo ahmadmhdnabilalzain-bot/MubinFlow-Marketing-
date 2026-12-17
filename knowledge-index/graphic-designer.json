@@ -552,7 +552,7 @@
   ]},
   {"file":
    "arabic-lettering-systems.md",
-   "hash":"196de7aadc",
+   "hash":"15cbf1d146",
    "tags":[
    "arabic","latin","lettering","mark","weights","judgment","check",
    "dots"
@@ -566,14 +566,14 @@
    [94,2,"Multi-weight and variable families"],
    [114,2,"Pairing Latin and Arabic beyond x-height"],
    [138,2,"Worked mini-example"],
-   [152,2,"Failure modes"],
-   [162,2,"If results are bad, check first"],
-   [170,2,"Choosing"],
-   [184,2,"Traps"]
+   [153,2,"Failure modes"],
+   [164,2,"If results are bad, check first"],
+   [172,2,"Choosing"],
+   [186,2,"Traps"]
   ]},
   {"file":
    "arabic-type.md",
-   "hash":"283999b4cc",
+   "hash":"ee5d8ab9b0",
    "tags":[
    "arabic","digits","numbers","latin","line","weights","letters","faces"
   ],"sections":[
@@ -587,10 +587,10 @@
    [159,2,"Worked mini-example"],
    [168,2,"Failure modes"],
    [177,2,"If results are bad, check first"],
-   [182,2,"Numbers that match the Latin (worked ratios)"],
-   [206,2,"Digit set, chosen once"],
-   [215,2,"String table for a mixed line"],
-   [246,2,"Which language leads"]
+   [183,2,"Numbers that match the Latin (worked ratios)"],
+   [207,2,"Digit set, chosen once"],
+   [216,2,"String table for a mixed line"],
+   [247,2,"Which language leads"]
   ]},
   {"file":
    "brand-presence.md",
@@ -2518,7 +2518,7 @@
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"b4b45f505b",
+   "hash":"9210358215",
    "tags":[
    "proof","printer","colour","done","finished","print","files",
    "printer's"
@@ -2527,14 +2527,14 @@
    [7,2,"Trigger"],
    [15,2,"Inputs"],
    [22,2,"Steps"],
-   [85,2,"The ten questions for the printer"],
-   [98,2,"Decision points"],
-   [111,2,"Quality gate"],
-   [119,2,"Output"],
-   [125,2,"Worked mini-example"],
-   [135,2,"Failure modes"],
-   [145,2,"Effort expected"],
-   [150,2,"Choosing"]
+   [86,2,"The ten questions for the printer"],
+   [99,2,"Decision points"],
+   [112,2,"Quality gate"],
+   [120,2,"Output"],
+   [126,2,"Worked mini-example"],
+   [137,2,"Failure modes"],
+   [147,2,"Effort expected"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "present-and-defend-design.md",

@@ -27,6 +27,7 @@
 // listed as a best-performance language), or the input tokens one
 // reference picture costs in a generation (an allowance is used).
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
+import { refuseArabic } from "./arabic-guard";
 import { charged, providerWords, refuse } from "./answer";
 import {
   createInteraction, failedWords, findContent, usageCost, type Rates,
@@ -141,6 +142,8 @@ export const googleNanoBanana3: MediaAdapter = {
   provider: "google", table: GOOGLE_CURRENT_PRICES,
   makes: (r) => r.kind === "image" && r.model === NB3_MODEL,
   estimate(r, sheet, refs) {
+    const ar = refuseArabic("a Google picture", sheet.prompt);
+    if (ar) return ar;
     const p = plan(r);
     if ("ok" in p) return p;
     if (refs > MAX_REFERENCES) return refuse("google takes 14 reference "
@@ -153,6 +156,8 @@ export const googleNanoBanana3: MediaAdapter = {
       refs, n) };
   },
   async generate(c, r, sheet) {
+    const ar = refuseArabic("a Google picture", sheet.prompt);
+    if (ar) return ar;
     const p = plan(r, c.timeoutMs);
     if ("ok" in p) return p;
     const o = optionsOf(r, sheet.prompt, p, c.references);

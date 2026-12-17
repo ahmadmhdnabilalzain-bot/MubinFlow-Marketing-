@@ -272,7 +272,7 @@
   ]},
   {"file":
    "sound-pass-daleel-arabic.md",
-   "hash":"cbcb6689f4",
+   "hash":"fd801b078c",
    "tags":[
    "voice","music","assets","frame","lufs","right","c0207","check"
   ],"sections":[
@@ -281,13 +281,13 @@
    [42,2,"Effects"],
    [62,2,"Music"],
    [69,2,"Mix"],
-   [91,2,"Stems"],
-   [105,2,"Open items"],
-   [112,2,"Hand-off"]
+   [93,2,"Stems"],
+   [107,2,"Open items"],
+   [114,2,"Hand-off"]
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"e6718272a1",
+   "hash":"25caf77776",
    "tags":[
    "voice","frame","right","frames","assets","music","lufs","c0142"
   ],"sections":[
@@ -296,9 +296,9 @@
    [39,2,"Effects"],
    [63,2,"Music"],
    [81,2,"Mix"],
-   [101,2,"Stems"],
-   [117,2,"Open items"],
-   [125,2,"Hand-off"]
+   [102,2,"Stems"],
+   [118,2,"Open items"],
+   [126,2,"Hand-off"]
   ]},
   {"file":
    "worked-decisions.md",
@@ -405,17 +405,17 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"2fa0de2566",
+   "hash":"1b546141b5",
    "tags":[
-   "voice","notice","emirati","list","gulf","test","accent","line"
+   "voice","notice","list","emirati","gulf","test","verified","line"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
    [10,2,"How the list was made"],
    [23,2,"Candidates by job (read 2026-12-10)"],
-   [74,2,"Rules for using the list"],
-   [95,2,"Re-reading the list (monthly, or before each casting)"],
-   [104,2,"Choosing"],
-   [120,2,"Worked example"]
+   [70,2,"Rules for using the list"],
+   [91,2,"Re-reading the list (monthly, or before each casting)"],
+   [100,2,"Choosing"],
+   [115,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -1200,18 +1200,18 @@
   ]},
   {"file":
    "native-listener-test.md",
-   "hash":"1cd07c04f0",
+   "hash":"06e2447ed1",
    "tags":[
-   "word","voice","lines","name","rating","reader","gemini","test"
+   "word","transcript","lines","reader","voice","scribe","accent","name"
   ],"sections":[
    [1,1,"Automated listening check"],
-   [20,2,"Who judges"],
-   [41,2,"Test lines (every time)"],
-   [50,2,"The sheet (score 1 to 5, floor 4 on every row)"],
-   [66,2,"Decide"],
-   [82,2,"Cost and time"],
-   [88,2,"Choosing"],
-   [101,2,"Failure modes"]
+   [21,2,"Who judges"],
+   [42,2,"Test lines (every time)"],
+   [51,2,"The sheet (floor: every row passes or says \"not verifie…"],
+   [67,2,"Decide"],
+   [83,2,"Cost and time"],
+   [89,2,"Choosing"],
+   [102,2,"Failure modes"]
   ]},
   {"file":
    "prompts-before-quote.md",

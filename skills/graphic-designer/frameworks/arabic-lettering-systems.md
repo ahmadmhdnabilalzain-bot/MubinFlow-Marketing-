@@ -142,7 +142,8 @@ customised. Arabic: رمل ("sand"), three letters with no dots, which makes dot
 non-issue and the joins everything. Draw the raa and lam as the strongest
 strokes; keep the meem closed at 24 px by opening its counter 10 per cent in the
 small cut. Lockup: align the Arabic baseline to the Latin baseline and set the
-lam to the Latin cap height [judgment]. Record the licence line and the Gemini
+lam to the Latin cap height [judgment]. Record the licence line and the Claude
+Opus
 read-back.
 
 Sahaab Skin Clinic: سحاب ("clouds") carries a single dot under the
@@ -152,7 +153,8 @@ beh. Dots at 8 mm print must stay at least as large as a pencil point
 ## Failure modes
 
 - A wordmark that reads correctly to the designer and as another word in Arabic.
-  Detection: a Gemini read-back of the export (the transcript must match the
+  Detection: a Claude Opus read-back of the export (the transcript must match
+  the
   approved text letter by letter), and the attested-usage check on the word.
 - A heavy weight that closes dots. Detection: print at 8 mm.
 - Latin and Arabic with equal size values that do not look equal.

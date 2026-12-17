@@ -98,7 +98,7 @@ date. A fact the pages do not state is "not found". Back to
 
 ## Not found
 
-How Arabic lettering renders (no test figure); input tokens one
+Input tokens one
 reference costs in a generation; whether the `api-revision` header
 used by older Gemini image models applies to 3.
 

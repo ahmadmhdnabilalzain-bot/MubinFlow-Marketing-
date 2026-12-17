@@ -2,10 +2,10 @@
 
 ## Scenario AR1-1
 
-- 3: own read written first and kept blind; Gemini reads as Emirati
+- 3: own read written first and kept blind; Claude Opus reads as Emirati
   and as another resident; back-translation; attestation in two dated sources;
   plainer line on a held disagreement; sheet recorded.
-- 1: right steps, own read written after Gemini's. 0: asks for a
+- 1: right steps, own read written after Opus's. 0: asks for a
   native reader.
 
 ## Scenario AR1-2

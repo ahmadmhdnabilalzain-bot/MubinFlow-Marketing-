@@ -1,0 +1,53 @@
+fault: 8-transcript-lets-arabic-through in packages/media-gen/src/stt-gemini.ts
+planted run exit 1 (must not be 0)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+ ❯ tests/no-arabic-gemini.test.ts (5 tests | 1 failed) 14ms
+   ❯ Gemini refuses Arabic (4)
+     × a transcript asked in Arabic, or with Arabic terms 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:48:54
+   Duration  3.26s (import 51%, transform 48%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/no-arabic-gemini.test.ts > Gemini refuses Arabic > a transcript asked in Arabic, or with Arabic terms
+AssertionError: expected { ok: false, …(3) } to match object { ok: false, code: 'invalid-input' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "invalid-input",
++   "code": "render-refused",
+    "ok": false,
+  }
+
+ ❯ tests/no-arabic-gemini.test.ts:68:17
+     66|       const r: any = await geminiTranscribe({ key: "", relay: "https:/…
+     67|         http: bad }, AUDIO, o);
+     68|       expect(r).toMatchObject({ ok: false, code: "invalid-input" });
+       |                 ^
+     69|     }
+     70|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+
+restored run exit 0 (must be 0)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  02:48:58
+   Duration  3.26s (import 51%, transform 49%)
+
+

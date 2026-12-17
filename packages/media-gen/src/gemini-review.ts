@@ -13,6 +13,7 @@
 import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
+import { refuseArabic } from "./arabic-guard";
 import { GOOGLE_BASE } from "./google-common";
 import { type PriceTable, priceOf } from "./prices";
 import { viaRelay } from "./relay";
@@ -83,6 +84,8 @@ function parts(i: ReviewInput): object[] | Failure {
 export async function geminiReview(c: ReviewContext, i: ReviewInput):
 Promise<ReviewResult> {
   if (!i.task.trim()) return refuse("the task text is empty");
+  const ar = refuseArabic("a Gemini review", i.system, i.task);
+  if (ar) return ar;
   const p = parts(i);
   if (!Array.isArray(p)) return p;
   const base = `${GOOGLE_BASE}/models/${GEMINI_REVIEW_MODEL}`

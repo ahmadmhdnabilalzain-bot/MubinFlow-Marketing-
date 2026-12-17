@@ -25,8 +25,9 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
   dialect handling were not read on a page [unverified].
 - The platform states no figure for Arabic quality or accuracy. Anything claimed
   about Gulf quality must be measured by the voice step of the gulf-reader's
-  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`): Gemini
-  transcribes the audio and rates the accent for the named country.
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`): Scribe
+  transcribes the audio and the transcript must match the script; the
+  accent is not rated by a model, so the sheet says "accent not verified".
 
 ## Which Arabic to write
 
@@ -82,9 +83,9 @@ before the full run [judgment].
 ## Code-switching
 
 Gulf listeners hear English words in Arabic speech daily. A model may switch to
-an English accent for the foreign word and back. Judge this from the Gemini
-transcript and accent rating: a small, natural switch is right; an abrupt jump
-in voice quality is a fail.
+an English accent for the foreign word and back. Judge this from the Scribe
+transcript and the take itself: a small, natural switch is right; an abrupt
+jump in voice quality is a fail.
 
 ## Review before release (required)
 

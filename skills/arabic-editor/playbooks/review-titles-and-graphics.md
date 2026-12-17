@@ -55,7 +55,7 @@ graphic's text layer.
 ## Quality gate
 
 Every Arabic row has a verdict and every shaping question has a "automated
-check" line naming the Gemini read-back or the attested-usage check that
+check" line naming the Claude Opus read-back or the attested-usage check that
 settles it.
 
 ## Output

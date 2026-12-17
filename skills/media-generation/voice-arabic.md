@@ -16,9 +16,10 @@ must pass) and the viewer's report. [judgment]
   [judgment]
 - Khaleeji suits lifestyle, retail and social pieces, but only with a library
   voice described as Gulf and passing the gulf-reader's attested-usage check
-  (`../gulf-reader/frameworks/attested-usage.md`) (Gemini transcript and accent
-  rating) before release. Without a pass write "dialect not verified" on the
-  sheet and use MSA.
+  (`../gulf-reader/frameworks/attested-usage.md`) (Scribe transcript) before
+  release. No model rates the accent (Gemini
+  never touches Arabic), so write "dialect not verified" on the sheet and
+  use MSA.
 - Choose from the free library previews. A paid test line is an
   attempt (attempt-budget.md); never "test with a short line" as a
   habit.
@@ -40,11 +41,10 @@ must pass) and the viewer's report. [judgment]
 
 ## Voice notes (dated)
 
-One listening note exists: Gemini on free previews, 2026-12-10
-(`docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
-Khalifa Emirati scored 3 of 5 for a robotic rhythm and is set
-aside; Hamad, Dana, Mohammed and Yousuf scored 4.8 to 5. Gemini's rating
-is a screen, not a verdict. Every other Gulf voice is "to test": read
+No score stands. A listening note of 2026-12-10 was made by Gemini
+(`docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`) and is
+withdrawn: Gemini never touches Arabic (`LEDGER.md` 4mn). Every Gulf
+voice is "to test": read
 back rhythm, number reading and the brand name on the client's own
 line by speech-to-text and the reader panel. The same wording is in the
 sound-designer's `frameworks/gulf-voice-shortlist.md`. [judgment]

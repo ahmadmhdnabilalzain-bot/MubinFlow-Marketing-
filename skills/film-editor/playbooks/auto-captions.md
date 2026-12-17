@@ -155,7 +155,7 @@ file, not on the burned layer.
    the two never differ ([caption check](../checklists/caption-check.md)).
 8. Every Arabic line passes the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`), and the word times are
-   checked against a Gemini transcript of the audio. Done when each line is in
+   checked against the Scribe transcript of the audio. Done when each line is in
    "Still to confirm".
 9. Rebuild after every cut change; a caption file made from a previous
    version is stale.

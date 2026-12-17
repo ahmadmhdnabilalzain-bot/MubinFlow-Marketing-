@@ -109,7 +109,8 @@ failed choice.
   family has a licence name and a link in the licence record.
 - Weights and sizes meet the contrast and size needs of the
   accessibility file in the compliance pack.
-- Joining, spacing and mixed numerals checked on a screenshot, with Gemini's
+- Joining, spacing and mixed numerals checked on a screenshot, with a Claude
+  Opus
   read of it on the sheet of the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`).
 

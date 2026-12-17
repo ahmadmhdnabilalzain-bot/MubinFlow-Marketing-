@@ -473,15 +473,15 @@
   ]},
   {"file":
    "voice-arabic.md",
-   "hash":"9fcf60ee6d",
+   "hash":"291319da11",
    "tags":[
-   "words","arabic","names","read","dates","judgment","numbers",
+   "arabic","words","names","read","dates","judgment","numbers",
    "confirmed"
   ],"sections":[
    [1,1,"Arabic and Gulf voice, names, numbers and dates"],
    [12,2,"Choosing the Arabic register"],
-   [26,2,"Rewriting an Arabic script for the ear"],
-   [41,2,"Voice notes (dated)"],
+   [27,2,"Rewriting an Arabic script for the ear"],
+   [42,2,"Voice notes (dated)"],
    [52,2,"Names of brands and places"],
    [83,2,"Text normalisation"],
    [94,2,"Numbers, dates, prices and times: Arabic"],

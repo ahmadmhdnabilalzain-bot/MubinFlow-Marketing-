@@ -1432,7 +1432,7 @@
   ]},
   {"file":
    "review-titles-and-graphics.md",
-   "hash":"b00cc9abe3",
+   "hash":"d230ec36d1",
    "tags":[
    "text","check","arabic","frame","copy","read","finding","line"
   ],"sections":[
@@ -1526,9 +1526,9 @@
   ]},
   {"file":
    "run-the-arabic-gate.md",
-   "hash":"8eb88ef694",
+   "hash":"16b60b2169",
    "tags":[
-   "word","read","line","arabic","gulf","unsure","egyptian","every"
+   "word","read","arabic","line","gulf","unsure","claude","egyptian"
   ],"sections":[
    [1,1,"Run the Arabic gate (no native reviewer)"],
    [5,2,"Trigger"],
@@ -1536,10 +1536,10 @@
    [20,2,"The five steps"],
    [25,3,"1. Text hygiene (script)"],
    [42,3,"2. Dialect word list (script)"],
-   [82,3,"3. Second-family review (playbook)"],
-   [108,3,"4. Rendered check (playbook)"],
-   [131,3,"5. \"Unsure\" goes to the account manager"],
-   [146,2,"What the gate cannot catch"]
+   [82,3,"3. Second check by Claude Opus (playbook)"],
+   [109,3,"4. Rendered check (playbook)"],
+   [134,3,"5. \"Unsure\" goes to the account manager"],
+   [150,2,"What the gate cannot catch"]
   ]},
   {"file":
    "site-audit-fix-list.md",

@@ -1,0 +1,124 @@
+fault: 1-gemini-arabic-seat in org/runtime.json
+planted run exit 1 (must not be 0)
+ values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'arabic-editor is gemini-4-neon: an Arabic seat must be Claude'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'arabic-editor is gemini-4-neon: an Arabic seat must be Claude'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/no-gemini-arabic.test.mjs:15:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a Gemini Arabic seat fails (planted)
+ok 2 - a Gemini Arabic seat fails (planted)
+  ---
+  duration_ms: 0.509946
+  type: 'test'
+  ...
+# Subtest: no source names Gemini and handles Arabic, but the refusals
+ok 3 - no source names Gemini and handles Arabic, but the refusals
+  ---
+  duration_ms: 60.250698
+  type: 'test'
+  ...
+# Subtest: an Arabic prompt to Gemini in source fails (planted)
+ok 4 - an Arabic prompt to Gemini in source fails (planted)
+  ---
+  duration_ms: 0.376254
+  type: 'test'
+  ...
+# Subtest: a file listed as refusing must still refuse
+ok 5 - a file listed as refusing must still refuse
+  ---
+  duration_ms: 0.653851
+  type: 'test'
+  ...
+# Subtest: no pack or agent says Gemini reads Arabic
+ok 6 - no pack or agent says Gemini reads Arabic
+  ---
+  duration_ms: 79.321153
+  type: 'test'
+  ...
+# Subtest: a pack line that gives Arabic to Gemini fails (planted)
+ok 7 - a pack line that gives Arabic to Gemini fails (planted)
+  ---
+  duration_ms: 0.429675
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 214.04349
+
+
+restored run exit 0 (must be 0)
+TAP version 13
+# Subtest: no Arabic seat is Gemini; the second check is Opus
+ok 1 - no Arabic seat is Gemini; the second check is Opus
+  ---
+  duration_ms: 1.556482
+  type: 'test'
+  ...
+# Subtest: a Gemini Arabic seat fails (planted)
+ok 2 - a Gemini Arabic seat fails (planted)
+  ---
+  duration_ms: 0.645898
+  type: 'test'
+  ...
+# Subtest: no source names Gemini and handles Arabic, but the refusals
+ok 3 - no source names Gemini and handles Arabic, but the refusals
+  ---
+  duration_ms: 61.078885
+  type: 'test'
+  ...
+# Subtest: an Arabic prompt to Gemini in source fails (planted)
+ok 4 - an Arabic prompt to Gemini in source fails (planted)
+  ---
+  duration_ms: 0.321465
+  type: 'test'
+  ...
+# Subtest: a file listed as refusing must still refuse
+ok 5 - a file listed as refusing must still refuse
+  ---
+  duration_ms: 0.470257
+  type: 'test'
+  ...
+# Subtest: no pack or agent says Gemini reads Arabic
+ok 6 - no pack or agent says Gemini reads Arabic
+  ---
+  duration_ms: 81.538559
+  type: 'test'
+  ...
+# Subtest: a pack line that gives Arabic to Gemini fails (planted)
+ok 7 - a pack line that gives Arabic to Gemini fails (planted)
+  ---
+  duration_ms: 0.502745
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213.28832
+
