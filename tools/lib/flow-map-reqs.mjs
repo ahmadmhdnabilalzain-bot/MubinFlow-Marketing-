@@ -211,9 +211,10 @@ export const REQS = {
       `${MT}job-launch.test.ts`)] },
     { id: 'hosting-connect', ledger: '4lo', text: 'a way to connect and ' +
       'host on Cloudflare, a UAE registrar, GoDaddy or other',
-    gap: '4lo: marketingConnectNext (hosting-next.ts) is called by the ' +
-      'web job page but no test names it; connectPath is called by ' +
-      'nothing; so the connection path is not proven by a test' },
+    probes: [fn(`${DC}src/hosting-next.ts`, 'marketingConnectNext',
+      `${DC}tests/connect-paths.test.ts`), fn(
+      'packages/site-deploy/src/connect.ts', 'connectPath',
+      `${DC}tests/connect-paths.test.ts`)] },
     { id: 'host-grant', ledger: '4mb', text: 'the client presses one ' +
       'link and grants access (Domain Connect, OAuth, scoped token, ' +
       'invite or manual steps), with a scope and an expiry',

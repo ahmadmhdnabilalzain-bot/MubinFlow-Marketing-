@@ -5,6 +5,9 @@
 // as built); without them it asks only that each path answers 200.
 import type { MarketingHostGrant } from "@payroll/contract";
 import {
+  marketingStepAgent, type MarketingStepAgent,
+} from "@payroll/marketing/marketing";
+import {
   liveCheck, recordProblems, type Http,
 } from "@payroll/marketing-site-deploy";
 import type { Lookup } from "./doh";
@@ -27,6 +30,8 @@ export type SiteCheck = {
 };
 export type Closing = {
   check: SiteCheck; grant: MarketingHostGrant;
+  /** The agent that ends the grant (or leaves it to expire). */
+  closedBy: MarketingStepAgent;
   /** What is left for the client to do at their provider. */
   clientAdvice: string[];
 };
@@ -102,5 +107,6 @@ export async function marketingCloseGrant(
   const advice = [ADVICE[g.method] as string];
   if (!check.passed) advice.push("The check failed: the grant stays "
     + "until the problems are fixed or it expires.");
-  return { check, grant: ended, clientAdvice: advice };
+  return { check, grant: ended, clientAdvice: advice,
+    closedBy: marketingStepAgent("grant-close") };
 }
