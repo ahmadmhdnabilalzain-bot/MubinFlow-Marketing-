@@ -26,5 +26,5 @@ client's own content and every rival's, per content kind.
   `pairKey`, and fails on a missing one. `liveJudge({ on, seams })`
   asks Claude through viewer-av (`askCompare`: stills and frames of each
   film, 4na) and refuses every call unless `on` is true; it is wired off
-  until the host passes the model's door. A judge that fails means `cannotPass`, with
-  the reason.
+  until the host passes the model's door. A judge that fails means
+  `cannotPass`, with the reason.

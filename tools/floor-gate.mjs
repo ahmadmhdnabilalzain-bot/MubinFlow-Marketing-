@@ -85,6 +85,9 @@ async function main(argv) {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
         role: 'creative-director' }, () => claudeAsk({ model: seat,
         system, task, files }));
+      // Every answer is filed beside the verdict, as the judge said it.
+      fs.appendFileSync(`${a.out}.answers.txt`,
+        `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     } };
     d.judge = checkedSeat(d.judge, seat);

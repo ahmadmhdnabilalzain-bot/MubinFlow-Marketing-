@@ -1,0 +1,4 @@
+$ node tools/visual-flow.mjs council order.json --rehearse --run-dir run --screens client-zero-screens.json --old-copy en.json
+REFUSED (live run) floor guidelines (design quality standards) missing: floor-guidelines comes first, run tools/floor-guidelines.mjs first (LEDGER 4mj: the makers work from them)
+REHEARSAL PASSED: the whole flow, every gate and the record step (3 scripted members, USD 0)
+exit 0

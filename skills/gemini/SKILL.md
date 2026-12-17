@@ -18,6 +18,11 @@ description: >-
 
 ## What this pack is for
 
+Gemini makes pictures and films here, and no role calls it to read,
+judge or decide (`LEDGER.md` 4na, 4nb): those seats are Claude. The
+Gemini 4 sections that watch and hear are kept as platform facts for
+the measurement of answer engines, not as a seat.
+
 Held by the generation specialist (film and pictures made through
 Gemini), the quality reviewer (the viewer that watches and hears) and
 the film editor (reading a cut with a viewer). It covers the platform,

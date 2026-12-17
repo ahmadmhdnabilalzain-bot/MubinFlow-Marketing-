@@ -161,7 +161,8 @@ const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',
   'createAvViewer\\(', 'speechToTextChecked\\(', 'geminiRelay\\(',
   'GEMINI_RELAY', 'mf-gemini-relay', 'mf-google-relay', 'generativelanguage',
-  'gemini-session', 'GeminiSession', 'createGemini', 'GEMINI_REVIEW'].join('|'));
+  'gemini-session', 'GeminiSession', 'createGemini',
+  'GEMINI_REVIEW'].join('|'));
 
 /** Source files that hold a Gemini call and are on neither list. */
 export function callSiteProblems(root = '.',
