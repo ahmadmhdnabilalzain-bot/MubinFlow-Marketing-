@@ -12,7 +12,7 @@ import {
   choose, similar,
 } from "../../src/marketing/services/council-gates";
 import {
-  assignStatements,
+  assignScreens, assignStatements,
 } from "../../src/marketing/services/council-assign";
 import { readPairs } from "../../src/marketing/services/council-distinct";
 import {
@@ -585,6 +585,36 @@ describe("each draft slot has its own statement", () => {
     expect(all.every((s) => input.statements.some((x) => x.id === s)))
       .toBe(true);
   });
+  it("deals every slot its own screens, none to two slots", () => {
+    const got = assignScreens(input, ids, 2, seeded());
+    const all = [...got.values()].flat(2);
+    expect(all.length).toBeGreaterThan(5);
+    expect(new Set(all).size).toBe(all.length);
+    expect([...got.values()].every((p) => p.length === 2)).toBe(true);
+  });
+  it("deals no screens when there are fewer than slots", () => {
+    const few = { ...input, screens: ["home", "plan"] };
+    expect([...assignScreens(few, ids, 2, seeded()).values()].flat(2))
+      .toEqual([]);
+  });
+  it("lists a member's screens per concept, and the ids it may cite",
+    async () => {
+      const m = three();
+      await run(m);
+      const p = m[0]!.calls.find((c) => c.phase === "draft")!.prompt;
+      expect(p).toMatch(/- concept 1: \w+/);
+      expect(p).toContain("Item ids you may cite: ");
+    });
+  it("drops a draft that shows a screen dealt to another concept",
+    async () => {
+      const m = three();
+      m[0] = member("alpha", { vendor: "anthropic", screens: ["figures",
+        "orders"] });
+      const r = await run(m);
+      const why = r.dropped.filter((d) => d.drafter === "alpha")
+        .map((d) => d.why).join(" | ");
+      expect(why).toMatch(/not a screen dealt to this concept/);
+    });
   it("refuses fewer statements than slots", () => {
     expect(() => assignStatements({ ...input,
       statements: input.statements.slice(0, 5) }, ids, 2, seeded()))

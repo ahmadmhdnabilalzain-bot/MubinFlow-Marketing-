@@ -120,6 +120,13 @@ const faults = [
     file: `${S}/council-assign.ts`,
     from: ".slice(0, need);",
     to: ".map(() => \"S1\").slice(0, need);" },
+  { id: "F42-a-draft-may-show-another-slots-screen",
+    file: `${S}/council-run.ts`,
+    from: "const off = own.length === 0 ? [] :", to: "const off = true ? [] :" },
+  { id: "F43-one-screen-dealt-to-two-slots",
+    file: `${S}/council-assign.ts`,
+    from: "pool.slice((n * perMember + k) * each,",
+    to: "pool.slice(0 * each," },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",
