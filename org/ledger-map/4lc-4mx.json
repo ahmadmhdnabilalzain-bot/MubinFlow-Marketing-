@@ -514,5 +514,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by worker w-assisted-connect"
+  },
+  {
+    "id": "4nq",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-no-refunds"
   }
 ]

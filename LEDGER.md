@@ -6991,3 +6991,18 @@ The owner's words are in
     step and the client's words; a stuck ticket at the hosting step
     offers the assisted path; a complaint follows the complaint rules
     already in the ledger.
+
+- **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client
+  can share a common request as per the criteria he needs so after
+  who ever approves, then the client payment will be released
+  otherwise it will be reversed". Meaning: the client posts one open
+  request with their criteria to all matching creators. The client's
+  payment is held, not taken, while the request is open. When a
+  creator accepts it, the payment is released into the job (held by
+  the agency for the payout as 4gb says). If no creator accepts by
+  the deadline, the hold is reversed: the money never left the
+  client, so this is not a refund and 4no stands with no exception.
+  A creator who accepts and then does not respond (4gb, 3 working
+  days) is warned or banned as 4gb says, and the request reopens to
+  the other matching creators under the same deadline rule. This
+  replaces 4gb's "refunded in full" line.

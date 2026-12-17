@@ -935,5 +935,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nq",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "UGC payment held on an open request, released when a creator",
+   "accepts, reversed if none by the deadline; no refund path (4nq)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/billing-rules.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
