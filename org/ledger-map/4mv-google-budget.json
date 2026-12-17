@@ -1,0 +1,13 @@
+[
+  {
+    "id": "4mv",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/provider-budget.test.mjs",
+      "tools/lib/provider-budget.mjs",
+      "org/provider-budgets.json"
+    ],
+    "fix": "None needed; one machine's roots only (see the module)"
+  }
+]
