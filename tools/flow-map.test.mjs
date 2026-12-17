@@ -34,10 +34,10 @@ test('every gate a step names is exported', () => {
 
 test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
-    .map((g) => g.requirement);
-  for (const id of ['hosting-connect']) {
-    assert.ok(open.includes(id), id);
-  }
+    .map((g) => g.requirement).sort();
+  const unproven = map.steps.flatMap((s) => s.requirements)
+    .filter((r) => !r.proven).map((r) => r.id).sort();
+  assert.deepEqual(open, unproven);
   for (const s of map.steps) {
     for (const r of s.requirements) {
       assert.equal(r.proven, r.probes.length > 0
@@ -86,7 +86,9 @@ test('a role whose pack fails validate-pack is refused', () => {
 
 test('a step marked in code with an unproven requirement is refused', () => {
   const bad = clone(map);
-  bad.steps.find((s) => s.id === 'hosting').inCode = true;
+  const h = bad.steps.find((s) => s.id === 'hosting');
+  h.requirements[0].proven = false;
+  h.inCode = true;
   assert.match(mapProblems(bad).join('\n'), /marked in code but/);
 });
 
@@ -107,6 +109,8 @@ test('a requirement with no probe needs its gap text', () => {
   const bad = clone(map);
   const r = bad.steps.find((x) => x.id === 'hosting').requirements
     .find((x) => x.id === 'hosting-connect');
+  r.probes = [];
+  r.proven = false;
   delete r.gap;
   assert.match(mapProblems(bad).join('\n'), /no probe and no gap text/);
 });
@@ -165,7 +169,9 @@ test('a node, split, loop or approval is red unless every proof holds', () => {
     }
   }
   const guides = map.graph.nodes.find((n) => n.id === 'floorg');
-  assert.notEqual(guides.state, 'proven');
+  assert.equal(guides.state, 'proven');
+  assert.deepEqual(guides.agents.map((a) => a.role),
+    ['creative-director']);
   assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
     .every((e) => e.proof.length > 0));
 });

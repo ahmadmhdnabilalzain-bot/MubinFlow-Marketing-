@@ -12,7 +12,7 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
-  withTimeout, type Http,
+  withTimeout, type Http, type HostingAnswer,
 } from "@payroll/marketing-site-deploy";
 import {
   marketingCfDeleteAdvice, marketingConnectCloudflare,
@@ -54,8 +54,9 @@ HostingDeps | null {
   redirectUri: `${origin}/client/job/${job}`, lang };
 }
 
-async function nextOf(k: HostKit, h: { host: string;
-  domain?: string | undefined; registrar: string } | null, job: string,
+async function nextOf(k: HostKit, h: { host: HostingAnswer["host"];
+  domain?: string | undefined; registrar: string;
+  dnsHolder: HostingAnswer["dnsHolder"] } | null, job: string,
 deps: HostingDeps | null | undefined, lang: Lang):
 Promise<HostingNext | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;

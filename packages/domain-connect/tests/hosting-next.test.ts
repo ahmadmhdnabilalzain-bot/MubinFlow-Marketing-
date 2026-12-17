@@ -63,7 +63,7 @@ describe("after the client names the provider", () => {
     const r = await marketingHostingNext(w.env, C, w.job, client,
       { host: "none-yet", registrar: "", dnsHolder: "unknown" },
       deps("godaddy"));
-    expect(r.ok && r.next).toEqual({ kind: "buy" });
+    expect(r.ok && r.next.kind).toBe("buy");
   });
   it("a provider that cannot be read still gets the guide", async () => {
     const w = await world();

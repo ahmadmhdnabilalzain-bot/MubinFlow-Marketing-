@@ -8,6 +8,7 @@ import { GREQS } from './flow-graph-reqs.mjs';
 import { REQS } from './flow-map-reqs.mjs';
 import { requirementInfo } from './flow-map-probe.mjs';
 import { modelOf } from './flow-map-roles.mjs';
+import { codeAgents } from './flow-agent-code.mjs';
 
 const allReqs = () => new Map([...Object.values(REQS).flat(), ...GREQS]
   .map((r) => [r.id, r]));
@@ -56,11 +57,14 @@ function agentsFor(node, ctx) {
       if (r) roles.add(r);
     }
   }
+  const code = codeAgents(ctx.root, node.codeAgents ?? [], ctx.arts);
+  for (const r of code.roles) roles.add(r);
   const seats = node.seats === true ? ctx.seats?.seats ?? [] : [];
   const actors = [...new Set([...(step?.actors ?? []), ...(node.actors
     ?? []), ...approvers.filter((r) => CLIENT_SIDE.includes(r))])];
-  return { actors, agents: [...[...roles].sort().map((role) => ({ role,
-    model: modelOf(ctx.root, role) })), ...seats.map((x) => ({
+  return { problems: code.problems, actors,
+    agents: [...[...roles].sort().map((role) => ({ role,
+      model: modelOf(ctx.root, role) })), ...seats.map((x) => ({
     role: `council seat ${x.id}`, model: x.model }))] };
 }
 
@@ -77,7 +81,12 @@ export function buildGraph(root, ctx0) {
         text: 'the council seats are read from code',
         gap: `the council seats cannot be read: ${ctx.seats.error}` });
     }
-    if (['step', 'decision'].includes(n.kind) && who.agents.length === 0) {
+    if (who.problems?.length > 0) {
+      proof.push({ id: 'agents', ledger: '4lx', proven: false,
+        text: 'every agent of the node is read from code', probes: [],
+        gap: who.problems.join('; ') });
+    } else if (['step', 'decision'].includes(n.kind)
+      && who.agents.length === 0) {
       proof.push({ id: 'agents', ledger: '4lx', proven: false,
         text: 'every agent of the node is read from code', probes: [],
         gap: 'no agent of this node is read from code' });

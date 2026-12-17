@@ -10,7 +10,9 @@ import {
   type MarketingHostingAnswer, type MarketingJobEnv,
   type MarketingStepAgent,
 } from "@payroll/marketing/marketing";
-import type { Http } from "@payroll/marketing-site-deploy";
+import {
+  connectPath, type ConnectPath, type Http, type HostingAnswer,
+} from "@payroll/marketing-site-deploy";
 import { marketingDiscover } from "./discover";
 import {
   MARKETING_GUIDES, marketingGuideByNameServers, marketingProviderId,
@@ -42,9 +44,12 @@ export type SetupGuide =
     holding?: string }
   | { ready: false; text: string; servedBy: MarketingStepAgent };
 export type HostingNext =
-  | { kind: "buy" }
+  | { kind: "buy"; path?: ConnectPath }
   | { kind: "connect"; provider: string; route: Route | null;
-    guide: SetupGuide; note: string; preparedBy: MarketingStepAgent };
+    guide: SetupGuide; note: string; preparedBy: MarketingStepAgent;
+    /** What the host connection asks of the client, from the answer
+     * (`connectPath`); absent when the answer is not at hand. */
+    path?: ConnectPath };
 
 const TTL = 3600;
 
@@ -72,8 +77,18 @@ export function marketingGuideFor(
     : { ready: false, text: r.refusal, servedBy };
 }
 
-/** What the client does next to connect `domain` at `provider`. */
+/** What the client does next to connect `domain` at `provider`; with
+ * the client's `answer`, also what the connection asks of them. */
 export async function marketingConnectNext(
+  domain: string, provider: string, d: HostingDeps,
+  answer?: HostingAnswer,
+): Promise<HostingNext> {
+  const next = await connectRoute(domain, provider, d);
+  return answer && next.kind === "connect"
+    ? { ...next, path: connectPath(answer) } : next;
+}
+
+async function connectRoute(
   domain: string, provider: string, d: HostingDeps,
 ): Promise<HostingNext> {
   const guideOf = (name: string, ns: readonly string[] = []) =>
@@ -106,9 +121,12 @@ export async function marketingHostingNext(
 ) {
   const r = await marketingHostingAnswered(env, client, job, by, a);
   if (!r.ok) return r;
+  const answer: HostingAnswer = { host: a.host, registrar: a.registrar,
+    dnsHolder: a.dnsHolder };
   const next: HostingNext = a.host === "none-yet" || !a.domain
-    ? { kind: "buy" }
-    : await marketingConnectNext(a.domain, a.registrar || a.host, d);
+    ? { kind: "buy", path: connectPath(answer) }
+    : await marketingConnectNext(a.domain, a.registrar || a.host, d,
+      answer);
   return marketingOk({ steps: r.steps, next,
     receivedBy: r.receivedBy });
 }

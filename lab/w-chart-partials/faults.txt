@@ -1,0 +1,10 @@
+F1 connect path not wired: fails as it should
+F1 connect path not wired: restored, passes
+F2 buy path loses clientBuys: fails as it should
+F2 buy path loses clientBuys: restored, passes
+F3 grant-close row removed: fails as it should
+F3 grant-close row removed: restored, passes
+F4 grant-close no longer used: fails as it should
+F4 grant-close no longer used: restored, passes
+F5 guide drafter not from roster: fails as it should
+F5 guide drafter not from roster: restored, passes

@@ -2148,8 +2148,8 @@
       "order": 13,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -2188,13 +2188,31 @@
             "a way to connect and host on Cloudflare, a UAE",
             "registrar, GoDaddy or other"
           ],
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4lo: marketingConnectNext (hosting-next.ts) is",
-            "called by the web job page but no test names it;",
-            "connectPath is called by nothing; so the",
-            "connection path is not proven by a test"
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/hosting-next.ts",
+              "fn": "marketingConnectNext",
+              "test": [
+                "packages/domain-connect/tests/",
+                "connect-paths.test.ts"
+              ],
+              "label": [
+                "packages/domain-connect/src/hosting-next.ts",
+                "marketingConnectNext"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/site-deploy/src/connect.ts",
+              "fn": "connectPath",
+              "test": [
+                "packages/domain-connect/tests/",
+                "connect-paths.test.ts"
+              ],
+              "label": "packages/site-deploy/src/connect.ts connectPath",
+              "problems": []
+            }
           ]
         },
         {
@@ -2763,8 +2781,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "signup-mobile",
@@ -2811,14 +2834,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -3384,8 +3399,13 @@
         "label": "Floor guidelines from the studies, checked",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "floor-guidelines",
@@ -3428,14 +3448,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4038,8 +4050,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "pay-gate",
@@ -4133,14 +4150,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4296,8 +4305,17 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "hosting-ask",
@@ -4328,22 +4346,28 @@
               "a way to connect and host on Cloudflare, a UAE",
               "registrar, GoDaddy or other"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lo: marketingConnectNext (hosting-next.ts) is",
-              "called by the web job page but no test names it;",
-              "connectPath is called by nothing; so the",
-              "connection path is not proven by a test"
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/hosting-next.ts",
+                  "marketingConnectNext"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "connect-paths.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/connect.ts connectPath",
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "connect-paths.test.ts"
+                ],
+                "problems": []
+              }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4354,8 +4378,13 @@
         "col": 1,
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "guide-have",
@@ -4392,14 +4421,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4413,8 +4434,17 @@
         "beside": "guide-have",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "guide-build",
@@ -4449,14 +4479,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4470,8 +4492,13 @@
         "col": 1,
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-guide",
@@ -4492,14 +4519,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4552,8 +4571,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-grant",
@@ -4582,14 +4606,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4599,8 +4615,13 @@
         "label": "Agent sets the DNS and hosting",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-set",
@@ -4628,14 +4649,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4688,8 +4701,13 @@
         "label": "Grant revoked or expired",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-revoke",
@@ -4717,14 +4735,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -7782,17 +7792,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "hosting-connect",
-      "ledger": "4lo",
-      "gap": [
-        "4lo: marketingConnectNext (hosting-next.ts) is",
-        "called by the web job page but no test names it;",
-        "connectPath is called by nothing; so the",
-        "connection path is not proven by a test"
       ]
     },
     {
