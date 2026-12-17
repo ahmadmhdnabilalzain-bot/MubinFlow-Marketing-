@@ -1,0 +1,29 @@
+== fault 1: triangle check removed
+not ok 2 - budget: too many triangles is named
+# pass 11
+# fail 1
+== fault 2: model budget cut to 1000 triangles
+not ok 7 - glb: valid, PBR maps packed, in budget, repeatable
+not ok 8 - every item builds inside its budget
+not ok 9 - catalogue: one row per item with the required facts
+# pass 9
+# fail 3
+== fault 3: ink colour off the site token
+not ok 5 - palette: hex values equal the site tokens
+# pass 11
+# fail 1
+== fault 4: a cover removed
+not ok 10 - catalogue: covers are small webp files, docs exist
+# pass 11
+# fail 1
+== fault 5: catalogue sha edited
+not ok 11 - sha256.json lists every glb and loop as the catalogue does
+# pass 11
+# fail 1
+== fault 6: held/ not ignored
+not ok 12 - glb and loop files are kept out of git
+# pass 11
+# fail 1
+== clean
+# pass 12
+# fail 0
