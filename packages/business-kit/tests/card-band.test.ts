@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cardPage } from "../src/card-page";
-import { BAND_FLAT, STEP_RISER, artBody, cutOf } from "../src/card-art";
+import { BAND_FLAT, artBody, cutOf, cutSvg } from "../src/card-art";
 import { framePosition } from "../src/card-parts";
 import { viewOf } from "../src/gate";
 import { identity } from "./fixtures";
@@ -90,13 +90,21 @@ describe("the device is the client's own mark, one rhythm, two motifs", () => {
   });
 });
 
-describe("the cut is a clear, deliberate shape", () => {
-  it("has a step riser of at least 18 px wherever it is used", () => {
-    expect(cutOf(identity)).toBe("step");
-    expect(46 * STEP_RISER).toBeGreaterThanOrEqual(18);       // cover
-    expect(84 * STEP_RISER).toBeGreaterThanOrEqual(30);       // portrait
-    expect((168 - BAND_FLAT) * STEP_RISER * (390 / 430))      // band edge
-      .toBeGreaterThanOrEqual(18);
+describe("the cut is one clean line or a clear shape, never a notch", () => {
+  const path = (c: ReturnType<typeof cutOf>) =>
+    /<path d="([^"]+)"/.exec(cutSvg(c))![1]!;
+  it("is a straight line for a rectangle mark, with no step in it", () => {
+    expect(cutOf(identity)).toBe("flat");
+    expect(path("flat")).toMatch(/^M0 40V\d+H100V40Z$/);   // one horizontal
+  });
+  it("has no vertical riser mid-way in any cut", () => {
+    for (const c of ["flat", "arc", "angle"] as const) {
+      expect(path(c), c).not.toMatch(/H\d+V\d+H/);     // H..V..H is a step
+    }
+  });
+  it("keeps the arc and the angle large enough to read as design", () => {
+    expect(path("angle")).toContain("L100 4");           // 20 of 40 high
+    expect(path("arc")).toContain("C35 -6 85 -6");
   });
 });
 
@@ -230,7 +238,7 @@ describe("the repeat is quiet and clear of the logo", () => {
 });
 
 describe("the portrait is framed on the face", () => {
-  it("puts the face in the top half of the visible picture, below the band",
+  it("puts the eyes in the upper third of the visible picture, face whole",
     async () => {
       for (const [name, id, sheet] of kits) {
         const e = viewOf(sheet, "en");
@@ -244,22 +252,66 @@ describe("the portrait is framed on the face", () => {
           const pos = parseFloat(getComputedStyle(img).objectPosition
             .split(" ")[1]!) / 100;
           const shownH = box.width * img.naturalHeight / img.naturalWidth;
-          return { top: box.top, h: box.height, w: box.width, shownH, pos,
+          return { top: box.top, h: box.height, shownH, pos,
             bandBottom: band.bottom };
         }));
         const offset = r.pos * (r.shownH - r.h);
-        const faceTop = r.top + face.y * r.shownH - offset;
-        const faceBottom = r.top + (face.y + face.h) * r.shownH - offset;
-        const visTop = r.bandBottom, visBottom = r.top + r.h;
-        expect(faceTop, name).toBeGreaterThanOrEqual(visTop);   // not hidden
-        expect(faceBottom, name).toBeLessThanOrEqual(
-          visTop + (visBottom - visTop) / 2);                   // top half
+        const at = (f: number) => r.top + f * r.shownH - offset;
+        const eyes = at(face.y + 0.4 * face.h);
+        const visTop = r.bandBottom, visH = r.top + r.h - visTop;
+        expect(at(face.y), name).toBeGreaterThanOrEqual(visTop);   // not hidden
+        expect(at(face.y + face.h), name).toBeLessThanOrEqual(r.top + r.h);
+        // eyes in the upper third
+        expect(eyes, name).toBeLessThanOrEqual(visTop + visH / 3);
       }
     }, 120_000);
   it("derives the position from the stored face and clamps it", () => {
     expect(framePosition(undefined)).toBe(14);
     expect(framePosition({ y: 0.0, h: 0.2 })).toBe(0);
     expect(framePosition({ y: 0.9, h: 0.2 })).toBe(100);
-    expect(framePosition({ y: 0.275, h: 0.2 })).toBeGreaterThan(30);
+    expect(framePosition({ y: 0.275, h: 0.2 })).toBeGreaterThan(10);
   });
 });
+
+describe("the first screen holds name, role and main action", () => {
+  for (const [w, h] of [[390, 844], [360, 740]] as const) {
+    it(`fits ${w}x${h}, every portrait kit, en and ar, light and dark`,
+      async () => {
+        const { createRequire } = await import("node:module");
+        const { chromium } = createRequire(import.meta.url)("playwright");
+        const b = await chromium.launch();
+        const bad: string[] = [];
+        for (const [name, id, sheet] of kits) {
+          for (const lang of ["en", "ar"] as const) {
+            const e = viewOf(sheet, "en"), v = viewOf(sheet, lang);
+            const html = cardPage(id, v, e, viewOf(sheet, "ar"), 0,
+              "portrait");
+            for (const scheme of ["light", "dark"] as const) {
+              const page = await b.newPage({ viewport: { width: w,
+                height: h } });
+              await page.emulateMedia({ reducedMotion: "reduce",
+                colorScheme: scheme });
+              await page.setContent(html);
+              const r = await page.evaluate(() => {
+                const y = (s: string) => document.querySelector(s)!
+                  .getBoundingClientRect().bottom;
+                return { name: y(".dn"), role: y(".role"), feat: y(".feat"),
+                  saveTop: document.querySelector(".save")!
+                    .getBoundingClientRect().top };
+              });
+              const tag = `${name} ${lang} ${scheme} ${w}x${h}`;
+              if (r.name > h) bad.push(`${tag}: name ends ${r.name}`);
+              if (r.role > h) bad.push(`${tag}: role ends ${r.role}`);
+              // the main action must be whole and clear of the save bar
+              if (r.feat > r.saveTop) bad.push(`${tag}: action ends ` +
+                `${Math.round(r.feat)}, bar starts ${Math.round(r.saveTop)}`);
+              await page.close();
+            }
+          }
+        }
+        await b.close();
+        expect(bad).toEqual([]);
+      }, 300_000);
+  }
+});
+

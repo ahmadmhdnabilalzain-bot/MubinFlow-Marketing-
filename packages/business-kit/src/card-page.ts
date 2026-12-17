@@ -88,7 +88,7 @@ export function cardPage(id: Identity, v: View, en: View,
     `by themselves. -->\n<style>${cardCss(t, rtl)}</style></head>\n` +
     `<body><main class="${start ? "sta" : "cen"} ${top ? "pl" : "cl"}">` +
     `${header(id, v, p, lay)}<section class="who">${top ? "" :
-      portrait(p)}${drawn(face, p.name, 44, 330)}<p class="role">` +
+      portrait(p)}${drawn(face, p.name, top ? 40 : 44, 330)}<p class="role">` +
     `${esc(p.title)}${comma}<span class="org">${esc(v.name)}</span></p>` +
     `<p class="tag">${esc(tagline(v.about))}</p></section>` +
     `${featured(v, phone, mail)}${contactRows(v, phone, mail)}` +

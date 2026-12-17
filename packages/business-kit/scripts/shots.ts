@@ -41,7 +41,8 @@ for (const [name, id, sh] of samples as [string, typeof identity,
       await page.setViewportSize({ width: 390, height: Math.max(844, h) });
       const tag = `${name}-${m.layout}-${v.lang}-${m.scheme}` +
         (m.open ? "-share" : "");
-      await page.screenshot({ path: join(out, `${tag}.png`) });
+      await page.screenshot({ path: join(out, `${tag}.jpg`), type: "jpeg",
+        quality: 82 });
       if (v.lang === "ar" && m.scheme === "light" && !m.open) {
         const ok = await page.evaluate(() => {
           const t = document.querySelector("bdi")!.firstChild as Text;

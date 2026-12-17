@@ -1,19 +1,19 @@
 // Artwork for the card page, all drawn from the client's own mark and
 // palette: a cover pattern built from the logo's shapes, a cut between
 // cover and body whose form follows the mark (circle: arc, polygon:
-// angle, rectangle: step), and tiles for the work strip when the sheet
-// has no pictures.
+// angle, rectangle: one clean straight line), and tiles for the work
+// strip when the sheet has no pictures.
 import type { Identity } from "@payroll/marketing-brand-kit";
 import { colourOf } from "./design";
 import { esc } from "./signature";
 
-export type Cut = "arc" | "angle" | "step";
+export type Cut = "arc" | "angle" | "flat";
 type Shape = Identity["mark"]["shapes"][number];
 
 /** The cut the mark suggests, from its first shape. */
 export function cutOf(id: Identity): Cut {
   const s = id.mark.shapes[0] as Shape;
-  return "circle" in s ? "arc" : "polygon" in s ? "angle" : "step";
+  return "circle" in s ? "arc" : "polygon" in s ? "angle" : "flat";
 }
 
 const num = (n: number) => String(Math.round(n * 100) / 100);
@@ -106,17 +106,14 @@ export function coverArt(id: Identity, rtl = false, aspect = 3): string {
       "cover"))}</svg>`;
 }
 
-const STEP = { low: 26, high: 8 };
 // Cut shapes in a 100 x 40 box: the body-coloured land under the edge.
 const CUTS: Record<Cut, string> = {
   arc: "M0 40V20C35 -6 85 -6 100 18V40Z",
   angle: "M0 40V24L100 4V40Z",
-  step: `M0 40V${STEP.low}H48V${STEP.high}H100V40Z`,
+  flat: "M0 40V14H100V40Z",
 };
 /** Where the flat of the band ends and its cut begins (of 168). */
 export const BAND_FLAT = 120;
-/** How far the step's riser rises, as a fraction of the cut's height. */
-export const STEP_RISER = (STEP.low - STEP.high) / 40;
 
 /** The cut between cover and body, painted in the page colour. */
 export const cutSvg = (c: Cut, cls = "cut"): string =>

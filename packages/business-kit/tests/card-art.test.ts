@@ -59,8 +59,8 @@ describe("kit faces embedded, nothing fetched", () => {
 });
 
 describe("cover made from the client's mark", () => {
-  it("cuts by the mark: step, arc and angle for three kits", () => {
-    expect(cutOf(identity)).toBe("step");
+  it("cuts by the mark: flat line, arc and angle for three kits", () => {
+    expect(cutOf(identity)).toBe("flat");
     expect(cutOf(clinicIdentity)).toBe("arc");
     expect(cutOf(cafeIdentity)).toBe("angle");
     const paths = [page(), page(clinicIdentity, clinicSheet),

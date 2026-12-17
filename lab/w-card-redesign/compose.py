@@ -29,7 +29,7 @@ for d, u in SITES.values():
             "--phone-only", "--out", os.path.join(HERE, R + d)], cwd=ROOT)
 
 def ours(n):
-    im = Image.open(f"shots/{n}.png").convert("RGB")
+    im = Image.open(f"shots/{n}.jpg").convert("RGB")
     return im.resize((390, round(im.height * 390 / im.width)))
 def pad(im, h, bg=None):
     bg = bg or im.getpixel((3, im.height - 2))
@@ -56,10 +56,10 @@ for scheme in ("light", "dark"):
         for lay in ("cover", "portrait"):
             for lg in ("en", "ar"):
                 f = f"{n}-{lay}-{lg}-{scheme}"
-                if os.path.exists(f"shots/{f}.png"):
+                if os.path.exists(f"shots/{f}.jpg"):
                     ps.append(label(ours(f), f))
     h = max(p.height for p in ps)
-    row(ps, f"side-by-side/three-samples-{scheme}.png")
+    row(ps, f"samples/three-samples-{scheme}.jpg")
 
 # 2. first screens: ours beside every reference (two sheets)
 def crop_top(im, h=900):

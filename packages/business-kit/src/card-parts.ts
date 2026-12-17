@@ -102,12 +102,18 @@ export function work(id: Identity, v: View): string {
     `${strip.join("")}</div>` : "");
 }
 
-/** Where the eyes should sit in the large portrait's box (of its height),
- * and the source and box shapes (height over width). */
-export const EYES_AT = 0.33, SOURCE_RATIO = 4 / 3, BOX_RATIO = 1;
+/** Shapes, height over width: the stored portrait, the box it is shown
+ * in (short, so the name and the main action fit the first screen), and
+ * how deep the brand band reaches into that box (of the page width). */
+export const SOURCE_RATIO = 4 / 3, BOX_RATIO = 0.7, BAND_OVERLAP = 0.158;
+/** The eyes sit this far down the part of the box the band leaves free. */
+export const EYES_IN_VISIBLE = 0.28;
+/** ... which, as a share of the whole box, is: */
+export const EYES_AT = (BAND_OVERLAP + EYES_IN_VISIBLE *
+  (BOX_RATIO - BAND_OVERLAP)) / BOX_RATIO;
 
-/** object-position (percent, vertical) that puts the eyes at EYES_AT of
- * the box, from the stored face box; the eyes sit 40% down the face. */
+/** object-position (percent, vertical) that puts the eyes there, from
+ * the stored face box; the eyes sit 40% down the face. */
 export function framePosition(face?: { y: number; h: number }): number {
   if (!face) return 14;
   const eyes = face.y + 0.4 * face.h;

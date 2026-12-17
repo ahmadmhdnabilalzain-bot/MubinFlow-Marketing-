@@ -8,7 +8,7 @@ Run on 2026-12-17. Nothing here claims a result: the lead judges by eye.
   blinq.me product-page phone mockup.
 - `side-by-side/hihello-en.png`, `hihello-ar.png` - the same, hihello.com.
 - `side-by-side/popl-en.png`, `popl-ar.png` - the same, popl.co.
-- `side-by-side/three-samples-light.png`, `three-samples-dark.png` - three
+- `samples/three-samples-light.png`, `three-samples-dark.png` - three
   made-up clients of different sectors (contracting, clinic, cafe),
   English and Arabic.
 - `shots/<client>-<lang>-<light|dark>[-share].png` - every page at 390 px;
@@ -82,7 +82,7 @@ It fetches any missing rival page with `tools/capture.mjs` (public URLs,
 phone view) into `rivals/` (git-ignored) and writes the side-by-side
 pictures. `side-by-side.sha256` lists the pictures as built on 2026-12-17
 (sha256 and path); a rebuild differs where the rival pages have changed.
-Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.
+Our own pictures (`shots/`, `samples/three-samples-*.png`) are kept.
 
 ## Round 4
 
@@ -132,3 +132,16 @@ Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.
 - Repeat at half strength, with a hole for the logo pill plus 18 px
   (hit-tested in Chromium at 390 and 340 px wide, both languages).
 - Planted faults: `planted/planted-faults-round6.txt`.
+
+## Round 7
+
+- Portrait-led first screen: the portrait box is 10:7 (it was the image's
+  own 3:4 because the height attribute beat the CSS ratio), the name is
+  40 px and the tagline two lines at most, so name, role and the main
+  action sit above the save bar at 390x844 and 360x740 (Chromium test,
+  every portrait kit, en and ar, light and dark).
+- Rectangle marks get one clean straight cut (no step); arc and angle
+  stay. Own sample sheets moved to `samples/` (the 4mg test treats any
+  picture under `side-by-side/` as a rival's); shots and sheets are JPEG,
+  the 2x originals of the generated pictures are untracked (`images/`).
+- Planted faults: `planted/planted-faults-round7.txt`.
