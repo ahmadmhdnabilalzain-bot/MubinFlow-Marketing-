@@ -6942,3 +6942,23 @@ The owner's words are in
   release bundle) it is built by units in order, each with tests.
   Its other markets stay out (4fq). Phase 0 first: a gap map of the
   repository against the plan and a ranked backlog.
+
+- **4no** (2026-12-17) Owner, answering whether the system may give
+  credits or refunds: "no credits or refunds because the api cost was
+  paid already. and our terms and conditions should be extremely
+  clear about it. if someone is asking for a service and we do it,
+  and he gets one minor revision free and thats it. cause already the
+  chat should include a proof of what he selected and requested. so
+  if we match that then i see no reason for a refund since we
+  delivered our end of the deal". Meaning: no agent, flow or policy
+  issues a credit or a refund, on any service; the master plan's
+  credit and refund line (4nn) does not apply. The price holds one
+  minor revision (4ea); anything more is a change order. The order
+  chat keeps, unchanged, what the client selected and asked for, and
+  delivery is checked against that record. The terms say all of this
+  in plain English and Arabic, and the client accepts them before
+  paying. Where a law gives the client a right, the law prevails
+  `[judgment]`; no claim of legal compliance is made. The older line
+  "A refund can be partial" (4a-era billing) and the operator refund
+  for a dropped piece give way: a dropped piece is replaced (4ea,
+  "no excuse").

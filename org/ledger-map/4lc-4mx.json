@@ -497,5 +497,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "gap map being built by worker w-plan-gap"
+  },
+  {
+    "id": "4no",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-no-refunds"
   }
 ]
