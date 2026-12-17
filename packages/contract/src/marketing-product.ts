@@ -421,6 +421,22 @@ export const MARKETING_ROUTES = [
     rounds: 1,
   },
   {
+    id: "ugc",
+    name: "UGC Content",
+    available: false,
+    lead: "account-manager",
+    services: ["always", "organic-social", "standalone"],
+    skips: [
+      "roadmap-90d",
+      "budget-allocation",
+      "marketing-strategy",
+      "content-pillars",
+    ],
+    conditional: [],
+    roles: { producers: {}, signers: {} },
+    rounds: 1,
+  },
+  {
     id: "scheduling",
     name: "Scheduling",
     available: false,

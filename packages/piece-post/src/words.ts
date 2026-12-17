@@ -36,6 +36,10 @@ function altOf(s: PieceSpec): string {
 /** Caption, hashtags and alt text, written from the spec. */
 export function wordsOf(p: Piece): Words {
   const s = p.spec;
+  if (s.kind === "story") {
+    // Instagram takes no caption on a story (connect-meta refuses one).
+    return { caption: "", hashtags: [], altText: altOf(s), title: null };
+  }
   const last = s.beats.at(-1)?.text.trim() ?? "";
   const lines = [s.hook.trim(), last && last !== s.hook.trim() ? last
     : ""].filter(Boolean);

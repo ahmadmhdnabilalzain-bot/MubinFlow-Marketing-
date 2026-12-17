@@ -29,18 +29,18 @@ describe("payments, further", () => {
       expect(third).toMatchObject({ ok: true });
       expect(t.effects()).toBe(1);
     });
-  it("adds refunds in whole fils, never in floating point", async () => {
-    const { client, p, b, card } = await setup();
-    const ch = ((await p.charge(b, client, { idempotencyKey: "bill-0001",
-      cardRef: card, amount: "0.30" })) as any).charge;
-    const refund = (n: number, amount: string) => p.refund(b, client, {
-      idempotencyKey: `refund-0${n}`, providerRef: ch.providerRef, amount });
-    expect((await refund(1, "0.10")) as any).toMatchObject({ ok: true });
-    const two = (await refund(2, "0.20")) as any;
-    expect(two.charge).toMatchObject({ refundedAmount: "0.30",
-      state: "refunded" });
-    expect(await refund(3, "0.01")).toMatchObject({ ok: false });
-  });
+  it("reads a provider's reversal in whole fils, never floating point",
+    async () => {
+      const { client, p, b, card, t } = await setup();
+      const ch = ((await p.charge(b, client, { idempotencyKey: "bill-0001",
+        cardRef: card, amount: "0.30" })) as any).charge;
+      t.providerReverses(ch.providerRef, "0.10");
+      t.providerReverses(ch.providerRef, "0.20");
+      const read = (await p.readCharge(client, ch.providerRef)) as any;
+      expect(read.charge).toMatchObject({ refundedAmount: "0.30",
+        state: "refunded" });
+      expect(() => t.providerReverses(ch.providerRef, "0.01")).toThrow();
+    });
   it("gives an event the contract's record, and refuses a bad one",
     async () => {
       const { p, t } = await setup();
@@ -73,7 +73,7 @@ describe("reading a charge by its key", () => {
       expect(read.charge).toEqual(made.charge);
       expect(read.charge.idempotencyKey).toBe(key);
     });
-  it("says not-found for a key never used, a decline, and a refund key",
+  it("says not-found for a key never used, and a decline",
     async () => {
       const { client, p, b, input, t } = await setup();
       expect(await p.readByKey(client, "never-used-key"))
@@ -83,10 +83,7 @@ describe("reading a charge by its key", () => {
       expect(await p.readByKey(client, key))
         .toMatchObject({ code: "not-found" });
       const ch = ((await p.charge(b, client, input)) as any).charge;
-      await p.refund(b, client, { idempotencyKey: "refund-01",
-        providerRef: ch.providerRef, amount: "10.00" });
-      expect(await p.readByKey(client, "refund-01"))
-        .toMatchObject({ code: "not-found" });
+      t.providerReverses(ch.providerRef, "10.00");
       const now = (await p.readByKey(client, key)) as any;
       expect(now.charge.refundedAmount).toBe("10.00");
     });

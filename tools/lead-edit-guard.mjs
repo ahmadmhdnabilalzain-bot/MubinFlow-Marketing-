@@ -3,8 +3,11 @@
 // Write and NotebookEdit. A session on a named branch that is not a
 // worker branch (claude/w-*) is the lead: it may edit LEDGER.md,
 // HANDOVER.md and briefs only. A worker is told apart by its branch
-// or by MF_ROLE=worker; a detached head is never the lead. A refusal
-// is exit code 2 and a line on stderr. Shell edits are not caught.
+// or by MF_ROLE=worker; a detached head is never the lead. A call made
+// inside a subagent carries `agent_id` in the hook input: the lead's
+// in-session subagents are workers, whatever branch they share. A
+// refusal is exit code 2 and a line on stderr. Shell edits are not
+// caught.
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
@@ -14,8 +17,8 @@ export const LEAD_MAY_EDIT = [
 export const WORKER_BRANCH = /^claude\/w-/;
 
 /** The refusal for an edit of `file`, or null when it is allowed. */
-export function leadEditRefusal({ file, root, branch, role }) {
-  if (role === 'worker' || branch === 'HEAD' || !branch) return null;
+export function leadEditRefusal({ file, root, branch, role, agentId }) {
+  if (agentId || role === 'worker' || branch === 'HEAD' || !branch) return null;
   if (WORKER_BRANCH.test(branch)) return null;
   const rel = path.relative(root, path.resolve(root, file))
     .split(path.sep).join('/');
@@ -45,7 +48,7 @@ async function main() {
   const root = execFileSync('git', ['rev-parse', '--show-toplevel'],
     { cwd, encoding: 'utf8' }).trim();
   const msg = leadEditRefusal({ file, root, branch: branchOf(cwd),
-    role: process.env.MF_ROLE });
+    role: process.env.MF_ROLE, agentId: input.agent_id });
   if (msg) { console.error(msg); return 2; }
   return 0;
 }

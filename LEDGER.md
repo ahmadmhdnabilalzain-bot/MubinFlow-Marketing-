@@ -7059,3 +7059,42 @@ The owner's words are in
      its draft to them before hand-off, and rejects its own
      beginner-level work (plain lists, default type, stock layouts,
      no imagery, weak hierarchy).
+
+- **4nu** (2026-12-17) Owner: "once you finish a category i need a
+  confirmation that i has been studied fully from aspects including
+  text, visuals, motion, icons, texture, templates, menus,,,etc and
+  now its fully injected to the code in a way the agents will use it
+  as a reference that they can never go below." Meaning: a category
+  of references (website, SEO, brand and card, social, and any later
+  one) is closed only when every reference in it is studied on every
+  aspect: text and copy, visuals and imagery, type, colour, layout
+  and grid, motion, icons, texture and surface, templates and
+  repeated formats, menus and navigation (desktop, phone, footer),
+  interaction and states, forms, Arabic and right-to-left where
+  shown, speed and the phone experience. Each aspect per reference
+  has evidence (pictures, a recording for motion, notes) or is
+  marked absent from that site with a reason. Then the category is
+  injected: the floor gate and the agents' reference routine read it,
+  a test proves an agent and the gate use it, and a piece below it
+  fails. The lead then sends the owner a confirmation per category,
+  produced by code from those checks, never written by hand.
+
+- **4nv** (2026-12-17) Owner, on the USD 2 image cap for the card
+  samples and the rival captures: "no cap. i need everything
+  captured". Meaning: no spending cap on studying the references or
+  on the sample pictures our own visual work needs during the build;
+  the metered gateway still records every call, with a high ceiling
+  kept only as a guard against a runaway loop (it is not a budget),
+  and spend is reported. "Everything captured" widens 4nu: each
+  reference is captured across all of its public pages that differ
+  in kind (home, every service or product page, work, case studies,
+  pricing, about, blog article, contact, footer and menus), phone and
+  desktop, first screen and full page, with motion recorded, not one
+  home page and one sample.
+
+- **4nw** (2026-12-17) Owner, on the rival pictures their local
+  session committed to the public branch `claude/owner-captures`:
+  "Delete branch after". Meaning: once the study holds those pictures
+  untracked (checked against `lab/owner-captures/pictures.sha256`),
+  the lead deletes that branch from the public repository. A one-off
+  approval; 4mg already rules that no rival picture is committed.

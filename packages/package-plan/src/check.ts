@@ -26,7 +26,9 @@ export function checkBeats(p: BeatInput): string[] {
   for (let i = 1; i < b.length; i++) {
     if (b[i]!.t <= b[i - 1]!.t) bad.push(`beat ${i} not after beat ${i - 1}`);
   }
-  if (p.kind === "carousel") return bad.concat(slides(p));
+  if (p.kind === "carousel" || p.kind === "story") {
+    return bad.concat(slides(p));
+  }
   if (p.kind === "picture") {
     if (b.length !== 1) bad.push("a picture has one beat");
     return bad;
@@ -37,7 +39,8 @@ export function checkBeats(p: BeatInput): string[] {
 function slides(p: BeatInput): string[] {
   const bad: string[] = [];
   if (p.beats.length !== p.slides) {
-    bad.push(`carousel has ${p.beats.length} beats for ${p.slides} slides`);
+    bad.push(`${p.kind} has ${p.beats.length} beats for ${p.slides} `
+      + "slides");
   }
   p.beats.forEach((x, i) => {
     if (x.t !== i) bad.push(`slide beat ${i} must have t=${i}`);

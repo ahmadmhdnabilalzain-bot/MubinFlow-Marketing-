@@ -146,6 +146,7 @@ Director. Paid amplification: PPC Specialist.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.
+- [Live selling](playbooks/live-selling-show.md): read to sell on a live show.
 - [Social study](playbooks/social-study.md): client against the stored five.
 - [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
@@ -244,5 +245,6 @@ Director. Paid amplification: PPC Specialist.
   read for Groups, captions, KPIs, deals.
 
 Load [taste](../taste/SKILL.md) when making or checking work: the
-studied library, defaults, slop lists, Gulf clichés, benchmark and
-score sheet.
+studied library, defaults, slop lists, Gulf clichés, benchmark and score
+sheet. Name the references first:
+[reference first](../taste/reference-first.md).

@@ -98,6 +98,7 @@ export function pictureCount(spec: PieceSpec): number {
     case "motion": return Math.max(1, spec.beats.length);
     case "carousel": return spec.slides ?? Math.max(1, spec.beats.length);
     case "picture": return 1;
+    case "story": return spec.slides ?? 1;
   }
 }
 
@@ -108,13 +109,15 @@ function pictureLines(spec: PieceSpec, rate: number): Line[] {
       n * NB3_IMAGE_TOKENS["4K"]) / rate)];
 }
 
-const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5 };
-const EDIT_EACH = { reel: 0.25, motion: 0.25, carousel: 0.25, picture: 0 };
+const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5,
+  story: 0.5 };
+const EDIT_EACH = { reel: 0.25, motion: 0.25, carousel: 0.25, picture: 0,
+  story: 0.25 };
 
 /** Edit hours by kind: a base and an amount for each shot, beat or
  * slide. */
 export function editHours(spec: PieceSpec): number {
-  const units = spec.kind === "carousel"
+  const units = spec.kind === "carousel" || spec.kind === "story"
     ? spec.slides ?? spec.beats.length : spec.beats.length;
   return EDIT_BASE[spec.kind] + EDIT_EACH[spec.kind] * units;
 }

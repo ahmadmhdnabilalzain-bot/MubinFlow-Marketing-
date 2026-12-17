@@ -167,19 +167,22 @@ describe("action awaiting the holder", () => {
 });
 
 describe("dropped piece decision", () => {
-  checkRecord("dropped-piece-decision", MarketingDroppedPieceDecision, [
-    ["a choice outside the list", "choice", "ignore"],
-    ["a decision by the client owner", "by.role", "client-owner"],
-    ["a refund with no charge", "charge", undefined],
-    ["a refund of zero", "refundAmount", "0.00"],
-    ["a refund that is a number", "refundAmount", 19.84],
-    ["no time", "at", undefined],
-  ]);
   checkRecord("dropped-piece-replacement", MarketingDroppedPieceDecision, [
     ["a replacement that is not an id", "replacement", "p2"],
     ["no replacement", "replacement", undefined],
     ["a decision by a client member", "by.role", "client-member"],
   ]);
+  // LEDGER 4no: a dropped piece is replaced, never refunded.
+  it("refuses a refund choice, with or without its refund fields", () => {
+    const base = product("dropped-piece-replacement");
+    const old = { ...base, choice: "refund",
+      charge: "00000000-0000-4000-8000-000000000002",
+      refundAmount: "19.84" };
+    for (const r of [{ ...base, choice: "refund" }, old]) {
+      expect(MarketingDroppedPieceDecision.safeParse(r).success)
+        .toBe(false);
+    }
+  });
 });
 
 describe("arabic review", () => {

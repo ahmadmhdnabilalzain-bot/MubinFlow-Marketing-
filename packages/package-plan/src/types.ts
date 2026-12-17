@@ -1,5 +1,9 @@
-export type PieceKind = "reel" | "motion" | "carousel" | "picture";
-export const KINDS: PieceKind[] = ["reel", "motion", "carousel",
+export type PieceKind = "reel" | "motion" | "carousel" | "picture"
+  | "story";
+/** The kinds a package's count is made of. A story is sold beside it,
+ * never inside it (LEDGER 4nm). */
+export type FeedKind = Exclude<PieceKind, "story">;
+export const KINDS: FeedKind[] = ["reel", "motion", "carousel",
   "picture"];
 
 export type PackageId = "twice-a-week" | "four-a-week" | "daily";
@@ -27,7 +31,7 @@ export interface StudyFindings {
   clientGaps?: PieceKind[];
 }
 
-export type Mix = Record<PieceKind, number>;
+export type Mix = Record<FeedKind, number>;
 
 export interface WriteRequest {
   id: string; kind: PieceKind; durationS: number | null;

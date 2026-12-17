@@ -1,6 +1,39 @@
 # Handover
 
-## Latest state (17 December 2026, 13:50 UTC)
+## Latest state (17 December 2026, 15:25 UTC)
+
+Integration branch `claude/keen-hawking-l3f8cw`; PR 51 to main is
+squash-merged only (rival pictures sit in branch history, 4mg).
+
+- New owner rules: 4ns (visuals first; no "beaten" claim without a
+  lead-reviewed side-by-side), 4nt (nothing visual below any
+  reference reaches the owner or a client, lead included), 4nu (a
+  category closes only with all 15 aspects per reference and a
+  code-made certificate), 4nv (no cap on study or sample pictures;
+  capUsd 100 per INT job as a runaway guard; capture every page kind).
+- Relay `mf-gemini-relay` PAID binding switched on (4nv).
+- 4mg breach fixed: rival pictures untracked, `lab/*/*.sha256` lists
+  read by check-visual-evidence, `tools/rival-pictures.test.mjs`.
+- Merged this afternoon: w-plan-gap, w-visual-evidence (first
+  pass), w-social-beat, w-visual-audit, w-senior-bar, w-no-refunds,
+  w-effects-beat, w-leftovers (FROZEN_DEBT 47), w-assisted-connect.
+- Card redesign round 3 rejected by eye (placeholder services,
+  "Example" names, all-bold type, person not the hero, repeated
+  contacts, RTL notch); round 4 running. Subsetting approved.
+- Running: w-card-redesign, w-visual-evidence (website category, all
+  page kinds, certificate tool), w-floor-all (all-reference gates),
+  w-app-visual, w-kit-visual (also fixes arabic-rtl-joined false
+  refusals), w-motion-email-visual, w-social-templates,
+  w-effects-beat-2, w-pay-hold-monthly (4nq, 4nr), w-floor-converge
+  (told: drop still-refused guidelines at the end only if coverage
+  holds), w-meter-interactions (Gemini /interactions was unmetered;
+  nano-banana-3 had no matching price row).
+- 4he (proposal cycle) still open: lead's call pending a brief.
+- Owner owes: screenshots of looka, lyfemarketing, vowels.ae
+  (branch `claude/owner-captures`); they stay notSeen until then.
+- Pending Arabic gate records: signup.terms, me.help, me.assisted.
+
+## Earlier state (17 December 2026, 13:50 UTC)
 
 Read this first; the older sections below stay valid where this does
 not override them. Integration branch: `claude/keen-hawking-l3f8cw`.

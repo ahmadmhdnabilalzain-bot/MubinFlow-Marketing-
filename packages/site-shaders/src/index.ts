@@ -3,4 +3,10 @@ export * from "./fallback";
 export * from "./budget";
 export * from "./presets";
 export { mount, type MountOptions, type Mounted } from "./runtime";
-export { renderFrame, chromiumPath, type Frame } from "./render";
+export { renderFrame, chromiumPath, type Frame, type View }
+  from "./render";
+export * from "./effects";
+export { marketingExportEffect, type MarketingExportOptions,
+  type MarketingExported } from "./export";
+export { marketingDemoPage, MARKETING_DEMOS,
+  type MarketingDemoSpec } from "./demo";

@@ -238,7 +238,8 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
 - Mastery: the client sees a tax invoice that adds up, pays on a
   hosted page, and is chased by the ladder, not by feel.
 - Proof task: split a gross price into net, tax and gross; run a
-  paid, a pending, a failed and a refunded charge; age an invoice.
+  paid, a pending, a failed and a provider-reversed charge (we issue no
+  refund, 4no); age an invoice.
 - Measured by: engine money-views and billing-rules tests; signup
   and pay-telr tests.
 - Pass line: net plus tax equals gross to the fil; a paid charge never

@@ -42,12 +42,12 @@
   {
     "id": "4lh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4lh no tool, price row or lifecycle reaches Zernio or Meta spe"
+      "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
     ],
-    "fix": "the product packages hold no phase gate; add one there"
+    "fix": "None needed"
   },
   {
     "id": "4li",
@@ -217,12 +217,14 @@
   {
     "id": "4ma",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4ma the system prompt is byte-stable"
+      "packages/queue/tests/batch.test.ts: the batch path",
+      "packages/runner/tests/batchable.test.ts: a step may be batched",
+      "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
     ],
-    "fix": "cache half held; no batch path or not-live field yet"
+    "fix": "None needed"
   },
   {
     "id": "4mb",
@@ -287,12 +289,13 @@
   {
     "id": "4mm",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4mm no price changes until measured costs are recorded"
+      "tools/usage-command.test.mjs: pending line before the command (4mm)",
+      "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
     ],
-    "fix": "gatedCommand writes no pending line before a command call"
+    "fix": "None needed"
   },
   {
     "id": "4mr",
@@ -445,16 +448,25 @@
   {
     "id": "4ng",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-floor.test.ts",
+      "packages/site-shaders/tests/effects.test.ts",
+      "packages/site-shaders/tests/measures.test.ts",
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nh",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts",
+      "packages/marketing/tests/marketing/services/floor-pair.test.ts",
+      "tools/effects-beat.test.mjs"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4ni",
@@ -502,7 +514,7 @@
       "test: 4nm: a row a rival holds with no holder and no gap fails",
       "test: 4nm: a measured table older than 30 days fails"
     ],
-    "fix": "nine gaps open in org/social-matrix.json, each with a unit"
+    "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
   },
   {
     "id": "4nn",
@@ -515,18 +527,18 @@
     "fix": "the map is held; the build is the backlog in master-plan-gap.md"
   },
   {
-    "id": "4no",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
-  },
-  {
     "id": "4np",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-assisted-connect"
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/assisted-login.test.ts",
+      "packages/domain-connect/tests/assisted-run.test.ts",
+      "packages/domain-connect/tests/assisted-path.test.ts",
+      "packages/domain-connect/tests/assisted-mock.test.ts",
+      "apps/web/tests/help-assisted.test.ts",
+      "lab/claude/w-assisted-connect/live-run.md"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nq",
@@ -545,9 +557,14 @@
   {
     "id": "4ns",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by workers w-visual-evidence, w-card-redesign"
+    "grade": "enforced",
+    "evidence": [
+      "tools/visual-evidence.test.mjs",
+      "test: 4ns a notSeen rival can never be scored as beaten",
+      "test: 4ns a looks row cannot be held without a side-by-side",
+      "test: 4ns a rival without an entry fails"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nt",
@@ -566,5 +583,26 @@
       "tools/floor-all.mjs"
     ],
     "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
+  },
+  {
+    "id": "4nu",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by workers w-visual-evidence, w-floor-all"
+  },
+  {
+    "id": "4nv",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-visual-evidence"
+  },
+  {
+    "id": "4nw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off approval to delete one branch; rule is 4mg"
   }
 ]

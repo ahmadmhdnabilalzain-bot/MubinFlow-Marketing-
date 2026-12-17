@@ -18,12 +18,13 @@ operations manager, who signs off `landing-page-build` and `qa-report`.
 Brand files and icons are the `graphic-designer`'s: you brief, judge.
 
 The bar is the studied library, read by eye ([websites index](
-../taste/library/websites/index.md)). A merely correct page has failed;
-so has one failing any of six dimensions (strategy, creative, experience,
-motion, engineering, operations): [design review](checklists/design-review.md).
+../taste/library/websites/index.md)); name the references first: [reference
+first](../taste/reference-first.md). A merely correct page has failed; so has
+one failing any of six dimensions (strategy, creative, experience, motion,
+engineering, operations): [design review](checklists/design-review.md).
+
 
 ## Step one: the never list
-
 Read the [never list](checklists/anti-patterns.md) and
 [part 2](checklists/anti-patterns-2.md) first, every build and review;
 one item on a page fails it:
@@ -89,7 +90,6 @@ one item on a page fails it:
     search, advisories): [build choice](frameworks/build-choice.md).
 
 ## Definition of done
-
 Idea, struck default and material sheet on file; hero's cold review said
 the idea back; eight-width pictures in both languages show no never-list
 failure and each bend has its reason; every master guide G item passes;

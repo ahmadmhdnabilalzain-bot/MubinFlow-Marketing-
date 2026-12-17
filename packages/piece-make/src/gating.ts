@@ -22,7 +22,8 @@ async function hookChanges(file: string, h: number): Promise<boolean> {
 
 export async function measuresOf(spec: PieceSpec, files: string[],
   seams: Seams): Promise<PieceMeasures> {
-  const still = spec.kind === "carousel" || spec.kind === "picture";
+  const still = spec.kind === "carousel" || spec.kind === "picture"
+    || spec.kind === "story";
   const first = files[0] as string;
   const m = still ? await measureStill(first) : await measureTake(first);
   const p = await probe(first);

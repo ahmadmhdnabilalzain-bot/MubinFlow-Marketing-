@@ -26,8 +26,8 @@ describe("piece class", () => {
 
 describe("charge counts and plan in force", () => {
   it("counts only a paid charge", () => {
-    expect(["succeeded", "refunded"].every(marketingChargeCounts)).toBe(true);
-    expect(["pending", "failed", ""].some(marketingChargeCounts))
+    expect(marketingChargeCounts("succeeded")).toBe(true);
+    expect(["pending", "failed", "refunded", ""].some(marketingChargeCounts))
       .toBe(false);
   });
   it("is in force when approved and paid, or nothing to charge", () => {
@@ -86,11 +86,9 @@ describe("event effect", () => {
       { notice: "charge-disagrees", next: null });
     expect(e("charge.failed", "failed")).toMatchObject({ effect: "none" });
   });
-  it("only ever notices on a refund or a dispute", () => {
+  it("notes a reversal the provider reports; it is never ours", () => {
     expect(e("charge.refunded", "succeeded")).toMatchObject(
-      { notice: "refund-outside", next: null });
-    expect(e("charge.refunded", "refunded")).toMatchObject(
-      { effect: "none" });
+      { notice: "reversed-by-provider", next: null });
     expect(e("dispute.opened", "succeeded")).toMatchObject(
       { notice: "charge-disputed" });
     expect(e("dispute.closed", "succeeded")).toMatchObject(
@@ -100,7 +98,7 @@ describe("event effect", () => {
     const kinds = ["charge.succeeded", "charge.failed", "charge.refunded",
       "dispute.opened", "dispute.closed"];
     fc.assert(fc.property(fc.constantFrom(...kinds),
-      fc.constantFrom("succeeded", "refunded"),
+      fc.constantFrom("succeeded"),
       fc.constantFrom("succeeded", "failed", "pending", null), fc.boolean(),
       (k, stored, provider, same) => {
         expect(e(k, stored, provider, same).next).toBe(null);

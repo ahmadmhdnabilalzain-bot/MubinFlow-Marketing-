@@ -7,9 +7,12 @@ import { Timestamp, text } from "./primitives";
 import { MarketingClientId, MarketingSecretRef } from "./marketing-product-ids";
 import { MarketingJobNumber } from "./marketing-product-job";
 
-/** The route the client used, simplest first. */
+/** The route the client used, simplest first. The last but one is the
+ * client doing it by guide; `assisted-login` is the backup (LEDGER
+ * 4np): the client gave their login in the one-time form and our
+ * agent signed in. It always ends within 24 hours. */
 export const MARKETING_GRANT_METHODS = ["domain-connect", "oauth",
-  "scoped-token", "delegate-invite", "manual-steps"] as const;
+  "scoped-token", "delegate-invite", "manual-steps", "assisted-login"] as const;
 export const MarketingGrantMethod = z.enum(MARKETING_GRANT_METHODS);
 export type MarketingGrantMethod = z.infer<typeof MarketingGrantMethod>;
 

@@ -53,6 +53,7 @@
   },
   {
    "id": "logo-options",
+   "visual": true,
    "capability": "Several logo options from a name and sector",
    "rivals": [
     "looka.com",
@@ -65,10 +66,20 @@
    "code": [
     "packages/vector-kit/src/wordmark.ts"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "logo-hand-crafted",
+   "visual": true,
    "capability": "Hand-crafted original concepts",
    "rivals": [
     "brandmark.io",
@@ -83,10 +94,20 @@
    "code": [
     "packages/vector-kit/src/index.ts"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "logo-live-editor",
+   "visual": true,
    "capability": [
     "Self-serve editor: change colour, font, layout and see",
     "it at once"
@@ -160,6 +181,7 @@
   },
   {
    "id": "business-card-print",
+   "visual": true,
    "capability": "Print business card, front and back",
    "rivals": [
     "looka.com",
@@ -174,7 +196,16 @@
     "packages/business-kit/src/takumi-cards.ts",
     "packages/business-kit/src/print.ts"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "stationery",
@@ -239,6 +270,7 @@
   },
   {
    "id": "social-post-templates",
+   "visual": true,
    "capability": "Branded social post templates",
    "rivals": [
     "looka.com",
@@ -252,7 +284,16 @@
    "code": [
     "packages/piece-make/src/index.ts"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "email-signature",
@@ -270,6 +311,7 @@
   },
   {
    "id": "mockups",
+   "visual": true,
    "capability": "Mock-up scenes: logo on card, sign, shirt, bag",
    "rivals": [
     "looka.com",
@@ -298,6 +340,7 @@
   },
   {
    "id": "website-page",
+   "visual": true,
    "capability": "One-page website with the brand applied",
    "rivals": [
     "looka.com",
@@ -310,10 +353,20 @@
    "code": [
     "packages/site-workspace/src"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "packaging",
+   "visual": true,
    "capability": "Packaging and label design",
    "rivals": [
     "vowels.ae",
@@ -325,7 +378,16 @@
     "skills/graphic-designer"
    ],
    "code": [],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "brand-strategy-naming",
@@ -346,6 +408,7 @@
   },
   {
    "id": "digital-card-page",
+   "visual": true,
    "capability": "Shareable digital business card page",
    "rivals": [
     "blinq.me",
@@ -357,7 +420,16 @@
    "code": [
     "packages/business-kit/src/card-page.ts"
    ],
-   "gap": null
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
   },
   {
    "id": "qr-share",

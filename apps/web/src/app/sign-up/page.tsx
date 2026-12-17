@@ -1,3 +1,4 @@
+import { MARKETING_TERMS_POINTS } from "@payroll/marketing-signup";
 import { getTranslations } from "next-intl/server";
 import { Button } from "../../components/ui/button";
 import {
@@ -46,6 +47,15 @@ export default async function SignUp({ searchParams }:
         <Field id="mobile" label={t("business.mobile")} type="tel"
           required autoComplete="tel" inputMode="tel" dir="ltr"
           placeholder="05x xxx xxxx" />
+        <section aria-label={t("terms.title")} data-testid="plain-terms"
+          className="rounded-xl border border-line p-3 text-sm">
+          <h2 className="font-medium">{t("terms.title")}</h2>
+          <ul className="mt-2 list-disc ps-5">
+            {MARKETING_TERMS_POINTS.map((p) => <li key={p.id}>
+              {p.en.map((_, i) => t(`terms.${p.id}_${i + 1}`)).join(" ")}
+            </li>)}
+          </ul>
+        </section>
         <p className="text-sm">{t("business.read")}</p>
         {[terms, privacy].map((x) => <details key={x.id} id={x.id}
           className="rounded-xl border border-line p-3 text-sm">
