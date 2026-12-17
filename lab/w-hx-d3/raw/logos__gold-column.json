@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/gold-column",
+ "family": "logos",
+ "slug": "gold-column",
+ "status": 200,
+ "data": {
+  "title": "Gold Column | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Gold Column"
+  ],
+  "description": "A gold column between two rounded brackets, classic and balanced.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#1560ba",
+   "#c18740"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Gold Column",
+  "tierSnippets": [
+   "e Colours #1560ba #c18740 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.104,
+  "hover": 7.318,
+  "click": 0.391,
+  "drag": 33.142,
+  "scroll": 1.056
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:48:23.994Z"
+}

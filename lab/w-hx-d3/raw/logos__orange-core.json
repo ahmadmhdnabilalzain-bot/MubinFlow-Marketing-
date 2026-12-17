@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/orange-core",
+ "family": "logos",
+ "slug": "orange-core",
+ "status": 200,
+ "data": {
+  "title": "Orange Core | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Orange Core"
+  ],
+  "description": "Concentric orange rings around a bright core, warm and focused.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#f75800",
+   "#331e13"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Orange Core",
+  "tierSnippets": [
+   "t Colours #f75800 #331e13 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 6.061,
+  "hover": 7.434,
+  "click": 0.452,
+  "drag": 32.947,
+  "scroll": 0.763
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:36.185Z"
+}

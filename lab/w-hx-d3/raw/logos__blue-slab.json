@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/blue-slab",
+ "family": "logos",
+ "slug": "blue-slab",
+ "status": 200,
+ "data": {
+  "title": "Blue Slab | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Blue Slab"
+  ],
+  "description": "A bold blue slab with a cut-out shape next to a stretched, outlined wordmark.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#0031ff"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Blue Slab",
+  "tierSnippets": [
+   "k Colours #000000 #0031ff Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.232,
+  "hover": 7.336,
+  "click": 0.391,
+  "drag": 32.99,
+  "scroll": 0.787
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:48:03.566Z"
+}

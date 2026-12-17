@@ -1,0 +1,59 @@
+{
+ "url": "https://horizonx.so/logos/copper-script",
+ "family": "logos",
+ "slug": "copper-script",
+ "status": 200,
+ "data": {
+  "title": "Copper Script | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Copper Script"
+  ],
+  "description": "The name written in a flowing copper script, warm and personal.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#b76400"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Copper Script",
+  "tierSnippets": [
+   "k flowing Colours #b76400 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.324,
+  "hover": 7.281,
+  "click": 0.36,
+  "drag": 32.959,
+  "scroll": 0.671
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:48:20.514Z"
+}

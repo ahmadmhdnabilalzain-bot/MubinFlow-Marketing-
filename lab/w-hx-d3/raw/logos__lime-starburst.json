@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/lime-starburst",
+ "family": "logos",
+ "slug": "lime-starburst",
+ "status": 200,
+ "data": {
+  "title": "Lime Starburst | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Lime Starburst"
+  ],
+  "description": "A lime star with uneven, splashy points next to a bold condensed name, punchy and loud.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#c4d800"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Lime Starburst",
+  "tierSnippets": [
+   "d Colours #000000 #c4d800 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 14.148,
+  "hover": 7.318,
+  "click": 0.476,
+  "drag": 33.258,
+  "scroll": 0.751
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:13.946Z"
+}

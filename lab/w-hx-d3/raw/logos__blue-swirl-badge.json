@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/blue-swirl-badge",
+ "family": "logos",
+ "slug": "blue-swirl-badge",
+ "status": 200,
+ "data": {
+  "title": "Blue Swirl Badge | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Blue Swirl Badge"
+  ],
+  "description": "Two blue folded swooshes wrap around each other, dynamic and secure.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#353535",
+   "#1560ba"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Blue Swirl Badge",
+  "tierSnippets": [
+   "n Colours #353535 #1560ba Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.678,
+  "hover": 7.208,
+  "click": 0.5,
+  "drag": 32.849,
+  "scroll": 0.69
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:48:11.449Z"
+}
