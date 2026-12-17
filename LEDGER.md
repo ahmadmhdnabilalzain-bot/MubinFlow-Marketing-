@@ -6841,7 +6841,10 @@ The owner's words are in
   record or address of ours. Screens taken in our accounts are masked
   before any client sees them. Owner, later the same day: "dont
   remove them. just hide the details": the original screens stay in
-  the repository; only masked copies reach a client.
+  the repository; only masked copies reach a client. Then: "once you
+  are done and have the clean guide with no details you can delete
+  whatever": once the masked guides are accepted, the lead may delete
+  the original screens.
 
 - **4nf** (2026-12-17) Owner: "the guide should be done clear enough so
   even customers with low IQ would be able to apply it". A domain guide
