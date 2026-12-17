@@ -327,5 +327,12 @@
       "tools/ledger-map.test.mjs"
     ],
     "fix": "None needed"
+  },
+  {
+    "id": "4my",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: what the company is; seller naming is rule 4mf"
   }
 ]
