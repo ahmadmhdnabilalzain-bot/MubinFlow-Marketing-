@@ -6751,3 +6751,16 @@ The owner's words are in
   swapped) goes back, however good it looks. Checked in code twice:
   the floor gate's judge names any reference ours re-skins, and a
   free layout fingerprint compares our page with every capture.
+
+- **4mu** (2026-12-17) Owner: "if the floor run can avoid gemini that
+  would be better". The floor guidelines are written by Claude Sonnet
+  and checked by Claude Opus (as 4mn); no Gemini call in that step.
+  This narrows 4mj's "creative director's agent, other family check"
+  for this step only.
+
+- **4mv** (2026-12-17) Owner: "i have 10 usd left in the balance which
+  i just recharged now and i want it to be enough till we finish the
+  whole website design". Every Google call from now until our own
+  website design is finished shares one budget of USD 10, counted in
+  code across all jobs; a call that would pass it is refused. Google
+  is used only where nothing else does the work.
