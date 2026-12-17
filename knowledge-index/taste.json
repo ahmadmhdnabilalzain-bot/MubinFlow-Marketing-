@@ -151,17 +151,17 @@
   ]},
   {"file":
    "reference-first.md",
-   "hash":"4db5bad0dd",
+   "hash":"dcca98019b",
    "tags":[
-   "reference","draft","references","kind","every","page","name","never"
+   "reference","draft","every","references","kind","never","page","name"
   ],"sections":[
    [1,1,"Reference first: think and check as a senior"],
    [9,2,"1. Before making: name the references"],
-   [37,2,"2. Before hand-off: the draft beside them"],
-   [58,2,"Beginner tells"],
-   [105,2,"How a reviewer uses this"],
-   [114,2,"UAE scope"],
-   [121,2,"Failure modes"]
+   [42,2,"2. Before hand-off: the draft beside them"],
+   [64,2,"Beginner tells"],
+   [111,2,"How a reviewer uses this"],
+   [120,2,"UAE scope"],
+   [127,2,"Failure modes"]
   ]},
   {"file":
    "routine.md",

@@ -17,7 +17,12 @@ is good, and does not hand off until the draft stands beside it.
    - page, report, guide: `org/seo-rivals.json` and the website
      studies in [websites](library/websites/index.md)
    - the category's accounts: `org/category-rivals.json`
-3. Write the reference note, before any layout or idea:
+3. Read each reference's notes in `org/visual-evidence.json`, key
+   `aspects` (when the file is present). Walk every aspect, never
+   a favourite few: copy, imagery, type, colour, layout, motion,
+   icons, texture, templates, menus, interaction, forms, arabic,
+   speed, phone. An aspect marked absent keeps its reason.
+4. Write the reference note, before any layout or idea:
    - the references of this kind, by id, every one on the list
      (never a favourite three);
    - for each, one line on what makes it look premium: the
@@ -25,10 +30,10 @@ is good, and does not hand off until the draft stands beside it.
      motion, what it leaves out;
    - the one reference that is best, and the one thing in it you
      must match or beat.
-4. A reference not seen (no picture, blocked site) is written as
+5. A reference not seen (no picture, blocked site) is written as
    "not seen", never described from memory and never scored as
    beaten.
-5. Learn the technique, never copy the design. The piece must still
+6. Learn the technique, never copy the design. The piece must still
    be ownable ([award principles](award-principles.md)).
 
 Done when the note exists, is dated before the first draft, and
@@ -38,9 +43,10 @@ every line says something a stranger could check on the picture.
 
 1. Put the draft beside each named reference, at the same width
    (phone 390, desktop 1440, or the print size).
-2. For each reference write where the draft falls short: hierarchy,
-   type, imagery and art direction, colour, spacing, motion,
-   craft of detail. A line that says "none" needs a reason that
+2. For each reference write where the draft falls short on every
+   aspect above (copy, imagery, type, colour, layout, motion, icons,
+   texture, templates, menus, interaction, forms, arabic, speed,
+   phone) and on craft of detail. A line that says "none" needs a reason that
    names the part of the picture.
 3. Check every point in the [beginner tells](#beginner-tells)
    below. One found and not fixed is a fail.

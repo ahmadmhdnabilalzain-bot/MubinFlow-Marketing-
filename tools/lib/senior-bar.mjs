@@ -74,3 +74,30 @@ function evalProblems(p, read) {
   }
   return out;
 }
+
+export const ASPECTS = ['copy', 'imagery', 'type', 'colour', 'layout',
+  'motion', 'icons', 'texture', 'templates', 'menus', 'interaction',
+  'forms', 'arabic', 'speed', 'phone'];
+export const EVIDENCE = 'org/visual-evidence.json';
+
+/** LEDGER 4nu: each visual pack reaches the routine by its link, and
+ * the routine reads the evidence file's `aspects` and walks every
+ * aspect, at making and again at the comparison. */
+export function aspectProblems(read) {
+  const out = [];
+  const routine = flat(read(ROUTINE));
+  const [making, handoff] = routine.split('## 2. before hand-off');
+  if (!routine.includes(EVIDENCE)) out.push(`${ROUTINE} lacks ${EVIDENCE}`);
+  if (!routine.includes('`aspects`')) out.push(`${ROUTINE} lacks aspects`);
+  for (const a of ASPECTS) {
+    if (!making?.includes(a)) out.push(`${ROUTINE} (making) lacks ${a}`);
+    if (!handoff?.includes(a)) out.push(`${ROUTINE} (hand-off) lacks ${a}`);
+  }
+  for (const p of VISUAL_PACKS) {
+    const f = `skills/${p}/SKILL.md`;
+    if (!flat(read(f)).includes('taste/reference-first.md')) {
+      out.push(`${f} does not route to ${ROUTINE}`);
+    }
+  }
+  return out;
+}

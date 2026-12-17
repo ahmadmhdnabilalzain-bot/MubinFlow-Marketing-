@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { seniorBarProblems, VISUAL_PACKS, ROUTINE }
-  from './lib/senior-bar.mjs';
+import { seniorBarProblems, aspectProblems, VISUAL_PACKS, ROUTINE,
+  ASPECTS } from './lib/senior-bar.mjs';
 
 const real = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8')
   : undefined);
@@ -64,4 +64,22 @@ test('a missing eval file fails', () => {
   const f = 'evals/business-kit-designer/scenarios-senior.md';
   const fault = seniorBarProblems((p) => (p === f ? undefined : real(p)));
   assert.ok(fault.some((m) => m.includes('business-kit-designer')));
+});
+
+test('4nu: every visual pack routes to the aspects and the evidence', () => {
+  assert.deepEqual(aspectProblems(real), []);
+  for (const a of ASPECTS) {
+    const fault = aspectProblems(without(ROUTINE,
+      (t) => t.replace(/\s+/g, ' ').replaceAll(a, 'zzz')));
+    assert.ok(fault.some((m) => m.includes(a)), `${a} not required`);
+  }
+  const gone = aspectProblems(without(ROUTINE,
+    (t) => t.replaceAll('org/visual-evidence.json', 'x')));
+  assert.ok(gone.some((m) => m.includes('visual-evidence')));
+  for (const p of VISUAL_PACKS) {
+    const f = `skills/${p}/SKILL.md`;
+    const fault = aspectProblems(without(f,
+      (t) => t.replaceAll('taste/reference-first.md', 'taste/SKILL.md')));
+    assert.ok(fault.some((m) => m.includes(f)), `${p} route not required`);
+  }
 });
