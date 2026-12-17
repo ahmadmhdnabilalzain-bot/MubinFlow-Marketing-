@@ -2,25 +2,19 @@ import type { MarketingShaderDef } from "../types";
 import { COOL, NIGHT, WARM } from "./palette";
 
 export const LIGHT_SHADERS: MarketingShaderDef[] = [
-  { id: "prism-beam", name: "Prism beam", family: "light",
-    about: "A white beam splitting into a fan of colour.",
+  { id: "searchlight-sweep", name: "Searchlight sweep", family: "light",
+    about: "A lamp low in the corner sweeping a cone across hazy air.",
     colours: NIGHT, stillAt: 3,
-    extra: { key: "spread", label: "Spread", min: 0.05, max: 0.4,
-      step: 0.01, default: 0.18 },
-    body: `vec3 shade(vec2 p){vec3 c=u_c[0];
-vec2 o2=vec2(-.15,0.);vec2 s=p-o2;
-float inc=exp(-abs(p.y-.0)*34.)*smoothstep(-.1,-.9,p.x)*step(p.x,o2.x);
-c+=u_c[4]*inc*.9*u_i;
-for(int i=0;i<4;i++){float f=float(i);
-float ang=(f-1.5)*u_x*.9+.08*sin(u_a);
-vec2 dir=vec2(cos(ang),sin(ang));
-float along=dot(s,dir);
-float d=abs(s.x*dir.y-s.y*dir.x);
-float m=exp(-d*(16.+f*2.))*step(0.,along)*exp(-along*.5);
-c+=u_c[1+i]*m*.95*u_i;}
-float tri=max(abs(s.x)*.866+s.y*.5,-s.y)-.32;
-c=mix(c,u_c[1]*.5+u_c[4]*.12,smoothstep(.01,.0,tri)*.7);
-c+=u_c[4]*smoothstep(.015,.0,abs(tri))*.7;
+    extra: { key: "spread", label: "Beam width", min: 0.05, max: 0.4,
+      step: 0.01, default: 0.3 },
+    body: `vec3 shade(vec2 p){vec3 c=ramp(.04+.06*(p.y*.5+.5));
+vec2 s=p-vec2(-1.3,-.9);float a=atan(s.y,s.x);float r=length(s);
+float aim=.55+.45*sin(u_a);
+float cone=smoothstep(u_x,0.,abs(a-aim))*exp(-r*.45);
+float haze=fbm(p*2.+lp(.5));
+c+=ramp(.55+.4*cone)*cone*(.4+.9*haze)*u_i;
+c+=u_c[4]*smoothstep(.03,.0,abs(a-aim))*exp(-r*.8)*.5*u_i;
+c+=u_c[3]*exp(-r*6.)*.9*u_i;
 return c;}` },
   { id: "louver-laser", name: "Louver laser", family: "light",
     about: "A laser sweeping across rows of slatted louvers.",
