@@ -158,6 +158,8 @@ export const GOOGLE_ROUTES = [
   'tools/lib/no-gemini-arabic.mjs',
   // the card pictures of the demo atlas: Nano Banana 3, a picture route
   'tools/card-art.mjs',
+  // the sample pictures of the client app screens: also Nano Banana 3
+  'tools/app-art.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',

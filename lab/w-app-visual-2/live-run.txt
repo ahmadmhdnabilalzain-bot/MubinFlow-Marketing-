@@ -1,0 +1,47 @@
+Live run, 2026-12-17 (for lead review; nothing here is a claim).
+Real tool: apps/web under `next dev` on demo run folders made by
+lab/w-app-visual-2/make-runs.sh (made-up bakery: open order for the
+standard tier waiting for payment, job C-0012-J001, a website chat with
+five turns, a recommendation with three tiers, 12 posts of figures, a
+piece sent back once), signed in with the development sign-in.
+Pictures: lab/w-app-visual-2/shoot.mjs, 8 screens x en/ar x light/dark
+x 390/1440 = 64, all HTTP 200: after/ (ours only).
+plan-empty was shot on the second folder (no recommendation).
+Run report: the pilot page was built from the same run and read for raw
+floats: 4816.000000000001 and 582.4000000000001 were there before the
+fix (target rows), none after (packages/pilot fig helper).
+Imagery: 4 pictures, Nano Banana 3 through the metered gateway
+(job INT-app-art, lab/w-app-visual-2/jobs/.../usage.jsonl): USD 0.1435
+at the meter's own cost lines.
+Rival references (public pages only, no sign-in, no bot check passed):
+feedbird.com (home, pricing), mixbloom.com, superside.com,
+99dollarsocial.com: 201 pictures listed in refs.sha256 and pushed to
+the private references repo (commit c035d9a0). Like-for-like screens
+found: Feedbird's plan builder and post cards, 99dollarsocial's plan
+card. No rival showed a real client dashboard (figures, chat, set-up):
+those screens have no like-for-like reference; none compared.
+Side by side (ours | rival): side-by-side.sha256 (sheets untracked).
+Reading of the sheets (lead to confirm): the plan screen is tidy but
+BELOW Feedbird's plan builder (no pictures, no receipt-style summary,
+no call to action). Not claimed beaten (4ns).
+Checks seen passing: pnpm -r typecheck; gen:check; check:a;
+tools/check-lines.mjs; vitest apps/web without e2e: 314 pass, 1 fail
+(visual-evidence "reads the file again", fails the same on the
+untouched branch); vitest packages/pilot page-numbers (2).
+node --test tools/*.test.mjs: 3 failed before two fixes found by it
+(app-art.mjs listed as a picture route; "a month" wording, 4nr); the
+three files now pass.
+Planted faults (seen failing, removed, seen passing):
+ - dark token removed from the device block: client-visual failed (1)
+ - rtl: removed from the piece arrow: failed (1)
+ - hex colour in the chart: failed (1)
+ - `ml-2` in a client component: failed (1)
+ - date isolate switched off: failed (1)
+ - fig() returns the raw float: page-numbers failed (1)
+Browser tests (tests/e2e, run one file at a time; in parallel they
+fight for one `next dev`): 54 of 63 pass. The 9 that fail: tests
+expect tiers/questions in a demo run that has none or a changed
+behaviour (questions redirect to set-up, member choice button, invoice
+PDF returns HTML, /client/piece/%20x 200, signed-out 200 not 401,
+operator "For the client: 1"). Not confirmed against a clean baseline;
+none touches the files of this unit.

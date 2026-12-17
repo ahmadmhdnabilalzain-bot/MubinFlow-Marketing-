@@ -1,6 +1,7 @@
 // Adds to a demo run folder what the client's side shows: two posts
 // with pictures, each asked of the client, and a day's records of a
 // made-up kind. Usage: tsx scripts/add-pieces.ts <folder>
+import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { deflateSync } from "node:zlib";
 import { marketingPayloadHash } from "@payroll/contract";
@@ -42,17 +43,26 @@ const DUE = (n: number) => `2026-12-0${7 + n}T06:00:00Z`;
 const id = (n: number) =>
   `00000000-0000-4000-8000-${(0xb00000 + n).toString(16).padStart(12, "0")}`;
 
+const ART = new URL("../../../lab/w-app-visual-2/art/", import.meta.url);
+
+/** Our own sample picture n (tools/app-art.mjs), or a plain colour
+ * when it has not been made. */
+export function picture(n: number, fallback: [number, number, number]) {
+  const f = new URL(`0${n}.jpg`, ART);
+  return existsSync(f) ? { extension: "jpg", bytes: readFileSync(f) }
+    : { extension: "png", bytes: png(160, 200, fallback) };
+}
+
 async function main(folder: string) {
   const o = await openPilot({ folder, root: ROOT, session: scripted(),
     parallel: 4 });
   if (!o.ok) throw new Error(o.message);
   const { store, files } = o.pilot.ports;
-  const pics = [[160, 200, [226, 174, 110]], [160, 200, [120, 160, 140]],
-    [160, 200, [200, 120, 120]]] as const;
+  const pics = [picture(1, [226, 174, 110]), picture(3, [120, 160, 140]),
+    picture(4, [200, 120, 120])];
   const refs: string[] = [];
-  for (const [w, h, c] of pics) {
-    const f = await files.put(CLIENT, { purpose: "media", extension: "png",
-      bytes: png(w, h, [...c] as [number, number, number]) });
+  for (const pic of pics) {
+    const f = await files.put(CLIENT, { purpose: "media", ...pic });
     if (!f.ok) throw new Error(f.message);
     refs.push(f.ref);
   }

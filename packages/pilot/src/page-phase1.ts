@@ -7,7 +7,7 @@ import {
   type MarketingHandleMeasures,
 } from "@payroll/engine/marketing";
 import type { RunData } from "./page-data";
-import { esc, section } from "./page-html";
+import { esc, fig, section } from "./page-html";
 
 type Rec = Record<string, any>;
 type Reading = { platform: string; handle: string };
@@ -131,8 +131,8 @@ function gap(d: RunData, until: string): string {
 }
 
 function rowText(r: Rec): string {
-  const s = (x: Rec) => `${x.d30} / ${x.d60} / ${x.d90}`;
-  const base = r.baseline.noReading ?? `${r.baseline.value} (${r.baseline
+  const s = (x: Rec) => `${fig(x.d30)} / ${fig(x.d60)} / ${fig(x.d90)}`;
+  const base = r.baseline.noReading ?? `${fig(r.baseline.value)} (${r.baseline
     .spanDays} days: ${r.baseline.reading})`;
   return `<tr><td>${esc(r.measure)}</td><td>${esc(r.platform)}</td>`
     + `<td>${esc(base)}</td><td>${esc(s(r.low))}</td><td>${esc(s(r.high))}`

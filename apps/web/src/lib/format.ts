@@ -1,20 +1,24 @@
 // Numbers, dates and money in the reader's form (Gulf time).
 import { intlTag, TIME_ZONE, type Locale } from "../i18n/config";
 
+/** A date read inside Arabic text keeps its own order: an isolate, so
+ * the comma and the time never jump to the wrong end of the line. */
+const alone = (l: Locale, s: string) => l === "ar" ? `\u2068${s}\u2069` : s;
+
 export function dateTime(l: Locale, iso: string | undefined): string {
   if (!iso) return "–";
   const t = Date.parse(iso);
   if (Number.isNaN(t)) return iso;
-  return new Intl.DateTimeFormat(intlTag(l), { dateStyle: "medium",
-    timeStyle: "short", timeZone: TIME_ZONE }).format(t);
+  return alone(l, new Intl.DateTimeFormat(intlTag(l), { dateStyle: "medium",
+    timeStyle: "short", timeZone: TIME_ZONE }).format(t));
 }
 
 export function day(l: Locale, iso: string | undefined): string {
   if (!iso) return "–";
   const t = Date.parse(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
   if (Number.isNaN(t)) return iso;
-  return new Intl.DateTimeFormat(intlTag(l), { dateStyle: "medium",
-    timeZone: TIME_ZONE }).format(t);
+  return alone(l, new Intl.DateTimeFormat(intlTag(l), { dateStyle: "medium",
+    timeZone: TIME_ZONE }).format(t));
 }
 
 export const num = (l: Locale, n: number, max = 2): string =>

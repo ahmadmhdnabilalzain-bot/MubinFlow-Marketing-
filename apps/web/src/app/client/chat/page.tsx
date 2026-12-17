@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Notice } from "../../../components/client/notice";
 import { Area } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
-import { MessagesSquare } from "lucide-react";
+import { Bot, MessagesSquare, Paperclip } from "lucide-react";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
 import { pageTitle } from "../../../lib/page-title";
@@ -35,27 +35,40 @@ export default async function Chat({ searchParams }: {
       </form></Card> : <Empty Icon={MessagesSquare} testId="chat-none"
       title={t("noOrderTitle")} lead={t("noOrder")} />)
       : <div className="grid gap-3">
-      <ol className="grid gap-2" data-testid="chat-turns">
-        {view.turns.map((x, i) => <li key={i} dir="auto"
-          className={x.from === "agent"
-            ? "me-8 rounded-2xl rounded-ss-md bg-wash px-4 py-3"
-            : "ms-8 rounded-2xl rounded-se-md bg-accent-wash "
-              + "px-4 py-3"}>{x.text}</li>)}
+      <ol className="grid gap-3" data-testid="chat-turns">
+        {view.turns.map((x, i) => {
+          const agent = x.from === "agent";
+          return <li key={i} className={"flex flex-col gap-1 "
+            + (agent ? "me-10 items-start" : "ms-10 items-end")}>
+            <span className={"flex items-center gap-1.5 text-xs "
+              + "font-medium text-ink-3"}>
+              {agent ? <Bot size={14} aria-hidden /> : null}
+              {agent ? t("agent") : t("you")}</span>
+            <p dir="auto" className={"max-w-full whitespace-pre-line "
+              + "rounded-2xl px-4 py-3 "
+              + (agent ? "rounded-ss-md bg-wash"
+                : "rounded-se-md bg-accent-wash")}>{x.text}</p>
+          </li>;
+        })}
       </ol>
-      {view.status === "open" ? <form action={sendChat}
-        className="grid gap-2">
-        <Area name="text" dir="auto" maxLength={2000} required
-          aria-label={t("say")} />
-        <Button type="submit">{t("send")}</Button>
-      </form> : null}
-      {view.status === "open" ? <form action={uploadChat}
-        className="grid gap-2">
-        <input type="file" name="files" multiple aria-label={t("files")}
-          className="min-h-11 text-sm" />
-        <Area name="text" dir="auto" maxLength={1500}
-          aria-label={t("say")} />
-        <Button type="submit">{t("upload")}</Button>
-      </form> : null}
+      {view.status === "open" ? <Card className="grid gap-3 p-3">
+        <form action={sendChat} className="grid gap-2">
+          <Area name="text" dir="auto" maxLength={2000} required
+            aria-label={t("say")} placeholder={t("say")} />
+          <Button type="submit">{t("send")}</Button>
+        </form>
+        <details className="border-t border-line pt-3">
+          <summary className={"flex min-h-11 cursor-pointer items-center "
+            + "gap-2 text-sm font-medium text-accent"}>
+            <Paperclip size={16} aria-hidden />{t("attach")}</summary>
+          <form action={uploadChat} className="mt-2 grid gap-2">
+            <input type="file" name="files" multiple
+              aria-label={t("files")} className="min-h-11 text-sm" />
+            <Area name="text" dir="auto" maxLength={1500}
+              aria-label={t("say")} />
+            <Button type="submit">{t("upload")}</Button>
+          </form>
+        </details></Card> : null}
       {view.status === "open" && view.ready ? <form action={confirmChat}>
         <Button type="submit" data-testid="confirm">{t("confirm")}
         </Button></form> : null}

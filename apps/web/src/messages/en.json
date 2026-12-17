@@ -513,6 +513,7 @@
         "read": "Read",
         "failed": "Failed"
       },
+      "heroPath": "the path is {low} to {high}",
       "pace": "{actual} a month at the recent pace, against {low} to {high}.",
       "neverFill": "A missing day is never filled in or counted as zero.",
       "stepsLead": "A target, not a promise. You started at {start} a month.",
@@ -543,6 +544,9 @@
       "files": "Photos, lists, logos or documents",
       "upload": "Send the files",
       "send": "Send",
+      "agent": "Onboarding agent",
+      "you": "You",
+      "attach": "Attach photos or files",
       "confirm": "Yes, this is right: confirm",
       "handOver": "Send to the design team",
       "done": "Thank you. Your answers are with the design team.",
@@ -606,6 +610,8 @@
       "choose": "Choose on the waiting page",
       "offered": "The tiers on offer",
       "none": "No recommendation has reached you yet.",
+      "yours": "Your tier",
+      "perPackage": "for one package",
       "version": "From recommendation {n}",
       "orderState": {
         "awaiting-payment": "Waiting for payment",

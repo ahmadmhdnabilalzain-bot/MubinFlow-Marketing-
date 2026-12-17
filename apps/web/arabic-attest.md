@@ -19,3 +19,9 @@ Standard wording; nothing tells a client a native speaker read them.
 - The advice that says where to delete the Cloudflare token
   (`marketingCfDeleteAdvice`) and the "could not make a change" lines
   are served in English only until they have an Arabic record.
+
+## Added by w-app-visual-2, awaiting the attested-usage check (4cx)
+
+- `me.plan.yours`, `me.plan.perPackage`; `me.chat.agent`, `me.chat.you`,
+  `me.chat.attach`: plain Modern Standard wording, no native reader yet.
+- `me.figures.heroPath`: plain Modern Standard wording.
