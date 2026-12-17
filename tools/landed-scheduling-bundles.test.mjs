@@ -49,24 +49,22 @@ test('peak-time step and posting-only access are stated', () => {
   assert.match(play, /posted against planned/);
 });
 
-test('the costing example arithmetic is right', () => {
+test('the costing example shows cost, the fixed price and the margin', () => {
   const t = read(SHEET);
   const rate = 3.6725;
-  const ceil10 = (aed) => Math.ceil((aed * 5) / 10) * 10;
   const claude = 0.847 + 16 * 0.453 + 0.618;
-  for (const [band, price] of [[6, 720], [3, 440]]) {
+  for (const [band, aed] of [[6, 142.16], [3, 87.08]]) {
     const usd = Math.round((5 * band + claude) * 100) / 100;
-    assert.equal(ceil10(usd * rate), price);
+    assert.ok(Math.abs(usd * rate - aed) <= 0.011, `${band}: ${usd * rate}`);
   }
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
   assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
-  assert.match(t, /Times five: AED 710\.81/);
-  assert.match(t, /\*\*AED 720\*\*/);
-  assert.match(t, /\*\*AED 440\*\*/);
+  assert.match(t, /fixed \*\*AED 800\*\* a month/);
+  assert.match(t, /Margin AED 657\.84/);
   assert.match(t, /no VAT charged/i);
-  assert.doesNotMatch(t, /gross AED 756/);
-  assert.ok(720 > 500 && 440 < 500, 'the check names both sides');
+  assert.doesNotMatch(t, /gross AED 756|Times five/);
+  assert.ok(142.16 * 2 < 800, 'the cost is under half the fixed price');
 });
 
 test('each pack service list names all three new offers', () => {
@@ -105,13 +103,11 @@ test('no pack line says the content package posts', () => {
   assert.match(hand, /does not post/);
 });
 
-test('campaign work is x 20 inside the bundle sum (4gr)', () => {
+test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
+  const skill = flat(read('skills/costing-analyst/SKILL.md'));
+  assert.match(skill, /paid ads management is one service at aed 3,000/);
+  assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
-  assert.match(bundle, /campaigns are x 20, not x 5/);
-  assert.match(bundle, /campaigns line sits at x 20 inside the bundle/);
   assert.match(bundle, /never appears on the agency's invoice/);
-  const lines = flat(read(
-    'skills/costing-analyst/frameworks/service-route-lines.md'));
-  assert.match(lines, /total x 20, rounded up to aed 10/);
 });

@@ -1,0 +1,939 @@
+# tools/capture.mjs output, one block per candidate (2026-12-17)
+# Paths removed; lines cut at 80 characters.
+
+== https://www.blindbarber.com (kept)
+  captured https://blindbarber.com/ (status 200)
+  desktop: 6815px tall, 10 sections: header, hero, band, band, band, band, band,
+  phone: 6788px tall, 1 sections: hero
+  colours: #141414 #000000 #ffffff #f7f7f7 #f6f6f6; accent null
+  fonts: MonumentGroteskRegular / MonumentGroteskRegular
+  assets: 43; video: none
+  note: desktop: 24 fixed parts were held in place so each shows once
+  note: phone: 28 fixed parts were held in place so each shows once
+
+== https://www.pallmallbarbers.com (kept)
+  captured https://www.pallmallbarbers.com/ (status 200)
+  desktop: 11159px tall, 12 sections: header, hero, band, band, band, band, band
+  phone: 15699px tall, 23 sections: header, hero, band, band, band, band, band, 
+  colours: #ffffff #000000 #333333 #777777 #faf6f6; accent null
+  fonts: Cinzel / Gotham
+  assets: 28; video: none
+  note: desktop: a cookie banner was there; closed with "Dismiss"
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 4 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Dismiss"
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.ayasalon.com (kept)
+  captured https://ayasalon.com/ (status 200)
+  desktop: 2929px tall, 4 sections: header, hero, band, footer
+  phone: 5447px tall, 18 sections: header, header, band, band, band, band, band,
+  colours: #e1ded1 #026873 #023341 #000000 #323232; accent #023341
+  fonts: proxima-nova / proxima-nova
+  assets: 15; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.rudysbarbershop.com (dropped)
+  captured https://rudysbarbershop.com/ (status 200)
+  desktop: 5589px tall, 9 sections: header, hero, band, band, band, band, band, 
+  phone: 6138px tall, 1 sections: hero
+  colours: #f5f5f5 #ffffff #000000 #111111 #fcebca; accent #fcebca
+  fonts: Source Sans Pro / Source Sans Pro
+  assets: 28; video: none
+  note: desktop: 4 fixed parts were held in place so each shows once
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.toniguy.com (dropped)
+  captured https://www.toniguy.com/ (status 200)
+  desktop: 5276px tall, 2 sections: header, footer
+  phone: 5071px tall, 12 sections: header, hero, band, band, band, band, band, b
+  colours: #000000 #ffffff #252525 #2c332f; accent null
+  fonts: FuturaPTBold / FuturaPTLight
+  assets: 8; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 3 fixed parts were held in place so each shows once
+
+== https://www.hershesons.com (dropped)
+  captured https://www.hershesons.com/ (status 200)
+  desktop: 14190px tall, 23 sections: header, hero, band, band, band, band, band
+  phone: 9557px tall, 21 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #0b0b0b #000000 #f3f4f6 #e3e1dc; accent null
+  fonts: CentraNo2-Book / CentraNo2-Book
+  assets: 275; video: none
+  note: desktop: 14 fixed parts were held in place so each shows once
+  note: phone: 14 fixed parts were held in place so each shows once
+
+== https://www.murdocklondon.com (dropped)
+  captured https://www.murdocklondon.com/ (status 200)
+  desktop: 4516px tall, 1 sections: hero
+  phone: 6549px tall, 1 sections: hero
+  colours: #ffffff #f2f3f5 #031d40 #000000 #141414; accent #031d40
+  fonts: Montserrat / Montserrat
+  assets: 44; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 17 fixed parts were held in place so each shows once
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 17 fixed parts were held in place so each shows once
+
+== https://www.tipsandtoes.com (dropped)
+  captured https://www.tipsandtoes.com/ (status 200)
+  desktop: 4742px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 4658px tall, 11 sections: hero, band, band, band, band, band, band, ban
+  colours: #bbbbbb #616161 #ffffff #774d8e #fdf6f0; accent #774d8e
+  fonts: Prata / Libre Franklin
+  assets: 64; video: none
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: 6 fixed parts were held in place so each shows once
+
+== https://www.oliveandjune.com (dropped)
+  captured https://oliveandjune.com/ (status 200)
+  desktop: 8748px tall, 14 sections: header, hero, band, band, band, band, band,
+  phone: 8548px tall, 16 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #000000 #efeae2 #646464 #f45096; accent #c63882
+  fonts: null / Futura
+  assets: 171; video: none
+  note: desktop: 23 fixed parts were held in place so each shows once
+  note: phone: 26 fixed parts were held in place so each shows once
+
+== https://www.nailsinc.com (dropped)
+  captured https://nailsinc.com/en-us (status 200)
+  desktop: 4123px tall, 9 sections: header, hero, band, band, band, band, band, 
+  phone: 3488px tall, 1 sections: hero
+  colours: #ffffff #212121 #222222 #f3eeea #cb9b8f; accent #c10016
+  fonts: Requiem Text Roman / GT Walsheim
+  assets: 92; video: none
+  note: desktop: 93 fixed parts were held in place so each shows once
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 93 fixed parts were held in place so each shows once
+
+== https://www.oribe.com (dropped)
+  captured https://www.oribe.com/ (status 200)
+  desktop: 5100px tall, 9 sections: hero, band, band, band, band, band, band, ba
+  phone: 5025px tall, 9 sections: hero, band, band, band, band, band, band, band
+  colours: #000000 #ffffff; accent null
+  fonts: adobe_garamond / itc_avant_garde_gothic
+  assets: 53; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 12 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 12 fixed parts were held in place so each shows once
+
+== https://www.truefittandhill.com (dropped)
+  captured https://www.truefittandhill.com/ (status 200)
+  desktop: 6423px tall, 15 sections: header, hero, band, band, band, band, band,
+  phone: 10625px tall, 22 sections: header, hero, band, band, band, band, band, 
+  colours: #f1f6fa #ffffff #061225 #101f36 #b6a673; accent #101f36
+  fonts: Cormorant Garamond / proxima-nova
+  assets: 125; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.trumpers.com (dropped)
+  captured https://www.trumpers.com/ (status 200)
+  desktop: 3915px tall, 8 sections: header, hero, band, band, band, band, band, 
+  phone: 6331px tall, 11 sections: header, hero, band, band, band, band, band, b
+  colours: #edecdb #5a4233 #8c0000 #333333 #ffffff; accent #81d742
+  fonts: georgia / georgia
+  assets: 36; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 9 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 5 fixed parts were held in place so each shows once
+
+== https://www.glamsquad.com (dropped)
+  captured https://www.glamsquad.com/ (status 200)
+  desktop: 4759px tall, 8 sections: hero, band, band, band, band, band, band, fo
+  phone: 4504px tall, 8 sections: hero, band, band, band, band, band, band, foot
+  colours: #07218f #ffffff #4d4d4d #000000 #f7cbc5; accent #07218f
+  fonts: Euclid / Euclid
+  assets: 52; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 3 fixed parts were held in place so each shows once
+
+== https://www.hairstory.com (dropped)
+  captured https://hairstory.com/ (status 200)
+  desktop: 7546px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 8726px tall, 12 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #f4f4f2 #1c1c1c #2b2b2b #0a0a0a; accent #ff681d
+  fonts: Barlow Condensed / Barlow
+  assets: 68; video: none
+  note: desktop: 22 fixed parts were held in place so each shows once
+  note: phone: 23 fixed parts were held in place so each shows once
+
+== https://www.bumbleandbumble.com (dropped)
+  refused: the page left the client's own site
+
+== https://www.drybar.com (dropped)
+  (no capture: timing only)
+
+== https://www.equinox.com (kept)
+  captured https://www.equinox.com/ (status 200)
+  desktop: 8217px tall, 10 sections: header, header, band, band, band, band, ban
+  phone: 7208px tall, 10 sections: header, hero, band, band, band, band, band, b
+  colours: #000000 #ffffff #aaaaaa #767676 #7a7a7a; accent #0047ff
+  fonts: Messina Sans Mono / Equinox Sans
+  assets: 25; video: none
+  note: desktop: a cookie banner was there; closed with "Close"
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 12 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Close"
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 12 fixed parts were held in place so each shows once
+
+== https://www.remedyplace.com (kept)
+  captured https://www.remedyplace.com/ (status 200)
+  desktop: 7800px tall, 11 sections: header, header, band, band, band, band, ban
+  phone: 7810px tall, 11 sections: header, header, band, band, band, band, band,
+  colours: #000000 #edecea #b9b2aa #0e0d0a #ffffff; accent null
+  fonts: Beausite Slick / Beausite Classic
+  assets: 29; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.thirdspace.london (kept)
+  captured https://www.thirdspace.london/ (status 200)
+  desktop: 6209px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 5473px tall, 10 sections: hero, band, band, band, band, band, band, ban
+  colours: #000000 #ffffff #f1efef #e5e3df #1e1e1e; accent null
+  fonts: GTSectra / Circular
+  assets: 64; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 35 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 35 fixed parts were held in place so each shows once
+
+== https://www.barrys.com (dropped)
+  captured https://www.barrys.com/ (status 200)
+  desktop: 5890px tall, 7 sections: hero, band, band, band, band, band, footer
+  phone: 7661px tall, 8 sections: hero, band, band, band, band, band, band, foot
+  colours: #f7f7f7 #111111 #ffffff #000000 #555659; accent #d6001a
+  fonts: Antenna / Benton Sans Pro
+  assets: 34; video: none
+  note: desktop: a cookie banner was there; closed with "Deny"
+  note: desktop: 5 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Deny"
+  note: phone: 5 fixed parts were held in place so each shows once
+
+== https://www.1rebel.com (dropped)
+  captured https://www.1rebel.com/ (status 200)
+  desktop: 900px tall, 1 sections: hero
+  phone: 844px tall, 2 sections: hero, band
+  colours: #000000 #ffffff; accent null
+  fonts: __agencyFbBold_5a795c / __suisseIntlMono_03e836
+  assets: 4; video: none
+  note: desktop: a cookie banner was there; closed with "Deny"
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Deny"
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.fitnessfirstme.com (dropped)
+  refused: the page left the client's own site
+
+== https://www.talisespa.com (dropped)
+  refused: robots.txt could not be read (it answered 503); nothing is captured
+
+== https://www.thewell.com (dropped)
+  refused: robots.txt could not be read (it answered 503); nothing is captured
+
+== https://www.soulcycle.com (dropped)
+  captured https://soulcycle.com/ (status 200)
+  desktop: 6040px tall, 9 sections: header, hero, band, band, band, band, band, 
+  phone: 8375px tall, 16 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #141414 #121212 #111111 #e53935; accent #e53935
+  fonts: A-ex / D
+  assets: 21; video: none
+  note: desktop: 4 fixed parts were held in place so each shows once
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.orangetheory.com (dropped)
+  captured https://www.orangetheory.com/en-us (status 200)
+  desktop: 4512px tall, 7 sections: header, hero, band, band, band, band, footer
+  phone: 6299px tall, 7 sections: header, hero, band, band, band, band, footer
+  colours: #f4eddf #0a0a0a #ffffff #000000 #ff8633; accent #ff8633
+  fonts: PPRightGrotesk / PPRightGrotesk
+  assets: 75; video: none
+  note: desktop: a cookie banner was there; closed with "Essential Only"
+  note: desktop: 15 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Essential Only"
+  note: phone: 15 fixed parts were held in place so each shows once
+
+== https://www.lesmills.com (dropped)
+  captured https://www.lesmills.com/uk (status 200)
+  desktop: 7188px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 7663px tall, 10 sections: hero, band, band, band, band, band, band, ban
+  colours: #000000 #ffffff #f2f4f7 #00ff63 #2d2e33; accent #00ff63
+  fonts: Inter / Inter
+  assets: 102; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 9 fixed parts were held in place so each shows once
+
+== https://www.fitnessfirst.com (dropped)
+  captured https://www.fitnessfirst.com/ (status 200)
+  desktop: 2369px tall, 5 sections: hero, band, band, band, footer
+  phone: 3431px tall, 5 sections: hero, band, band, band, footer
+  colours: #ffffff #000000 #2c2c2c #f5f5f5 #c8102e; accent #c8102e
+  fonts: Soho Gothic Pro / Soho Gothic Pro
+  assets: 20; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.gymnation.com (dropped)
+  captured https://gymnation.com/ (status 200)
+  desktop: 1669px tall, 4 sections: header, hero, band, footer
+  phone: 1641px tall, 4 sections: header, hero, band, footer
+  colours: #022a3a #ffffff #f4cd00; accent #f4cd00
+  fonts: Montserrat / Montserrat
+  assets: 5; video: none
+  note: desktop: 1 fixed parts were held in place so each shows once
+  note: phone: 1 fixed parts were held in place so each shows once
+
+== https://www.jumeirah.com (kept)
+  captured https://www.jumeirah.com/en (status 200)
+  desktop: 8037px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 10691px tall, 21 sections: hero, band, band, band, band, band, band, ba
+  colours: #faf8f5 #212322 #ffffff #f5f0eb #6d6f6e; accent null
+  fonts: Bressay Display / Avenir Next
+  assets: 43; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.editionhotels.com (kept)
+  captured https://www.editionhotels.com/ (status 200)
+  desktop: 5469px tall, 10 sections: header, hero, band, band, band, band, band,
+  phone: 5026px tall, 9 sections: header, hero, band, band, band, band, band, ba
+  colours: #ffffff #000000 #131313 #757575 #161616; accent null
+  fonts: Didot / HelveticaNeueLTStd-Lt
+  assets: 58; video: none
+  note: desktop: 15 fixed parts were held in place so each shows once
+  note: phone: 14 fixed parts were held in place so each shows once
+
+== https://www.1hotels.com (kept)
+  captured https://www.1hotels.com/ (status 200)
+  desktop: 14110px tall, 15 sections: hero, band, band, band, band, band, band, 
+  phone: 12692px tall, 16 sections: hero, band, band, band, band, band, band, ba
+  colours: #f2f0e9 #ffffff #555555 #394034 #000000; accent null
+  fonts: Brown / Brown
+  assets: 138; video: none
+  note: desktop: 9 fixed parts were held in place so each shows once
+  note: phone: 10 fixed parts were held in place so each shows once
+
+== https://www.aman.com (dropped)
+  captured https://www.aman.com/ (status 200)
+  desktop: 5748px tall, 8 sections: header, hero, band, band, band, band, band, 
+  phone: 9190px tall, 13 sections: hero, band, band, band, band, band, band, ban
+  colours: #313131 #ffffff #e6e2db #000000 #585858; accent null
+  fonts: Lyon Text Web / Lyon Display Web
+  assets: 21; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 9 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 11 fixed parts were held in place so each shows once
+
+== https://www.standardhotels.com (dropped)
+  captured https://www.standardhotels.com/ (status 200)
+  desktop: 3289px tall, 5 sections: hero, band, band, band, footer
+  phone: 3083px tall, 5 sections: hero, band, band, band, footer
+  colours: #000000 #ffffff #ee2324 #b6b6b6 #666666; accent #ee2324
+  fonts: TradeGothicBoldCondTwenty / TradeGothicBoldCondTwenty
+  assets: 36; video: none
+  note: desktop: a cookie banner was there; closed with "Close"
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Close"
+  note: phone: 8 fixed parts were held in place so each shows once
+
+== https://www.atlantis.com (dropped)
+  captured https://www.atlantis.com/ (status 200)
+  desktop: 2393px tall, 3 sections: hero, band, footer
+  phone: 2148px tall, 3 sections: hero, band, footer
+  colours: #ffffff #000000 #424242 #757575 #212121; accent #3370ab
+  fonts: Atlantis Resorts / Averta PE
+  assets: 25; video: none
+  note: desktop: 7 fixed parts were held in place so each shows once
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.rosewoodhotels.com (dropped)
+  refused: the page is heavier than a look may load
+
+== https://www.thedrakehotel.ca (dropped)
+  refused: the page left the client's own site
+
+== https://www.citizenm.com (dropped)
+  refused: stopped
+
+== https://www.oneandonlyresorts.com (dropped)
+  captured https://www.oneandonlyresorts.com/ (status 200)
+  desktop: 8529px tall, 9 sections: header, hero, band, band, band, band, band, 
+  phone: 8171px tall, 9 sections: header, hero, band, band, band, band, band, ba
+  colours: #ffffff #000000 #424242 #f5f5f5 #757575; accent null
+  fonts: Cormorant Garamond / DM Sans
+  assets: 39; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 6 fixed parts were held in place so each shows once
+
+== https://www.nobuhotels.com (dropped)
+  refused: the page is heavier than a look may load
+
+== https://www.soho-house.com (dropped)
+  refused: stopped
+
+== https://www.whitedesert.com (dropped)
+  refused: the page left the site it was asked for
+
+== https://www.sixsenses.com (dropped)
+  captured https://www.sixsenses.com/en/ (status 200)
+  desktop: 7242px tall, 9 sections: hero, band, band, band, band, band, band, ba
+  phone: 6199px tall, 8 sections: hero, band, band, band, band, band, band, foot
+  colours: #f8f8f2 #000000 #666666 #ffffff #673065; accent #642656
+  fonts: Canto Roman / Avenir Next
+  assets: 44; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 10 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 12 fixed parts were held in place so each shows once
+
+== https://www.acehotel.com (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si
+
+== https://www.badruttspalace.com (dropped)
+  captured https://badruttspalace.com/en/winter/ (status 200)
+  desktop: 6794px tall, 8 sections: hero, band, band, band, band, band, band, fo
+  phone: 8722px tall, 11 sections: hero, band, band, band, band, band, band, ban
+  colours: #fdf9f3 #f1ecdf #282828 #dcc1be #7a7a7b; accent #8b3126
+  fonts: SwissTime / SwissNow
+  assets: 24; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 5 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.anantara.com (dropped)
+  captured https://www.anantara.com/en (status 200)
+  desktop: 6556px tall, 8 sections: hero, band, band, band, band, band, band, fo
+  phone: 3452px tall, 8 sections: header, hero, band, band, band, band, band, fo
+  colours: #f9f5f3 #ffffff #4a4a4a #a48e82 #000000; accent null
+  fonts: Raleway / Raleway
+  assets: 37; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 10 fixed parts were held in place so each shows once
+
+== https://www.habitas.com (dropped)
+  refused: robots.txt could not be read (it answered 503); nothing is captured
+
+== https://www.abercrombiekent.com (kept)
+  captured https://www.abercrombiekent.com/ (status 200)
+  desktop: 7251px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 7168px tall, 11 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #f5f2eb #000000 #e6dbc1 #aa5432; accent #aa5432
+  fonts: ArgentCF / McQueen
+  assets: 27; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 7 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.intrepidtravel.com (kept)
+  captured https://www.intrepidtravel.com/us (status 200)
+  desktop: 6510px tall, 14 sections: header, hero, band, band, band, band, band,
+  phone: 7611px tall, 1 sections: hero
+  colours: #ffffff #f6f4f0 #000000 #353240 #e9e9e9; accent #eb0000
+  fonts: Montserrat / Montserrat
+  assets: 68; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 5 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.visitdubai.com (kept)
+  captured https://www.visitdubai.com/en (status 200)
+  desktop: 6984px tall, 12 sections: header, hero, band, band, band, band, band,
+  phone: 7634px tall, 14 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #035e88 #6e6e6e #f5f5f5 #000000; accent #035e88
+  fonts: Dubai / Dubai
+  assets: 61; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 9 fixed parts were held in place so each shows once
+
+== https://www.platinum-heritage.com (dropped)
+  captured https://www.platinum-heritage.com/ (status 200)
+  desktop: 2690px tall, 2 sections: header, footer
+  phone: 3225px tall, 2 sections: header, footer
+  colours: #ffffff #27412b #243c28 #000000 #ffb855; accent #ffb855
+  fonts: Roxborough CF / Poppins
+  assets: 11; video: none
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: 3 fixed parts were held in place so each shows once
+
+== https://www.exodus.co.uk (dropped)
+  captured https://www.exodus.co.uk/ (status 200)
+  desktop: 7073px tall, 16 sections: header, hero, band, band, band, band, band,
+  phone: 9093px tall, 20 sections: header, hero, band, band, band, band, band, b
+  colours: #373e3e #ffffff #000000 #383e3e #eff9fa; accent #00a8b6
+  fonts: Miller Display Bold / Merriweather Sans
+  assets: 91; video: none
+  note: desktop: 16 fixed parts were held in place so each shows once
+  note: phone: 16 fixed parts were held in place so each shows once
+
+== https://www.originaltravel.co.uk (dropped)
+  captured https://www.originaltravel.co.uk/ (status 200)
+  desktop: 8878px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 7664px tall, 14 sections: hero, band, band, band, band, band, band, ban
+  colours: #f1f0ec #000000 #7bc5c4 #ffffff #f7f5f3; accent #7bc5c4
+  fonts: BradfordLL / FoundersGrotesk
+  assets: 80; video: none
+  note: desktop: a cookie banner was there; closed with "Decline"
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Decline"
+  note: phone: 8 fixed parts were held in place so each shows once
+
+== https://www.wildfrontiers.com (dropped)
+  captured https://www.wildfrontiers.com/ (status 200)
+  desktop: 900px tall, 2 sections: hero, band
+  phone: 2121px tall, 1 sections: hero
+  colours: #267a48; accent #267a48
+  fonts: null / Montserrat
+  assets: 0; video: none
+  note: desktop: the page showed only a loader; no real content came in the wait
+  note: phone: the page was still changing when the wait ran out; the pictures m
+
+== https://www.visitabudhabi.ae (dropped)
+  captured https://visitabudhabi.ae/en (status 200)
+  desktop: 7443px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 8281px tall, 6 sections: hero, band, band, band, band, footer
+  colours: #ffffff #000000 #c9dbe4 #f2f2f2 #565a5c; accent #00605f
+  fonts: AbuDhabiBasis-Bold / AbuDhabiBasis-Regular
+  assets: 64; video: none
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: 12 fixed parts were held in place so each shows once
+
+== https://www.yasisland.ae (dropped)
+  refused: stopped
+
+== https://www.museumofthefuture.ae (dropped)
+  captured https://museumofthefuture.ae/en (status 200)
+  desktop: 2968px tall, 3 sections: hero, band, footer
+  phone: 3219px tall, 3 sections: hero, band, footer
+  colours: #f2f2f2 #000000 #ffffff #6e6e6e #666666; accent null
+  fonts: Obibok / UntitledSans
+  assets: 13; video: none
+  note: desktop: 1 fixed parts were held in place so each shows once
+  note: phone: 1 fixed parts were held in place so each shows once
+
+== https://www.louvreabudhabi.ae (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si
+
+== https://www.blacktomato.com (dropped)
+  captured https://www.blacktomato.com/ (status 200)
+  desktop: 6652px tall, 14 sections: hero, band, band, band, band, band, band, b
+  phone: 9061px tall, 14 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #000000 #2f2f2f #52575c #f9f9f9; accent #e7247a
+  fonts: AlternateGotNo1D / Brandon Grotesque
+  assets: 194; video: none
+  note: desktop: 31 fixed parts were held in place so each shows once
+  note: phone: 31 fixed parts were held in place so each shows once
+
+== https://nyuad.nyu.edu (kept)
+  captured https://nyuad.nyu.edu/en/ (status 200)
+  desktop: 7664px tall, 18 sections: header, hero, band, band, band, band, band,
+  phone: 13413px tall, 26 sections: header, hero, band, band, band, band, band, 
+  colours: #ffffff #000000 #f8f9fa #275b7f #f0f0ed; accent #0000cc
+  fonts: nyuPerstare / nyuPerstare
+  assets: 33; video: none
+  note: desktop: 9 fixed parts were held in place so each shows once
+  note: phone: 9 fixed parts were held in place so each shows once
+
+== https://www.hyperisland.com (kept)
+  captured https://hyperisland.com/en/ (status 200)
+  desktop: 4759px tall, 14 sections: header, hero, band, band, band, band, band,
+  phone: 4984px tall, 14 sections: header, hero, band, band, band, band, band, b
+  colours: #000000 #ffffff #ff7300 #595959; accent #ff7300
+  fonts: ABCGravity_SemiCondensed / Montserrat
+  assets: 23; video: none
+  note: desktop: a cookie banner was there; closed with "×"
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "×"
+  note: phone: 8 fixed parts were held in place so each shows once
+
+== https://www.lewagon.com (kept)
+  captured https://www.lewagon.com/ (status 200)
+  desktop: 7742px tall, 14 sections: header, hero, band, band, band, band, band,
+  phone: 9702px tall, 1 sections: hero
+  colours: #371373 #1b1717 #ffffff #670bff #4d04c4; accent #670bff
+  fonts: CircularStd-Medium / Inter
+  assets: 193; video: none
+  note: desktop: a cookie banner was there; closed with "Reject"
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Reject"
+  note: phone: 14 fixed parts were held in place so each shows once
+
+== https://www.minerva.edu (dropped)
+  captured https://www.minerva.edu/ (status 200)
+  desktop: 6404px tall, 4 sections: header, hero, band, footer
+  phone: 9040px tall, 6 sections: header, hero, band, band, band, footer
+  colours: #f0ebe6 #000000 #ffffff #3c3732 #141414; accent #f0871e
+  fonts: Chronicledisp / Neue Haas Grotesk Text Roman
+  assets: 27; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 7 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 8 fixed parts were held in place so each shows once
+
+== https://www.reptondubai.org (dropped)
+  captured https://www.reptondubai.org/ (status 200)
+  desktop: 7223px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 11105px tall, 1 sections: hero
+  colours: #ffffff #575757 #f4f2ed #243253 #33747a; accent #1032cf
+  fonts: Montserrat / Montserrat
+  assets: 39; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 9 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 11 fixed parts were held in place so each shows once
+
+== https://www.gemseducation.com (dropped)
+  captured https://www.gemseducation.com/en/ (status 200)
+  desktop: 8143px tall, 11 sections: header, hero, band, band, band, band, band,
+  phone: 8111px tall, 16 sections: header, hero, band, band, band, band, band, b
+  colours: #f7f8fa #ffffff #041e42 #212529 #000000; accent #041e42
+  fonts: Encode Sans / Encode Sans
+  assets: 102; video: none
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: 5 fixed parts were held in place so each shows once
+
+== https://www.aus.edu (dropped)
+  captured https://www.aus.edu/ (status 200)
+  desktop: 3874px tall, 9 sections: hero, band, band, band, band, band, band, ba
+  phone: 7710px tall, 1 sections: hero
+  colours: #ffffff #f2f2f2 #000000 #460000 #262626; accent #a03021
+  fonts: Raleway / Montserrat
+  assets: 42; video: none
+  note: desktop: 8 fixed parts were held in place so each shows once
+  note: phone: 8 fixed parts were held in place so each shows once
+
+== https://www.mbzuai.ac.ae (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si
+
+== https://www.masterclass.com (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si
+
+== https://www.khanacademy.org (dropped)
+  captured https://www.khanacademy.org/ (status 200)
+  desktop: 900px tall, 1 sections: hero
+  phone: 10355px tall, 15 sections: hero, band, band, band, band, band, band, ba
+  colours: #3a424a; accent null
+  fonts: null / Inter
+  assets: 2; video: none
+  note: desktop: the page showed only a loader; no real content came in the wait
+  note: desktop: 1 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Strictly Necessary Only"
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.bhasvic.ac.uk (dropped)
+  captured https://www.bhasvic.ac.uk/ (status 200)
+  desktop: 4311px tall, 11 sections: header, hero, band, band, band, band, band,
+  phone: 6980px tall, 16 sections: header, hero, band, band, band, band, band, b
+  colours: #000000 #e52434 #ffffff #131516 #fefefe; accent #e52434
+  fonts: Poppins / Poppins
+  assets: 22; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.ecole42.org (dropped)
+  refused: the name could not be resolved
+
+== https://www.rivian.com (kept)
+  captured https://rivian.com/en-GB (status 200)
+  desktop: 5317px tall, 5 sections: hero, band, band, band, footer
+  phone: 5491px tall, 9 sections: hero, band, band, band, band, band, band, band
+  colours: #000000 #ffffff #a15842 #06080b #292929; accent #ffac03
+  fonts: adventureFont / adventureFont
+  assets: 12; video: none
+  note: desktop: a cookie banner was there; closed with "Reject All"
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Reject All"
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 3 fixed parts were held in place so each shows once
+
+== https://www.lucidmotors.com (kept)
+  captured https://lucidmotors.com/ (status 200)
+  desktop: 6316px tall, 8 sections: hero, band, band, band, band, band, band, fo
+  phone: 8322px tall, 1 sections: hero
+  colours: #0f0f0f #f0f0f0 #7f7f7f #ffffff #323232; accent #d7be96
+  fonts: Lucid Sans VF / Lucid Sans VF
+  assets: 19; video: none
+  note: desktop: a cookie banner was there; closed with "Close"
+  note: desktop: 14 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Close"
+  note: phone: 14 fixed parts were held in place so each shows once
+
+== https://www.turo.com (kept)
+  captured https://turo.com/gb/en (status 200)
+  desktop: 5489px tall, 6 sections: hero, band, band, band, band, footer
+  phone: 5953px tall, 1 sections: hero
+  colours: #f4f4f4 #121214 #fbf9f6 #ffffff #59595b; accent #593cfb
+  fonts: Turo Sans / Turo Sans
+  assets: 31; video: none
+  note: desktop: 7 fixed parts were held in place so each shows once
+  note: phone: 13 fixed parts were held in place so each shows once
+
+== https://www.lotuscars.com (dropped)
+  captured https://www.lotuscars.com/en-US (status 200)
+  desktop: 7629px tall, 14 sections: hero, band, band, band, band, band, band, b
+  phone: 7417px tall, 19 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #101724 #000000 #858585 #fdef00; accent #fdef00
+  fonts: Overpass Lotus Headlines Exlight / Overpass
+  assets: 15; video: none
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: 6 fixed parts were held in place so each shows once
+
+== https://www.polestar.com (dropped)
+  captured https://www.polestar.com/us/ (status 200)
+  desktop: 4810px tall, 9 sections: hero, band, band, band, band, band, band, ba
+  phone: 5349px tall, 1 sections: hero
+  colours: #000000 #ffffff #f0f0f0 #3a3c3f #f06e00; accent #f06e00
+  fonts: Polestar Unica / Polestar Unica
+  assets: 14; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 10 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 13 fixed parts were held in place so each shows once
+
+== https://www.carswitch.com (dropped)
+  captured https://carswitch.com/uae (status 200)
+  desktop: 8646px tall, 13 sections: hero, band, band, band, band, band, band, b
+  phone: 9791px tall, 15 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #141652 #1f2937 #151a4e #374151; accent #0038a7
+  fonts: __plusJakartaSans_4e3d91 / __plusJakartaSans_4e3d91
+  assets: 161; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.dubicars.com (dropped)
+  captured https://www.dubicars.com/ (status 200)
+  desktop: 9467px tall, 19 sections: hero, band, band, band, band, band, band, b
+  phone: 9976px tall, 27 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #f4f4f4 #3b3b3b #000000 #6c757d; accent #990099
+  fonts: Plus Jakarta Sans / Plus Jakarta Sans
+  assets: 298; video: none
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.yelo.ae (dropped)
+  refused: the name could not be resolved
+
+== https://www.porsche.com (dropped)
+  captured https://www.porsche.com/usa/?cs_redirect=1 (status 200)
+  desktop: 6942px tall, 1 sections: hero
+  phone: 6462px tall, 1 sections: hero
+  colours: #000000 #010205 #fafbff #1a1a1e #ffffff; accent null
+  fonts: null / Porsche Next
+  assets: 21; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: phone: the page was still changing when the wait ran out; the pictures m
+
+== https://www.lamborghini.com (dropped)
+  captured https://www.lamborghini.com/en-en (status 200)
+  desktop: 4341px tall, 6 sections: hero, band, band, band, band, footer
+  phone: 4585px tall, 9 sections: hero, band, band, band, band, band, band, band
+  colours: #000000 #ffffff #494949 #181818 #f5f5f5; accent #917300
+  fonts: LamboType / LamboType
+  assets: 16; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 6 fixed parts were held in place so each shows once
+
+== https://www.carvana.com (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si
+
+== https://www.sixt.com (dropped)
+  captured https://www.sixt.com/unsupportedbrowser/?goto=%2F (status 200)
+  desktop: 900px tall, 2 sections: header, hero
+  phone: 7690px tall, 1 sections: hero
+  colours: #1a1a1a #ffffff #8d9299; accent null
+  fonts: null / HelveticaNow
+  assets: 4; video: none
+  note: phone: 4 fixed parts were held in place so each shows once
+
+== https://www.cazoo.co.uk (dropped)
+  captured https://www.cazoo.co.uk/ (status 429)
+  desktop: 900px tall, 1 sections: hero
+  phone: 844px tall, 3 sections: hero, band, footer
+  colours: #666666 #000000; accent null
+  fonts: null / ui-monospace
+  assets: 0; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: phone: the page was still changing when the wait ran out; the pictures m
+
+== https://www.bentleymotors.com (dropped)
+  captured https://www.bentleymotors.com/en.html (status 200)
+  desktop: 5961px tall, 9 sections: hero, band, band, band, band, band, band, ba
+  phone: 7262px tall, 13 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #040404 #394d45 #050505; accent null
+  fonts: Bentley / Bentley
+  assets: 69; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 1 fixed parts were held in place so each shows once
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.orkin.com (kept)
+  captured https://www.orkin.com/ (status 200)
+  desktop: 6206px tall, 13 sections: hero, band, band, band, band, band, band, b
+  phone: 12164px tall, 20 sections: hero, band, band, band, band, band, band, ba
+  colours: #231f20 #ffffff #efeff0 #f2e6d4 #808080; accent #cc092f
+  fonts: Founders Grotesk / Founders Grotesk
+  assets: 10; video: none
+  note: desktop: a cookie banner was there; closed with "Necessary Cookies Only"
+  note: desktop: 11 fixed parts were held in place so each shows once
+  note: phone: 11 fixed parts were held in place so each shows once
+
+== https://www.fantasticservices.com (kept)
+  captured https://www.fantasticservices.com/ (status 200)
+  desktop: 7357px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 10765px tall, 1 sections: hero
+  colours: #ffffff #f5f7f9 #394e66 #e7eff4 #63788f; accent #db007d
+  fonts: inter / inter
+  assets: 33; video: none
+  note: desktop: a cookie banner was there; closed with "Reject All"
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 15 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Reject All"
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 16 fixed parts were held in place so each shows once
+
+== https://www.bellhop.com (kept)
+  refused: stopped
+
+== https://www.servicemarket.com (dropped)
+  captured https://servicemarket.com/en/dubai (status 200)
+  desktop: 8145px tall, 22 sections: hero, band, band, band, band, band, band, b
+  phone: 9557px tall, 25 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #222222 #01788e #f8f8f8 #054351; accent #01788e
+  fonts: Inter / Inter
+  assets: 158; video: none
+  note: desktop: 7 fixed parts were held in place so each shows once
+  note: phone: 6 fixed parts were held in place so each shows once
+
+== https://www.justlife.com (dropped)
+  captured https://www.justlife.com/ (status 200)
+  desktop: 3008px tall, 6 sections: hero, band, band, band, band, footer
+  phone: 4370px tall, 8 sections: hero, band, band, band, band, band, band, foot
+  colours: #ffffff #000000 #f9fafb #00c3ff #212121; accent #00c3ff
+  fonts: CurrencySymbols / CurrencySymbols
+  assets: 38; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 4 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 1 section pictures were left out; the page grew shorter
+  note: phone: 7 fixed parts were held in place so each shows once
+
+== https://www.urbancompany.com (dropped)
+  captured https://www.urbancompany.com/ (status 200)
+  desktop: 4291px tall, 9 sections: header, hero, band, band, band, band, band, 
+  phone: 8765px tall, 10 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #f0f0f0 #545454 #fcfcfc #000000; accent null
+  fonts: -apple-system / -apple-system
+  assets: 122; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: desktop: 4 fixed parts were held in place so each shows once
+  note: phone: the page was still changing when the wait ran out; the pictures m
+  note: phone: 5 fixed parts were held in place so each shows once
+
+== https://www.justmop.com (dropped)
+  refused: the page left the client's own site
+
+== https://www.helpling.ae (dropped)
+  refused: robots.txt could not be read (it answered 503); nothing is captured
+
+== https://www.handy.com (dropped)
+  captured https://www.handy.com/ (status 200)
+  desktop: 4678px tall, 12 sections: header, hero, band, band, band, band, band,
+  phone: 4180px tall, 12 sections: header, hero, band, band, band, band, band, b
+  colours: #434343 #f4f4f4 #ffffff #234b84 #1d1d1d; accent #00cded
+  fonts: Circular / Circular
+  assets: 28; video: none
+  note: desktop: 2 fixed parts were held in place so each shows once
+  note: phone: 2 fixed parts were held in place so each shows once
+
+== https://www.taskrabbit.com (dropped)
+  captured https://www.taskrabbit.com/ (status 200)
+  desktop: 5786px tall, 3 sections: header, hero, footer
+  phone: 5383px tall, 12 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #0a2b14 #fffce4 #1a1e1d #055240; accent #085240
+  fonts: Inter / Inter
+  assets: 40; video: none
+  note: desktop: 10 fixed parts were held in place so each shows once
+  note: phone: 10 fixed parts were held in place so each shows once
+
+== https://www.thumbtack.com (dropped)
+  captured https://www.thumbtack.com/ (status 202)
+  desktop: 900px tall, 1 sections: hero
+  phone: 844px tall, 1 sections: hero
+  colours: ; accent null
+  fonts: null / null
+  assets: 0; video: none
+  note: desktop: the page showed only a loader; no real content came in the wait
+  note: phone: the page showed only a loader; no real content came in the wait, 
+
+== https://www.airtasker.com (dropped)
+  captured https://www.airtasker.com/us/ (status 200)
+  desktop: 7300px tall, 10 sections: hero, band, band, band, band, band, band, b
+  phone: 9804px tall, 12 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #061257 #e7f0ff #384179 #0a65fc; accent #0a65fc
+  fonts: manrope-bold / manrope-regular
+  assets: 42; video: none
+  note: desktop: 3 fixed parts were held in place so each shows once
+  note: phone: 3 fixed parts were held in place so each shows once
+
+== https://www.molly-maid.com (dropped)
+  captured https://molly-maid.com/ (status 200)
+  desktop: 900px tall, 1 sections: hero
+  phone: 844px tall, 1 sections: hero
+  colours: #ffffff #071d49 #efefef; accent #071d49
+  fonts: null / Figtree
+  assets: 2; video: none
+  note: desktop: the page was still changing when the wait ran out; the pictures
+  note: phone: the page was still changing when the wait ran out; the pictures m
+
+== https://www.rentokil.com (dropped)
+  captured https://www.rentokil.com/ (status 200)
+  desktop: 6186px tall, 11 sections: hero, band, band, band, band, band, band, b
+  phone: 9537px tall, 12 sections: hero, band, band, band, band, band, band, ban
+  colours: #ffffff #000000 #eff2f3 #000a15 #0f202e; accent #e21219
+  fonts: ProximaNovaRegular / ProximaNovaRegular
+  assets: 15; video: none
+  note: desktop: a cookie banner was there; no refusal button, left as it was
+  note: desktop: 11 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; no refusal button, left as it was
+  note: phone: 12 fixed parts were held in place so each shows once
+
+== https://www.checkatrade.com (dropped)
+  captured https://www.checkatrade.com/ (status 200)
+  desktop: 4430px tall, 10 sections: header, hero, band, band, band, band, band,
+  phone: 5477px tall, 10 sections: header, hero, band, band, band, band, band, b
+  colours: #ffffff #80807f #f7f7f6 #ff3f3f #292929; accent #4d0000
+  fonts: degular / haffer
+  assets: 22; video: none
+  note: desktop: a cookie banner was there; closed with "Reject all cookies"
+  note: desktop: 6 fixed parts were held in place so each shows once
+  note: phone: a cookie banner was there; closed with "Reject all cookies"
+  note: phone: 5 fixed parts were held in place so each shows once
+
+== https://www.twomenandatruck.com (dropped)
+  walled: behind a sign-in (the page answered 403): write "not seen: behind a si

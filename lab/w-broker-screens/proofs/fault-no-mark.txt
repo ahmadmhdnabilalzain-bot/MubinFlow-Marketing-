@@ -1,0 +1,4 @@
+FAIL broker-home desktop Example mark is not visible on broker-home desktop
+FAIL broker-clients desktop locator.boundingBox: Error: strict mode violation: locator('.example-mark') resolved to 2 elements:
+    1) <div class="example-mark"></div> aka locator('.example-mark').first()
+    2) <div class="example-mark"></div> aka locator('body > div:nth-child(4)')

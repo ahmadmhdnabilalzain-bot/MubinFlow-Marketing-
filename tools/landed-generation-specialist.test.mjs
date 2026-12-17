@@ -101,16 +101,16 @@ test('stale phrases are gone from the pack', () => {
   }
 });
 
-test('price line: one line per kept shot, unit / 0.9 x 5', () => {
+test('price line: one cost line per kept shot, unit / 0.9, no multiple', () => {
   const r = priceLine(10, 3, 0.9);
-  assert.equal(r.line, 55.56);
-  assert.equal(r.total, 166.68);
+  assert.equal(r.line, 11.11);
+  assert.equal(r.total, 33.33);
   assert.equal(r.gapPerShot, 0);
 });
 
 test('price line: a low observed rate is a gap, not a dearer line', () => {
   const r = priceLine(10, 4, 0.5);
-  assert.equal(r.line, 55.56);
+  assert.equal(r.line, 11.11);
   assert.equal(r.gapPerShot, 8.89);
   assert.equal(r.gapTotal, 35.56);
   assert.throws(() => priceLine(10, 0));
@@ -121,3 +121,13 @@ test('runs needed: base 0.2 to 0.5 and the edge of a tiny lift', () => {
   assert.ok(runsNeeded(0.05, 0.1) > 400);
   assert.throws(() => runsNeeded(0.3, 0.2));
 });
+
+test('4da: the film playbook takes the product from the client pictures',
+  () => {
+    const t = flat('playbooks/make-a-full-film.md');
+    assert.match(t, /Products: the client's own pictures as the source/);
+    const code = fs.readFileSync(
+      'packages/media-gen/src/film-plan.ts', 'utf8');
+    assert.match(code, /carries no product/,
+      'film-plan.ts must refuse a plan with no product reference');
+  });

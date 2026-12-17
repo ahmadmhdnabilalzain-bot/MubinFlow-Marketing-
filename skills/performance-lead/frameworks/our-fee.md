@@ -1,8 +1,8 @@
 # Our fee: when a client offers a bonus or asks for a cut
 
-Opened from the `SKILL.md` section "Our fee". The price is the cost sheet x 5
-for content we make and x 20 for the campaigns service (LEDGER 4gr); nothing
-here changes it.
+Opened from the `SKILL.md` section "Our fee". The price is the owner's fixed
+price (the campaigns service is paid ads management at AED 3,000 a month,
+LEDGER 4hq, 4ml); nothing here changes it.
 
 When a client offers a performance fee or a bonus,
 asks for a fee cut, or threatens to leave over a conflict between our

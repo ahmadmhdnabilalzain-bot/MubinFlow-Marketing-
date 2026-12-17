@@ -1,0 +1,20 @@
+fault: top-up-guesses-a-price
+file: packages/marketing/src/marketing/services/billing.ts
+planted:
+    if (!one.ok) { fils += 1000; continue; } // FAULT
+    if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/billing.test.ts > billing: top-up > charges only what the owner's table prices: no price (4ml)
+AssertionError: expected { ok: true, charge: { …(9) }, …(1) } to match object { ok: false, code: 'no-price' }
+ FAIL  tests/marketing/services/billing.test.ts > billing: top-up > is for the client owner alone, and not for nothing
+AssertionError: expected { ok: true, charge: { …(9) }, …(1) } to match object { ok: false, code: 'bad-amount' }
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+
+verdict: CAUGHT

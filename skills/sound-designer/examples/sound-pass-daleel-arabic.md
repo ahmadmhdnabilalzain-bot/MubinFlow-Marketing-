@@ -84,8 +84,10 @@ bed was offered in the generation plan and dropped by the Director.
 - Muted check: from the captions and frames the message reads "the
   air conditioner stopped; sixty technicians; call Daleel", equal to
   the story sentence.
-- notHeard: any person hearing the Gulf accent of V1 and V2 (Gemini's transcript
-  and accent rating stand in); the voice on a phone speaker at low volume; E1's
+- notHeard: any person hearing the Gulf accent of V1 and V2 (the Scribe
+  transcript
+  stands in; accent not verified); the voice on a phone speaker at low volume;
+  E1's
   rattle in earphones. Not heard by anyone at this version.
 
 ## Stems

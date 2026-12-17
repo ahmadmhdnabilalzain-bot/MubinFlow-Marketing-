@@ -132,7 +132,7 @@ is a good answer.
   clock stopped for the client's holding time?
 - Is the load checked, and a service remedy offered, no money credit?
 - Is the one free revision left off the price, and is the price cost
-  sheet x 5?
+  the owner's fixed price?
 
 ## Common failures
 

@@ -90,7 +90,7 @@ and margin; location pages; reviews policy.
 
 - Margin: "what does it cost you to deliver a job that sells at X".
   Client margin informs the budget ratio only; our price is the cost
-  sheet x 5.
+  the owner's fixed price.
 - Past agency: "what would you keep and what would you change".
 - Competitors: "who would you hate to lose a customer to".
 - Capacity: "what is the largest week you have handled".

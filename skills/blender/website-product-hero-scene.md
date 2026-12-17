@@ -1,22 +1,25 @@
-# Playbook: build a product hero scene for a website
+# Playbook: a product packshot scene for a website (exact shape only)
 
 Verified: 2026-12-16
 
 ## Trigger
 
-A website order's hero or product screens are built in Blender, then
-rendered by the picture model from the scene's passes (`LEDGER.md`
-4jx, 4kd). This file is the scene builder's half: what to make, how to
-frame it for a page, what to hand over. The render step, passes and
-drift check are in [Blender scene, then
+A website order must show a real object whose exact shape has to hold:
+a client's own product or packshot (`LEDGER.md` 4kp). This is the only
+website use of Blender. Hero and section pictures are made by the picture
+model from the chosen concept, with no Blender layout first, and a grey
+clay layout is never copied into the picture model. This file is the
+scene builder's half: what to make, how to frame it for a page, what to
+hand over. The render step, passes and drift check are in [Blender
+scene, then
 render](../generation-specialist/playbooks/blender-scene-then-render.md);
-the page's picture rules are in the [website
-hero](../generation-specialist/playbooks/website-hero-from-scene.md);
+the picture rules are in [website
+pictures](../generation-specialist/playbooks/website-pictures-from-concept.md);
 the flow is in [website order](../industry-playbooks/website-order.md).
 
 ## Inputs
 
-The `website-concept` and the chosen concept picture, the business
+The chosen concept picture (`website-concept-pictures`), the business
 read, the real product's measurements or file, the page's slots (a wide
 and a tall hero, the text side per language), the brand colours.
 
@@ -59,22 +62,17 @@ and a tall hero, the text side per language), the brand colours.
    (beauty, depth, normals, object masks) come from the scene kit, free
    of model calls. Hand the Generation Specialist the manifest, the
    slot table and the object names.
-7. If the site also shows the live 3D scene (the same look as the
-   pictures), export one `.glb` from this scene: a single binary file
-   with the meshes and textures, +Y up, modifiers applied, optional
-   Draco mesh compression [S20202] [S20204]. The Web Developer's build
-   then runs it through glTF Transform to remove unused data, merge
-   duplicates, compress the mesh and turn textures to WebP [S20203].
-   Keep it light enough for a mobile network: the budget is the Web
-   Developer's, and a rich 3D page needs progressive loading and a
-   fallback (`LEDGER.md` 4gv). A glTF camera is not known to carry lens
-   shift [unverified]: hand the Web Developer lens, sensor width and the
-   two shifts per camera. Two editions in one file is untested; one option
-   is a custom property on each node holding its Arabic position.
+7. A moving product is a layer or a short loop render, applied by the
+   chosen `website-motion`; no live 3D scene is built for the page's
+   look. Only where the visitor turns the real object by hand, export
+   one `.glb` from this scene: +Y up, modifiers applied, optional Draco
+   mesh compression [S20202] [S20204]; the Web Developer's build then
+   prunes unused data and compresses the mesh and textures [S20203]
+   within its own weight budget.
 8. The fallback is a still of the same scene from the same camera: the
-   poster for no WebGL, reduced motion or a slow link. One per slot and
-   edition, from the same slot table. Clay or the model's final: the
-   Creative Director decides; the final matches the finished look.
+   poster for reduced motion or a slow link. One per slot and edition,
+   from the same slot table. The Creative Director decides clay or the
+   model's final; the final matches the approved concept picture.
 9. Where the reviews' fix lists disagree (a screen's form, the phone
    crop), do not pick: list the conflict for the Creative Director, who
    approves the clay render before any model call (`LEDGER.md` 4kd).
@@ -88,8 +86,8 @@ and a tall hero, the text side per language), the brand colours.
 - Every slot has its own camera and clay render, both editions.
 - The text-safe box is empty in each; vertical lines are upright.
 - Object names are stable and match the prompt's names.
-- The `.glb`, if any, loads within the Web Developer's budget and has a
-  poster from the same camera.
+- A loop, if any, is within the Web Developer's budget and has a poster
+  from the same camera.
 - No product mirrored for Arabic.
 
 ## Failure modes
@@ -97,10 +95,9 @@ and a tall hero, the text side per language), the brand colours.
 - The subject centred, then the headline lands on it.
 - The camera rotated to make room: the verticals lean.
 - One wide render cropped for the phone.
-- A `.glb` straight from the exporter with every texture at full size.
-- A live scene that does not match the pictures: build the pictures from
-  this same scene.
+- Blender used for a hero that is not a real object's exact shape.
+- A grey clay layout copied into the picture model.
 
 ## Effort
 
-A day for the scene and two slots; the export and poster, half a day.
+A day for the scene and two slots; the loop and poster, half a day.

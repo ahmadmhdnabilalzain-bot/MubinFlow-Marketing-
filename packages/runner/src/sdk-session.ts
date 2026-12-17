@@ -88,6 +88,9 @@ type Native = "web_search" | "web_fetch";
  * made and which of them never reached the tool server. */
 export class Follow {
   turns = 0;
+  // the usage of each model message, once, by its id (one message can
+  // reach us as several blocks)
+  private paid = new Map<string, RunUsage>();
   end: SessionEnd = { reason: "error", turns: 0, costMicros: 0,
     usage: usageOf(undefined), error: "no result" };
   private native = new Map<string, { n: Native; input: unknown }>();
@@ -103,7 +106,20 @@ export class Follow {
       } else if (b["type"] === "tool_use") this.call(b);
     }
     this.r.emit({ kind: "turn", turns: this.turns, costMicros: 0,
-      usage: usageOf(undefined) });
+      usage: this.paidSoFar(msg) });
+  }
+
+  /** The usage of every distinct model message so far; input counts
+   * what was written to the cache too. */
+  private paidSoFar(msg: Msg): RunUsage {
+    const id = String(msg["message"]?.id ?? `n${this.turns}`);
+    const u = msg["message"]?.usage as Record<string, number> | undefined;
+    this.paid.set(id, { ...usageOf(u), inputTokens:
+      (u?.["input_tokens"] ?? 0) + (u?.["cache_creation_input_tokens"] ?? 0) });
+    const all = [...this.paid.values()];
+    const sum = (k: keyof RunUsage) => all.reduce((a, x) => a + x[k], 0);
+    return { inputTokens: sum("inputTokens"),
+      outputTokens: sum("outputTokens"), cachedTokens: sum("cachedTokens") };
   }
 
   private call(b: Msg): void {
@@ -153,6 +169,7 @@ export class Follow {
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),
+      cacheWriteTokens: msg["usage"]?.["cache_creation_input_tokens"] ?? 0,
       ...(sub === "success" ? {} : { error: sub }) };
   }
 }

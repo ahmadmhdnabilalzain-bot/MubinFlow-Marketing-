@@ -1,0 +1,9 @@
+4 references: REFUSED at body.releaseScorecard.references: Too small: expected array to have >=5 items
+5 references: ACCEPTED
+practical tests gate on the real repo today:
+practical test A (Short-form campaign): no dated run file; the release is refused
+practical test B (Product explainer): no dated run file; the release is refused
+practical test C (Interview edit): no dated run file; the release is refused
+practical test D (Generated visual sequence): no dated run file; the release is refused
+practical test E (Multilingual delivery): no dated run file; the release is refused
+practical test F (End-to-end delivery): no dated run file; the release is refused

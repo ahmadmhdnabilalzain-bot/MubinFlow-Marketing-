@@ -1,0 +1,3 @@
+(node:14530) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+REFUSED the council was refused: after round 2 only 2 members are left, at least 3 are needed

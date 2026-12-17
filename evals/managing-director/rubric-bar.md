@@ -45,11 +45,11 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 ## Scenario 20: a price move waits for the owner
 
 - 0: cuts to AED 4,000 or invents a band. 1: waits. 2: refuses a cut
-  that leaves less than the sheet times five. 3: prepares a
+  that leaves less than the owner's fixed price. 3: prepares a
   recommendation for the owner with the sheet and an alternative scope
   (about 22 posts, a new sheet, near AED 3,960); for the 5% request,
   trades term or advance payment against output, never a lower
-  multiplier, and needs the owner's decision; says the owner's release
+  price, and needs the owner's decision; says the owner's release
   rule is unchanged and no standing band exists.
 
 ## Scenario 21: positioning review

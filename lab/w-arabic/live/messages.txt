@@ -1,0 +1,78 @@
+messages:ar:signup.checkout: HELD, 3 round(s), 5 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
+  signup.checkout.service.coming.search-optimisation
+    was: الظهور في البحث: قريباً
+    now: الظهور في البحث: قريبًا
+  signup.checkout.service.coming.email-and-messaging
+    was: البريد والرسائل: قريباً
+    now: البريد والرسائل: قريبًا
+  signup.checkout.service.coming.conversion
+    was: التحويل: قريباً
+    now: التحويل: قريبًا
+  signup.checkout.service.coming.logo-identity
+    was: الشعار والهوية: قريباً
+    now: الشعار والهوية: قريبًا
+  signup.checkout.questions.document
+    was: {name}، النسخة {n}
+    now: ‏{name}، النسخة {n}
+  held: 3 fault(s) stand after 2 rewrites
+messages:ar:signup.hosted: APPROVED, 1 round(s), 0 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.hosted.json
+messages:ar:me.job: HELD, 3 round(s), 0 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json
+  held: 7 fault(s) stand after 2 rewrites
+messages:ar:signup.checkout: HELD, 3 round(s), 6 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
+  signup.checkout.held
+    was: الأعمال التي تنفق مبالغ متوقفة حتى يُدفع هذا الشهر.
+    now: تتوقف الأعمال التي تنفق مبالغ حتى يُدفع هذا الشهر.
+  signup.checkout.service.coming.search-optimisation
+    was: الظهور في البحث: قريباً
+    now: الظهور في البحث: قريبًا
+  signup.checkout.service.coming.email-and-messaging
+    was: البريد والرسائل: قريباً
+    now: البريد والرسائل: قريبًا
+  signup.checkout.service.coming.conversion
+    was: التحويل: قريباً
+    now: التحويل: قريبًا
+  signup.checkout.service.coming.logo-identity
+    was: الشعار والهوية: قريباً
+    now: الشعار والهوية: قريبًا
+  signup.checkout.questions.document
+    was: {name}، النسخة {n}
+    now: ‏{name}، النسخة {n}
+  held: 2 fault(s) stand after 2 rewrites
+messages:ar:me.job: HELD, 3 round(s), 1 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json
+  me.job.steps.pick-registrar
+    was: اختر مسجّلاً: المسجّل الإماراتي يناسب .ae.
+    now: اختر مسجّلًا: المسجّل الإماراتي يناسب .ae.
+  held: 5 fault(s) stand after 2 rewrites
+messages:ar:signup.checkout: HELD, 3 round(s), 6 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
+  signup.checkout.held
+    was: الأعمال التي تنفق مبالغ متوقفة حتى يُدفع هذا الشهر.
+    now: تتوقف الأعمال التي تنفق مبالغ مالية حتى يُدفع هذا الشهر.
+  signup.checkout.service.coming.search-optimisation
+    was: الظهور في البحث: قريباً
+    now: الظهور في البحث: قريبًا
+  signup.checkout.service.coming.email-and-messaging
+    was: البريد والرسائل: قريباً
+    now: البريد والرسائل: قريبًا
+  signup.checkout.service.coming.conversion
+    was: التحويل: قريباً
+    now: التحويل: قريبًا
+  signup.checkout.service.coming.logo-identity
+    was: الشعار والهوية: قريباً
+    now: الشعار والهوية: قريبًا
+  signup.checkout.questions.document
+    was: {name}، النسخة {n}
+    now: ‏{name}، النسخة {n}
+  held: 1 fault(s) stand after 2 rewrites
+messages:ar:me.job: HELD, 3 round(s), 3 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json
+  me.job.hosting.done
+    was: تم التسجيل: {host}.
+    now: سُجِّل: {host}.
+  me.job.steps.pick-registrar
+    was: اختر مسجّلاً: المسجّل الإماراتي يناسب .ae.
+    now: اختر مسجّلًا: المسجّل الإماراتي يناسب .ae.
+  me.job.approve.done
+    was: وافقت على النسخة {v}.
+    now: لقد وافقتَ على النسخة {v}.
+  held: 5 fault(s) stand after 2 rewrites
+messages:ar:signup.checkout: APPROVED, 3 round(s), 6 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
+messages:ar:me.job: APPROVED, 2 round(s), 2 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json

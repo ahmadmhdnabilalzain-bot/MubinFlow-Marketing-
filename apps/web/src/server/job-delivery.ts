@@ -1,0 +1,248 @@
+// The delivery end of a website job on the host (LEDGER 4lo, 4lt):
+// what the client's job page shows and what its acts do. The rules
+// are the packages' own functions; this file only reads the book and
+// the Store and hands them over. Loaded by file address (load.ts).
+import path from "node:path";
+import {
+  marketingAdjustmentAsked, marketingBuildFactsOf, marketingFinalApproval,
+  marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
+  marketingStepAgent,
+  MARKETING_BUY_STEPS, MARKETING_HOST_CHOICES,
+  type MarketingHostChoice, type MarketingJobEnv,
+} from "@payroll/marketing/marketing";
+import {
+  fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
+  withTimeout, type Http,
+} from "@payroll/marketing-site-deploy";
+import {
+  marketingCfDeleteAdvice, marketingConnectCloudflare,
+  marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
+  marketingPlainProblems, marketingSiteCheck,
+  type HostingDeps, type HostingNext, type Lang, dohLookup,
+  marketingLiveHttp,
+} from "@payroll/marketing-domain-connect";
+import type { MarketingHostGrant } from "@payroll/contract";
+import type { HostKit } from "./kit";
+import type { Seat } from "./seat";
+
+const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
+  now: () => new Date().toISOString() });
+const byClient = (s: Seat) => ({ kind: "client" as const,
+  id: s.signer.userId });
+
+/** The operator's own client: the guides built for providers that had
+ * none are kept under it, for the next client (LEDGER 4mb). */
+const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
+  ?? "operator-own";
+
+/** The folder the deploy step writes a job's built files to. */
+export const buildName = (job: string) => job.toLowerCase();
+const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
+  ?? path.join(process.cwd(), "builds");
+
+/** What connecting a domain needs from the host: the site host's
+ * records and our operations address; null when they are not set. */
+export function hostingDeps(job: string, lang: Lang):
+HostingDeps | null {
+  const ip = process.env["MARKETING_SITE_HOST_IP"];
+  const cname = process.env["MARKETING_SITE_HOST_CNAME"];
+  const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
+  if (!ip || !cname || !inviteTo) return null;
+  const origin = process.env["APP_ORIGIN"] ?? "http://localhost:3000";
+  return { http: marketingLiveHttp, lookup: dohLookup(
+    marketingLiveHttp), now: new Date(), records: { ip, cname }, inviteTo,
+  redirectUri: `${origin}/client/job/${job}`, lang };
+}
+
+async function nextOf(k: HostKit, h: { host: string;
+  domain?: string | undefined; registrar: string } | null, job: string,
+deps: HostingDeps | null | undefined, lang: Lang):
+Promise<HostingNext | null> {
+  if (!h || h.host === "none-yet" || !h.domain) return null;
+  const provider = h.registrar || h.host;
+  const base = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
+  const d = base && { ...base, kept: await marketingKeptGuides(envOf(k),
+    operatorClient()) };
+  return d ? marketingConnectNext(h.domain, provider, d)
+    : { kind: "connect", provider, route: null, guide: { ready: false,
+      text: "the site host's records are not set",
+      servedBy: marketingStepAgent("guide") },
+    preparedBy: marketingStepAgent("connection"),
+    note: "the site host's records are not set" };
+}
+
+async function builtVersion(s: HostKit["ports"]["store"], client: string,
+  job: string): Promise<number> {
+  const d = await s.list(client, "document", (x) => x.jobNumber === job
+    && x.envelope.artifact === "website-build");
+  return d.ok ? d.records.reduce((m, x) =>
+    Math.max(m, x.record.envelope.version), 0) : 0;
+}
+
+/** What the job page shows, read in one place. */
+export async function jobView(k: HostKit, client: string, job: string,
+  deps?: HostingDeps | null, lang: Lang = "en") {
+  const s = k.ports.store;
+  const j = await s.get(client, "job", job);
+  if (!j.ok) return null;
+  const period = new Date().toISOString().slice(0, 7);
+  const gate = await marketingMayBuild(s, client, job,
+    await marketingBuildFactsOf(s, client, job, period));
+  const pay = await marketingOrderFacts(s, client, job);
+  const [h, rounds, ap, lc, gr, cos, chat] = await Promise.all([
+    s.get(client, "job-hosting", job),
+    s.list(client, "job-adjustment", (x) => x.jobNumber === job),
+    s.list(client, "job-approval", (x) => x.jobNumber === job),
+    s.list(client, "job-live-check", (x) => x.jobNumber === job),
+    s.list(client, "job-grant", (x) => x.jobNumber === job),
+    s.list(client, "job-change-order", (x) => x.jobNumber === job),
+    s.get(client, "adjust-chat", job)]);
+  const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
+  const waiting = gate.missing.map((m) => m.artifact);
+  return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
+    waiting }, order: pay.order ?? null, paid,
+  hosting: h.ok ? h.record : null,
+  rounds: rounds.ok ? rounds.records.map((r) => r.record) : [],
+  approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
+  live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
+  grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
+  changeOrders: cos.ok ? cos.records.map((r) => r.record) : [],
+  chat: chat.ok ? chat.record.turns.slice(-20) : [],
+  built: await builtVersion(s, client, job),
+  steps: MARKETING_BUY_STEPS.map((x) => x.id),
+  next: await nextOf(k, h.ok ? h.record : null, job, deps, lang) };
+}
+
+/** The client's grant as the page shows it: never the token's
+ * reference, and the way to delete the token once we are done. */
+function grantView(g: MarketingHostGrant | null | undefined) {
+  if (!g) return null;
+  return { domain: g.domain, provider: g.provider,
+    state: g.revokedAt ? "ended" as const : "held" as const,
+    openEnded: g.openEnded, expiresAt: g.expiresAt ?? null,
+    advice: g.revokedAt ? marketingCfDeleteAdvice() : null };
+}
+
+const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
+
+/** The client's hosting answer, filed on the job. */
+export async function saveHosting(k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData) {
+  const host = text(f, "host") as MarketingHostChoice;
+  const domain = text(f, "domain");
+  const registrar = text(f, "registrar");
+  const r = await marketingHostingAnswered(envOf(k), client, job,
+    byClient(seat), { host, registrar,
+      ...(domain ? { domain } : {}),
+      dnsHolder: host === "cloudflare" ? "cloudflare"
+        : host === "godaddy" ? "godaddy"
+          : host === "uae-registrar" ? "uae-registrar" : "unknown" });
+  if (!r.ok || host === "none-yet" || !domain) return r;
+  // a provider with no guide opens the task that makes one (LEDGER 4mb)
+  const g = await marketingNeedGuide(envOf(k), operatorClient(), client,
+    job, registrar || host, domain);
+  return g.ok || g.code === "not-a-guide-case" ? r : g;
+}
+
+/** A change the client asks for: one round, one patch step. */
+export const askChange = (k: HostKit, seat: Seat, client: string,
+  job: string, f: FormData) => marketingAdjustmentAsked(envOf(k), client,
+  job, byClient(seat), text(f, "request"));
+
+/** The client's approval of the final version. */
+export async function approveFinal(k: HostKit, seat: Seat, client: string,
+  job: string) {
+  const d = await k.ports.store.list(client, "document", (x) =>
+    x.jobNumber === job && x.envelope.artifact === "website-build");
+  const version = d.ok ? d.records.reduce((m, x) =>
+    Math.max(m, x.record.envelope.version), 0) : 0;
+  if (version === 0) return { ok: false as const, code: "no-build",
+    message: "there is no build to approve yet" };
+  const env = envOf(k);
+  return marketingFinalApproval(env, byClient(seat), { client,
+    jobNumber: job, version, at: env.now(), approvedBy: {
+      name: seat.signer.name, role: seat.signer.role },
+    proof: "the approve button on the job page" });
+}
+
+type LiveDeps = Parameters<typeof marketingCheckLiveAndFile>[3];
+const REAL: LiveDeps = { http: withTimeout(fetchHttp, 15_000),
+  resolver: systemResolver };
+
+/** The agency's live check of the deployed site, filed on the job. The
+ * built files are read from a named folder under the builds root. */
+export async function runLiveCheck(k: HostKit, client: string, job: string,
+  f: FormData, deps: LiveDeps = REAL) {
+  const name = text(f, "build") || buildName(job);
+  if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(name)) return { ok: false as const,
+    code: "bad-build", message: "name the build folder" };
+  const root = buildsRoot();
+  const pages = readBuildOf({ root, name });
+  const type = text(f, "type") === "CNAME" ? "CNAME" as const : "A" as const;
+  const r = await marketingCheckLiveAndFile(envOf(k), client,
+    { kind: "person", id: "operator" },
+    deps, { jobNumber: job, domain: text(f, "domain"),
+      pointsAt: { type, content: text(f, "points-at") },
+      version: Number(text(f, "version")) || 1, pages });
+  return r.filed.ok ? { ok: true as const, passed: r.result.passed,
+    problems: r.result.problems }
+    : { ok: false as const, code: r.filed.code, message: r.filed.message };
+}
+
+export { MARKETING_HOST_CHOICES };
+
+/** The client says the records are made: the live site is read, and
+ * what is still wrong is told. Nothing is filed by this check. */
+export async function checkConnected(k: HostKit, client: string,
+  job: string, lang: Lang, deps?: HostingDeps | null) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const d = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "name the domain first" };
+  if (!d) return { ok: false as const, code: "no-records",
+    message: "the site host's records are not set" };
+  let pages: { path: string; bytes?: Uint8Array }[] = [{ path: "/" }];
+  try {
+    const built = readBuildOf({ root: buildsRoot(),
+      name: buildName(job) });
+    if (built.length > 0) pages = built;
+  } catch { /* no build folder yet: ask only that "/" answers */ }
+  const e = { domain: h.record.domain,
+    pointsAt: { type: "A" as const, content: d.records.ip }, pages };
+  const r = await marketingSiteCheck(e, d.http, d.lookup, d.now);
+  // what is still wrong, in plain words, in the client's language
+  return r.passed ? { ok: true as const }
+    : { ok: false as const, code: "not-ready", message:
+      marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
+}
+
+const CF_API: Http = withTimeout(fetchHttp, 15_000);
+const hoursOf = (f: FormData) => text(f, "hours") === "open" ? undefined
+  : Math.min(24 * 30, Math.max(1, Number(text(f, "hours")) || 24));
+
+/** The client gives the Cloudflare token back, in the secret field of
+ * the job page (never the chat). It is sealed at once, used by the
+ * web developer agent through the grant gate, and destroyed when the
+ * site is connected (LEDGER 4mb). The answer never carries the token. */
+export async function connectCloudflare(k: HostKit, seat: Seat,
+  client: string, job: string, f: FormData, deps?: HostingDeps | null,
+  api: Http = CF_API) {
+  const h = await k.ports.store.get(client, "job-hosting", job);
+  const d = deps === undefined ? hostingDeps(job, "en") : deps;
+  if (!h.ok || !h.record.domain) return { ok: false as const,
+    code: "no-hosting", message: "name the domain first" };
+  if (!d) return { ok: false as const, code: "no-records",
+    message: "the site host's records are not set" };
+  const r = await marketingConnectCloudflare({ env: envOf(k),
+    secrets: k.ports.secrets, adapter: k.capabilities.adapter, api,
+    http: d.http, lookup: d.lookup, records: d.records, now: d.now,
+    lang: d.lang }, { client, job, domain: h.record.domain,
+    token: text(f, "token") || undefined, validForHours: hoursOf(f) });
+  if (!r.ok) return { ok: false as const, code: r.code,
+    message: r.message.slice(0, 300) };
+  return r.done ? { ok: true as const } : { ok: false as const,
+    code: "not-ready", message: [...r.problems, ...r.clientAdvice]
+      .join(" ").slice(0, 400) };
+}

@@ -96,6 +96,8 @@ PlannedShot | string {
  * the film before a paid create; warnings and swaps stay on the plan. */
 export function planFilm(c: ContinuitySheet, shots: ShotIn[],
   guard?: FilmGuard): PlanOut {
+  const bare = guard ? productCarried(c, shots) : undefined;
+  if (bare) return bare;
   const checked = guard ? filmChecks(guard, shots) : undefined;
   if (checked && !checked.ok) return { ok: false,
     message: checked.message };
@@ -103,6 +105,21 @@ export function planFilm(c: ContinuitySheet, shots: ShotIn[],
   return out.ok && checked?.ok ? { ...out, checks: {
     warnings: checked.warnings, swaps: checked.swaps,
     models: checked.models } } : out;
+}
+
+/** A film for a client who has a product carries its reference in at
+ * least one shot (4da; checked on the client path, where a guard
+ * is given): the real product, from the client's own
+ * pictures, is never left out of the plan. */
+function productCarried(c: ContinuitySheet, shots: ShotIn[]):
+PlanOut | undefined {
+  const held = c.products.filter((p) => p.references.length > 0);
+  if (held.length === 0) return undefined;
+  const used = new Set(shots.flatMap((s) => s.products ?? []));
+  if (held.some((p) => used.has(p.id))) return undefined;
+  return { ok: false, message: "the film plan carries no product "
+    + `reference: no shot shows ${held.map((p) => `"${p.id}"`)
+      .join(" or ")} (4da)` };
 }
 
 function planShots(c: ContinuitySheet, shots: ShotIn[]): PlanOut {

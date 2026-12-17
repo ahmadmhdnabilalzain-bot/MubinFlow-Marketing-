@@ -1,0 +1,38 @@
+// Types of the usage gateway (tools/lib/usage.mjs) for the packages.
+export class UsageRefusal extends Error {}
+export type UsageCaller = {
+  job?: string | undefined; step?: string | undefined;
+  role?: string | undefined; root?: string | undefined;
+  dir?: string | undefined; order?: string | undefined;
+};
+export type UsageLine = {
+  at: string; job: string; order: string | null; kind: string;
+  step: string; role: string;
+  provider: string; model: string; units: Record<string, number>;
+  priceTable: string; priceRows: string[]; costUsd: number | "unknown";
+  estimateUsd: number; basis: string;
+  outcome: "ok" | "error" | "timeout" | "unknown";
+  status: number | null; requestId: string;
+};
+export const USAGE_FILE: string;
+export const CAP_FILE: string;
+export function lastRefusal(): string | null;
+export function withUsage<T>(c: UsageCaller, fn: () => T): T;
+export function jobDir(root: string, job: string): string | null;
+export function nowUae(d?: Date): string;
+export function readUsage(dir: string): UsageLine[];
+export function recordCap(dir: string): number | null;
+export function readCap(dir: string): number | null;
+export const ORDER_FILE: string;
+export function readOrderId(dir: string): string | null;
+export function writeOrderId(dir: string, orderId: string): void;
+export function writeCap(dir: string, capUsd: number): void;
+export function spentUsd(lines: UsageLine[]): number;
+export function mayBeCharged(l: UsageLine): boolean;
+export function gatedFetch(url: string | URL | Request,
+  init?: RequestInit): Promise<Response>;
+export function gatedHttp(r: {
+  url: string; method: string; headers?: Record<string, string>;
+  body?: string | undefined; bytes?: Uint8Array | undefined;
+}): Promise<{ status: number; headers: Record<string, string>;
+  body: Uint8Array }>;

@@ -1,0 +1,430 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "only 4 drafts held the fixed facts",
+ "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 88517,
+   "costUsd": 0.317528,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [
+    "L2",
+    "D1",
+    "D3",
+    "D4",
+    "S7",
+    "G2",
+    "G10",
+    "G18",
+    "G26",
+    "G31",
+    "G43",
+    "L1",
+    "L3",
+    "D2",
+    "D5",
+    "M4",
+    "M5",
+    "T1",
+    "G20",
+    "G28"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 49551,
+   "costUsd": 0.256612,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "L1",
+    "L5",
+    "D1",
+    "D4",
+    "C3",
+    "C7",
+    "M5"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 48618,
+   "costUsd": 0.25504899999999997,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [
+    "L1",
+    "L2",
+    "L5",
+    "D2",
+    "D4",
+    "I5",
+    "S7",
+    "C3"
+   ],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "UAE business owners and insurance brokers want certainty: fixed AED prices, clear scope, and final say before smart software sends work out. They distrust vague retainers and blind automation, looking instead for real product screens, plain terms, and a named Dubai trade licence.",
+   "attractive": "A sculptural WebGL stage in #10151C ink and #F4F6F8 stone: scroll guides the camera past two lit monoliths for MubinFlow - Marketing and MubinFlow - Insurance Brokers plus six sealed sector forms, pairing massive bilingual type with real full-bleed screens and zero SaaS boxes.",
+   "extraValue": "A hands-on 'You approve every piece' moment on the canvas—letting visitors inspect and approve a real MubinFlow - Marketing example screen in English or Arabic—plus a spatial AED price ledger linked straight to checkout, turning buyer hesitation into proof before they enquire."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE owners and insurance brokers want proof of capability fast: real product screens, fixed AED prices, one clear next step (sign up or book a demo), and Arabic at English standard. They fear unchecked automation.",
+   "attractive": "A lit, scroll-driven 3D scene of work flowing through an approval gate, with a still fallback. Ink 10151C and F4F6F8 only. Real product screens and a drawn Arabic face. Plain, level lines such as 'You approve every piece.'",
+   "extraValue": "A one-glance price and approval map per product, and a bilingual, phone-first sign-up path that needs no message first. A retake set of real screens. Event counting so the day-90 goal can be read. No invented proof."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE business owners and insurance brokers, reading in English and Arabic, mostly on phones. They want proof that MubinFlow is capable: real product screens, fixed AED prices, a plain answer to \"will it go out without my say?\", and a clear way in.",
+   "attractive": "A lit 3D scene that responds to scroll, with a designed still for reduced motion. Short headlines of four words or fewer, and real Marketing and Insurance Brokers screens full-bleed. Six coming products shown by name only. Arabic designed right to left first. Fast phone paint.",
+   "extraValue": "A scroll-scrubbed product reveal where the visitor approves a sample piece, which answers the owner's fear. Add event counting for form sends and sign-ups, with consent. Add retake screens with Example kept visible, and an Arabic brand sheet proposal for the client to decide."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "Eight sectors. One house.",
+   "message": "Smart software built in Dubai under DET licence 1633275, with fixed AED prices and your final say on every piece.",
+   "leadBelief": "A UAE business trusts software when one registered Dubai maker stands behind plain AED terms and real working screens.",
+   "centralIdea": "An architectural datum bench in stone (F4F6F8) and deep ink (10151C): two machined open bays reveal live sector software at full scale, while six milled stone blocks hold the coming UAE sectors by name alone.",
+   "layout": [
+    "The Datum Stage",
+    "MubinFlow - Marketing Ledger",
+    "Fixed AED Tariff",
+    "MubinFlow - Insurance Brokers Desk",
+    "Six Sealed Sectors",
+    "Sign-Up & Demo Desk",
+    "Dubai Licence Plate"
+   ],
+   "palette": [
+    "F4F6F8",
+    "10151C",
+    "DCE2E8",
+    "8B97A5",
+    "25303D",
+    "3B4B5E"
+   ],
+   "lookAndFeel": "Daylit architectural stone (F4F6F8) dominates 60% of the canvas with fine paper grain, anchored by 10151C deep ink slabs and hairline rules. Zero rounded cards or pill controls; sharp machined edges, directional rim light, and right-to-left Arabic parity give the weight of a Dubai commercial institution.",
+   "type": {
+    "families": "PP Neue Montreal & IBM Plex Sans Arabic for display; IBM Plex Mono for AED tariffs",
+    "scale": "Display clamp(3.5rem, 9vw, 9.5rem) tight -0.04em; 16px body; 12px tabular metadata"
+   },
+   "heroTreatment": "Edge-to-edge 10151C display type sits over a live three.js brushed-metal datum rail on F4F6F8 stone. Pointer movement shifts rim light across two open sector bays; one sharp rectangular action leads straight to MubinFlow - Marketing sign-up, backed by an instant HTML headline and poster first paint.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "Scroll glides along the 3D datum rail: the first two bays open full-bleed into MubinFlow - Marketing (with checkout path) and MubinFlow - Insurance Brokers (with Book a demo), followed by six closed stone plinths engraved strictly with the six coming sector names."
+   },
+   "productAndWork": "DOM-to-WebGL planes display unframed full-bleed captures of client-plan, checkout-order, invoice, and client-setup-platforms with Example labels preserved. Visitors scrub through fixed AED packages (AED 800 to 8,000) with no VAT lines and no mock browser frames.",
+   "motion": "Lenis smooth scroll and CSS scroll-driven timelines move the camera along the datum rail using transform and opacity only. Spring physics tilt light across metal edges on pointer move; prefers-reduced-motion locks the camera to crisp lit stills.",
+   "statement": "S2",
+   "shows": "product",
+   "screenIds": [
+    "client-plan",
+    "checkout-order",
+    "invoice",
+    "client-setup-platforms"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Editorial web page on F4F6F8 stone with 10151C oversized type, lit 3D brushed metal rail, unframed UAE software screens, and six engraved stone blocks.",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L2",
+    "D1",
+    "D3",
+    "D4",
+    "S7",
+    "G2",
+    "G10",
+    "G18",
+    "G26",
+    "G31",
+    "G43"
+   ],
+   "id": "gemini-creative-director-1",
+   "drafter": "gemini-creative-director"
+  },
+  {
+   "headline": "Smart work. Your sign-off.",
+   "message": "Skip agency retainers and DIY guesswork: smart software runs the work at fixed AED prices, and nothing leaves without you.",
+   "leadBelief": "Owners weighing agencies, freelancers, and DIY tools choose the system that pairs smart software speed with their own approval.",
+   "centralIdea": "A dark 10151C optical inspection table cut by crisp F4F6F8 refraction planes: scroll passes raw work through a physical glass prism representing client control, resolving into real UAE marketing and insurance broker workflows.",
+   "layout": [
+    "The Optical Prism",
+    "Why Owners Switch",
+    "MubinFlow - Marketing Inspection",
+    "Transparent AED Schedule",
+    "MubinFlow - Insurance Brokers Desk",
+    "Upcoming Sector Horizon",
+    "Start or Book Demo"
+   ],
+   "palette": [
+    "10151C",
+    "F4F6F8",
+    "18202B",
+    "232F3E",
+    "9AA6B2",
+    "D5DCE3"
+   ],
+   "lookAndFeel": "Deep 10151C ink fills the continuous WebGL canvas, cut by F4F6F8 editorial typography and refractive glass planes with sharp 1px specular edges. No neon glow, no gold cliches, and no dark-mode HTML boxes—only physical glass transmission, crisp contrast, and native right-to-left Modern Standard Arabic.",
+   "type": {
+    "families": "Suisse Int'l & Readex Pro for display and body; JetBrains Mono for AED figures",
+    "scale": "Display clamp(3.5rem, 8.8vw, 9rem) at 0.94 line-height; 17px body; 12px tabular labels"
+   },
+   "heroTreatment": "A physical three.js glass prism turns in rim light over 10151C ink, focusing a real software screen behind massive F4F6F8 split-text display words. One crisp action button begins MubinFlow - Marketing or jumps to the broker demo form, with immediate HTML text and a designed poster before WebGL loads.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "Rotating the central prism shifts focus between MubinFlow - Marketing (fixed AED pricing and direct sign-up) and MubinFlow - Insurance Brokers (client records, renewals, quotations, claims, and Book a demo), while six dark etched glass blades name the coming sectors."
+   },
+   "productAndWork": "Full-bleed refractive planes reveal signup-details, client-questions, operator-first-shot, and client-orders-paid with visible Example tags. An interactive optical loupe lets visitors inspect real deliverables and verify fixed monthly and one-off AED prices before paying.",
+   "motion": "One frame-rate-independent rAF loop and Theatre.js scroll path rotate the refractive prism and reveal split lines inside clip-path masks (by word in Arabic). Pauses off-screen and serves high-contrast static frames under prefers-reduced-motion.",
+   "statement": "S5",
+   "shows": "product",
+   "screenIds": [
+    "signup-details",
+    "client-questions",
+    "operator-first-shot",
+    "client-orders-paid"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Dark 10151C WebGL stage with lit refractive glass prism, crisp F4F6F8 typography, full-bleed UAE software interfaces, and etched sector glass blades.",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L1",
+    "L3",
+    "D2",
+    "D5",
+    "M4",
+    "M5",
+    "T1",
+    "G10",
+    "G20",
+    "G28",
+    "G43"
+   ],
+   "id": "gemini-creative-director-2",
+   "drafter": "gemini-creative-director"
+  },
+  {
+   "headline": "Prices before hello.",
+   "message": "Every fee is printed in AED, and every piece waits for your yes.",
+   "leadBelief": "An owner trusts a supplier whose price and stopping point are visible before any conversation starts.",
+   "centralIdea": "One lit desk in 3D. Quotes from the usual routes lie open and undefined. MubinFlow's fixed price sheet is the only page whose every line is filled in.",
+   "layout": [
+    "Hero desk",
+    "Price sheet",
+    "Order screens",
+    "Your yes",
+    "Piece returned",
+    "Two live systems",
+    "Six named",
+    "Licence line",
+    "Start or demo"
+   ],
+   "palette": [
+    "10151C",
+    "F4F6F8",
+    "1B2330",
+    "2A3340",
+    "8A95A3",
+    "D5DBE2"
+   ],
+   "lookAndFeel": "Matt paper and ink on a lit desk, with one soft light from the upper left and a clear shade side. Fine grain, hairline rules and no cards. English and Arabic are set to the same standard.",
+   "type": {
+    "families": "A sturdy grotesque for headlines, a mono face for AED figures, and a drawn Arabic naskh",
+    "scale": "Headline at least four times body size; prices set oversized in mono"
+   },
+   "heroTreatment": "The 3D desk is lit in the first paint, with the real checkout-tiers screen printed on the sheet. A four-word headline and one Start action sit over it. Text paints before the scene loads.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "Two live systems show as full sheets, each with its own action (Start, Book a demo). Six sealed envelopes carry names only, with no dates or details."
+   },
+   "productAndWork": "Real Marketing screens of tiers, order, piece returned and plan sit full-bleed on the desk, each marked Example. Insurance Brokers is shown by name and a demo action, with no screens.",
+   "motion": "Scroll moves the camera over the desk and the sheets slide in one by one. Hover lifts a sheet with a shadow shift. Reduced motion keeps a designed still.",
+   "statement": "S5",
+   "shows": "product",
+   "screenIds": [
+    "checkout-tiers",
+    "checkout-order",
+    "client-piece-returned",
+    "client-plan"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Top-down lit desk in deep ink 10151C, matt stone paper F4F6F8 sheets, a printed AED price sheet beside blank quote pages, soft shadow, fine grain, editorial calm, no logos, no people, no pure black or white.",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L2",
+    "L1",
+    "L5",
+    "D1",
+    "D4",
+    "C3",
+    "C7",
+    "M5"
+   ],
+   "id": "claude-sonnet-1",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "Price first.",
+   "message": "Every fixed AED price is on the page before you sign up or ask for a demo.",
+   "leadBelief": "A business that shows its price before it asks for your details is the one that can be trusted.",
+   "centralIdea": "The page is a lit shop counter in ink and stone. Each fixed AED price sits on it as an engraved plate beside a real screen from the checkout path.",
+   "layout": [
+    "Counter hero",
+    "Price plates",
+    "Checkout path",
+    "Invoice close-up",
+    "Approval note",
+    "Eight sectors",
+    "Bilingual switch",
+    "Start or demo",
+    "Licence line"
+   ],
+   "palette": [
+    "10151C",
+    "F4F6F8",
+    "1C2430",
+    "2B3645",
+    "8D99A8",
+    "C8D0D9"
+   ],
+   "lookAndFeel": "Matt ink and stone, engraved plates, one soft key light from the upper left, fine grain. No cards, no pills, no dashboards. Serif numerals as the signature touch.",
+   "type": {
+    "families": "Fraunces italic for prices; a grotesque for text; Noto Naskh Arabic",
+    "scale": "Hero 12 times body; prices at 6 times body; Arabic matched in weight and size"
+   },
+   "heroTreatment": "A WebGL counter with a lit stone slab. The 'Price first.' plate rests on it beside the checkout-tiers screen full-bleed. One primary action. A still poster under reduced motion.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "Two lit plates carry the live products. Six blank plates carry names only, with no dates, prices or descriptions."
+   },
+   "productAndWork": "Real checkout-tiers, checkout-order and invoice screens are shown full-bleed on the counter. The invoice number is cropped and each screen is marked Example. No invented results.",
+   "motion": "Scroll moves the camera along the counter and each price plate settles into the light. Lenis on this page only. Reduced motion shows the still. A skip is always present.",
+   "statement": "S6",
+   "shows": "product",
+   "screenIds": [
+    "checkout-tiers",
+    "checkout-order",
+    "invoice"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "A matt stone shop counter on an ink ground, lit softly from the upper left. Engraved plates with fixed AED prices rest on it, with a checkout screen full-bleed behind. Fine grain, no people, no logos but the wordmark, no pure black or white.",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L1",
+    "L2",
+    "L5",
+    "D2",
+    "D4",
+    "I5",
+    "S7",
+    "C3"
+   ],
+   "id": "claude-sonnet-web-1",
+   "drafter": "claude-sonnet-web"
+  }
+ ],
+ "dropped": [
+  {
+   "id": "claude-sonnet-2",
+   "drafter": "claude-sonnet",
+   "why": "G52 is not an item of the core"
+  },
+  {
+   "id": "claude-sonnet-web-2",
+   "drafter": "claude-sonnet-web",
+   "why": "G52 is not an item of the core"
+  }
+ ],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 88522,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 28801,
+  "draft": 59716,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 0.829189
+}

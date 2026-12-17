@@ -65,6 +65,7 @@ needs-client.
 - `operations-manager`: sign, or return with reasons, by <YYYY-MM-DD>.
 - `account-manager`: take it into the recommendation, by <YYYY-MM-DD>.
 - `marketing-strategist`: read it into the win plan, by <YYYY-MM-DD>.
+- `creative-director`: read it before the concepts, by <YYYY-MM-DD>.
 ```
 
 ## Choosing

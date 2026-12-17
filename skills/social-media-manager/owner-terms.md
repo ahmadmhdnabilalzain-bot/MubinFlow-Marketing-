@@ -16,7 +16,7 @@ leave no lever, so any concession is the agent's own invention.
    signed brief. A vague point goes back to the client for
    clarification before the round starts.
 3. A full rework, a new direction, a second round or a second version
-   of a deliverable is a change order: cost sheet x 5, in AED, paid
+   of a deliverable is a change order: the owner's price, in AED, paid
    before work starts.
 4. When a budget or the hours are cut, restate the real quote: show
    the hours or cost the work needs next to the hours offered. Never
@@ -59,8 +59,8 @@ agency's rule that nothing is escalated to the owner. For example, a
 request to cancel a prepaid service: the term is that payment in
 advance is final; the alternative is to move the remaining work to
 later dates inside the signed scope, or to buy an add-on at cost
-sheet x 5 before work starts. The managing-director agent settles any
-case that the terms do not decide.
+the owner's fixed price before work starts. The managing-director agent settles
+any case that the terms do not decide.
 
 ## Advanced method: the written restatement
 
@@ -84,7 +84,7 @@ being absorbed into a reserve later.
   discount.
 - A vague revision point: ask for the specific points before the
   round starts. Not start work.
-- A full rework: a change order at cost sheet x 5 paid first. Not
+- A full rework: a change order at the owner's price paid first. Not
   absorbed.
 - A threat to dispute: raise in writing with the account manager, who
   passes it up. Not a reply in the thread.

@@ -1,0 +1,26 @@
+{
+  "client": "fictional",
+  "signed": [
+    "brand-guidelines",
+    "website-concept",
+    "website-concept-pictures"
+  ],
+  "records": [
+    {
+      "artifact": "website-concept-pictures",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "orderFileVersion": 1,
+      "points": [],
+      "costUsd": 0.1451
+    },
+    {
+      "artifact": "website-visuals",
+      "role": "generation-specialist",
+      "kind": "make",
+      "orderFileVersion": 1,
+      "points": [],
+      "costUsd": 0
+    }
+  ]
+}

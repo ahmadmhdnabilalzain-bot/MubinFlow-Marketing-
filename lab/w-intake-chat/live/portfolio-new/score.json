@@ -1,0 +1,136 @@
+{
+  "profile": "portfolio-new",
+  "scenario": "new",
+  "score": {
+    "of": "draft brief",
+    "found": [
+      "gallery",
+      "prices",
+      "names",
+      "domains",
+      "watermark",
+      "languages"
+    ],
+    "missed": [
+      "videos",
+      "seasons"
+    ]
+  },
+  "cost": {
+    "agentAndReviewerUsd": 0.272845,
+    "sideModelsUsd": 0.006854,
+    "totalUsd": 0.279699,
+    "agentCalls": 8,
+    "failedCalls": 0,
+    "maxCallUsd": 0.048492,
+    "sideCalls": 6,
+    "packFilesRead": [
+      "account-manager/templates/website-brief.md",
+      "client-onboarding/library/discovery/index.md"
+    ],
+    "knowledgeHits": [
+      "account-manager/examples/najma-website-brief.md",
+      "account-manager/templates/website-brief.md",
+      "client-onboarding/examples/sahaab-client-brief.md",
+      "client-onboarding/library/discovery/index.md",
+      "client-onboarding/library/discovery/new-site.md",
+      "industry-playbooks/website-order.md",
+      "uae-market/business-landscape.md"
+    ],
+    "verdicts": [
+      {
+        "enough": false,
+        "gaps": [
+          "Budget in AED for the whole build (fees) is not given. Ask Layla what budget she has, kept separate from any ad spend.",
+          "Launch date or delivery weeks are missing. Ask when she needs the site live, for example before a wedding season or a corporate event.",
+          "No measurable goal or target is stated. Ask how she will judge success, such as the number of enquiries per month, and what the baseline is now (enquiries via Instagram or WhatsApp).",
+          "The private client galleries are undecided. Ask her to confirm she wants them in this build. If she does, ask for the number of galleries, the size of the full-size downloads, how long galleries stay up, and who sends the passwords. If she doesn't, ask whether Google Drive links stay. The web developer can't build or cost this until it is decided.",
+          "The Arabic version is contradictory. The brief says Layla writes the Arabic and the agency also prepares one for comparison, but it doesn't say who owns the final Arabic text. It also doesn't say which language is the default, which pages carry both, or whether the site is right-to-left. Ask her to confirm one owner of the Arabic copy, the default language and the pages in both languages.",
+          "The domains are not named. Ask which of her two domains is the main one, and which registrar holds it. Ask her to send the names and the Instagram handle, which the brief lists as still to come.",
+          "Hosting is not decided and its cost is not confirmed. Ask her to accept the team's proposal and cost before work starts.",
+          "The brand is undefined: there is no logo, and colours, fonts and admired sites are all open. The creative director needs at least a decision on whether the logo is made in this project. Ask for any colour or style preferences and two or three sites she likes. Her tone, warm and elegant, is already given.",
+          "The testimonial texts are not supplied, and neither is the consent proof. Ask her to send the texts and record that each client agreed. Also ask whether the site should launch without testimonials if they don't arrive.",
+          "The audience details are thin. Ask which device couples and companies mostly use, and what each group needs to see before they enquire, such as packages, style or coverage areas.",
+          "The enquiry form needs more detail. Ask for the confirmed fields and whether any are required, and which language the form and confirmation message use. Also ask for the WhatsApp number and email address that enquiries go to, and for her consent wording on the form.",
+          "The photo count and the selection per page are not stated. Ask how many watermarked photos she has, which are for weddings and which for corporate, and whether any video is included.",
+          "No tech limits or systems to link are listed beyond the galleries. Ask whether she needs analytics, an Instagram feed, or a WhatsApp button."
+        ]
+      }
+    ],
+    "perCall": [
+      {
+        "agent": "client-onboarding",
+        "costMicros": 11472,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 325,
+        "cachedTokens": 11727,
+        "usd": 0.011472
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 19667,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 713,
+        "cachedTokens": 16199,
+        "usd": 0.019667
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 27611,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1257,
+        "cachedTokens": 13056,
+        "usd": 0.027611
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 36334,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1643,
+        "cachedTokens": 14410,
+        "usd": 0.036334
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 47196,
+        "turns": 4,
+        "inputTokens": 6,
+        "outputTokens": 1993,
+        "cachedTokens": 16914,
+        "usd": 0.047196
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 43841,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1702,
+        "cachedTokens": 17533,
+        "usd": 0.043841
+      },
+      {
+        "agent": "account-manager",
+        "costMicros": 38232,
+        "turns": 4,
+        "inputTokens": 8,
+        "outputTokens": 1666,
+        "cachedTokens": 20157,
+        "usd": 0.038232
+      },
+      {
+        "agent": "client-onboarding",
+        "costMicros": 48492,
+        "turns": 3,
+        "inputTokens": 6,
+        "outputTokens": 1761,
+        "cachedTokens": 19011,
+        "usd": 0.048492
+      }
+    ]
+  },
+  "stopped": "stopped: cost 0.278559 over 0.25"
+}

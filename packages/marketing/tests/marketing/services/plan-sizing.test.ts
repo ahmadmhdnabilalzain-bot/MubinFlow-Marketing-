@@ -8,10 +8,13 @@ import { CLIENT, PERIOD, m2aRig, said, submission } from "./m2a-kit";
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
-const PRICING = async () => ({ multiplier: 3,
+const OWNER = { "short-video": 4528, image: 482, carousel: 1362,
+  story: 327 };
+const PRICING = async () => ({ ownerPriceFils: OWNER,
   rate: { aedPerUsd: "3.6725", date: "2026-12-06", source: "fixture" } });
 
-async function rig(pricing = true, budget = "5000.00", days?: number) {
+async function rig(pricing: boolean | "no-owner-price" = true,
+  budget = "5000.00", days?: number) {
   const r = await m2aRig();
   const g: any = await r.ports.store.get(CLIENT, "period-budget", PERIOD);
   const next = { ...g.record, ...(days ? { days } : {}),
@@ -20,7 +23,9 @@ async function rig(pricing = true, budget = "5000.00", days?: number) {
   const flagger = marketingFlagger({ ...r.ports,
     classifier: marketingScriptedClassifier(() => undefined) });
   const tools = marketingToolHost(r.ports, flagger,
-    pricing ? { pricing: PRICING } : {});
+    pricing === "no-owner-price"
+      ? { pricing: async () => ({ rate: (await PRICING()).rate }) }
+      : pricing ? { pricing: PRICING } : {});
   const run = async (agent: string, artifact: string) => {
     const step = { kind: "start", artifact, version: 1, period: PERIOD,
       by: agent } as MarketingStep;
@@ -58,6 +63,18 @@ describe("the calendar follows the sizing", () => {
     const a = ask(await host.call("artifact_submit", calendar()));
     expect(a.ok, a.message).toBe(true);
   });
+  it("enforces nothing, and says why, where the owner set no price (4ml)",
+    async () => {
+      const r = await rig("no-owner-price", "1.00", 7);
+      const host = await r.run("social-media-manager", "content-calendar");
+      const a = ask(await host.call("artifact_submit", calendar()));
+      expect(a.ok, a.message).toBe(true);
+      const w = await r.run("social-media-manager", "marketing-strategy");
+      const read = ask(await w.call("intake_read", { part: "sizing" }));
+      expect(read.output.sizing).toMatchObject({ available: false });
+      expect(JSON.stringify(read.output.sizing))
+        .toContain("no price: the owner sets it");
+    });
   it("enforces nothing where there is no pricing", async () => {
     const r = await rig(false, "30.00", 7);
     const host = await r.run("social-media-manager", "content-calendar");

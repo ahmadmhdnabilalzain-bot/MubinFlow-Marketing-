@@ -702,8 +702,8 @@
           {
             "service": "search",
             "workId": "search-month",
-            "name": "SEO and GEO",
-            "priceMonthly": "137.72"
+            "name": "SEO, GEO, AEO, AIO and SXO",
+            "priceMonthly": "1500.00"
           }
         ],
         "unspent": {
@@ -887,14 +887,8 @@
           {
             "service": "search",
             "workId": "search-month",
-            "name": "SEO and GEO",
-            "priceMonthly": "137.72"
-          },
-          {
-            "service": "email",
-            "workId": "email-month",
-            "name": "Email programme",
-            "priceMonthly": "69.78"
+            "name": "SEO, GEO, AEO, AIO and SXO",
+            "priceMonthly": "1500.00"
           }
         ],
         "unspent": {

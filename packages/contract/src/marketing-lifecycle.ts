@@ -8,8 +8,25 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "website-copy", status: "signed-off" },
       { artifact: "website-visuals", status: "signed-off" },
+      { artifact: "website-design", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "website-brief", status: "signed-off", clientApproved: true },
+      {
+        artifact: "website-motion-choice",
+        status: "signed-off",
+        clientApproved: true,
+      },
     ],
+    needsWhen: [
+      {
+        artifact: "website-motion",
+        status: "signed-off",
+        when: "the client chose 3D or animated",
+        whenId: "motion-is-moving",
+        holdsWhen: "client",
+      },
+    ],
+    needsPaid: true,
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -20,7 +37,9 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "website-build", status: "signed-off" },
       { artifact: "qa-report", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
+    needsRecords: ["hosting-record", "final-approval", "live-check"],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -104,6 +123,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "seo-audit", status: "signed-off" },
       { artifact: "keyword-map", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     cadence: "monthly",
     clientApproval: "none",
@@ -140,6 +160,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "paid-media-plan", status: "signed-off" },
       { artifact: "copy-deliverable", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -226,6 +247,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "landing-page-spec", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -292,6 +314,7 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
       { artifact: "measurement-plan", status: "signed-off" },
       { artifact: "lifecycle-map", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     needsWhen: [
       {
@@ -595,6 +618,14 @@ export const MARKETING_LIFECYCLE = {
     release: false,
     feeds: [],
   },
+  "usage-report": {
+    stage: "operations",
+    needs: [],
+    cadence: "on-event",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-launch"],
+  },
   "ops-review": {
     stage: "operations",
     needs: [
@@ -811,18 +842,101 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "person",
     feeds: [],
   },
+  "council-record": {
+    stage: "production",
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "assessment-website",
+        status: "signed-off",
+        when: "the job upgrades an existing website",
+        whenId: "site-is-upgrade",
+        holdsWhen: "client",
+      },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-concept"],
+  },
   "website-concept": {
     stage: "production",
     needs: [
-      { artifact: "website-brief", status: "signed-off" },
-      { artifact: "brand-guidelines", status: "signed-off" },
-      { artifact: "creative-direction", status: "signed-off" },
+      { artifact: "client-brief", status: "signed-off" },
+      { artifact: "council-record", status: "signed-off" },
     ],
+    needsWhen: [
+      {
+        artifact: "assessment-website",
+        status: "signed-off",
+        when: "the job upgrades an existing website",
+        whenId: "site-is-upgrade",
+        holdsWhen: "client",
+      },
+      {
+        artifact: "logo-routes",
+        status: "signed-off",
+        clientApproved: true,
+        linked: true,
+        when: "the client has no brand, so the logo job comes first",
+        whenId: "brand-is-none",
+        holdsWhen: "client",
+      },
+      {
+        artifact: "brand-guidelines",
+        status: "signed-off",
+        when: "the order includes a brand-guidelines document",
+        whenId: "brand-guidelines-ordered",
+        holdsWhen: "client",
+      },
+    ],
+    cites: [
+      { artifact: "marketing-strategy", status: "signed-off" },
+      { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "website-brief", status: "signed-off" },
+    ],
+    needsBrandSource: true,
     cadence: "once",
     clientApproval: "always",
     release: true,
     releasedBy: "person",
-    feeds: ["website-copy", "website-visuals"],
+    feeds: ["website-copy", "website-concept-pictures"],
+  },
+  "website-concept-pictures": {
+    stage: "production",
+    needs: [{ artifact: "website-concept", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "logo-routes",
+        status: "signed-off",
+        clientApproved: true,
+        linked: true,
+        when: "the client has no brand, so the logo job comes first",
+        whenId: "brand-is-none",
+        holdsWhen: "client",
+      },
+      {
+        artifact: "brand-guidelines",
+        status: "signed-off",
+        when: "the order includes a brand-guidelines document",
+        whenId: "brand-guidelines-ordered",
+        holdsWhen: "client",
+      },
+    ],
+    needsBrandSource: true,
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-motion-choice", "website-visuals"],
+  },
+  "website-motion-choice": {
+    stage: "production",
+    needs: [{ artifact: "website-concept-pictures", status: "signed-off" }],
+    cadence: "once",
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
+    feeds: ["website-motion", "website-build"],
   },
   "website-copy": {
     stage: "production",
@@ -838,10 +952,57 @@ export const MARKETING_LIFECYCLE = {
   },
   "website-visuals": {
     stage: "production",
-    needs: [
-      { artifact: "website-concept", status: "signed-off" },
-      { artifact: "brand-guidelines", status: "signed-off" },
+    needs: [{ artifact: "website-concept-pictures", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "logo-routes",
+        status: "signed-off",
+        clientApproved: true,
+        linked: true,
+        when: "the client has no brand, so the logo job comes first",
+        whenId: "brand-is-none",
+        holdsWhen: "client",
+      },
+      {
+        artifact: "brand-guidelines",
+        status: "signed-off",
+        when: "the order includes a brand-guidelines document",
+        whenId: "brand-guidelines-ordered",
+        holdsWhen: "client",
+      },
     ],
+    needsBrandSource: true,
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-design"],
+  },
+  "website-design": {
+    stage: "production",
+    needs: [
+      { artifact: "website-visuals", status: "signed-off" },
+      { artifact: "website-copy", status: "signed-off" },
+    ],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: ["website-motion", "website-build"],
+  },
+  "website-motion": {
+    stage: "production",
+    needs: [
+      { artifact: "website-design", status: "signed-off" },
+      {
+        artifact: "website-motion-choice",
+        status: "signed-off",
+        clientApproved: true,
+      },
+    ],
+    onlyWhen: {
+      when: "the client chose 3D or animated",
+      whenId: "motion-is-moving",
+      holdsWhen: "client",
+    },
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1220,8 +1381,7 @@ export const MARKETING_LIFECYCLE = {
       },
     ],
     cadence: "per-campaign",
-    clientApproval: "unless-standing",
-    waivedBy: ["released-content-calendar", "released-paid-plan"],
+    clientApproval: "always",
     release: true,
     releasedBy: "person",
     feeds: ["social-report"],
@@ -1300,6 +1460,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "brand-guidelines", status: "signed-off" },
       { artifact: "logo-routes", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
     ],
     cadence: "once",
     clientApproval: "unless-standing",
@@ -1310,7 +1471,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "service-update": {
     stage: "reporting",
-    needs: [{ artifact: "service-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "service-plan", status: "signed-off" },
+      { artifact: "usage-report", status: "signed-off" },
+    ],
     cadence: "weekly",
     clientApproval: "none",
     release: true,
@@ -1451,8 +1615,9 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "marketing-strategy", status: "signed-off" },
     ],
     cadence: "once",
-    clientApproval: "none",
-    release: false,
+    clientApproval: "always",
+    release: true,
+    releasedBy: "person",
     feeds: [],
   },
   "measurement-plan": {
@@ -1635,6 +1800,7 @@ export const MARKETING_ORDER = {
   operations: [
     "escalation",
     "sop",
+    "usage-report",
     "ops-review",
     "agency-scorecard",
     "meeting-notes",
@@ -1672,9 +1838,14 @@ export const MARKETING_ORDER = {
     "disclosure-record",
     "logo-routes",
     "business-kit",
+    "council-record",
     "website-concept",
+    "website-concept-pictures",
+    "website-motion-choice",
     "website-copy",
     "website-visuals",
+    "website-design",
+    "website-motion",
   ],
   reporting: [
     "paid-report",

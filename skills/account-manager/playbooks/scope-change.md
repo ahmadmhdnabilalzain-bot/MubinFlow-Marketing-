@@ -24,9 +24,9 @@ estimate, the account health score.
 2. **Measure the cost.** Work needed from another role is asked through that
    role's manager, never as a consult: the operations manager for the Project
    Manager's schedule impact and the costing analyst's sheet (price is the
-   cost sheet x 5, 4ch); the creative director for a creative specialist's
-   hours (a delivery plan only). Done when you hold the sheet price in AED,
-   and what slips.
+   the owner's fixed price, 4ml); the creative director for a creative
+   specialist's hours (a delivery plan only). Done when you hold the sheet price
+   in AED, and what slips.
 3. **Choose the response.** Options: (a) swap: add it and drop something equal,
    (b) change order with price and date, paid first, (c) defer to the next
    quarter. No goodwill absorption: free work breaks the cost-sheet rule.
@@ -57,7 +57,7 @@ estimate, the account health score.
 ## Decision points
 
 - Charge or swap: nothing is absorbed. A small request still takes a swap
-  or a change order at sheet x 5; a fix of our own miss is not a change.
+  or a change order at the owner's price; a fix of our own miss is not a change.
 - Another country inside a UAE dispute: a request for another country inside a
   UAE dispute is separated first. Resolve the UAE part in full; for the rest
   write one line (outside scope, nothing planned, priced or dated for it) and
@@ -72,7 +72,7 @@ estimate, the account health score.
   Lead before agreeing.
 - Pattern of creep: show three months of extra hours and move them to change
   orders
-  at sheet x 5, paid first.
+  at the owner's fixed price, paid first.
 - Genuine agency miss disguised as scope: if the original brief covered it, it
   is a fix; do not charge.
 

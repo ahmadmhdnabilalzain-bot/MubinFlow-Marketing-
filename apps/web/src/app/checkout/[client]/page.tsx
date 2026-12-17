@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { MARKETING_SIGNUP_COMING } from "@payroll/contract";
 import Link from "next/link";
 import { Button } from "../../../components/ui/button";
 import {
@@ -27,7 +28,9 @@ export default async function Checkout({ params, searchParams }: {
   const t = await getTranslations("signup.checkout");
   const a = await w.book.account(client);
   const all = await w.book.orders(client);
-  const order = all.filter((o) => o.tier !== "study").at(-1);
+  // a job asks for payment of its own order by id (LEDGER 4lt)
+  const order = all.find((o) => o.id === q.order && o.tier !== "study")
+    ?? all.filter((o) => o.tier !== "study" && o.tier !== "change").at(-1);
   const study = all.find((o) => o.tier === "study");
   const fee = await w.studyFee();
   const started = await w.study(client);
@@ -53,6 +56,12 @@ export default async function Checkout({ params, searchParams }: {
     <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
       : <form action={chooseTier} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="service" value="website" />
+        {t("service.website")}</label>
+      {MARKETING_SIGNUP_COMING.map((s) => <p key={s} data-testid="coming"
+        className="text-sm text-ink-3">{t(`service.coming.${s}` as never)}
+      </p>)}
       {names.map((n) => <button key={n} name="tier" value={n}
         className={"min-h-11 rounded-xl border border-line px-3 "
           + "text-start hover:bg-wash"}>{t(`tier.${n}` as never)}

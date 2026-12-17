@@ -25,6 +25,9 @@ export type MarketingNeed = {
   /** Other documents that meet this need as it is: the need is met
    * when it, or any of these, is (each by its own status and key). */
   anyOf?: readonly MarketingNeed[];
+  /** The document is another job of the client's (the logo job), so
+   * the order's scope does not apply to it (LEDGER 4lu). */
+  linked?: true;
 };
 
 /** One row of `MARKETING_LIFECYCLE`, typed loosely for lookups. */
@@ -32,8 +35,22 @@ export type MarketingLifecycleRow = {
   needs: readonly MarketingNeed[];
   needsV2?: readonly MarketingNeed[];
   needsWhen?: readonly MarketingNeed[];
+  /** Inputs cited when they exist and never required (LEDGER 4lm). */
+  cites?: readonly MarketingNeed[];
+  /** The document is made only where this condition holds; else it is
+   * skipped by rule (the static website has no motion). */
+  onlyWhen?: { when: string; whenId: string;
+    holdsWhen: string | readonly string[] };
+  /** The order is paid before the document starts (LEDGER 4lo); a
+   * job recorded as our own site is exempt. */
+  needsPaid?: true;
+  /** The job's brand source is recorded and met before the document
+   * starts: an existing brand confirmed, or none (LEDGER 4lu). */
+  needsBrandSource?: true;
   /** Brief fields the document needs known before it may start. */
   needsFields?: readonly string[];
+  /** Job records the document needs before it closes (LEDGER 4lo). */
+  needsRecords?: readonly string[];
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;

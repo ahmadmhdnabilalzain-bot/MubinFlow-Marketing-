@@ -135,3 +135,10 @@ descriptive text; Arabic rows are reviewed.
 
 Guidance for marketers, not legal advice; confirm with the regulator or counsel
 before acting.
+
+## Legal pages
+
+The standard privacy, terms and cookies pages are in the web-developer
+pack (`skills/web-developer/library/legal/`). Edit them to the site and
+the client's tone. A starting text the client reviews: no legal advice,
+no claim of compliance.

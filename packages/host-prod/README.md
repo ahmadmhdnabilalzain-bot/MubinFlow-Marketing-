@@ -86,7 +86,7 @@ pilot's and the application's kits take it, and:
   never uses it and a deliverable asked of it is refused.
 - `host.operator` (`src/operator.ts`): the settings are read from the
   Store, the fixture being the first seed only; one service changes the
-  settings (multiplier, study fee, ...), a client's daily budget, the
+  settings (study fee, ...), a client's daily budget, the
   vendors' limits and the model cost rows. Only an operator may, and
   each change is an entry in the operator's audit trail.
 - `src/study.ts`: the weekly trend watch is one `agent-run` unit for the

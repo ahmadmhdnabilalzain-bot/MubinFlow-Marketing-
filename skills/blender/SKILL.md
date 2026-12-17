@@ -174,9 +174,9 @@ compliance owner before any render is paid for.
 - Render the look with a picture model from a Blender scene:
   [Blender scene, then
   render](../generation-specialist/playbooks/blender-scene-then-render.md).
-- [Website product hero](website-product-hero-scene.md): read to build a
-  scene for a site hero, per slot and language; the flow:
-  [website order](../industry-playbooks/website-order.md).
+- [Website product packshot](website-product-hero-scene.md): read to build
+  a scene for a real object whose exact shape a site must keep; not for
+  heroes: [website order](../industry-playbooks/website-order.md).
 - [Playbook: motion-led](playbook-motion-led.md): read for graphics-led films.
 - [Judging a finish](judging-a-finish.md): read before scoring a render.
 - [Sources](sources.md): read when a claim needs checking.

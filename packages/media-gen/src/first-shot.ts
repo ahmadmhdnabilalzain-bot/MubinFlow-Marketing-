@@ -8,7 +8,10 @@ import {
   marketingShotMissing, marketingShotWords,
   type MarketingFirstShot, type ShotAnswer, type ShotSpec,
 } from "@payroll/marketing/marketing";
-import { clientWorkGuard } from "./route-guard";
+import {
+  briefGuard, clearanceGuard, clientWorkGuard, gateGuard, gateIsOpen,
+  type ClearanceFile,
+} from "./route-guard";
 import { lockGate } from "./lock-gate";
 import type { Registry } from "./lock-registry";
 import type { ShotIn } from "./film-plan";
@@ -28,6 +31,15 @@ export type FirstShotDeps = {
   best?: (s: ShotSpec) => { provider: string; model: string } | undefined;
   /** Whether the client's brief asks for 4K in writing (4dc). */
   written4k?: (client: string, s: ShotSpec) => boolean;
+  /** The id of the client's brief this job is paid for (4bt). Unset,
+   * or an empty answer: the job is refused. */
+  brief?: (client: string, s: ShotSpec) => string | undefined;
+  /** Whether the paid-generation gate is open (4fj). Unset: read from
+   * `org/gate.json`, which is closed until the owner opens it. */
+  gateOpen?: () => boolean;
+  /** Which providers are cleared for client work (4cj). Unset: read
+   * from `org/provider-clearance.json`. */
+  clearance?: ClearanceFile;
 };
 
 /** What a paid adapter holds up to be let through. */
@@ -47,6 +59,11 @@ const no = (missing: string[]): ShotAnswer => ({ ok: false, missing,
 function freeChecks(client: string, s: ShotSpec, d: FirstShotDeps):
 string[] {
   const out = marketingShotMissing(s);
+  const open = (d.gateOpen ?? gateIsOpen)();
+  for (const g of [gateGuard(open), clearanceGuard(s.provider, d.clearance),
+    briefGuard(d.brief?.(client, s))]) {
+    if (g && !g.ok) out.push(g.message);
+  }
   if (s.kind !== "voice") {
     for (const i of lintPrompt(s.prompt).refusals) {
       out.push(`a prompt without ${i.code}: ${i.message}`);

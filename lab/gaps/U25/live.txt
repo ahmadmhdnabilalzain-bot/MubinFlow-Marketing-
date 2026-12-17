@@ -1,0 +1,5 @@
+round 1: 12 checks, 3 fail (voids, overflow, placeholders), 3 film frames, 2 pictures
+round 2: 12 checks, 1 fail (voids), 3 film frames, 2 pictures
+round 3: 12 checks, 1 fail (voids), 3 film frames, 2 pictures
+premium, 3 rounds, grade weekend: accepted
+premium, 2 rounds: refused

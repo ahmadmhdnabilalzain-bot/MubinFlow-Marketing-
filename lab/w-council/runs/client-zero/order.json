@@ -1,0 +1,64 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "mubinflow-wordmark-ink.svg",
+      "from": "current-site"
+    },
+    "colours": [
+      {
+        "hex": "10151C",
+        "from": "current-site"
+      },
+      {
+        "hex": "F4F6F8",
+        "from": "current-site"
+      }
+    ],
+    "fonts": [],
+    "tone": [],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "client": "mubinflow",
+  "signed": [
+    "client-brief"
+  ],
+  "orderId": "mubinflow-site",
+  "payments": [],
+  "job": "agency-only",
+  "scenario": "new",
+  "ownSite": true,
+  "orderVersion": 1,
+  "businessRead": {
+    "file": "lab/client-zero/work/marketing-strategy/plain-statements.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "creative-director"
+  },
+  "pictures": 0,
+  "intake": {
+    "kind": "stand-in",
+    "file": "lab/w-council/stand-in/client-zero-brief.md"
+  },
+  "records": [
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "gemini-4-carbon, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-17T04:48:15.675+04:00",
+      "finished": "2026-12-17T04:50:59.679+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 1.1885029999999999,
+      "orderFileVersion": 1
+    }
+  ],
+  "sent": []
+}

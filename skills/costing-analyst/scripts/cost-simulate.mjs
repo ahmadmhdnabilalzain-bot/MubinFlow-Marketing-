@@ -52,9 +52,10 @@ export function simulate(lines, opts = {}) {
     contingencyPct: base ? Math.max(0, pp - base) / base : 0 };
 }
 
-// Rebuild a cost sheet: lines [{name, qty, unitUsd}] -> USD, AED, price.
-// Sum in USD to the cent, convert once, x multiple, round up to AED 10.
-export function rebuildSheet(lines, peg = 3.6725, multiple = 5) {
+// Rebuild a cost sheet: lines [{name, qty, unitUsd}] -> USD, AED.
+// Sum in USD to the cent, convert once. A cost only: the price is the
+// owner's fixed price, never worked from it (LEDGER 4ml).
+export function rebuildSheet(lines, peg = 3.6725) {
   const usd = Math.round(lines.reduce((s, l) => {
     if (!(l.qty >= 0) || !(l.unitUsd >= 0)) {
       throw new Error(`line "${l.name}": need qty and unitUsd >= 0`);
@@ -62,8 +63,7 @@ export function rebuildSheet(lines, peg = 3.6725, multiple = 5) {
     return s + l.qty * l.unitUsd;
   }, 0) * 100) / 100;
   const aed = Math.round(usd * peg * 100) / 100;
-  const price = Math.ceil(Math.round(aed * multiple * 100) / 100 / 10) * 10;
-  return { usd, aed, price };
+  return { usd, aed };
 }
 
 // Wright's law: cost of unit n when each doubling cuts cost to `rate`.

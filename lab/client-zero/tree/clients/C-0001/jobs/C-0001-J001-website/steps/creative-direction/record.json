@@ -1,0 +1,83 @@
+[
+  {
+    "artifact": "creative-direction",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 0,
+    "finished": "2026-12-16T19:04:23.414Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "make",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [],
+    "returns": 0,
+    "role": "creative-director",
+    "round": 1,
+    "started": "2026-12-16T19:04:23.402Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "creative-direction",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 2,
+    "finished": "2026-12-16T19:04:23.423Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "review",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [
+      {
+        "id": "P1",
+        "kind": "note",
+        "raisedBy": "account-manager",
+        "round": 1,
+        "rule": "Scrub rules 2, 3 and 4",
+        "section": "envelope and body",
+        "status": "open",
+        "text": "Field diff vs signed v2: only builtFrom versions, version 1, status in-review, signOff removed, cited versions renumbered, and the 9 listed rule-2 rewrites. No row, citation, figure or open question lost."
+      },
+      {
+        "id": "P2",
+        "kind": "note",
+        "raisedBy": "account-manager",
+        "round": 1,
+        "rule": "Scrub rule 2",
+        "section": "screens-that-carry-the-page.md",
+        "status": "open",
+        "text": "Companion files: the md rewrites state each weak finding as a requirement; one is slightly softer ('shows a limit' became 'no limits'). Meaning kept for makers."
+      }
+    ],
+    "returns": 0,
+    "role": "account-manager",
+    "round": 1,
+    "started": "2026-12-16T19:04:23.416Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "creative-direction",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 0,
+    "finished": "2026-12-16T19:04:23.429Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "sign-off",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [],
+    "returns": 0,
+    "role": "account-manager",
+    "round": 1,
+    "started": "2026-12-16T19:04:23.427Z",
+    "verdict": "approved"
+  }
+]

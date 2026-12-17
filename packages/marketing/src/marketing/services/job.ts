@@ -14,6 +14,7 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingCollection } from "../ports/collections";
 import type { MarketingStore, MarketingStoreOps } from "../ports/store";
+import { marketingLaunchProblems } from "./job-launch-gate";
 
 /** What the job functions need: the Store and the time. */
 export type MarketingJobEnv = { store: MarketingStore; now: () => string };
@@ -26,6 +27,10 @@ type Event = { client: string; job: string; by: By;
   what: string };
 
 const pad = (n: number) => String(n).padStart(6, "0");
+
+/** Writes one event inside a transaction the caller holds. */
+export const marketingLogIn = (tx: MarketingStoreOps, now: () => string,
+  e: Event) => appendIn(tx, now, e);
 
 /** The last event of a job, read page by page. */
 async function lastEvent(ops: MarketingStoreOps, client: string,
@@ -53,6 +58,10 @@ async function appendIn(ops: MarketingStoreOps, now: () => string,
   if (!l.ok) return l;
   if (l.last?.kind === "closed") {
     return marketingRefuse("job-closed", "the job is closed");
+  }
+  if (e.kind === "closed" && job.record.kind === "website") {
+    const p = await marketingLaunchProblems(ops, e.client, e.job);
+    if (p.length) return marketingRefuse("not-live", p.join("; "));
   }
   const at = now();
   if (l.last && at < l.last.at) {
@@ -192,13 +201,14 @@ export function marketingStartJobStep(env: Env, k: Key, by: By,
 }
 
 function editStep(env: Env, k: Key, by: By,
-  change: (r: MarketingStepRecord) => Change):
+  change: (r: MarketingStepRecord, tx: MarketingStoreOps) =>
+    Change | Promise<Change>):
   A<{ record: MarketingStepRecord }> {
   return env.store.transaction(k.client, async (tx) => {
     const key = marketingStepRecordKey({ jobNumber: k.job, ...k });
     const got = await tx.get(k.client, "step-record", key);
     if (!got.ok) return got;
-    const c = change(got.record);
+    const c = await change(got.record, tx);
     if ("refuse" in c) return marketingRefuse("refused", c.refuse);
     const put = await tx.replace(k.client, "step-record", c.next,
       got.version);
@@ -252,12 +262,20 @@ export function marketingClosePoint(env: Env, k: Key, by: By,
   });
 }
 
-/** Closes a step: only when no blocking point is open. */
+/** Closes a step: only when no blocking point is open. The website
+ * launch also needs the site live on the client's domain (LEDGER 4lo). */
 export function marketingCloseStep(env: Env, k: Key, by: By,
   verdict: "approved" | "changes-asked" | "rejected") {
-  return editStep(env, k, by, (r) => r.points.some((p) =>
-    p.kind === "blocking" && p.status !== "closed")
-    ? { refuse: "a blocking point is open" }
-    : { next: { ...r, done: true, verdict, finished: env.now() },
-      kind: "step-closed", what: `Step closed: ${verdict}` });
+  return editStep(env, k, by, async (r, tx) => {
+    if (r.points.some((p) => p.kind === "blocking"
+      && p.status !== "closed")) {
+      return { refuse: "a blocking point is open" };
+    }
+    if (k.artifact === "website-launch" && verdict === "approved") {
+      const p = await marketingLaunchProblems(tx, k.client, k.job);
+      if (p.length) return { refuse: `not live: ${p.join("; ")}` };
+    }
+    return { next: { ...r, done: true, verdict, finished: env.now() },
+      kind: "step-closed", what: `Step closed: ${verdict}` };
+  });
 }

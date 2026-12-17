@@ -1,0 +1,97 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "pictures",
+  "subject": "c1",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.064772,
+  "shown": [
+    "https://relevanceai.com",
+    "https://baseten.co",
+    "https://langchain.com",
+    "ours"
+  ],
+  "ours": {
+    "type": 0,
+    "layout": 4,
+    "imagery": 9,
+    "motion": null,
+    "clarity": 0,
+    "speed": null
+  },
+  "floor": [
+    {
+      "url": "https://baseten.co",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 7,
+        "clarity": 8,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://relevanceai.com",
+      "scores": {
+        "type": 7,
+        "layout": 6,
+        "imagery": 6,
+        "motion": 6,
+        "clarity": 8,
+        "speed": 10
+      }
+    },
+    {
+      "url": "https://langchain.com",
+      "scores": {
+        "type": 7,
+        "layout": 7,
+        "imagery": 7,
+        "motion": 4,
+        "clarity": 7,
+        "speed": 0
+      }
+    }
+  ],
+  "lowest": {
+    "type": 7,
+    "layout": 6,
+    "imagery": 6,
+    "motion": null,
+    "clarity": 7,
+    "speed": null
+  },
+  "median": 7,
+  "oursOverall": 3.25,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 0,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 4,
+      "floor": 6
+    },
+    {
+      "criterion": "clarity",
+      "ours": 0,
+      "floor": 7
+    },
+    {
+      "criterion": "overall",
+      "ours": 3.25,
+      "floor": 7
+    }
+  ],
+  "skipped": [
+    "motion",
+    "speed"
+  ],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T01:00:37.753Z"
+}

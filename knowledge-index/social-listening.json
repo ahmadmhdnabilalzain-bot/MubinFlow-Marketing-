@@ -1,0 +1,309 @@
+{"pack":"social-listening","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"9c29135eda",
+   "tags":[
+   "reading","testing","queries","arabic","sentiment","posts","tool",
+   "listening"
+  ],"sections":[
+   [15,1,"Social listening: query it, test it, then read it"],
+   [22,2,"How to use the pack"],
+   [36,2,"Operating principles"],
+   [52,2,"Defaults (other packs link here)"],
+   [62,2,"Definition of done for a listening output"],
+   [69,2,"Escalate"],
+   [78,2,"Router"]
+  ]},
+  {"file":
+   "arabic-news-monitoring.md",
+   "hash":"e44ccaa1be",
+   "tags":[
+   "arabic","outlets","news","alert","feed","names","language","check"
+  ],"sections":[
+   [1,1,"Arabic news monitoring"],
+   [8,2,"1. What to watch"],
+   [23,2,"2. Ways to read"],
+   [45,2,"3. Writing the news query"],
+   [62,2,"4. De-duplicate"],
+   [70,2,"5. Daily and weekly rhythm"],
+   [81,2,"6. Reading tone"],
+   [89,2,"Failure modes"]
+  ]},
+  {"file":
+   "arabic-query-variants.md",
+   "hash":"2b71d24096",
+   "tags":[
+   "word","arabic","name","posts","سحاب","form","letters","tool"
+  ],"sections":[
+   [1,1,"Arabic query variants"],
+   [10,2,"1. Spelling normalisation: check what the tool does"],
+   [32,2,"2. Attached particles"],
+   [43,2,"3. Dialect spellings (Gulf)"],
+   [60,2,"4. Franco-Arabic (Arabizi, Arabic in Latin letters)"],
+   [78,2,"5. Hashtags"],
+   [89,2,"6. Misspelt and look-alike brand names"],
+   [103,2,"7. Common-word brand names: context rule"],
+   [110,2,"8. Code-switching"],
+   [117,2,"Failure modes"]
+  ]},
+  {"file":
+   "arabic-sentiment-research.md",
+   "hash":"423df4bcf4",
+   "tags":[
+   "arabic","model","labels","test","datasets","dialect","sarcasm","task"
+  ],"sections":[
+   [1,1,"Arabic sentiment research"],
+   [9,2,"What the studies say"],
+   [36,2,"How to use them"],
+   [52,2,"When the study is the wrong evidence"],
+   [60,2,"Failure modes"]
+  ]},
+  {"file":
+   "crisis-thresholds.md",
+   "hash":"92cd8055da",
+   "tags":[
+   "hour","posts","level","read","alerts","client","signals","account"
+  ],"sections":[
+   [1,1,"Crisis thresholds"],
+   [8,2,"1. Baseline first"],
+   [20,2,"2. Three signals"],
+   [33,2,"3. Severity ladder [judgment]"],
+   [52,2,"4. Check what it is"],
+   [64,2,"5. Time zones and hours"],
+   [71,2,"6. Worked example (fictional)"],
+   [84,2,"Failure modes"],
+   [92,2,"Choosing"]
+  ]},
+  {"file":
+   "labelling-guide.md",
+   "hash":"fc497f2cfd",
+   "tags":[
+   "posts","label","neutral","readers","rules","الله","class","flags"
+  ],"sections":[
+   [1,1,"Labelling guide"],
+   [5,2,"What is being labelled"],
+   [23,2,"Rules"],
+   [49,2,"Worked examples (fictional posts, fictional clinic)"],
+   [71,2,"Traps"],
+   [85,2,"Decision rules"],
+   [101,2,"Choosing"],
+   [115,2,"Agreement and disputes"]
+  ]},
+  {"file":
+   "platform-access.md",
+   "hash":"4a9041d0d8",
+   "tags":[
+   "read","search","vendor","page","arabic","list","sentiment","tool"
+  ],"sections":[
+   [1,1,"Platform data access"],
+   [9,2,"What was read"],
+   [53,2,"What no tool sees"],
+   [65,2,"Questions to put to a vendor (the client sends them)"],
+   [77,2,"Owned data is the best source"],
+   [83,2,"Choosing"]
+  ]},
+  {"file":
+   "privacy-and-terms.md",
+   "hash":"0c1e5fc161",
+   "tags":[
+   "data","post","collecting","private","account","public","name",
+   "clients"
+  ],"sections":[
+   [1,1,"Privacy and terms"],
+   [10,2,"What applies"],
+   [21,2,"Rules for a listening job [judgment]"],
+   [44,2,"Not covered here"],
+   [50,2,"Choosing"]
+  ]},
+  {"file":
+   "query-basics.md",
+   "hash":"75a5caf8a1",
+   "tags":[
+   "query","names","words","read","arabic","post","rimal","test"
+  ],"sections":[
+   [1,1,"Query basics"],
+   [8,2,"The three-part query"],
+   [23,2,"Operators in practice"],
+   [48,2,"Limits that shape a query"],
+   [59,2,"Query log"],
+   [66,2,"Worked mini-example (fictional)"],
+   [76,2,"Failure modes"]
+  ]},
+  {"file":
+   "query-testing.md",
+   "hash":"abb0a569b3",
+   "tags":[
+   "hits","query","posts","precision","recall","percent","testing",
+   "returns"
+  ],"sections":[
+   [1,1,"Query testing"],
+   [5,2,"Two numbers, two samples"],
+   [12,2,"Step 0: replay the draft on X recent search"],
+   [31,2,"Step 1: precision on 100 hits"],
+   [43,2,"Step 2: recall against a known set"],
+   [57,2,"Step 3: balance across languages"],
+   [64,2,"Step 4: freeze and log"],
+   [70,2,"When the standard move is wrong"],
+   [77,2,"Failure modes"],
+   [85,2,"Choosing"]
+  ]},
+  {"file":
+   "reading-results.md",
+   "hash":"f4e0beafe2",
+   "tags":[
+   "share","clusters","posts","reading","test","tool","topic","voice"
+  ],"sections":[
+   [1,1,"Reading results"],
+   [10,2,"1. Before any chart"],
+   [21,2,"2. Share of voice"],
+   [38,2,"3. Topic clusters"],
+   [58,2,"4. Who is speaking"],
+   [77,2,"5. What to say to the client"],
+   [87,2,"Failure modes"]
+  ]},
+  {"file":
+   "record-sheet.md",
+   "hash":"aee7b67c64",
+   "tags":[
+   "test","post","reader","sheet","weekly","class","client","version"
+  ],"sections":[
+   [1,1,"Record sheet"],
+   [7,2,"Post sheet (one row per post, one file per test)"],
+   [23,2,"Test log (one row per test)"],
+   [35,2,"Weekly spot check log"],
+   [39,2,"Columns that earn their place"],
+   [49,2,"Traps"],
+   [60,2,"Choosing"],
+   [71,2,"Status for a new client"]
+  ]},
+  {"file":
+   "sentiment-pass-line.md",
+   "hash":"85fd5c0cf7",
+   "tags":[
+   "posts","accuracy","tool","negative","class","read","model","recall"
+  ],"sections":[
+   [1,1,"Pass line and cadence"],
+   [6,2,"Step 1: the confusion table"],
+   [24,2,"Step 2: the pass line [judgment]"],
+   [45,2,"Worked example (illustrative numbers, invented, not mea…"],
+   [60,2,"Step 3: the cadence [judgment]"],
+   [75,2,"Using a model instead of a tool"],
+   [83,2,"Failure modes"],
+   [91,2,"Choosing"]
+  ]},
+  {"file":
+   "sentiment-test-design.md",
+   "hash":"907cd16fb7",
+   "tags":[
+   "posts","test","tool","model","arabic","gulf","percent","sentiment"
+  ],"sections":[
+   [1,1,"Sentiment test design"],
+   [10,2,"Why test"],
+   [25,2,"The test set: 200 posts"],
+   [51,2,"Size: what 200 can and cannot show"],
+   [58,2,"Labelling"],
+   [75,2,"Running the tool"],
+   [88,2,"What to produce"],
+   [96,2,"Failure modes"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"f0ad94962a",
+   "tags":[
+   "supports","https","published","publisher","retrieved","tier","title",
+   "arabic"
+  ],"sections":[
+   [1,1,"Sources"],
+   [3,2,"S1"],
+   [12,2,"S2"],
+   [21,2,"S3"],
+   [30,2,"S4"],
+   [39,2,"S5"],
+   [48,2,"S6"],
+   [57,2,"S7"],
+   [66,2,"S8"],
+   [75,2,"S9"],
+   [84,2,"S10"],
+   [93,2,"S11"],
+   [102,2,"S12"],
+   [111,2,"S13"],
+   [120,2,"S14"],
+   [129,2,"S15"],
+   [138,2,"S16"],
+   [147,2,"S17"],
+   [156,2,"S18"],
+   [165,2,"S19"],
+   [174,2,"S20"],
+   [183,2,"S21"],
+   [192,2,"S22"],
+   [201,2,"S23"],
+   [210,2,"S24"],
+   [219,2,"S25"],
+   [228,2,"S26"],
+   [237,2,"S27"],
+   [246,2,"S28"],
+   [255,2,"S29"],
+   [264,2,"S30"],
+   [273,2,"S31"],
+   [282,2,"S32"],
+   [291,2,"S33"],
+   [300,2,"S34"],
+   [310,2,"S14700"],
+   [320,2,"S14701"],
+   [330,2,"S14702"],
+   [341,2,"S14703"],
+   [351,2,"S14704"],
+   [362,2,"S14705"],
+   [373,2,"S37221"],
+   [383,2,"S39420"]
+  ]},
+  {"file":
+   "tool-limits.md",
+   "hash":"d4917650cc",
+   "tags":[
+   "tool","failed","read","test","posts","platform","sentiment","client"
+  ],"sections":[
+   [1,1,"When a tool cannot be trusted"],
+   [6,2,"1. Decide what failed"],
+   [14,2,"2. Sentiment fails"],
+   [35,2,"3. Coverage fails"],
+   [50,2,"4. Data cannot be had"],
+   [58,2,"5. A vendor claim you cannot check"],
+   [68,2,"6. What to tell the client"],
+   [75,2,"Failure modes"],
+   [83,2,"Choosing"]
+  ]},
+  {"file":
+   "voice-of-customer-synthesis.md",
+   "hash":"9754c5226f",
+   "tags":[
+   "reviews","read","items","arabic","counting","client","line","report"
+  ],"sections":[
+   [1,1,"Voice of customer from reviews and posts"],
+   [14,2,"When to use it, and when not"],
+   [23,2,"Step 1: set the sample"],
+   [43,2,"Step 2: extract from each item"],
+   [62,2,"Step 3: cluster and rate"],
+   [82,2,"Bias to name in every report"],
+   [94,2,"Use the words, not the phrasing"],
+   [108,2,"Report format"],
+   [116,2,"Failure modes"]
+  ]},
+  {"file":
+   "worked-example.md",
+   "hash":"397f997c4a",
+   "tags":[
+   "read","posts","clinic","share","سحاب","first","english","query"
+  ],"sections":[
+   [1,1,"Worked example: Sahaab Skin Clinic"],
+   [13,2,"1. The query (version 1)"],
+   [28,2,"2. Query test (illustrative)"],
+   [39,2,"3. Sentiment test (design as in sentiment-test-design)"],
+   [53,2,"4. First report (one page)"],
+   [74,2,"5. What a senior notices"],
+   [83,2,"6. Choosing, as the example shows it"],
+   [95,2,"7. Traps in this example"]
+  ]}
+ ]}
+]}

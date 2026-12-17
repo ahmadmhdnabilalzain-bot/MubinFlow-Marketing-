@@ -6,6 +6,7 @@
     {"heading": "What changed and why", "key": "whatChangedAndWhy"},
     {"heading": "Work shipped", "key": "workShipped"},
     {"heading": "Rankings", "key": "rankings"},
+    {"heading": "Strands", "key": "strands"},
     {"heading": "Local and links", "key": "localAndLinks"},
     {"heading": "Method note", "key": "methodNote"}
   ],
@@ -70,6 +71,12 @@
         "minItems": 1,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema32"}
+      },
+      "strands": {
+        "minItems": 5,
+        "maxItems": 5,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema34"}
       },
       "localAndLinks": {
         "anyOf": [
@@ -189,7 +196,7 @@
           "dataSources": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema34"}
+            "items": {"$ref": "#/$defs/__schema35"}
           },
           "dateRange": {
             "type": "object",
@@ -244,6 +251,7 @@
       "whatChangedAndWhy",
       "workShipped",
       "rankings",
+      "strands",
       "localAndLinks",
       "methodNote"
     ],
@@ -524,7 +532,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -543,6 +556,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",
@@ -830,7 +844,62 @@
         "required": ["value", "unit"],
         "additionalProperties": false
       },
-      "__schema34": {"type": "string", "minLength": 1, "maxLength": 200}
+      "__schema34": {
+        "type": "object",
+        "properties": {
+          "strand": {
+            "type": "string",
+            "enum": ["SEO", "GEO", "AEO", "AIO", "SXO"]
+          },
+          "measure": {"type": "string", "minLength": 1, "maxLength": 160},
+          "thisMonth": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema25"},
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notKnown"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "lastMonth": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema25"},
+              {
+                "type": "object",
+                "properties": {
+                  "notKnown": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notKnown"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "source": {"type": "string", "minLength": 1, "maxLength": 200},
+          "reading": {"type": "string", "minLength": 1, "maxLength": 400}
+        },
+        "required": [
+          "strand",
+          "measure",
+          "thisMonth",
+          "lastMonth",
+          "source",
+          "reading"
+        ],
+        "additionalProperties": false
+      },
+      "__schema35": {"type": "string", "minLength": 1, "maxLength": 200}
     }
   }
 }

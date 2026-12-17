@@ -13,7 +13,8 @@ import { Flow, AnchorPool } from './lib/build-flow.mjs';
 import {
   habitLines, ownerLines, roleLines, routerLines,
 } from './lib/build-role.mjs';
-import { digestLines } from './lib/build-digest.mjs';
+import { coreLines, digestLines, hardRuleLines } from './lib/build-digest.mjs';
+import { INDEX_DIR, indexFiles } from './lib/knowledge-index.mjs';
 import { checkNotes } from './lib/build-notes.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
@@ -30,6 +31,14 @@ const GENERATED = [SHAPES, CATALOGUE];
 // The packs that hold the homes of facts: every agent has all five.
 export const HOME_PACKS = ['compliance', 'uae-market', 'measurement',
   'platform-specs', 'ecommerce'];
+// The shared website knowledge (LEDGER 4lp): held by every role on the
+// website path, whether or not its own pack links to it.
+export const WEBSITE_PACK = 'website-guide';
+export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
+  'copywriter', 'generation-specialist', 'web-developer',
+  'marketing-strategist', 'account-manager', 'client-onboarding',
+  'arabic-editor', 'cro-specialist', 'gulf-reader', 'operations-manager',
+  'project-manager', 'quality-reviewer', 'seo-specialist'];
 const BUILT_IN = ['read', 'glob', 'grep', 'web_search', 'web_fetch'];
 const NOT_LISTED = ['$schema'];
 
@@ -130,7 +139,8 @@ function sharedPacks(id, data, root) {
   const kinds = Object.fromEntries(Object.entries(data.packs)
     .map(([k, v]) => [k, v.kind]));
   const shared = [...new Set([...linkedPacks(root, id, kinds),
-    ...HOME_PACKS, SHAPES])];
+    ...HOME_PACKS, SHAPES,
+    ...(WEBSITE_ROLES.includes(id) ? [WEBSITE_PACK] : [])])];
   // An agent that holds the motion-design pack also gets the studio.
   if (id === 'motion-design' || shared.includes('motion-design')) {
     shared.push(CATALOGUE);
@@ -182,7 +192,7 @@ function fileText(id, data, ctx, root) {
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
-    ...digestLines(), ''];
+    ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
   return withStartLine(lines).join('\n');
 }
 
@@ -215,6 +225,18 @@ function shapeFiles(shapes) {
   return out;
 }
 
+const SKILL_LINE = /^ +- "?\.\.\/\.\.\/skills\/(\S+?)"?$/gm;
+
+// The packs the generated agent files list, for the knowledge index.
+function packsHeld(files) {
+  const held = new Set();
+  for (const [rel, text] of Object.entries(files)) {
+    if (!rel.startsWith('agents/')) continue;
+    for (const m of text.matchAll(SKILL_LINE)) held.add(m[1]);
+  }
+  return [...held].sort();
+}
+
 // Every generated file's text, keyed by its path from the root.
 export function generate(root, ctx) {
   const data = loadData(root);
@@ -226,6 +248,7 @@ export function generate(root, ctx) {
     if (data.packs[a.id]?.awaitingPack === true) continue;
     out[`agents/${a.id}/agent.md`] = fileText(a.id, data, ctx, root);
   }
+  Object.assign(out, indexFiles(root, packsHeld(out), out));
   for (const [rel, text] of Object.entries(out)) checkWidth(rel, text);
   return out;
 }
@@ -241,7 +264,7 @@ function listFiles(root, rel) {
 
 // Files in the generated folders that the generator does not write.
 function strays(root, wanted) {
-  return ['agents', SHAPES_DIR].flatMap((d) => listFiles(root, d))
+  return ['agents', SHAPES_DIR, INDEX_DIR].flatMap((d) => listFiles(root, d))
     .filter((f) => !wanted.includes(f));
 }
 

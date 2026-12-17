@@ -15,8 +15,9 @@ this file adds what a whole site needs.
 
 ## Inputs
 
-The `website-brief`, `website-concept`, `website-copy`,
-`website-visuals`, every `website-build` round with its reviews, the
+The `website-brief`, `website-concept`, `website-concept-pictures`,
+`website-copy`, `website-visuals`, `website-motion`, every
+`website-build` round with its reviews, the
 `qa-report`, the step records, the quote and the cost to date, the
 domain, hosting and tag lists, the old site's address list if one
 exists.

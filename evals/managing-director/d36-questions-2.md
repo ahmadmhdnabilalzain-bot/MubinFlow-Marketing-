@@ -49,7 +49,7 @@ File: playbooks/portfolio-management.
 
 ### QD36-md53 [expert]
 Q: What fixes price for a package?
-Key: Cost sheet times five; not matched to a competitor.
+Key: The owner's fixed price; not matched to a competitor.
 File: playbooks/pricing-and-packaging.
 
 ### QD36-md54 [selection]

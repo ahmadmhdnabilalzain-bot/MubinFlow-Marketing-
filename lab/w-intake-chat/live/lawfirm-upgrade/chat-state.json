@@ -1,0 +1,253 @@
+{
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "open",
+  "scenario": "upgrade",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Welcome, and thank you for ordering your website with us. I'd like to start by learning about you and your business. Could you tell me your name, what the business does, and who you hope the site will reach?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "I'm Khalid, managing partner at Al Suwaidi law firm in the UAE. We're a legal practice serving businesses and individuals, and we want the site to reach companies and families who need legal help here, in both Arabic and English speakers. Our current site is https://www.alsuwaidi.ae/.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. I've looked at your current site: it's English only, with about 378 pages and a contact form on 11 of them. You'd like Arabic and English both, so who will write or translate the Arabic text? And what is the main job you want the new site to do: bring in enquiries from companies and families, build trust, or something else? Last, how would you like us to reach you, by email, phone or WhatsApp?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Arabic first, please, so your team should handle the translation and writing. The main job is bringing in enquiries, with trust as a close second. Email is best for me, and I'll loop in my office manager.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. Email is noted, and we'll write the Arabic ourselves. Please send us the Arabic wording for the legal terms to check, if you have it. Next is your brand. Do you have a logo, colours and fonts that we should keep as they are? If you do, please upload the logo file here, or tell me to take them from the current site. And what email address should we use for you and your office manager?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Take the logo, colours and fonts from our current site, please. I don't have the original logo file to hand, so I'll check with my office manager. For email, use my address and hers; I'll send you both by tonight.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. We'll take the logo, colours and fonts from your current site and read them back to you to confirm. If your office manager finds the original logo file, send it and we'll use that instead. Your site has 378 pages, which is a lot for a law firm. Which sections matter most to you, for example practice areas, the team, news and articles, and contact? Is there older content you're happy to drop?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Practice areas and the team matter most, plus contact with a \"Book a consultation\" option. We now have three practice areas, led by corporate and commercial disputes, and two lawyers have left, so the bios and 2015 partner photos need replacing. Most of the old news and articles can go.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid, that is clear. We'll build around the three practice areas, led by corporate and commercial disputes, with a team section and a \"Book a consultation\" option. Most old news and articles will be dropped. For the team, will you send the current lawyers' bios and new photos, or should we draft the bios for you to approve? And who at the firm approves the work: you, your office manager, or both?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Please draft the bios, since two lawyers have left and the current ones are out of date. We'll send new photos once they're taken, as the 2015 ones are too old. I'll approve everything, and my office manager can sign off on the content too.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. We'll draft the bios for you and your office manager to approve, and we'll wait for the new photos. Now the technical side. Who holds the domain alsuwaidi.ae and the current hosting: your office, an IT person or the old web company? Please don't send any passwords. We'll ask for access through each platform's sharing screen later. Is there anything on the current site that must not break, such as page links people use, your email addresses on the domain, or Google ranking you rely on?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "The domain and hosting are held by an IT freelancer who set things up years ago, and he's hard to reach, so we may need help getting access. I'm not sure which email addresses run on the domain, so I'll check with my office manager. Please keep our current contact details and page links working during the move, as clients use them.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. We'll keep your contact details and page links working through the move. We'll also look for a way to reach the domain holder without passwords. Please send us the freelancer's name and contact details if you have them, and we'll prepare a short access request for you to pass on. Next is the legal wording. Your site has about 33 legal pages. Should we supply standard privacy, terms and cookies pages as a starting text for your lawyers to review, or will your firm supply its own? And your site links one social account. Should we keep it on the new site?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Our current site has no privacy page at all, so please supply standard privacy, terms and cookies text for our lawyers to review. The enquiry form must also warn that sending details does not create a lawyer-client relationship. I'll check on the social account with my office manager and let you know.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. We'll supply standard privacy, terms and cookies text for your lawyers to review. We make no claim that it complies with any rule. We'll put your wording on the enquiry form: sending details does not create a lawyer-client relationship. Your lawyers should approve that wording. Next is the brand. From your current site we'll take the logo, colours and fonts and read them back to you to confirm. If your office manager finds the original logo file, we'll use that instead. Do your professional rules limit what the site may say, for example about results, client names or advertising? Your lawyers can tell us if so.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "I'm not sure what the UAE rules allow, so I'll ask our lawyers to confirm before we publish anything. Please flag any limits on results, client names or advertising in your draft, and include the Arabic legal terms for them to check.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid. We'll include the Arabic of the privacy, terms and cookies text as a starting draft for your lawyers to check. It isn't legal advice, and we make no claim that it complies with any rule. We'll also mark in the draft every place where results, client names or advertising come up, so your lawyers can approve or remove each one before anything is published. One last point on the brand: will you confirm that we keep the logo, colours and fonts exactly as they appear on the live site, with no redesign? Also, could your office manager reply by Friday 18 December about the original logo file and which emails run on the domain?",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "client",
+      "text": "Yes, keep the logo, colours and fonts exactly as they are on the live site, no redesign. I'll pass the Friday 18 December deadline to my office manager today.",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Khalid, the brand is confirmed. To fix the page list, what are your three practice areas? Corporate and commercial disputes is the first. Can you send the freelancer's name and contact details by Friday 18 December? Without access to the domain and hosting we can't launch, so you are the owner of that step. After that I'll ask for dates for the photos, the lawyers' approval and the social account.",
+      "at": "2026-12-16T21:47:47.301Z"
+    }
+  ],
+  "floor": {
+    "site": {
+      "value": "https://www.alsuwaidi.ae/",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    "language": {
+      "value": "Arabic and English, Arabic first",
+      "at": "2026-12-16T21:47:47.301Z"
+    },
+    "contact": {
+      "value": "Khalid, managing partner, Al Suwaidi law firm; email preferred (his and office manager's addresses to follow by tonight)",
+      "at": "2026-12-16T21:47:47.301Z"
+    }
+  },
+  "brief": {
+    "Business": "Al Suwaidi law firm (site title: Alsuwaidi & Company, Dubai), UAE. Legal practice for businesses and individuals. Contact: Khalid, managing partner.",
+    "Audience": "Companies and families needing legal help in the UAE; Arabic and English speakers.",
+    "Scenario": "Upgrade of https://www.alsuwaidi.ae/. Survey: 378 pages (12 read), English only, home page 1529 words, 33 legal pages found, 11 pages with a form, 1 linked social account.",
+    "Languages": "Arabic and English, Arabic first. The agency writes and translates the Arabic. The site is English only today.",
+    "Open": "Pages to keep (378 is large), text keep or replace, brand source, legal pages (33 found: who drafts or holds rights), social account kept, what must not break (links, ranking, email), domain/hosting holder (no passwords), email address.",
+    "Site goal": "Main job: bring in enquiries. Second: build trust.",
+    "Contact and approval": "Email. Khalid sends his and the office manager's addresses by tonight, 2026-12-16. Khalid approves everything; the office manager may also sign off content.",
+    "Brand": "Logo, colours and fonts kept exactly as on the live site, no redesign. Confirmed by Khalid 2026-12-16. If the office manager finds the original logo file, it replaces the site copy.",
+    "Open items (client checks)": "Office manager: original logo file and which emails run on the domain, by 2026-12-18 (agreed in chat). Khalid: both email addresses by tonight 2026-12-16; freelancer's contact details; new photos; social account decision; lawyers' approval of legal text and form notice. Dates for the last four to agree.",
+    "Pages and features": "Three practice areas, led by corporate and commercial disputes; team; contact with a 'Book a consultation' option. Most old news and articles dropped (exact list to confirm at concept stage). Enquiry form carries a notice that sending details does not create a lawyer-client relationship; wording approved by the firm's lawyers.",
+    "Content to replace": "Two lawyers have left: their bios are removed. The agency drafts the current lawyers' bios for client approval. The 2015 partner photos are replaced by new photos the client sends once taken (date to agree).",
+    "Domain and hosting": "Held by an IT freelancer, hard to reach. No passwords taken; access via each platform's sharing screen. Owner: Khalid sends the freelancer's name and contact details by 2026-12-18 (asked, awaiting confirmation). The agency prepares the access request for Khalid to pass on. If the freelancer cannot be reached, the agency will help Khalid with the registry route. Launch cannot happen without this access.",
+    "Must not break": "Contact details and page links keep working through the move (redirects). Which email addresses run on the domain is unknown: office manager checks by 2026-12-18.",
+    "Legal pages": "Agency supplies standard privacy, terms and cookies text in Arabic and English as a starting draft for the firm's lawyers to check; no legal advice, no compliance claim. Khalid says the live site has no privacy page, yet 33 legal pages were found: the agency reviews them and sends Khalid the list; Khalid decides what happens to them. Lawyers' approval date: to be asked.",
+    "Profession rules": "Client unsure what UAE rules allow on results, client names and advertising. The firm's lawyers confirm before anything is published. The agency flags each spot in the draft.",
+    "Content": "Two lawyers have left: their bios are removed. The agency drafts the current lawyers' bios for client approval. The 2015 partner photos are replaced by new photos the client sends once taken (date to agree).",
+    "Social account": "One account linked from the live site. Khalid checks with the office manager whether to keep it; date to be asked.",
+    "Pages wanted": "Home; practice areas (three: 1 corporate and commercial disputes, 2 and 3 NOT YET NAMED, asked of Khalid); team; contact with a 'Book a consultation' option; privacy, terms and cookies. Most old news and articles dropped. Pages to keep from the 378: the agency proposes the list at concept stage for Khalid to approve.",
+    "Enquiry form": "Notice: sending details does not create a lawyer-client relationship. Wording approved by the firm's lawyers.",
+    "Team content": "Two lawyers left: their bios removed. The agency drafts the current lawyers' bios for approval by Khalid and the office manager. New photos replace the 2015 ones; Khalid sends them once taken, date to be asked.",
+    "Open items (who checks, by when)": "Khalid: both email addresses, 2026-12-16; freelancer contact, 2026-12-18 (proposed); names of practice areas 2 and 3, this chat. Office manager: original logo file and domain email list, 2026-12-18 (agreed). Still to date: photos, lawyers' bios approval, lawyers' approval of legal text and form notice, social account decision, outcome of the 33 legal pages."
+  },
+  "briefVersion": 11,
+  "uploads": [],
+  "brandSource": {
+    "source": "existing",
+    "logo": "Taken from the live site; original file to be checked by the office manager by 2026-12-18 and used instead if found",
+    "colours": [
+      "As on the live site, unchanged"
+    ],
+    "fonts": [
+      "As on the live site, unchanged"
+    ],
+    "tone": "Professional law firm, as on the current site",
+    "confirmedByClient": true
+  },
+  "study": {
+    "read": true,
+    "address": "https://www.alsuwaidi.ae/",
+    "at": "2026-12-16T21:47:47.301Z",
+    "pages": 378,
+    "pagesRead": 12,
+    "languages": [
+      "en"
+    ],
+    "byKind": [
+      {
+        "kind": "home",
+        "of": 1,
+        "read": 1
+      },
+      {
+        "kind": "service",
+        "of": 4,
+        "read": 4
+      },
+      {
+        "kind": "about",
+        "of": 28,
+        "read": 7
+      },
+      {
+        "kind": "guide",
+        "of": 29,
+        "read": 0
+      },
+      {
+        "kind": "other",
+        "of": 283,
+        "read": 0
+      },
+      {
+        "kind": "legal",
+        "of": 33,
+        "read": 0
+      }
+    ],
+    "homeTitle": "Leading Law Firm in Dubai, UAE | Alsuwaidi & Company",
+    "homeWords": 1529,
+    "homeHeadings": [
+      "Alsuwaidi & Company Secures Cancellation of Infringing “Police” Trademarks in UAE",
+      "We want to see you grow",
+      "Our People",
+      "Providers of solutions. Engineers of legal certainty. Creators of client value.",
+      "Make Your Move Love Your Career",
+      "Testimonials"
+    ],
+    "linkedAccounts": 1,
+    "findings": [
+      {
+        "id": "text-plan",
+        "fact": "The site has 378 pages (12 read), in en; its home page is \"Leading Law Firm in Dubai, UAE | Alsuwaidi & Company\" with 1529 words."
+      },
+      {
+        "id": "legal-pages",
+        "fact": "33 legal page(s) found."
+      },
+      {
+        "id": "languages",
+        "fact": "The site's languages are en."
+      },
+      {
+        "id": "contact-form",
+        "fact": "11 page(s) carry a form."
+      },
+      {
+        "id": "accounts",
+        "fact": "1 social account(s) are linked from the site."
+      }
+    ]
+  },
+  "review": {
+    "enough": false,
+    "gaps": [
+      "Pages wanted are not fully stated: it says three practice areas but names only one (corporate and commercial disputes). The other two are missing. The brief also lists \"pages to keep\" as open, and the news and articles list is deferred. The creative director and developer need the named page list.",
+      "Domain and hosting access has no owner and no date. The freelancer's contact details are \"date to agree\", and the freelancer is hard to reach. The developer cannot build or launch without access, so this needs a named checker and a deadline.",
+      "Several open items that block content have no deadline: the lawyers' approval of the legal text and form notice, the new photos, the current lawyers' bios, and what happens to the 33 legal pages found against the client's claim of no privacy page. Each needs a named checker and a date."
+    ],
+    "later": [
+      "Social account keep or drop decision (date to agree).",
+      "Which email addresses run on the domain (office manager, by 2026-12-18; already dated).",
+      "Original logo file (office manager, by 2026-12-18; the site copy works meanwhile).",
+      "Khalid's and the office manager's email addresses (due tonight).",
+      "Survey read only 12 of 378 pages, so confirm the page inventory later.",
+      "UAE profession-rule flags on results and client names are handled by the firm's lawyers before publishing.",
+      "The Open line still lists brand source as open although the Brand line confirms it. Tidy this up."
+    ],
+    "by": "account-manager",
+    "briefVersion": 10,
+    "scenario": "upgrade",
+    "at": "2026-12-16T21:47:47.301Z"
+  },
+  "ready": false,
+  "startedAt": "2026-12-16T21:47:47.301Z"
+}

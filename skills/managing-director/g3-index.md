@@ -6,7 +6,7 @@ Read for: the way in to everything added by unit G3 (4gs, 4gt, 4gx).
 Each method has a rule, a starting point, when to depart and the trap,
 and each file ends with a "Choosing" part: which brief the option fits,
 which it does not, and why. The agency's standing rules bind them all:
-price is the sheet x 5, no discount, payment in advance is final, one
+price is the owner's fixed price, no discount, payment in advance is final, one
 revision round, nothing goes to the owner. Law is described as practice
 and checked against the official source of the day; the agency's
 adviser confirms; no claim of compliance is made.

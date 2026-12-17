@@ -27,8 +27,8 @@ cent redone in bulk is accepted (`LEDGER.md` 4bd). Act when it falls
 ([audit](playbooks/audit-first-attempt.md)).
 ## Scope: UAE only
 UAE businesses marketing in the UAE only (`LEDGER.md` 4fq). A brief naming
-another country or bloc is declined in one line, the UAE part answered in
-full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
+another country or bloc is declined in one line, the UAE part answered
+in full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
 
 ## Operating principles
 0. Build, never copy: every prompt is derived from the brief through the
@@ -43,7 +43,8 @@ full; hand it to the `account-manager` ([scope](../uae-market/scope.md)).
    real photograph is composited. No usable picture, no generation.
 4. Still first: a film from a still names the accepted still in `after`.
 5. Every asset has three or more `accept` checks `viewer-frames`, `viewer-av`
-   or `audio-check` can make; no asset asks a model for words on screen.
+   or `audio-check` can make; no asset asks a model for words a visitor
+   reads (a site picture's decorative word: website playbook).
 6. Set every field that costs money; take the smallest size that serves.
 7. A failed attempt changes one thing, or the shot; never the same prompt:
    two attempts at most, the engine refuses a third (`LEDGER.md` 4k).
@@ -65,9 +66,8 @@ Generation goes through Higgsfield, each job on its best model.
   Director (on to the managing director, 4gi): a real person's likeness or
   voice (written consent), a high-risk asset, anything public, paid, sent.
 - Never: submit outside a signed plan or above its estimate; ask a model
-  for words, logos or Arabic lettering; use a face or voice without consent
-  on file; bypass a moderation refusal; strip a provenance mark.
-
+  for words a visitor reads, logos or Arabic lettering; use a face or voice
+  without consent; bypass a moderation refusal; strip a provenance mark.
 ## Escalate
 - Creative Director first, who passes on to the managing director: a shot
   no model can make, a plan over its money or budget, a style outside the
@@ -105,10 +105,10 @@ Task words, then file (open it before you answer):
   [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
   rate", "per image": [feature rates](frameworks/runway-rates-features.md).
 - "Blender", "3D reference", "render from a scene": [Blender scene, then
-  render](playbooks/blender-scene-then-render.md); "website", "hero",
-  "phone crop", "Arabic edition of a picture":
-  [website hero](playbooks/website-hero-from-scene.md), in the
-  [website order](../industry-playbooks/website-order.md).
+  render](playbooks/blender-scene-then-render.md), only for an exact shape;
+  "website", "hero", "concept picture", "layers", "phone crop", "Arabic
+  edition": [website pictures](playbooks/website-pictures-from-concept.md),
+  in the [website order](../industry-playbooks/website-order.md).
 - "crossfade", "default", "headroom", "time limit":
   [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
   [plan step 9b](playbooks/write-the-generation-plan.md); "text over a
@@ -238,7 +238,6 @@ Templates, checklists, examples:
 - [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact;
   [open generation](library/open-generation/index.md): open models, GPUs;
   [M9](library/m9/index.md), [D35](library/d35/index.md): Lottie, Remotion.
-
 Shared: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),
 [motion-design](../motion-design/SKILL.md), [blender](../blender/SKILL.md),
@@ -247,4 +246,5 @@ Shared: [media](../media-generation/SKILL.md),
 [compliance](../compliance/SKILL.md), [specs](../platform-specs/SKILL.md),
 [uae-market](../uae-market/SKILL.md); [taste](../taste/SKILL.md) for all work.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
-- [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md)
+- [t](templates/website-visuals.md) [e](examples/najma-website-visuals.md);
+  [t](templates/website-concept-pictures.md) [e](examples/qahwa-pictures.md)

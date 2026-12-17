@@ -64,6 +64,7 @@
         "type": "object",
         "properties": {
           "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "headlineBinding": {"type": "string", "const": "advisory"},
           "repeatingDevice": {
             "type": "string",
             "minLength": 1,
@@ -542,7 +543,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -561,6 +567,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",

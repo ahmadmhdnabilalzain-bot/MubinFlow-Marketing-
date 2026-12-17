@@ -1,6 +1,7 @@
 // RunPod: a Secure Cloud pod for one edit. The key is added by the
 // network on api.runpod.io; nothing here sends one.
 import gpuData from "../data/gpus.json";
+import { gatedFetch } from "../../../tools/lib/usage.mjs";
 import type { Http } from "./gateway";
 
 export type Gpu = { id: string; gb: number; usdPerHour: number };
@@ -25,7 +26,7 @@ type Made = { id: string; cost?: number; gpu?: { id?: string } };
  * turn, until one is given. A refused request stops at once. */
 export async function startPod(s: PodSpec): Promise<Pod> {
   const gpus = s.gpus ?? cheapest();
-  const http = s.http ?? fetch;
+  const http = s.http ?? gatedFetch;
   const tried: string[] = [];
   for (const g of gpus) {
     const r = await http(`${s.base ?? RUNPOD}/pods`, { method: "POST",
@@ -50,7 +51,7 @@ export async function startPod(s: PodSpec): Promise<Pod> {
 
 /** Ends the pod; a pod already gone is a success. */
 export async function terminatePod(id: string, base = RUNPOD,
-  http: Http = fetch): Promise<void> {
+  http: Http = gatedFetch): Promise<void> {
   const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
   if (!r.ok && r.status !== 404) throw new Error(
     `terminate pod ${id}: ${r.status}`);

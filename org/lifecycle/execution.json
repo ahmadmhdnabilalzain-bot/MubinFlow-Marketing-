@@ -26,8 +26,19 @@
       "needs": [
         { "artifact": "website-copy", "status": "signed-off" },
         { "artifact": "website-visuals", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
+        { "artifact": "website-design", "status": "signed-off" },
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "website-brief", "status": "signed-off",
+          "clientApproved": true },
+        { "artifact": "website-motion-choice", "status": "signed-off",
+          "clientApproved": true }
       ],
+      "needsWhen": [
+        { "artifact": "website-motion", "status": "signed-off",
+          "when": "the client chose 3D or animated",
+          "whenId": "motion-is-moving", "holdsWhen": "client" }
+      ],
+      "needsPaid": true,
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -36,8 +47,10 @@
     "website-launch": {
       "needs": [
         { "artifact": "website-build", "status": "signed-off" },
-        { "artifact": "qa-report", "status": "signed-off" }
+        { "artifact": "qa-report", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
+      "needsRecords": ["hosting-record", "final-approval", "live-check"],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
@@ -111,7 +124,8 @@
     "seo-change-set": {
       "needs": [
         { "artifact": "seo-audit", "status": "signed-off" },
-        { "artifact": "keyword-map", "status": "signed-off" }
+        { "artifact": "keyword-map", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "cadence": "monthly",
       "clientApproval": "none",
@@ -146,7 +160,8 @@
     "campaign-build": {
       "needs": [
         { "artifact": "paid-media-plan", "status": "signed-off" },
-        { "artifact": "copy-deliverable", "status": "signed-off" }
+        { "artifact": "copy-deliverable", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -235,7 +250,8 @@
     "landing-page-build": {
       "needs": [
         { "artifact": "landing-page-spec", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" }
+        { "artifact": "measurement-plan", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {
@@ -295,7 +311,8 @@
       "needs": [
         { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "lifecycle-map", "status": "signed-off" }
+        { "artifact": "lifecycle-map", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "needsWhen": [
         {

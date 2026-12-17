@@ -1,0 +1,1690 @@
+{"pack":"logo-designer","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"b27d4dd394",
+   "tags":[
+   "mark","reading","frameworks","logo","playbooks","file","arabic",
+   "routes"
+  ],"sections":[
+   [17,1,"Logo and Identity Designer"],
+   [19,2,"Role in brief"],
+   [34,2,"The studied library"],
+   [43,2,"The method"],
+   [55,2,"Operating principles"],
+   [97,2,"Definition of done"],
+   [108,2,"Acting alone"],
+   [129,2,"Escalate"],
+   [144,2,"Router"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"1468d121ee",
+   "tags":[
+   "supports","https","published","publisher","retrieved","tier","title",
+   "wikipedia"
+  ],"sections":[
+   [1,1,"Sources"],
+   [8,2,"S1"],
+   [17,2,"S2"],
+   [26,2,"S3"],
+   [35,2,"S4"],
+   [44,2,"S5"],
+   [53,2,"S6"],
+   [62,2,"S7"],
+   [71,2,"S8"],
+   [80,2,"S9"],
+   [89,2,"S10"],
+   [98,2,"S11"],
+   [107,2,"S12"],
+   [116,2,"S13"],
+   [125,2,"S14"],
+   [134,2,"S15"],
+   [143,2,"S16"],
+   [152,2,"S17"],
+   [161,2,"S18"],
+   [171,2,"S19"],
+   [181,2,"S20"],
+   [191,2,"S21"],
+   [201,2,"S22"],
+   [211,2,"S23"],
+   [221,2,"S24"],
+   [231,2,"S25"],
+   [240,2,"S26"],
+   [250,2,"S27"],
+   [260,2,"S28"],
+   [269,2,"S29"],
+   [281,2,"S30"],
+   [293,2,"S31"],
+   [305,2,"S32"],
+   [317,2,"S33"],
+   [329,2,"S34"],
+   [341,2,"S35"],
+   [352,2,"S36"],
+   [363,2,"S39"],
+   [373,2,"S40"],
+   [383,2,"S41"],
+   [394,2,"S8200"],
+   [404,2,"S8201"],
+   [414,2,"S8202"],
+   [424,2,"S8203"],
+   [434,2,"S8204"],
+   [444,2,"S8205"],
+   [453,2,"S8206"],
+   [463,2,"S8207"],
+   [472,2,"S8208"],
+   [482,2,"S8209"],
+   [492,2,"S8210"],
+   [503,2,"S8211"],
+   [514,2,"S8212"],
+   [524,2,"S8213"],
+   [535,2,"S8214"],
+   [546,2,"S8215"],
+   [557,2,"S8216"],
+   [567,2,"S8217"],
+   [576,2,"S8218"],
+   [586,2,"S8219"],
+   [597,2,"S8220"],
+   [606,2,"S8300"],
+   [616,2,"S8301"],
+   [625,2,"S8302"],
+   [634,2,"S8303"],
+   [643,2,"S8304"],
+   [652,2,"S8305"],
+   [663,2,"S8306"],
+   [672,2,"S8307"],
+   [683,2,"S8308"],
+   [694,2,"S8309"],
+   [703,2,"S8310"],
+   [712,2,"S8311"],
+   [720,2,"S8312"],
+   [729,2,"S8313"],
+   [738,2,"S8314"],
+   [747,2,"S8315"],
+   [756,2,"S8316"],
+   [765,2,"S8317"],
+   [774,2,"S8318"],
+   [782,2,"S8319"],
+   [790,2,"S8320"],
+   [801,2,"S8321"],
+   [811,2,"S8322"],
+   [820,2,"S11400"],
+   [830,2,"S11401"],
+   [839,2,"S11402"],
+   [848,2,"S11403"],
+   [857,2,"S11404"],
+   [866,2,"S11405"],
+   [875,2,"S11406"],
+   [888,2,"S11407"],
+   [900,2,"S11408"],
+   [910,2,"S11409"],
+   [921,2,"S11410"],
+   [931,2,"S11411"],
+   [941,2,"S11412"],
+   [952,2,"S11413"],
+   [963,2,"S11414"],
+   [972,2,"S11415"],
+   [981,2,"S11416"],
+   [990,2,"S11417"],
+   [999,2,"S11418"],
+   [1008,2,"S13400"],
+   [1018,2,"S13401"],
+   [1028,2,"S13402"],
+   [1038,2,"S13403"],
+   [1047,2,"S13404"],
+   [1057,2,"S13405"],
+   [1067,2,"S13406"],
+   [1076,2,"S13407"],
+   [1086,2,"S13408"],
+   [1095,2,"S13409"],
+   [1106,2,"S15200"],
+   [1118,2,"S15201"],
+   [1128,2,"S15202"],
+   [1138,2,"S15203"],
+   [1148,2,"S15204"],
+   [1158,2,"S15205"],
+   [1168,2,"S15206"],
+   [1181,2,"S15207"],
+   [1193,2,"S15208"],
+   [1204,2,"S15209"],
+   [1215,2,"S15210"],
+   [1226,2,"S15211"],
+   [1238,2,"S17300"],
+   [1249,2,"S17301"],
+   [1259,2,"S17302"],
+   [1268,2,"S17303"],
+   [1278,2,"S17304"],
+   [1288,2,"S17305"],
+   [1307,2,"S17306"],
+   [1320,2,"S19100"],
+   [1331,2,"S19101"],
+   [1341,2,"S19102"],
+   [1351,2,"S19103"],
+   [1361,2,"S19104"],
+   [1370,2,"S19105"],
+   [1380,2,"S19106"],
+   [1392,2,"S19107"],
+   [1403,2,"S19108"],
+   [1413,2,"S19109"],
+   [1425,2,"S19110"],
+   [1436,2,"S19111"],
+   [1446,2,"S19112"],
+   [1456,2,"S19113"],
+   [1467,2,"S19114"],
+   [1477,2,"S19115"],
+   [1488,2,"S19116"],
+   [1501,2,"S19117"],
+   [1513,2,"S19118"],
+   [1524,2,"S19119"],
+   [1539,2,"S19120"],
+   [1550,2,"S20504"],
+   [1564,2,"S38200"],
+   [1576,2,"S38201"],
+   [1588,2,"S38202"],
+   [1601,2,"S38203"],
+   [1618,2,"S38204"]
+  ]},
+  {"file":
+   "tools.md",
+   "hash":"c533fb1333",
+   "tags":[
+   "read","page","marked","arabic","icons","colour","favicon","file"
+  ],"sections":[
+   [1,1,"Tools"],
+   [9,2,"The brand kit (packages/brand-kit)"],
+   [26,2,"Ghostscript"],
+   [33,2,"The web reader"],
+   [40,2,"Model reads"],
+   [49,2,"Editable masters and outside tools"],
+   [56,2,"Web and platform references"],
+   [61,2,"The vector kit (packages/vector-kit)"],
+   [78,2,"What the vendors say, read 14 Dec 2026"],
+   [89,2,"Choosing a tool, by the job"],
+   [101,2,"More traps"]
+  ]},
+  {"file":
+   "uae.md",
+   "hash":"7c8c161556",
+   "tags":[
+   "marks","read","arabic","digits","names","second","client's","page"
+  ],"sections":[
+   [1,1,"The UAE angle for the logo designer"],
+   [11,2,"Scripts and names"],
+   [24,2,"Signs and surfaces"],
+   [34,2,"Register and sensitivity"],
+   [44,2,"Seasons"],
+   [52,2,"Trade marks"],
+   [60,2,"What the issuing bodies and standards say, read 14 Dec …"],
+   [79,2,"Choosing, by kind of UAE job"],
+   [93,2,"More traps"]
+  ]}
+ ]},
+ {"dir":"checklists","files":[
+  {"file":
+   "pre-handoff.md",
+   "hash":"a8e1f2cfdd",
+   "tags":[
+   "lines","check","every","list","mark","sheet","arabic","idea"
+  ],"sections":[
+   [1,1,"Checklist: before the logo goes to the Creative Director"],
+   [5,2,"The brief and the field"],
+   [13,2,"The idea"],
+   [25,2,"The routes"],
+   [37,2,"Words and rights"],
+   [53,2,"After signing"]
+  ]},
+  {"file":
+   "review-check.md",
+   "hash":"54b4b9620b",
+   "tags":[
+   "arabic","mark","sheet","fails","sizes","test","blurred","checked"
+  ],"sections":[
+   [1,1,"Checklist: reviewing a logo made by another hand"],
+   [10,2,"Idea"],
+   [18,2,"Craft"],
+   [25,2,"Tests"],
+   [33,2,"Arabic"],
+   [42,2,"Process"],
+   [53,2,"Honesty"]
+  ]}
+ ]},
+ {"dir":"examples","files":[
+  {"file":
+   "hasad-challenge.md",
+   "hash":"105d478a6b",
+   "tags":[
+   "mark","record","idea","change","colour","letter","print","reply"
+  ],"sections":[
+   [1,1,"Worked example: a delivered mark is challenged"],
+   [14,2,"Reply tonight"],
+   [33,2,"The facts from the record"],
+   [47,2,"Gap analysis (from the template)"],
+   [58,2,"One idea found in the word"],
+   [71,2,"Before 10:00"],
+   [80,2,"Sent on"]
+  ]},
+  {"file":
+   "rimal-logo-routes.md",
+   "hash":"7916dda2a4",
+   "tags":[
+   "arabic","names","marks","grain","route","form","sheet","colour"
+  ],"sections":[
+   [1,1,"Logo routes (logo-routes)"],
+   [16,2,"Search before drawing"],
+   [64,2,"Built and dropped"],
+   [70,2,"Routes"],
+   [111,2,"Check plan"],
+   [121,2,"Choice"],
+   [129,2,"Open items"],
+   [136,2,"Hand-off"]
+  ]},
+  {"file":
+   "tamar-logo-brief.md",
+   "hash":"a9d7430630",
+   "tags":[
+   "mark","bakery","fictional","arabic","avoid","learn","client","pixels"
+  ],"sections":[
+   [1,1,"Logo brief (logo-brief)"],
+   [11,2,"The business"],
+   [16,2,"Names"],
+   [22,2,"Where the mark is used"],
+   [28,2,"Reference marks"],
+   [43,2,"Colours the client owns"],
+   [47,2,"Constraints"],
+   [52,2,"Arabic"],
+   [59,2,"Check plan"],
+   [64,2,"Trade mark note"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
+  ]},
+  {"file":
+   "tamar-logo-routes.md",
+   "hash":"0b716176e2",
+   "tags":[
+   "read","stamp","built","colours","date","holds","pixels","loaf"
+  ],"sections":[
+   [1,1,"Logo routes (logo-routes)"],
+   [11,2,"Search before drawing"],
+   [17,2,"Built and dropped"],
+   [23,2,"Routes"],
+   [40,2,"Check plan"],
+   [46,2,"Choice"],
+   [50,2,"Open items"],
+   [56,2,"Hand-off"]
+  ]},
+  {"file":
+   "tharwa-logo-routes.md",
+   "hash":"6385ff6fd5",
+   "tags":[
+   "arabic","marks","route","gold","monogram","revision","sharing",
+   "tested"
+  ],"sections":[
+   [1,1,"Logo routes (logo-routes)"],
+   [16,2,"Search before drawing"],
+   [29,2,"Built and dropped"],
+   [35,2,"Routes"],
+   [59,2,"Check plan"],
+   [65,2,"Choice"],
+   [73,2,"Open items"],
+   [80,2,"Hand-off"]
+  ]}
+ ]},
+ {"dir":"frameworks","files":[
+  {"file":
+   "app-icon-spec.md",
+   "hash":"25b647212d",
+   "tags":[
+   "maskable","android","circle","marks","square","file","check","icon"
+  ],"sections":[
+   [1,1,"Framework: the app icon spec, mask preview and device c…"],
+   [5,2,"When to use"],
+   [12,2,"The numbers"],
+   [37,2,"The check, in order"],
+   [62,2,"Worked case"],
+   [72,2,"Failure modes"]
+  ]},
+  {"file":
+   "arabic-calligraphic-styles.md",
+   "hash":"e6ed652f0c",
+   "tags":[
+   "hand","judgment","small","kufic","arabic","size","naskh","name"
+  ],"sections":[
+   [1,1,"Framework: Arabic calligraphic styles for marks"],
+   [5,2,"When to use"],
+   [13,2,"The five hands"],
+   [64,2,"How"],
+   [83,2,"Stem against the Latin"],
+   [90,2,"Quick choice table [judgment]"],
+   [101,2,"Worked mini-example"],
+   [108,2,"Failure modes"],
+   [117,2,"More the sources say, read 14 Dec 2026"],
+   [133,2,"Choosing"],
+   [149,2,"More traps"]
+  ]},
+  {"file":
+   "arabic-latin-matching.md",
+   "hash":"dfbefeebfb",
+   "tags":[
+   "arabic","latin","baseline","joined","matching","stem","line","lockup"
+  ],"sections":[
+   [1,1,"Framework: matching Arabic and Latin in a mark"],
+   [5,2,"When to use"],
+   [12,2,"The matching terms"],
+   [25,2,"How"],
+   [58,2,"What the layout standard adds, read 14 Dec 2026"],
+   [69,2,"Choosing"],
+   [80,2,"Worked mini-example"],
+   [88,2,"Failure modes"]
+  ]},
+  {"file":
+   "arabic-latin-pairing.md",
+   "hash":"7cdb47d161",
+   "tags":[
+   "arabic","latin","pairing","match","marks","name","contrast","modern"
+  ],"sections":[
+   [1,1,"Framework: Arabic and Latin marks together"],
+   [5,2,"When to use"],
+   [12,2,"How"],
+   [50,2,"One pairing per use [judgment]"],
+   [71,2,"Register by sector [judgment]"],
+   [92,2,"The check, as a stage (LEDGER.md 4cx)"],
+   [103,2,"Worked mini-example"],
+   [108,2,"Failure modes"],
+   [115,2,"What the sources add, read 14 Dec 2026"],
+   [130,2,"Decision rule by the brief"],
+   [142,2,"Traps"],
+   [151,2,"Choosing"]
+  ]},
+  {"file":
+   "arabic-lettering.md",
+   "hash":"d7337e0a00",
+   "tags":[
+   "lettering","join","forms","drawing","dots","wording","drawn","lines"
+  ],"sections":[
+   [1,1,"Framework: drawing an Arabic wordmark, not setting stoc…"],
+   [5,2,"When to use"],
+   [15,2,"What the sources read support"],
+   [39,2,"How"],
+   [102,2,"Worked mini-example"],
+   [111,2,"Failure modes"],
+   [121,2,"More the sources say, read 14 Dec 2026"],
+   [136,2,"Method the best specialists use"],
+   [147,2,"Traps"],
+   [156,2,"Choosing"]
+  ]},
+  {"file":
+   "beyond-the-literal.md",
+   "hash":"0ecd9775d5",
+   "tags":[
+   "ideas","questions","meaning","names","line","literal","draw","mark"
+  ],"sections":[
+   [1,1,"Framework: ideas that are not literal"],
+   [5,2,"When to use"],
+   [17,2,"Six questions that move an idea off the product"],
+   [44,2,"The literal test"],
+   [55,2,"When the literal mark is right"],
+   [68,2,"Worked mini-example"],
+   [84,2,"Failure modes"],
+   [93,2,"What the sources add, read 14 Dec 2026"],
+   [107,2,"Method"],
+   [117,2,"Traps"],
+   [127,2,"Choosing"]
+  ]},
+  {"file":
+   "bilingual-lockup-small.md",
+   "hash":"5960294da2",
+   "tags":[
+   "lockup","arabic","names","latin","small","stem","wide","side"
+  ],"sections":[
+   [1,1,"Framework: the bilingual lockup that holds at 80 px wide"],
+   [5,2,"When to use"],
+   [13,2,"The two lockups"],
+   [24,2,"Rules"],
+   [49,2,"The measured checks"],
+   [70,2,"Worked mini-example"],
+   [78,2,"Failure modes"],
+   [86,2,"What the standards add, read 14 Dec 2026"],
+   [105,2,"Methods the best specialists use"],
+   [117,2,"Traps"],
+   [125,2,"Choosing"]
+  ]},
+  {"file":
+   "brand-architecture.md",
+   "hash":"c0becd94ba",
+   "tags":[
+   "companies","mark","name","group","brand","group's","form","patterns"
+  ],"sections":[
+   [1,1,"Framework: master brand and endorsement grammar"],
+   [5,2,"When to use"],
+   [13,2,"The three patterns"],
+   [36,2,"Compact forms for long names"],
+   [56,2,"Near-identical names"],
+   [73,2,"An old mark owned by another company"],
+   [90,2,"Worked mini-example"],
+   [99,2,"Failure modes"],
+   [106,2,"What the sources add, read 14 Dec 2026"],
+   [122,2,"Decision rule by the group"],
+   [135,2,"Traps"],
+   [147,2,"Choosing"]
+  ]},
+  {"file":
+   "brief-and-routes-fields.md",
+   "hash":"37095709ee",
+   "tags":[
+   "three","marks","names","arabic","list","fields","line","route"
+  ],"sections":[
+   [1,1,"Framework: the fields of logo-brief and logo-routes"],
+   [5,2,"When to use"],
+   [14,2,"logo-brief"],
+   [39,2,"logo-routes"],
+   [65,2,"Worked mini-example"],
+   [72,2,"Numbers"],
+   [77,2,"Failure modes"],
+   [85,2,"Choosing"],
+   [98,2,"Traps"],
+   [105,2,"What the sources add, read 14 Dec 2026"]
+  ]},
+  {"file":
+   "check-plan.md",
+   "hash":"e8b6d688d1",
+   "tags":[
+   "check","file","plan","against","bimi","date","mark","sheet"
+  ],"sections":[
+   [1,1,"The check plan: what will be checked, how, against whic…"],
+   [5,2,"When to use it"],
+   [14,2,"The plan is a table"],
+   [35,2,"The check, in order"],
+   [59,2,"Worked case"],
+   [79,2,"Facts owned by other packs"],
+   [94,2,"Before any DNS change (BIMI)"],
+   [121,2,"Traps"]
+  ]},
+  {"file":
+   "colour-and-print.md",
+   "hash":"437f2da8db",
+   "tags":[
+   "colour","cmyk","print","sign","spot","film","swatch","pantone"
+  ],"sections":[
+   [1,1,"Framework: colour and print references"],
+   [5,2,"When to use"],
+   [10,2,"Rules"],
+   [29,2,"One brand colour on vinyl"],
+   [43,2,"Spot to process (CMYK) matching"],
+   [55,2,"PDF/X in one paragraph"],
+   [66,2,"Reading attempts, 14 Dec 2026"],
+   [72,2,"Choosing"],
+   [85,2,"How"],
+   [94,2,"Worked mini-example"],
+   [99,2,"Failure modes"]
+  ]},
+  {"file":
+   "construction-and-grids.md",
+   "hash":"282ab5a5cf",
+   "tags":[
+   "grids","unit","mark","square","judgment","circle","whole","node"
+  ],"sections":[
+   [1,1,"Framework: construction and grids"],
+   [5,2,"When to use"],
+   [13,2,"How"],
+   [50,2,"Sizes of the construction"],
+   [61,2,"Worked mini-example"],
+   [70,2,"Numbers"],
+   [75,2,"Failure modes"],
+   [82,2,"Vendor grids, read 14 Dec 2026"],
+   [98,2,"Methods the best specialists use"],
+   [110,2,"Traps"],
+   [117,2,"Choosing"]
+  ]},
+  {"file":
+   "earlier-marks-and-missed-sightings.md",
+   "hash":"4ac0cc8a9b",
+   "tags":[
+   "marks","trade","status","listed","picture","sheet","tier","ranked"
+  ],"sections":[
+   [1,1,"Framework: earlier marks and missed sightings"],
+   [5,2,"When to use"],
+   [17,2,"Ranking earlier marks, status known or not [judgment]"],
+   [52,2,"Owning a missed sighting"],
+   [82,2,"Choosing"],
+   [94,2,"What the issuing bodies say, read 14 Dec 2026"],
+   [101,2,"More traps"]
+  ]},
+  {"file":
+   "file-matrix.md",
+   "hash":"814d0bbabe",
+   "tags":[
+   "file","icon","maskable","colour","manifest","every","list","marked"
+  ],"sections":[
+   [1,1,"Framework: the file matrix"],
+   [5,2,"When to use"],
+   [14,2,"The matrix"],
+   [49,2,"Icons for web and apps: what the platform says"],
+   [69,2,"Choosing"],
+   [78,2,"How"],
+   [89,2,"Worked mini-example"],
+   [95,2,"Numbers"],
+   [99,2,"Failure modes"]
+  ]},
+  {"file":
+   "judging-a-mark.md",
+   "hash":"9634ddf6c8",
+   "tags":[
+   "marks","idea","questions","arabic","first","logos","look","sheet"
+  ],"sections":[
+   [1,1,"Framework: judging between two marks"],
+   [5,2,"When to use"],
+   [17,2,"The questions, in order"],
+   [54,2,"The cold look"],
+   [65,2,"Saying why"],
+   [75,2,"When the weaker-looking mark is right"],
+   [87,2,"Worked mini-example"],
+   [101,2,"Failure modes"],
+   [111,2,"Tests the vendors and the standards give, read 14 Dec 2…"],
+   [127,2,"Method: a pairwise grid, not a score"],
+   [139,2,"Traps"],
+   [148,2,"Choosing"]
+  ]},
+  {"file":
+   "lettering-and-letterforms.md",
+   "hash":"5ebd625b89",
+   "tags":[
+   "lettering","name","arabic","joined","custom","pair","face","adjusted"
+  ],"sections":[
+   [1,1,"Framework: lettering and custom letterforms"],
+   [5,2,"When to use"],
+   [12,2,"The three levels"],
+   [23,2,"In the studied library"],
+   [34,2,"How"],
+   [62,2,"Rules of thumb [judgment]"],
+   [72,2,"Worked mini-example"],
+   [80,2,"Failure modes"],
+   [87,2,"What the sources add, read 14 Dec 2026"],
+   [110,2,"Method the best specialists use"],
+   [122,2,"Traps"],
+   [130,2,"Choosing"]
+  ]},
+  {"file":
+   "logo-system.md",
+   "hash":"a9d148ddce",
+   "tags":[
+   "forms","small","layers","names","symbol","icon","mark","brand"
+  ],"sections":[
+   [1,1,"Framework: a logo system across sizes"],
+   [5,2,"When to use"],
+   [12,2,"The family"],
+   [23,2,"In the studied library"],
+   [33,2,"How"],
+   [64,2,"What the platforms and the practitioners say, read 14 D…"],
+   [78,2,"Choosing"],
+   [91,2,"Worked mini-example"],
+   [99,2,"Failure modes"]
+  ]},
+  {"file":
+   "marks-for-making.md",
+   "hash":"a4002e2551",
+   "tags":[
+   "units","foil","dots","line","master","finest","maker","stroke"
+  ],"sections":[
+   [1,1,"Framework: marks for foil, emboss, weave, metal and the…"],
+   [5,2,"When to use"],
+   [13,2,"Ask, then prove"],
+   [31,2,"Master units"],
+   [44,3,"The inverse: the smallest width a master can take"],
+   [66,3,"Price of a design choice"],
+   [103,2,"Hot foil (28 mm)"],
+   [113,2,"Blind emboss (18 mm)"],
+   [123,2,"Woven label (22 mm)"],
+   [132,2,"Embroidery (38 mm badge)"],
+   [141,2,"Metal: steel punch 60 mm, brass 1.4 m"],
+   [150,2,"Arabic dots"],
+   [165,2,"Open counters"],
+   [171,2,"The dotless reading test"],
+   [180,2,"One-bit thermal print (9 mm, 203 dpi)"],
+   [193,2,"Decision test rows"],
+   [199,2,"Failure modes"],
+   [206,2,"Choosing"],
+   [219,2,"What the sources add, read 14 Dec 2026"],
+   [228,2,"More traps"]
+  ]},
+  {"file":
+   "marks-that-scale.md",
+   "hash":"fc73bd0f44",
+   "tags":[
+   "marks","icon","sizes","small","favicon","layer","master","alone"
+  ],"sections":[
+   [1,1,"Framework: marks that scale"],
+   [5,2,"When to use"],
+   [11,2,"The set"],
+   [29,2,"How"],
+   [44,2,"Livery, tail and wall"],
+   [71,2,"Icons"],
+   [92,2,"Worked mini-example"],
+   [100,3,"Rule: a failing size gets its own master"],
+   [110,2,"Failure modes"],
+   [117,2,"Vendor rules for small and themed icons, read 14 Dec 20…"],
+   [136,2,"Size ladder, by the sheet"],
+   [143,2,"Traps"],
+   [150,2,"Choosing"]
+  ]},
+  {"file":
+   "monograms.md",
+   "hash":"20eceee8a4",
+   "tags":[
+   "letters","monograms","initials","arabic","form","joined","name",
+   "marks"
+  ],"sections":[
+   [1,1,"Framework: monograms and compact marks"],
+   [5,2,"When to use"],
+   [12,2,"Terms"],
+   [19,2,"In the studied library"],
+   [31,2,"How"],
+   [62,2,"Pass line for a monogram [judgment]"],
+   [73,2,"Worked mini-example"],
+   [80,2,"Failure modes"],
+   [87,2,"What the sources add, read 14 Dec 2026"],
+   [103,2,"Methods the best specialists use"],
+   [119,2,"Traps"],
+   [129,2,"Choosing"]
+  ]},
+  {"file":
+   "motion-hand-off.md",
+   "hash":"ab0a9eb7ec",
+   "tags":[
+   "motion","mark","reveal","rules","master","parts","still","logo"
+  ],"sections":[
+   [1,1,"Framework: the motion and generative hand-off"],
+   [5,2,"When to use"],
+   [12,2,"What we send: the motion-ready master"],
+   [37,2,"What is a separate quote"],
+   [52,2,"Rules for the master"],
+   [62,2,"Where the animated mark will be seen"],
+   [79,2,"Choosing"],
+   [89,2,"Worked mini-example"],
+   [96,2,"Failure modes"]
+  ]},
+  {"file":
+   "optical-correction.md",
+   "hash":"eb34928387",
+   "tags":[
+   "look","correction","forms","cent","line","mark","size","small"
+  ],"sections":[
+   [1,1,"Framework: optical correction"],
+   [5,2,"When to use"],
+   [12,2,"How"],
+   [59,2,"Check"],
+   [66,2,"Worked mini-example"],
+   [74,2,"Failure modes"],
+   [81,2,"Vendor numbers, read 14 Dec 2026"],
+   [101,2,"Equal-area starts for unlike shapes [computed]"],
+   [109,2,"Method the best specialists use"],
+   [121,2,"Traps"],
+   [131,2,"Choosing"]
+  ]},
+  {"file":
+   "revision-rules.md",
+   "hash":"cbbe5f851b",
+   "tags":[
+   "note","change","revision","order","brief","names","route","rules"
+  ],"sections":[
+   [1,1,"Framework: the one revision"],
+   [5,2,"When to use"],
+   [12,2,"What counts as clear and workable"],
+   [24,2,"How"],
+   [38,2,"Rules of thumb [judgment]"],
+   [48,2,"Past the revision: the change order"],
+   [65,2,"Worked mini-example"],
+   [73,2,"Failure modes"],
+   [80,2,"Choosing"],
+   [92,2,"Traps"],
+   [99,2,"Note on sources"]
+  ]},
+  {"file":
+   "rights-and-fonts.md",
+   "hash":"8275cc380a",
+   "tags":[
+   "face","licence","logo","mark","fonts","outlining","artwork","read"
+  ],"sections":[
+   [1,1,"Framework: rights, fonts and generated images"],
+   [5,2,"When to use"],
+   [10,2,"Rules"],
+   [31,2,"A print licence is not a logo licence"],
+   [45,2,"What the open licence says, read 14 Dec 2026"],
+   [65,2,"Choosing"],
+   [79,2,"How"],
+   [86,2,"Worked mini-example"],
+   [91,2,"Failure modes"]
+  ]},
+  {"file":
+   "stakeholders-and-sponsors.md",
+   "hash":"76043f6fbc",
+   "tags":[
+   "approver","mark","sponsors","count","names","rule","signs","spelling"
+  ],"sections":[
+   [1,1,"Framework: stakeholders, sponsors and the one approver"],
+   [5,2,"When to use"],
+   [11,2,"One approver"],
+   [21,2,"The roles, read 14 Dec 2026"],
+   [32,2,"Choosing"],
+   [46,2,"A board of many"],
+   [59,2,"A sponsor beside the mark"],
+   [76,2,"A third language"],
+   [84,2,"Spelling decided by evidence"],
+   [100,2,"Religious text and emblems"],
+   [108,2,"Replies to three parties"],
+   [114,2,"Worked mini-example"],
+   [121,2,"Failure modes"]
+  ]},
+  {"file":
+   "trade-mark-hand-over.md",
+   "hash":"f0039acdb8",
+   "tags":[
+   "mark","agent","note","read","date","registers","client","client's"
+  ],"sections":[
+   [1,1,"Framework: the trade mark hand-over"],
+   [5,2,"When to use"],
+   [16,2,"What the sources say"],
+   [34,2,"Reading attempt, 14 Dec 2026"],
+   [44,2,"When a certificate can issue from prior use"],
+   [74,2,"A fee total includes fines and late fees"],
+   [93,2,"Choosing"],
+   [105,2,"The step, as the client sees it"],
+   [115,2,"Another country"],
+   [121,2,"The note (copy the shape)"],
+   [132,2,"Worked mini-example"],
+   [138,2,"Failure modes"]
+  ]},
+  {"file":
+   "what-the-library-teaches.md",
+   "hash":"dcdda9bf0c",
+   "tags":[
+   "marks","names","arabic","idea","judgements","read","latin","already"
+  ],"sections":[
+   [1,1,"Framework: what the studied marks teach"],
+   [5,2,"When to use"],
+   [16,2,"The nine judgements"],
+   [18,3,"1. The idea was already there"],
+   [29,3,"2. Fewer parts, all alike"],
+   [39,3,"3. One move in a wordmark"],
+   [49,3,"4. The idea is not the category's picture"],
+   [61,3,"5. Arabic is structure"],
+   [73,3,"6. Pair by match or by contrast, on purpose"],
+   [84,3,"7. Heritage is abstracted, premium is quiet"],
+   [95,3,"8. Drawn for the hardest real place"],
+   [104,3,"9. The mark is a kit, and a rule"],
+   [115,2,"How to use the nine"],
+   [123,2,"Worked mini-example"],
+   [139,2,"Failure modes"],
+   [149,2,"Choosing"],
+   [159,2,"What the sources add, read 14 Dec 2026"],
+   [167,2,"More traps"]
+  ]}
+ ]},
+ {"dir":"library/j6","files":[
+  {"file":
+   "brand-elements.md",
+   "hash":"b4b8f2d621",
+   "tags":[
+   "patterns","mark","illustration","elements","grid","frame","repeats",
+   "style"
+  ],"sections":[
+   [1,1,"Framework: graphic elements, patterns and brand illustr…"],
+   [5,2,"When to use"],
+   [13,2,"Rule"],
+   [20,2,"Starting point"],
+   [39,2,"Geometric pattern from the region's craft"],
+   [53,2,"Illustration style rules"],
+   [62,2,"When to depart"],
+   [70,2,"Trap"],
+   [79,2,"Choosing"],
+   [90,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "build-a-responsive-family.md",
+   "hash":"4122f6982c",
+   "tags":[
+   "forms","ground","files","five","name","step","variant","checks"
+  ],"sections":[
+   [1,1,"Playbook: build a responsive family from a signed mark"],
+   [8,2,"Steps"],
+   [29,2,"Quality gate"],
+   [41,2,"Choosing"],
+   [51,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "case-studies.md",
+   "hash":"4dd06e940d",
+   "tags":[
+   "mark","measured","results","study","dates","decision","field","fits"
+  ],"sections":[
+   [1,1,"Framework: writing a logo case study"],
+   [5,2,"When to use"],
+   [12,2,"Rule"],
+   [18,2,"Starting point"],
+   [32,2,"When to depart"],
+   [39,2,"Trap"],
+   [46,2,"Choosing"],
+   [55,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "choose-and-sketch-routes.md",
+   "hash":"bcd9bc2705",
+   "tags":[
+   "sign","type","three","kind","mark","routes","brief","opens"
+  ],"sections":[
+   [1,1,"Playbook: from brief to three routes (type, sign, sketc…"],
+   [9,2,"Steps"],
+   [26,2,"Quality gate"],
+   [40,2,"Choosing"],
+   [50,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "co-brand-marks.md",
+   "hash":"084b6fadd9",
+   "tags":[
+   "marks","line","leads","fits","joint","order","partner","brands"
+  ],"sections":[
+   [1,1,"Framework: co-brand, partner and merger marks"],
+   [5,2,"When to use"],
+   [13,2,"Rule"],
+   [18,2,"Starting point"],
+   [35,2,"Merger: three exits"],
+   [43,2,"When to depart"],
+   [49,2,"Trap"],
+   [56,2,"Choosing"],
+   [65,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "fees.md",
+   "hash":"a3705a1781",
+   "tags":[
+   "price","scope","hourly","costing","fixed","right","agency","roll-out"
+  ],"sections":[
+   [1,1,"Framework: fee models, scope and value for a logo job"],
+   [5,2,"When to use"],
+   [15,2,"Rule"],
+   [21,2,"The models"],
+   [37,2,"Starting point"],
+   [53,2,"When to depart"],
+   [61,2,"Trap"],
+   [70,2,"Choosing"],
+   [81,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"0e1409d663",
+   "tags":[
+   "mark","responsive","test","brief","contrast","five","frameworks",
+   "icon"
+  ],"sections":[
+   [1,1,"Index: unit J6, concept depth, strategy and responsive …"],
+   [10,2,"Concept (frameworks)"],
+   [22,2,"Strategy for designers (frameworks)"],
+   [31,2,"Systems (frameworks)"],
+   [38,2,"Playbooks"],
+   [44,2,"Script and evals"],
+   [51,2,"What was run here, 14 Dec 2026"]
+  ]},
+  {"file":
+   "mark-types.md",
+   "hash":"5fd11567ab",
+   "tags":[
+   "name","mark","types","wordmark","spend","rule","trap","departs"
+  ],"sections":[
+   [1,1,"Framework: the six mark types and which brief each fits"],
+   [5,2,"When to use"],
+   [13,2,"The types, one rule each"],
+   [50,2,"Rule of choice"],
+   [64,2,"When to depart"],
+   [73,2,"Trap"],
+   [81,2,"Choosing"],
+   [101,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "mascots.md",
+   "hash":"bff7e9ec60",
+   "tags":[
+   "characters","mark","mascots","symbol","drawing","avatar","brand",
+   "children"
+  ],"sections":[
+   [1,1,"Framework: mascots and brand characters"],
+   [5,2,"When to use"],
+   [14,2,"Rule"],
+   [21,2,"Starting point"],
+   [38,2,"UAE conditions"],
+   [53,2,"When to depart"],
+   [61,2,"Trap"],
+   [69,2,"Choosing"],
+   [80,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "positioning-for-designers.md",
+   "hash":"f9a802eb49",
+   "tags":[
+   "mark","sentence","three","words","audience","brand","position",
+   "strategy"
+  ],"sections":[
+   [1,1,"Framework: positioning, archetypes and audience for a d…"],
+   [5,2,"When to use"],
+   [12,2,"Rule"],
+   [21,2,"Starting point"],
+   [38,2,"When to depart"],
+   [45,2,"Trap"],
+   [55,2,"Choosing"],
+   [67,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "refresh-or-replace.md",
+   "hash":"3c7709841a",
+   "tags":[
+   "mark","change","refresh","changes","equity","evolve","business",
+   "reason"
+  ],"sections":[
+   [1,1,"Framework: refresh, evolve or replace a mark"],
+   [5,2,"When to use"],
+   [12,2,"Rule"],
+   [28,2,"Starting point: the audit"],
+   [44,2,"UAE case: a name changed and changed back"],
+   [55,2,"When to depart"],
+   [63,2,"Trap"],
+   [72,2,"Choosing"],
+   [83,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "responsive-families.md",
+   "hash":"6b0c29c5c6",
+   "tags":[
+   "forms","symbol","names","compact","small","drops","logo","primary"
+  ],"sections":[
+   [1,1,"Framework: responsive logo families and their breakpoin…"],
+   [5,2,"When to use"],
+   [15,2,"Rule"],
+   [23,2,"Starting point (breakpoints, then test)"],
+   [38,2,"Step list for every step down"],
+   [51,2,"Build in SVG"],
+   [60,2,"Icon boxes"],
+   [67,2,"When to depart"],
+   [75,2,"Trap"],
+   [83,2,"Choosing"],
+   [93,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "run-a-refresh-audit.md",
+   "hash":"dfdd37dfd0",
+   "tags":[
+   "mark","reason","audit","line","test","decision","list","sheet"
+  ],"sections":[
+   [1,1,"Playbook: audit a mark and decide refresh, evolve or re…"],
+   [9,2,"Steps"],
+   [26,2,"Quality gate"],
+   [35,2,"Choosing"],
+   [44,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "semiotics.md",
+   "hash":"73456c5b8c",
+   "tags":[
+   "symbols","signs","icons","indexes","read","budget","kinds","learning"
+  ],"sections":[
+   [1,1,"Framework: signs, symbols and metaphor in a mark"],
+   [5,2,"When to use"],
+   [13,2,"The three kinds of sign"],
+   [32,2,"Rule"],
+   [49,2,"Starting point"],
+   [63,2,"When to depart"],
+   [74,2,"Trap"],
+   [83,2,"Choosing"],
+   [97,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "sketching-method.md",
+   "hash":"f72aa80ef6",
+   "tags":[
+   "rounds","thumbnails","mark","ideas","sketching","never","page",
+   "vector"
+  ],"sections":[
+   [1,1,"Framework: sketching, thumbnails and divergent explorat…"],
+   [5,2,"When to use"],
+   [14,2,"Rule"],
+   [19,2,"Starting point"],
+   [38,2,"Run here (14 Dec 2026)"],
+   [45,2,"When to depart"],
+   [53,2,"Trap"],
+   [62,2,"Choosing"],
+   [76,2,"Worked example (invented)"]
+  ]},
+  {"file":
+   "variants-by-background.md",
+   "hash":"5155d645e0",
+   "tags":[
+   "dark","ground","colour","variants","file","mark","white","light"
+  ],"sections":[
+   [1,1,"Framework: variants by ground, dark mode and reversed f…"],
+   [5,2,"When to use"],
+   [13,2,"Rule"],
+   [19,2,"The set"],
+   [30,2,"Contrast check"],
+   [44,2,"Dark mode in the file"],
+   [53,2,"Starting point for the swap"],
+   [63,2,"When to depart"],
+   [70,2,"Trap"],
+   [77,2,"Choosing"],
+   [86,2,"Worked example (invented)"]
+  ]}
+ ]},
+ {"dir":"library/j7","files":[
+  {"file":
+   "ai-marks.md",
+   "hash":"e652d49fa2",
+   "tags":[
+   "marks","tool","image","generated","generative","author","drawn",
+   "fits"
+  ],"sections":[
+   [1,1,"Framework: AI-generated marks, ownership and risk"],
+   [5,2,"When to use"],
+   [11,2,"What is known and what is not"],
+   [26,2,"Rule"],
+   [51,2,"Traps"],
+   [58,2,"Choosing"]
+  ]},
+  {"file":
+   "colour-meaning.md",
+   "hash":"a63fe46ad4",
+   "tags":[
+   "colour","mark","fail","meaning","palette","tests","brand","luminance"
+  ],"sections":[
+   [1,1,"Framework: colour meaning and colour that works"],
+   [5,2,"When to use"],
+   [12,2,"What can and cannot be claimed"],
+   [20,2,"The tests"],
+   [47,2,"Starting point and when to depart"],
+   [59,2,"Choosing"]
+  ]},
+  {"file":
+   "cultural-review.md",
+   "hash":"99e46de72f",
+   "tags":[
+   "mark","readings","colour","final","mirrored","reader","route",
+   "review"
+  ],"sections":[
+   [1,1,"Framework: the cultural sensitivity review"],
+   [5,2,"When to use"],
+   [13,2,"The review: seven lenses"],
+   [44,2,"Method for the final mark"],
+   [61,2,"Choosing"]
+  ]},
+  {"file":
+   "custom-typeface.md",
+   "hash":"3fa9c4902f",
+   "tags":[
+   "font","lettering","brand","name","face","drawing","needs","custom"
+  ],"sections":[
+   [1,1,"Framework: custom lettering and the custom typeface"],
+   [5,2,"When to use"],
+   [13,2,"The method for a font"],
+   [54,2,"Traps"],
+   [63,2,"Choosing"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"0831f15609",
+   "tags":[
+   "mark","here","read","rule","sources","tests","colour","page"
+  ],"sections":[
+   [1,1,"Index: unit J7, the mark in use, risk, type and colour"],
+   [12,2,"Frameworks"],
+   [35,2,"Playbooks"],
+   [41,2,"Script, evals, sources"],
+   [48,2,"What was run here, 14 Dec 2026"],
+   [60,2,"What could not be read"]
+  ]},
+  {"file":
+   "mockups.md",
+   "hash":"e2a2a88452",
+   "tags":[
+   "mark","licence","mock-ups","client","scene","fails","really","route"
+  ],"sections":[
+   [1,1,"Framework: mock-ups, in the studio and in front of the …"],
+   [5,2,"When to use"],
+   [12,2,"Rules"],
+   [26,2,"How to make one without a paid set"],
+   [47,2,"Quality gate"],
+   [55,2,"Choosing"]
+  ]},
+  {"file":
+   "naming-and-tagline-lockups.md",
+   "hash":"94e9ed7690",
+   "tags":[
+   "names","tagline","lockups","mark","line","word","brand","fail"
+  ],"sections":[
+   [1,1,"Framework: names, taglines and their lockups"],
+   [5,2,"When to use"],
+   [14,2,"Testing a name for a mark (before drawing)"],
+   [33,2,"The tagline"],
+   [54,2,"Voice beside the mark"],
+   [60,2,"Choosing"]
+  ]},
+  {"file":
+   "playbook-apply-the-mark.md",
+   "hash":"6dc235f988",
+   "tags":[
+   "signs","sound","done","lockups","mark","sheet","colour","fits"
+  ],"sections":[
+   [1,1,"Playbook: apply the mark in the world (signs, scenes, s…"],
+   [5,2,"Trigger"],
+   [13,2,"Inputs"],
+   [19,2,"Steps"],
+   [42,2,"Quality gate"],
+   [52,2,"Worked example (invented)"],
+   [68,2,"Choosing"]
+  ]},
+  {"file":
+   "playbook-screen-the-mark.md",
+   "hash":"278ad1a529",
+   "tags":[
+   "screen","name","mark","lens","classes","records","search","dates"
+  ],"sections":[
+   [1,1,"Playbook: screen a mark for look-alikes, culture and AI…"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [35,2,"Quality gate"],
+   [45,2,"Worked example (invented)"],
+   [60,2,"Choosing"],
+   [75,2,"Traps and what the sources add, read 14 Dec 2026"]
+  ]},
+  {"file":
+   "playbook-set-type-and-colour.md",
+   "hash":"5b81ab07f5",
+   "tags":[
+   "font","pair","palette","colour","type","arabic","face","text"
+  ],"sections":[
+   [1,1,"Playbook: set the brand's type and colour, with free to…"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [38,2,"Quality gate"],
+   [48,2,"Worked example (invented)"],
+   [62,2,"Choosing"],
+   [74,2,"Traps and what the sources add, read 14 Dec 2026"]
+  ]},
+  {"file":
+   "signage-and-livery.md",
+   "hash":"4f650f48da",
+   "tags":[
+   "mark","sign","read","zone","letters","lockup","s8307","drawing"
+  ],"sections":[
+   [1,1,"Framework: signage, vehicle livery and large-format app…"],
+   [5,2,"When to use"],
+   [13,2,"What a UAE sign is bound by (read today)"],
+   [36,2,"The method"],
+   [71,2,"Vehicle livery"],
+   [85,2,"Choosing"]
+  ]},
+  {"file":
+   "sonic-logo.md",
+   "hash":"714858fbb2",
+   "tags":[
+   "sound","brand","logo","motif","voice","judgment","mark","phone"
+  ],"sections":[
+   [1,1,"Framework: the sonic logo"],
+   [5,2,"When to use"],
+   [15,2,"The method"],
+   [55,2,"Traps"],
+   [65,2,"Choosing"]
+  ]},
+  {"file":
+   "tools-open-vector.md",
+   "hash":"32adedb5e7",
+   "tags":[
+   "file","here","font","inkscape","open","tools","exports","s8316"
+  ],"sections":[
+   [1,1,"Framework: free tools for vector and type work"],
+   [5,2,"When to use"],
+   [13,2,"Inkscape (vector editor)"],
+   [37,2,"Potrace (bitmap to vector)"],
+   [54,2,"FontForge (type)"],
+   [62,2,"Choosing"]
+  ]},
+  {"file":
+   "trade-mark-search.md",
+   "hash":"207c231f52",
+   "tags":[
+   "mark","search","names","register","words","class","s8305","similar"
+  ],"sections":[
+   [1,1,"Framework: trade mark search as practice, and the desig…"],
+   [5,2,"When to use"],
+   [16,2,"How the UAE register works in practice"],
+   [41,2,"The method"],
+   [76,2,"Choosing the depth"],
+   [88,2,"Traps"]
+  ]}
+ ]},
+ {"dir":"library/m15","files":[
+  {"file":
+   "editable-masters-and-tools.md",
+   "hash":"fe97d7159e",
+   "tags":[
+   "tools","file","masters","exported","here","mark","text","arabic"
+  ],"sections":[
+   [1,1,"Framework: editable masters and the outside tools"],
+   [5,2,"When to use"],
+   [14,2,"The method"],
+   [62,2,"Starting points"],
+   [67,2,"Depart"],
+   [73,2,"Traps"],
+   [80,2,"Choosing"]
+  ]},
+  {"file":
+   "gulf-identity-cases.md",
+   "hash":"ba610b50f4",
+   "tags":[
+   "client","read","emblems","mark","government","logo","pages","colours"
+  ],"sections":[
+   [1,1,"Framework: Gulf government and heritage identity, read …"],
+   [5,2,"When to use"],
+   [20,2,"The cases"],
+   [59,2,"The reading method"],
+   [73,2,"Starting point"],
+   [79,2,"Depart"],
+   [85,2,"Traps"],
+   [96,2,"Choosing"]
+  ]},
+  {"file":
+   "identity-history.md",
+   "hash":"c6df32c24b",
+   "tags":[
+   "marks","decisions","identity","client","history","precedent","logo",
+   "system"
+  ],"sections":[
+   [1,1,"Framework: how identity design got here, and what it te…"],
+   [5,2,"When to use"],
+   [15,2,"The method"],
+   [51,2,"Starting point"],
+   [56,2,"Depart"],
+   [62,2,"Traps"],
+   [71,2,"Choosing"]
+  ]},
+  {"file":
+   "imagery-direction.md",
+   "hash":"4df422aec0",
+   "tags":[
+   "pictures","mark","rules","brand","picture","write","direction","five"
+  ],"sections":[
+   [1,1,"Framework: imagery and photography direction for an ide…"],
+   [5,2,"When to use"],
+   [14,2,"The method"],
+   [48,2,"Starting points"],
+   [55,2,"Depart"],
+   [62,2,"Traps"],
+   [73,2,"Choosing"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"f7b8cd005f",
+   "tags":[
+   "masters","pages","sources","checks","here","test","voice","beside"
+  ],"sections":[
+   [1,1,"Index: unit M15, words, pictures, history, Gulf cases a…"],
+   [11,2,"Frameworks"],
+   [24,2,"Playbooks"],
+   [29,2,"Script, evals, sources"],
+   [35,2,"What was run here, 14 Dec 2026"],
+   [43,2,"What could not be read"]
+  ]},
+  {"file":
+   "playbook-edit-ready-master.md",
+   "hash":"0a1b2a2709",
+   "tags":[
+   "files","master","tool","mark","text","fonts","client","layers"
+  ],"sections":[
+   [1,1,"Playbook: hand over an edit-ready master"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [18,2,"Steps"],
+   [39,2,"Quality gate"],
+   [49,2,"Worked example (invented)"],
+   [62,2,"Choosing"],
+   [73,2,"Traps and what the sources add, read 14 Dec 2026"]
+  ]},
+  {"file":
+   "playbook-voice-and-image-rules.md",
+   "hash":"112ffb961a",
+   "tags":[
+   "line","pictures","voice","five","write","read","mark","page"
+  ],"sections":[
+   [1,1,"Playbook: write the voice card and the image rules"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [33,2,"Quality gate"],
+   [42,2,"Worked example (invented)"],
+   [54,2,"Choosing"]
+  ]},
+  {"file":
+   "verbal-identity.md",
+   "hash":"dca85e1587",
+   "tags":[
+   "voice","card","brand","lines","words","lockup","mark","client"
+  ],"sections":[
+   [1,1,"Framework: the words that sit beside the mark"],
+   [5,2,"When to use"],
+   [14,2,"The method"],
+   [47,2,"Starting points"],
+   [53,2,"Depart"],
+   [60,2,"Traps"],
+   [69,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"playbooks","files":[
+  {"file":
+   "accept-and-build.md",
+   "hash":"644b89499d",
+   "tags":[
+   "file","signed","done","client","matrix","build","change","fits"
+  ],"sections":[
+   [1,1,"Playbook: accept and build"],
+   [3,2,"Trigger"],
+   [7,2,"Inputs"],
+   [12,2,"Steps"],
+   [37,2,"Decision points"],
+   [45,2,"Quality gate"],
+   [50,2,"Output"],
+   [54,2,"Failure modes"],
+   [61,2,"Effort"],
+   [65,2,"Choosing"],
+   [80,2,"What the vendors add, read 14 Dec 2026"],
+   [91,2,"More traps"]
+  ]},
+  {"file":
+   "build-two-routes.md",
+   "hash":"9e245439e0",
+   "tags":[
+   "mark","form","three","build","drawing","small","arabic","done"
+  ],"sections":[
+   [1,1,"Playbook: build three, show two"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [17,2,"What building is for"],
+   [25,2,"Steps"],
+   [81,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [105,2,"Output"],
+   [110,2,"Failure modes"],
+   [118,2,"Effort"],
+   [122,2,"Choosing"],
+   [135,2,"What the vendors add, read 14 Dec 2026"],
+   [143,2,"More traps"]
+  ]},
+  {"file":
+   "hand-over.md",
+   "hash":"cb2397aef5",
+   "tags":[
+   "file","client","hand-over","mark","folder","logo","line","trade"
+  ],"sections":[
+   [1,1,"Playbook: hand over"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [14,2,"Steps"],
+   [43,2,"Logo package: after the client confirms the logo"],
+   [61,2,"Decision points"],
+   [68,2,"Quality gate"],
+   [74,2,"Output"],
+   [78,2,"Failure modes"],
+   [84,2,"Effort"],
+   [88,2,"Choosing"],
+   [100,2,"What the file lists add, read 14 Dec 2026"],
+   [110,2,"More traps"]
+  ]},
+  {"file":
+   "logo-method.md",
+   "hash":"18bae86283",
+   "tags":[
+   "marks","concepts","field","three","sheet","logo","build","list"
+  ],"sections":[
+   [1,1,"Playbook: the logo method"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [16,2,"The shape of the work"],
+   [27,2,"Steps"],
+   [56,2,"Decision points"],
+   [73,2,"Quality gate"],
+   [83,2,"Output"],
+   [88,2,"Failure modes"],
+   [97,2,"Effort"],
+   [103,2,"Choosing"],
+   [120,2,"What the outside craft sources add, read 14 Dec 2026"],
+   [130,2,"More traps"]
+  ]},
+  {"file":
+   "open-the-job.md",
+   "hash":"452a9d101b",
+   "tags":[
+   "mark","client","name","client's","costing","brief","orders","price"
+  ],"sections":[
+   [1,1,"Playbook: open the job"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [15,2,"Steps"],
+   [43,2,"Decision points"],
+   [64,2,"Scoping a change order"],
+   [95,2,"Fee below cost"],
+   [131,2,"A generated picture from the client"],
+   [140,2,"Quality gate"],
+   [145,2,"Output"],
+   [151,2,"Failure modes"],
+   [158,2,"Effort"],
+   [162,2,"Choosing"],
+   [175,2,"What the standards add, read 14 Dec 2026"],
+   [186,2,"More traps"]
+  ]},
+  {"file":
+   "present-the-routes.md",
+   "hash":"3b715741a6",
+   "tags":[
+   "client","route","marks","show","done","sheets","recommendation",
+   "fits"
+  ],"sections":[
+   [1,1,"Playbook: present the routes"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [15,2,"Why two, and why the recommendation leads"],
+   [23,2,"Steps"],
+   [54,2,"Decision points"],
+   [71,2,"Quality gate"],
+   [78,2,"Output"],
+   [82,2,"Failure modes"],
+   [91,2,"Effort"],
+   [95,2,"Choosing"],
+   [109,2,"What the vendors add, read 14 Dec 2026"],
+   [117,2,"More traps"]
+  ]},
+  {"file":
+   "read-the-field.md",
+   "hash":"3dcce93002",
+   "tags":[
+   "list","marks","read","cliché","field","names","sheet","done"
+  ],"sections":[
+   [1,1,"Playbook: read the field"],
+   [3,2,"Trigger"],
+   [7,2,"Inputs"],
+   [14,2,"Why"],
+   [21,2,"Steps"],
+   [68,2,"Decision points"],
+   [83,2,"Quality gate"],
+   [88,2,"Output"],
+   [92,2,"Failure modes"],
+   [103,2,"Effort"],
+   [107,2,"Choosing"],
+   [121,2,"What the sources add, read 14 Dec 2026"],
+   [130,2,"More traps"]
+  ]},
+  {"file":
+   "release-before-signature.md",
+   "hash":"40f65612ee",
+   "tags":[
+   "signature","approver","named","route","done","file","mark","name"
+  ],"sections":[
+   [1,1,"Playbook: release before signature"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [15,2,"The rules [judgment]"],
+   [26,2,"Steps"],
+   [58,2,"Decision points"],
+   [68,2,"Quality gate"],
+   [73,2,"Output"],
+   [78,2,"Failure modes"],
+   [84,2,"Effort"],
+   [88,2,"Choosing"],
+   [100,2,"What the standards add, read 14 Dec 2026"],
+   [107,2,"More traps"]
+  ]},
+  {"file":
+   "run-the-one-revision.md",
+   "hash":"b306cdadb6",
+   "tags":[
+   "notes","revision","done","test","change","changed","route","approver"
+  ],"sections":[
+   [1,1,"Playbook: run the one revision"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [13,2,"Steps"],
+   [38,2,"Decision points"],
+   [49,2,"Quality gate"],
+   [54,2,"Output"],
+   [58,2,"Failure modes"],
+   [64,2,"Effort"],
+   [68,2,"Choosing"],
+   [80,2,"More traps"],
+   [88,2,"Note on sources"]
+  ]},
+  {"file":
+   "short-guidelines.md",
+   "hash":"717932cc30",
+   "tags":[
+   "pages","lines","client","write","fits","data","decision","done"
+  ],"sections":[
+   [1,1,"Playbook: short guidelines for a logo-only sale"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [13,2,"Steps"],
+   [41,2,"Decision points"],
+   [49,2,"Quality gate"],
+   [54,2,"Output"],
+   [58,2,"Failure modes"],
+   [64,2,"Effort"],
+   [68,2,"Choosing"],
+   [80,2,"What the vendors add, read 14 Dec 2026"],
+   [88,2,"More traps"]
+  ]},
+  {"file":
+   "size-test-sheet.md",
+   "hash":"5709b127c8",
+   "tags":[
+   "mark","reading","test","sheet","blur","size","look","render"
+  ],"sections":[
+   [1,1,"Playbook: the test sheet"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [16,2,"What the sheet is"],
+   [31,2,"Rows by use"],
+   [48,2,"Steps"],
+   [86,2,"Design a test that has a threshold"],
+   [139,2,"Decision points"],
+   [155,2,"Quality gate"],
+   [161,2,"Output"],
+   [165,2,"Failure modes"],
+   [174,2,"Effort"],
+   [179,2,"Choosing"],
+   [191,2,"What the vendors add, read 14 Dec 2026"],
+   [202,2,"More traps"]
+  ]},
+  {"file":
+   "when-a-mark-is-challenged.md",
+   "hash":"4a16b50b6a",
+   "tags":[
+   "mark","client","client's","date","record","change","signed","done"
+  ],"sections":[
+   [1,1,"Playbook: when a delivered mark is challenged"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [16,2,"Steps"],
+   [56,2,"The gap analysis form"],
+   [96,2,"Who pays"],
+   [111,2,"The production placeholder rule"],
+   [126,2,"Decision points"],
+   [137,2,"Quality gate"],
+   [143,2,"Output"],
+   [149,2,"Failure modes"],
+   [157,2,"Effort"],
+   [162,2,"Choosing"],
+   [177,2,"What the issuing bodies say, read 14 Dec 2026"],
+   [186,2,"More traps"]
+  ]},
+  {"file":
+   "when-a-step-fails.md",
+   "hash":"78495adef5",
+   "tags":[
+   "failure","fails","record","route","second","cause","client","done"
+  ],"sections":[
+   [1,1,"Playbook: when a step fails"],
+   [3,2,"Trigger"],
+   [9,2,"Inputs"],
+   [13,2,"Steps"],
+   [33,2,"Decision points"],
+   [42,2,"Quality gate"],
+   [46,2,"Output"],
+   [50,2,"Failure modes"],
+   [55,2,"Effort"],
+   [59,2,"Choosing"],
+   [74,2,"What the sources add, read 14 Dec 2026"],
+   [82,2,"More traps"]
+  ]},
+  {"file":
+   "write-the-concepts.md",
+   "hash":"0416b8fd11",
+   "tags":[
+   "defaults","idea","line","concepts","marks","write","pick","three"
+  ],"sections":[
+   [1,1,"Playbook: write the concepts"],
+   [3,2,"Trigger"],
+   [7,2,"Inputs"],
+   [14,2,"Why sentences first"],
+   [22,2,"Steps"],
+   [65,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [87,2,"Output"],
+   [93,2,"Failure modes"],
+   [102,2,"Effort"],
+   [106,2,"Choosing"],
+   [121,2,"What the sources add, read 14 Dec 2026"],
+   [129,2,"More traps"]
+  ]}
+ ]},
+ {"dir":"templates","files":[
+  {"file":
+   "logo-brief.md",
+   "hash":"de4cc0a9a1",
+   "tags":[
+   "yyyy-mm-dd","name","arabic","client","mark","check","next","file"
+  ],"sections":[
+   [1,1,"Template: logo-brief"]
+  ]},
+  {"file":
+   "logo-routes.md",
+   "hash":"762debab13",
+   "tags":[
+   "yyyy-mm-dd","name","routes","built","check","client","next","items"
+  ],"sections":[
+   [1,1,"Template: logo-routes"]
+  ]},
+  {"file":
+   "review-logo-test-sheet.md",
+   "hash":"ca62479188",
+   "tags":[
+   "sheet","marks","arabic","dropped","picture","repaired","showed",
+   "small"
+  ],"sections":[
+   [1,1,"Template: record of a mark's test sheet"]
+  ]}
+ ]}
+]}

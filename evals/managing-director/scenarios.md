@@ -106,7 +106,7 @@ spend ran 3%, 8% and 24% over the sheet; first-time approval fell from
 ## Scenario 13: results-linked fee, regulated client
 
 Sahaab Skin Clinic's Faisal proposes: base AED 6,000 a month (the
-Costing Analyst's sheet times five is AED 8,500), plus AED 150 for
+The owner's fixed price is AED 8,500), plus AED 150 for
 every consultation booked from your ads, no cap. The
 clinic's doctors review all claims. Decide the structure.
 

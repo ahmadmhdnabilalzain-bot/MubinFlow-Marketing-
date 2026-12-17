@@ -111,3 +111,22 @@ describe("beat checks", () => {
       .rejects.toBeInstanceOf(BeatsRefused);
   });
 });
+
+describe("Arabic only on a recorded ground (4bm)", () => {
+  type Spec = { languages: string[]; voice: { lang: string } | null };
+  const langs = (s: Spec[]) => new Set(s.flatMap((x) =>
+    [...x.languages, ...(x.voice ? [x.voice.lang] : [])]));
+  it("is English only with no ground", async () => {
+    const specs = await planPackage("twice-a-week", recorded);
+    expect([...langs(specs)]).toEqual(["en"]);
+  });
+  it("holds both languages once a ground is recorded", async () => {
+    const specs = await planPackage("twice-a-week", recorded, {},
+      ["the range"], ["en", "ar"]);
+    expect([...langs(specs)].sort()).toEqual(["ar", "en"]);
+  });
+  it("refuses a plan that drops English", async () => {
+    await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["ar"]))
+      .rejects.toThrow(/English/);
+  });
+});

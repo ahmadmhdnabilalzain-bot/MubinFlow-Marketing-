@@ -1,0 +1,180 @@
+// The website order in code (LEDGER 4lm, 4lo, 4lc): intake and council
+// before the concept, a binding pick, the client's choice of motion, and
+// payment before the build. Each rule here fails when it is broken.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { loadLifecycle } from './lib/split.mjs';
+import { signedIntake } from './lib/intake-testkit.mjs';
+import {
+  councilProblems, designBuildProblems, heldNeeds, jobConditions,
+  motionChoiceProblems, onlyWhenProblems, payProblems, shortlistOf,
+} from './lib/order-wiring.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
+const life = loadLifecycle(root, read('org/org.json')).data.artifacts;
+const council = read('packages/contract/tests/fixtures/marketing/'
+  + 'council-record.json').body;
+const tool = path.join(root, 'tools', 'visual-flow.mjs');
+const names = (needs) => needs.map((n) => n.artifact);
+
+test('the concept needs the intake and a council record', () => {
+  assert.deepEqual(names(life['website-concept'].needs),
+    ['client-brief', 'council-record']);
+  assert.deepEqual(heldNeeds(life['website-concept'], {}),
+    ['client-brief', 'council-record']);
+});
+
+test('an upgrade also needs the website study; a new site does not', () => {
+  const up = heldNeeds(life['website-concept'], { scenario: 'upgrade' });
+  assert.deepEqual(up, ['client-brief', 'council-record',
+    'assessment-website']);
+  assert.deepEqual(jobConditions({ scenario: 'new' }), []);
+  assert.deepEqual(jobConditions({ scenario: 'upgrade' }),
+    ['site-is-upgrade']);
+});
+
+test('strategy, brand and brief are cited, never required', () => {
+  const need = new Set(heldNeeds(life['website-concept'],
+    { scenario: 'upgrade' }));
+  for (const c of names(life['website-concept'].cites)) {
+    assert.ok(!need.has(c), `${c} is not a need`);
+  }
+  assert.deepEqual(names(life['website-concept'].cites).sort(),
+    ['brand-guidelines', 'marketing-strategy', 'website-brief']);
+});
+
+test('a council needs three members, two vendors, five, five minutes',
+  () => {
+    assert.deepEqual(councilProblems(council), []);
+    const edit = (f) => { const b = structuredClone(council); f(b);
+      return councilProblems(b); };
+    assert.match(edit((b) => { b.members.pop(); })[0], /fewer than three/);
+    assert.match(edit((b) => b.members.forEach((m) => {
+      m.vendor = 'google'; }))[0], /one vendor/);
+    assert.match(edit((b) => { b.timing.seconds = 301; })[0],
+      /301s is not within 300s/);
+    assert.match(edit((b) => { b.five.pop(); })[0], /five distinct/);
+    assert.match(edit((b) => { b.drafts[0].backedBy = [b.drafts[0]
+      .draftedBy]; })[0], /no drafter and backer/);
+  });
+
+test('motion is made only for 3D or animated, never for static', () => {
+  const row = life['website-motion'];
+  assert.match(onlyWhenProblems('website-motion', row, {})[0],
+    /skipped by rule/);
+  for (const m of ['static']) {
+    assert.equal(onlyWhenProblems('website-motion', row,
+      { motion: { motion: m } }).length, 1);
+  }
+  for (const m of ['3d', 'animated']) {
+    assert.deepEqual(onlyWhenProblems('website-motion', row,
+      { motion: { motion: m } }), []);
+  }
+  assert.deepEqual(onlyWhenProblems('website-copy', life['website-copy'],
+    {}), []);
+});
+
+test('the build needs the motion only when the client chose it', () => {
+  const row = life['website-build'];
+  assert.ok(!heldNeeds(row, { motion: { motion: 'static' } })
+    .includes('website-motion'));
+  assert.ok(heldNeeds(row, { motion: { motion: '3d' } })
+    .includes('website-motion'));
+  assert.ok(heldNeeds(row, { motion: { motion: 'static' } })
+    .includes('website-motion-choice'));
+});
+
+test('the pick is binding: every later step builds the picked design',
+  () => {
+    const order = { picks: [{ pick: 'b' }] };
+    assert.deepEqual(designBuildProblems('website-visuals',
+      { design: 'b' }, order), []);
+    assert.match(designBuildProblems('website-visuals', { design: 'a' },
+      order)[0], /builds a, the pick is b/);
+    assert.match(designBuildProblems('website-design', { design: 'b' },
+      {})[0], /no pick is recorded/);
+    assert.deepEqual(designBuildProblems('website-copy', {}, {}), []);
+  });
+
+test('the director\'s shortlist gates what the client may pick', () => {
+  const body = { ranking: [{ concept: 'a', bar: 'premium' },
+    { concept: 'b', bar: 'not premium' }] };
+  assert.deepEqual(shortlistOf(body), ['a']);
+  assert.deepEqual(shortlistOf({ ...body, shortlist: ['b'] }), ['b']);
+});
+
+test('the motion choice follows the pick and its chooser', () => {
+  const order = { job: 'client', picks: [{ pick: 'a' }] };
+  const ok = { motion: 'animated', by: { role: 'client' } };
+  assert.deepEqual(motionChoiceProblems(ok, order), []);
+  assert.match(motionChoiceProblems(ok, { job: 'client' })[0], /pick comes/);
+  assert.match(motionChoiceProblems({ ...ok, motion: 'x' }, order)[0],
+    /not static, 3d or animated/);
+  assert.match(motionChoiceProblems({ ...ok, by: { role: 'owner' } },
+    order)[0], /the client chooses/);
+  assert.match(motionChoiceProblems(ok, { ...order, job: 'agency-only' })[0],
+    /our own site the owner chooses/);
+});
+
+test('payment gates the build, our own site only by its stand-in', () => {
+  const row = life['website-build'];
+  assert.equal(row.needsPaid, true);
+  const mine = { orderId: 'acme-site' };
+  assert.match(payProblems(row, { ...mine, payments: [] })[0],
+    /order acme-site is not paid/);
+  assert.deepEqual(payProblems(row, { ...mine, payments: [
+    { order: 'acme-site', paid: true }] }), []);
+  // another order's payment does not count (LEDGER 4lt)
+  assert.match(payProblems(row, { ...mine, payments: [
+    { order: 'bolt-site', paid: true }] })[0], /order acme-site is not paid/);
+  assert.match(payProblems(row, { payments: [{ order: 'acme-site',
+    paid: true }] })[0], /no order/);
+  assert.match(payProblems(row, { ...mine, payments: [
+    { order: 'acme-site', paid: false }] })[0], /not paid/);
+  assert.equal(payProblems(row, { ownSite: true }).length, 1);
+  assert.deepEqual(payProblems(row, { ownSite: true,
+    standIn: { file: 'brief.md' } }), []);
+  assert.deepEqual(payProblems(life['website-copy'], {}), []);
+});
+
+function flow(args, doc) {
+  const r = spawnSync('node', [tool, ...args], { encoding: 'utf8',
+    cwd: root });
+  return (r.stdout + r.stderr).trim();
+}
+
+test('the flow tool refuses the build until paid, then records it', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wiring-'));
+  const order = path.join(tmp, 'order.json');
+  const rec = path.join(tmp, 'rec.json');
+  fs.writeFileSync(rec, JSON.stringify({ role: 'web-developer',
+    kind: 'make' }));
+  const signed = ['website-copy', 'website-visuals', 'website-design',
+    'measurement-plan', 'website-brief', 'website-motion-choice'];
+  const intake = path.join(tmp, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify(signedIntake()));
+  const brief = path.join(tmp, 'brief.md');
+  fs.writeFileSync(brief, '# the lead\'s written brief');
+  flow(['init', order, '--signed', signed.join(','), '--job', 'client',
+    '--intake', intake]);
+  assert.match(flow(['build', order, rec]),
+    /REFUSED website-build: order fictional-site is not paid/);
+  flow(['paid', order, '--order', 'bolt-site']);
+  assert.match(flow(['build', order, rec]), /REFUSED website-build: order/,
+    'another order paid does not release this build');
+  flow(['paid', order]);
+  assert.match(flow(['build', order, rec]), /RECORDED website-build/);
+  flow(['init', order, '--signed', signed.join(','), '--job',
+    'agency-only', '--stand-in', brief]);
+  assert.match(flow(['build', order, rec]), /RECORDED website-build/);
+  fs.rmSync(order);
+  // our own site without a recorded stand-in does not even open (4lm)
+  assert.match(flow(['init', order, '--signed', signed.join(','), '--job',
+    'agency-only']), /REFUSED no intake/);
+});

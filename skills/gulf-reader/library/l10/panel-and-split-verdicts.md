@@ -22,7 +22,7 @@ none is claimed.
 
 1. **Panel size.** Three blind readers is the working panel (the
    system's minimum): odd, so a majority exists, and each reader has
-   a different job. Two Gemini reads (Emirati ear, other-resident
+   a different job. Two Claude Opus reads (Emirati ear, other-resident
    ear) are extra ears, not extra votes [judgment]. Do not add
    readers to break a tie; a fourth model of the same family tends to
    repeat the first.

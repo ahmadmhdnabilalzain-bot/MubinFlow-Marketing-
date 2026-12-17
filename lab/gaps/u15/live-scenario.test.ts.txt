@@ -1,0 +1,64 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { it } from 'vitest';
+import { piece } from './render-fixture';
+import { open } from './rendered-kit';
+import { decodePng } from '../src/pngcodec';
+
+const OUT = path.resolve(import.meta.dirname, '../../../lab/gaps/u15');
+const base = (blur: number, clip: Record<string, unknown> | null) => {
+  const raw = piece({ blurSamples: blur, frames: 40 }) as any;
+  raw.tracks[1] = { id: 'type', clips: clip ? [{ ...clip, layer: 5 }] : [] };
+  return raw;
+};
+const lt = { id: 'lt', component: 'lower-third', from: 0, to: 39,
+  props: { name: { text: 'Sara Haddad', lang: 'en' },
+    role: { text: 'Head of Studio', lang: 'en' }, y: 0.82, inFrames: 14 } };
+const rise = { id: 'h', component: 'headline', from: 0, to: 39,
+  props: { text: { text: 'Just listed', lang: 'en' }, size: 170, y: 0.5 } };
+const bare = base(3, null as any);
+
+function diff(a: Buffer, b: Buffer) { // count differing bytes
+  let n = 0; const m = Math.min(a.length, b.length);
+  for (let i = 0; i < m; i++) if (a[i] !== b[i]) n++;
+  return n;
+}
+it('live', async () => {
+  const log: string[] = [];
+  const r1 = await open(base(3, lt));
+  const [early, rest] = await r1.capture([8, 30]);
+  fs.writeFileSync(path.join(OUT, 'lowerthird-f8.png'), early!);
+  fs.writeFileSync(path.join(OUT, 'lowerthird-f30.png'), rest!);
+  const ink = await r1.ink(30);
+  log.push(`lower-third ink boxes at rest: ${JSON.stringify(ink.map((b) => [b.x, b.y, b.w, b.h]))}`);
+  const bg = await r1.background(30);
+  const nodes = await r1.census(30);
+  log.push(`census: ${JSON.stringify(nodes)}`);
+  const plain = await (await open(bare)).capture([30]);
+  // plate scan: rows far from the card (top 20% of canvas) must equal the bare picture
+  const A = decodePng(rest!); const B = decodePng(plain[0]!);
+  const ch = A.rgba.length / (A.width * A.height);
+  // card box from ink boxes, padded by 0.6 x the name size on every side
+  const x0 = 116 - 100, x1 = 554 + 100, y0 = 898 - 100, y1 = 1052 + 100;
+  let outside = 0, outsideDiff = 0, inside = 0;
+  for (let y = 0; y < A.height; y++) for (let x = 0; x < A.width; x++) {
+    const i = (y * A.width + x) * ch;
+    const d = Math.abs(A.rgba[i]! - B.rgba[i]!) + Math.abs(A.rgba[i+1]! - B.rgba[i+1]!) + Math.abs(A.rgba[i+2]! - B.rgba[i+2]!);
+    if (x >= x0 && x <= x1 && y >= y0 && y <= y1) { inside++; continue; }
+    outside++; if (d > 0) outsideDiff++;
+  }
+  log.push(`PLATE SCAN lower-third f30: pixels outside card box ${outside}, changed vs bare picture ${outsideDiff} (inside box ${inside})`);
+  await r1.close();
+  const mb = [] as number[];
+  for (const blur of [1, 4]) {
+    const r = await open(base(blur, rise));
+    const [f] = await r.capture([5]);
+    fs.writeFileSync(path.join(OUT, `rise-blur${blur}-f5.png`), f!);
+    mb.push(f!.length); await r.close();
+  }
+  const sharp = (f: string) => { const R = decodePng(fs.readFileSync(path.join(OUT, f))); const c = R.rgba.length / (R.width * R.height); let g = 0, n = 0;
+    for (let y = 0; y < R.height; y++) for (let x = 1; x < R.width; x++) { const i = (y * R.width + x) * c; const j = i - c; const d = Math.abs(R.rgba[i]! - R.rgba[j]!); if (d > 40) { g++; } n++; } return g; };
+  const hardOff = sharp('rise-blur1-f5.png'); const hardOn = sharp('rise-blur4-f5.png');
+  log.push(`MOTION BLUR SCAN headline rise f5: hard horizontal edges (step >40) blur off ${hardOff}, blur on ${hardOn}`);
+  fs.writeFileSync(path.join(OUT, 'live-log.txt'), log.join('\n') + '\n');
+}, 120000);

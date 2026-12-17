@@ -2,18 +2,18 @@
 
 Verified: 2026-12-14
 
-The agency's price is set by rule: sheet total x 5, rounded up to
-AED 10, no discount (owner, LEDGER 4ch, 4bh;
+The agency's price is the owner's fixed price, no discount (owner,
+LEDGER 4ml, 4bh;
 [price rule](../../frameworks/price-rule.md)). This file is for
 explaining that rule, answering "why not value pricing?", and
 choosing what to change when the rule's price is out of reach: the
-package, never the multiplier.
+package, never the price.
 
 ## The three methods
 
-- Cost-plus: price from cost x a multiple. Right when cost is known
-  and stable and buyers compare packages. Wrong when cost is hidden
-  or moves in days.
+- Cost-plus: a price built on cost plus a margin. Right in general
+  when cost is known and stable. Not used here: no price is built on
+  cost (4ml).
 - Value: price from what the outcome is worth to the buyer. Right
   when the outcome is measurable and large. Wrong when no measure
   exists or the agency does not control the outcome.
@@ -23,10 +23,10 @@ package, never the multiplier.
 
 Cost-plus is wrong for an AI-operated service when metered costs
 fall by half (a new model) and the buyer sees nothing different: the
-price must then follow a cheaper sheet, which the x 5 rule does,
-because the sheet is re-read each refresh. It is wrong when the
-sheet omits a real cost (retries, review, shared fixed costs), so
-the price is low: the checks catch that, not the multiplier
+price stays the owner's and the saving is margin, because the sheet is
+re-read each refresh. It is wrong when the sheet omits a real cost
+(retries, review, shared fixed costs), so the margin looks better than
+it is: the checks catch that, not the price
 ([sheet checks](../../checklists/cost-sheet-checks.md)).
 
 Value pricing needs a number for the outcome. A restaurant's extra
@@ -39,7 +39,7 @@ decision; the price still comes from the sheet.
 The agency never A/B tests a price on live clients. It tests the
 package around a fixed price:
 
-1. Present two package shapes at their own sheet x 5 prices; see
+1. Present two package shapes at its own fixed prices; see
    which the buyer picks and ask why ([price research](
    ../../frameworks/price-research.md)).
 2. Read a [Van Westendorp](../../frameworks/price-research.md) range
@@ -67,12 +67,12 @@ Chosen for a sole trader who knows the exact need
 
 ## Rule, start, depart, trap
 
-- Rule: the multiplier stays 5; shape changes, not price.
-- Start: cost-plus from the current sheet.
+- Rule: the price is the owner's table; shape changes, not price.
+- Start: the owner's price, with the margin from the current sheet.
 - Depart: report a counted value figure to the owner when a client
   asks for value pricing; the owner decides.
 - Trap: quoting a rival's price as a reason to cut. A rival's
-  figure moves the package, not the multiplier.
+  figure moves the package, not the price.
 
 ## Choosing
 

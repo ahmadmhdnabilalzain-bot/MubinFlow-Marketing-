@@ -4,8 +4,8 @@ Verified: 2026-12-13
 
 Use when a client or rival pushes the price, when a fee is tied to a
 share of revenue, or when a ladder of tiers is built. The agency's price
-rule stands in every case: price is the Costing Analyst's cost sheet
-times five, rounded up to AED 10; no minimum package price; no
+rule stands in every case: price is the owner's fixed price (never cost times a
+number, 4ml); no minimum package price; no
 discount, margin test, fee review or retention offer changes it. This
 file adds no other rule. When you need
 X, read from: a cheaper rival, section 1; other numbers in the brief,
@@ -19,22 +19,23 @@ section 3; a tier ladder, section 4.
    no scope beside it is not a quote.
 2. Ask the Costing Analyst for a dated sheet of the package as it
    stands, and two or three reduced variants (fewer pieces, one
-   language, lighter reports). Each variant is priced sheet x 5.
+   language, lighter reports). Each variant is priced at the owner's fixed
+   price.
 3. No cut is given and no test line is computed: the price of each variant
-   is its own sheet x 5, nothing else.
-4. Reply with a trade, never a bare cut and never a lower multiplier:
+   is its own fixed price, nothing else.
+4. Reply with a trade, never a bare cut and never a lower price:
    the full package at its price, or a smaller package at its own price.
    Say what fell (drafting time) and what did not (review, brand and
    legal checks, accountability).
-5. Settle it yourself: the price is the sheet x 5; record the
+5. Settle it yourself: the price is the owner's fixed price; record the
    decision in four lines (decision, reason, who is told, reversal
    trigger).
 
 ## 1b. When the brief carries other numbers
 
 Open section 2b of [AI agency pricing](ai-agency-pricing.md). In short:
-- Human hours or rates in the brief: quote sheet x 5, state the gap and
-  record it as evidence; the human figure is never a price.
+- Human hours or rates in the brief: quote the owner's fixed price, state the
+  gap and record it as evidence; the human figure is never a price.
 - A rival under the rule: test what it omits, say the agency cannot meet
   it, record it, build no tier to reach it.
 - Exclusivity asked: no premium; decline, or settle it on the forgone gross
@@ -65,7 +66,7 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
   months, three to six for work of the same size [judgment].
   Loss = F x margin x T / 12.
 - Either way no discount is given and no retention offer is made: the
-  price stays the sheet x 5. Offer a smaller package at its own sheet
+  price stays the owner's fixed price. Offer a smaller package at its own sheet
   price, and let a tender run if it comes.
 - **Walk-away chance (break-even churn).** Find the chance of losing the
   client at which
@@ -76,7 +77,7 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
   `node scripts/agency-sums.mjs break-even-churn --fee F --cut d
   --cost C`; the script puts p back into both sides and shows them
   equal. Done when both sides print the same figure.
-- The answer is evidence only; no cut is given (4ch). It tells you how
+- The answer is evidence only; no cut is given (4ml). It tells you how
   likely the loss must be before a cut would pay, and the usual reply
   is that the client's own chance is lower: hold.
 
@@ -123,9 +124,9 @@ for two years, by Thursday.
 
 ## 4. Coherence of a tiered price ladder
 
-1. Price each tier from its own sheet, x 5, rounded up to AED 10. A tier
+1. Price each tier at the owner's price for its contents. A tier
    priced to look tidy breaks the rule; change the contents, not the
-   multiplier.
+   price.
 2. Compute the price per piece for each tier. It should fall or hold as
    tiers grow, unless a service is added (film, a second language).
 3. Check the steps. A step much smaller than the extra work it buys
@@ -149,12 +150,12 @@ date read before acting.
 ## Choosing
 
 Four pressures come up; each has its own answer. The price stays the
-sheet times five whichever you choose (4ch, 4cl) [judgment].
+the owner's fixed price whichever you choose (4ml, 4cl) [judgment].
 
 - **"A rival is cheaper"**: Re-cost the same result and show what the rival
   leaves out. Why not the others: Matching a figure resets the anchor.
 - **"We must cut by a fifth"**: Offer a smaller package by a new sheet. Why
-  not the others: A lower multiplier is a discount.
+  not the others: A lower price is a discount.
 - **"We will leave"**: Offer the term or scope trade, in the same reply. Why
   not the others: Silence loses the client; a discount loses the price.
 - **A revenue-share fee**: Base from the sheet plus a capped bonus. Why not

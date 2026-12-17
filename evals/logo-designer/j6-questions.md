@@ -86,8 +86,8 @@ Recognition, use, equity, fit, cost of change, 0 to 2 each. `refresh-or-
 replace.md`.
 
 ### J21 What is the agency price rule, and does the fees file change it?
-Cost sheet x 5 in AED, set by the Costing Analyst; the fees file only teaches
-scope and models. `fees.md`.
+The owner's fixed price in AED, set by the Costing Analyst; the fees file only
+teaches scope and models. `fees.md`.
 
 ### J22 What VAT rate goes on a UAE quote?
 5 per cent, on its own line; confirm the client's registration on the day.

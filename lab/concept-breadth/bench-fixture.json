@@ -1,0 +1,84 @@
+{
+  "note": "Planted for the proof run: the judge was not called.",
+  "model": "gemini-4-carbon",
+  "costUsd": 0,
+  "mapping": {
+    "A": "ours",
+    "B": "theirs",
+    "C": "ours",
+    "D": "theirs",
+    "E": "ours",
+    "F": "theirs",
+    "G": "ours",
+    "H": "theirs",
+    "I": "ours",
+    "J": "theirs"
+  },
+  "scores": {
+    "A": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "B": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "C": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "D": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "E": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "F": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "G": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "H": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "I": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    },
+    "J": {
+      "idea": 7,
+      "suite": 7,
+      "distinct": 7,
+      "premium": 7
+    }
+  },
+  "totals": {
+    "ours": 140,
+    "theirs": 140
+  },
+  "beaten": false
+}

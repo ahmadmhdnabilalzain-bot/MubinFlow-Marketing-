@@ -20,8 +20,9 @@
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "once",
-      "clientApproval": "none",
-      "release": false
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person"
     },
     "measurement-plan": {
       "needs": [

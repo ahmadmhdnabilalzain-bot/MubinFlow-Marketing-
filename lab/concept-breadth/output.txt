@@ -1,0 +1,267 @@
+# 1. The rejected five of C-0001-J001, through the flow tool
+
+approved concepts, as filed on the temp copy:
+- c1-lit-card: S6; headline "You approve every piece."; screens approval-screen
+- c2-quoted-request: S5; headline "You approve every piece."; screens approval-screen
+- c5-queue: S3; headline "You approve every piece."; screens approval-screen
+- c6-window-in-type: S6; headline "You approve every piece."; screens approval-screen
+- c13-the-loupe: S6; headline "You approve every piece."; screens approval-screen
+
+## init (our own site; the chain has no creative-direction)
+order opened: /tmp/breadth-KVnNDn/order.json
+
+## the old five signed (faults: shared headline, message, lead belief, screen; no whole design; one product; no bench)
+REFUSED concept c1-lit-card: no lookAndFeel; a concept is a whole page design
+REFUSED concept c1-lit-card: no layout; a concept is a whole page design
+REFUSED concept c1-lit-card: no type; a concept is a whole page design
+REFUSED concept c1-lit-card: no palette; a concept is a whole page design
+REFUSED concept c1-lit-card: no heroTreatment; a concept is a whole page design
+REFUSED concept c1-lit-card: no productAndWork; a concept is a whole page design
+REFUSED concept c1-lit-card: no motion; a concept is a whole page design
+REFUSED concept c1-lit-card: no pagePicture; a concept is a whole page design
+REFUSED concept c1-lit-card: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c1-lit-card: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c2-quoted-request: no lookAndFeel; a concept is a whole page design
+REFUSED concept c2-quoted-request: no layout; a concept is a whole page design
+REFUSED concept c2-quoted-request: no type; a concept is a whole page design
+REFUSED concept c2-quoted-request: no palette; a concept is a whole page design
+REFUSED concept c2-quoted-request: no heroTreatment; a concept is a whole page design
+REFUSED concept c2-quoted-request: no productAndWork; a concept is a whole page design
+REFUSED concept c2-quoted-request: no motion; a concept is a whole page design
+REFUSED concept c2-quoted-request: no pagePicture; a concept is a whole page design
+REFUSED concept c2-quoted-request: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c2-quoted-request: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c5-queue: no lookAndFeel; a concept is a whole page design
+REFUSED concept c5-queue: no layout; a concept is a whole page design
+REFUSED concept c5-queue: no type; a concept is a whole page design
+REFUSED concept c5-queue: no palette; a concept is a whole page design
+REFUSED concept c5-queue: no heroTreatment; a concept is a whole page design
+REFUSED concept c5-queue: no productAndWork; a concept is a whole page design
+REFUSED concept c5-queue: no motion; a concept is a whole page design
+REFUSED concept c5-queue: no pagePicture; a concept is a whole page design
+REFUSED concept c5-queue: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c5-queue: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c6-window-in-type: no lookAndFeel; a concept is a whole page design
+REFUSED concept c6-window-in-type: no layout; a concept is a whole page design
+REFUSED concept c6-window-in-type: no type; a concept is a whole page design
+REFUSED concept c6-window-in-type: no palette; a concept is a whole page design
+REFUSED concept c6-window-in-type: no heroTreatment; a concept is a whole page design
+REFUSED concept c6-window-in-type: no productAndWork; a concept is a whole page design
+REFUSED concept c6-window-in-type: no motion; a concept is a whole page design
+REFUSED concept c6-window-in-type: no pagePicture; a concept is a whole page design
+REFUSED concept c6-window-in-type: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c6-window-in-type: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c13-the-loupe: no lookAndFeel; a concept is a whole page design
+REFUSED concept c13-the-loupe: no layout; a concept is a whole page design
+REFUSED concept c13-the-loupe: no type; a concept is a whole page design
+REFUSED concept c13-the-loupe: no palette; a concept is a whole page design
+REFUSED concept c13-the-loupe: no heroTreatment; a concept is a whole page design
+REFUSED concept c13-the-loupe: no productAndWork; a concept is a whole page design
+REFUSED concept c13-the-loupe: no motion; a concept is a whole page design
+REFUSED concept c13-the-loupe: no pagePicture; a concept is a whole page design
+REFUSED concept c13-the-loupe: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c13-the-loupe: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concepts c1-lit-card, c2-quoted-request: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c2-quoted-request: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c2-quoted-request: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concept c1-lit-card: no heroTreatment
+REFUSED concept c2-quoted-request: no heroTreatment
+REFUSED concept c5-queue: no heroTreatment
+REFUSED concept c6-window-in-type: no heroTreatment
+REFUSED concept c13-the-loupe: no heroTreatment
+REFUSED concept c1-lit-card: no layout order
+REFUSED concept c1-lit-card: no palette
+REFUSED concept c2-quoted-request: no layout order
+REFUSED concept c2-quoted-request: no palette
+REFUSED concept c5-queue: no layout order
+REFUSED concept c5-queue: no palette
+REFUSED concept c6-window-in-type: no layout order
+REFUSED concept c6-window-in-type: no palette
+REFUSED concept c13-the-loupe: no layout order
+REFUSED concept c13-the-loupe: no palette
+REFUSED concepts c1-lit-card, c2-quoted-request, c5-queue, c6-window-in-type, c13-the-loupe: share the screen "approval screen"; no screen is in more than 2
+REFUSED website-concept: it does not cite client-brief
+REFUSED website-concept: it does not cite assessment-website
+REFUSED website-concept: no owner go on the five concepts
+REFUSED website-concept: the blind bench is not recorded; the five are judged beside the owner's five before the owner sees them
+
+## the same with no Gemini review file (the taste gate)
+REFUSED website-concept: the judgement has no gemini-review file
+REFUSED concept c1-lit-card: no lookAndFeel; a concept is a whole page design
+REFUSED concept c1-lit-card: no layout; a concept is a whole page design
+REFUSED concept c1-lit-card: no type; a concept is a whole page design
+REFUSED concept c1-lit-card: no palette; a concept is a whole page design
+REFUSED concept c1-lit-card: no heroTreatment; a concept is a whole page design
+REFUSED concept c1-lit-card: no productAndWork; a concept is a whole page design
+REFUSED concept c1-lit-card: no motion; a concept is a whole page design
+REFUSED concept c1-lit-card: no pagePicture; a concept is a whole page design
+REFUSED concept c1-lit-card: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c1-lit-card: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c2-quoted-request: no lookAndFeel; a concept is a whole page design
+REFUSED concept c2-quoted-request: no layout; a concept is a whole page design
+REFUSED concept c2-quoted-request: no type; a concept is a whole page design
+REFUSED concept c2-quoted-request: no palette; a concept is a whole page design
+REFUSED concept c2-quoted-request: no heroTreatment; a concept is a whole page design
+REFUSED concept c2-quoted-request: no productAndWork; a concept is a whole page design
+REFUSED concept c2-quoted-request: no motion; a concept is a whole page design
+REFUSED concept c2-quoted-request: no pagePicture; a concept is a whole page design
+REFUSED concept c2-quoted-request: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c2-quoted-request: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c5-queue: no lookAndFeel; a concept is a whole page design
+REFUSED concept c5-queue: no layout; a concept is a whole page design
+REFUSED concept c5-queue: no type; a concept is a whole page design
+REFUSED concept c5-queue: no palette; a concept is a whole page design
+REFUSED concept c5-queue: no heroTreatment; a concept is a whole page design
+REFUSED concept c5-queue: no productAndWork; a concept is a whole page design
+REFUSED concept c5-queue: no motion; a concept is a whole page design
+REFUSED concept c5-queue: no pagePicture; a concept is a whole page design
+REFUSED concept c5-queue: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c5-queue: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c6-window-in-type: no lookAndFeel; a concept is a whole page design
+REFUSED concept c6-window-in-type: no layout; a concept is a whole page design
+REFUSED concept c6-window-in-type: no type; a concept is a whole page design
+REFUSED concept c6-window-in-type: no palette; a concept is a whole page design
+REFUSED concept c6-window-in-type: no heroTreatment; a concept is a whole page design
+REFUSED concept c6-window-in-type: no productAndWork; a concept is a whole page design
+REFUSED concept c6-window-in-type: no motion; a concept is a whole page design
+REFUSED concept c6-window-in-type: no pagePicture; a concept is a whole page design
+REFUSED concept c6-window-in-type: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c6-window-in-type: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept c13-the-loupe: no lookAndFeel; a concept is a whole page design
+REFUSED concept c13-the-loupe: no layout; a concept is a whole page design
+REFUSED concept c13-the-loupe: no type; a concept is a whole page design
+REFUSED concept c13-the-loupe: no palette; a concept is a whole page design
+REFUSED concept c13-the-loupe: no heroTreatment; a concept is a whole page design
+REFUSED concept c13-the-loupe: no productAndWork; a concept is a whole page design
+REFUSED concept c13-the-loupe: no motion; a concept is a whole page design
+REFUSED concept c13-the-loupe: no pagePicture; a concept is a whole page design
+REFUSED concept c13-the-loupe: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept c13-the-loupe: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concepts c1-lit-card, c2-quoted-request: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the headline "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c2-quoted-request: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the message "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c2-quoted-request: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c5-queue: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c1-lit-card, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c5-queue: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c2-quoted-request, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c6-window-in-type: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c5-queue, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concepts c6-window-in-type, c13-the-loupe: share the lead belief "you approve every piece"; five concepts say five different things
+REFUSED concept c1-lit-card: no heroTreatment
+REFUSED concept c2-quoted-request: no heroTreatment
+REFUSED concept c5-queue: no heroTreatment
+REFUSED concept c6-window-in-type: no heroTreatment
+REFUSED concept c13-the-loupe: no heroTreatment
+REFUSED concept c1-lit-card: no layout order
+REFUSED concept c1-lit-card: no palette
+REFUSED concept c2-quoted-request: no layout order
+REFUSED concept c2-quoted-request: no palette
+REFUSED concept c5-queue: no layout order
+REFUSED concept c5-queue: no palette
+REFUSED concept c6-window-in-type: no layout order
+REFUSED concept c6-window-in-type: no palette
+REFUSED concept c13-the-loupe: no layout order
+REFUSED concept c13-the-loupe: no palette
+REFUSED concepts c1-lit-card, c2-quoted-request, c5-queue, c6-window-in-type, c13-the-loupe: share the screen "approval screen"; no screen is in more than 2
+REFUSED website-concept: it does not cite client-brief
+REFUSED website-concept: it does not cite assessment-website
+REFUSED website-concept: no owner go on the five concepts
+REFUSED website-concept: the blind bench is not recorded; the five are judged beside the owner's five before the owner sees them
+
+## a fully rejected round is stored as a version (E)
+RECORDED website-concept make by creative-director
+
+# 2. Five whole page designs, made by hand as a fixture
+
+## awaiting the owner's go: whole designs, the bench recorded
+RECORDED website-concept make by creative-director
+
+## planted: two designs with one layout, palette and headline
+REFUSED concepts one-company, approval-desk: share the headline "one company a family of systems"; five concepts say five different things
+REFUSED concepts one-company, approval-desk: share the layout and section order and the palette; they must differ as whole designs
+
+## planted: one concept covers a single product; one breaks fixed facts
+REFUSED concept bilingual-page: it shows 1 of 2 live products; the suite is shown whole, not one product
+REFUSED concept bilingual-page: it shows 0 of 6 coming products; the suite is shown whole, not one product
+REFUSED concept work-wall: headline names "riyadh"; UAE only
+REFUSED concept work-wall: headline makes a claim ("Certified")
+REFUSED concept work-wall: headline has "AI" in page copy
+
+## planted: the blind bench is lost to the owner's five
+REFUSED website-concept: the blind bench beat our five; they do not reach the owner
+
+# 3. The owner drops the old five: by code
+
+## the owner drops the five: by code, with the owner's reason
+dropped 5; 2 lesson candidate(s) filed
+
+lessons filed (also lab/concept-breadth/lessons.json):
+- c2bc2a61-1638-47fe-8357-: proposed, client-amend, by account-manager, ground taste, client mubinflow-6903df
+    "c13-the-loupe: dropped - All five carry one headline, one real approval screen and one message; only"
+    "c13-the-loupe point (done): The magnified crop must be real pixels at 2x or 3x: recapture the piece "
+    "c13-the-loupe point (done): Phone retake missing: the piece phone file has the tab bar across the ar"
+    "c13-the-loupe point (done): The lens must not cover Approve or the headline, and shows only real pix"
+    "c13-the-loupe point (done): Close the search-cliche risk: the lens inspects the owner's own quoted r"
+    "c13-the-loupe point (done): Ring, handle and shadow must be a layer above the code-placed screen -> "
+    "c13-the-loupe point (done): Strategist P1: state where the S1 line sits on the first frame -> Done. "
+    "c13-the-loupe point (done): Strategist P3: name Book a demo and the Insurance Brokers placement -> D"
+    "c13-the-loupe point (done): Strategist P4: no promise may rest on retakes that do not exist -> Done."
+    "c13-the-loupe point (done): Strategist P6: do not call the buyer the owner -> Done. The person who a"
+- fb0f9801-4512-4208-82ce-: proposed, return, by creative-director, ground brief, client mubinflow-6903df
+    "c8-proof-sheet point (done): Lesson: a print-craft proof sheet for software is an agency cliche. The"
+    "c9-empty-frame: rejected - First frame is empty, so the hero shows no product until scroll (fails ch"
+    "c9-empty-frame point (done): Lesson: the first frame must be a complete hero with the product presen"
+    "c10-in-your-hand: rejected - A generic phone on a pale warm surface is the stock mock-up (swap test "
+    "c10-in-your-hand point (done): Lesson: a phone standing on a surface is the stock mock-up every soft"
+    "c11-three-stations: rejected - Near twin of c2 (three floating panels, same preview and form crops)."
+    "c11-three-stations point (done): Lesson: the waiting card and the piece preview are the same blue-cu"
+    "c11-three-stations point (done): Strategist P5: record fit 'fit' beside a failed sector check -> Don"
+    "c12-both-languages: rejected - Claims one piece in two languages, but cards 2 and 3 are different pi"
+    "c12-both-languages point (done): Lesson: two different pieces are not one piece in two languages. Th"

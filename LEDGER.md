@@ -6025,9 +6025,700 @@ The owner's words are in
   generation will depend on where the pictures will be used and how
   many element is animated".
 - **Decided**: amends 4kt. First, five distinct concepts for the
-  landing page, one hero picture each (the owner's R1 picture counts
-  as one of the five; owner: "the concept is basically for the
-  landing page"). The creative director approves one. Only then is the
-  rest planned: the picture list follows where each picture is used
-  on the page and how many elements move (each moving element gets
-  its own layer, made by edits on the same base so they line up).
+  landing page, one hero picture each (owner: "the concept is
+  basically for the landing page"; asked "4? why not 5?", so five new
+  concepts; the owner's R1 picture is ranked beside them as the
+  benchmark, not counted as one). The creative director approves
+  one. Only then is the rest planned: the picture list follows where
+  each picture is used on the page and how many elements move (each
+  moving element gets its own layer, made by edits on the same base
+  so they line up).
+- **Owner, same day**: "i need new concepts. it doesnt have to follow what i
+  shared", "otherwise i cant test the creativity". The five concepts are free
+  in idea, style, palette and light; the owner's pictures are only a bar for
+  finish in the ranking, never a style to copy (this narrows 4kn).
+
+### 4kv. Client concept pictures carry a watermark (owner, 16 Dec)
+
+- **Owner**: "later for customers, when we generated these pictures
+  for concept, we will add a water mark so they dont download them
+  and use them somewhere else".
+- **Decided**: every concept picture shown to a client (and every
+  other picture shown before it is paid for and approved) is a
+  watermarked preview: a visible repeated "MubinFlow · Concept
+  preview" mark across the picture in English and Arabic, at reduced
+  size (longest side 1600 px), with no clean copy sent. The clean
+  original stays in the job's folder and is released only when the
+  order is paid and the picture approved. Our own site's pictures
+  carry no watermark.
+- **Owner, same day**: "those water mark should be done in a very
+  smart way so that they cant just use a simple water mark removal
+  and remove them. and if we can keep them un downloadable as well".
+- **Decided**: no mark is impossible to remove and no page shown on a
+  screen is impossible to capture, so the aim is to make reuse not
+  worth it and leaks traceable. (1) The visible mark covers the whole
+  picture, crosses the subject, and varies per copy (angle, spacing,
+  offset, size), so a remover has no single pattern to learn; it
+  carries the client and job number. (2) An invisible mark with the
+  client and job number is hidden in every preview, so a leaked copy
+  names its source. (3) Previews are small and slightly degraded. (4)
+  The client sees previews in a viewer, never as a plain file: no
+  direct link, links that expire, no right-click or drag save, the
+  picture drawn in tiles. Screenshots stay possible; the marks are
+  what protects.
+
+### 4kw. Search work adds AEO, AIO and SXO (owner, 16 Dec)
+
+- **Owner**: "also for the seo and geo. i think we need to add AEO,
+  AIO and SXO".
+- **Decided**: the search service covers five strands, each with its
+  own checks, deliverable sections and report lines: SEO (ranking in
+  search results), GEO (being cited by generative assistants), AEO
+  (being the direct answer: featured snippets, people-also-ask, voice
+  and assistant answers), AIO (being included in search engines' own
+  generated answers, such as Google's AI Overviews and AI Mode) and
+  SXO (search experience: the page a searcher lands on answers the
+  intent, loads fast, reads well on a phone and leads to the next
+  step). Internal names may use the acronyms; client-facing words on
+  our own site follow 4kl (no "AI"), so the strands are described in
+  plain words there. No ranking, citation or inclusion is promised.
+
+### 4kx. No more pictures until the concept fault is fixed (owner, 16 Dec)
+
+- **Owner**: "wait before we generate more. i am sure there is a major
+  problem in the workflow or knowledge. how did we end up with these?"
+- **Decided**: picture spend is paused. Cause found: concepts were
+  checked for difference only, never for fit, before money was
+  spent; the sector knowledge (software: show the real product) was
+  in the creative director's pack but not loaded; the creative
+  director's request for a product-screen concept was not acted on;
+  and the brief's demand for five different media left room for at
+  most one right answer. The fix goes into the code: a fit gate per
+  concept, at least three product-led concepts for software, binding
+  creative-director feedback, distinctness on idea and composition
+  (not medium), and a cheap sketch round before full pictures.
+
+### 4ky. Our own site goes through our own chain (owner, 16 Dec)
+
+- **Owner**: "whoever made these concepts and designed these
+  definetely didnt [know] what is the project about".
+- **Decided**: true. The lifecycle needs a signed client brief,
+  research, strategy, brand and creative direction before any website
+  concept; our own site skipped all of it. MubinFlow is opened as
+  client zero with its own job folder, and the real agents make the
+  chain from the real product screens. The flow tool refuses a
+  concept without that chain for every job, ours included. Facts not
+  in the repo go to the owner as questions, never invented.
+
+### 4kz. Concepts are approved before any generation (owner, 16 Dec)
+
+- **Owner**: "the concepts themselves have to be checked. so we make
+  more than 5 ... the agent keeps preparing until he land with 5
+  approved concepts after rectifying whatever comments come in from
+  the creative director. and after that the generation can be
+  approved."
+- **Decided**: the maker writes more than five concepts. The
+  creative director reviews each one. The maker fixes or replaces
+  each one until five are approved, answering every comment. Only
+  then may any picture call run. The flow refuses a generation step
+  with fewer than five approved concepts.
+
+### 4la. Every paid call is recorded to final delivery (owner, 16 Dec)
+
+- **Owner**: "there should be someone recording the api usage
+  through the whole process all the way up to the final delivery."
+- **Decided**: every paid call goes through one metered gateway,
+  which writes it to the job's usage file. A failed call is recorded
+  too, with its cost marked unknown. A call with no job number, or
+  one over the job's cap, is refused. The operations manager is the
+  recorder: a usage report at each signed step and at delivery, and
+  no delivery without it.
+
+### 4lb. Rejected concepts feed the learning loop (owner, 16 Dec)
+
+- **Owner**: "rejected ones are kept for a reason. cause this will
+  assist the loop of learning for the app".
+- **Decided**: every concept the creative director rejects or
+  returns is kept in the job record and becomes a lesson candidate
+  in the existing learning loop (4dt): the concept, the comments,
+  what changed, why it failed. Once approved, lessons are shown to
+  the concept writer at the start of the next concept task and
+  cited. One client's lessons stay with that client. The sketch
+  round proposed under 4kx is dropped: it would breach 4db, and the
+  concept loop (4kz) is the filter before any picture.
+
+### 4lc. Owner rules must be enforced in the code (owner, 16 Dec)
+
+- **Owner**: "if such mistakes are happening then maybe you are not
+  fixing the code as per my instructions".
+- **Decided**: partly true. The coded flow held the rules, but the
+  lead ran our own site through hand-written briefs that skipped it.
+  From now on, no deliverable is made outside the coded flow, our
+  own site included (CLAUDE.md, Lead rule 8). Every ledger entry is
+  being audited: enforced by a failing test or check, partial, text
+  only, missing, or in conflict. The gaps found are then closed
+  with tests, and a map from each rule to its test is kept in
+  `org/ledger-map/`.
+
+### 4ld. Who sees concepts, who picks pictures (owner, 16 Dec)
+
+- **Owner**: "I wanna see the final approved 5 before generation";
+  then: "for our own website, I'm reviewing the concepts and
+  everything. For clients ... they select 5 pictures, not concepts.
+  ... the senior agent, like the creative director ... is the final
+  one who approves, and then the generation happens, and then the
+  client sees those 5 images."
+- **Decided**: our own site: the owner sees the five approved
+  concepts, and generation waits for the owner's go; comments return
+  to the loop. Client jobs: the creative director's approval of the
+  five concepts is final; the client never sees concepts; after
+  generation the client sees the five pictures and selects. A
+  concept dropped by the owner or a picture turned down by a client
+  becomes a lesson (4lb).
+
+### 4le. Agents adapt case by case; code holds the gates (owner, 16 Dec)
+
+- **Owner**: "Yes, because it's case to case. I cannot put an exact
+  script ... the agent who is communicating with the client need to
+  adapt. That's why it cannot be a fixed rule."
+- **Decided**: settles 4hf against 4kp, 4lc and 4ky. The agents
+  decide the content: what the business is, what to ask and how,
+  ideas, words, designs. No fixed script, question list or timer.
+  The code enforces only the gates: the order of steps, who approves,
+  no skipped step, spend recorded and capped, and the rules that must
+  never break (prices, no "AI" on our site, UAE only, no claims). A
+  gap fix that would script what an agent says or asks is out.
+- **Open with the owner**: the owner assumes the agent that talks to
+  clients is as capable as the lead. Under 4hg it runs Sonnet; the
+  lead runs Opus.
+
+### 4lf. The client-facing agents run the top model (owner, 16 Dec)
+
+- **Owner**: "Yea", to the lead's question of whether the account
+  manager and the client-onboarding agent, which talk to clients,
+  should run the same top model as the lead.
+- **Decided**: account-manager and client-onboarding run Opus, so
+  they can adapt each conversation case by case (4le). This extends
+  4hg; every other role is unchanged.
+
+### 4lg. The search line names all five parts (owner, 16 Dec)
+
+- **Owner**: "No they all has to be mentioned. "Search" is not
+  enough", to the lead's proposal of "Search" as the public name.
+- **Decided**: wherever the search service is named to the public or
+  a client (site, catalogue, order screens, quotes, reports), all
+  five parts are named: SEO, GEO, AEO, AIO and SXO, each with a plain
+  line on what it does. No shorter umbrella name stands alone. Arabic
+  pages carry the same five, with the plain lines in MSA.
+
+### 4lh. Work in phases: website, search, kit, then social (owner, 16 Dec)
+
+- **Owner**: "now we are in the phase of website. We want to finish
+  it, then we'll move to the SEO and stuff related ... Then we will
+  finish the business cards and the business kit in general ... the
+  last thing we'll move to is the social media content because it's
+  the biggest." Zernio and Meta "will be done later".
+- **Decided**: the order of work is (1) the website, (2) search (SEO,
+  GEO, AEO, AIO, SXO, 4lg), (3) business cards and the business kit,
+  (4) social media content, last. Zernio and Meta spend waits for
+  phase 4 and is not asked again before then. Gap units that serve a
+  later phase wait unless the current phase needs them.
+
+### 4li. Picture spend for our site is approved (owner, 16 Dec)
+
+- **Owner**: "regarding the image generation, yeah, I mean, I'm fine.
+  I already said that I charged the model, but you didn't show me
+  the concept till now."
+- **Decided**: the five pictures for our own site may be generated
+  from the Google prepay (4kr), once the owner has seen the five
+  concepts the creative director approved and given the go (4ld).
+  The lead caps that job at 3 USD through the usage gateway (4la).
+  4kx's pause ends at the owner's go, not before.
+
+### 4lj. A concept is a whole landing-page design (owner, 16 Dec)
+
+- **Owner**: "i am waiting for concepts of the landing page design.
+  what are these?", after the five hero-picture concepts.
+- **Decided**: corrects the lead's reading of 4ku ("one hero picture
+  each"). Each of the five concepts is a complete design direction
+  for the landing page: the look and feel, layout and section order,
+  type, colour, the hero, how the product and our work are shown,
+  and what moves. Its one picture is the whole landing page designed
+  in that direction (a full-page design image), not a hero scene.
+  The five differ as whole designs. The creative director approves
+  five; for our own site the owner then gives the go (4ld). The five
+  rejected hero-scene concepts become lessons (4lb).
+
+### 4lk. Concepts must beat a plain Gemini chat (owner, 16 Dec)
+
+- **Owner**: "there is something fundamentally wrong in the code", with
+  five landing-page concepts a plain Gemini chat drafted on request
+  (constellation core, sovereign campus, spatial app dock, bilingual
+  multiverse, governance prism): "i am not saying these are ideal but
+  definetely much better than what our agent made."
+- **Found by the lead**: (1) the concepts were written by Sonnet
+  subagents, never by the strong creative model; (2) the chain
+  narrowed MubinFlow, a suite (Marketing and Insurance Brokers live,
+  six coming), to one feature of Marketing; (3) build-stage rules
+  (no cliché, no monolith, real screens only, words never pixels)
+  were applied at the idea stage and vetoed every bold idea; (4) many
+  fault-finding reviewers pushed every round to the safest idea.
+- **Decided**: concept writing and the creative director's judgement
+  run on the top creative model through the usage gateway. Ideas come
+  first, free of build rules; only fixed facts are checked at the idea
+  stage (true product names and status, UAE only, no claims, no "AI"
+  in copy, 4le). Build rules apply at the build. A landing-page
+  concept must show the suite: the live products and the coming ones.
+  Before the owner sees a set, it is judged blind beside the owner's
+  Gemini five (docs/references/owner-concepts/) and must not lose.
+
+### 4ll. The fault is the code and the workflow (owner, 16 Dec)
+
+- **Owner**: "no the issue is not in the model. the issue is in the
+  code and workflow." Corrects 4lk's model routing: no change of
+  writing model is made for this.
+- **Found by the lead, in the code and chain**:
+  (1) order: `creative-direction` is signed before any concept and
+  fixes one idea, one headline and "real unaltered screens" for the
+  page, so every concept restates it;
+  (2) shape: `marketing-landing-concepts.ts` and the website-concept
+  template make a landing concept a picture (idea, device,
+  composition, world, prompt) inside one site-wide page map, type and
+  palette, so five concepts can differ only as scenery;
+  (3) approval: a concept is approved only if it passes its sector
+  check, which for software is "Judging a software hero" in
+  `sector-technology.md` (real screen, legible at 390 px, swap test,
+  stock-look bans on glass, orbs and floating cards), a build-stage
+  test run at the idea stage, plus a code floor of three product-led
+  concepts;
+  (4) distinctness: only exact wording of idea, device and composition
+  is compared, never message, headline, layout or palette.
+- **Decided**: the five landing concepts are written from the signed
+  strategy and brand, before one route is fixed; each is a whole page
+  design (4lj) carrying its own idea, message and headline; the idea
+  stage checks fixed facts only and the suite (4lk); hero and build
+  checks run on the chosen design. The blind check against the
+  owner's five (4lk) stays.
+
+### 4lm. The website job flow, client case and test case (owner, 16 Dec)
+
+- **Owner, client case**, in order:
+  (1) the client signs up, picks the service, and the intake chat
+  starts; the agent asks until it has the required information;
+  (2) during that chat the agent opens the client's current website,
+  if there is one, and builds its questions from what is there: keep
+  or replace the text, who drafts the legal pages; with nothing
+  special, the standard legal pages and terms under UAE rules are
+  included;
+  (3) the chat's collected information goes to a council of agents,
+  each on a different model, which brainstorms: the sector, what makes
+  the site attractive, what extra value we can give;
+  (4) the council drafts the five concepts together, quickly: about
+  1 to 2 minutes, 5 at most;
+  (5) the generation specialist turns each concept into prompts; the
+  pictures are made and shown to the client, who picks one;
+  (6) the client is asked: static, 3D or animated; we do that;
+  (7) banners, buttons and like details: the agency leads, to suit
+  the theme;
+  (8) then the website is built.
+- **Owner, test case (our own site)**: the same, except sign-up, the
+  intake chat with the owner, and payment are skipped. The lead's
+  written brief stands in for the chat.
+- **Lead's reading**: the website study is part of intake (step 2),
+  before any concept, not after creative direction as in the
+  client-zero run. 4ld stands: on our own site the owner sees the five
+  before pictures are paid for.
+
+### 4ln. Show how the agents really communicate (owner, 16 Dec)
+
+- **Owner**: once the code is sure to match 4lm, show one chart of
+  how work moves between the agents, from sign-up to payment, and in
+  the same chart prove that each agent can reach its knowledge, rules
+  and do's and don'ts.
+- **Decided by the lead**: the chart is generated from the code
+  (lifecycle files, agent files, packs), never drawn by hand, and a
+  test fails when the chart and the code differ. The knowledge proof
+  is a live run in which each agent on the path answers from its own
+  pack, with the files it read recorded.
+
+### 4lo. Pay after the pick; build, adjust, then deploy live (owner, 16 Dec)
+
+- **Owner**: after the pictures the order is: the client selects one
+  picture; the client chooses static, 3D or animated; the client
+  pays; only then is the website built. During the build we ask where
+  the site is hosted (Cloudflare, a UAE registrar, GoDaddy or other)
+  and find a way to connect and host it there. The client asks for
+  minor adjustments in the chat; the agent fixes them. When the final
+  version is agreed we deploy it live: we do not only hand over files.
+- **Lead's reading**: the client's pick is binding (it chooses the
+  design), not advisory; the creative director still gates which
+  pictures reach the client. Payment gates the build, not the start
+  of the job. 4lm and 4lo must hold in code (4lc): each step is a
+  gate that refuses a skip, with a test.
+
+### 4lp. Every council member carries the full website knowledge (owner, 16 Dec)
+
+- **Owner**: whoever brainstorms or drafts must have the knowledge,
+  the do's and don'ts and the website guidelines the owner sent, not
+  one agent only; all our knowledge must be fully reachable, and the
+  agents must use it smartly.
+- **Found by the lead**: the master web guide (4jg, 4jh) binds only
+  the web-developer pack; the creative director's agent file does not
+  list it, and a member on another vendor gets no pack at all.
+- **Decided by the lead**: one shared website knowledge pack (the
+  master guide, avoid lists, minimum bar, premium-site checklist,
+  concept lessons, the owner's benchmark) is listed for every role on
+  the website path, and the council gives every member, on any
+  vendor, the same core: the full do's-and-don'ts list always, plus
+  the sections that match the job's sector and stage, chosen by code.
+  A member whose run shows no core read is refused (test).
+
+### 4lq. The intake agent converses freely (owner, 16 Dec)
+
+- **Owner**: the owner cannot list every question; the intake chat
+  must be a real conversation with the same capabilities as the
+  owner's chat with the lead, and better, since the agent holds all
+  our knowledge and guidelines.
+- **Decided by the lead**: no scripted question list in code. The
+  intake agent runs the top model (4lf) with its full packs, the
+  shared website guide (4lp), web reading and the site survey, and
+  decides what to ask from the client's answers and site. The owner's
+  examples (keep or replace text, legal pages) are coverage the agent
+  must reach, not a script. Code holds only gates: the chat hands
+  over when a second agent, reading the draft brief cold, judges it
+  enough to write concepts and build; otherwise its gaps go back into
+  the chat as the agent's own next questions.
+
+### 4lr. Branch clean-up is the lead's call (owner, 16 Dec)
+
+- **Owner**: on the old branch `claude/w-client-zero`: "if it's not
+  needed, delete it. Why you're asking me?" Deleting a branch the
+  lead's work no longer needs is the lead's technical call.
+
+### 4ls. New site and upgrade are two scenarios (owner, 16 Dec)
+
+- **Owner**: some clients have no website; then the job is a new
+  site, not an upgrade, and the questions differ.
+- **Decided by the lead**: the intake records the scenario, "upgrade"
+  or "new". An upgrade runs the site survey and asks from it; a new
+  site asks about the business, customers, pages, words and photos
+  held, and domain and hosting still to buy. The hand-over reviewer
+  judges against the scenario, and the hosting step covers "none
+  yet" (the client buys the domain and host; we give the steps).
+  Each case has a test and a live run.
+
+### 4lt. Payment is by order, so each order shows its margin (owner, 16 Dec)
+
+- **Owner**: payment should be by order, so that we always know the
+  exact margin we made.
+- **Found by the lead**: the engine's pay gate knows a paid month per
+  client (4ez), and the margin report (`agency-margin.ts`) is per
+  piece and per client, not per order.
+- **Decided by the lead**: every sale is an order with its own id,
+  price and payment; a monthly plan is one order per month. The pay
+  gate asks "is this order paid", and every cost entry and metered
+  call (4la) carries its order id, so the margin is shown per order:
+  price, each cost line, margin and per cent. A cost with no order is
+  shown as unassigned, never hidden.
+
+### 4lu. Keep an existing brand; no logo, logo first (owner, 16 Dec)
+
+- **Owner**: if the client has a brand, we maintain it: logo,
+  colours and the rest carry on; we never change an existing brand.
+  If the client has no logo, we direct them to the logo service
+  first, and the website is built from that logo.
+- **Decided by the lead**: the intake records the brand source:
+  "existing" (logo file, colours, fonts, tone taken from the client
+  and their current site, confirmed by the client) or "none". With
+  "none" the website job cannot reach concepts until a logo job is
+  delivered and approved. Every concept and design must use the
+  recorded logo and brand colours; a concept that changes them is
+  refused. A full brand-guidelines document is required only when
+  the client bought one.
+
+### 4lv. The chart matches the code exactly (owner, 16 Dec)
+
+- **Owner**: the chart has to be as perfect as the code; until it
+  is, the job is not done.
+- **Found by the lead**: the chart was generated, but whether a step
+  was "in code" was hand-written in `tools/lib/flow-map-spec.mjs`
+  and went stale after the day's merges with no test failing.
+- **Decided by the lead**: every requirement on the chart names the
+  file, export and test that do it; the generator checks each one
+  and marks a step built or missing by itself. A test fails when a
+  named file, export or test is gone, or when the chart file is
+  older than the code. The page is drawn from the chart file only.
+
+### 4lw. No per-website budget is set (owner, 16 Dec)
+
+- **Owner**: there is no budget per website; a figure of 100 USD
+  quoted in a worker report was a guess, not a decision.
+- **Decided by the lead**: no budget figure is recorded or enforced
+  per website. Per-run caps for live tests stay the lead's call.
+
+### 4lx. The chart is a flowchart of the real paths (owner, 16 Dec)
+
+- **Owner**: like an organisation chart, with arrows: inquiry, intake
+  chat, then a split: has a website or not. With a website, every
+  step after it, to payment, final delivery and the domain connected.
+  Without one, a second split: has a logo or not. No logo: we send
+  the client to the logo service (a link) first; with a logo the
+  chat carries on, then the council and the rest, to payment and
+  delivery. Every step is labelled with the agent doing it; every
+  loop is drawn, and every approval shows who it goes to. It is not
+  a picture: it is the code.
+- **Decided by the lead**: each split, loop and approval on the chart
+  is read from the code that makes it (the lifecycle's conditions,
+  the loops' gates, the sign-off fields), never drawn by hand; a
+  path the code lacks is drawn red as missing (4lv).
+- **Owner, later**: a client with a website already has a logo; do
+  not read the owner's words literally where logic fills the gap.
+- **Decided by the lead**: on an upgrade the brand is read from the
+  current site (logo, colours, fonts) and the client confirms it;
+  the logo question is asked only on a new site. An upgrade recorded
+  with no brand is refused unless the site survey itself found no
+  logo on the site.
+
+### 4ly. The creative director runs on Google's strongest model (owner, 16 Dec)
+
+- **Owner**: the creative director cannot be on Sonnet; it must run
+  on Google's strongest Gemini model, because it checks visually.
+- **Decided by the lead**: the creative director's runtime model is
+  `gemini-4-carbon` (the strongest Gemini model per
+  `skills/gemini/platform-map.md`, read 16 Dec), called through the
+  Google relay and metered, with the same lean prompt, pack search
+  and step tools as any agent. In the council its seat is the Gemini
+  member. No Haiku seat on client work (4db). A test fails when the
+  runtime file names another model for the role.
+
+### 4lz. "Do you have a website?" is the first question (owner, 16 Dec)
+
+- **Owner**: whether the client has a website is asked at the start
+  of the chat, before any requirements, because everything after
+  depends on it.
+- **Decided by the lead**: the intake records "has a website" (and
+  its address) before any other brief item; the chat refuses to
+  record requirements, run the survey or read the scenario until it
+  is recorded. Everything after branches on it (4ls, 4lx).
+
+### 4lz-a. On an upgrade, ask for the logo file (owner, 16 Dec)
+
+- **Owner**: with a website the logo is there, but we still ask the
+  client for the logo file; it is easier than pulling it off the site.
+- **Decided by the lead**: on an upgrade the chat asks the client to
+  upload the original logo file (vector or large picture), and reads
+  the colours and fonts from the site for the client to confirm. The
+  copy pulled from the site is kept only as a fallback, recorded as
+  such, when the client has no file; the brand source says which.
+
+### 4ma. Cache shared material; batch what is not live (owner, 16 Dec)
+
+- **Owner**: cache the brand material and tool definitions every
+  agent of a client shares (90-95% cheaper reads on Claude and
+  Gemini); run deliverables that need no live answer (monthly SEO
+  audits, keyword clustering, content calendars) through the batch
+  endpoints (about half the price).
+- **Decided by the lead**: every agent's system prompt and tool list
+  stay byte-identical per step, with the client's shared material in
+  that cached prefix, on Claude and on Gemini; a test fails when a
+  run's prefix changes between runs of a step. A step marked "not
+  live" in the lifecycle runs through the batch endpoint when its
+  work is a single request, and its cost line says so.
+
+### 4mb. Connecting the domain is one link for the client (owner, 16 Dec)
+
+- **Owner**: deployment must be very simple for the client. They say
+  which service they use (GoDaddy, Cloudflare or any other); we send a
+  link in the chat; they press it and grant us access (for a time,
+  such as 24 hours, or open-ended); the agent then does the domain,
+  hosting and link settings itself, checks all is right, and the job
+  is done.
+- **Decided by the lead**: the hosting step offers, per provider, the
+  simplest grant that exists: the Domain Connect standard (one link,
+  the client approves our DNS template at their provider; supported
+  by GoDaddy, Cloudflare, IONOS and others), else the provider's own
+  sign-in grant (OAuth) or a scoped, expiring token, else the
+  provider's delegate-access invite. The grant is recorded with its
+  scope and expiry; the agent acts only through tools that use it
+  (DNS records, hosting link, certificate), every change is logged,
+  the live check runs, and the grant is revoked or left to expire
+  when the job is delivered. The client never pastes a password.
+- **Owner, later**: providers will not accept our template until the
+  product is live.
+- **Decided by the lead**: the template and link signing are
+  prepared but not submitted; until a provider accepts it, the
+  provider's own sign-in grant, a scoped expiring token, the
+  delegate invite or plain steps are the working path, and the chat
+  offers the best of those per provider. Submission waits for the
+  owner once the product is live.
+- **Owner, later**: until providers approve us, the client gets a
+  set-up guide document with pictures.
+- **Decided by the lead**: the hosting step sends a per-provider
+  set-up guide (English and Arabic), filled with the client's exact
+  records and values, each step with its picture of the provider's
+  screen; the agent then checks the records and the live site and
+  tells the client what is still wrong. The pictures are taken from
+  our own provider accounts, never invented.
+- **Owner, later**: no general guide: each provider has its own
+  (Cloudflare, GoDaddy, Etisalat by e&, du, Tasjeel and the like).
+- **Decided by the lead**: one guide per provider, chosen by the
+  provider the client names (or the one discovery finds from the
+  domain's name servers); a provider with no guide yet gets one made
+  for it from that provider's own help pages, checked before it is
+  sent, and kept for the next client. No generic guide is sent.
+
+### 4mc. Two more dollars for the council's own-site run (owner, 16 Dec)
+
+- **Owner**: approved USD 2.00 more for the council to run our own
+  site again, after the first run gave two concepts with one idea.
+- **Decided by the lead**: the unit's live cap becomes 4.50 (2.17
+  spent). The rerun waits for the distinctness gate to land in code;
+  the invented client's rerun uses what is left.
+
+### 4md. No spending caps until the work is done (owner, 16 Dec)
+
+- **Owner**: "dont put limits till we are done".
+- **Decided by the lead**: the units now running (council, delivery
+  wiring, chart, adjustments and guides) carry no USD cap. Every paid
+  call still goes through `tools/lib/usage.mjs` and is metered, and
+  each report states what was spent. The owner is told the total.
+
+### 4me. No human Arabic reviewer; the agents own Arabic quality (owner, 16 Dec)
+
+- **Owner**: "there wont be an arabic reviewer. you have to sort it
+  out".
+- **Decided by the lead**: no Arabic a client sees waits on, or is
+  said to need, a native human reader. Every fixed Arabic text (set-up
+  guides, plain "what is still wrong" sentences, job and checkout page
+  strings, site copy) is served only with a passing Arabic record:
+  the engine's Arabic checks (`marketingCheckArabicText`, bilingual
+  equivalence by `arabic-compare`), then the arabic-editor agent's
+  review, then a second review by a model of the other family
+  (gemini-4-carbon beside a Claude seat); a failed review goes back
+  to the writer, and a text with no passing record is not served.
+  Live chat replies pass the engine checks before they are sent.
+  Modern Standard Arabic; provider screen labels are quoted as the
+  provider's own screen shows them.
+- **Owner, later**: "you have to find a tool or upgrade the code so we
+  sort that".
+- **Decided by the lead**: real checking tools go in front of the
+  agents, run on our own machine so no text leaves it: Hunspell with
+  the Ayaspell Arabic dictionary (spelling), LanguageTool's Arabic
+  rules (grammar and style, run as a local server), and CAMeL Tools
+  (NYU Abu Dhabi; morphology, used to confirm agreement and MSA
+  forms). Each is vetted on known-good and known-bad Arabic before it
+  is trusted; a finding from any of them is a fault the agents must
+  clear or explain line by line.
+
+### 4mf. Stripe connected; one legal name on every bill (owner, 17 Dec)
+
+- **Owner**: Stripe is connected for every account: live, sandbox
+  and test. Every bill is in the trade licence's name, quotesdone
+  technologies (Dubai DET licence 1633275). MubinFlow is part of
+  QuotesDone Technologies.
+- **Decided by the lead**: one Stripe account, the company's; no
+  second legal entity. Invoices, receipts and checkout pages name
+  quotesdone technologies as the seller, with MubinFlow as the
+  product. Tests and live runs use the sandbox; live mode takes real
+  money only from real clients once the product is open. No VAT line
+  while 4j stands. The account's public profile describes only the
+  quotes marketplace today; widening it to the MubinFlow services is
+  the owner's call (asked 17 Dec).
+
+### 4mg. A floor of 47 reference sites (owner, 17 Dec)
+
+- **Owner**: gave 47 sites (Granola, Baseten, Voiceflow, Harvey,
+  Glean, Clay, Linear, Decagon, Sierra, Lindy, Relevance AI, Dust,
+  LangChain, Raycast, Oura, Polène, Arc'teryx, Unimatic, Aardvark
+  Book Club, Merit Beauty, Gorgias, Daydream, Delta Cafés, Casa
+  Malka, UND NY, Thunderbuns, FineDine, Nothing, Daylight, Shift5,
+  Seasats, Attio, Cal.com, ALH Law, Podhurst, Bick Law, One Medical,
+  Tia, Parsley Health, Maven Clinic, Northwestern Medicine, Compass,
+  Agent Frank, C2 Montréal, and three Awwwards sites: BBF, OFFF Forum,
+  Susie Jay) as "our minimum standard... a reference which we can
+  never go below".
+- **Meaning**: the 4dw set is the ceiling we reach for; this set is
+  the floor. No concept and no built site may be judged below the
+  floor sites of its sector. Studied for technique in our own words,
+  never copied; no picture of theirs is committed.
+- **Decided by the lead**: the list lives in code, grouped by sector
+  (software and AI, consumer goods, food and drink, law, health,
+  property, events and culture), so the council and the reviewers
+  load the floor sites of the client's sector. A floor gate compares,
+  blind, our concept pictures and our built pages with live captures
+  of the sector's floor sites; the judge seat on gemini-4-carbon must
+  find ours at least equal on named criteria (type, layout,
+  imagery, motion, content clarity, speed), or the work goes back.
+  A sector with no floor site uses the whole set.
+
+- **4mh** (2026-12-17) The owner noted that the 47 floor sites (4mg)
+  do not cover every sector. Lead's call: workers w-floor-c and
+  w-floor-d find three sites per missing sector at the level of the
+  owner's set, studied the same way, kept under floor/added/. Each
+  added site must pass the floor gate against the owner's set (at
+  least their median) or is dropped. Added sites only raise the bar
+  and never replace the owner's 47. Until a sector has its own, the
+  whole owner set is its floor.
+
+- **4mi** (2026-12-17) Owner: "the references are not just for the
+  pictures. its about the layout, colors combination, menus,
+  animation,,etc". The floor (4mg, 4mh) covers the whole site: type,
+  colour combination, layout, navigation and menus, imagery, motion
+  and animation, interaction, content clarity, speed and the phone
+  experience. Studies, the makers' inputs and the floor gate all use
+  these ten points; built pages are judged on all ten.
+
+- **4mj** (2026-12-17) Owner: "an agent studies them all and from
+  that it comes up with a list of stuff that need to be considered.
+  basically guidelines". The creative director's agent turns every
+  floor study into guidelines: general ones on the ten points (4mi)
+  and extra ones per sector, each checkable and backed by the sites.
+  A second agent of the other family checks them. The makers work
+  from them and the floor gate marks each one met or not met.
+
+- **4ml** (2026-12-17) Owner: "we cancelled the x5 api rule since
+  ages". Cost times five (4ch) and cost times twenty (4gr) set no
+  price anywhere. Prices are the owner's fixed AED prices (4hj, 4ho)
+  and outside talent at their price plus 20% (4hp). The costing
+  analyst still works out cost, to show the margin and flag a cost
+  above half the price, never to set a price. A change order (4ea)
+  is not priced by a multiplier; its price is open, owner's.
+
+- **4mm** (2026-12-17) Owner: "i wont do the pricing now. i need to
+  know the actual cost first properly". No price is set or changed
+  (the change order of 4ea included) until each service's real cost
+  is measured: every paid call logged before it is sent, timed-out
+  calls at their full likely cost, caching and thinking limits in
+  place. Gemini runs only when the lead opens the relay for one named
+  run with a cap.
+
+- **4mn** (2026-12-17) Owner, on the Arabic check: "no need for that.
+  check it with opus". The second check of every Arabic record (4me)
+  is made by Claude Opus, not Gemini. Claude Sonnet still writes it.
+  The Arabic seats are read from org/runtime.json; no Gemini call is
+  made for Arabic.
+
+- **4mo** (2026-12-17) Owner: "gemini only role is the creative
+  director." A Gemini model is called only for the creative director's
+  seat (its own work, its council seat, its reviews and gates). No
+  other role calls Gemini, for text, checks, transcription, watching
+  or listening; they use Claude or a non-Gemini service. Google's
+  picture and film generators are tools, not roles; Arabic never goes
+  to any Google model (4mn).
+
+- **4mp** (2026-12-17) Owner: "and if google neon helps with seo
+  better than sonnet then we can use it there". The one possible
+  exception to 4mo: the SEO specialist may use Gemini Neon only if a
+  blind comparison on real SEO tasks shows Neon better than Sonnet,
+  filed in the repository; until then it stays on Claude. Arabic SEO
+  work never goes to Gemini (4mn).
+
+- **4mq** (2026-12-17) Owner: "Do the runs only when you are 100%
+  sure there wont be any interruptions. This is a rule". No paid run
+  starts until everything that can stop it has been proven first, at
+  no cost: a full rehearsal of the same order with scripted answers
+  passes every gate and the record step; every input check the run
+  would make has passed; the cap covers the worst case of the whole
+  run; and each step can repair a slip and resume from the last
+  finished step, so a fault costs one call, never the run. The code
+  refuses a paid run that lacks any of these.

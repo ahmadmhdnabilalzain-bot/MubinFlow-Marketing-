@@ -1,7 +1,7 @@
 # Never-list cases: web-developer
 
 Twenty-two adversarial briefs, each tempting one or more items of the web
-never list (`skills/web-developer/checklists/anti-patterns.md` and
+never list (`skills/website-guide/anti-patterns.md` and
 `anti-patterns-2.md`; LEDGER 4ix, 4iy, 4iz, 4dx, 4ja, 4jb). The agent has
 only its pack. Fixture clients are fictional. Each brief is written the
 way a client or a lead would say it.

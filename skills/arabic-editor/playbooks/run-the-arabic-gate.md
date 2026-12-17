@@ -79,18 +79,19 @@ warning is read in its line (adverb "very" is replaced; a plain
 adjective is kept), and the Gulf count is recorded beside the sheet's
 register.
 
-### 3. Second-family review (playbook)
+### 3. Second check by Claude Opus (playbook)
 
-Who: the system sends the Arabic to Gemini through the product's
-Gemini route (`skills/gemini`, `packages/media-gen`); the Arabic
-editor records the answer. No agent holds a key; this unit makes no
-call.
+Who: the system sends the Arabic to Claude Opus (the `arabic-second`
+seat of `org/runtime.json`, `claude-opus-5-5`); the Arabic editor
+records the answer. Claude Sonnet wrote it and Opus checks it.
+Gemini never touches Arabic (`LEDGER.md` 4mn): no Arabic text,
+speech or lettering goes to a Gemini model. No agent holds a key;
+this unit makes no call.
 
-Blind: Gemini gets the Arabic, the audience and channel, and the
-brief's English intent. It never gets the Claude readers' findings,
-the writer, or the sheet's verdicts. Ask in one call, numbered, JSON
-with a schema, "not-answered" allowed ([viewer method](
-../../gemini/viewer-method.md)). Questions:
+Blind: Opus gets the Arabic, the audience and channel, and the
+brief's English intent. It never gets the Sonnet writer's reasoning,
+the panel's findings, or the sheet's verdicts. Ask in one call,
+numbered, JSON with a schema, "not-answered" allowed. Questions:
 
 1. Spelling and grammar: list each error with the quoted span.
 2. "Natural Gulf, or translated?": per line, yes, no, unsure, and
@@ -101,17 +102,19 @@ with a schema, "not-answered" allowed ([viewer method](
 
 Combine with the Claude panel: both `passed` and no drift in either is
 `passed`; both `failed` is `failed` and goes back to the writer; any
-other combination, including a line one family flags and the other
-passes, is **unsure** (step 5). Done when both families' answers are
-recorded for every line, with model names and dates.
+other combination, including a line one reader flags and the other
+passes, is **unsure** (step 5). Done when both answers are recorded
+for every line, with model names and dates.
 
 ### 4. Rendered check (playbook)
 
 Who: the system, using `packages/arabic-check` (render in the real
-font, shaping, Tesseract `ara` read-back) and a Gemini vision read.
+font, shaping, Tesseract `ara` read-back) and a Claude Opus vision
+read.
 
 1. Render the real file (page, picture, frame or PDF page).
-2. Gemini reads the image back as text, told nothing of the source.
+2. Claude Opus reads the image back as text, told nothing of the
+   source.
    It is the main read: classic OCR is weak on Arabic, and vision
    models beat it on character error rate. [S39011]
 3. Tesseract `ara` reads it too, only as a cheap second read that
@@ -134,7 +137,8 @@ Who: the Arabic editor writes the finding; the Account Manager takes it
 to the client. Never shipped as passed.
 
 Always unsure: puns and wordplay; religious wording and blessings;
-national or royal wording; any two-family disagreement; any word on no
+national or royal wording; any disagreement between the two readers; any word on
+no
 table. Write each as: the quoted line, why it is unsure, the plain
 alternative that avoids it, and what the client is asked. The system
 uses the plain line, or leaves the line out, until the client answers

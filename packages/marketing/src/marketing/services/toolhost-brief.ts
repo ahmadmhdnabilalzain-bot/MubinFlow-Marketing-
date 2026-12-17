@@ -5,14 +5,33 @@
 import {
   marketingBriefReview, type BriefFault,
 } from "@payroll/engine/marketing";
-import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import type {
+  MarketingArtifactSubmitInput, MarketingClientIntake,
+} from "@payroll/contract";
 import type { MarketingStoreOps } from "../ports";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
 // The proposal rule is judged by the account manager's checklist and
 // the proposal itself; here only the faults that need no proposal.
 const OWN: readonly string[] = ["unsourced-value", "observed-as-stated",
-  "already-answered", "no-question", "question-without-gap"];
+  "already-answered", "no-question", "question-without-gap",
+  "recorded-question"];
+
+// The brief fields a licence or profile reading already holds.
+const READ_AT: Record<string, string> = { name_en: "snapshot.legalName",
+  number: "snapshot.licenceNumber", authority: "snapshot.licenceAuthority",
+  place: "snapshot.address", contact: "snapshot.phone" };
+
+/** What the intake already holds, as brief fields (`LEDGER.md` 4bp). */
+function recordedFrom(t: MarketingClientIntake | null,
+  profile: boolean): string[] {
+  const read = (t?.reads ?? []).flatMap((r) => r.fields)
+    .map((f) => READ_AT[f.field]).filter((x): x is string => !!x);
+  const links = t && (t.website || t.socialLinks.length > 0)
+    ? ["channelsAndHistory.accounts"] : [];
+  return [...new Set([...read, ...links,
+    ...(profile ? ["snapshot.legalName"] : [])])];
+}
 
 const sentence = (f: BriefFault) => `${f.field}: ${f.why}`;
 
@@ -29,7 +48,8 @@ export async function marketingBriefCheck(env: MarketingToolEnv,
   const cameBy = p.ok && (p.record as { cameBy?: string }).cameBy
     === "proposal" ? "proposal" as const : "self-serve" as const;
   const r = marketingBriefReview({ cameBy, body: i.document.body,
-    stated: t.ok ? t.record.notesData : "", observed: "", entered });
+    stated: t.ok ? t.record.notesData : "", observed: "", entered,
+    recorded: recordedFrom(t.ok ? t.record : null, p.ok) });
   if (r.ok) return null;
   const own = r.faults.filter((f) => OWN.includes(f.code));
   return own.length === 0 ? null : marketingToolNo("not-ready",

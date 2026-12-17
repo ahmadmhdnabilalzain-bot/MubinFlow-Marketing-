@@ -136,12 +136,17 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  assert.match(body, /Price = the costing analyst's cost sheet x 5/);
+  assert.match(body, /Price = the owner's fixed prices below/);
+  assert.doesNotMatch(body, /cost sheet x 5/);
   assert.match(body, /paid ads\s+management 3,000/);
-  assert.match(body, /\[4gg, 4ea\]/);
+  assert.match(body, /\[4gg, 4ea, 4ml\]/);
   assert.match(body, /\[4fq\]/);
   assert.match(body, /open the playbook for this task\s+type/);
-  assert.ok(at('## Your role') < at('## Protocol digest'));
+  assert.ok(at('## Your role') < at('## Core protocol'));
+  assert.ok(at('## Core protocol') < at('## Hard rules'));
+  assert.ok(at('## Hard rules') < at('## Protocol digest'));
+  assert.match(body, /call\s+`knowledge_search`/);
+  assert.match(body, /say "smart", never "AI"/);
   assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
   assert.match(body, /Exact values: Before an exact value/);
@@ -274,6 +279,25 @@ test('check passes after a write and fails when anything drifts', () => {
   put(root, 'org/org.json', { ...ORG, agents: ORG.agents.map((a) => (
     a.id === 'aide' ? { ...a, title: 'Helper' } : a)) });
   assert.match(checkAgents(root, CTX).join(), /aide\/agent.md is out/);
+});
+
+test('the knowledge index follows the pack files (LEDGER 4lp)', () => {
+  const root = fixture();
+  writeAgents(root, CTX);
+  const idx = 'knowledge-index/aide.json';
+  assert.ok(fs.existsSync(path.join(root, idx)));
+  assert.match(fs.readFileSync(path.join(root, idx), 'utf8'), /p\.md/);
+  assert.deepEqual(checkAgents(root, CTX), []);
+  // a pack file changed, a heading added: the index is out of date
+  put(root, 'skills/aide/playbooks/p.md',
+    '# New heading\n\nDates: [d](../../dates/SKILL.md). '
+    + '[b](../../boss/SKILL.md)\n');
+  assert.match(checkAgents(root, CTX).join(), /aide\.json is out of date/);
+  writeAgents(root, CTX);
+  assert.deepEqual(checkAgents(root, CTX), []);
+  // an index that nothing lists is a stray
+  put(root, 'knowledge-index/old.json', '{}');
+  assert.match(checkAgents(root, CTX).join(), /old\.json is not written/);
 });
 
 test('check fails on a missing file and on any extra under agents/', () => {
@@ -650,7 +674,7 @@ test('the digest says work the reviewer asked to change goes back', () => {
   assert.match(body, /reviewed\s+and\s+asked\s+to\s+change\s+goes\s+back/);
 });
 
-const RULE_IDS = ['4ch', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
+const RULE_IDS = ['4ml', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
   '4ea', '4ft', '4gi', '4gh', '4gk', '4hb', '4gl', '4gm', '4gq', '4er',
   '4cx', '4fq', '4hj', '4hq', '4hr', '4hs', '4ik'];
 const realAgents = () => fs.readdirSync(path.join(ROOT, 'agents'))

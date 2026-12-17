@@ -1,0 +1,20 @@
+godaddy: HELD, 3 round(s), 2 line(s) changed by the writer; record lab/w-arabic/live/records/godaddy.json
+  godaddy.add-record
+    was: اختر «Add New Record» ثم اختر {type} من قائمة النوع. الاسم: {name}. القيمة: {value}. TTL: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+    now: اختر «Add New Record» ثم اختر {type} من القائمة «Type». «Name»: {name}. «Value»: {value}. «TTL»: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+  godaddy.tell-us
+    was: تعمل معظم التغييرات خلال ساعة، وقد تستغرق حتى 48 ساعة. أخبرنا في المحادثة عند حفظ السجلات.
+    now: يسري مفعول معظم التغييرات خلال ساعة، وقد يستغرق ذلك حتى 48 ساعة. أخبرنا في المحادثة بعد حفظ السجلات.
+  held: 2 fault(s) stand after 2 rewrites
+cloudflare: APPROVED, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/cloudflare.json
+tasjeel: HELD, 3 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/tasjeel.json
+  held: 1 fault(s) stand after 2 rewrites
+tasjeel-cpanel: APPROVED, 3 round(s), 2 line(s) changed by the writer; record lab/w-arabic/live/records/tasjeel-cpanel.json
+  tasjeel-cpanel.provider
+    was: استضافة تسجيل (cPanel)
+    now: استضافة Tasjeel.ae (cPanel)
+  tasjeel-cpanel.tell-us
+    was: تعمل التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في المحادثة عند حفظ السجلات.
+    now: تسري التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في المحادثة عند حفظ السجلات.
+  applied tasjeel-cpanel.provider in guide-tasjeel.ts
+  applied tasjeel-cpanel.tell-us in guide-tasjeel.ts

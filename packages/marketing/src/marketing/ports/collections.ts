@@ -28,6 +28,7 @@ import {
   MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
   MarketingSpendEntry, MarketingWebUse,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
+  MarketingIntakeChatState,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
@@ -51,7 +52,12 @@ import {
   MarketingClientNumberRow, MarketingClientFile, MarketingJob,
   MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
-  marketingStepRecordKey,
+  marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
+  MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingHostGrant, MarketingDnsChange,
+  MarketingFloorFiled, marketingFloorKey,
+  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
+  MarketingJobChangeOrder, marketingChangeOrderKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -66,6 +72,7 @@ function def<S extends z.ZodType>(
 export const MARKETING_COLLECTIONS = {
   profile: def(MarketingClientProfile, (r) => r.client),
   intake: def(MarketingClientIntake, (r) => r.client),
+  "intake-chat": def(MarketingIntakeChatState, (r) => r.client),
   "brand-sheet": def(MarketingBrandSheet, (r) => String(r.version)),
   settings: def(MarketingClientSettings, (r) => r.client),
   terms: def(MarketingTermsAcceptance, (r) => r.termsVersion, true),
@@ -215,6 +222,29 @@ export const MARKETING_COLLECTIONS = {
   "order-file": def(MarketingOrderFile,
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-test": def(MarketingJobTest, (r) => `${r.jobNumber}/${r.id}`, true),
+  // Hosting, adjustment rounds, the final approval and the live check
+  // of a website job (LEDGER 4lo).
+  "job-hosting": def(MarketingJobHosting, (r) => r.jobNumber),
+  "job-adjustment": def(MarketingAdjustmentRound, marketingRoundKey),
+  "job-approval": def(MarketingFinalApproval,
+    (r) => `${r.jobNumber}/v${r.version}`, true),
+  "job-live-check": def(MarketingLiveCheck,
+    (r) => `${r.jobNumber}/${r.at}`, true),
+  // The client's grant over their DNS and every change made under it
+  // (LEDGER 4mb); the change log is only ever added to.
+  "job-grant": def(MarketingHostGrant, (r) => r.id),
+  "job-dns-change": def(MarketingDnsChange,
+    (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
+  // The floor gate's verdicts, round by round (LEDGER 4mg).
+  "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
+  // The adjustment chat of a built site, and the guide tasks (LEDGER
+  // 4lo, 4mb). The guides kept for the next client sit under the
+  // operator's own client, one per provider, only once checked.
+  "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
+  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  "guide-task": def(MarketingGuideTask,
+    (r) => `${r.jobNumber}/${r.providerId}`),
+  "provider-guide": def(MarketingGuideDraft, (r) => r.id),
 } as const;
 
 /** The name of a collection. */

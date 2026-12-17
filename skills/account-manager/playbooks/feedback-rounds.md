@@ -47,7 +47,7 @@ contact, the stakeholder map.
 
 - Round count: one free revision with clear, workable feedback is included;
   the next round is a change order, paid first (4ea). State it once, kindly,
-  before starting it, with the sheet x 5 price.
+  before starting it, with the owner's fixed price.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
   the brief, ask whether the brief changed. Offer a one-variant test where data
   can settle it.
@@ -67,10 +67,10 @@ Say this at kick-off and again in the first brief, in writing (4ea):
 1. Each piece has **one free revision**, on clear, workable feedback:
    wording, colour, order, a swap of an image, a correction.
 2. A **rework or a new direction** (a new idea, a new structure) is a
-   [change order](scope-change.md): price from the cost sheet x 5, paid
+   [change order](scope-change.md): price from the owner's price, paid
    first, work starts after payment. A **reshoot** is never in the free
    revision: it is a change order priced from the costing desk's
-   field-work line (shooter's price + 20%, not x 5), paid first
+   field-work line (shooter's price + 20%, not cost times a number), paid first
    ([present the plan](present-the-plan-and-field-work.md)).
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use the free revision.

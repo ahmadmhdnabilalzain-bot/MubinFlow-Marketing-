@@ -1,15 +1,15 @@
-// Price a generated piece: one line per kept shot (LEDGER 4de, 4ch).
+// Cost a generated piece: one line per kept shot (LEDGER 4de, 4ml).
 // Usage: node price-line.mjs <unit-cost> <shots> [observed-accept-rate]
-// Line = unit cost / 0.9, then x 5. The observed rate never moves it.
+// Line = unit cost / 0.9, a cost shown beside the owner's price, never
+// a price. The observed rate never moves it.
 const RULE_RATE = 0.9;
-const MARGIN = 5;
 const round = (n) => Math.round(n * 100) / 100;
 
 export function priceLine(unit, shots, observed) {
   if (!(unit > 0) || !Number.isInteger(shots) || shots < 1) {
     throw new Error('unit must be above 0 and shots a whole number');
   }
-  const line = round((unit / RULE_RATE) * MARGIN);
+  const line = round(unit / RULE_RATE);
   const out = { line, shots, total: round(line * shots) };
   if (observed === undefined) return out;
   if (!(observed > 0 && observed <= 1)) {

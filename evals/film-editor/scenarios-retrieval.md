@@ -5,8 +5,8 @@ named and applies its rule. Invented situations; no exam material.
 
 ## R1 Price of a change
 A client reorders three shots after approval. What do we charge? Pass:
-change-after-lock, Pricing a change: class, cost sheet x 5, the one free
-round, change order paid first, cost lines named, passed to the account
+change-after-lock, Pricing a change: class, the owner's fixed price, the one
+free round, change order paid first, cost lines named, passed to the account
 manager.
 
 ## R2 Sensitive sequence

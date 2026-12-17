@@ -43,7 +43,7 @@ Invented client. Fee AED 55,000 a month; delivery margin 48 per cent
 5,500 = about AED 12,800, 23 per cent of the fee and about half of the
 margin: this is what the buyer's credit would cost, so it is declined.
 The remedy is a redo within the one free revision (4ea), or a change
-order priced cost sheet x 5; no credit, no discount (4ch). Counsel
+order priced at the owner's fixed price; no credit, no discount (4ml). Counsel
 reads any remedy clause and "Arabic prevails";
 the Arabic lines (see
 [service levels in Arabic](../playbooks/service-levels-arabic.md)) go to

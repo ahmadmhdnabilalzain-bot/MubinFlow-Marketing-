@@ -13,8 +13,9 @@ generation AED 8.10 a shot.
    a free revision (`LEDGER.md` 4gg, 4ea).
 2. Cost the composite route: the sign is real artwork laid over the
    plate, never generated lettering. Lines: stock plate at cost, AED
-   40; one generation line, 8.10 / 0.9 x 5 = AED 45.00; edit time from
-   the cost sheet, AED 60. Composite route costed: AED 145.00.
+   40; one generation line, 8.10 / 0.9 = AED 9.00; edit time from
+   the cost sheet, AED 60. Composite route costed: AED 109.00 of cost; the
+   change order is the owner's price.
 3. Check the deadline against that route before saying no: plate and
    composite fit in a day; the preview goes out at least five days
    before the due date, so here it goes late; say so, with the 48

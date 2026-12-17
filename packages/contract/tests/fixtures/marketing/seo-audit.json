@@ -209,6 +209,7 @@
       "findings": [
         {
           "id": "F-01",
+          "strand": "SEO",
           "finding": "Parameter URLs indexed",
           "urlsAffected": {
             "value": 310,
@@ -225,6 +226,7 @@
         },
         {
           "id": "F-02",
+          "strand": "SEO",
           "finding": "Money pages lack inlinks",
           "urlsAffected": {
             "value": 12,
@@ -241,6 +243,7 @@
         },
         {
           "id": "F-03",
+          "strand": "SXO",
           "finding": "City pages are near clones",
           "urlsAffected": {
             "value": 2,
@@ -257,6 +260,7 @@
         },
         {
           "id": "F-04",
+          "strand": "AEO",
           "finding": "Arabic pages copy English",
           "urlsAffected": {
             "value": 38,
@@ -374,6 +378,43 @@
         }
       ]
     },
+    "strands": [
+      {
+        "strand": "SEO",
+        "rating": "amber",
+        "checksRun": "Index, crawl and links",
+        "notRead": "Server logs",
+        "reportLine": "Clicks, indexed pages"
+      },
+      {
+        "strand": "GEO",
+        "rating": "amber",
+        "checksRun": "Assistant crawler rules; name across profiles",
+        "notRead": "Prompt set not yet run",
+        "reportLine": "Mention and accuracy, as ranges"
+      },
+      {
+        "strand": "AEO",
+        "rating": "amber",
+        "checksRun": "Answer blocks on 6 guides; Arabic question wording",
+        "notRead": "Snippet and people-also-ask history",
+        "reportLine": "Pages with an answer block"
+      },
+      {
+        "strand": "AIO",
+        "rating": "amber",
+        "checksRun": "Generated answers for 5 head terms, one look",
+        "notRead": "Search Console AI report",
+        "reportLine": "AI impressions and clicks"
+      },
+      {
+        "strand": "SXO",
+        "rating": "red",
+        "checksRun": "City pages on a phone, first screen and next step",
+        "notRead": "Real-user field data",
+        "reportLine": "Booking taps per organic visit"
+      }
+    ],
     "quickWins": [
       {
         "page": "AC servicing",

@@ -4,8 +4,15 @@
 // for a regulated client (a verdict of yes or unsure both count), for
 // money, for a reply or for a message to customers: those wait for a
 // person. A piece whose latest time passes first still expires.
-import { MARKETING_SILENCE_MAX_HOURS, type MarketingSilenceWindow }
-  from "./silence";
+import {
+  MARKETING_FINAL_WINDOW_HOURS, MARKETING_SILENCE_MAX_HOURS,
+  type MarketingSilenceWindow,
+} from "./silence";
+
+/** The client's hours, never below the final window (LEDGER 4ft). */
+const hoursOf = (w: number | undefined) => w === undefined
+  ? MARKETING_FINAL_WINDOW_HOURS
+  : Math.max(w, MARKETING_FINAL_WINDOW_HOURS);
 
 /** Why silence did not release the action. */
 export type MarketingSilenceActionNo =
@@ -76,9 +83,11 @@ export function marketingSilenceOnAction(f: MarketingSilenceActionFacts):
   const g = gate(f);
   if (g) return no(g);
   if (f.window === "never") return no("window-never");
-  const win = f.window === undefined ? 24 : f.window;
-  if (!Number.isInteger(win) || win < 1
-    || win > MARKETING_SILENCE_MAX_HOURS) return no("bad-window");
+  if (!Number.isInteger(f.window ?? 24) || (f.window ?? 24) < 1
+    || (f.window ?? 24) > MARKETING_SILENCE_MAX_HOURS) {
+    return no("bad-window");
+  }
+  const win = hoursOf(f.window as number | undefined);
   if (f.shownAt === undefined) return no("not-shown");
   const from = Date.parse(f.shownAt);
   const now = Date.parse(f.now);
@@ -100,10 +109,11 @@ export function marketingSilenceWhen(f: MarketingSilenceActionFacts):
   const g = gate(f);
   const bad = g ?? (f.window === "never" ? "window-never" : null);
   if (bad) return { never: bad, message: MESSAGE[bad] };
-  const win = f.window === undefined ? 24 : f.window as number;
-  if (!Number.isInteger(win) || win < 1 || win > MARKETING_SILENCE_MAX_HOURS) {
+  const w = f.window === undefined ? 24 : f.window as number;
+  if (!Number.isInteger(w) || w < 1 || w > MARKETING_SILENCE_MAX_HOURS) {
     return { never: "bad-window", message: MESSAGE["bad-window"] };
   }
+  const win = hoursOf(w);
   const from = Date.parse(f.shownAt ?? f.now);
   const at = from + win * 3_600_000;
   if (f.notAfter !== undefined && at > Date.parse(f.notAfter)) {

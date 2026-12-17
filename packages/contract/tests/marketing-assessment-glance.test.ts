@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { MARKETING_LOOKED_HOW, MarketingAssessmentBody } from "../src";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
-const good = loadFixture("assessment-search");
+const good = loadFixture("assessment-website");
 const at = (p: string, v: unknown) =>
   firstIssuePath(MarketingAssessmentBody, withPath(good.body, p,
     p === "looked" ? [...good.body.looked, ...(v as object[])] : v));

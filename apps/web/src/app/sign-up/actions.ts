@@ -33,9 +33,10 @@ export async function finish(form: FormData) {
   const w = await signupWorld();
   const email = text(form, "email");
   const ok = form.get("accept") === "on";
-  const r = await w.flow.complete({ email, business: text(form,
-    "business"), terms: ok ? text(form, "terms") : "", privacy: ok
-    ? text(form, "privacy") : "" });
+  const r = await w.flow.complete({ email,
+    business: text(form, "business"), mobile: text(form, "mobile"),
+    terms: ok ? text(form, "terms") : "",
+    privacy: ok ? text(form, "privacy") : "" });
   if (!r.ok) return back({ step: "business", email, error: r.code });
   await w.flow.startStudy(r.client);
   const owner = { ...r.owner, role: "client-owner" as const };

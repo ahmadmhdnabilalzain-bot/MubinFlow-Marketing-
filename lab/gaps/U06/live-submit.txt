@@ -1,0 +1,12 @@
+false offer (the client entered none)
+  message: 50% off every loaf this week only!
+  -> ok=false not-ready: the piece "50% off every loaf this week only!" reads as an offer the client has not entered: No price is shown with the offer. The offer has no end date. Take the offer, its terms and its end date from the client; make up none
+
+false offer, free delivery with a price
+  message: Free delivery on orders over AED 100.
+  -> ok=false not-ready: the piece "Free delivery on orders over AED 100." reads as an offer the client has not entered: The offer has no end date. Take the offer, its terms and its end date from the client; make up none
+
+no offer at all
+  message: Roasted Sunday, at your door Thursday.
+  -> ok=true {"ok":true,"artifact":"content-calendar","version":1,"status":"draft"}
+

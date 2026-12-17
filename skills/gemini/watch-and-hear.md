@@ -71,8 +71,8 @@ text, with a 1,048,576-token window (`platform-map.md`) [S9][S2].
   and process records stay the proof (`synthid.md`) [S1][S43].
 - Truth of claims in the film (a price, a regulation): the viewer reads
   what is on screen, it does not check it.
-- Arabic speech and lettering accuracy at the standard of an Arabic
-  editor (`arabic-and-gulf.md`).
+- Arabic: a viewer is never given Arabic speech or lettering to judge
+  (`arabic-and-gulf.md`).
 
 ## Thinking on Gemini 4
 

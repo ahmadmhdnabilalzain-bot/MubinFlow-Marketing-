@@ -1,43 +1,59 @@
 // The sign-in provider this process uses: Supabase when its address
 // and publishable key are given, a scripted one (nothing is sent: the
-// page shows the link) when MARKETING_AUTH=scripted, never in
+// page shows the code) when MARKETING_AUTH=scripted, never in
 // production, and none otherwise. The page says which.
-import { randomUUID } from "node:crypto";
+import { randomInt } from "node:crypto";
 import type { AppConfig } from "./config";
 import { supabaseProvider, type AuthProvider } from "./supabase";
 
 export type Auth = { provider: AuthProvider; scripted: boolean };
 
-type Slot = { sent: Map<string, { email: string; verifier: string }>;
-  last: Map<string, string> };
+/** A message the scripted provider would have sent: held here, never
+ * sent. It carries the code and no link (LEDGER 4ft). */
+export type Mail = { to: string; subject: string; body: string };
+type Held = { code: string; tries: number };
+type Slot = { held: Map<string, Held>; mail: Mail[] };
 const g = globalThis as unknown as { __mubinAuth?: Slot };
-const slot = (): Slot => (g.__mubinAuth ??= { sent: new Map(),
-  last: new Map() });
+const slot = (): Slot => (g.__mubinAuth ??= { held: new Map(),
+  mail: [] });
+const MAX_TRIES = 5;
 
-/** The scripted provider: a code made here, held until it is used. */
+/** The scripted provider: a 6-digit code made here, held until used. */
 function scriptedProvider(): AuthProvider {
   const s = slot();
   return {
-    async sendLink(email) {
-      const code = randomUUID();
-      const verifier = randomUUID() + randomUUID();
-      s.sent.set(code, { email, verifier });
-      s.last.set(email.toLowerCase(), `/auth/callback?code=${code}`);
-      return { ok: true, verifier };
+    async sendCode(email) {
+      const key = email.toLowerCase();
+      const code = String(randomInt(100_000, 1_000_000));
+      s.held.set(key, { code, tries: 0 });
+      s.mail.push({ to: key, subject: "Your sign-in code",
+        body: `Your sign-in code is ${code}. It works once.` });
+      return { ok: true };
     },
-    async verify(code, verifier) {
-      const x = s.sent.get(code);
-      s.sent.delete(code);
-      return x && x.verifier === verifier ? { ok: true, who: {
-        subject: `scripted-${x.email}`, email: x.email } }
-        : { ok: false, message: "that link is not one that was sent" };
+    async verifyCode(email, code) {
+      const key = email.toLowerCase();
+      const h = s.held.get(key);
+      if (!h || h.tries >= MAX_TRIES) {
+        return { ok: false, message: "ask for a new code" };
+      }
+      h.tries += 1;
+      if (h.code !== code.trim()) {
+        return { ok: false, message: "that code is not right" };
+      }
+      s.held.delete(key);
+      return { ok: true, who: { subject: `scripted-${key}`,
+        email: key } };
     },
   };
 }
 
-/** The link the scripted provider "sent" to an address, for the page. */
-export const scriptedLink = (email: string) =>
-  slot().last.get(email.toLowerCase());
+/** The messages the scripted provider holds, oldest first. */
+export const scriptedMail = (): readonly Mail[] => slot().mail;
+
+/** The latest code the scripted provider "sent" to an address, for
+ * the page (development and the browser tests only). */
+export const scriptedCode = (email: string) =>
+  slot().held.get(email.toLowerCase())?.code;
 
 export function authOf(c: AppConfig, env = process.env): Auth | null {
   if (env.MARKETING_AUTH === "scripted"

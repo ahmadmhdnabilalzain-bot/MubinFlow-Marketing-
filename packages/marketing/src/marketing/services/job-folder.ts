@@ -74,6 +74,37 @@ function costFile(base: string, costs: Row[]): MarketingFolderFile {
     totalAed: aed }) };
 }
 
+/** `order-file/cap.json`, the mirror of the order's cap that the usage
+ * gateway reads; written only when the order holds a cap. */
+export function marketingCapMirror(
+  base: string, orders: Row[],
+): MarketingFolderFile[] {
+  const cap = orders.find((o) => typeof o.capUsd === "number")?.capUsd;
+  return cap === undefined ? []
+    : [{ path: `${base}/order-file/cap.json`,
+      content: `${JSON.stringify({ capUsd: cap })}\n` }];
+}
+
+const LAUNCH: [MarketingCollection, string][] = [
+  ["job-hosting", "hosting"], ["job-adjustment", "adjustments"],
+  ["job-approval", "approvals"], ["job-live-check", "live-checks"],
+  ["job-grant", "grants"], ["job-dns-change", "dns-changes"],
+  ["job-floor", "floor"]];
+
+/** The hosting, adjustment, approval and live-check records of a
+ * job (LEDGER 4lo), one file each and only when there are some. */
+async function launchFiles(s: MarketingStoreOps, client: string,
+  base: string, n: string): Promise<MarketingFolderFile[]> {
+  const out: MarketingFolderFile[] = [];
+  for (const [c, name] of LAUNCH) {
+    const r = await rows(s, client, c, n);
+    if (r.length) {
+      out.push({ path: `${base}/launch/${name}.json`, content: json(r) });
+    }
+  }
+  return out;
+}
+
 async function jobFiles(s: MarketingStoreOps, client: string,
   base: string, job: MarketingJob): Promise<MarketingFolderFile[]> {
   const n = job.number;
@@ -96,6 +127,7 @@ async function jobFiles(s: MarketingStoreOps, client: string,
     { path: `${base}/order-file/` },
     ...(orders!.length ? [{ path: `${base}/order-file/order.json`,
       content: json(orders) }] : []),
+    ...marketingCapMirror(base, orders!),
     ...ofiles!.map((o) => ({
       path: `${base}/order-file/v${o.version}/order-file.json`,
       content: json(o) })),
@@ -111,6 +143,7 @@ async function jobFiles(s: MarketingStoreOps, client: string,
     ...media!.map((m) => ({
       path: `${base}/media/${m.id}.json`, content: json(m) })),
     costFile(base, costs!),
+    ...await launchFiles(s, client, base, n),
     { path: `${base}/history.jsonl`, content: (events as
       MarketingJobEvent[]).map((e) => JSON.stringify(sorted(e))).join("\n")
       + (events!.length ? "\n" : "") },

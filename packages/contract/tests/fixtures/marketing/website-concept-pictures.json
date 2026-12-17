@@ -1,0 +1,417 @@
+{
+  "_from": "skills/generation-specialist/examples/qahwa-pictures.md",
+  "envelope": {
+    "artifact": "website-concept-pictures",
+    "client": "Qahwa Hadi Roastery (fictional), Al Quoz, Dubai",
+    "version": 1,
+    "date": "2026-12-20",
+    "author": "generation-specialist",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 1
+      },
+      {
+        "artifact": "brand-guidelines",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2026-12-21"
+      },
+      {
+        "by": "marketing-strategist",
+        "verdict": "agree",
+        "date": "2026-12-21"
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-22"
+    },
+    "openItems": [
+      {
+        "item": "Plan the set from the chosen picture",
+        "owner": "generation-specialist",
+        "due": "2026-12-24"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "creative-director",
+        "next": "Rank the five and choose one",
+        "by": "2026-12-22"
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Read the chosen look"
+      },
+      {
+        "to": "web-developer",
+        "next": "Read the chosen look"
+      },
+      {
+        "to": "copywriter",
+        "next": "Read the chosen idea"
+      }
+    ]
+  },
+  "body": {
+    "concepts": [
+      {
+        "id": "bean-path",
+        "centralIdea": "A bean travels down one long page to the cup.",
+        "headline": "From bean to cup",
+        "layout": [
+          "Hero",
+          "Roast story",
+          "Beans",
+          "Order",
+          "Visit"
+        ],
+        "palette": [
+          "2B1A12",
+          "C8773A",
+          "F4E9D8"
+        ]
+      },
+      {
+        "id": "drum-glow",
+        "centralIdea": "The roasting drum is the light source of the page.",
+        "headline": "Roasted in Al Quoz",
+        "layout": [
+          "Drum hero",
+          "Batch plate",
+          "Menu",
+          "Order",
+          "Map"
+        ],
+        "palette": [
+          "1B1B1B",
+          "E8A33D",
+          "FFFFFF"
+        ]
+      },
+      {
+        "id": "quoz-map",
+        "centralIdea": "The page is a map you walk, stop by stop.",
+        "headline": "Find us in Al Quoz",
+        "layout": [
+          "Map hero",
+          "Stops",
+          "Beans",
+          "Order"
+        ],
+        "palette": [
+          "0F3D3E",
+          "F2C94C",
+          "F7F3EA"
+        ]
+      },
+      {
+        "id": "cup-layers",
+        "centralIdea": "A cup in section view; each layer is a section.",
+        "headline": "Taste in layers",
+        "layout": [
+          "Cup hero",
+          "Layers",
+          "Origins",
+          "Order",
+          "Visit",
+          "FAQ"
+        ],
+        "palette": [
+          "F2E6D8",
+          "6B3E26",
+          "D9A441"
+        ]
+      },
+      {
+        "id": "sack-skyline",
+        "centralIdea": "Burlap sacks stacked as a skyline of origins.",
+        "headline": "Sacks of the world",
+        "layout": [
+          "Skyline hero",
+          "Origins",
+          "Roast",
+          "Order"
+        ],
+        "palette": [
+          "3B2F2F",
+          "A67B5B",
+          "EDE0D0"
+        ]
+      }
+    ],
+    "pictures": [
+      {
+        "concept": "bean-path",
+        "route": "picture-model",
+        "promptData": {
+          "$lines": [
+            "one roasted bean on a dark concrete floor, a thin",
+            "thread of warm light running from it towards a cup",
+            "in the far distance, deep copper and cream, wide",
+            "framing with calm ground on the left, no words"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "file": "concepts/bean-path.png",
+        "previewFile": "previews/bean-path.jpg",
+        "size": "1440 x 3600 px, full page",
+        "words": [],
+        "spellingChecked": false,
+        "target": "full landing page",
+        "page": {
+          "width": 1440,
+          "height": 3600
+        }
+      },
+      {
+        "concept": "drum-glow",
+        "route": "picture-model",
+        "promptData": {
+          "$lines": [
+            "a roasting drum cut open to show a glowing bed of",
+            "beans, sparks of heat, deep copper glass, dark",
+            "room, one small brass plate on the drum reading",
+            "\"BATCH 07\", wide framing with calm ground on the",
+            "left"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "file": "concepts/drum-glow.png",
+        "previewFile": "previews/drum-glow.jpg",
+        "size": "1440 x 3600 px, full page",
+        "words": [
+          "BATCH 07"
+        ],
+        "spellingChecked": true,
+        "target": "full landing page",
+        "page": {
+          "width": 1440,
+          "height": 3600
+        }
+      },
+      {
+        "concept": "quoz-map",
+        "route": "picture-model",
+        "promptData": {
+          "$lines": [
+            "a floating map of a Dubai district at dusk made of",
+            "glass tiles, small glowing pins for batches, a",
+            "faint skyline, copper and indigo, no words, wide",
+            "framing with calm ground on the left"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "file": "concepts/quoz-map.png",
+        "previewFile": "previews/quoz-map.jpg",
+        "size": "1440 x 3600 px, full page",
+        "words": [],
+        "spellingChecked": false,
+        "target": "full landing page",
+        "page": {
+          "width": 1440,
+          "height": 3600
+        }
+      },
+      {
+        "concept": "cup-layers",
+        "route": "picture-model",
+        "promptData": {
+          "$lines": [
+            "one white cup on a dark table, slim rings of light",
+            "and small floating cards of tasting notes orbiting",
+            "it, soft copper rim light, no words, wide framing",
+            "with calm ground on the left"
+          ]
+        },
+        "model": "GPT Image 2.6, high quality",
+        "file": "concepts/cup-layers.png",
+        "previewFile": "previews/cup-layers.jpg",
+        "size": "1440 x 3600 px, full page",
+        "words": [],
+        "spellingChecked": false,
+        "target": "full landing page",
+        "page": {
+          "width": 1440,
+          "height": 3600
+        }
+      },
+      {
+        "concept": "sack-skyline",
+        "route": "blender-exact-shape",
+        "exactShapeOf": {
+          "$lines": [
+            "the roastery's own 60 kg jute sack with its sewn",
+            "seam"
+          ]
+        },
+        "promptData": {
+          "$lines": [
+            "the supplied sack model stacked into a skyline on",
+            "a quay at dawn, pale sea light, small gulls, no",
+            "words, wide framing with calm ground on the left"
+          ]
+        },
+        "model": {
+          "$lines": [
+            "Blender 4.2 render of the client's sack, then the",
+            "picture model for the sky only"
+          ]
+        },
+        "file": "concepts/sack-skyline.png",
+        "previewFile": "previews/sack-skyline.jpg",
+        "size": "1440 x 3600 px, full page",
+        "words": [],
+        "spellingChecked": false,
+        "target": "full landing page",
+        "page": {
+          "width": 1440,
+          "height": 3600
+        }
+      }
+    ],
+    "promptReview": [
+      {
+        "concept": "bean-path",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Calm ground named; no words asked",
+        "date": "2026-12-20"
+      },
+      {
+        "concept": "drum-glow",
+        "by": "generation-specialist",
+        "verdict": "change",
+        "note": "Spell the plate text in the prompt",
+        "date": "2026-12-20"
+      },
+      {
+        "concept": "drum-glow",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Plate text spelled and checked",
+        "date": "2026-12-21"
+      },
+      {
+        "concept": "quoz-map",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Clear and within the plan",
+        "date": "2026-12-20"
+      },
+      {
+        "concept": "cup-layers",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Clear and within the plan",
+        "date": "2026-12-20"
+      },
+      {
+        "concept": "sack-skyline",
+        "by": "generation-specialist",
+        "verdict": "agree",
+        "note": "Sack shape is the client's; Blender kept",
+        "date": "2026-12-20"
+      }
+    ],
+    "references": [
+      {
+        "file": "references/owner-hero-1.jpg",
+        "from": "owner"
+      },
+      {
+        "file": "references/owner-hero-3.jpg",
+        "from": "owner"
+      }
+    ],
+    "ranking": [
+      {
+        "concept": "drum-glow",
+        "by": "creative-director",
+        "rank": 1,
+        "bar": "premium",
+        "note": "Rich light and depth next to the references"
+      },
+      {
+        "concept": "cup-layers",
+        "by": "creative-director",
+        "rank": 2,
+        "bar": "premium",
+        "note": "Close to the references; less story"
+      },
+      {
+        "concept": "bean-path",
+        "by": "creative-director",
+        "rank": 3,
+        "bar": "premium",
+        "note": "Clean; the thread is thin"
+      },
+      {
+        "concept": "quoz-map",
+        "by": "creative-director",
+        "rank": 4,
+        "bar": "not premium",
+        "note": "Flat glass; returns"
+      },
+      {
+        "concept": "sack-skyline",
+        "by": "creative-director",
+        "rank": 5,
+        "bar": "not premium",
+        "note": "Sacks read as clip art; returns"
+      }
+    ],
+    "choice": {
+      "winner": "drum-glow",
+      "why": {
+        "$lines": [
+          "it is the only concept that carries the roasting",
+          "idea of the site in one picture, and it matches",
+          "the depth of the references."
+        ]
+      },
+      "approvedBy": "creative-director",
+      "date": "2026-12-22",
+      "heroCheck": {
+        "file": "creative-director/frameworks/sector-technology.md",
+        "passed": true,
+        "note": "The hero judgement was run on the chosen design."
+      }
+    },
+    "retired": {
+      "notApplicable": "this is the first look of the site"
+    },
+    "shortlist": [
+      "drum-glow",
+      "cup-layers",
+      "bean-path"
+    ],
+    "clientPick": {
+      "pick": "drum-glow",
+      "order": [
+        "drum-glow",
+        "cup-layers",
+        "bean-path"
+      ],
+      "turnedDown": [
+        {
+          "concept": "bean-path",
+          "why": "Too close to a coffee-chain look for us."
+        }
+      ],
+      "comments": "We like the drum. Keep the brass plate small.",
+      "by": {
+        "name": "Hadi, owner of the roastery",
+        "role": "client"
+      },
+      "date": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+fault planted in tools/lib/floor-run.mjs
+  - 'if (r.model !== seat) {'
+  + 'if (false) {'
+
+with the fault: exit 1
+not ok 7 - a call answered by another model is refused
+# pass 6
+# fail 1
+
+fault removed: exit 0
+# pass 7
+# fail 0

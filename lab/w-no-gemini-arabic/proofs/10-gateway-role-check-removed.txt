@@ -1,0 +1,107 @@
+fault: 10-gateway-role-check-removed in tools/lib/gemini-role.mjs
+planted run exit 1 (must not be 0)
+.
+# Subtest: no Arabic script goes to Google, even for the director
+ok 3 - no Arabic script goes to Google, even for the director
+  ---
+  duration_ms: 1.556248
+  type: 'test'
+  ...
+# Subtest: the rule as a function: generators need no role
+not ok 4 - the rule as a function: generators need no role
+  ---
+  duration_ms: 0.843429
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/gemini-role.test.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: 'The "string" argument must be of type string. Received type object (null)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ~
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/gemini-role.test.mjs:72:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: seo-specialist only with a filed Neon verdict (4mp)
+not ok 5 - seo-specialist only with a filed Neon verdict (4mp)
+  ---
+  duration_ms: 0.472733
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/gemini-role.test.mjs:76:1'
+  failureType: 'testCodeFailure'
+  error: 'The "string" argument must be of type string. Received type object (null)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: ~
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/gemini-role.test.mjs:80:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.007331
+
+
+restored run exit 0 (must be 0)
+INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is copywriter
+# usage refused: job INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is quality-reviewer
+# usage refused: job INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is arabic-editor
+# usage refused: job INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is seo-specialist
+# usage refused: job INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is unknown
+# usage refused: job INT-test: a Gemini call is made for creative-director only (LEDGER 4mo); the role is none
+# usage refused: job INT-test: no Arabic script goes to a Google model (LEDGER 4mn)
+# usage refused: job INT-test: no Arabic script goes to a Google model (LEDGER 4mn)
+# Subtest: the creative director may call Gemini
+ok 1 - the creative director may call Gemini
+  ---
+  duration_ms: 24.082393
+  type: 'test'
+  ...
+# Subtest: any other role, or none, is refused and nothing is sent
+ok 2 - any other role, or none, is refused and nothing is sent
+  ---
+  duration_ms: 2.493834
+  type: 'test'
+  ...
+# Subtest: no Arabic script goes to Google, even for the director
+ok 3 - no Arabic script goes to Google, even for the director
+  ---
+  duration_ms: 0.961336
+  type: 'test'
+  ...
+# Subtest: the rule as a function: generators need no role
+ok 4 - the rule as a function: generators need no role
+  ---
+  duration_ms: 0.796366
+  type: 'test'
+  ...
+# Subtest: seo-specialist only with a filed Neon verdict (4mp)
+ok 5 - seo-specialist only with a filed Neon verdict (4mp)
+  ---
+  duration_ms: 0.880358
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.242387
+

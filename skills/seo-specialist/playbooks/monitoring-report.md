@@ -39,6 +39,13 @@ Verified: 2026-12-14.
    "cause not established" [judgment]. Candidate causes in order: site
    change, tracking change, update, seasonality, competitor, SERP
    feature or AI answer ([zero-click](../frameworks/zero-click-ai.md)).
+3b. Fill the Strands table: one measure each for SEO, GEO, AEO, AIO
+   and SXO, this month and last, from the sources in
+   [GEO](../frameworks/geo-aeo-strategy.md),
+   [AEO](../frameworks/answer-engine-optimisation.md),
+   [AIO](../frameworks/ai-overviews-ai-mode.md) and
+   [SXO](../frameworks/search-experience-sxo.md). A measure not yet
+   collected reads "Not known:" and how it will be found.
 4. Read changes made live against their decision rules; do not claim an
    effect inside the window.
 5. Write the headline: five lines at most; one risk; one decision.

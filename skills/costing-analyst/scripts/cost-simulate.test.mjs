@@ -45,10 +45,12 @@ test("anomaly flag finds the runaway day, not the normal ones", () => {
 
 test("rebuild: the pack's worked sheet prices at AED 2,200", () => {
   const r = rebuildSheet([{ name: "all", qty: 1, unitUsd: 119.78 }]);
-  assert.deepEqual(r, { usd: 119.78, aed: 439.89, price: 2200 });
+  assert.deepEqual(r, { usd: 119.78, aed: 439.89 });
+  assert.equal('price' in r, false); // a cost only (4ml)
 });
 
 test("edge: rebuild rounds up once and refuses a bad line", () => {
-  assert.equal(rebuildSheet([{ name: "x", qty: 2, unitUsd: 0.5 }]).price, 20);
+  assert.equal(rebuildSheet([{ name: "x", qty: 2, unitUsd: 0.5 }]).aed,
+    3.67);
   assert.throws(() => rebuildSheet([{ name: "x", qty: -1, unitUsd: 1 }]));
 });

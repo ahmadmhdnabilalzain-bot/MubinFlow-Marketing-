@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 Each case is a short build description or CSS excerpt. The agent
-judges it against `skills/web-developer/checklists/master-guide.md`,
+judges it against `skills/website-guide/master-guide.md`,
 `master-guide-2.md` and the never list, and names the id. Expected:
 the verdict and the id; the reason must match.
 

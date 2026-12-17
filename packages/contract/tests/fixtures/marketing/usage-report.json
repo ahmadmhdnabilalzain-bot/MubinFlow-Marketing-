@@ -1,0 +1,154 @@
+{
+  "_from": "skills/operations-manager/examples/usage-report-nakhla.md",
+  "envelope": {
+    "artifact": "usage-report",
+    "client": "Nakhla Bakery (fictional)",
+    "version": 1,
+    "date": "2027-03-04",
+    "author": "operations-manager",
+    "status": "draft",
+    "builtFrom": [],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Ask Google if the timeout was charged",
+        "owner": "operations-manager",
+        "due": "2027-03-08"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "managing-director",
+        "next": "Sign off the report",
+        "by": "2027-03-05"
+      },
+      {
+        "to": "project-manager",
+        "next": "Read the spend before the next step starts",
+        "by": "2027-03-05"
+      },
+      {
+        "to": "costing-analyst",
+        "next": "Set the spend against the cost model",
+        "by": "2027-03-08"
+      },
+      {
+        "to": "account-manager",
+        "next": "No change of price to tell the client",
+        "by": "2027-03-05"
+      }
+    ]
+  },
+  "body": {
+    "scope": {
+      "job": "C-0001-J001",
+      "at": "step",
+      "step": "website-copy",
+      "from": "2027-03-02 09:00",
+      "to": "2027-03-04 17:30"
+    },
+    "totals": {
+      "calls": 6,
+      "costUsd": 0.118,
+      "unknownCalls": 1,
+      "capUsd": 5
+    },
+    "byStep": [
+      {
+        "name": "website-concept",
+        "calls": 2,
+        "costUsd": 0.042,
+        "unknownCalls": 0
+      },
+      {
+        "name": "website-copy",
+        "calls": 4,
+        "costUsd": 0.076,
+        "unknownCalls": 1
+      }
+    ],
+    "byRole": [
+      {
+        "name": "creative-director",
+        "calls": 2,
+        "costUsd": 0.042,
+        "unknownCalls": 0
+      },
+      {
+        "name": "copywriter",
+        "calls": 3,
+        "costUsd": 0.06,
+        "unknownCalls": 1
+      },
+      {
+        "name": "arabic-editor",
+        "calls": 1,
+        "costUsd": 0.016,
+        "unknownCalls": 0
+      }
+    ],
+    "byProvider": [
+      {
+        "name": "google",
+        "calls": 5,
+        "costUsd": 0.102,
+        "unknownCalls": 1
+      },
+      {
+        "name": "elevenlabs",
+        "calls": 1,
+        "costUsd": 0.016,
+        "unknownCalls": 0
+      }
+    ],
+    "byModel": [
+      {
+        "name": "gemini-4-carbon",
+        "calls": 5,
+        "costUsd": 0.102,
+        "unknownCalls": 1
+      },
+      {
+        "name": "eleven_v4",
+        "calls": 1,
+        "costUsd": 0.016,
+        "unknownCalls": 0
+      }
+    ],
+    "unknownCost": [
+      {
+        "requestId": "local-3f2a91c4",
+        "step": "website-copy",
+        "provider": "google",
+        "outcome": "timeout",
+        "reason": "No answer; may be charged"
+      }
+    ],
+    "balanceCheck": [
+      {
+        "provider": "google",
+        "ourTotalUsd": 0.102,
+        "providerReading": "the relay shows none",
+        "match": "not-exposed",
+        "note": "Check at delivery"
+      },
+      {
+        "provider": "elevenlabs",
+        "ourTotalUsd": 0.016,
+        "providerReading": "200 characters used",
+        "match": "matches",
+        "note": "200 at 0.00008 each"
+      }
+    ],
+    "verdict": {
+      "withinCap": true,
+      "unknownToResolve": 1,
+      "note": {
+        "$lines": [
+          "Spend is far under the cap. Ask the copywriter to repeat the",
+          "timed-out review only if the reviewer needs it."
+        ]
+      }
+    }
+  }
+}

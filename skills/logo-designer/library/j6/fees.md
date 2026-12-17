@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Use it to explain a price, to scope a job so the price holds, and to
 answer "why is a logo this much". The agency price is fixed by its
-own rule: cost sheet x 5, in AED, set by the Costing Analyst, with no
+own rule: the owner's fixed price, in AED, set by the Costing Analyst, with no
 floor and no discount ([open the job](../../playbooks/open-the-job.md),
 Fee below cost). This file does not change it. It teaches the models
 a senior designer knows, so the scope behind the price is right and

@@ -3,6 +3,7 @@ import {
   marketingCheckGoal, marketingFindSecrets, marketingIbanHolds,
   marketingIntakeGuard, marketingIntakeHoldsNoSecret,
 } from "../../../src/marketing/services";
+import { rig } from "./intake-kit";
 
 const kinds = (t: string) => marketingFindSecrets(t).map((s) => s.kind);
 
@@ -84,5 +85,41 @@ describe("goal against budget", () => {
     expect(r).toMatchObject({ verdict: "not-judged", flagged: false });
     expect(marketingCheckGoal({ budget: 0, goalResults: 5 }).ok)
       .toBe(false);
+  });
+});
+
+describe("the intake cannot close incomplete (4fu)", () => {
+  const FILES = ["logo", "profile", "licence", "catalogue"] as const;
+  it("lists every missing document and answer, one by one", async () => {
+    const r = await rig();
+    const ask = async () => ((await r.intake.gaps({ session: r.owner,
+      client: r.client })) as any).missing as string[];
+    expect(await ask()).toEqual(["file-logo", "file-profile",
+      "file-licence", "file-catalogue", "website", "social-links"]);
+    for (const p of FILES.filter((x) => x !== "licence")) {
+      const ref = await r.put(`the ${p}`, p);
+      await r.intake.attach({ session: r.owner, client: r.client,
+        files: [{ purpose: p, ref }] });
+    }
+    await r.intake.saveDetails({ session: r.owner, client: r.client,
+      website: "https://shop.example/",
+      socialLinks: [{ platform: "instagram",
+        url: "https://i.example/b" }] });
+    expect(await ask()).toEqual(["file-licence"]);
+  });
+  it("is closed to the agent only when nothing is missing", async () => {
+    const r = await rig();
+    for (const p of FILES) {
+      const ref = await r.put(`the ${p}`, p);
+      await r.intake.attach({ session: r.owner, client: r.client,
+        files: [{ purpose: p, ref }] });
+    }
+    await r.intake.saveDetails({ session: r.owner, client: r.client,
+      website: "https://shop.example/",
+      socialLinks: [{ platform: "instagram",
+        url: "https://i.example/b" }] });
+    const g: any = await r.intake.gaps({ session: r.owner,
+      client: r.client });
+    expect(g).toMatchObject({ ok: true, missing: [] });
   });
 });

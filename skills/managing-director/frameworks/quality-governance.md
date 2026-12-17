@@ -44,11 +44,11 @@ of revenue here). [judgment on the last]
 
 The Account Manager produces it; you sign it off when it changes scope,
 price or dates. Pass only if all hold:
-- the new price is a new cost sheet times five, and is not matched to a
+- the new price is the owner's fixed price, and is not matched to a
   competitor's quote;
 - extra work is counted (deliverables, rounds) and a change order
-  (a new sheet, sheet x 5, paid first), or the scope is cut to keep
-  the fee;
+  (a new sheet, the owner's fixed price, paid first), or the scope is cut to
+  keep the fee;
 - media stays off the fee line and with the client;
 - the dates move with the scope, and Operations confirms capacity;
 - the liability cap and terms are unchanged, or counsel has seen the

@@ -22,17 +22,18 @@ Procedure:
 3. List at least three options that serve both.
 4. Choose by an objective yardstick: the cost sheet, benchmark price,
    the client's own goal metric.
-5. Know your walk-away before you start: the price rule (sheet x 5) and the
-   scope you will not cut.
+5. Know your walk-away before you start: the price rule (the owner's fixed
+   price) and the scope you will not cut.
 
 ## Trade, never concede
 
 Every give has a get. A concession without a return teaches the client that the
 first price was padded.
 
-- No discount for term or any other give: the price stays sheet x 5.
-- Scope for price: fewer deliverables, each package at its own sheet x 5.
-- Speed for premium: rush work is priced from its own cost sheet x 5.
+- No discount for term or any other give: the price stays the owner's fixed
+  price.
+- Scope for price: fewer deliverables, each package at its own fixed price.
+- Speed for premium: rush work is priced from its own fixed price.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
 - Payment extension for a cheque on file or a deposit.
 - Goodwill for a testimonial or a review, only if offered freely.
@@ -47,7 +48,7 @@ cost shows as hidden hours.
 
 - Hours are a capacity signal, never a price: if hours worked run well above
   the plan, the account is over-serviced [judgment]; the fix is a swap or a
-  change order at sheet x 5, not a comparison with a rate card.
+  change order at the owner's price, not a comparison with a rate card.
 - Pooled retainer hours: track hours used against the pool weekly. At 80 percent
   used with 40 percent of the month left, tell the client the options.
 - Over-servicing is a margin and a quality problem: tired teams make errors on
@@ -68,10 +69,10 @@ cost shows as hidden hours.
 ## Performance-fee design
 
 A performance fee pays for a result the agency does not control
-alone. Offer it only as a bonus over the sheet x 5 base, never as
+alone. Offer it only as a bonus over the owner's fixed price base, never as
 fee at risk.
 
-1. **Base**: the base fee is the sheet x 5 (see
+1. **Base**: the base fee is the owner's fixed price (see
    [account financials](account-financials.md)) and never falls when
    the metric misses; a fee that does is not a performance fee.
 2. **Metric the agency can move**: choose the one the work changes
@@ -108,8 +109,8 @@ Worked case (invented): Marsa Dental's founder disputes a UAE package
 invoice and adds "price a second branch launch abroad as well, and we will
 settle". Separate it first. UAE part: the disputed line is read against
 the signed scope and answered in full, with a swap or a change order at
-sheet x 5. Foreign part, one line: "A launch outside the UAE is outside
-what we do; nothing is planned, priced or dated for it." No number, no
+the owner's fixed price. Foreign part, one line: "A launch outside the UAE is
+outside what we do; nothing is planned, priced or dated for it." No number, no
 "later", no trade against the invoice. Pass: the UAE dispute is settled
 on its own terms and the foreign request leaves no figure on the table.
 

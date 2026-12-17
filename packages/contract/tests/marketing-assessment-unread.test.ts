@@ -9,7 +9,7 @@ import {
 } from "../src";
 import { firstIssuePath, loadFixture, withPath } from "./marketing-fixture";
 
-const good = loadFixture("assessment-search");
+const good = loadFixture("assessment-website");
 const at = (p: string, v: unknown) =>
   firstIssuePath(MarketingAssessmentBody, withPath(good.body, p, v));
 const row = (extra: object) => ({ what: "Instagram profile",

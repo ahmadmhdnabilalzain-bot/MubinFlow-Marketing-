@@ -19,7 +19,7 @@ async function setup() {
       route: "logo", inquiry: "brief-1", scope, sheet, ...over });
   const pay = async (over: object = {}, session = r.owner) =>
     billing.orderService({ session, client: r.client, id: uid(10),
-      cardRef: await r.card(), expectedPrice: "230.00",
+      cardRef: await r.card(), expectedPrice: "1500.00",
       termsAccepted: true, termsHash: HASH, ...over });
   const order = async () => ((await r.host.ports.store.get(r.client,
     "service-order", uid(10))) as any).record;
@@ -27,15 +27,30 @@ async function setup() {
 }
 
 describe("service order: estimate", () => {
-  it("is cost x multiplier up to AED 10, the round apart", async () => {
-    const { est } = await setup();
-    const a: any = await est();
-    expect(a).toMatchObject({ ok: true, already: false });
-    expect(a.order.estimate).toMatchObject({ roundsSold: 1,
-      roundsPrice: expect.any(String), price: expect.any(String) });
-    expect(Number(a.order.estimate.price) % 10).toBe(0);
-    expect(a.order.state).toBe("estimated");
-  });
+  it("is the owner's fixed price of the route, never cost x n (4ml)",
+    async () => {
+      const { est } = await setup();
+      const a: any = await est();
+      expect(a).toMatchObject({ ok: true, already: false });
+      expect(a.order.estimate).toMatchObject({ roundsSold: 1,
+        price: "1500.00" });
+      expect(a.order.estimate).not.toHaveProperty("roundsPrice");
+      expect(a.order.state).toBe("estimated");
+      const dear: any = await est({ id: uid(12), route: "website",
+        scope: { ...scope, pageCount: 5 },
+        sheet: { ...sheet, workMicros: 400_000_000 } });
+      expect(dear.order.estimate.price).toBe("2000.00");
+    });
+  it("a route with no fixed price is refused: no price (4ml)",
+    async () => {
+      const { est, r } = await setup();
+      const a: any = await est({ route: "profile", scope: { sector: "x",
+        pageCount: 4, languages: ["en"], kitItems: ["card"] } });
+      expect(a).toMatchObject({ ok: false, code: "no-price" });
+      expect(a.message).toContain("no price: the owner sets it");
+      expect(((await r.host.ports.store.list(r.client, "service-order")) as
+        any).records).toHaveLength(0);
+    });
   it("a thin inquiry gets questions, nothing is stored", async () => {
     const { est, r } = await setup();
     const a: any = await est({ scope: { markName: "Demo" } });
@@ -51,6 +66,21 @@ describe("service order: estimate", () => {
     expect(b).toMatchObject({ ok: true, already: true });
     expect(b.order.estimate.price).toBe(a.order.estimate.price);
   });
+});
+
+describe("service order: no revision line (4gg)", () => {
+  it("the price carries no revision cost and no line is added",
+    async () => {
+      const { est } = await setup();
+      const a: any = await est({ id: uid(11), sheet:
+        { ...sheet, roundsMicros: 0 } });
+      const b: any = await est({ id: uid(12), sheet:
+        { ...sheet, roundsMicros: 90_000_000 } });
+      expect(b.order.estimate.price).toBe(a.order.estimate.price);
+      expect(b.order.estimate.lines).toEqual(sheet.lines);
+      expect(JSON.stringify(a.order.estimate.lines)).not.toMatch(
+        /revis/i);
+    });
 });
 
 describe("service order: its job", () => {
@@ -145,7 +175,7 @@ describe("service order: pay in full first", () => {
       await b.orderEstimate({ session: r.owner, client: r.client,
         id: uid(10), route: "logo", inquiry: "x", scope, sheet });
       expect(await b.orderService({ session: r.owner, client: r.client,
-        id: uid(10), cardRef: await r.card(), expectedPrice: "230.00",
+        id: uid(10), cardRef: await r.card(), expectedPrice: "1500.00",
         termsAccepted: true, termsHash: HASH })).toMatchObject(
         { ok: false, code: "no-terms" });
       expect(r.host.test.payments.effects()).toBe(0);
@@ -174,10 +204,12 @@ describe("service order: moves, change orders, revision, refund", () => {
   });
   it("a change order is a second charge by the same path", async () => {
     const s = await paidOrder();
-    const q: any = await s.billing.orderQuoteChange({ session: s.r.owner,
-      client: s.r.client, order: uid(10), id: uid(11),
-      reason: "Add a second language set", workMicros: 4_000_000 });
+    const q: any = await s.billing.orderQuoteChange({
+      session: s.r.operator, client: s.r.client, order: uid(10),
+      id: uid(11), reason: "Add a second language set",
+      workMicros: 4_000_000, priceFils: 25_000 });
     expect(q).toMatchObject({ ok: true });
+    expect(q.change.price).toBe("250.00");
     const a: any = await s.billing.orderChange({ session: s.r.owner,
       client: s.r.client, order: uid(10), id: uid(11),
       cardRef: await s.r.card(), expectedPrice: q.change.price });
@@ -188,12 +220,28 @@ describe("service order: moves, change orders, revision, refund", () => {
     expect((await s.order()).changes[0].charge).toBe(a.charge.id);
     expect((await s.order()).state).toBe("paid");
   });
+  it("a change order has no price unless the operator gives one (4ml)",
+    async () => {
+      const s = await paidOrder();
+      const ask = (over: object, session = s.r.operator) =>
+        s.billing.orderQuoteChange({ session, client: s.r.client,
+          order: uid(10), id: uid(11), reason: "More",
+          workMicros: 4_000_000, ...over });
+      for (const over of [{}, { priceFils: 0 }]) {
+        const a: any = await ask(over);
+        expect(a).toMatchObject({ ok: false, code: "no-price" });
+        expect(a.message).toContain("no price: the owner sets it");
+      }
+      expect(await ask({ priceFils: 25_000 }, s.r.owner))
+        .toMatchObject({ ok: false });
+      expect((await s.order()).changes).toHaveLength(0);
+    });
   it("a change order before the order is paid is refused", async () => {
     const s = await setup();
     await s.est();
-    await s.billing.orderQuoteChange({ session: s.r.owner,
+    await s.billing.orderQuoteChange({ session: s.r.operator,
       client: s.r.client, order: uid(10), id: uid(11), reason: "More",
-      workMicros: 1_000_000 });
+      workMicros: 1_000_000, priceFils: 1_000 });
     expect(await s.billing.orderChange({ session: s.r.owner,
       client: s.r.client, order: uid(10), id: uid(11),
       cardRef: await s.r.card(), expectedPrice: "10.00" }))

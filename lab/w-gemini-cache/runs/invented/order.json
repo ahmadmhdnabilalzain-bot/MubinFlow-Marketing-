@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "kind": "existing",
+    "logo": {
+      "file": "palm-courtyard-logo.svg",
+      "from": "client-upload"
+    },
+    "colours": [
+      {
+        "hex": "1F6F5C",
+        "from": "client-upload"
+      },
+      {
+        "hex": "F4EFE6",
+        "from": "client-upload"
+      }
+    ],
+    "fonts": [],
+    "tone": [
+      {
+        "note": "Calm, expert, warm",
+        "from": "client-upload"
+      }
+    ],
+    "confirmedByClient": true
+  },
+  "guidelinesOrdered": false,
+  "client": "palm-courtyard",
+  "signed": [
+    "client-brief"
+  ],
+  "orderId": "palm-courtyard-site",
+  "payments": [],
+  "job": "client",
+  "scenario": "new",
+  "ownSite": false,
+  "orderVersion": 1,
+  "businessRead": {
+    "file": "lab/w-gemini-cache/stand-in/invented-business-read.md",
+    "version": 1,
+    "writtenBy": "marketing-strategist",
+    "signedBy": "creative-director"
+  },
+  "pictures": 0,
+  "intake": {
+    "kind": "chat",
+    "file": "lab/w-gemini-cache/stand-in/invented-intake.json"
+  },
+  "records": [
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "gemini-4-neon, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-17T06:39:09.744+04:00",
+      "finished": "2026-12-17T06:40:28.753+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 0.7800894,
+      "orderFileVersion": 1
+    }
+  ],
+  "sent": []
+}

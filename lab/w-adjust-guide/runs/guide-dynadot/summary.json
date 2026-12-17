@@ -1,0 +1,49 @@
+{
+ "provider": "Dynadot",
+ "job": "C-0007-J001",
+ "result": "checked",
+ "rounds": 2,
+ "servedEnglish": true,
+ "servedArabic": "the Arabic of the guide for Dynadot has not passed the Arabic check",
+ "clientSentenceWhileWaiting": "Your set-up guide for this provider is being prepared. We will show it here as soon as it has been checked.",
+ "spend": {
+  "calls": 4,
+  "costUsd": 0.27605,
+  "turns": 15,
+  "failed": 0,
+  "perCall": [
+   {
+    "agent": "web-developer",
+    "costMicros": 102610,
+    "turns": 6,
+    "inputTokens": 8,
+    "outputTokens": 3327,
+    "cachedTokens": 19440
+   },
+   {
+    "agent": "quality-reviewer",
+    "costMicros": 61473,
+    "turns": 2,
+    "inputTokens": 4,
+    "outputTokens": 2065,
+    "cachedTokens": 8188
+   },
+   {
+    "agent": "web-developer",
+    "costMicros": 69169,
+    "turns": 5,
+    "inputTokens": 6,
+    "outputTokens": 2643,
+    "cachedTokens": 20439
+   },
+   {
+    "agent": "quality-reviewer",
+    "costMicros": 42798,
+    "turns": 2,
+    "inputTokens": 4,
+    "outputTokens": 1519,
+    "cachedTokens": 10713
+   }
+  ]
+ }
+}

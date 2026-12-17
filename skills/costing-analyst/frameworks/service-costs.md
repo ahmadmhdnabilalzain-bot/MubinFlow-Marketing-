@@ -2,12 +2,15 @@
 
 Use when a service other than the two social packages is quoted (LEDGER
 4hm). The owner's fixed prices (4ho, 4hq) are in the last section here and
-in section 6a; they replace times five. Each section lists the tasks,
+in section 6a; they replace the cost-based price. Each section lists the tasks,
 the agent and model, the runs a month or once, the tokens, the tool and
 data fees, and the total in USD and AED (USD 1 = AED 3.6725, [currency](
 currency-and-rounding.md)). The owner sets the prices; this file only
 shows the margin. Every run count is an **[estimate]** from the named
 playbooks until the first lean-flow log replaces it.
+
+The scope of every priced service is listed in `org/service-scope.json`;
+a service without a full-scope cost section fails `tools/prices.test.mjs`.
 
 ## Method
 - **Worst case**: every run at Fable 5.2, USD 8 in and 40 out per

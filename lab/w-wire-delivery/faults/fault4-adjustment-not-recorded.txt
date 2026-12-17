@@ -1,0 +1,13 @@
+FAULT fault4-adjustment-not-recorded: in packages/marketing/src/marketing/services/job-delivery.ts, '  const asked = await marketingAskAdjustment(env, by,
+    { client, jobNumber: job, request });' replaced by '  const asked = { ok: true as const, round: 1 };
+  void marketingAskAdjustment;'
+--- run with the fault planted
+     × an adjustment is recorded and opens one patch round 11ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/job-delivery.test.ts > hosting, adjustments, approval, live check > an adjustment is recorded and opens one patch round
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+      Tests  1 failed | 7 passed (8)
+--- run with the fault removed
+      Tests  8 passed (8)

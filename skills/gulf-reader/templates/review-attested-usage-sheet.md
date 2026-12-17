@@ -12,12 +12,12 @@ speaker checked the piece.
 - Piece: <name, channel, version>
 - Buy: <UAE audience>
 - Brief lines: <the English meaning, numbered>
-- Date and model: <date; Gemini model name from the answer>
+- Date and model: <date; Claude model name from the answer>
 
 ## 1. Blind reads
 - Gulf-reader read (written first): <verdict, items>
-- Gemini as Emirati: <verdict, items>
-- Gemini as an Arab resident of another nationality: <verdict, items>
+- Claude Opus as Emirati: <verdict, items>
+- Claude Opus as an Arab resident of another nationality: <verdict, items>
 
 ## 2. Back-translation
 | Line | Arabic | Back-translation | Matches brief |
@@ -33,7 +33,7 @@ Result: attested | not found, replaced | not found, plain line.
 
 ## 5. Voice (only for audio)
 - Transcript equals script: yes | no (differences)
-- Accent for the Emirati voice: <rating>
+- Accent for the Emirati voice: accent not verified (no model rates it)
 - Names and numbers flagged: <list or none>
 
 ## Decision

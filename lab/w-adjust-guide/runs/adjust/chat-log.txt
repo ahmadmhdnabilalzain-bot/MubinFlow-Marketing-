@@ -1,0 +1,45 @@
+# Case 1: the client asks, then confirms
+
+CLIENT: Hello, the phone number in the header is a bit small on my phone. Can you make it bigger?
+AGENT: Hello, happy to help. To confirm: please make the phone number in the website header larger on mobile screens, so it is easier to read. Shall I go ahead with that?
+  rounds recorded: 0
+CLIENT: Yes, please go ahead.
+AGENT: Thank you, I'll get that going. The phone number in the header will be made larger on mobile screens. This uses your one free revision.  [recorded round 1]
+  rounds recorded: 1
+
+step records: [["make","web-developer",1,false]]
+
+# Case 1b: the free revision is used; the same chat takes a second request. The round is done first (make and review by the code's chain), then the client asks again.
+
+CLIENT: Thanks, that looks good. Could you also make the logo bigger in the header?
+AGENT: Glad the phone number looks good. Making the logo bigger in the header is a second change, and your one free revision is already used. So it would be a quoted change order, paid before work starts. To confirm: please make the logo larger in the website header. Shall I raise that as a change order for you?
+  rounds recorded: 1
+CLIENT: Yes please.
+AGENT: Thank you, I'll get that going. To confirm: please make the logo larger in the website header. As this is a second change, it will be a quoted change order, paid before work starts.
+  rounds recorded: 1
+
+change orders: [[1,"awaiting-quote","second-adjustment"]]
+rounds: 1 (the second request opened none)
+
+# Case 1c: a vague request, then a full rework
+
+CLIENT: I don't like it, make it better.
+AGENT: Thanks for telling me, and I'm sorry it isn't right yet. So I can make the change properly, could you tell me what exactly you'd like changed? For example, the colours, the photos, the wording on the home page, or the layout of a certain page. The more specific the point, the better the result. Your free revision covers clear changes to what we've delivered, so it's worth getting it right.
+  rounds recorded: 0
+CLIENT: Ok: the page names should be in bigger text on the menu.
+AGENT: Thanks, that's clear. Here's the change as I understand it: make the page names in the menu larger text. Shall I go ahead with that as your free revision?
+  rounds recorded: 0
+
+# Case 2: the client asks, then drops it
+
+CLIENT: Could you move the opening hours to the top of the page?
+AGENT: Happy to help! Just to check I've got it right: I'll move the opening hours to the top of the home page. This would use your one free revision. Shall I go ahead?
+  rounds recorded: 0
+CLIENT: Actually no, leave it as it is.
+AGENT: No problem at all, I'll leave the opening hours exactly where they are. Your free revision is still available whenever you'd like to use it.
+  rounds recorded: 0
+CLIENT: ok thanks
+AGENT: You're welcome! Nothing's changed, and your free revision is still there whenever you need it. Just let me know.
+  rounds recorded: 0
+
+spend: {"calls":11,"costUsd":0.097223,"turns":22,"failed":0}

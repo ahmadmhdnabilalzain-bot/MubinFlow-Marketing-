@@ -5,6 +5,9 @@ import { createRequire } from 'node:module';
 import { inPage } from '../packages/site-check/src/bar/arabic.mjs';
 import { collectText } from '../packages/site-check/src/bar/page-fns.mjs';
 import {
+  GL_INIT, SCAN_HELPERS, scanCanvas, scanColours, scanCover, scanCursor,
+} from '../packages/site-check/src/bar/checks.mjs';
+import {
   CTRL_SEL, CTRL_HELPERS, coverCheck, markTargets, contentRects, firstFrame,
 } from '../packages/site-check/src/bar/page-ui.mjs';
 
@@ -137,4 +140,57 @@ it('a small panel, a header or a static banner is not counted', async () => {
     <div class="cookie" style="height:500px">cookies accept</div>`);
   const f = await page.evaluate(firstFrame);
   assert.ok(f.cover < 0.15);
+});
+
+const GL = `<canvas id="c" width="600" height="300"
+  style="display:block;width:600px;height:300px"></canvas>
+  <script>const g=document.getElementById('c').getContext('webgl');
+  g.clearColor(.1,.1,.12,1);g.clear(g.COLOR_BUFFER_BIT);
+  g.drawArrays(g.POINTS,0,1);</script>`;
+const scanned = (fn) => inPage(page, fn, SCAN_HELPERS);
+let hooked = false;
+const loadGl = async (html) => {
+  if (!hooked) await page.addInitScript(GL_INIT);
+  hooked = true;
+  const doc = `<body style="margin:0;font:16px sans-serif">${html}</body>`;
+  await page.goto(`data:text/html;charset=utf-8,${encodeURIComponent(doc)}`);
+};
+
+it('4in: a WebGL canvas is seen, a plain canvas is not WebGL', async () => {
+  await loadGl(GL);
+  const s = await scanned(scanCanvas);
+  assert.deepEqual([s.canvases.length, s.canvases[0].gl], [1, true]);
+  assert.ok(s.draws >= 1);
+  await loadGl('<canvas width="600" height="300"></canvas>');
+  assert.equal((await scanned(scanCanvas)).canvases[0].gl, false);
+});
+
+it('4jg: opaque pure black or white and a pure clear colour', async () => {
+  await loadGl('<div style="background:#000;height:20px">x</div>');
+  assert.match((await scanned(scanColours)).join(), /black fill on div/);
+  await loadGl('<p style="color:#fff;background:#14161a">x</p>');
+  assert.match((await scanned(scanColours)).join(), /white text on p/);
+  await loadGl(`<p style="color:#222;background:#eee">x</p>
+    <div style="background:rgb(255 255 255 / 15%);color:#222">y</div>`);
+  assert.deepEqual(await scanned(scanColours), []);
+  await loadGl(GL.replace('.1,.1,.12,1', '0,0,0,1'));
+  assert.match((await scanned(scanColours)).join(), /clear colour/);
+});
+
+it('4jg: a full cover named as a preloader is found', async () => {
+  await load(`<div id="preloader" style="position:fixed;inset:0">…</div>`);
+  assert.deepEqual(await scanned(scanCover), ['preloader']);
+  await load(`<div id="hero" style="position:fixed;inset:0">…</div>
+    <div class="loader" style="position:fixed;width:40px;height:40px">
+    </div>`);
+  assert.deepEqual(await scanned(scanCover), []);
+});
+
+it('4jg: cursor none and a follower dot are found', async () => {
+  await load('<div style="cursor:none">hello</div>');
+  assert.ok((await scanned(scanCursor)).hidden > 0);
+  await load(`<div class="cursor-dot" style="position:fixed;width:20px;
+    height:20px;background:#889"></div>`);
+  const c = await scanned(scanCursor);
+  assert.deepEqual([c.hidden, c.followers], [0, 1]);
 });

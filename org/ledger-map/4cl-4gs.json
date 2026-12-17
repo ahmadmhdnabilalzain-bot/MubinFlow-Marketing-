@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "4cl",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/engine/tests/marketing/proposal.test.ts",
+      "packages/spec-cost/src/sheet.ts"
+    ],
+    "fix": "test 4hj fixed package prices"
+  },
+  {
+    "id": "4cm",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/enterprise-readiness.md",
+      "docs/briefs/production-quality.md"
+    ],
+    "fix": "lint judge rubrics"
+  },
+  {
+    "id": "4cn",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/assessment/production/test-plan.md"
+    ],
+    "fix": "test-client allow-list"
+  },
+  {
+    "id": "4co",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none (lead conduct)"
+  },
+  {
+    "id": "4cp",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/benchmarks/routes/README-gc1.md",
+      "docs/briefs/benchmarks.md",
+      "skills/taste/SKILL.md"
+    ],
+    "fix": "test taste pack is cited"
+  },
+  {
+    "id": "4cq",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md",
+      "docs/benchmarks/routes/a1-named-real-people.md"
+    ],
+    "fix": "launch switch tied to routes"
+  },
+  {
+    "id": "4cr",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/benchmarks.md",
+      "docs/benchmarks/2pdesigners-pieces-1.md"
+    ],
+    "fix": "check report per post"
+  },
+  {
+    "id": "4cs",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/quality-reviewer/checklists/set-consistency.md"
+    ],
+    "fix": "pin line in a test"
+  },
+  {
+    "id": "4ct",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/benchmarks/routes/README-gc1.md",
+      "docs/briefs/benchmarks.md"
+    ],
+    "fix": "check reports exist"
+  },
+  {
+    "id": "4cu",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "none"
+  },
+  {
+    "id": "4cv",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/benchmarks/routes/README-gc2.md",
+      "docs/briefs/benchmarks.md"
+    ],
+    "fix": "check field coverage"
+  },
+  {
+    "id": "4cw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "none"
+  },
+  {
+    "id": "4cx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/gate.test.ts",
+      "packages/arabic-check/tests/readback.test.ts",
+      "packages/reader-panel/tests/blind.test.ts"
+    ],
+    "fix": "test two-source dialect rule"
+  },
+  {
+    "id": "4cy",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md",
+      "docs/briefs/gap-routes.md"
+    ],
+    "fix": "proof spend ceiling"
+  },
+  {
+    "id": "4cz",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/benchmarks/routes/a1-named-real-people.md",
+      "HANDOVER.md"
+    ],
+    "fix": "see 4cq"
+  },
+  {
+    "id": "4da",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/media-gen/src/film-plan.ts",
+      "tools/landed-film-producer.test.mjs",
+      "tools/landed-generation-specialist.test.mjs"
+    ]
+  },
+  {
+    "id": "4db",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/route-guard.test.ts",
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/media-gen/tests/route-table.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dc",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/media-gen/tests/route-guard.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dd",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/course-upgrade.md"
+    ],
+    "fix": "course-material leak check"
+  },
+  {
+    "id": "4de",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/marketing/tests/marketing/services/sampling.test.ts",
+      "packages/media-gen/src/takes-rate.ts"
+    ],
+    "fix": "Proved: line cap 1/0.9 (spec-cost, sampling tests)"
+  },
+  {
+    "id": "4df",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/spec-cost/src/sheet.ts"
+    ],
+    "fix": "Proved: one generation, resize per platform (spec-cost)"
+  },
+  {
+    "id": "4dg",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/build-in-code.md"
+    ],
+    "fix": "check tool to package map"
+  },
+  {
+    "id": "4dh",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/hf-tool.test.ts",
+      "packages/media-gen/src/hf-tool-index.ts"
+    ]
+  },
+  {
+    "id": "4di",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "see 4cq"
+  },
+  {
+    "id": "4dj",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dk",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/prompt-grammar.test.ts",
+      "packages/media-gen/tests/prompt-reverse.test.ts",
+      "packages/media-gen/tests/prompt-dialect.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dl",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/secret-scan.test.mjs"
+    ]
+  },
+  {
+    "id": "4dm",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/higgsfield/mcp-and-console.md",
+      "tools/landed-g1.test.mjs"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dn",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4do",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/media-proofs.test.mjs",
+      "packages/media-gen/src/hf-tool-index.ts",
+      "skills/generation-specialist/library/m9/tools-outside-the-route.md"
+    ]
+  },
+  {
+    "id": "4dp",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/round-12.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dq",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/round-16.md",
+      "tools/landed-copywriter.test.mjs",
+      "tools/landed-creative-director.test.mjs"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dr",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
+      "packages/marketing/tests/marketing/services/p19-consult.test.ts",
+      "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+    ],
+    "fix": "test standing rhythm"
+  },
+  {
+    "id": "4ds",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/web-read/tests/read.test.ts",
+      "packages/web-read/tests/site.test.ts",
+      "packages/web-capture/tests/capture.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dt",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/lesson-loop.test.ts",
+      "packages/marketing/tests/marketing/services/lesson-return.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4du",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "apps/web/tests/brand.test.ts",
+      "apps/web/src/messages/en.json",
+      "apps/web/src/messages/ar.json"
+    ]
+  },
+  {
+    "id": "4dv",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/services.test.mjs",
+      "org/services.json"
+    ]
+  },
+  {
+    "id": "4dw",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/billing-order.test.ts",
+      "packages/engine/tests/marketing/service-rules.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/site-workspace/tests/allowlist.test.ts",
+      "packages/site-workspace/src/allowlist.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dy",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/site-deploy/tests/golive.test.ts",
+      "packages/site-deploy/tests/dns.test.ts",
+      "packages/engine/tests/marketing/service-rules.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4dz",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/services.test.mjs",
+      "apps/web/tests/plain-words.test.ts",
+      "org/services.json",
+      "packages/contract/src/marketing-product.ts"
+    ]
+  },
+  {
+    "id": "4ea",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/billing-order.test.ts",
+      "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+      "packages/contract/src/marketing-product.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4eb",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/first-shot.test.ts",
+      "packages/host-file/tests/first-shot-restart.test.ts",
+      "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ec",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/web-capture/tests/glance.test.ts",
+      "packages/marketing/tests/marketing/services/as2-glance.test.ts",
+      "packages/marketing/tests/marketing/services/web-tools.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ed",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/business-kit-designer/library",
+      "skills/business-kit-designer/sources.md"
+    ],
+    "fix": "check no images in library"
+  },
+  {
+    "id": "4ee",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "skills/business-kit-designer/library",
+      "skills/business-kit-designer/sources.md"
+    ],
+    "fix": "see 4ed"
+  },
+  {
+    "id": "4ef",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "none"
+  },
+  {
+    "id": "4ef-c",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/web-read/tests/read.test.ts",
+      "org/external-deny.json"
+    ],
+    "fix": "host deny list test"
+  },
+  {
+    "id": "4eg",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "packages/package-plan/tests/live.test.ts",
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4eh",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/briefs/build-in-code.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ei",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md",
+      "docs/link/mubinflow.md"
+    ],
+    "fix": "brand-change approval gate"
+  },
+  {
+    "id": "4ej",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/vector-kit/tests/wordmark.test.ts"
+    ],
+    "fix": "test app wordmark"
+  },
+  {
+    "id": "4ek",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4el",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/site-bar-check.test.mjs",
+      "packages/site-check/src/bar/index.mjs",
+      "tools/site-bar-check-page.test.mjs"
+    ],
+    "fix": "Wire siteCheckProblems into the website-launch gate"
+  },
+  {
+    "id": "4em",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4en",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/skill-matrix.test.mjs",
+      "docs/standards/skill-matrix-web.md"
+    ],
+    "fix": "matrix gate on service"
+  },
+  {
+    "id": "4eo",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "docs/standards/skill-matrix-web.md",
+      "tools/skill-matrix.test.mjs"
+    ],
+    "fix": "see 4en"
+  },
+  {
+    "id": "4ep",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/site-workspace/tests/allowlist.test.ts",
+      "tools/landed-web-w2.test.mjs"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4eq",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "fix": "none"
+  },
+  {
+    "id": "4er",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/gate.test.ts",
+      "packages/arabic-check/tests/readback.test.ts",
+      "packages/stranger-test/tests/run.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4es",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "org/runtime.json",
+      "packages/host-prod/src/config.ts"
+    ],
+    "fix": "host default vs runtime.json"
+  },
+  {
+    "id": "4et",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/web-capture/tests/capture.test.ts",
+      "packages/web-read/tests/read.test.ts",
+      "skills/taste/SKILL.md"
+    ],
+    "fix": "see 4ef-c"
+  },
+  {
+    "id": "4eu",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "packages/media-gen/tests/first-shot.test.ts"
+    ],
+    "fix": "see 4cq"
+  },
+  {
+    "id": "4ev",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/check-external-skills.test.mjs",
+      "org/external-deny.json"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ew",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "org/runtime.json"
+    ],
+    "fix": "see 4es"
+  },
+  {
+    "id": "4ex",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "evals/film-editor/questions-bar.md",
+      "evals/gulf-reader/scenarios-stretch.md"
+    ],
+    "fix": "test each agent has a paper"
+  },
+  {
+    "id": "4ey",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/check-org.test.mjs",
+      "org/artifacts.json"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ez",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/social-chain/tests/chain.test.ts",
+      "packages/social-chain/tests/stops.test.ts",
+      "packages/e2e-agency/tests/agency.test.ts"
+    ],
+    "fix": "wire chain into host"
+  },
+  {
+    "id": "4fa",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/ig-fetch/tests/source.test.ts",
+      "packages/ig-study/tests/list.test.ts",
+      "packages/social-chain/tests/chain.test.ts"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fb",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/heldout-leak.test.mjs"
+    ]
+  },
+  {
+    "id": "4fc",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fd",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fe",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md",
+      "tools/landed-fix-0.test.mjs"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4ff",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fg",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fh",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fi",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fj",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/media-gen/tests/first-shot.test.ts",
+      "org/gate.json"
+    ]
+  },
+  {
+    "id": "4fk",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fl",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fm",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fn",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fo",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fp",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/landed-g4.test.mjs",
+      "tools/landed-h5.test.mjs",
+      "tools/landed-blender-b3.test.mjs"
+    ],
+    "fix": "repo-wide UAE-only check"
+  },
+  {
+    "id": "4fr",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fs",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "apps/web/src/app/client",
+      "apps/web/src/app/operator",
+      "apps/web/src/app/sign-up"
+    ],
+    "fix": "see 4ft"
+  },
+  {
+    "id": "4ft",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "apps/web/tests/sign-in-code.test.ts",
+      "apps/web/tests/auth.test.ts",
+      "packages/engine/tests/marketing/silence.test.ts",
+      "packages/marketing/tests/marketing/services/release-silence.test.ts"
+    ],
+    "fix": "wire stage final and the 5 day and 24 h revision times"
+  },
+  {
+    "id": "4fu",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-guard.test.ts"
+    ],
+    "fix": "Proved: gaps lists all missing, closes when empty"
+  },
+  {
+    "id": "4fv",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4fx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/engine/tests/marketing/cost-parts.test.ts"
+    ],
+    "fix": "Spec-cost call by call, proved; engine quote not wired (open)"
+  },
+  {
+    "id": "4fy",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "evals/client-onboarding/rubric-4fy.md",
+      "evals/account-manager/rubric-4fy.md"
+    ],
+    "fix": "recorded intake eval"
+  },
+  {
+    "id": "4fz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "skills/quality-reviewer/scripts/creator-price.test.mjs",
+      "evals/client-onboarding/rubric-4fy.md"
+    ],
+    "fix": "test media source field"
+  },
+  {
+    "id": "4ga",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "skills/quality-reviewer/scripts/creator-price.mjs"
+    ],
+    "fix": "build creator sign-up"
+  },
+  {
+    "id": "4gb",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "build UGC chat and clocks"
+  },
+  {
+    "id": "4gc",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "skills/quality-reviewer/scripts/creator-price.mjs"
+    ],
+    "fix": "build shooter sign-up"
+  },
+  {
+    "id": "4gd",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/e2e-agency/tests/agency.test.ts",
+      "HANDOVER.md"
+    ],
+    "fix": "test approvals resolve"
+  },
+  {
+    "id": "4ge",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "CLAUDE.md"
+    ],
+    "fix": "brief model linter"
+  },
+  {
+    "id": "4gf",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [
+      "HANDOVER.md"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4gg",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/spec-cost/tests/spec-cost.test.ts",
+      "packages/engine/tests/marketing/cost-parts.test.ts",
+      "packages/marketing/tests/marketing/services/billing-order.test.ts"
+    ],
+    "fix": "Proved: no revision line (spec-cost, engine, billing-order)"
+  },
+  {
+    "id": "4gh",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "tools/build-agents.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-licence.test.ts"
+    ],
+    "fix": "test no licence refusal"
+  },
+  {
+    "id": "4gi",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/build-agents.test.mjs",
+      "tools/landed-quality-reviewer.test.mjs"
+    ],
+    "fix": "stale-phrase test on skills"
+  },
+  {
+    "id": "4gj",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "org/services.json",
+      "evals/ppc-specialist/questions-t3-a.md"
+    ],
+    "fix": "add UGC service"
+  },
+  {
+    "id": "4gk",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/build-agents.test.mjs",
+      "org/services.json"
+    ],
+    "fix": "see 4gj"
+  },
+  {
+    "id": "4gl",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/build-agents.test.mjs",
+      "apps/web/tests/connect.test.ts"
+    ],
+    "fix": "build content zip export"
+  },
+  {
+    "id": "4gm",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "apps/web/tests/connect.test.ts",
+      "tools/build-agents.test.mjs"
+    ],
+    "fix": "pin one-click in packs"
+  },
+  {
+    "id": "4gn",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [
+      "docs/plan/app-connect.md"
+    ],
+    "fix": "see 4go"
+  },
+  {
+    "id": "4go",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "docs/plan/app-connect.md",
+      "tools/landed-t1.test.mjs"
+    ],
+    "fix": "build connect-zernio"
+  },
+  {
+    "id": "4gp",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/landed-fix-0.test.mjs",
+      "tools/landed-g1.test.mjs",
+      "tools/landed-m1.test.mjs"
+    ],
+    "fix": "none"
+  },
+  {
+    "id": "4gq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/landed-scheduling-bundles.test.mjs",
+      "tools/landed-t1.test.mjs",
+      "packages/piece-post/tests/post.test.ts"
+    ],
+    "fix": "test posting-only scope"
+  },
+  {
+    "id": "4gr",
+    "class": "rule",
+    "grade": "conflict",
+    "evidence": [
+      "skills/costing-analyst/SKILL.md",
+      "tools/landed-scheduling-bundles.test.mjs"
+    ],
+    "fix": "repin to 4hq price"
+  },
+  {
+    "id": "4gs",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/landed-web-w4.test.mjs",
+      "tools/landed-web-w5.test.mjs",
+      "evals/blender/questions-4.md"
+    ],
+    "fix": "check evals for practicals"
+  }
+]

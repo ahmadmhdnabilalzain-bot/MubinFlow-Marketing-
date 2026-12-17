@@ -22,7 +22,8 @@ File: library/g8/g8-renewal-price-rise-tharwa.md
 ### D32-Q3 (expert)
 Who settles a price exception, and what is the rule?
 
-Expected: The managing-director agent settles; price follows cost x 5.
+Expected: The managing-director agent settles; price follows the owner's fixed
+price.
 
 File: frameworks/negotiation-scope.md
 

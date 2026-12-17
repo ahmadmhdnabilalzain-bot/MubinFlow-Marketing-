@@ -1,0 +1,12 @@
+floor gate pictures c2 round 1: back; ours 1.25, floor median 7.75; cost USD 0.062464
+  falls short: type 1 < 7
+  falls short: layout 2 < 5
+  falls short: imagery 2 < 7
+  falls short: clarity 0 < 8
+  falls short: overall 1.25 < 7.75
+floor gate pictures c4 round 1: back; ours 2.25, floor median 8; cost USD 0.062212
+  falls short: type 5 < 7
+  falls short: layout 2 < 7
+  falls short: imagery 2 < 7
+  falls short: clarity 0 < 8
+  falls short: overall 2.25 < 8

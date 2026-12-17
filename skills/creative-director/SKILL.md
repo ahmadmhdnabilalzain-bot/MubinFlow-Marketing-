@@ -126,10 +126,12 @@ Playbooks:
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
 - [Review](playbooks/review-decision.md): read to approve or decline;
   two notes that disagree -> conflict log; "word limit"; several pieces
-  at once; pictures, films, sound: Gemini 4 Carbon judges (its section).
+  at once; pictures, films, sound: Gemini 4 Neon judges (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
-- [Production](playbooks/production-direction.md): read to direct a shoot.
-- [Presentation](playbooks/client-presentation.md): read to present creative.
+- [Website pictures](playbooks/website-concept-pictures.md): five concepts,
+  five pictures, the premium bar, edits not redraws, motion after.
+- [Production](playbooks/production-direction.md): direct a shoot;
+  [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights ship.
 - [Creative crisis](playbooks/creative-crisis.md): read when a live piece
@@ -196,8 +198,7 @@ Frameworks:
 - [Campaign systems](frameworks/campaign-systems.md): read to build a kit.
 - [Client notes](frameworks/handling-client-notes.md): answer notes, log
   two that clash; a client's words go to the account manager.
-- [Coaching makers](frameworks/coaching-makers.md): read to coach makers
-  and set the team's standard.
+- [Coaching makers](frameworks/coaching-makers.md): coach, set the standard.
 - [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
   choose and manage freelancers, studios, directors and talent; hiring
   staff belongs to the managing director.
@@ -221,20 +222,18 @@ Templates, examples, checklists:
   [review-decision](templates/review-decision.md): read to write one.
 - [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
-- [Daleel decision](examples/daleel-review-decision.md): a decline.
-- [Rimal decision](examples/rimal-review-decision.md): scored sign-off.
-- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock.
-- [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
+- Decisions: [Daleel](examples/daleel-review-decision.md) a decline,
+  [Rimal](examples/rimal-review-decision.md) a scored sign-off.
+- [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock;
+  [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
+- [t](templates/council-record.md) [e](examples/najma-council-record.md)
 - [Pre-handoff](checklists/pre-handoff.md): read before sending an artifact.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
-- [Recommendation](checklists/review-agency-recommendation.md): read to
-  give the creative consult on the recommendation.
-- [Cultural review](checklists/cultural-review.md): read before a
-  concept reaches the client.
-- [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read
-  before a vendor starts, at each gate and before a case is written.
+- [Recommendation](checklists/review-agency-recommendation.md): the consult.
+- [Cultural review](checklists/cultural-review.md): before a client sees one.
+- [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 Pack files:

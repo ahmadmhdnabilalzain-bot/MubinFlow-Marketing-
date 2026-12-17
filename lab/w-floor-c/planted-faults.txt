@@ -1,0 +1,16 @@
+1 a sector keeps four sites
+  caught:  error: |- beauty-salons keeps 4 
+2 a floor list grows to seven items
+  caught:  error: 'fitness-wellness floor has 7' code: 'ERR_ASSERTION' 
+3 a kept site loses its speed line
+  caught:  error: 'education/NYU Abu Dhabi (nyuad.nyu.edu): no Speed' code: 'ERR_ASSERTION' 
+4 a kept site is one of the owner's 47
+  caught:  error: |- https://ouraring.com is the owner's ouraring 
+5 a picture is linked
+  caught:  error: 'automotive.md' code: 'ERR_ASSERTION' 
+6 a candidate missing from the sources file
+  caught:  error: 'https://www.blindbarber.com' code: 'ERR_ASSERTION' 
+7 a sector file loses a site
+  caught:  error: |- home-services has 2 sites 
+clean tree
+  passes

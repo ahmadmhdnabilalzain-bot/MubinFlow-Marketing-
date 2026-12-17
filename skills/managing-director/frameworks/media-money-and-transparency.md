@@ -97,7 +97,7 @@ pre-funded monthly; never agency cash.
 If the client insists on credit, set a written cap of one month's
 media (the exception row above), a stop on spend at 30 days overdue,
 and a guarantee or deposit. Price the cost of float into the fee as
-a separate line, never inside the multiplier.
+a separate line, never inside the price.
 
 ## Rebate disclosure form
 

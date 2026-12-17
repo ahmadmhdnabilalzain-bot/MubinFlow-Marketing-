@@ -27,9 +27,11 @@ A slot that needs art gets one of four things, in this order:
 - A short loop or a seamless texture: `media_make` act `make`; lands
   as mp4, webm or png.
 - A modelled object, lit and rendered: the Blender starter and
-  `media_render`; lands as png or mp4.
-- A model that turns in the live scene: the Blender starter, glb
-  export; lands as glb or gltf.
+  `media_render`; lands as png or mp4. Only where a real object must
+  keep its exact shape; a website order's heroes come from the chosen
+  concept picture, not from a Blender layout.
+- A real object the visitor turns by hand: the Blender starter, glb
+  export; lands as glb or gltf. Not a live scene built for the look.
 - Clicks, whooshes, an ambient bed: Web Audio synthesis in code; no
   file.
 - Recorded or composed sound: the sound designer, via the plan; ogg,

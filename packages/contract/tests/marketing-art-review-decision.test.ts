@@ -105,4 +105,19 @@ describe("review-decision", () => {
     const p = "body.finalWatch.answers";
     expect(pathS("body.finalWatch.answers.1.question", 1)).toBe(p);
   });
+  it("rejects a scorecard that names four references, at them", () => {
+    const four = (scored as any).body.releaseScorecard.references.slice(0, 4);
+    expect(pathS("body.releaseScorecard.references", four))
+      .toBe("body.releaseScorecard.references");
+  });
+  it("rejects a scorecard that names no references", () => {
+    expect(pathS("body.releaseScorecard.references", undefined)
+      .startsWith("body.releaseScorecard")).toBe(true);
+  });
+  it("rejects five references where two are the same company", () => {
+    const d = withPath(scored, "body.releaseScorecard.references.4.company",
+      " REFERENCE company one ");
+    expect(firstIssuePath(MarketingReviewDecision, d))
+      .toBe("body.releaseScorecard.references");
+  });
 });

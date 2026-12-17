@@ -14,7 +14,7 @@ picture, carousel, film or story. The cost sheet still costs each
 type. File: playbooks/cost-the-post-mix.md.
 
 ### Q3
-Which lines are never multiplied by five? Ad spend, permits,
+Which lines are never marked up? Ad spend, permits,
 third-party licences, printing. File: frameworks/pass-through-lines.md.
 
 ### Q4
@@ -64,7 +64,7 @@ package. File: frameworks/method-and-formula.md.
 
 ### Q14
 What does the client see? Amounts and the kinds and counts of pieces,
-never a cost, a model or the multiplier. File: SKILL.md.
+never a cost, a model or the price. File: SKILL.md.
 
 ### Q15
 What is the shared Cloudflare allocation on a sheet? The USD 5 Workers
@@ -99,14 +99,14 @@ crop by our own tools, else priced per resize at the published unit
 price (LEDGER 4df). File: frameworks/deliverable-to-service-map.md.
 
 ### Q21
-Is there a discount floor against the x 5 rule? No. The rule has no
+Is there a discount floor against the fixed-price rule? No. The rule has no
 minimum price and no discount; the engine refuses every discount
-(`proposal-discount.ts`). Offer a smaller package at its own sheet x 5.
+(`proposal-discount.ts`). Offer a smaller package at its own fixed price.
 File: frameworks/price-rule.md.
 
 ### Q22
 Is VAT added to the client's price? No: the agency charges no VAT
-(LEDGER 4io); the price is the plain AED amount, sheet x 5, gross
+(LEDGER 4io); the price is the plain AED amount, the owner's fixed price, gross
 equals net. A supplier's VAT stays a cost line, never passed on. File:
 frameworks/client-price-and-vat.md.
 
@@ -118,7 +118,8 @@ platform's own estimate. File: frameworks/media-rates.md.
 ### Q24
 A package prices below a published Gulf range. Do you raise it? No;
 place it below the range with both figures and tell the Managing
-Director; price stays cost x 5. File: frameworks/uae-benchmarks.md.
+Director; price stays the owner's fixed price. File:
+frameworks/uae-benchmarks.md.
 
 ### Q25
 Price a five-week project; hosting and relay are shared; how many
@@ -156,9 +157,9 @@ File: playbooks/refresh-rate-card.md.
 ### Q30
 A tiny job's sheet is a few fils; the client asks for five rounds. Show
 the sheet and the round-up; keep the rule; name review effort as the
-driver; one revision in the price, later rounds change orders at sheet
-x 5 paid first; Operations Manager sets it; one line to the Managing
-Director. File: frameworks/terms-and-over-budget-offers.md.
+driver; one revision in the price, later rounds change orders at the owner's
+price paid first; Operations Manager sets it; one line to the Managing Director.
+File: frameworks/terms-and-over-budget-offers.md.
 
 ### Q31
 Next month's volume doubles; what do you drop? Three lists (stop,
@@ -168,5 +169,5 @@ File: checklists/cost-sheet-checks.md.
 
 ### Q32
 The client wants 10% off for a year's commitment. No: the engine
-refuses every discount; offer a smaller package at its own sheet x 5.
+refuses every discount; offer a smaller package at its own fixed price.
 File: frameworks/price-rule.md.

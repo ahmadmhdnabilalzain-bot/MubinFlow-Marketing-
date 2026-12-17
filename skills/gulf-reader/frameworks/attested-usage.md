@@ -12,13 +12,12 @@ Modern Standard line win where nothing settles it.
 ## The seven steps
 
 1. **Two blind reads.** The gulf-reader reads the text for the named
-   buy. Gemini (the current Pro model, through the Gemini relay: path
-   `<relay base>/generativelanguage.googleapis.com/v1beta/...`, no key
-   header) reads the same text twice, once as an Emirati reader and
-   once as an Arab resident of another nationality. Write your own
-   read down before you open Gemini's, and let neither read see the
-   other first.
-2. **Back-translation.** Gemini turns the Arabic into plain English,
+   buy. Claude Opus (the `arabic-second` seat of `org/runtime.json`)
+   reads the same text twice, once as an Emirati reader and once as an
+   Arab resident of another nationality. Gemini never touches Arabic
+   (`LEDGER.md` 4mn). Write your own read down before you open Opus's,
+   and let neither read see the other first.
+2. **Back-translation.** Claude Opus turns the Arabic into plain English,
    literally, with the gender it hears. The English must match the
    brief line by line. A mismatch is a finding, whoever is right.
 3. **Attestation.** Every dialect word, idiom, slogan, pun and call to
@@ -29,10 +28,12 @@ Modern Standard line win where nothing settles it.
 4. **Disagreement.** When the two reads differ and attestation does
    not settle it, the plainer Modern Standard line wins. Dialect stays
    only where it is attested in the UAE.
-5. **Voice.** For audio, Gemini transcribes the generated audio; the
-   transcript must match the script word for word. Gemini then rates
-   the accent for an Emirati voice and flags every mispronounced name
-   and number. Any mismatch is regenerated or rewritten, not argued.
+5. **Voice.** For audio, ElevenLabs Scribe transcribes the generated
+   audio; the transcript must match the script word for word, and every
+   mispronounced name and number is flagged. No model rates the accent
+   (Gemini never touches Arabic): write "accent not verified" and use
+   Modern Standard. Any mismatch is regenerated or rewritten, not
+   argued.
 6. **Record.** One sheet per piece:
    [the sheet](../templates/review-attested-usage-sheet.md).
 7. **Never claim a person.** No client is told, in any document or
@@ -78,7 +79,7 @@ Settle the line with attestation or take the plain line.
 
 ## Limits to state
 
-- Gemini and the gulf-reader are models; their reads can share a
+- Opus and the gulf-reader are models; their reads can share a
   blind spot. Attestation is the only independent leg.
 - A search can miss a real use. A miss means "not found", and the
   plain line is the safe answer.

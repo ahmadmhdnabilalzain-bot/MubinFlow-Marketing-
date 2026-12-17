@@ -45,12 +45,15 @@ function provider(png: boolean) {
       ? { status: 200, headers: {}, body: png ? PNG : MP4 } : undefined);
 }
 
+// A host with the owner'"'"'s go-ahead, for this test only (4fj, 4bt).
+const GO = { gateOpen: () => true, brief: () => "brief-1" };
+
 describe("a run", () => {
   it("makes each once under blind names and keeps the key apart",
     async () => {
       const s = provider(true);
       const saved: string[] = [];
-      const env = { firstShot: createFirstShot(), key: "id:secret",
+      const env = { firstShot: createFirstShot(GO), key: "id:secret",
         http: s.http, ceilings: {},
         sleep: async () => {}, timeoutMs: 600_000 };
       const r = await runBench([jobs[0]!], ["ideogram/v4.0"], env,
@@ -65,7 +68,7 @@ describe("a run", () => {
     });
   it("stops before a call that would pass the ceiling", async () => {
     const s = provider(true);
-    const env = { firstShot: createFirstShot(), key: "id:secret",
+    const env = { firstShot: createFirstShot(GO), key: "id:secret",
         http: s.http, ceilings: {},
       sleep: async () => {}, timeoutMs: 600_000 };
     const r = await runBench([jobs[0]!], ["ideogram/v4.0"], env, 1_000,

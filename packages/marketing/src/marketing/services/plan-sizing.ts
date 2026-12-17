@@ -2,16 +2,22 @@
 // the stored records with the engine's rule. Agents that decide counts
 // read it as data (`intake_read`, part "sizing"), and a calendar that
 // holds more pieces, or runs for more days, than were asked is refused.
-import type { MarketingRate } from "@payroll/contract";
+import type {
+  MarketingContentKind, MarketingRate,
+} from "@payroll/contract";
 import {
-  marketingPlanSizing, MARKETING_MONTH_DAYS,
+  marketingPlanSizing, MARKETING_MONTH_DAYS, MARKETING_NO_PRICE_TEXT,
   type MarketingSizedPeriod,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
 
-/** What the host knows of prices: the multiplier and today's rate. */
-export type MarketingPricing = () => Promise<
-  { multiplier: number; rate: MarketingRate } | null>;
+/** What the host knows of prices: today's rate, for costs, and the
+ * owner's price of one piece of each kind where the owner has set one
+ * (4ml). A price is never worked out from cost. */
+export type MarketingPricing = () => Promise<{
+  rate: MarketingRate;
+  ownerPriceFils?: Partial<Record<MarketingContentKind, number>>;
+} | null>;
 
 /** The sizing of one client's period, with the days asked. */
 export type MarketingSizing = {
@@ -55,13 +61,17 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
   const table = latest(t.records.map((r) => r.record));
   const mix = latest(m.records.map((r) => r.record));
   if (!table || !mix) return null;
+  if (!p.ownerPriceFils || Object.keys(p.ownerPriceFils).length === 0) {
+    return { unavailable: MARKETING_NO_PRICE_TEXT };
+  }
   const days = ask.days ?? (b.ok ? b.record.days : undefined)
     ?? MARKETING_MONTH_DAYS;
   const budget = ask.budget
     ?? (b.ok ? b.record.budgets.contentCreating : undefined);
   if (budget === undefined) return null;
   const r = marketingPlanSizing({ budget,
-    spanDays: days, multiplier: p.multiplier, rate: p.rate,
+    spanDays: days,
+    ...(p.ownerPriceFils ? { ownerPriceFils: p.ownerPriceFils } : {}),
     choice: c.record.mode === "boxes"
       ? { mode: "ticked", kinds: c.record.kinds } : { mode: "experts" },
     mix, costTable: table, today: p.rate.date,

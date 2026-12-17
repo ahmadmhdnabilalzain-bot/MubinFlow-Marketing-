@@ -3,7 +3,9 @@
 // sign-up package computes it; a page shows it as dirhams.
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
+import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
+import { MarketingSignupService } from "./marketing-intake-chat";
 
 const Fils = z.number().int().min(0).max(99_999_999_999);
 
@@ -28,10 +30,12 @@ const Vat = z.strictObject({
 
 /** The order of one client for one month. Key: its id. */
 export const MarketingSignupOrder = z.strictObject({
-  id: text(1, 100),
+  id: MarketingOrderId,
   client: MarketingClientId,
   month: z.string().regex(/^\d{4}-\d{2}$/),
   tier: text(1, 40),
+  /** The service the client picked at sign-up (LEDGER 4lm step 1). */
+  service: MarketingSignupService.optional(),
   lines: z.array(MarketingSignupLine).min(1),
   netFils: Fils,
   vat: Vat,
@@ -47,6 +51,10 @@ export const MarketingSignupOrder = z.strictObject({
   markedBy: text(1, 80).optional(),
   paidAt: Timestamp.optional(),
   invoice: text(1, 60).optional(),
+  /** The payment provider's invoice, kept after a paid event so the
+   * client page and the operator can open it. */
+  providerInvoice: z.strictObject({
+    id: text(1, 100), url: text(1, 500).optional() }).optional(),
   notices: z.array(z.strictObject({
     kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
     at: Timestamp })),
@@ -73,7 +81,7 @@ export type MarketingSignupOrder = z.infer<typeof MarketingSignupOrder>;
 export const MarketingSignupPayment = z.strictObject({
   id: text(1, 120),
   client: MarketingClientId,
-  order: text(1, 100),
+  order: MarketingOrderId,
   kind: z.enum(["paid", "failed", "expired"]),
   amountFils: Fils,
   at: Timestamp,
@@ -93,7 +101,7 @@ const Party = z.strictObject({
 export const MarketingSignupInvoice = z.strictObject({
   number: text(1, 80),
   client: MarketingClientId,
-  order: text(1, 100),
+  order: MarketingOrderId,
   issuedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   supplier: Party.extend({ issuer: text(1, 63),
     placeholder: z.boolean() }),
@@ -116,6 +124,9 @@ export const MarketingSignupAccount = z.strictObject({
   client: MarketingClientId,
   business: text(2, 120),
   email: text(3, 254),
+  /** The owner's mobile number, +971 5xxxxxxxx: sign-up requires it
+   * (LEDGER 4bs). Optional only so an older record still reads. */
+  mobile: z.string().regex(/^\+9715\d{8}$/).optional(),
   createdAt: Timestamp,
 });
 export type MarketingSignupAccount =

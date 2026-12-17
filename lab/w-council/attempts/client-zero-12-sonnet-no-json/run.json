@@ -1,0 +1,93 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 2 members are left, at least 3 are needed",
+ "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 38836,
+   "costUsd": 0.134248,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 11808,
+   "costUsd": 0.102108,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "the answer holds no JSON object"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 11284,
+   "costUsd": 0.101522,
+   "core": {
+    "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "UAE business owners and insurance brokers want plain facts, fixed AED pricing without surprise retainers, and total control. Owners fear smart software publishing unchecked work; pairing real product screens and upfront terms with 'You approve every piece' answers that doubt fast.",
+   "attractive": "Reject SaaS cards for a lit 3D WebGL kinetic index in #10151C and #F4F6F8. Scroll rotates eight machined plates, one per UAE sector: two unlock live MubinFlow - Marketing and MubinFlow - Insurance Brokers interfaces, while six stay sealed by name, framed in stark English and Arabic type.",
+   "extraValue": "Let buyers feel 'You approve every piece' by scrubbing a real MubinFlow - Marketing approval sequence, plus an interactive fixed-AED scope calculator before sign-up and native right-to-left Arabic product screens so Arabic owners inspect real smart software, not English shots."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE business systems: smart marketing service and insurance-broker software. Owners and brokers want proof of capability, fixed AED prices, control (\"You approve every piece\"), real product screens, and English and Arabic at equal standard.",
+   "attractive": "A lit, scroll-driven 3D scene as the hero, with a still fallback. Real product screens shown full-bleed, with no mock windows or cards (L1, D1, D4). Large type, one designed action, Arabic right to left in a real face (C6). The ink and off-white palette only.",
+   "extraValue": "A day-90 checklist and event list so requests and sign-ups can be counted. Retake the product screens for the creative director. Add bilingual terms and privacy pages, and a Marketing start path. Include a phone-light poster and a baseline of the live site's speed."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 38838,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 38836,
+  "draft": 0,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 0.337878
+}

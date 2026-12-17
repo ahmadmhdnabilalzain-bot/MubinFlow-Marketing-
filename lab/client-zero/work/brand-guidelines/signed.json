@@ -1,0 +1,644 @@
+{
+ "envelope": {
+  "artifact": "brand-guidelines",
+  "client": "mubinflow-9491a4",
+  "version": 1,
+  "date": "2026-12-16",
+  "author": "creative-director",
+  "status": "signed-off",
+  "builtFrom": [
+   {
+    "artifact": "marketing-strategy",
+    "version": 1
+   },
+   {
+    "artifact": "client-brief",
+    "version": 1
+   }
+  ],
+  "reviews": [
+   {
+    "by": "arabic-editor",
+    "verdict": "agree",
+    "date": "2026-12-16",
+    "note": "Field-by-field diff of signed v3 against clean v1: only the four scrub edits and the rule 4 envelope reset differ. No must-not-claim row, question, citation, figure or requirement lost. No owner quote, score or verdict found. Validates VALID. UAE only, no compliance claim. One non-blocking note."
+   }
+  ],
+  "openItems": [
+   {
+    "item": "Client to decide the Arabic spelling of MubinFlow (Q26), and approve the Arabic sheet; the account-manager takes it to the client and the arabic-editor proposes and reviews the voice.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner: is the product app's teal accent to stay, or does the 4if palette (Mark yellow) govern the app too? LEDGER 4ej and 4if differ.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner: dark leading ground for the site (4kn) or ink and paper alternating (4if, site-v2)? Proposed: dark hero, paper to read.",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner: accept Mark deep 7A5F06 as the shade of Mark for alerts and text links on paper?",
+    "owner": "client",
+    "due": "2026-12-18"
+   },
+   {
+    "item": "Owner: logo print files (PDF, EPS), a one-colour file, Pantone, and whether an Arabic logotype is wanted. None exist in the repo.",
+    "owner": "client",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Read the Montserrat and Inter licence texts before files ship.",
+    "owner": "web-developer",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Arabic brand sheet: client approval always. Until signed, Arabic pieces wait; it then governs names, digits, words, agreement and the silence line.",
+    "owner": "arabic-editor",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Explain GEO in plain words without the word AI (4ip against 4kl).",
+    "owner": "copywriter",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Capture approval and piece screens as viewport shots, with a clean invoice number and no AI wording on screen.",
+    "owner": "web-developer",
+    "due": "2026-12-23"
+   },
+   {
+    "item": "Run the distinctive-asset proxy test on the first five approved assets.",
+    "owner": "creative-director",
+    "due": "2027-01-18"
+   }
+  ],
+  "handOff": [
+   {
+    "to": "graphic-designer",
+    "next": "Build share images and screen frames from the colour, type and imagery rules; Example caption on every screen.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "copywriter",
+    "next": "HOLD Arabic until the sheet is signed. Write in this voice: smart never AI, approved lines verbatim except AR-7 (names الذكاء الاصطناعي, predates 4kl); no superlative; GEO in plain words.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "social-media-manager",
+    "next": "Hold: no social asset in this job. Use the voice and imagery rules when a social job opens.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "web-developer",
+    "next": "Build tokens from the colour and type rows; contrast pairs as listed; motion with a designed still; retake screens.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "generation-specialist",
+    "next": "Write picture prompts from the imagery rules: real screens on glass, finish bar of the owner heroes, no invented content.",
+    "by": "2026-12-23"
+   },
+   {
+    "to": "film-editor",
+    "next": "Cut to the motion timings; English captions now; Arabic captions HOLD until the signed Arabic brand sheet; Example label held on screen.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "sound-designer",
+    "next": "Silent by default; any sound only by brief; no cloned voice without a consented clip.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "community-manager",
+    "next": "Hold: no community job yet. Voice and must-not-claim rules apply to any reply.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "colourist",
+    "next": "Grade to the colour-grade line: cool ink blacks, paper highlights, Mark as the one warm accent.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "film-producer",
+    "next": "Plan any film from the imagery and motion rules; no people shot without consent forms.",
+    "by": "2027-01-18"
+   },
+   {
+    "to": "business-kit-designer",
+    "next": "Hold: no kit in this job. Logo files and clear space are as listed.",
+    "by": "2027-01-18"
+   }
+  ],
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-16"
+  }
+ },
+ "body": {
+  "purposeAndPersonality": {
+   "purpose": "Make mubinflow.ae look and sound like what it is: a family of business systems for UAE sectors, two open today. The owner sees the real work and decides. Premium, with nothing invented.",
+   "traits": [
+    {
+     "is": "Plain and level",
+     "not": "Hyped or breathless"
+    },
+    {
+     "is": "Capable and exact",
+     "not": "Showy or decorative"
+    },
+    {
+     "is": "Open about what exists",
+     "not": "Promising what is not built"
+    }
+   ],
+   "positioningLine": "You approve every piece. (Marketing; the owner's approved words, LEDGER 4kj.) Family line: Systems for UAE businesses.",
+   "provenance": [
+    {
+     "element": "Name: MubinFlow; MubinFlow - Marketing",
+     "madeBy": "client",
+     "note": "Stated by the owner, LEDGER 4du, 4ie. Arabic spelling not known (Q26). The app's Arabic (ar.json) is unchecked and is not adopted; Latin until the client decides."
+    },
+    {
+     "element": "Logo: wordmark and M tile",
+     "madeBy": "client",
+     "note": "Fixed by the owner (4if). Files: docs/briefs/site-v3-client/brand (wordmark ink and paper SVG, favicon SVG, 180 px app icon PNG)."
+    },
+    {
+     "element": "Palette: ink, paper and five more tokens",
+     "madeBy": "client",
+     "note": "Fixed by the owner (4if): docs/briefs/site-v3-client/palette.css, as OKLCH. Hex here is converted from it. Tints and shades only. Mark deep is a proposed shade."
+    },
+    {
+     "element": "Product app look: teal accent, Inter or system, M tile",
+     "madeBy": "agency",
+     "note": "apps/web globals.css: accent 0B6E63, paper FBFAF7, ink 17181C. Not the 4if palette. See open items: the owner must say which governs the app (LEDGER 4ej)."
+    },
+    {
+     "element": "Type: Montserrat, IBM Plex Sans Arabic",
+     "madeBy": "agency",
+     "note": "4if leaves type free. From site-v2 DECISIONS.md. Proposed; the owner has not fixed any typeface."
+    },
+    {
+     "element": "Voice and words",
+     "madeBy": "client",
+     "note": "Approved lines (4kj, 4kl) and the copy review; Modern Standard Arabic (4ke). The tone rules are the agency's, from the signed strategy v6."
+    },
+    {
+     "element": "Pictures",
+     "madeBy": "agency",
+     "note": "No site picture is approved (4ks retired the site-v3 look; 4kx paused spend). The owner's Gemini heroes are the finish bar, not a style (4ku)."
+    }
+   ]
+  },
+  "logoSystem": {
+   "versions": [
+    "Primary: wordmark MubinFlow, ink on light grounds (client SVG, mubinflow-wordmark-ink.svg).",
+    "Reversed: wordmark in Paper on dark grounds (mubinflow-wordmark-paper.svg).",
+    "Compact: the letter M, Paper on an Ink rounded square (favicon.svg, 64 px grid, corner radius 14).",
+    "App icon: the compact mark at 180 px (app-icon-180.png).",
+    "Product name line: MubinFlow - Marketing, set in the brand type, not drawn. No product logos exist; none are invented."
+   ],
+   "scripts": "The logo is Latin only: the wordmark MubinFlow. No Arabic logotype is drawn. Conflict: the app already holds مبين فلو - التسويق and مبين فلو (ar.json lines 3 and 598, LEDGER 4du, unchecked), but the copy review adds no respelling and brief Q26 is open. Rule: running Arabic text keeps MubinFlow in Latin (bdi, lang=en) until the client decides.",
+   "clearSpace": "The height of the capital M of the wordmark on every side. For the compact mark: a quarter of the tile's width. Proposed.",
+   "minimumSizes": [
+    {
+     "version": "Wordmark (primary or reversed)",
+     "digital": "96 px wide",
+     "print": "25 mm wide"
+    },
+    {
+     "version": "Compact M tile",
+     "digital": "16 px (favicon 32 px file)",
+     "print": "5 mm"
+    },
+    {
+     "version": "App icon",
+     "digital": "40 px",
+     "print": "10 mm"
+    }
+   ],
+   "colourVersions": [
+    "Positive: Ink 10151C on Paper F4F6F8 or on light photographs.",
+    "Reversed: Paper F4F6F8 on Ink 10151C or Ink 2 232B36.",
+    "Tile: Paper M on an Ink tile, always.",
+    "One colour print: Ink only, or Paper only on a dark ground. The wordmark is never set in Mark yellow."
+   ],
+   "fileList": [
+    "In the repo (client files): wordmark ink SVG, wordmark paper SVG, favicon SVG, favicon 32 px PNG, app icon 180 px PNG.",
+    "Not in the repo and not known: PDF or EPS for print, a one-colour file, a stacked version. Asked of the owner."
+   ],
+   "misuseExamples": [
+    "No wordmark in Mark yellow, or any colour outside Ink and Paper.",
+    "No stretch, outline, shadow, glow or gradient on the wordmark or tile.",
+    "No wordmark on a busy picture without a scrim of Ink at 60 percent or more behind it.",
+    "No mirroring of the wordmark or the M on Arabic pages.",
+    "No teal app tile or other recolour of the M tile outside the app's own captured screens."
+   ]
+  },
+  "distinctiveAssets": {
+   "assets": [
+    {
+     "asset": "The approval view: the real product screen with Approve and Say no, with a comment",
+     "rule": "Device frame, caption Example, silence line (48 h first preview, 24 final) in the same view. Arabic wording of that line is unreviewed and no Arabic screen exists: the sheet must hold it. Never operator, empty, placeholder or test screens."
+    },
+    {
+     "asset": "Ink and paper, with one yellow Mark",
+     "rule": "Grounds are Ink or Paper. Mark marks an action, focus or one edge of light. It is never a large fill, never text on paper, never in the logo."
+    },
+    {
+     "asset": "The M tile",
+     "rule": "The one small recurring sign: favicon, app icon, avatar and a corner mark on products. Always Paper on Ink."
+    }
+   ],
+   "testResult": "Not run. No asset has been made or shown to anyone yet, so no proxy test can be read. Run it on the first five approved assets (cold viewers see the logo removed and say whose it is). Until then no recognition claim is made."
+  },
+  "colour": {
+   "colours": [
+    {
+     "name": "Ink",
+     "role": "core",
+     "hex": "10151C",
+     "rgb": "16/21/28",
+     "cmyk": "43/25/0/89",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Dark ground, text on paper, the wordmark on light grounds, the M tile. Owner-fixed (LEDGER 4if)."
+    },
+    {
+     "name": "Paper",
+     "role": "neutral",
+     "hex": "F4F6F8",
+     "rgb": "244/246/248",
+     "cmyk": "2/1/0/3",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Light ground, text on ink, the wordmark on dark grounds. Owner-fixed (4if). Never pure white."
+    },
+    {
+     "name": "Ink 2",
+     "role": "neutral",
+     "hex": "232B36",
+     "rgb": "35/43/54",
+     "cmyk": "35/20/0/79",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Second dark ground: panels, cards and bands on ink. Owner-fixed (4if)."
+    },
+    {
+     "name": "Text 2",
+     "role": "neutral",
+     "hex": "434C59",
+     "rgb": "67/76/89",
+     "cmyk": "25/15/0/65",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Secondary text on paper (leads, captions). Owner-fixed (4if)."
+    },
+    {
+     "name": "Text 3",
+     "role": "neutral",
+     "hex": "5B6471",
+     "rgb": "91/100/113",
+     "cmyk": "19/12/0/56",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Tertiary text on paper only (meta, labels). Owner-fixed (4if). Not on ink."
+    },
+    {
+     "name": "On-ink 2",
+     "role": "neutral",
+     "hex": "AEB7C4",
+     "rgb": "174/183/196",
+     "cmyk": "11/7/0/23",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Secondary text on ink and ink 2. Owner-fixed (4if)."
+    },
+    {
+     "name": "Mark",
+     "role": "accent",
+     "hex": "F7C948",
+     "rgb": "247/201/72",
+     "cmyk": "0/19/71/3",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "Actions, links, focus on dark, progress, one edge light. Owner-fixed (4if). Not text on paper."
+    },
+    {
+     "name": "Mark deep",
+     "role": "accent",
+     "hex": "7A5F06",
+     "rgb": "122/95/6",
+     "cmyk": "0/22/95/52",
+     "pantone": {
+      "notKnown": "Not matched: no print run planned. A Pantone match is made on a printer's proof; asked of the owner if print is ever needed."
+     },
+     "use": "PROPOSED shade of Mark (4if allows a shade) for alerts and links in text on paper. Not on ink."
+    }
+   ],
+   "proportion": "Per ground: 60 the ground (Paper or Ink), 30 the second neutral and text greys, 10 Mark (and Mark deep). Proposed, from site-v2.",
+   "contrast": [
+    {
+     "pair": "Ink on Paper",
+     "ratio": 16.91,
+     "rule": "Body and headings, any size."
+    },
+    {
+     "pair": "Paper on Ink",
+     "ratio": 16.91,
+     "rule": "Body and headings on dark, any size."
+    },
+    {
+     "pair": "Text 2 on Paper",
+     "ratio": 8.02,
+     "rule": "Body text, any size."
+    },
+    {
+     "pair": "Text 3 on Paper",
+     "ratio": 5.52,
+     "rule": "Body text, any size (clears 4.5)."
+    },
+    {
+     "pair": "On-ink 2 on Ink",
+     "ratio": 9.04,
+     "rule": "Body text on dark, any size."
+    },
+    {
+     "pair": "Paper on Ink 2",
+     "ratio": 13.18,
+     "rule": "Body text on panels, any size."
+    },
+    {
+     "pair": "On-ink 2 on Ink 2",
+     "ratio": 7.05,
+     "rule": "Body text on panels, any size."
+    },
+    {
+     "pair": "Ink on Mark",
+     "ratio": 11.69,
+     "rule": "Button label on the Mark fill, any size."
+    },
+    {
+     "pair": "Ink 2 on Mark",
+     "ratio": 9.11,
+     "rule": "Alternative label on Mark, any size."
+    },
+    {
+     "pair": "Mark on Ink",
+     "ratio": 11.69,
+     "rule": "Mark as text, link or focus ring on dark."
+    },
+    {
+     "pair": "Mark on Ink 2",
+     "ratio": 9.11,
+     "rule": "Mark as text or focus ring on panels."
+    },
+    {
+     "pair": "Mark deep on Paper",
+     "ratio": 5.59,
+     "rule": "PROPOSED: text, link, alert on paper, any size."
+    },
+    {
+     "pair": "Text 3 on Ink",
+     "ratio": 3.05,
+     "rule": "Large text (24 px) and graphics only: 3:1 met, 4.5:1 not. Prefer On-ink 2."
+    },
+    {
+     "pair": "Text 3 on Mark",
+     "ratio": 3.82,
+     "rule": "Large text and graphics only."
+    }
+   ],
+   "bannedPairs": [
+    {
+     "pair": "Mark on Paper (text, thin lines, icons)",
+     "reason": "1.44:1: fails 3:1 and 4.5:1. Use Mark deep or Ink on paper."
+    },
+    {
+     "pair": "Ink 2 on Ink (text)",
+     "reason": "1.28:1: a surface step, never a text pair."
+    },
+    {
+     "pair": "Mark on On-ink 2 or Mark on Text 3",
+     "reason": "1.29:1 and 3.82:1: both fail."
+    },
+    {
+     "pair": "Mark deep on Ink or Ink 2",
+     "reason": "3.02:1 on Ink: fails. Mark deep is for paper grounds only."
+    },
+    {
+     "pair": "Pure white FFFFFF or black 000000 as a fill or text",
+     "reason": "Not in the palette (4if). Use Paper and Ink. The captured product screens use white inside their own frame; leave them as captured."
+    },
+    {
+     "pair": "The product app teal 0B6E63 anywhere outside a captured screen",
+     "reason": "Not in the owner's palette (4if, which binds app screens). Holds until the owner answers whether teal or the 4if palette governs the app (4ej, open item). Lives in captured screens only: never recolour a screen."
+    }
+   ],
+   "cmykBasis": "A plain RGB to CMYK conversion, no profile. Starting values only: proof on the chosen printer before any print run. The palette is screen-first; no print job is planned."
+  },
+  "typography": {
+   "families": [
+    {
+     "script": "latin",
+     "family": "Montserrat (variable), proposed for the site",
+     "licence": "Believed SIL Open Font Licence 1.1 (open font): not in the pack and not read in this task. Unverified: read the licence text before any file ships (pack rule S18)."
+    },
+    {
+     "script": "arabic",
+     "family": "IBM Plex Sans Arabic, proposed; fallback Noto Sans Arabic, then system Arabic",
+     "licence": "SIL Open Font Licence 1.1; pack sources.md lists the IBM Plex licence (S7). Used in site-v2 and in the app."
+    },
+    {
+     "script": "latin",
+     "family": "Inter or the system sans: the product app's own face",
+     "licence": "Captured screens only; not a site face. Licence not read: unverified."
+    }
+   ],
+   "weightPairs": "Latin: headings 800 or 600, body 400 (site-v2 uses 800 display, 600 labels, 300 on quiet lines). Arabic: 600 headings, 400 body: the two weights loaded. Proposed.",
+   "sizes": "Web display clamp(56px, 9vw, 160px); H2 clamp(40px, 6vw, 96px); lede 20 to 24 px; body 16 px Latin, 19 px Arabic; meta 13 px Latin, 15 px Arabic. Six sizes at any width. App: body 15 px Latin, 16.5 px Arabic. Arabic is set larger (reason unverified; re-measure).",
+   "lineHeights": "Latin: display 0.95, body 1.6 (app 1.55). Arabic: display 1.25, body 1.85. Proposed.",
+   "digitsRule": "Western digits (0 to 9) in both languages. English: AED 5,000. Arabic pages: 5,000 درهم, in the form the sheet gives; never mix AED, د.إ and درهم. Isolate phones and prices with dir=ltr; plain digits need no isolation.",
+   "tracking": "Arabic: none, ever (0). No letter-spacing, no uppercase, no splitting a word into letters for motion; split by word. Latin display -0.04em: English only. Latin face first for Latin runs inside Arabic."
+  },
+  "layout": {
+   "grid": "12 columns desktop, 4 phone; gutter clamp(16 px, 5vw, 80 px). Proposed.",
+   "margins": "Page gutter equals the grid gutter; section padding clamp(64 px, 9vw, 160 px). Spacing steps 4 to 128 px.",
+   "alignment": "English left, Arabic right; paragraphs align to their own language. Measure 62 characters, lede 42. The page sets its own direction (lang and dir on the page), never a flipped English layout. Use logical start/end.",
+   "rtlMirroring": "Mirror layout order, arrows and progress, using logical start and end. Do not mirror the wordmark or M tile, numbers, charts or captured product screens. Arabic is its own layout: the H1 line width is 15ch per line (copy review AR-21, an estimate), checked on a real 390 px screen; the line is never cut or rewritten to fit.",
+   "safeZones": "Web hero: copy and product screens inside the central 90 percent; on phone the subject sits above the copy, 9:16 poster kept free of text. Social sizes: not set: no social asset is in this job; use each platform's template."
+  },
+  "imagery": {
+   "subjects": "The real product: the approval view, the piece with its change request, the order lines in AED, the invoice (English and Arabic), the client's home. Always captured screens in a device frame, captioned Example, around which light, depth and glass may sit. Captures required first: viewport shots, a clean invoice number, no AI wording on screen (inventory section 7b).",
+   "authenticity": "Screens carry example data (a made-up bakery) and say so. Generated pictures are illustration or simulation, never evidence of a client, a result or a person. Never staged: people, results.",
+   "light": "Rich, directional, a cool key and one warm Mark edge light; depth through layers and soft shadow, not through added content. Binds the approved picture set, not the concept round (4ku leaves concepts free).",
+   "colourGrade": "Cool ink blacks lifted slightly, paper highlights, hue 257 in the neutrals; Mark as the one warm accent. No blue-purple swoosh. Binds the approved set, not the concept round.",
+   "framing": "Product screen readable at 390 px wide: crop to one panel rather than shrink. Keep the subject in the central third so 16:9, 4:5 and 9:16 crops hold. Layers aligned for motion.",
+   "imageryRule": "If a picture shows content, that content is the real product screen, labelled Example; no picture adds a name, figure, face, logo or claim the product does not hold.",
+   "references": [
+    {
+     "reference": "owner-1.jpg (dark glass lattice, floating module cards, light threads)",
+     "reason": "Finish bar: material, light and depth. Not a style to copy; its words and subject are not ours (4ku)."
+    },
+    {
+     "reference": "owner-3.jpg (looping metal ribbon, light trails, glass cards)",
+     "reason": "Finish bar for depth and light trails on a dark ground."
+    },
+    {
+     "reference": "owner-2.jpg (frosted glass tray, raised white cards)",
+     "reason": "Light-ground calm: hierarchy by raised layers."
+    },
+    {
+     "reference": "owner-4.jpg (stacked glass layers, one module per layer)",
+     "reason": "Structure that shows a family of products without clutter."
+    },
+    {
+     "reference": "owner-r1.jpg (glass Marketing and Insurance Brokers windows, six Coming soon panels)",
+     "reason": "Owner's own run (4ko), the base of the English hero; its on-picture text is set by edit to the approved words."
+    }
+   ],
+   "antiReferences": [
+    {
+     "reference": "The retired site-v3 look: grey clay 3D scene, primitive forms",
+     "reason": "Retired under LEDGER 4ks."
+    },
+    {
+     "reference": "Logo walls, counters, testimonials, star ratings, team photos, generated faces",
+     "reason": "No client, review, result or person exists to show (strategy S5)."
+    },
+    {
+     "reference": "Robots, brains, circuit boards, binary, blue-purple swooshes",
+     "reason": "The stock look of AI; we say smart and show the product."
+    },
+    {
+     "reference": "Flags, emblems, stock skylines, towers",
+     "reason": "Gulf cliche and a never-use rule; strategy bans flags and skylines."
+    },
+    {
+     "reference": "Glass cards carrying invented words, figures or empty panels; operator, test, placeholder screens",
+     "reason": "Invents proof (4km). The live site's payroll screens are also banned."
+    }
+   ],
+   "consentForms": "No real person is shown. If the owner supplies team or people pictures (brief question 27), each person signs a form naming purpose, media, duration, region and how to withdraw; none is assumed."
+  },
+  "motionAndSound": {
+   "principle": "Motion shows where the work is and what changes; it never hides the screen, and it stops when asked.",
+   "timings": "Proposed [judgment]: UI enter 280 ms, exit 200 ms, ease cubic-bezier(.2,.7,.2,1) (the app's value); scroll scenes follow scroll, no loop; preloader ceiling 2.2 s with a skip, never on a repeat visit. Under reduced motion or no WebGL: a designed still, same content (4in). Gates: phone LCP 2.5 s, CLS 0.1.",
+   "logoAnimation": "None approved. Default is static. An optional reveal (about 1.2 s, M tile first, then wordmark, then a static end frame) waits for the animation round (4kq). Arabic pages: the wordmark never mirrors.",
+   "sonicAsset": "None. The site is silent: no autoplay sound. Film sound, if any, is the sound-designer's brief. A cloned voice needs a consented reference clip (open, LEDGER 4kr).",
+   "subtitleRules": "Every film carries English and Modern Standard Arabic captions; words a visitor reads or clicks stay live text, not pixels (4kp); the Example label stays on screen for the whole shot."
+  },
+  "voiceAndMessaging": {
+   "traits": [
+    {
+     "is": "Short and plain",
+     "not": "Clever or long"
+    },
+    {
+     "is": "Level, certain of what exists",
+     "not": "Superlative or hyped"
+    },
+    {
+     "is": "Respectful of the owner's last word",
+     "not": "Selling at them"
+    }
+   ],
+   "toneDial": "Hero and headings: short, declarative. English buttons: the verb (Start, Book a demo). Arabic labels are the client's kept forms, exempt from the verb rule: ابدأ, طلب عرض توضيحي. Prices and rules: exact. Errors: say what to do. Arabic on THIS site job: Modern Standard, no dialect (4ke). Social and c",
+   "messagePillars": [
+    {
+     "pillar": "You approve every piece.",
+     "benefit": "The owner sees each piece first and decides; silence counts as approval after 48 hours on a first preview, 24 on a final, said beside it."
+    },
+    {
+     "pillar": "Fixed prices in AED",
+     "benefit": "Know the price before you pay; no VAT line; ad spend is your own budget."
+    },
+    {
+     "pillar": "English and Modern Standard Arabic",
+     "benefit": "One service in both languages (parity with rivals, not a win)."
+    },
+    {
+     "pillar": "Ask for a change, get a new version",
+     "benefit": "A change allowance stated up front; one free revision."
+    },
+    {
+     "pillar": "Renewals, quotations, claims (Insurance Brokers)",
+     "benefit": "Only the owner's approved line, and Book a demo; no price, no figure."
+    }
+   ],
+   "proofBank": [
+    "Real approval screen and the piece with its change request, labelled Example (made-up bakery): client-waiting and client-piece-returned PNGs.",
+    "Fixed AED prices, no VAT: LEDGER 4hj, 4ho, 4hq, 4io (text only until the order screen is retaken).",
+    "Two products open, six coming, named only: LEDGER 4ir, 4is.",
+    "Made by QuotesDone Technologies, Dubai; DET licence line as the footer prints it (owner's statement, unchecked).",
+    "No client, review, figure or result exists: none is used."
+   ],
+   "englishSample": "You approve every piece. Silence counts as approval after 48 hours on a first preview, 24 on a final.",
+   "arabicSample": {
+    "arabic": "كل عمل يمرّ باعتمادك.",
+    "gloss": "Every piece goes through your approval. (AR-6, closed by the Arabic editor.) Diacritics: only where a word reads two ways; one tanween style, set by the sheet; no decorative marks."
+   },
+   "wordsToUse": [
+    "smart: ذكي, ذكية, أذكياء (agree; sheet holds forms)",
+    "approve, you decide",
+    "see every piece first",
+    "piece, post, ad, website",
+    "fixed price, in AED (Arabic: درهم)",
+    "Start (ابدأ)",
+    "Book a demo (طلب عرض توضيحي)",
+    "التسويق, وسطاء التأمين, قريباً",
+    "Example (on every sample screen)",
+    "Coming soon (name only)"
+   ],
+   "wordsToAvoid": [
+    "AI, or الذكاء الاصطناعي, in site copy",
+    "smartest, best, leading, number one",
+    "أفضل، رائد، الأول (superlatives)",
+    "revolutionary, world-class",
+    "promised results or rankings (نتائج مضمونة)",
+    "accreditation claims: معتمد, certified, compliant",
+    "our team, our experts, human review",
+    "we post for you (ننشر عنك)",
+    "VAT, +5% VAT",
+    "HR, payroll; call or WhatsApp us"
+   ]
+  },
+  "templatesAndApplications": {
+   "lockedTemplates": [
+    "Hero: English wide, Arabic wide, phone poster; live text over picture.",
+    "Product card: live (Start; Book a demo) and coming soon (name only).",
+    "Screen in a device frame with the Example caption and silence line.",
+    "Footer plate: the client's company and licence lines, copied by script, never retyped.",
+    "Share image, English and Arabic. Not yet designed: waits for the approved concept (4ku)."
+   ],
+   "mockUps": "None made. A phone and desktop mock-up of the hero follows the creative direction. Any mock-up shows Example data and is never shown as a client's work."
+  },
+  "rights": {
+   "fontLicences": "Montserrat and IBM Plex Sans Arabic are open fonts; the Plex licence is in the pack (S7), the Montserrat text is not and is unverified. Read each licence text before files ship; self-host, no third-party font calls.",
+   "stockPolicy": "No stock. Pictures are the product's own screens and generated art, labelled illustration or simulation; none shows a real or named person.",
+   "musicSource": "None used. Not known: a source, if the owner ever wants sound.",
+   "consentRules": "No real person is shown without a signed consent form and a known source (brief question 27). AI imagery of real people is never published (agent rule).",
+   "fileHolder": "The owner holds the master logo files; the repo copies are client files. The agency keeps working copies in the job folder. Not known: who holds them beyond the repo."
+  },
+  "governance": {
+   "signOff": "Authored by creative-director; reviewed by arabic-editor (Arabic voice and name spelling); signed off by account-manager; the owner approves, as client, anything the public first sees under the brand. The creative director approves concepts, pictures and motion (4kq).",
+   "turnaroundDays": 2,
+   "versionRules": "Whole numbers: v1, v2. A new version states what changed and what is still open. Proposed.",
+   "contact": "creative-director",
+   "changeLog": "lab/client-zero/work/brand-guidelines/, one file per version.",
+   "spotCheck": "Every page before release, then five assets a month.",
+   "clientApprovalOfNewDirections": "The owner of MubinFlow (name and role not known: brief question 6)."
+  }
+ }
+}

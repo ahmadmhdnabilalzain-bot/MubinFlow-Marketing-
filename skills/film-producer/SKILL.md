@@ -41,11 +41,11 @@ readers share blind spots: write it down in the plan, never escalate it
 to a person.
 
 ## Price and acceptance
-- Generation and compute: the cost sheet x 5, in AED, no discount, no
+- Generation and compute: the owner's fixed price, in AED, no discount, no
   margin floor, no retention offer (4ch, 4bh). A generated line is unit
-  cost / 0.9 first-pass aim per kept shot, then x 5 (4de).
+  cost / 0.9 first-pass aim per kept shot, shown as cost (4de).
 - A shoot (a shooter or photographer booked): the shooter's own price
-  lines + 20% (4gc), not x 5.
+  lines + 20% (4gc), not cost times a number.
   Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).

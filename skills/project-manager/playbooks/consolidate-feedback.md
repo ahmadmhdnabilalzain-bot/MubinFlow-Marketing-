@@ -56,7 +56,7 @@ client.
    each row with its outcome (done, declined with reason, waiting).
 8. **Version and cap.** Increase the version number; archive the
    previous. The free revision returns with the cap shown: "revision 1
-   of 1". After it, a further round is a change order at sheet x 5,
+   of 1". After it, a further round is a change order at the owner's price,
    paid first; the Account Manager decides how to say it.
 
 ## Revisions in the package
@@ -64,7 +64,7 @@ client.
 Previews are shown only after the client has paid. The price includes
 one free revision with clear, workable feedback (4ea). A rework or a
 new direction is not included: it goes to [change control](
-change-control.md) as a change order at sheet x 5, paid first. Show
+change-control.md) as a change order at the owner's price, paid first. Show
 the allowance on every review request ("revision 1 of 1"), count it in
 the `task-log`, and re-run only the pieces named, never the batch.
 
@@ -81,7 +81,7 @@ two never reopens batch one. A launch armed on a sighting
 If a second round is asked for, or the same item returns twice, stop the
 cycle [judgment]: ask the Account Manager to hold a short call with the
 decider (agenda: the criteria, the trade-off, who decides); a new
-direction is a change order at sheet x 5, paid first. Most
+direction is a change order at the owner's price, paid first. Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English

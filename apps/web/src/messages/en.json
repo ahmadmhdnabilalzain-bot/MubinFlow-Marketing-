@@ -17,19 +17,21 @@
       "refused": "The sign-in was refused.",
       "no-provider": "Sign-in by e-mail is not connected.",
       "bad-email": "Please write an e-mail address.",
-      "link-failed": "The link could not be sent or used. Please try again.",
-      "no-code": "Open the link in the browser you asked from.",
-      "unknown-person": "That address is not on an account."
+      "unknown-person": "That address is not on an account.",
+      "code-failed": "The code could not be sent. Please try again.",
+      "bad-code": "That code is not right or has run out. Ask for a new one."
     },
     "notConnected": "Sign-in is not yet connected. Please come back soon.",
     "emailTitle": "Sign in by e-mail",
-    "emailLead": "We send a link to your address. Open it in this browser.",
+    "emailLead": "We send a code to your address. Type it here.",
     "email": "E-mail address",
-    "send": "Send me a link",
+    "send": "Send me a code",
     "sentTitle": "Check your e-mail",
-    "sentLead": "If this address has an account, a link is on its way.",
-    "scriptedNote": "Scripted sign-in: nothing is sent. The link is here.",
-    "googleNote": "Google sign-in is not offered yet."
+    "sentLead": "If this address has an account, a code is on its way.",
+    "scriptedNote": "Scripted sign-in: nothing is sent. The code is {code}.",
+    "googleNote": "Google sign-in is not offered yet.",
+    "code": "The code from your e-mail",
+    "check": "Sign in"
   },
   "client": {
     "soon": "Your side of the work",
@@ -141,7 +143,31 @@
       "standing": "Standing",
       "health": "Health",
       "costs": "Costs",
-      "firstShot": "First shot"
+      "firstShot": "First shot",
+      "changes": "Changes"
+    },
+    "job": {
+      "title": "Live check",
+      "domain": "Domain",
+      "pointsAt": "Address the domain points at",
+      "build": "Build folder",
+      "version": "Version of the build",
+      "run": "Check the live site",
+      "result": {
+        "passed": "Passed and filed.",
+        "failed": "Did not pass; filed."
+      }
+    },
+    "changeOrders": {
+      "title": "Change orders",
+      "lead": "Each waits for your price, then the client's payment.",
+      "none": "No change order is waiting.",
+      "state": {
+        "awaiting-quote": "Waiting for your price",
+        "quoted": "Quoted: waiting for the client's payment"
+      },
+      "price": "Price in AED",
+      "set": "Set the price"
     }
   },
   "docKeys": {
@@ -500,6 +526,20 @@
       "lapses": "Needs renewing by {on}",
       "disconnect": "Disconnect"
     },
+    "chat": {
+      "title": "Your website: let us talk it through",
+      "lead": "A few questions, one at a time.",
+      "begin": "Your website order is ready. Start the chat when you like.",
+      "start": "Start the chat",
+      "noOrder": "Pick the website service at checkout; the chat opens here.",
+      "say": "Your answer",
+      "files": "Photos, lists, logos or documents",
+      "upload": "Send the files",
+      "send": "Send",
+      "confirm": "Yes, this is right: confirm",
+      "handOver": "Send to the design team",
+      "done": "Thank you. Your answers are with the design team."
+    },
     "questions": {
       "title": "Questions for you",
       "lead": "Only you can tell us these. The study goes on meanwhile.",
@@ -524,8 +564,16 @@
       "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total a month",
-      "seoNote": "SEO: search engine optimisation.",
-      "geoNote": "GEO: being named and cited in AI answers.",
+      "seoNote": "SEO: Ranking in",
+      "seoMore": "Google search results.",
+      "geoNote": "GEO: Being named in the",
+      "geoMore": "answers that chat assistants give.",
+      "aeoNote": "AEO: Your answer shown directly",
+      "aeoMore": "when people ask a question.",
+      "aioNote": "AIO: Appearing in the summary",
+      "aioMore": "Google shows above its results.",
+      "sxoNote": "SXO: The page people land on answers",
+      "sxoMore": "them and leads them to get in touch.",
       "boostNote": "Passed on at cost; tax treatment is for your accountant.",
       "line": {
         "present": {
@@ -564,6 +612,7 @@
       "invoices": "Invoices",
       "none": "No order yet.",
       "noInvoice": "No invoice yet.",
+      "cardInvoice": "Open the card payment invoice",
       "pay": "Go to payment",
       "pdf": "Invoice (PDF)",
       "month": "{month}",
@@ -592,10 +641,102 @@
       "fullHint": "Say the new idea, or what new footage you want.",
       "sendFull": "Ask for a full rework",
       "fullUsed": "No full rework is left here. More needs a change order."
+    },
+    "job": {
+      "saved": "Saved.",
+      "pay": {
+        "title": "Payment",
+        "ask": "Your website is built once this order is paid.",
+        "noOrder": "This job has no order yet; we will add one.",
+        "link": "Pay this order",
+        "paid": "This order is paid."
+      },
+      "build": {
+        "ready": "The build can start.",
+        "unpaid": "The build starts when this order is paid.",
+        "waiting": "The build waits for earlier steps."
+      },
+      "hosting": {
+        "title": "Where is the site hosted?",
+        "host": "Host",
+        "registrar": "Registrar",
+        "domain": "Domain",
+        "save": "Save",
+        "done": "Recorded: {host}."
+      },
+      "host": {
+        "cloudflare": "Cloudflare",
+        "uae-registrar": "A UAE registrar",
+        "godaddy": "GoDaddy",
+        "other": "Other",
+        "none-yet": "None yet"
+      },
+      "steps": {
+        "pick-registrar": "Pick a registrar: a UAE one suits .ae.",
+        "buy-domain": "Buy the domain in your business's name; keep the login.",
+        "pick-host": "Pick the host: Cloudflare, your registrar's, or another.",
+        "send-details": "Tell us domain, host and DNS; we connect it."
+      },
+      "changes": {
+        "title": "Changes",
+        "round": "Change {n}",
+        "done": "done",
+        "open": "in progress",
+        "ask": "What should change?",
+        "send": "Ask for this change"
+      },
+      "approve": {
+        "title": "Final approval",
+        "button": "Approve this version",
+        "done": "You approved version {v}."
+      },
+      "live": {
+        "none": "The live site has not been checked yet.",
+        "passed": "{domain} was checked live and passed.",
+        "failed": "{domain} was checked live and did not pass."
+      },
+      "connect": {
+        "title": "Connect {provider}",
+        "guideNeeded": "Your set-up guide for {provider} is being made.",
+        "link": "Open the link to grant access",
+        "done": "I have done this: check my site",
+        "picture": "Picture of this screen"
+      },
+      "token": {
+        "label": "Cloudflare token",
+        "hint": "Only here, never in the chat. We destroy it when done.",
+        "hours": "How long may we use it?",
+        "h24": "24 hours",
+        "open": "Until I take it away",
+        "send": "Connect my site",
+        "deleted": "Your site is connected. You can delete the token now."
+      },
+      "adjust": {
+        "title": "Ask for a change",
+        "say": "Tell us what you would like changed",
+        "send": "Send",
+        "you": "You",
+        "agent": "Account manager"
+      },
+      "change": {
+        "title": "Change order {n}",
+        "awaiting-quote": "Waiting for the price of this change.",
+        "quoted": "The price is AED {price}. Pay it and your change starts.",
+        "paid": "Paid. Start your change below.",
+        "used": "Your change is in progress.",
+        "askPrice": "Check the price",
+        "pay": "Pay for this change",
+        "start": "I have paid: start my change"
+      }
     }
   },
+  "services": {
+    "website": "Website Design & Build",
+    "logo": "Logo & Brand Identity",
+    "profile": "Company Profile & Business Kit"
+  },
   "signup": {
-    "brand": "MubinFlow",
+    "brand": "MubinFlow - Marketing",
     "email": {
       "title": "Start with your e-mail",
       "lead": "We send a code to prove the address is yours.",
@@ -613,7 +754,8 @@
       "version": "version {v}",
       "placeholder": "Placeholder text: the owner has not supplied this yet.",
       "accept": "I accept the terms and the privacy notice shown above.",
-      "continue": "Continue"
+      "continue": "Continue",
+      "mobile": "Your mobile number (UAE)"
     },
     "checkout": {
       "title": "Choose a tier, {business}",
@@ -631,12 +773,22 @@
       "tier": {
         "lean": "Lean",
         "standard": "Standard",
-        "ambitious": "Ambitious"
+        "ambitious": "Ambitious",
+        "change": "Change order"
       },
       "line": {
         "content": "Content",
         "boosting": "Boosting",
         "service": "Service"
+      },
+      "service": {
+        "website": "I want a website: after the tier, we open a chat about it",
+        "coming": {
+          "search-optimisation": "Search visibility: coming soon",
+          "email-and-messaging": "Email and messaging: coming soon",
+          "conversion": "Conversion: coming soon",
+          "logo-identity": "Logo and identity: coming soon"
+        }
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -703,7 +855,29 @@
       "taxNote": "Passed on at cost: tax treatment to be confirmed.",
       "by": "Marked paid by the operator",
       "studyFee": "Study fee: {fee} before the study starts.",
-      "studyFeeNone": "No study fee: the study starts at sign-up."
+      "studyFeeNone": "No study fee: the study starts at sign-up.",
+      "margin": {
+        "title": "Margin by order",
+        "lead": "Each order's price, what it cost by kind, and what was left.",
+        "none": "No orders yet.",
+        "price": "Price",
+        "cost": "Total cost",
+        "margin": "Margin",
+        "unassigned": "Costs with no order (unassigned)",
+        "state": {
+          "awaiting-payment": "Awaiting payment",
+          "payment-failed": "Payment failed",
+          "paid": "Paid"
+        },
+        "kind": {
+          "models": "Models",
+          "pictures": "Pictures",
+          "video": "Video",
+          "voice": "Voice",
+          "hosting": "Hosting",
+          "other": "Other"
+        }
+      }
     },
     "error": {
       "email-not-proved": "Prove the e-mail first.",
@@ -716,7 +890,9 @@
       "unknown-proof": "No such proof.",
       "bad-tier": "That tier cannot be ordered.",
       "already-paid": "This month is paid.",
-      "other": "Something did not work. Please try again."
+      "other": "Something did not work. Please try again.",
+      "mobile-required": "Please give your mobile number.",
+      "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567."
     }
   },
   "standing": {
@@ -881,13 +1057,17 @@
     "checkoutClient": "Choose and pay",
     "checkoutHostedSession": "Payment page",
     "clientOrders": "Orders and invoices",
+    "clientJob": "Your website job",
+    "operatorJob": "Live check of a site",
     "clientPlan": "Your plan",
     "clientConnectId": "Connect",
     "clientFigures": "My figures",
     "clientWaiting": "What waits for me",
+    "clientChat": "Chat about your website",
     "clientQuestions": "Questions",
     "clientSetup": "Set-up",
-    "operatorFirstShot": "First shot"
+    "operatorFirstShot": "First shot",
+    "operatorChanges": "Orders for change"
   },
   "firstShot": {
     "title": "First shot",

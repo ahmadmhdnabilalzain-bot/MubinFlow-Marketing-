@@ -1,0 +1,89 @@
+// The intake chat's two agents over a scripted session (LEDGER 4lq):
+// each reads its own packs (knowledge search, read), answers with its
+// one tool, and a run that gives no answer or a wrong shape fails
+// loudly. No model is called.
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  INTAKE_CHAT_TOOLS, INTAKE_CHAT_TOOLSET, newStats, runnerIntakeAgent,
+  runnerIntakeReviewer, type ModelSession, type SessionRequest,
+} from "../src";
+
+const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
+const LIMITS = { maxTurns: 6, maxSeconds: 30, maxCostMicros: 100_000 };
+
+/** A session that runs `steps` against the dispatcher, then ends. */
+function session(steps: (r: SessionRequest) => Promise<void>,
+  seen: SessionRequest[] = []): ModelSession {
+  return { run: async (r) => {
+    seen.push(r);
+    await steps(r);
+    return { reason: "finished", turns: 2, costMicros: 12_000,
+      usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
+  } };
+}
+const state = { turns: [], floor: {}, brief: {}, uploads: [],
+  scenario: null } as never;
+const input = { state, floorMissing: ["contact"], siteFacts: [] };
+
+describe("the intake agent over the runner", () => {
+  it("reads its pack, answers with reply and is counted", async () => {
+    const seen: SessionRequest[] = [];
+    const stats = newStats();
+    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      limits: LIMITS, session: session(async (r) => {
+        const k = await r.dispatch("knowledge_search",
+          { query: "discovery for a new site with no website" });
+        expect(k.text).toMatch(/DATA from knowledge_search/);
+        const f = await r.dispatch("read",
+          { path: "client-onboarding/library/discovery/index.md" });
+        expect(f.text).toMatch(/discovery meeting/);
+        await r.dispatch("reply", { say: "Hello, who am I speaking to?" });
+      }, seen) }, stats);
+    const t = await agent(input);
+    expect(t.say).toBe("Hello, who am I speaking to?");
+    expect(stats).toMatchObject({ calls: 1, costMicros: 12_000,
+      failed: 0 });
+    expect([...stats.packFilesRead]).toContain(
+      "client-onboarding/library/discovery/index.md");
+    const names = seen[0]!.tools.map((x) => x.name);
+    expect(names.sort()).toEqual([...INTAKE_CHAT_TOOLS].filter((n) =>
+      n !== "verdict").sort());
+    expect(INTAKE_CHAT_TOOLSET).toBe("intake-chat");
+    expect(seen[0]!.system).toMatch(/knowledge_search/);
+    expect(seen[0]!.first).toMatch(/DATA from chat/);
+  });
+  it("fails loudly with no answer or a wrong shape", async () => {
+    const mk = (act: (r: SessionRequest) => Promise<void>) =>
+      runnerIntakeAgent({ root: ROOT, model: "m", limits: LIMITS,
+        session: session(act) });
+    await expect(mk(async () => {})(input)).rejects.toThrow(/no answer/);
+    await expect(mk(async (r) => { await r.dispatch("reply",
+      { say: "" }); })(input)).rejects.toThrow(/not the asked shape/);
+  });
+  it("answers only the first submission", async () => {
+    const agent = runnerIntakeAgent({ root: ROOT, model: "m",
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("reply", { say: "first" });
+        await r.dispatch("reply", { say: "second" });
+      }) });
+    expect((await agent(input)).say).toBe("first");
+  });
+});
+
+describe("the reviewer over the runner", () => {
+  it("gives a verdict from the brief alone", async () => {
+    const seen: SessionRequest[] = [];
+    const rv = runnerIntakeReviewer({ root: ROOT, model: "m",
+      limits: LIMITS, session: session(async (r) => {
+        await r.dispatch("verdict", { enough: false,
+          gaps: ["no photos held"] });
+      }, seen) });
+    const v = await rv({ scenario: "new", floor: {}, brief: { A: "b" },
+      study: null, uploads: [] });
+    expect(v).toEqual({ enough: false, gaps: ["no photos held"] });
+    expect(seen[0]!.first).toMatch(/"brief"/);
+    expect(seen[0]!.first).not.toMatch(/transcript/);
+    expect(seen[0]!.tools.map((x) => x.name)).toContain("verdict");
+  });
+});

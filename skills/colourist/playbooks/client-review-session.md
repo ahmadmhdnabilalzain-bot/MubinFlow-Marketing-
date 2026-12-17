@@ -61,7 +61,7 @@ Rules the colourist states and the account manager prices:
   the round starts; the round does not begin until the points are
   specific.
 - A new direction, or a change to the brief, is a change order, priced
-  by the cost sheet x 5 in AED, paid first, and raised with the
+  by the owner's fixed price in AED, paid first, and raised with the
   account manager. No cancellations. The colourist quotes no price
   and gives no discount.
 - Versions: every version stays on record and visible to the client.

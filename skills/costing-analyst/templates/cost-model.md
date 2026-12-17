@@ -23,14 +23,21 @@ whichever carries the price, and any change order.
   languages and the months, so the mix can be changed in one place
 
 ## Cost lines
-- One row per paid call: line, count, unit price in AED, cost in AED
-  (count times unit price), the date the rate was read, the source; a
-  rate that cannot be read is tagged unverified in the line; at least
-  one row
+- One row per paid call: line, the priced item it is a cost of, count,
+  unit price in AED, cost in AED (count times unit price), the date the
+  rate was read, the source; a rate that cannot be read is tagged
+  unverified in the line; at least one row
+
+## Priced items
+- One row per item sold: its id in the owner's fixed price table, the
+  count, the price (the table price times the count), our cost of it
+  (the sum of its lines) and whether that cost is above half the
+  price. An item not in the table has no price: the owner sets it.
 
 ## Total and price
-- The cost total in AED (the sum of the lines), and the selling price:
-  the total times five, rounded up to AED 10, no minimum
+- The cost total in AED (the sum of the lines), the price (the sum of
+  the items sold, never the cost times a number) and the margin (price
+  less cost)
 
 ## Listed apart
 - Permits, third-party licences and printing at cost, never

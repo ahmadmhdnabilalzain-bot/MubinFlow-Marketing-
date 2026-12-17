@@ -1,0 +1,200 @@
+{
+  "note": "Eight concepts: the first five written by a Sonnet subagent as concept writer, three more and all eight reviews by a Sonnet subagent as creative-director (16 Dec 2026). Only three are approved: the loop is not finished.",
+  "concepts": [
+    {
+      "id": "sector-windows",
+      "centralIdea": "Each sector gets its own window, and more are on the way",
+      "device": "Floating glass screens joined by a thin gold approval thread",
+      "composition": "two big screens right of centre, calm left",
+      "world": "Night room with a faint grid floor and cool blue haze",
+      "picture": "docs/references/owner-heroes/owner-r1.jpg",
+      "status": "approved",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": true,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": true,
+        "screens": "placed-in-code",
+        "sampleDataLabelled": true
+      },
+      "comments": [
+        "Screens must be true interface crops, labelled Example data.",
+        "Coming-soon sectors need a plain label, not a drawn screen."
+      ]
+    },
+    {
+      "id": "company-frame",
+      "centralIdea": "One structure holds every department together",
+      "device": "Transparent lattice cube with glowing panels fixed to its edges",
+      "composition": "isometric cube, low and centred",
+      "world": "Deep green-black showroom with glass reflections and amber glow",
+      "picture": "docs/references/owner-heroes/owner-1.jpg",
+      "status": "rejected",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": false,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": false,
+        "screens": "none",
+        "sampleDataLabelled": false
+      },
+      "comments": [
+        "Swap a rival logo on it and it still works."
+      ],
+      "rejectedWhy": "Glowing lattice cube is a stock tech look; no real screen, fails swap test."
+    },
+    {
+      "id": "connected-board",
+      "centralIdea": "People and money run side by side on one connected board",
+      "device": "Slim glass board carrying cards joined by flowing circuit lines",
+      "composition": "a long board across the lower frame",
+      "world": "Bright pale daylight studio with brushed steel and soft shadow",
+      "picture": "docs/references/owner-heroes/owner-2.jpg",
+      "status": "rejected",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": false,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": false,
+        "screens": "none",
+        "sampleDataLabelled": false
+      },
+      "comments": [
+        "Could pass if the cards are real panels with example data."
+      ],
+      "rejectedWhy": "Node-and-line cards over glass is a named cliche and shows no true screen."
+    },
+    {
+      "id": "endless-loop",
+      "centralIdea": "Work never stops: every team feeds the next in one loop",
+      "device": "Twisting looped track with light trails and small module cards riding it",
+      "composition": "loop on the right third",
+      "world": "Night motorway of green and gold light trails against a dark grid wall",
+      "picture": "docs/references/owner-heroes/owner-3.jpg",
+      "status": "rejected",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": false,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "not fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": false,
+        "screens": "none",
+        "sampleDataLabelled": false
+      },
+      "comments": [
+        "Glow would win the first focus over the headline."
+      ],
+      "rejectedWhy": "Swoosh with light trails is the stock AI look and hides the product."
+    },
+    {
+      "id": "built-in-layers",
+      "centralIdea": "A company built in layers, on a UAE-compliant base",
+      "device": "Stacked translucent floors on glass pillars above a metal plinth",
+      "composition": "isometric stack on the right third",
+      "world": "Warm cream paper studio with soft long shadows",
+      "picture": "docs/references/owner-heroes/owner-4.jpg",
+      "status": "rejected",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": false,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": false,
+        "screens": "none",
+        "sampleDataLabelled": false
+      },
+      "comments": [
+        "Keep the UAE foundation idea as a proof line."
+      ],
+      "rejectedWhy": "Stacked floors on pillars show no real screen and fail the swap test."
+    },
+    {
+      "id": "owner-morning-brief",
+      "centralIdea": "One screen shows the whole company before the owner finishes coffee",
+      "device": "Real daily brief panel on a laptop",
+      "composition": "laptop right of centre, phone overlapping, calm left",
+      "world": "A tidy Dubai office desk at early light",
+      "status": "approved",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": true,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": true,
+        "screens": "placed-in-code",
+        "sampleDataLabelled": true
+      },
+      "comments": [
+        "Crop to one panel and label Example data."
+      ]
+    },
+    {
+      "id": "mirrored-pair",
+      "centralIdea": "Built for the UAE: the same product in English and Arabic, mirrored",
+      "device": "Two identical real screens side by side, one right-to-left",
+      "composition": "symmetrical pair centred and low",
+      "world": "Flat brand colour field with a soft daylight edge",
+      "status": "approved",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": true,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": true,
+        "screens": "placed-in-code",
+        "sampleDataLabelled": true
+      },
+      "comments": [
+        "The Arabic screen must be a true mirrored interface."
+      ]
+    },
+    {
+      "id": "skyline-of-nodes",
+      "centralIdea": "A connected city of businesses on one platform",
+      "device": "Dubai skyline wrapped in a glowing node network",
+      "composition": "wide skyline across the lower third",
+      "world": "Night skyline, dark blue field",
+      "status": "rejected",
+      "sectorFile": "creative-director/frameworks/sector-technology.md",
+      "sectorCheck": {
+        "passed": false,
+        "note": "Seven checks of sector-technology.md, read by the creative director"
+      },
+      "fit": "not fit",
+      "fitBy": "creative-director",
+      "product": {
+        "led": false,
+        "screens": "none",
+        "sampleDataLabelled": false
+      },
+      "comments": [
+        "Shows connection but not a job done for the owner."
+      ],
+      "rejectedWhy": "Node network over a skyline fails the swap test and repeats clichés."
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{"pack":"gemini","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"03b994c69f",
+   "tags":[
+   "reading","film","gemini","record","calling","limit","generation",
+   "prompt"
+  ],"sections":[
+   [17,1,"Gemini"],
+   [19,2,"What this pack is for"],
+   [32,2,"Operating principles"],
+   [58,2,"Definition of done"],
+   [65,2,"Acting alone"],
+   [80,2,"Router"]
+  ]},
+  {"file":
+   "adapters-today.md",
+   "hash":"345867ea3a",
+   "tags":[
+   "read","table","tokens","film","code","output","refused","thinking"
+  ],"sections":[
+   [1,1,"The product's adapters"],
+   [9,2,"Rules both adapters keep"],
+   [19,2,"The viewer (viewer-av)"],
+   [42,3,"Not yet supported (viewer)"],
+   [56,3,"Cost of the defaults it does set"],
+   [66,2,"Film (google-film.ts)"],
+   [83,3,"Not yet supported (film)"],
+   [97,2,"Picture (google-image.ts)"],
+   [106,3,"Not yet supported (picture)"],
+   [115,2,"Keeping the code and the pack honest"],
+   [121,2,"Code added since the first reading (read 2026-12-14)"],
+   [150,2,"Choosing"]
+  ]},
+  {"file":
+   "arabic-and-gulf.md",
+   "hash":"d50ec56e2d",
+   "tags":[
+   "arabic","text","gulf","checked","read","omni","pages","edit"
+  ],"sections":[
+   [1,1,"Arabic and the Gulf"],
+   [14,2,"What the platform says"],
+   [23,2,"Rules for work"],
+   [55,2,"Where each model names Arabic (pages read 2026-12-14)"],
+   [67,2,"Choosing"],
+   [80,2,"What to measure on the first Arabic brief"],
+   [92,2,"Traps"]
+  ]},
+  {"file":
+   "audio-models.md",
+   "hash":"40ea5cd927",
+   "tags":[
+   "text","audio","word","mode","speakers","voice","models","music"
+  ],"sections":[
+   [1,1,"Audio, speech and music models"],
+   [10,2,"Speech"],
+   [25,2,"Transcription"],
+   [44,2,"Gemini Transcribe 1 in use (page read 2026-12-14)"],
+   [78,3,"Choosing"],
+   [90,2,"Music"],
+   [100,2,"Live models"],
+   [106,2,"Audio inside Omni"],
+   [112,2,"Rate limits"]
+  ]},
+  {"file":
+   "errors-and-recovery.md",
+   "hash":"b2308fc839",
+   "tags":[
+   "retry","limit","project","blocked","model","billing","call","errors"
+  ],"sections":[
+   [1,1,"Errors and recovery"],
+   [5,2,"Error body"],
+   [10,2,"Codes and the move"],
+   [34,2,"Blocked outputs"],
+   [46,2,"Retry rules"],
+   [58,2,"A call returned but is empty or wrong"],
+   [67,2,"Added from the troubleshooting page (read 2026-12-14) […"],
+   [89,2,"Choosing"],
+   [102,2,"Escalate when"],
+   [112,2,"Traps"]
+  ]},
+  {"file":
+   "files-api.md",
+   "hash":"7141371994",
+   "tags":[
+   "files","upload","pages","hours","video","download","inline","request"
+  ],"sections":[
+   [1,1,"Files API"],
+   [5,2,"Limits"],
+   [19,2,"Upload and wait"],
+   [30,2,"Inline instead"],
+   [37,2,"Generated files"],
+   [44,2,"Other input routes"],
+   [51,2,"Pitfalls"],
+   [61,2,"Choosing"]
+  ]},
+  {"file":
+   "interactions-api.md",
+   "hash":"f707b113bb",
+   "tags":[
+   "interactions","models","output","call","tokens","store","type",
+   "background"
+  ],"sections":[
+   [1,1,"Interactions API"],
+   [8,2,"The call"],
+   [21,2,"Request fields that matter"],
+   [49,2,"The answer"],
+   [62,2,"State and retention"],
+   [72,2,"Background execution [S27]"],
+   [90,2,"Streaming and long calls"],
+   [96,2,"Structured output limits"],
+   [105,2,"Pitfalls"],
+   [117,2,"Choosing"]
+  ]},
+  {"file":
+   "live-api.md",
+   "hash":"3dba5e83fc",
+   "tags":[
+   "live","audio","session","minutes","send","tokens","voice","never"
+  ],"sections":[
+   [1,1,"Live API"],
+   [9,2,"When Live is the right route"],
+   [22,2,"Models"],
+   [40,2,"Audio and video in and out"],
+   [51,2,"Session limits (the traps)"],
+   [68,2,"Keys in the browser"],
+   [75,2,"Turn-taking settings"],
+   [89,2,"Arabic and Gulf use"],
+   [100,2,"Cost"],
+   [115,2,"Failure modes"],
+   [128,2,"Choosing"]
+  ]},
+  {"file":
+   "long-media.md",
+   "hash":"4b3aad56a0",
+   "tags":[
+   "token","hour","long","video","audio","second","film","judgment"
+  ],"sections":[
+   [1,1,"Long video and audio"],
+   [9,2,"Cost a second"],
+   [28,2,"Limits"],
+   [50,2,"Pick the mode"],
+   [65,2,"Cost sums (Hydrogen USD 1.50 per million input; Neon 3.…"],
+   [78,2,"Timestamps and long answers"],
+   [92,2,"Timeouts"],
+   [98,2,"Failure modes"],
+   [111,2,"Choosing"]
+  ]},
+  {"file":
+   "music-guide.md",
+   "hash":"1fb9d8efa9",
+   "tags":[
+   "prompt","lyrics","lyria","models","song","music","clip","judgment"
+  ],"sections":[
+   [1,1,"Music guide (Lyria)"],
+   [8,2,"Models, length, price"],
+   [21,2,"What goes in"],
+   [30,2,"Limits"],
+   [43,2,"Writing the prompt [S40]"],
+   [63,2,"Recipes for a campaign [judgment]"],
+   [76,2,"Checks before it goes to a client"],
+   [91,2,"Failure modes [judgment]"],
+   [103,2,"Choosing"]
+  ]},
+  {"file":
+   "nano-banana.md",
+   "hash":"2b9e7a6eb2",
+   "tags":[
+   "banana","nano","image","layers","output","models","alpha","ratio"
+  ],"sections":[
+   [1,1,"Pictures with Nano Banana"],
+   [6,2,"Models"],
+   [22,2,"Request"],
+   [42,2,"Nano Banana 3 facts from its model page [S22]"],
+   [56,2,"Alpha transparency (Nano Banana 3)"],
+   [69,2,"Layers, masks, upscale (Nano Banana 3)"],
+   [83,2,"Output sizes for Nano Banana 3 (page table read 2026-12…"],
+   [108,2,"Choosing"],
+   [123,2,"Use in the product's work"],
+   [135,2,"What to check on each picture [judgment]"],
+   [144,2,"Traps"]
+  ]},
+  {"file":
+   "omni-edit-extend.md",
+   "hash":"31c9e9fcb5",
+   "tags":[
+   "editing","film","extending","same","first","reference","turn",
+   "character"
+  ],"sections":[
+   [1,1,"Omni: editing, extending, references"],
+   [5,2,"Editing a film"],
+   [25,3,"What to check after an edit [judgment]"],
+   [31,2,"Extending a film"],
+   [52,2,"Character and product consistency"],
+   [63,2,"Long films"],
+   [70,2,"Costs"],
+   [78,2,"Re-read note (2026-12-14)"],
+   [87,2,"Traps"],
+   [98,2,"Choosing"]
+  ]},
+  {"file":
+   "omni-faults.md",
+   "hash":"fe0423e39a",
+   "tags":[
+   "edits","first","prompt","faults","label","arabic","duration","frames"
+  ],"sections":[
+   [1,1,"Omni: faults, tells and the measurement log"],
+   [8,2,"Documented limits that look like faults"],
+   [20,2,"Cheap tells to check, in order of cost [judgment]"],
+   [43,2,"When the result is poor, check first"],
+   [54,2,"Accept rows (what the Quality Reviewer agent passes bef…"],
+   [65,2,"Measurement log (fill on the first briefs)"],
+   [82,2,"Choosing"],
+   [96,2,"Traps"]
+  ]},
+  {"file":
+   "omni-generate.md",
+   "hash":"46c190ad95",
+   "tags":[
+   "video","film","edit","seconds","duration","first","images",
+   "reference"
+  ],"sections":[
+   [1,1,"Omni: generating film"],
+   [5,2,"What it is"],
+   [12,2,"Request"],
+   [25,2,"Parameters, ranges and defaults"],
+   [52,2,"Modes and what the prompt must say"],
+   [65,2,"Time and state"],
+   [82,2,"Not supported"],
+   [89,2,"Regions"],
+   [96,2,"Output"],
+   [103,2,"Failure modes first-check list"],
+   [115,2,"Choosing"]
+  ]},
+  {"file":
+   "omni-prompting.md",
+   "hash":"306fb3e4f8",
+   "tags":[
+   "prompting","text","words","beat","time","dialogue","film","real"
+  ],"sections":[
+   [1,1,"Omni: prompting"],
+   [7,2,"The structure of a prompt"],
+   [19,2,"Rules from the platform guide"],
+   [40,2,"Recipes by kind of piece [judgment]"],
+   [44,3,"Product on a surface, 10 s, 9:16"],
+   [55,3,"Food and drink"],
+   [61,3,"Interior or property fly-through"],
+   [68,3,"Creator-style talking to camera (careful)"],
+   [75,3,"Transition or reveal between two stills"],
+   [80,3,"Rapid-fire montage"],
+   [86,2,"More from the guide, read again 2026-12-14 [S14611]"],
+   [101,2,"Traps"],
+   [113,2,"Choosing"],
+   [128,2,"Iteration"]
+  ]},
+  {"file":
+   "platform-map.md",
+   "hash":"a6973a0fd1",
+   "tags":[
+   "model","gemini-3","output","tokens","carbon","default","free",
+   "gemini"
+  ],"sections":[
+   [1,1,"Platform map"],
+   [5,2,"How to pick a model"],
+   [19,2,"Gemini 4 family (all on the Interactions API [S6])"],
+   [41,2,"Thinking levels and choosing among the three [S26][S29]"],
+   [59,2,"Earlier Gemini 3 text models still listed"],
+   [70,2,"Generative media models"],
+   [91,2,"Version names and aliases"],
+   [101,2,"Checks"],
+   [111,2,"Traps"]
+  ]},
+  {"file":
+   "prices-and-quotas.md",
+   "hash":"7e152d32ed",
+   "tags":[
+   "tier","tokens","free","input","output","carbon","films","cost"
+  ],"sections":[
+   [1,1,"Prices and quotas"],
+   [9,2,"Omni 1.2 Flash"],
+   [34,2,"Gemini 4 reading films"],
+   [68,2,"Pictures (Nano Banana)"],
+   [80,2,"Free versus paid"],
+   [87,2,"Budgeting a piece"],
+   [102,2,"Re-read 2026-12-14 [S14622]"],
+   [118,2,"Choosing"],
+   [140,2,"Traps"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"63e37b7a84",
+   "tags":[
+   "google","docs","tier","supports","https","retrieved","published",
+   "publisher"
+  ],"sections":[
+   [1,1,"Sources"],
+   [8,2,"S1"],
+   [17,2,"S2"],
+   [26,2,"S3"],
+   [35,2,"S4"],
+   [44,2,"S5"],
+   [53,2,"S6"],
+   [62,2,"S7"],
+   [71,2,"S8"],
+   [80,2,"S9"],
+   [89,2,"S10"],
+   [98,2,"S11"],
+   [107,2,"S12"],
+   [116,2,"S13"],
+   [125,2,"S14"],
+   [134,2,"S15"],
+   [143,2,"S16"],
+   [152,2,"S18"],
+   [161,2,"S19"],
+   [170,2,"S17"],
+   [179,2,"S20"],
+   [188,2,"S21"],
+   [197,2,"S22"],
+   [206,2,"S23"],
+   [215,2,"S24"],
+   [224,2,"S25"],
+   [233,2,"S26"],
+   [242,2,"S27"],
+   [251,2,"S28"],
+   [260,2,"S29"],
+   [269,2,"S30"],
+   [278,2,"S31"],
+   [287,2,"S32"],
+   [296,2,"S33"],
+   [305,2,"S34"],
+   [314,2,"S35"],
+   [323,2,"S36"],
+   [332,2,"S37"],
+   [341,2,"S38"],
+   [350,2,"S39"],
+   [359,2,"S40"],
+   [368,2,"S41"],
+   [377,2,"S42"],
+   [386,2,"S43"],
+   [395,2,"S44"],
+   [404,2,"S45"],
+   [413,2,"S46"],
+   [422,2,"S14611"],
+   [431,2,"S14615"],
+   [440,2,"S14621"],
+   [449,2,"S14622"],
+   [458,2,"S14623"],
+   [467,2,"S17410"],
+   [476,2,"S17411"],
+   [485,2,"S17412"],
+   [494,2,"S17413"],
+   [503,2,"S17414"],
+   [512,2,"S17415"],
+   [521,2,"S17416"],
+   [530,2,"S17417"],
+   [539,2,"S17418"],
+   [548,2,"S17419"],
+   [557,2,"S17420"],
+   [566,2,"S17421"]
+  ]},
+  {"file":
+   "speech-generation.md",
+   "hash":"9e9663959d",
+   "tags":[
+   "voice","reads","arabic","audio","text","voices","aloud","consent"
+  ],"sections":[
+   [1,1,"Speech generation (TTS)"],
+   [8,2,"Models and cost"],
+   [24,2,"The request"],
+   [38,2,"Output format"],
+   [48,2,"Voices"],
+   [67,2,"Arabic and the Gulf"],
+   [77,2,"Method for a voice-over [judgment]"],
+   [89,2,"Failure modes"],
+   [97,2,"Never"],
+   [106,2,"Choosing"]
+  ]},
+  {"file":
+   "synthid.md",
+   "hash":"4cce06c265",
+   "tags":[
+   "marks","text","file","check","client","gemini","generated","made"
+  ],"sections":[
+   [1,1,"SynthID and watermarking"],
+   [8,2,"What carries it"],
+   [21,2,"Who can check"],
+   [38,2,"What a \"found\" means"],
+   [45,2,"What a \"not found\" does not mean"],
+   [53,2,"Robustness, as stated"],
+   [68,2,"Working rules for the product [judgment]"],
+   [88,2,"Measuring on the first real brief"],
+   [95,2,"Traps"],
+   [106,2,"Choosing"]
+  ]},
+  {"file":
+   "terms-and-rights.md",
+   "hash":"43babeb54d",
+   "tags":[
+   "client","google","content","data","generated","client's","free",
+   "judgment"
+  ],"sections":[
+   [1,1,"Terms and rights"],
+   [6,2,"Which tier, which rule"],
+   [25,2,"Ownership and use of output"],
+   [38,2,"Watermarking and labelling"],
+   [51,2,"Prohibited uses"],
+   [68,2,"People, minors and likeness"],
+   [77,2,"Client material leaving for Google"],
+   [90,2,"Grounding terms"],
+   [97,2,"Traps"],
+   [110,2,"Choosing"]
+  ]},
+  {"file":
+   "thinking-and-output.md",
+   "hash":"f8065990f7",
+   "tags":[
+   "tokens","thinking","output","levels","model","cost","high","default"
+  ],"sections":[
+   [1,1,"Thinking levels and output limits"],
+   [8,2,"The two controls"],
+   [23,2,"Levels by model [S26]"],
+   [36,2,"Output limits [S26][S42]"],
+   [54,2,"What it costs"],
+   [69,2,"Settings the adapters should send [judgment]"],
+   [103,2,"Failure modes"],
+   [114,2,"Choosing"]
+  ]},
+  {"file":
+   "viewer-method.md",
+   "hash":"97e1a29a1c",
+   "tags":[
+   "film","answer","viewer","judgment","model","question","confidence",
+   "reading"
+  ],"sections":[
+   [1,1,"Viewer method"],
+   [6,2,"Asking"],
+   [25,2,"Reading the answer"],
+   [38,2,"Two viewers"],
+   [47,2,"Scoring the viewer itself [judgment]"],
+   [56,2,"Choosing the model [judgment]"],
+   [63,2,"What goes wrong"]
+  ]},
+  {"file":
+   "watch-and-hear.md",
+   "hash":"bb158d17ba",
+   "tags":[
+   "film","tokens","high","read","pages","check","judgment","medium"
+  ],"sections":[
+   [1,1,"Watching and hearing film"],
+   [5,2,"What a Gemini 4 model can read"],
+   [12,2,"How a film is read"],
+   [30,2,"Settings that change what the viewer can see"],
+   [48,2,"Choosing the setting for a job [judgment]"],
+   [62,2,"What the viewer cannot tell you"],
+   [77,2,"Thinking on Gemini 4"],
+   [93,2,"Cost control"],
+   [102,2,"Pitfalls"]
+  ]}
+ ]}
+]}

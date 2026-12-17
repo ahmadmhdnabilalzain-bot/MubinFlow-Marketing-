@@ -17,9 +17,9 @@ Mina Grill's package: four pieces, no media source stated for two.
 The quotation has a shoot line of AED 2,160 and no date for the shoot.
 
 ## Scenario F4: a product set
-Zahra Jewels: the quotation has the set at x 5 of the shooter's price
-and "30 items" in the scope. The shooter quoted 3,000 for 20 items.
+Zahra Jewels: the quotation has the set at the fixed price of the shooter's
+price and "30 items" in the scope. The shooter quoted 3,000 for 20 items.
 
 ## Scenario F5: a service with no set price
 A quotation has a voice-over line of AED 800, with one source named,
-no date, and a x 5 note. Sign off?
+no date, and a note with a margin on it. Sign off?

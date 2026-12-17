@@ -1,8 +1,13 @@
-// A judgement from Gemini 4 Carbon, for a role of the agency.
+// A judgement from the creative director's Gemini, for a role.
 //   node --import tsx tools/gemini-review.mjs --role creative-director
-//     --task task.md [--kit route|picture|render|film|sound|web]
+//     --job C-0001-J001 --step <artifact> --task task.md
+//     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
-//     --out review.md
+//     [--refs r1 r2 r3 ...] --out review.md
+// Kit picture also needs --refs: 3 to 5 reference hero shots of
+// high-end software products. Each picture in --media is judged side
+// by side with them and gets "premium" or "not premium"; "not
+// premium", or no verdict, returns the work (exit code 3).
 // The system text is the role's SKILL.md plus, in this order: the
 // business read (--business), the files of a kit (--kit; the lists
 // are in skills/<role>/review-kits.md, paths relative to skills/)
@@ -11,26 +16,34 @@
 // the call. The output file holds the answer verbatim, then the
 // files sent, the model, the token counts and the cost (a line over
 // 80 characters is broken at a space; no word changes). No key is
-// read: the relay holds it. Behind a proxy that injects the key, run
+// read: the relay holds it. The call is paid, so it goes through the
+// usage gateway (tools/lib/usage.mjs): --job and --step are required,
+// MF_JOBS_ROOT names the jobs folder, the job's order file holds the
+// cap, and the call (failed or not) is added to the job's usage.jsonl.
+// Behind a proxy that injects the key, run
 // with NODE_USE_ENV_PROXY=1 so that Node's fetch goes through it.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { lastRefusal, withUsage } from "./lib/usage.mjs";
+import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
 
 export function parseArgs(argv) {
-  const a = { media: [], frameworks: [] };
+  const a = { media: [], refs: [], frameworks: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === "--media") {
+    if (k === "--media" || k === "--refs") {
+      const to = k === "--media" ? a.media : a.refs;
       while (i + 1 < argv.length && !argv[i + 1].startsWith("--")) {
-        a.media.push(argv[++i]);
+        to.push(argv[++i]);
       }
     } else if (k === "--frameworks") {
       a.frameworks = (argv[++i] ?? "").split(",").filter(Boolean);
-    } else if (["--role", "--task", "--out", "--kit", "--business"]
+    } else if (["--role", "--task", "--out", "--kit", "--business",
+      "--job", "--step"]
       .includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -112,6 +125,59 @@ export function systemText(role, frameworks, extra = {}) {
   return buildSystem(role, { frameworks, ...extra }).text;
 }
 
+export const PREMIUM_MIN = 3;
+export const PREMIUM_MAX = 5;
+
+/** Kit picture needs 3 to 5 reference hero shots; others need none. */
+export function checkPremium(kit, refs = []) {
+  if (kit !== "picture") {
+    if (refs.length) throw new Error("--refs belongs to kit picture");
+    return false;
+  }
+  if (refs.length < PREMIUM_MIN || refs.length > PREMIUM_MAX) {
+    throw new Error(`kit picture needs ${PREMIUM_MIN} to ${PREMIUM_MAX} `
+      + `reference hero shots (--refs), got ${refs.length}`);
+  }
+  return true;
+}
+
+/** The premium-bar text added to the task: which files are the work,
+ * which are the references, and the answer lines that are required. */
+export function premiumNote(work, refs) {
+  const list = (a) => a.map((f) => `- ${path.basename(f)}`).join("\n");
+  return "\n\n---\nPremium bar (required, decides the verdict). The "
+    + "first files are the work:\n" + list(work) + "\nThe last files "
+    + "are reference hero shots of high-end software products:\n"
+    + list(refs) + "\nFor each work picture, put it side by side with "
+    + "every reference and judge, in this order: how the product "
+    + "screens read (real interface, crisp, not blank blocks); finish "
+    + "of frames and glass; light and reflections; depth and shadow; "
+    + "colour restraint; whether it looks like a render of a toy or a "
+    + "premium software product shot. Say plainly where it falls short "
+    + "of the references. Then, as the last lines of the answer, one "
+    + "line for each work picture, exactly: Premium verdict "
+    + "<file name>: premium  or  Premium verdict <file name>: not "
+    + "premium. A picture that is not premium is returned whatever else "
+    + "passes.\n";
+}
+
+/** The verdict lines of an answer. `returned` is true when any is
+ * "not premium", when a work picture has none, or when none is found. */
+export function premiumVerdict(text, work) {
+  const found = {};
+  const re = new RegExp("^\\W*Premium verdict\\s+(.+?)\\s*:\\s*"
+    + "(premium|not premium)\\W*$", "gim");
+  for (const m of text.matchAll(re)) {
+    found[path.basename(m[1].trim().replace(/[*`_]/g, ""))] = m[2]
+      .toLowerCase();
+  }
+  const names = work.map((f) => path.basename(f));
+  const verdicts = names.map((n) => [n, found[n] ?? "missing"]);
+  const returned = verdicts.length === 0
+    || verdicts.some(([, v]) => v !== "premium");
+  return { verdicts, returned };
+}
+
 // Appended to every task: the repository keeps lines to 80 characters.
 export const FORMAT_NOTE = "\n\n---\nFormat of your answer: plain "
   + "Markdown, no tables, every line at most 80 characters (break long "
@@ -147,31 +213,64 @@ export function reviewFile(r, model, usd, sent = []) {
     + `${r.thoughtTokens} thinking\nCost: USD ${usd}\n`;
 }
 
+const JUDGED = ["creative-director"];
+
+/** 4kc: a creative judgement needs a gemini-review file in its step
+ * record, made by the creative director's model, with its cost.
+ * `read(path)` gives the file's text or null. [] when it holds. */
+export function judgementProblems(rec, read) {
+  const judged = rec?.judgement ||
+    (JUDGED.includes(rec?.role) && rec?.kind !== "make");
+  if (!judged) return [];
+  const at = `${rec.artifact}: the judgement`;
+  if (!rec.reviewFile) return [`${at} has no gemini-review file`];
+  const text = read(rec.reviewFile);
+  if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
+  const model = new RegExp(`^Model: ${REVIEW_MODEL}\\s*$`, 'm');
+  return model.test(text) && /^Cost: USD /m
+    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
+    + `${REVIEW_MODEL} review with its cost`];
+}
+
 async function main() {
   // Loaded here so the pure parts above run without tsx (tests).
   const { fetchHttp, geminiRelay, geminiReview } = await import(
     "../packages/media-gen/src/index.ts");
   const a = parseArgs(process.argv.slice(2));
+  const bar = checkPremium(a.kit, a.refs);
   const { text: system, sent } = buildSystem(a.role, {
     frameworks: a.frameworks, kit: a.kit, business: a.business });
   console.log(`system text: ${sent.length} files, about `
     + `${Math.round(system.length / 4)} tokens (characters / 4)`);
-  const task = fs.readFileSync(a.task, "utf8") + FORMAT_NOTE;
-  const files = a.media.map((f) => ({ name: path.basename(f),
+  const task = fs.readFileSync(a.task, "utf8")
+    + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE;
+  const sendNames = [...a.media, ...(bar ? a.refs : [])];
+  const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
   const relay = geminiRelay() ?? DEFAULT_RELAY;
-  const r = await geminiReview({ http: fetchHttp, key: "", relay },
-    { system, task, files });
+  const r = await withUsage({ job: a.job, step: a.step, role: a.role },
+    () => geminiReview({ http: fetchHttp, key: "", relay },
+      { phase: "media-review", system, task, files }));
   if (!r.ok) {
-    console.error(`refused: ${r.message}`
+    const why = lastRefusal();
+    console.error(why ? `refused: usage refused: ${why} (not sent)`
+      : `refused: ${r.message}`
       + (r.chargeUnknown ? " (cost unknown)" : ""));
     process.exit(1);
   }
   const usd = r.costUsd.toFixed(4);
   fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
-  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent));
+  const pv = bar ? premiumVerdict(r.text, a.media) : null;
+  const tail = pv ? `\nPremium bar: ${pv.returned ? "RETURNED" : "passed"} `
+    + `(${pv.verdicts.map(([n, v]) => `${n} ${v}`).join("; ")})\n` : "";
+  fs.writeFileSync(a.out, reviewFile(r, r.model, usd, sent)
+    + wrapLong(tail));
   console.log(`wrote ${a.out}; cost USD ${usd} (${r.inputTokens} in, `
     + `${r.outputTokens + r.thoughtTokens} out)`);
+  if (pv?.returned) {
+    console.error("premium bar: RETURNED (not premium or no verdict)");
+    process.exit(3);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

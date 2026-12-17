@@ -55,7 +55,7 @@ only for repeatable work: tracking set-up and a landing-page sprint.
 
 Brand identity is no standalone line (2 clients, 28%, quality not
 shown to buyers); it is sold only inside the package all in one plus
-full rework, itemised on its own sheet x 5. Removals: website builds
+full rework, itemised on its own fixed price. Removals: website builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
 sold as the two fixed-price packages (16 pieces AED 5,000, 24 pieces
@@ -69,11 +69,12 @@ each in two sentences. Twelve priced items for 14 clients is at the
 limit; cut to nine.
 
 The catalogue also lists scheduling as its own service (posting-only
-Connect, UAE peak times, API cost x 5) and two packages: all in one
+Connect, UAE peak times, The owner's fixed price) and two packages: all in one
 (SEO, website, scheduling, content, campaigns) and all in one plus full
 rework (adds logo and brand identity). Each is the sum of its services
-at their own formulas, no bundle discount. Campaign work (audit,
-build, launch, optimise, report) is cost x 20; ad spend is the
+at their own fixed prices, no bundle discount. Campaign work (audit,
+build, launch, optimise, report) is paid ads management at AED
+3,000; ad spend is the
 client's own, never on our invoice.
 
 ## What the record says

@@ -30,13 +30,8 @@ outside the route, and using one needs the owner.
   commercial-use clauses were not read in full [unverified]. Prices not
   read. Use: a studio tool for video edit and motion; the agency does not
   call it; a person runs it from the agent's written brief.
-- Topaz Labs: web plans (image from USD 19 a month on the page), a video
-  tool with local or cloud rendering, and an enterprise tier described
-  for pro and commercial use; the page lists upscale, denoise, frame
-  interpolation, SDR to HDR and stabilisation models [S10841]. Use: a
-  last-step enlarge or interpolate on a clip the route made, after lip
-  sync and format, never before (`frameworks/makers-finish.md`); read
-  the licence on the day for commercial use.
+- Topaz: dropped by the owner (4do). No study, adapter or key; the
+  old source stays listed [S10841] until the lead removes it.
 - Midjourney and Adobe Firefly: pages refused automated reading
   (Midjourney terms returned 403 on 2026-12-14; Firefly not tried again)
   [unverified]. Do not state their terms or prices.

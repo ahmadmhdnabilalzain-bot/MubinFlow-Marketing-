@@ -1,0 +1,44 @@
+$ visual-flow init order.json --job agency-only --stand-in brief.md --client ownsite --signed website-copy,website-visuals,website-design,measurement-plan,website-brief,website-motion-choice
+order opened: order.json
+
+$ visual-flow build order.json rec.json --doc build-doc.json
+RECORDED website-build make by web-developer
+FILED the build as j:C-0001-J001/website-build/-/-/v2
+
+$ visual-flow launch order.json
+OPEN no hosting record: where the site is hosted, its registrar and who holds its DNS
+OPEN the client has not approved the final version
+OPEN the site was not checked live on the client's domain: handing over files does not close the job
+
+$ visual-flow hosting order.json h1.json
+RECORDED hosting none-yet
+STEP Pick a registrar: a UAE one for a .ae domain, or Cloudflare or GoDaddy for .com.
+STEP Buy the domain in the business's own name and keep the login.
+STEP Pick where the site will be hosted: Cloudflare, your registrar's hosting, or another host.
+STEP Tell us the domain, the host and who holds the DNS; we connect the site and check it live.
+
+$ visual-flow hosting order.json h2.json
+RECORDED hosting cloudflare
+
+$ visual-flow adjust order.json a1.json
+RECORDED adjustment round 1
+
+$ visual-flow adjust order.json a1.json
+REFUSED the last change is not done yet
+
+$ visual-flow adjust order.json a2.json
+RECORDED round 1 done
+
+$ visual-flow approve order.json --version 2
+RECORDED approval of version 2
+
+$ visual-flow launch order.json
+OPEN the site was not checked live on the client's domain: handing over files does not close the job
+
+$ visual-flow live-check order.json --domain www.visitdubai.com --points-at 23.193.200.92 --pages-dir site --version 2
+LIVE www.visitdubai.com
+RECORDED the live check
+
+$ visual-flow launch order.json
+LAUNCH may close
+

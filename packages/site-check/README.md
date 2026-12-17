@@ -4,7 +4,7 @@ The never list and the minimum bar as a tool. The production agent
 (`web-developer`, `quality-reviewer`) calls `site_check` on its own
 preview or on the client's own site and gets, for each check, PASS,
 FAIL or INFO, the evidence and the never-list items it serves
-(`skills/web-developer/checklists/anti-patterns*.md`), one picture per
+(`skills/website-guide/anti-patterns*.md`), one picture per
 width and a few scroll frames.
 
 ## What it runs

@@ -35,22 +35,85 @@
     "disclosure-record",
     "logo-routes",
     "business-kit",
+    "council-record",
     "website-concept",
+    "website-concept-pictures",
+    "website-motion-choice",
     "website-copy",
-    "website-visuals"
+    "website-visuals",
+    "website-design",
+    "website-motion"
   ],
   "artifacts": {
+    "council-record": {
+      "needs": [{ "artifact": "client-brief", "status": "signed-off" }],
+      "needsWhen": [
+        { "artifact": "assessment-website", "status": "signed-off",
+          "when": "the job upgrades an existing website",
+          "whenId": "site-is-upgrade", "holdsWhen": "client" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-concept"]
+    },
     "website-concept": {
       "needs": [
-        { "artifact": "website-brief", "status": "signed-off" },
+        { "artifact": "client-brief", "status": "signed-off" },
+        { "artifact": "council-record", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        { "artifact": "assessment-website", "status": "signed-off",
+          "when": "the job upgrades an existing website",
+          "whenId": "site-is-upgrade", "holdsWhen": "client" },
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
+      ],
+      "cites": [
+        { "artifact": "marketing-strategy", "status": "signed-off" },
         { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "creative-direction", "status": "signed-off" }
+        { "artifact": "website-brief", "status": "signed-off" }
+      ],
+      "needsBrandSource": true,
+      "cadence": "once",
+      "clientApproval": "always",
+      "release": true,
+      "releasedBy": "person",
+      "feeds": ["website-copy", "website-concept-pictures"]
+    },
+    "website-concept-pictures": {
+      "needs": [
+        { "artifact": "website-concept", "status": "signed-off" }
+      ],
+      "needsWhen": [
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
+      ],
+      "needsBrandSource": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-motion-choice", "website-visuals"]
+    },
+    "website-motion-choice": {
+      "needs": [
+        { "artifact": "website-concept-pictures", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
-      "feeds": ["website-copy", "website-visuals"]
+      "feeds": ["website-motion", "website-build"]
     },
     "website-copy": {
       "needs": [
@@ -65,9 +128,43 @@
     },
     "website-visuals": {
       "needs": [
-        { "artifact": "website-concept", "status": "signed-off" },
-        { "artifact": "brand-guidelines", "status": "signed-off" }
+        { "artifact": "website-concept-pictures", "status": "signed-off" }
       ],
+      "needsWhen": [
+        { "artifact": "logo-routes", "status": "signed-off",
+          "clientApproved": true, "linked": true,
+          "when": "the client has no brand, so the logo job comes first",
+          "whenId": "brand-is-none", "holdsWhen": "client" },
+        { "artifact": "brand-guidelines", "status": "signed-off",
+          "when": "the order includes a brand-guidelines document",
+          "whenId": "brand-guidelines-ordered", "holdsWhen": "client" }
+      ],
+      "needsBrandSource": true,
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-design"]
+    },
+    "website-design": {
+      "needs": [
+        { "artifact": "website-visuals", "status": "signed-off" },
+        { "artifact": "website-copy", "status": "signed-off" }
+      ],
+      "cadence": "once",
+      "clientApproval": "none",
+      "release": false,
+      "feeds": ["website-motion", "website-build"]
+    },
+    "website-motion": {
+      "needs": [
+        { "artifact": "website-design", "status": "signed-off" },
+        { "artifact": "website-motion-choice", "status": "signed-off",
+          "clientApproved": true }
+      ],
+      "onlyWhen": {
+        "when": "the client chose 3D or animated",
+        "whenId": "motion-is-moving", "holdsWhen": "client"
+      },
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -436,8 +533,7 @@
       ],
       "cadence": "per-campaign",
       "perPiece": ["video"],
-      "clientApproval": "unless-standing",
-      "waivedBy": ["released-content-calendar", "released-paid-plan"],
+      "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
       "feeds": ["social-report"]
@@ -510,7 +606,8 @@
     "business-kit": {
       "needs": [
         { "artifact": "brand-guidelines", "status": "signed-off" },
-        { "artifact": "logo-routes", "status": "signed-off" }
+        { "artifact": "logo-routes", "status": "signed-off" },
+        { "artifact": "usage-report", "status": "signed-off" }
       ],
       "cadence": "once",
       "clientApproval": "unless-standing",

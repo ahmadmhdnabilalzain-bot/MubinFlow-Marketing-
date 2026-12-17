@@ -1,0 +1,84 @@
+// The page's acts of the intake chat (LEDGER 4lm, 4lq): through the
+// same functions the page's actions call, the chat cannot be
+// confirmed or handed over without the reviewer's recorded yes,
+// whatever the agent says; a host with no agent or no reviewer refuses
+// loudly; a full chat ends in the signed intake.
+import { describe, expect, it } from "vitest";
+import {
+  marketingMemoryHost, type MarketingIntakeAgent,
+  type MarketingIntakeReviewer,
+} from "@payroll/marketing/marketing";
+import {
+  chatAct, chatView, noChatAgent, noChatReviewer,
+} from "../src/server/chat-run";
+
+const C = "demo-bakery";
+const FLOOR = [{ field: "contact", value: "Mariam 0501234567" },
+  { field: "language", value: "en" }, { field: "site", value: "none" }];
+const BRAND = { kind: "none" };
+const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
+
+const agentOf = (...turns: Awaited<ReturnType<MarketingIntakeAgent>>[]) => {
+  let n = 0;
+  const agent: MarketingIntakeAgent = async () =>
+    turns[Math.min(n++, turns.length - 1)]!;
+  return agent;
+};
+const says = (enough: boolean): MarketingIntakeReviewer => async () =>
+  ({ enough, gaps: enough ? [] : ["no photos"] });
+const world = () => marketingMemoryHost({ start: "2026-12-16T09:00:00.000Z" })
+  .ports;
+const act = (p: ReturnType<typeof world>, who: Parameters<typeof chatAct>[1],
+  a: Parameters<typeof chatAct>[2]) => chatAct(p, who, a);
+
+describe("the chat page's hand-over gate", () => {
+  it("cannot be confirmed or handed over while the reviewer says no",
+    async () => {
+      const ports = world();
+      const who = { reviewer: says(false), agent: agentOf(
+        { say: "Tell me about it." }, { say: "Done?", ready: true,
+          floor: FLOOR, brief: BRIEF, brandSource: BRAND },
+        { say: "Do you have photos?" }) };
+      await act(ports, who, { kind: "start", client: C, order: "o-1" });
+      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      const v = await chatView(ports, C);
+      expect(v).toMatchObject({ status: "open", ready: false });
+      expect(await act(ports, who, { kind: "confirm", client: C }))
+        .toMatchObject({ ok: false, code: "not-ready" });
+      expect(await act(ports, who, { kind: "hand-over", client: C }))
+        .toMatchObject({ ok: false, code: "not-ready" });
+    });
+  it("hands over a chat the reviewer passed and the client confirmed",
+    async () => {
+      const ports = world();
+      const who = { reviewer: says(true), agent: agentOf(
+        { say: "Tell me about it." }, { say: "Send this?", ready: true,
+          floor: FLOOR, brief: BRIEF, brandSource: BRAND }) };
+      await act(ports, who, { kind: "start", client: C, order: "o-1" });
+      await act(ports, who, { kind: "reply", client: C, text: "all" });
+      expect((await chatView(ports, C))?.ready).toBe(true);
+      expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
+        .toBe(false);
+      expect((await act(ports, who, { kind: "confirm", client: C })).ok)
+        .toBe(true);
+      expect((await act(ports, who, { kind: "hand-over", client: C })).ok)
+        .toBe(true);
+      expect((await chatView(ports, C))?.status).toBe("handed-over");
+    });
+  it("says plainly when the host has no agent or no reviewer",
+    async () => {
+      const a = await act(world(), { agent: noChatAgent,
+        reviewer: noChatReviewer }, { kind: "start", client: C,
+        order: "o-1" });
+      expect(a).toMatchObject({ ok: false, code: "agent-refused" });
+      expect(a.message).toMatch(/not connected/);
+      const ports = world();
+      const who = { agent: agentOf({ say: "Hi" }, { say: "Ready",
+        ready: true, floor: FLOOR, brief: BRIEF, brandSource: BRAND }),
+      reviewer: noChatReviewer };
+      await act(ports, who, { kind: "start", client: C, order: "o-1" });
+      const r = await act(ports, who, { kind: "reply", client: C,
+        text: "all" });
+      expect(r.message).toMatch(/reviewer failed.*not connected/);
+    });
+});

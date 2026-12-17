@@ -1,0 +1,704 @@
+{"pack":"higgsfield","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"064806e9f2",
+   "tags":[
+   "read","model","studio","film","picture","output","using","client"
+  ],"sections":[
+   [17,1,"Higgsfield"],
+   [25,2,"What this pack is"],
+   [36,2,"Operating principles"],
+   [61,2,"Router"]
+  ]},
+  {"file":
+   "adapter.md",
+   "hash":"e27d587a26",
+   "tags":[
+   "first","files","field","poll","read","tier","list","model"
+  ],"sections":[
+   [1,1,"The product's adapter"],
+   [11,2,"What it does today"],
+   [40,2,"What it does not support yet"],
+   [63,2,"Code added since the first reading (read 2026-12-14)"],
+   [86,2,"Choosing"],
+   [95,2,"Pitfalls"]
+  ]},
+  {"file":
+   "api-lifecycle.md",
+   "hash":"e8eb1760a5",
+   "tags":[
+   "request","cancel","queued","polling","body","model","cancelling",
+   "delete"
+  ],"sections":[
+   [1,1,"How the API works"],
+   [9,2,"Steps for one generation"],
+   [32,2,"Endpoint and auth"],
+   [46,2,"Request states"],
+   [59,2,"Output shapes"],
+   [70,2,"Cancel and delete"],
+   [80,2,"Polling"],
+   [92,2,"Replay and duplicates"],
+   [99,2,"Choosing"],
+   [118,2,"Traps"]
+  ]},
+  {"file":
+   "apps-genjutsu-and-studios.md",
+   "hash":"96a08e5a4c",
+   "tags":[
+   "genjutsu","image","read","video","presets","studio","styles","inputs"
+  ],"sections":[
+   [1,1,"Genjutsu presets, Isekai, Soul styles and studio tools"],
+   [12,2,"Genjutsu presets"],
+   [32,2,"Isekai (templates that put the user's photos in)"],
+   [41,2,"Soul 2.0 styles"],
+   [49,2,"Studios and tools (schemas read)"],
+   [77,2,"Choosing: use it for, avoid it for"],
+   [84,2,"Refuse"]
+  ]},
+  {"file":
+   "apps-marketing-studio-presets.md",
+   "hash":"483b8362d2",
+   "tags":[
+   "product","presets","shots","motion","avatar","inputs","people",
+   "person"
+  ],"sections":[
+   [1,1,"Marketing Studio presets"],
+   [12,2,"The six types and their inputs"],
+   [30,2,"When productshotspeople fits"],
+   [44,2,"Names read (50 of 649; the rest not read)"],
+   [68,2,"Choosing: use it for, avoid it for"],
+   [80,2,"Refuse"]
+  ]},
+  {"file":
+   "apps-match-cut-tracelab.md",
+   "hash":"1fea65f791",
+   "tags":[
+   "word","image","text","images","actions","found","inputs","modes"
+  ],"sections":[
+   [1,1,"Match Cut and Tracelab app"],
+   [13,2,"How every action behaves"],
+   [28,2,"Word-led actions (text in; images optional)"],
+   [49,2,"Image-led actions"],
+   [68,2,"Choosing: use it for, avoid it for"],
+   [79,2,"Refuse"]
+  ]},
+  {"file":
+   "apps-viral-presets.md",
+   "hash":"dd16310ff8",
+   "tags":[
+   "presets","ride","comic","media","name","products","read","slot"
+  ],"sections":[
+   [1,1,"Viral presets"],
+   [11,2,"What a preset is"],
+   [17,2,"The one schema read (Floating fall, kind chain)"],
+   [31,2,"What the 87 do (names as listed)"],
+   [59,2,"Choosing: use it for, avoid it for"],
+   [70,2,"Refuse"]
+  ]},
+  {"file":
+   "catalogue-picture.md",
+   "hash":"f33ab96919",
+   "tags":[
+   "soul","studio","image","marketing","cinema","ideogram","model","qwen"
+  ],"sections":[
+   [1,1,"Picture catalogue"],
+   [10,2,"Entries and ids [S13]"],
+   [25,2,"Not on the developer pages"],
+   [36,2,"Side by side"],
+   [50,2,"Choosing in one line"],
+   [59,2,"Cheap models: a fact, not a route"],
+   [66,2,"Traps"]
+  ]},
+  {"file":
+   "catalogue-video.md",
+   "hash":"58018e2586",
+   "tags":[
+   "seedance","sound","page","family","genjutsu","list","cinema","fields"
+  ],"sections":[
+   [1,1,"Video catalogue"],
+   [15,2,"Families on the developer pages [S12]"],
+   [29,2,"Endpoint id pattern"],
+   [38,2,"Side by side (length and tier ceilings)"],
+   [56,2,"Choosing in one line"],
+   [67,2,"What the pages do not give"],
+   [73,2,"Traps"]
+  ]},
+  {"file":
+   "choosing-a-model.md",
+   "hash":"bc9a1c2ffe",
+   "tags":[
+   "model","film","product","edits","ranked","routing","seedance","shots"
+  ],"sections":[
+   [1,1,"Choosing a model"],
+   [9,2,"Picture routing on the connector (catalogue read 2026-1…"],
+   [28,2,"Decision order"],
+   [46,2,"The product's ranked routes (read 2026-12-06)"],
+   [62,2,"No draft, one render (ledger 4db)"],
+   [71,2,"Rules of thumb [judgment]"],
+   [85,2,"Escalation"],
+   [92,2,"Failure modes"]
+  ]},
+  {"file":
+   "cinema-studio.md",
+   "hash":"68f42aa7e4",
+   "tags":[
+   "camera","lens","audio","light","default","looks","seedance","control"
+  ],"sections":[
+   [1,1,"Cinema Studio 4.0"],
+   [8,2,"What it is"],
+   [16,2,"Fields [S27]"],
+   [47,2,"Craft"],
+   [61,2,"Failure modes"],
+   [68,2,"Choosing"]
+  ]},
+  {"file":
+   "errors-and-recovery.md",
+   "hash":"225a66ab36",
+   "tags":[
+   "retry","fails","body","errors","model","request","same","nsfw"
+  ],"sections":[
+   [1,1,"Errors and recovery"],
+   [9,2,"Synchronous errors"],
+   [40,2,"Terminal failures"],
+   [49,2,"Recovery rules"],
+   [72,2,"Choosing"],
+   [90,2,"Traps"],
+   [99,2,"What the pages do not say"]
+  ]},
+  {"file":
+   "files-and-retention.md",
+   "hash":"1fa85a0c48",
+   "tags":[
+   "upload","files","request","client","image","model","retention","days"
+  ],"sections":[
+   [1,1,"Files and retention"],
+   [7,2,"Upload a reference"],
+   [25,2,"Accepted types"],
+   [34,2,"Retention"],
+   [52,2,"What deletion removes"],
+   [60,2,"Re-read on 2026-12-14 [S14619]"],
+   [72,2,"Choosing"],
+   [88,2,"Expansion log (outpaint, crop, reframe)"],
+   [103,2,"Rules for the agent"]
+  ]},
+  {"file":
+   "genjutsu.md",
+   "hash":"4074f73142",
+   "tags":[
+   "source","genjutsu","preset","clip","subject","motion","pictures",
+   "trimmed"
+  ],"sections":[
+   [1,1,"Genjutsu"],
+   [9,2,"Endpoints"],
+   [22,2,"Restyle, read today [S55]"],
+   [48,2,"Motion transfer fields [S28]"],
+   [63,2,"Craft"],
+   [76,2,"Where it earns its place"],
+   [84,2,"Choosing"],
+   [104,2,"Traps"],
+   [118,2,"Rights"],
+   [124,2,"Failure modes"]
+  ]},
+  {"file":
+   "judging-output.md",
+   "hash":"8b247d3583",
+   "tags":[
+   "re-run","checks","file","wrong","change","frames","judging","agent"
+  ],"sections":[
+   [1,1,"Judging output"],
+   [10,2,"What can be checked from files"],
+   [19,2,"Cheap tells of generation [judgment]"],
+   [36,2,"Scoring"],
+   [43,2,"Re-run or fix?"],
+   [51,2,"Platform marks and policy"],
+   [58,2,"Failure modes in review"],
+   [65,2,"Choosing"]
+  ]},
+  {"file":
+   "kling.md",
+   "hash":"132501c519",
+   "tags":[
+   "kling","prompt","image","default","duration","shots","video",
+   "characters"
+  ],"sections":[
+   [1,1,"Kling"],
+   [11,2,"API workflows, read today"],
+   [75,2,"Connector view [S23]"],
+   [88,2,"Strengths and weak spots [judgment]"],
+   [97,2,"Craft"],
+   [105,2,"Units, credits and test order"],
+   [129,2,"Failure modes"],
+   [142,2,"Choosing"]
+  ]},
+  {"file":
+   "limits-and-queueing.md",
+   "hash":"8afa024ec4",
+   "tags":[
+   "queue","limits","concurrency","polling","capacity","code","pages",
+   "requests"
+  ],"sections":[
+   [1,1,"Limits and queueing"],
+   [7,2,"How limits work"],
+   [29,2,"Client design"],
+   [43,2,"Batch planning"],
+   [51,2,"Codes to handle (re-read 2026-12-14)"],
+   [64,2,"Choosing"],
+   [80,2,"Failure modes"]
+  ]},
+  {"file":
+   "marketing-and-ads-studio.md",
+   "hash":"bd479e40ba",
+   "tags":[
+   "image","quality","studio","default","product","prompt","flare","high"
+  ],"sections":[
+   [1,1,"Marketing Studio and Ads Studio"],
+   [8,2,"Marketing Studio Image (three endpoints)"],
+   [32,2,"Ads Studio [S29]"],
+   [58,2,"Craft"],
+   [72,2,"Failure modes"],
+   [82,2,"Choosing"]
+  ]},
+  {"file":
+   "mcp-and-console.md",
+   "hash":"80b7030a57",
+   "tags":[
+   "connector","door","read","video","balance","console","models",
+   "parameters"
+  ],"sections":[
+   [1,1,"Console, MCP and API"],
+   [8,2,"The three doors"],
+   [22,2,"Same model, different names and fields"],
+   [53,2,"Rules"],
+   [63,2,"Choosing"],
+   [77,2,"Traps"]
+  ]},
+  {"file":
+   "operations-and-changes.md",
+   "hash":"85033d0a4d",
+   "tags":[
+   "models","requests","billing","webhook","keys","usage","account",
+   "clients"
+  ],"sections":[
+   [1,1,"Operations, support and recent changes"],
+   [8,2,"Usage reporting [S58]"],
+   [24,2,"Capacity [S57]"],
+   [35,2,"Status and support [S59]"],
+   [51,2,"Organisations and keys [S60]"],
+   [65,2,"Keys and webhook endpoints [S110][S111]"],
+   [81,2,"Official clients [S61]"],
+   [91,2,"What changed lately (changelog, read 2026-12-10) [S62]"],
+   [113,2,"Habit"],
+   [118,2,"Choosing"],
+   [137,2,"Traps"]
+  ]},
+  {"file":
+   "other-picture-models.md",
+   "hash":"e0858b9c97",
+   "tags":[
+   "image","prompt","default","edit","forms","recraft","text-to-image",
+   "ideogram"
+  ],"sections":[
+   [1,1,"Other picture models"],
+   [8,2,"Recraft V4.1 (four forms) [S48]"],
+   [30,2,"Qwen Image 3 edit [S49]"],
+   [48,2,"Ideogram 4.0 [S50]"],
+   [61,2,"Z-Image Turbo [S51]"],
+   [70,2,"Grok Image 2.0 [S100]"],
+   [79,2,"Craft"],
+   [91,2,"Failure modes"],
+   [99,2,"Choosing"]
+  ]},
+  {"file":
+   "other-video-models.md",
+   "hash":"9ce4798c0e",
+   "tags":[
+   "default","prompt","image","ratio","fast","aspect","minimax",
+   "text-to-video"
+  ],"sections":[
+   [1,1,"Other film models"],
+   [9,2,"LTX-2.5 (Lightricks), text-to-video Fast read today [S4…"],
+   [26,2,"MiniMax H3"],
+   [44,2,"Hailuo 2.3 (MiniMax), Standard text-to-video read today…"],
+   [57,2,"PixVerse V6, text-to-video read today [S45]"],
+   [71,2,"Grok Imagine Video 1.5, reference-to-video read today […"],
+   [84,2,"How to choose among them"],
+   [94,2,"Failure modes"],
+   [102,2,"Choosing"]
+  ]},
+  {"file":
+   "pricing-and-estimates.md",
+   "hash":"fcc7e8eb5d",
+   "tags":[
+   "credits","price","quote","second","units","page","plans","read"
+  ],"sections":[
+   [1,1,"Pricing and estimates"],
+   [9,2,"API: dollars, quoted per request"],
+   [26,2,"Apps and connector: credits"],
+   [103,2,"Planning a budget"],
+   [115,2,"What the pages do not give"],
+   [121,2,"Traps"],
+   [133,2,"Choosing"]
+  ]},
+  {"file":
+   "print-size.md",
+   "hash":"18bf0b4abc",
+   "tags":[
+   "pixels","print","size","tier","side","added","check","inch"
+  ],"sections":[
+   [1,1,"Print size from pixels"],
+   [8,2,"The arithmetic"],
+   [33,2,"Expanding a canvas: per-side pixels"],
+   [55,2,"What to do"],
+   [71,2,"Choosing"],
+   [86,2,"Traps"]
+  ]},
+  {"file":
+   "prompting-picture.md",
+   "hash":"8e9ede2194",
+   "tags":[
+   "prompting","wording","models","picture","style","text","judgment",
+   "palette"
+  ],"sections":[
+   [1,1,"Prompting pictures"],
+   [8,2,"Limits [S32][S33][S29]"],
+   [16,2,"Photo-brief structure [judgment]"],
+   [27,2,"Rules"],
+   [41,2,"Text on picture"],
+   [49,2,"Style control"],
+   [58,2,"Diagnosis"],
+   [66,2,"Choosing"],
+   [81,2,"Traps"]
+  ]},
+  {"file":
+   "prompting-video.md",
+   "hash":"ef35d066da",
+   "tags":[
+   "prompting","kling","shot","light","camera","move","words","character"
+  ],"sections":[
+   [1,1,"Prompting film"],
+   [9,2,"Hard limits from the schemas"],
+   [25,2,"Shape of a good prompt [judgment]"],
+   [42,2,"Timing language"],
+   [48,2,"Edit and extend prompts"],
+   [58,2,"Words do not set the output (read 2026-12-11)"],
+   [64,2,"References in prompts"],
+   [77,2,"Product shots, specifically"],
+   [86,2,"Text in the frame"],
+   [92,2,"Diagnosing a bad result"],
+   [103,2,"Choosing"]
+  ]},
+  {"file":
+   "recipes-picture.md",
+   "hash":"f774479cde",
+   "tags":[
+   "product","recipe","arabic","check","real","studio","against",
+   "background"
+  ],"sections":[
+   [1,1,"Picture recipes"],
+   [8,2,"1. Packshot on colour (Recraft utility)"],
+   [15,2,"2. Lifestyle product scene (Marketing Studio Sunburst)"],
+   [22,2,"3. Ad concept set (Ads Studio)"],
+   [28,2,"4. Fashion or lifestyle portrait (Soul 2)"],
+   [34,2,"5. Cinematic still for a film start frame (Soul Cinema)"],
+   [39,2,"6. Edit a supplied picture (Qwen edit or Marketing Stud…"],
+   [45,2,"7. Headline art (Ideogram)"],
+   [50,2,"8. Moodboard exploration (Z-Image Turbo)"],
+   [55,2,"9. Storyboard frames for film"],
+   [60,2,"10. Arabic social post background"],
+   [65,2,"Quality setting: draft against client"],
+   [74,2,"First test: what each recipe must measure"],
+   [95,2,"Checks for every recipe"],
+   [101,2,"Choosing a recipe"],
+   [116,2,"Traps"]
+  ]},
+  {"file":
+   "recipes-video.md",
+   "hash":"adb10d71b8",
+   "tags":[
+   "recipe","edit","route","seedance","frame","source","clients","audio"
+  ],"sections":[
+   [1,1,"Film recipes"],
+   [9,2,"1. Product hero loop (Rimal Roastery bag, 5 s, 9:16)"],
+   [18,2,"2. Pour and steam (cold brew, 6 s, 16:9)"],
+   [24,2,"3. Reveal with last frame (Sahaab Skin Clinic, room, 8 …"],
+   [32,2,"4. Multi-shot story (Daleel Home Care, 20 s, 9:16)"],
+   [39,2,"5. Cinematic mood film (Tharwa Advisory brand film, 12 …"],
+   [47,2,"6. Edit existing footage"],
+   [64,2,"7. Extend a clip"],
+   [69,2,"8. Motion from a real performance"],
+   [74,2,"9. Social vertical ad (Rimal Roastery, 15 s, 9:16)"],
+   [80,2,"10. Ramadan evening atmosphere"],
+   [86,2,"First test: what each recipe must measure"],
+   [111,2,"Delivery checks for every recipe"],
+   [117,2,"Choosing a recipe"],
+   [131,2,"Traps"]
+  ]},
+  {"file":
+   "references-and-consistency.md",
+   "hash":"af6f70e28e",
+   "tags":[
+   "reference","same","model","product","character","images","soul",
+   "consented"
+  ],"sections":[
+   [1,1,"References and consistency"],
+   [8,2,"What each route can hold"],
+   [29,2,"Building a reference set"],
+   [43,2,"Turnaround sheet: which model makes it"],
+   [53,2,"Methods by need"],
+   [65,2,"Ordering and limits traps"],
+   [74,2,"Consent and rights"],
+   [82,2,"Failure modes"],
+   [90,2,"Choosing"]
+  ]},
+  {"file":
+   "seedance-2-0.md",
+   "hash":"d867157052",
+   "tags":[
+   "audio","video","default","image","prompt","needed","ratio","urls"
+  ],"sections":[
+   [1,1,"Seedance 2.0"],
+   [8,2,"API endpoints"],
+   [29,2,"Connector view"],
+   [40,2,"When 2.0 beats 2.5"],
+   [46,2,"When it does not"],
+   [53,2,"Failure modes"],
+   [60,2,"Choosing"]
+  ]},
+  {"file":
+   "seedance-2-5.md",
+   "hash":"67e268e45e",
+   "tags":[
+   "video","image","audio","field","seconds","default","list","pages"
+  ],"sections":[
+   [1,1,"Seedance 2.5"],
+   [8,2,"The five workflows"],
+   [28,2,"Parameters and ranges"],
+   [52,2,"Reference limits"],
+   [66,2,"Cost and time"],
+   [74,2,"What it does well and badly"],
+   [88,2,"Failure modes and what to check first"],
+   [106,2,"Choosing"]
+  ]},
+  {"file":
+   "soul-models.md",
+   "hash":"93e5a553d2",
+   "tags":[
+   "soul","reference","default","strength","style","prompt","character",
+   "custom"
+  ],"sections":[
+   [1,1,"Soul models"],
+   [8,2,"SOUL V2 text to image [S32]"],
+   [31,2,"SOUL Cinema, read today [S52]"],
+   [53,2,"Soul ID: train a character [S34]"],
+   [69,2,"Craft"],
+   [88,2,"Failure modes"],
+   [99,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"ea28fea1d8",
+   "tags":[
+   "docs","higgsfield","tier","supports","https","publisher","title",
+   "published"
+  ],"sections":[
+   [1,1,"Sources"],
+   [5,2,"S1"],
+   [14,2,"S2"],
+   [23,2,"S3"],
+   [32,2,"S4"],
+   [41,2,"S5"],
+   [50,2,"S6"],
+   [59,2,"S7"],
+   [68,2,"S8"],
+   [77,2,"S9"],
+   [86,2,"S10"],
+   [95,2,"S11"],
+   [104,2,"S12"],
+   [113,2,"S13"],
+   [122,2,"S14"],
+   [131,2,"S15"],
+   [140,2,"S16"],
+   [149,2,"S17"],
+   [158,2,"S18"],
+   [167,2,"S19"],
+   [176,2,"S20"],
+   [185,2,"S21"],
+   [194,2,"S22"],
+   [203,2,"S23"],
+   [212,2,"S24"],
+   [221,2,"S25"],
+   [230,2,"S26"],
+   [239,2,"S27"],
+   [248,2,"S28"],
+   [257,2,"S29"],
+   [266,2,"S30"],
+   [275,2,"S31"],
+   [284,2,"S32"],
+   [293,2,"S33"],
+   [302,2,"S34"],
+   [311,2,"S35"],
+   [320,2,"S36"],
+   [329,2,"S37"],
+   [338,2,"S38"],
+   [347,2,"S39"],
+   [356,2,"S40"],
+   [365,2,"S41"],
+   [374,2,"S42"],
+   [383,2,"S43"],
+   [392,2,"S44"],
+   [401,2,"S45"],
+   [410,2,"S46"],
+   [419,2,"S47"],
+   [428,2,"S48"],
+   [437,2,"S49"],
+   [446,2,"S50"],
+   [455,2,"S51"],
+   [464,2,"S52"],
+   [473,2,"S53"],
+   [482,2,"S54"],
+   [491,2,"S55"],
+   [500,2,"S56"],
+   [509,2,"S57"],
+   [518,2,"S58"],
+   [527,2,"S59"],
+   [536,2,"S60"],
+   [545,2,"S61"],
+   [554,2,"S62"],
+   [563,2,"S63"],
+   [572,2,"S64"],
+   [581,2,"S65"],
+   [590,2,"S66"],
+   [599,2,"S67"],
+   [608,2,"S68"],
+   [617,2,"S69"],
+   [626,2,"S70"],
+   [635,2,"S71"],
+   [644,2,"S72"],
+   [653,2,"S73"],
+   [662,2,"S74"],
+   [671,2,"S75"],
+   [680,2,"S76"],
+   [689,2,"S77"],
+   [698,2,"S78"],
+   [707,2,"S79"],
+   [716,2,"S80"],
+   [725,2,"S81"],
+   [734,2,"S82"],
+   [743,2,"S83"],
+   [752,2,"S84"],
+   [761,2,"S85"],
+   [770,2,"S86"],
+   [779,2,"S87"],
+   [788,2,"S88"],
+   [797,2,"S89"],
+   [806,2,"S90"],
+   [815,2,"S91"],
+   [824,2,"S92"],
+   [833,2,"S93"],
+   [842,2,"S94"],
+   [851,2,"S95"],
+   [860,2,"S96"],
+   [869,2,"S98"],
+   [878,2,"S99"],
+   [887,2,"S100"],
+   [896,2,"S101"],
+   [905,2,"S102"],
+   [914,2,"S103"],
+   [923,2,"S104"],
+   [932,2,"S97"],
+   [941,2,"S110"],
+   [950,2,"S111"],
+   [959,2,"S112"],
+   [968,2,"S113"],
+   [977,2,"S114"],
+   [989,2,"S14606"],
+   [998,2,"S14618"],
+   [1007,2,"S14619"],
+   [1016,2,"S17430"],
+   [1025,2,"S17431"],
+   [1034,2,"S17432"],
+   [1043,2,"S17433"],
+   [1052,2,"S17434"],
+   [1061,2,"S17435"],
+   [1070,2,"S17436"],
+   [1079,2,"S17437"],
+   [1088,2,"S17438"],
+   [1097,2,"S17439"],
+   [1106,2,"S17440"],
+   [1115,2,"S17441"],
+   [1124,2,"S17442"],
+   [1133,2,"S17443"],
+   [1142,2,"S17444"],
+   [1151,2,"S17445"],
+   [1160,2,"S17446"],
+   [1169,2,"S17447"]
+  ]},
+  {"file":
+   "terms-and-ownership.md",
+   "hash":"39d8579fc0",
+   "tags":[
+   "client","higgsfield","outputs","trains","terms","content",
+   "commercial","file"
+  ],"sections":[
+   [1,1,"Terms and ownership"],
+   [10,2,"Ownership and commercial use"],
+   [29,2,"What the user warrants"],
+   [40,2,"Training and data"],
+   [59,2,"Content marks and provenance"],
+   [74,2,"Moderation and conduct"],
+   [85,2,"Finding, 2026-12-10: two readings to put to the owner (…"],
+   [115,2,"Licence check on every supplied photograph and badge"],
+   [133,2,"What to do for a client"],
+   [143,2,"Traps"],
+   [155,2,"Choosing"]
+  ]},
+  {"file":
+   "uae-use.md",
+   "hash":"75de93f051",
+   "tags":[
+   "real","arabic","generation","person","scenes","client's","compliance",
+   "default"
+  ],"sections":[
+   [1,1,"Higgsfield in the UAE"],
+   [11,2,"Arabic"],
+   [24,2,"People and likeness"],
+   [41,2,"Places and symbols"],
+   [51,2,"Calendar"],
+   [58,2,"Regulated sectors"],
+   [73,2,"AI disclosure and data"],
+   [81,2,"Failure modes"],
+   [89,2,"Choosing"]
+  ]},
+  {"file":
+   "wan-and-happy-horse.md",
+   "hash":"62be3c8c7a",
+   "tags":[
+   "happy","prompt","image","prime","default","ratio","reference","audio"
+  ],"sections":[
+   [1,1,"Wan and Happy Horse"],
+   [14,2,"Wan 3.0 and Wan 3.0 Prime"],
+   [36,2,"Happy Wan and Happy Wan Prime"],
+   [66,2,"Wan 2.7"],
+   [78,2,"Wan 2.6"],
+   [88,2,"Happy Horse 1.0 and HappyHorse 1.1"],
+   [100,2,"Choosing"],
+   [111,2,"Craft and failure modes"]
+  ]},
+  {"file":
+   "webhooks-and-sdk.md",
+   "hash":"90376e9b7e",
+   "tags":[
+   "deliveries","request","secret","webhooks","clients","polling",
+   "subscribe","body"
+  ],"sections":[
+   [1,1,"Webhooks and SDKs"],
+   [8,2,"Webhooks"],
+   [37,3,"Steps to wire one"],
+   [45,2,"Official clients"],
+   [57,2,"More read on 2026-12-14 [S14618]"],
+   [72,2,"Choosing"],
+   [88,2,"Failure modes"]
+  ]}
+ ]}
+]}

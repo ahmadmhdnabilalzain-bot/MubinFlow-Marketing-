@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingOrderId } from "./marketing-order-id";
 import { MarketingClientId } from "./marketing-product-ids";
 
 /** A client's number, as people read it: `C-0042`. */
@@ -70,8 +71,9 @@ export const MarketingJob = z.strictObject({
   /** The kind of work, as the folder is named: `website`. */
   kind: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/),
   title: text(1, 80),
-  /** The service order this job is, when it is one. */
-  order: MarketingId.optional(),
+  /** The order this job is, when it is one: a sign-up order or a
+   * service order (LEDGER 4lt); payment is by this id. */
+  order: MarketingOrderId.optional(),
   openedBy: MarketingJobBy,
   openedAt: Timestamp,
 });
@@ -82,7 +84,7 @@ export const MarketingJobEventKind = z.enum([
   "opened", "step-started", "point-raised", "point-answered",
   "point-closed", "step-closed", "version-saved", "order-file", "review-filed",
   "test-run", "cost", "sign-off", "client-approval", "delivered",
-  "closed",
+  "hosting-recorded", "adjustment", "live-check", "closed",
 ]);
 export type MarketingJobEventKind = z.infer<typeof MarketingJobEventKind>;
 
@@ -147,6 +149,31 @@ export const MarketingStepRecord = z.strictObject({
   returns: z.number().int().min(0),
   decidedBy: z.enum(["signer", "signer-lead", "owner"]).nullable(),
   done: z.boolean(),
+  /** The business read the agent worked from (LEDGER 4jz). */
+  businessRead: z.strictObject({
+    file: text(1, 200),
+    version: z.number().int().min(1),
+    writtenBy: text(1, 80),
+    signedBy: text(1, 80),
+  }).optional(),
+  /** A recommendation and the agent that gave it, never the lead
+   * (LEDGER 4ka). */
+  recommendation: text(1, 400).optional(),
+  recommendedBy: text(1, 80).optional(),
+  /** The gemini-review file behind a creative judgement (LEDGER 4kc). */
+  judgement: z.enum(["route", "picture", "render", "film", "sound",
+    "web"]).optional(),
+  reviewFile: text(1, 200).optional(),
+  /** Patch rounds, and the flag once there are more than two (4it). */
+  patches: z.array(z.strictObject({ round: z.number().int().min(1),
+    what: text(1, 300) })).max(20).optional(),
+  patchFlagged: z.boolean().optional(),
+  /** Questions sent to the owner, and those refused as a copy or
+   * design choice (LEDGER 4ik). */
+  ownerQuestions: z.array(z.strictObject({ text: text(1, 300),
+    kind: text(1, 40) })).max(20).optional(),
+  flaggedQuestions: z.array(z.strictObject({ text: text(1, 300),
+    kind: text(1, 40) })).max(20).optional(),
 }).superRefine((r, ctx) => {
   const blocking = r.points.some((p) => p.kind === "blocking"
     && p.status !== "closed");
@@ -213,4 +240,7 @@ export type MarketingJobTest = z.infer<typeof MarketingJobTest>;
 export const MARKETING_JOB_COLLECTIONS = [
   "order-file", "service-order", "task", "agent-run", "document", "media-asset",
   "cost-entry", "step-record", "job-review", "job-test",
+  "job-hosting", "job-adjustment", "job-approval", "job-live-check",
+  "job-grant", "job-dns-change", "job-floor",
+  "adjust-chat", "guide-task", "job-change-order",
 ] as const;

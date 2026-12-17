@@ -74,7 +74,7 @@ exists; the platform's safe zone from
 11. Before the caption layer is handed on: run
     [caption check](../checklists/caption-check.md) items 11 to 14 and 22.
     Spell the automated render check out: render each Arabic line; OCR
-    round trip against the approved string; Gemini read-back of the
+    round trip against the approved string; Claude Opus read-back of the
     render; attested-usage sheet. A mismatch is a fail, never "a person
     looked".
     - Digits: one digit family per film; Arabic number runs isolated; no

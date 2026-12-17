@@ -22,8 +22,8 @@
       "rightsLine": {"$ref": "#/$defs/__schema28"},
       "culturalLine": {"$ref": "#/$defs/__schema29"},
       "releaseScorecard": {"$ref": "#/$defs/__schema30"},
-      "criticalFailuresChecked": {"$ref": "#/$defs/__schema31"},
-      "finalWatch": {"$ref": "#/$defs/__schema32"}
+      "criticalFailuresChecked": {"$ref": "#/$defs/__schema32"},
+      "finalWatch": {"$ref": "#/$defs/__schema33"}
     },
     "required": [
       "decision",
@@ -310,7 +310,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -329,6 +334,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",
@@ -767,13 +773,25 @@
                   "additionalProperties": false
                 }
               },
+              "references": {
+                "minItems": 5,
+                "maxItems": 5,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema31"}
+              },
               "feedersNotScored": {
                 "type": "array",
                 "items": {"type": "string", "minLength": 1, "maxLength": 300}
               },
               "total": {"type": "number", "minimum": 0, "maximum": 100}
             },
-            "required": ["passMark", "areas", "feedersNotScored", "total"],
+            "required": [
+              "passMark",
+              "areas",
+              "references",
+              "feedersNotScored",
+              "total"
+            ],
             "additionalProperties": false
           },
           {
@@ -791,6 +809,15 @@
         ]
       },
       "__schema31": {
+        "type": "object",
+        "properties": {
+          "company": {"type": "string", "minLength": 1, "maxLength": 160},
+          "comparison": {"type": "string", "minLength": 1, "maxLength": 400}
+        },
+        "required": ["company", "comparison"],
+        "additionalProperties": false
+      },
+      "__schema32": {
         "anyOf": [
           {
             "type": "object",
@@ -843,7 +870,7 @@
           }
         ]
       },
-      "__schema32": {
+      "__schema33": {
         "anyOf": [
           {
             "type": "object",

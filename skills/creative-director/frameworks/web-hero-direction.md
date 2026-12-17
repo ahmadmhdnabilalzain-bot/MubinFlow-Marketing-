@@ -73,6 +73,9 @@ button has failed its job.
 
 ## What to check in a still concept
 
+- Does it fit before it differs? A software hero keeps the product: the
+  real interface is the picture. A hero "free of references" is allowed
+  only if the product stays: at least three of five concepts show it.
 - Is it a hero, or a poster? A hero is composed for words, not for
   itself.
 - Is readable text inside the picture right and needed? Interface text

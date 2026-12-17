@@ -22,8 +22,9 @@ What each word promises, and the evidence you hold for it:
   line, named in `purpose`.
 - colours: the palette is the brand's, as hex and words in the prompt.
   Evidence: the `brand-guidelines` version.
-- words: no lettering, logo or Arabic text is asked of the model.
-  Evidence: the renderer lays the words.
+- words: no lettering, logo or Arabic text is asked of the model; a
+  website picture may carry a decorative word, listed and spelling-
+  checked. Evidence: the renderer lays the words, or the word list.
 - sizes: the shape, size or length is the platform's. Evidence: the
   `size` or `seconds` setting.
 - rights: every face, voice, product and place has a licence or

@@ -64,7 +64,7 @@ reads counts thinking in the output estimate.
 
 ## Traps
 
-- Reading a multiplier from one model and applying it to another:
+- Reading a price multiplier from one model and applying it to another:
   the hit multiplier differs by model.
 - Counting tokens with an older tokenizer: add 30% if unsure
   [S10401] and say so.

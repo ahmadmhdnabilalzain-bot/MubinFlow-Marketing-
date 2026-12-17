@@ -1,0 +1,65 @@
+{"pack":"external/product-launch-motion","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"3280d22cdf",
+   "tags":[
+   "read","database","line","note","because","bracketed","file","licence"
+  ],"sections":[
+   [1,1,"Provenance: product-launch-motion"],
+   [12,2,"What was changed, and why"],
+   [26,2,"What was left out"],
+   [32,2,"Notes"],
+   [36,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"7045246366",
+   "tags":[
+   "beat","cursor","every","motion","never","rendered","springs","brand"
+  ],"sections":[
+   [6,1,"Motion design launch videos"],
+   [15,2,"The stance: you are the director"],
+   [30,2,"Non-negotiable motion rules"],
+   [61,2,"Look"],
+   [69,2,"Content"],
+   [79,2,"Process"],
+   [103,2,"Gotchas that cost hours"],
+   [113,2,"Output"]
+  ]}
+ ]},
+ {"dir":"references","files":[
+  {"file":
+   "prompts.md",
+   "hash":"88ca5d1c5d",
+   "tags":[
+   "like","want","real","video","every","launch","beat","cheerful"
+  ],"sections":[
+   [1,1,"Chan's prompts, verbatim and in order"],
+   [8,2,"1. The brief (first message)"],
+   [28,2,"2. Build it — one shape, no cuts"],
+   [36,2,"3. Be creative — a launch video in the brand design"],
+   [43,2,"4. Review of v1 — original content, real data, no star …"],
+   [61,2,"5. This skill"],
+   [69,2,"Standing working agreements that applied throughout"]
+  ]},
+  {"file":
+   "technique.md",
+   "hash":"d3d0b45f88",
+   "tags":[
+   "springs","cursor","films","return","cheerful-motion","code","math",
+   "peaks"
+  ],"sections":[
+   [1,1,"Technique: how the films are built"],
+   [9,2,"Pure time"],
+   [16,2,"Springs"],
+   [34,2,"Content swap with blur"],
+   [45,2,"Edge-split stretch (toggle knob, tab indicator)"],
+   [53,2,"Cursor"],
+   [63,2,"Odometer (real numbers)"],
+   [70,2,"Audio"],
+   [83,2,"Render"],
+   [92,2,"QA"]
+  ]}
+ ]}
+]}

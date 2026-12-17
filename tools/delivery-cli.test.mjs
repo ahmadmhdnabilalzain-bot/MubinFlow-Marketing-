@@ -1,0 +1,108 @@
+// The delivery end on the command line (LEDGER 4lo, 4lc): hosting,
+// adjustments, approval and the live check call the packages' own
+// functions, and the website launch stays refused until all three
+// records exist. Each rule here fails when it is broken.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { verdictFile } from './lib/floor-testkit.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const tool = path.join(root, 'tools', 'visual-flow.mjs');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-cli-'));
+const order = path.join(tmp, 'order.json');
+const run = (args) => {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', tool, ...args],
+    { cwd: root, encoding: 'utf8' });
+  return r.stdout + r.stderr;
+};
+const put = (name, v) => {
+  const f = path.join(tmp, name);
+  fs.writeFileSync(f, JSON.stringify(v));
+  return f;
+};
+
+const SIGNED = 'website-copy,website-visuals,website-design,'
+  + 'measurement-plan,website-brief,website-motion-choice';
+function buildDoc() {
+  const f = path.join(tmp, 'build-doc.json');
+  spawnSync(process.execPath, ['--import', 'tsx', '-e', `import('${
+    root}/packages/contract/tests/marketing-fixture.ts').then((m) => {
+    const d = m.loadFixture('website-build');
+    return import('node:fs').then((fs) => fs.writeFileSync('${f}',
+      JSON.stringify({ envelope: d.envelope, body: d.body })));
+  })`], { cwd: root });
+  return f;
+}
+
+test('our own site opens a job; launch lists every open record', () => {
+  const brief = path.join(tmp, 'brief.md');
+  fs.writeFileSync(brief, '# the lead\'s written brief');
+  run(['init', order, '--job', 'agency-only', '--stand-in', brief,
+    '--client', 'ownsite', '--signed', SIGNED]);
+  const rec = put('rec.json', { role: 'web-developer', kind: 'make' });
+  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+    /FILED the build as .*website-build.*v2/);
+  const out = run(['launch', order]);
+  assert.match(out, /OPEN no hosting record/);
+  assert.match(out, /OPEN the client has not approved/);
+  assert.match(out, /OPEN the site was not checked live/);
+});
+
+test('hosting: none yet shows the steps, a named host needs a domain', () => {
+  const none = run(['hosting', order, put('h1.json',
+    { host: 'none-yet', registrar: '', dnsHolder: 'unknown' })]);
+  assert.match(none, /RECORDED hosting none-yet/);
+  assert.match(none, /STEP Pick a registrar/);
+  assert.match(run(['hosting', order, put('h2.json', { host: 'cloudflare',
+    registrar: 'Cloudflare', dnsHolder: 'cloudflare' })]),
+  /REFUSED name the domain/);
+  assert.match(run(['launch', order]), /OPEN no domain and host recorded/);
+  assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
+    registrar: 'Cloudflare', domain: 'mubinflow.example',
+    dnsHolder: 'cloudflare' })]),
+  /RECORDED hosting cloudflare\nNEXT no guide yet: give --ip and --cname/);
+  assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
+});
+
+test('an adjustment is recorded, one round at a time', () => {
+  assert.match(run(['adjust', order, put('a1.json',
+    { request: 'Make the phone number larger' })]),
+  /RECORDED adjustment round 1/);
+  assert.match(run(['adjust', order, put('a2.json',
+    { request: 'And the address' })]), /REFUSED the last change/);
+  assert.match(run(['launch', order]), /OPEN adjustment round 1 is not done/);
+  assert.match(run(['adjust', order, put('a3.json',
+    { round: 1, change: 'Larger phone number' })]),
+  /RECORDED round 1 done/);
+  assert.doesNotMatch(run(['launch', order]), /round 1 is not done/);
+});
+
+test('a failed live check is filed and keeps the launch refused', () => {
+  const pages = path.join(tmp, 'pages');
+  fs.mkdirSync(pages);
+  fs.writeFileSync(path.join(pages, 'index.html'), '<h1>Home</h1>');
+  assert.match(run(['approve', order, '--version', '1']),
+    /REFUSED floor gate: v1 has no passing floor verdict/);
+  for (const v of [1, 2]) {
+    assert.match(run(['floor', order, verdictFile(tmp, `f${v}.json`,
+      { kind: 'page', subject: `v${v}`, ours: 8 })]),
+    /RECORDED floor page v\d round 1: pass/);
+  }
+  assert.match(run(['approve', order, '--version', '1']),
+    /RECORDED approval of version 1/);
+  assert.match(run(['launch', order]),
+    /OPEN the client approved version 1, the build is at version 2/);
+  assert.match(run(['approve', order, '--version', '2']),
+    /RECORDED approval of version 2/);
+  const out = run(['live-check', order, '--domain', 'nowhere.invalid',
+    '--points-at', '198.51.100.7', '--pages-dir', pages,
+    '--version', '2']);
+  assert.match(out, /NOT LIVE nowhere.invalid/);
+  assert.match(out, /RECORDED the live check/);
+  assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
+});

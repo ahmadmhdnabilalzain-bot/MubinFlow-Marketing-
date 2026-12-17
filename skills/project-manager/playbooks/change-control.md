@@ -67,9 +67,9 @@ was told.
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
 - Revisions: one free revision with clear, workable feedback; a
-  rework or a new direction is a change order at sheet x 5, paid first
+  rework or a new direction is a change order at the owner's price, paid first
   (4ea). Work that spends starts only after payment.
-- The second revision round on one asset: a change order at sheet x 5,
+- The second revision round on one asset: a change order at the owner's price,
   paid first (4ea); one free revision is all the price includes.
 - Urgent client request on the critical path: do it only with the
   trade-off agreed; urgency does not remove cost.
@@ -121,7 +121,7 @@ Work item by item:
 3. Work the agency did wrongly is remade at the agency's cost.
 4. A first clear revision is free, on the agency, with no line on the
    quote. A new direction or a second revision is a change order at
-   cost sheet x 5, paid first (4gg, 4ea).
+   the owner's fixed price, paid first (4gg, 4ea).
 5. Answer in one reply that lists each item and its treatment.
 
 Worked case: [Fujairah batch](
@@ -162,8 +162,9 @@ Pick the response to a change by what the client's reason needs
   not the others: Telling the client early alarms them for nothing.
 - **Moves a committed date or spend**: Major: costed options to the client.
   Why not the others: Absorbing it silently spends the buffer.
-- **New direction on an approved asset**: Change order at sheet x 5, paid
-  first. Why not the others: Free rework teaches the client the price is soft.
+- **New direction on an approved asset**: Change order at the owner's price,
+  paid first. Why not the others: Free rework teaches the client the price is
+  soft.
 
 - Compress fits a client with an event date. It does not fit a client
   who only wants it sooner: ask for the reason first.

@@ -194,7 +194,7 @@ Worked example (frames 0 to 89):
 ## text-mask
 
 Use for: Giant letters filled with the picture: footage or a photograph shows
-through the words, over a dimming plate.
+through the words. No plate is laid on the picture.
 Never for: Small or thin type (the picture breaks the letter edge: use 200 px
 or more and a bold weight); Arabic split into letters; body copy.
 Languages: en and ar.
@@ -206,9 +206,6 @@ Properties:
 - `size` (number, 200 to 700, default 360): Pixels at the Latin scale, fitted
   to the safe width.
 - `y` (number, 0 to 1, default 0.5): Vertical centre in the safe zone, 0 to 1.
-- `plate` (colour #rrggbb, default "#000000"): Colour of the plate that dims
-  what is behind.
-- `plateOpacity` (number, 0 to 1, default 0.55): Opacity of the plate.
 - `reveal` (whole number, 1 to 90, default 20): Frames the letters take to
   open from the bottom.
 - `exitFrames` (whole number, 0 to 60, default 0): Frames of fade at the clip

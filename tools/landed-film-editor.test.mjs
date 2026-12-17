@@ -184,17 +184,21 @@ test('safe-names: Arabic letters, long names and clashes', () => {
   assert.ok(rows[2].delivered.endsWith('.mov'));
 });
 
-test('change-order: x5, 1/0.9 on generation, pass-through at cost', () => {
+test('change-order: the owner\'s price, 1/0.9 on generation cost, '
+  + 'pass-through at cost', () => {
   const r = order.order({ due: '2026-12-24', today: '2026-12-14',
-    prepDays: 3, lines: [
+    prepDays: 3, price: 120, lines: [
       { name: 'gen', kind: 'generation', unit: 0.9, qty: 4 },
       { name: 'edit', kind: 'cost', unit: 10, qty: 2 },
       { name: 'licence', kind: 'passthrough', unit: 50, qty: 1 }] });
   assert.equal(r.lines[0].cost, 4);
-  assert.equal(r.lines[0].price, 20);
-  assert.equal(r.lines[1].price, 100);
+  assert.equal(r.lines[0].price, 0);
+  assert.equal(r.lines[1].price, 0);
   assert.equal(r.lines[2].price, 50);
+  assert.equal(r.price, 120);
   assert.equal(r.total, 170);
+  assert.throws(() => order.order({ due: '2026-12-24', today: '2026-12-14',
+    lines: [] }), /no price: the owner sets it/);
   assert.equal(r.date.latest, '2026-12-19');
   assert.equal(r.date.met, true);
 });

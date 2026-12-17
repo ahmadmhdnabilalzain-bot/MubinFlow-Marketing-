@@ -1,0 +1,3617 @@
+{"pack":"taste","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"506a2c47f0",
+   "tags":[
+   "read","work","judges","arabic","making","slop","idea","design"
+  ],"sections":[
+   [17,1,"Taste (shared pack)"],
+   [26,2,"How to use it"],
+   [35,2,"Operating principles"],
+   [55,2,"Definition of done"],
+   [64,2,"Router"],
+   [92,2,"Studied library"],
+   [110,2,"Routing from agents"]
+  ]},
+  {"file":
+   "ai-tells.md",
+   "hash":"1b8c90f55a",
+   "tags":[
+   "line","arabic","english","signs","word","three","every","copy"
+  ],"sections":[
+   [1,1,"AI tells: the signs of machine-written copy"],
+   [20,2,"How to judge"],
+   [46,2,"The families"],
+   [52,3,"1. Importance with nothing behind it"],
+   [65,3,"2. Arguing with nobody"],
+   [77,3,"3. Counting to three"],
+   [90,3,"4. Dodging the plain verb"],
+   [102,3,"5. Authority on loan"],
+   [112,3,"6. The template shows"],
+   [133,3,"7. One rhythm from start to end"],
+   [144,3,"8. Feelings named, questions for hype"],
+   [155,3,"9. Talking to the person who asked"],
+   [168,3,"10. Arabic that was English first"],
+   [194,3,"11. Filler, hedges and borrowed gravity"],
+   [249,2,"The verdict"],
+   [272,2,"When a sign stays"],
+   [284,2,"Failure modes"]
+  ]},
+  {"file":
+   "award-principles.md",
+   "hash":"cd47ae4411",
+   "tags":[
+   "ideas","work","test","craft","awards","brief","client","judged"
+  ],"sections":[
+   [1,1,"Principles from award-winning work"],
+   [8,2,"1. Idea first, craft carries it"],
+   [14,2,"2. An answer to a real brief"],
+   [21,2,"3. A human truth, plainly seen"],
+   [26,2,"4. Ownable"],
+   [30,2,"5. One thing, done fully"],
+   [35,2,"6. Restraint"],
+   [40,2,"7. It travels"],
+   [45,2,"8. Courage within the client's limits"],
+   [50,2,"9. AI used for an idea, not as the idea"],
+   [57,2,"Failure modes"],
+   [63,2,"Choosing"]
+  ]},
+  {"file":
+   "benchmark.md",
+   "hash":"b5797498c2",
+   "tags":[
+   "category","benchmark","common","gulf","work","cent","done","lines"
+  ],"sections":[
+   [1,1,"The category-benchmark method"],
+   [7,2,"Steps"],
+   [27,2,"Worked mini-example (Wadi Charge, fictional)"],
+   [34,2,"Rules"],
+   [42,2,"Failure modes"],
+   [49,2,"The minimum standard from 25 reference accounts"],
+   [68,2,"Why this step is ours"],
+   [74,2,"Choosing"]
+  ]},
+  {"file":
+   "defaults.md",
+   "hash":"5e3ca31cb5",
+   "tags":[
+   "library","defaults","reason","logo","clients","lines","name","social"
+  ],"sections":[
+   [1,1,"Defaults: name the obvious choice, then leave it for a …"],
+   [12,2,"The habit"],
+   [29,2,"How to tell you are holding a default"],
+   [42,2,"What counts as a reason"],
+   [60,2,"The defaults, by kind of work"],
+   [67,3,"Logo"],
+   [97,3,"Website"],
+   [127,3,"Social post"],
+   [157,3,"Brochure, profile and report"],
+   [184,3,"Film"],
+   [204,3,"Copy"],
+   [223,2,"The moves log"],
+   [250,2,"Escapes that have already become defaults"],
+   [264,2,"When the default is right"],
+   [273,2,"Failure modes"]
+  ]},
+  {"file":
+   "great-hook-script-story.md",
+   "hash":"567a4b8461",
+   "tags":[
+   "seconds","judgment","brands","story","first","read","tests","weak"
+  ],"sections":[
+   [1,1,"Great work: hook, script, story (and the weak signs)"],
+   [14,2,"1. The hook: weak signs"],
+   [46,2,"2. The script: weak signs"],
+   [69,2,"3. The story: weak signs"],
+   [90,2,"4. Quick test"],
+   [96,2,"Choosing"]
+  ]},
+  {"file":
+   "great-visual.md",
+   "hash":"4a0ea51274",
+   "tags":[
+   "every","idea","shot","signs","sound","brands","colour","first"
+  ],"sections":[
+   [1,1,"Great work: design, picture, film, colour, sound"],
+   [6,2,"1. Design"],
+   [23,2,"2. Photo and AI picture"],
+   [39,2,"3. Film and edit"],
+   [53,2,"4. Colour"],
+   [63,2,"5. Sound and voice"],
+   [75,2,"Quick test"],
+   [80,2,"Choosing"]
+  ]},
+  {"file":
+   "great-words.md",
+   "hash":"c6af73f6d8",
+   "tags":[
+   "idea","test","line","sign","arabic","first","post","brands"
+  ],"sections":[
+   [1,1,"Great work: idea, English, Arabic, social post"],
+   [8,2,"1. The idea"],
+   [28,2,"2. English copy"],
+   [43,2,"3. Arabic copy"],
+   [62,2,"4. The social post"],
+   [83,2,"Quick test"],
+   [88,2,"Choosing"]
+  ]},
+  {"file":
+   "gulf-cliches.md",
+   "hash":"c23ea819fe",
+   "tags":[
+   "clichés","idea","real","gulf","product","skyline","work","audience"
+  ],"sections":[
+   [1,1,"Gulf clichés and what leading work does instead"],
+   [8,2,"The list"],
+   [33,2,"When a cliché is right"],
+   [39,2,"Respect checks"],
+   [46,2,"Failure modes"],
+   [52,2,"Choosing"]
+  ]},
+  {"file":
+   "routine.md",
+   "hash":"903cad6112",
+   "tags":[
+   "done","route","benchmark","three","steps","idea","slop","tells"
+  ],"sections":[
+   [1,1,"The routine"],
+   [6,2,"1. Benchmark (15 minutes of work, not of prose)"],
+   [13,2,"2. Many routes"],
+   [19,2,"3. Kill the first obvious route"],
+   [25,2,"4. Score each route against the benchmark"],
+   [31,2,"5. Push the best"],
+   [38,2,"6. Make it, then strip the slop"],
+   [43,2,"7. Cold re-read (never the author)"],
+   [50,2,"8. Score and hand off"],
+   [56,2,"When the routine is too heavy"],
+   [61,2,"Failure modes"],
+   [71,2,"Choosing"]
+  ]},
+  {"file":
+   "score-sheet.md",
+   "hash":"76cb78fdcf",
+   "tags":[
+   "line","scored","piece","score","pass","sheet","benchmark","brand"
+  ],"sections":[
+   [1,1,"Score sheet"],
+   [8,2,"Lines"],
+   [38,2,"Pass mark"],
+   [45,2,"Process"],
+   [53,2,"Record"],
+   [63,2,"Failure modes"],
+   [73,2,"Choosing"]
+  ]},
+  {"file":
+   "slop-arabic.md",
+   "hash":"1affca3e35",
+   "tags":[
+   "tells","arabic","check","words","attested-usage","gulf","line",
+   "brief"
+  ],"sections":[
+   [1,1,"Arabic writing slop"],
+   [10,2,"Register"],
+   [22,2,"Calques and translated idioms"],
+   [34,2,"Over-vowelling and diacritics"],
+   [41,2,"Rhythm and shape"],
+   [50,2,"Typography and mixing scripts"],
+   [58,2,"Cultural check"],
+   [65,2,"The attested-usage note"],
+   [74,2,"Failure modes"],
+   [84,2,"Choosing"]
+  ]},
+  {"file":
+   "slop-design-sound.md",
+   "hash":"8d1a4eb1e4",
+   "tags":[
+   "tell","voice","every","music","arabic","cards","check","design"
+  ],"sections":[
+   [1,1,"Design and sound slop"],
+   [3,2,"Design"],
+   [35,2,"Sound, music and voice"],
+   [54,2,"Failure modes"],
+   [61,2,"Choosing"]
+  ]},
+  {"file":
+   "slop-english.md",
+   "hash":"4794cb367d",
+   "tags":[
+   "tell","every","list","name","line","reader","editing","fact"
+  ],"sections":[
+   [1,1,"English writing slop"],
+   [9,2,"Staging instead of stating"],
+   [23,2,"Rhythm by rule"],
+   [36,2,"Inflation and borrowed authority"],
+   [54,2,"Formatting by rule"],
+   [62,2,"Leftovers"],
+   [72,2,"Wrong reader"],
+   [77,2,"Brand voice check"],
+   [83,2,"When not to edit"],
+   [88,2,"Failure modes"],
+   [95,2,"Choosing"]
+  ]},
+  {"file":
+   "slop-picture-film.md",
+   "hash":"77226f2034",
+   "tags":[
+   "tells","frame","every","hands","method","models","first","grade"
+  ],"sections":[
+   [1,1,"Picture and film slop"],
+   [9,2,"Stills"],
+   [32,2,"Clips"],
+   [46,2,"Edit and grade"],
+   [55,2,"Review method"],
+   [65,2,"Failure modes"],
+   [73,2,"Choosing"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"de01ec517c",
+   "tags":[
+   "supports","https","published","publisher","retrieved","tier","title",
+   "skill"
+  ],"sections":[
+   [1,1,"Sources"],
+   [6,2,"S1"],
+   [16,2,"S2"],
+   [25,2,"S3"],
+   [33,2,"S4"],
+   [41,2,"S5"],
+   [49,2,"S6"],
+   [57,2,"S7"],
+   [65,2,"S8"],
+   [73,2,"S9"],
+   [81,2,"S10"],
+   [89,2,"S11"],
+   [97,2,"S12"],
+   [107,2,"S13"],
+   [119,2,"S14710"],
+   [130,2,"S14711"],
+   [141,2,"S14712"]
+  ]}
+ ]},
+ {"dir":"library/cards","files":[
+  {"file":
+   "aka-hair.md",
+   "hash":"cd94a4b628",
+   "tags":[
+   "cards","hair","white","appointment","salon","business","clients",
+   "grey"
+  ],"sections":[
+   [1,1,"ÅKA Hair: a line-drawn barber pole on white"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "black-sheep-studio.md",
+   "hash":"22ea34a803",
+   "tags":[
+   "cards","print","deeply","sheep","black","coloured","edges",
+   "impression"
+  ],"sections":[
+   [1,1,"Black Sheep: the outline of a sheep, deeply pressed"],
+   [14,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [44,2,"What a weak version does instead"],
+   [49,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "broadview-hotel.md",
+   "hash":"1ed0b96b40",
+   "tags":[
+   "cards","hotel","black","square","words","coasters","date","name"
+  ],"sections":[
+   [1,1,"The Broadview Hotel: square, green and loud"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "capt.md",
+   "hash":"a9388033bc",
+   "tags":[
+   "start-up","small","suits","brands","button","like","link","product"
+  ],"sections":[
+   [1,1,"Capt: the record button"],
+   [12,2,"What you see"],
+   [21,2,"The idea"],
+   [25,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "cooke-curtis.md",
+   "hash":"37fc788aba",
+   "tags":[
+   "black","name","agent","bars","cards","firm","rule","letters"
+  ],"sections":[
+   [1,1,"Cooke Curtis & Co: a name taken apart"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"What a weak version does instead"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "different-beast.md",
+   "hash":"703e52a1a5",
+   "tags":[
+   "coloured","grey","studio","back","idea","neon","printed","suits"
+  ],"sections":[
+   [1,1,"Different Beast: neon front, grey back"],
+   [14,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [41,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "doctors-studio.md",
+   "hash":"9ba69711ee",
+   "tags":[
+   "card","appointment","clinic","patients","line","rounded","colour",
+   "skin"
+  ],"sections":[
+   [1,1,"The Doctor's Studio: skin-tone appointment card"],
+   [13,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "echo-capital.md",
+   "hash":"4f85e1004b",
+   "tags":[
+   "fronts","firm","grey","pattern","backs","cards","side","investment"
+  ],"sections":[
+   [1,1,"Echo Capital: pattern fronts, plain backs"],
+   [12,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "elegante-press.md",
+   "hash":"63e72fb074",
+   "tags":[
+   "shows","suits","card","fine","labels","paper","printer","band"
+  ],"sections":[
+   [1,1,"Elegante Press: the printer's showpiece"],
+   [14,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [44,2,"What a weak version does instead"],
+   [49,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "erik-penser-bank.md",
+   "hash":"9ddb4b8eba",
+   "tags":[
+   "bank","clients","line","card","centred","name","private","monogram"
+  ],"sections":[
+   [1,1,"Erik Penser Bank: a monogram and a quiet white card"],
+   [12,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [45,2,"What a weak version does instead"],
+   [50,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "fox-real-estate.md",
+   "hash":"47cc0b94ae",
+   "tags":[
+   "agent","foil","name","agency","hunt","idea","lines","side"
+  ],"sections":[
+   [1,1,"Fox Real Estate: \"The hunt is over.\""],
+   [13,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [45,2,"What a weak version does instead"],
+   [50,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "fracas.md",
+   "hash":"9188b868d6",
+   "tags":[
+   "productions","suits","front","light","material","back","business",
+   "card"
+  ],"sections":[
+   [1,1,"Fracas Productions: a hologram and a typewriter"],
+   [14,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "francina-models.md",
+   "hash":"8ead6baacc",
+   "tags":[
+   "cards","models","stroke","agency","black","suits","brush","business"
+  ],"sections":[
+   [1,1,"Francina Models: a stroke of make-up"],
+   [11,2,"What you see"],
+   [21,2,"The idea"],
+   [25,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "full-of-luck-club.md",
+   "hash":"0d78b5dbe4",
+   "tags":[
+   "cards","number","restaurant","suits","weight","gold","scripts",
+   "chinese"
+  ],"sections":[
+   [1,1,"Full of Luck Club: two scripts and a lucky number"],
+   [11,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "golden-hour.md",
+   "hash":"c8bdf92591",
+   "tags":[
+   "card","name","gold","stock","comment","small","suits","business"
+  ],"sections":[
+   [1,1,"The Golden Hour: the name as the material"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-foundry.md",
+   "hash":"97f0c3a7b8",
+   "tags":[
+   "mark","beside","idea","name","suits","cards","foundry","page"
+  ],"sections":[
+   [1,1,"Foundry: a blocky mark, pressed twice"],
+   [15,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [33,2,"Why it sells"],
+   [38,2,"What a weak version does instead"],
+   [42,2,"Lessons for our agent"],
+   [49,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-jumeirah-stationery.md",
+   "hash":"6b7f59bf93",
+   "tags":[
+   "card","name","page","seen","suits","envelope","hotel","letterhead"
+  ],"sections":[
+   [1,1,"Jumeirah: a white set with a woven lining"],
+   [14,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [34,2,"Why it sells"],
+   [39,2,"What a weak version does instead"],
+   [43,2,"Lessons for our agent"],
+   [52,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-nasab.md",
+   "hash":"e0653490fe",
+   "tags":[
+   "name","card","lines","crease","meet","page","suits","arabic"
+  ],"sections":[
+   [1,1,"Nasab: folds pressed into the card"],
+   [15,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [44,2,"Lessons for our agent"],
+   [51,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-national-pavilion-uae.md",
+   "hash":"129f0e27fb",
+   "tags":[
+   "names","arabic","lines","both","right","suits","address","cards"
+  ],"sections":[
+   [1,1,"National Pavilion UAE: both names in relief"],
+   [14,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"How the two scripts are set"],
+   [38,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [49,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-no57.md",
+   "hash":"9ff0342000",
+   "tags":[
+   "bill","card","small","folder","suits","brand","business","café"
+  ],"sections":[
+   [1,1,"No. FiftySeven: the bill is called The Damage"],
+   [14,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [32,2,"Why it sells"],
+   [37,2,"What a weak version does instead"],
+   [41,2,"Lessons for our agent"],
+   [47,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-simply-brazilian.md",
+   "hash":"78695070d7",
+   "tags":[
+   "back","colour","cards","patterns","yellow","suits","coffee","origin"
+  ],"sections":[
+   [1,1,"Simply Brazilian: three patterns, one yellow back"],
+   [14,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [33,2,"Why it sells"],
+   [37,2,"What a weak version does instead"],
+   [41,2,"Lessons for our agent"],
+   [48,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-sole-dxb.md",
+   "hash":"d8fa55720e",
+   "tags":[
+   "brands","name","cards","suits","culture","looks","audience",
+   "business"
+  ],"sections":[
+   [1,1,"Sole DXB: a name struck through"],
+   [14,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [32,2,"Why it sells"],
+   [37,2,"What a weak version does instead"],
+   [41,2,"Lessons for our agent"],
+   [47,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-three-coffee.md",
+   "hash":"e72f6b7dca",
+   "tags":[
+   "three","cards","coffee","colours","code","suits","brand","brown"
+  ],"sections":[
+   [1,1,"Three Coffee: a numeral drawn three ways"],
+   [14,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [44,2,"Lessons for our agent"],
+   [52,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-virgin-megastore.md",
+   "hash":"7c7c9b02e3",
+   "tags":[
+   "idea","suits","white","brand","card","global","gulf","hello"
+  ],"sections":[
+   [1,1,"Virgin Megastore, Gulf: red set (an average one)"],
+   [15,2,"What you see"],
+   [21,2,"The idea"],
+   [25,2,"Why it works"],
+   [30,2,"Why it sells"],
+   [34,2,"What a weak version does instead"],
+   [40,2,"Lessons for our agent"],
+   [48,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-wandersons.md",
+   "hash":"7642bc4f03",
+   "tags":[
+   "card","loyalty","stamp","brand","business","design","drinks","form"
+  ],"sections":[
+   [1,1,"Wandersons: the card is a travel document"],
+   [15,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [44,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-wasl.md",
+   "hash":"2733c07f31",
+   "tags":[
+   "line","arabic","english","pair","address","cards","latin","left"
+  ],"sections":[
+   [1,1,"Wasl: Arabic over English, line by line"],
+   [15,2,"What you see"],
+   [24,2,"The idea"],
+   [28,2,"How the two scripts are set"],
+   [37,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "hatch-coffee.md",
+   "hash":"ff84791afa",
+   "tags":[
+   "card","coffee","bottle","cream","packaging","suits","business","calm"
+  ],"sections":[
+   [1,1,"Hatch: a soft word on cream board"],
+   [12,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [52,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "helvetimart.md",
+   "hash":"d290e087b2",
+   "tags":[
+   "tiles","black","colour","flags","line","suits","branches","cards"
+  ],"sections":[
+   [1,1,"Helvetimart: heraldry as tiles"],
+   [11,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "henshaw-fox.md",
+   "hash":"e07bece3dc",
+   "tags":[
+   "cards","green","colour","agent","against","local","looks","suits"
+  ],"sections":[
+   [1,1,"HenshawFox: one green and a lot of order"],
+   [11,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"0a5be84272",
+   "tags":[
+   "cards","page","scripts","arabic","names","seen","average",
+   "restaurant"
+  ],"sections":[
+   [1,1,"Business cards by business category: studied library"],
+   [11,2,"Where the pieces came from"],
+   [23,2,"The pieces"],
+   [78,2,"Ten patterns that separate the top from the average"],
+   [130,2,"By business category"],
+   [152,2,"What the Gulf and Arabic pieces do well"],
+   [177,2,"Gulf-made cards"],
+   [235,2,"Not captured, or captured and not studied"],
+   [259,2,"Choosing"]
+  ]},
+  {"file":
+   "kisume.md",
+   "hash":"d594a869ae",
+   "tags":[
+   "colours","cards","japanese","restaurant","floors","suits","tiny",
+   "black"
+  ],"sections":[
+   [1,1,"Kisumé: tone-on-tone that moves"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "little-italy-amman.md",
+   "hash":"2d320cce6c",
+   "tags":[
+   "seals","crest","navy","restaurant","script","blind","cards","paper"
+  ],"sections":[
+   [1,1,"Little Italy, Amman: navy, red and a blind crest"],
+   [11,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lov.md",
+   "hash":"afd44fb2ff",
+   "tags":[
+   "name","black","edge","beauty","colour","suits","white","card"
+  ],"sections":[
+   [1,1,"LOV: black, white and a red edge"],
+   [15,2,"What you see"],
+   [24,2,"The idea"],
+   [28,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lux-capital.md",
+   "hash":"3eb5f384a1",
+   "tags":[
+   "edge","white","card","looks","sign","small","capital","grey"
+  ],"sections":[
+   [1,1,"Lux Capital: white card, red edge"],
+   [12,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "marina-cardoso.md",
+   "hash":"6a70da3bae",
+   "tags":[
+   "cards","printed","inks","suits","backs","illustrator","patterns",
+   "shows"
+  ],"sections":[
+   [1,1,"Marina Cardoso: two inks, many cards"],
+   [13,2,"What you see"],
+   [23,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mere.md",
+   "hash":"d87da3123f",
+   "tags":[
+   "gold","pattern","cards","room","suits","white","foil","materials"
+  ],"sections":[
+   [1,1,"Mere: gold pattern, white face"],
+   [12,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "messina-law.md",
+   "hash":"468dd19162",
+   "tags":[
+   "cards","colours","modern","orange","suits","budget","clients",
+   "custom"
+  ],"sections":[
+   [1,1,"Law Office of Matthew Messina: letterpress with charact…"],
+   [15,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "northzone.md",
+   "hash":"7b0cd3304f",
+   "tags":[
+   "cards","fund","line","suits","answered","borrowed","capital",
+   "category"
+  ],"sections":[
+   [1,1,"Northzone: a masthead and a sentence"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [45,2,"What a weak version does instead"],
+   [50,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nota-bene.md",
+   "hash":"1616125aca",
+   "tags":[
+   "colours","cards","stocks","printed","restaurant","suits","textures",
+   "black"
+  ],"sections":[
+   [1,1,"Nota Bene: paper colours and ink textures"],
+   [11,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "omakase-room.md",
+   "hash":"291f0b124e",
+   "tags":[
+   "paper","card","suits","counter","guests","layered","small","tiny"
+  ],"sections":[
+   [1,1,"Omakase Room by Tatsu: a card in a veil"],
+   [12,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "on-rye.md",
+   "hash":"f3152439ad",
+   "tags":[
+   "card","food","logo","photography","sandwich","shop","suits",
+   "appetite"
+  ],"sections":[
+   [1,1,"On Rye: a card you could eat"],
+   [12,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [41,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "oteyza.md",
+   "hash":"2240880f1b",
+   "tags":[
+   "card","clients","suits","black","business","cloth","label","paper"
+  ],"sections":[
+   [1,1,"Oteyza: a card cut like cloth"],
+   [13,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "partick-dental.md",
+   "hash":"a6141f8e02",
+   "tags":[
+   "colour","mark","stocks","dental","white","blue","cards","dyed"
+  ],"sections":[
+   [1,1,"Partick Dental: dyed stocks and one small mark"],
+   [12,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "paulig-kulma.md",
+   "hash":"fe7b2cdeed",
+   "tags":[
+   "cards","icons","coffee","small","tile","black","suits","gradient"
+  ],"sections":[
+   [1,1,"Paulig Kulma: icons, squares and a shimmer"],
+   [13,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [44,2,"What a weak version does instead"],
+   [49,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "philip-attar.md",
+   "hash":"54e0a1c17d",
+   "tags":[
+   "arabic","name","card","sides","suits","designer","emblem","engraved"
+  ],"sections":[
+   [1,1,"Philip Attar: engraved name, blind Arabic mark"],
+   [16,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rock-bushari.md",
+   "hash":"667c3f3fc6",
+   "tags":[
+   "black","foil","name","face","business","card","real","silver"
+  ],"sections":[
+   [1,1,"Bushari: a silver name on black suede"],
+   [16,2,"What you see"],
+   [23,2,"The idea"],
+   [27,2,"Why it works"],
+   [35,2,"Why it sells"],
+   [40,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rock-car-dealer.md",
+   "hash":"a95382aa3e",
+   "tags":[
+   "card","black","corners","dealer","parent","serif","suits","brand"
+  ],"sections":[
+   [1,1,"A car dealer's card: rounded black suede"],
+   [15,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rock-chew.md",
+   "hash":"b48e1a4483",
+   "tags":[
+   "foil","grey","suits","coloured","dark","food","card","carrot"
+  ],"sections":[
+   [1,1,"Chew: grey board and a foil carrot"],
+   [16,2,"What you see"],
+   [24,2,"The idea"],
+   [28,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rock-demir-energy.md",
+   "hash":"ae9f47e110",
+   "tags":[
+   "white","energy","gold","card","foil","clients","idea","green"
+  ],"sections":[
+   [1,1,"Demir Energy: gold and green foil on white"],
+   [16,2,"What you see"],
+   [23,2,"The idea"],
+   [27,2,"Why it works"],
+   [34,2,"Why it sells"],
+   [39,2,"What a weak version does instead"],
+   [45,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rock-woods-strategy.md",
+   "hash":"43e6514f4c",
+   "tags":[
+   "matt","rings","black","raised","business","card","gloss","name"
+  ],"sections":[
+   [1,1,"Woods Strategy Group: tree rings in raised gloss"],
+   [16,2,"What you see"],
+   [25,2,"The idea"],
+   [29,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [44,2,"What a weak version does instead"],
+   [50,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "seegno.md",
+   "hash":"cbf46e4d43",
+   "tags":[
+   "line","name","card","print","black","production","suits","white"
+  ],"sections":[
+   [1,1,"Seegno: black on black, then one clear line"],
+   [16,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "shoparound.md",
+   "hash":"069d1845a5",
+   "tags":[
+   "agency","card","creative","labels","sticker","work","format","idea"
+  ],"sections":[
+   [1,1,"ShopAround: the price sticker as a card"],
+   [13,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [45,2,"What a weak version does instead"],
+   [50,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "stevenson-systems.md",
+   "hash":"da591f57ef",
+   "tags":[
+   "lines","suits","engineering","firm","floor","icons","looks",
+   "technical"
+  ],"sections":[
+   [1,1,"Stevenson Systems: layers of measured space"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [48,2,"Lessons for our agent"],
+   [55,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "stow-brothers.md",
+   "hash":"c3fe4feef3",
+   "tags":[
+   "yellow","edge","agent","stencil","suits","area","cards","client"
+  ],"sections":[
+   [1,1,"The Stow Brothers: stencil and yellow edge"],
+   [11,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [41,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "summerhill-market.md",
+   "hash":"acd38bf527",
+   "tags":[
+   "cards","market","labels","name","price","blue","colours","small"
+  ],"sections":[
+   [1,1,"Summerhill Market: grocery pastels"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [41,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "talor-jorgen.md",
+   "hash":"8311a96b89",
+   "tags":[
+   "coffee","suited","cards","cast","fronts","illustration","backs",
+   "category"
+  ],"sections":[
+   [1,1,"Talor&Jørgen: characters at a party"],
+   [13,2,"What you see"],
+   [22,2,"The idea"],
+   [26,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "varnom-ross.md",
+   "hash":"b213c80858",
+   "tags":[
+   "black","square","suits","white","cards","small","circle","name"
+  ],"sections":[
+   [1,1,"Varnom Ross: a square meets a circle"],
+   [12,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "zeisner-design.md",
+   "hash":"ffd2c7e4c7",
+   "tags":[
+   "foil","gold","pattern","light","card","suits","business","clients"
+  ],"sections":[
+   [1,1,"Zeisner Design: a pattern that appears with light"],
+   [14,2,"What you see"],
+   [23,2,"The idea"],
+   [27,2,"Why it works"],
+   [37,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [47,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]}
+ ]},
+ {"dir":"library/logos","files":[
+  {"file":
+   "atletico-dallas.md",
+   "hash":"57f0d19760",
+   "tags":[
+   "crest","black","club","blue","local","motto","real","suits"
+  ],"sections":[
+   [1,1,"Atletico Dallas: a crest with a story under it"],
+   [13,2,"What you see"],
+   [25,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "blor.md",
+   "hash":"5d9ec55e99",
+   "tags":[
+   "wordmark","flavour","pack","small","concept","name","suits","white"
+  ],"sections":[
+   [1,1,"BLOR: an asterisk in the name"],
+   [12,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "chase.md",
+   "hash":"3f9f259bb5",
+   "tags":[
+   "marks","abstract","blue","bank","colours","name","page","suits"
+  ],"sections":[
+   [1,1,"Chase: an abstract octagon that became the name"],
+   [10,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "conservation-international.md",
+   "hash":"ae8dbeada3",
+   "tags":[
+   "countries","photograph","suits","symbol","works","green","line",
+   "ring"
+  ],"sections":[
+   [1,1,"Conservation International: a circle and a line"],
+   [10,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [51,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "culture-pass-club.md",
+   "hash":"47c8870adc",
+   "tags":[
+   "frames","gold","monogram","page","pattern","pictures","small",
+   "stroke"
+  ],"sections":[
+   [1,1,"Culture Pass Club: a gold monogram and shaped windows"],
+   [11,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "dadu.md",
+   "hash":"656a2bf23d",
+   "tags":[
+   "arabic","shapes","colour","name","child","children's","flat","idea"
+  ],"sections":[
+   [1,1,"Dadu: a logo children could have stamped"],
+   [11,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "fisher-price.md",
+   "hash":"f703fdf6b3",
+   "tags":[
+   "patterns","alone","custom","letters","shape","suits","brand",
+   "children"
+  ],"sections":[
+   [1,1,"Fisher-Price: the awning comes back"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [52,2,"The weak version"],
+   [57,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "flw-building-conservancy.md",
+   "hash":"17ae26333f",
+   "tags":[
+   "building","square","signed","famous","suits","architect's","body",
+   "colours"
+  ],"sections":[
+   [1,1,"Frank Lloyd Wright Building Conservancy: the missing sq…"],
+   [12,2,"What you see"],
+   [25,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "garde.md",
+   "hash":"f28de1c70e",
+   "tags":[
+   "names","seal","suits","black","borrowed","claims","colour","fashion"
+  ],"sections":[
+   [1,1,"Garde: several logos, one red"],
+   [13,2,"What you see"],
+   [25,2,"The idea"],
+   [31,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gota.md",
+   "hash":"70715f8f77",
+   "tags":[
+   "label","mark","wine","black","dripped","made","suits","white"
+  ],"sections":[
+   [1,1,"Gota: a wordmark dripped in ink"],
+   [12,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "harpercollins.md",
+   "hash":"be8aa120fa",
+   "tags":[
+   "marks","suit","colour","merger","blue","book","both","diagram"
+  ],"sections":[
+   [1,1,"HarperCollins: fire and water from two old marks"],
+   [10,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"4eecf66eb8",
+   "tags":[
+   "pentagram","same","arabic","mark","page","media","morcos",
+   "mastercard"
+  ],"sections":[
+   [1,1,"Logos and identities: studied library"],
+   [11,2,"The pieces"],
+   [56,2,"Ten patterns that separate the top from the average"],
+   [94,2,"What the Gulf and Arabic pieces do well"],
+   [118,2,"Captures that failed, and why"],
+   [139,2,"Choosing"]
+  ]},
+  {"file":
+   "isdar.md",
+   "hash":"eece7fd050",
+   "tags":[
+   "page","text","arabic","bilingual","masthead","pairs","suits","black"
+  ],"sections":[
+   [1,1,"Isdar: a bilingual masthead from Cairo"],
+   [12,2,"What you see"],
+   [25,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "library-of-congress.md",
+   "hash":"0a5d1330df",
+   "tags":[
+   "library","small","word","holds","opens","closed","name","suits"
+  ],"sections":[
+   [1,1,"Library of Congress: a word that opens like a shelf"],
+   [10,2,"What you see"],
+   [22,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "m7.md",
+   "hash":"d34f4b6ff3",
+   "tags":[
+   "mark","gaps","name","parts","seven","suits","white","blocks"
+  ],"sections":[
+   [1,1,"M7: a mark in seven pieces"],
+   [10,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mastercard.md",
+   "hash":"f302c0fff9",
+   "tags":[
+   "circles","marks","nothing","colours","name","page","remember",
+   "stripes"
+  ],"sections":[
+   [1,1,"Mastercard: two circles and nothing else"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [53,2,"The weak version"],
+   [58,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "media-revolutions.md",
+   "hash":"7341543271",
+   "tags":[
+   "strips","arabic","identity","walls","black","coral","exhibition",
+   "suits"
+  ],"sections":[
+   [1,1,"Media Revolutions in the Middle East: headlines as iden…"],
+   [12,2,"What you see"],
+   [25,2,"The idea"],
+   [31,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mira.md",
+   "hash":"f74ab2b9e0",
+   "tags":[
+   "arabic","name","mark","scripts","both","brand","latin","small"
+  ],"sections":[
+   [1,1,"Mir'a: a mirror made from a shared mark"],
+   [13,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mit-media-lab.md",
+   "hash":"998c84cc35",
+   "tags":[
+   "glyph","black","grid","monograms","rules","white","name","same"
+  ],"sections":[
+   [1,1,"MIT Media Lab: one grid, twenty-four monograms"],
+   [11,2,"What you see"],
+   [23,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mizna.md",
+   "hash":"076ed81450",
+   "tags":[
+   "arabic","stroke","device","festival","joins","cards","film","letters"
+  ],"sections":[
+   [1,1,"Mizna: a wordmark that stretches"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [52,2,"The weak version"],
+   [57,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "mobil.md",
+   "hash":"2ce7601054",
+   "tags":[
+   "name","letter","alphabet","blue","carrying","sign","suits","built"
+  ],"sections":[
+   [1,1,"Mobil: one red letter"],
+   [10,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "national-geographic.md",
+   "hash":"438a8b59df",
+   "tags":[
+   "frame","cover","border","brand","colour","mark","suits","yellow"
+  ],"sections":[
+   [1,1,"National Geographic: the border is the logo"],
+   [10,2,"What you see"],
+   [23,2,"The idea"],
+   [29,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "natural-history-museum.md",
+   "hash":"f53725f1e2",
+   "tags":[
+   "burst","colours","symbol","dark","idea","initials","letters","mark"
+  ],"sections":[
+   [1,1,"Natural History Museum: three letters as a pulse"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nbc.md",
+   "hash":"6efc8bf838",
+   "tags":[
+   "mark","feathers","bird","colour","picture","suits","work","already"
+  ],"sections":[
+   [1,1,"NBC: a peacock cut down to six feathers"],
+   [10,2,"What you see"],
+   [23,2,"The idea"],
+   [29,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nike-fc-dubai.md",
+   "hash":"f53b2400f7",
+   "tags":[
+   "arabic","name","pattern","lockup","suits","jersey","latin","numerals"
+  ],"sections":[
+   [1,1,"Nike FC Dubai: one lockup, two scripts, a kit to remix"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [30,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [52,2,"The weak version"],
+   [57,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ottimo.md",
+   "hash":"8e7cb9511f",
+   "tags":[
+   "letters","olive","brand","rounded","suits","wordmark","bottle",
+   "colours"
+  ],"sections":[
+   [1,1,"Ottimo: fat letters for a full-bodied oil"],
+   [12,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "pbs.md",
+   "hash":"1848704da1",
+   "tags":[
+   "initials","mark","name","suits","colours","shape","three","word"
+  ],"sections":[
+   [1,1,"PBS: the public, three times"],
+   [10,2,"What you see"],
+   [21,2,"The idea"],
+   [26,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [46,2,"The weak version"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "perfume-palace.md",
+   "hash":"c0b07b6fd5",
+   "tags":[
+   "name","perfume","wordmark","scent","gold","house","suits","brand"
+  ],"sections":[
+   [1,1,"Perfume Palace: a carved wordmark for a Saudi perfume h…"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [53,2,"The weak version"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "polene.md",
+   "hash":"26925cc7bd",
+   "tags":[
+   "monogram","leather","script","serif","pattern","sizes","suits",
+   "tested"
+  ],"sections":[
+   [1,1,"Polene: a drawn serif and a script initial"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "saks-fifth-avenue.md",
+   "hash":"a557f1b080",
+   "tags":[
+   "logo","script","pattern","colour","fragments","suits","bags","black"
+  ],"sections":[
+   [1,1,"Saks Fifth Avenue: a script logo cut into 64 squares"],
+   [11,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "showtime.md",
+   "hash":"28e9e4061e",
+   "tags":[
+   "letters","name","word","already","generic","icon","spotlight","suits"
+  ],"sections":[
+   [1,1,"Showtime: a spotlight on three letters"],
+   [10,2,"What you see"],
+   [23,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "slack.md",
+   "hash":"c416dfd3da",
+   "tags":[
+   "colours","mark","four","symbol","drops","hashtag","icon","keep"
+  ],"sections":[
+   [1,1,"Slack: the hashtag rebuilt from two shapes"],
+   [11,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [52,2,"The weak version"],
+   [57,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "smithsonian.md",
+   "hash":"58608a72c9",
+   "tags":[
+   "name","institutions","museums","naming","suits","symbol","unit",
+   "give"
+  ],"sections":[
+   [1,1,"Smithsonian: one sun for many museums"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [30,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"880c00e539",
+   "tags":[
+   "https","project","the-brandidentity","links","a8ne-a-serif-wordmark",
+   "a9my-gave-leather-goods-","a9tico-dallas-a-myth-and","address"
+  ],"sections":[
+   [1,1,"Sources for long links"]
+  ]},
+  {"file":
+   "state-farm.md",
+   "hash":"a2514e463c",
+   "tags":[
+   "ovals","symbol","words","mark","suits","three","white","agents"
+  ],"sections":[
+   [1,1,"State Farm: three ovals, set free"],
+   [10,2,"What you see"],
+   [22,2,"The idea"],
+   [27,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "tandem.md",
+   "hash":"1690292adb",
+   "tags":[
+   "pixels","data","mark","blue","brand","orange","portrait","suits"
+  ],"sections":[
+   [1,1,"Tandem: a logo of seven pixels"],
+   [13,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "teamtailor.md",
+   "hash":"5ea65267b6",
+   "tags":[
+   "letters","symbol","pink","wordmark","brand","people","ring","suits"
+  ],"sections":[
+   [1,1,"Teamtailor: a wordmark whose letters lean on each other"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "the-public-theater.md",
+   "hash":"2b86c105e2",
+   "tags":[
+   "poster","letter","wordmark","season","type","colours","like","suits"
+  ],"sections":[
+   [1,1,"The Public Theater: a wordmark that shouts like the str…"],
+   [11,2,"What you see"],
+   [23,2,"The idea"],
+   [28,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "threads.md",
+   "hash":"410133b8fb",
+   "tags":[
+   "glyph","suits","wordmark","already","audience","design","leans",
+   "name"
+  ],"sections":[
+   [1,1,"Threads: a wordmark that leans forward"],
+   [13,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "us-open.md",
+   "hash":"ebc30bfdee",
+   "tags":[
+   "ball","blue","concept","drawing","event","idea","mark","suits"
+  ],"sections":[
+   [1,1,"US Open: the flaming ball in five strokes"],
+   [11,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "warner-bros.md",
+   "hash":"3f44d80a2a",
+   "tags":[
+   "shield","emblem","blue","outline","film","suits","version","work"
+  ],"sections":[
+   [1,1,"Warner Bros.: the shield, flattened and re-proportioned"],
+   [10,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "yahoo.md",
+   "hash":"bb6a6b2c9b",
+   "tags":[
+   "mark","angle","exclamation","short","purple","brand","quirks","suits"
+  ],"sections":[
+   [1,1,"Yahoo: a tilt of 22.5 degrees"],
+   [11,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"The weak version"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]}
+ ]},
+ {"dir":"library/profiles","files":[
+  {"file":
+   "blacksun-carlsberg-malaysia.md",
+   "hash":"208cff6802",
+   "tags":[
+   "green","page","cover","coloured","gold","white","product","report"
+  ],"sections":[
+   [1,1,"Carlsberg Malaysia integrated annual report (Black Sun)"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "blacksun-rightmove.md",
+   "hash":"bfc57eed53",
+   "tags":[
+   "page","look","report","accents","business","charts","data","mint"
+  ],"sections":[
+   [1,1,"Rightmove annual report (Black Sun)"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "blacksun-schroders.md",
+   "hash":"edc2dc41c8",
+   "tags":[
+   "cover","reporting","ring","suite","suits","tables","clients","teal"
+  ],"sections":[
+   [1,1,"Schroders reporting suite (Black Sun)"],
+   [10,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [39,2,"Why it sells"],
+   [45,2,"The weak version"],
+   [50,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "emperor-annual-review-2022.md",
+   "hash":"712ea58655",
+   "tags":[
+   "page","three","tiles","words","clients","emperor","figure","reports"
+  ],"sections":[
+   [1,1,"Emperor annual review 2021/22, online (Emperor)"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "formulate-hermes-retreats.md",
+   "hash":"943188b805",
+   "tags":[
+   "brochure","covers","illustration","page","rate","cards","suits",
+   "travel"
+  ],"sections":[
+   [1,1,"Hermes Retreats travel brochures and box (Formulate)"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "formulate-mashreq.md",
+   "hash":"519f89732a",
+   "tags":[
+   "orange","local","page","bank","colour","cover","detail","image"
+  ],"sections":[
+   [1,1,"Mashreq integrated annual report 2023 (Formulate)"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"429dcc792f",
+   "tags":[
+   "reports","page","study","punch-culture-economy",
+   "punch-dar-al-takaful","punch-fanr","studied","work"
+  ],"sections":[
+   [1,1,"Studied library: company profiles, brochures and reports"],
+   [9,2,"Pieces studied (29)"],
+   [43,2,"Not studied, and why"],
+   [61,2,"Ten patterns that separate the top from the average"],
+   [101,2,"What the Gulf and Arabic pieces do well"],
+   [121,2,"How our agent uses this"],
+   [128,2,"Choosing"]
+  ]},
+  {"file":
+   "lomax-edtrust-folder.md",
+   "hash":"97a0c1c8b3",
+   "tags":[
+   "folder","die-cut","duotone","pockets","suits","booklets","content",
+   "inserts"
+  ],"sections":[
+   [1,1,"EdTrust presentation folder (Lomax Creative)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lomax-ncan.md",
+   "hash":"987f171e18",
+   "tags":[
+   "page","chart","chapter","colour","logo","cover","make","report"
+  ],"sections":[
+   [1,1,"NCAN research report (Lomax Creative)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lomax-teach-plus.md",
+   "hash":"b73691d298",
+   "tags":[
+   "colour","cover","grid","page","suits","bands","brand","child"
+  ],"sections":[
+   [1,1,"Teach Plus annual report 2021 (Lomax Creative)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "luminous-dominos.md",
+   "hash":"0ae810a642",
+   "tags":[
+   "headings","suits","sustainability","brand's","chain","colour",
+   "luminous","one-word"
+  ],"sections":[
+   [1,1,"Domino's sustainability report 2024 (Luminous)"],
+   [11,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "luminous-pphe.md",
+   "hash":"a28a5475a6",
+   "tags":[
+   "suit","hands","crops","hotel","materials","editorial","guests",
+   "investors"
+  ],"sections":[
+   [1,1,"PPHE Hotel Group annual report (Luminous)"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "luminous-sage.md",
+   "hash":"50fb6c4d71",
+   "tags":[
+   "covers","green","reporting","black","page","action","characters",
+   "suits"
+  ],"sections":[
+   [1,1,"Sage sustainability reporting suite (Luminous)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "park-st-george.md",
+   "hash":"6c48337e30",
+   "tags":[
+   "plans","page","print","tint","flat","paper","stock","suits"
+  ],"sections":[
+   [1,1,"St George property brochure (Park Graphius, printer)"],
+   [13,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "pentagram-80-dingen.md",
+   "hash":"d0652aab16",
+   "tags":[
+   "objects","white","catalogue","suits","title","face","monospaced",
+   "page"
+  ],"sections":[
+   [1,1,"\"In 80 Dingen um die Welt\" catalogue and identity (Pent…"],
+   [10,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "pentagram-public-speaking.md",
+   "hash":"9bc3ee3409",
+   "tags":[
+   "report","programme","page","sizes","suits","annual","borrows",
+   "client"
+  ],"sections":[
+   [1,1,"\"Public Speaking\", Public Theater annual report (Pentag…"],
+   [10,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-city-makers.md",
+   "hash":"6f1d22cf4c",
+   "tags":[
+   "colour","books","illustration","lines","suits","template","topic",
+   "briefs"
+  ],"sections":[
+   [1,1,"City Makers service briefs 2016 (Punch)"],
+   [10,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-culture-economy.md",
+   "hash":"f306263a5e",
+   "tags":[
+   "hexagons","chart","report","arabic","islamic","page","suits","works"
+  ],"sections":[
+   [1,1,"Perspective on the Islamic creative economy 2017 (Punch)"],
+   [10,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-dar-al-takaful.md",
+   "hash":"a3399d8f7d",
+   "tags":[
+   "arabic","page","charts","colour","english","every","titles","accent"
+  ],"sections":[
+   [1,1,"Dar Al Takaful annual report 2020 (Punch)"],
+   [9,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [55,2,"The weak version"],
+   [61,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-fanr.md",
+   "hash":"33a25dd808",
+   "tags":[
+   "arabic","colour","cover","page","numerals","chart","edition","line"
+  ],"sections":[
+   [1,1,"FANR annual report 2018 (Punch)"],
+   [9,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"The weak version"],
+   [57,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-moral-education.md",
+   "hash":"ac8ca35d4f",
+   "tags":[
+   "blue","light","navy","colour","cover","lines","partner","pattern"
+  ],"sections":[
+   [1,1,"The Principals Symposium post-event report 2017 (Punch)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [52,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "punch-special-olympics.md",
+   "hash":"53fbe8e575",
+   "tags":[
+   "burst","pattern","page","photograph","report","small","sport","suits"
+  ],"sections":[
+   [1,1,"Special Olympics UAE annual report 2018-2019 (Punch)"],
+   [9,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ry-gsk.md",
+   "hash":"2b984e37d7",
+   "tags":[
+   "image","brand","lighting","particles","suits","technology","blue",
+   "colour"
+  ],"sections":[
+   [1,1,"GSK technology imagery for reporting (Radley Yeldar)"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [56,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ry-pernod-ricard.md",
+   "hash":"539b4dd9cb",
+   "tags":[
+   "covers","report","illustrations","blue","label","object","page",
+   "suits"
+  ],"sections":[
+   [1,1,"Pernod Ricard integrated annual report (Radley Yeldar)"],
+   [13,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ry-rs-group.md",
+   "hash":"fa2384d9a1",
+   "tags":[
+   "reporting","page","brand","catalogue","chart","looks","suite","suits"
+  ],"sections":[
+   [1,1,"RS Group reporting suite (Radley Yeldar)"],
+   [12,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ry-zurich.md",
+   "hash":"aa1c06b61f",
+   "tags":[
+   "cover","questions","object","page","people","serif","suits","theme"
+  ],"sections":[
+   [1,1,"Zurich annual report, \"What do you see?\" (Radley Yeldar)"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "so-3dd-book.md",
+   "hash":"6aaa8593e0",
+   "tags":[
+   "white","models","works","book","clients","company","cover","profile"
+  ],"sections":[
+   [1,1,"3DD thirty-year book (SO Creative)"],
+   [10,2,"What you see"],
+   [25,2,"The idea"],
+   [30,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [48,2,"The weak version"],
+   [53,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "so-bombardier-above.md",
+   "hash":"8e07f6838b",
+   "tags":[
+   "book","feeling","page","suits","word","clients","cover","debossed"
+  ],"sections":[
+   [1,1,"\"Above\", Bombardier coffee-table book (SO Creative)"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"The weak version"],
+   [55,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "so-trafalgar-one.md",
+   "hash":"0db63a5018",
+   "tags":[
+   "page","clock","feature","property","single","suits","agents",
+   "brochure"
+  ],"sections":[
+   [1,1,"Trafalgar One penthouse brochure (SO Creative)"],
+   [11,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"The weak version"],
+   [54,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "topshelf-reports.md",
+   "hash":"17a51c638c",
+   "tags":[
+   "report","chart","cover","idea","suit","gallery","green","layouts"
+  ],"sections":[
+   [1,1,"Report gallery: four client reports (Top Shelf Design)"],
+   [11,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [45,2,"Where the top work goes further"],
+   [53,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]}
+ ]},
+ {"dir":"library/social","files":[
+  {"file":
+   "apple-airpods-pro.md",
+   "hash":"591c68e935",
+   "tags":[
+   "product","price","white","page","idea","line","object","suits"
+  ],"sections":[
+   [1,1,"Apple: AirPods Pro product page (UAE)"],
+   [10,2,"What you see"],
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [49,2,"Why it sells"],
+   [58,2,"What a weak version does"],
+   [63,2,"Lessons for our agent"],
+   [72,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "apple-iphone.md",
+   "hash":"8b6b37a020",
+   "tags":[
+   "product","range","card","colour","same","model","phone","post"
+  ],"sections":[
+   [1,1,"Apple: iPhone family page (UAE)"],
+   [9,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [55,2,"What a weak version does"],
+   [60,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "apple-macbook-air.md",
+   "hash":"42407e39f8",
+   "tags":[
+   "product","colour","headline","laptop","numbers","page","thin",
+   "gradient"
+  ],"sections":[
+   [1,1,"Apple: MacBook Air product page (UAE)"],
+   [10,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [55,2,"What a weak version does"],
+   [61,2,"Lessons for our agent"],
+   [69,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "apple-watch.md",
+   "hash":"8197089143",
+   "tags":[
+   "three","cards","cropped","bands","models","tiers","apple","colour"
+  ],"sections":[
+   [1,1,"Apple: Apple Watch family page (UAE)"],
+   [9,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [48,2,"What a weak version does"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "binghatti-home.md",
+   "hash":"3b4458a7df",
+   "tags":[
+   "film","brand","page","partners","prestige","suit","type","watch"
+  ],"sections":[
+   [1,1,"Binghatti: home page"],
+   [11,2,"What you see"],
+   [33,2,"The idea"],
+   [38,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [56,2,"What a weak version does"],
+   [61,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "binghatti-jacob-and-co.md",
+   "hash":"e714ba61ea",
+   "tags":[
+   "tower","diagram","suits","watch","binghatti","craft","launch","macro"
+  ],"sections":[
+   [1,1,"Binghatti: Burj Binghatti Jacob & Co Residences page"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [53,2,"What a weak version does"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "binghatti-mercedes-benz-places.md",
+   "hash":"a672a4d8fe",
+   "tags":[
+   "chapters","film","black","landmark","numbered","partner","suits",
+   "binghatti"
+  ],"sections":[
+   [1,1,"Binghatti: Mercedes-Benz Places project page"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [51,2,"What a weak version does"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "binghatti-projects.md",
+   "hash":"6bb75f8971",
+   "tags":[
+   "cards","facts","suit","caption","portrait","three","every","listing"
+  ],"sections":[
+   [1,1,"Binghatti: projects listing"],
+   [9,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [47,2,"What a weak version does"],
+   [52,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "bmw-me-home.md",
+   "hash":"23f99cd290",
+   "tags":[
+   "button","models","band","film","action","blue","first","product"
+  ],"sections":[
+   [1,1,"BMW Middle East: home page"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [34,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"What a weak version does"],
+   [55,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "costa-ae-coffee-club.md",
+   "hash":"3fc71c69ce",
+   "tags":[
+   "three","step","points","reward","cards","coffee","suits","drink"
+  ],"sections":[
+   [1,1,"Costa Coffee UAE: Coffee Club page"],
+   [9,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"What a weak version does"],
+   [51,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "costa-ae-home.md",
+   "hash":"fdc935d865",
+   "tags":[
+   "drinks","cards","shape","curve","seasonal","brand","every","suits"
+  ],"sections":[
+   [1,1,"Costa Coffee UAE: festive home page"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [52,2,"What a weak version does"],
+   [57,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "costa-ae-our-coffees.md",
+   "hash":"f9acc22244",
+   "tags":[
+   "drinks","line","macro","coffee","range","suits","burgundy",
+   "character"
+  ],"sections":[
+   [1,1,"Costa Coffee UAE: our coffees page"],
+   [9,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [47,2,"What a weak version does"],
+   [51,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "damas-festive-collection.md",
+   "hash":"4630be2915",
+   "tags":[
+   "ground","same","collection","gifting","gold","grid","light","small"
+  ],"sections":[
+   [1,1,"Damas: festive collection listing (UAE)"],
+   [12,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"What a weak version does"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "damas-home.md",
+   "hash":"3f1b568aae",
+   "tags":[
+   "gold","link","page","product","ribbon","small","suits","campaign"
+  ],"sections":[
+   [1,1,"Damas: festive home page (UAE)"],
+   [10,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [56,2,"What a weak version does"],
+   [61,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "driven-confidence-memorandum.md",
+   "hash":"8f62131c01",
+   "tags":[
+   "page","first","report","real","lead","properties","research","suits"
+  ],"sections":[
+   [1,1,"Driven Properties: Confidence Memorandum report page"],
+   [11,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"What a weak version does"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "driven-home.md",
+   "hash":"fed9cea4dc",
+   "tags":[
+   "numbers","hero","research","large","line","properties","suits",
+   "black"
+  ],"sections":[
+   [1,1,"Driven Properties: home page"],
+   [12,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [51,2,"What a weak version does"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "etihad-arena-event-page.md",
+   "hash":"1e29161d33",
+   "tags":[
+   "price","rule","event","gold","date","film","number","page"
+  ],"sections":[
+   [1,1,"Etihad Arena: single event page (film in concert)"],
+   [12,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [52,2,"What a weak version does"],
+   [57,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "etihad-arena-events.md",
+   "hash":"0a43878ce7",
+   "tags":[
+   "poster","date","ratio","cards","crop","never","suits","title"
+  ],"sections":[
+   [1,1,"Etihad Arena: events listing"],
+   [9,2,"What you see"],
+   [24,2,"The idea"],
+   [29,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [42,2,"What a weak version does"],
+   [47,2,"Lessons for our agent"],
+   [54,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "etihad-arena-home.md",
+   "hash":"d9191c0691",
+   "tags":[
+   "colour","posters","gold","event","frame","venue","button","cards"
+  ],"sections":[
+   [1,1,"Etihad Arena: home page"],
+   [12,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [53,2,"What a weak version does"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "etihad-arena-premium-hospitality.md",
+   "hash":"44f7f83f3d",
+   "tags":[
+   "four","suites","gold","pictures","benefit","button","mosaic","cards"
+  ],"sections":[
+   [1,1,"Etihad Arena: premium hospitality page"],
+   [10,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"12e6bd3e82",
+   "tags":[
+   "home","pages","seen","events","brand","etihad","binghatti","costa"
+  ],"sections":[
+   [1,1,"Studied library: social posts and brand campaigns"],
+   [18,2,"Pieces"],
+   [58,2,"The ten patterns that separate the top from the average"],
+   [103,2,"What the average work next to it does"],
+   [112,2,"What the Gulf and Arabic pieces do well"],
+   [135,2,"Captured but not written up"],
+   [143,2,"Not captured, and why"],
+   [165,2,"Choosing"]
+  ]},
+  {"file":
+   "nike-ae-aj3-shillitna.md",
+   "hash":"12d36fcc76",
+   "tags":[
+   "local","item","product","colour","page","shoe","lines","name"
+  ],"sections":[
+   [1,1,"Nike UAE: Air Jordan 3 \"Shillitna\" collection page"],
+   [11,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [51,2,"What a weak version does"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nike-ae-al-ain-fc.md",
+   "hash":"46f7ae28b4",
+   "tags":[
+   "club","wall","banner","cropped","listing","name","order","suits"
+  ],"sections":[
+   [1,1,"Nike UAE: Al Ain FC kit collection page"],
+   [10,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nike-ae-home.md",
+   "hash":"7ffdc69cde",
+   "tags":[
+   "sale","tiles","grid","first","local","phone","suits","coupons"
+  ],"sections":[
+   [1,1,"Nike UAE: home page in sale week"],
+   [11,2,"What you see"],
+   [34,2,"The idea"],
+   [39,2,"Why it works"],
+   [51,2,"Why it sells"],
+   [58,2,"What a weak version does"],
+   [63,2,"Lessons for our agent"],
+   [72,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "papajohns-ae-home.md",
+   "hash":"7be4b17ddc",
+   "tags":[
+   "cards","line","offer","ordering","pizza","colour","cropped","green"
+  ],"sections":[
+   [1,1,"Papa Johns UAE: home page"],
+   [10,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [50,2,"What a weak version does"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "papajohns-ae-offers.md",
+   "hash":"db1f488a46",
+   "tags":[
+   "contents","bundle","name","same","suits","above","bundles","count"
+  ],"sections":[
+   [1,1,"Papa Johns UAE: special offers page"],
+   [9,2,"What you see"],
+   [24,2,"The idea"],
+   [28,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [44,2,"What a weak version does"],
+   [49,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "papajohns-ae-rewards.md",
+   "hash":"01f8bed559",
+   "tags":[
+   "four","steps","tiered","heading","page","rewards","rules","scheme"
+  ],"sections":[
+   [1,1,"Papa Johns UAE: rewards page"],
+   [8,2,"What you see"],
+   [23,2,"The idea"],
+   [27,2,"Why it works"],
+   [33,2,"Where it falls short"],
+   [41,2,"Why it still sells"],
+   [46,2,"What a strong version would add"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "puma-ae-home.md",
+   "hash":"e2cbea1712",
+   "tags":[
+   "shoes","story","product","sale","four","angle","colour","picture"
+  ],"sections":[
+   [1,1,"Puma UAE: home page"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [52,2,"What a weak version does"],
+   [57,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "puma-ae-speedcat.md",
+   "hash":"29b1745970",
+   "tags":[
+   "outline","price","shoe","suits","angle","collaborations","colour",
+   "count"
+  ],"sections":[
+   [1,1,"Puma UAE: Speedcat collection listing"],
+   [10,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"What a weak version does"],
+   [51,2,"Lessons for our agent"],
+   [58,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "sony-mea-1000x-the-collexion.md",
+   "hash":"8184abc6d5",
+   "tags":[
+   "black","products","colour","button","headphones","profile","film",
+   "suits"
+  ],"sections":[
+   [1,1,"Sony Middle East: 1000X The Collexion headphones page"],
+   [10,2,"What you see"],
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [55,2,"What a weak version does"],
+   [60,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "sony-mea-home.md",
+   "hash":"6777d1cb16",
+   "tags":[
+   "product","hero","frame","plinths","screen","showing","steps","suits"
+  ],"sections":[
+   [1,1,"Sony Middle East and Africa: home page"],
+   [10,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "starbucks-ae-home.md",
+   "hash":"be9774ca8b",
+   "tags":[
+   "cards","offer","green","illustrations","pill","rewards","habit",
+   "local"
+  ],"sections":[
+   [1,1,"Starbucks UAE: home page"],
+   [12,2,"What you see"],
+   [33,2,"The idea"],
+   [38,2,"Why it works"],
+   [49,2,"Why it sells"],
+   [56,2,"What a weak version does"],
+   [61,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "starbucks-ae-menu.md",
+   "hash":"dc39d653a5",
+   "tags":[
+   "first","menu","food","column","drinks","hands","ordering","suits"
+  ],"sections":[
+   [1,1,"Starbucks UAE: menu landing page"],
+   [10,2,"What you see"],
+   [26,2,"The idea"],
+   [31,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [44,2,"What a weak version does"],
+   [49,2,"Lessons for our agent"],
+   [56,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "starbucks-ae-seasonal-articles.md",
+   "hash":"077c7e29e4",
+   "tags":[
+   "drink","colour","campaign","green","piece","starbucks","suits",
+   "article"
+  ],"sections":[
+   [1,1,"Starbucks UAE: seasonal drink articles"],
+   [13,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [55,2,"What a weak version does"],
+   [60,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ufc-event-335.md",
+   "hash":"ae64434649",
+   "tags":[
+   "event","name","colour","portrait","poster","card","layout","suits"
+  ],"sections":[
+   [1,1,"UFC: numbered event page (UFC 335)"],
+   [9,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [52,2,"What a weak version does"],
+   [57,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ufc-home.md",
+   "hash":"9912c47598",
+   "tags":[
+   "card","date","story","every","numbered","strip","countdown","event"
+  ],"sections":[
+   [1,1,"UFC: home page in fight week"],
+   [10,2,"What you see"],
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [54,2,"What a weak version does"],
+   [59,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]}
+ ]},
+ {"dir":"library/websites","files":[
+  {"file":
+   "airtix.md",
+   "hash":"f7545dc95e",
+   "tags":[
+   "cards","city","logo","page","product","search","sliders","suits"
+  ],"sections":[
+   [1,1,"AirTix"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "arcord.md",
+   "hash":"73307342ac",
+   "tags":[
+   "studio","logo","phone","product","black","client","headline","live"
+  ],"sections":[
+   [1,1,"Arcord Web Studio"],
+   [12,2,"What you see"],
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "atlas-motion.md",
+   "hash":"614479f197",
+   "tags":[
+   "painted","family","monochrome","parts","shows","suits","bands",
+   "engineering"
+  ],"sections":[
+   [1,1,"Atlas (Instruments of Motion)"],
+   [12,2,"What you see"],
+   [33,2,"The idea"],
+   [38,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "breakpoint-club.md",
+   "hash":"19f79f255e",
+   "tags":[
+   "club","type","courts","film","members","suits","book","real"
+  ],"sections":[
+   [1,1,"Break Point tennis club"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "cat-labs.md",
+   "hash":"351e779b0e",
+   "tags":[
+   "page","button","shows","community","free","lines","live","room"
+  ],"sections":[
+   [1,1,"Cat Labs"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "chef-masa.md",
+   "hash":"d19b58679b",
+   "tags":[
+   "objects","board","business","filters","signature","suits","across",
+   "brand"
+  ],"sections":[
+   [1,1,"Chef Masa"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "colors-la-garriga.md",
+   "hash":"39dee7280e",
+   "tags":[
+   "colour","names","screen","venue","entry","gate","mood","site"
+  ],"sections":[
+   [1,1,"Colors La Garriga"],
+   [13,2,"What you see"],
+   [27,2,"The idea"],
+   [32,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"What a weak version does instead"],
+   [51,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "content-software.md",
+   "hash":"4f4a629f4c",
+   "tags":[
+   "agents","command","developer","content","page","product","suits",
+   "claim"
+  ],"sections":[
+   [1,1,"Content (content.software)"],
+   [12,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [52,2,"What a weak version does instead"],
+   [57,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "descycle.md",
+   "hash":"2110f05cc1",
+   "tags":[
+   "panel","button","firm","labels","arrow","hero","industrial","inset"
+  ],"sections":[
+   [1,1,"DEScycle"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [34,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "estheet.md",
+   "hash":"14d20f3a18",
+   "tags":[
+   "black","dark","frame","phone","screen","small","suits","wordmark"
+  ],"sections":[
+   [1,1,"Estheet"],
+   [13,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "factura.md",
+   "hash":"284b2d3372",
+   "tags":[
+   "product","arched","headline","stone","finance","hero","inside",
+   "light"
+  ],"sections":[
+   [1,1,"Factura"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [69,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-aldar.md",
+   "hash":"eaaa03d65e",
+   "tags":[
+   "page","arabic","button","hero","home","english","gives","investor"
+  ],"sections":[
+   [1,1,"Aldar (an average one, for contrast)"],
+   [12,2,"What you see"],
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-bateel.md",
+   "hash":"3191fad411",
+   "tags":[
+   "page","arabic","gift","hero","shop","black","logo","packaging"
+  ],"sections":[
+   [1,1,"Bateel"],
+   [16,2,"What you see"],
+   [45,2,"The idea"],
+   [50,2,"Why it works"],
+   [63,2,"Why it sells"],
+   [70,2,"Where it is average"],
+   [80,2,"What a weak version does instead"],
+   [86,2,"Lessons for our agent"],
+   [100,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-ccad.md",
+   "hash":"181f98c4f5",
+   "tags":[
+   "patients","cards","four","phone","hospital","arabic","first","clinic"
+  ],"sections":[
+   [1,1,"Cleveland Clinic Abu Dhabi"],
+   [13,2,"What you see"],
+   [40,2,"The idea"],
+   [44,2,"Why it works"],
+   [57,2,"Why it sells"],
+   [64,2,"What a weak version does instead"],
+   [69,2,"Lessons for our agent"],
+   [77,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-dmcc.md",
+   "hash":"c51660785f",
+   "tags":[
+   "arabic","english","page","zone","business","hero","link","word"
+  ],"sections":[
+   [1,1,"DMCC (Dubai free zone)"],
+   [11,2,"What you see"],
+   [33,2,"The idea"],
+   [37,2,"Why it works"],
+   [45,2,"Where trust is built or lost"],
+   [50,2,"What a weak version does instead"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-emaar.md",
+   "hash":"90d9ece234",
+   "tags":[
+   "search","arabic","page","bedrooms","black","price","buyers",
+   "community"
+  ],"sections":[
+   [1,1,"Emaar Properties"],
+   [12,2,"What you see"],
+   [37,2,"The idea"],
+   [42,2,"Why it works"],
+   [54,2,"Why it sells"],
+   [61,2,"What a weak version does instead"],
+   [67,2,"Lessons for our agent"],
+   [77,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-emirates-nbd.md",
+   "hash":"a1a3692e2b",
+   "tags":[
+   "arabic","bank","page","calculator","consent","rate","apply","button"
+  ],"sections":[
+   [1,1,"Emirates NBD"],
+   [11,2,"What you see"],
+   [36,2,"The idea"],
+   [40,2,"Why it works"],
+   [51,2,"Why it sells"],
+   [57,2,"What a weak version does instead"],
+   [62,2,"Lessons for our agent"],
+   [71,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-jumeirah.md",
+   "hash":"f80123189a",
+   "tags":[
+   "arabic","heading","hero","suites","hotel","light","page","brands"
+  ],"sections":[
+   [1,1,"Jumeirah"],
+   [12,2,"What you see"],
+   [35,2,"The idea"],
+   [40,2,"Why it works"],
+   [51,2,"Why it sells"],
+   [58,2,"What a weak version does instead"],
+   [63,2,"Lessons for our agent"],
+   [73,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-mashreq-neo.md",
+   "hash":"73c05196ba",
+   "tags":[
+   "bank","numbers","arabic","hero","page","beside","card","offers"
+  ],"sections":[
+   [1,1,"Mashreq NEO"],
+   [12,2,"What you see"],
+   [37,2,"The idea"],
+   [41,2,"Why it works"],
+   [50,2,"Why it sells"],
+   [56,2,"What a weak version does instead"],
+   [61,2,"Lessons for our agent"],
+   [69,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-mediclinic.md",
+   "hash":"31ed0abdd5",
+   "tags":[
+   "insurance","arabic","search","need","page","symptoms","band","four"
+  ],"sections":[
+   [1,1,"Mediclinic Middle East"],
+   [12,2,"What you see"],
+   [39,2,"The idea"],
+   [44,2,"Why it works"],
+   [56,2,"Why it sells"],
+   [63,2,"What a weak version does instead"],
+   [68,2,"Lessons for our agent"],
+   [76,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-mohre.md",
+   "hash":"4777ae3af2",
+   "tags":[
+   "service","number","phone","cards","countdown","home","page","search"
+  ],"sections":[
+   [1,1,"MOHRE, Ministry of Human Resources and Emiratisation (U…"],
+   [13,2,"What you see"],
+   [36,2,"The idea"],
+   [40,2,"Why it works"],
+   [48,2,"Where trust is built or lost"],
+   [54,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "gulf-rta.md",
+   "hash":"b96fc7bec3",
+   "tags":[
+   "check","five","page","date","campaign","cards","same","suits"
+  ],"sections":[
+   [1,1,"RTA, Roads and Transport Authority (Dubai)"],
+   [13,2,"What you see"],
+   [36,2,"The idea"],
+   [40,2,"Why it works"],
+   [48,2,"Where trust is built or lost"],
+   [54,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "hodl-swiss.md",
+   "hash":"fb4f2ccafd",
+   "tags":[
+   "stage","chip","line","product","buttons","fears","headline","plinths"
+  ],"sections":[
+   [1,1,"HODL.swiss"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [34,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"a63da644bf",
+   "tags":[
+   "seen","pages","sites","arabic","round","tool","contrast","english"
+  ],"sections":[
+   [1,1,"Websites: studied library"],
+   [18,2,"Pieces"],
+   [75,2,"Ten patterns that separate the top from the average"],
+   [127,2,"Gulf and Arabic pieces"],
+   [182,2,"Gulf government services"],
+   [215,2,"Not studied"],
+   [264,2,"Choosing"]
+  ]},
+  {"file":
+   "ironflow.md",
+   "hash":"6f8a7fdefa",
+   "tags":[
+   "name","button","colour","forge","metaphor","note","plain","product"
+  ],"sections":[
+   [1,1,"Ironflow"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"What a weak version does instead"],
+   [54,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "kohen-avocats.md",
+   "hash":"73d2f231b8",
+   "tags":[
+   "first","button","price","firm","amber","call","clients","object"
+  ],"sections":[
+   [1,1,"Kohen Avocats"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "kvart-cafe.md",
+   "hash":"ea29a0553f",
+   "tags":[
+   "product","locals","business","name","time","words","café","line"
+  ],"sections":[
+   [1,1,"Kvart café"],
+   [12,2,"What you see"],
+   [33,2,"The idea"],
+   [37,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [57,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "lexis-world.md",
+   "hash":"30cd613eee",
+   "tags":[
+   "game","cards","five","page","strip","trial","product","button"
+  ],"sections":[
+   [1,1,"Lexi's World"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "likuid-studio.md",
+   "hash":"80f9fc7696",
+   "tags":[
+   "work","studio","blurred","cards","client","colour","site","suits"
+  ],"sections":[
+   [1,1,"Likuid Studio"],
+   [13,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "m-mode.md",
+   "hash":"1f6cbb2741",
+   "tags":[
+   "camera","phone","like","screen","tool","list","manual","site"
+  ],"sections":[
+   [1,1,"M-Mode"],
+   [11,2,"What you see"],
+   [32,2,"The idea"],
+   [36,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "made-good.md",
+   "hash":"6f9fa1a2f9",
+   "tags":[
+   "house","stage","photographs","building","colour","duration",
+   "finished","home"
+  ],"sections":[
+   [1,1,"Made Good"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [34,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "monet-100.md",
+   "hash":"c22fea3bc7",
+   "tags":[
+   "title","loader","page","arch","scene","sound","suits","type"
+  ],"sections":[
+   [1,1,"100 Years Without Monet"],
+   [13,2,"What you see"],
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "motive-one.md",
+   "hash":"0557f1e0ce",
+   "tags":[
+   "ribbons","model","site","types","light","cards","energy","first"
+  ],"sections":[
+   [1,1,"Motive"],
+   [13,2,"What you see"],
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nether.md",
+   "hash":"5f223e661b",
+   "tags":[
+   "card","company","window","logo","glass","suit","door","firm"
+  ],"sections":[
+   [1,1,"Nether Inc."],
+   [13,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "nova-pharmaceuticals.md",
+   "hash":"b81870b661",
+   "tags":[
+   "blue","capsule","colour","product","looks","table","band","brand"
+  ],"sections":[
+   [1,1,"Nova Pharmaceuticals"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "one-grain.md",
+   "hash":"681d49441f",
+   "tags":[
+   "follows","grain","motion","sand","story","suits","time","title"
+  ],"sections":[
+   [1,1,"One Grain"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "rasa-mantle.md",
+   "hash":"2f997ee416",
+   "tags":[
+   "headline","labelled","product","colour","film","label","model","part"
+  ],"sections":[
+   [1,1,"Rasa Orchestrator"],
+   [13,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [52,2,"What a weak version does instead"],
+   [57,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "sail-racing.md",
+   "hash":"e2843671c7",
+   "tags":[
+   "colour","film","product","shop","suits","type","panel","small"
+  ],"sections":[
+   [1,1,"Sail Racing"],
+   [13,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "shaky.md",
+   "hash":"7b11f11cc0",
+   "tags":[
+   "colour","figure","mascot","suit","brands","character","flat","give"
+  ],"sections":[
+   [1,1,"Shaky Lab"],
+   [11,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "simetra-bio.md",
+   "hash":"cb5c9cc960",
+   "tags":[
+   "intro","number","shows","animal","skip","suits","colour","cream"
+  ],"sections":[
+   [1,1,"Simetra Biosciences"],
+   [11,2,"What you see"],
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "slx-management.md",
+   "hash":"4493442837",
+   "tags":[
+   "field","black","first","person","question","suits","action","bottom"
+  ],"sections":[
+   [1,1,"SLX Management"],
+   [11,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "stanza27.md",
+   "hash":"a22447b502",
+   "tags":[
+   "plain","film","freelancer","title","suits","thin","capitals",
+   "clients"
+  ],"sections":[
+   [1,1,"Stanza27: A Developer's Odyssey"],
+   [12,2,"What you see"],
+   [28,2,"The idea"],
+   [33,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "the-great-harvest.md",
+   "hash":"e304f3e6d3",
+   "tags":[
+   "name","colour","poster","screen","language","opening","subtitle",
+   "suits"
+  ],"sections":[
+   [1,1,"The Great Harvest (La Grande Récolte)"],
+   [12,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "varazdin-novogradnja.md",
+   "hash":"75840e5ef7",
+   "tags":[
+   "model","flats","light","suits","buyers","slider","building","count"
+  ],"sections":[
+   [1,1,"Varaždin Novogradnja"],
+   [12,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "ventra-marketing.md",
+   "hash":"ef70ef0175",
+   "tags":[
+   "agency","emblem","capitals","case","trades","brand","italic","like"
+  ],"sections":[
+   [1,1,"Ventra Marketing"],
+   [12,2,"What you see"],
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "weflash-studio.md",
+   "hash":"b6cf1d0a9d",
+   "tags":[
+   "stamp","client","result","tour","work","names","site","verb"
+  ],"sections":[
+   [1,1,"WEFLASH Studio"],
+   [13,2,"What you see"],
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [64,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "wf-flipcards.md",
+   "hash":"78775640ee",
+   "tags":[
+   "cards","offer","plus","demo","page","suits","terms","webflow"
+  ],"sections":[
+   [1,1,"Flipping Cards (Webflow demo)"],
+   [14,2,"What you see"],
+   [28,2,"The idea"],
+   [32,2,"Why it works"],
+   [40,2,"Why it sells"],
+   [46,2,"What a weak version does instead"],
+   [51,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "wf-glassmorphism.md",
+   "hash":"95afcddd92",
+   "tags":[
+   "glass","calculator","card","webflow","edge","suits","text","accent"
+  ],"sections":[
+   [1,1,"T.RICKS Glassmorphism (Webflow demo)"],
+   [11,2,"What you see"],
+   [29,2,"The idea"],
+   [33,2,"Why it works"],
+   [41,2,"Why it sells"],
+   [47,2,"What a weak version does instead"],
+   [52,2,"Lessons for our agent"],
+   [59,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "wf-samples.md",
+   "hash":"ce4dd59055",
+   "tags":[
+   "cards","link","idea","blue","shows","suits","thumbnail","webflow"
+  ],"sections":[
+   [1,1,"Webflow Samples (the average, for contrast)"],
+   [12,2,"What you see"],
+   [27,2,"The idea"],
+   [31,2,"Why it works"],
+   [38,2,"Why it sells"],
+   [43,2,"What a weak version does instead"],
+   [49,2,"Lessons for our agent"],
+   [57,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "wf-web-elements.md",
+   "hash":"6a4c3e30ed",
+   "tags":[
+   "line","diagram","navigation","suits","webflow","boxes","card","grey"
+  ],"sections":[
+   [1,1,"Web Elements 3D (Webflow demo)"],
+   [12,2,"What you see"],
+   [26,2,"The idea"],
+   [30,2,"Why it works"],
+   [36,2,"Why it sells"],
+   [42,2,"What a weak version does instead"],
+   [46,2,"Lessons for our agent"],
+   [53,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "wix-studio-agency.md",
+   "hash":"54a28ba6ad",
+   "tags":[
+   "cubes","platform","screen","agency","glass","page","site","suits"
+  ],"sections":[
+   [1,1,"Wix Studio for Agency (Japan)"],
+   [13,2,"What you see"],
+   [29,2,"The idea"],
+   [34,2,"Why it works"],
+   [42,2,"Why it sells"],
+   [48,2,"What a weak version does instead"],
+   [53,2,"Lessons for our agent"],
+   [62,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "woodbase.md",
+   "hash":"18843dadce",
+   "tags":[
+   "bands","idea","material","numeral","page","text","forest","pale"
+  ],"sections":[
+   [1,1,"Woodbase"],
+   [13,2,"What you see"],
+   [31,2,"The idea"],
+   [36,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [52,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "xql-group.md",
+   "hash":"d946a62a79",
+   "tags":[
+   "client","link","marketing","figures","hero","proof","result","screen"
+  ],"sections":[
+   [1,1,"XQL Group"],
+   [11,2,"What you see"],
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [46,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
+  ]}
+ ]}
+]}

@@ -1,0 +1,299 @@
+// The metered gateway (LEDGER 4la): every paid call of the agency goes
+// through `gatedFetch` (or `gatedHttp`, the same for the media-gen
+// seam). A paid call needs a job number and a step; it is refused when
+// it would take the job past its cap; and each call, whether it
+// worked or not, adds one line to the job folder's usage.jsonl. The
+// file is only ever appended to. Before a paid call is sent a
+// "pending" line is written (write-ahead); the answer's line closes
+// it, so a killed run leaves a record. A call that ended in a 5xx
+// (a 524 included), a time-out, an abort or no answer is recorded at
+// its full likely cost (the prompt and the call's whole output
+// limit), because Google goes on generating after the relay gives up.
+// A 4xx is the provider turning the request away: nothing held.
+//
+// Who is calling is read from `withUsage({ job, step, role }, fn)` or
+// from MF_USAGE_JOB, MF_USAGE_STEP, MF_USAGE_ROLE. The jobs folder is
+// MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
+// an internal job INT-<name> sits in <root>/internal/<job>/). The cap
+// is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { AsyncLocalStorage } from "node:async_hooks";
+import fs from "node:fs";
+import path from "node:path";
+import { geminiRefusal } from "./gemini-role.mjs";
+import { kindOf } from "./usage-kind.mjs";
+import {
+  capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
+  usd,
+} from "./usage-meter.mjs";
+
+export const USAGE_FILE = "usage.jsonl";
+export const CAP_FILE = path.join("order-file", "cap.json");
+/** The order the job belongs to (LEDGER 4lt): {"orderId": "..."}. */
+export const ORDER_FILE = path.join("order-file", "order-id.json");
+/** The shape of an order id: the same as the contract's
+ * MarketingOrderId (a test holds the two together). */
+export const ORDER_ID = /^[a-z0-9][a-z0-9-]{1,98}$/;
+const JOB = /^(C-\d{4}-J\d{3}|INT-[a-z0-9][a-z0-9-]*)$/;
+const store = new AsyncLocalStorage();
+let refusal = null;
+
+/** A paid call that was not sent, and why. */
+export class UsageRefusal extends Error {
+  constructor(message) { super(`usage refused: ${message}`); }
+}
+
+/** The most recent refusal of this process (the seam of an adapter
+ * may report it as an unknown charge; the words are here). */
+export const lastRefusal = () => refusal;
+
+/** Runs `fn` with a caller: { job, step, role, root?, dir? }. */
+export const withUsage = (ctx, fn) => store.run(ctx, fn);
+
+function context() {
+  const e = process.env;
+  return { job: e.MF_USAGE_JOB, step: e.MF_USAGE_STEP,
+    role: e.MF_USAGE_ROLE, root: e.MF_JOBS_ROOT,
+    order: e.MF_USAGE_ORDER, ...store.getStore() };
+}
+
+/** The job folder of a job number under a jobs root, or null. */
+export function jobDir(root, job) {
+  const c = /^(C-\d{4})-J\d{3}$/.exec(job);
+  if (!c) return path.join(root, "internal", job);
+  const base = path.join(root, "clients", c[1], "jobs");
+  if (!fs.existsSync(base)) return null;
+  const hit = fs.readdirSync(base).find((n) => n.startsWith(`${job}-`));
+  return hit ? path.join(base, hit) : null;
+}
+
+/** The time, in the UAE's +04:00. */
+export function nowUae(d = new Date()) {
+  return new Date(d.getTime() + 4 * 3600_000).toISOString()
+    .replace("Z", "+04:00");
+}
+
+/** Every raw line of a job's usage file, oldest first: pending
+ * lines and the lines that close them. */
+export function readUsageRaw(dir) {
+  const f = path.join(dir, USAGE_FILE);
+  if (!fs.existsSync(f)) return [];
+  return fs.readFileSync(f, "utf8").split("\n").filter(Boolean)
+    .map((l) => JSON.parse(l));
+}
+
+/** The calls of a job, oldest first: one line a call. A pending line
+ * that an answer line closed is left out; one nothing closed (the
+ * run was killed) stays, held at its worst case. */
+export function readUsage(dir) {
+  const raw = readUsageRaw(dir);
+  const closed = new Set(raw.filter((l) => l.outcome !== "pending"
+    && l.callId).map((l) => l.callId));
+  return raw.filter((l) => l.outcome !== "pending"
+    || !closed.has(l.callId));
+}
+
+/** The job's cap in USD, or null when its order file holds none. */
+export function readCap(dir) {
+  const f = path.join(dir, CAP_FILE);
+  if (!fs.existsSync(f)) return null;
+  const c = JSON.parse(fs.readFileSync(f, "utf8")).capUsd;
+  return typeof c === "number" && c >= 0 ? c : null;
+}
+
+/** Writes the cap of a job into its order file. */
+export function writeCap(dir, capUsd) {
+  fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  fs.writeFileSync(path.join(dir, CAP_FILE),
+    `${JSON.stringify({ capUsd })}\n`);
+}
+
+/** Whether a call of unknown cost may have been charged: one that
+ * got no answer, or an answer of 5xx. A 4xx answer is the provider
+ * turning the request away before any work (a judgement, written
+ * here once), so it holds nothing against the cap. */
+export const mayBeCharged = (l) =>
+  l.outcome !== "error" || (l.status ?? 500) >= 500;
+
+/** USD held against the cap: known costs, and for a call whose cost
+ * is unknown and may have been charged, its estimate. */
+export function spentUsd(lines) {
+  return lines.reduce((a, l) => a + (typeof l.costUsd === "number"
+    ? l.costUsd : mayBeCharged(l) ? (l.estimateUsd ?? 0) : 0), 0);
+}
+
+/** The order id a job folder holds, or null when none is recorded. */
+export function readOrderId(dir) {
+  const f = path.join(dir, ORDER_FILE);
+  if (!fs.existsSync(f)) return null;
+  const id = JSON.parse(fs.readFileSync(f, "utf8")).orderId;
+  return typeof id === "string" && ORDER_ID.test(id) ? id : null;
+}
+
+/** Records the job's order. A job belongs to one order: a second,
+ * different id is refused. */
+export function writeOrderId(dir, orderId) {
+  if (!ORDER_ID.test(orderId ?? "")) fail(`"${orderId}" is not an `
+    + "order id (lower-case letters, digits and hyphens)");
+  const have = readOrderId(dir);
+  if (have !== null && have !== orderId) fail(`this job belongs to `
+    + `order ${have}; it cannot also belong to ${orderId}`);
+  fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
+  fs.writeFileSync(path.join(dir, ORDER_FILE),
+    `${JSON.stringify({ orderId })}\n`);
+}
+
+function fail(msg) {
+  refusal = msg;
+  console.error(`usage refused: ${msg}`);
+  throw new UsageRefusal(msg);
+}
+
+function folder(c) {
+  if (!c.job || !JOB.test(c.job)) fail("a paid call needs a job number "
+    + `(C-0001-J001 or INT-<name>); got ${c.job ?? "none"}`);
+  if (!c.step) fail(`job ${c.job}: a paid call needs a step`);
+  const dir = c.dir ?? (c.root ? jobDir(c.root, c.job) : null);
+  if (!dir) fail(`job ${c.job}: no job folder (set MF_JOBS_ROOT)`);
+  if (c.job.startsWith("INT-")) fs.mkdirSync(dir, { recursive: true });
+  else if (!fs.existsSync(dir)) fail(`job ${c.job}: folder not found`);
+  return dir;
+}
+
+/** The cap the order record holds (order-file/order.json), or null. */
+export function recordCap(dir) {
+  const f = path.join(dir, "order-file", "order.json");
+  if (!fs.existsSync(f)) return null;
+  const rows = JSON.parse(fs.readFileSync(f, "utf8"));
+  return rows.find((o) => typeof o.capUsd === "number")?.capUsd ?? null;
+}
+
+function checkCap(c, dir, e, provider) {
+  const cap = readCap(dir);
+  const rec = recordCap(dir);
+  if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `
+    + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`);
+  if (cap === null) fail(`job ${c.job}: its order file holds no cap `
+    + `(${CAP_FILE})`);
+  const held = spentUsd(readUsage(dir));
+  const next = usd(capMicros(e, provider));
+  if (held + next > cap + 1e-9) {
+    fail(`job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${held.toFixed(4)} is spent and the cap is USD `
+      + `${cap.toFixed(4)}`);
+  }
+}
+
+function toLine(c, r, e, o) {
+  return {
+    at: nowUae(), job: c.job, order: o.order ?? null, step: c.step,
+    role: c.role ?? "unknown",
+    provider: r.provider, model: e.model, units: o.units ?? e.units,
+    kind: kindOf({ provider: r.provider, model: e.model }),
+    priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
+    costUsd: o.micros == null ? "unknown" : usd(o.micros),
+    estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
+    outcome: o.outcome, status: o.status ?? null, callId: o.callId,
+    requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
+  };
+}
+
+/** What a call that went wrong cost, as far as can be told: a 5xx,
+ * a time-out, an abort or no answer is held at the worst case; a 4xx
+ * (turned away) at nothing. */
+function lost(e, r, status) {
+  const charged = status === undefined || status >= 500;
+  return charged ? { micros: capMicros(e, r.provider),
+    basis: "likely-full" } : { micros: null };
+}
+
+function append(dir, line) {
+  fs.appendFileSync(path.join(dir, USAGE_FILE),
+    `${JSON.stringify(line)}\n`);
+}
+
+/** The model a request names: in its path, or in its body. */
+const modelOf = (r) => /\/models\/([^/:]+)/.exec(r.path)?.[1]
+  ?? r.json?.model ?? "";
+
+const bodyOf = (init) => init?.body ?? undefined;
+
+function failed(err, e, r) {
+  const words = `${err?.name} ${err?.message}`;
+  const outcome = /abort/i.test(words) ? "aborted"
+    : /time(d)? ?out/i.test(words) ? "timeout" : "unknown";
+  return { ...lost(e, r), outcome };
+}
+
+/** `fetch`, with the paid calls metered. A call to any other address
+ * (or a free route of a paid host) goes straight through. */
+export async function gatedFetch(url, init = {}) {
+  const href = String(url instanceof Request ? url.url : url);
+  const method = init.method ?? (url instanceof Request ? url.method
+    : "GET");
+  const r = readRequest(href, method, bodyOf(init));
+  if (!r) return fetch(url, init);
+  const c = context();
+  const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
+    provider: r.provider, model: modelOf(r), body: bodyOf(init) });
+  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
+  if (!isPaid(r)) return fetch(url, init);
+  const dir = folder(c);
+  const e = estimateCall(r);
+  checkCap(c, dir, e, r.provider);
+  if (c.order) writeOrderId(dir, c.order);
+  const order = readOrderId(dir);
+  const callId = crypto.randomUUID();
+  append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
+    callId, basis: "pending" }));
+  let res;
+  try { res = await fetch(url, init); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
+    throw err;
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  const headers = Object.fromEntries([...res.headers]
+    .map(([k, v]) => [k.toLowerCase(), v]));
+  const a = readAnswer(r, e, res.status, headers, buf);
+  const good = res.status >= 200 && res.status < 300;
+  append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
+    outcome: good ? "ok" : "error",
+    ...(good ? {} : lost(e, r, res.status)) }));
+  return new Response(buf, { status: res.status, headers: res.headers });
+}
+
+/** The same gateway for the Http seam of packages/media-gen. */
+export async function gatedHttp(r) {
+  const res = await gatedFetch(r.url, { method: r.method,
+    headers: r.headers, ...(r.bytes ? { body: r.bytes }
+      : r.body === undefined ? {} : { body: r.body }) });
+  const headers = {};
+  res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+  return { status: res.status, headers,
+    body: new Uint8Array(await res.arrayBuffer()) };
+}
+
+/** A paid call that is not an HTTP request of ours (the Claude command
+ * line, which holds the credential itself): the same gateway as
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * the call and returns { costUsd, units?, requestId? }. The cap is
+ * checked on the estimate before `run`; the line is added whether the
+ * call worked or not, a failed one at cost "unknown". */
+export async function gatedCommand(spec, run) {
+  const c = context();
+  const dir = folder(c);
+  const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
+    micros: Math.round(spec.estimateUsd * 1e6) };
+  const r = { provider: spec.provider };
+  checkCap(c, dir, e, r.provider);
+  if (c.order) writeOrderId(dir, c.order);
+  const order = readOrderId(dir);
+  let a;
+  try { a = await run(); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order }));
+    throw err;
+  }
+  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
+    units: a.units, requestId: a.requestId, basis: "reported", order,
+    outcome: "ok", status: 200 }));
+  return a;
+}

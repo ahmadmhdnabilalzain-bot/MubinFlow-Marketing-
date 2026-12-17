@@ -1,0 +1,30 @@
+FAULT r3-fault1-godaddy-gets-no-guide: in packages/domain-connect/src/hosting-next.ts, 'return r.ok ? { ready: true,' replaced by 'return false ? { ready: true,'
+--- run with the fault planted
+     × records it and shows the guide needed and the invite 29ms
+     × shows the Cloudflare token link 3ms
+     × a provider that cannot be read still gets the guide 2ms
+     × the guide is in the client's language 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > records it and shows the guide needed and the invite
+AssertionError: expected { ready: false, text: undefined } to match object { ready: true, id: 'godaddy' }
+- Expected
++ Received
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > shows the Cloudflare token link
+AssertionError: expected { ready: false, text: undefined } to match object { ready: true, id: 'cloudflare' }
+- Expected
++ Received
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > a provider that cannot be read still gets the guide
+AssertionError: expected { ready: false, text: undefined } to match object { ready: true, id: 'tasjeel' }
+- Expected
++ Received
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > the guide is in the client's language
+      Tests  4 failed | 3 passed (7)
+     × a GoDaddy domain gets the GoDaddy guide, in its language 21ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/job-delivery.test.ts > connecting the domain (LEDGER 4mb) > a GoDaddy domain gets the GoDaddy guide, in its language
+AssertionError: expected { ready: false, text: undefined } to match object { ready: true, id: 'godaddy', …(1) }
+- Expected
++ Received
+--- run with the fault removed
+      Tests  7 passed (7)
+      Tests  13 passed (13)

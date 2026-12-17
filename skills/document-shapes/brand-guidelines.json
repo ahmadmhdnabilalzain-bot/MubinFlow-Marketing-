@@ -36,6 +36,7 @@
             "minLength": 1,
             "maxLength": 300
           },
+          "positioningLineUse": {"type": "string", "const": "candidate"},
           "provenance": {
             "minItems": 1,
             "type": "array",
@@ -627,7 +628,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -646,6 +652,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",

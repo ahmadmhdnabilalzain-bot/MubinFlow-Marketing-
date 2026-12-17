@@ -1,0 +1,69 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "scenario": "new",
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-16T21:44:08.583Z",
+  "clientConfirmedAt": "2026-12-16T21:44:08.583Z",
+  "floor": {
+    "contact": {
+      "value": "Noor, owner; WhatsApp",
+      "at": "2026-12-16T21:44:08.583Z"
+    },
+    "language": {
+      "value": "Arabic first, English second",
+      "at": "2026-12-16T21:44:08.583Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-16T21:44:08.583Z"
+    }
+  },
+  "brief": {
+    "Business": "Ladies-only hair and beauty salon in Abu Dhabi, six women stylists. Owner: Noor.",
+    "Audience": "Local women and brides.",
+    "Current booking": "Fully booked, mostly through WhatsApp.",
+    "Contact": "Noor, owner, via WhatsApp.",
+    "Open": "Approver and how to reach; domain and hosting (no logins in chat, use platform sharing screens); pages list; who checks Arabic on Noor's team and by when.",
+    "Site": "No existing site; first website (new site).",
+    "Language": "Arabic first, English second. Agency writes the Arabic; Noor and head stylist Mariam check it. Review dates to be agreed once drafts exist.",
+    "Brand": "No finished logo, only a rough sketch. Logo service comes first; site built from the delivered logo. No colours chosen; blush, warm sand, muted gold as a starting preference, settled with the logo. Noor sends a photo of the sketch by Fri 25 Dec 2026 (Noor checks).",
+    "Site purpose": "Show the salon's work (gallery) and let customers send a booking request through WhatsApp.",
+    "Photos": "Work photos on Noor's Instagram; Noor holds account and originals. Salon rule: client agrees before any photo is posted; no faces without permission; hair-only shots only with agreement. Only consented photos go on the site. Noor sends first chosen photos with consent confirmed for each by Fri 25 Dec 2026 (Noor checks).",
+    "Legal pages": "Agency standard privacy, terms and cookies text as a starting text for Noor to review, unless she has her own (Noor to confirm). No legal advice or compliance claim.",
+    "Approver": "Noor alone gives final approval; reach by WhatsApp.",
+    "Pages": "Home, Services (listed by stylist), Gallery, Team, Brides (priority), Contact, Booking by WhatsApp. No prices for now; Noor checks with her team, can be added later (date to agree).",
+    "Domain and hosting": "No domain yet; agency helps choose a .ae address. Hosting to be arranged. No logins in chat; platform sharing screens only.",
+    "Contact and approver": "Noor, owner, via WhatsApp. Noor alone gives final approval.",
+    "Site type": "New site; no existing website."
+  },
+  "uploads": [],
+  "brandSource": {
+    "source": "none",
+    "logoServiceExplained": true
+  },
+  "websiteStudy": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "The Open line still says the pages list, approver and contact are open, but the brief already states them. Remove that line so it doesn't contradict the Pages and Approver fields.",
+      "Arabic review dates are still to be agreed. Noor and Mariam are named as checkers, but there is no date yet.",
+      "Domain (.ae) and hosting are not yet arranged. The agency is helping, and no logins go in chat.",
+      "Noor to confirm whether she has her own legal text.",
+      "Prices are left off for now. Noor checks with her team, and the date to add them is to be agreed.",
+      "The colour palette (blush, warm sand, muted gold) is only a starting preference. It is settled once the logo is delivered."
+    ],
+    "by": "account-manager",
+    "briefVersion": 8,
+    "scenario": "new",
+    "at": "2026-12-16T21:44:08.583Z"
+  },
+  "transcript": {
+    "turns": 18,
+    "sha256": "17d5c94fab30472be47768e0aec03edcae3ea01e92614a7159d06a97516ed66f"
+  }
+}

@@ -24,7 +24,7 @@ checks every return and reports to the Creative Director. Read after
    of something that rotates or reflects is hard. Scale hours by
    duration. Review rounds: one free revision on clear, workable
    feedback (4ea); later rounds are change orders priced from the
-   cost sheet x 5 (4ch), paid first; hours are never the price (see
+   the owner's fixed price (4ml), paid first; hours are never the price (see
    [estimating a list of shots](brief-the-desk.md)).
 4. Check each quote for sense: price per shot is quote / shots. If
    the background price per shot is more than half the mid price per

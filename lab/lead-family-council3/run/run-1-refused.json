@@ -1,0 +1,92 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 2 members are left, at least 3 are needed",
+ "coreHash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-neon",
+   "ms": 18581,
+   "costUsd": 0.058398,
+   "core": {
+    "hash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 25568,
+   "costUsd": 0.097914,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "did not read the core's whole files: website-guide/anti-patterns-2.md"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 24286,
+   "costUsd": 0.117606,
+   "core": {
+    "hash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "UAE business owners and insurance brokers want proof of operational depth, not agency fluff. They look for clear scope, transparent AED pricing where fixed, real software screens, and a Dubai trade licence. They need to see that one smart software family can run daily operations cleanly.",
+   "attractive": "An editorial, architectural 3D WebGL stage in tinted slate (#10151C) and crisp off-white (#F4F6F8) that treats software as precision machinery. Massive display type, spatial scroll depth, and tactile lit materials frame live product screens without SaaS cards, pills, or dark-box clichés.",
+   "extraValue": "An interactive spatial lens where visitors scrub between live Marketing and Insurance Brokers workflows in real time, paired with an instant AED scope estimator for Marketing and a zero-friction bilingual Arabic/English switch that preserves scroll position and full RTL typographic parity."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE owners and brokers want proof the software is real: live product screens, plain words, fixed AED prices, a demo they can book, Arabic and English at equal standing, a fast phone page, and the licence line showing a real Dubai firm behind it.",
+   "attractive": "One lit 3D scene of a single flowing system, driven by scroll, with oversized type. Real product screens run full-bleed, with no cards or mock windows. Only ink 10151C and F4F6F8. Arabic designed right to left first. A still for reduced motion (L2, I5, M5, S7).",
+   "extraValue": "A plain one-page guide for each live product, built from real screens. A bilingual enquiry that confirms receipt. A name-only shelf for coming-soon sectors, with no dates. A printable company sheet with the licence line. A fast phone page, LCP 2.5 s."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 25614,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 25583,
+  "draft": 0,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 0.273918
+}

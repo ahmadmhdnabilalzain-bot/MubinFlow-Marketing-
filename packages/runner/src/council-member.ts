@@ -1,0 +1,179 @@
+// Council members on Claude. Rounds 1 to 3 go through the runner: the
+// member is one of the agency's own agents (`agents/<id>/agent.md`),
+// so its packs are reachable by `read`, and the intake and the notes
+// reach it through the one tool a host answers (`artifact_read`), the
+// way work reaches an agent in a client job. Its last message is its
+// answer. The blind bench is a plain question with no packs: a judge
+// that holds none of the agency's habits.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { query } from "@anthropic-ai/claude-agent-sdk";
+import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
+import {
+  marketingCouncilQuestionAt, marketingOk, marketingRefuse,
+  type MarketingClock,
+  type MarketingCouncilAnswer, type MarketingCouncilAsk,
+  type MarketingCouncilMember, type MarketingToolHost,
+} from "@payroll/marketing/marketing";
+import { cleanEnv } from "./env";
+import { createRunner } from "./runner";
+import { sdkSession } from "./sdk-session";
+import type { ModelSession, RunEvent } from "./types";
+
+export type MarketingClaudeMemberConfig = {
+  id: string; agent: MarketingAgentId; model: string; root: string;
+  client: string; clock: MarketingClock; ids: () => string;
+  maxTurns: number; maxCostUsd: number; maxSeconds: number;
+  exe?: string;
+  /** Told every event of a run, to be filed with the council's. */
+  onEvent?: (member: string, e: RunEvent) => void;
+};
+
+const PERIOD = /^(\d{4}-\d{2})/;
+
+/** A session that runs the member's model whatever the agent file
+ * names: the file is the agent's, the model is the council's seat. */
+const sit = (model: string, signal: AbortSignal, exe?: string):
+  ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r, model,
+  signal: AbortSignal.any([r.signal, signal]) }) });
+
+/** The agent's answer: the last of its messages that holds a JSON
+ * object (it may say more after the object, in a later message), else
+ * its last message. */
+export const lastMessage = (events: RunEvent[]): string => {
+  const said = events.flatMap((e) => e.kind === "message"
+    && e.role === "assistant" ? [e.text] : []);
+  const held = said.filter((t) => /\{\s*"/.test(t));
+  return held.at(-1) ?? said.at(-1) ?? "";
+};
+
+const PAGE = 20_000;
+
+/** The packet in pages a tool answer can carry whole: a longer answer
+ * is saved to a file the agent cannot open. */
+export function pages(packet: string): string[] {
+  const out: string[] = [];
+  for (let at = 0; at < packet.length; at += PAGE) {
+    out.push(packet.slice(at, at + PAGE));
+  }
+  return out.length === 0 ? [""] : out;
+}
+
+/** A host that answers `artifact_read` with the council's packet, a
+ * page at a time by `cursor`, and a `task_update` with a bare yes.
+ * Nothing else is given to a council member. */
+export function host(packet: string): MarketingToolHost {
+  const all = pages(packet);
+  return { call: async (name, input) => {
+    if (name === "task_update") return marketingOk({ output: { ok: true } });
+    if (name !== "artifact_read") {
+      return marketingRefuse("refused", `the council gives no ${name}`);
+    }
+    const raw = (input as { cursor?: unknown } | null)?.cursor;
+    const at = typeof raw === "number" && raw >= 1 ? Math.floor(raw) : 0;
+    const page = all[at];
+    if (page === undefined) {
+      return marketingRefuse("refused", "there is no such page");
+    }
+    return marketingOk({ output: { facts: page, page: at + 1,
+      pages: all.length, ...(at + 1 < all.length ? { cursor: at + 1,
+        next: `page ${at + 2} of ${all.length}: call artifact_read again `
+          + `with cursor ${at + 1}` } : { next: "that was the last page" })
+    } });
+  } };
+}
+
+/** Splits the council's prompt into the part the agent reads from the
+ * host (the data) and the question it is given as its task. */
+export function split(prompt: string): { data: string; todo: string } {
+  const at = marketingCouncilQuestionAt(prompt);
+  return at < 0 ? { data: "", todo: prompt }
+    : { data: prompt.slice(0, at), todo: prompt.slice(at) };
+}
+
+async function plain(c: MarketingClaudeMemberConfig,
+  a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
+  const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
+  let text = "";
+  let cost = 0;
+  try {
+    const q = query({ prompt: a.prompt, options: { model: c.model,
+      systemPrompt: a.system, tools: [], maxTurns: 1,
+      permissionMode: "dontAsk", settingSources: [],
+      persistSession: false, skills: [], agents: {}, cwd: home,
+      settings: { disableBundledSkills: true },
+      abortController: abortOn(a.signal),
+      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home }),
+      ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
+    for await (const m of q) {
+      const x = m as Record<string, any>;
+      if (x["type"] === "result" && x["subtype"] === "success") {
+        text = String(x["result"] ?? "");
+        cost = Number(x["total_cost_usd"] ?? 0);
+      }
+    }
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+  if (text === "") throw new Error(`${c.id}: no answer`);
+  return { text, costUsd: cost };
+}
+
+const abortOn = (s: AbortSignal) => {
+  const ctl = new AbortController();
+  s.addEventListener("abort", () => ctl.abort(), { once: true });
+  return ctl;
+};
+
+const PREFACE = [
+  "Council task, not a client job. Read the packet: `artifact_read` of",
+  "client-brief, page by page until it says it was the last page; it",
+  "names the pack files to read whole before you answer. Write and",
+  "submit nothing. Your LAST message is the JSON object itself, in",
+  "full; never point to an earlier message. Then the files you opened.",
+].join(" ");
+
+/** The council's question as a task for the agent. A question too long
+ * for a task is an error, never cut short. */
+function council(c: MarketingClaudeMemberConfig, todo: string,
+  a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
+  const text = `${PREFACE}\n\n${todo}`;
+  if (text.length > 2000) throw new Error(`${c.id}: the question is `
+    + `${text.length} characters, a task holds 2000`);
+  return { id: c.ids(), client: c.client, agent: c.agent,
+    artifact: "consult", step: "loop-council", todo: text,
+    builtFrom: [], period, version: 1, state: "running", createdAt: at };
+}
+
+/** A Claude council member over one of the agency's agents. */
+export function marketingClaudeCouncilMember(
+  c: MarketingClaudeMemberConfig): MarketingCouncilMember {
+  return {
+    id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
+    async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
+      if (a.signal.aborted) throw new Error("the council ran out of time");
+      if (a.phase === "bench" || a.phase === "distinct") return plain(c, a);
+      const events: RunEvent[] = [];
+      const { data, todo } = split(a.prompt);
+      const runner = createRunner({ root: c.root, clock: c.clock,
+        ids: c.ids, session: sit(c.model, a.signal, c.exe),
+        sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
+        limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
+          maxCostMicros: Math.round(c.maxCostUsd * 1e6) } });
+      const now = await c.clock.now();
+      if (!now.ok) throw new Error(`${c.id}: no clock`);
+      const period = PERIOD.exec(now.instant)?.[1] ?? "";
+      const tools = host(`${a.system}\n\n${data}`);
+      const r = await runner.run(c.client, { tools,
+        task: council(c, todo, a, period, now.instant) });
+      if (!r.ok) throw new Error(r.message);
+      const end = events.find((e) => e.kind === "end");
+      if (r.run.state !== "done") throw new Error(`${c.id}: the run `
+        + `ended as ${r.run.state}: ${r.run.errorData ?? "no reason"}`);
+      return { text: lastMessage(events),
+        costUsd: end?.kind === "end" ? end.costMicros / 1e6 : 0,
+        filesRead: end?.kind === "end" ? end.packFilesRead : [] };
+    },
+  };
+}

@@ -144,7 +144,7 @@ reader is asked; state the residual risk in a line.
 
 ## Real or synthetic
 
-A Gemini viewer reading a cut cannot judge whether footage is real or
+A viewer model reading a cut cannot judge whether footage is real or
 synthetic; see gemini synthid.md. Take the origin from the asset record.
 
 Real lettering or design over a generated shot: for every real element

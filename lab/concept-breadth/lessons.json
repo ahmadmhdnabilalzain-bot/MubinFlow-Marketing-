@@ -1,0 +1,83 @@
+[
+  {
+    "id": "c2bc2a61-1638-47fe-8357-4dd76f053b6c",
+    "client": "mubinflow-6903df",
+    "scope": "client",
+    "roles": [
+      "creative-director"
+    ],
+    "artifacts": [
+      "website-concept"
+    ],
+    "trigger": "client-amend",
+    "ground": "taste",
+    "rule": "Do check the website concept against the client's stated taste before it goes to review.",
+    "evidence": "website-concept-c1-lit-card",
+    "status": "proposed",
+    "proposedBy": "account-manager",
+    "createdAt": "2026-12-16T20:01:22.149Z",
+    "hits": 0,
+    "repeats": 0,
+    "held": 0,
+    "quotes": [
+      "c13-the-loupe: dropped - All five carry one headline, one real approval screen and one message; only the scenery differs (LEDGER 4ku).",
+      "c13-the-loupe point (done): The magnified crop must be real pixels at 2x or 3x: recapture the piece screen at device scale 3. Scaling the 1x capture up would blur. Say the capture scale. -> Done. The piece screen is recaptured at device scale 3 (a product retake item); the lens shows real 3x pixels,",
+      "c13-the-loupe point (done): Phone retake missing: the piece phone file has the tab bar across the area above Approve. Until it is retaken, state the fallback (desktop crop A at its own size in a phone frame). -> Done. The piece phone file has the tab bar over the area above Approve; no retake exists",
+      "c13-the-loupe point (done): The lens must not cover Approve or the headline, and shows only real pixels, no icon, no search cue. The glass is code or plate, not drawn text; say which layer draws the refraction. -> Done. The lens never covers Approve or the headline and shows only real pixels: no ico",
+      "c13-the-loupe point (done): Close the search-cliche risk: the lens inspects the owner's own quoted request, never a magnifier icon, a result or a checkmark. -> Done. The lens inspects the buyer's own quoted request only: no magnifier icon, no result, no checkmark. The risk line is closed.",
+      "c13-the-loupe point (done): Ring, handle and shadow must be a layer above the code-placed screen -> Done. The plate holds only the studio and the blank slab. Ring, handle and shadow are a separate transparent layer above the screen, made by edits on the same base. Lens content is a clipped scaled cl",
+      "c13-the-loupe point (done): Strategist P1: state where the S1 line sits on the first frame -> Done. First frame, live text: the S1 line (Marketing and Insurance Brokers open today, six more coming) sits above the headline; the silence line beside it; Start and Book a demo below. Stated in the prompt",
+      "c13-the-loupe point (done): Strategist P3: name Book a demo and the Insurance Brokers placement -> Done. The first frame names both buttons, Start and Book a demo. Insurance Brokers sits in the band under the first screen as the approved line 'Renewals, quotations, claims.' in type, no screen, with",
+      "c13-the-loupe point (done): Strategist P4: no promise may rest on retakes that do not exist -> Done. Open items now say the concept is not buildable as drawn until its retakes land; the stated fallback is used meanwhile and no promise rests on a missing retake.",
+      "c13-the-loupe point (done): Strategist P6: do not call the buyer the owner -> Done. The person who approves is called the buyer in the concept text, never the owner. 'Owner' stays only for MubinFlow's own owner (the go)."
+    ],
+    "also": [
+      "website-concept-c2-quoted-request",
+      "website-concept-c5-queue",
+      "website-concept-c6-window-in-type",
+      "website-concept-c13-the-loupe"
+    ]
+  },
+  {
+    "id": "fb0f9801-4512-4208-82ce-376dd8be7493",
+    "client": "mubinflow-6903df",
+    "scope": "client",
+    "roles": [
+      "creative-director"
+    ],
+    "artifacts": [
+      "website-concept"
+    ],
+    "trigger": "return",
+    "ground": "brief",
+    "rule": "Do check the website concept against the signed brief before it goes to review.",
+    "evidence": "website-concept-c3-in-tray",
+    "status": "proposed",
+    "proposedBy": "creative-director",
+    "createdAt": "2026-12-16T20:01:22.149Z",
+    "hits": 0,
+    "repeats": 0,
+    "held": 0,
+    "quotes": [
+      "c8-proof-sheet point (done): Lesson: a print-craft proof sheet for software is an agency cliche. The writer's own self-check fails checks 2 and 6; no waiver is given. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+      "c9-empty-frame: rejected - First frame is empty, so the hero shows no product until scroll (fails check 2 and the first-frame rule). Same ink ground and Mark hairline as c1, only less. Reads as a wireframe placeholder, not a premium plate.",
+      "c9-empty-frame point (done): Lesson: the first frame must be a complete hero with the product present. A bare glowing frame reads as a loading skeleton, and an empty state implies nothing is there. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+      "c10-in-your-hand: rejected - A generic phone on a pale warm surface is the stock mock-up (swap test fails on the object); the sand-toned low sun is a Gulf cliche in disguise. 'Approve from wherever' is not a signed claim. The phone retake does not exist.",
+      "c10-in-your-hand point (done): Lesson: a phone standing on a surface is the stock mock-up every software page runs; a warm sand tone with low sun leans on the Gulf look. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+      "c11-three-stations: rejected - Near twin of c2 (three floating panels, same preview and form crops). The first waiting card and the preview crop are the same piece, so the 'path' repeats one screen. Glossy graphite triptych is stock; labels invent a three-step flow.",
+      "c11-three-stations point (done): Lesson: the waiting card and the piece preview are the same blue-cup piece, so two of three stations repeat one image. Do not stage a walk-through the screens do not show. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix.",
+      "c11-three-stations point (done): Strategist P5: record fit 'fit' beside a failed sector check -> Done. The record now reads fit 'not fit', matching the failed sector check and the reason: a twin of c2 with an invented three-step flow.",
+      "c12-both-languages: rejected - Claims one piece in two languages, but cards 2 and 3 are different pieces. Both are cut above Approve, so S6 is not shown (check 6). No Arabic interface exists, the Arabic sheet is unsigned, and the book hinge is a cliche. Not the one belief.",
+      "c12-both-languages point (done): Lesson: two different pieces are not one piece in two languages. The English interface stays; an Arabic caption on it is no Arabic product. -> Accepted as a lesson. The concept is rejected and kept in the record; nothing to fix."
+    ],
+    "also": [
+      "website-concept-c4-one-gate",
+      "website-concept-c7-hours-ruler",
+      "website-concept-c8-proof-sheet",
+      "website-concept-c9-empty-frame",
+      "website-concept-c10-in-your-hand",
+      "website-concept-c11-three-stations",
+      "website-concept-c12-both-languages"
+    ]
+  }
+]

@@ -13,7 +13,11 @@ export type RunEvent =
     images: string[]; packFile?: string }
   | { kind: "end"; at: string; state: "done" | "failed" | "cancelled";
     reason: string; turns: number; usage: RunUsage; costMicros: number;
-    packFilesRead: string[]; seconds: number };
+    /** Tokens read from the prompt cache, and written to it, over the
+     * run: the proof that the stable prefix is reused (usage.cachedTokens
+     * is the same read figure). */
+    cacheReadTokens: number; cacheWriteTokens: number;
+    packFilesRead: string[]; knowledgeHits: string[]; seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */
 export type RunSink = { event(e: RunEvent): void | Promise<void> };
@@ -60,6 +64,8 @@ export type SessionRequest = {
 export type SessionEnd = {
   reason: "finished" | "max-turns" | "max-cost" | "aborted" | "error";
   turns: number; usage: RunUsage; costMicros: number; error?: string;
+  /** Tokens written to the prompt cache, where the session knows. */
+  cacheWriteTokens?: number;
 };
 
 /** The model session, behind one small interface. */

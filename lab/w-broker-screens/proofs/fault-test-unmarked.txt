@@ -1,0 +1,3 @@
+    broker-home-desktop.png has no Example mark
+# pass 2
+# fail 1

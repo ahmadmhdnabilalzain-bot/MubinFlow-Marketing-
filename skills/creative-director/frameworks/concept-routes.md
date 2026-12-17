@@ -26,8 +26,10 @@ least one route sits in the category's own world, in what its leaders
 show a visitor, kept distinct by a detail only this client has.
 
 Generate more than you show: write five or six one-line ideas, cut to
-three routes, present two with a view [judgment]. Routes are distinct
-when they differ on at least two of these levers:
+three routes, present two with a view [judgment]. A website landing
+page is the exception: eight written, five approved, fit before
+difference; see [the concept loop](../playbooks/website-concept-pictures.md).
+Routes are distinct when they differ on at least two of these levers:
 
 - **Tension used**: which "I want X, but Y" from the brief it answers.
 - **Role of the product**: hero, tool, proof, witness, or absent.

@@ -20,7 +20,8 @@ import {
 } from "./queue-types";
 import {
   MarketingSetupBudgetsIn, MarketingSetupBusinessIn,
-  MarketingSetupContentIn, MarketingSetupPlatformsIn,
+  MarketingSetupChoicesIn, MarketingSetupContentIn,
+  MarketingSetupPlatformsIn,
   MarketingSetupSilenceIn,
 } from "./setup-input";
 import { marketingSetupRescope } from "./setup-scope";
@@ -44,6 +45,8 @@ export function marketingSetup(ports: Ports) {
     saveBudgets: guard((i) => budgets(ports, i)),
     /** The platforms ticked and each account's address. */
     savePlatforms: guard((i) => platforms(ports, i)),
+    /** The five choices and the Arabic box. */
+    saveChoices: guard((i) => choices(ports, i)),
     /** The hours of silence that count as approval; null: never. */
     saveSilence: guard((i) => silence(ports, i)),
   };
@@ -175,6 +178,20 @@ async function silence(p: Ports, input: unknown): Promise<Said> {
         changedAt: now };
     const w = await put(s, i.client, "settings", i.client, { ...cur,
       silenceApprovesAfterHours: i.hours, changedAt: now });
+    return w.ok ? { ok: true } : { ok: false, message: w.message };
+  });
+}
+
+async function choices(p: Ports, input: unknown): Promise<Said> {
+  const d = marketingDoor(MarketingSetupChoicesIn, input);
+  if (!d.ok) return d;
+  const { session, client, ...picked } = d.value;
+  return step(p, client, session, "choices", async (s, now) => {
+    const held = await s.get(client, "settings", client);
+    const cur: MarketingClientSettings = held.ok ? held.record
+      : { client, replies: null, arabicCheck: true, changedAt: now };
+    const w = await put(s, client, "settings", client, { ...cur, ...picked,
+      changedAt: now });
     return w.ok ? { ok: true } : { ok: false, message: w.message };
   });
 }

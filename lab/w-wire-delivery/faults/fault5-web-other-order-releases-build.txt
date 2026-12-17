@@ -1,0 +1,11 @@
+FAULT fault5-web-other-order-releases-build: in packages/marketing/src/marketing/services/job-delivery.ts, 'paid: x.record.state === "paid",' replaced by 'paid: all.records.some((y) => y.record.state === "paid"),'
+--- run with the fault planted
+     × is not released by another order's payment 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/job-delivery.test.ts > payment releases the build of its own order > is not released by another order's payment
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+      Tests  1 failed | 8 passed (9)
+--- run with the fault removed
+      Tests  9 passed (9)

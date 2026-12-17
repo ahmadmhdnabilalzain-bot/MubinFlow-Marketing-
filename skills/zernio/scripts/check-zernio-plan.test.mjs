@@ -94,13 +94,20 @@ test('TikTok flags and a Pinterest board are required', () => {
   assert.equal(settings(p).filter((s) => s === 'fields').length, 2);
 });
 
-test('cost: the ladder price is checked against the owner range', () => {
+test('cost: a cost above half the fixed price is flagged (4ml)', () => {
   const p = sound();
   assert.deepEqual(settings(p), []);
-  p.cost = { workspaceBefore: 5, clientAccounts: 5 };
+  p.cost = { workspaceBefore: 5, clientAccounts: 40 };
   const f = checkPlan(p).find((x) => x.setting === 'cost');
   assert.equal(f.severity, 'error');
-  assert.match(f.reason, /AED 551/);
+  assert.match(f.reason, /AED 496: above half the fixed/);
+  assert.doesNotMatch(f.reason + f.fix, /x 5|times five/i);
+});
+
+test('cost: a cost within half the price raises nothing', () => {
+  const p = sound();
+  p.cost = { workspaceBefore: 5, clientAccounts: 5 };
+  assert.equal(checkPlan(p).find((x) => x.setting === 'cost'), undefined);
 });
 
 test('edge: past ten workspace accounts the same client is cheap', () => {

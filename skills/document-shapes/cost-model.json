@@ -3,6 +3,7 @@
   "headings": [
     {"heading": "The package", "key": "package"},
     {"heading": "Cost lines", "key": "lines"},
+    {"heading": "Priced items", "key": "items"},
     {"heading": "Total and price", "key": "totals"},
     {"heading": "Listed apart", "key": "apart"}
   ],
@@ -12,10 +13,11 @@
     "properties": {
       "package": {"$ref": "#/$defs/__schema21"},
       "lines": {"$ref": "#/$defs/__schema22"},
-      "totals": {"$ref": "#/$defs/__schema25"},
-      "apart": {"$ref": "#/$defs/__schema26"}
+      "items": {"$ref": "#/$defs/__schema25"},
+      "totals": {"$ref": "#/$defs/__schema27"},
+      "apart": {"$ref": "#/$defs/__schema28"}
     },
-    "required": ["package", "lines", "totals", "apart"],
+    "required": ["package", "lines", "items", "totals", "apart"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -293,7 +295,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -312,6 +319,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",
@@ -479,6 +487,7 @@
         "type": "object",
         "properties": {
           "line": {"type": "string", "minLength": 1, "maxLength": 160},
+          "item": {"type": "string", "minLength": 1, "maxLength": 60},
           "count": {"type": "integer", "minimum": 1, "maximum": 1000000},
           "unitPrice": {"$ref": "#/$defs/__schema24"},
           "cost": {"$ref": "#/$defs/__schema24"},
@@ -487,6 +496,7 @@
         },
         "required": [
           "line",
+          "item",
           "count",
           "unitPrice",
           "cost",
@@ -497,20 +507,38 @@
       },
       "__schema24": {"type": "string", "pattern": "^\\d{1,9}\\.\\d{2}$"},
       "__schema25": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema26"}
+      },
+      "__schema26": {
+        "type": "object",
+        "properties": {
+          "item": {"type": "string", "minLength": 1, "maxLength": 60},
+          "count": {"type": "integer", "minimum": 1, "maximum": 120},
+          "price": {"$ref": "#/$defs/__schema24"},
+          "cost": {"$ref": "#/$defs/__schema24"},
+          "costOverHalf": {"type": "boolean"}
+        },
+        "required": ["item", "count", "price", "cost", "costOverHalf"],
+        "additionalProperties": false
+      },
+      "__schema27": {
         "type": "object",
         "properties": {
           "costTotal": {"$ref": "#/$defs/__schema24"},
-          "price": {"$ref": "#/$defs/__schema24"}
+          "price": {"$ref": "#/$defs/__schema24"},
+          "margin": {"type": "string", "pattern": "^-?\\d{1,9}\\.\\d{2}$"}
         },
-        "required": ["costTotal", "price"],
+        "required": ["costTotal", "price", "margin"],
         "additionalProperties": false
       },
-      "__schema26": {
+      "__schema28": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema27"}
+        "items": {"$ref": "#/$defs/__schema29"}
       },
-      "__schema27": {
+      "__schema29": {
         "type": "object",
         "properties": {
           "item": {"type": "string", "minLength": 1, "maxLength": 160},

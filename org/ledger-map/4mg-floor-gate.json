@@ -1,0 +1,19 @@
+[
+  {
+    "id": "4mg",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-floor.test.ts",
+      "packages/marketing/tests/marketing/floor-judge.test.ts",
+      "packages/marketing/tests/marketing/floor-gate.test.ts",
+      "packages/runner/tests/council-floor.test.ts",
+      "tools/floor-gate.test.mjs",
+      "tools/floor-run.test.mjs",
+      "lab/w-floor-gate/plant.py",
+      "lab/w-floor-gate/proofs/1-below-lowest-not-refused.txt",
+      "lab/w-floor-gate/live/verdict-c1.json"
+    ],
+    "fix": "None needed; the lead merges the map files"
+  }
+]

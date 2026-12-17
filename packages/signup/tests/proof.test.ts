@@ -103,7 +103,9 @@ describe("sign-up to open work, on the scripted provider", () => {
     const s = await w.flow.start("two@example.test");
     if (!s.ok) throw new Error();
     await w.flow.confirm(s.proof, w.proof.sent.at(-1)!.code);
-    const c = await w.flow.complete({ email: "two@example.test",
+    const c = await w.flow.complete({
+      mobile: "0500000001",
+      email: "two@example.test",
       business: "Dune Studio", terms: w.texts.terms.version,
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
@@ -112,5 +114,62 @@ describe("sign-up to open work, on the scripted provider", () => {
     if (!o.ok) throw new Error();
     const r = await w.flow.markPaid(c.client, o.order.id, "op");
     expect(r).toEqual({ ok: true, invoice: "INV-operator-own-2026-00002" });
+  });
+});
+
+describe("only the operator mark opens the gate without payment", () => {
+  const spendFor = async (w: ReturnType<typeof world>, client: string,
+    patch: Record<string, unknown>) => {
+    const { order } = { order: (await w.book.orders(client))[0]! };
+    await w.book.saveOrder({ ...order, ...patch } as typeof order);
+    return maySpend(w.book, client, order.month);
+  };
+  it("opens on the operator's mark, naming the operator", async () => {
+    const w = world();
+    const { client, order } = await signedUp(w);
+    await w.flow.markPaid(client, order.id, "operator-1");
+    expect(await maySpend(w.book, client, order.month))
+      .toEqual({ ok: true, by: "operator" });
+  });
+  it("stays shut for a mark on an unpaid order", async () => {
+    const w = world();
+    const { client } = await signedUp(w);
+    expect(await spendFor(w, client, { markedBy: "operator-1" }))
+      .toMatchObject({ ok: false, code: "unpaid" });
+  });
+  it("stays shut for credit, notices, a session or a failed payment",
+    async () => {
+      const w = world();
+      const { client } = await signedUp(w);
+      for (const flag of [{ creditFils: 100 }, { session: "cs_trial" },
+        { creditedTo: "x" }, { invoice: "INV-1" },
+        { state: "payment-failed" }]) {
+        const r = await spendFor(w, client, flag);
+        expect(r.ok, JSON.stringify(flag)).toBe(false);
+      }
+    });
+  it("stays shut with no order at all", async () => {
+    const w = world();
+    expect(await maySpend(w.book, "no-client", "2026-12"))
+      .toMatchObject({ ok: false, code: "no-order" });
+  });
+});
+
+describe("the provider's invoice", () => {
+  it("is kept on the order after a paid event", async () => {
+    const w = world();
+    const { client, p, ev } = await toPayPage(w);
+    const e = { ...ev("evt-inv", "paid"), invoice: { id: "in_1",
+      url: "https://invoice.stripe.com/i/x" } };
+    await handle(w, e);
+    expect((await w.book.order(client, p.id))?.providerInvoice)
+      .toEqual({ id: "in_1", url: "https://invoice.stripe.com/i/x" });
+  });
+  it("is absent when the event has none", async () => {
+    const w = world();
+    const { client, p, ev } = await toPayPage(w);
+    await handle(w, ev("evt-none", "paid"));
+    expect((await w.book.order(client, p.id))?.providerInvoice)
+      .toBeUndefined();
   });
 });

@@ -26,6 +26,7 @@ async function signUp(p: Page, email: string, business: string) {
   await p.fill("#code", code);
   await p.click("button[type=submit]");
   await p.fill("#business", business);
+  await p.fill("#mobile", "050 000 0001");
   await p.check("input[name=accept]");
   await p.click("button[type=submit]");
   await p.waitForURL(/\/checkout\/[^/?]+$/);

@@ -1,0 +1,46 @@
+fault: 7-film-lets-arabic-through in packages/media-gen/src/google-film.ts
+planted run exit 1 (must not be 0)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+ ❯ tests/no-arabic-gemini.test.ts (5 tests | 1 failed) 14ms
+   ❯ Gemini refuses Arabic (4)
+     × a picture or film prompt with Arabic script 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:59:30
+   Duration  3.39s (import 51%, transform 48%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/no-arabic-gemini.test.ts > Gemini refuses Arabic > a picture or film prompt with Arabic script
+AssertionError: expected 'a film is asked for with width, heigh…' to contain 'Arabic'
+
+Expected: "Arabic"
+Received: "a film is asked for with width, height and length in seconds"
+
+ ❯ tests/no-arabic-gemini.test.ts:61:25
+     59|         req, sheet);
+     60|       expect(g).toMatchObject({ ok: false, code: "invalid-input" });
+     61|       expect(g.message).toContain("Arabic");
+       |                         ^
+     62|     }
+     63|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+
+restored run exit 0 (must be 0)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  02:59:34
+   Duration  3.30s (import 52%, transform 48%)
+
+

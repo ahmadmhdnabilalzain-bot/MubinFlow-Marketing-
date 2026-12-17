@@ -18,7 +18,7 @@ goes to the Managing Director before the order is raised.
 | Reels (new) | Sadaf | 5,900 | 10,500 |
 
 Reels: the shooter's lines AED 5,000 + 20% = 6,000 (4gc); editing cost
-900 x 5 = 4,500; price 10,500; cost 5,000 + 900 = 5,900.
+900, at the owner's price 4,500; price 10,500; cost 5,000 + 900 = 5,900.
 
 Line cost 11,900; line price 40,500; margin 28,600 (70.6 per cent).
 

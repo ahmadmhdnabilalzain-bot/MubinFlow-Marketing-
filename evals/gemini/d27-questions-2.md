@@ -39,10 +39,10 @@ platforms want, so ask 2K and scale down.
 File: `nano-banana.md`
 
 ### Q6 (expert)
-Which Arabic locale do Nano Banana 3 and Transcribe 1 name?
+May a Google picture or film prompt hold Arabic script?
 
-Expected answer: `ar-EG` in both; no Gulf locale, so every UAE
-Arabic job is a measurement.
+Expected answer: No: the adapters refuse it (4mn); lettering is laid
+over by code from text Claude wrote.
 File: `arabic-and-gulf.md`
 
 ### Q7 (expert)

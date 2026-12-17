@@ -2,7 +2,7 @@
 
 Use when a piece needs real footage, real photos or any service done
 by a person or an authority in the real world (LEDGER 4fz, 4gc). Do
-not use for the agency's own API calls: those stay on the sheet x 5.
+not use for the agency's own API calls: those stay on the owner's fixed price.
 
 ## Map
 When you need the shoot price, read "The shoot". For every other
@@ -10,7 +10,8 @@ service, read "Other real-world services". For a missing price, read
 "No price, no line".
 
 ## The shoot
-Price = the shooter's own price + 20% (owner, 4gc). Not x 5.
+Price = the shooter's own price + 20% (owner, 4gc, 4hp). Never cost
+times a number.
 - **Before the shooter sign-up exists**: the shooter's price is the
   higher end of at least three current UAE market sources, each
   named and dated, taken the day you cost. Then + 20%.
@@ -29,12 +30,12 @@ Models, presenters, voice-over artists, food or prop stylists, drone,
 travel outside Dubai, extra hours or sessions, a second location,
 items beyond the set, printing and any other bought-in service.
 - Price = the higher end of at least three current UAE sources, each
-  named and dated. Its own line. No x 5, no margin, no fee.
+  named and dated. Its own line. No multiple of cost, no margin, no fee.
 - Statutory fees are the exception: permits, licences and other
   government fees (a filming or drone permit, a location fee set by an
   authority) are priced at the issuer's own published figure, read on
   the issuer's page and dated. One source, no three-source rule, no
-  x 5, no margin ([apart lines](pass-through-lines.md)). A music or
+  no multiple, no margin ([apart lines](pass-through-lines.md)). A music or
   stock licence is priced at the rights holder's own quote.
 - Influencer fees: at cost, as before; ad spend is the client's own
   ([apart lines](pass-through-lines.md)). Outside talent (UGC creators,
@@ -83,6 +84,6 @@ second or third source, nothing added.
   and printing: the higher of three dated UAE sources. Permits,
   licences and government fees: the issuer's published figure. No
   price: no line, and the Account Manager asks for the quote.
-- Does not fit: the agency's own API calls (sheet x 5).
-- Near alternative, x 5 on a supplier's quote: refused; the quote is
+- Does not fit: the agency's own API calls (the owner's fixed price).
+- Near alternative, a multiple on a supplier's quote: refused; the quote is
   already a market price.

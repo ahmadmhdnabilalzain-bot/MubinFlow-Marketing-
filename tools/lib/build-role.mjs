@@ -242,24 +242,26 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Price = the costing analyst\'s cost sheet x 5, in AED, unless fixed below;'
-    + ' nothing else moves it. A generation line carries at most 1 / 0.9 of'
-    + ' its unit cost. [4ch, 4bh, 4de]',
-  'Fixed prices, AED, no VAT (never add or show it): package 1 5,000 a'
-    + ' month, package 2 8,000; SEO and GEO 1,500 a month; scheduling'
-    + ' 800; paid ads management 3,000 with daily comment and DM replies;'
+  'Price = the owner\'s fixed prices below or outside talent at their'
+    + ' price + 20%; else the owner sets it. Cost shows margin and a'
+    + ' half-price flag, never a price. A generation line is at most'
+    + ' unit cost / 0.9. [4ml, 4bh, 4de]',
+  'Fixed prices, AED, no VAT (never show it): package 1 5,000 a'
+    + ' month, package 2 8,000; SEO, GEO, AEO, AIO and SXO 1,500 a'
+    + ' month; scheduling 800; paid ads management 3,000 with daily'
+    + ' comment/DM replies;'
     + ' logo package 1,500 with cards for three names (extra name 10) and'
-    + ' the stamp; website 2,000; hosting 500 a year. No email or'
+    + ' the stamp; website 2,000; hosting 500/year. No email or'
     + ' WhatsApp marketing.'
     + ' [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]',
   'Ad spend is the client\'s own budget, never in the fees; never spend'
     + ' above their monthly figure. [4gr, 4hn]',
   'Outside talent (UGC, photographers, videographers, shooters): their'
-    + ' price + 20%, not x 5; a service with no set price at the higher end'
+    + ' price + 20%; a service with no set price at the higher end'
     + ' of three dated UAE sources. [4fz, 4gc, 4ga, 4hp]',
   'One free revision, on the agency, with no revision line. A rework or'
-    + ' new direction is a change order at the formula, paid first.'
-    + ' [4gg, 4ea]',
+    + ' new direction is a change order at the owner\'s price, paid'
+    + ' first. [4gg, 4ea, 4ml]',
   'First preview at least five days before the due date; the client has'
     + ' 48 hours to reply; silence is approval. [4ft]',
   'Nothing goes to the owner: the managing director settles it. Decline'

@@ -1,0 +1,83 @@
+[
+  {
+    "artifact": "assessment-website",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 0,
+    "finished": "2026-12-16T19:04:16.452Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "make",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [],
+    "returns": 0,
+    "role": "web-developer",
+    "round": 1,
+    "started": "2026-12-16T19:04:16.437Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "assessment-website",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 2,
+    "finished": "2026-12-16T19:04:16.459Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "review",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [
+      {
+        "id": "P1",
+        "kind": "note",
+        "raisedBy": "operations-manager",
+        "round": 1,
+        "rule": "Scrub rule 2; rule 3 (log completeness only)",
+        "section": "findings F1 evidence",
+        "status": "open",
+        "text": "Finding 0 evidence lost the sentence 'Gap: what it says is not what the product does'. It is a weakness narrative, so dropping it fits rule 2; the scrub log does not list it."
+      },
+      {
+        "id": "P2",
+        "kind": "note",
+        "raisedBy": "operations-manager",
+        "round": 1,
+        "rule": "Scrub rule 3",
+        "section": "findings F4",
+        "status": "open",
+        "text": "Finding 3 gained '11 product images'. It is not invented: the same count is in the signed evidence line. No fault."
+      }
+    ],
+    "returns": 0,
+    "role": "operations-manager",
+    "round": 1,
+    "started": "2026-12-16T19:04:16.454Z",
+    "verdict": "approved"
+  },
+  {
+    "artifact": "assessment-website",
+    "client": "mubinflow-6903df",
+    "costUsd": 0,
+    "decidedBy": null,
+    "done": true,
+    "files": [],
+    "findings": 0,
+    "finished": "2026-12-16T19:04:16.462Z",
+    "jobNumber": "C-0001-J001",
+    "kind": "sign-off",
+    "model": "claude-sonnet-5-5",
+    "orderFileVersion": 1,
+    "points": [],
+    "returns": 0,
+    "role": "operations-manager",
+    "round": 1,
+    "started": "2026-12-16T19:04:16.460Z",
+    "verdict": "approved"
+  }
+]

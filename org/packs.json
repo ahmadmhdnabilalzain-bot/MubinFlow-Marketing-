@@ -24,7 +24,8 @@
         "work-request",
         "change-order",
         "agency-recommendation",
-        "website-brief"
+        "website-brief",
+        "website-motion-choice"
       ]
     },
     "client-onboarding": {
@@ -80,7 +81,8 @@
         "ops-review",
         "sop",
         "resource-confirmation",
-        "security-questionnaire-answers"
+        "security-questionnaire-answers",
+        "usage-report"
       ]
     },
     "creative-director": {
@@ -94,7 +96,8 @@
         "creative-direction",
         "creative-brief",
         "review-decision",
-        "website-concept"
+        "website-concept",
+        "council-record"
       ]
     },
     "copywriter": {
@@ -117,7 +120,8 @@
       "minSources": 22,
       "templates": [
         "design-deliverable",
-        "assessment-design"
+        "assessment-design",
+        "website-design"
       ]
     },
     "arabic-editor": {
@@ -237,7 +241,8 @@
         "landing-page-build",
         "qa-report",
         "assessment-website",
-        "website-build"
+        "website-build",
+        "website-motion"
       ]
     },
     "marketing-analyst": {
@@ -263,6 +268,7 @@
       "minSources": 15,
       "templates": [
         "generation-plan",
+        "website-concept-pictures",
         "website-visuals"
       ]
     },
@@ -523,6 +529,12 @@
       "kind": "shared",
       "minTopicFiles": 4,
       "minSources": 5,
+      "minQuestions": 15
+    },
+    "website-guide": {
+      "kind": "shared",
+      "minTopicFiles": 7,
+      "minSources": 2,
       "minQuestions": 15
     }
   }

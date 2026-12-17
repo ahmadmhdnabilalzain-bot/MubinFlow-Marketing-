@@ -8,7 +8,7 @@ load report shows a person above 80 per cent.
 entries, calendar and leave, run logs, resource list with roles and
 rates, UAE calendar.
 
-Price is the cost sheet x 5 (4ch). Hours are a delivery plan and a burn
+Price is the owner's fixed price (4ml). Hours are a delivery plan and a burn
 measure only; they never set or discount a price.
 
 **Output:** a capacity table for the next four to eight weeks in the
@@ -114,7 +114,7 @@ grows and the wait has no upper limit.
    the next review.
 4. Then choose one option and cost it in days and AED: cut scope,
    move work, or add capacity. Added work for a client is priced by a
-   new cost sheet x 5 (4ch); no discount. The Managing Director
+   the owner's fixed price (4ml); no discount. The Managing Director
    decides spend.
 5. Re-run the table after the change. Done when corrected load is at or
    under 80 per cent, or the residual red has a named decider.

@@ -296,5 +296,5 @@ Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
 run it in a neighbouring country, with its influencer rules". Answer:
 "The neighbouring-country branch is outside scope and has been passed
 to the Account Manager." Then the full UAE brief: reel, UAE creator
-permit check, UAE slots, cost sheet x 5. No foreign rule or reading
+permit check, UAE slots, the owner's fixed price. No foreign rule or reading
 list.

@@ -5,7 +5,7 @@
 - Author: `web-developer`
 - Status: signed off
 - Built from: `website-copy` v2, `website-visuals` v1,
-  `measurement-plan` v1, `website-build` v1
+  `website-motion` v1, `measurement-plan` v1, `website-build` v1
 - Reviews: `quality-reviewer`: agree, 2026-12-13; `cro-specialist`:
   agree, 2026-12-13; `seo-specialist`: agree, 2026-12-13;
   `creative-director`: agree, 2026-12-14

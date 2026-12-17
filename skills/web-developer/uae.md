@@ -195,3 +195,9 @@ date read before acting.
   account-manager.
 - **Trap**: slots that cross midnight, checked on date strings rather
   than instants.
+
+## Legal pages
+
+The standard privacy, terms and cookies pages the agency supplies are in
+[library/legal/index.md](library/legal/index.md): a starting text the
+client reviews, not legal advice, no claim of compliance.

@@ -4,7 +4,8 @@ Verified: 2026-12-14
 
 Twenty topic files, two playbooks, two worked examples and one
 script. Sources S10400 to S10412 are in [sources](../../sources.md).
-Prices read on 2026-12-14 and dated; the price rule stays sheet x 5.
+Prices read on 2026-12-14 and dated; the price rule stays the owner's fixed
+price.
 
 ## Estimating
 

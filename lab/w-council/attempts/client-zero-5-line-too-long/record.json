@@ -1,0 +1,369 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 2 members are left, at least 3 are needed",
+ "coreHash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+ "seats": [
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 42988,
+   "costUsd": 0.344725,
+   "core": {
+    "hash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+    "readsPacks": false,
+    "filesRead": [
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.productAndWork Too big: expected string to have <=200 characters; concepts.1.productAndWork Too big: expected string to have <=200 characters; concepts.1.cites Too big: expected array to have <=8 items"
+    }
+   ]
+  },
+  {
+   "id": "gemini",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 84093,
+   "costUsd": 0.309724,
+   "core": {
+    "hash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [
+    "L2",
+    "D1",
+    "D4",
+    "S7",
+    "T1",
+    "G18",
+    "G26",
+    "G31",
+    "L1",
+    "L3",
+    "D3",
+    "G1",
+    "G9",
+    "G10",
+    "G29",
+    "G32",
+    "S3",
+    "S4",
+    "M4",
+    "M5",
+    "C5",
+    "C7",
+    "G20",
+    "G25"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-haiku",
+   "vendor": "anthropic",
+   "model": "claude-haiku-5-5",
+   "ms": 80853,
+   "costUsd": 0.085229,
+   "core": {
+    "hash": "5f37802d03552d0c9f127c6615cf1ef05e1224ea0b441ebc4577eb8f09e476c9",
+    "readsPacks": false,
+    "filesRead": [
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [
+    "L2",
+    "L3",
+    "L7",
+    "G30",
+    "M5",
+    "C5",
+    "G22",
+    "C3",
+    "C7",
+    "G18",
+    "G43",
+    "G20",
+    "L4",
+    "L1",
+    "L5",
+    "I5",
+    "G25",
+    "G45"
+   ],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-sonnet",
+   "sector": "MubinFlow sells business software and an agency service to UAE owners, managers and insurance brokers. These buyers want proof that the firm is capable, plus clear fixed AED prices, a visible way in, and Arabic and English at the same standard. Their main fear is automated work going out without their say, so 'You approve every piece' has to be seen. They look at real product screens, not claims. Marketing has a sign-up. Insurance Brokers has a demo. Six more products show by name only.",
+   "attractive": "Make the first screen a lit, live 3D scene of MubinFlow as a family of systems, one object per sector. Eight forms appear, two switched on and six dim and unnamed beyond their sector. Scroll moves the camera through them. Over it sits huge editorial type, with a headline of four words or fewer, and the real product screens full-bleed. Use no cards, no pills and no mock windows. Add a designed still for reduced motion. Give Arabic a right-to-left layout of its own, with a real Arabic face.",
+   "extraValue": "Offer an interactive 'approval' moment as the signature interaction. The visitor drags a drafted piece through the approve step, and nothing leaves until they do. Add an honest fixed-price ladder with no VAT line. Add an Arabic page of the same standard, and event counting built in from day one, so day-90 requests and sign-ups can be read. Add the retaken screens, with 'Example' kept visible, and a prepared Insurance Brokers demo path. No invented figures, reviews or clients."
+  },
+  {
+   "member": "gemini",
+   "sector": "UAE business owners and insurance brokers distrust opaque agency retainers, hidden fees, and vague software pitches—yet they equally fear automated work publishing without their say. From a website, they want immediate commercial candour: fixed AED prices upfront, real product screens instead of claims, proof that they approve every piece before release, and a verifiable Dubai DET trade licence, delivered natively in English and Modern Standard Arabic.",
+   "attractive": "Replace SaaS boxes and mock windows with a lit WebGL Rotary Vault of eight UAE sectors. Two active optical-glass bays—MubinFlow - Marketing and MubinFlow - Insurance Brokers—unfold on scroll into full-bleed real interfaces, while six sealed slate bays carry only coming-soon names: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Extreme-scale English and Arabic typography pairs with a tactile, spring-loaded approval gate demonstrating client sign-off over smart software.",
+   "extraValue": "Build a card-free AED scope composer on the canvas for MubinFlow - Marketing, letting buyers toggle fixed monthly and one-off packages (AED 800 to 8,000) and pass their exact order straight into sign-up. Add genuine Arabic interface captures for right-to-left readers, an interactive before-and-approval scrub using the real example screens, persistent-canvas View Transitions into dedicated Marketing and contact routes (fixing live 404s), and even-handed consent-gated conversion tracking."
+  },
+  {
+   "member": "claude-haiku",
+   "sector": "UAE owners and managers of businesses, plus UAE insurance brokers. They buy on trust from a company they have not met, so they want to know who stands behind it, what it costs in fixed AED with no VAT line, what happens to their work, and that they approve every piece before it goes out. Brokers want to see the system's real screens and a demo route. Both languages must read as equally serious, and proof must be real: product screens, the licence line and fixed prices, with no invented clients or reviews.",
+   "attractive": "A scroll story that follows one piece of work from brief to the owner's approval, using the real Marketing screens, with the approval step as the centre of the page. One lit 3D object carries the idea and settles into a designed still under reduced motion. The first screen shows the real product and one action, such as Start Marketing or Book a demo. Arabic is set in a real Arabic face, right to left, with the same sections and proof. Each section adds a new fact, with no template cards, pill buttons or stock purple.",
+   "extraValue": "A plain price-and-scope calculator for the fixed AED packages that shows each sum before the order, with no VAT line and the one free revision stated. A short, honest panel of what we do not do: no HR or payroll product, no WhatsApp or e-mail marketing, and no dates for the coming-soon products. Visitors see the limits before they ask, which answers the fear of automated work going out unseen."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "Nothing leaves unapproved.",
+   "message": "Smart software produces monthly UAE marketing packs at fixed AED prices; nothing finishes until you approve or comment.",
+   "idea": "A physical optical gate in WebGL holds every drafted piece behind frosted glass until the visitor slides the release latch.",
+   "layout": "Asymmetric full-bleed stage: pinned approval gate hero, offset screen triptych, typographic AED ledger, broker demo split, sealed six-sector footer.",
+   "sections": [
+    "Approval Gate Stage",
+    "Waiting Piece and Silence Rule",
+    "Revision Loop Evidence",
+    "Fixed AED Marketing Ledger",
+    "MubinFlow - Insurance Brokers Demo",
+    "Six Coming Sectors and Company Plate"
+   ],
+   "type": "Edge-to-edge grotesque display at clamp(3.5rem,9vw,9.5rem) with tabular-nums AED figures, paired with matched right-to-left Arabic Naskh-grotesque.",
+   "colour": "OKLCH palette from brand tokens on tinted charcoal ground (L 0.16), warm off-white text (L 0.95), and one brand accent reserved for primary actions.",
+   "hero": "Lit WebGL glass shutter over client-waiting (Example), headline left, one Start MubinFlow - Marketing action, poster still on first paint.",
+   "productAndWork": "Full-bleed DOM-to-WebGL planes show client-waiting, client-piece-returned, and client-plan with Example badges intact and zero mock browser chrome.",
+   "motion": "Lenis and CSS scroll-driven camera depth plus a spring-latched approval scrub; reduced motion renders a lit static shutter and instant swaps.",
+   "statement": "S6",
+   "shows": "product",
+   "screenIds": [
+    "client-waiting",
+    "client-piece-returned",
+    "client-plan"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "L2",
+    "D1",
+    "D4",
+    "S7",
+    "T1",
+    "G18",
+    "G26",
+    "G31"
+   ],
+   "id": "gemini-1",
+   "drafter": "gemini"
+  },
+  {
+   "headline": "Eight sectors. Fixed dirhams.",
+   "message": "One Dubai software house building sector systems for UAE businesses: two live today, six named next, priced clearly in AED.",
+   "idea": "An architectural WebGL rotary vault of eight radial bays: two illuminated glass bays open live interfaces while six matte slate monoliths stay sealed.",
+   "layout": "Spatial depth scroll without cards: radial vault hero, full-bleed Marketing workspace, interactive AED scope table, Insurance Brokers bay, company plate.",
+   "sections": [
+    "Eight-Sector Vault",
+    "MubinFlow - Marketing Workspace",
+    "Interactive AED Scope Composer",
+    "MubinFlow - Insurance Brokers System",
+    "Six Sealed UAE Sectors",
+    "Company Plate and Direct Start"
+   ],
+   "type": "Tightly tracked display grotesque (-0.04em) with monospace AED numerals and zero-tracked Modern Standard Arabic display sized to match optical weight.",
+   "colour": "60-30-10 OKLCH balance: warm mineral off-white ground (L 0.96), tinted slate secondary surfaces, single brand accent on checkout and demo actions.",
+   "hero": "Directional rim-lit WebGL rotary dial of eight UAE sectors; active Marketing bay reveals client-home beside one primary Start Marketing trigger.",
+   "productAndWork": "Uncropped real captures of client-home, checkout-tiers, and bilingual invoice appear at full screen width with visible Example labels.",
+   "motion": "Scroll-scrubbed vault rotation via Motion and single rAF lerp loop, View Transitions into sign-up and contact routes, still poster fallback.",
+   "statement": "S1",
+   "shows": "product",
+   "screenIds": [
+    "client-home",
+    "checkout-tiers",
+    "invoice"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "L1",
+    "L3",
+    "D3",
+    "G1",
+    "G9",
+    "G10",
+    "G29",
+    "G32"
+   ],
+   "id": "gemini-2",
+   "drafter": "gemini"
+  },
+  {
+   "headline": "Candour before you pay.",
+   "message": "See the exact AED price, the revision rule, what smart software builds, and what we never post before starting.",
+   "idea": "A lit precision drafting table in WebGL where transparent rules, fixed AED sums, and real client setup screens replace agency mystery.",
+   "layout": "Editorial ledger flow: split drafting-table hero, pinned comparison against agencies, full-width setup sequence, broker demo stage, plain terms band.",
+   "sections": [
+    "Drafting Table Hero",
+    "Open Ledger Versus Agencies",
+    "Brief and File Setup Screens",
+    "Fixed AED Packages Without VAT",
+    "MubinFlow - Insurance Brokers Demo",
+    "Six Coming Sectors and Terms"
+   ],
+   "type": "High-contrast variable grotesque headlines at 4.5x body scale with crisp neo-grotesque copy and native right-to-left Arabic line reveals.",
+   "colour": "Tinted deep slate canvas (L 0.18) in OKLCH with grain texture, high-contrast ivory copy (>7:1), and brand-hue accent solely on active controls.",
+   "hero": "Lit brushed-metal WebGL drafting rule framing client-orders-paid (Example), paired with one direct action and zero floating SaaS badges.",
+   "productAndWork": "Real client-questions, client-setup-files, and client-orders-paid screens sit edge-to-edge beside candid limits: one free revision, zip delivery.",
+   "motion": "Clip-path split-line text reveals (word-level in Arabic) and multi-plane scroll parallax using transform only; instant static frame for reduced motion.",
+   "statement": "S4",
+   "shows": "product",
+   "screenIds": [
+    "client-questions",
+    "client-setup-files",
+    "client-orders-paid"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "S3",
+    "S4",
+    "M4",
+    "M5",
+    "C5",
+    "C7",
+    "G20",
+    "G25"
+   ],
+   "id": "gemini-3",
+   "drafter": "gemini"
+  },
+  {
+   "headline": "Nothing leaves unseen.",
+   "message": "You see every piece first, and you decide.",
+   "idea": "The approval step is the page: a drafted piece waits at a glass gate and moves only when the visitor approves it.",
+   "layout": "One pinned stage where the piece travels through the approval gate across the sections, then the price and the single action.",
+   "sections": [
+    "Hero: the gate",
+    "The piece, waiting",
+    "Approve or comment",
+    "The 48-hour rule",
+    "What we do not do",
+    "Prices, no VAT line",
+    "Start Marketing"
+   ],
+   "type": "One high-character display face at extreme scale, a neo-grotesque for text; Arabic in a real Arabic display face at matching scale.",
+   "colour": "Tinted charcoal ground, warm off-white text, the brand's one accent only on the approve action; no pure black or white.",
+   "hero": "A lit 3D draft piece at a glass gate beside the headline and the Start Marketing action; a designed poster shows before the scene loads.",
+   "productAndWork": "The real waiting screen full-bleed, then the piece returned with its change request, both labelled Example.",
+   "motion": "Scroll scrubs the piece through the gate as a frame sequence; reduced motion shows one still of the piece at the gate.",
+   "statement": "S6",
+   "shows": "product",
+   "screenIds": [
+    "client-waiting",
+    "client-piece-returned"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "L2",
+    "L3",
+    "L7",
+    "G30",
+    "M5",
+    "C5",
+    "G22"
+   ],
+   "id": "claude-haiku-1",
+   "drafter": "claude-haiku"
+  },
+  {
+   "headline": "Priced before you ask.",
+   "message": "Fixed AED prices, shown line by line, with the one free revision stated.",
+   "idea": "The price is the design: oversized figures set as the page, each package a readable line before anyone signs up.",
+   "layout": "Full-bleed single column of large figures, a plain scope line per package, the honest limits, then one sign-up action.",
+   "sections": [
+    "Headline and first price",
+    "Packages in figures",
+    "Scope in plain lines",
+    "One free revision",
+    "What we do not do",
+    "Sign up to start"
+   ],
+   "type": "Display headlines and figures in one high-character face with tabular figures for prices; Arabic set larger in a real Arabic face.",
+   "colour": "Warm off-white ground, charcoal text, one accent only on the sign-up action and the active package line; no purple, no gold on black.",
+   "hero": "The headline and the 5,000 figure at extreme scale, with the real checkout tiers screen full-bleed beside them and one action.",
+   "productAndWork": "Checkout tiers and order screens full-bleed, labelled Example, with every sum in AED and no VAT line.",
+   "motion": "Figures settle into place on scroll through a masked line reveal; reduced motion shows the final figures at once.",
+   "statement": "S4",
+   "shows": "product",
+   "screenIds": [
+    "checkout-tiers",
+    "checkout-order"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "C3",
+    "C5",
+    "C7",
+    "G18",
+    "G43",
+    "G20",
+    "L4"
+   ],
+   "id": "claude-haiku-2",
+   "drafter": "claude-haiku"
+  },
+  {
+   "headline": "Eight systems, two live.",
+   "message": "One family of business systems for UAE sectors: two are live today, six are coming soon by name.",
+   "idea": "The family is one lit floor plan: two rooms open and lit, six sealed by name only, with no dates and no descriptions.",
+   "layout": "A lit 3D floor plan as the first screen, then the two live systems as full-bleed rooms, then the six names, then the company line.",
+   "sections": [
+    "Floor plan: eight rooms",
+    "Marketing, live",
+    "Insurance Brokers, live",
+    "Six coming soon, names only",
+    "Who makes it, licence line",
+    "Arabic and English, one page"
+   ],
+   "type": "A wide grotesque display face set very large for names and the headline, a monospace for labels, and a real Arabic face at matching scale.",
+   "colour": "Slate-tinted charcoal ground, muted sealed slate for the coming-soon rooms, one brand accent only on the live rooms' links; no pure black or white.",
+   "hero": "The lit floor plan in 3D with the eight room names, two lit, and Start Marketing beside it; a designed still shows the plan under reduced motion.",
+   "productAndWork": "Marketing home and setup screens full-bleed, labelled Example; Insurance Brokers reached by its demo link, with no invented screens.",
+   "motion": "Rooms light in turn as the visitor scrolls and the camera moves across the plan; reduced motion shows the lit plan as one still.",
+   "statement": "S1",
+   "shows": "product",
+   "screenIds": [
+    "client-home",
+    "client-setup-platforms"
+   ],
+   "sampleLabelled": true,
+   "cites": [
+    "L1",
+    "L5",
+    "I5",
+    "G25",
+    "C3",
+    "G45"
+   ],
+   "id": "claude-haiku-3",
+   "drafter": "claude-haiku"
+  }
+ ],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 88523,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 36074,
+  "draft": 52447,
+  "review": 0,
+  "bench": 0
+ },
+ "costUsd": 0.7396780000000001
+}

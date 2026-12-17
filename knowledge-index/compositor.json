@@ -1,0 +1,1478 @@
+{"pack":"compositor","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"a2b807d772",
+   "tags":[
+   "reads","playbooks","framework","shots","work","checked","product",
+   "pass"
+  ],"sections":[
+   [14,1,"Compositor"],
+   [16,2,"Role in brief"],
+   [32,2,"Operating principles"],
+   [55,2,"Definition of done"],
+   [65,2,"Acting alone"],
+   [83,2,"Escalate"],
+   [103,2,"Router"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"3931fd2eed",
+   "tags":[
+   "https","publisher","title","published","retrieved","supports","tier",
+   "wikipedia"
+  ],"sections":[
+   [1,1,"Sources"],
+   [3,2,"S1"],
+   [12,2,"S2"],
+   [21,2,"S3"],
+   [30,2,"S4"],
+   [39,2,"S5"],
+   [49,2,"S6"],
+   [58,2,"S7"],
+   [67,2,"S8"],
+   [76,2,"S9"],
+   [85,2,"S10"],
+   [94,2,"S11"],
+   [103,2,"S12"],
+   [112,2,"S13"],
+   [121,2,"S14"],
+   [130,2,"S15"],
+   [139,2,"S16"],
+   [148,2,"S17"],
+   [157,2,"S18"],
+   [166,2,"S19"],
+   [176,2,"S20"],
+   [187,2,"S21"],
+   [196,2,"S22"],
+   [206,2,"S23"],
+   [215,2,"S24"],
+   [224,2,"S25"],
+   [234,2,"S26"],
+   [243,2,"S27"],
+   [252,2,"S28"],
+   [261,2,"S29"],
+   [271,2,"S30"],
+   [281,2,"S31"],
+   [291,2,"S32"],
+   [301,2,"S33"],
+   [310,2,"S34"],
+   [320,2,"S35"],
+   [330,2,"S36"],
+   [340,2,"S37"],
+   [351,2,"S38"],
+   [361,2,"S39"],
+   [371,2,"S40"],
+   [381,2,"S41"],
+   [391,2,"S42"],
+   [401,2,"S43"],
+   [411,2,"S44"],
+   [422,2,"S45"],
+   [433,2,"S46"],
+   [443,2,"S47"],
+   [453,2,"S48"],
+   [463,2,"S49"],
+   [473,2,"S50"],
+   [483,2,"S51"],
+   [492,2,"S52"],
+   [502,2,"S53"],
+   [511,2,"S54"],
+   [521,2,"S55"],
+   [530,2,"S56"],
+   [540,2,"S57"],
+   [553,2,"S58"],
+   [564,2,"S7200"],
+   [574,2,"S7201"],
+   [584,2,"S7202"],
+   [594,2,"S7203"],
+   [604,2,"S7204"],
+   [614,2,"S7205"],
+   [624,2,"S7206"],
+   [634,2,"S7207"],
+   [644,2,"S7208"],
+   [656,2,"S7209"],
+   [666,2,"S7210"],
+   [676,2,"S7211"],
+   [686,2,"S7212"],
+   [695,2,"S7213"],
+   [705,2,"S7214"],
+   [715,2,"S7215"],
+   [725,2,"S7216"],
+   [735,2,"S7217"],
+   [745,2,"S7218"],
+   [754,2,"S7219"],
+   [764,2,"S7220"],
+   [773,2,"S7221"],
+   [783,2,"S7222"],
+   [792,2,"S7223"],
+   [801,2,"S7224"],
+   [810,2,"S7225"],
+   [820,2,"S7226"],
+   [830,2,"S7227"],
+   [840,2,"S7228"],
+   [850,2,"S10800"],
+   [860,2,"S10801"],
+   [870,2,"S10802"],
+   [880,2,"S10803"],
+   [889,2,"S10804"],
+   [899,2,"S10805"],
+   [909,2,"S10806"],
+   [918,2,"S10807"],
+   [928,2,"S10808"],
+   [937,2,"S10809"],
+   [946,2,"S10810"],
+   [955,2,"S10811"],
+   [965,2,"S10812"],
+   [974,2,"S10813"],
+   [984,2,"S10814"],
+   [994,2,"S10815"],
+   [1004,2,"S10816"],
+   [1014,2,"S10817"],
+   [1024,2,"S15400"],
+   [1034,2,"S15401"],
+   [1044,2,"S15402"],
+   [1054,2,"S15403"],
+   [1063,2,"S16450"],
+   [1072,2,"S16451"],
+   [1081,2,"S16452"],
+   [1090,2,"S16453"],
+   [1099,2,"S35600"],
+   [1110,2,"S35601"],
+   [1120,2,"S35602"],
+   [1130,2,"S35603"],
+   [1140,2,"S35604"],
+   [1150,2,"S35605"],
+   [1159,2,"S35606"],
+   [1168,2,"S35607"],
+   [1177,2,"S35608"],
+   [1186,2,"S35609"]
+  ]},
+  {"file":
+   "tools.md",
+   "hash":"aa93556235",
+   "tags":[
+   "tools","track","work","draft","agent","engine","file","finished"
+  ],"sections":[
+   [1,1,"Tools of the compositor"],
+   [9,2,"The edit bench (this repository)"],
+   [28,2,"FFmpeg filters (draft engine, host program)"],
+   [47,2,"Desk compositors (a person's tools)"],
+   [84,2,"Services (a model, a hosted API)"],
+   [98,2,"Measures from frames"],
+   [115,2,"File and colour handling"],
+   [122,2,"Pitfalls across tools"],
+   [128,2,"filmfinish (the host's finishing tool)"],
+   [143,2,"Choosing"],
+   [166,2,"Decision rule"]
+  ]},
+  {"file":
+   "uae.md",
+   "hash":"409282c4e1",
+   "tags":[
+   "plate","light","product","shadows","real","compositing","edge","hard"
+  ],"sections":[
+   [1,1,"The UAE angle for the compositor"],
+   [11,2,"Light and place"],
+   [36,2,"Dress and people"],
+   [58,2,"Marks, flags and places"],
+   [70,2,"Season and calendar"],
+   [86,2,"Language on screen"],
+   [95,2,"Platforms"],
+   [104,2,"Consequences in one list"],
+   [116,2,"Choosing"],
+   [136,2,"Traps"],
+   [144,2,"Decision rule"]
+  ]},
+  {"file":
+   "vendor-read-2026-12.md",
+   "hash":"1ee9c96f0c",
+   "tags":[
+   "page","read","resolve","vendor","changes","december","depth","faster"
+  ],"sections":[
+   [1,1,"Vendor settings read on 14 December 2026"]
+  ]}
+ ]},
+ {"dir":"checklists","files":[
+  {"file":
+   "pre-handoff.md",
+   "hash":"7a62d346e3",
+   "tags":[
+   "file","frame","shot","every","frames","limits","work","character"
+  ],"sections":[
+   [1,1,"Checklist: before the composite pass goes to the Film E…"],
+   [5,2,"Authority"],
+   [13,2,"Each shot with work"],
+   [31,2,"Truth"],
+   [47,2,"EXR files (numbered, run in order)"],
+   [62,2,"Honest limits"],
+   [72,2,"Hand-off"]
+  ]},
+  {"file":
+   "review-check.md",
+   "hash":"1647f4cefd",
+   "tags":[
+   "frame","right","asset","edge","written","cent","check","composite"
+  ],"sections":[
+   [1,1,"Checklist: reviewing a composite"],
+   [7,2,"At normal speed, phone size"],
+   [16,2,"Frame by frame at 100 per cent"],
+   [27,2,"Numbers"],
+   [34,2,"Truth and rights"],
+   [43,2,"Process"]
+  ]}
+ ]},
+ {"dir":"examples","files":[
+  {"file":
+   "daleel-composite-pass.md",
+   "hash":"8b5bb0acc4",
+   "tags":[
+   "frames","generated","face","panel","rejected","shots","tracked",
+   "check"
+  ],"sections":[
+   [1,1,"Composite pass (composite-pass)"],
+   [11,2,"Shots"],
+   [74,2,"Alternatives rejected"],
+   [98,2,"Open items"],
+   [103,2,"Hand-off"]
+  ]},
+  {"file":
+   "mawj-vendor-package.md",
+   "hash":"56f5796125",
+   "tags":[
+   "shots","background","hero","weeks","package","worked","cent","cinema"
+  ],"sections":[
+   [1,1,"Worked example: Mawj Air, vendors for a route film (fic…"],
+   [9,2,"The money"],
+   [19,2,"The package"],
+   [25,2,"The matrix"],
+   [32,2,"The rhythm"]
+  ]},
+  {"file":
+   "nawras-cream-hero.md",
+   "hash":"9e437bd10e",
+   "tags":[
+   "glass","cent","bench","camera","cream","degrees","light","moving"
+  ],"sections":[
+   [1,1,"Worked example: Nawras Cream, a hero jar (fictional)"],
+   [14,2,"Placement rows (shot H1)"]
+  ]},
+  {"file":
+   "rimal-composite-pass.md",
+   "hash":"ebd37606fd",
+   "tags":[
+   "frames","cent","rejected","generated","label","limit","tried","wall"
+  ],"sections":[
+   [1,1,"Composite pass (composite-pass)"],
+   [11,2,"Shots"],
+   [75,2,"Alternatives rejected"],
+   [98,2,"Open items"],
+   [105,2,"Hand-off"]
+  ]},
+  {"file":
+   "sahaab-declined-composite.md",
+   "hash":"d5f45dc310",
+   "tags":[
+   "shot","result","skin","change","compositor","director","film","note"
+  ],"sections":[
+   [1,1,"Worked decision: a composite to refuse"],
+   [7,2,"The request"],
+   [14,2,"The note"],
+   [42,2,"Why this is the senior answer"]
+  ]},
+  {"file":
+   "wahat-trailer-effects.md",
+   "hash":"38e1d69970",
+   "tags":[
+   "frames","plate","container","hours","shot","frame","method",
+   "approved"
+  ],"sections":[
+   [1,1,"Worked example: Wahat Films, \"Salt Flats\" trailer (fict…"],
+   [9,2,"Shot V1: container drop, frames 1180 to 1227 (48 frames)"],
+   [35,2,"Shot V2: the lettering"],
+   [44,2,"Totals"]
+  ]},
+  {"file":
+   "wasl-launch-clock.md",
+   "hash":"78c8c9b4a3",
+   "tags":[
+   "hours","shot","price","first","method","checks","desk","planned"
+  ],"sections":[
+   [1,1,"Worked example: Wasl Coffee, 30 hours to a Friday launc…"],
+   [8,2,"The clock"],
+   [17,2,"Triage by rung, with hours"],
+   [38,2,"The sum"],
+   [45,2,"The two cuts"],
+   [54,2,"The reply"]
+  ]}
+ ]},
+ {"dir":"frameworks","files":[
+  {"file":
+   "aces-gamut-compression-in-comp.md",
+   "hash":"2401c5d49d",
+   "tags":[
+   "s35604","applied","pulls","s35605","aces","despill","inverted",
+   "returned"
+  ],"sections":[
+   [1,1,"Framework: ACES Reference Gamut Compression in a compos…"],
+   [5,2,"What it is"],
+   [26,2,"Where it is applied, where it is not"],
+   [39,2,"What is not baked and not inverted"],
+   [56,2,"The return note"],
+   [68,2,"Failure modes"]
+  ]},
+  {"file":
+   "alpha-colour-and-bit-depth.md",
+   "hash":"82555031c7",
+   "tags":[
+   "colour","alpha","file","test","white","blend","clip","edge"
+  ],"sections":[
+   [1,1,"Alpha, colour and bit depth"],
+   [5,2,"When to use"],
+   [11,2,"Alpha: two ways to store it"],
+   [29,2,"Colour spaces and blends"],
+   [43,2,"Order of operations, range and transfer function"],
+   [64,2,"Bit depth and banding"],
+   [74,2,"Tests"],
+   [84,2,"When the standard move is wrong"],
+   [94,2,"Failure modes"]
+  ]},
+  {"file":
+   "cinema-delivery-exr-acescg.md",
+   "hash":"c1fc0c4278",
+   "tags":[
+   "size","files","plate","cinema","colour","made","masters","never"
+  ],"sections":[
+   [1,1,"Framework: cinema delivery, EXR and ACEScg"],
+   [5,2,"When to use"],
+   [15,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
+   [33,2,"The working files"],
+   [58,2,"The chain"],
+   [72,2,"What to say honestly"],
+   [83,2,"Tests before hand-off"],
+   [91,2,"Failure modes"]
+  ]},
+  {"file":
+   "content-credentials-handback.md",
+   "hash":"5fa037efa7",
+   "tags":[
+   "manifest","records","c2pa","label","read","write","ingredients",
+   "known"
+  ],"sections":[
+   [1,1,"Framework: Content Credentials on the hand-back"],
+   [5,2,"When to use"],
+   [11,2,"What the standard says (read 2026-12-10, C2PA 2.2 [S39])"],
+   [30,2,"What this repository does"],
+   [38,2,"The four states (write one per shot in the pass)"],
+   [52,2,"Record of changes, in the pass"],
+   [60,2,"Platform labels and UAE"],
+   [68,2,"A request to remove credentials or the label"],
+   [93,2,"Worked example (Rimal Roastery)"],
+   [101,2,"Failure modes"]
+  ]},
+  {"file":
+   "crop-arithmetic-phone-footage.md",
+   "hash":"93ce87f6e1",
+   "tags":[
+   "crop","clips","frames","width","edge","short","cent","enlargement"
+  ],"sections":[
+   [1,1,"Framework: crop arithmetic for phone footage"],
+   [5,2,"When to use"],
+   [13,2,"The two numbers"],
+   [25,2,"Table (output 1080 x 1920, aspect kept)"],
+   [41,2,"Stabiliser crop, sized from the shake"],
+   [53,2,"Landscape to vertical"],
+   [64,2,"Reframe to drop an edge object"],
+   [78,2,"Choosing"],
+   [92,2,"Hand-off numbers"],
+   [98,2,"Failure modes"]
+  ]},
+  {"file":
+   "enlargement-and-added-frames.md",
+   "hash":"53be621d2d",
+   "tags":[
+   "frames","face","enlargement","source","times","added","detail",
+   "inserts"
+  ],"sections":[
+   [1,1,"Enlargement and added frames"],
+   [5,2,"When to use"],
+   [11,2,"What each does"],
+   [28,2,"What is connected today"],
+   [37,2,"Reading what a service costs"],
+   [44,2,"Decision rules"],
+   [62,2,"Numbers for a check"],
+   [76,2,"When the standard move is wrong"],
+   [83,2,"Failure modes"]
+  ]},
+  {"file":
+   "grain-sharpness-and-colour-match.md",
+   "hash":"7e6d585c83",
+   "tags":[
+   "grain","plate","insert","cent","match","colour","judgment","noise"
+  ],"sections":[
+   [1,1,"Grain, sharpness and colour match"],
+   [5,2,"When to use"],
+   [11,2,"Grain and noise"],
+   [33,2,"Sharpness"],
+   [46,2,"Sharpening halo: how wide, and what to set"],
+   [71,2,"Colour"],
+   [97,2,"Bit depth and banding"],
+   [105,2,"Tests"],
+   [115,2,"When the standard move is wrong"],
+   [124,2,"Failure modes"]
+  ]},
+  {"file":
+   "landmarks-and-the-dead.md",
+   "hash":"134d2580a0",
+   "tags":[
+   "real","compliance","landmarks","building","effect","face","owner",
+   "plate"
+  ],"sections":[
+   [1,1,"Framework: landmarks, and the likeness of the dead"],
+   [5,2,"When to use"],
+   [15,2,"Part 1: damage to a landmark"],
+   [17,3,"The look-alike test"],
+   [28,3,"Why it is declined"],
+   [40,3,"What to offer"],
+   [51,3,"The three-line decline (for the Creative Director and C…"],
+   [62,2,"Part 2: the likeness of a person who has died"],
+   [64,3,"Rule"],
+   [74,3,"Steps"],
+   [92,3,"What the pass records"],
+   [99,2,"Failure modes"]
+  ]},
+  {"file":
+   "licensed-element-log.md",
+   "hash":"65e03e41ad",
+   "tags":[
+   "element","term","licence","generated","media","used","cinema",
+   "record"
+  ],"sections":[
+   [1,1,"Framework: the licensed-element log"],
+   [5,2,"When to use"],
+   [14,2,"Rules"],
+   [35,2,"The form"],
+   [56,2,"Choosing"],
+   [69,2,"Checks"],
+   [79,2,"Failure modes"]
+  ]},
+  {"file":
+   "light-shadow-reflection.md",
+   "hash":"7baea00f64",
+   "tags":[
+   "shadow","light","cent","object","judgment","plate","reflection",
+   "colour"
+  ],"sections":[
+   [1,1,"Light, shadow and reflection"],
+   [5,2,"When to use"],
+   [11,2,"Read the plate"],
+   [25,2,"Shadows: three kinds"],
+   [58,2,"Reflection"],
+   [76,2,"Rim and wrap"],
+   [83,2,"Tests"],
+   [95,2,"When the standard move is wrong"],
+   [104,2,"Failure modes"]
+  ]},
+  {"file":
+   "matte-quality.md",
+   "hash":"fa6c4a42e2",
+   "tags":[
+   "matte","edge","subject","band","plate","soft","frame","alpha"
+  ],"sections":[
+   [1,1,"Matte quality"],
+   [5,2,"When to use"],
+   [11,2,"The parts of a matte"],
+   [25,2,"Measures at a frame 1080 px wide (a 1080 x 1920 vertica…"],
+   [44,2,"How to test"],
+   [53,2,"When the standard move is wrong"],
+   [65,2,"Worked mini-example"],
+   [74,2,"Failure modes"]
+  ]},
+  {"file":
+   "merge-filters-and-app-limits.md",
+   "hash":"40f2d8c5a7",
+   "tags":[
+   "limits","merge","default","above","plus","smoothing","alpha","edges"
+  ],"sections":[
+   [1,1,"Framework: merge operations, filters and application li…"],
+   [5,2,"Merge operations (Nuke 17.1 Merge node) [S35606]"],
+   [43,2,"Filters on a transform or reformat [S35607]"],
+   [60,2,"Limits of the applications read today"],
+   [79,2,"Check: a merge plan"]
+  ]},
+  {"file":
+   "openexr-compression-and-metadata.md",
+   "hash":"6b45c1b442",
+   "tags":[
+   "file","float","line","read","scene","cent","channel","half"
+  ],"sections":[
+   [1,1,"Framework: OpenEXR compression, file size and colour me…"],
+   [12,2,"Rule of choice (judgment from the facts below)"],
+   [30,2,"The codecs [S35600]"],
+   [77,2,"Half and float [S35600]"],
+   [86,2,"Colour header [S35601] [S35602]"],
+   [119,2,"Nuke Write, ACES compliant [S35603]"],
+   [140,2,"Related"],
+   [152,2,"Failure modes"]
+  ]},
+  {"file":
+   "owner-reply-in-arabic.md",
+   "hash":"598a739ba7",
+   "tags":[
+   "arabic","line","english","owner","reply","copy","wait","words"
+  ],"sections":[
+   [1,1,"Framework: the reply to the owner, in Arabic"],
+   [5,2,"When to use"],
+   [14,2,"Rules of the form"],
+   [39,2,"Model reply (Arabic, with the English copy under it)"],
+   [67,2,"The short note (a very small client)"],
+   [80,2,"Check before sending"],
+   [88,2,"Failure modes"]
+  ]},
+  {"file":
+   "perspective-scale-and-lens.md",
+   "hash":"0728270535",
+   "tags":[
+   "insert","plate","blurred","focus","same","edge","depth","plate's"
+  ],"sections":[
+   [1,1,"Perspective, scale and lens"],
+   [5,2,"When to use"],
+   [11,2,"Reading the space"],
+   [30,2,"Lens"],
+   [52,2,"Motion"],
+   [65,2,"When the insert looks like a miniature"],
+   [104,2,"Tests"],
+   [116,2,"When the standard move is wrong"],
+   [125,2,"Failure modes"]
+  ]},
+  {"file":
+   "phone-and-encode-test.md",
+   "hash":"7a54c89031",
+   "tags":[
+   "encode","band","phone","test","master","blacks","cent","edge"
+  ],"sections":[
+   [1,1,"Framework: the encode and phone test"],
+   [5,2,"When to use"],
+   [13,2,"What the agent can and cannot do"],
+   [24,2,"The test, per platform (one preview encode each)"],
+   [46,2,"The phone step (rendered, then read by the blind viewer…"],
+   [57,2,"UAE notes"],
+   [63,2,"Worked example (Daleel Home Care)"],
+   [71,2,"Failure modes"]
+  ]},
+  {"file":
+   "product-truth-and-honest-edits.md",
+   "hash":"98a6301672",
+   "tags":[
+   "mark","product","never","photographs","supplied","date","colour",
+   "compliance"
+  ],"sections":[
+   [1,1,"Product truth and honest edits"],
+   [5,2,"When to use"],
+   [12,2,"Three kinds of change"],
+   [23,2,"What stays true"],
+   [56,2,"Marks and rights"],
+   [66,2,"Records and labels"],
+   [81,2,"A mark that has lapsed, is pending or never was"],
+   [117,2,"Decision test"],
+   [125,2,"When the standard move is wrong"]
+  ]},
+  {"file":
+   "safe-areas-and-bands.md",
+   "hash":"7ab5e2899e",
+   "tags":[
+   "lines","areas","safe","cent","edge","graphic","broadcast","side"
+  ],"sections":[
+   [1,1,"Framework: safe areas, broadcast and social"],
+   [5,2,"When to use"],
+   [12,2,"Broadcast: two areas (EBU R 95 [S48])"],
+   [46,2,"Social: the platform's own bands"],
+   [53,2,"One piece, two cuts"],
+   [63,2,"Failure modes"]
+  ]},
+  {"file":
+   "vendor-package-form.md",
+   "hash":"4d6c6e5b4a",
+   "tags":[
+   "vendor","return","shot","delivery","master","check","composition",
+   "frame"
+  ],"sections":[
+   [1,1,"Framework: the vendor package"],
+   [5,2,"When to use"],
+   [13,2,"The form (copy into the pass; fill every field)"],
+   [38,2,"The return note (one per shot, per version)"],
+   [50,2,"The integrity check (first on every return, before any …"],
+   [65,2,"The delivery matrix (one row per delivery)"],
+   [91,2,"Choosing"],
+   [103,2,"Failure modes"]
+  ]},
+  {"file":
+   "who-does-the-work.md",
+   "hash":"4539c8014b",
+   "tags":[
+   "checking","bench","person","service","work","agent","today","desk"
+  ],"sections":[
+   [1,1,"Who does the work"],
+   [5,2,"When to use"],
+   [12,2,"What the bench does"],
+   [22,2,"What it refuses today"],
+   [36,2,"Three routes"],
+   [49,2,"Routing table"],
+   [67,2,"What the agent never claims"],
+   [75,2,"Briefing and checking a person's work"],
+   [87,2,"Estimating people's time"],
+   [94,2,"Licences"],
+   [103,2,"Failure modes"]
+  ]}
+ ]},
+ {"dir":"library/h5","files":[
+  {"file":
+   "ai-matting.md",
+   "hash":"ca48227de9",
+   "tags":[
+   "models","edges","matting","licence","mask","still","click","give"
+  ],"sections":[
+   [1,1,"AI matting and segmentation"],
+   [12,2,"When to use"],
+   [19,2,"SAM 2 (segmentation, prompts, tracking)"],
+   [37,2,"Matting models (soft alpha)"],
+   [56,2,"Stills"],
+   [64,2,"Licences"],
+   [83,2,"What was run here"],
+   [91,2,"Choosing"]
+  ]},
+  {"file":
+   "camera-match.md",
+   "hash":"75a4357726",
+   "tags":[
+   "blur","lens","plate","shutter","haze","focus","distance","here"
+  ],"sections":[
+   [1,1,"Camera match: lens, defocus, motion blur, shutter, haze"],
+   [12,2,"When to use"],
+   [20,2,"Lens distortion"],
+   [45,2,"Defocus"],
+   [68,2,"Motion blur and shutter"],
+   [87,2,"Rolling shutter"],
+   [103,2,"Haze and black level"],
+   [120,2,"Choosing"]
+  ]},
+  {"file":
+   "camera-solve-and-screens.md",
+   "hash":"275a12c622",
+   "tags":[
+   "tracking","solve","camera","face","frame","screen","content","fits"
+  ],"sections":[
+   [1,1,"Camera solve, screen replacement, face tracking"],
+   [12,2,"When to use"],
+   [19,2,"Camera solve"],
+   [52,2,"Screen replacement"],
+   [74,2,"Face and object tracking"],
+   [88,2,"Choosing"]
+  ]},
+  {"file":
+   "clean-and-screen-job.md",
+   "hash":"018044778e",
+   "tags":[
+   "solve","screen","clean","fill","plate","track","ghost","inpaint"
+  ],"sections":[
+   [1,1,"Playbook: clean plate, screen and solve job"],
+   [5,2,"Trigger"],
+   [11,2,"Steps"],
+   [28,2,"Choosing"],
+   [37,2,"Quality gate"],
+   [46,2,"Output"],
+   [51,2,"Failure modes"]
+  ]},
+  {"file":
+   "clean-plates-and-beauty.md",
+   "hash":"6ed588e9ae",
+   "tags":[
+   "plate","clean","fill","inpainting","models","frames","median","hole"
+  ],"sections":[
+   [1,1,"Clean plates, temporal fill, inpainting, beauty work"],
+   [11,2,"When to use"],
+   [18,2,"Clean plate (a plate of the set with nothing in it)"],
+   [32,2,"Temporal fill"],
+   [52,2,"Inpainting (a patch, a still, one frame)"],
+   [76,2,"Beauty work on film"],
+   [93,2,"Choosing"]
+  ]},
+  {"file":
+   "element-library.md",
+   "hash":"1c1f7a09a5",
+   "tags":[
+   "elements","crowds","shafts","layer","shot","smoke","beam","filmed"
+  ],"sections":[
+   [1,1,"Elements: volumetrics, particles, smoke, crowds"],
+   [12,2,"When to use"],
+   [20,2,"Volumetrics, god rays, haze"],
+   [35,2,"Particles and ambient elements"],
+   [50,2,"Elements (smoke, fire, water, dust)"],
+   [66,2,"Crowds and duplication"],
+   [84,2,"Choosing"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"6f5583ad6b",
+   "tags":[
+   "read","models","matte","blur","brief","clean","elements","plate"
+  ],"sections":[
+   [1,1,"Unit H5 library: compositing craft beyond the first pass"],
+   [9,2,"Matte"],
+   [16,2,"Integration"],
+   [23,2,"Tracking and repair"],
+   [30,2,"Set and elements"],
+   [37,2,"Tools"],
+   [46,2,"Playbooks (brief to hand-in)"],
+   [56,2,"Worked examples (fictional UAE businesses)"]
+  ]},
+  {"file":
+   "integration-match-job.md",
+   "hash":"2d5dea3653",
+   "tags":[
+   "blur","element","lens","plate","black","angle","disc","distance"
+  ],"sections":[
+   [1,1,"Playbook: an integration job, lens and light match"],
+   [5,2,"Trigger"],
+   [11,2,"Steps"],
+   [29,2,"Choosing"],
+   [39,2,"Quality gate"],
+   [48,2,"Output"],
+   [53,2,"Failure modes"]
+  ]},
+  {"file":
+   "marsa-sky-and-extension.md",
+   "hash":"91caa2b215",
+   "tags":[
+   "boats","cards","frame","hour","marina","blue","camera","extension"
+  ],"sections":[
+   [1,1,"Example: Marsa Charters, sky and marina extension"],
+   [8,2,"Brief"],
+   [15,2,"Reading the brief"],
+   [26,2,"Route chosen"],
+   [39,2,"Alternatives rejected"],
+   [50,2,"Gate and hand-in"],
+   [57,2,"Choosing"],
+   [77,2,"Traps"],
+   [88,2,"Decision rule"]
+  ]},
+  {"file":
+   "matte-craft-2.md",
+   "hash":"0a48051c93",
+   "tags":[
+   "edge","despill","screen","core","matte","subject","colour","hair"
+  ],"sections":[
+   [1,1,"Matte craft 2: despill, core and edge, roto, hair, glas…"],
+   [12,2,"When to use"],
+   [19,2,"Despill"],
+   [49,2,"Core and edge mattes"],
+   [73,2,"Roto method"],
+   [91,2,"Hard edges"],
+   [111,2,"Choosing"]
+  ]},
+  {"file":
+   "matte-job.md",
+   "hash":"9cda2b58be",
+   "tags":[
+   "frame","matte","edge","model","screen","hair","licence","read"
+  ],"sections":[
+   [1,1,"Playbook: a matte job, brief to hand-in"],
+   [5,2,"Trigger"],
+   [11,2,"Steps"],
+   [30,2,"Choosing"],
+   [40,2,"Quality gate"],
+   [49,2,"Output"],
+   [55,2,"Failure modes"]
+  ]},
+  {"file":
+   "nakhil-screen-and-solve.md",
+   "hash":"f95c0daf22",
+   "tags":[
+   "screen","phone","track","solve","needs","plane","show","table"
+  ],"sections":[
+   [1,1,"Example: Nakhil Pay, app screen and 3D title"],
+   [8,2,"Brief"],
+   [14,2,"Reading the brief"],
+   [25,2,"Route chosen"],
+   [41,2,"Alternatives rejected"],
+   [52,2,"Gate and hand-in"],
+   [57,2,"Choosing"],
+   [79,2,"Traps"],
+   [90,2,"Decision rule"]
+  ]},
+  {"file":
+   "qamar-matte-and-clean.md",
+   "hash":"a6f5624632",
+   "tags":[
+   "edge","model","hand","wall","camera","matte","patch","plate"
+  ],"sections":[
+   [1,1,"Example: Qamar Cafe, model matte and a clean plate"],
+   [8,2,"Brief"],
+   [14,2,"Reading the brief"],
+   [22,2,"Route chosen"],
+   [38,2,"Alternatives rejected"],
+   [49,2,"Gate and hand-in"],
+   [55,2,"Choosing"],
+   [75,2,"Traps"],
+   [85,2,"Decision rule"]
+  ]},
+  {"file":
+   "relight-with-depth.md",
+   "hash":"0489b74417",
+   "tags":[
+   "depth","light","subject","wrap","normal","edge","model","blur"
+  ],"sections":[
+   [1,1,"Relight with depth, light wrap, spill from the scene"],
+   [11,2,"When to use"],
+   [20,2,"Depth"],
+   [38,2,"Normals from depth"],
+   [57,2,"Light wrap"],
+   [78,2,"Choosing"]
+  ]},
+  {"file":
+   "set-and-elements-job.md",
+   "hash":"83c2cc2721",
+   "tags":[
+   "elements","read","real","camera","card","plate","background","claims"
+  ],"sections":[
+   [1,1,"Playbook: a set, sky and elements job"],
+   [5,2,"Trigger"],
+   [11,2,"Steps"],
+   [28,2,"Choosing"],
+   [38,2,"Quality gate"],
+   [47,2,"Output"],
+   [52,2,"Failure modes"]
+  ]},
+  {"file":
+   "set-extension.md",
+   "hash":"3018b5b30e",
+   "tags":[
+   "building","painting","camera","card","frameworks","plate","match",
+   "projection"
+  ],"sections":[
+   [1,1,"Set extension, sky replacement, matte painting"],
+   [13,2,"When to use"],
+   [20,2,"Sky replacement"],
+   [46,2,"Set extension"],
+   [62,2,"Matte painting and projection"],
+   [79,2,"Choosing"]
+  ]},
+  {"file":
+   "tools-fusion.md",
+   "hash":"d3fcb06897",
+   "tags":[
+   "fusion","free","tools","resolve","need","comp","rendering","studio"
+  ],"sections":[
+   [1,1,"Fusion in DaVinci Resolve (free), node reference"],
+   [10,2,"When to use"],
+   [20,2,"What is free"],
+   [29,2,"Graph and hand-off"],
+   [45,2,"Choosing"]
+  ]},
+  {"file":
+   "tools-natron.md",
+   "hash":"8a51476312",
+   "tags":[
+   "files","natron","project","read","node","render","blender","frame"
+  ],"sections":[
+   [1,1,"Natron: the free open node compositor"],
+   [15,2,"What it is"],
+   [25,2,"What it does well"],
+   [43,2,"Where it stops"],
+   [60,2,"Command line"],
+   [82,2,"File interchange"],
+   [126,2,"Choosing"],
+   [149,2,"Decision rule"]
+  ]},
+  {"file":
+   "tools-nuke.md",
+   "hash":"83dc8dd6e9",
+   "tags":[
+   "nuke","read","script","colour","graph","merge","artist","matte"
+  ],"sections":[
+   [1,1,"Nuke: node graph, channels, Python, hand-off"],
+   [11,2,"When to use"],
+   [20,2,"Graph"],
+   [39,2,"Keying and ID mattes"],
+   [53,2,"Python"],
+   [64,2,"Hand-off to Nuke"],
+   [73,2,"Choosing"]
+  ]},
+  {"file":
+   "tools-open-code.md",
+   "hash":"88bc3ef794",
+   "tags":[
+   "model","opencv","alpha","ffmpeg","frames","here","python","comfyui"
+  ],"sections":[
+   [1,1,"Open code: FFmpeg matte filters, OpenCV, Python, ComfyUI"],
+   [11,2,"When to use"],
+   [17,2,"FFmpeg"],
+   [43,2,"OpenCV and Python"],
+   [62,2,"ComfyUI and open models"],
+   [73,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"library/m9","files":[
+  {"file":
+   "alternatives-rejected.md",
+   "hash":"b6a38e4f7c",
+   "tags":[
+   "rejected","pass","route","tried","fact","routes","rule","because"
+  ],"sections":[
+   [1,1,"Alternatives rejected: how the composite pass records t…"],
+   [10,2,"What it is"],
+   [17,2,"Rule"],
+   [30,2,"The block"],
+   [38,2,"Worked example (invented): a date-syrup bottle, Sidr Ga…"],
+   [49,2,"Review"],
+   [56,2,"Choosing"]
+  ]},
+  {"file":
+   "capture-to-comp.md",
+   "hash":"cfc30d6323",
+   "tags":[
+   "splats","photographs","product","capture","rule","client","keep",
+   "licence"
+  ],"sections":[
+   [1,1,"Photogrammetry and splats: from a capture to a plate el…"],
+   [10,2,"What it is"],
+   [23,2,"Licences first"],
+   [41,2,"Rule"],
+   [62,2,"Checks before the element goes in a shot"],
+   [70,2,"Choosing"]
+  ]},
+  {"file":
+   "comfyui-repair.md",
+   "hash":"609f1b2843",
+   "tags":[
+   "model","frame","mask","hole","still","comfyui","node","read"
+  ],"sections":[
+   [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
+   [11,2,"What it is"],
+   [21,2,"Inpaint"],
+   [40,2,"Upscale"],
+   [52,2,"Licences"],
+   [63,2,"Choosing"]
+  ]},
+  {"file":
+   "compositing-colour-viewing.md",
+   "hash":"5c7f6fbb58",
+   "tags":[
+   "view","config","file","space","colour","data","displays","read"
+  ],"sections":[
+   [1,1,"Colour in the compositor: view, working space and data"],
+   [11,2,"What it is"],
+   [21,2,"Rule"],
+   [43,2,"Roles that matter in a composite"],
+   [50,2,"Numbers that ran here"],
+   [71,2,"Choosing"]
+  ]},
+  {"file":
+   "exr-aovs-cryptomatte.md",
+   "hash":"67e651d813",
+   "tags":[
+   "channels","cryptomatte","ranks","name","depth","file","float",
+   "pixels"
+  ],"sections":[
+   [1,1,"EXR, AOVs and Cryptomatte: what to ask a renderer for, …"],
+   [11,2,"What it is"],
+   [22,2,"Rule: the channel request for a 3D job"],
+   [38,2,"Cryptomatte, as the specification states it"],
+   [60,2,"Numbers that ran here"],
+   [81,2,"Choosing"]
+  ]},
+  {"file":
+   "film-defects-repair.md",
+   "hash":"411429ee94",
+   "tags":[
+   "banding","frame","frames","level","flicker","steps","mean","median"
+  ],"sections":[
+   [1,1,"Dust, scratches, banding and flicker: the repair order"],
+   [11,2,"What it is"],
+   [21,2,"Dust and dirt"],
+   [38,2,"Scratches"],
+   [47,2,"Banding"],
+   [72,2,"Flicker"],
+   [87,2,"Choosing"]
+  ]},
+  {"file":
+   "glow-bloom-flare.md",
+   "hash":"4fe306ca7f",
+   "tags":[
+   "light","blurred","glow","screen","flare","bloom","bright","lens"
+  ],"sections":[
+   [1,1,"Glow, bloom and flare: light that the lens adds"],
+   [11,2,"What it is"],
+   [19,2,"Bloom"],
+   [42,2,"Flare"],
+   [58,2,"Screens and signs"],
+   [68,2,"Choosing"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"5bfe3c9a07",
+   "tags":[
+   "file","read","capture","cryptomatte","licences","script","unit",
+   "alternatives-rejected"
+  ],"sections":[
+   [1,1,"Unit M9 library: ids, colour, repair, glow, capture and…"],
+   [11,2,"Frameworks"],
+   [32,2,"Playbook"],
+   [37,2,"What this unit did not close"]
+  ]},
+  {"file":
+   "playbook-finish-pass.md",
+   "hash":"d09223aedb",
+   "tags":[
+   "repair","colour","glow","plate","face","matte","pass","renders"
+  ],"sections":[
+   [1,1,"Playbook: the finishing pass (ids, colour, repair, glow)"],
+   [8,2,"Steps"],
+   [32,2,"Choosing"],
+   [41,2,"Quality gate"],
+   [54,2,"Worked example 1 (invented): Hazm Tea House, a pour shot"],
+   [68,2,"Worked example 2 (invented): Qasr Al Ward Perfumes, old…"],
+   [84,2,"Rejected alternatives (for the playbook itself)"]
+  ]},
+  {"file":
+   "tools-fusion-and-natron-notes.md",
+   "hash":"d6588fbdb7",
+   "tags":[
+   "free","natron","read","fusion","library","limits","tool","version"
+  ],"sections":[
+   [1,1,"Fusion free and Natron: what to check before relying on…"],
+   [10,2,"What it is"],
+   [20,2,"Limits that matter"],
+   [39,2,"What to check on any returned project"],
+   [48,2,"Choosing"]
+  ]},
+  {"file":
+   "tools-scripts-and-expressions.md",
+   "hash":"46ee59e909",
+   "tags":[
+   "nuke","read","scripting","effects","rendering","text","file","nodes"
+  ],"sections":[
+   [1,1,"Nuke scripting and After Effects expressions: read a ha…"],
+   [11,2,"What it is"],
+   [21,2,"Nuke"],
+   [51,2,"After Effects"],
+   [72,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"playbooks","files":[
+  {"file":
+   "accept-returned-work.md",
+   "hash":"7375ee16a9",
+   "tags":[
+   "returned","frame","frames","accept","numbers","check","briefed",
+   "hours"
+  ],"sections":[
+   [1,1,"Playbook: accept returned work"],
+   [5,2,"Trigger"],
+   [15,2,"Order"],
+   [40,2,"Decision points"],
+   [51,2,"Choosing"],
+   [64,2,"Return note (template)"],
+   [75,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
+   [92,2,"Failure modes"]
+  ]},
+  {"file":
+   "action-effects-and-the-hit-frame.md",
+   "hash":"72732fd60a",
+   "tags":[
+   "frames","frame","first","flash","light","plate","shot","effects"
+  ],"sections":[
+   [1,1,"Playbook: action effects and the hit frame"],
+   [5,2,"When to use"],
+   [13,2,"What the bench can and cannot do"],
+   [22,2,"Step 1: judge the plate before any effect"],
+   [44,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
+   [71,2,"Step 3: the explosion, as numbers"],
+   [109,2,"Step 4: light on the world (not a glow layer)"],
+   [126,2,"Step 5: smaller effects"],
+   [141,2,"Step 6: routes, hours, order"],
+   [162,2,"Landmarks and credentials"],
+   [169,2,"Failure modes"]
+  ]},
+  {"file":
+   "brief-enlarge-and-repair.md",
+   "hash":"88ae654b36",
+   "tags":[
+   "face","brief","generated","shot","test","same","service","accept"
+  ],"sections":[
+   [1,1,"Playbook: brief enlargement and generated-footage repair"],
+   [5,2,"Trigger"],
+   [13,2,"Order of work"],
+   [24,2,"Enlargement and frame-add brief"],
+   [46,2,"Choosing"],
+   [55,2,"Repair brief (generated faults)"],
+   [81,2,"Worked example (Daleel Home Care)"],
+   [92,2,"Failure modes"]
+  ]},
+  {"file":
+   "brief-the-desk.md",
+   "hash":"117fd29e76",
+   "tags":[
+   "brief","hour","shot","hand","plate","frame","hair","work"
+  ],"sections":[
+   [1,1,"Playbook: brief the desk (roto, clean-up, relight)"],
+   [5,2,"Trigger"],
+   [16,2,"Order of work"],
+   [28,2,"The brief, every task (copy these fields)"],
+   [44,2,"Roto (hair, hands, glass, motion blur)"],
+   [80,2,"Clean-up (moving removal, paint)"],
+   [102,2,"Relight"],
+   [124,2,"Estimating a list of shots"],
+   [165,2,"Worked example (Rimal Roastery)"],
+   [175,2,"Failure modes"],
+   [181,2,"Choosing"],
+   [198,2,"Traps"],
+   [204,2,"Decision rule"]
+  ]},
+  {"file":
+   "clean-up-and-remove.md",
+   "hash":"1683ae9725",
+   "tags":[
+   "shot","patch","rung","object","still","check","frame","plate"
+  ],"sections":[
+   [1,1,"Playbook: clean up and remove"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [56,2,"Choosing"],
+   [69,2,"Decision points"],
+   [80,2,"Quality gate"],
+   [86,2,"Output"],
+   [91,2,"Failure modes"],
+   [99,2,"Effort"]
+  ]},
+  {"file":
+   "client-in-the-room.md",
+   "hash":"1a5575522e",
+   "tags":[
+   "change","note","room","review","truth","look","claim","client's"
+  ],"sections":[
+   [1,1,"Playbook: client in the room (review at the desk)"],
+   [5,2,"Trigger"],
+   [14,2,"Before the room (you write)"],
+   [29,2,"Choosing"],
+   [38,2,"Note sheet (the person fills it in the room)"],
+   [46,2,"Answer script (the person says)"],
+   [63,2,"After the room (you do)"],
+   [75,2,"Worked example (Sahaab Skin Clinic)"],
+   [83,2,"Failure modes"]
+  ]},
+  {"file":
+   "cut-out-a-subject.md",
+   "hash":"750a63b211",
+   "tags":[
+   "edge","matte","frame","shot","plate","hair","hand","background"
+  ],"sections":[
+   [1,1,"Playbook: cut out a subject"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [16,2,"Steps"],
+   [42,2,"Decision points"],
+   [55,2,"Choosing"],
+   [67,2,"Quality gate"],
+   [73,2,"Output"],
+   [78,2,"Failure modes"],
+   [87,2,"Effort"]
+  ]},
+  {"file":
+   "deadline-clock.md",
+   "hash":"f13601d854",
+   "tags":[
+   "hour","shots","step","desk","plate","repair","reserve","returns"
+  ],"sections":[
+   [1,1,"Playbook: the deadline clock"],
+   [5,2,"When to use"],
+   [13,2,"Step 1: write the clock backward from air"],
+   [36,2,"Step 2: triage by rung, with hours"],
+   [48,3,"The usual shots"],
+   [66,2,"Step 3: the hours table and the reserve"],
+   [75,2,"Step 4: wording, marks and anything that waits"],
+   [87,2,"Choosing"],
+   [97,2,"Step 5: the two cuts"],
+   [108,2,"Step 6: the reply"],
+   [115,2,"Failure modes"]
+  ]},
+  {"file":
+   "enlarge-and-add-frames.md",
+   "hash":"5017dc9187",
+   "tags":[
+   "shot","enlargement","frames","needs","size","source","faces",
+   "generated"
+  ],"sections":[
+   [1,1,"Playbook: enlarge and add frames"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [17,2,"Steps"],
+   [56,2,"Choosing"],
+   [70,2,"Decision points"],
+   [80,2,"Quality gate"],
+   [85,2,"Output"],
+   [90,2,"Failure modes"],
+   [98,2,"Effort"]
+  ]},
+  {"file":
+   "glass-caustics-and-hero-finish.md",
+   "hash":"66947aba19",
+   "tags":[
+   "bottle","glass","light","photographs","step","caustics","cent",
+   "liquid"
+  ],"sections":[
+   [1,1,"Playbook: glass, caustics and the hero finish"],
+   [5,2,"When to use"],
+   [14,2,"Rules that decide the job"],
+   [30,2,"Step 1: ask for the right photographs"],
+   [41,2,"Step 2: track and scale together"],
+   [49,2,"Step 3: the layers, bottom to top"],
+   [67,2,"Step 4: caustics"],
+   [82,2,"Step 5: when the plate was enlarged"],
+   [90,2,"Step 6: the cap, the label, the liquid"],
+   [104,2,"Step 7: pipeline and delivery"],
+   [114,2,"Answer the wishes in one table"],
+   [128,2,"2.5D: when a flat layer will do"],
+   [137,2,"Hours and holds"]
+  ]},
+  {"file":
+   "graphics-over-film.md",
+   "hash":"f753727c88",
+   "tags":[
+   "graphics","space","logo","screen","tracked","arabic","type","picture"
+  ],"sections":[
+   [1,1,"Playbook: graphics over film"],
+   [5,2,"Trigger"],
+   [11,2,"Who owns what"],
+   [19,2,"Inputs"],
+   [24,2,"Steps"],
+   [55,2,"Choosing"],
+   [65,2,"Decision points"],
+   [74,2,"Quality gate"],
+   [81,2,"Output"],
+   [85,2,"Failure modes"],
+   [92,2,"Effort"]
+  ]},
+  {"file":
+   "hand-off-to-nuke-and-after-effects.md",
+   "hash":"c2577c6abb",
+   "tags":[
+   "shot","works","files","framework","tool","effects","object",
+   "returned"
+  ],"sections":[
+   [1,1,"Playbook: hand off to Nuke, Fusion and After Effects"],
+   [5,2,"Trigger"],
+   [12,2,"Choosing the desk tool"],
+   [42,2,"What goes in (the package)"],
+   [58,2,"What comes back (the return)"],
+   [70,2,"UAE and agency specifics"],
+   [79,2,"Worked example (Daleel Home Care)"],
+   [88,2,"Failure modes"],
+   [94,2,"Files and nodes (see also)"]
+  ]},
+  {"file":
+   "open-the-job.md",
+   "hash":"6c3d4bdd6e",
+   "tags":[
+   "shots","work","task","needs","product","inserts","plate","signed"
+  ],"sections":[
+   [1,1,"Playbook: open the job"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [16,2,"Steps"],
+   [42,2,"Order of work"],
+   [54,2,"Choosing"],
+   [66,2,"Decision points"],
+   [74,2,"Quality gate"],
+   [79,2,"Output"],
+   [84,2,"Failure modes"],
+   [92,2,"Effort"]
+  ]},
+  {"file":
+   "put-a-product-in-a-scene.md",
+   "hash":"1944161310",
+   "tags":[
+   "product","plate","shadow","light","shot","surface","generated",
+   "label"
+  ],"sections":[
+   [1,1,"Playbook: put a real product into a scene"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [18,2,"Steps"],
+   [55,2,"Choosing"],
+   [69,2,"Decision points"],
+   [83,2,"Quality gate"],
+   [90,2,"Output"],
+   [95,2,"Failure modes"],
+   [104,2,"Effort"]
+  ]},
+  {"file":
+   "relight-a-shot.md",
+   "hash":"b5a4c9dcc0",
+   "tags":[
+   "light","shot","face","grade","subject","relight","bench","direction"
+  ],"sections":[
+   [1,1,"Playbook: relight a shot"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"What the bench can and cannot do"],
+   [24,2,"Steps"],
+   [49,2,"Choosing"],
+   [63,2,"Decision points"],
+   [72,2,"Quality gate"],
+   [78,2,"Output"],
+   [83,2,"Failure modes"],
+   [90,2,"Effort"]
+  ]},
+  {"file":
+   "repair-generated-faults.md",
+   "hash":"d6b550263d",
+   "tags":[
+   "shots","faults","repair","still","detail","frame","texture","attempt"
+  ],"sections":[
+   [1,1,"Playbook: repair generated faults"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [18,2,"Steps"],
+   [51,2,"Choosing"],
+   [65,2,"Decision points"],
+   [74,2,"Quality gate"],
+   [79,2,"Output"],
+   [84,2,"Failure modes"],
+   [91,2,"Effort"]
+  ]},
+  {"file":
+   "run-many-vendors.md",
+   "hash":"dbfae0431e",
+   "tags":[
+   "shots","vendors","package","week","step","return","work","delivery"
+  ],"sections":[
+   [1,1,"Playbook: running many vendors"],
+   [5,2,"When to use"],
+   [13,2,"Step 1: tier the shots and apply the ladder first"],
+   [33,2,"Step 2: the money against the signed estimate"],
+   [53,2,"Step 3: one package for all ([vendor package]("],
+   [63,2,"Step 4: the delivery matrix"],
+   [73,2,"Step 5: prove the path, then fan out"],
+   [80,2,"Step 6: the rhythm"],
+   [92,2,"Step 7: counts and records"],
+   [98,2,"Step 8: what goes to the Creative Director, in this ord…"],
+   [106,2,"Choosing"],
+   [118,2,"Failure modes"]
+  ]},
+  {"file":
+   "stills-pass.md",
+   "hash":"7fac595ba5",
+   "tags":[
+   "layered","stills","same","colour","frame","matches","objects",
+   "photographs"
+  ],"sections":[
+   [1,1,"Playbook: the stills pass (Photoshop-class work)"],
+   [5,2,"Trigger"],
+   [13,2,"What Photoshop does here, and how this agent gets the s…"],
+   [25,2,"Steps"],
+   [55,2,"Choosing"],
+   [65,2,"Worked example (Rimal Roastery)"],
+   [75,2,"Failure modes"]
+  ]},
+  {"file":
+   "track-and-attach.md",
+   "hash":"95c69b2541",
+   "tags":[
+   "track","frame","frames","point","shot","width","judgment","plate"
+  ],"sections":[
+   [1,1,"Playbook: track and attach"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [16,2,"Steps"],
+   [57,2,"Choosing"],
+   [71,2,"Tolerances at other sizes"],
+   [100,2,"Reporting a track"],
+   [134,2,"Decision points"],
+   [145,2,"Quality gate"],
+   [151,2,"Output"],
+   [155,2,"Failure modes"],
+   [162,2,"Effort"]
+  ]},
+  {"file":
+   "turntable-and-3d-jobs.md",
+   "hash":"93d9ee232b",
+   "tags":[
+   "product","still","title","turntable","arabic","turn","model",
+   "samples"
+  ],"sections":[
+   [1,1,"Playbook: turntable and 3D jobs"],
+   [5,2,"Trigger"],
+   [10,2,"Studied"],
+   [21,2,"Steps"],
+   [55,2,"Choosing"],
+   [65,2,"Decision points"],
+   [74,2,"Quality gate"],
+   [79,2,"Output"],
+   [84,2,"Failure modes"],
+   [91,2,"Effort"]
+  ]},
+  {"file":
+   "when-not-to-composite.md",
+   "hash":"3a4a0ce41f",
+   "tags":[
+   "rules","shot","product","cheaper","consent","director","alternative",
+   "composite"
+  ],"sections":[
+   [1,1,"Playbook: when not to composite"],
+   [5,2,"Trigger"],
+   [10,2,"The rules, in order"],
+   [41,2,"Choosing"],
+   [55,2,"How to decline"],
+   [61,2,"Quality gate"],
+   [66,2,"Failure modes"],
+   [73,2,"Effort"]
+  ]},
+  {"file":
+   "where-a-cut-out-runs.md",
+   "hash":"5cb171ee1f",
+   "tags":[
+   "film","costs","estimate","starts","frames","place","seconds","budget"
+  ],"sections":[
+   [1,1,"Playbook: where a cut-out runs and what it costs"],
+   [5,2,"Trigger"],
+   [9,2,"Studied"],
+   [23,2,"Steps"],
+   [43,2,"Decision points"],
+   [54,2,"Quality gate"],
+   [60,2,"Output"],
+   [65,2,"Failure modes"],
+   [72,2,"Effort"],
+   [76,2,"Choosing"],
+   [92,2,"Traps"],
+   [98,2,"Decision rule"]
+  ]},
+  {"file":
+   "write-the-composite-pass.md",
+   "hash":"a437995c07",
+   "tags":[
+   "shots","files","frame","work","held","check","count","done"
+  ],"sections":[
+   [1,1,"Playbook: write the composite pass"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [15,2,"Steps"],
+   [58,2,"Choosing"],
+   [69,2,"Decision points"],
+   [76,2,"Quality gate"],
+   [84,2,"Output"],
+   [88,2,"Failure modes"],
+   [95,2,"Effort"]
+  ]}
+ ]},
+ {"dir":"templates","files":[
+  {"file":
+   "composite-pass.md",
+   "hash":"94ef94faae",
+   "tags":[
+   "shot","count","signed","file","work","block","client","frame"
+  ],"sections":[
+   [1,1,"Template: composite-pass"]
+  ]}
+ ]}
+]}

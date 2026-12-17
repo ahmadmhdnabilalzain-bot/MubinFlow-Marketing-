@@ -1,0 +1,89 @@
+## fault: the build no longer waits for payment
+  file: org/lifecycle/execution.json
+  broken: tests fail
+          Tests  2 failed | 16 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/gates-website-order.test.ts > payment gates the build > refuses the build while the order is unpaid
+     FAIL  tests/marketing/gates-website-order.test.ts > payment gates the build > lets our own site build unpaid, by its recorded flag
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: motion is made for a static site
+  file: org/lifecycle/production.json
+  broken: tests fail
+          Tests  2 failed | 16 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/gates-website-order.test.ts > motion follows the client's choice > is not made for a static site, by rule
+     FAIL  tests/marketing/gates-website-order.test.ts > motion follows the client's choice > is not made before any choice is recorded
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: the concept starts with no council record
+  file: org/lifecycle/production.json
+  broken: tests fail
+          Tests  1 failed | 17 passed (18)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing/gates-website-order.test.ts > website-concept needs the intake and a council record > is refused with no council record
+  restored: tests pass
+          Tests  18 passed (18)
+
+## fault: a step builds on a design other than the pick
+  file: tools/lib/order-wiring.mjs
+  broken: tests fail
+    not ok 7 - the pick is binding: every later step builds the picked design
+    # pass 44
+    # fail 1
+  restored: tests pass
+    # pass 45
+    # fail 0
+
+## fault: the owner picks on a client job
+  file: tools/lib/step-loop.mjs
+  broken: tests fail
+    not ok 44 - a client selection needs a client job and the five pictures
+    # pass 44
+    # fail 1
+  restored: tests pass
+    # pass 45
+    # fail 0
+
+## fault: our own site skips payment without a recorded stand-in
+  file: tools/lib/order-wiring.mjs
+  broken: tests fail
+    not ok 10 - payment gates the build, our own site only by its stand-in
+    not ok 11 - the flow tool refuses the build until paid, then records it
+    # pass 43
+    # fail 2
+  restored: tests pass
+    # pass 45
+    # fail 0
+
+## fault: a pick off the creative director's shortlist is accepted
+  file: packages/contract/src/marketing-art-website-concept-pictures.ts
+  broken: tests fail
+          Tests  2 failed | 18 passed (20)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing-art-website-concept-pictures.test.ts > website-concept-pictures > rejects a shortlist with a picture that is not premium
+     FAIL  tests/marketing-art-website-concept-pictures.test.ts > website-concept-pictures > rejects a pick that is not on the director's shortlist
+  restored: tests pass
+          Tests  20 passed (20)
+
+## fault: the owner chooses motion on a client job
+  file: packages/contract/src/marketing-art-website-motion-choice.ts
+  broken: tests fail
+          Tests  2 failed | 4 passed (6)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing-art-website-motion-choice.test.ts > website-motion-choice > rejects the owner choosing on a client job
+     FAIL  tests/marketing-art-website-motion-choice.test.ts > website-motion-choice > rejects a client choosing on our own site
+  restored: tests pass
+          Tests  6 passed (6)
+
+## fault: a council on one vendor is accepted
+  file: packages/contract/src/marketing-art-council-record.ts
+  broken: tests fail
+          Tests  1 failed | 9 passed (10)
+    ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+     FAIL  tests/marketing-art-council-record.test.ts > council-record > rejects one vendor only
+  restored: tests pass
+          Tests  10 passed (10)
+

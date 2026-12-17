@@ -66,18 +66,19 @@ describe("silence approves a piece", () => {
       c.hours(10);
       expect((await s.tick()).silence).toEqual([]);
       expect((await piece(p))?.clientApproval).toBeUndefined();
-      // back to the default window of 24 hours
+      // back to the first window of 48 hours (4ft); 24 is lifted to it
+      c.hours(16);
       await rec.put("client-rules", CLIENT, { silenceHours: 24 });
       const r = await s.tick();
       expect(r.silence.length).toBeGreaterThan(0);
       expect(r.silence.every((x) => x.kind === "client-approve"
-        && x.window === 24 && x.hours > 24)).toBe(true);
+        && x.window === 48 && x.hours > 48)).toBe(true);
       expect(r.silence.some((x) => x.artifact === "design-deliverable"))
         .toBe(true);
       const e = await piece(p);
       expect(e?.clientApproval?.name).toBe("Silence rule");
       expect(e?.clientApproval?.proof).toMatch(
-        /^approved-by-silence: window 24 h, waited 33 h$/);
+        /^approved-by-silence: window 48 h, waited 49 h$/);
       const told = await p.ports.notify.list(CLIENT, { kind: "user",
         userId: "u-owner-1", role: "client-owner" });
       expect(told.ok && told.items.some((i) => i.kind === "to-read"))

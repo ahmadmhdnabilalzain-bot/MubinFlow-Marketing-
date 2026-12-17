@@ -1,0 +1,102 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "pictures",
+  "subject": "c3",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.066148,
+  "shown": [
+    "https://sierra.ai",
+    "ours",
+    "https://cal.com",
+    "https://voiceflow.com"
+  ],
+  "ours": {
+    "type": 0,
+    "layout": 5,
+    "imagery": 7,
+    "motion": null,
+    "clarity": 0,
+    "speed": null
+  },
+  "floor": [
+    {
+      "url": "https://voiceflow.com",
+      "scores": {
+        "type": 9,
+        "layout": 9,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 9,
+        "speed": 10
+      }
+    },
+    {
+      "url": "https://cal.com",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 7,
+        "clarity": 9,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://sierra.ai",
+      "scores": {
+        "type": 8,
+        "layout": 7,
+        "imagery": 8,
+        "motion": 7,
+        "clarity": 6,
+        "speed": 6.7
+      }
+    }
+  ],
+  "lowest": {
+    "type": 8,
+    "layout": 7,
+    "imagery": 8,
+    "motion": null,
+    "clarity": 6,
+    "speed": null
+  },
+  "median": 8.25,
+  "oursOverall": 3,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 0,
+      "floor": 8
+    },
+    {
+      "criterion": "layout",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "imagery",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "clarity",
+      "ours": 0,
+      "floor": 6
+    },
+    {
+      "criterion": "overall",
+      "ours": 3,
+      "floor": 8.25
+    }
+  ],
+  "skipped": [
+    "motion",
+    "speed"
+  ],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T01:06:49.190Z"
+}

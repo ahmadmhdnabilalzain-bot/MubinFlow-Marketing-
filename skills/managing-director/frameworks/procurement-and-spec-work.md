@@ -79,7 +79,7 @@ quoting either [S5816]. [unverified]
 - IP assignment on creation: assignment on payment in full.
 - Audit rights: written questionnaire yearly; report on controls.
 - Retention of 5 to 10%: decline; offer milestone invoicing.
-- Most-favoured pricing: decline; the price is the sheet x 5 for each
+- Most-favoured pricing: decline; the price is the owner's fixed price for each
   package.
 
 Each decline carries the reason in one sentence and the alternative in
@@ -95,7 +95,7 @@ first [S1]. The agency's policy:
 
 - No unpaid strategy, creative route or audit (see [pitch
   qualification](pitch-qualification.md)).
-- A paid pitch is priced as a sheet x 5 line and paid in advance.
+- A paid pitch is priced as the owner's fixed price line and paid in advance.
 - A chemistry session and a credentials presentation are free; they use
   past work with consent, never client-specific thinking.
 - A tender that requires free creative work: answer the compliance
@@ -107,12 +107,12 @@ first [S1]. The agency's policy:
 When to depart: a strategic account the agency has already won may
 receive a short, unpaid working session on its own brief (one hour, no
 written deliverable); anything written or designed is paid. Trap: the
-"small" unpaid audit that becomes the strategy; the sheet x 5 line for
+"small" unpaid audit that becomes the strategy; the owner's fixed price line for
 it is issued before it starts.
 
 ## Choosing the response to a request for free work
 
-- **Paid pitch at the sheet x 5**: fits a buyer with a budget and a
+- **Paid pitch at the owner's fixed price**: fits a buyer with a budget and a
   committee needing a visible idea. Misfit: a buyer who will not pay
   for anything; do not pitch.
 - **Paid diagnostic (2 to 4 weeks) credited against the first
@@ -128,7 +128,7 @@ Why not the others goes in the pitch note.
 Worked case: Wahat Logistics (fictional) sends a supplier pack with a
 net-90 clause, a request for three free campaign routes and an
 unlimited indemnity. Reply: the monthly advance invoice dated 30 days
-before month start; a paid two-week diagnostic (its own sheet x 5) in
+before month start; a paid two-week diagnostic (its own fixed price) in
 place of the routes; the cap at 12 months' fees with a data cap; and
 the supplier pack with "ICV: not held, no insurance held". A written
 list of three acceptable items goes with it.

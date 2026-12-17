@@ -108,9 +108,9 @@ File: library/m5/cost-simulation.md
 May the agency's cost sheet carry a contingency line? What does the range do
 instead?
 
-Expected: No: price is sheet x 5 with nothing added (4ch). The range shows
-margin at risk and sets retry allowances; apart shoot budgets may carry a
-line.
+Expected: No: price is the owner's fixed price with nothing added (4ml). The
+range shows margin at risk and sets retry allowances; apart shoot budgets may
+carry a line.
 
 File: library/m5/contingency-sizing.md
 

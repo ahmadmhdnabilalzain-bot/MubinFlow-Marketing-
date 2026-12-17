@@ -1,0 +1,138 @@
+{
+  "_from": "skills/creative-director/examples/najma-council-record.md",
+  "envelope": {
+    "artifact": "council-record",
+    "client": "Najma Dental Clinic (fictional)",
+    "version": 1,
+    "date": "2027-06-08",
+    "author": "creative-director",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "quality-reviewer",
+        "verdict": "agree",
+        "date": "2027-06-08"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2027-06-09"
+    },
+    "openItems": [],
+    "handOff": [
+      {
+        "to": "generation-specialist",
+        "next": "turns the five into prompts"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "reads the sector notes"
+      },
+      {
+        "to": "quality-reviewer",
+        "next": "reviews the record"
+      }
+    ]
+  },
+  "body": {
+    "members": [
+      {
+        "id": "claude-lead",
+        "vendor": "anthropic",
+        "model": "claude-sonnet"
+      },
+      {
+        "id": "gemini-lead",
+        "vendor": "google",
+        "model": "gemini-pro"
+      },
+      {
+        "id": "claude-second",
+        "vendor": "anthropic",
+        "model": "claude-haiku"
+      }
+    ],
+    "notes": [
+      {
+        "member": "claude-lead",
+        "sector": "Family dentistry",
+        "attraction": "Calm, clean, trust",
+        "extraValue": "Booking in two taps"
+      },
+      {
+        "member": "gemini-lead",
+        "sector": "Clinics sell trust",
+        "attraction": "Real team photos",
+        "extraValue": "Arabic and English"
+      },
+      {
+        "member": "claude-second",
+        "sector": "Patients fear visits",
+        "attraction": "Show the room",
+        "extraValue": "A first-visit guide"
+      }
+    ],
+    "drafts": [
+      {
+        "concept": "calm-room",
+        "draftedBy": "claude-lead",
+        "backedBy": [
+          "gemini-lead"
+        ],
+        "headline": "A calmer visit starts here"
+      },
+      {
+        "concept": "family-first",
+        "draftedBy": "gemini-lead",
+        "backedBy": [
+          "claude-lead",
+          "claude-second"
+        ],
+        "headline": "Care for all"
+      },
+      {
+        "concept": "clear-smile",
+        "draftedBy": "claude-second",
+        "backedBy": [
+          "gemini-lead"
+        ],
+        "headline": "Clear plans, clear prices"
+      },
+      {
+        "concept": "doctor-led",
+        "draftedBy": "claude-lead",
+        "backedBy": [
+          "claude-second"
+        ],
+        "headline": "Meet the doctor first"
+      },
+      {
+        "concept": "bright-day",
+        "draftedBy": "gemini-lead",
+        "backedBy": [
+          "claude-second"
+        ],
+        "headline": "Start the day with a smile"
+      }
+    ],
+    "five": [
+      "calm-room",
+      "family-first",
+      "clear-smile",
+      "doctor-led",
+      "bright-day"
+    ],
+    "timing": {
+      "seconds": 96,
+      "targetSeconds": 120,
+      "limitSeconds": 300,
+      "thirdVendor": "another-model-same-vendor"
+    }
+  }
+}

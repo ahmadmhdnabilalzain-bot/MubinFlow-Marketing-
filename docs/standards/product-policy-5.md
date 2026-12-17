@@ -175,7 +175,7 @@ review-decision, disclosure-record, copy-deliverable, design-deliverable,
 production-plan, generation-plan, rough-cut, grade-pass, sound-pass,
 composite-pass, video-deliverable, optimisation-plan, learning-log,
 performance-dashboard, performance-report, client-report, client-update,
-escalation, sop, meeting-notes.
+escalation, sop, usage-report, meeting-notes.
 
 #### `organic-social`
 Organic social: available.
@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-SEO and GEO: not available yet.
+SEO, GEO, AEO, AIO and SXO: not available yet.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`
@@ -218,7 +218,9 @@ Documents: assessment-conversion, cro-audit, experiment-plan, landing-page-spec.
 #### `website`
 Website: available.
 Documents: assessment-website, landing-page-build, qa-report, website-brief,
-website-concept, website-copy, website-visuals, website-build, website-launch.
+website-concept, council-record, website-concept-pictures,
+website-motion-choice, website-copy, website-visuals, website-design,
+website-motion, website-build, website-launch.
 
 #### `agency-only`
 The agency's own work: not available yet.
@@ -235,6 +237,11 @@ One service sold alone: not available yet.
 Documents: service-plan, service-update.
 
 ## Conditional needs
+
+#### `motion-is-moving`
+Row: website-build needs website-motion (signed-off).
+When: the client chose 3D or animated.
+Holds when in scope: the client's profile says so.
 
 #### `piece-carries-arabic`
 Row: community-rules needs arabic-brand-sheet (signed-off).
@@ -279,9 +286,4 @@ Holds when in scope: the producing agent only.
 #### `page-carries-designs`
 Row: landing-page-build needs design-deliverable (signed-off).
 When: the page carries a piece's designs.
-Holds when in scope: the producing agent only.
-
-#### `qa-covers-landing-page`
-Row: qa-report needs landing-page-spec (signed-off).
-When: the page is a campaign landing page.
 Holds when in scope: the producing agent only.

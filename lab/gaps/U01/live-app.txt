@@ -1,0 +1,5 @@
+no mobile -> step=business&email=owner%40example.test&error=mobile-required | Please give your mobile number.
+signed up -> http://localhost:3141/checkout/rimal-cafe-d8d00a
+mail sink: Scripted sign-in: nothing is sent. The code is 831167. | links on page: 0
+wrong code -> That code is not right or has run out. Ask for a new one.
+signed in -> http://localhost:3141/

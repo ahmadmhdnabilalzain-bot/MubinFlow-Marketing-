@@ -4,12 +4,18 @@ import { costToServe, breakEvenChurn, ageing, sourceLoss, tally, run }
   from "./agency-sums.mjs";
 
 test("cost-to-serve: gap and zero gap", () => {
-  const a = costToServe({ sheet: 100, checks: 30, reruns: 40, pieces: 10 });
+  const a = costToServe({ sheet: 100, price: 500, checks: 30,
+    reruns: 40, pieces: 10 });
   assert.equal(a.price, 500); assert.equal(a.cost, 170);
   assert.equal(a.gap, 0);
-  const b = costToServe({ sheet: 101, checks: 400, reruns: 10, pieces: 8 });
+  const b = costToServe({ sheet: 101, price: 510, checks: 400,
+    reruns: 10, pieces: 8 });
   assert.equal(b.price, 510); assert.equal(b.cost, 511);
   assert.equal(b.gap, 1); assert.equal(b.perPiece, 0.125);
+  assert.equal(costToServe({ sheet: 900, price: 510, pieces: 8 }).price,
+    510); // the price never follows the sheet (4ml)
+  assert.throws(() => costToServe({ sheet: 100, pieces: 10 }),
+    /no price: the owner sets it/);
 });
 
 test("break-even churn puts p back into both sides", () => {

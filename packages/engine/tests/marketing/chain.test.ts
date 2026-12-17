@@ -231,6 +231,7 @@ const BY_PERSON: Record<string, string> = {
   "disclosure-record": "the quality reviewer, beside each review decision",
   "publishing-log": "the social media manager, when a post is published",
   sop: "the operations manager, when a way of working is settled",
+  "usage-report": "the operations manager, at each signed step and delivery",
 };
 // Found by this test: nothing starts them. Each leaves this list when it
 // is started; it is empty now.
@@ -272,7 +273,7 @@ describe("what a document starts when it reaches a status", () => {
   const sign = (artifact: string, status: string, key?: string) => ({
     artifact, version: 1, status, clientApproved: true, period: PERIOD,
     ...(key ? { key } : {}) });
-  const base = ["marketing-strategy", "measurement-plan"]
+  const base = ["marketing-strategy", "measurement-plan", "usage-report"]
     .map((a) => sign(a, "signed-off"));
   const startsOf = (docs: object[], bodies: object[] = []) => {
     const triggers = marketingPlanTriggers(bodies as never);

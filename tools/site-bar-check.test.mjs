@@ -14,7 +14,13 @@ import {
 } from '../packages/site-check/src/bar/report.mjs';
 import {
   voidsResult, ratioResult, statesResult, sizesResult, firstFrameResult,
+  canvasResult, staticFallbackResult, pureColourResult, preloaderResult,
+  cursorResult,
 } from '../packages/site-check/src/bar/checks.mjs';
+import {
+  siteCheckProblems, coldScoreProblems, buildGateProblems, REQUIRED_CHECKS,
+  BAR_ITEMS,
+} from '../packages/site-check/src/bar/index.mjs';
 
 function image(w, h, paint) {
   const d = new Uint8ClampedArray(w * h * 4).fill(255);
@@ -246,4 +252,68 @@ test('firstFrameResult fails when a panel covers over 15 percent', () => {
   assert.equal(bad.status, 'FAIL');
   assert.match(bad.evidence, /375px: 40%/);
   assert.equal(bad.id, 'first frame');
+});
+
+const scan = (over = {}) => ({ canvases: [{ w: 900, gl: true }], stills: 1,
+  running: 0, draws: 0, ...over });
+
+test('4in: a brand page without a WebGL canvas fails', () => {
+  assert.equal(canvasResult(scan()).status, 'PASS');
+  assert.equal(canvasResult(scan({ canvases: [] })).status, 'FAIL');
+  const flat = scan({ canvases: [{ w: 900, gl: false }] });
+  assert.equal(canvasResult(flat).status, 'FAIL');
+  assert.equal(canvasResult(scan({ canvases: [] }), false).status, 'INFO');
+});
+
+test('4gv: reduced motion needs the scene stopped and a still', () => {
+  const calm = scan({ draws: 0 });
+  assert.equal(staticFallbackResult(scan(), calm).status, 'PASS');
+  const drawing = scan({ draws: 60 });
+  assert.equal(staticFallbackResult(scan(), drawing).status, 'FAIL');
+  const endless = scan({ running: 2 });
+  assert.equal(staticFallbackResult(scan(), endless).status, 'FAIL');
+  const empty = scan({ canvases: [], stills: 0 });
+  assert.equal(staticFallbackResult(scan(), empty).status, 'FAIL');
+});
+
+test('4jg: pure colour, a late preloader and a cursor fail', () => {
+  assert.equal(pureColourResult([]).status, 'PASS');
+  assert.equal(pureColourResult(['black fill on body']).status, 'FAIL');
+  assert.equal(preloaderResult([]).status, 'PASS');
+  assert.equal(preloaderResult(['preloader']).status, 'FAIL');
+  const ok = { hidden: 0, followers: 0 };
+  assert.equal(cursorResult({ touch: ok, reduced: ok }).status, 'PASS');
+  const bad = { hidden: 1, followers: 0 };
+  assert.equal(cursorResult({ touch: bad, reduced: ok }).status, 'FAIL');
+});
+
+const clean = REQUIRED_CHECKS.map((id) => ({ id, status: 'PASS',
+  evidence: '' }));
+const scores = Object.fromEntries(Array.from({ length: BAR_ITEMS },
+  (_, i) => [i + 1, ['win', 'tie', 'win']]));
+const cold = { sites: ['Fabric', 'Apple Siri', 'Endless Tools'], scores };
+
+test('4el: no site_check run, a missing or failed check blocks', () => {
+  assert.deepEqual(siteCheckProblems(clean), []);
+  assert.match(siteCheckProblems([])[0], /has not run/);
+  assert.match(siteCheckProblems(clean.slice(1))[0], /holds no "voids"/);
+  const fail = [...clean, { id: 'x', status: 'FAIL', evidence: 'bad' }];
+  assert.match(siteCheckProblems(fail)[0], /fails "x"/);
+});
+
+test('4iq: one lost or unscored item fails the cold review', () => {
+  assert.deepEqual(coldScoreProblems(cold), []);
+  const lost = { ...cold, scores: { ...scores, 7: ['win', 'loss', 'tie'] } };
+  assert.match(coldScoreProblems(lost)[0], /item 7/);
+  const part = { ...cold, scores: { ...scores, 3: ['win'] } };
+  assert.match(coldScoreProblems(part)[0], /item 3/);
+  assert.match(coldScoreProblems({ ...cold, sites: ['A', 'A', 'B'] })[0],
+    /3 different/);
+  assert.ok(coldScoreProblems(undefined).length > BAR_ITEMS);
+});
+
+test('4iq: website-build needs site_check clean and a won review', () => {
+  assert.deepEqual(buildGateProblems({ results: clean, cold }), []);
+  assert.ok(buildGateProblems({ results: clean }).length > 0);
+  assert.ok(buildGateProblems({ cold }).length > 0);
 });

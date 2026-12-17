@@ -68,7 +68,7 @@ File: playbooks/scope-and-estimate.md
 Why never a single-number estimate?
 
 Expected: Hours are a range with the base and each overhead shown; price is
-  cost sheet x 5, hours only plan delivery.
+  the owner's fixed price, hours only plan delivery.
 File: playbooks/scope-and-estimate.md
 
 ### Q78 [Expert]

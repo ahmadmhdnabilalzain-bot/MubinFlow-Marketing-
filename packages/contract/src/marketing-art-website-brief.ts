@@ -73,7 +73,17 @@ export type MarketingWebsiteBriefBody =
 
 /** The whole website brief: frame and body. */
 export const MarketingWebsiteBrief =
-  marketingArtifact("website-brief", MarketingWebsiteBriefBody);
+  marketingArtifact("website-brief", MarketingWebsiteBriefBody)
+    .superRefine((doc, ctx) => {
+      doc.body.limits.outOfScope.forEach((row, i) => {
+        if (/\b(headline|verbatim|as written|unaltered)\b/i.test(row)) {
+          ctx.addIssue({ code: "custom",
+            path: ["body", "limits", "outOfScope", i],
+            message: "the brief fixes no headline or wording for the "
+              + "concepts; they write their own (LEDGER 4ll)" });
+        }
+      });
+    });
 export type MarketingWebsiteBrief = z.infer<typeof MarketingWebsiteBrief>;
 
 /** Template heading -> body key (the header block is the frame). */

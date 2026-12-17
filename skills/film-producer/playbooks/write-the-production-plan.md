@@ -55,10 +55,10 @@ reader will look for it.
    total from its lines. (2) List differences beside the budget, never
    as budget lines. (3) Client ad spend, permits, third-party licences
    (music, stock, fonts, creator rights) and printing are separate
-   quote lines at what they cost the agency: not multiplied by five, no
-   mark-up (4ch). A licence line appears only when the client asks for
+   quote lines at what they cost the agency: not marked up, no
+   margin (4ml). A licence line appears only when the client asks for
    something that needs one. Every paid service the agent uses is inside
-   the cost sheet x 5 (`../tools.md`). No padding line.
+   the owner's fixed price (`../tools.md`). No padding line.
 5. Budget attempts by shot class and declare every step before the first
    call, with kind, provider, estimate and request sheet
    ([takes and attempt budget](../frameworks/takes-and-attempt-budget.md)).

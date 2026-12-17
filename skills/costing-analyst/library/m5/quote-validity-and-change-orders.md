@@ -28,7 +28,7 @@ language, a re-shot film, a further revision round.
 
 1. Count it as its own sheet from the same rate card and the same
    run counts ([estimate](../../playbooks/estimate-a-package.md)).
-2. Price: sheet x 5 rounded up to AED 10, paid first, before work
+2. Price: the owner's fixed price, paid first, before work
    starts (owner, LEDGER 4ch). No discount on a change.
 3. State what the change does to the delivery date.
 4. A change that replaces scope (drop 2 posts, add a reel) is two
@@ -41,8 +41,9 @@ language, a re-shot film, a further revision round.
 
 Signed: 12 posts, AED 3,320. Client adds one 8-second film, on a
 sheet of USD 6.80 (8 s x 0.6518 x the 1 / 0.9 allowance, 5.79, plus
-voice 1.01). USD 6.80 x 3.6725 = 24.97; x 5 = 124.87; rounded up
-AED 130. Delivery moves by the film run. Paid first, then run.
+voice 1.01). USD 6.80 x 3.6725 = AED 24.97 of cost. The change order
+is priced by the owner (4ea, 4ml): the owner sets AED 130, the margin
+is AED 105.03. Delivery moves by the film run. Paid first, then run.
 
 ## Terms
 

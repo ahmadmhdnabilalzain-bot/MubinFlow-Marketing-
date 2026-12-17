@@ -79,7 +79,8 @@ it fluent and relevant [judgment].
 
 ## Quality gate
 
-- Two blind reads (the gulf-reader and Gemini) take each Arabic item without the
+- Two blind reads (the gulf-reader and Claude Opus) take each Arabic item
+  without the
   English and rate it natural, correct and on voice; each dialect word is
   attested (the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`)).

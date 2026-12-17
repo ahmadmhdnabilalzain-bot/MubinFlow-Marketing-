@@ -188,22 +188,33 @@ describe("billing: plan approval", () => {
 describe("billing: top-up", () => {
   const top = (r: any, over: any = {}) => ({ cardRef: "",
     session: r.owner, client: r.client, id: uid(6), period: "2026-12",
-    reason: "More", pieces: [{ id: uid(3), estimate: 1_000_000 },
-      { id: uid(4), estimate: 1_000_000 }], ...over });
+    reason: "More", pieces: [{ id: uid(3), item: "extra-card-name" },
+      { id: uid(4), item: "extra-card-name" }], ...over });
   it("prices with the engine and charges once with its own key",
     async () => {
       const r = await rig();
       const cardRef = await r.card();
       const a: any = await r.billing.topUp(top(r, { cardRef }));
       expect(a).toMatchObject({ ok: true });
-      expect(a.charge).toMatchObject({ amount: "36.72",
-        for: { kind: "top-up", topUp: uid(6), topUpAmount: "36.72" } });
+      expect(a.charge).toMatchObject({ amount: "20.00",
+        for: { kind: "top-up", topUp: uid(6), topUpAmount: "20.00" } });
       const b: any = await r.billing.topUp(top(r, { cardRef }));
       expect(b).toMatchObject({ ok: true, already: true });
       expect(r.host.test.payments.effects()).toBe(1);
       const t: any = await r.host.ports.store.get(r.client, "top-up",
         uid(6));
       expect(t.record.charge).toBe(a.charge.id);
+    });
+  it("charges only what the owner's table prices: no price (4ml)",
+    async () => {
+      const r = await rig();
+      const cardRef = await r.card();
+      const a: any = await r.billing.topUp(top(r, { cardRef, pieces:
+        [{ id: uid(3), item: "poster-print" }] }));
+      expect(a).toMatchObject({ ok: false, code: "no-price" });
+      expect(a.message).toContain("no price: the owner sets it");
+      expect(await count(r, "top-up")).toBe(0);
+      expect(r.host.test.payments.effects()).toBe(0);
     });
   it("is for the client owner alone, and not for nothing", async () => {
     const r = await rig();
@@ -213,7 +224,7 @@ describe("billing: top-up", () => {
     expect(await r.billing.topUp(top(r, { cardRef, pieces: [] })))
       .toMatchObject({ ok: false, code: "bad-input" });
     expect(await r.billing.topUp(top(r, { cardRef, pieces:
-      [{ id: uid(3), estimate: 0 }] }))).toMatchObject(
+      [{ id: uid(3), item: "email-marketing" }] }))).toMatchObject(
       { ok: false, code: "bad-amount" });
     expect(r.host.test.payments.effects()).toBe(0);
   });
@@ -226,15 +237,15 @@ describe("billing: top-up", () => {
       expect(a).toMatchObject({ ok: false, code: "timeout" });
       const t: any = await r.host.ports.store.get(r.client, "top-up",
         uid(6));
-      expect(t.record).toMatchObject({ amount: "36.72" });
+      expect(t.record).toMatchObject({ amount: "20.00" });
       expect(t.record.charge).toBeUndefined();
       const b: any = await r.billing.topUp(top(r, { cardRef, pieces:
-        [{ id: uid(3), estimate: 9_000_000 }] }));
+        [{ id: uid(3), item: "website" }] }));
       expect(b).toMatchObject({ ok: true });
-      expect(b.charge.amount).toBe("36.72");
+      expect(b.charge.amount).toBe("20.00");
       expect(r.host.test.payments.effects()).toBe(1);
     });
-  it("looks at the stored charge before any rate", async () => {
+  it("never asks for a rate: a price is not worked from cost", async () => {
     const r = await rig();
     const cardRef = await r.card();
     await r.billing.topUp(top(r, { cardRef }));
@@ -266,7 +277,7 @@ describe("billing: card data", () => {
       const bad = "4111 1111 1111 1111";
       const t = await r.billing.topUp({ session: r.owner,
         client: r.client, id: uid(6), period: "2026-12", cardRef,
-        reason: bad, pieces: [{ id: uid(3), estimate: 1_000_000 }] });
+        reason: bad, pieces: [{ id: uid(3), item: "extra-card-name" }] });
       expect(t).toMatchObject({ ok: false, code: "card-number-refused" });
       expect(await count(r, "top-up")).toBe(0);
       const c = await r.meter.recordCost({ client: r.client,

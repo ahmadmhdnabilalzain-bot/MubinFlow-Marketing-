@@ -13,8 +13,8 @@ dirhams, with no VAT charged.
 ## Steps
 1. Sum lines in USD to the cent; do not round lines individually.
 2. Convert the total: USD x 3.6725, to the fils.
-3. Multiply by five, then round up to the next AED 10:
-   price = ceiling(total AED x 5 / 10) x 10.
+3. Set the owner's fixed price beside it and show the margin: no
+   multiplying, no rounding of a price from the cost (4ml).
 4. No VAT is charged (LEDGER 4io): the proposal adds none and the
    cost sheet never carries it.
 
@@ -25,8 +25,8 @@ summed cost can differ by up to AED 10 a month and is shown only as a
 note ([multi-month](../playbooks/cost-a-multi-month-package.md)).
 
 ## Worked
-USD 119.78 x 3.6725 = AED 439.89. x 5 = 2,199.45. Rounded up:
-AED 2,200.
+USD 119.78 x 3.6725 = AED 439.89, the cost. The price is the owner's
+fixed AED 5,000 for social package 1; the margin is AED 4,560.11.
 
 ## Failure modes
 - Rounding each line up: inflates the price by the line count.
@@ -45,6 +45,6 @@ Director. A peg moving would be a major event; escalate.
   unreadable (the request was refused on 2026-12-14, so the 10 December
   reading holds) use the last reading, tagged `[unverified]`.
 - Round: up, once, on the total; never per line. Near alternative,
-  rounding to AED 5 or 1: finer, but the owner rule is AED 10 (4ch).
+  rounding a cost to AED 5 or 1: costs are shown to the fil (4ml).
 - Monthly check against quote: compare in AED; the sheet shows both
   USD and AED so neither is re-derived.

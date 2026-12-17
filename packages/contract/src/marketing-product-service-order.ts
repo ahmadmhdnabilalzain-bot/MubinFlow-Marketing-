@@ -1,7 +1,7 @@
 // A standalone service bought on its own (website, logo, company
 // profile and kit), paid in full before work starts (LEDGER 4dw, 4ea).
 // The record keeps counts and prices the client may see, never cost
-// or multiplier (4bh).
+// or any cost-based figure (4bh, 4ml).
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
@@ -35,8 +35,9 @@ export const MarketingServiceEstimate = z.strictObject({
   /** What the client pays: the work and the rounds line together. */
   price: MarketingPositiveMoney,
   roundsSold: z.literal(1),
-  /** The rounds line, shown apart and included in `price`. */
-  roundsPrice: MarketingPositiveMoney,
+  /** The rounds line, shown apart and included in `price`, only when
+   * the owner has set one (4ml): it is never worked out from cost. */
+  roundsPrice: MarketingPositiveMoney.optional(),
   lines: z.array(Line).min(1).max(60),
 });
 
@@ -67,6 +68,9 @@ export const MarketingServiceOrder = z.strictObject({
   /** The job this order is, and its title (LEDGER 4ki). */
   jobNumber: MarketingJobNumber.optional(),
   title: text(1, 80).optional(),
+  /** The most the job's paid calls may cost, in US dollars. The usage
+   * gateway reads it (LEDGER 4la); `order-file/cap.json` mirrors it. */
+  capUsd: z.number().min(0).optional(),
   route: MarketingServiceRoute,
   state: MarketingServiceOrderState,
   /** Names the stored inquiry (the first part of the client brief). */
@@ -95,7 +99,7 @@ export const MarketingServiceOrder = z.strictObject({
   if (o.state === "inquiry" && o.charge) {
     bad(["charge"], "an inquiry holds no charge");
   }
-  if (o.estimate
+  if (o.estimate?.roundsPrice !== undefined
     && Number(o.estimate.roundsPrice) >= Number(o.estimate.price)) {
     bad(["estimate", "roundsPrice"], "the rounds line is part of the price");
   }

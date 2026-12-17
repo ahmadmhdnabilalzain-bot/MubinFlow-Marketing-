@@ -8320,26 +8320,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: S
 - supports: a tree test needs only the text tree and the tasks, no layout
 
-## S45200
-- title: font-variant-numeric
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: tabular-nums, lining-nums and other numeric variants; used
-  only where the font provides the OpenType feature
-
-## S45201
-- title: font-variant-ligatures
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-ligatures
-- published: n.d.
-- retrieved: 2026-12-16
-- tier: P
-- supports: none disables all ligatures and contextual forms, even
-  common ones
-
 ## S45400
 - title: Understanding Success Criterion 4.1.3: Status Messages
 - publisher: W3C Web Accessibility Initiative
@@ -9189,3 +9169,913 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: without a licence the default copyright applies: no one may
   reproduce, distribute or make derivative works
+
+## S46122
+- title: Granola home page, studied for floor criteria
+- publisher: Granola
+- url: https://granola.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46123
+- title: Baseten home page, studied for floor criteria
+- publisher: Baseten
+- url: https://baseten.co
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46124
+- title: Voiceflow home page, studied for floor criteria
+- publisher: Voiceflow
+- url: https://voiceflow.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46125
+- title: Harvey home page, studied for floor criteria
+- publisher: Harvey
+- url: https://harvey.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46126
+- title: Glean home page, studied for floor criteria
+- publisher: Glean
+- url: https://glean.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46127
+- title: Clay home page, studied for floor criteria
+- publisher: Clay
+- url: https://clay.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46128
+- title: Linear home page, studied for floor criteria
+- publisher: Linear
+- url: https://linear.app
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46129
+- title: Decagon home page, studied for floor criteria
+- publisher: Decagon
+- url: https://decagon.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46130
+- title: Sierra home page, studied for floor criteria
+- publisher: Sierra
+- url: https://sierra.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46131
+- title: Lindy home page, studied for floor criteria
+- publisher: Lindy
+- url: https://lindy.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46132
+- title: Relevance AI home page, studied for floor criteria
+- publisher: Relevance AI
+- url: https://relevanceai.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46133
+- title: Dust home page, studied for floor criteria
+- publisher: Dust
+- url: https://dust.tt
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46134
+- title: LangChain home page, studied for floor criteria
+- publisher: LangChain
+- url: https://langchain.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46135
+- title: Raycast home page, studied for floor criteria
+- publisher: Raycast
+- url: https://raycast.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46136
+- title: Gorgias home page, studied for floor criteria
+- publisher: Gorgias
+- url: https://gorgias.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46137
+- title: Attio home page, studied for floor criteria
+- publisher: Attio
+- url: https://attio.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46138
+- title: Cal.com home page, studied for floor criteria
+- publisher: Cal.com
+- url: https://cal.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46139
+- title: Nothing home page, studied for floor criteria
+- publisher: Nothing
+- url: https://nothing.tech
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46140
+- title: Daylight home page, studied for floor criteria
+- publisher: Daylight Computer
+- url: https://daylightcomputer.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46141
+- title: Shift5 home page, studied for floor criteria
+- publisher: Shift5
+- url: https://shift5.io
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46142
+- title: Seasats home page, studied for floor criteria
+- publisher: Seasats
+- url: https://seasats.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S47301
+- title: Oura home page, studied for technique
+- publisher: Oura (site owner)
+- url: https://ouraring.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.3 s,
+  first paint 0.7 s, largest paint 0.9 s, layout shift 0, 138 requests;
+  counted video 0, canvas 0, keyframes 12, reduced-motion rules 1
+
+## S47302
+- title: Polène home page, studied for technique
+- publisher: Polène (site owner)
+- url: https://eng.polene-paris.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 10.2 s,
+  first paint 1.5 s, largest paint 1.5 s, layout shift 0.015, 289 requests;
+  counted video 2, canvas 0, keyframes 20, reduced-motion rules 38
+
+## S47303
+- title: Arc'teryx home page, studied for technique
+- publisher: Arc'teryx (site owner)
+- url: https://arcteryx.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 7.9 s,
+  first paint 2.3 s, largest paint 3.2 s, layout shift 0.009, 242 requests;
+  counted video 1, canvas 0, keyframes 11, reduced-motion rules 3
+
+## S47304
+- title: Unimatic home page, studied for technique
+- publisher: Unimatic (site owner)
+- url: https://unimaticwatches.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 4.2 s,
+  first paint 1.1 s, largest paint 1.1 s, layout shift 0, 245 requests;
+  counted video 0, canvas 0, keyframes 34, reduced-motion rules 13
+
+## S47305
+- title: Aardvark Book Club home page, studied for technique
+- publisher: Aardvark Book Club (site owner)
+- url: https://aardvarkbookclub.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 1.1 s, largest paint 2.8 s, layout shift 0, 77 requests;
+  counted video 0, canvas 2, keyframes 1, reduced-motion rules 0
+
+## S47306
+- title: Merit home page, studied for technique
+- publisher: Merit (site owner)
+- url: https://meritbeauty.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 4.6 s,
+  first paint 1.6 s, largest paint 4.0 s, layout shift 0, 431 requests;
+  counted video 0, canvas 0, keyframes 82, reduced-motion rules 28
+
+## S47307
+- title: Daydream home page, studied for technique
+- publisher: Daydream (site owner)
+- url: https://daydream.ing
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 0.6 s,
+  first paint 0.2 s, largest paint 0.2 s, layout shift 0, 235 requests;
+  counted video 0, canvas 0, keyframes 5, reduced-motion rules 0
+
+## S47308
+- title: UnD home page, studied for technique
+- publisher: UnD (site owner)
+- url: https://und-ny.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 2.1 s,
+  first paint 1.3 s, largest paint 1.3 s, layout shift 0.024, 81 requests;
+  counted video 30, canvas 0, keyframes 4, reduced-motion rules 1
+
+## S47309
+- title: Delta Cafés home page, studied for technique
+- publisher: Delta Cafés (site owner)
+- url: https://deltacafes.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 3.1 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0, 202 requests;
+  counted video 11, canvas 5, keyframes 5, reduced-motion rules 0
+
+## S47310
+- title: Casa Malka home page, studied for technique
+- publisher: Casa Malka (site owner)
+- url: https://casamalka.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 7.9 s,
+  first paint 1.8 s, largest paint 2.1 s, layout shift 0, 146 requests;
+  counted video 1, canvas 0, keyframes 1, reduced-motion rules 0
+
+## S47311
+- title: Thunderbuns home page, studied for technique
+- publisher: Thunderbuns (site owner)
+- url: https://thunderbuns.nl
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.9 s, largest paint 1.0 s, layout shift 0.058, 39 requests;
+  counted video 0, canvas 2, keyframes 16, reduced-motion rules 11
+
+## S47312
+- title: FineDine home page, studied for technique
+- publisher: FineDine (site owner)
+- url: https://finedinemenu.com/en/
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.9 s,
+  first paint 1.7 s, largest paint 1.7 s, layout shift 0, 94 requests;
+  counted video 0, canvas 0, keyframes 12, reduced-motion rules 2
+
+## S47313
+- title: ALH Law Group home page, studied for technique
+- publisher: ALH Law Group (site owner)
+- url: https://alhlaw.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.6 s,
+  first paint 0.9 s, largest paint 0.9 s, layout shift 0, 41 requests;
+  counted video 1, canvas 0, keyframes 6, reduced-motion rules 1
+
+## S47314
+- title: Podhurst Orseck home page, studied for technique
+- publisher: Podhurst Orseck (site owner)
+- url: https://podhurst.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 0.9 s, largest paint 1.2 s, layout shift 0.167, 38 requests;
+  counted video 0, canvas 0, keyframes 9, reduced-motion rules 3
+
+## S47315
+- title: Bick Law home page, studied for technique
+- publisher: Bick Law (site owner)
+- url: https://bicklawllp.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 1.2 s, largest paint 1.5 s, layout shift 0.049, 52 requests;
+  counted video 0, canvas 0, keyframes 163, reduced-motion rules 0
+
+## S47316
+- title: One Medical home page, studied for technique
+- publisher: One Medical (site owner)
+- url: https://onemedical.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: the page answered 403 to our reader; nothing was seen or
+  recorded
+
+## S47317
+- title: Tia home page, studied for technique
+- publisher: Tia (site owner)
+- url: https://asktia.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.4 s, largest paint 0.4 s, layout shift 0, 212 requests;
+  counted video 0, canvas 0, keyframes 27, reduced-motion rules 4
+
+## S47318
+- title: Parsley Health home page, studied for technique
+- publisher: Parsley Health (site owner)
+- url: https://parsleyhealth.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.4 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0.042, 87 requests;
+  counted video 0, canvas 0, keyframes 21, reduced-motion rules 0
+
+## S47319
+- title: Maven Clinic home page, studied for technique
+- publisher: Maven Clinic (site owner)
+- url: https://mavenclinic.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.6 s,
+  first paint 1.0 s, largest paint 1.0 s, layout shift 0.018, 109 requests;
+  counted video 0, canvas 4, keyframes 23, reduced-motion rules 3
+
+## S47320
+- title: Northwestern Medicine home page, studied for technique
+- publisher: Northwestern Medicine (site owner)
+- url: https://nm.org
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 3.1 s,
+  first paint 1.2 s, largest paint 1.9 s, layout shift 0.059, 86 requests;
+  counted video 0, canvas 0, keyframes 11, reduced-motion rules 3
+
+## S47321
+- title: Compass home page, studied for technique
+- publisher: Compass (site owner)
+- url: https://compass.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.5 s,
+  first paint 0.8 s, largest paint 0.8 s, layout shift 0, 65 requests;
+  counted video 0, canvas 0, keyframes 8, reduced-motion rules 0
+
+## S47322
+- title: Agent Frank home page, studied for technique
+- publisher: Agent Frank (site owner)
+- url: https://agentfrank.ae
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.7 s,
+  first paint 1.5 s, largest paint 1.6 s, layout shift 0.001, 80 requests;
+  counted video 0, canvas 0, keyframes 14, reduced-motion rules 26
+
+## S47323
+- title: BBF home page, studied for technique
+- publisher: BBF (site owner)
+- url: https://bbf.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.7 s,
+  first paint 0.8 s, largest paint 0.8 s, layout shift 0, 52 requests;
+  counted video 7, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47324
+- title: C2 Montréal home page, studied for technique
+- publisher: C2 Montréal (site owner)
+- url: https://c2montreal.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.2 s,
+  first paint none recorded, largest paint none recorded, layout shift 0, 15
+  requests; counted video 1, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47325
+- title: OFFF Forum home page, studied for technique
+- publisher: OFFF Forum (site owner)
+- url: https://www.offforum.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.0 s,
+  first paint 0.7 s, largest paint 0.7 s, layout shift 0, 74 requests;
+  counted video 0, canvas 0, keyframes 0, reduced-motion rules 0
+
+## S47326
+- title: Susie & Jay wedding site home page, studied for technique
+- publisher: Susie & Jay wedding site (site owner)
+- url: https://wedding.jongjeonglee.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen and section order from our capture; load 1.3 s,
+  first paint 0.6 s, largest paint 0.6 s, layout shift 0.408, 52 requests;
+  counted video 3, canvas 2, keyframes 6, reduced-motion rules 0
+
+## S47327
+- title: BBF on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/bbf
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: nomination page: highlights list (home scroll, menu, page
+  transition, loader) and the site it presents
+
+## S47328
+- title: OFFF Forum on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/offfforum
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: Site of the Day, Oct 2026: highlights list (schedule, line-up,
+  gallery, 404) and the site it presents
+
+## S47329
+- title: Susie & Jay wedding site on Awwwards, studied for the site it presents
+- publisher: Awwwards
+- url: https://www.awwwards.com/sites/susie-jay-a-journey-of-love
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: Honorable Mention, Jun 2026: description of 3D motion, RSVP and
+  gallery, and the site it presents
+
+## S47330
+- title: arup.com home page, floor site for a missing sector
+- publisher: arup.com
+- url: https://www.arup.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Best opening of the sector:
+  serif line over one wide film; LCP 1.4 s desktop, 0.8 s phone;
+  full red phone menu.
+
+## S47331
+- title: alec.ae home page, floor site for a missing sector
+- publisher: alec.ae
+- url: https://www.alec.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE firm; real project
+  photography, clear range, LCP 0.6 s; weak reduced-motion and a
+  sparse first frame.
+
+## S47332
+- title: laingorourke.com home page, floor site for a missing sector
+- publisher: laingorourke.com
+- url: https://www.laingorourke.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Fast (LCP 1.3 s), clean
+  cards, easy full-screen menu; opening is a news item, so it sets
+  the lower edge.
+
+## S47333
+- title: big.dk home page, floor site for a missing sector
+- publisher: big.dk
+- url: https://big.dk
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Image-led feed, almost no
+  text; LCP 1.2 s desktop, 0.3 s phone.
+
+## S47334
+- title: hba.com home page, floor site for a missing sector
+- publisher: hba.com
+- url: https://hba.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Cream and green, staggered
+  hospitality photography, full dark phone menu; phone is heavy (LCP
+  2.0 s).
+
+## S47335
+- title: gensler.com home page, floor site for a missing sector
+- publisher: gensler.com
+- url: https://www.gensler.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Confident film opening,
+  clear menu, LCP 1.0 s desktop and 1.3 s phone; film makes it
+  heavy.
+
+## S47336
+- title: flexport.com home page, floor site for a missing sector
+- publisher: flexport.com
+- url: https://www.flexport.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Product window in the hero,
+  logos, map; LCP 0.7 s desktop, 0.3 s phone; phone layout not seen.
+
+## S47337
+- title: dpworld.com home page, floor site for a missing sector
+- publisher: dpworld.com
+- url: https://www.dpworld.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE group; port
+  photography, big numbers, indigo system; LCP 1.9 s desktop.
+
+## S47338
+- title: project44.com home page, floor site for a missing sector
+- publisher: project44.com
+- url: https://www.project44.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Fast (LCP 0.6 s), strong
+  figures, pinned phone action; abstract opening.
+
+## S47339
+- title: stripe.com home page, floor site for a missing sector
+- publisher: stripe.com
+- url: https://stripe.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Best statement-plus-product
+  opening; LCP 0.9 s; phone menu with pinned actions.
+
+## S47340
+- title: wise.com home page, floor site for a missing sector
+- publisher: wise.com
+- url: https://wise.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Working calculator in the
+  hero, strong type and colour system; LCP 1.7 s; 27 reduced-motion
+  rules.
+
+## S47341
+- title: ziina.com home page, floor site for a missing sector
+- publisher: ziina.com
+- url: https://ziina.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE payments app; rendered
+  Arabic-ornament art, clear UAE message, LCP 1.2 s.
+
+## S47342
+- title: kearney.com home page, floor site for a missing sector
+- publisher: kearney.com
+- url: https://www.kearney.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Film hero, "Impact First",
+  scannable reads and cases; phone LCP 2.9 s is over our line.
+
+## S47343
+- title: ideo.com home page, floor site for a missing sector
+- publisher: ideo.com
+- url: https://www.ideo.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Distinct ink and lime
+  system, LCP 0.6 s, document-like authority.
+
+## S47344
+- title: bcg.com home page, floor site for a missing sector
+- publisher: bcg.com
+- url: https://www.bcg.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Scannable proof tiles, fast
+  (LCP 1.0 s); thinner imagery.
+
+## S47345
+- title: mejuri.com home page, floor site for a missing sector
+- publisher: mejuri.com
+- url: https://www.mejuri.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Huge brand word over split
+  picture, diverse campaign photography; LCP 1.2 s.
+
+## S47346
+- title: ounass.ae home page, floor site for a missing sector
+- publisher: ounass.ae
+- url: https://www.ounass.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE retailer; clear three-
+  department opening, English and Arabic; lower page not seen.
+
+## S47347
+- title: tiffany.com home page, floor site for a missing sector
+- publisher: tiffany.com
+- url: https://www.tiffany.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Film hero, brand-colour
+  system, 20 reduced-motion rules; LCP 1.2 s but 17 to 30 MB.
+
+## S47348
+- title: mcmaster.com home page, floor site for a missing sector
+- publisher: mcmaster.com
+- url: https://www.mcmaster.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Speed and clarity
+  reference: LCP 0.5 s, buyer finds a part in two taps; no imagery
+  bar.
+
+## S47349
+- title: ega.ae home page, floor site for a missing sector
+- publisher: ega.ae
+- url: https://www.ega.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE producer; real people
+  at plant, English and Arabic menu; LCP 1.6 s.
+
+## S47350
+- title: hilti.com home page, floor site for a missing sector
+- publisher: hilti.com
+- url: https://www.hilti.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Strict red-and-black
+  system, LCP 0.8 s; promotion-led opening.
+
+## S47351
+- title: blindbarber.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.blindbarber.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47352
+- title: pallmallbarbers.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.pallmallbarbers.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47353
+- title: ayasalon.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.ayasalon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47354
+- title: equinox.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.equinox.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47355
+- title: remedyplace.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.remedyplace.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47356
+- title: thirdspace.london home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.thirdspace.london
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47357
+- title: jumeirah.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.jumeirah.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47358
+- title: editionhotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.editionhotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47359
+- title: 1hotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.1hotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47360
+- title: abercrombiekent.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.abercrombiekent.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47361
+- title: intrepidtravel.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.intrepidtravel.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47362
+- title: visitdubai.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.visitdubai.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47363
+- title: nyuad.nyu.edu home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://nyuad.nyu.edu
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47364
+- title: hyperisland.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.hyperisland.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47365
+- title: lewagon.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.lewagon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47366
+- title: rivian.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.rivian.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47367
+- title: lucidmotors.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.lucidmotors.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47368
+- title: turo.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.turo.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47369
+- title: orkin.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.orkin.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47370
+- title: fantasticservices.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.fantasticservices.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47371
+- title: bellhop.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.bellhop.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md

@@ -1,13 +1,22 @@
-# Framework: GEO and AEO strategy and method
+# Framework: GEO strategy and method
 
-Verified: 2026-12-14.
+Verified: 2026-12-16.
 
 Map: for the fact sheet and re-run, read from "The fact sheet and the
 re-run"; for the position and method, read from the top.
 
-Use when: a client asks to "rank in ChatGPT", "get into AI Overviews",
-or "do GEO"; when planning the AI-search share of an SEO roadmap; when
-a report must say how visible the brand is in answers. The SEO
+Use when: a client asks to "rank in ChatGPT", "get named by assistants"
+or "do GEO"; when planning the assistant share of a search roadmap; when
+a report must say how visible the brand is in assistants' answers.
+This file is the GEO strand: being cited by generative assistants such
+as ChatGPT, Gemini, Perplexity, Copilot and Claude. The other strands
+have their own files: AEO, the direct answer
+([AEO](answer-engine-optimisation.md)); AIO, Google's own generated
+answers, AI Overviews and AI Mode ([AIO](ai-overviews-ai-mode.md));
+SXO, the page after the click ([SXO](search-experience-sxo.md)); SEO,
+ranking, in the rest of this pack. What is measured where is in
+[zero-click](zero-click-ai.md). Where a method here names Google's
+features, the AIO file holds the detail. The SEO
 specialist owns the strategy, the diagnosis and the plan; the shared
 [ai-search](../../ai-search/SKILL.md) pack holds the detail it uses
 (products, crawlers, signposts, citation craft, measurement, wrong
@@ -18,9 +27,9 @@ SEO method that sits above it.
 
 - Google says its AI features rest on core ranking and quality
   systems, need no special markup, text file or `llms.txt`, and that
-  from its side answer-engine and generative-engine optimisation are
-  still SEO. [S12203] So: GEO and AEO are SEO foundations plus three
-  extras that SEO owns: entity clarity, citable content, and
+  its own advice for them is foundational SEO, not "AEO or GEO hacks".
+  [S12203][S46130] So: GEO is SEO foundations plus three extras that
+  the search service owns: entity clarity, citable content, and
   third-party sources. Sell no secret tactic.
 - Nobody controls a citation. Promise the work, the measurement and a
   re-test date, never a mention or a rank. [S12203]
@@ -117,15 +126,16 @@ prices, warranty or service area.
    not be measured (regions, paid tiers, personalised answers).
 6. Change one class of thing between runs and date it.
 
-## AEO formats that still matter
+## Answer formats and other surfaces
 
-- Direct answers in classic results (featured snippets, "people also
-  ask"): give a 40 to 60 word answer under a question heading, then
-  depth [judgment]. FAQ rich results stopped appearing in 2026 [S4001];
-  keep a real on-page FAQ for readers, not as a tactic.
-- Local and voice: answers come from the Business Profile, reviews and
-  map data ([local SEO](../playbooks/local-seo.md)); keep hours,
-  services and languages current.
+Featured snippets, people-also-ask, FAQ blocks and voice are the AEO
+strand: read [AEO](answer-engine-optimisation.md). Google's own generated
+answers are the AIO strand: [AIO](ai-overviews-ai-mode.md). What stays
+here, because assistants draw on them:
+
+- Local: answers come from the Business Profile, reviews and map data
+  ([local SEO](../playbooks/local-seo.md)); keep hours, services and
+  languages current.
 - Shopping: product feeds and merchant data feed the answer surfaces
   (`shopping-and-local.md` in ai-search).
 - YouTube and forum content is often cited ([other engines](other-engines.md));
@@ -144,7 +154,8 @@ prices, warranty or service area.
   access decision file.
 - Informational head terms: expect fewer clicks, so value those
   clusters by assisted conversions and brand demand
-  ([zero-click](zero-click-ai.md)). Pew: 8 per cent of visits clicked a
+  ([zero-click](zero-click-ai.md)), and read what Search Console shows
+  for Google's own answers in the AIO file. Pew: 8 per cent of visits clicked a
   result with an AI summary against 15 per cent without [S44]; Ahrefs'
   February 2026 update: 58 per cent lower average click-through on 300,000
   keywords with an AI Overview, a vendor study [S91].

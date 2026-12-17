@@ -1,0 +1,124 @@
+{
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "service": "website",
+  "status": "open",
+  "scenario": "new",
+  "turns": [
+    {
+      "from": "agent",
+      "text": "Hello, and welcome. I'm glad you've ordered a website with us. I'll take you through a short discovery chat so we build the right thing. To begin, could you tell me your name and the best way to reach you? Then tell me a little about your business: what you do and who your customers are. Two quick things as well. Do you already have a website? If you do, please send me the address. And which language should the site be in: English, Arabic or both?",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "client",
+      "text": "Hi, I'm Layla. WhatsApp is the best way to reach me. I'm a wedding and corporate photographer in Sharjah, and my clients are engaged couples and companies who need event photos. I don't have a website, only Instagram, and the site should be in both English and Arabic.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Layla, lovely to meet you. I've noted WhatsApp as your way to reach me, and a new site in English and Arabic. Since you have Instagram only, we'll start fresh. I'd like to understand what the site must do for you. When a couple or a company lands on it, what should they do next? For example, send an enquiry, book a date, or see packages and prices. Do you want to show galleries of your wedding and corporate work, and do you have a favourite set of photos for that? On the Arabic, who will write it: you, or would you like us to prepare it for you to review?",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "client",
+      "text": "Visitors should send an enquiry, not book or see prices. I don't want prices published, since every wedding and corporate job is quoted separately. For galleries, I need private password-protected ones so clients can download their own photos. I'll write the Arabic myself, but please prepare it too so I can compare and check it.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Layla, that's clear. The site will take enquiries only, with no prices shown. Clients will get private password-protected galleries to download their photos. I'll also prepare the Arabic for you to compare with your own. A few more questions: 1. For the enquiry form, what should couples and companies tell you? For example the date, the venue, the type of event, and a budget range. Should enquiries reach you by email, WhatsApp, or both? 2. For the private galleries, roughly how many clients use them in a year? Do you already deliver photos through another service? The galleries need extra build work, so I'll check what's involved before we confirm. 3. Which pages do you picture? For example Home, Wedding, Corporate, About you, Contact. Do you have portfolio photos ready, and any client testimonials you're happy for us to use? 4. Do you have a logo, colours or fonts, and a style you like or dislike? Please send a couple of sites you admire. 5. Who approves the work for you, and is that you? Do you have a domain name or hosting, or will we buy them? Please don't send me any passwords.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "client",
+      "text": "Enquiries should reach me on both WhatsApp and email. About 30 clients a year get private galleries, and right now I send them through Google Drive links. Corporate names and logos are confidential, so please don't show them, and public photos need my watermark. I already own two domain names, and I approve everything myself.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Layla, that helps a lot. I've noted the following: - Enquiries reach you by WhatsApp and email. - About 30 clients a year get private galleries. You send them by Google Drive links now. - Corporate client names and logos stay off the site. - Public photos carry your watermark. - You own two domains, and you approve everything yourself. I have a few more questions. 1. Which two domain names do you own, and where were they bought? Please don't send any logins. When the time comes, we'll use the registrar's own sharing screen. Do you have hosting, or should we arrange it? 2. For the enquiry form, which details do you want from a couple or a company? For example the event date, venue, type of event and a budget range. 3. Which pages do you picture? For example Home, Weddings, Corporate, About you and Contact. Do you have portfolio photos ready, with your watermark? Can you share your Instagram handle? Without client names, how would you like to show trust? Do you have any testimonials that clients are happy for you to publish, with their names left off? 4. Do you have a logo, colours or fonts? What tone suits you, for example warm and romantic or sleek and professional? Please send two or three sites you admire. 5. Who writes the legal pages? Unless you have your own, we can supply standard privacy, terms and cookies pages as a starting text for you to review. This isn't legal advice. 6. The private galleries are extra build work. I'll check what's involved and confirm it with you. Should clients be able to download photos in full size, or smaller versions?",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "client",
+      "text": "I own two domains, and I'll share them through the registrar's own screen, not logins. I don't know about hosting, so please suggest what you'd recommend. Clients should get full-size downloads, and public photos keep my watermark. For the enquiry form, I'd like the event date, venue, event type and a rough budget range.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Layla. I've noted these: - You'll share your two domains through the registrar's own screen, with no logins. - Clients get full-size downloads. - Public photos keep your watermark. - The enquiry form asks for the event date, venue, event type and a rough budget range. On hosting, you don't need to decide now. I'll note it as open for the team to propose. It has to suit private galleries with full-size downloads for about 30 clients a year, and we'll confirm the choice and any extra cost with you before anything starts. Which registrar are the two domains with, and what are the names? I still need a few things from you: 1. Pages. Would Home, Weddings, Corporate, About you and Contact suit you? Is there anything you'd add or drop? 2. Photos. Do you have watermarked portfolio photos ready? What's your Instagram handle, so I can see your style? 3. Trust. Without corporate names, how would you like to show it? Do you have any client testimonials that you could publish with their consent, with no company names? 4. Brand. Do you have a logo, colours or fonts? Would you call the tone warm and romantic, sleek and professional, or something else? Please send two or three websites you admire. 5. Legal pages. Unless you have your own, we'll supply standard privacy, terms and cookies pages as a starting text for you to review. This isn't legal advice. Is that fine?",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "client",
+      "text": "Pages: Home, Weddings, Corporate, About and Contact all suit me. I'll send my Instagram handle and the domain registrar and names on WhatsApp, not here. I have watermarked portfolio photos ready, and a few past clients have agreed to testimonials with no names or company names. I don't have a logo yet, so I'd like warm and elegant, not too loud. Standard legal pages to review are fine.",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    {
+      "from": "agent",
+      "text": "Thank you, Layla. That's all noted: the five pages, the watermarked photos, the testimonials with no names, a warm and elegant tone, and standard legal pages for you to review. I'll wait for your Instagram handle and the domain details on WhatsApp. I need a few more things before the team can plan and cost this. 1. Budget and timing. What budget in AED do you have for building the site? Please keep it separate from any advertising spend. When do you need the site live? For example, before a wedding season or a corporate event. 2. Success. How will you know the site is working? For example, a number of enquiries a month. How many enquiries do you get now through Instagram and WhatsApp, roughly? 3. Private galleries. Do you want them in this first build? If so, roughly how many galleries will you have at a time? How large are the full-size downloads, for example 50 or 500 photos per client? How long should each gallery stay online? Who sends each client their password, you or the site? If you'd rather not include them yet, should your Google Drive links stay as they are? 4. Arabic. You write the Arabic. Should your text be the final version, with ours only for comparison? Which language should visitors see first? Should every page be in both languages, or only some? Arabic will read right to left. 5. Logo. You don't have one. Should we design a simple one, perhaps just your name in an elegant style, or will you arrange that yourself? Could you also send two or three websites you like?",
+      "at": "2026-12-16T21:26:26.146Z"
+    }
+  ],
+  "floor": {
+    "contact": {
+      "value": "Layla, WhatsApp",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    "language": {
+      "value": "English and Arabic",
+      "at": "2026-12-16T21:26:26.146Z"
+    },
+    "site": {
+      "value": "none",
+      "at": "2026-12-16T21:26:26.146Z"
+    }
+  },
+  "brief": {
+    "Business": "Layla, wedding and corporate event photographer in Sharjah. Customers: engaged couples and companies needing event photos.",
+    "Floor": "Contact: Layla, WhatsApp. Language: English and Arabic. Site: none (new site); only Instagram exists.",
+    "Open": "Pages (proposed Home, Weddings, Corporate, About, Contact). Portfolio photos (watermarked) and testimonials. Instagram handle. Brand (logo, colours, fonts, tone, admired sites). Legal pages (default: agency standard pages for her review, no legal advice; awaiting her yes). Domain names and registrar. Hosting recommendation. Gallery scope and cost to be confirmed.",
+    "Site goal": "Visitors send an enquiry. No booking and no published prices, because every job is quoted separately. Measurable target and current baseline (enquiries via Instagram/WhatsApp): asked, open.",
+    "Languages": "English and Arabic. Layla writes the Arabic herself; agency also prepares an Arabic version for comparison. Open: who owns the final Arabic text, default language, pages carrying both, right-to-left layout. Asked.",
+    "Features": "Private password-protected client galleries with full-size downloads. About 30 clients a year, currently delivered by Google Drive links. Extra build scope, to be checked and confirmed with Layla before work.",
+    "Enquiries": "Form fields: event date, venue, event type, rough budget range. Enquiries go to Layla by WhatsApp and email.",
+    "Content rules": "Corporate client names and logos are confidential and must not be shown. Public photos must carry Layla's watermark. Testimonials, if any, need clients' consent and no corporate names.",
+    "Domain and hosting": "Layla owns two domains. Names, registrar and Instagram handle to be sent by her on WhatsApp. Access through the registrar's sharing screen only; no logins taken. Hosting: no preference; team to propose, cost confirmed before work.",
+    "Approval": "Layla approves everything herself, reached on WhatsApp.",
+    "Pages": "Home, Weddings, Corporate, About, Contact. Confirmed by Layla.",
+    "Content and trust": "Watermarked portfolio photos ready. Public photos must carry her watermark. Corporate client names and logos confidential, never shown. A few past clients agreed to testimonials with no personal or company names; texts to be supplied, consent kept as given.",
+    "Brand": "No logo yet; open whether agency makes a simple wordmark. Tone: warm and elegant, not too loud. Colours and fonts open. Admired sites not yet given.",
+    "Legal pages": "Agency standard privacy, terms and cookies pages as starting text for Layla's review. No legal advice. Layla agreed.",
+    "Open items": "Budget; launch date; success measure and baseline; gallery decision and details; Arabic ownership and structure; Instagram handle; domains and registrar; hosting proposal and cost; logo, colours, fonts; admired sites; testimonial texts. No work starts until terms are accepted and the plan is approved.",
+    "Budget and timing": "Build budget in AED (fees, separate from any ad spend): asked, open. Launch date or delivery weeks: asked, open.",
+    "Private galleries": "Wanted: password-protected client galleries with full-size downloads. About 30 clients a year, currently Google Drive links. Extra build scope. Open: confirm in this build or not; number of galleries, download size, retention, who sends passwords; if not, whether Drive links stay. Asked."
+  },
+  "briefVersion": 6,
+  "uploads": [],
+  "study": null,
+  "review": {
+    "enough": false,
+    "gaps": [
+      "Budget in AED for the whole build (fees) is not given. Ask Layla what budget she has, kept separate from any ad spend.",
+      "Launch date or delivery weeks are missing. Ask when she needs the site live, for example before a wedding season or a corporate event.",
+      "No measurable goal or target is stated. Ask how she will judge success, such as the number of enquiries per month, and what the baseline is now (enquiries via Instagram or WhatsApp).",
+      "The private client galleries are undecided. Ask her to confirm she wants them in this build. If she does, ask for the number of galleries, the size of the full-size downloads, how long galleries stay up, and who sends the passwords. If she doesn't, ask whether Google Drive links stay. The web developer can't build or cost this until it is decided.",
+      "The Arabic version is contradictory. The brief says Layla writes the Arabic and the agency also prepares one for comparison, but it doesn't say who owns the final Arabic text. It also doesn't say which language is the default, which pages carry both, or whether the site is right-to-left. Ask her to confirm one owner of the Arabic copy, the default language and the pages in both languages.",
+      "The domains are not named. Ask which of her two domains is the main one, and which registrar holds it. Ask her to send the names and the Instagram handle, which the brief lists as still to come.",
+      "Hosting is not decided and its cost is not confirmed. Ask her to accept the team's proposal and cost before work starts.",
+      "The brand is undefined: there is no logo, and colours, fonts and admired sites are all open. The creative director needs at least a decision on whether the logo is made in this project. Ask for any colour or style preferences and two or three sites she likes. Her tone, warm and elegant, is already given.",
+      "The testimonial texts are not supplied, and neither is the consent proof. Ask her to send the texts and record that each client agreed. Also ask whether the site should launch without testimonials if they don't arrive.",
+      "The audience details are thin. Ask which device couples and companies mostly use, and what each group needs to see before they enquire, such as packages, style or coverage areas.",
+      "The enquiry form needs more detail. Ask for the confirmed fields and whether any are required, and which language the form and confirmation message use. Also ask for the WhatsApp number and email address that enquiries go to, and for her consent wording on the form.",
+      "The photo count and the selection per page are not stated. Ask how many watermarked photos she has, which are for weddings and which for corporate, and whether any video is included.",
+      "No tech limits or systems to link are listed beyond the galleries. Ask whether she needs analytics, an Instagram feed, or a WhatsApp button."
+    ],
+    "by": "account-manager",
+    "briefVersion": 5,
+    "scenario": "new",
+    "at": "2026-12-16T21:26:26.146Z"
+  },
+  "ready": false,
+  "startedAt": "2026-12-16T21:26:26.146Z"
+}

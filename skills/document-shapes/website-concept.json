@@ -2,12 +2,18 @@
   "artifact": "website-concept",
   "headings": [
     {"heading": "The idea", "key": "theIdea"},
+    {"heading": "Business", "key": "business"},
+    {"heading": "Sources read", "key": "sourcesRead"},
+    {"heading": "Lessons shown", "key": "lessonsShown"},
+    {"heading": "Landing concepts", "key": "landingConcepts"},
+    {"heading": "Concept comments", "key": "conceptComments"},
+    {"heading": "Concept review", "key": "conceptReview"},
     {"heading": "Page map", "key": "pageMap"},
     {"heading": "Look and motion", "key": "lookAndMotion"},
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
     {"heading": "Visual and 3D direction", "key": "visualAndThreeDDirection"}
   ],
-  "headerKeys": [],
+  "headerKeys": ["brand"],
   "body": {
     "type": "object",
     "properties": {
@@ -21,10 +27,125 @@
         "required": ["bigIdea", "whyItFits", "swapTest"],
         "additionalProperties": false
       },
+      "business": {
+        "type": "object",
+        "properties": {
+          "sector": {"type": "string", "minLength": 1, "maxLength": 120},
+          "software": {"type": "boolean"},
+          "reactionWanted": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": ["sector", "software", "reactionWanted"],
+        "additionalProperties": false
+      },
+      "sourcesRead": {
+        "minItems": 3,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema21"}
+      },
+      "lessonsShown": {
+        "maxItems": 5,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
+      },
+      "brand": {
+        "type": "object",
+        "properties": {
+          "logo": {"type": "string", "minLength": 1, "maxLength": 200},
+          "colours": {
+            "minItems": 1,
+            "maxItems": 8,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema23"}
+          }
+        },
+        "required": ["logo", "colours"],
+        "additionalProperties": false
+      },
+      "landingConcepts": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema24"}
+      },
+      "conceptComments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "concept": {"$ref": "#/$defs/__schema25"},
+            "by": {"type": "string", "enum": ["creative-director", "owner"]},
+            "point": {"type": "string", "minLength": 1, "maxLength": 300},
+            "status": {"type": "string", "enum": ["open", "done", "refused"]},
+            "answer": {"type": "string", "minLength": 1, "maxLength": 300}
+          },
+          "required": ["concept", "by", "point", "status"],
+          "additionalProperties": false
+        }
+      },
+      "conceptReview": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "job": {"type": "string", "const": "agency-only"},
+              "awaitingGo": {"type": "boolean"},
+              "bench": {"type": "string", "minLength": 1, "maxLength": 200},
+              "ownerGo": {
+                "type": "object",
+                "properties": {
+                  "sheet": {"type": "string", "minLength": 1, "maxLength": 200},
+                  "set": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/__schema25"}
+                  },
+                  "fingerprint": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "by": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "role": {"type": "string", "const": "owner"}
+                    },
+                    "required": ["name", "role"],
+                    "additionalProperties": false
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  }
+                },
+                "required": ["sheet", "set", "fingerprint", "by", "date"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["job"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "job": {"type": "string", "const": "client"},
+              "shownToClient": {"type": "boolean", "const": false}
+            },
+            "required": ["job", "shownToClient"],
+            "additionalProperties": false
+          }
+        ]
+      },
       "pageMap": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema31"}
       },
       "lookAndMotion": {
         "type": "object",
@@ -33,7 +154,7 @@
           "colourUse": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema23"}
+            "items": {"$ref": "#/$defs/__schema33"}
           },
           "imagery": {"type": "string", "minLength": 1, "maxLength": 600},
           "motion": {"type": "string", "minLength": 1, "maxLength": 600}
@@ -65,10 +186,12 @@
     },
     "required": [
       "theIdea",
-      "pageMap",
-      "lookAndMotion",
-      "toneAndArabic",
-      "visualAndThreeDDirection"
+      "business",
+      "sourcesRead",
+      "lessonsShown",
+      "landingConcepts",
+      "conceptComments",
+      "conceptReview"
     ],
     "additionalProperties": false,
     "$defs": {
@@ -347,7 +470,12 @@
           "website-brief",
           "website-concept",
           "website-copy",
+          "website-concept-pictures",
           "website-visuals",
+          "website-design",
+          "council-record",
+          "website-motion-choice",
+          "website-motion",
           "website-build",
           "website-launch",
           "lifecycle-map",
@@ -366,6 +494,7 @@
           "account-plan",
           "escalation",
           "ops-review",
+          "usage-report",
           "sop",
           "agency-scorecard",
           "service-plan",
@@ -526,13 +655,141 @@
       "__schema21": {
         "type": "object",
         "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "client-brief",
+              "assessment-website",
+              "product-screen-inventory"
+            ]
+          },
+          "cited": {"type": "string", "minLength": 1, "maxLength": 300}
+        },
+        "required": ["source", "cited"],
+        "additionalProperties": false
+      },
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema23": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema24": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "#/$defs/__schema25"},
+          "centralIdea": {"type": "string", "minLength": 1, "maxLength": 300},
+          "headline": {"type": "string", "minLength": 1, "maxLength": 200},
+          "layout": {
+            "minItems": 3,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema26"}
+          },
+          "palette": {
+            "minItems": 2,
+            "maxItems": 8,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema27"}
+          },
+          "logo": {"type": "string", "minLength": 1, "maxLength": 200},
+          "message": {"type": "string", "minLength": 1, "maxLength": 200},
+          "leadBelief": {"type": "string", "minLength": 1, "maxLength": 200},
+          "statement": {"type": "string", "pattern": "^S\\d{1,2}$"},
+          "lookAndFeel": {"type": "string", "minLength": 1, "maxLength": 400},
+          "type": {
+            "type": "object",
+            "properties": {
+              "families": {"type": "string", "minLength": 1, "maxLength": 200},
+              "scale": {"type": "string", "minLength": 1, "maxLength": 200}
+            },
+            "required": ["families", "scale"],
+            "additionalProperties": false
+          },
+          "heroTreatment": {"type": "string", "minLength": 1, "maxLength": 400},
+          "suite": {
+            "type": "object",
+            "properties": {
+              "live": {
+                "minItems": 2,
+                "maxItems": 8,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema28"}
+              },
+              "coming": {
+                "maxItems": 12,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema29"}
+              },
+              "how": {"type": "string", "minLength": 1, "maxLength": 400}
+            },
+            "required": ["live", "coming", "how"],
+            "additionalProperties": false
+          },
+          "productAndWork": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "screenIds": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema30"}
+          },
+          "shows": {"type": "string", "enum": ["product", "output", "none"]},
+          "motion": {"type": "string", "minLength": 1, "maxLength": 400},
+          "pagePicture": {
+            "type": "object",
+            "properties": {
+              "target": {"type": "string", "const": "full landing page"},
+              "prompt": {"type": "string", "minLength": 1, "maxLength": 2000}
+            },
+            "required": ["target", "prompt"],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": ["approved", "rejected", "dropped"]
+          },
+          "rejectedWhy": {"type": "string", "minLength": 1, "maxLength": 300},
+          "fit": {"type": "string", "enum": ["fit", "not fit"]},
+          "fitBy": {"type": "string", "const": "creative-director"}
+        },
+        "required": [
+          "id",
+          "centralIdea",
+          "headline",
+          "layout",
+          "palette",
+          "message",
+          "leadBelief",
+          "statement",
+          "lookAndFeel",
+          "type",
+          "heroTreatment",
+          "suite",
+          "productAndWork",
+          "screenIds",
+          "motion",
+          "pagePicture",
+          "status",
+          "fit",
+          "fitBy"
+        ],
+        "additionalProperties": false
+      },
+      "__schema25": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$"},
+      "__schema26": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema27": {"type": "string", "pattern": "^[0-9A-F]{6}$"},
+      "__schema28": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema29": {"type": "string", "minLength": 1, "maxLength": 60},
+      "__schema30": {"type": "string", "minLength": 1, "maxLength": 80},
+      "__schema31": {
+        "type": "object",
+        "properties": {
           "page": {"type": "string", "minLength": 1, "maxLength": 80},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 200},
           "mainSections": {"type": "string", "minLength": 1, "maxLength": 300},
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema22"}
+            "items": {"$ref": "#/$defs/__schema32"}
           },
           "visitorAction": {"type": "string", "minLength": 1, "maxLength": 200}
         },
@@ -545,8 +802,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema22": {"type": "string", "enum": ["en", "ar"]},
-      "__schema23": {
+      "__schema32": {"type": "string", "enum": ["en", "ar"]},
+      "__schema33": {
         "type": "object",
         "properties": {
           "name": {"type": "string", "minLength": 1, "maxLength": 60},

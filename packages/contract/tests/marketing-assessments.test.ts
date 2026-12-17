@@ -18,8 +18,25 @@ describe("the nine assessments", () => {
 });
 
 const good = loadFixture("assessment-search");
+const { strands: _strands, ...sharedBody } = good.body;
 const bodyPath = (p: string, v: unknown) =>
-  firstIssuePath(MarketingAssessmentBody, withPath(good.body, p, v));
+  firstIssuePath(MarketingAssessmentBody, withPath(sharedBody, p, v));
+
+describe("the search assessment's strands", () => {
+  const path = (p: string, v: unknown) => firstIssuePath(
+    marketingSchemaFor("assessment-search") as any, withPath(good, p, v));
+  it("needs the five strands, one row each", () => {
+    expect(path("body.strands.4.strand", "SEO")).toBe("body.strands");
+  });
+  it("refuses a strand row citing no finding", () => {
+    expect(path("body.strands.0.findings", ["zzz"]))
+      .toBe("body.strands.0.findings.0");
+  });
+  it("refuses a report line that promises a result", () => {
+    expect(path("body.strands.0.reportLine", "We guarantee page one."))
+      .toBe("body.strands.0.reportLine");
+  });
+});
 
 describe("an assessment body", () => {
   it("needs three findings", () => {
@@ -100,11 +117,14 @@ describe("agency-recommendation", () => {
     v[1] = { ...v[0] };
     expect(at("body.tiers.2.services", v)).toBe("body.tiers.2.services.1");
   });
-  it("takes prices to follow only with no price stated", () => {
-    expect(at("body.tiers.1.pricesToFollow", true))
-      .toBe("body.tiers.1.pricesToFollow");
+  it("shows no tier without its total and every line price (4bo)", () => {
+    expect(at("body.tiers.1.pricesToFollow", true)).toBe("body.tiers.1");
     expect(at("body.tiers.1.plan.0.priceEach", undefined))
-      .toBe("body.tiers.1.pricesToFollow");
+      .toBe("body.tiers.1.plan.0.priceEach");
+    expect(at("body.tiers.2.services.0.priceMonthly", undefined))
+      .toBe("body.tiers.2.services.0.priceMonthly");
+    expect(at("body.tiers.1.monthlyContent", undefined))
+      .toBe("body.tiers.1.monthlyContent");
   });
   it("wants the price screen named for work that makes no piece", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))

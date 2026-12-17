@@ -9,15 +9,15 @@
     "status": "signed-off",
     "builtFrom": [
       {
-        "artifact": "website-brief",
+        "artifact": "client-brief",
+        "version": 1
+      },
+      {
+        "artifact": "assessment-website",
         "version": 1
       },
       {
         "artifact": "brand-guidelines",
-        "version": 1
-      },
-      {
-        "artifact": "creative-direction",
         "version": 1
       }
     ],
@@ -42,7 +42,7 @@
         "due": "2027-01-08"
       },
       {
-        "item": "Risk: 3D slows old phones",
+        "item": "Risk: heavy pictures slow old phones",
         "owner": "cro-specialist",
         "due": "2027-01-22"
       },
@@ -65,7 +65,7 @@
       },
       {
         "to": "generation-specialist",
-        "next": "Plan the bean model and image prompts",
+        "next": "Review the five concept prompts",
         "by": "2027-01-12"
       },
       {
@@ -84,26 +84,512 @@
     "theIdea": {
       "bigIdea": {
         "$lines": [
-          "\"From the roaster to your cup\", a site that follows",
-          "one bean through roasting, so the visitor ends at",
-          "the shop or the order form."
+          "\"From the roaster to your cup\", a site that",
+          "follows one bean through roasting, so the visitor",
+          "ends at the shop or the order form."
         ]
       },
       "whyItFits": {
         "$lines": [
-          "the brief asks for more online bean orders and more",
-          "visits to the Al Quoz shop; a story told in order",
-          "leads to both."
+          "the brief asks for more online bean orders and",
+          "more visits to the Al Quoz shop; a story told in",
+          "order leads to both."
         ]
       },
       "swapTest": {
         "$lines": [
           "passed; another roastery cannot use the page order",
-          "without the roasting drum and the dated batches that",
-          "only this client has."
+          "without the roasting drum and the dated batches",
+          "that only this client has."
         ]
       }
     },
+    "business": {
+      "sector": "hospitality, a roastery",
+      "software": false,
+      "reactionWanted": "I want to taste this and visit the roastery."
+    },
+    "sourcesRead": [
+      {
+        "source": "client-brief",
+        "cited": "online bean orders and visits"
+      },
+      {
+        "source": "assessment-website",
+        "cited": "the current site and what it keeps"
+      },
+      {
+        "source": "product-screen-inventory",
+        "cited": {
+          "$lines": [
+            "the order form and the bean grid are the only",
+            "screens"
+          ]
+        }
+      }
+    ],
+    "lessonsShown": [
+      "a1b2c3d4"
+    ],
+    "landingConcepts": [
+      {
+        "id": "bean-path",
+        "centralIdea": "A bean travels down one long page to the cup.",
+        "headline": "From bean to cup",
+        "layout": [
+          "Hero",
+          "Roast story",
+          "Beans",
+          "Order",
+          "Visit"
+        ],
+        "palette": [
+          "2B1A12",
+          "C8773A",
+          "F4E9D8"
+        ],
+        "message": "From bean to cup: message 0",
+        "leadBelief": "Every bean has a path",
+        "statement": "S1",
+        "lookAndFeel": "Warm, slow, tactile",
+        "type": {
+          "families": "Cormorant and Inter",
+          "scale": "large display, small body"
+        },
+        "heroTreatment": {
+          "$lines": [
+            "Hero 0: A bean travels down one long",
+            "page to the cup."
+          ]
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "order-form"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, A bean travels",
+              "down one long page to the cup."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "drum-glow",
+        "centralIdea": "The roasting drum is the light source of the page.",
+        "headline": "Roasted in Al Quoz",
+        "layout": [
+          "Drum hero",
+          "Batch plate",
+          "Menu",
+          "Order",
+          "Map"
+        ],
+        "palette": [
+          "1B1B1B",
+          "E8A33D",
+          "FFFFFF"
+        ],
+        "message": "Roasted in Al Quoz: message 1",
+        "leadBelief": "Roasted today, sent today",
+        "statement": "S2",
+        "lookAndFeel": "Dark, glowing, industrial",
+        "type": {
+          "families": "Archivo and Inter",
+          "scale": "heavy display"
+        },
+        "heroTreatment": {
+          "$lines": [
+            "Hero 1: The roasting drum is the light",
+            "source of the page."
+          ]
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "order-form"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, The roasting drum",
+              "is the light source of the page."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "quoz-map",
+        "centralIdea": "The page is a map you walk, stop by stop.",
+        "headline": "Find us in Al Quoz",
+        "layout": [
+          "Map hero",
+          "Stops",
+          "Beans",
+          "Order"
+        ],
+        "palette": [
+          "0F3D3E",
+          "F2C94C",
+          "F7F3EA"
+        ],
+        "message": "Find us in Al Quoz: message 2",
+        "leadBelief": "You can visit us",
+        "statement": "S3",
+        "lookAndFeel": "Bright, illustrated, local",
+        "type": {
+          "families": "Recoleta and Inter",
+          "scale": "medium display"
+        },
+        "heroTreatment": {
+          "$lines": [
+            "Hero 2: The page is a map you walk,",
+            "stop by stop."
+          ]
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "bean-grid"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, The page is",
+              "a map you walk, stop by stop."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "cup-layers",
+        "centralIdea": "A cup in section view; each layer is a section.",
+        "headline": "Taste in layers",
+        "layout": [
+          "Cup hero",
+          "Layers",
+          "Origins",
+          "Order",
+          "Visit",
+          "FAQ"
+        ],
+        "palette": [
+          "F2E6D8",
+          "6B3E26",
+          "D9A441"
+        ],
+        "message": "Taste in layers: message 3",
+        "leadBelief": "Taste has layers",
+        "statement": "S1",
+        "lookAndFeel": "Cream, editorial, calm",
+        "type": {
+          "families": "Playfair and Inter",
+          "scale": "fine scale"
+        },
+        "heroTreatment": {
+          "$lines": [
+            "Hero 3: A cup in section view; each",
+            "layer is a section."
+          ]
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [
+          "bean-grid"
+        ],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, A cup in",
+              "section view; each layer is a section."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "sack-skyline",
+        "centralIdea": "Burlap sacks stacked as a skyline of origins.",
+        "headline": "Sacks of the world",
+        "layout": [
+          "Skyline hero",
+          "Origins",
+          "Roast",
+          "Order"
+        ],
+        "palette": [
+          "3B2F2F",
+          "A67B5B",
+          "EDE0D0"
+        ],
+        "message": "Sacks of the world: message 4",
+        "leadBelief": "Every origin has a name",
+        "statement": "S4",
+        "lookAndFeel": "Rough, printed, honest",
+        "type": {
+          "families": "Space Grotesk and Inter",
+          "scale": "compact scale"
+        },
+        "heroTreatment": {
+          "$lines": [
+            "Hero 4: Burlap sacks stacked as a",
+            "skyline of origins."
+          ]
+        },
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [
+            "Tea"
+          ],
+          "how": "Each product has its own band on the page."
+        },
+        "productAndWork": "The order form and the bean grid are shown whole.",
+        "screenIds": [],
+        "motion": "The page scrolls in layers; reduced motion shows it still.",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": {
+            "$lines": [
+              "the whole landing page, Burlap sacks",
+              "stacked as a skyline of origins."
+            ]
+          }
+        },
+        "status": "approved",
+        "fit": "fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "roast-clock",
+        "centralIdea": "time is flavour",
+        "headline": "Rejected roast-clock",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 5",
+        "leadBelief": "rejected belief 5",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 5",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page roast-clock"
+        },
+        "status": "rejected",
+        "rejectedWhy": "Reads as a watch advert and hides the beans.",
+        "fit": "not fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "origin-globe",
+        "centralIdea": "coffee is a journey",
+        "headline": "Rejected origin-globe",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 6",
+        "leadBelief": "rejected belief 6",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 6",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page origin-globe"
+        },
+        "status": "rejected",
+        "rejectedWhy": {
+          "$lines": [
+            "Fails the sector check: the stock globe of every",
+            "importer."
+          ]
+        },
+        "fit": "not fit",
+        "fitBy": "creative-director"
+      },
+      {
+        "id": "steam-poster",
+        "centralIdea": "warmth",
+        "headline": "Rejected steam-poster",
+        "layout": [
+          "Hero",
+          "Story",
+          "Order"
+        ],
+        "palette": [
+          "111111",
+          "EEEEEE"
+        ],
+        "message": "rejected message 7",
+        "leadBelief": "rejected belief 7",
+        "statement": "S1",
+        "lookAndFeel": "plain",
+        "type": {
+          "families": "Inter",
+          "scale": "one"
+        },
+        "heroTreatment": "rejected hero 7",
+        "suite": {
+          "live": [
+            "Roasted beans",
+            "Cold brew"
+          ],
+          "coming": [],
+          "how": "a band each"
+        },
+        "productAndWork": "none",
+        "screenIds": [],
+        "motion": "none",
+        "pagePicture": {
+          "target": "full landing page",
+          "prompt": "whole page steam-poster"
+        },
+        "status": "rejected",
+        "rejectedWhy": {
+          "$lines": [
+            "Not fit: no roasting, no Al Quoz; swaps with any",
+            "cafe."
+          ]
+        },
+        "fit": "not fit",
+        "fitBy": "creative-director"
+      }
+    ],
+    "conceptComments": [
+      {
+        "concept": "bean-path",
+        "by": "creative-director",
+        "point": "The thread is thin; it must read on a phone.",
+        "status": "done",
+        "answer": "Widened to six pixels in the prompt."
+      },
+      {
+        "concept": "drum-glow",
+        "by": "creative-director",
+        "point": "Show a plate with a batch number.",
+        "status": "done",
+        "answer": "Plate added; its word is listed and checked."
+      },
+      {
+        "concept": "cup-layers",
+        "by": "creative-director",
+        "point": "Make the cup white, not cream.",
+        "status": "refused",
+        "answer": {
+          "$lines": [
+            "Cream is the brand's ground; a white cup would",
+            "clash."
+          ]
+        }
+      },
+      {
+        "concept": "roast-clock",
+        "by": "creative-director",
+        "point": "Show the beans, not only the clock.",
+        "status": "open"
+      }
+    ],
     "pageMap": [
       {
         "page": "Home",
@@ -183,15 +669,15 @@
       "imagery": {
         "$lines": [
           "the client's own photographs of the drum and the",
-          "beans in window light; no stock images, no people's",
-          "faces."
+          "beans in window light; no stock images, no",
+          "people's faces."
         ]
       },
       "motion": {
         "$lines": [
-          "one slow scroll story on Home, 600 ms fades",
-          "elsewhere; with reduced motion set, the story is a",
-          "still sequence."
+          "limits only: 600 ms at most per move; with reduced",
+          "motion set, a still. The movement is chosen in",
+          "`website- motion`, after the pictures."
         ]
       }
     },
@@ -205,38 +691,44 @@
       "arabicNote": {
         "$lines": [
           "Modern Standard Arabic, no dialect, written by the",
-          "copywriter and checked by the arabic-editor; Arabic",
-          "is the first view for Arabic browsers; layouts",
-          "mirror, numbers stay Western."
+          "copywriter and checked by the arabic-editor;",
+          "Arabic is the first view for Arabic browsers;",
+          "layouts mirror, numbers stay Western."
         ]
       },
       "never": {
         "$lines": [
-          "superlatives without a fact, health claims, discount",
-          "shouting."
+          "superlatives without a fact, health claims,",
+          "discount shouting."
         ]
       }
     },
     "visualAndThreeDDirection": {
       "direction": {
         "$lines": [
-          "close, warm, tactile images of beans, steam and the",
-          "drum."
+          "close, warm, tactile images of beans, steam and",
+          "the drum."
         ]
       },
       "threeD": {
         "$lines": [
-          "one slowly turning bean made in Blender for the Home",
-          "hero, exported as a small web model."
+          "Not applicable: no 3D model is made for the page;",
+          "the Home hero comes from `website-concept-",
+          "pictures`, and Blender only where the client's own",
+          "bag must keep its exact shape."
         ]
       },
-      "fallback": "a still image of the same bean where 3D cannot load.",
+      "fallback": "Not applicable: no 3D on the page.",
       "weightLimit": {
         "$lines": [
-          "Home stays under 1.5 MB on first load, the 3D model",
+          "Home stays under 1.5 MB on first load, pictures",
           "included."
         ]
       }
+    },
+    "conceptReview": {
+      "job": "client",
+      "shownToClient": false
     }
   }
 }

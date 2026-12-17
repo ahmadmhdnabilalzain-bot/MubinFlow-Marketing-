@@ -24,6 +24,7 @@ import {
   marketingWeekPeriod,
 } from "./common";
 import type { MarketingRefusal } from "./common";
+import { marketingMonthOrder } from "./pay-gate";
 import {
   MarketingStartOptionsShape,
   marketingCurrent,
@@ -115,6 +116,14 @@ const Facts = z.object({
     why: z.enum(["out-of-stock", "not-on-record"]) })).optional(),
   /** A source can read public accounts now for this client. */
   sourceReady: z.boolean().optional(),
+  /** The job's order and each order's payment (LEDGER 4lo, 4lt): the
+   * build waits for its own order. With no order named, a monthly plan
+   * is the client's order of the period. */
+  order: z.string().optional(),
+  orders: z.array(z.strictObject({ id: z.string(), paid: z.boolean(),
+    note: z.string().optional() })).optional(),
+  /** The job is our own site, recorded as such: payment is exempt. */
+  ownSite: z.boolean().optional(),
 });
 
 /** What holds for the client now: the period, the level and, at 0, why
@@ -189,7 +198,10 @@ function paidBarred(id: MarketingArtifactId, f: F): boolean {
 function options(f: F, week: string | null, over: Partial<Options> = {}):
   Options {
   return { scope: f.scope, period: f.period, conditions: f.conditions,
-    ...(week === null ? {} : { week }), ...over };
+    ...(week === null ? {} : { week }),
+    order: f.order ?? marketingMonthOrder(f.client, f.period),
+    ...(f.orders === undefined ? {} : { orders: f.orders }),
+    ...(f.ownSite === undefined ? {} : { ownSite: f.ownSite }), ...over };
 }
 
 /** The version this artifact may start now, or null. */

@@ -135,8 +135,8 @@ as a range tied to scope and to what the client gets to keep.
 1. **Separate fee from production.** Fee: the thinking, the direction,
    rounds of review. Production: shoot, talent, music, editing, media
    assets. Production lines enter the cost sheet; the price is the
-   sheet x 5 with no separate margin and no discount (4ch). Done when
-   the proposal shows both
+   the owner's fixed price with no separate margin and no discount (4ml). Done
+   when the proposal shows both
    ([production budgets](../frameworks/production-budgets.md)).
 2. **Price by scope, not by hour alone.** Build the estimate from the
    steps (brief, routes, development, kit, review rounds), with hours
@@ -209,8 +209,8 @@ and what it costs") is untouched.
   the solution into a problem first.
 - Present AI-made work honestly: fits all AI work; disclose and show
   the human layer.
-- Pricing creative: the price is cost times 5; never a lower fee for a
-  longer term.
+- Pricing creative: the price is the owner's fixed price; never a lower fee for
+  a longer term.
 - Pitch arc (tension, idea, proof, plan): fits big ideas; a short note
   fits a repeat piece.
 

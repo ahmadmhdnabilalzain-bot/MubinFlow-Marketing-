@@ -5,7 +5,8 @@
 // that shape and by nothing else. Every other string is free text, and
 // gets the whole card rule (`free`).
 import {
-  MarketingArtifactId, MarketingClientId, MarketingCostSource,
+  MarketingArtifactId, MarketingClientId, MarketingCostKind,
+  MarketingCostSource, MarketingOrderId,
   MarketingFileRef, MarketingMediaKind, MarketingMediaStep,
   MarketingStandingReleaseRecordId, MarketingStepId, MarketingUsdMicros,
   marketingLooksLikeCardNumber,
@@ -41,6 +42,9 @@ export const MarketingCostIn = z.object({
   agent: slug.optional(),
   artifact: slug.optional(),
   version: z.number().int().min(1).optional(),
+  /** The order the call belongs to, and what it is for (LEDGER 4lt). */
+  order: MarketingOrderId.optional(),
+  kind: MarketingCostKind.optional(),
 });
 /** A request to attempt a step. Free: none. */
 export const MarketingAttemptIn = z.object({
@@ -68,7 +72,7 @@ export const MarketingPlanIn = z.object({
 export const MarketingTopUpIn = z.object({
   session: token, client, id, period, cardRef,
   reason: free(300), pieces: z.array(z.object({ id,
-    estimate: MarketingUsdMicros })).min(1).max(200),
+    item: slug })).min(1).max(200),
 });
 /** A refund. Free: reason, creditNote. */
 export const MarketingRefundIn = z.object({

@@ -217,7 +217,8 @@
       "producer": "web-developer",
       "consumers": [
         "account-manager",
-        "marketing-strategist"
+        "marketing-strategist",
+        "creative-director"
       ],
       "reviewers": [],
       "signOff": "operations-manager"
@@ -981,8 +982,27 @@
       "signOff": "creative-director"
     },
     {
+      "id": "website-concept-pictures",
+      "name": "Website concept pictures: five concepts, one chosen",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "generation-specialist",
+      "consumers": [
+        "creative-director",
+        "graphic-designer",
+        "web-developer",
+        "copywriter",
+        "account-manager"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "marketing-strategist"
+      ],
+      "signOff": "creative-director"
+    },
+    {
       "id": "website-visuals",
-      "name": "Website visuals: images, 3D and graphics",
+      "name": "Website visuals: picture plan and set",
       "stage": "production",
       "inProduct": true,
       "producer": "generation-specialist",
@@ -994,6 +1014,66 @@
       "reviewers": [
         "creative-director",
         "quality-reviewer"
+      ],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "website-design",
+      "name": "Website page design, built around the approved pictures",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "graphic-designer",
+      "consumers": ["web-developer", "creative-director", "copywriter"],
+      "reviewers": ["quality-reviewer", "cro-specialist"],
+      "signOff": "creative-director"
+    },
+    {
+      "id": "council-record",
+      "name": "Concept council: members, notes, drafts, the five, timing",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "creative-director",
+      "consumers": [
+        "generation-specialist",
+        "marketing-strategist",
+        "quality-reviewer"
+      ],
+      "reviewers": [
+        "quality-reviewer"
+      ],
+      "signOff": "operations-manager"
+    },
+    {
+      "id": "website-motion-choice",
+      "name": "Website motion choice: static, 3D or animated",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "account-manager",
+      "consumers": [
+        "web-developer",
+        "creative-director",
+        "graphic-designer"
+      ],
+      "reviewers": [
+        "creative-director"
+      ],
+      "signOff": "operations-manager"
+    },
+    {
+      "id": "website-motion",
+      "name": "Website motion: concepts, previews, the choice",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "web-developer",
+      "consumers": [
+        "cro-specialist",
+        "seo-specialist",
+        "quality-reviewer",
+        "performance-lead"
+      ],
+      "reviewers": [
+        "quality-reviewer",
+        "cro-specialist"
       ],
       "signOff": "creative-director"
     },
@@ -1250,6 +1330,23 @@
       "consumers": [
         "managing-director",
         "project-manager"
+      ],
+      "signOff": "managing-director"
+    },
+    {
+      "id": "usage-report",
+      "name": "Usage report: what a job's paid calls cost",
+      "stage": "operations",
+      "inProduct": true,
+      "producer": "operations-manager",
+      "consumers": [
+        "managing-director",
+        "project-manager",
+        "costing-analyst",
+        "account-manager"
+      ],
+      "reviewers": [
+        "quality-reviewer"
       ],
       "signOff": "managing-director"
     },

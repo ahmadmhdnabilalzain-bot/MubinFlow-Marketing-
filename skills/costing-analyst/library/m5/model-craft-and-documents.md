@@ -7,14 +7,14 @@ guess in a table.
 
 ## Spreadsheet craft
 
-1. Three zones, three tabs: inputs (rate card, peg, multiple, run
-   counts), calculations, outputs (sheet, price page).
-2. Every number typed once, in inputs; named ranges for the peg, the
-   multiple, the rounding step. No constant inside a formula.
+1. Three zones, three tabs: inputs (rate card, peg, run counts, the
+   owner's fixed price), calculations, outputs (sheet, margin page).
+2. Every number typed once, in inputs; named ranges for the peg and the
+   owner's price. No constant inside a formula.
 3. One formula pattern down a column; a changed row is a flag.
 4. Check cells at the foot: total equals the sum of lines; AED
-   equals USD x peg; price equals ceiling(AED x 5 / 10) x 10; each
-   shows OK or a named failure.
+   equals USD x peg; margin equals the owner's price less the AED
+   total; each shows OK or a named failure.
 5. Protect formula cells; leave inputs unlocked.
 6. Test cases: re-compute the pack's worked sheets
    ([daily](../../examples/package-daily.md),
@@ -26,10 +26,10 @@ guess in a table.
 
 ## Scripted model
 
-`rebuildSheet(lines, peg, multiple)` in `scripts/cost-simulate.mjs`
-rebuilds a sheet from lines (name, quantity, unit USD): sums in USD
-to the cent, converts once, multiplies, rounds up to AED 10.
-USD 119.78 returns AED 439.89 and a price of AED 2,200. A negative
+`rebuildSheet(lines, peg)` in `scripts/cost-simulate.mjs` rebuilds a
+sheet from lines (name, quantity, unit USD): sums in USD to the cent
+and converts once. USD 119.78 returns AED 439.89, a cost; it returns
+no price, which is the owner's (4ml). A negative
 quantity is refused. Use it to check a spreadsheet, not replace it:
 run both; a difference is a bug in one.
 

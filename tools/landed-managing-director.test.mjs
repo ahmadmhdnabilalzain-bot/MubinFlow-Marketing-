@@ -114,7 +114,7 @@ test("F9 catalogue packages and campaign pricing", () => {
     "frameworks/ai-agency-pricing.md",
     "examples/positioning-and-catalogue-case.md"]) {
     has(f, "all in one plus full rework");
-    has(f, "x 20");
+    has(f, "3,000");
   }
 });
 
@@ -139,12 +139,12 @@ test("stale phrases are gone from every .md in the pack", () => {
 });
 
 test("script: cost-to-serve on two fresh cases", () => {
-  const a = run(["cost-to-serve", "--sheet", "205", "--checks", "100",
-    "--reruns", "50", "--pieces", "9"]);
-  assert.match(a, /price = sheet x 5, up to AED 10 = AED 1030/);
+  const a = run(["cost-to-serve", "--sheet", "205", "--price", "1030",
+    "--checks", "100", "--reruns", "50", "--pieces", "9"]);
+  assert.match(a, /price = the owner's fixed price = AED 1030/);
   assert.match(a, /gap per month = AED 0/);
-  const b = run(["cost-to-serve", "--sheet", "300", "--checks", "1200",
-    "--reruns", "100", "--pieces", "10"]);
+  const b = run(["cost-to-serve", "--sheet", "300", "--price", "1500",
+    "--checks", "1200", "--reruns", "100", "--pieces", "10"]);
   assert.match(b, /gap per month = AED 100; per piece = AED 10/);
 });
 

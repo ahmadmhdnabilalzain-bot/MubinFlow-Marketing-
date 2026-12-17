@@ -71,7 +71,7 @@ export function marketingMemoryHost(
       : { transactionMs: options.transactionMs }) });
   const secrets = marketingMemorySecrets();
   const minted = marketingMintCapabilities({}, ["platform-token",
-    "payment-provider"]);
+    "payment-provider", "site-host"]);
   if (!minted.ok) throw new Error("host: capabilities were minted");
   const { capabilities } = minted;
   const scriptFor = options.scriptFor

@@ -1,0 +1,11 @@
+{
+  "artifact": "research-dossier",
+  "at": "2026-12-16T19:04:18.217Z",
+  "client": "mubinflow-6903df",
+  "id": "181812b8-10dc-4eb8-bb99-529b862f9b5b",
+  "jobNumber": "C-0001-J001",
+  "reviewer": "account-manager",
+  "summary": "account-manager approved the scrubbed research-dossier v1; no owner quote, score or weakness narrative remains.",
+  "verdict": "approved",
+  "version": 1
+}

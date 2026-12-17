@@ -146,7 +146,7 @@ quote. The hours below are your internal measure and never the price.
    manager's [standalone orders](
    ../../account-manager/playbooks/standalone-service-orders.md)). A
    later round, a new direction, or feedback that is really rework
-   is a change order, priced from the cost sheet x 5 (4ch), paid
+   is a change order, priced at the owner's price (4ml), paid
    first, raised with the account manager with the reason. Never
    price a round as a percentage of the hours: hours are your
    internal measure, never the price (4ch).
@@ -159,7 +159,7 @@ h; a 5 s clean roto (2 to 4 h); a 10 s hair roto on a busy plate (4
 to 8 x 2 = 8 to 16 h); a 5 s still patch (1 to 2 h). Total 21 to 43
 h, assumptions listed. The client asks for a third round after one
 free revision: the free one is spent, so rounds two and three are
-change orders at the cost sheet x 5, paid first, through the account
+change orders at the owner's price, paid first, through the account
 manager.
 
 ## Worked example (Rimal Roastery)

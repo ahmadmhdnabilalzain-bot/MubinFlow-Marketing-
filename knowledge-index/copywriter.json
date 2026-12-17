@@ -1,0 +1,2560 @@
+{"pack":"copywriter","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"8f245a0958",
+   "tags":[
+   "frameworks","read","playbooks","examples","copy","arabic","claims",
+   "checks"
+  ],"sections":[
+   [16,1,"Copywriter"],
+   [18,2,"Start here: the client's words, and the file to open"],
+   [50,2,"Role in brief"],
+   [62,2,"First and last"],
+   [76,2,"Operating principles"],
+   [92,2,"Definition of done"],
+   [99,2,"Acting alone"],
+   [118,2,"Escalate"],
+   [126,2,"Router"]
+  ]},
+  {"file":
+   "g2-index.md",
+   "hash":"c1408f46af",
+   "tags":[
+   "library","price","script","offer","framed","brief","marketplace",
+   "idea"
+  ],"sections":[
+   [1,1,"Offer, proof, price and strategy inputs (unit G2)"],
+   [9,2,"Offer, proof and price (C1)"],
+   [29,2,"Strategy inputs (C2)"],
+   [38,2,"Worked examples (fictional clients)"],
+   [45,2,"Scripts"],
+   [53,2,"Which file for which brief"]
+  ]},
+  {"file":
+   "l8-index.md",
+   "hash":"1cd618f4cc",
+   "tags":[
+   "library","copy","craft","language","script","store","award","case"
+  ],"sections":[
+   [1,1,"Owned-channel, language and practice copy (unit L8)"],
+   [10,2,"Site and owned channels (C3)"],
+   [23,2,"Language craft (C4)"],
+   [32,2,"Working practice (C5)"],
+   [40,2,"Worked examples (invented clients)"],
+   [46,2,"Script"],
+   [52,2,"Which file for which brief"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"41492804b8",
+   "tags":[
+   "supports","title","published","https","publisher","retrieved","tier",
+   "google"
+  ],"sections":[
+   [1,1,"Sources"],
+   [3,2,"S1"],
+   [11,2,"S2"],
+   [19,2,"S3"],
+   [27,2,"S4"],
+   [35,2,"S5"],
+   [43,2,"S6"],
+   [54,2,"S7"],
+   [62,2,"S8"],
+   [70,2,"S9"],
+   [78,2,"S10"],
+   [86,2,"S11"],
+   [94,2,"S12"],
+   [102,2,"S13"],
+   [110,2,"S14"],
+   [118,2,"S15"],
+   [126,2,"S16"],
+   [134,2,"S17"],
+   [142,2,"S18"],
+   [150,2,"S19"],
+   [158,2,"S20"],
+   [166,2,"S21"],
+   [174,2,"S22"],
+   [182,2,"S23"],
+   [190,2,"S24"],
+   [198,2,"S25"],
+   [206,2,"S26"],
+   [214,2,"S27"],
+   [222,2,"S28"],
+   [230,2,"S29"],
+   [238,2,"S30"],
+   [246,2,"S31"],
+   [254,2,"S32"],
+   [262,2,"S33"],
+   [270,2,"S34"],
+   [278,2,"S35"],
+   [286,2,"S36"],
+   [294,2,"S37"],
+   [302,2,"S38"],
+   [310,2,"S39"],
+   [318,2,"S42"],
+   [326,2,"S43"],
+   [334,2,"S44"],
+   [342,2,"S45"],
+   [350,2,"S46"],
+   [358,2,"S47"],
+   [366,2,"S48"],
+   [374,2,"S49"],
+   [382,2,"S50"],
+   [390,2,"S51"],
+   [398,2,"S52"],
+   [406,2,"S53"],
+   [414,2,"S54"],
+   [422,2,"S55"],
+   [430,2,"S56"],
+   [438,2,"S57"],
+   [446,2,"S67"],
+   [454,2,"S68"],
+   [462,2,"S69"],
+   [470,2,"S70"],
+   [478,2,"S71"],
+   [486,2,"S72"],
+   [494,2,"S73"],
+   [502,2,"S74"],
+   [510,2,"S75"],
+   [518,2,"S77"],
+   [526,2,"S79"],
+   [534,2,"S80"],
+   [542,2,"S81"],
+   [550,2,"S82"],
+   [559,2,"S83"],
+   [568,2,"S84"],
+   [577,2,"S85"],
+   [585,2,"S86"],
+   [595,2,"S87"],
+   [604,2,"S88"],
+   [614,2,"S89"],
+   [623,2,"S91"],
+   [632,2,"S92"],
+   [641,2,"S93"],
+   [650,2,"S94"],
+   [659,2,"S95"],
+   [668,2,"S96"],
+   [677,2,"S97"],
+   [686,2,"S98"],
+   [695,2,"S99"],
+   [704,2,"S100"],
+   [713,2,"S101"],
+   [722,2,"S105"],
+   [733,2,"S108"],
+   [742,2,"S109"],
+   [752,2,"S110"],
+   [762,2,"S111"],
+   [771,2,"S112"],
+   [780,2,"S113"],
+   [789,2,"S114"],
+   [798,2,"S115"],
+   [807,2,"S116"],
+   [815,2,"S117"],
+   [824,2,"S118"],
+   [833,2,"S119"],
+   [842,2,"S120"],
+   [850,2,"S121"],
+   [859,2,"S122"],
+   [868,2,"S123"],
+   [877,2,"S124"],
+   [886,2,"S125"],
+   [895,2,"S126"],
+   [903,2,"S127"],
+   [912,2,"S128"],
+   [922,2,"S130"],
+   [931,2,"S131"],
+   [940,2,"S132"],
+   [951,2,"S133"],
+   [960,2,"S134"],
+   [969,2,"S135"],
+   [978,2,"S136"],
+   [988,2,"S137"],
+   [999,2,"S138"],
+   [1009,2,"S139"],
+   [1019,2,"S140"],
+   [1028,2,"S141"],
+   [1038,2,"S142"],
+   [1047,2,"S143"],
+   [1056,2,"S144"],
+   [1065,2,"S145"],
+   [1074,2,"S146"],
+   [1083,2,"S5700"],
+   [1093,2,"S5701"],
+   [1103,2,"S5702"],
+   [1112,2,"S5703"],
+   [1121,2,"S5704"],
+   [1131,2,"S5705"],
+   [1139,2,"S5706"],
+   [1148,2,"S5707"],
+   [1157,2,"S5708"],
+   [1166,2,"S5709"],
+   [1175,2,"S5710"],
+   [1184,2,"S5711"],
+   [1194,2,"S5712"],
+   [1203,2,"S5713"],
+   [1212,2,"S5714"],
+   [1221,2,"S9700"],
+   [1231,2,"S9701"],
+   [1240,2,"S9702"],
+   [1249,2,"S9703"],
+   [1258,2,"S9704"],
+   [1267,2,"S9705"],
+   [1277,2,"S9706"],
+   [1286,2,"S12410"],
+   [1296,2,"S12411"],
+   [1305,2,"S12412"],
+   [1315,2,"S12413"],
+   [1324,2,"S12414"],
+   [1334,2,"S12415"],
+   [1344,2,"S12416"],
+   [1354,2,"S12417"],
+   [1364,2,"S12418"],
+   [1373,2,"S14100"],
+   [1382,2,"S14101"],
+   [1391,2,"S14102"],
+   [1401,2,"S14103"],
+   [1411,2,"S14104"],
+   [1420,2,"S14105"],
+   [1430,2,"S14106"],
+   [1440,2,"S14107"],
+   [1450,2,"S14108"],
+   [1460,2,"S14109"],
+   [1469,2,"S14110"],
+   [1479,2,"S14111"],
+   [1488,2,"S14112"],
+   [1498,2,"S14113"],
+   [1508,2,"S14114"],
+   [1517,2,"S14115"],
+   [1527,2,"S14116"],
+   [1537,2,"S14117"],
+   [1548,2,"S14118"],
+   [1558,2,"S14119"],
+   [1568,2,"S14120"],
+   [1578,2,"S14121"],
+   [1588,2,"S14122"],
+   [1599,2,"S14123"],
+   [1608,2,"S14124"],
+   [1618,2,"S14125"],
+   [1628,2,"S14126"],
+   [1638,2,"S17500"],
+   [1649,2,"S17501"],
+   [1659,2,"S17502"],
+   [1669,2,"S17503"],
+   [1679,2,"S17504"],
+   [1689,2,"S17505"],
+   [1698,2,"S17506"],
+   [1707,2,"S17507"],
+   [1717,2,"S17508"],
+   [1727,2,"S17509"],
+   [1738,2,"S17510"],
+   [1747,2,"S17518"],
+   [1755,2,"S17519"],
+   [1765,2,"S17520"],
+   [1775,2,"S17521"],
+   [1786,2,"S20120"],
+   [1795,2,"S20121"],
+   [1806,2,"S20122"],
+   [1814,2,"S20123"],
+   [1824,2,"S20124"],
+   [1839,2,"S20125"],
+   [1854,2,"S35440"],
+   [1866,2,"S35441"],
+   [1876,2,"S35442"],
+   [1887,2,"S35443"],
+   [1899,2,"S36610"],
+   [1910,2,"S40101"],
+   [1924,2,"S40102"],
+   [1935,2,"S40103"],
+   [1946,2,"S40104"],
+   [1957,2,"S40105"],
+   [1968,2,"S40106"],
+   [1980,2,"S40107"],
+   [1992,2,"S40108"],
+   [2004,2,"S40109"],
+   [2016,2,"S40110"],
+   [2030,2,"S40111"]
+  ]},
+  {"file":
+   "tools.md",
+   "hash":"6ea828845f",
+   "tags":[
+   "read","tools","search","text","client's","pages","description",
+   "headline"
+  ],"sections":[
+   [1,1,"Tools the copywriter operates"],
+   [9,2,"Grammar, style and readability"],
+   [27,2,"Keyword and search tools"],
+   [45,2,"Ad platform copy fields"],
+   [85,2,"Email tools"],
+   [99,2,"Testing tools"],
+   [106,2,"Collaboration and file handling"],
+   [116,2,"Choosing"],
+   [126,2,"Pitfalls"],
+   [135,2,"sitelook (the agency's own tool)"],
+   [152,2,"What a senior opens, and how this agent gets the same r…"]
+  ]},
+  {"file":
+   "uae.md",
+   "hash":"2481f6b75b",
+   "tags":[
+   "compliance","dates","pack","copy","arabic","word","write","flags"
+  ],"sections":[
+   [1,1,"The UAE: what changes for the copywriter"],
+   [12,2,"Language"],
+   [46,2,"Calendar and greetings"],
+   [80,2,"National symbols and content that stays out"],
+   [108,2,"Price and offer wording"],
+   [126,2,"Messaging and consent"],
+   [137,2,"Healthcare, tax and other regulated copy"],
+   [148,2,"Buying behaviour that changes the words"]
+  ]}
+ ]},
+ {"dir":"checklists","files":[
+  {"file":
+   "arabic-calques-and-surfaces.md",
+   "hash":"f4bef96f12",
+   "tags":[
+   "arabic","line","write","word","coffee","english","every","hooks"
+  ],"sections":[
+   [1,1,"Arabic calques, hooks and full scripts"],
+   [9,2,"Calque test"],
+   [32,2,"Hooks list before any greeting"],
+   [40,2,"Counted nouns and address"],
+   [48,2,"Full scripts, not promises"]
+  ]},
+  {"file":
+   "arabic-review.md",
+   "hash":"a5365fa33f",
+   "tags":[
+   "arabic","line","forms","address","check","matches","text",
+   "attested-usage"
+  ],"sections":[
+   [1,1,"Checklist: Arabic review"],
+   [6,2,"Language"],
+   [31,2,"Numbers, names and direction"],
+   [41,2,"Fit"],
+   [50,2,"Content"]
+  ]},
+  {"file":
+   "arabic-text-hygiene.md",
+   "hash":"7cc07f8d99",
+   "tags":[
+   "string","step","checks","form","list","arabic","becomes","copy"
+  ],"sections":[
+   [1,1,"Checklist: NFC normalisation and zero-hit Arabic cleani…"],
+   [17,2,"Facts (Unicode 18.0.0, read 2026-12-14) [S35440] [S3544…"],
+   [36,2,"Check 1: NFC before hand-off"],
+   [57,2,"Check 2: a zero-hit Arabic string"],
+   [91,2,"Choosing"]
+  ]},
+  {"file":
+   "claims-and-policy.md",
+   "hash":"50e86f0052",
+   "tags":[
+   "claims","date","line","check","compliance","client","health","held"
+  ],"sections":[
+   [1,1,"Checklist: claims and policy"],
+   [9,2,"Claims"],
+   [39,2,"Read what the line implies"],
+   [53,2,"Prices and offers"],
+   [71,2,"Platform wording"],
+   [86,2,"Sector approvals"],
+   [97,2,"Culture and symbols"]
+  ]},
+  {"file":
+   "close-and-escalate.md",
+   "hash":"0d376f62d5",
+   "tags":[
+   "client's","never","director","items","note","reason","task",
+   "claiming"
+  ],"sections":[
+   [1,1,"Closing a task and escalating"],
+   [6,2,"Who gets what"],
+   [34,2,"The final taskupdate"],
+   [44,2,"Review and what cannot be checked"]
+  ]},
+  {"file":
+   "pre-handoff.md",
+   "hash":"aa96753741",
+   "tags":[
+   "claim","hook","written","arabic","date","every","text","lines"
+  ],"sections":[
+   [1,1,"Checklist: pre-handoff"],
+   [7,2,"Brief and fit"],
+   [19,2,"The case for attention (must pass)"],
+   [45,2,"Facts and claims"],
+   [55,2,"Form and limits"],
+   [65,2,"Language"],
+   [78,2,"Persuasion and policy"],
+   [86,2,"Test and hand-off"]
+  ]},
+  {"file":
+   "sms-send-test.md",
+   "hash":"29006b93fc",
+   "tags":[
+   "stop","handsets","test","list","done","send","word","reply"
+  ],"sections":[
+   [1,1,"Checklist: SMS send test, handsets and the STOP reply"],
+   [12,2,"Test handsets"],
+   [30,2,"STOP reply test"]
+  ]}
+ ]},
+ {"dir":"examples","files":[
+  {"file":
+   "assessment-copy-daleel.md",
+   "hash":"83e7901c20",
+   "tags":[
+   "pages","first","read","reviews","home","seen","evidence","replies"
+  ],"sections":[
+   [1,1,"Copy assessment (assessment-copy)"],
+   [12,2,"Looked at"],
+   [45,2,"Coverage"],
+   [53,2,"Findings"],
+   [98,2,"Opportunities"],
+   [135,2,"Not assessed"],
+   [149,2,"Do not"],
+   [159,2,"Top three"],
+   [165,2,"Open items"],
+   [172,2,"Hand-off"]
+  ]},
+  {"file":
+   "bayan-website-copy.md",
+   "hash":"8537ec8988",
+   "tags":[
+   "monthly","call","books","founder","hanan","bayan","contact","free"
+  ],"sections":[
+   [1,1,"Website copy (website-copy)"],
+   [16,2,"Brief"],
+   [26,2,"Pages"],
+   [27,3,"Home"],
+   [49,3,"Services and prices"],
+   [69,3,"Contact"],
+   [86,2,"Claims list"],
+   [95,3,"Claim checks"],
+   [103,2,"Self-check"],
+   [108,2,"Open items"],
+   [114,2,"Hand-off"]
+  ]},
+  {"file":
+   "car-hire-price-condition.md",
+   "hash":"3588a1d58f",
+   "tags":[
+   "condition","price","hire","versions","descriptions","pinned",
+   "headline","arabic"
+  ],"sections":[
+   [1,1,"Worked example: Price with a condition (invented client)"],
+   [7,2,"1. Price, condition, legal line"],
+   [14,2,"2. The test"],
+   [20,2,"3. Two versions"],
+   [37,2,"4. The question, through the account manager"],
+   [43,2,"5. Counts and the pin cost"]
+  ]},
+  {"file":
+   "car-wash-radio.md",
+   "hash":"1009430a3d",
+   "tags":[
+   "wash","nahar","route","مغسلة","نهار","playbooks","ajman","announcer"
+  ],"sections":[
+   [1,1,"Worked example: a timed spot, route said twice (invente…"],
+   [6,2,"Notes (step 11a)"],
+   [16,2,"English :30, 40 spoken words"],
+   [27,2,"Arabic :30"],
+   [37,2,"The count"]
+  ]},
+  {"file":
+   "daleel-search-ads.md",
+   "hash":"d8f7800730",
+   "tags":[
+   "review","arabic","called","owner","search","booking","c0412","khalid"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [32,2,"Voice of customer"],
+   [40,2,"Assets"],
+   [42,3,"dalc0412rsaenv1"],
+   [78,3,"dalc0412rsaarv1"],
+   [106,2,"Attention case"],
+   [119,2,"Claims log"],
+   [131,3,"Claim checks"],
+   [149,2,"Policy and compliance"],
+   [160,2,"Test plan"],
+   [168,2,"Self-check"],
+   [172,2,"Open items"],
+   [180,2,"Hand-off"]
+  ]},
+  {"file":
+   "daleel-video-script.md",
+   "hash":"b5c34b7443",
+   "tags":[
+   "arabic","hook","called","first","text","waiting","assets","c0422"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [16,2,"Brief"],
+   [31,2,"Voice of customer"],
+   [38,2,"Assets"],
+   [40,3,"dalc0422vid9x16env1"],
+   [72,3,"dalc0422vid9x16arv1"],
+   [100,3,"dalc0423vid9x16env1"],
+   [121,3,"dalc0423vid9x16arv1"],
+   [137,2,"Attention case"],
+   [153,2,"Claims log"],
+   [161,3,"Claim checks"],
+   [170,2,"Policy and compliance"],
+   [177,2,"Test plan"],
+   [186,2,"Self-check"],
+   [190,2,"Open items"],
+   [197,2,"Hand-off"]
+  ]},
+  {"file":
+   "fragrance-test-rule.md",
+   "hash":"87384e1770",
+   "tags":[
+   "order","control","click","variant","budget","cost","step","cent"
+  ],"sections":[
+   [1,1,"Worked example: the rule for the next read (invented cl…"],
+   [7,2,"The plan, written before the test"],
+   [16,2,"Step 1: break-even, two ways"],
+   [24,2,"Step 2: the interval"],
+   [38,2,"Step 3: the rule, as written in the plan"],
+   [45,2,"Step 4: mix effect"],
+   [52,2,"Verdict"]
+  ]},
+  {"file":
+   "furniture-offer-vat.md",
+   "hash":"3e3a9e5230",
+   "tags":[
+   "price","cent","shelf","client","november","offer","paid",
+   "recommended"
+  ],"sections":[
+   [1,1,"Worked example: VAT applies to the selling price (inven…"],
+   [8,2,"The arithmetic"],
+   [22,2,"Step 5 and the restated line"]
+  ]},
+  {"file":
+   "gym-promise-check.md",
+   "hash":"577594df9e",
+   "tags":[
+   "included","month","pages","promise","december","extras","join",
+   "surprises"
+  ],"sections":[
+   [1,1,"Worked example: the ad promise check (invented client)"],
+   [6,2,"1. The ad's promises against the client's terms"],
+   [12,2,"2. The decision"],
+   [24,2,"3. The script, over both language pages"],
+   [34,2,"First screen, after"]
+  ]},
+  {"file":
+   "hamra-recall-notice.md",
+   "hash":"e38c9df994",
+   "tags":[
+   "applicable","recall","return","route","notice","refund","arabic",
+   "claims"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [33,2,"Voice of customer"],
+   [38,2,"Assets"],
+   [40,3,"hamrecallwaenv1"],
+   [58,3,"hamrecallshelfv1"],
+   [75,3,"hamrecallstaffv1"],
+   [91,2,"Attention case"],
+   [103,2,"Claims log"],
+   [113,3,"Claim checks"],
+   [129,2,"Policy and compliance"],
+   [140,2,"Test plan"],
+   [144,2,"Self-check"],
+   [151,2,"Open items"],
+   [159,2,"Hand-off"]
+  ]},
+  {"file":
+   "laundry-typical-figure.md",
+   "hash":"b2f9781cf2",
+   "tags":[
+   "orders","delivered","hours","fortnight","october","placed","steps",
+   "every"
+  ],"sections":[
+   [1,1,"Worked example: a typical figure (invented client)"],
+   [8,2,"Step 6: every order placed, not only those delivered"],
+   [24,2,"Step 7: splits"],
+   [29,2,"Step 8: the bad spell"],
+   [34,2,"The line that survives"]
+  ]},
+  {"file":
+   "noura-micro-business.md",
+   "hash":"b931990bb4",
+   "tags":[
+   "review","whatsapp","applicable","arabic","owner","items","noura",
+   "profile"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [16,2,"Brief"],
+   [31,2,"Voice of customer"],
+   [36,2,"Assets"],
+   [38,3,"nouprofileenv1"],
+   [56,3,"noucat1env1"],
+   [70,3,"nouflyerenv1"],
+   [84,2,"Attention case"],
+   [96,2,"Claims log"],
+   [103,3,"Claim checks"],
+   [113,2,"Policy and compliance"],
+   [123,2,"Test plan"],
+   [130,2,"Self-check"],
+   [137,2,"Open items"],
+   [142,2,"Hand-off"]
+  ]},
+  {"file":
+   "optician-implied-defects.md",
+   "hash":"1e70a01fd4",
+   "tags":[
+   "test","minutes","booking","clear","drop","free","implies","optician"
+  ],"sections":[
+   [1,1,"Worked example: Read what the line implies (invented cl…"],
+   [8,2,"The draft"],
+   [17,2,"Defects, each on its own, ranked"]
+  ]},
+  {"file":
+   "raha-reopening-platform.md",
+   "hash":"1a25f50e6b",
+   "tags":[
+   "raha","words","applicable","board","arabic","known","layla","opens"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [30,2,"Voice of customer"],
+   [35,2,"Assets"],
+   [37,3,"rahaplatformv1"],
+   [56,3,"rahaboard1env1"],
+   [72,3,"rahafilm45env1"],
+   [93,3,"rahabrochureopenenv1"],
+   [110,2,"Attention case"],
+   [121,2,"Claims log"],
+   [131,3,"Claim checks"],
+   [148,2,"Policy and compliance"],
+   [157,2,"Test plan"],
+   [161,2,"Self-check"],
+   [168,2,"Open items"],
+   [174,2,"Hand-off"]
+  ]},
+  {"file":
+   "rasid-instalment-strings.md",
+   "hash":"e6588d0e69",
+   "tags":[
+   "arabic","payment","applicable","card","late","terms","choice","fadi"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [32,2,"Voice of customer"],
+   [37,2,"Assets"],
+   [39,3,"rascheckoutchoiceenv1"],
+   [60,3,"rasremindd3env1"],
+   [77,3,"rasfailcardenv1"],
+   [90,3,"rasstorev1"],
+   [104,2,"Attention case"],
+   [117,2,"Claims log"],
+   [126,3,"Claim checks"],
+   [138,2,"Policy and compliance"],
+   [147,2,"Test plan"],
+   [153,2,"Self-check"],
+   [160,2,"Open items"],
+   [166,2,"Hand-off"]
+  ]},
+  {"file":
+   "rimal-instagram-captions.md",
+   "hash":"0ba252490c",
+   "tags":[
+   "arabic","first","posts","captions","form","applicable","roasted",
+   "assets"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [16,2,"Brief"],
+   [34,2,"Voice of customer"],
+   [42,2,"Assets"],
+   [44,3,"rimc0501car4x5env1"],
+   [65,3,"rimc0501car4x5arv1"],
+   [90,3,"rimc0502vid9x16env1"],
+   [110,3,"rimc0502vid9x16arv1"],
+   [136,3,"rimc0503img1x1env1"],
+   [152,3,"rimc0503img1x1arv1"],
+   [172,3,"rimc0504img4x5env1"],
+   [190,3,"rimc0504img4x5arv1"],
+   [212,2,"Attention case"],
+   [240,2,"Claims log"],
+   [248,3,"Claim checks"],
+   [258,2,"Policy and compliance"],
+   [267,2,"Test plan"],
+   [273,2,"Self-check"],
+   [278,2,"Open items"],
+   [285,2,"Hand-off"]
+  ]},
+  {"file":
+   "rimal-ramadan-emails.md",
+   "hash":"2807043760",
+   "tags":[
+   "ramadan","flow","roasted","email","arabic","evening","date","every"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [15,2,"Brief"],
+   [34,2,"Voice of customer"],
+   [41,2,"Assets"],
+   [43,3,"rimflowramadane1en"],
+   [70,3,"rimflowramadane1ar"],
+   [98,3,"rimflowramadane2en"],
+   [125,3,"rimflowramadane2ar"],
+   [155,3,"rimflowramadane3en"],
+   [185,3,"rimflowramadane3ar"],
+   [221,2,"Attention case"],
+   [246,2,"Claims log"],
+   [255,3,"Claim checks"],
+   [267,2,"Policy and compliance"],
+   [278,2,"Test plan"],
+   [284,2,"Self-check"],
+   [288,2,"Open items"],
+   [295,2,"Hand-off"]
+  ]},
+  {"file":
+   "rimal-ramadan-whatsapp.md",
+   "hash":"e94694e059",
+   "tags":[
+   "ramadan","flow","arabic","order","applicable","boxes","whatsapp",
+   "rimal"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [16,2,"Brief"],
+   [38,2,"Voice of customer"],
+   [45,2,"Assets"],
+   [47,3,"rimflowramadanwa1en"],
+   [64,3,"rimflowramadanwa1ar"],
+   [82,3,"rimflowramadanwa2en"],
+   [100,3,"rimflowramadanwa2ar"],
+   [120,2,"Attention case"],
+   [137,2,"Claims log"],
+   [143,3,"Claim checks"],
+   [149,2,"Policy and compliance"],
+   [159,2,"Test plan"],
+   [163,2,"Self-check"],
+   [166,2,"Open items"],
+   [172,2,"Hand-off"]
+  ]},
+  {"file":
+   "sahaab-landing-page.md",
+   "hash":"7174adc8eb",
+   "tags":[
+   "doctor","arabic","planned","book","consultation","page","skin",
+   "c0305"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [36,2,"Voice of customer"],
+   [44,2,"Assets"],
+   [46,3,"sahc0305docenv1"],
+   [99,3,"sahc0305docarv1"],
+   [144,3,"sahtransconsult-reminderen"],
+   [161,3,"sahtransconsult-reminderar"],
+   [178,2,"Attention case"],
+   [195,2,"Claims log"],
+   [202,3,"Claim checks"],
+   [210,2,"Policy and compliance"],
+   [225,2,"Test plan"],
+   [230,2,"Self-check"],
+   [234,2,"Open items"],
+   [243,2,"Hand-off"]
+  ]},
+  {"file":
+   "tharwa-article.md",
+   "hash":"b6772e40c2",
+   "tags":[
+   "free","zone","licence","register","founders","call","date","hessa"
+  ],"sections":[
+   [1,1,"Copy deliverable (copy-deliverable)"],
+   [17,2,"Brief"],
+   [35,2,"Voice of customer"],
+   [42,2,"Assets"],
+   [44,3,"thwc0311docenv2"],
+   [125,2,"Attention case"],
+   [135,2,"Claims log"],
+   [142,3,"Claim checks"],
+   [149,2,"Policy and compliance"],
+   [162,2,"Test plan"],
+   [167,2,"Self-check"],
+   [170,2,"Open items"],
+   [177,2,"Hand-off"]
+  ]}
+ ]},
+ {"dir":"frameworks","files":[
+  {"file":
+   "arabic-address-gender.md",
+   "hash":"475afb172f",
+   "tags":[
+   "line","masculine","feminine","arabic","form","audience","address",
+   "gender"
+  ],"sections":[
+   [1,1,"Arabic address and gender"],
+   [10,2,"The rule"],
+   [38,2,"Where the feminine shows, and where it hides"],
+   [58,2,"Method"],
+   [79,2,"Worked example (Sahaab Skin Clinic)"],
+   [96,2,"One page, two audiences: two assets, never a default"],
+   [108,2,"Failure modes"],
+   [117,2,"Done when"],
+   [123,2,"Published practice, read 2026-12-14"],
+   [143,2,"Decision rules"],
+   [152,2,"Traps"],
+   [161,2,"Choosing"]
+  ]},
+  {"file":
+   "arabic-craft.md",
+   "hash":"21e08bb511",
+   "tags":[
+   "arabic","dialect","gulf","names","check","line","words","latin"
+  ],"sections":[
+   [1,1,"Arabic craft"],
+   [17,2,"Register: Modern Standard Arabic or Khaleeji"],
+   [46,2,"White dialect, and what is proven"],
+   [63,2,"Work for another country"],
+   [86,2,"Write it in Arabic"],
+   [104,3,"Positive craft [judgment]"],
+   [121,3,"Code-switching in voice"],
+   [132,2,"Gendered address"],
+   [149,2,"Numerals and punctuation"],
+   [167,2,"The right-to-left set"],
+   [182,2,"Latin names in right-to-left text"],
+   [198,2,"Layout for bilingual material"],
+   [209,2,"Arabic keywords and hashtags"],
+   [222,2,"Review procedure"],
+   [230,2,"Failure modes"]
+  ]},
+  {"file":
+   "awareness-stages.md",
+   "hash":"6d5fb5673e",
+   "tags":[
+   "stage","query","search","words","claims","page","reader","stages"
+  ],"sections":[
+   [1,1,"Awareness stages"],
+   [7,2,"The five stages"],
+   [24,2,"How to classify the reader"],
+   [37,2,"Rules by stage"],
+   [47,2,"Market sophistication: what the headline claims"],
+   [65,2,"Worked mini-example"],
+   [73,2,"When it fails"],
+   [80,2,"Failure modes"],
+   [87,2,"Classifying by query, run 2026-12-14 [S14123]"],
+   [102,2,"Methods"],
+   [113,2,"Decision rules"],
+   [122,2,"Traps"],
+   [130,2,"Choosing"]
+  ]},
+  {"file":
+   "british-house-style.md",
+   "hash":"29f2a7846a",
+   "tags":[
+   "copy","spelling","english","name","numbers","s14104","brand","client"
+  ],"sections":[
+   [1,1,"British house style"],
+   [10,2,"Spelling and vocabulary"],
+   [23,2,"Numbers, dates, money, units"],
+   [41,2,"Punctuation"],
+   [56,2,"Tone words"],
+   [66,2,"Accessibility of language"],
+   [75,2,"When results are bad"],
+   [82,2,"Failure modes"],
+   [88,2,"Where published British style disagrees (read 2026-12-1…"],
+   [126,2,"Settled rules"],
+   [134,2,"Traps"],
+   [143,2,"Choosing"]
+  ]},
+  {"file":
+   "claim-research.md",
+   "hash":"4e6a488a65",
+   "tags":[
+   "claim","source","primary","client's","recording","check","date",
+   "days"
+  ],"sections":[
+   [1,1,"Researching a claim before it is written"],
+   [12,2,"1. Primary before summary"],
+   [32,2,"2. Fact, opinion, prediction, marketing language"],
+   [50,2,"3. Confirm the five things that go wrong"],
+   [67,2,"4. Contradictory and outdated sources"],
+   [83,2,"5. What goes to the client's approver"],
+   [99,2,"Worked example (Daleel Home Care)"],
+   [114,2,"Failure modes"],
+   [126,2,"Method: stale-claim sweep, run 2026-12-14"],
+   [137,2,"Platform wording on improbable results, read 2026-12-14"],
+   [145,2,"Decision rules"],
+   [154,2,"Traps"],
+   [161,2,"Choosing"]
+  ]},
+  {"file":
+   "copy-patterns-at-scale.md",
+   "hash":"18a781f8cf",
+   "tags":[
+   "module","slots","date","hook","words","variants","claim","read"
+  ],"sections":[
+   [1,1,"Copy patterns for a modular kit"],
+   [5,2,"When to use it"],
+   [14,2,"The model: lock, slots, variants"],
+   [28,2,"Rules for a module that can be swapped"],
+   [51,2,"Swap test"],
+   [64,2,"Arabic and English together"],
+   [75,2,"Platform assembly"],
+   [104,2,"Choosing"],
+   [113,2,"Module library"],
+   [127,2,"Refresh"],
+   [136,2,"Worked mini-example: Rimal Roastery, Ramadan kit (ficti…"],
+   [159,2,"Failure modes"],
+   [169,2,"When results are bad"]
+  ]},
+  {"file":
+   "copy-rejections.md",
+   "hash":"e986054f41",
+   "tags":[
+   "replace","real","review","bars","client","customers","meta","wants"
+  ],"sections":[
+   [1,1,"Framework: wording this agency refuses, with the replac…"],
+   [5,2,"When to use it"],
+   [12,2,"How to use it"],
+   [18,2,"The refusals"],
+   [90,2,"Choosing"],
+   [100,2,"Settings read 2026-12-14"],
+   [109,2,"Failure modes"]
+  ]},
+  {"file":
+   "copy-structures.md",
+   "hash":"7539169227",
+   "tags":[
+   "stage","readers","fails","rule","desire","hook","offer","proof"
+  ],"sections":[
+   [1,1,"Copy structures"],
+   [6,2,"The four, and where each fails"],
+   [8,3,"Problem, agitate, solve (PAS)"],
+   [22,3,"Attention, interest, desire, action (AIDA)"],
+   [32,3,"Before, after, bridge (BAB)"],
+   [43,3,"Features, advantages, benefits (FAB)"],
+   [60,2,"Leads and the opening's one job"],
+   [76,2,"Choosing"],
+   [88,2,"Worked mini-example"],
+   [98,2,"When results are bad"],
+   [105,2,"Failure modes"]
+  ]},
+  {"file":
+   "editing-passes.md",
+   "hash":"3dd8387045",
+   "tags":[
+   "pass","sentence","voice","editing","read","passes","words","draft"
+  ],"sections":[
+   [1,1,"Editing passes"],
+   [7,2,"Pass 1: structure (the whole)"],
+   [21,2,"Pass 2: clarity (the sentences)"],
+   [36,2,"Pass 3: concision (the words)"],
+   [49,2,"Pass 4: rhythm (the sound)"],
+   [63,2,"Pass 5: proof and polish (the details)"],
+   [76,2,"Editing someone else's draft"],
+   [89,2,"When results are bad"],
+   [96,2,"Failure modes"],
+   [104,2,"Methods behind each pass (sources read 2026-12-14)"],
+   [145,2,"Traps"],
+   [155,2,"Choosing"]
+  ]},
+  {"file":
+   "headlines-hooks-ctas.md",
+   "hash":"6df645ed59",
+   "tags":[
+   "line","arabic","hooks","page","first","headline","forms","reader"
+  ],"sections":[
+   [1,1,"Headlines, hooks and calls to action"],
+   [5,2,"What a first line must do"],
+   [23,2,"Page headline forms, with the condition for each"],
+   [54,2,"Hooks for video and reels"],
+   [62,2,"Ad headline fields"],
+   [73,2,"Subject lines and preheaders"],
+   [82,2,"Calls to action"],
+   [115,2,"Worked mini-example"],
+   [123,2,"When results are bad"],
+   [130,2,"Failure modes"],
+   [136,2,"Methods from the usability record (read 2026-12-14)"],
+   [176,2,"Traps"],
+   [188,2,"Choosing"]
+  ]},
+  {"file":
+   "localisation-transcreation.md",
+   "hash":"d2e1310281",
+   "tags":[
+   "arabic","english","translation","read","first","brief","check",
+   "cultural"
+  ],"sections":[
+   [1,1,"Localisation, translation and transcreation"],
+   [9,2,"Definitions"],
+   [27,2,"Choosing"],
+   [46,2,"The transcreation brief"],
+   [56,2,"Worked mini-example"],
+   [66,2,"Tone-posture and category check"],
+   [80,2,"Quality gate"],
+   [89,2,"Failure modes"],
+   [96,2,"When results are bad"]
+  ]},
+  {"file":
+   "machine-text-marks.md",
+   "hash":"61b4b4152f",
+   "tags":[
+   "every","paragraph","checks","read","text","draft","english","fact"
+  ],"sections":[
+   [1,1,"Marks of machine-written text"],
+   [15,2,"Do not trust detectors"],
+   [28,2,"The marks"],
+   [64,2,"Procedure"],
+   [82,2,"Failure modes"]
+  ]},
+  {"file":
+   "opening-situation.md",
+   "hash":"c03aa4e7d4",
+   "tags":[
+   "line","word","voice","situation","edit","angle","arabic","client"
+  ],"sections":[
+   [1,1,"The opening situation: blank brief, real voice, or poin…"],
+   [11,2,"The three situations"],
+   [19,3,"A. A blank brief"],
+   [36,3,"B. A real voice to keep"],
+   [68,3,"C. A point edit"],
+   [84,2,"Telling them apart"],
+   [105,2,"Arabic"],
+   [114,2,"Worked mini-example"],
+   [131,2,"Failure modes"],
+   [143,2,"Methods, run and sourced 2026-12-14"],
+   [171,2,"Decision rules"],
+   [181,2,"Traps"],
+   [188,2,"Choosing"]
+  ]},
+  {"file":
+   "persuasion-and-manipulation.md",
+   "hash":"432774d9a2",
+   "tags":[
+   "real","arabic","price","counts","true","device","limited","authority"
+  ],"sections":[
+   [1,1,"Persuasion and manipulation"],
+   [10,2,"The principles, and the honest use of each"],
+   [35,2,"Where the line is"],
+   [61,2,"The evidence, and the working test"],
+   [95,2,"In creator and founder work"],
+   [104,2,"Procedure"],
+   [115,2,"When the client wants more pressure"],
+   [124,2,"Failure modes"],
+   [134,2,"UAE portal re-read 2026-12-14 [S14119]"],
+   [149,2,"Methods"],
+   [162,2,"Decision rules"],
+   [171,2,"Traps"],
+   [178,2,"Choosing"]
+  ]},
+  {"file":
+   "policy-safe-wording.md",
+   "hash":"b1df5b013d",
+   "tags":[
+   "rules","pages","claims","wording","compliance","date","needed",
+   "policy"
+  ],"sections":[
+   [1,1,"Policy-safe wording"],
+   [12,2,"Three layers to clear, in order"],
+   [22,2,"Platform wording rules that shape copy"],
+   [75,2,"Healthcare wording (Dubai)"],
+   [116,2,"Tax and finance wording (Tharwa and similar)"],
+   [127,2,"Comparisons, superlatives and guarantees"],
+   [141,2,"Format-level screen"],
+   [149,2,"Procedure"],
+   [158,2,"When ads are disapproved"],
+   [165,2,"Failure modes"],
+   [174,2,"Google healthcare policy, read 2026-12-14 [S14118]"],
+   [196,2,"Method: the three-layer pass in one table"],
+   [202,2,"Decision rules"],
+   [212,2,"Traps"],
+   [219,2,"Choosing"]
+  ]},
+  {"file":
+   "proofreader-marks-and-error-count.md",
+   "hash":"e5b243d98f",
+   "tags":[
+   "errors","marks","class","count","read","taste","copy","fits"
+  ],"sections":[
+   [1,1,"Proofreader marks: separating errors from style, and th…"],
+   [5,2,"When to use it"],
+   [14,2,"The four classes"],
+   [37,2,"Steps"],
+   [57,2,"What to show the client"],
+   [81,2,"Failure modes"],
+   [87,2,"Methods from the trade, and a run (read 2026-12-14) [S1…"],
+   [104,2,"Decision rules"],
+   [113,2,"Traps"],
+   [120,2,"Choosing"]
+  ]},
+  {"file":
+   "readability-scanning-microcopy.md",
+   "hash":"646e0efcb2",
+   "tags":[
+   "word","arabic","field","pages","buttons","read","length","sentence"
+  ],"sections":[
+   [1,1,"Readability, scanning and microcopy"],
+   [9,2,"How people read"],
+   [27,2,"Reading level and sentence length"],
+   [42,2,"Layout rules"],
+   [59,2,"Microcopy"],
+   [78,2,"Worked mini-example"],
+   [85,2,"When pages underperform"],
+   [94,2,"Failure modes"]
+  ]},
+  {"file":
+   "regulated-wording-by-regulator.md",
+   "hash":"3a7aeba834",
+   "tags":[
+   "claim","licence","rules","wording","consent","date","lines","same"
+  ],"sections":[
+   [1,1,"Regulated wording, by regulator"],
+   [16,2,"Step zero: the three facts you need before one word"],
+   [28,2,"Healthcare (a Dubai clinic: Sahaab)"],
+   [45,2,"Property (an off-plan or rental advertiser)"],
+   [58,2,"Before-and-after pictures are not proof"],
+   [80,2,"Financial products (a bank, insurer, broker or investme…"],
+   [99,2,"Platform and media rules, all sectors"],
+   [107,2,"Method"],
+   [118,2,"Failure modes"],
+   [126,2,"Worked example (Sahaab Skin Clinic)"],
+   [137,2,"The Dubai health standard, read in full 2026-12-14 [S14…"],
+   [171,2,"Methods"],
+   [186,2,"Decision rules"],
+   [194,2,"Traps"],
+   [201,2,"Choosing"]
+  ]},
+  {"file":
+   "sector-fmcg.md",
+   "hash":"3aaa9e0d04",
+   "tags":[
+   "claims","pack","lines","arabic","copy","dates","food","fits"
+  ],"sections":[
+   [1,1,"Copy for FMCG and grocery"],
+   [11,2,"What the client buys"],
+   [22,2,"What great work looks like here"],
+   [38,2,"The craft rules for this pack's discipline"],
+   [75,2,"Arabic and audience"],
+   [93,2,"What goes wrong"],
+   [107,2,"Rules to check"],
+   [122,2,"Hand-offs"],
+   [132,2,"UAE food rules read 2026-12-14"],
+   [155,2,"Methods"],
+   [170,2,"Decision rules"],
+   [178,2,"Traps"],
+   [185,2,"Choosing"]
+  ]},
+  {"file":
+   "sector-government.md",
+   "hash":"bdc3a02f78",
+   "tags":[
+   "arabic","entity's","public","compliance","copy","dates","lines",
+   "entity"
+  ],"sections":[
+   [1,1,"Copy for government and public services"],
+   [11,2,"What the client buys"],
+   [22,2,"What great work looks like here"],
+   [41,2,"The craft rules for this pack's discipline"],
+   [70,2,"Arabic and audience"],
+   [89,2,"What goes wrong"],
+   [103,2,"Rules to check"],
+   [117,2,"Hand-offs"]
+  ]},
+  {"file":
+   "sector-hospitality.md",
+   "hash":"19312cd529",
+   "tags":[
+   "line","rate","terms","offers","ramadan","book","copy","view"
+  ],"sections":[
+   [1,1,"Copy for hospitality"],
+   [10,2,"What the client buys"],
+   [20,2,"What great work looks like here"],
+   [36,2,"The craft rules for this pack's discipline"],
+   [65,2,"Arabic and audience"],
+   [82,2,"What goes wrong"],
+   [97,2,"Rules to check"],
+   [111,2,"Hand-offs"],
+   [121,2,"References re-read 2026-12-14"],
+   [129,2,"Methods"],
+   [148,2,"Decision rules"],
+   [157,2,"Traps"],
+   [164,2,"Choosing"]
+  ]},
+  {"file":
+   "sector-luxury.md",
+   "hash":"83ce57664d",
+   "tags":[
+   "line","fact","arabic","copy","gifting","client","luxury","words"
+  ],"sections":[
+   [1,1,"Copy for luxury"],
+   [10,2,"What the client buys"],
+   [21,2,"What great work looks like here"],
+   [38,2,"The craft rules for this pack's discipline"],
+   [70,2,"Arabic and audience"],
+   [90,2,"What goes wrong"],
+   [105,2,"Rules to check"],
+   [118,2,"Hand-offs"],
+   [127,2,"References and a run, 2026-12-14"],
+   [141,2,"Methods"],
+   [153,2,"Decision rules"],
+   [162,2,"Traps"],
+   [170,2,"Choosing"]
+  ]},
+  {"file":
+   "sector-real-estate.md",
+   "hash":"6a5bc39881",
+   "tags":[
+   "copy","line","arabic","permit","name","compliance","off-plan","read"
+  ],"sections":[
+   [1,1,"Copy for real estate"],
+   [10,2,"What the client buys"],
+   [21,2,"What great work looks like here"],
+   [37,2,"The craft rules for this pack's discipline"],
+   [79,2,"The escrow rule, stated with its source"],
+   [93,2,"Arabic and audience"],
+   [113,2,"What goes wrong"],
+   [128,2,"Rules to check"],
+   [142,2,"Hand-offs"]
+  ]},
+  {"file":
+   "social-search-words.md",
+   "hash":"d1103d396c",
+   "tags":[
+   "phrase","search","lead","first","text","words","read","arabic"
+  ],"sections":[
+   [1,1,"Social search: the words that get found"],
+   [13,2,"What the platforms say, and what is not confirmed"],
+   [34,2,"The method (about 40 minutes per post set)"],
+   [87,2,"Decision points"],
+   [101,2,"Tools and how this agent gets the same result"],
+   [115,2,"What was not found"],
+   [123,2,"Failure modes"],
+   [132,2,"Worked example (Rimal Roastery)"]
+  ]},
+  {"file":
+   "specificity-proof-claims.md",
+   "hash":"5dc6fbb808",
+   "tags":[
+   "claims","proof","date","client","figure","judgment","needs",
+   "customer"
+  ],"sections":[
+   [1,1,"Specificity, proof and claims"],
+   [9,2,"Specificity"],
+   [21,2,"The proof ladder"],
+   [36,3,"Proof order [judgment]"],
+   [45,2,"What the client must hold"],
+   [72,2,"The claims log procedure"],
+   [101,2,"The rule for qualifiers"],
+   [119,2,"Quoting a typical figure"],
+   [155,2,"Social proof in ads: the honesty rules"],
+   [176,2,"When the client insists"],
+   [184,2,"Failure modes"],
+   [193,2,"Rules re-checked 2026-12-14 against platform and UAE pa…"],
+   [205,2,"Methods"],
+   [221,2,"Decision rules"],
+   [230,2,"Traps"],
+   [237,2,"Choosing"]
+  ]},
+  {"file":
+   "static-ad-copy-formats.md",
+   "hash":"857ce86ba8",
+   "tags":[
+   "offers","price","words","static","angle","formats","real","write"
+  ],"sections":[
+   [1,1,"Framework: copy for static ad formats, offers and found…"],
+   [5,2,"When to use it"],
+   [13,2,"How to use it"],
+   [21,2,"Big-type headline statics"],
+   [29,2,"Us versus them"],
+   [36,2,"Listicle, explainer, FAQ"],
+   [42,2,"Review card and testimonial wall"],
+   [50,2,"Offer, bundle and price anchor"],
+   [63,2,"Build the offer before you write it"],
+   [86,2,"Founder note"],
+   [94,2,"Native look-alike text"],
+   [101,2,"Failure modes"],
+   [108,2,"When results are bad"],
+   [113,2,"Platform policy re-read 2026-12-14"],
+   [135,2,"Methods"],
+   [149,2,"Decision rules"],
+   [157,2,"Traps"],
+   [165,2,"Choosing"]
+  ]},
+  {"file":
+   "testing-copy.md",
+   "hash":"0ce51c090d",
+   "tags":[
+   "testing","clicks","reading","rules","rate","cent","copy","cost"
+  ],"sections":[
+   [1,1,"Testing copy"],
+   [8,2,"Rules"],
+   [42,2,"Every plan names its measures and its test plan"],
+   [62,2,"Choosing what to test first"],
+   [76,2,"Platform tooling"],
+   [90,2,"Worked mini-example"],
+   [104,2,"When the test cannot decide"],
+   [122,2,"The rule for the next read"],
+   [148,2,"When results are bad"],
+   [155,2,"What the evidence says about copy rules"],
+   [168,2,"Failure modes"]
+  ]},
+  {"file":
+   "ux-writing-and-content-design.md",
+   "hash":"0adc4a5e0d",
+   "tags":[
+   "string","arabic","form","error","designers","name","quote","number"
+  ],"sections":[
+   [1,1,"UX writing and content design with designers"],
+   [18,2,"Order of work"],
+   [57,2,"Rules for the common strings [S31][S32]"],
+   [73,2,"Arabic and Gulf points that change the string table"],
+   [97,2,"Money, reminders, states and direction"],
+   [125,2,"Tools and how this agent gets the same result"],
+   [141,2,"Failure modes"],
+   [151,2,"Worked example (Daleel Home Care quote form)"]
+  ]},
+  {"file":
+   "verbal-hooks-retention.md",
+   "hash":"fe3a30ab1e",
+   "tags":[
+   "hooks","first","line","words","seconds","forms","tests","three"
+  ],"sections":[
+   [1,1,"Hooks: words for the first seconds and the first line"],
+   [16,2,"What the first seconds must do"],
+   [40,2,"The hook list (one list, one count rule)"],
+   [73,2,"Method (about 30 minutes per script)"],
+   [100,2,"Sound by platform"],
+   [115,2,"Reading retention and rewriting the line"],
+   [156,2,"Worked read: near-equal hooks, equal hold"],
+   [178,2,"UAE and Arabic points"],
+   [214,2,"Who does the in-person part"],
+   [223,2,"Failure modes"],
+   [233,2,"Worked example (Daleel Home Care)"]
+  ]},
+  {"file":
+   "voice-of-customer.md",
+   "hash":"b767db57ae",
+   "tags":[
+   "reviews","code","copy","words","theme","s12418","call","chat"
+  ],"sections":[
+   [1,1,"Voice of customer"],
+   [6,2,"Why"],
+   [13,2,"Where to mine, in order of value"],
+   [43,2,"How"],
+   [58,2,"Objections go where the doubt arises"],
+   [66,2,"Worked mini-example"],
+   [75,2,"When results are bad"],
+   [82,2,"Failure modes"],
+   [92,2,"Method in depth: coding customer words (read 2026-12-14)"],
+   [119,2,"Traps"],
+   [125,2,"Choosing"]
+  ]},
+  {"file":
+   "website-copy-kit.md",
+   "hash":"e83ea6ee40",
+   "tags":[
+   "cards","page","line","first","proof","screen","words","action"
+  ],"sections":[
+   [1,1,"Website copy kit: value line, first screen, cards, CTAs…"],
+   [11,2,"Map"],
+   [17,2,"Value line"],
+   [43,2,"First screen"],
+   [63,2,"Cards"],
+   [87,2,"Call-to-action ladder"],
+   [106,2,"Proof blocks"],
+   [117,2,"Tone by page"],
+   [137,2,"Choosing"],
+   [147,2,"Traps"],
+   [155,2,"Quality gate"]
+  ]},
+  {"file":
+   "website-system-copy.md",
+   "hash":"3f2151156e",
+   "tags":[
+   "pages","text","words","arabic","search","errors","form","not-found"
+  ],"sections":[
+   [1,1,"Website system copy and search elements"],
+   [12,2,"Map"],
+   [18,2,"Form errors"],
+   [39,2,"Empty states"],
+   [50,2,"Not-found page"],
+   [58,2,"Confirmation and cookie notice"],
+   [72,2,"Search elements"],
+   [97,2,"Arabic pages"],
+   [114,2,"Choosing"],
+   [122,2,"Traps"],
+   [130,2,"Quality gate"],
+   [139,2,"Legal pages"]
+  ]},
+  {"file":
+   "writing-for-screen.md",
+   "hash":"cee7dd3c7e",
+   "tags":[
+   "words","title","arabic","description","hold","read","video","first"
+  ],"sections":[
+   [1,1,"Writing for the screen"],
+   [12,2,"1. On-screen words are read against the clock"],
+   [37,2,"2. Spoken language does not read like a brochure"],
+   [72,2,"3. Titles and descriptions that are searchable and true"],
+   [97,2,"4. Say what the picture is"],
+   [110,2,"Failure modes"]
+  ]},
+  {"file":
+   "writing-for-search-and-ai.md",
+   "hash":"21e1ea22de",
+   "tags":[
+   "pages","query","readers","answers","content","date","intent","first"
+  ],"sections":[
+   [1,1,"Writing for search and for AI answers"],
+   [11,2,"What Google says to write for"],
+   [31,2,"Procedure for a search-facing piece"],
+   [70,2,"Entities, answers and citation"],
+   [85,2,"Worked mini-example"],
+   [94,2,"When rankings or citations are poor"],
+   [103,2,"Failure modes"],
+   [113,2,"Google's generative AI guidance, re-read 2026-12-14 [S1…"],
+   [132,2,"Methods"],
+   [146,2,"Decision rules"],
+   [156,2,"Traps"],
+   [165,2,"Choosing"]
+  ]}
+ ]},
+ {"dir":"library/d22","files":[
+  {"file":
+   "creator-scripts-choosing.md",
+   "hash":"bc1055cfc3",
+   "tags":[
+   "creator","branded","level","scripts","content","lines","creator's",
+   "fits"
+  ],"sections":[
+   [1,1,"Creator scripts: platforms and choosing"],
+   [5,2,"Platform pages re-read 2026-12-14"],
+   [26,2,"Decision rules"],
+   [38,2,"Traps"],
+   [48,2,"Choosing"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"27053b36d8",
+   "tags":[
+   "choosing","files","platform","creator","creator-scripts-choosing",
+   "decision","depth-pass","extensions"
+  ],"sections":[
+   [1,1,"Depth-pass extensions: files"]
+  ]}
+ ]},
+ {"dir":"library/g2","files":[
+  {"file":
+   "behavioural-levers.md",
+   "hash":"c4e22b8699",
+   "tags":[
+   "trap","levers","line","buyer","moves","effect","copy","loss"
+  ],"sections":[
+   [1,1,"Behavioural levers and Cialdini moves"],
+   [17,2,"Kahneman and Tversky levers"],
+   [47,2,"Cialdini principles worked into copy"],
+   [70,2,"Choosing"],
+   [87,2,"Checking a lever"]
+  ]},
+  {"file":
+   "challenge-a-brief.md",
+   "hash":"c72620a15b",
+   "tags":[
+   "brief","questions","insight","route","answer","client","done",
+   "message"
+  ],"sections":[
+   [1,1,"Playbook: challenge a brief"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [17,2,"Steps"],
+   [34,2,"The eight questions"],
+   [47,2,"Reading signs of a weak brief"],
+   [58,2,"How to push back"],
+   [69,2,"When the route is rejected as \"off brief\""],
+   [76,2,"Quality gate"],
+   [82,2,"Failure modes (traps)"],
+   [88,2,"Choosing"]
+  ]},
+  {"file":
+   "competitor-message-map.md",
+   "hash":"b0fca3a876",
+   "tags":[
+   "claim","proof","competitor","theme","brand","client","category",
+   "page"
+  ],"sections":[
+   [1,1,"Competitor message map"],
+   [10,2,"Who counts as a competitor"],
+   [17,2,"Collect (30 to 60 minutes a competitor)"],
+   [33,2,"The map"],
+   [51,2,"White space"],
+   [58,2,"Reading the map"],
+   [68,2,"Traps"],
+   [75,2,"Honesty rules"],
+   [84,2,"Choosing"],
+   [97,2,"Hand-in"]
+  ]},
+  {"file":
+   "copy-learning-log.md",
+   "hash":"a788567028",
+   "tags":[
+   "test","lesson","client","next","results","entry","read","dates"
+  ],"sections":[
+   [1,1,"Playbook: the copy learning log"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [39,2,"The log entry"],
+   [52,2,"Reading the log"],
+   [61,2,"Quality gate"],
+   [69,2,"Failure modes (traps)"],
+   [76,2,"Choosing"]
+  ]},
+  {"file":
+   "g2-marketplace-rimal.md",
+   "hash":"4b9353ccbc",
+   "tags":[
+   "roast","beans","date","medium","rimal","roastery","whole","bullets"
+  ],"sections":[
+   [1,1,"Worked example: marketplace listing for Rimal Roastery …"],
+   [6,2,"Facts sheet"],
+   [11,2,"Title and check"],
+   [28,2,"Bullets"],
+   [38,2,"Arabic (own text)"],
+   [44,2,"Competitor read"],
+   [50,2,"Claims log"]
+  ]},
+  {"file":
+   "g2-message-house.md",
+   "hash":"3580ab6b92",
+   "tags":[
+   "pillars","answer","dhabi","roof","booked","house","technicians",
+   "call"
+  ],"sections":[
+   [1,1,"Worked example: message house for Daleel Home Care"],
+   [6,2,"Inputs"],
+   [15,2,"Value proposition (builder)"],
+   [28,2,"The house (households)"],
+   [42,2,"Landlords (second house)"],
+   [48,2,"Check against assets"]
+  ]},
+  {"file":
+   "g2-offer-frames.md",
+   "hash":"e00f84be1e",
+   "tags":[
+   "price","line","frame","rejected","unit","doubt","guarantee","plan"
+  ],"sections":[
+   [1,1,"Worked example: offer frames for four clients"],
+   [7,2,"Brief"],
+   [13,2,"1. Daleel Home Care: annual plan, AED 1,450 a year"],
+   [33,2,"2. Rimal Roastery: subscription"],
+   [45,2,"3. Sahaab Skin Clinic: acne programme"],
+   [56,2,"4. Tharwa Advisory: monthly bookkeeping"],
+   [66,2,"What the example shows"]
+  ]},
+  {"file":
+   "g2-paid-social-rimal.md",
+   "hash":"62d29866b0",
+   "tags":[
+   "roasted","dubai","first","read","days","feed","reels","text"
+  ],"sections":[
+   [1,1,"Worked example: paid social for Rimal Roastery"],
+   [6,2,"Brief"],
+   [12,2,"Limits (read from platform specs and TikTok help, date …"],
+   [24,2,"Ads"],
+   [45,2,"Claims log"],
+   [53,2,"Decision record"]
+  ]},
+  {"file":
+   "guarantees-and-risk-reversal.md",
+   "hash":"560784b622",
+   "tags":[
+   "promise","guarantee","claims","promises","result","starting","refund",
+   "trial"
+  ],"sections":[
+   [1,1,"Guarantees and risk reversal"],
+   [10,2,"Why it works, and what it cannot fix"],
+   [19,2,"The five kinds"],
+   [47,2,"Writing the guarantee"],
+   [63,2,"Strength and cost"],
+   [70,2,"Choosing"],
+   [87,2,"Starting points by fixture client"]
+  ]},
+  {"file":
+   "idea-methods.md",
+   "hash":"d554e2371a",
+   "tags":[
+   "idea","line","start","trap","insight","tension","brief","methods"
+  ],"sections":[
+   [1,1,"Idea methods and scoring"],
+   [11,2,"Before ideas"],
+   [21,2,"The methods"],
+   [58,2,"Quantity, then selection"],
+   [63,2,"Scoring"],
+   [79,2,"Presenting the routes"],
+   [87,2,"Choosing"],
+   [101,2,"Traps"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"9b607eaa89",
+   "tags":[
+   "copy","example","files","message","offer","brief","framing",
+   "g2-index"
+  ],"sections":[
+   [1,1,"Offer, proof, price and strategy inputs: files"]
+  ]},
+  {"file":
+   "insight-and-tension.md",
+   "hash":"5494b1aa45",
+   "tags":[
+   "insight","buyer","category","codes","tension","want","break","brief"
+  ],"sections":[
+   [1,1,"Insight, tension and category codes"],
+   [10,2,"Fact, observation, insight"],
+   [23,2,"Tension"],
+   [31,2,"Finding one (a method that can be run)"],
+   [50,2,"Category codes"],
+   [69,2,"Traps"],
+   [77,2,"Choosing"],
+   [92,2,"Hand-in"]
+  ]},
+  {"file":
+   "jobs-and-segments.md",
+   "hash":"1f9205a4ea",
+   "tags":[
+   "claims","segments","copy","first","ladder","market","anxiety","brief"
+  ],"sections":[
+   [1,1,"Jobs to be done, segments and the sophistication ladder"],
+   [10,2,"Jobs to be done"],
+   [21,3,"Four forces behind a switch"],
+   [33,3,"From interviews to angles"],
+   [43,2,"Segments as message briefs"],
+   [59,2,"The sophistication ladder"],
+   [83,2,"Choosing"],
+   [95,2,"UAE note"]
+  ]},
+  {"file":
+   "long-vs-short-copy.md",
+   "hash":"884a7db044",
+   "tags":[
+   "long","copy","page","short","price","cent","proof","read"
+  ],"sections":[
+   [1,1,"Long copy or short copy"],
+   [10,2,"What readers do"],
+   [21,2,"The deciding variables"],
+   [33,2,"Starting points"],
+   [43,2,"Make long copy readable"],
+   [53,2,"Make short copy complete"],
+   [59,2,"When to depart"],
+   [68,2,"Traps"],
+   [77,2,"Choosing"]
+  ]},
+  {"file":
+   "marketplace-copy.md",
+   "hash":"6087da0da6",
+   "tags":[
+   "title","words","bullets","listings","brand","facts","product",
+   "buyers"
+  ],"sections":[
+   [1,1,"Playbook: marketplace titles, bullets and descriptions"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [51,2,"Title rules in short"],
+   [61,2,"Bullets: starting patterns"],
+   [68,2,"Quality gate"],
+   [76,2,"Failure modes (traps)"],
+   [83,2,"Choosing"],
+   [101,2,"Worked example"]
+  ]},
+  {"file":
+   "message-house.md",
+   "hash":"7f74f4a201",
+   "tags":[
+   "pillars","value","house","proof","claim","attribute","roof",
+   "audience"
+  ],"sections":[
+   [1,1,"Value proposition, reason to believe and message house"],
+   [11,2,"Value proposition"],
+   [34,2,"Reason to believe (RTB)"],
+   [49,2,"The house"],
+   [69,2,"Hierarchy per audience"],
+   [77,2,"Traps"],
+   [84,2,"Using the house"],
+   [92,2,"Choosing"],
+   [105,2,"Worked example"]
+  ]},
+  {"file":
+   "objection-mining.md",
+   "hash":"9a5625ee91",
+   "tags":[
+   "answer","objection","first","doubt","page","buyer","reason","types"
+  ],"sections":[
+   [1,1,"Objection mining and answer order"],
+   [10,2,"Where objections live"],
+   [26,2,"The interview script (15 minutes)"],
+   [41,2,"Sorting what you collect"],
+   [55,2,"Answer order"],
+   [67,2,"Writing the answer"],
+   [78,2,"Choosing"],
+   [93,2,"Hand-in"]
+  ]},
+  {"file":
+   "offer-and-price-framing.md",
+   "hash":"bfab2cbdbe",
+   "tags":[
+   "price","buyer","rules","anchoring","frame","starting","trap","bundle"
+  ],"sections":[
+   [1,1,"Offer and price framing"],
+   [12,2,"What a frame does"],
+   [20,2,"The frames"],
+   [24,3,"1. Anchor and price"],
+   [39,3,"2. Unit price (per day, per use, per cup)"],
+   [50,3,"3. Instalments"],
+   [59,3,"4. Bundle"],
+   [69,3,"5. Tiers (good, better, best)"],
+   [83,3,"6. Free and the trial"],
+   [91,3,"7. Round and precise prices"],
+   [99,3,"8. Subtraction frame"],
+   [106,2,"Choosing"],
+   [127,2,"Per-brief starting points"],
+   [135,2,"Worked example"]
+  ]},
+  {"file":
+   "paid-social-copy.md",
+   "hash":"dae46fcae1",
+   "tags":[
+   "text","first","fields","conditions","line","offer","steps","captions"
+  ],"sections":[
+   [1,1,"Playbook: paid social text fields"],
+   [5,2,"Trigger"],
+   [14,2,"Inputs"],
+   [20,2,"Steps"],
+   [54,2,"The field map"],
+   [68,2,"Per-platform voice"],
+   [78,2,"Quality gate"],
+   [86,2,"Failure modes (traps)"],
+   [93,2,"Choosing"],
+   [109,2,"Worked example"]
+  ]}
+ ]},
+ {"dir":"library/l8","files":[
+  {"file":
+   "app-store-copy.md",
+   "hash":"6ff1e2ffc9",
+   "tags":[
+   "name","apple","keywords","bytes","characters","description","listing",
+   "store"
+  ],"sections":[
+   [1,1,"Playbook: app store copy"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [18,2,"What the stores publish"],
+   [33,2,"Who submits"],
+   [47,2,"Steps"],
+   [73,2,"Choosing"],
+   [85,2,"Traps"],
+   [92,2,"Quality gate"]
+  ]},
+  {"file":
+   "arabic-saj-and-wordplay.md",
+   "hash":"bd021255da",
+   "tags":[
+   "arabic","same","word","english","line","lockups","rhyme","meaning"
+  ],"sections":[
+   [1,1,"Arabic saj, wordplay and bilingual lockups"],
+   [14,2,"Devices"],
+   [34,2,"Register"],
+   [42,2,"Bilingual lockups"],
+   [62,2,"Choosing"],
+   [75,2,"Traps"],
+   [82,2,"Quality gate"]
+  ]},
+  {"file":
+   "award-jury-copy.md",
+   "hash":"91f74eae78",
+   "tags":[
+   "work","results","entry","idea","award","copy","entered","case"
+  ],"sections":[
+   [1,1,"Checklist: award jury criteria for copy and its case"],
+   [11,2,"What juries weigh"],
+   [25,2,"The copy checklist"],
+   [39,2,"The case checklist"],
+   [56,2,"Choosing"],
+   [67,2,"Traps"],
+   [74,2,"Quality gate"]
+  ]},
+  {"file":
+   "billboard-and-speech.md",
+   "hash":"3ab4e92a43",
+   "tags":[
+   "line","words","board","speeches","picture","short","event","long"
+  ],"sections":[
+   [1,1,"Playbook: billboard copy and speeches"],
+   [5,2,"Trigger"],
+   [14,2,"Billboard: steps"],
+   [37,2,"Speech and event script: steps"],
+   [61,2,"Choosing"],
+   [74,2,"Traps"],
+   [81,2,"Quality gate"]
+  ]},
+  {"file":
+   "brochure-deck-packaging.md",
+   "hash":"f93b86017a",
+   "tags":[
+   "decks","reads","proposals","claim","pack","words","front","proof"
+  ],"sections":[
+   [1,1,"Playbook: brochures, decks, proposals and packaging copy"],
+   [5,2,"Trigger"],
+   [12,2,"Brochure and deck: steps"],
+   [32,2,"Proposal: steps"],
+   [45,2,"Packaging and shelf copy: steps"],
+   [63,2,"Choosing"],
+   [74,2,"Traps"],
+   [81,2,"Quality gate"]
+  ]},
+  {"file":
+   "case-study-and-white-paper.md",
+   "hash":"9922af9418",
+   "tags":[
+   "customer","papers","white","case","done","figure","numbers","result"
+  ],"sections":[
+   [1,1,"Playbook: case studies and white papers"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [19,2,"Case study: steps"],
+   [39,2,"White paper: steps"],
+   [57,2,"Choosing"],
+   [67,2,"Traps"],
+   [75,2,"Quality gate"]
+  ]},
+  {"file":
+   "copy-operations-and-mentoring.md",
+   "hash":"ed1bf65d58",
+   "tags":[
+   "approvals","piece","version","approved","keep","record","steps",
+   "copy"
+  ],"sections":[
+   [1,1,"Playbook: copy operations, versioning and mentoring dep…"],
+   [5,2,"Trigger"],
+   [14,2,"Operations: steps"],
+   [44,2,"Mentoring depth: steps"],
+   [58,2,"Choosing"],
+   [71,2,"Traps"],
+   [78,2,"Quality gate"]
+  ]},
+  {"file":
+   "defend-and-concede.md",
+   "hash":"443ae13ecf",
+   "tags":[
+   "copy","lines","brief","comments","claims","client","defending",
+   "reason"
+  ],"sections":[
+   [1,1,"Playbook: presenting, defending and taking feedback on …"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [18,2,"Presenting copy: steps"],
+   [32,2,"Receiving feedback: steps"],
+   [47,2,"When to defend, when to concede"],
+   [58,2,"Rules for the writer"],
+   [67,2,"Choosing"],
+   [79,2,"Traps"],
+   [87,2,"Quality gate"]
+  ]},
+  {"file":
+   "email-craft.md",
+   "hash":"9938eaa5e1",
+   "tags":[
+   "mail","orders","trap","subject","text","flows","lines","condition"
+  ],"sections":[
+   [1,1,"Email craft: subject lines, preview text and sequences"],
+   [11,2,"The subject line"],
+   [40,2,"The email body"],
+   [53,2,"Sequences (flows)"],
+   [72,2,"Choosing"],
+   [83,2,"Traps"],
+   [91,2,"Quality gate"]
+  ]},
+  {"file":
+   "ghostwriting.md",
+   "hash":"d05a20d5e3",
+   "tags":[
+   "executive's","view","stories","piece","words","byline","claim",
+   "firm's"
+  ],"sections":[
+   [1,1,"Playbook: ghostwriting and thought leadership"],
+   [5,2,"Trigger"],
+   [14,2,"Inputs"],
+   [20,2,"Steps"],
+   [52,2,"Choosing"],
+   [66,2,"Traps"],
+   [74,2,"Quality gate"]
+  ]},
+  {"file":
+   "humour.md",
+   "hash":"45c9ee7fc7",
+   "tags":[
+   "joke","readers","arabic","brand","humour","trap","gate","line"
+  ],"sections":[
+   [1,1,"Humour in UAE copy"],
+   [12,2,"What makes a line funny (for a writer)"],
+   [24,2,"Methods"],
+   [38,2,"The risk gate"],
+   [57,2,"Choosing"],
+   [72,2,"Traps"],
+   [79,2,"Quality gate"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"1bcc8f1db5",
+   "tags":[
+   "copy","example","files","case","craft","ghostwriting","humour",
+   "l8-index"
+  ],"sections":[
+   [1,1,"Site, owned-channel, language and practice copy: files"]
+  ]},
+  {"file":
+   "job-ads.md",
+   "hash":"91e6dc516d",
+   "tags":[
+   "role","advert","client's","line","vacancies","adviser","confirm",
+   "employer-brand"
+  ],"sections":[
+   [1,1,"Playbook: job ads and employer-brand copy"],
+   [5,2,"Trigger"],
+   [11,2,"Inputs"],
+   [18,2,"Steps"],
+   [46,2,"Choosing"],
+   [59,2,"Traps"],
+   [68,2,"Quality gate"],
+   [78,2,"UAE rules for Emiratisation adverts, read 2026-12-14 [S…"],
+   [101,2,"Methods"],
+   [115,2,"Decision rules"],
+   [123,2,"Traps"],
+   [130,2,"Choosing"]
+  ]},
+  {"file":
+   "l8-board-and-lockup-sahaab.md",
+   "hash":"81d85a5cfb",
+   "tags":[
+   "arabic","dinner","lines","board","english","lockup","minutes","brief"
+  ],"sections":[
+   [1,1,"Example: board lines and a bilingual lockup (invented c…"],
+   [10,2,"Brief"],
+   [16,2,"Lines tried (English)"],
+   [27,2,"Arabic and the lockup"],
+   [39,2,"Feedback round (lettered)"]
+  ]},
+  {"file":
+   "l8-case-study-najm.md",
+   "hash":"74c99465bd",
+   "tags":[
+   "reem","spares","dispatch","case","cent","deliveries","late","najm"
+  ],"sections":[
+   [1,1,"Example: case study for Najm Freight (invented B2B)"],
+   [9,2,"Consent and numbers (before writing)"],
+   [18,2,"Draft"],
+   [46,2,"What the checklist caught"]
+  ]},
+  {"file":
+   "l8-store-listing-rasid.md",
+   "hash":"e36fb8dfac",
+   "tags":[
+   "name","bill","rasid","characters","fields","keywords","bytes","split"
+  ],"sections":[
+   [1,1,"Example: store listing for Rasid (invented fintech app)"],
+   [8,2,"Brief"],
+   [15,2,"Fields (Apple)"],
+   [28,2,"What the script said"],
+   [41,2,"Fields (Google Play)"],
+   [55,2,"Why not the first draft"]
+  ]},
+  {"file":
+   "plain-language-access.md",
+   "hash":"64c3a716a0",
+   "tags":[
+   "plain","wording","terms","read","readers","english","language",
+   "meaning"
+  ],"sections":[
+   [1,1,"Accessibility of language: plain, readable, understood"],
+   [10,2,"What the standards ask"],
+   [26,2,"Methods"],
+   [53,2,"Choosing"],
+   [66,2,"Traps"],
+   [74,2,"Quality gate"]
+  ]},
+  {"file":
+   "push-and-chatbot-copy.md",
+   "hash":"17e0683cef",
+   "tags":[
+   "push","trigger","write","hand-off","first","in-app","message",
+   "question"
+  ],"sections":[
+   [1,1,"Playbook: push, in-app messages and chatbot scripts"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps: push and in-app"],
+   [38,2,"Steps: chatbot script"],
+   [55,2,"Choosing"],
+   [66,2,"Traps"],
+   [75,2,"Quality gate"]
+  ]},
+  {"file":
+   "rhetoric-and-rhythm.md",
+   "hash":"b4cd9f4a2c",
+   "tags":[
+   "line","words","starting","trap","read","rhythm","three","aloud"
+  ],"sections":[
+   [1,1,"Rhetoric and rhythm"],
+   [11,2,"Devices with a starting point"],
+   [32,2,"Rhythm"],
+   [51,2,"Choosing"],
+   [63,2,"Traps"],
+   [70,2,"Quality gate"]
+  ]},
+  {"file":
+   "site-copy.md",
+   "hash":"955c3b3200",
+   "tags":[
+   "page","home","write","done","price","steps","claims","contact"
+  ],"sections":[
+   [1,1,"Playbook: whole-site copy (home, about, service, pricin…"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [62,2,"Page map (starting point)"],
+   [72,2,"Choosing"],
+   [84,2,"Traps"],
+   [92,2,"Quality gate"]
+  ]},
+  {"file":
+   "story-craft.md",
+   "hash":"4f70369b0d",
+   "tags":[
+   "story","turn","trap","brand","change","customer","details","founder"
+  ],"sections":[
+   [1,1,"Story craft for copy"],
+   [12,2,"What a story needs"],
+   [18,2,"The methods"],
+   [47,2,"Choosing"],
+   [61,2,"Traps"],
+   [68,2,"Quality gate"]
+  ]},
+  {"file":
+   "writer-designer-pair.md",
+   "hash":"ea799140e3",
+   "tags":[
+   "copy","deck","layout","arabic","both","design","designer","field"
+  ],"sections":[
+   [1,1,"Playbook: working as a pair with the designer, art dire…"],
+   [5,2,"Trigger"],
+   [12,2,"Roles"],
+   [21,2,"Steps"],
+   [44,2,"Choosing"],
+   [57,2,"Traps"],
+   [65,2,"Quality gate"]
+  ]}
+ ]},
+ {"dir":"playbooks","files":[
+  {"file":
+   "arabic-copy-and-transcreation.md",
+   "hash":"af1c77b6a1",
+   "tags":[
+   "arabic","line","check","english","attested-usage","done","read",
+   "write"
+  ],"sections":[
+   [1,1,"Playbook: Arabic copy and transcreation"],
+   [5,2,"Trigger"],
+   [13,2,"Steps"],
+   [61,2,"Decision points"],
+   [73,2,"Choosing"],
+   [84,2,"Short on time"],
+   [100,2,"When checks disagree"],
+   [111,2,"Quality gate"],
+   [116,2,"Output"],
+   [121,2,"Failure modes"],
+   [129,2,"When results are bad"],
+   [135,2,"Effort"]
+  ]},
+  {"file":
+   "assess-new-client.md",
+   "hash":"0623a93566",
+   "tags":[
+   "pages","read","look","words","site","name","client's","done"
+  ],"sections":[
+   [1,1,"Playbook: assess a new client's words from outside"],
+   [3,2,"Trigger"],
+   [12,2,"Inputs"],
+   [20,2,"Steps"],
+   [76,2,"Grading"],
+   [87,2,"Decision points"],
+   [103,2,"What you never claim without access"],
+   [116,2,"Coverage: the whole site"],
+   [133,2,"Choosing"],
+   [143,2,"Quality gate"],
+   [155,2,"Output"],
+   [161,2,"Failure modes"],
+   [174,2,"Effort expected"]
+  ]},
+  {"file":
+   "brand-platform-and-launch-film.md",
+   "hash":"1b832dce8f",
+   "tags":[
+   "words","film","platform","boards","line","opening","second","arabic"
+  ],"sections":[
+   [1,1,"Playbook: brand platform, launch film and long copy"],
+   [5,2,"Trigger"],
+   [14,2,"Facts that shape the work"],
+   [28,2,"Studied work"],
+   [40,2,"Choosing"],
+   [52,2,"Steps"],
+   [105,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [130,2,"Output"],
+   [136,2,"Failure modes"],
+   [145,2,"When results are bad"],
+   [152,2,"Effort"]
+  ]},
+  {"file":
+   "brand-voice-and-messaging.md",
+   "hash":"f039bbc27b",
+   "tags":[
+   "voice","traits","brand","arabic","tone","client","guide","words"
+  ],"sections":[
+   [1,1,"Playbook: brand voice guide and messaging framework"],
+   [3,2,"Trigger"],
+   [12,2,"Steps"],
+   [56,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Output"],
+   [80,2,"Failure modes"],
+   [87,2,"When results are bad"],
+   [93,2,"Effort"],
+   [97,2,"Methods from the tone research (read 2026-12-14)"],
+   [121,2,"Decision rules"],
+   [134,2,"Traps"],
+   [144,2,"Choosing"]
+  ]},
+  {"file":
+   "creator-scripts.md",
+   "hash":"e43e30d27b",
+   "tags":[
+   "creator","hooks","scripts","line","claims","first","second","write"
+  ],"sections":[
+   [1,1,"Playbook: creator-led hooks and scripts"],
+   [3,2,"Trigger"],
+   [22,2,"The principle"],
+   [31,2,"Steps"],
+   [101,2,"Paid creator-to-camera scripts"],
+   [124,2,"Hook types"],
+   [146,2,"Platform rules that shape the script"],
+   [166,2,"Decision points"],
+   [180,2,"Worked example: Rimal Roastery, 25-second reel (fiction…"],
+   [203,2,"Quality gate"],
+   [210,2,"Output"],
+   [216,2,"Failure modes"],
+   [227,2,"When results are bad"],
+   [239,2,"Effort"]
+  ]},
+  {"file":
+   "crisis-and-recall-copy.md",
+   "hash":"9c9ba32975",
+   "tags":[
+   "notice","dates","time","channels","client","lists","refund","words"
+  ],"sections":[
+   [1,1,"Playbook: recall and crisis notices"],
+   [5,2,"Trigger"],
+   [15,2,"Facts that shape the work"],
+   [36,2,"Steps"],
+   [75,2,"Release order"],
+   [91,2,"The 60-word WhatsApp"],
+   [102,2,"Staff phone script, 40 seconds"],
+   [116,2,"Update templates"],
+   [128,2,"Decision points"],
+   [145,2,"Quality gate"],
+   [153,2,"Output"],
+   [159,2,"Failure modes"],
+   [168,2,"Effort"]
+  ]},
+  {"file":
+   "edit-proof-self-check.md",
+   "hash":"07e976dbf0",
+   "tags":[
+   "edit","signs","lines","pass","check","checklist","claims","done"
+  ],"sections":[
+   [1,1,"Playbook: edit, proof and self-check before submission"],
+   [3,2,"Trigger"],
+   [8,2,"Inputs"],
+   [14,2,"Steps"],
+   [66,2,"Decision points"],
+   [82,2,"Choosing"],
+   [89,2,"Limits to test in step 8"],
+   [103,2,"Quality gate"],
+   [108,2,"Output"],
+   [112,2,"Failure modes"],
+   [122,2,"When results are bad"],
+   [128,2,"Effort"]
+  ]},
+  {"file":
+   "email-and-whatsapp.md",
+   "hash":"d9ae179bc8",
+   "tags":[
+   "template","email","marketing","lines","subject","write","message",
+   "button"
+  ],"sections":[
+   [1,1,"Playbook: email and WhatsApp copy"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [17,2,"Steps"],
+   [84,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [103,2,"Output"],
+   [108,2,"Failure modes"],
+   [117,2,"When results are bad"],
+   [125,2,"Effort"],
+   [129,2,"WhatsApp template mechanics (vendor docs, read 2026-12-…"],
+   [151,2,"Methods"],
+   [168,2,"Traps"],
+   [175,2,"Choosing"]
+  ]},
+  {"file":
+   "fintech-instalment-copy.md",
+   "hash":"89ab02a236",
+   "tags":[
+   "line","amount","payment","plan","done","arabic","number","listing"
+  ],"sections":[
+   [1,1,"Playbook: instalment-payment (BNPL) copy in two languag…"],
+   [8,2,"Trigger"],
+   [18,2,"Facts that shape the work"],
+   [35,2,"Steps"],
+   [93,2,"Decision points"],
+   [107,2,"Which amount leads: the one the customer receives"],
+   [129,2,"One price, one legal line, on every asset"],
+   [161,2,"Quality gate"],
+   [170,2,"Output"],
+   [175,2,"Failure modes"],
+   [183,2,"Effort"]
+  ]},
+  {"file":
+   "founder-led-scripts.md",
+   "hash":"19e9927737",
+   "tags":[
+   "founder","claims","words","beats","scripts","note","reading","story"
+  ],"sections":[
+   [1,1,"Playbook: founder-led video scripts"],
+   [3,2,"Trigger"],
+   [12,2,"The principle"],
+   [18,2,"Steps"],
+   [64,2,"Choosing"],
+   [74,2,"Worked example (Tharwa Advisory, fictional)"],
+   [83,2,"Quality gate"],
+   [89,2,"Output"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"]
+  ]},
+  {"file":
+   "landing-page-copy.md",
+   "hash":"fa57c61a2c",
+   "tags":[
+   "page","words","proofs","language","price","write","arabic","done"
+  ],"sections":[
+   [1,1,"Playbook: landing page and website copy"],
+   [3,2,"Trigger"],
+   [12,2,"Steps"],
+   [82,2,"Trust details for the UAE"],
+   [93,2,"Decision points"],
+   [112,2,"Quality gate"],
+   [118,2,"Output"],
+   [123,2,"Failure modes"],
+   [131,2,"When results are bad"],
+   [137,2,"Effort"],
+   [141,2,"Reading evidence and how to use it (read 2026-12-14)"],
+   [159,2,"Methods"],
+   [177,2,"Traps"],
+   [185,2,"Choosing"]
+  ]},
+  {"file":
+   "long-form-and-podcast-scripts.md",
+   "hash":"d068229b75",
+   "tags":[
+   "chapters","opening","seconds","first","read","clips","question",
+   "cold"
+  ],"sections":[
+   [1,1,"Playbook: long-form video and podcast scripts"],
+   [3,2,"Trigger"],
+   [14,2,"The principle"],
+   [24,2,"Steps"],
+   [52,2,"Arabic and Gulf"],
+   [60,2,"Measures and test plan (every plan names them)"],
+   [82,2,"Reading retention"],
+   [88,2,"Quality gate"],
+   [94,2,"Output"],
+   [99,2,"Failure modes"],
+   [107,2,"Effort"],
+   [111,2,"Platform settings re-read 2026-12-14"],
+   [132,2,"Methods"],
+   [146,2,"Decision rules"],
+   [155,2,"Traps"],
+   [164,2,"Choosing"]
+  ]},
+  {"file":
+   "mentoring-and-editing-writers.md",
+   "hash":"01dd7c6e8b",
+   "tags":[
+   "line","fault","writers","editing","arabic","first","notes","claim"
+  ],"sections":[
+   [1,1,"Playbook: editing and developing other writers"],
+   [3,2,"Trigger"],
+   [18,2,"Steps"],
+   [61,2,"Translators and transcreators"],
+   [79,2,"Fault log (per writer)"],
+   [92,2,"Exercises (ten minutes each)"],
+   [104,2,"How to give the standard without crushing the voice"],
+   [118,2,"Wrong or taste: the test"],
+   [127,2,"Sample note (a junior's caption)"],
+   [142,2,"Choosing"],
+   [153,2,"Quality gate"],
+   [160,2,"Output"],
+   [167,2,"Failure modes"],
+   [177,2,"Worked example (Rimal Roastery, a junior's captions)"]
+  ]},
+  {"file":
+   "micro-budget-business.md",
+   "hash":"da44ddc448",
+   "tags":[
+   "reviews","write","read","catalogue","profile","budget","business",
+   "flyer"
+  ],"sections":[
+   [1,1,"Playbook: a whole small business on a micro budget"],
+   [5,2,"Trigger"],
+   [13,2,"Facts that shape the work"],
+   [55,2,"Steps"],
+   [103,2,"Limits to write inside"],
+   [118,2,"Budget table (example shape)"],
+   [132,2,"Decision points"],
+   [142,2,"Quality gate"],
+   [148,2,"Output"],
+   [154,2,"Failure modes"],
+   [162,2,"Effort"]
+  ]},
+  {"file":
+   "names-and-taglines.md",
+   "hash":"16808252c5",
+   "tags":[
+   "names","arabic","line","reading","spelled","claims","client's",
+   "tested"
+  ],"sections":[
+   [1,1,"Playbook: names and taglines"],
+   [5,2,"Trigger"],
+   [13,2,"Studied work"],
+   [32,2,"Facts that shape the work"],
+   [46,2,"Steps"],
+   [83,2,"Mistakes"],
+   [92,2,"Methods and UAE check, read 2026-12-14 [S14124]"],
+   [128,2,"Decision rules"],
+   [137,2,"Traps"],
+   [144,2,"Choosing"]
+  ]},
+  {"file":
+   "paid-ad-copy.md",
+   "hash":"f1d879a788",
+   "tags":[
+   "assets","price","read","claims","condition","headline","write","copy"
+  ],"sections":[
+   [1,1,"Playbook: paid ad copy with a variant matrix"],
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [17,2,"Steps"],
+   [82,2,"Static, offer and social-proof ads"],
+   [93,2,"Decision points"],
+   [134,2,"Quality gate"],
+   [139,2,"Output"],
+   [144,2,"Failure modes"],
+   [153,2,"When results are bad"],
+   [161,2,"Effort"],
+   [166,2,"Responsive search ads: serving behaviour that shapes th…"],
+   [186,2,"Methods"],
+   [200,2,"Traps"],
+   [206,2,"Choosing"]
+  ]},
+  {"file":
+   "press-and-announcements.md",
+   "hash":"fef0ef3cb5",
+   "tags":[
+   "quote","facts","arabic","news","claims","dates","release","wording"
+  ],"sections":[
+   [1,1,"Playbook: press releases and announcements"],
+   [5,2,"Trigger"],
+   [13,2,"Studied work"],
+   [31,2,"Facts that shape the work"],
+   [43,2,"Steps"],
+   [76,2,"Mistakes"],
+   [83,2,"UAE media rules page, read 2026-12-14 [S14126]"],
+   [95,2,"Methods"],
+   [107,2,"Decision rules"],
+   [115,2,"Traps"],
+   [122,2,"Choosing"]
+  ]},
+  {"file":
+   "product-descriptions.md",
+   "hash":"3b357c5a5a",
+   "tags":[
+   "title","product","facts","descriptions","arabic","feed","pages",
+   "s12411"
+  ],"sections":[
+   [1,1,"Playbook: product descriptions for a store"],
+   [3,2,"Trigger"],
+   [11,2,"Steps"],
+   [46,2,"Decision points"],
+   [56,2,"Quality gate"],
+   [61,2,"Output"],
+   [66,2,"Failure modes"],
+   [73,2,"When results are bad"],
+   [79,2,"Effort"],
+   [84,2,"Feed rules from the vendor (read 2026-12-14)"],
+   [107,2,"Methods"],
+   [126,2,"Traps"],
+   [134,2,"Choosing"]
+  ]},
+  {"file":
+   "radio-copy.md",
+   "hash":"f48dde3d5c",
+   "tags":[
+   "words","seconds","line","spot","names","arabic","read","idea"
+  ],"sections":[
+   [1,1,"Playbook: radio copy, 30 and 15 seconds"],
+   [5,2,"Trigger"],
+   [16,2,"Facts that shape the copy"],
+   [45,2,"Steps"],
+   [111,2,"Word budgets"],
+   [150,2,"Timing record sheet (to measure in the first real job)"],
+   [157,2,"Decision points"],
+   [171,2,"Worked example: Daleel Home Care, :30, English and Arab…"],
+   [218,2,"Award-level craft, real voices and spec work"],
+   [261,2,"Quality gate"],
+   [269,2,"Output"],
+   [275,2,"Failure modes"],
+   [285,2,"When results are bad"]
+  ]},
+  {"file":
+   "seasonal-copy.md",
+   "hash":"e837b295b1",
+   "tags":[
+   "ramadan","dates","greetings","asset","write","working","delivery",
+   "rule"
+  ],"sections":[
+   [1,1,"Playbook: seasonal copy (Ramadan, Eid, National Day, th…"],
+   [3,2,"Trigger"],
+   [18,2,"Steps"],
+   [108,2,"Decision points"],
+   [126,2,"Quality gate"],
+   [134,2,"Output"],
+   [140,2,"Failure modes"],
+   [150,2,"Worked example (Rimal Roastery, Ramadan gifting)"]
+  ]},
+  {"file":
+   "seo-article.md",
+   "hash":"b1304dd93f",
+   "tags":[
+   "article","date","fits","page","results","answer","query","rule"
+  ],"sections":[
+   [1,1,"Playbook: article from an SEO content brief"],
+   [5,2,"Trigger"],
+   [14,2,"Steps"],
+   [58,2,"Decision points"],
+   [71,2,"Quality gate"],
+   [77,2,"Output"],
+   [82,2,"Failure modes"],
+   [89,2,"When results are bad"],
+   [95,2,"Effort"],
+   [100,2,"Methods tied to Google's current guidance (read 2026-12…"],
+   [120,2,"Decision rules"],
+   [128,2,"Traps"],
+   [135,2,"Choosing"]
+  ]},
+  {"file":
+   "social-captions.md",
+   "hash":"ca24ce66e5",
+   "tags":[
+   "captions","posts","platform","action","hook","text","line","reel"
+  ],"sections":[
+   [1,1,"Playbook: social captions, one message for every platfo…"],
+   [3,2,"Trigger"],
+   [11,2,"Steps"],
+   [62,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [82,2,"Output"],
+   [88,2,"Failure modes"],
+   [96,2,"When results are bad"],
+   [103,2,"Effort"],
+   [107,2,"What each surface rewards (vendor's own ranking page, 2…"],
+   [133,2,"Methods"],
+   [150,2,"Traps"],
+   [158,2,"Choosing"]
+  ]},
+  {"file":
+   "video-and-reel-scripts.md",
+   "hash":"33a25bb004",
+   "tags":[
+   "line","seconds","words","card","arabic","hook","read","scripts"
+  ],"sections":[
+   [1,1,"Playbook: video and reel scripts"],
+   [3,2,"Trigger"],
+   [10,2,"Steps"],
+   [93,2,"Sound-off test"],
+   [102,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [120,2,"Output"],
+   [126,2,"Failure modes"],
+   [135,2,"When results are bad"],
+   [145,2,"Effort"],
+   [149,2,"Subtitle craft, read 2026-12-14"],
+   [174,2,"Methods"],
+   [189,2,"Traps"],
+   [197,2,"Choosing"],
+   [212,3,"Arabic subtitle figures, read 2026-12-14"]
+  ]},
+  {"file":
+   "website-order-copy-run.md",
+   "hash":"aee9aa63ce",
+   "tags":[
+   "page","arabic","copy","claims","done","every","reads","deck"
+  ],"sections":[
+   [1,1,"Playbook: the copy run on a website order"],
+   [5,2,"Trigger"],
+   [13,2,"Map"],
+   [18,2,"Inputs"],
+   [29,2,"Order of writing"],
+   [66,2,"The copy deck format"],
+   [83,2,"Hand-offs and who reads what"],
+   [98,2,"Done when"],
+   [107,2,"Traps"]
+  ]}
+ ]},
+ {"dir":"templates","files":[
+  {"file":
+   "assessment-copy.md",
+   "hash":"f74b2857af",
+   "tags":[
+   "item","read","findings","yyyy-mm-dd","line","looked","signed","three"
+  ],"sections":[
+   [1,1,"Template: assessment-copy"]
+  ]},
+  {"file":
+   "copy-deliverable.md",
+   "hash":"a75d21a1a5",
+   "tags":[
+   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
+   "arabic"
+  ],"sections":[
+   [1,1,"Template: copy-deliverable"],
+   [144,2,"Notes on filling it in"]
+  ]},
+  {"file":
+   "website-copy.md",
+   "hash":"5637292fef",
+   "tags":[
+   "arabic","claim","yyyy-mm-dd","page","every","found","known","reader"
+  ],"sections":[
+   [1,1,"Template: website-copy"],
+   [87,2,"Notes on filling it in"]
+  ]}
+ ]}
+]}

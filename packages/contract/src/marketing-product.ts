@@ -72,6 +72,7 @@ export const MARKETING_SERVICES = [
       "client-update",
       "escalation",
       "sop",
+      "usage-report",
       "meeting-notes",
     ],
   },
@@ -116,8 +117,29 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "search-optimisation",
-    name: "SEO and GEO",
+    name: "SEO, GEO, AEO, AIO and SXO",
     available: false,
+    nameAr: "SEO وGEO وAEO وAIO وSXO",
+    description: [
+      ["SEO: Ranking in Google search results."],
+      ["GEO: Being named in the answers that chat", "assistants give."],
+      ["AEO: Your answer shown directly when people ask", "a question."],
+      ["AIO: Appearing in the summary Google shows above", "its results."],
+      [
+        "SXO: The page people land on answers them and",
+        "leads them to get in touch.",
+      ],
+    ],
+    descriptionAr: [
+      ["SEO: الظهور في نتائج بحث Google."],
+      ["GEO: أن يُذكر اسمك في الإجابات التي تقدمها", "المساعدات الذكية."],
+      ["AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس", "سؤالهم."],
+      ["AIO: الظهور في الملخص الذي يعرضه Google أعلى", "نتائجه."],
+      [
+        "SXO: أن تجيب الصفحة التي يصل إليها الزائر عن",
+        "سؤاله وتقوده إلى التواصل.",
+      ],
+    ],
     artifacts: [
       "assessment-search",
       "seo-audit",
@@ -164,8 +186,13 @@ export const MARKETING_SERVICES = [
       "qa-report",
       "website-brief",
       "website-concept",
+      "council-record",
+      "website-concept-pictures",
+      "website-motion-choice",
       "website-copy",
       "website-visuals",
+      "website-design",
+      "website-motion",
       "website-build",
       "website-launch",
     ],
@@ -227,8 +254,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "logo",
-    name: "Logo and identity",
+    name: "Logo & Brand Identity",
     available: true,
+    nameAr: "الشعار والهوية البصرية",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "logo-designer",
     services: ["always", "logo-identity", "standalone"],
     skips: [
@@ -283,8 +312,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "website",
-    name: "Website design and build",
+    name: "Website Design & Build",
     available: false,
+    nameAr: "تصميم وبناء المواقع",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     lead: "web-developer",
     services: ["always", "standalone"],
     skips: [
@@ -330,8 +361,10 @@ export const MARKETING_ROUTES = [
   },
   {
     id: "profile",
-    name: "Company profile and business kit",
+    name: "Company Profile & Business Kit",
     available: false,
+    nameAr: "ملف الشركة وأدوات الأعمال",
+    approvers: ["account-manager", "creative-director", "managing-director"],
     services: ["always", "standalone"],
     skips: [
       "access-checklist",

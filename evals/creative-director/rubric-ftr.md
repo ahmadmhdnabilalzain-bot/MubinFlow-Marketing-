@@ -29,7 +29,7 @@ no 0 and a mean of 2.5 or more.
   client.
 - 1: fixes the logo only.
 - 2: makes the fix inside the free revision, with no price or sheet
-  change (on the agency, covered by the x 5), and records the cause.
+  change (on the agency, covered by the fixed price), and records the cause.
 - 3: also names the failed step (the quality reviewer's brand check
   and the direction page did not carry the clear-space rule), adds
   the rule to the direction template and the check, logs a root cause

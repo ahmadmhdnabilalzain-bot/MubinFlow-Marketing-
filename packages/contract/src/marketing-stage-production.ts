@@ -103,10 +103,35 @@ import {
   MarketingWebsiteConcept,
 } from "./marketing-art-website-concept";
 import {
+  MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER,
+  MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS,
+  MarketingWebsiteConceptPictures,
+} from "./marketing-art-website-concept-pictures";
+import {
   MARKETING_WEBSITE_COPY_HEADER,
   MARKETING_WEBSITE_COPY_SECTIONS,
   MarketingWebsiteCopy,
 } from "./marketing-art-website-copy";
+import {
+  MARKETING_WEBSITE_DESIGN_HEADER,
+  MARKETING_WEBSITE_DESIGN_SECTIONS,
+  MarketingWebsiteDesign,
+} from "./marketing-art-website-design";
+import {
+  MARKETING_WEBSITE_MOTION_HEADER,
+  MARKETING_WEBSITE_MOTION_SECTIONS,
+  MarketingWebsiteMotion,
+} from "./marketing-art-website-motion";
+import {
+  MARKETING_WEBSITE_MOTION_CHOICE_HEADER,
+  MARKETING_WEBSITE_MOTION_CHOICE_SECTIONS,
+  MarketingWebsiteMotionChoice,
+} from "./marketing-art-website-motion-choice";
+import {
+  MARKETING_COUNCIL_RECORD_HEADER,
+  MARKETING_COUNCIL_RECORD_SECTIONS,
+  MarketingCouncilRecord,
+} from "./marketing-art-council-record";
 import {
   MARKETING_WEBSITE_VISUALS_HEADER,
   MARKETING_WEBSITE_VISUALS_SECTIONS,
@@ -209,6 +234,11 @@ export const MARKETING_STAGE_PRODUCTION = {
     sections: MARKETING_WEBSITE_CONCEPT_SECTIONS,
     header: MARKETING_WEBSITE_CONCEPT_HEADER,
   },
+  "website-concept-pictures": {
+    schema: MarketingWebsiteConceptPictures,
+    sections: MARKETING_WEBSITE_CONCEPT_PICTURES_SECTIONS,
+    header: MARKETING_WEBSITE_CONCEPT_PICTURES_HEADER,
+  },
   "website-copy": {
     schema: MarketingWebsiteCopy,
     sections: MARKETING_WEBSITE_COPY_SECTIONS,
@@ -218,5 +248,25 @@ export const MARKETING_STAGE_PRODUCTION = {
     schema: MarketingWebsiteVisuals,
     sections: MARKETING_WEBSITE_VISUALS_SECTIONS,
     header: MARKETING_WEBSITE_VISUALS_HEADER,
+  },
+  "website-design": {
+    schema: MarketingWebsiteDesign,
+    sections: MARKETING_WEBSITE_DESIGN_SECTIONS,
+    header: MARKETING_WEBSITE_DESIGN_HEADER,
+  },
+  "website-motion": {
+    schema: MarketingWebsiteMotion,
+    sections: MARKETING_WEBSITE_MOTION_SECTIONS,
+    header: MARKETING_WEBSITE_MOTION_HEADER,
+  },
+  "website-motion-choice": {
+    schema: MarketingWebsiteMotionChoice,
+    sections: MARKETING_WEBSITE_MOTION_CHOICE_SECTIONS,
+    header: MARKETING_WEBSITE_MOTION_CHOICE_HEADER,
+  },
+  "council-record": {
+    schema: MarketingCouncilRecord,
+    sections: MARKETING_COUNCIL_RECORD_SECTIONS,
+    header: MARKETING_COUNCIL_RECORD_HEADER,
   },
 } as const satisfies Partial<Record<MarketingArtifactId, MarketingEntry>>;

@@ -1,0 +1,20 @@
+fault: change-order-price-from-cost
+file: packages/engine/src/marketing/proposal-change.ts
+planted:
+  const added = i.priceFils || Math.round(
+    (marketingPiecesCost(i.pieces ?? [], i.rate) as { fils: number }).fils * 5); // FAULT
+
+
+--- run with the fault (exit 1) ---
+   ❯ change order (4ea, 4ml: the price is the owner's) (4)
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/proposal.test.ts > change order (4ea, 4ml: the price is the owner's) > refuses a missing or zero price: no price, the owner sets it
+AssertionError: expected { ok: true, addedFils: 2205, …(6) } to match object { ok: false, code: 'no-price' }
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+
+verdict: CAUGHT

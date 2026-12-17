@@ -1,0 +1,394 @@
+{"pack":"scrapecreators","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"3e74f3e5c7",
+   "tags":[
+   "reads","public","call","credit","endpoint","posts","comments","data"
+  ],"sections":[
+   [15,1,"ScrapeCreators"],
+   [17,2,"What this pack is for"],
+   [26,2,"What the agent can and cannot do"],
+   [34,2,"Operating principles"],
+   [52,2,"Definition of done"],
+   [60,2,"Acting alone"],
+   [76,2,"Router"]
+  ]},
+  {"file":
+   "ad-libraries.md",
+   "hash":"d45906de0e",
+   "tags":[
+   "libraries","advertisers","searched","dates","commercial","country",
+   "name","region"
+  ],"sections":[
+   [1,1,"Ad libraries"],
+   [9,2,"What each library covers"],
+   [39,2,"ScrapeCreators endpoints (direct API)"],
+   [69,2,"Method"],
+   [86,2,"Failure modes"],
+   [99,2,"Choosing"]
+  ]},
+  {"file":
+   "adapter.md",
+   "hash":"25fd6df634",
+   "tags":[
+   "posts","instagram","read","credit","facebook","pages","count","lives"
+  ],"sections":[
+   [1,1,"The product's adapter"],
+   [12,2,"What the port returns"],
+   [31,2,"How it works today"],
+   [46,2,"Mapping and gaps (built; field names await a live check)"],
+   [73,2,"The trend reader (code read 2026-12-14)"],
+   [96,2,"Choosing"],
+   [106,2,"Gaps and decisions"],
+   [129,2,"Traps"]
+  ]},
+  {"file":
+   "bulk-and-pagination.md",
+   "hash":"5f10d3b102",
+   "tags":[
+   "cursor","page","posts","comments","stop","credit","item","ceiling"
+  ],"sections":[
+   [1,1,"Bulk and pagination"],
+   [5,2,"The cursor names"],
+   [31,2,"Stop rules"],
+   [46,2,"Deduplicate"],
+   [55,2,"Concurrency and timing"],
+   [66,2,"Batch design"],
+   [80,2,"Worked example"],
+   [90,2,"Traps"],
+   [102,2,"Choosing"]
+  ]},
+  {"file":
+   "credits-and-costs.md",
+   "hash":"8f41bce2bc",
+   "tags":[
+   "credits","costs","page","cache","limits","read","endpoints",
+   "instagram"
+  ],"sections":[
+   [1,1,"Credits and costs"],
+   [5,2,"What a credit costs"],
+   [19,2,"The costs that are not one credit"],
+   [44,2,"Pricing a job before it runs"],
+   [62,2,"Keys, limits and storage (pages read 2026-12-14) [S1462…"],
+   [86,2,"Choosing"],
+   [100,2,"Budget rules"],
+   [109,2,"Traps"]
+  ]},
+  {"file":
+   "errors-and-recovery.md",
+   "hash":"a2afe1090b",
+   "tags":[
+   "retry","instagram","empty","once","posts","record","costs","page"
+  ],"sections":[
+   [1,1,"Errors and recovery"],
+   [5,2,"The codes"],
+   [33,2,"Costs on failure"],
+   [40,2,"Decision table"],
+   [60,2,"Retrying safely"],
+   [68,2,"What to send the vendor"],
+   [74,2,"Choosing"]
+  ]},
+  {"file":
+   "facebook.md",
+   "hash":"be886d464d",
+   "tags":[
+   "posts","pages","facebook","reels","comments","count","groups",
+   "profile"
+  ],"sections":[
+   [1,1,"Facebook"],
+   [8,2,"Endpoints"],
+   [50,2,"Cost model for a page study"],
+   [61,2,"Counting rules"],
+   [73,2,"Failure modes"],
+   [87,2,"Craft"],
+   [102,2,"Choosing"]
+  ]},
+  {"file":
+   "how-the-api-works.md",
+   "hash":"7ee0b41e25",
+   "tags":[
+   "cache","endpoint","credits","read","true","fields","post","requests"
+  ],"sections":[
+   [1,1,"How the API works"],
+   [8,2,"The call"],
+   [25,2,"The envelope"],
+   [41,2,"The cache"],
+   [59,2,"Status codes"],
+   [67,2,"What the vendor logs"],
+   [81,2,"Account endpoints"],
+   [88,2,"Versions inside the path"],
+   [101,2,"Not covered by the API"],
+   [109,2,"Choosing"],
+   [124,2,"Traps"]
+  ]},
+  {"file":
+   "instagram.md",
+   "hash":"a5d7e4c561",
+   "tags":[
+   "counts","play","posts","instagram","profile","reels","comment","page"
+  ],"sections":[
+   [1,1,"Instagram"],
+   [8,2,"Endpoints"],
+   [53,2,"Errors that look like data"],
+   [71,2,"Counting rules"],
+   [93,2,"Craft: choose the cheapest read"],
+   [110,2,"Cheap tells and traps"],
+   [124,2,"UAE notes"],
+   [131,2,"Choosing"]
+  ]},
+  {"file":
+   "integrations.md",
+   "hash":"fb0902157e",
+   "tags":[
+   "agent","credits","pack","skill","spends","vendor's","claude","never"
+  ],"sections":[
+   [1,1,"Integrations"],
+   [9,2,"MCP server"],
+   [21,2,"CLI"],
+   [35,2,"Agent skill"],
+   [42,2,"Machine payments"],
+   [54,2,"Community and cloud"],
+   [60,2,"Support and removal"],
+   [68,2,"Traps"],
+   [78,2,"Choosing"]
+  ]},
+  {"file":
+   "linkedin.md",
+   "hash":"93fecdd4db",
+   "tags":[
+   "posts","page","company","linkedin","search","count","profile",
+   "reactions"
+  ],"sections":[
+   [1,1,"LinkedIn"],
+   [8,2,"Endpoints"],
+   [34,2,"What to use it for"],
+   [46,2,"What not to infer"],
+   [55,2,"Traps"],
+   [68,2,"Choosing"]
+  ]},
+  {"file":
+   "other-platforms.md",
+   "hash":"a9130dc5f0",
+   "tags":[
+   "page","platforms","search","posts","credit","profile","comment",
+   "count"
+  ],"sections":[
+   [1,1,"Other platforms and tools"],
+   [8,2,"Reddit"],
+   [25,2,"Pinterest"],
+   [35,2,"Google search"],
+   [44,2,"Link-in-bio and creator tools"],
+   [61,2,"Platforms beyond the core"],
+   [72,2,"Choosing across platforms"],
+   [80,2,"Traps"]
+  ]},
+  {"file":
+   "reading-the-data.md",
+   "hash":"8e6da40bef",
+   "tags":[
+   "post","count","view","public","instagram","judgment","missing",
+   "times"
+  ],"sections":[
+   [1,1,"Reading the data"],
+   [8,2,"Label every figure"],
+   [15,2,"Metric traps"],
+   [35,2,"Missing is not absent"],
+   [50,2,"Sampling traps"],
+   [62,2,"Ratios and thresholds"],
+   [78,2,"Time"],
+   [87,2,"Staleness"],
+   [94,2,"What to say when the data cannot answer"],
+   [101,2,"Choosing"]
+  ]},
+  {"file":
+   "recipes-community.md",
+   "hash":"d2c6ee0dc3",
+   "tags":[
+   "comments","posts","reads","reply","recipe","question","client","page"
+  ],"sections":[
+   [1,1,"Community recipes"],
+   [10,2,"What comments are available"],
+   [21,2,"Recipe 1: the client's own comment queue check"],
+   [34,2,"Recipe 2: what the audience asks (rival or category)"],
+   [52,2,"Recipe 3: sentiment, honestly"],
+   [63,2,"Recipe 4: crisis watch"],
+   [73,2,"Recipe 5: creator comment health"],
+   [81,2,"Handling people's data"],
+   [91,2,"Traps"],
+   [103,2,"Choosing"]
+  ]},
+  {"file":
+   "recipes-competitors.md",
+   "hash":"3932484275",
+   "tags":[
+   "posts","recipe","plays","rival","followers","last","median","output"
+  ],"sections":[
+   [1,1,"Competitor recipes"],
+   [8,2,"Recipe 1: one-page rival snapshot (about 3 credits)"],
+   [23,2,"Recipe 2: cadence and format mix (about 6 credits per r…"],
+   [36,2,"Recipe 3: outlier hunt"],
+   [53,2,"Recipe 4: creator and partnership map"],
+   [65,2,"Recipe 5: share of voice, honest version"],
+   [78,2,"Recipe 6: ad creative watch (weekly)"],
+   [85,2,"Writing it up"],
+   [94,2,"Traps"],
+   [105,2,"Choosing"]
+  ]},
+  {"file":
+   "recipes-trends.md",
+   "hash":"07308acfbe",
+   "tags":[
+   "trend","search","post","read","recipe","count","sound","videos"
+  ],"sections":[
+   [1,1,"Trend recipes"],
+   [8,2,"Sources by cost"],
+   [17,2,"Recipe 1: a rising hashtag (about 6 credits)"],
+   [36,2,"Recipe 2: a sound"],
+   [48,2,"Recipe 3: a format"],
+   [59,2,"Recipe 4: outlier breakouts in a niche"],
+   [67,2,"Recipe 5: search intent"],
+   [73,2,"Judging a trend before recommending it"],
+   [85,2,"UAE seasonality"],
+   [91,2,"Traps"],
+   [102,2,"Choosing"]
+  ]},
+  {"file":
+   "routes.md",
+   "hash":"4f73ee37cf",
+   "tags":[
+   "tiktok","instagram","need","posts","facebook","followers","endpoint",
+   "profile"
+  ],"sections":[
+   [1,1,"Which need is served by which endpoint"],
+   [11,2,"By need"],
+   [43,2,"Choosing"],
+   [51,2,"Traps"]
+  ]},
+  {"file":
+   "sources.md",
+   "hash":"cca591d01a",
+   "tags":[
+   "creators","https","title","published","publisher","retrieved",
+   "supports","tier"
+  ],"sections":[
+   [1,1,"Sources"],
+   [8,2,"S1"],
+   [19,2,"S2"],
+   [29,2,"S3"],
+   [40,2,"S4"],
+   [50,2,"S5"],
+   [60,2,"S6"],
+   [70,2,"S7"],
+   [80,2,"S8"],
+   [90,2,"S9"],
+   [100,2,"S10"],
+   [110,2,"S11"],
+   [120,2,"S12"],
+   [130,2,"S13"],
+   [140,2,"S24"],
+   [150,2,"S25"],
+   [160,2,"S26"],
+   [170,2,"S28"],
+   [179,2,"S29"],
+   [188,2,"S30"],
+   [197,2,"S31"],
+   [207,2,"S32"],
+   [217,2,"S33"],
+   [227,2,"S34"],
+   [237,2,"S35"],
+   [247,2,"S36"],
+   [257,2,"S37"],
+   [267,2,"S38"],
+   [277,2,"S39"],
+   [287,2,"S40"],
+   [297,2,"S41"],
+   [307,2,"S14612"],
+   [316,2,"S14613"],
+   [325,2,"S14614"],
+   [334,2,"S14624"],
+   [343,2,"S17450"],
+   [352,2,"S17451"],
+   [361,2,"S17452"],
+   [370,2,"S17453"],
+   [379,2,"S17454"],
+   [388,2,"S17455"]
+  ]},
+  {"file":
+   "terms-and-privacy.md",
+   "hash":"a80ebc96e2",
+   "tags":[
+   "data","terms","compliance","publicly","read","platforms","vendor",
+   "vendor's"
+  ],"sections":[
+   [1,1,"Terms and privacy"],
+   [8,2,"The vendor's terms (effective 15 November 2026)"],
+   [34,2,"Platform terms and ad data"],
+   [48,2,"Personal data"],
+   [62,2,"Never"],
+   [81,2,"Handling and retention"],
+   [92,2,"When to stop and ask"],
+   [104,2,"Choosing"]
+  ]},
+  {"file":
+   "tiktok.md",
+   "hash":"b60a36e475",
+   "tags":[
+   "videos","count","posted","comment","region","profile","credit","page"
+  ],"sections":[
+   [1,1,"TikTok"],
+   [5,2,"Endpoints"],
+   [49,2,"Pagination and missing posts"],
+   [73,2,"Counting rules"],
+   [86,2,"When to pay for audience countries"],
+   [95,2,"UAE notes"],
+   [103,2,"Traps"],
+   [116,2,"Choosing"]
+  ]},
+  {"file":
+   "uae-use.md",
+   "hash":"c184f6eb73",
+   "tags":[
+   "read","region","time","country","library","arabic","meta","name"
+  ],"sections":[
+   [1,1,"UAE and Gulf use"],
+   [5,2,"Handles, scripts and languages"],
+   [17,2,"Regions and parameters"],
+   [28,2,"What the public sources cover for the UAE"],
+   [39,2,"Calendar"],
+   [52,2,"Sector cautions"],
+   [67,2,"Platforms"],
+   [75,2,"Money and time"],
+   [82,2,"Choosing"],
+   [99,2,"Traps"]
+  ]},
+  {"file":
+   "x-twitter.md",
+   "hash":"5bedb641a5",
+   "tags":[
+   "posting","read","count","search","tweets","text","threads","verified"
+  ],"sections":[
+   [1,1,"X, Threads, Bluesky and Truth Social"],
+   [7,2,"X"],
+   [40,2,"Threads"],
+   [52,2,"Bluesky and Truth Social"],
+   [62,2,"UAE notes"],
+   [71,2,"Traps"],
+   [81,2,"Choosing"]
+  ]},
+  {"file":
+   "youtube.md",
+   "hash":"8234f5d6bc",
+   "tags":[
+   "videos","youtube","channel","comment","caption","counts","search",
+   "shorts"
+  ],"sections":[
+   [1,1,"YouTube"],
+   [8,2,"Endpoints"],
+   [39,2,"Counting rules"],
+   [55,2,"Craft"],
+   [70,2,"Failure modes"],
+   [79,2,"Choosing"]
+  ]}
+ ]}
+]}

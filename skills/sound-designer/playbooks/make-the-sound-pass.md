@@ -221,8 +221,8 @@ Ask before sending:
   re-measured line?
 - Did I answer by the measure the spec names, not the easier one?
 - Was one free revision used only for clear, workable feedback, with no
-  line for it on the quote; is a rework a change order at cost sheet
-  x 5, paid first (ledger 4gg, 4ea)?
+  line for it on the quote; is a rework a change order at the owner's
+  price, paid first (ledger 4gg, 4ea)?
 - If I declined, is the reason one sentence, with the nearest workable
   alternative in the same reply (4gi)?
 - Is anything for a person above me going to my manager first,

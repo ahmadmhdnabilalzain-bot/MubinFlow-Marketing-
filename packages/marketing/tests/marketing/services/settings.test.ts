@@ -9,14 +9,15 @@ describe("stored operator settings", () => {
     const read = marketingStoredSettings(r.host.ports.store, "operator",
       fallback);
     expect(await read()).toEqual(fallback);
-    const rec = (version: number, multiplier: number) => {
+    const rec = (version: number, batchMax: number) => {
       const { client: _c, ...x } = fx("operator-settings-record");
-      return { ...x, version, settings: { ...fallback, multiplier } };
+      return { ...x, version, settings: { ...fallback, batchMax } };
     };
     await r.host.ports.store.create("operator", "operator-settings" as never,
       rec(1, 3));
     await r.host.ports.store.create("operator", "operator-settings" as never,
       rec(2, 4));
-    expect((await read()).multiplier).toBe(4);
+    expect((await read()).batchMax).toBe(4);
+    expect(await read()).not.toHaveProperty("multiplier");
   });
 });

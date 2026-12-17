@@ -14,7 +14,10 @@ export type PayLine = { description: string; quantity: number;
   unit: Fils };
 
 export type CheckoutInput = {
-  client: string; period: string; email: string;
+  client: string; email: string;
+  /** The id of the order paid (LEDGER 4lt); a monthly plan is one
+   * order per month. Providers carry it as their "period". */
+  period: string;
   /** One key for one period: a repeat makes no second page. */
   idempotencyKey: string; amount: Fils; lines: PayLine[];
   successUrl: string; cancelUrl: string;
@@ -25,6 +28,8 @@ export type CheckoutInput = {
 export type PayEvent = {
   id: string; kind: "paid" | "failed" | "expired"; session: string;
   client: string; period: string; amount: Fils; currency: string;
+  /** The provider's own invoice for a paid order, when it made one. */
+  invoice?: { id: string; url?: string };
 };
 
 export interface PayPort {

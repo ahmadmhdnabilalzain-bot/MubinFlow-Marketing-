@@ -5,7 +5,10 @@ Verified: 2026-12-16
 ## Trigger
 
 A picture or film where shape, camera or layout must hold, and the look
-is the model's job. Owner decision `LEDGER.md` 4jx: Blender owns the
+is the model's job. Not the route for a website's hero or section
+pictures: the picture model makes those directly from the chosen concept
+(`LEDGER.md` 4kp); a website uses this route only for a real object that
+must keep its exact shape. Owner decision `LEDGER.md` 4jx: Blender owns the
 shape, the camera and the layout; Nano Banana 3 (pictures) or a film
 model owns the look, taking the Blender passes as references.
 
@@ -38,7 +41,7 @@ Use this route when any one holds:
 
 - the layout, camera angle or product shape must hold exactly;
 - a set of pictures must match each other (one product at several
-  angles, one room from several sides) or match a live 3D page;
+  angles, one room from several sides);
 - a film's shots must share one geography.
 
 Do not use it for one loose mood picture: a prompt alone is cheaper
@@ -229,8 +232,8 @@ Read from `google-current-image.ts` on 2026-12-16. Never promise more.
 ## Cost
 
 Every Nano Banana 3 call, including the hard-mask re-run, is a
-generated picture: it counts against the picture cap (25 for site-v3,
-`LEDGER.md` 4jm) and sits in the plan's estimate and attempts
+generated picture: it counts against the picture cap of the order
+(`LEDGER.md` 4jm) and sits in the plan's estimate and attempts
 ([write the plan](write-the-generation-plan.md)). Each asset carries
 its `confirmed` setting before a paid call ([confirm before
 paid](confirm-before-paid.md)). One scene, many views, is cheaper in

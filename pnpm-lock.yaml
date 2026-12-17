@@ -41,18 +41,33 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../../packages/marketing
+      '@payroll/marketing-arabic-gate':
+        specifier: workspace:*
+        version: link:../../packages/arabic-gate
+      '@payroll/marketing-domain-connect':
+        specifier: workspace:*
+        version: link:../../packages/domain-connect
       '@payroll/marketing-host-file':
         specifier: workspace:*
         version: link:../../packages/host-file
       '@payroll/marketing-host-prod':
         specifier: workspace:*
         version: link:../../packages/host-prod
+      '@payroll/marketing-intake-reader':
+        specifier: workspace:*
+        version: link:../../packages/intake-reader
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../../packages/pay-stripe
+      '@payroll/marketing-runner':
+        specifier: workspace:*
+        version: link:../../packages/runner
       '@payroll/marketing-signup':
         specifier: workspace:*
         version: link:../../packages/signup
+      '@payroll/marketing-site-deploy':
+        specifier: workspace:*
+        version: link:../../packages/site-deploy
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../../packages/watch
@@ -183,6 +198,19 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/arabic-gate:
+    dependencies:
+      '@payroll/engine':
+        specifier: workspace:*
+        version: link:../engine
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/arabic-nlp:
     dependencies:
@@ -670,6 +698,25 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/domain-connect:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing':
+        specifier: workspace:*
+        version: link:../marketing
+      '@payroll/marketing-arabic-gate':
+        specifier: workspace:*
+        version: link:../arabic-gate
+      '@payroll/marketing-site-deploy':
+        specifier: workspace:*
+        version: link:../site-deploy
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
   packages/e2e-agency:
     dependencies:
       '@payroll/contract':
@@ -1101,6 +1148,9 @@ importers:
       '@payroll/marketing-arabic-check':
         specifier: workspace:*
         version: link:../arabic-check
+      '@payroll/marketing-arabic-gate':
+        specifier: workspace:*
+        version: link:../arabic-gate
       '@payroll/marketing-delivery-profiles':
         specifier: workspace:*
         version: link:../delivery-profiles

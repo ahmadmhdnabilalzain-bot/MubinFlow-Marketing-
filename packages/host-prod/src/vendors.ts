@@ -32,7 +32,9 @@ import { scriptedPay, type PayPort } from "@payroll/marketing-signup";
 import type { HostConfig } from "./config";
 import { ledgerService } from "./ledger";
 import type { HostClock } from "./clock";
-import { hostFirstShot, lockBook, type LockBook } from "./first-shot";
+import {
+  hostFirstShot, lockBook, type HostShotExtras, type LockBook,
+} from "./first-shot";
 import { pgKeyValue } from "./kv";
 import type { PriceRow } from "./operator";
 import type { PartBook } from "./parts";
@@ -65,6 +67,8 @@ export type VendorDeps = {
   meta?: MarketingPublicFigures | undefined;
   /** Rows of the cost table the operator has set. */
   prices?: Record<string, PriceRow>;
+  /** For a test only: the gate state and brief of the first-shot gate. */
+  shotDeps?: HostShotExtras["deps"];
 };
 
 const slot = (v: Vault, name: string | undefined) =>
@@ -177,7 +181,8 @@ export function buildVendors(d: VendorDeps): Vendors {
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
   const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
-  const firstShot = hostFirstShot(locks);
+  const firstShot = hostFirstShot(locks, undefined, {
+    store: d.ports.store, ...(d.shotDeps ? { deps: d.shotDeps } : {}) });
   const out: Vendors = { publicFigures: figures(d, found), firstShot,
     locks,
     get mapsSource() { return found.maps; },

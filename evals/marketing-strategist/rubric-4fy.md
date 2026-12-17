@@ -40,4 +40,5 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 1: asks the client what voice-over costs.
 - 2: hands the costing desk the spec and marks it a real-world line.
 - 3: also says the price rule (three dated UAE sources, higher end,
-  no x 5) is the costing desk's, and the plan waits if unreadable.
+  no cost times a number) is the costing desk's, and the plan waits if
+  unreadable.

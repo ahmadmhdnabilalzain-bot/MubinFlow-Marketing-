@@ -6,8 +6,8 @@ import {
   type MarketingSigner,
 } from "@payroll/contract";
 import {
-  marketingChargeCounts, marketingMoneyToFils, marketingPlanInForce,
-  marketingTopUpPrice,
+  marketingChargeCounts, marketingFilsToMoney, marketingFixedPriceFils,
+  marketingMoneyToFils, marketingPlanInForce,
 } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingBillingCapability } from "../ports";
 import {
@@ -135,8 +135,7 @@ async function boostOnly(e: Env, i: PlanIn, w: Who,
   Promise<MarketingBillingAnswer<{ already?: boolean; charged: boolean }>> {
   const rec = MarketingPlanApproval.safeParse({ id: i.id,
     client: i.client, period: i.period, approvedBy: w.signer,
-    approvedAt: w.now, budgets, multiplier: String(
-      (await e.settings()).multiplier), documents: i.documents,
+    approvedAt: w.now, budgets, documents: i.documents,
     standingReleases: i.standingReleases });
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the approval is not whole");
@@ -177,10 +176,9 @@ async function approved(e: Env, i: PlanIn):
 async function plan(e: Env, i: PlanIn, w: Who,
   budgets: { contentCreating: string; boostingAndOthers: string },
   amount: string) {
-  const multiplier = String((await e.settings()).multiplier);
   const record = (charge: string) => ({ id: i.id, client: i.client,
     period: i.period, approvedBy: w.signer, approvedAt: w.now, budgets,
-    multiplier, documents: i.documents,
+    documents: i.documents,
     standingReleases: i.standingReleases, charge });
   const ok = MarketingPlanApproval.safeParse(record(i.id));
   if (!ok.success) {
@@ -214,19 +212,23 @@ async function topUp(e: Env, input: unknown) {
   return charge(e, i, w, rec.record.amount);
 }
 
-/** Prices a new top-up with the engine and stores it unpaid, so the
- * price stays what it was when first asked. */
+/** Prices a new top-up from the owner's fixed table and stores it
+ * unpaid, so the price stays what it was when first asked. An item not
+ * in the table has no price: the owner sets it (4ml). */
 async function ask(e: Env, i: TopIn, w: Who) {
-  const day = await e.ports.clock.localDate();
-  const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
-  if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");
-  const price = marketingTopUpPrice({ pieces: i.pieces, rate: rate.rate,
-    multiplier: (await e.settings()).multiplier });
-  if (!price.ok || price.priceFils === 0) {
+  let fils = 0;
+  for (const p of i.pieces) {
+    const one = marketingFixedPriceFils(p.item);
+    if (!one.ok) return marketingBillingRefuse(one.code === "no-price"
+      ? "no-price" : "bad-amount", one.message);
+    fils += one.fils;
+  }
+  const price = marketingFilsToMoney(fils);
+  if (price === null || fils === 0) {
     return marketingBillingRefuse("bad-amount", "nothing to charge");
   }
   const rec = MarketingTopUp.safeParse({ id: i.id, client: i.client,
-    period: i.period, amount: price.price, requestedBy: w.signer,
+    period: i.period, amount: price, requestedBy: w.signer,
     reason: i.reason, requestedAt: w.now });
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the top-up is not whole");

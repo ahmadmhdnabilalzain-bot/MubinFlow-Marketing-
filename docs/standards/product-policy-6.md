@@ -2,6 +2,11 @@
 
 Part 6 of 9.
 
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
+Holds when in scope: the producing agent only.
+
 #### `email-carries-copy`
 Row: email-campaign needs copy-deliverable (signed-off).
 When: the email carries a piece's copy.
@@ -102,6 +107,46 @@ Holds when in scope: email-and-messaging.
 Row: change-order needs service-plan (signed-off).
 When: the client bought one service alone.
 Holds when in scope: standalone.
+
+#### `site-is-upgrade`
+Row: council-record needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `site-is-upgrade`
+Row: website-concept needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept-pictures needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-visuals needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-visuals needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
 
 #### `mark-carries-arabic`
 Row: logo-routes needs arabic-brand-sheet (signed-off).
@@ -239,47 +284,3 @@ Holds when in scope: the released plan says so.
 Row: content-calendar needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
-
-#### `piece-carries-arabic`
-Row: video-brief needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `agency-handles-replies`
-Row: social-report needs engagement-log (draft).
-When: the agency handles the replies.
-Holds when in scope: the released plan says so.
-
-#### `piece-carries-arabic`
-Row: client-report needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `channel-runs-paid`
-Row: client-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-lifecycle`
-Row: client-report needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `agency-handles-replies`
-Row: account-plan needs engagement-log (draft).
-When: the agency handles the replies.
-Holds when in scope: the released plan says so.
-
-#### `logo-not-sold-alone`
-Row: arabic-brand-sheet needs marketing-strategy (signed-off).
-When: the client did not buy a logo alone.
-Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
-
-## Lifecycle
-
-#### `client-brief`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: intake.
-Needs: proposal (came-by-proposal).

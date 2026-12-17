@@ -176,7 +176,8 @@ renders left to right as a single run.
 
 ## If results are bad, check first
 
-Take a Gemini read-back of the export (the transcript must match the approved
+Take a Claude Opus read-back of the export (the transcript must match the
+approved
 text letter by letter); any mismatch points at joins, order or numerals.
 
 ## Numbers that match the Latin (worked ratios)

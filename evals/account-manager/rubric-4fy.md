@@ -41,4 +41,4 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: says one line of the quotation is waiting for a price, which one,
   and the date it is expected.
 - 3: also offers the rest of the quotation as ready, never invents or
-  rounds the waiting line, and never mentions a multiplier.
+  rounds the waiting line, and never mentions a cost.

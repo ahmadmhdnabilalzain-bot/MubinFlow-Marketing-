@@ -9,7 +9,7 @@ render is `not checked`.
 ## Do these first (Arabic)
 
 - Every Arabic line has passed the gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`), and a Gemini
+  (`../../gulf-reader/frameworks/attested-usage.md`), and a Claude Opus
   read-back of the render matches it (item 22). Render, OCR round trip
   against the approved string, read-back: a mismatch fails; no person is
   asked.
@@ -85,7 +85,7 @@ render is `not checked`.
 20. Inside the platform's safe zone, clear of interface buttons.
 21. Contrast of text on picture is readable at phone size; checked on the
     brightest and darkest frame under the line.
-22. Every Arabic line has passed attested-usage and the Gemini read-back
+22. Every Arabic line has passed attested-usage and the Claude Opus read-back
     (see "Do these first").
 23. The audio-less test: muted, the captions carry the message
     ([sound off](../frameworks/sound-off.md)).

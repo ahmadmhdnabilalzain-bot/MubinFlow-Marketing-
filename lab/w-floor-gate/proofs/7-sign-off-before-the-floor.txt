@@ -1,0 +1,13 @@
+fault planted in tools/lib/floor-gate.mjs
+  - "return floorShownProblems(order, 'pictures', picturesShown(body),"
+  + "return [] || floorShownProblems(order, 'pictures', picturesShown(body),"
+
+with the fault: exit 1
+not ok 2 - the set is not signed off before its pictures passed
+not ok 3 - the sign-off in the flow carries the floor gate
+# pass 8
+# fail 2
+
+fault removed: exit 0
+# pass 10
+# fail 0

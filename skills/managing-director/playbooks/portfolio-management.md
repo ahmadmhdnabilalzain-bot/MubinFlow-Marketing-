@@ -26,10 +26,10 @@ contract end dates, pipeline.
    a quarterly business review, a growth idea, and a second client
    contact. Done when the `account-plan` (signed by you) shows them.
 4. **Fix the watch list.** For a watch account, choose one:
-   re-scope (a new sheet, priced x 5), move to a lower tier, or exit.
+   re-scope (a new sheet, priced by the owner), move to a lower tier, or exit.
    Done when the choice has a date and a message.
 5. **Renew early.** Open renewal talks 90 days out with a result review
-   and a proposal for the next term, priced from a dated sheet x 5. Done
+   and a proposal for the next term, priced at the owner's fixed price. Done
    when terms are agreed 30 days before expiry.
 6. **Check sector concentration** (next section). Done when sector
    shares, the ceiling and the build order are written.
@@ -110,5 +110,5 @@ Pick the action by the account's position [judgment].
 - Re-package fits one that is profitable but drifting in scope.
 - Reshape or end, with an alternative offered, fits one that loses
   money after a fair re-cost (4gi). Near alternative: raise the
-  multiplier. Why not: the price is the sheet times five.
+  price. Why not: the price is the owner's fixed price.
 - Trap: one account over a quarter of revenue. Treat as a risk.

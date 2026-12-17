@@ -1,16 +1,22 @@
 // The runner: runs the task's agent against a model session, with
 // only its own prompt, packs and tools, and records the run.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { MarketingAgentRun, MarketingTask } from "@payroll/contract";
+import { withUsage } from "../../../tools/lib/usage.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
   type MarketingClock, type MarketingRunner,
 } from "@payroll/marketing/marketing";
+import { Budget } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
+import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
-import { buildSystemPrompt, buildTaskMessage } from "./prompt";
+import { stepPreload, type ArtifactInfo } from "./preload";
+import { marketingGeminiSession } from "./gemini-session";
+import { asData, buildSystemPrompt, buildTaskMessage } from "./prompt";
 import { scrub, scrubText } from "./scrub";
+import { toolNamesFor } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
 import type {
   ModelSession, RunEvent, RunLimits, RunSink, SessionEnd,
@@ -20,8 +26,22 @@ import type {
 export type RunnerConfig = {
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
+  /** The session for a `gemini-*` role; the one over the Google relay
+   * when unset. `session` runs the `claude-*` roles. */
+  gemini?: ModelSession;
+  /** Client material every agent of the client shares (brand source,
+   * business read, signed brief). It joins the system prompt, so it
+   * is in the cached prefix, the same bytes on every turn and run. */
+  shared?: string;
   limits: RunLimits; clock: MarketingClock; ids: () => string;
+  /** The jobs folder of the usage gateway (LEDGER 4la): every paid
+   * call a run makes is metered under the task's job and step. */
+  jobsRoot?: string;
 };
+
+const sharedBlock = (text?: string): string => text
+  ? `\n\n## Material shared by every agent of this client\n\n${asData(
+    "client", text)}\n` : "";
 
 const EPOCH = "1970-01-01T00:00:00.000Z";
 
@@ -33,8 +53,28 @@ function overLimit(e: SessionEnd, l: RunLimits, secs: number):
   return undefined;
 }
 
-function why(e: SessionEnd, l: RunLimits, secs: number, ok: boolean):
-  string | undefined {
+/** The session for a model: `claude-*` the Claude one, `gemini-*` the
+ * Gemini one. Any other name is refused, never run on a guess. */
+export function sessionFor(model: string, cfg: RunnerConfig): ModelSession {
+  if (/^claude-/.test(model)) return cfg.session;
+  if (/^gemini-/.test(model)) {
+    return cfg.gemini ?? marketingGeminiSession();
+  }
+  throw new Error(`no model session for the model "${model}"`);
+}
+
+function artifactInfo(root: string, id: string): ArtifactInfo | undefined {
+  try {
+    const all = JSON.parse(readFileSync(path.join(root, "org",
+      "artifacts.json"), "utf8")) as { artifacts: { id: string;
+      name: string; stage: string }[] };
+    return all.artifacts.find((a) => a.id === id);
+  } catch { return undefined; }
+}
+
+function why(e: SessionEnd, l: RunLimits, secs: number, ok: boolean,
+  stop?: string): string | undefined {
+  if (stop) return stop;
   const over = overLimit(e, l, secs);
   if (over) return `limit: ${over}`;
   if (e.reason === "max-turns") return `limit: ${l.maxTurns} turns`;
@@ -86,21 +126,42 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const record = (e: RunEvent) => {
     chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {});
   };
-  const packs = new PackAccess(agent.packs);
-  const system = buildSystemPrompt(agent);
-  const first = buildTaskMessage(t);
-  const tools = sessionTools(agent);
+  const packs = new PackAccess(agent.packs, agent.body);
+  const know = new Knowledge(cfg.root, agent.packs, agent.body);
+  const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
+  const first = buildTaskMessage(t, stepPreload(know, t,
+    artifactInfo(cfg.root, t.artifact)));
+  const only = toolNamesFor(cfg.root, agent.id, t);
+  const tools = sessionTools(agent, only);
   const native = nativeTools(agent);
+  const budget = new Budget(cfg.limits, agent.model, system.length
+    + first.length + JSON.stringify(tools).length);
   record({ kind: "start", at: startedAt, system, task: first,
     model: agent.model, limits: cfg.limits, skills: packs.ids(),
     tools: [...tools.map((x) => x.name), ...native] });
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
-  const dispatch = makeDispatch({ agent, packs, host, record,
-    now: () => new Date().toISOString() });
+  const inner = makeDispatch({ agent, packs, knowledge: know, host, record,
+    only, now: () => new Date().toISOString() });
+  let stop: string | undefined;
+  // between turns: what the next turn would cost is checked before the
+  // model is asked again
+  const dispatch: typeof inner = async (name, input) => {
+    const reply = await inner(name, input);
+    budget.carry(reply.text.length);
+    if (!stop && budget.wouldPass()) { stop = budget.why(); ctl.abort(); }
+    return reply;
+  };
   let end: SessionEnd;
   try {
-    end = await cfg.session.run({ system, first, model: agent.model,
+    if (budget.wouldPass()) {
+      stop = budget.why();
+      throw new Error(stop);
+    }
+    const session = sessionFor(agent.model, cfg);
+    end = await withUsage({ job: t.jobNumber, step: t.artifact,
+      role: t.agent, root: cfg.jobsRoot }, () => session.run({
+      system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       emit: (e) => {
         if (e.kind === "message") {
@@ -118,9 +179,12 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
           record({ kind: "tool", at: new Date().toISOString(), id: 0,
             name: e.name, input: e.input, answer: e.answer,
             accepted: true, ms: 0, images: [] });
-        } else if (e.turns > cfg.limits.maxTurns
-          || e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
-      } });
+        } else if (e.kind === "turn") {
+          budget.turn(e.usage);
+          if (e.turns > cfg.limits.maxTurns
+            || e.costMicros > cfg.limits.maxCostMicros) ctl.abort();
+        }
+      } }));
   } catch (e) {
     end = { reason: "error", turns: 0, costMicros: 0,
       usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
@@ -128,11 +192,15 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   }
   clearTimeout(timer);
   const secs = (Date.now() - t0) / 1000;
-  const reason = why(end, cfg.limits, secs, end.reason === "finished");
+  if (stop) end = { ...end, costMicros: Math.max(end.costMicros,
+    budget.spentMicros()), usage: end.usage };
+  const reason = why(end, cfg.limits, secs, end.reason === "finished", stop);
   const endedAt = await stamp();
   record({ kind: "end", at: endedAt, state: reason ? "failed" : "done",
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
-    costMicros: end.costMicros, packFilesRead: packs.filesRead(),
+    costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
+    cacheWriteTokens: end.cacheWriteTokens ?? 0,
+    packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
     seconds: secs });
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,

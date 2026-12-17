@@ -5,6 +5,11 @@ import {
   type Ground, type LayoutRules,
 } from '../src/layout-check';
 import type { TextBox, Word } from '../src/layout-probe';
+import { COMPONENT_LIST } from '../src/registry';
+import { sceneAt } from '../src/scene';
+import { walk } from '../src/node';
+import { validateComposition } from '../src/validate';
+import { exampleCompositions, fakeMeasure, prepared } from './helpers';
 
 const RULES: LayoutRules = { canvas: { width: 1080, height: 1920 },
   safe: { top: 269, bottom: 672, left: 65, right: 65 }, minPx: 24,
@@ -111,5 +116,36 @@ describe('ground contrast', () => {
     const g: Ground = { width: 2160, height: 3840, scale: 2,
       rgba: new Uint8Array(2160 * 3840 * 4).fill(20) };
     expect(checkGround(b, g, RULES)).toEqual([]);
+  });
+});
+
+// LEDGER 4ai: no component lays a plate over a picture. A text clip
+// may carry a designed card (radius, flat colour); never a plate.
+describe('no plate over a picture (4ai)', () => {
+  it('has no plate colour or plate opacity prop in the catalogue', () => {
+    const bad = COMPONENT_LIST.flatMap((c) => c.props
+      .filter((s) => /plate/i.test(s.name) && s.kind !== 'source')
+      .map((s) => `${c.meta.id}.${s.name}`));
+    expect(bad).toEqual([]);
+  });
+
+  it('renders no plate node over a picture in any example', () => {
+    const found: string[] = [];
+    for (const { id, raw } of exampleCompositions()) {
+      const v = validateComposition(raw);
+      if (!v.ok) throw new Error(`${id}: example does not validate`);
+      const pre = prepared(v.composition);
+      const clip = pre.composition.tracks[0]?.clips[0];
+      for (let f = clip?.from ?? 0; f <= (clip?.to ?? 0); f += 6) {
+        for (const layer of sceneAt(pre, f, fakeMeasure)) {
+          walk(layer.nodes, (n) => {
+            if (/plate/i.test(n.key) && n.tag !== 'img') {
+              found.push(`${id}:${n.key}`);
+            }
+          });
+        }
+      }
+    }
+    expect([...new Set(found)]).toEqual([]);
   });
 });

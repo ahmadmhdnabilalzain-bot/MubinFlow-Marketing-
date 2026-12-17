@@ -14,6 +14,15 @@ describe("what a client may read", () => {
     expect(out).not.toMatch(/rival/i);
     expect(out).toContain("a similar business");
   });
+  it("drops a sentence that says how the work was made (4bn)", () => {
+    const t = "Reach rose. Seven agents worked on this. It cost us AED 40. "
+      + "Machine time was 12 minutes. Visits held.";
+    expect(scrubForClient(t, [])).toBe("Reach rose. Visits held.");
+  });
+  it("drops a sentence that names a provider or a tool (4bn)", () => {
+    const t = "Reach rose. Films came from Seedance. Voice by ElevenLabs.";
+    expect(scrubForClient(t, [])).toBe("Reach rose.");
+  });
   it("says nothing where nothing is left", () => {
     expect(scrubForClient("GPT did this.", [])).toBeNull();
   });

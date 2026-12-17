@@ -19,7 +19,8 @@ answer the rows of the `measurement-plan`.
 - Status: draft | in review | changes requested | signed off |
   superseded
 - Built from: `website-copy` v<n>, `website-visuals` v<n>,
-  `measurement-plan` v<n>, and the earlier `website-build` v<n>
+  `website-motion` v<n>, `measurement-plan` v<n>, and the earlier
+  `website-build` v<n>
 - Reviews: `quality-reviewer`: agree | change | object, <YYYY-MM-DD>;
   the same for `cro-specialist`, `seo-specialist`, `creative-director`
 - Sign-off: `operations-manager`, <YYYY-MM-DD>

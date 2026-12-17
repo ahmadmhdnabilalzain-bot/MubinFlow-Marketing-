@@ -29,26 +29,27 @@ service scoring 1 on measurability never does. [judgment]
 
 ## 2. The price rule and the output packages
 
-The selling price of a package is the Costing Analyst's total API
-cost for that exact package, times five, in AED, rounded up to the
-nearest AED 10. You quote that figure and do not set a margin of your
-own. The Costing Analyst's cost sheet (lines, totals, rate-card date,
+The selling price of a package is never cost times a number (4ml).
+It is the owner's fixed price (4hj, 4ho, 4hq) or outside talent at
+their price plus 20% (4hp); an item in neither has no price: the owner
+sets it. You quote that figure and do not set a margin of your own.
+The Costing Analyst's cost sheet (lines, totals, rate-card date,
 assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
 Real-world work is not on the sheet. A shoot is the shooter's price +
-20% (LEDGER 4gc), never x 5; every other real-world
+20% (LEDGER 4gc), never cost times a number; every other real-world
 service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
 - Scheduling is its own service (posting-only Connect, UAE peak
-  times, API cost x 5). Campaign work (audit, build, launch, optimise,
-  report) is cost x 20 (4gr); ad spend is the client's own, on its own
-  ad account, never on our invoice. Two packages sit on top: all in
-  one (SEO, website, scheduling, content, campaigns) and all in one
+  times, AED 800 a month). Campaign work (audit, build, launch, optimise,
+  report) is paid ads management at AED 3,000 (4hq); ad spend is the client's
+  own, on its own ad account, never on our invoice. Two packages sit on top: all
+  in one (SEO, website, scheduling, content, campaigns) and all in one
   plus full rework (adds the logo and brand identity). Each is the
-  sum of its services at their own formulas, no bundle discount (4ch).
+  sum of its services at their own fixed prices, no bundle discount (4ml).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
   a month, AED 5,000 (each week a post, a carousel, a motion-graphics
@@ -56,16 +57,16 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   carousel, two of each reel); no VAT charged. The price is not worked
   out per client; the cost sheet shows the margin, and a discount or
   change is the owner's. One piece is defined in the Costing
-  Analyst's sheet. Times five stays for other services.
+  Analyst's sheet.
 - A change of count, language, length or platform is a new sheet and
-  a new price, never a negotiated multiplier.
+  a new price from the owner, never a negotiated one.
 - Search work and other services are priced apart, by the same rule.
-- Listed apart, at what they cost the agency and not multiplied: the
+- Listed apart, at what they cost the agency and not marked up: the
   client's ad spend, permits, third-party licences (music, stock,
   fonts, creator rights) and printing. A licence line appears only
   when the client asks for something that needs one.
 - There is no minimum package price (4cl). No discount, margin
-  test, fee review or retention offer changes the price (4ch, 4bh).
+  test, fee review or retention offer changes the price (4ml, 4bh).
 - Define "approved": passed the automated reader check and was
   released at the client's release level, with one free revision
   of clear, workable feedback (4ea).
@@ -77,10 +78,10 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
 The price is the agency's rule, not yours to override. Four cases. In
 each: what you do, why it holds. A margin test, a target margin or a premium
-is never the way to a price: the quote is the sheet x 5.
+is never the way to a price: the quote is the owner's fixed price.
 
-1. **The brief gives human hours or rates.** Quote the sheet x 5. State
-   the gap between that and the human-cost view and record it. The
+1. **The brief gives human hours or rates.** Quote the owner's fixed price.
+   State the gap between that and the human-cost view and record it. The
    human figure is evidence, never a price. Why: the price rule is
    fixed.
 2. **A rival is below the rule.** Use the rival only as a test of what
@@ -103,9 +104,10 @@ Worked case (fictional): Mirage Fit-out, a retainer. The buyer sends a
 staff-cost table: a copywriter at AED 380 an hour, a designer at AED 420,
 40 hours a month each, AED 32,000 in all, and asks for a price "a
 little under". The agency sells this category as packages. The sheet for
-the 17-piece package totals AED 1,760: price AED 8,800 (1,760 x 5).
-Reply: quote AED 8,800 for the package; state that the human-cost view
-is AED 32,000, a gap of AED 23,200, and that the agency prices from the
+the 17-piece package totals AED 1,760 of cost; it is not a table
+package, so it has no price: the owner sets it (4ml).
+Reply: quote the owner's price for the package; state that the human-cost view
+is AED 32,000, a gap the owner weighs, and that the agency prices from the
 sheet; record the gap as evidence; offer a smaller
 package by a new sheet if the buyer wants a lower figure. No tier, no
 premium for the buyer's brand, no figure from the table appears in the
@@ -145,7 +147,7 @@ serve (review-heavy packages, many rounds, Arabic checks).
    --sheet S --checks K --reruns R --pieces N`. It prints price,
    cost to serve, and the gap per month and per piece.
 3. **Compare** with the price for the agreed count, per month.
-4. **If cost to serve exceeds sheet x 5**, do not change the multiplier
+4. **If cost to serve exceeds the owner's fixed price**, do not change the price
    or add a fee. Flag it, show the gap per month and per piece, record it, and
    propose only a change of scope or count (a new sheet).
 
@@ -166,8 +168,8 @@ checks is added; no hours are costed at a person's rate. [judgment]
 2. Show what did not fall: senior judgement, review, brand and legal
    checks, platform fees, and the agency's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,
-   each priced by a new sheet. Never a blanket cut and never a lower
-   multiplier. [judgment]
+   each priced by the owner. Never a blanket cut and never a lower
+   price. [judgment]
 4. If the client's rival quote is lower, say what it omits (review,
    revisions, reporting) and do not match.
 5. Record the agreed change as a scope and price change in the
@@ -175,10 +177,10 @@ checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 5. Hybrid fee with a base
 
-Structure: base fee from the Costing Analyst sheet times five, then
+Structure: base fee from the owner's fixed price, then
 a variable part on a result.
 
-- Base: the sheet times five for planned scope. The variable part is
+- Base: the owner's fixed price for planned scope. The variable part is
   upside, never needed to clear cost.
 - Variable: a tiered bonus on a metric the client's own system holds
   (booked jobs, attended consultations), with a cap of 30% of the
@@ -227,7 +229,7 @@ hybrid fee in section 5, not a pure outcome fee.
   Disclose AI use as in [AI agency](ai-operated-agency.md) and show
   the cost trend.
 - Bonus on a metric the agency can game (clicks): use booked jobs.
-- A multiplier cut to win a deal: change the scope and re-cost it.
+- A price cut to win a deal: change the scope and re-cost it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
