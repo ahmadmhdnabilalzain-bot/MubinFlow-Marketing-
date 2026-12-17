@@ -6675,3 +6675,11 @@ The owner's words are in
   and extra ones per sector, each checkable and backed by the sites.
   A second agent of the other family checks them. The makers work
   from them and the floor gate marks each one met or not met.
+
+- **4ml** (2026-12-17) Owner: "we cancelled the x5 api rule since
+  ages". Cost times five (4ch) and cost times twenty (4gr) set no
+  price anywhere. Prices are the owner's fixed AED prices (4hj, 4ho)
+  and outside talent at their price plus 20% (4hp). The costing
+  analyst still works out cost, to show the margin and flag a cost
+  above half the price, never to set a price. A change order (4ea)
+  is not priced by a multiplier; its price is open, owner's.
