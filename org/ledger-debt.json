@@ -408,20 +408,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4bu",
-  "grade": "partial",
-  "unit": "U05",
-  "plan": [
-   "Apify is gone and ScrapeCreators is tested. Nothing blocks its",
-   "return: add Apify to a dependency deny check."
-  ],
-  "files": [
-   "packages/public-provider/tests/provider.test.ts",
-   "packages/public-provider/src/endpoints.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4bv",
   "grade": "partial",
   "unit": "U03",
@@ -434,19 +420,6 @@
    "packages/edit/tests/blender.test.ts",
    "packages/edit-remote/tests/remote.test.ts",
    "packages/media-studio/tests/shot-runpod.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4bw",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "No .claude/settings.json exists. Add a PreToolUse hook that blocks",
-   "lead edits outside LEDGER, HANDOVER and briefs."
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -504,134 +477,11 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ci",
-  "grade": "partial",
-  "unit": "U05",
-  "plan": [
-   "9, 17 and 30 posts are tested in package-plan. The product record",
-   "takes any tier text (text 1 to 40). Make tier an enum of three."
-  ],
-  "files": [
-   "packages/package-plan/tests/plan.test.ts",
-   "packages/social-chain/tests/make.test.ts",
-   "packages/contract/src/marketing-product-signup.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cm",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "lint judge rubrics"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cn",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "test-client allow-list"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4co",
   "grade": "text only",
   "unit": "U05",
   "plan": [
    "none (lead conduct)"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cp",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "test taste pack is cited"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cq",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "launch switch tied to routes"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cr",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check report per post"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cs",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "pin line in a test"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ct",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check reports exist"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cv",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check field coverage"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cy",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "proof spend ceiling"
   ],
   "files": [
    "tools/rules-u05.test.mjs"
@@ -2000,6 +1850,22 @@
   ],
   "files": [
    "packages/domain-connect/src/guide-plain-check.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4bw",
+  "grade": "partial",
+  "unit": "lead-4bw-hook",
+  "plan": [
+   "The guard tools/lead-edit-guard.mjs is built and tested. Not",
+   "wired as a hook: in-session subagents share the lead's branch",
+   "and would be refused. Wire it once it tells them apart."
+  ],
+  "files": [
+   "tools/lead-edit-guard.mjs",
+   ".claude/settings.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

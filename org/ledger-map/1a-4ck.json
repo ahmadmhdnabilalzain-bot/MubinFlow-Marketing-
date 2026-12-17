@@ -1319,14 +1319,10 @@
    "id": "4bu",
    "title": "Apify dropped; rivals through Firecrawl",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/public-provider/tests/provider.test.ts",
-    "packages/public-provider/src/endpoints.ts"
-   ],
-   "fix": [
-    "Apify is gone and ScrapeCreators is tested. Nothing blocks",
-    "its return: add Apify to a dependency deny check."
+    "packages/public-provider/tests/provider.test.ts: Apify is gone (4bu)",
+    "tools/rules-u05.test.mjs: 4bu"
    ]
   },
   {
@@ -1349,11 +1345,16 @@
    "id": "4bw",
    "title": "The lead builds nothing; workers do",
    "class": "rule",
-   "grade": "text only",
-   "evidence": ["CLAUDE.md"],
+   "grade": "partial",
+   "evidence": [
+    "tools/lead-edit-guard.mjs",
+    "tools/rules-u05.test.mjs: 4bw",
+    "tools/rules-u05.test.mjs: 4bw",
+    "tools/rules-u05.test.mjs: 4bw"
+   ],
    "fix": [
-    "No .claude/settings.json exists. Add a PreToolUse hook that",
-    "blocks lead edits outside LEDGER, HANDOVER and briefs."
+    "Guard built and tested; not wired as a hook yet: in-session",
+    "subagents share the lead's branch and would be refused."
    ]
   },
   {
@@ -1461,14 +1462,15 @@
    "id": "4cg",
    "title": "The trial runs on the owner's own website",
    "class": "rule",
-   "grade": "text only",
+   "grade": "partial",
    "evidence": [
-    "packages/marketing/tests/marketing/services/lesson-loop.test.ts"
+    "packages/marketing/tests/marketing/services/lesson-loop.test.ts: (4cg)",
+    "tools/rules-u05.test.mjs: 4cg"
    ],
    "fix": [
-    "Corrections can be filed, but nothing stops client work",
-    "before the build ends. Add a run-start gate on an owner-site",
-    "flag."
+    "Corrections are logged per agent and no client job is committed.",
+    "Still open: a run-start gate on an owner-site flag needs a source",
+    "change outside the files of unit U05."
    ]
   },
   {
@@ -1485,8 +1487,9 @@
   {
    "id": "4ci",
    "title": "Three content packages, by frequency",
-   "class": "rule",
-   "grade": "partial",
+   "class": "superseded",
+   "grade": "n/a",
+   "why": "Replaced by 4hh and 4hi (two packages, 16 and 24 pieces)",
    "evidence": [
     "packages/package-plan/tests/plan.test.ts",
     "packages/social-chain/tests/make.test.ts",
