@@ -1,45 +1,44 @@
 {
  "job": "INT-council",
- "status": "refused",
- "refusedWhy": "the backed drafts cannot make five that are totally different",
+ "status": "accepted",
  "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
  "seats": [
   {
    "id": "gemini-creative-director",
    "vendor": "google",
    "model": "gemini-4-carbon",
-   "ms": 151818,
-   "costUsd": 0.47416400000000003,
+   "ms": 163994,
+   "costUsd": 0.51036,
    "core": {
     "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
     "readsPacks": false,
     "filesRead": []
    },
    "cited": [
-    "L1",
     "L2",
+    "L3",
     "D1",
-    "D3",
     "D4",
-    "I5",
+    "S7",
     "T1",
-    "G2",
+    "T5",
     "G10",
     "G18",
     "G26",
+    "G31",
     "G43",
-    "L3",
-    "L8",
+    "L1",
+    "L4",
     "M4",
     "M5",
+    "C3",
+    "C5",
     "C6",
-    "T5",
-    "D5",
-    "G9",
+    "D3",
+    "G2",
     "G20",
-    "G31",
-    "G48",
-    "G49"
+    "G22",
+    "G48"
    ],
    "failures": []
   },
@@ -47,8 +46,8 @@
    "id": "claude-sonnet",
    "vendor": "anthropic",
    "model": "claude-sonnet-5-5",
-   "ms": 53638,
-   "costUsd": 0.33153499999999997,
+   "ms": 49147,
+   "costUsd": 0.3231185,
    "core": {
     "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
     "readsPacks": true,
@@ -62,21 +61,20 @@
    "cited": [
     "L1",
     "L2",
-    "L3",
-    "D2",
-    "D4",
-    "I5",
-    "M5",
-    "T5",
-    "S7",
-    "C3",
-    "C7",
     "L5",
-    "I7",
-    "D1",
-    "D5",
+    "I5",
     "M1",
-    "C6"
+    "M5",
+    "S7",
+    "C7",
+    "G18",
+    "G22",
+    "L3",
+    "L4",
+    "C3",
+    "G1",
+    "G2",
+    "G43"
    ],
    "failures": []
   },
@@ -84,8 +82,8 @@
    "id": "claude-sonnet-web",
    "vendor": "anthropic",
    "model": "claude-sonnet-5-5",
-   "ms": 50681,
-   "costUsd": 0.33411499999999994,
+   "ms": 53128,
+   "costUsd": 0.35502449999999997,
    "core": {
     "hash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31",
     "readsPacks": true,
@@ -97,17 +95,25 @@
     ]
    },
    "cited": [
-    "L2",
     "L1",
-    "D1",
+    "L2",
+    "L5",
     "D4",
-    "I5",
     "G10",
     "G18",
+    "G22",
     "G26",
+    "S7",
+    "C3",
+    "I5",
     "M5",
-    "T5",
-    "C7"
+    "L3",
+    "L7",
+    "D1",
+    "D2",
+    "G23",
+    "G25",
+    "G43"
    ],
    "failures": []
   }
@@ -115,52 +121,52 @@
  "notes": [
   {
    "member": "gemini-creative-director",
-   "sector": "UAE business owners and insurance brokers distrust vague retainers and unchecked automation. They want transparent fixed AED prices, real software screens, and control—knowing smart software does the work while they approve every piece, under a visible Dubai DET licence.",
-   "attractive": "Skip 2D SaaS boxes for a lit WebGL 3D approval mechanism in #10151C and #F4F6F8. Massive bilingual type drives spatial scroll across real screens of MubinFlow - Marketing and MubinFlow - Insurance Brokers, fixed AED prices, and six coming-soon UAE sector monoliths.",
-   "extraValue": "A tactile interactive 'You approve every piece' scrub on real example screens, a plain-AED scope totaliser leading straight to MubinFlow - Marketing sign-up, and native RTL Arabic product views—paired with an art-directed static poster for sub-two-second UAE phone loads."
+   "sector": "UAE business owners and insurance brokers want certainty, control, and fixed AED pricing without agency bloat or rogue automation. They need proof that smart software works under their sign-off—where they approve every piece—backed by a real Dubai DET trade licence.",
+   "attractive": "A spatial WebGL stage in deep ink (#10151C) and crisp off-white (#F4F6F8), free of SaaS cards. Scroll drives 3D light across a tactile approval gate and full-bleed MubinFlow - Marketing and MubinFlow - Insurance Brokers screens, paired with bold English and RTL Arabic type.",
+   "extraValue": "An interactive sign-off scrub over real example screens so buyers feel 'You approve every piece' firsthand, a live fixed-AED scope tally for MubinFlow - Marketing before sign-up, and a sculptural name-only register of the six coming-soon UAE sector systems."
   },
   {
    "member": "claude-sonnet",
-   "sector": "UAE owners and insurance brokers buying business systems. They want proof of capability, fixed AED prices, a clear first step, and reassurance that they approve every piece. Arabic and English must read equally well on a phone. No invented clients or results.",
-   "attractive": "A lit WebGL scene with a still fallback, driven by scroll. Real product screens full-bleed, with Example data kept visible. Large type, and Arabic designed right to left. One accent action and the brand inks 10151C and F4F6F8. Text paints first. Avoids L1, L2, D1 and D4.",
-   "extraValue": "A 'You approve every piece' walkthrough that shows the approval step on real screens. A fixed-price explainer. A broker demo path. Event counting for the day-90 goal, with consent. Arabic spelling options for the client to decide. Terms and privacy in both languages. No compliance claim."
+   "sector": "UAE business software and marketing services. Owners and brokers want proof the firm is capable: real product screens, fixed AED prices, control (\"You approve every piece\"), and English and Arabic at equal standard. Fast on phones, no hype.",
+   "attractive": "A lit, scroll-driven 3D scene of one object on the ink 10151C and F4F6F8 palette, with a still fallback. Real Marketing and Insurance Brokers screens in Arabic and English, a designed action, and six coming-soon names shown plainly. Short headlines, no AI word.",
+   "extraValue": "A live approve-every-piece demo that shows a piece waiting for approval, using screens marked Example. Also a bilingual price explainer with fixed AED prices and no VAT line, a day-90 event list (form sent, sign-up), and a short Arabic wordmark proposal for the client to decide."
   },
   {
    "member": "claude-sonnet-web",
-   "sector": "UAE owners and insurance brokers buying business systems. They want proof of capability, fixed AED prices, control (\"You approve every piece\"), the real product on screen, fast phone pages, and Arabic and English at equal standard.",
-   "attractive": "A lit 3D scene that does a job, such as work moving through an approval gate. Real product screens, big editorial type, right-to-left Arabic designed first, a poster fallback and a still for reduced motion (L2, I5, M5, 19).",
-   "extraValue": "A day-90 checklist and event list so enquiries and sign-ups can be counted. Also bilingual terms and privacy pages with no compliance claim, retake product screens, and a note on what is deployed now (O1, O4, O5, O6)."
+   "sector": "UAE business owners and insurance brokers want proof of capability, not slogans: real product screens, fixed AED prices, a clear way in, and control (\"You approve every piece\"). They browse on phones, so pages must be fast, in English and Arabic at one standard.",
+   "attractive": "A lit 3D scene with a real job, such as work passing an approval gate, driven by scroll, with a still fallback (I5, M5). Big type, real product screens full-bleed, one action, Arabic composed right to left. Only palette 10151C and F4F6F8 (S7).",
+   "extraValue": "Make the day-90 goal countable: an event list for form sent and sign-up, with even-handed consent (T4). Add a checklist of page elements, retakes of real product screens, bilingual terms and privacy drafts for the owner to decide, and a poster-first speed budget."
   }
  ],
  "drafts": [
   {
-   "headline": "Fixed Price. Approved.",
-   "message": "Smart software runs the work at fixed AED prices; nothing publishes until you approve every piece.",
-   "leadBelief": "UAE owners weighing agencies, freelancers and DIY tools buy when AED prices are fixed and release stays in their hands.",
-   "centralIdea": "An architectural daylight workshop where a lit 3D precision release latch holds real work until the owner approves it, contrasting fixed-AED smart software and UAE broker software against opaque retainers and DIY tools.",
+   "headline": "Fixed AED certainty.",
+   "message": "Skip opaque retainers and DIY guesswork: smart software builds the work at fixed AED prices, and nothing ships without your sign-off.",
+   "leadBelief": "UAE owners drop agencies, freelancers, and DIY tools the moment they see transparent fixed-AED orders and real operational screens before paying.",
+   "centralIdea": "An optical weighing beam in three.js contrasts heavy agency guesswork against calibrated fixed-AED precision: one sculpted dark-ink instrument rotating with scroll to expose exact order totals, setup files, and Dubai software.",
    "layout": [
-    "Release Latch Hero",
-    "Retainer vs Fixed-AED Ledger",
-    "Returned Piece Inspection Stage",
-    "MubinFlow - Marketing Scope Rail",
-    "MubinFlow - Insurance Brokers Desk",
-    "Six UAE Sector Monoliths",
-    "Direct Start and DET Licence Plate"
+    "Calibrated Beam Stage",
+    "Fixed-AED Ledger Strip",
+    "Marketing Order & Setup Plane",
+    "Operator Precision Cutaway",
+    "Insurance Brokers Demo Stage",
+    "Six-Sector Monolith Index",
+    "Direct Entry & DET Plate"
    ],
    "palette": [
-    "F4F6F8",
-    "E3E8EE",
-    "BCC6D2",
-    "475B73",
-    "1E2733",
-    "10151C"
+    "10151C",
+    "18202B",
+    "2A3647",
+    "8C99AB",
+    "DCE2E9",
+    "F4F6F8"
    ],
-   "lookAndFeel": "Crisp F4F6F8 mineral daylight ground (60%) with 10151C machined slate ink (30%) and 475B73 steel action accents (10%), written in OKLCH tokens. Fine paper grain, directional studio rim shadows, zero rounded cards or pill buttons, and tabular AED figures aligned on an asymmetric editorial rail.",
+   "lookAndFeel": "Machined dark-ink slate (#10151C) with fine mineral grain and crisp off-white (#F4F6F8) editorial plates. Zero rounded SaaS cards, pill buttons, or purple gradients; sharp hairline rules, directional rim lighting on brushed dark metal, and equal right-to-left Arabic architectural balance.",
    "type": {
-    "families": "Neue Haas Grotesk Display and IBM Plex Mono; IBM Plex Sans Arabic for Modern Standard Arabic",
-    "scale": "Display clamp(3.5rem, 9vw, 9.5rem) at -0.04em tracking; 1rem body; 0.75rem tabular-nums metadata; larger zero-tracked Arabic"
+    "families": "Neue Haas Grotesk Display & IBM Plex Mono (EN); IBM Plex Sans Arabic (AR)",
+    "scale": "Clamp 3.5rem-9.5rem tight display (-0.04em), 1rem body, 0.75rem tabular-nums metadata; 0 tracking in Arabic"
    },
-   "heroTreatment": "Edge-to-edge 10151C headline paints in HTML before WebGL loads over a designed still poster. Behind it, a lit Three.js anodized-slate release latch holds an actual returned piece in tension; one sharp rectangular primary action invites visitors to start MubinFlow - Marketing or jump to Insurance Brokers.",
+   "heroTreatment": "Asymmetric full-bleed WebGL stage: a lit dark-metal precision balance locks level under a sharp rim light as the 3-word display headline sits bottom-left in #F4F6F8. One rectangular sharp-edged action opens Marketing sign-up; poster image renders first paint in under two seconds.",
    "suite": {
     "live": [
      "MubinFlow - Marketing",
@@ -174,64 +180,65 @@
      "Facilities Management",
      "Factories"
     ],
-    "how": "Two open machined bays display MubinFlow - Marketing (published AED tiers and direct sign-up) and MubinFlow - Insurance Brokers (client records, renewals, quotations, claims and Book a demo). Six closed slate monoliths carry only the six coming UAE sector names, with no dates, prices or promises."
+    "how": "The two live systems command full-bleed interactive stages—Marketing with fixed AED checkout entry, Insurance Brokers with a Book a demo trigger—while the six coming-soon UAE sectors stand below as six unlinked engraved metal spines showing names only, zero dates or promises."
    },
-   "productAndWork": "Full-bleed frameless captures of client-piece-returned, client-plan and checkout-order sit directly on the daylight canvas with no mock browser chrome. Visitors scrub the approval release step on real screens while the Example bakery badge stays clearly marked so sample data never masquerades as client results.",
-   "motion": "Lenis and CSS scroll-driven timelines drive the 3D latch rotation and three-plane parallax using transform and opacity only—no GSAP. Split-text masks reveal English lines and whole Arabic words. Prefers-reduced-motion disables smooth scroll and freezes the lit latch poster in one clean still.",
+   "productAndWork": "DOM-to-WebGL planes display checkout-order (fixed AED 1,500 to 8,000 lines, no VAT line), client-setup-files, operator-first-shot, and operator-costs with clear Example tags. Visitors scrub between client order certainty and internal smart-agent cost discipline without fake browser frames.",
+   "motion": "Lenis and CSS scroll-driven timelines rotate the lit 3D balance across three Z-planes using transform and opacity only—no GSAP. Spring-lerped pointer rim light shifts across metal edges; prefers-reduced-motion freezes the canvas onto a high-contrast lit still.",
    "statement": "S5",
    "shows": "product",
    "screenIds": [
-    "client-piece-returned",
-    "client-plan",
+    "operator-first-shot",
+    "client-setup-files",
+    "operator-costs",
     "checkout-order"
    ],
    "sampleLabelled": true,
-   "pagePicturePrompt": "Daylight editorial site in F4F6F8 and 10151C: huge grotesque type over a lit 3D slate release latch, frameless AED product screens, six monoliths.",
+   "pagePicturePrompt": "Editorial dark-ink #10151C web page, lit 3D brushed-metal balance beam, huge #F4F6F8 type, frameless AED order screens marked Example, Dubai DET footer.",
    "logo": "mubinflow-wordmark-ink.svg",
    "cites": [
-    "L1",
     "L2",
+    "L3",
     "D1",
-    "D3",
     "D4",
-    "I5",
+    "S7",
     "T1",
-    "G2",
+    "T5",
     "G10",
     "G18",
     "G26",
+    "G31",
     "G43"
    ],
    "id": "gemini-creative-director-1",
    "drafter": "gemini-creative-director"
   },
   {
-   "headline": "Two Live. Fixed Terms.",
-   "message": "Move from live UAE product screens to fixed-AED checkout or a broker demo in one fast bilingual scroll.",
-   "leadBelief": "Phone and desktop visitors act when the first frame and the contact band lock together at sub-second speed in both scripts.",
-   "centralIdea": "A nocturnal 10151C slate optical turret designed right-to-left and phone-first: scroll rotates a lit glass prism across DOM-synced product viewports and six sealed sector chambers straight into the checkout and demo band.",
+   "headline": "Approve every single piece.",
+   "message": "One Dubai house builds dedicated smart software per UAE sector: inspect your returned work in the client room before anything goes public.",
+   "leadBelief": "A software house proves its capability by putting visitors straight inside the client approval room rather than asking them to trust slogans.",
+   "centralIdea": "An architectural daylight atrium in #F4F6F8 where a three.js glass-and-ink shutter gate physically parts on scroll only when the visitor triggers sign-off—revealing the live client workspace and the UAE sector house register.",
    "layout": [
-    "Optical Turret First Screen",
-    "Live Marketing Checkout Track",
-    "Paid Order and Invoice Proof",
-    "Insurance Brokers Demo Stage",
-    "Six Sealed Sector Chambers",
-    "Earning Band and DET Footer"
+    "Approval Shutter Atrium",
+    "Returned Piece Sign-Off Desk",
+    "Live Client Room Panorama",
+    "Insurance Brokers Briefing Desk",
+    "UAE Sector House Register",
+    "Dubai DET Licence Colophon"
    ],
    "palette": [
-    "10151C",
-    "18202B",
-    "273445",
-    "5B7696",
-    "CED7E0",
-    "F4F6F8"
+    "F4F6F8",
+    "E5E9EE",
+    "C7D0DA",
+    "526071",
+    "1D2530",
+    "10151C"
    ],
-   "lookAndFeel": "Deep 10151C brushed-slate ground (60%) with 18202B structural plates (30%) and luminous F4F6F8 editorial type plus 5B7696 active edges (10%). Physical glass refraction, hairline 01/06 chapter rail, difference-blended minimal header, and full right-to-left Modern Standard Arabic geometry.",
+   "lookAndFeel": "Daylit architectural off-white (#F4F6F8) ground with deep ink (#10151C) monumental typography and frosted refractive glass shutters. Tactile paper grain, razor-sharp 1px tinted borders, zero floating blobs or rounded widget boxes, designed simultaneously in English and Modern Standard Arabic.",
    "type": {
-    "families": "Syne and Geist Mono for English; Readex Pro and IBM Plex Sans Arabic for Modern Standard Arabic",
-    "scale": "Display clamp(3.5rem, 8.5vw, 9rem) line-height 0.95; 1.05rem body at 4.5:1+ contrast; 0.75rem uppercase Latin rail"
+    "families": "PP Editorial New & Suisse Int'l (EN); Readex Pro & Amiri (AR)",
+    "scale": "Clamp 3.75rem-10rem display (-0.03em, 0.94 leading), 1.0625rem text, 0.75rem chapter index; unclipped RTL Arabic"
    },
-   "heroTreatment": "Designed for 390px phone and 1440px desktop alike: crisp F4F6F8 HTML headline and static prism poster paint first for sub-two-second LCP, then a Three.js MeshPhysicalMaterial glass turret wakes under rim light, framing live product geometry and a rectangular direct-entry action with nothing covering it.",
+   "heroTreatment": "High-key #F4F6F8 canvas split by a physically lit three.js refracting ink-glass gate holding client-piece-returned (marked Example). Oversized #10151C headline spans edge-to-edge; dragging or clicking the physical gate latch previews approval, beside one crisp action to start Marketing.",
    "suite": {
     "live": [
      "MubinFlow - Marketing",
@@ -245,143 +252,68 @@
      "Facilities Management",
      "Factories"
     ],
-    "how": "Rotating the turret indexes two illuminated live chambers—MubinFlow - Marketing with fixed AED packages from AED 800 to 8,000 and MubinFlow - Insurance Brokers with a Book a demo trigger—followed by six frosted chambers etched by name only for the coming UAE sectors, leading into the demo form."
+    "how": "Structured as an architectural house directory: two expanded live wings—MubinFlow - Marketing (direct sign-up and fixed AED tiers) and MubinFlow - Insurance Brokers (Book a demo)—above a clean six-line typographic colophon naming the six coming-soon sectors with no dates or claims."
    },
-   "productAndWork": "DOM-to-WebGL planes sync signup-details, client-setup-platforms, client-orders-paid and invoice (invoice number cropped, Example label visible) via ResizeObserver without layout thrashing. Real HTML images remain in the DOM so blocked-WebGL and reduced-motion states keep full product evidence intact.",
-   "motion": "One frame-rate-independent rAF lerp loop and Motion view timelines drive the prism turret, paused off-screen via IntersectionObserver. View Transitions handle bilingual EN/AR switching without white flash or canvas reload, and prefers-reduced-motion locks every chapter as an unblurred still.",
-   "statement": "S8",
+   "productAndWork": "Full-bleed unframed stages present client-piece-returned, client-home, client-setup-platforms, and client-orders-paid, every sample explicitly badged Example. Visitors interactively toggle approval on a returned piece and read real paid AED service lines with zero invented results.",
+   "motion": "Theatre.js and native scroll-timeline drive the 3D refractive shutter opening and multi-plane chapter pins without layout thrashing or GSAP. Split-line masked kinetic reveals (word-level in Arabic) settle cleanly, with an instant static atrium composition for prefers-reduced-motion.",
+   "statement": "S1",
    "shows": "product",
    "screenIds": [
-    "signup-details",
-    "client-setup-platforms",
+    "client-home",
     "client-orders-paid",
-    "invoice"
+    "client-piece-returned",
+    "client-setup-platforms"
    ],
    "sampleLabelled": true,
-   "pagePicturePrompt": "Dark 10151C architectural site: F4F6F8 type over a lit 3D glass prism turret refracting frameless UAE software screens into a sharp contact band.",
+   "pagePicturePrompt": "Crisp off-white #F4F6F8 architectural site, 3D ink-glass approval shutter, massive #10151C type, full-bleed client screens badged Example, RTL/EN parity.",
    "logo": "mubinflow-wordmark-ink.svg",
    "cites": [
-    "L3",
-    "L8",
+    "L1",
+    "L4",
     "M4",
     "M5",
+    "C3",
+    "C5",
     "C6",
-    "T5",
-    "D5",
-    "G9",
+    "D3",
+    "G2",
     "G20",
-    "G31",
-    "G48",
-    "G49"
+    "G22",
+    "G48"
    ],
    "id": "gemini-creative-director-2",
    "drafter": "gemini-creative-director"
   },
   {
-   "headline": "Priced before you ask",
-   "message": "Every MubinFlow service has a fixed AED price, shown before you speak to anyone.",
-   "leadBelief": "An owner trusts a firm that names its price first, and distrusts one that hides it behind a call.",
-   "centralIdea": "The page is a lit price wall. Each service is an engraved plate with its fixed AED price, and scrolling turns a plate into the real checkout for it.",
-   "layout": [
-    "Hero price wall",
-    "Fixed-price promise",
-    "Plate rail: services",
-    "Checkout tiers on screen",
-    "Order and invoice proof",
-    "You approve every piece",
-    "Insurance Brokers demo",
-    "Six coming sectors",
-    "Licence and company line",
-    "Start Marketing"
-   ],
-   "palette": [
-    "10151C",
-    "F4F6F8",
-    "2A3441",
-    "5B6676",
-    "C9D0D8",
-    "E3E8ED"
-   ],
-   "lookAndFeel": "Light matt paper-and-stone ground in F4F6F8 with deep ink 10151C type. Prices are cut into plates with a soft emboss and one light from the upper left. Calm, exact, expensive.",
-   "type": {
-    "families": "Fraunces display serif italic, Inter text, Noto Naskh Arabic and IBM Plex Sans Arabic",
-    "scale": "Headline at least 6 times body; AED figures at hero scale; mono for the monthly and one-off labels"
-   },
-   "heroTreatment": "A lit WebGL wall of matt stone plates. The 5,000 and 8,000 AED social plates stand forward and the rest recede. One start action. The poster still carries the same wall.",
-   "suite": {
-    "live": [
-     "MubinFlow - Marketing",
-     "MubinFlow - Insurance Brokers"
-    ],
-    "coming": [
-     "Projects Management",
-     "Legal",
-     "F&B",
-     "Event Management",
-     "Facilities Management",
-     "Factories"
-    ],
-    "how": "Marketing is the large plate with its prices. Insurance Brokers is a second large plate with a demo action. The six coming sectors are small name-only plates with no text, date or price."
-   },
-   "productAndWork": "Real checkout-tiers, checkout-order and invoice screens fill the width and are cropped close, with the Example label visible. The invoice number is cropped. No invented clients or results.",
-   "motion": "Scroll lifts one plate at a time toward the camera and the plate becomes its screen. Hover tilts a plate under the light. Reduced motion shows the still wall. Poster first, with a skip.",
-   "statement": "S6",
-   "shows": "output",
-   "screenIds": [
-    "checkout-tiers",
-    "checkout-order",
-    "invoice"
-   ],
-   "sampleLabelled": true,
-   "pagePicturePrompt": "Full landing page, light matt stone ground F4F6F8, deep ink 10151C type. A wall of engraved plates with large AED prices under soft upper-left light. Below it, close crops of a checkout tier screen and an invoice marked Example. Then a broker demo plate, six small name-only plates and a quiet licence footer. Editorial serif display, no people, no pure white.",
-   "logo": "mubinflow-wordmark-ink.svg",
-   "cites": [
-    "L1",
-    "L2",
-    "L3",
-    "D2",
-    "D4",
-    "I5",
-    "M5",
-    "T5",
-    "S7",
-    "C3",
-    "C7"
-   ],
-   "id": "claude-sonnet-1",
-   "drafter": "claude-sonnet"
-  },
-  {
    "headline": "Nothing leaves unapproved",
-   "message": "Smart software does the work. You approve every piece before it goes out.",
-   "leadBelief": "Owners fear automated work going out without their say. Control, shown working, persuades them more than speed.",
-   "centralIdea": "A lit 3D approval gate. Finished pieces glide to it in the dark and pass only when a hand approves. Beyond the gate stand the eight MubinFlow systems.",
+   "message": "Smart software does the work; you approve every piece before it goes out.",
+   "leadBelief": "An owner buys control first: automation is welcome only when their say comes before anything is sent.",
+   "centralIdea": "One lit matt-ink slab is the approval gate. Work waits in front of it and only passes when the visitor presses it, and scroll moves the camera through.",
    "layout": [
-    "Hero approval gate",
-    "You approve every piece",
-    "Piece returned for approval",
-    "Waiting, then your questions",
-    "Gate scrub: try approving",
-    "Insurance Brokers demo",
-    "Six sector doorways",
-    "Fixed prices pointer",
-    "Licence and company line",
-    "Start Marketing"
+    "Gate hero",
+    "Waiting piece",
+    "Questions answered",
+    "Plan shown",
+    "Fixed price ledger",
+    "Insurance Brokers",
+    "Six coming names",
+    "Licence line",
+    "Contact action"
    ],
    "palette": [
     "10151C",
     "F4F6F8",
     "1B2430",
-    "3A4656",
-    "8C97A5",
-    "D5DBE2"
+    "2C3747",
+    "8D97A5",
+    "C9D0D9"
    ],
-   "lookAndFeel": "Dark ink 10151C room with one warm-white light from F4F6F8 raking across a glass-and-metal gate. Deep shadow on one side, a clear light side on the other. Quiet and controlled.",
+   "lookAndFeel": "Dark, tactile and quiet: matt-embossed ink with one cool key light, fine grain, hairline edges. No cards, no glow. It reads as a machine room with a door.",
    "type": {
-    "families": "Instrument Serif display, Space Grotesk text, Space Mono labels, Noto Kufi Arabic for display, Noto Naskh Arabic for text",
-    "scale": "Headline at least 5 times body; sentence case; mono for step labels; Arabic at matching size and weight"
+    "families": "Display serif with italic touch; humanist sans text; Arabic Naskh-style display and text face",
+    "scale": "Headline at least 5x body; italic only on one word per page; Arabic matched in size and weight"
    },
-   "heroTreatment": "A real-time lit gate with finished pieces in front of it. Pointer movement parts the light. Type sits in the first paint, and the poster shows the gate half open.",
+   "heroTreatment": "Full-bleed WebGL gate lit from the left, a small work piece waiting before it, headline over the canvas in real HTML text and one large Approve action. Poster first; still under reduced motion.",
    "suite": {
     "live": [
      "MubinFlow - Marketing",
@@ -395,67 +327,141 @@
      "Facilities Management",
      "Factories"
     ],
-    "how": "Marketing is the gate the visitor approves through. Insurance Brokers is the first doorway beyond it, with a demo action. The six coming sectors are dim doorways with names only."
+    "how": "Two live products are two doors in the gate wall, each with its own action. Six coming names sit as plain engraved lettering, with no dates, text or promises."
    },
-   "productAndWork": "Real client-piece-returned, client-waiting and client-questions screens sit full-bleed in the gate path with Example kept visible. No browser frames, dashboards or invented results.",
-   "motion": "Scroll moves the camera along the gate path. A drag or tap scrub approves a piece and the gate opens. Reduced motion shows three stills. A visible pause control and a skip are present.",
-   "statement": "S1",
+   "productAndWork": "Real screens (labelled Example) are laid full-bleed in depth, passing through the gate as scroll moves: operator-home, operator-health, client-questions, client-plan. No window frames.",
+   "motion": "Scroll drives camera and gate; one pinned scrub shows a piece held, then released. Lenis on this page only. Reduced motion gives a designed still per section; no custom cursor.",
+   "statement": "S2",
    "shows": "product",
    "screenIds": [
-    "client-piece-returned",
-    "client-waiting",
-    "client-questions"
+    "operator-home",
+    "operator-health",
+    "client-questions",
+    "client-plan"
    ],
    "sampleLabelled": true,
-   "pagePicturePrompt": "Full landing page in a dark ink 10151C room. A lit glass-and-metal gate with a light side and a shade side, finished pieces gliding toward it. Next, full-bleed product screens of a returned piece and a waiting state marked Example. Then a broker demo doorway and six dim name-only doorways. Large serif type, no people, no pure black.",
+   "pagePicturePrompt": "Website landing page, deep ink 10151C ground, a lit matt-embossed slab gate in 3D with soft shadow and cool left key light, a small screen panel waiting before it, huge serif headline Nothing leaves unapproved, off-white F4F6F8 type, fine grain, real product screens full-bleed below, six engraved names, no cards",
    "logo": "mubinflow-wordmark-ink.svg",
    "cites": [
+    "L1",
     "L2",
     "L5",
     "I5",
-    "I7",
-    "D1",
-    "D5",
     "M1",
     "M5",
-    "T5",
+    "S7",
+    "C7",
+    "G18",
+    "G22"
+   ],
+   "id": "claude-sonnet-1",
+   "drafter": "claude-sonnet"
+  },
+  {
+   "headline": "One licence, eight systems",
+   "message": "A family of UAE business systems from one Dubai company, two live now, prices fixed and shown.",
+   "leadBelief": "A visitor trusts a firm that shows its whole make-up plainly: real product, fixed prices, a licence line and no hype.",
+   "centralIdea": "The page is a printed register of systems set in huge editorial type; each entry opens, on scroll, into its real product screens.",
+   "layout": [
+    "Register hero",
+    "Marketing entry",
+    "Client file",
+    "Sign-up step",
+    "Orders and standing",
+    "Fixed AED prices",
+    "Insurance Brokers entry",
+    "Six coming names",
+    "Licence plate",
+    "Contact action"
+   ],
+   "palette": [
+    "10151C",
+    "F4F6F8",
+    "222B38",
+    "4A5668",
+    "A3ACB8",
+    "DDE2E8"
+   ],
+   "lookAndFeel": "Editorial and paper-like: off-white F4F6F8 ground with ink slabs, big offset type, ruled lines, grain. Close crops and scale shifts, not boxes. Calm, exact, expensive.",
+   "type": {
+    "families": "High-contrast serif display with mono for numbers; grotesque text; Arabic display and text face from one family",
+    "scale": "Oversized wordmark-scale headline, body one fifth; mono for prices; Arabic composed right to left"
+   },
+   "heroTreatment": "Type-led first screen: the huge headline, the numbered register rows in HTML, one lit 3D ink stamp turning slowly beside it, and a Start action. Text paints first, scene loads after.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "One long register: live entries open wide with screens and an action; coming entries stay one ruled line each, name only, no text beneath."
+   },
+   "productAndWork": "Four real screens (Example marked) cropped close and full-bleed, one per entry: operator-client, sign-up, operator-orders, operator-standing. No window chrome, no invented figures.",
+   "motion": "Rows pin and open on scroll with transform and clip-path; the stamp turns with scroll. Reduced motion shows a still stamp and static rows. Pause control on any loop.",
+   "statement": "S7",
+   "shows": "product",
+   "screenIds": [
+    "operator-client",
+    "sign-up",
+    "operator-orders",
+    "operator-standing"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Website landing page, warm off-white F4F6F8 ground with ink 10151C slabs, huge serif headline One licence, eight systems, ruled register rows, a lit 3D ink stamp with soft shadow, real product screens cropped full-bleed, mono prices, grain, no cards",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L1",
+    "L3",
+    "L4",
+    "I5",
     "S7",
     "C3",
-    "C6"
+    "C7",
+    "G1",
+    "G2",
+    "G43"
    ],
    "id": "claude-sonnet-2",
    "drafter": "claude-sonnet"
   },
   {
-   "headline": "Nothing ships unapproved",
-   "message": "Smart software drafts the work, and you approve every piece before it goes out.",
-   "leadBelief": "An owner will hand over marketing only if no piece can go out without their yes.",
-   "centralIdea": "A lit 3D gate stands in the dark. Each piece of work glides to it and waits for the owner's yes before it moves on.",
+   "headline": "Priced before you ask",
+   "message": "Every MubinFlow price is fixed, written down and visible before you say a word.",
+   "leadBelief": "An owner trusts a firm more when the price, the order and the invoice can be read before any call.",
+   "centralIdea": "The page is one lit ledger slab: a fixed AED price, the order, the invoice and the wait. Each price becomes a step before any conversation.",
    "layout": [
-    "Hero gate scene",
-    "The owner's yes",
-    "Piece returned",
-    "Questions answered",
-    "Plan on the table",
-    "Fixed AED prices",
-    "Insurance Brokers demo",
+    "Hero slab",
+    "Price ledger",
+    "Order and invoice",
+    "Waiting for you",
+    "Approve gate",
+    "Insurance Brokers",
     "Six coming",
-    "Licence plate and start"
+    "Arabic mirror",
+    "Licence plate",
+    "Start action"
    ],
    "palette": [
     "10151C",
     "F4F6F8",
-    "1E2733",
-    "2E3A49",
-    "8D99A8",
-    "C8D0D9"
+    "1C2430",
+    "2B3645",
+    "8D98A6",
+    "C9D0D8"
    ],
-   "lookAndFeel": "Matt charcoal ink with one cool light side and a shade side. Grain on every ground. Large calm type. Hairline edges, no cards, no glass blur.",
+   "lookAndFeel": "Matt ink stone lit from the upper left with one soft shadow side. Off-white engraved type, fine grain, hairline rules, no cards, no gradients, no glow.",
    "type": {
-    "families": "Display serif with italic touches, a plain text sans, a matching Arabic naskh face",
-    "scale": "Headline at least 5 times body. Mono dates. Arabic set at the same size and weight."
+    "families": "A tall grotesque display, a quiet text face, a mono for amounts, and a real Arabic naskh/kufi pairing",
+    "scale": "Display 9rem to 14rem, body 1.125rem, mono 0.875rem; Arabic matched in weight and size"
    },
-   "heroTreatment": "A lit matt gate in 3D fills the first screen, with one piece of work waiting at it. The headline sits over it as real text. One large start action. A still poster shows first.",
+   "heroTreatment": "Text first. Headline, one line and one start action sit over a lit 3D slab whose face carries the real tiers screen; a poster stands in until the scene loads.",
    "suite": {
     "live": [
      "MubinFlow - Marketing",
@@ -469,91 +475,604 @@
      "Facilities Management",
      "Factories"
     ],
-    "how": "The two live products are lit objects on the path past the gate. The six coming names stand as unlit monoliths with a name only. No dates and no descriptions."
+    "how": "Two live products are large slabs with an action each. The six coming names are small engraved lines with no dates, prices or descriptions."
    },
-   "productAndWork": "Real Marketing screens fill the full width as the piece passes through the gate. Each is marked Example. The screens are never shown as client results. Insurance Brokers is shown by name with a Book a demo action.",
-   "motion": "Scroll moves the camera along the gate path, with Lenis on this page only. Reduced motion shows stills. A poster covers phones with no WebGL. No GSAP.",
-   "statement": "S10",
-   "shows": "output",
+   "productAndWork": "Four real example screens run full-bleed in order: tiers, invoice, waiting, payment. Each carries an Example mark. No window frames, no invented results.",
+   "motion": "Scroll tilts the slab through four faces, one per screen. Lenis on this page only. Reduced motion shows four still faces. Transforms and opacity only; no GSAP.",
+   "statement": "S8",
+   "shows": "product",
    "screenIds": [
-    "client-piece-returned",
-    "client-plan",
-    "client-questions",
-    "client-waiting"
+    "checkout-tiers",
+    "invoice",
+    "client-waiting",
+    "checkout-hosted-payment"
    ],
    "sampleLabelled": true,
-   "pagePicturePrompt": "Full landing page, dark charcoal 10151C ground with grain. A lit matt 3D gate in cool off-white light. Real Example product screens glide past it. Large serif headline, Arabic version right to left. No people, no cards, no purple.",
+   "pagePicturePrompt": "Full landing page: matt ink 10151C ground, a lit stone slab with off-white engraved type, real example payment screens full-bleed, six small engraved names, soft one-sided light, fine grain, no cards, no gradients.",
    "logo": "mubinflow-wordmark-ink.svg",
    "cites": [
-    "L2",
     "L1",
-    "D1",
+    "L2",
+    "L5",
     "D4",
-    "I5",
     "G10",
     "G18",
+    "G22",
     "G26",
-    "M5",
-    "T5",
-    "C7"
+    "S7",
+    "C3",
+    "I5",
+    "M5"
    ],
    "id": "claude-sonnet-web-1",
    "drafter": "claude-sonnet-web"
-  }
- ],
- "dropped": [
+  },
   {
+   "headline": "Open the back office",
+   "message": "Walk through the rooms where the work is planned, ordered and checked, before you hire us.",
+   "leadBelief": "A firm proves it is capable by letting a buyer see how its work is run, not by describing it.",
+   "centralIdea": "One continuous walk through MubinFlow's own rooms: sign in, strategy, orders, figures. The visitor sees the work being run and concludes the firm is capable.",
+   "layout": [
+    "Hero door",
+    "Sign in",
+    "Strategy room",
+    "Orders floor",
+    "Figures wall",
+    "You approve",
+    "Insurance Brokers",
+    "Six coming",
+    "Licence plate",
+    "Start action"
+   ],
+   "palette": [
+    "10151C",
+    "F4F6F8",
+    "222B38",
+    "3A4656",
+    "A5AFBB",
+    "DDE2E8"
+   ],
+   "lookAndFeel": "Light-and-shade architecture: ink corridors and off-white walls, hard window light, paper grain, tight tracked type. Rooms are scenes, never rounded boxes.",
+   "type": {
+    "families": "A high-contrast editorial serif display with italic, a neutral sans text face, and a matching Arabic serif-leaning naskh",
+    "scale": "Display 8rem to 16rem italic, text 1.125rem, captions 0.8125rem; Arabic set to match"
+   },
+   "heroTreatment": "Text first. Headline and one start action over a lit corridor with a door ajar. The doorway shows the real sign-in screen. A still poster loads first.",
+   "suite": {
+    "live": [
+     "MubinFlow - Marketing",
+     "MubinFlow - Insurance Brokers"
+    ],
+    "coming": [
+     "Projects Management",
+     "Legal",
+     "F&B",
+     "Event Management",
+     "Facilities Management",
+     "Factories"
+    ],
+    "how": "The two live products are rooms you can enter, each with its own action. The six coming sectors are closed doors, named by plaque only, with no dates or detail."
+   },
+   "productAndWork": "Real example screens fill each room edge to edge: sign-in, strategy document, orders, figures. All are marked Example, with no chrome, no invented clients, no claimed results.",
+   "motion": "Scroll moves a camera down the corridor, one room per screen, with depth parallax. Reduced motion gives five stills. Phone gets a poster loop with a pause control.",
+   "statement": "S3",
+   "shows": "product",
+   "screenIds": [
+    "client-orders",
+    "sign-in",
+    "operator-client-strategy-doc",
+    "client-figures"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Full landing page: lit architectural corridor in ink 10151C and off-white, hard window light, real example product screens filling each room, serif italic display, six closed doors with name plaques, paper grain.",
+   "logo": "mubinflow-wordmark-ink.svg",
+   "cites": [
+    "L2",
+    "L3",
+    "L7",
+    "D1",
+    "D2",
+    "G18",
+    "G23",
+    "G25",
+    "G43",
+    "C3",
+    "S7",
+    "M5"
+   ],
    "id": "claude-sonnet-web-2",
-   "drafter": "claude-sonnet-web",
-   "why": "G37 is not an item of the core"
+   "drafter": "claude-sonnet-web"
   }
  ],
+ "dropped": [],
  "reviews": [
   {
    "member": "gemini-creative-director",
    "backs": [
-    "claude-sonnet-1",
-    "gemini-creative-director-1",
     "gemini-creative-director-2",
+    "claude-sonnet-web-2",
+    "gemini-creative-director-1",
     "claude-sonnet-2",
-    "claude-sonnet-web-1"
+    "claude-sonnet-web-1",
+    "claude-sonnet-1"
    ],
-   "comment": "D2 leads with the sharpest UAE commercial hook: an engraved AED price wall turning directly into real checkout proof. D4 pairs daylight precision hardware with fixed-price versus retainer clarity, while D5 adds a fast, RTL-first glass turret syncing onboarding and paid-order screens; both should use sentence-case headlines (S4). D3 outranks D1 with interactive approval scrubbing. Because D1 duplicates D3's dark gate belief and puts client-piece-returned in a third draft, D1 should pivot its metaphor and screens."
+   "comment": "D4, D6, D5, D3 and D2 form our strongest five-design set: five distinct beliefs, statements and 3D spatial metaphors spanning daylit refractive architecture, a back-office corridor walk, a machined weighing beam, an editorial systems register and a tilting stone price ledger, with zero shared screens. D1 ranks sixth because its approval-gate metaphor overlaps D4 and its dark slab echoes D2. Watch D3 against S4: keep register rows unnumbered unless they represent true sequential steps."
   },
   {
    "member": "claude-sonnet",
    "backs": [
     "claude-sonnet-1",
-    "gemini-creative-director-1",
-    "gemini-creative-director-2",
+    "claude-sonnet-web-2",
+    "claude-sonnet-2",
     "claude-sonnet-web-1",
-    "claude-sonnet-2"
+    "gemini-creative-director-2",
+    "gemini-creative-director-1"
    ],
-   "comment": "D2 is the most distinct: a price wall that turns into the real checkout, and it is bold and right for UAE owners. D4 is a daylight latch that sets fixed AED prices against retainers. D5 is a phone-first, right-to-left turret. D1 and D3 share the same approval-gate belief, so the council should keep only one. D1 is cleaner and D3 is the weaker overlap. I did not open the pack files, and no draft uses 'AI' in its headline or message."
+   "comment": "D1 leads: a tactile approval gate is bold, clear and right for owners who want control. D6 (back-office walk) and D3 (editorial register) differ fully in idea and screens. D2 (price ledger) completes the five. D4 repeats D1's approval-gate belief, and D5 repeats D2's fixed-price belief, so they are the spares. D5 also shows operator-costs, which is risky. No screen is used more than once. I did not open the pack files, so no item ids are checked."
   },
   {
    "member": "claude-sonnet-web",
    "backs": [
     "claude-sonnet-1",
-    "gemini-creative-director-2",
+    "claude-sonnet-web-2",
+    "claude-sonnet-web-1",
     "claude-sonnet-2",
     "gemini-creative-director-1",
-    "claude-sonnet-web-1"
+    "gemini-creative-director-2"
    ],
-   "comment": "D2 is the boldest and most distinct: the price wall is a belief no other draft shares, and it shows real checkout screens. D5 comes next with a phone-first, right-to-left turret and a live-product belief. D3 has the strongest interactive approval scrub. D4 puts the approval idea in a daylight setting with a competitor contrast. D1 is last because it duplicates D3's gate. D1, D3 and D4 share the approval belief, so the set should keep only one or two of them. I did not open the pack files, so I cited no item ids."
+   "comment": "Six drafts, so all are backed. D1, D6, D2 and D3 are four distinct ideas: an approval gate, a walk through the back office, a price ledger, and a printed register. D5's weighing beam is also distinct, but it sets itself against agencies, and its price range needs a source check. D4 shares D1's approval belief, so it is last and the weakest keep. D1 is the boldest. D2 and D3 have tidy, honest proof."
   }
  ],
- "picks": [],
- "elapsedMs": 151823,
+ "picks": [
+  {
+   "draft": {
+    "headline": "Open the back office",
+    "message": "Walk through the rooms where the work is planned, ordered and checked, before you hire us.",
+    "leadBelief": "A firm proves it is capable by letting a buyer see how its work is run, not by describing it.",
+    "centralIdea": "One continuous walk through MubinFlow's own rooms: sign in, strategy, orders, figures. The visitor sees the work being run and concludes the firm is capable.",
+    "layout": [
+     "Hero door",
+     "Sign in",
+     "Strategy room",
+     "Orders floor",
+     "Figures wall",
+     "You approve",
+     "Insurance Brokers",
+     "Six coming",
+     "Licence plate",
+     "Start action"
+    ],
+    "palette": [
+     "10151C",
+     "F4F6F8",
+     "222B38",
+     "3A4656",
+     "A5AFBB",
+     "DDE2E8"
+    ],
+    "lookAndFeel": "Light-and-shade architecture: ink corridors and off-white walls, hard window light, paper grain, tight tracked type. Rooms are scenes, never rounded boxes.",
+    "type": {
+     "families": "A high-contrast editorial serif display with italic, a neutral sans text face, and a matching Arabic serif-leaning naskh",
+     "scale": "Display 8rem to 16rem italic, text 1.125rem, captions 0.8125rem; Arabic set to match"
+    },
+    "heroTreatment": "Text first. Headline and one start action over a lit corridor with a door ajar. The doorway shows the real sign-in screen. A still poster loads first.",
+    "suite": {
+     "live": [
+      "MubinFlow - Marketing",
+      "MubinFlow - Insurance Brokers"
+     ],
+     "coming": [
+      "Projects Management",
+      "Legal",
+      "F&B",
+      "Event Management",
+      "Facilities Management",
+      "Factories"
+     ],
+     "how": "The two live products are rooms you can enter, each with its own action. The six coming sectors are closed doors, named by plaque only, with no dates or detail."
+    },
+    "productAndWork": "Real example screens fill each room edge to edge: sign-in, strategy document, orders, figures. All are marked Example, with no chrome, no invented clients, no claimed results.",
+    "motion": "Scroll moves a camera down the corridor, one room per screen, with depth parallax. Reduced motion gives five stills. Phone gets a poster loop with a pause control.",
+    "statement": "S3",
+    "shows": "product",
+    "screenIds": [
+     "client-orders",
+     "sign-in",
+     "operator-client-strategy-doc",
+     "client-figures"
+    ],
+    "sampleLabelled": true,
+    "pagePicturePrompt": "Full landing page: lit architectural corridor in ink 10151C and off-white, hard window light, real example product screens filling each room, serif italic display, six closed doors with name plaques, paper grain.",
+    "logo": "mubinflow-wordmark-ink.svg",
+    "cites": [
+     "L2",
+     "L3",
+     "L7",
+     "D1",
+     "D2",
+     "G18",
+     "G23",
+     "G25",
+     "G43",
+     "C3",
+     "S7",
+     "M5"
+    ],
+    "id": "claude-sonnet-web-2",
+    "drafter": "claude-sonnet-web"
+   },
+   "backers": [
+    "gemini-creative-director",
+    "claude-sonnet"
+   ]
+  },
+  {
+   "draft": {
+    "headline": "Nothing leaves unapproved",
+    "message": "Smart software does the work; you approve every piece before it goes out.",
+    "leadBelief": "An owner buys control first: automation is welcome only when their say comes before anything is sent.",
+    "centralIdea": "One lit matt-ink slab is the approval gate. Work waits in front of it and only passes when the visitor presses it, and scroll moves the camera through.",
+    "layout": [
+     "Gate hero",
+     "Waiting piece",
+     "Questions answered",
+     "Plan shown",
+     "Fixed price ledger",
+     "Insurance Brokers",
+     "Six coming names",
+     "Licence line",
+     "Contact action"
+    ],
+    "palette": [
+     "10151C",
+     "F4F6F8",
+     "1B2430",
+     "2C3747",
+     "8D97A5",
+     "C9D0D9"
+    ],
+    "lookAndFeel": "Dark, tactile and quiet: matt-embossed ink with one cool key light, fine grain, hairline edges. No cards, no glow. It reads as a machine room with a door.",
+    "type": {
+     "families": "Display serif with italic touch; humanist sans text; Arabic Naskh-style display and text face",
+     "scale": "Headline at least 5x body; italic only on one word per page; Arabic matched in size and weight"
+    },
+    "heroTreatment": "Full-bleed WebGL gate lit from the left, a small work piece waiting before it, headline over the canvas in real HTML text and one large Approve action. Poster first; still under reduced motion.",
+    "suite": {
+     "live": [
+      "MubinFlow - Marketing",
+      "MubinFlow - Insurance Brokers"
+     ],
+     "coming": [
+      "Projects Management",
+      "Legal",
+      "F&B",
+      "Event Management",
+      "Facilities Management",
+      "Factories"
+     ],
+     "how": "Two live products are two doors in the gate wall, each with its own action. Six coming names sit as plain engraved lettering, with no dates, text or promises."
+    },
+    "productAndWork": "Real screens (labelled Example) are laid full-bleed in depth, passing through the gate as scroll moves: operator-home, operator-health, client-questions, client-plan. No window frames.",
+    "motion": "Scroll drives camera and gate; one pinned scrub shows a piece held, then released. Lenis on this page only. Reduced motion gives a designed still per section; no custom cursor.",
+    "statement": "S2",
+    "shows": "product",
+    "screenIds": [
+     "operator-home",
+     "operator-health",
+     "client-questions",
+     "client-plan"
+    ],
+    "sampleLabelled": true,
+    "pagePicturePrompt": "Website landing page, deep ink 10151C ground, a lit matt-embossed slab gate in 3D with soft shadow and cool left key light, a small screen panel waiting before it, huge serif headline Nothing leaves unapproved, off-white F4F6F8 type, fine grain, real product screens full-bleed below, six engraved names, no cards",
+    "logo": "mubinflow-wordmark-ink.svg",
+    "cites": [
+     "L1",
+     "L2",
+     "L5",
+     "I5",
+     "M1",
+     "M5",
+     "S7",
+     "C7",
+     "G18",
+     "G22"
+    ],
+    "id": "claude-sonnet-1",
+    "drafter": "claude-sonnet"
+   },
+   "backers": [
+    "gemini-creative-director",
+    "claude-sonnet-web"
+   ]
+  },
+  {
+   "draft": {
+    "headline": "One licence, eight systems",
+    "message": "A family of UAE business systems from one Dubai company, two live now, prices fixed and shown.",
+    "leadBelief": "A visitor trusts a firm that shows its whole make-up plainly: real product, fixed prices, a licence line and no hype.",
+    "centralIdea": "The page is a printed register of systems set in huge editorial type; each entry opens, on scroll, into its real product screens.",
+    "layout": [
+     "Register hero",
+     "Marketing entry",
+     "Client file",
+     "Sign-up step",
+     "Orders and standing",
+     "Fixed AED prices",
+     "Insurance Brokers entry",
+     "Six coming names",
+     "Licence plate",
+     "Contact action"
+    ],
+    "palette": [
+     "10151C",
+     "F4F6F8",
+     "222B38",
+     "4A5668",
+     "A3ACB8",
+     "DDE2E8"
+    ],
+    "lookAndFeel": "Editorial and paper-like: off-white F4F6F8 ground with ink slabs, big offset type, ruled lines, grain. Close crops and scale shifts, not boxes. Calm, exact, expensive.",
+    "type": {
+     "families": "High-contrast serif display with mono for numbers; grotesque text; Arabic display and text face from one family",
+     "scale": "Oversized wordmark-scale headline, body one fifth; mono for prices; Arabic composed right to left"
+    },
+    "heroTreatment": "Type-led first screen: the huge headline, the numbered register rows in HTML, one lit 3D ink stamp turning slowly beside it, and a Start action. Text paints first, scene loads after.",
+    "suite": {
+     "live": [
+      "MubinFlow - Marketing",
+      "MubinFlow - Insurance Brokers"
+     ],
+     "coming": [
+      "Projects Management",
+      "Legal",
+      "F&B",
+      "Event Management",
+      "Facilities Management",
+      "Factories"
+     ],
+     "how": "One long register: live entries open wide with screens and an action; coming entries stay one ruled line each, name only, no text beneath."
+    },
+    "productAndWork": "Four real screens (Example marked) cropped close and full-bleed, one per entry: operator-client, sign-up, operator-orders, operator-standing. No window chrome, no invented figures.",
+    "motion": "Rows pin and open on scroll with transform and clip-path; the stamp turns with scroll. Reduced motion shows a still stamp and static rows. Pause control on any loop.",
+    "statement": "S7",
+    "shows": "product",
+    "screenIds": [
+     "operator-client",
+     "sign-up",
+     "operator-orders",
+     "operator-standing"
+    ],
+    "sampleLabelled": true,
+    "pagePicturePrompt": "Website landing page, warm off-white F4F6F8 ground with ink 10151C slabs, huge serif headline One licence, eight systems, ruled register rows, a lit 3D ink stamp with soft shadow, real product screens cropped full-bleed, mono prices, grain, no cards",
+    "logo": "mubinflow-wordmark-ink.svg",
+    "cites": [
+     "L1",
+     "L3",
+     "L4",
+     "I5",
+     "S7",
+     "C3",
+     "C7",
+     "G1",
+     "G2",
+     "G43"
+    ],
+    "id": "claude-sonnet-2",
+    "drafter": "claude-sonnet"
+   },
+   "backers": [
+    "gemini-creative-director",
+    "claude-sonnet-web"
+   ]
+  },
+  {
+   "draft": {
+    "headline": "Priced before you ask",
+    "message": "Every MubinFlow price is fixed, written down and visible before you say a word.",
+    "leadBelief": "An owner trusts a firm more when the price, the order and the invoice can be read before any call.",
+    "centralIdea": "The page is one lit ledger slab: a fixed AED price, the order, the invoice and the wait. Each price becomes a step before any conversation.",
+    "layout": [
+     "Hero slab",
+     "Price ledger",
+     "Order and invoice",
+     "Waiting for you",
+     "Approve gate",
+     "Insurance Brokers",
+     "Six coming",
+     "Arabic mirror",
+     "Licence plate",
+     "Start action"
+    ],
+    "palette": [
+     "10151C",
+     "F4F6F8",
+     "1C2430",
+     "2B3645",
+     "8D98A6",
+     "C9D0D8"
+    ],
+    "lookAndFeel": "Matt ink stone lit from the upper left with one soft shadow side. Off-white engraved type, fine grain, hairline rules, no cards, no gradients, no glow.",
+    "type": {
+     "families": "A tall grotesque display, a quiet text face, a mono for amounts, and a real Arabic naskh/kufi pairing",
+     "scale": "Display 9rem to 14rem, body 1.125rem, mono 0.875rem; Arabic matched in weight and size"
+    },
+    "heroTreatment": "Text first. Headline, one line and one start action sit over a lit 3D slab whose face carries the real tiers screen; a poster stands in until the scene loads.",
+    "suite": {
+     "live": [
+      "MubinFlow - Marketing",
+      "MubinFlow - Insurance Brokers"
+     ],
+     "coming": [
+      "Projects Management",
+      "Legal",
+      "F&B",
+      "Event Management",
+      "Facilities Management",
+      "Factories"
+     ],
+     "how": "Two live products are large slabs with an action each. The six coming names are small engraved lines with no dates, prices or descriptions."
+    },
+    "productAndWork": "Four real example screens run full-bleed in order: tiers, invoice, waiting, payment. Each carries an Example mark. No window frames, no invented results.",
+    "motion": "Scroll tilts the slab through four faces, one per screen. Lenis on this page only. Reduced motion shows four still faces. Transforms and opacity only; no GSAP.",
+    "statement": "S8",
+    "shows": "product",
+    "screenIds": [
+     "checkout-tiers",
+     "invoice",
+     "client-waiting",
+     "checkout-hosted-payment"
+    ],
+    "sampleLabelled": true,
+    "pagePicturePrompt": "Full landing page: matt ink 10151C ground, a lit stone slab with off-white engraved type, real example payment screens full-bleed, six small engraved names, soft one-sided light, fine grain, no cards, no gradients.",
+    "logo": "mubinflow-wordmark-ink.svg",
+    "cites": [
+     "L1",
+     "L2",
+     "L5",
+     "D4",
+     "G10",
+     "G18",
+     "G22",
+     "G26",
+     "S7",
+     "C3",
+     "I5",
+     "M5"
+    ],
+    "id": "claude-sonnet-web-1",
+    "drafter": "claude-sonnet-web"
+   },
+   "backers": [
+    "gemini-creative-director",
+    "claude-sonnet"
+   ]
+  },
+  {
+   "draft": {
+    "headline": "Fixed AED certainty.",
+    "message": "Skip opaque retainers and DIY guesswork: smart software builds the work at fixed AED prices, and nothing ships without your sign-off.",
+    "leadBelief": "UAE owners drop agencies, freelancers, and DIY tools the moment they see transparent fixed-AED orders and real operational screens before paying.",
+    "centralIdea": "An optical weighing beam in three.js contrasts heavy agency guesswork against calibrated fixed-AED precision: one sculpted dark-ink instrument rotating with scroll to expose exact order totals, setup files, and Dubai software.",
+    "layout": [
+     "Calibrated Beam Stage",
+     "Fixed-AED Ledger Strip",
+     "Marketing Order & Setup Plane",
+     "Operator Precision Cutaway",
+     "Insurance Brokers Demo Stage",
+     "Six-Sector Monolith Index",
+     "Direct Entry & DET Plate"
+    ],
+    "palette": [
+     "10151C",
+     "18202B",
+     "2A3647",
+     "8C99AB",
+     "DCE2E9",
+     "F4F6F8"
+    ],
+    "lookAndFeel": "Machined dark-ink slate (#10151C) with fine mineral grain and crisp off-white (#F4F6F8) editorial plates. Zero rounded SaaS cards, pill buttons, or purple gradients; sharp hairline rules, directional rim lighting on brushed dark metal, and equal right-to-left Arabic architectural balance.",
+    "type": {
+     "families": "Neue Haas Grotesk Display & IBM Plex Mono (EN); IBM Plex Sans Arabic (AR)",
+     "scale": "Clamp 3.5rem-9.5rem tight display (-0.04em), 1rem body, 0.75rem tabular-nums metadata; 0 tracking in Arabic"
+    },
+    "heroTreatment": "Asymmetric full-bleed WebGL stage: a lit dark-metal precision balance locks level under a sharp rim light as the 3-word display headline sits bottom-left in #F4F6F8. One rectangular sharp-edged action opens Marketing sign-up; poster image renders first paint in under two seconds.",
+    "suite": {
+     "live": [
+      "MubinFlow - Marketing",
+      "MubinFlow - Insurance Brokers"
+     ],
+     "coming": [
+      "Projects Management",
+      "Legal",
+      "F&B",
+      "Event Management",
+      "Facilities Management",
+      "Factories"
+     ],
+     "how": "The two live systems command full-bleed interactive stages—Marketing with fixed AED checkout entry, Insurance Brokers with a Book a demo trigger—while the six coming-soon UAE sectors stand below as six unlinked engraved metal spines showing names only, zero dates or promises."
+    },
+    "productAndWork": "DOM-to-WebGL planes display checkout-order (fixed AED 1,500 to 8,000 lines, no VAT line), client-setup-files, operator-first-shot, and operator-costs with clear Example tags. Visitors scrub between client order certainty and internal smart-agent cost discipline without fake browser frames.",
+    "motion": "Lenis and CSS scroll-driven timelines rotate the lit 3D balance across three Z-planes using transform and opacity only—no GSAP. Spring-lerped pointer rim light shifts across metal edges; prefers-reduced-motion freezes the canvas onto a high-contrast lit still.",
+    "statement": "S5",
+    "shows": "product",
+    "screenIds": [
+     "operator-first-shot",
+     "client-setup-files",
+     "operator-costs",
+     "checkout-order"
+    ],
+    "sampleLabelled": true,
+    "pagePicturePrompt": "Editorial dark-ink #10151C web page, lit 3D brushed-metal balance beam, huge #F4F6F8 type, frameless AED order screens marked Example, Dubai DET footer.",
+    "logo": "mubinflow-wordmark-ink.svg",
+    "cites": [
+     "L2",
+     "L3",
+     "D1",
+     "D4",
+     "S7",
+     "T1",
+     "T5",
+     "G10",
+     "G18",
+     "G26",
+     "G31",
+     "G43"
+    ],
+    "id": "gemini-creative-director-1",
+    "drafter": "gemini-creative-director"
+   },
+   "backers": [
+    "claude-sonnet",
+    "claude-sonnet-web"
+   ]
+  }
+ ],
+ "bench": {
+  "judges": [
+   {
+    "member": "gemini-creative-director",
+    "verdict": "council",
+    "why": "Set X offers five complete, bold, and genuinely distinct concepts—a back-office walkthrough, an interactive approval gate, an editorial licence register, a four-faced ledger slab, and a precision weighing beam—each tightly anchored to real UAE business concerns like fixed AED pricing, governance, and human sign-off. Set Y is severely truncated mid-sentence on every entry, and what little appears leans heavily on generic SaaS tropes like glowing cores, carousels, and floating glass cards rather than grounded commercial conviction."
+   },
+   {
+    "member": "claude-sonnet",
+    "verdict": "council",
+    "why": "Set X is truncated: each concept is a single cut-off sentence, so it shows only a glimmer of an idea and nothing about the business, interaction, or how the pages differ. Its five concepts (core, campus, app dock, multiverse, prism) also cluster around floating glass or app-card visuals and generic 'unified suite' language, so they read as variations on one theme. Set Y is fully developed and bold. Each concept has a distinct central metaphor (a walkthrough corridor, an approval gate, a printed register with a stamp, a priced ledger slab, a weighing beam), and each commits to a specific scroll"
+   },
+   {
+    "member": "claude-sonnet-web",
+    "verdict": "council",
+    "why": "Set X gives five complete, buildable concepts, each with a clear hook, first-screen layout, scroll behaviour, reduced-motion fallback and audience line. They are bold (a walkable back office, an approval gate you press, a printed register with a 3D stamp, a ledger slab, a weighing beam) and clearly different from one another in metaphor and structure. They also fit the business: fixed AED prices, human approval, a Dubai company, and real product screens. Concepts 4 and 5 overlap somewhat on the price-certainty theme. Set Y is truncated, with each entry cut off after a title and a few words, so"
+   }
+  ],
+  "result": "won"
+ },
+ "distinct": {
+  "judge": "gemini-creative-director",
+  "rounds": [
+   {
+    "picks": [
+     "claude-sonnet-web-2",
+     "claude-sonnet-1",
+     "claude-sonnet-2",
+     "claude-sonnet-web-1",
+     "gemini-creative-director-1"
+    ],
+    "pairs": [],
+    "why": "Each concept relies on a distinct spatial metaphor and mechanism: a walk through back-office rooms (1), an interactive approval gate holding back work (2), a typographic register paired with an ink stamp (3), a price-and-invoice ledger tablet (4), and a calibrated weighing balance beam (5)."
+   }
+  ]
+ },
+ "elapsedMs": 164004,
  "targetMs": 120000,
  "limitMs": 300000,
  "withinTarget": false,
  "phaseMs": {
-  "brainstorm": 20852,
-  "draft": 108539,
-  "review": 22427,
-  "distinct": 0,
-  "bench": 0
+  "brainstorm": 35253,
+  "draft": 83934,
+  "review": 22045,
+  "distinct": 16232,
+  "bench": 6531
  },
- "costUsd": 1.1398139999999999
+ "costUsd": 1.1885029999999999
 }

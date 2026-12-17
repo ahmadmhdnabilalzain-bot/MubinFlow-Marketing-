@@ -127,6 +127,10 @@ const faults = [
     file: `${S}/council-assign.ts`,
     from: "pool.slice((n * perMember + k) * each,",
     to: "pool.slice(0 * each," },
+  { id: "F44-gateway-timeout-not-asked-again",
+    file: "packages/media-gen/src/council-member.ts",
+    from: "/HTTP 5\\d\\d/.test(r.message)", to: "false",
+    vt: "tests/council-member.test.ts", cwd: "packages/media-gen" },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",
