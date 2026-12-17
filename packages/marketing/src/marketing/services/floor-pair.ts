@@ -12,6 +12,7 @@ import {
   type MarketingFloorScores as Scores,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
+import { marketingEnsureReferences } from "./references";
 
 /** The points a live piece (no words, no menu, no page) can be judged
  * on; the rest of the ten stay null and are not compared. */
@@ -137,6 +138,7 @@ async function ask(d: MarketingEffectPairDeps, task: string,
 /** Judges one pair and returns the filed verdict. */
 export async function marketingEffectPairJudge(d: MarketingEffectPairDeps,
   i: MarketingEffectPairInput): Promise<MarketingEffectPairVerdict> {
+  marketingEnsureReferences({ pack: ["creative-director"] });
   const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
   const by = { ours: i.ours, rival: i.theirs };
   const files = { A: by[order[0]!].map((f, n) => blind("A", n, f)),

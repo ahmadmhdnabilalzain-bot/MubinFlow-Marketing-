@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -53,8 +54,9 @@ export function parseArgs(argv) {
   return a;
 }
 
-async function main(argv) {
+export async function main(argv) {
   const a = parseArgs(argv);
+  await ensureReferences({ pack: ['creative-director'] });
   process.env.MF_JOBS_ROOT ??= J('lab/w-effects-beat/jobs');
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');

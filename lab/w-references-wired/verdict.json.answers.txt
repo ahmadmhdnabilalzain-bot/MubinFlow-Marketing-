@@ -1,0 +1,8 @@
+--- claude-opus-5-5, USD 0.3210076
+```json
+{"A": {"type": 6, "colour": 6, "layout": 7, "imagery": 6, "clarity": 8, "navigation": 7, "copy": 7, "icons": 6, "texture": 5, "forms": null, "originality": 4}, "B": {"type": 5, "colour": 4, "layout": 4, "imagery": 4, "clarity": 8, "navigation": 6, "copy": 3, "icons": 5, "texture": 3, "forms": 5, "originality": 2}, "C": {"type": 7, "colour": 8, "layout": 7, "imagery": 8, "clarity": 2, "navigation": null, "copy": 5, "icons": null, "texture": 8, "forms": null, "originality": 5}, "D": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 8, "copy": 8, "icons": 7, "texture": 7, "forms": null, "originality": 7}}
+```
+--- claude-opus-5-5, USD 0.5939116
+```json
+{"A": {"type": 6, "colour": 7, "layout": 6, "imagery": 7, "clarity": 7, "navigation": 6, "copy": 4, "icons": 4, "texture": 5, "forms": null, "originality": 5}, "B": {"type": 7, "colour": 7, "layout": 7, "imagery": 8, "clarity": 3, "navigation": null, "copy": 6, "icons": null, "texture": 8, "forms": null, "originality": 4}, "C": {"type": 5, "colour": 5, "layout": 4, "imagery": 6, "clarity": 6, "navigation": 5, "copy": 3, "icons": 5, "texture": 3, "forms": null, "originality": 3}, "D": {"type": 5, "colour": 6, "layout": 6, "imagery": 7, "clarity": 5, "navigation": 6, "copy": 3, "icons": 5, "texture": 6, "forms": null, "originality": 4}}
+```

@@ -16,6 +16,7 @@ import {
   type MarketingVisualEvidence,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
+import { marketingEnsureReferences } from "./references";
 
 export type MarketingVisualJudgeDeps = {
   /** The judge seat: one call, metered by the caller. */
@@ -127,8 +128,15 @@ const low = (a: number | null, b: number | null) => a === null ? b
 /** Judges ours beside every reference of its kind that has pictures. */
 export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   i: MarketingVisualJudgeInput): Promise<MarketingVisualVerdict> {
+  marketingEnsureReferences({ pack: ["creative-director"],
+    guidelines: true, evidence: true });
   const st = marketingVisualState(i.kind, i.evidence, i.unreachable);
   const ids = st.judge;
+  const bare = ids.filter((id) => (i.pictures[id] ?? []).length === 0);
+  if (bare.length > 0) {
+    throw new Error("references missing: pictures of "
+      + `${bare.join(", ")} were not given to the judge`);
+  }
   if (ids.length === 0) throw new Error("floor judge: no reference of "
     + `${i.kind} has pictures (org/visual-evidence.json): capture them, `
     + "or the lead marks them unreachable; nothing is judged");
