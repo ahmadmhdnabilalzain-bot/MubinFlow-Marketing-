@@ -1,12 +1,17 @@
 // Spec to email-builder document. Alignment is logical ("start" is the
 // right edge in Arabic), so the same spec reads correctly both ways.
 import type { TReaderDocument } from "@usewaypoint/email-builder";
-import type { Block, EmailParsed, Leaf } from "./spec";
+import type { Block, EmailParsed, Leaf, Premium } from "./spec";
 import type { Tokens } from "./tokens";
+import { ctxOf } from "./parts";
+import { feature, header, hero, quote, stats } from "./premium";
+import { footer as footerHtml } from "./footer";
 
 type Doc = Record<string, unknown>;
 type Align = "left" | "center" | "right";
 const PAD = { top: 8, bottom: 8, right: 24, left: 24 };
+const PREMIUM = { header, hero, feature, stats, quote };
+const FLUSH = { top: 0, bottom: 0, right: 0, left: 0 };
 
 export function compile(e: EmailParsed, t: Tokens): TReaderDocument {
   const rtl = e.lang === "ar";
@@ -30,7 +35,7 @@ export function compile(e: EmailParsed, t: Tokens): TReaderDocument {
           style: style({ color: t.primary }) });
       case "text":
         return add("Text", { props: { text: b.text },
-          style: style({ color: t.ink }) });
+          style: style({ color: t.ink, fontSize: 17 }) });
       case "button": {
         const bg = b.tone === "accent" ? t.accent : t.primary;
         return add("Button", { props: { text: b.text, url: b.url,
@@ -50,10 +55,15 @@ export function compile(e: EmailParsed, t: Tokens): TReaderDocument {
         return add("Spacer", { props: { height: b.height } });
     }
   };
+  const ctx = ctxOf(t, rtl);
+  const raw = (html: string): string => add("Html", {
+    props: { contents: html }, style: { padding: FLUSH } });
+  const premium = (b: Premium): string => raw(PREMIUM[b.type](ctx, b as never));
   const block = (b: Block): string => {
     if (b.type === "columns") return columns(b.columns);
-    if (b.type === "footer") return footer(b);
-    return leaf(b);
+    if (b.type === "footer") return raw(footerHtml(ctx, b));
+    if (b.type in PREMIUM) return premium(b as Premium);
+    return leaf(b as Leaf);
   };
   const columns = (cols: Leaf[][]): string => {
     const ids = cols.map((c) => ({ childrenIds: c.map(leaf) }));
@@ -61,18 +71,6 @@ export function compile(e: EmailParsed, t: Tokens): TReaderDocument {
     return add("ColumnsContainer", { props: {
       columnsCount: cols.length, columnsGap: 16,
       columns: [a, b, c ?? { childrenIds: [] }] }, style: {} });
-  };
-  const footer = (b: Extract<Block, { type: "footer" }>): string => {
-    const style = { padding: PAD, textAlign: side("center"),
-      color: t.ink, fontSize: 12 };
-    const rule = add("Divider", { props: { lineColor: t.paper,
-      lineHeight: 1 }, style: { padding: PAD } });
-    const body = add("Text", { props: { text: b.text }, style });
-    const link = add("Text", { props: { markdown: true,
-      text: `[${rtl ? "إلغاء الاشتراك" : "Unsubscribe"}](${b.unsubscribe})` },
-    style });
-    return add("Container", { style: {},
-      props: { childrenIds: [rule, body, link] } });
   };
   const children = e.blocks.map(block);
   doc["root"] = { type: "EmailLayout", data: {
