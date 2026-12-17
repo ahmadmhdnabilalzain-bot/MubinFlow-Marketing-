@@ -1,0 +1,312 @@
+{
+ "url": "https://horizonx.so/shaders/lensed-einstein-lens",
+ "family": "shaders",
+ "slug": "lensed-einstein-lens",
+ "status": 200,
+ "data": {
+  "title": "Lensed Einstein Lens: Animated WebGL Wave Shader | HorizonX",
+  "h1": [
+   "Lensed Einstein Lens"
+  ],
+  "description": "Lensed Einstein Lens: animated WebGL wave shader background. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Active Palette Stops",
+    "min": 1,
+    "max": 7,
+    "step": "1",
+    "value": "5",
+    "group": "Colors"
+   },
+   {
+    "label": "Eigenmode Chladni / Wave Frequency",
+    "min": 0.4,
+    "max": 6,
+    "step": "0.05",
+    "value": "2.15",
+    "group": "Look"
+   },
+   {
+    "label": "Amplitude & Gravitational Mass",
+    "min": 0.1,
+    "max": 3,
+    "step": "0.02",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Secondary Wave Coupling",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Nodal Line & Filament Sharpness",
+    "min": 0.3,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Kelvin-Helmholtz & Phase Evolution",
+    "min": 0.05,
+    "max": 2,
+    "step": "0.02",
+    "value": "0.49",
+    "group": "Look"
+   },
+   {
+    "label": "Dipole & Relativistic Deflection",
+    "min": 0,
+    "max": 4,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "Look"
+   },
+   {
+    "label": "Standing-Wave Crest Width",
+    "min": 0.2,
+    "max": 2.5,
+    "step": "0.02",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Oscilloscope & Caustic Brilliance",
+    "min": 0,
+    "max": 2,
+    "step": "0.02",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Photon Ring & Nodal Rim",
+    "min": 0,
+    "max": 2,
+    "step": "0.02",
+    "value": "0.66",
+    "group": "Look"
+   },
+   {
+    "label": "Relativistic Spectral Red/Blue Shift",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.02",
+    "value": "0",
+    "group": "Look"
+   },
+   {
+    "label": "Grain Amount (Fine Grain Mix)",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.28",
+    "group": "Look"
+   },
+   {
+    "label": "Animation Velocity",
+    "min": 0,
+    "max": 3,
+    "step": "0.02",
+    "value": "0.78",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch shader",
+    "options": [
+     "Dust Vortex",
+     "Pixel Beams",
+     "Melting Grains",
+     "Halftone Orbit",
+     "Radial Spectrum",
+     "Halo Drift",
+     "Iridescent Flow",
+     "Iridescent Petal",
+     "Floating Glass",
+     "Color Eclipse",
+     "Phosphor Flow",
+     "Stripe Gradient",
+     "Shader R",
+     "Gradient Dots",
+     "Abalone Nacre Shell",
+     "Chroma Phase Ribbons",
+     "Holographic Aurora Sheet",
+     "Prism Laser Foil",
+     "Rainbow Diffraction Grooves",
+     "Soap Film Interference",
+     "Spectral Caustic Weave",
+     "Alabaster Cyan Lagoon",
+     "Amethyst Slate Canopy",
+     "Bamboo Jade Canopy",
+     "Borealis Teal Dome",
+     "Burnished Bronze Silk",
+     "Cassini Sky Aquamarine",
+     "Celadon Sea Veil",
+     "Cerulean Cobalt Vermilion",
+     "Chartreuse Aqua Wave",
+     "Cinnabar Flame Silk",
+     "Citrine Gold Plume",
+     "Cobalt Solar Silk",
+     "Electric Emerald Vortex",
+     "Flamingo Coral Wave",
+     "Glacial Sapphire Silk",
+     "Hyperion Scarlet Silk",
+     "Jade Moss Silk",
+     "Kinetic Fuchsia Silk",
+     "Luminous Jade Silk",
+     "Magnetar Prussian Silk",
+     "Mirage Indigo Orchid",
+     "Opaline Violet Swell",
+     "Orion Citrine Silk",
+     "Pacific Turquoise Reef",
+     "Periwinkle Rose Cloud",
+     "Phosphor Cobalt Ribbon",
+     "Prism Pearl Canopy",
+     "Rose Sage Ribbon",
+     "Solar Cobalt Wave",
+     "Terracotta Flame Silk",
+     "Tourmaline Teal Aurora",
+     "Violet Iris Glass",
+     "Vortex Chartreuse Mist",
+     "Arctic Cerulean Aurora",
+     "Cobalt Electric Ribbon",
+     "Crimson Amaranth Vortex",
+     "Deep Cyan Lagoon",
+     "Magenta Rose Jet",
+     "Midnight Indigo Flare",
+     "Molten Gold Horizon",
+     "Porcelain Azure Swell",
+     "Prism Plum Champagne",
+     "Sakura Orchid Wave",
+     "Solstice Copper Dawn",
+     "Sunset Coral Swirl",
+     "Verdigris Mint Lagoon",
+     "Warm Amber Silk",
+     "Wisteria Mist Sunburst",
+     "Zephyr Cyan Vortex",
+     "Cobalt Magenta Prism",
+     "Deep Trench Dawn",
+     "Horizon Arc Cobalt",
+     "Horizon Sunset Arc",
+     "Indigo Floor Horizon",
+     "Magma Ridge Wave",
+     "Nordic Slate Wave",
+     "Orchid Limb Glow",
+     "Scarlet Satin Wave",
+     "Sunset Thermal Crown"
+    ],
+    "value": "lensed-einstein-lens"
+   }
+  ],
+  "radios": {
+   "editor-edges": [
+    "on",
+    "off"
+   ],
+   "editor-grainEnabled": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Color 1",
+    "value": "#080616"
+   },
+   {
+    "type": "color",
+    "label": "Color 2",
+    "value": "#482abc"
+   },
+   {
+    "type": "color",
+    "label": "Color 3",
+    "value": "#e44430"
+   },
+   {
+    "type": "color",
+    "label": "Color 4",
+    "value": "#ffb240"
+   },
+   {
+    "type": "color",
+    "label": "Color 5",
+    "value": "#fff8e8"
+   },
+   {
+    "type": "color",
+    "label": "Acoustic & Vacuum Chamber Base",
+    "value": "#080616"
+   }
+  ],
+  "buttons": [
+   "Particles · 5",
+   "Gradients · 89",
+   "Lines · 19",
+   "Ripples · 1",
+   "Waves · 21",
+   "Light · 29",
+   "Dither & Print · 60",
+   "Glass & Metal · 27",
+   "Copy Prompt",
+   "MCP",
+   "Export MP4",
+   "Colors",
+   "Look",
+   "Shape 11",
+   "Relief 4",
+   "Transform 9",
+   "Grade 8",
+   "Camera 6",
+   "Warp 6",
+   "Effects 6",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export MP4"
+  ],
+  "stacks": [
+   "MP4",
+   "React"
+  ],
+  "canvases": 1,
+  "videos": 7,
+  "audios": 0,
+  "svgs": 38,
+  "headings": [],
+  "intro": "Lensed Einstein Lens",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 43.768,
+  "hover": 49.603,
+  "click": 44.104,
+  "drag": 42.242,
+  "scroll": 25.116
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": []
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:10:09.979Z"
+}
