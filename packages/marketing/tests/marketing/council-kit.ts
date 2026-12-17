@@ -51,7 +51,7 @@ export const input: MarketingCouncilInput = {
 };
 
 export type Script = {
-  vendor?: string; backs?: (labels: string[]) => string[];
+  vendor?: string; model?: string; backs?: (labels: string[]) => string[];
   bench?: "council" | "reference" | "tie"; ms?: number;
   fail?: "draft" | "review"; headline?: (n: number) => string | undefined;
   costUsd?: number; hang?: boolean; tick?: () => void;
@@ -130,7 +130,8 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
   if (a.phase === "brainstorm") return JSON.stringify({
     sector: `sector ${id}`, attractive: `attractive ${id}`,
     extraValue: `value ${id}`,
-    core: s.noCore ? "none" : core.hash.slice(0, 16) });
+    core: s.noCore ? "none" : /\bid ([0-9a-f]{16})/.exec(a.prompt)?.[1]
+      ?? core.hash.slice(0, 16) });
   if (a.phase === "draft" && a.prompt.includes("Refill round")) {
     const no = 11 + 10 * refillCalls++;
     return JSON.stringify({ concepts: given(a.prompt).map((_, k) =>
@@ -170,7 +171,7 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
 export function member(id: string, s: Script = {}): MarketingCouncilMember
   & { calls: MarketingCouncilAsk[] } {
   const calls: MarketingCouncilAsk[] = [];
-  return { id, calls, vendor: s.vendor ?? id, model: `${id}-model`,
+  return { id, calls, vendor: s.vendor ?? id, model: s.model ?? `${id}-model`,
     ...(s.reads === undefined ? {} : { readsPacks: s.reads }),
     async ask(a) {
       calls.push(a);

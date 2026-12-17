@@ -5,6 +5,7 @@ import {
   MARKETING_COUNCIL_LIMIT_MS, type MarketingCouncilPhase,
   type MarketingCouncilSeat,
 } from "@payroll/contract";
+import { seenBy } from "./council-arabic";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
@@ -16,6 +17,8 @@ export type CouncilRun = {
   members: MarketingCouncilMember[]; now: () => number;
   rng: () => number; limitMs: number; start: number;
   ctl: AbortController;
+  /** The input held Arabic script: a Gemini seat is told it is left out. */
+  arabic: boolean;
   seats: Map<string, Seat>;
   /** The core hash each member has said back, and the pack files each
    * has read. */
@@ -31,7 +34,7 @@ export function startRun(members: MarketingCouncilMember[],
     MARKETING_COUNCIL_LIMIT_MS);
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
-    start: now(), ctl: new AbortController(),
+    start: now(), ctl: new AbortController(), arabic: false,
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
       model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
@@ -75,8 +78,9 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
       || [only].flat().includes(m.id))).map(async (member) => {
     const m0 = r.now();
     try {
-      const a = await Promise.race([member.ask({ phase, system,
-        prompt: prompt(member), signal: r.ctl.signal }),
+      const seen = seenBy(member, r.arabic, system, prompt(member));
+      const a = await Promise.race([member.ask({ phase, ...seen,
+        signal: r.ctl.signal }),
       late(r.ctl.signal)]);
       spend(r, member.id, a);
       const files = r.read.get(member.id) ?? new Set<string>();
