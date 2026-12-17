@@ -686,5 +686,20 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: a one-off spend approval, not a code rule (4ob)"
+  },
+  {
+    "id": "4oc",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off spend approval, not a code rule (4oc)"
+  },
+  {
+    "id": "4od",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ]
   }
 ]
