@@ -11,6 +11,7 @@ import {
   type MarketingFloorGuideline,
 } from "@payroll/contract";
 import {
+  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
   marketingReadFloorStudy, type MarketingCouncilAsk,
   type MarketingCouncilMember,
 } from "../../src/marketing";
@@ -18,9 +19,9 @@ import {
 const CRAFT = path.resolve(__dirname,
   "../../../../skills/web-developer/library/craft");
 const REPO = path.resolve(__dirname, "../../../..");
-/** The creative director's model, as org/runtime.json names it. */
-export const WRITER_MODEL: string = JSON.parse(readFileSync(
-  path.join(REPO, "org/runtime.json"), "utf8")).models["creative-director"];
+/** The writer's and the checker's models (LEDGER 4mu). */
+export const WRITER_MODEL: string = MARKETING_FLOOR_WRITER_MODEL;
+export const CHECKER_MODEL: string = MARKETING_FLOOR_CHECKER_MODEL;
 export const FLOOR = "skills/web-developer/library/floor";
 
 /** A root holding the floor: type.md, art.md and added/three-d.md. */
@@ -92,9 +93,9 @@ export function seat(vendor: string, model: string,
 }
 
 export const writerOn = (say: Parameters<typeof seat>[2]) =>
-  seat("google", WRITER_MODEL, say);
+  seat("anthropic", WRITER_MODEL, say);
 export const checkerOn = (say: Parameters<typeof seat>[2]) =>
-  seat("anthropic", "claude-sonnet-5-5", say);
+  seat("anthropic", CHECKER_MODEL, say);
 
 /** Verdicts for every id in the guidelines the prompt carries: all ok,
  * except those named in `refuse` (id to reason). */

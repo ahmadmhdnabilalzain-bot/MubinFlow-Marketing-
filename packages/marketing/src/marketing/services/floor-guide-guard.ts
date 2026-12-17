@@ -58,14 +58,14 @@ export function floorPlan(s: MarketingFloorStudy,
     why: [], base: { general: [], sectors: [] } }), L.patchMax)];
 }
 
-/** Calls whose expected answer would end past the relay's limit. */
+/** Calls whose expected answer would end past a call's time. */
 export function floorTimeoutProblems(plan: FloorCall[]): string[] {
   const max = marketingFloorMaxOut();
   return plan.filter((c) => c.expectOut > max || c.limit > max).map((c) =>
     `${c.name}: an answer of about ${c.expectOut} tokens takes `
     + `${Math.round(c.expectOut / L.tokensPerSecond)} s at `
-    + `${L.tokensPerSecond} a second; the relay gives up at `
-    + `${L.relayMs / 1000} s. Split it`);
+    + `${L.tokensPerSecond} a second; a call is given `
+    + `${L.callMs / 1000} s. Split it`);
 }
 
 export type FloorPrices = { inUsdPerToken: number;

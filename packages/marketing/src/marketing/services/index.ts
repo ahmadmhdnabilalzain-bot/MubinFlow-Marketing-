@@ -134,7 +134,7 @@ export type {
 } from "./floor-guide";
 export {
   marketingFloorNamedBrand, marketingFloorSeatsRefusal,
-  marketingFloorWriterModel,
+  MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
 } from "./floor-guide-seats";
 export {
   MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSections,

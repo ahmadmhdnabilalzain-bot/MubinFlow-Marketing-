@@ -14,7 +14,8 @@ import {
 } from "@payroll/contract";
 import { floorAnswerLimit, floorExpectOut } from "./floor-guide-limits";
 import {
-  floorGeneralPrompt, floorPromptKey, floorRepairPrompt, floorSectorsPrompt,
+  FLOOR_GENERAL_SHAPE, FLOOR_SECTORS_SHAPE, floorGeneralPrompt,
+  floorPromptKey, floorRepairPrompt, floorSectorsPrompt,
   readFloorGeneralPart, readFloorSectorsPart,
 } from "./floor-guide-prompts";
 import type {
@@ -65,7 +66,8 @@ export type PartsOptions = { batchChars?: number; store?: PartStore;
  * slips in shape, asked once more as a short repair turn. Only an
  * answer that reads is kept. The answer is limited to `limit`. */
 async function part<T>(ask: Ask, o: PartsOptions, prompt: string,
-  limit: number, read: (text: string) => T): Promise<T> {
+  limit: number, shape: string, read: (text: string) => T):
+  Promise<T> {
   const key = floorPromptKey(prompt);
   const kept = o.store?.get(key);
   if (kept !== undefined) {
@@ -79,7 +81,7 @@ async function part<T>(ask: Ask, o: PartsOptions, prompt: string,
   } catch (e) {
     const why = String((e as Error).message);
     o.slip?.(why);
-    const fixed = await ask(floorRepairPrompt(text, why), limit);
+    const fixed = await ask(floorRepairPrompt(text, why, shape), limit);
     const v = read(fixed);
     o.store?.put(key, fixed);
     return v;
@@ -93,25 +95,31 @@ export async function floorDraftInParts(s: MarketingFloorStudy,
   ask: Ask, o: PartsOptions = {}): Promise<string> {
   const general = await part(ask, o, floorGeneralPrompt(s),
     floorAnswerLimit(floorExpectOut(MARKETING_FLOOR_GENERAL_MAX)),
-    readFloorGeneralPart);
+    FLOOR_GENERAL_SHAPE, readFloorGeneralPart);
   const sectors: unknown[] = [];
   for (const b of floorBatches(s, o.batchChars)) {
     sectors.push(...await part(ask, o, floorSectorsPrompt(b, general),
       floorAnswerLimit(floorExpectOut(b.sectors.length
-        * MARKETING_FLOOR_SECTOR_MAX)),
+        * MARKETING_FLOOR_SECTOR_MAX)), FLOOR_SECTORS_SHAPE,
       (t) => readFloorSectorsPart(t, b.sectors)));
   }
   return JSON.stringify({ general, sectors });
 }
 
-/** A folder of kept parts. */
-export const floorPartsDir = (dir: string): PartStore => ({
+/** A folder of kept parts, kept for one writer model. */
+export const floorPartsDir = (dir: string, model: string): PartStore => {
+  // the writer's model is in the name: parts another model wrote are
+  // never reused (LEDGER 4mu)
+  const file = (key: string) => path.join(dir,
+    `${floorPromptKey(`${model}\n${key}`)}.txt`);
+  return {
   get: (key) => {
-    const f = path.join(dir, `${key}.txt`);
+    const f = file(key);
     return existsSync(f) ? readFileSync(f, "utf8") : undefined;
   },
   put: (key, text) => {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(path.join(dir, `${key}.txt`), text);
+    writeFileSync(file(key), text);
   },
-});
+  };
+};

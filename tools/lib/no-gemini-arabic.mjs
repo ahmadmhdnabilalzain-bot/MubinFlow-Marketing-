@@ -154,8 +154,6 @@ export const CD_CALL_SITES = [
   'tools/floor-gate.mjs', 'tools/gemini-review.mjs',
   'tools/concept-bench.mjs', 'packages/media-gen/src/council-member.ts',
   'packages/runner/src/council-members.ts', 'packages/runner/src/runner.ts',
-  // the floor guidelines writer is the creative director (LEDGER 4mj)
-  'tools/floor-guidelines.mjs', 'packages/runner/src/floor-seats.ts',
 ];
 export const GEMINI_PLUMBING = [
   'packages/media-gen/src/gemini-review.ts',

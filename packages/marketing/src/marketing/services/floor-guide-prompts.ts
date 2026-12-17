@@ -64,9 +64,21 @@ const RULES = [
   "(picture, page-capture, film or a measure).",
 ].join(" ");
 
-const SHAPE = '{"general":[{"id":"type-body-size","point":"type",'
-  + '"sentence":"...","sites":["id1","id2"],"check":"page-capture"}],'
-  + '"sectors":[{"sector":"law","guidelines":[{...same shape...}]}]}';
+const GUIDELINE = '{"id":"type-body-size","point":"type",'
+  + '"sentence":"...","sites":["id1","id2"],"check":"page-capture"}';
+
+/** The exact keys of a guideline, read from the schema. */
+const KEYS = "Each guideline has exactly these keys: "
+  + `${Object.keys(MarketingFloorGuideline.shape).join(", ")}. `;
+
+export const FLOOR_GENERAL_SHAPE = `{"general":[${GUIDELINE}]}`;
+export const FLOOR_SECTORS_SHAPE = '{"sectors":[{"sector":"law",'
+  + `"guidelines":[${GUIDELINE}]}]}`;
+export const FLOOR_DRAFT_SHAPE = `{"general":[${GUIDELINE}],`
+  + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}]}`;
+
+export const FLOOR_VERDICT_SHAPE =
+  '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 
 const TODO = "Answer with the JSON object only, in full: ";
 
@@ -75,24 +87,25 @@ export type FloorBack = { draft: string; why: string[];
    * only what it changes, so a long answer does not time out. */
   base?: MarketingFloorDraft };
 
-const PATCH_SHAPE = '{"general":[changed or new guidelines],'
-  + '"sectors":[{"sector":"law","guidelines":[changed or new]}],'
+export const FLOOR_PATCH_SHAPE = `{"general":[${GUIDELINE}],`
+  + `"sectors":[{"sector":"law","guidelines":[${GUIDELINE}]}],`
   + '"drop":["ids to remove"]}';
 
 /** The writer's question; `back` is what the last round refused. */
 export function floorWriterPrompt(s: MarketingFloorStudy,
   back?: FloorBack): string {
   const head = `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}`;
-  if (back === undefined) return `${head}\n\nRound 1: ${TODO}${SHAPE}`;
+  const ask = `${TODO}${KEYS}${FLOOR_DRAFT_SHAPE}`;
+  if (back === undefined) return `${head}\n\nRound 1: ${ask}`;
   const sent = `LAST DRAFT:\n${back.draft}\nSENT BACK:\n${back.why.map(
     (w) => `- ${w}`).join("\n")}\n`;
   return back.base === undefined
     ? `${head}\n\nRound 2: your last draft was sent back. Fix every point `
-      + `and answer with the whole JSON object again.\n${sent}${TODO}${SHAPE}`
+      + `and answer with the whole JSON object again.\n${sent}${ask}`
     : `${head}\n\nRound 2: your last draft was sent back. Answer with `
       + "only the guidelines you change or add (same id replaces; a new id "
       + `adds) and the ids to drop, nothing else.\n${sent}${TODO}`
-      + PATCH_SHAPE;
+      + `${KEYS}${FLOOR_PATCH_SHAPE}`;
 }
 
 /** The general guidelines alone, from the whole study (a draft in
@@ -100,8 +113,7 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
 export function floorGeneralPrompt(s: MarketingFloorStudy): string {
   return `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}\n\n`
     + "Round 1: write only the general guidelines now (the sectors come "
-    + `later). ${TODO}{"general":[{"id":"type-body-size","point":"type",`
-    + '"sentence":"...","sites":["id1","id2"],"check":"page-capture"}]}';
+    + `later). ${TODO}${KEYS}${FLOOR_GENERAL_SHAPE}`;
 }
 
 /** The extra guidelines of some sectors, from their files alone. */
@@ -116,8 +128,8 @@ general: unknown[]): string {
     + `${filesText(b.files)}\n\nGENERAL GUIDELINES ALREADY WRITTEN (do `
     + `not repeat them):\n${list}\n\nRound 1: write only the extra `
     + `guidelines of these sectors: ${b.sectors.join(", ")}. Each rests `
-    + `on sites of its own sector. ${TODO}{"sectors":[{"sector":"law",`
-    + '"guidelines":[{...same shape...}]}]}';
+    + `on sites of its own sector. ${TODO}${KEYS}`
+    + FLOOR_SECTORS_SHAPE;
 }
 
 /** The checker's question: the study of the sites the guidelines cite,
@@ -132,7 +144,7 @@ export function floorCheckBatchPrompt(b: { items: { id: string;
     + `\nRound 3: each item is a guideline and ONE site it cites (id is `
     + "guideline@site). Say whether that site's section backs the "
     + `sentence. Give one verdict for each of ${b.items.length} items: `
-    + 'JSON only: {"verdicts":[{"id":"...","ok":true,"why":"..."}]}. '
+    + `JSON only: ${FLOOR_VERDICT_SHAPE}. `
     + "Refuse (ok false, say why) a vague or unchecked sentence, one the "
     + "site does not back, or one below what the study shows.";
 }
@@ -233,11 +245,13 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
 
 /** A repair turn (LEDGER 4mq): the answer that slipped and what was
  * wrong with it, with no study, so it is a short and cheap call. */
-export function floorRepairPrompt(bad: string, why: string): string {
+export function floorRepairPrompt(bad: string, why: string,
+  shape: string): string {
   return "Your last answer broke the shape asked for. Fix only the shape "
     + "and answer with the whole corrected JSON object, nothing else.\n"
+    + (shape.includes('"sentence"') ? KEYS : "")
     + `WHAT WAS WRONG: ${why.slice(0, 1500)}\nYOUR ANSWER:\n`
-    + `${bad.slice(0, 40_000)}\nRound 2: ${TODO}`;
+    + `${bad.slice(0, 40_000)}\nRound 2: ${TODO}${shape}`;
 }
 
 const Part = z.array(MarketingFloorGuideline).min(1)
