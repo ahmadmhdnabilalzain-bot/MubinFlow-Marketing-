@@ -23,6 +23,10 @@ export const LABELS = {
   hours: { en: "Opening hours", ar: "ساعات العمل" },
   saveContact: { en: "Save contact", ar: "حفظ جهة الاتصال" },
   scanToSave: { en: "Scan to save", ar: "امسح للحفظ" },
+  share: { en: "Share", ar: "مشاركة" },
+  map: { en: "Map", ar: "الخريطة" },
+  mailAct: { en: "Email", ar: "البريد" },
+  webAct: { en: "Website", ar: "الموقع" },
 } as const;
 
 export type LabelId = keyof typeof LABELS;

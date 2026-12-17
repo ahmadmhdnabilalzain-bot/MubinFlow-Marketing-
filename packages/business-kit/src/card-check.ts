@@ -1,10 +1,66 @@
 // Reads the digital card page back: no script or outside fetch, right
 // direction, the save button's vCard is the QR's vCard, and the QR
 // reads back. A page that fails any of this is never written.
-import type { Check } from "@payroll/marketing-brand-kit";
+import { type Check, contrast } from "@payroll/marketing-brand-kit";
+import { PAIRS } from "./card-style";
 import { done } from "./checks";
 import { scanBack } from "./qr";
 import { parseVcard } from "./vcard";
+
+/** Text pairs read back out of the written sheet, light then dark. */
+function contrastBad(name: string, html: string): string[] {
+  const css = /<style>([\s\S]*?)<\/style>/.exec(html)?.[1] ?? "";
+  const m = /@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}/
+    .exec(css);
+  const sets: [string, string][] = [["light",
+    /:root\{([^}]*)\}/.exec(css)?.[1] ?? ""], ["dark", m?.[1] ?? ""]];
+  const bad: string[] = [];
+  for (const [mode, set] of sets) {
+    const g = (k: string) => new RegExp(`--${k}:(#[0-9A-F]{6})`)
+      .exec(set)?.[1];
+    if (!g("tx")) { bad.push(`${name}: no ${mode} colours`); continue; }
+    for (const [a, b] of PAIRS) {
+      const [x, y] = [g(a), g(b)];
+      if (!x || !y) bad.push(`${name}: ${mode} ${a}/${b} missing`);
+      else if (contrast(x, y) < 4.5) bad.push(`${name}: ${mode} ${a} on ` +
+        `${b} is ${contrast(x, y).toFixed(2)}:1, under 4.5:1`);
+    }
+  }
+  return bad;
+}
+
+/** Icon actions, portrait or monogram, motion and sticky save. */
+function designBad(name: string, html: string): string[] {
+  const bad: string[] = [];
+  const acts = /<nav class="acts">([\s\S]*?)<\/nav>/.exec(html)?.[1] ?? "";
+  const links = acts.match(/<a [\s\S]*?<\/a>/g) ?? [];
+  if (links.length < 2) bad.push(`${name}: fewer than two icon actions`);
+  for (const l of links) {
+    if (!/<svg/.test(l)) bad.push(`${name}: an action has no icon`);
+    if (!/<\/span>[^<]+<\/a>/.test(l)) bad.push(`${name}: an action ` +
+      "has no words");
+  }
+  if (!/class="ph( mono)?"/.test(html)) bad.push(`${name}: no portrait ` +
+    "or monogram");
+  if (/<img class="ph"/.test(html) === /class="ph mono"/.test(html)) {
+    bad.push(`${name}: portrait and monogram together, or neither`);
+  }
+  if (!/prefers-reduced-motion:reduce/.test(html)) {
+    bad.push(`${name}: motion ignores reduced motion`);
+  }
+  if (!/@media \(prefers-color-scheme:dark\)/.test(html)) {
+    bad.push(`${name}: no dark scheme`);
+  }
+  if (/@font-face|icomoon|fontawesome/i.test(html)) {
+    bad.push(`${name}: an icon font`);
+  }
+  if (!/<div class="bar"><a class="save" href="data:text\/vcard/
+    .test(html)) bad.push(`${name}: no sticky save-contact bar`);
+  if (!/<details class="share"><summary aria-label="[^"]+">/.test(html)) {
+    bad.push(`${name}: no share control`);
+  }
+  return bad;
+}
 
 export function cardPageCheck(name: string, html: string, lang: string,
   must: string[]): Check {
@@ -38,8 +94,9 @@ export function cardPageCheck(name: string, html: string, lang: string,
   if (lang === "ar" && /[\u0600-\u06FF], /.test(html)) {
     bad.push(`${name}: a Latin comma beside Arabic`);
   }
-  if (!/<svg[^>]*role="img"[\s\S]*?<\/svg>\s*<\/div><div class="who">/
+  if (!/<div class="logo"><svg[^>]*role="img"[\s\S]*?<\/svg>\s*<\/div>/
     .test(html)) bad.push(`${name}: no logo`);
+  bad.push(...contrastBad(name, html), ...designBad(name, html));
   for (const s of must) if (!html.includes(s)) bad.push(`${name}: no "${s}"`);
   return done(`card-page:${name}`, bad, ["offline, QR read back"]);
 }
