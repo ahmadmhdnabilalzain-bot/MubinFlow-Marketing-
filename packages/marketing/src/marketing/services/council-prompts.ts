@@ -31,7 +31,10 @@ export const FAMILY_RULE = [
   "coming ones. A concept built on one product's promise (its approval",
   "step, its prices, its process) with the others added as a door or a",
   "list is dropped by the judge. The statement you are given is one",
-  "fact the concept carries, never the whole of its idea."].join(" ");
+  "fact the concept carries, never the whole of its idea. The family's",
+  "count of sectors is a fact for the page, not a picture to build the",
+  "hero on: a concept whose hero is an N-part object standing for the N",
+  "sectors shares its idea with any other that does the same."].join(" ");
 
 const data = (name: string, text: string) =>
   `[DATA ${name}]\n${text.split("[END DATA]").join("[END DATA (quoted)]")}`
@@ -117,8 +120,8 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, notes: Note[], reads = false,
-  mine: readonly string[] = [], pools: readonly (readonly string[])[] = []):
-  string {
+  mine: readonly string[] = [], pools: readonly (readonly string[])[] = [],
+  avoid?: string): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
@@ -132,7 +135,12 @@ export function draftPrompt(i: MarketingCouncilInput,
   `Item ids you may cite: ${i.core.ruleIds.join(" ")}.`, "",
   `Your ${mine.length} concepts carry exactly these statements, in this`,
   `order: ${mine.join(", ")}. Each must be the statement given.`, "",
-  `Round 2. Draft exactly ${MARKETING_COUNCIL_DRAFTS_MAX} whole-page`,
+  ...(avoid === undefined ? [] : [data("refill: do not reuse this "
+    + "mechanism, scene or belief (the judge's words and the central ideas "
+    + "of the drafts it dropped)", avoid), ""]),
+  `${avoid === undefined ? "Round 2" : "Refill round"}. Draft exactly ${
+    avoid === undefined ? MARKETING_COUNCIL_DRAFTS_MAX : mine.length}`,
+  "whole-page",
   "concepts: each a complete",
   "design of the landing page, differing from the others as whole",
   "designs. Other members draft too and the council keeps five: so",
@@ -190,6 +198,9 @@ const Notes = MarketingCouncilNote.omit({ member: true }).strip()
 const Concepts = z.object({ concepts: z.array(
   MarketingCouncilConceptBody.strip()).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
+const Refill = z.object({ concepts: z.array(
+  MarketingCouncilConceptBody.strip()).min(1)
+  .max(MARKETING_COUNCIL_DRAFTS_MAX) });
 const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
@@ -227,4 +238,6 @@ function read<S extends z.ZodType>(s: S, text: string): z.infer<S> {
 export const readNote = (text: string) => read(Notes, text);
 export const readConcepts = (text: string): Body[] =>
   read(Concepts, text).concepts;
+export const readRefill = (text: string): Body[] =>
+  read(Refill, text).concepts;
 export const readBacks = (text: string) => read(Backs, text);
