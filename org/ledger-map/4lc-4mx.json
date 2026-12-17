@@ -526,5 +526,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by worker w-no-refunds"
+  },
+  {
+    "id": "4nr",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-no-refunds"
   }
 ]

@@ -953,5 +953,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nr",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "No monthly plan anywhere: pay gate, sizing, terms, packs and",
+   "pages sell per job and package; a test fails on a monthly offer (4nr)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/pay-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
