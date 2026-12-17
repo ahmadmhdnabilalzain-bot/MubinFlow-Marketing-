@@ -1,0 +1,19 @@
+
+--- 4nr, the real price rows and the real pages (2026-12-17)
+social-package-1         5000 per package
+social-package-2         8000 per package
+seo-geo                  1500 per package
+scheduling                800 per package
+paid-ads                 3000 per package
+logo-identity            1500 per once
+website                  2000 per once
+hosting                   500 per year
+extra-card-name            10 per name
+
+ok 1 - 4nr: no price is per month
+ok 2 - 4nr: the pages offer no monthly plan, in English or Arabic
+ok 3 - 4nr: every reviewed line still exists and still matches
+ok 4 - 4nr: the terms and the sign-up words offer no monthly plan
+ok 5 - 4nr: the scanner finds a planted monthly offer
+# pass 5
+# fail 0
