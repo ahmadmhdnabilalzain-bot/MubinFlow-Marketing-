@@ -1,0 +1,1462 @@
+{
+ "note": [
+  "Master build plan (docs/direction/master-build-plan.md) mapped",
+  "against this repository, one row per numbered section and",
+  "sub-section, 1 to 19 (LEDGER 4nn). Written 2026-12-17 by",
+  "w-plan-gap from the code and a live run (lab/w-plan-gap).",
+  "status: held, partial, missing, out. Conflicts are listed, not",
+  "settled: the lead decides."
+ ],
+ "rows": [
+  {
+   "id": "1",
+   "title": "Executive mandate",
+   "status": "partial",
+   "where": ["docs/plan/phases.md", "HANDOVER.md", "org/org.json"],
+   "gap": [
+    "The agency exists for UAE social, brand kit, website and",
+    "search. Not yet one company with sales, support and finance",
+    "as agents."
+   ],
+   "ledger": ["1a", "1b", "4bd", "4fq"]
+  },
+  {
+   "id": "1.1",
+   "title": "The operating promise",
+   "status": "partial",
+   "where": [
+    "org/release-policy/standing.json", "org/release-policy/never.json",
+    "packages/engine/src/marketing/level.ts",
+    "packages/engine/src/marketing/release.ts"
+   ],
+   "gap": [
+    "Standing release and fail-closed holds exist, but the",
+    "default is level 1 (the client releases each piece). See",
+    "conflict C1."
+   ],
+   "ledger": ["3h", "3m", "4a", "4y", "4be"]
+  },
+  {
+   "id": "1.2",
+   "title": "What \"no human interference\" does and does not mean",
+   "status": "partial",
+   "where": [
+    "packages/connect-tiktok", "packages/connect-gbp",
+    "packages/host-prod/src/capabilities.ts"
+   ],
+   "gap": [
+    "Connectors state per-platform limits and hold without a",
+    "known limit. No customer-facing list of limits in onboarding", "yet."
+   ],
+   "ledger": ["4b"]
+  },
+  {
+   "id": "1.3",
+   "title": "The strategic architecture",
+   "status": "partial",
+   "where": [
+    "packages/contract", "packages/engine", "packages/marketing",
+    "org/org.json"
+   ],
+   "gap": [
+    "Shared contract and engine serve all services, but there is",
+    "no shared business graph or brand record the four lines", "read."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "2",
+   "title": "Competitive benchmark: what to learn and what to outperf",
+   "status": "partial",
+   "where": ["org/category-rivals.json"],
+   "gap": [
+    "Rival matrices are being built by w-seo-beat, w-brand-beat,",
+    "w-social-beat and w-effects-beat. Not touched here."
+   ],
+   "ledger": ["4nh", "4nk", "4nl", "4nm"]
+  },
+  {
+   "id": "2.1",
+   "title": "Social media, creative and growth competitors",
+   "status": "partial",
+   "where": ["org/category-rivals.json"],
+   "gap": [
+    "Social rivals: Being built by worker w-social-beat (4nm).",
+    "Matrix and test pending."
+   ],
+   "ledger": ["4nm", "4nh", "4fq"]
+  },
+  {
+   "id": "2.2",
+   "title": "Logo, branding and business-kit competitors",
+   "status": "partial",
+   "where": ["org/category-rivals.json"],
+   "gap": [
+    "Brand-kit rivals: Being built by worker w-brand-beat (4nk).",
+    "Matrix and test pending."
+   ],
+   "ledger": ["4nk", "4nh"]
+  },
+  {
+   "id": "2.3",
+   "title": "SEO, AEO and GEO competitors",
+   "status": "partial",
+   "where": ["org/category-rivals.json"],
+   "gap": [
+    "SEO, AEO, GEO rivals: Being built by worker w-seo-beat.",
+    "Matrix and test pending."
+   ],
+   "ledger": ["4nh", "4lg"]
+  },
+  {
+   "id": "2.4",
+   "title": "Website and design-system benchmark: HorizonX",
+   "status": "partial",
+   "where": ["org/category-rivals.json"],
+   "gap": [
+    "HorizonX benchmark: Being built by worker w-effects-beat",
+    "(4nl). Scorecard pending."
+   ],
+   "ledger": ["4nl", "4ng", "4nh"]
+  },
+  {
+   "id": "3",
+   "title": "Product definition and customer experience",
+   "status": "partial",
+   "where": [
+    "apps/web/src/app/client", "packages/signup", "packages/pilot"
+   ],
+   "gap": [
+    "Client app, sign-up, intake chat, plan, figures and orders",
+    "exist; the account is per service, not one business brain."
+   ],
+   "ledger": ["4lm", "4lo"]
+  },
+  {
+   "id": "3.1",
+   "title": "One account, one business brain, multiple service studio",
+   "status": "partial",
+   "where": [
+    "apps/web/src/app/client", "packages/engine/src/marketing/scope.ts",
+    "packages/host-pg"
+   ],
+   "gap": [
+    "Client record, files, briefs and connections exist.",
+    "Competitors, claims, consent and KPIs are not one versioned",
+    "workspace."
+   ],
+   "ledger": ["4lm"]
+  },
+  {
+   "id": "3.2",
+   "title": "Customer journey: self-service from purchase to ongoing ",
+   "status": "partial",
+   "where": [
+    "packages/signup", "apps/web/src/app/checkout",
+    "apps/web/src/app/client/connect", "packages/intake-reader",
+    "packages/domain-connect"
+   ],
+   "gap": [
+    "Website flow asks payment at step 9 of 15, after concepts",
+    "and a picture pick. A service shown as coming is not", "orderable."
+   ],
+   "ledger": ["4lm", "4lt", "4lu"]
+  },
+  {
+   "id": "3.3",
+   "title": "Customer-facing autonomy controls",
+   "status": "partial",
+   "where": [
+    "apps/web/src/app/client/setup", "apps/web/src/app/operator/standing",
+    "org/release-policy/all.json"
+   ],
+   "gap": [
+    "Setup page has review switch and budgets. Missing: domain",
+    "and DNS scope, auto-deploy, creator, refund and claim lists."
+   ],
+   "ledger": ["4a", "4be", "4mb"]
+  },
+  {
+   "id": "4",
+   "title": "Agent organisation and decision rights",
+   "status": "partial",
+   "where": ["org/org.json", "agents", "skills"],
+   "gap": [
+    "31 agents with packs and release rules. Not typed per agent",
+    "with spend limits and failure behaviour as the plan lists."
+   ],
+   "ledger": ["3b", "3m"]
+  },
+  {
+   "id": "4.1",
+   "title": "Executive and company operations agents",
+   "status": "partial",
+   "where": [
+    "agents/managing-director", "agents/account-manager",
+    "agents/operations-manager", "agents/quality-reviewer",
+    "agents/costing-analyst", "agents/client-onboarding",
+    "packages/watch/src"
+   ],
+   "gap": [
+    "No sales, support, finance, retention, security or risk",
+    "agent. Billing and watch run as code, not as agents."
+   ],
+   "ledger": ["3b", "4a", "4ch"]
+  },
+  {
+   "id": "4.2",
+   "title": "Specialist studio agents",
+   "status": "partial",
+   "where": [
+    "agents/logo-designer", "agents/business-kit-designer",
+    "agents/web-developer", "agents/social-media-manager",
+    "agents/ppc-specialist", "agents/seo-specialist",
+    "agents/community-manager"
+   ],
+   "gap": [
+    "Brand, web, social, paid and search roles exist. Creator",
+    "Studio is missing; naming and local SEO have no own agent."
+   ],
+   "ledger": ["3b", "4lh"]
+  },
+  {
+   "id": "4.3",
+   "title": "Decision protocol",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/release.ts",
+    "packages/engine/src/marketing/carry-out.ts",
+    "packages/host-prod/src/gate.ts", "org/release-policy/never.json",
+    "packages/engine/src/marketing/preflight.ts",
+    "packages/engine/src/marketing/spend-watch.ts"
+   ],
+   "gap": [
+    "A release gate, never-list, preflight and spend watch exist.",
+    "No typed action proposal, no green/amber/red record, no",
+    "single door."
+   ],
+   "ledger": ["3h", "3m", "4y", "4be", "4le"]
+  },
+  {
+   "id": "5",
+   "title": "Shared intelligence: Client Business Graph and Brand Bra",
+   "status": "partial",
+   "where": ["packages/contract", "packages/host-pg"],
+   "gap": [
+    "Facts live in briefs and stored records. No one graph or",
+    "brand brain shared by the services."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "5.1",
+   "title": "Client Business Graph",
+   "status": "partial",
+   "where": [
+    "packages/contract/src/marketing-art-client-brief.ts",
+    "packages/contract/src/marketing-art-access-checklist.ts",
+    "packages/engine/src/marketing/preflight-claims.ts"
+   ],
+   "gap": [
+    "No versioned fact with source, time, confidence, owner and",
+    "origin. Claims are checked, not stored as a graph."
+   ],
+   "ledger": ["4a", "4nn"]
+  },
+  {
+   "id": "5.2",
+   "title": "Brand Brain",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit/src/tokens.ts", "packages/brand-kit/src/guide.ts",
+    "packages/brand-kit/src/design-md.ts",
+    "packages/contract/src/marketing-art-brand-guidelines.ts",
+    "packages/contract/src/marketing-art-arabic-brand-sheet.ts"
+   ],
+   "gap": [
+    "Tokens, guide and Arabic sheet are machine readable. No",
+    "version history, no impact list when a logo or colour", "changes."
+   ],
+   "ledger": ["4nk", "4nn"]
+  },
+  {
+   "id": "5.3",
+   "title": "Memory hierarchy",
+   "status": "partial",
+   "where": [
+    "skills", "packages/host-pg/src/scope.ts",
+    "packages/engine/src/marketing/scope.ts"
+   ],
+   "gap": [
+    "Client scope outranks task work through gates. No stated",
+    "memory order for agent working memory."
+   ],
+   "ledger": ["4a"]
+  },
+  {
+   "id": "6",
+   "title": "Service line A — autonomous social media and growth comp",
+   "status": "partial",
+   "where": [
+    "packages/piece-make", "packages/social-chain", "packages/connect-meta",
+    "packages/connect-tiktok"
+   ],
+   "gap": [
+    "Social is the last phase by owner order (4lh). Pipeline runs",
+    "to a demonstration Instagram; real platforms are held back."
+   ],
+   "ledger": ["4lh", "4nm"]
+  },
+  {
+   "id": "6.1",
+   "title": "Capabilities to build",
+   "status": "partial",
+   "where": [
+    "packages/connect-meta", "packages/connect-tiktok",
+    "packages/connect-linkedin", "packages/connect-youtube",
+    "packages/connect-pinterest", "packages/connect-x",
+    "packages/connect-gbp", "packages/listening", "packages/ig-study",
+    "packages/engine/src/marketing/spend-watch.ts"
+   ],
+   "gap": [
+    "Eleven connectors, listening and rival study. No creator or",
+    "UGC system; paid writes wait on Zernio and Meta later (4lh)."
+   ],
+   "ledger": ["4lh", "4b", "4i"]
+  },
+  {
+   "id": "6.2",
+   "title": "Social content production pipeline",
+   "status": "partial",
+   "where": [
+    "packages/piece-make", "packages/social-chain", "packages/piece-post",
+    "packages/pilot", "packages/e2e-agency"
+   ],
+   "gap": [
+    "Live run: calendar to published posts to report works with",
+    "stand-ins. No ContentPackage record carrying rights and next", "test."
+   ],
+   "ledger": ["4gd", "4hi", "4hj"]
+  },
+  {
+   "id": "6.3",
+   "title": "Social quality gates",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/preflight.ts",
+    "packages/engine/src/marketing/rights-gate.ts", "packages/arabic-gate",
+    "packages/copy-lint", "packages/image-score", "packages/audio-check"
+   ],
+   "gap": [
+    "Claims, rights, Arabic and format gates run. Sound is",
+    "checked by a person (Claude cannot hear). See conflict C9."
+   ],
+   "ledger": ["4na", "4nb", "4nc"]
+  },
+  {
+   "id": "6.4",
+   "title": "What \"viral\" means in the system",
+   "status": "partial",
+   "where": [
+    "packages/experiment-stats", "packages/lift", "packages/attribution",
+    "packages/engine/src/marketing/measures.ts"
+   ],
+   "gap": [
+    "Measures and attribution exist. No first-three-second",
+    "retention or hook test loop tied to the client's own posts."
+   ],
+   "ledger": ["4b"]
+  },
+  {
+   "id": "7",
+   "title": "Service line B — autonomous branding and business kits",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit", "packages/business-kit", "packages/vector-kit"
+   ],
+   "gap": [
+    "Kit packages are deep. Naming, similarity screening and",
+    "brand migration are missing. Rivals row:Being built by",
+    "worker w-brand-beat."
+   ],
+   "ledger": ["4nk", "4lh"]
+  },
+  {
+   "id": "7.1",
+   "title": "Workflow",
+   "status": "partial",
+   "where": [
+    "agents/logo-designer", "agents/business-kit-designer",
+    "packages/brand-kit", "packages/business-kit"
+   ],
+   "gap": [
+    "Strategy, logo, system and collateral run. No naming step",
+    "and no market scan step in the flow."
+   ],
+   "ledger": ["4lc", "4nk"]
+  },
+  {
+   "id": "7.2",
+   "title": "Required capabilities",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit/src/file-matrix.ts",
+    "packages/business-kit/src/qr.ts", "packages/business-kit/src/vcard.ts",
+    "packages/business-kit/src/signature.ts",
+    "packages/business-kit/src/idml", "packages/vector-kit"
+   ],
+   "gap": [
+    "Variants, exports, cards, signatures, print files held.",
+    "Missing: naming checks, trademark screening, packaging,",
+    "backgrounds."
+   ],
+   "ledger": ["4nk", "4mb"]
+  },
+  {
+   "id": "7.3",
+   "title": "Brand quality engine",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit/src/safe-contrast.ts",
+    "packages/brand-kit/src/legible.ts", "packages/brand-kit/src/checks.ts",
+    "packages/vector-kit"
+   ],
+   "gap": [
+    "Contrast, legibility and vector checks run. No",
+    "distinctiveness or similarity screening against known logos."
+   ],
+   "ledger": ["4nk"]
+  },
+  {
+   "id": "7.4",
+   "title": "Differentiator",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit/src/site-tokens.ts",
+    "packages/brand-kit/src/capture-tokens.ts"
+   ],
+   "gap": [
+    "Site tokens come from the kit. Social, signature and card do",
+    "not derive from one approved identity version."
+   ],
+   "ledger": ["4nk", "4nn"]
+  },
+  {
+   "id": "8",
+   "title": "Service line C — autonomous website designer and builder",
+   "status": "partial",
+   "where": [
+    "packages/site-runtime", "packages/site-workspace",
+    "packages/site-deploy", "packages/site-check", "packages/site-judge"
+   ],
+   "gap": [
+    "Owner rated the first home 3 of 10. Build and deploy chain",
+    "is deep; craft quality is the open gap. Website is phase one",
+    "(4lh)."
+   ],
+   "ledger": ["4lh", "4jn", "4mw"]
+  },
+  {
+   "id": "8.1",
+   "title": "Website product outcome",
+   "status": "partial",
+   "where": [
+    "packages/site-workspace", "packages/site-deploy",
+    "packages/proof-cafe", "packages/proof-law"
+   ],
+   "gap": [
+    "Sites are built and deployed with client host access. Not",
+    "yet proven on a real client site end to end."
+   ],
+   "ledger": ["4lh", "4mb"]
+  },
+  {
+   "id": "8.2",
+   "title": "End-to-end workflow",
+   "status": "partial",
+   "where": [
+    "packages/site-audit", "packages/site-workspace",
+    "packages/site-deploy", "packages/domain-connect",
+    "packages/web-capture", "packages/web-read"
+   ],
+   "gap": [
+    "Audit, build, staging, go-live exist. Sitemap, CMS and forms",
+    "models are not one generated flow."
+   ],
+   "ledger": ["4lc", "4lo"]
+  },
+  {
+   "id": "8.3",
+   "title": "Design engine: what is required to match and exceed Hori",
+   "status": "partial",
+   "where": [
+    "skills/web-library", "packages/scene-kit", "packages/site-shaders",
+    "packages/scroll-kit", "packages/motion-html", "library"
+   ],
+   "gap": [
+    "Craft library, 3D and motion kits exist. No searchable",
+    "design library tool or industry templates. Being built by",
+    "worker w-effects-beat."
+   ],
+   "ledger": ["4nl", "4ng"]
+  },
+  {
+   "id": "8.4",
+   "title": "Engineering requirements",
+   "status": "partial",
+   "where": [
+    "packages/site-runtime", "packages/connect-wordpress",
+    "packages/host-pg"
+   ],
+   "gap": [
+    "Static and WordPress paths. No dynamic site backend with",
+    "forms, rate limits, migrations and backups as in the plan."
+   ],
+   "ledger": ["4lo"]
+  },
+  {
+   "id": "8.5",
+   "title": "Website QA gates",
+   "status": "partial",
+   "where": [
+    "packages/site-check", "packages/site-audit", "packages/arabic-check",
+    "packages/stranger-test", "packages/site-judge",
+    "packages/connect-wordpress/src/rollback.ts"
+   ],
+   "gap": [
+    "Browser, contrast, Arabic and re-skin gates run. No WCAG 2.2",
+    "scan, no tested rollback on a staging deploy."
+   ],
+   "ledger": ["4mt", "4mw", "4nl"]
+  },
+  {
+   "id": "9",
+   "title": "Service line D — autonomous SEO, AEO and GEO",
+   "status": "partial",
+   "where": [
+    "packages/site-audit", "packages/ai-visibility",
+    "packages/connect-google", "packages/schema-ld"
+   ],
+   "gap": [
+    "Audit, schema, GEO read and Search Console exist. Search is",
+    "phase two (4lh). Rivals row:Being built by worker", "w-seo-beat."
+   ],
+   "ledger": ["4lg", "4lh"]
+  },
+  {
+   "id": "9.1",
+   "title": "Search strategy model",
+   "status": "partial",
+   "where": ["skills/ai-search", "packages/ai-visibility"],
+   "gap": [
+    "SEO, AEO, GEO kept distinct in the pack. No guarantee",
+    "wording gate in the client report."
+   ],
+   "ledger": ["4lg"]
+  },
+  {
+   "id": "9.2",
+   "title": "Workflow",
+   "status": "partial",
+   "where": [
+    "packages/site-audit", "packages/connect-google",
+    "packages/connect-gbp", "packages/schema-ld"
+   ],
+   "gap": [
+    "Crawl, baseline, fixes by file. No query research, no",
+    "digital PR and no re-crawl verification loop."
+   ],
+   "ledger": ["4lg", "4lh"]
+  },
+  {
+   "id": "9.3",
+   "title": "GEO measurement design",
+   "status": "partial",
+   "where": [
+    "packages/ai-visibility/src/prompts.ts",
+    "packages/ai-visibility/src/track.ts",
+    "packages/engine/src/marketing/ai-answer-run.ts",
+    "packages/engine/src/marketing/ai-answer-trend.ts"
+   ],
+   "gap": [
+    "Query set, dated runs and trend exist. Panel size, fixed",
+    "cadence and multi-engine sampling not shown in code."
+   ],
+   "ledger": ["4na", "4lg"]
+  },
+  {
+   "id": "9.4",
+   "title": "SEO/GEO quality rules",
+   "status": "partial",
+   "where": [
+    "skills/seo-specialist", "packages/engine/src/marketing/preflight.ts"
+   ],
+   "gap": [
+    "Rules live in packs and preflight. No test that blocks",
+    "doorway, programmatic or unverified pages at publish."
+   ],
+   "ledger": ["4lg"]
+  },
+  {
+   "id": "10",
+   "title": "Company operation: selling and running the business with",
+   "status": "partial",
+   "where": [
+    "packages/signup", "packages/pay-stripe", "packages/pay-telr",
+    "org/prices.json"
+   ],
+   "gap": [
+    "Sign-up, price table, payment and invoices run. Sales,",
+    "support and own-marketing loops are not agents."
+   ],
+   "ledger": ["4io", "4ch", "4ea"]
+  },
+  {
+   "id": "10.1",
+   "title": "Lead acquisition",
+   "status": "partial",
+   "where": [
+    "apps/web/src/app/page.tsx", "packages/signup", "packages/connect-crm"
+   ],
+   "gap": [
+    "Public page and sign-up exist. No lead record, qualification",
+    "step or decline rule for the agency's own leads."
+   ],
+   "ledger": ["4lm"]
+  },
+  {
+   "id": "10.2",
+   "title": "Pricing and packaging",
+   "status": "partial",
+   "where": [
+    "org/prices.json", "tools/order-margin.mjs",
+    "packages/engine/src/marketing/agency-margin.ts",
+    "packages/package-plan", "packages/spec-cost"
+   ],
+   "gap": [
+    "Fixed AED table plus margin check. Not a driver-based",
+    "engine; items outside the table wait on the owner. See",
+    "conflict C5."
+   ],
+   "ledger": ["4io", "4ch", "4hj", "4mz"]
+  },
+  {
+   "id": "10.3",
+   "title": "Contracts, billing and subscriptions",
+   "status": "partial",
+   "where": [
+    "packages/signup/src/invoice.ts", "packages/pay-stripe",
+    "packages/pay-telr", "packages/engine/src/marketing/billing-rules.ts",
+    "packages/host-prod/src/terms.ts"
+   ],
+   "gap": [
+    "Terms accepted before pay, one charge a period, partial",
+    "refunds. No dunning, proration or policy refund. See", "conflict C6."
+   ],
+   "ledger": ["4z", "4ea", "4aa"]
+  },
+  {
+   "id": "10.4",
+   "title": "Support and retention",
+   "status": "missing",
+   "where": ["apps/web/src/app/client/chat"],
+   "gap": [
+    "No support case record, no grounded support agent, no",
+    "recovery flow. The client chat serves intake and the account",
+    "manager."
+   ],
+   "ledger": ["4a"]
+  },
+  {
+   "id": "10.5",
+   "title": "Internal company marketing",
+   "status": "partial",
+   "where": ["site-v2", "docs/plan/stronger-than-any-agency.md"],
+   "gap": [
+    "Own site and owner company proof exist. No autonomous",
+    "calendar, newsletter or lead campaign for the agency itself."
+   ],
+   "ledger": ["4ld", "4li"]
+  },
+  {
+   "id": "11",
+   "title": "Technical architecture",
+   "status": "partial",
+   "where": [
+    "apps/web", "packages/host-prod", "packages/worker-service",
+    "packages/queue"
+   ],
+   "gap": [
+    "A modular monolith with durable workers exists. Several plan",
+    "stack parts differ; no ADR records the choices."
+   ],
+   "ledger": ["4bb"]
+  },
+  {
+   "id": "11.1",
+   "title": "Recommended system shape",
+   "status": "held",
+   "where": [
+    "apps/web", "packages/host-prod", "packages/worker-service",
+    "packages/queue", "packages/host-pg"
+   ],
+   "gap": [
+    "Portal, host, queue-backed workers and Postgres match the",
+    "shape. No separate API gateway layer; not needed yet."
+   ],
+   "ledger": ["4bb"]
+  },
+  {
+   "id": "11.2",
+   "title": "Suggested stack",
+   "status": "partial",
+   "where": [
+    "apps/web/package.json", "packages/host-pg", "packages/queue",
+    "package.json"
+   ],
+   "gap": [
+    "Next.js, TypeScript, Postgres, vitest, Playwright held. No",
+    "Temporal, Redis, pgvector, ClickHouse or OpenTelemetry."
+   ],
+   "ledger": ["4bb"]
+  },
+  {
+   "id": "11.3",
+   "title": "Model gateway and routing",
+   "status": "partial",
+   "where": [
+    "tools/lib/claude-ask.mjs", "tools/lib/usage.mjs", "org/runtime.json",
+    "packages/runner/src/budget.ts", "tools/lib/gemini-role.mjs"
+   ],
+   "gap": [
+    "Budgeted gateway, per-seat models, usage cap. Claude only",
+    "for text; no prompt registry or provider swap. See conflict", "C4."
+   ],
+   "ledger": ["4na", "4la", "4mz"]
+  },
+  {
+   "id": "11.4",
+   "title": "Tool gateway",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/carry-out.ts",
+    "packages/host-prod/src/capabilities.ts",
+    "packages/host-prod/src/vendors.ts",
+    "packages/engine/src/marketing/silence-action.ts"
+   ],
+   "gap": [
+    "Connector port, consent, capability and limit rows,",
+    "idempotency keys. No reversible flag, no uniform post-action",
+    "verification."
+   ],
+   "ledger": ["4b", "4gd"]
+  },
+  {
+   "id": "11.5",
+   "title": "Connectors to implement",
+   "status": "partial",
+   "where": [
+    "packages/connect-meta", "packages/connect-google",
+    "packages/connect-linkedin", "packages/connect-whatsapp",
+    "packages/connect-email", "packages/connect-crm", "packages/pay-stripe",
+    "packages/connect-shopify"
+   ],
+   "gap": [
+    "Social, search read, CRM, email, WhatsApp, payments held.",
+    "Missing: Bing, TikTok and Google Ads writes, stock,",
+    "accounting export."
+   ],
+   "ledger": ["4lh", "4b"]
+  },
+  {
+   "id": "11.6",
+   "title": "Platform integration rules",
+   "status": "partial",
+   "where": [
+    "packages/connect-tiktok", "packages/connect-gbp",
+    "packages/host-prod/src/secrets.ts", "packages/host-prod/src/vault.ts"
+   ],
+   "gap": [
+    "Official APIs and sign-in only; secrets sealed in a vault.",
+    "No uniform revocation test per connector or version date", "row."
+   ],
+   "ledger": ["4b"]
+  },
+  {
+   "id": "12",
+   "title": "Data model and event architecture",
+   "status": "partial",
+   "where": [
+    "packages/contract", "packages/host-pg",
+    "packages/queue/src/isolation.ts"
+   ],
+   "gap": [
+    "Typed records, per-client rows, append-only audit. Not the",
+    "plan's entity set: no BusinessFact, Publication or Contract."
+   ],
+   "ledger": ["4mx"]
+  },
+  {
+   "id": "12.1",
+   "title": "Event examples",
+   "status": "missing",
+   "where": [
+    "packages/host-pg/src/audit.ts", "packages/queue/src/units.ts"
+   ],
+   "gap": [
+    "No event catalogue or bus. Audit entries and queue units",
+    "exist; none carry the plan's event names."
+   ],
+   "ledger": ["4gd"]
+  },
+  {
+   "id": "13",
+   "title": "Autonomous governance, compliance and failure handling",
+   "status": "partial",
+   "where": [
+    "org/release-policy", "packages/engine/src/marketing",
+    "packages/host-pg/src/audit.ts"
+   ],
+   "gap": [
+    "Governance exists as release rules, gates and audit. Written",
+    "policies and incident runbooks are missing."
+   ],
+   "ledger": ["3h", "4y", "4be"]
+  },
+  {
+   "id": "13.1",
+   "title": "Permission and action boundaries",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/preflight-consent.ts",
+    "packages/engine/src/marketing/rights-check.ts",
+    "packages/host-prod/src/capabilities.ts"
+   ],
+   "gap": [
+    "Consent, rights and link rows exist. No revoke-all that",
+    "stops queued actions at once; no shared-model training ban", "test."
+   ],
+   "ledger": ["4a", "4b"]
+  },
+  {
+   "id": "13.2",
+   "title": "Advertising and financial guardrails",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/spend-watch.ts",
+    "packages/engine/src/marketing/spike-alarm.ts",
+    "packages/engine/src/marketing/spend.ts"
+   ],
+   "gap": [
+    "Spend ceiling, spike alarm, watch held. No tested emergency",
+    "pause or tracking-failure pause on a live ad account."
+   ],
+   "ledger": ["4g", "4lh"]
+  },
+  {
+   "id": "13.3",
+   "title": "Content and reputational guardrails",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/preflight-claims.ts",
+    "packages/engine/src/marketing/regulated.ts",
+    "packages/engine/src/marketing/spike-detect.ts"
+   ],
+   "gap": [
+    "Claims, offers, regulated gate and spike check run. No",
+    "crisis mode that pauses the queue. See conflict C2."
+   ],
+   "ledger": ["4aa", "4be"]
+  },
+  {
+   "id": "13.4",
+   "title": "Website and SEO guardrails",
+   "status": "partial",
+   "where": [
+    "packages/site-deploy/src/backup.ts",
+    "packages/site-deploy/src/staging.ts",
+    "packages/site-deploy/src/live-check.ts",
+    "packages/site-audit/src/redirects.ts"
+   ],
+   "gap": [
+    "Backup, staging and live check held. No consent-config check",
+    "of scripts and cookies; no doorway-page block."
+   ],
+   "ledger": ["4lo", "4lg"]
+  },
+  {
+   "id": "13.5",
+   "title": "Security and privacy",
+   "status": "partial",
+   "where": [
+    "packages/queue/src/isolation.ts", "packages/host-pg/src/audit.ts",
+    "packages/host-prod/src/vault.ts", "packages/runner/src/scrub.ts",
+    "packages/watch/src"
+   ],
+   "gap": [
+    "Row-level isolation, hashed audit, vault, scrub, id-only",
+    "logs. No injection defence in code; no retention or export", "flow."
+   ],
+   "ledger": ["4mx"]
+  },
+  {
+   "id": "13.6",
+   "title": "Autonomous exception policy",
+   "status": "partial",
+   "where": [
+    "packages/engine/src/marketing/attempts.ts",
+    "packages/engine/src/marketing/silence-action.ts",
+    "packages/engine/src/marketing/due.ts"
+   ],
+   "gap": [
+    "Two attempts, held actions retried until due, expiry told.",
+    "No error classes, rollback step or incident record."
+   ],
+   "ledger": ["4k", "4aa"]
+  },
+  {
+   "id": "14",
+   "title": "Quality engineering and evaluation framework",
+   "status": "partial",
+   "where": ["evals", "packages/eval-run", "tools"],
+   "gap": [
+    "Exams, gates and tests are strong on craft. Outcome and",
+    "rework metrics are thin."
+   ],
+   "ledger": ["4kg", "4mx"]
+  },
+  {
+   "id": "14.1",
+   "title": "Evaluation layers",
+   "status": "partial",
+   "where": [
+    "packages/contract", "packages/engine/src/marketing",
+    "packages/stranger-test", "agents/quality-reviewer"
+   ],
+   "gap": [
+    "Schema, deterministic, specialist and independent review",
+    "exist. Outcome check against baseline is not a layer."
+   ],
+   "ledger": ["4kg"]
+  },
+  {
+   "id": "14.2",
+   "title": "Initial scorecards",
+   "status": "partial",
+   "where": [
+    "packages/contract/src/marketing-art-agency-scorecard.ts",
+    "org/floor-margin.json", "packages/beat-gate"
+   ],
+   "gap": [
+    "Scorecards exist for sites and the agency. Not one release",
+    "gate table per area as the plan lists."
+   ],
+   "ledger": ["4mw", "4nh"]
+  },
+  {
+   "id": "14.3",
+   "title": "Agent evaluation suite",
+   "status": "partial",
+   "where": ["evals", "packages/eval-run"],
+   "gap": [
+    "Exam sets per role. Not 50-200 cases each with hard",
+    "negatives, shadow mode or canary."
+   ],
+   "ledger": ["4fj", "4gf"]
+  },
+  {
+   "id": "14.4",
+   "title": "Business KPIs",
+   "status": "partial",
+   "where": [
+    "tools/run-costs.mjs", "tools/usage-report.mjs",
+    "packages/engine/src/marketing/health-score.ts",
+    "apps/web/src/app/operator/health"
+   ],
+   "gap": [
+    "Cost, usage and health views exist. No activation, margin by",
+    "cohort, rework or retention scorecard."
+   ],
+   "ledger": ["4mz"]
+  },
+  {
+   "id": "15",
+   "title": "Build roadmap for Claude Code",
+   "status": "partial",
+   "where": ["docs/plan/phases.md", "LEDGER.md"],
+   "gap": [
+    "The repo has its own six phases and an owner order. Plan",
+    "phases map onto it; see conflict C3."
+   ],
+   "ledger": ["4lh", "4bd"]
+  },
+  {
+   "id": "15.P0",
+   "title": "Phase 0 — Repository and product discovery",
+   "status": "partial",
+   "where": [
+    "docs/plan/master-plan-gap.md", "org/master-plan-map.json",
+    "HANDOVER.md"
+   ],
+   "gap": [
+    "This map is the system map and gap report. ADRs, threat",
+    "model and permission matrix are still to write."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "15.P1",
+   "title": "Phase 1 — Agent operating system foundation",
+   "status": "partial",
+   "where": [
+    "packages/host-pg", "packages/queue", "packages/host-prod",
+    "packages/runner", "apps/web/src/server/auth.ts"
+   ],
+   "gap": [
+    "Tenant rows, audit, queue, runner and model budget held. No",
+    "business graph, agent registry or policy engine."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "15.P2",
+   "title": "Phase 2 — Autonomous company operations",
+   "status": "partial",
+   "where": [
+    "packages/signup", "packages/pay-stripe", "apps/web/src/app/checkout",
+    "apps/web/src/app/operator"
+   ],
+   "gap": [
+    "Checkout, invoices and entitlements held. No qualification,",
+    "support or retention agents."
+   ],
+   "ledger": ["4lm", "4ea"]
+  },
+  {
+   "id": "15.P3",
+   "title": "Phase 3 — Brand Studio",
+   "status": "partial",
+   "where": [
+    "packages/brand-kit", "packages/business-kit", "packages/vector-kit",
+    "agents/logo-designer"
+   ],
+   "gap": [
+    "Kit and exports held. Brand Brain versioning, naming and",
+    "impact analysis missing. Phase three by owner order (4lh)."
+   ],
+   "ledger": ["4lh", "4nk"]
+  },
+  {
+   "id": "15.P4",
+   "title": "Phase 4 — Web Studio",
+   "status": "partial",
+   "where": [
+    "packages/site-runtime", "packages/site-deploy", "packages/site-check",
+    "packages/connect-wordpress"
+   ],
+   "gap": [
+    "First phase by owner order (4lh). Quality gate and rollback",
+    "proof on a real site are open."
+   ],
+   "ledger": ["4lh", "4mw"]
+  },
+  {
+   "id": "15.P5",
+   "title": "Phase 5 — Social Studio",
+   "status": "partial",
+   "where": [
+    "packages/piece-make", "packages/social-chain", "packages/connect-meta",
+    "packages/e2e-agency"
+   ],
+   "gap": [
+    "Last by owner order (4lh). Runs on a demonstration platform;",
+    "a sandbox test on a real channel is open."
+   ],
+   "ledger": ["4lh", "4nm"]
+  },
+  {
+   "id": "15.P6",
+   "title": "Phase 6 — Search Studio (SEO/AEO/GEO)",
+   "status": "partial",
+   "where": [
+    "packages/site-audit", "packages/ai-visibility",
+    "packages/connect-google"
+   ],
+   "gap": [
+    "Second by owner order (4lh). Audit and GEO read held; query",
+    "research and re-crawl loop missing."
+   ],
+   "ledger": ["4lh", "4lg"]
+  },
+  {
+   "id": "15.P7",
+   "title": "Phase 7 — Paid media, community and creator operations",
+   "status": "partial",
+   "where": [
+    "packages/connect-meta/src/ads.ts",
+    "packages/engine/src/marketing/spend-watch.ts",
+    "packages/connect-meta/src/dm-send.ts",
+    "packages/engine/src/marketing/spike-alarm.ts"
+   ],
+   "gap": [
+    "Spend watch, DM and comment rules held. Creator workflows",
+    "absent; paid writes wait (4lh)."
+   ],
+   "ledger": ["4lh"]
+  },
+  {
+   "id": "15.P8",
+   "title": "Phase 8 — Autonomous optimisation and scale",
+   "status": "missing",
+   "where": ["packages/engine/src/marketing/health-score.ts"],
+   "gap": [
+    "No cross-studio recommender, churn prediction or model",
+    "routing optimiser. Multi-region is out under 4fq."
+   ],
+   "ledger": ["4fq"]
+  },
+  {
+   "id": "16",
+   "title": "Suggested repository structure",
+   "status": "partial",
+   "where": ["apps/web", "packages", "docs", "evals"],
+   "gap": [
+    "Repo uses its own layout (apps/web, 103 packages, org/).",
+    "Plan says adapt after Phase 0; no restructure needed."
+   ],
+   "ledger": ["4bb"]
+  },
+  {
+   "id": "16.1",
+   "title": "Implementation rules",
+   "status": "partial",
+   "where": [
+    "tsconfig.base.json", "tools/check-lines.mjs", "packages/contract"
+   ],
+   "gap": [
+    "Strict TypeScript, schema input, idempotency, resumable",
+    "queue. No feature flags for production activation."
+   ],
+   "ledger": ["4kg", "4lc"]
+  },
+  {
+   "id": "17",
+   "title": "First commercial release: what to ship first",
+   "status": "partial",
+   "where": ["packages/e2e-agency", "org/services.json"],
+   "gap": [
+    "First release is one bundle; the repo ships services",
+    "separately in owner order. See conflict C3."
+   ],
+   "ledger": ["4lh", "4nn"]
+  },
+  {
+   "id": "17.bundle",
+   "title": "Recommended initial bundle: \"Business Launch + Always-On",
+   "status": "partial",
+   "where": [
+    "packages/e2e-agency", "packages/package-plan", "org/services.json",
+    "org/prices.json"
+   ],
+   "gap": [
+    "Each part exists alone; no single order runs all eight.",
+    "Owner order puts social last. See conflict C3."
+   ],
+   "ledger": ["4lh", "4hj", "4nn"]
+  },
+  {
+   "id": "17.segment",
+   "title": "Initial customer segment and market",
+   "status": "held",
+   "where": [
+    "packages/arabic-gate", "skills/uae-market", "org/service-scope.json"
+   ],
+   "gap": [
+    "UAE, English and Arabic held. The later-countries clause is",
+    "out under 4fq. Regulated sectors are a client release."
+   ],
+   "ledger": ["4fq", "4aa"]
+  },
+  {
+   "id": "17.not-first",
+   "title": "What not to launch in the first release",
+   "status": "partial",
+   "where": [
+    "org/release-policy/never.json", "packages/connect-tiktok",
+    "packages/connect-gbp"
+   ],
+   "gap": [
+    "Spend cap, no fake engagement, TikTok draft route held. No",
+    "programmatic-page block; crisis PR not yet refused in code."
+   ],
+   "ledger": ["4lh", "4be"]
+  },
+  {
+   "id": "18",
+   "title": "Claude Code execution contract",
+   "status": "partial",
+   "where": ["CLAUDE.md", "LEDGER.md", "docs/plan"],
+   "gap": [
+    "Working contract mirrors the repo rules: read first, small",
+    "units, live proof, no side doors."
+   ],
+   "ledger": ["4kg", "4lc", "4mx"]
+  },
+  {
+   "id": "18.1",
+   "title": "Build discipline",
+   "status": "held",
+   "where": [
+    "CLAUDE.md", "tools/ledger-map.test.mjs", "tools/check-lines.mjs"
+   ],
+   "gap": [
+    "Read first, vertical slices, tests, live proof (4kg), no",
+    "copying of rivals (4nh) are rules with tests."
+   ],
+   "ledger": ["4kg", "4lc", "4mx", "4nh"]
+  },
+  {
+   "id": "18.2",
+   "title": "Required artefacts before major implementation",
+   "status": "missing",
+   "where": ["docs/plan"],
+   "gap": [
+    "None of the twelve named files exist (architecture,",
+    "policies, runbooks, ADRs). Part of Phase 0 exit."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "18.3",
+   "title": "Definition of done",
+   "status": "partial",
+   "where": [
+    "CLAUDE.md", "docs/flow-map/flow.json", "tools/flow-map.test.mjs"
+   ],
+   "gap": [
+    "Flow map proves 39 of 49 steps. Cost, tenant and audit proof",
+    "are not asked of each feature."
+   ],
+   "ledger": ["4kg", "4lm"]
+  },
+  {
+   "id": "18.4",
+   "title": "First instruction to Claude",
+   "status": "partial",
+   "where": [
+    "docs/plan/master-plan-gap.md", "org/master-plan-map.json",
+    "tools/master-plan-map.test.mjs"
+   ],
+   "gap": [
+    "This unit is the map and backlog. Phase 1 follows by unit",
+    "once the lead settles the conflicts."
+   ],
+   "ledger": ["4nn"]
+  },
+  {
+   "id": "19",
+   "title": "Final strategic principles",
+   "status": "partial",
+   "where": [
+    "org/release-policy", "packages/engine/src/marketing",
+    "packages/stranger-test"
+   ],
+   "gap": [
+    "Models propose, gates authorise, and a second reader judges:",
+    "held in parts. Not yet one rule set."
+   ],
+   "ledger": ["3m", "4nn"]
+  }
+ ],
+ "outClauses": [
+  {
+   "row": "17.segment",
+   "ledger": ["4fq"],
+   "text": ["Other countries later, jurisdiction packs."]
+  },
+  {
+   "row": "15.P8",
+   "ledger": ["4fq"],
+   "text": ["Multi-region operations."]
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "C1",
+   "rows": ["1.1", "3.3"],
+   "plan": [
+    "No routine approvals; customers \"do not need to approve",
+    "every post\"; default \"the most autonomous legal", "configuration\"."
+   ],
+   "ledgerText": [
+    "3h: \"anything public, paid or sent to real people waits for",
+    "a person until the owner sets a wider level\". Default level", "1."
+   ],
+   "ledger": ["3h", "3m", "4a"],
+   "note": [
+    "Level 2 equals the plan once the client releases. Question",
+    "is the default and whether the client sets it at sign-up."
+   ]
+  },
+  {
+   "id": "C2",
+   "rows": ["13.3", "4.1"],
+   "plan": [
+    "Regulated sectors get \"stricter automated review\";",
+    "Compliance agent holds veto power."
+   ],
+   "ledgerText": [
+    "4aa: \"A regulated client releases every public piece",
+    "itself\". Never-list: complaint and regulated replies ask the",
+    "client."
+   ],
+   "ledger": ["4aa", "4be"],
+   "note": [
+    "Plan keeps review automatic; ledger keeps a person in the", "loop."
+   ]
+  },
+  {
+   "id": "C3",
+   "rows": ["15", "17.bundle", "15.P5"],
+   "plan": [
+    "Roadmap order Brand, Web, Social, Search; first bundle holds",
+    "brand, site, search and social together."
+   ],
+   "ledgerText": [
+    "4lh: website, then search, then kit, \"the last thing ... is",
+    "the social media content\". Paid spend waits."
+   ],
+   "ledger": ["4lh"],
+   "note": [
+    "Bundle needs social in release one; owner order puts it", "last."
+   ]
+  },
+  {
+   "id": "C4",
+   "rows": ["11.3"],
+   "plan": [
+    "\"do not make the business dependent on one model provider\"."
+   ],
+   "ledgerText": [
+    "4na: every text seat is Claude; no Gemini text call is made.",
+    "HANDOVER: \"Claude only, for good\"."
+   ],
+   "ledger": ["4na", "4nb", "4nc"],
+   "note": ["Keep an adapter seam; no second provider while 4na stands."]
+  },
+  {
+   "id": "C5",
+   "rows": ["10.2", "4.1"],
+   "plan": [
+    "Pricing engine from drivers; Sales agent may \"apply allowed",
+    "discounts\" and quote bespoke scopes."
+   ],
+   "ledgerText": [
+    "4io: fixed AED table. 4ch: \"no bundle discount\". Items",
+    "outside the table wait for the owner."
+   ],
+   "ledger": ["4io", "4ch", "4hj"],
+   "note": ["A driver engine needs owner-set rules and discount limits."]
+  },
+  {
+   "id": "C6",
+   "rows": ["10.3", "4.1", "10.4"],
+   "plan": [
+    "Support and Finance agents issue \"policy-based",
+    "credits/refunds\"; cancel cleanly."
+   ],
+   "ledgerText": [
+    "4ea: \"no cancellation and no refund of work in progress\". A",
+    "dropped piece: owner answer pending (4z)."
+   ],
+   "ledger": ["4ea", "4z"],
+   "note": [
+    "Refund rules must be set by the owner before any agent can",
+    "apply them."
+   ]
+  },
+  {
+   "id": "C7",
+   "rows": ["18.1", "4.3"],
+   "plan": [
+    "\"Do not create a human approval dependency\"; no founder",
+    "approval."
+   ],
+   "ledgerText": [
+    "4ld: \"generation waits for the owner's go\" on our own site.",
+    "4fj and 4hc: one owner confirmation before go-live."
+   ],
+   "ledger": ["4ld", "4fj", "4hc", "4li"],
+   "note": ["Owner go-ahead on money and brand output is a standing rule."]
+  },
+  {
+   "id": "C8",
+   "rows": ["6.2", "4.1"],
+   "plan": ["Agents generate image, video and audio assets autonomously."],
+   "ledgerText": [
+    "org/gate.json: paidGeneration \"closed\"; only the owner opens",
+    "it by one final confirmation (4hc)."
+   ],
+   "ledger": ["4fj", "4hc", "4li"],
+   "note": ["Spending on paid media models stays an owner decision."]
+  },
+  {
+   "id": "C9",
+   "rows": ["14.2", "6.3"],
+   "plan": [
+    "Video gate: \"audio rights\"; subtitle timing checked by the",
+    "system; no person in the chain."
+   ],
+   "ledgerText": [
+    "HANDOVER (4na-4nc): \"Claude cannot hear: a person checks", "sound\"."
+   ],
+   "ledger": ["4na", "4nb", "4nc"],
+   "note": [
+    "A person still checks sound until a hearing tool is", "approved."
+   ]
+  },
+  {
+   "id": "C10",
+   "rows": ["10.5"],
+   "plan": [
+    "\"Automated portfolio updates only after customer-work",
+    "permissions and confidentiality checks.\""
+   ],
+   "ledgerText": [
+    "CLAUDE.md: repository is public; \"no client names, figures",
+    "or secrets\". 3c: public repository rules."
+   ],
+   "ledger": ["3c"],
+   "note": [
+    "Portfolio of client work stays out of the repo; own page", "only."
+   ]
+  },
+  {
+   "id": "C11",
+   "rows": ["17.segment", "15.P8", "16"],
+   "plan": [
+    "\"The system can support other countries later\" with",
+    "jurisdiction packs; multi-region operations."
+   ],
+   "ledgerText": ["4fq: \"UAE only\"; \"Ignore any other country\"."],
+   "ledger": ["4fq"],
+   "note": ["Treated as out. Architecture may stay country-neutral."]
+  },
+  {
+   "id": "C12",
+   "rows": ["1.1", "3.2"],
+   "plan": [
+    "Fail closed: stop, explain, ask the missing input; no silent", "hold."
+   ],
+   "ledgerText": [
+    "4be: silence counts as approval, 24 hours by default until",
+    "the owner names another window."
+   ],
+   "ledger": ["4be"],
+   "note": [
+    "Silence-as-approval turns a hold into a release; plan wants",
+    "a hold."
+   ]
+  }
+ ]
+}

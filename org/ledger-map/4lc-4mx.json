@@ -490,8 +490,11 @@
   {
     "id": "4nn",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "gap map being built by worker w-plan-gap"
+    "grade": "partial",
+    "evidence": [
+      "tools/master-plan-map.test.mjs",
+      "test: 4nn the real map covers the real plan"
+    ],
+    "fix": "the map is held; the build is the backlog in master-plan-gap.md"
   }
 ]

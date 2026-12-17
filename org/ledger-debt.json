@@ -920,15 +920,17 @@
  },
  {
   "id": "4nn",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-plan-gap",
   "plan": [
-   "Gap map of the repository against the master build plan, a",
-   "ranked backlog, and a test that every plan section has a row (4nn)."
+   "The map, the gap document and the test are held. The build is the",
+   "ranked backlog U1 to U18 in docs/plan/master-plan-gap.md, built by",
+   "unit once the lead settles the conflicts C1 to C12 listed there."
   ],
   "files": [
    "docs/plan/master-plan-gap.md",
-   "org/master-plan-map.json"
+   "org/master-plan-map.json",
+   "tools/master-plan-map.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
