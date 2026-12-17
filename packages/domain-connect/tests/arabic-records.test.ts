@@ -37,7 +37,7 @@ describe("the filed Arabic records", () => {
         family: string; model: string }[] }[] };
       const last = rec.rounds[rec.rounds.length - 1]!.reviews;
       expect(last.map((v) => v.family).sort()).toEqual(["claude", "gemini"]);
-      expect(last.map((v) => v.model).join()).toMatch(/gemini-4-carbon/);
+      expect(last.map((v) => v.model).join()).toMatch(/gemini-4-/);
     }
   });
 });

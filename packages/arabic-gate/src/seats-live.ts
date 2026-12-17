@@ -32,19 +32,43 @@ function run(cmd: string, args: string[], input: string,
 const skill = (o: SeatOptions) => fs.readFileSync(path.join(o.repo,
   "skills", o.role, "SKILL.md"), "utf8");
 
-/** A Claude seat on Sonnet (a worker never runs Opus). */
-export function marketingClaudeSeat(name: string, o: SeatOptions):
-MarketingSeat {
-  return { seat: name, family: "claude", model: "claude-sonnet-5-5",
+/** The models of the two review seats, from org/runtime.json: the
+ * arabic-editor's own row, and the other family's seat, which is the
+ * row `arabic-second-reviewer` or else the agency's Gemini row
+ * (creative-director). The seats follow the file, never a fixed name. */
+export function marketingRuntimeSeats(runtime: { models: Record<string,
+  string> }): { editor: { family: "claude" | "gemini"; model: string };
+  second: { family: "claude" | "gemini"; model: string } } {
+  const fam = (m: string) => m.startsWith("gemini") ? "gemini" as const
+    : "claude" as const;
+  const editor = runtime.models["arabic-editor"];
+  if (!editor) throw new Error("org/runtime.json has no arabic-editor row");
+  const other = fam(editor) === "claude" ? "gemini" : "claude";
+  const second = runtime.models["arabic-second-reviewer"]
+    ?? Object.values(runtime.models).find((m) => fam(m) === other);
+  if (!second || fam(second) === fam(editor)) throw new Error(
+    "org/runtime.json has no model of the other family for the second "
+    + "reviewer");
+  return { editor: { family: fam(editor), model: editor },
+    second: { family: fam(second), model: second } };
+}
+
+/** A Claude seat (a worker never runs Opus). `model` is the id from
+ * org/runtime.json. */
+export function marketingClaudeSeat(name: string, o: SeatOptions,
+  model = "claude-sonnet-5-5"): MarketingSeat {
+  const alias = /opus/.test(model) ? "opus" : /haiku/.test(model)
+    ? "haiku" : "sonnet";
+  return { seat: name, family: "claude", model,
     ask: async (task) => {
-      const out = await run("claude", ["-p", "--model", "sonnet",
+      const out = await run("claude", ["-p", "--model", alias,
         "--output-format", "json", "--tools", "", "--no-session-persistence",
         "--system-prompt", skill(o)], task, process.env, o.repo);
       const j = JSON.parse(out) as { result: string;
         total_cost_usd?: number; is_error?: boolean;
         usage?: { input_tokens: number; output_tokens: number } };
       if (j.is_error) throw new Error(`claude seat failed: ${j.result}`);
-      o.onCall?.({ seat: name, model: "claude-sonnet-5-5",
+      o.onCall?.({ seat: name, model,
         costUsd: j.total_cost_usd ?? null, inTokens: j.usage?.input_tokens,
         outTokens: j.usage?.output_tokens } as SeatCall);
       return j.result;
@@ -62,10 +86,10 @@ export function marketingGeminiAnswer(file: string): { text: string;
 }
 
 /** A Gemini seat: the metered review tool, one call for each task. */
-export function marketingGeminiSeat(name: string, o: SeatOptions):
-MarketingSeat {
+export function marketingGeminiSeat(name: string, o: SeatOptions,
+  model: string): MarketingSeat {
   let n = 0;
-  return { seat: name, family: "gemini", model: "gemini-4-carbon",
+  return { seat: name, family: "gemini", model,
     ask: async (task) => {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "arabic-gate-"));
       const [t, out] = [path.join(dir, "task.md"), path.join(dir, "out.md")];
@@ -77,6 +101,9 @@ MarketingSeat {
         ...(o.jobsRoot ? { MF_JOBS_ROOT: o.jobsRoot } : {}) }, o.repo);
       const a = marketingGeminiAnswer(fs.readFileSync(out, "utf8"));
       o.onCall?.({ seat: name, model: a.model, costUsd: a.costUsd });
+      // The review must come from the model the file names.
+      if (a.model !== model) throw new Error(`the review came from ${
+        a.model}, org/runtime.json names ${model}`);
       return a.text;
     } };
 }

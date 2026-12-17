@@ -11,7 +11,8 @@ export { marketingRunHunspell } from "./tool-hunspell";
 export { marketingRunLanguageTool, LANGUAGETOOL_OFF }
   from "./tool-languagetool";
 export { marketingRunCamel } from "./tool-camel";
-export { marketingClaudeSeat, marketingGeminiAnswer, marketingGeminiSeat }
+export { marketingClaudeSeat, marketingGeminiAnswer, marketingGeminiSeat,
+  marketingRuntimeSeats }
   from "./seats-live";
 export type { SeatCall, SeatOptions } from "./seats-live";
 export { marketingArabicRecordJson, marketingArabicRecordPasses,

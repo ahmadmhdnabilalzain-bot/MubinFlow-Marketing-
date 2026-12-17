@@ -112,9 +112,14 @@ async function run(subject, f) {
     new Date().toISOString(), subject, ...c })}\n`) };
   fs.mkdirSync(path.dirname(log), { recursive: true });
   const known = await knownOf(subject);
+  const rt = gate.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
+    path.join(ROOT, "org/runtime.json"), "utf8")));
+  const seat = (name, role, m) => m.family === "claude"
+    ? gate.marketingClaudeSeat(name, { ...o, role }, m.model)
+    : gate.marketingGeminiSeat(name, { ...o, role }, m.model);
   const r = await gate.marketingArabicApproved({ subject, lines, known }, {
-    editor: gate.marketingClaudeSeat("arabic-editor", o),
-    second: gate.marketingGeminiSeat("second-reviewer", o),
+    editor: seat("arabic-editor", "arabic-editor", rt.editor),
+    second: seat("second-reviewer", "arabic-editor", rt.second),
     writer: gate.marketingClaudeSeat("writer", { ...o, role: "copywriter" }),
   });
   const out = f.out ?? (subject.startsWith("messages:")
