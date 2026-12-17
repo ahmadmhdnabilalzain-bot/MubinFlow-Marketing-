@@ -2244,18 +2244,6 @@
   "due": "2026-12-18"
  },
  {
-  "id": "4mv",
-  "grade": "missing",
-  "unit": "U12",
-  "plan": [
-   "being built by the Google-budget unit"
-  ],
-  "files": [
-   "tools/rules-u12.test.mjs"
-  ],
-  "due": "2026-12-18"
- },
- {
   "id": "4mw",
   "grade": "missing",
   "unit": "U12",

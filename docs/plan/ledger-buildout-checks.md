@@ -209,5 +209,4 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 
 - 4mt (missing): being built by w-no-reskin
 - 4mu (missing): being built by the floor-run unit
-- 4mv (missing): being built by the Google-budget unit
 - 4mw (missing): being built by the floor-gate unit

@@ -13,7 +13,7 @@ const ROOT = process.env.LEDGER_GUARD_ROOT
   || path.resolve(HERE, '..');
 // Set once on 2026-12-17 to the debt of that day. Lower it as debt is
 // paid; never raise it.
-export const FROZEN_DEBT = 174;
+export const FROZEN_DEBT = 173;
 const CLASSES = new Set(['rule', 'fact', 'superseded']);
 const GRADES = new Set(['enforced', 'partial', 'text only', 'missing',
   'conflict', 'n/a']);

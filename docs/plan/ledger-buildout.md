@@ -1,6 +1,6 @@
 # Ledger build-out: turning every debt rule into a check
 
-Source: `org/ledger-debt.json` (174 ids, frozen by
+Source: `org/ledger-debt.json` (173 ids, frozen by
 `tools/ledger-map.test.mjs`, LEDGER 4mx). Each unit below owns a
 file set that no other unit touches. Each adds one new test file
 `tools/rules-uNN.test.mjs` for ids with no test yet, and moves its
@@ -9,7 +9,7 @@ same commit (the debt list shrinks; the frozen count in the test is
 lowered to match). A rule is enforced only when a test fails if it
 is broken (LEDGER 4kg: also a live scenario run, filed in `lab/`).
 
-Total estimate: 222.5 hours of worker time over 12 units.
+Total estimate: 220.5 hours of worker time over 12 units.
 Units U01 to U11 are due 2026-12-20; U12 is due 2026-12-18.
 
 Estimates: text only 1.5 h, partial 1 h, missing or conflict 2 h
@@ -30,7 +30,7 @@ a tool wrapper, as each plan says.
 | U09 | 13 | 18.5 | 14 | 12-20 |
 | U10 | 12 | 18.5 | 9 | 12-20 |
 | U11 | 26 | 29 | 28 | 12-20 |
-| U12 | 4 | 8 | 1 | 12-18 |
+| U12 | 3 | 6 | 1 | 12-18 |
 
 ## U01
 
@@ -306,10 +306,10 @@ The check for each id is in the companion file, under U11.
 
 ## U12 (built by other units now; the lead verifies)
 
-Estimate: 8 h. Ids: 4. Grades: T text only,
+Estimate: 6 h. Ids: 3. Grades: T text only,
 P partial, M missing, C conflict.
 
-4mt(M), 4mu(M), 4mv(M), 4mw(M)
+4mt(M), 4mu(M), 4mw(M)
 
 Files this unit owns (and no other unit touches):
 
