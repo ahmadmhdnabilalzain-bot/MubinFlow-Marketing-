@@ -47,10 +47,10 @@ const pearl = B('Pearl Dental', '#0E2A2B', '#EAF6F2', '#7FD6C2', pearlMark);
 const pieces = {
   'logo-reveal': [m.logoReveal(sidra, { tagline: 'Tea house, Dubai',
     image: PIC + 'tea-room.jpg' }), '1:1', sidra],
-  'kinetic-9x16': [m.kineticType(ember, { kicker: 'Fridays only',
+  'kinetic-9x16': [m.kineticType(ember, { kicker: 'Small batch',
     text: 'Fresh roast every Friday in Dubai', accentWords: [0, 1],
     image: PIC + 'roast-bg.jpg' }), '9:16', ember],
-  'kinetic-ar-9x16': [m.kineticType(emberAr, { kicker: 'كل جمعة',
+  'kinetic-ar-9x16': [m.kineticType(emberAr, { kicker: 'دفعات صغيرة',
     text: 'تحميص طازج كل جمعة في دبي', accentWords: [0, 1],
     image: PIC + 'roast-bg.jpg' }), '9:16', emberAr],
   'lower-third': [m.lowerThird(ember, { title: 'Sara Example',

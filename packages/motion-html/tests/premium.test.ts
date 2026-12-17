@@ -114,3 +114,21 @@ describe("brand device stays clear of the lockup", () => {
     }
   });
 });
+
+describe("kicker never repeats the headline", () => {
+  const html = (b: typeof brand, kicker: string, text: string): string =>
+    kineticType(b, { kicker, text }).html;
+  it.each([
+    [brand, "Fridays only", "Fresh roast every Friday in Dubai"],
+    [brandAr, "كل جمعة", "تحميص طازج كل جمعة في دبي"],
+    [brand, "Fresh", "Fresh roast every Friday"],
+  ])("drops a repeating kicker (%#)", (b, kicker, text) => {
+    expect(html(b, kicker, text)).not.toContain('id="kick"');
+  });
+  it("keeps a kicker that adds something", () => {
+    expect(html(brand, "Small batch", "Fresh roast every Friday"))
+      .toContain('id="kick"');
+    expect(html(brandAr, "دفعات صغيرة", "تحميص طازج كل جمعة"))
+      .toContain('id="kick"');
+  });
+});

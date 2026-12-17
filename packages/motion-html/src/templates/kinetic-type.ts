@@ -15,6 +15,16 @@ export type KineticTypeInput = {
 const sizeOf = (chars: number): number =>
   chars <= 24 ? 13.5 : chars <= 40 ? 11.5 : 9.5;
 
+const stem = (w: string): string =>
+  w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "").slice(0, 5);
+
+/** True when the kicker shares a word, or a five-letter stem, with the
+ * headline: a kicker must add something, never repeat. */
+export function repeatsHeadline(kicker: string, headline: string): boolean {
+  const heads = new Set(words(headline).map(stem).filter((x) => x));
+  return words(kicker).map(stem).some((x) => x && heads.has(x));
+}
+
 function css(chars: number, rtl: boolean): string {
   const size = sizeOf(chars);
   const track = rtl ? "0" : "-.02em";
@@ -54,8 +64,9 @@ export function kineticType(t: BrandTokens, i: KineticTypeInput): Piece {
   const m = maskedWords(ws, new Set(i.accentWords ?? []), 0.55, 0.1,
     lineBreaks(ws, fit));
   const cls = rtl ? " rtl" : "";
-  const kick = i.kicker ? `<div class="kick" id="kick">${esc(i.kicker)}` +
-    `</div>` : "";
+  const showKick = i.kicker && !repeatsHeadline(i.kicker, i.text);
+  const kick = showKick
+    ? `<div class="kick" id="kick">${esc(i.kicker!)}</div>` : "";
   const html = `${p.html}<div class="top" id="top"><div class="mk" ` +
     `id="mk">${markSvg(t)}</div><div class="nm" id="nm">${esc(t.name)}` +
     `</div></div><div class="k"><div>${kick}<div class="line${cls}" id="ln">` +
