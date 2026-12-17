@@ -92,6 +92,7 @@
     "id": "4cu",
     "class": "fact",
     "grade": "n/a",
+    "why": "Record of a USD 20 top-up already spent",
     "evidence": [],
     "fix": "none"
   },
@@ -109,6 +110,7 @@
     "id": "4cw",
     "class": "fact",
     "grade": "n/a",
+    "why": "Owner declined a purchase; nothing to build",
     "evidence": [],
     "fix": "none"
   },
@@ -236,6 +238,7 @@
     "id": "4dj",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "CLAUDE.md"
     ],
@@ -274,6 +277,7 @@
     "id": "4dn",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "CLAUDE.md"
     ],
@@ -459,6 +463,7 @@
     "id": "4ef",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "none"
   },
@@ -573,6 +578,7 @@
     "id": "4eq",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off logo test request, run and filed",
     "evidence": [],
     "fix": "none"
   },
@@ -591,6 +597,7 @@
     "id": "4es",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "org/runtime.json",
       "packages/host-prod/src/config.ts"
@@ -631,6 +638,7 @@
     "id": "4ew",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "org/runtime.json"
     ],
@@ -718,6 +726,7 @@
     "id": "4ff",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "CLAUDE.md"
     ],
@@ -781,6 +790,7 @@
     "id": "4fm",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "CLAUDE.md"
     ],
@@ -808,6 +818,7 @@
     "id": "4fp",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [
       "HANDOVER.md"
     ],
@@ -878,6 +889,7 @@
     "id": "4fw",
     "class": "fact",
     "grade": "n/a",
+    "why": "Hand-over of exams to another account, done",
     "evidence": [
       "HANDOVER.md"
     ],
@@ -961,6 +973,7 @@
     "id": "4gf",
     "class": "fact",
     "grade": "n/a",
+    "why": "Exam run method for exams already sat",
     "evidence": [
       "HANDOVER.md"
     ],
