@@ -1,3 +1,5 @@
+This file is the lead's addition under LEDGER 4mh, not the owner's list.
+
 # Floor additions: Education
 
 Verified: 2026-12-17

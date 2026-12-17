@@ -1,3 +1,5 @@
+This file is the lead's addition under LEDGER 4mh, not the owner's list.
+
 # Floor additions: Fitness and wellness
 
 Verified: 2026-12-17

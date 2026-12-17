@@ -1,3 +1,5 @@
+This file is the lead's addition under LEDGER 4mh, not the owner's list.
+
 # Floor additions: Automotive
 
 Verified: 2026-12-17
@@ -9,7 +11,7 @@ our capture tool (desktop and phone), timed in Chromium, opened on the phone
 menu and checked under reduced motion; all ten points of LEDGER 4mi were
 studied. Studied in our own words: no picture, text or code of theirs is kept.
 The lead's floor gate may still drop a kept site that scores below the owner's
-median. Why every other candidate was dropped: [sources](added-sources-c.md).
+median. Why every other candidate was dropped: lab/w-floor-c/candidates.json.
 
 ## The floor for automotive
 

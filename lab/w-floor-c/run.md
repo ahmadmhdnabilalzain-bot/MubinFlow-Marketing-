@@ -30,7 +30,7 @@ Deviation from the brief (reported to the lead). The brief names skills/web-
 developer/library/floor/added/<sector>.md and added/sources-c.md. The pack
 standard allows only library/<group>/<file>.md (one level below library), and
 validate-pack fails a third level. The files are therefore flat:
-library/floor/added-<sector-id>.md and library/floor/added-sources-c.md. The
+library/floor/<sector-id>.md and library/floor/added-sources-c.md. The
 lead's registry and gate must use these names, or move them once the standard
 allows it.
 

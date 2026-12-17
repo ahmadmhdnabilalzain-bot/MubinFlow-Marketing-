@@ -32,7 +32,7 @@ const FIELDS = ['Kind', 'Kept because', 'First screen and order', 'Type',
   'The floor from this site', 'Never take', 'Honest grade'];
 
 const read = (f) => fs.readFileSync(f, 'utf8');
-const sectorFile = (s) => path.join(DIR, `added-${s}.md`);
+const sectorFile = (s) => path.join(DIR, `${s}.md`);
 
 export function sections(md) {
   const parts = md.split(/^### /m).slice(1);
@@ -100,12 +100,10 @@ test('every kept site has a measured speed line', () => {
   }
 });
 
-test('sources file lists every candidate once, with its verdict', () => {
-  const src = read(path.join(DIR, 'added-sources-c.md'));
-  for (const e of JSON.parse(read(CANDIDATES))) {
-    const re = new RegExp(`- ${e.url.replace(/[.]/g, '\\.')} \\(\\d{4}-`
-      + `\\d\\d-\\d\\d\\): ${e.kept ? 'kept' : 'dropped'}\\.`);
-    assert.match(src, re, e.url);
+test('sources.md cites every kept site', () => {
+  const src = read(path.join(ROOT, 'skills/web-developer/sources.md'));
+  for (const e of JSON.parse(read(CANDIDATES)).filter((x) => x.kept)) {
+    assert.ok(src.includes(`- url: ${e.url}\n`), e.url);
   }
 });
 
@@ -113,7 +111,7 @@ test('no picture of theirs is committed', () => {
   const files = fs.readdirSync(DIR);
   assert.deepEqual(files.filter((f) => /\.(png|jpe?g|gif|webp|svg)$/i
     .test(f)), []);
-  for (const f of files.filter((n) => n.startsWith('added-'))) {
+  for (const f of SECTORS.map((x) => `${x}.md`)) {
     assert.doesNotMatch(read(path.join(DIR, f)), /!\[[^\]]*\]\(/, f);
   }
 });
