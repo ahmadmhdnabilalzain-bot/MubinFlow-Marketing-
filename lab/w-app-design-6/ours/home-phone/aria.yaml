@@ -1,0 +1,55 @@
+- banner:
+  - link "MubinFlow - Marketing":
+    - /url: /client
+  - button "Change language"
+  - complementary "Help":
+    - group
+  - button "Sign out"
+- main:
+  - paragraph: Welcome, Noor
+  - heading "Your work" [level=1]
+  - link "3 What waits for me":
+    - /url: /client/waiting
+  - link "Review now":
+    - /url: /client/waiting
+  - link "14 Questions for me":
+    - /url: /client/questions
+  - heading "Next for your approval" [level=2]
+  - link "Next for your approval":
+    - /url: /client/waiting
+    - figure
+  - link "My figures":
+    - /url: /client/figures
+    - heading "My figures" [level=2]
+  - list:
+    - listitem:
+      - text: Reach Ahead
+      - img "Reach"
+    - listitem:
+      - text: Profile visits Behind
+      - img "Profile visits"
+  - navigation "Your work":
+    - list:
+      - listitem:
+        - link "Set-up steps done 2 / 6":
+          - /url: /client/setup
+      - listitem:
+        - link "My plan and prices":
+          - /url: /client/plan
+      - listitem:
+        - link "Orders and invoices":
+          - /url: /client/orders
+  - navigation "Your places":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /client
+      - listitem:
+        - link "Waiting":
+          - /url: /client/waiting
+      - listitem:
+        - link "Figures":
+          - /url: /client/figures
+      - listitem:
+        - link "Set-up":
+          - /url: /client/setup

@@ -23,7 +23,9 @@ export async function TargetView({ c, operator }:
     : c.measure;
   const platform = t.has(`platform.${c.platform}`)
     ? t(`platform.${c.platform}`) : c.platform;
-  return <Card deep data-testid="target" data-standing={c.standing}>
+  return <Card deep data-testid="target" data-standing={c.standing}
+    className="grid gap-x-12 p-7 sm:p-10 xl:grid-cols-[1fr_1.7fr]">
+    <div className="xl:col-start-1">
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
         <h3 className="display text-xl">{name}</h3>
@@ -32,17 +34,20 @@ export async function TargetView({ c, operator }:
     </div>
     {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
       items-baseline gap-x-2">
-      <span dir="ltr" className="display figure text-7xl"
+      <span dir="ltr" className="display figure text-8xl"
         data-testid="hero">{n(c.actual)}</span>
       <span className="text-sm text-deep-mute">{t("heroPath", {
         low: n(c.pathLow), high: n(c.pathHigh) })}</span></p>}
     <p className="mt-2 text-sm text-deep-mute">{t(`says.${c.standing}`)}
       {" "}{c.standing === "not-read" ? t("neverFill") : t("pace", {
         actual: n(c.actual), low: n(c.pathLow), high: n(c.pathHigh) })}</p>
-    <div className="mt-3"><FiguresChart days={c.series}
+    </div>
+    <div className={"mt-3 xl:col-start-2 xl:row-span-2 xl:row-start-1 "
+      + "xl:self-center"}><FiguresChart days={c.series}
       locale={intlTag(locale)} low={t("lowLine")} high={t("highLine")}
       actual={t("actual")} onDeep
       label={`${name}: ${t(`standing.${c.standing}`)}`} /></div>
+    <div className="xl:col-start-1">
     {c.steps ? <p className="mt-2 text-xs text-deep-mute">
       {t("stepsLead", { start: n(c.baseline) })}{" "}{t("stepsPath", {
         a: n(c.steps.d30[0]), b: n(c.steps.d30[1]),
@@ -54,6 +59,6 @@ export async function TargetView({ c, operator }:
         {t("how")}</summary>
       <p lang="en" dir="ltr">{c.reason}</p>
       {operator ? <p className="mt-1 font-mono">{c.key}</p> : null}
-    </details>
+    </details></div>
   </Card>;
 }

@@ -41,7 +41,7 @@ export async function FiguresBody({ v, operator, base }:
     </SectionTitle>
     {v.targets.length === 0 ? <Empty compact Icon={Inbox}
       title={t("targets.none")} />
-      : <div className="grid gap-4 xl:grid-cols-2">
+      : <div className="grid gap-5">
       {v.targets.map((c) => <TargetView key={c.key} c={c}
         operator={operator} />)}</div>}
     <SectionTitle>{t("unread.title")}</SectionTitle>

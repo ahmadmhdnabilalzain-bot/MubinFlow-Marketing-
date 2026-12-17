@@ -61,7 +61,7 @@ export default async function Plan() {
               + "font-semibold text-deep sm:inline-flex"}
             data-testid="plan-pay">{o("pay")}</Link> : null}
           <div className="mt-8"><OrderViz lines={order.lines}
-            state={order.state} month={order.month} /></div>
+            state={order.state} start={order.period.start} /></div>
         </div>
         <details className="min-w-0 rounded-2xl bg-card p-5 text-ink
           shadow-xl shadow-deep/40">
@@ -74,22 +74,22 @@ export default async function Plan() {
           text-deep-glow underline underline-offset-4">
           {t("choose")}</Link></p>}
     </Card>
-    <h2 className="display mb-1 mt-12 text-2xl">{t("offered")}</h2>
+    <h2 className="display mb-1 mt-14 text-5xl sm:text-6xl">
+      {t("offered")}</h2>
     {!tiers.value || tiers.value.tiers.length === 0
       ? <Card className="mt-3 text-ink-2">{t("none")}</Card>
       : <div className="mt-3 grid gap-4">
         <p className="text-xs text-ink-3">
           {t("version", { n: tiers.value.version })}</p>
-        <div className={"-mx-4 flex snap-x snap-mandatory gap-4 "
-          + "overflow-x-auto px-4 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 "
-          + "lg:overflow-visible lg:px-0"}>
+        <div className="grid gap-5 lg:grid-cols-3">
           {tiers.value.tiers.map((x) => {
             const mine = order?.tier === x.tier;
             return <Card key={x.tier} data-testid={`tier-${x.tier}`}
-              deep={mine} className={"min-w-[82%] snap-center "
-                + "sm:min-w-[22rem] lg:min-w-0"}>
+              deep={mine} className={"p-7 sm:p-8 " + (mine
+                ? "order-first lg:order-none" : "")}>
+              {mine ? <Backdrop pane /> : null}
               <div className="flex items-center justify-between gap-2">
-                <h3 className="display text-xl">{name(x.tier)}</h3>
+                <h3 className="display text-4xl">{name(x.tier)}</h3>
                 {mine ? <Badge tone="accent"><Check size={12}
                   aria-hidden />{t("yours")}</Badge> : null}
               </div>

@@ -32,15 +32,15 @@ export function stepsOf(state: string): Step[] {
     { key: "month", state: paid ? "now" : "next" }];
 }
 
-export async function OrderViz({ lines, state, month }: {
-  lines: PricedLine[]; state: string; month: string }) {
+export async function OrderViz({ lines, state, start }: {
+  lines: PricedLine[]; state: string; start: string }) {
   const t = await getTranslations("me.plan.viz");
   const name = await lineNamer();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const s = shares(lines);
   const at = (k: Step["key"]) => k === "month"
-    ? day(locale, `${month}-01`) : "";
+    ? day(locale, start) : "";
   return <div data-testid="order-viz" className="grid min-w-0 gap-6">
     <div>
       <p className="mb-2 text-sm text-deep-mute">{t("spend")}</p>

@@ -1,0 +1,94 @@
+{
+ "url": "http://127.0.0.1:3101/client",
+ "readOn": "2026-12-17",
+ "desktop": {
+  "svg": 15,
+  "smallImages": 0,
+  "iconFont": 0,
+  "images": 4,
+  "videos": 0,
+  "canvas": 0,
+  "forms": [
+   [
+    "Tell us in your own words"
+   ],
+   [
+    "Tell us in your own words"
+   ]
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "hreflang": [],
+  "repeatedBlock": 6,
+  "shadows": 9,
+  "blurs": 2,
+  "gradients": 4,
+  "grain": 0,
+  "transitions": 15,
+  "nav": [
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up",
+   "Set-up steps done2 / 6",
+   "My plan and prices",
+   "Orders and invoices",
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up"
+  ],
+  "dropdowns": 0
+ },
+ "focus": {
+  "visible": true,
+  "ring": true,
+  "shadow": true,
+  "bg": "rgba(0, 0, 0, 0)",
+  "color": "rgb(16, 21, 28)",
+  "tag": "A"
+ },
+ "hover": {
+  "text": "Review now",
+  "before": {
+   "bg": "rgb(247, 201, 72)",
+   "color": "rgb(16, 21, 28)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.193905 -0.00368458 -0.0157771 / 0.4) 0px 10px 15px -3px, oklab(0.193905 -0.00368458 -0.0157771 / 0.4) 0px 4px 6px -4px",
+   "transform": "none",
+   "border": "rgb(16, 21, 28)",
+   "opacity": "1"
+  },
+  "after": {
+   "bg": "rgb(247, 201, 72)",
+   "color": "rgb(16, 21, 28)",
+   "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.193905 -0.00368458 -0.0157771 / 0.4) 0px 10px 15px -3px, oklab(0.193905 -0.00368458 -0.0157771 / 0.4) 0px 4px 6px -4px",
+   "transform": "matrix(1, 0, 0, 1, 0, -2)",
+   "border": "rgb(16, 21, 28)",
+   "opacity": "1"
+  }
+ },
+ "desktopDropdown": false,
+ "phoneMenu": false,
+ "phoneWidths": [
+  {
+   "width": 390,
+   "overflow": false,
+   "targets": 11,
+   "smallTargets": 0,
+   "minFontPx": 11,
+   "bodyFontPx": 14,
+   "headline": true,
+   "action": true
+  },
+  {
+   "width": 360,
+   "overflow": false,
+   "targets": 11,
+   "smallTargets": 0,
+   "minFontPx": 11,
+   "bodyFontPx": 14,
+   "headline": true,
+   "action": true
+  }
+ ]
+}

@@ -55,7 +55,8 @@ async function make(i, withUsage, gatedFetch, nb3Body, nb3Images,
 /** The app's own interface pictures (home hero when nothing waits,
  * empty states): apps/web/src/app/art. `--ui` makes these. */
 export const UI = { out: path.join(root, 'apps/web/src/app/art'),
-  names: ['glass', 'tray', 'ribbon', 'ledger', 'columns', 'orbit'],
+  names: ['glass', 'tray', 'ribbon', 'ledger', 'columns', 'orbit',
+    'horizon', 'steps', 'lantern'],
   tail: ' Wide 4:3 image, cool ink-black and pale grey-blue palette with '
     + 'one thin warm yellow edge light, no text, no letters, no logos, '
     + 'no people, no purple, no teal, no watermark.',
@@ -71,7 +72,15 @@ export const UI = { out: path.join(root, 'apps/web/src/app/art'),
     'Rows of dark glass columns of rising height like a bar chart on a '
     + 'near-black blue-grey ground, one column edge lit warm yellow.',
     'Concentric thin glass rings around a small warm yellow glowing '
-    + 'sphere, near-black blue-grey ground, calm and precise.'] };
+    + 'sphere, near-black blue-grey ground, calm and precise.',
+    'A long calm horizon of dark glass terraces receding into a '
+    + 'near-black blue-grey distance, one warm yellow line of light '
+    + 'along the far edge, wide and cinematic.',
+    'A staircase of pale grey frosted glass slabs rising to the right on '
+    + 'a dark blue-grey ground, one warm yellow edge light on the top '
+    + 'step.',
+    'A single tall glass lantern holding a small warm yellow flame on a '
+    + 'near-black blue-grey ground, soft reflections, calm.'] };
 const FOOD = { out: OUT, tail: TAIL, subjects: SUBJECTS };
 
 export async function main(argv) {

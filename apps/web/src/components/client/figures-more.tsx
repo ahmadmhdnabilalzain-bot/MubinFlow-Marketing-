@@ -60,14 +60,10 @@ export async function AlarmsView({ alarms, operator }:
   if (alarms.length === 0) {
     return <Empty compact Icon={Inbox} title={t("alarms.none")} />;
   }
-  return <ol className="relative grid gap-6 ps-7 before:absolute
-    before:inset-y-2 before:start-[.6rem] before:w-px before:bg-line">
+  return <ol className="grid gap-4 md:grid-cols-3">
     {alarms.map((a) => <li key={`${a.kind}/${a.subject}`}
-      data-testid="alarm" data-open={a.open} className="relative">
-      <span aria-hidden className={`absolute -start-[1.65rem] top-1.5
-        size-3.5 rounded-full ring-4 ring-[var(--ground)] ${a.open
-        ? "bg-deep-glow shadow-[0_0_0_2px_var(--color-accent)]"
-        : "bg-ink-3"}`} />
+      data-testid="alarm" data-open={a.open}
+      className={`surface p-6 ${a.open ? "edge-mark" : ""}`}>
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone={a.open ? "warn" : "accent"}>
           {t(`alarms.kind.${a.kind}`)}</Badge>
@@ -75,8 +71,8 @@ export async function AlarmsView({ alarms, operator }:
           {dateTime(locale, a.raisedAt)}</time>
         {operator && a.escalated ? <Badge tone="bad">
           {t("alarms.escalated")}</Badge> : null}</div>
-      <p dir="auto" className="mt-2 max-w-2xl">{a.words}</p>
-      <p className="mt-1 max-w-2xl text-sm text-ink-2"><strong>
+      <p dir="auto" className="display mt-4 text-xl">{a.words}</p>
+      <p className="mt-3 text-sm text-ink-2"><strong>
         {t("alarms.doing")}: </strong><span dir="auto">{a.answer
         ? `${t(`alarms.${a.answer.kind}`)}: ${a.answer.words}`
         : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}
