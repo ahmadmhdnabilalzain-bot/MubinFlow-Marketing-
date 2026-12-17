@@ -1,0 +1,65 @@
+== 4lm 4lo 4lu: our own site, then a client, through the flow tool
+# a client job, no intake: refused
+REFUSED no intake: a client job needs the signed intake of the chat (--intake <file>)
+# our own site, no stand-in brief: refused
+REFUSED no intake: our own site may skip the chat only with a recorded stand-in brief (--stand-in-brief <file>)
+# a client job with the signed intake: opens (brand existing)
+order opened: /tmp/tmp.CDBmnN61st/c.json
+brand kept: existing logo.svg
+# the build before payment: refused
+REFUSED website-build: order fictional-site is not paid; the build waits for its payment
+# after payment: recorded
+PAID order fictional-site
+RECORDED website-build make by web-developer
+
+== 4lv 4lx 4ln: the chart against the code
+flow map is current
+flow map: no problem
+
+== 4lb: a rejected-concept lesson through the export
+1 candidate(s) written to /tmp/tmp.CDBmnN61st/out.json
+{
+  "candidates": [
+    {
+      "pack": "skills/creative-director/",
+      "rule": "Do show the suite, not one product.",
+      "note": "to be rewritten by the lead",
+      "ground": "brief",
+      "trigger": "return",
+      "artifacts": [
+        "website-concept"
+      ],
+      "hits": 0,
+      "repeats": 2,
+      "held": 0,
+      "clients": 2
+    }
+  ]
+}
+
+== 4mb: the guide for a provider, with the exact records
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><title>Connect your domain: set-up guide</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}li{margin:0 0 1.5rem}.slot{border:2px dashed #888;padding:1rem;margin:.5rem 0;color:#555}@media print{li{break-inside:avoid}}</style></head><body><h1>Connect your domain: set-up guide: example.ae</h1><p>GoDaddy</p><ol>
+<li><p>Sign in to your GoDaddy Domain Portfolio.</p><figure class="slot" data-screen="godaddy.sign-in">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>Select example.ae to open its Domain Settings page.</p><figure class="slot" data-screen="godaddy.pick-domain">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>Select DNS to see your DNS records.</p><figure class="slot" data-screen="godaddy.open-dns">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>Select Add New Record, then choose A from the Type menu. Name: @. Value: 192.0.2.1. TTL: leave the default (1 hour). Select Save.</p><figure class="slot" data-screen="godaddy.add-record">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>Select Add New Record, then choose CNAME from the Type menu. Name: www. Value: h.example.test. TTL: leave the default (1 hour). Select Save.</p><figure class="slot" data-screen="godaddy.add-record">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>If GoDaddy asks for a code (Domain Protection), enter the code it sends you, then save again.</p><figure class="slot" data-screen="godaddy.verify">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+<li><p>Most changes work within an hour but can take up to 48 hours. Tell us in the chat when you have saved.</p><figure class="slot" data-screen="godaddy.tell-us">Picture of this screen goes here<br><a href="https://www.godaddy.com/help/add-an-a-record-19238">The provider's own help page</a></figure></li>
+</ol></body></html>
+
+
+== rules of U11
+ok 1 - 4lc: no brief makes a deliverable outside the coded flow
+ok 2 - 4lq: the intake code holds no scripted question list
+ok 3 - 4le: no lifecycle or gate row scripts what an agent says
+ok 4 - 4lw: no per-website budget field exists in code or data
+ok 5 - 4md: no tool sends a paid call except through the gateway
+ok 6 - 4li: no picture call on our own site without the owner go
+ok 7 - 4mf: invoices and checkout carry the one legal name
+ok 8 - 4lh: no tool, price row or lifecycle reaches Zernio or Meta spend
+ok 9 - 4ma: the system prompt is byte-stable and holds the shared material
+ok 10 - 4mm: no price changes until measured costs are recorded
+# pass 10
+# fail 0

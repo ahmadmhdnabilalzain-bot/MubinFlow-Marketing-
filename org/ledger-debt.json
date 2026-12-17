@@ -1826,32 +1826,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4lb",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "Rejected concept to lesson candidate, with a test"
-  ],
-  "files": [
-   "tools/lessons-export.mjs",
-   "tools/lessons-export.test.mjs",
-   "packages/contract/src/marketing-lesson.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lc",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "map and debt are tested; add a test that no brief skips the flow"
-  ],
-  "files": [
-   "tools/ledger-map.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ld",
   "grade": "partial",
   "unit": "U01",
@@ -1865,48 +1839,12 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4le",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test that no gate scripts what an agent says or asks"
-  ],
-  "files": [
-   "tools/flow-gates.test.mjs",
-   "tools/lifecycle-order.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lf",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "assert account-manager and client-onboarding run the top model"
-  ],
-  "files": [
-   "tools/runtime-models.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4lh",
   "grade": "text only",
   "unit": "U11",
   "plan": [
-   "a check that blocks Zernio and Meta spend before phase 4"
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4li",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "a usage-gateway test of the 3 USD cap and the owner-go gate"
+   "Tools, price rows and lifecycle hold no Zernio or Meta spend (tested).",
+   "Left: a phase gate in connect-meta and conversions (not owned by U11)."
   ],
   "files": [
    "tools/rules-u11.test.mjs"
@@ -1953,49 +1891,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4lm",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "one end-to-end order test covering every step of both cases"
-  ],
-  "files": [
-   "tools/visual-flow-intake.test.mjs",
-   "tools/order-wiring.test.mjs",
-   "tools/council-flow.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ln",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "live run proving each agent on the path reads its own pack"
-  ],
-  "files": [
-   "tools/flow-map.test.mjs",
-   "tools/flow-rows.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lo",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "Payment before website-build is another unit"
-  ],
-  "files": [
-   "packages/marketing/tests/marketing/job-launch.test.ts",
-   "packages/site-deploy/tests/connect.test.ts",
-   "packages/site-deploy/tests/godaddy.test.ts",
-   "packages/site-deploy/tests/live.test.ts",
-   "tools/host-deploy.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4lp",
   "grade": "partial",
   "unit": "U01",
@@ -2009,127 +1904,15 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4lq",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test no scripted question list exists in intake code"
-  ],
-  "files": [
-   "packages/runner/tests/intake-agents.test.ts",
-   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4lr",
   "grade": "text only",
   "unit": "U11",
   "plan": [
-   "lead conduct: a wrapper that logs branch deletes with a reason"
+   "Lead conduct; no owned file can log a branch delete with a reason.",
+   "Needs a wrapper or hook in the lead's tooling."
   ],
   "files": [
    "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ls",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test the upgrade and new question sets differ"
-  ],
-  "files": [
-   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lu",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test an existing brand is never changed by any step"
-  ],
-  "files": [
-   "tools/brand-source.test.mjs",
-   "packages/engine/tests/marketing/gates-brand-source.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lv",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test every chart requirement names a file that holds it"
-  ],
-  "files": [
-   "tools/flow-map.test.mjs",
-   "tools/flow-rows.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lw",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "test that no per-website budget field exists in code"
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lx",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test the chart shows each branch of both splits"
-  ],
-  "files": [
-   "tools/flow-map.test.mjs",
-   "tools/flow-rows.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ly",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "assert the creative director runs the strongest Gemini model"
-  ],
-  "files": [
-   "tools/runtime-models.test.mjs",
-   "tools/usage.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lz",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test no requirement is recorded before has-a-website"
-  ],
-  "files": [
-   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lz-a",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test an upgrade asks for the original logo file"
-  ],
-  "files": [
-   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -2138,44 +1921,8 @@
   "grade": "text only",
   "unit": "U11",
   "plan": [
-   "test that agent prompts use the cache and batch paths"
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mb",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test the one-link flow end to end for each registrar"
-  ],
-  "files": [
-   "tools/domain-connect.test.mjs",
-   "packages/domain-connect/tests/site-rule.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4md",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test every paid call is metered; no cap is the owner rule"
-  ],
-  "files": [
-   "tools/usage.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mf",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "test invoices and checkout carry the one legal name"
+   "Cache half tested: the system prompt is byte-stable per step.",
+   "Left: a batch path and a not-live field in the lifecycle (no code yet)."
   ],
   "files": [
    "tools/rules-u11.test.mjs"
@@ -2187,23 +1934,11 @@
   "grade": "partial",
   "unit": "U11",
   "plan": [
-   "test three added sites per missing sector pass the floor gate"
+   "Three measured kept sites per sector tested. Left: run the paid",
+   "floor gate on the added sites against the owner's median."
   ],
   "files": [
    "tools/floor-added.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mi",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "test all ten floor points are used by studies and the gate"
-  ],
-  "files": [
-   "tools/floor-added.test.mjs",
-   "packages/contract/tests/marketing-floor.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -2212,7 +1947,9 @@
   "grade": "partial",
   "unit": "U11",
   "plan": [
-   "test no price changes until measured costs are recorded"
+   "Price freeze tested (fingerprint of org/prices.json). Left:",
+   "gatedCommand in tools/lib/usage.mjs writes no pending line before a",
+   "Claude command call; add one (file not owned by U11)."
   ],
   "files": [
    "packages/runner/tests/floor-seats.test.ts"
