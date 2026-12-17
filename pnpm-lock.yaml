@@ -1311,6 +1311,9 @@ importers:
       '@payroll/marketing-motion-html':
         specifier: workspace:*
         version: link:../motion-html
+      '@payroll/marketing-social-templates':
+        specifier: workspace:*
+        version: link:../social-templates
       '@payroll/marketing-spec-cost':
         specifier: workspace:*
         version: link:../spec-cost
@@ -1897,6 +1900,22 @@ importers:
       '@payroll/marketing-spec-cost':
         specifier: workspace:*
         version: link:../spec-cost
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+
+  packages/social-templates:
+    dependencies:
+      '@payroll/marketing-brand-kit':
+        specifier: workspace:*
+        version: link:../brand-kit
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
     devDependencies:
       '@types/node':
         specifier: 22.20.7

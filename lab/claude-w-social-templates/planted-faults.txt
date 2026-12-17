@@ -1,0 +1,94 @@
+== families are not recolours
+--- fault planted in packages/social-templates/src/families/index.ts
+ FAIL  tests/pages.test.ts > families (4nt: several distinct looks per sector) > gives each family its own layout, not a recolour
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== text always reads
+--- fault planted in packages/social-templates/src/colour.ts
+ FAIL  tests/pages.test.ts > colour (text always reads) > clears 4.5:1 for ink and accent-ink, 3:1 for accent text
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== copy limits
+--- fault planted in packages/social-templates/src/fit.ts
+ FAIL  tests/pages.test.ts > copy and brand are checked at the door > refuses a headline over the limit, naming it
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== no outside address
+--- fault planted in packages/social-templates/src/base-css.ts
+ FAIL  tests/pages.test.ts > a page reaches for nothing outside itself > holds no web address but the SVG namespace
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== Arabic has no tracking
+--- fault planted in packages/social-templates/src/base-css.ts
+ FAIL  tests/pages.test.ts > Arabic pages > run right to left, with an Arabic face first and no tracking
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== logo with script refused
+--- fault planted in packages/social-templates/src/page.ts
+ FAIL  tests/pages.test.ts > copy and brand are checked at the door > refuses a colour that is not hex and a logo with script
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== carousel and story counts
+--- fault planted in packages/social-templates/src/set.ts
+ FAIL  tests/pages.test.ts > the plan of a set > refuses a wrong size or count
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== story safe bands
+--- fault planted in packages/social-templates/src/render.ts
+ FAIL  tests/render.test.ts > the guards catch real faults > finds story words under the app's top and bottom bands
+      Tests  1 failed | 10 skipped (11)
+--- fault removed
+      Tests  1 passed | 10 skipped (11)
+== a spill stops the set
+--- fault planted in packages/social-templates/src/set.ts
+ FAIL  tests/render.test.ts > the guards catch real faults > stops a set whose slide spills, naming the slide
+      Tests  1 failed | 10 skipped (11)
+--- fault removed
+      Tests  1 passed | 10 skipped (11)
+== a layout holds no words of its own
+--- fault planted in packages/social-templates/src/families/hearth.ts
+ FAIL  tests/pages.test.ts > a layout holds no words of its own > shows only the client's copy, so Arabic never meets English
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== a closing carries the call to action
+--- fault planted in packages/social-templates/src/families/hearth.ts
+ FAIL  tests/pages.test.ts > a layout never drops what the client said that matters > carries the headline everywhere and the call to action at the end
+      Tests  1 failed | 15 skipped (16)
+--- fault removed
+      Tests  1 passed | 15 skipped (16)
+== the picture is used
+--- fault planted in packages/social-templates/src/page.ts
+ FAIL  tests/render.test.ts > what the picture and the language do > shows the supplied picture, not the brand's own art
+      Tests  1 failed | 10 skipped (11)
+--- fault removed
+      Tests  1 passed | 10 skipped (11)
+== Arabic is set right to left (in the browser)
+--- fault planted in packages/social-templates/src/base-css.ts
+ FAIL  tests/render.test.ts > what the picture and the language do > sets Arabic right to left in an Arabic face with no tracking
+      Tests  1 failed | 10 skipped (11)
+--- fault removed
+      Tests  1 passed | 10 skipped (11)
+== families look unlike each other (pixels) (repeated with a clone whose css selectors follow its id)
+--- fault planted in packages/social-templates/src/families/index.ts
+ FAIL  tests/render.test.ts > families do not look like recolours of each other (4nt) > differ in layout by a clear margin, same brand and copy
+--- fault removed
+      Tests  1 passed | 10 skipped (11)
+== the old text band keeps the picture's colour (packages/piece-make/src/stills.ts, screen in YUV put back)
+ FAIL  tests/stills.test.ts > the old text band keeps the picture's colour > does not cast the slide magenta (a screen in YUV did)
+AssertionError: expected 45 to be less than 14
+--- fault removed
+      Tests  1 passed | 3 skipped (4)
+== templates used by the stills route
+--- fault planted in packages/piece-make/src/stills.ts
+ FAIL  tests/social.test.ts > social templates in stills > lays a carousel by a family, at the feed size
+      Tests  1 failed | 2 skipped (3)
+--- fault removed
+      Tests  1 passed | 2 skipped (3)
