@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { checkSpf, checkDmarc } from
   '../skills/client-onboarding/scripts/dns-auth-check.mjs';
 import { evaluate } from '../skills/performance-lead/scripts/alert-check.mjs';
@@ -153,4 +154,96 @@ test('craft maps mark the G1 topics as held with their files', () => {
     'Filled by G1: `library/g1/conversion-setup-by-platform.md`'));
   assert.equal((co.match(/Filled by G1/g) || []).length, 9);
   assert.equal((pl.match(/Filled by G1/g) || []).length, 6);
+});
+
+// ---- LEDGER 4dm: Higgsfield mastery is scored on four areas ----
+// Knowing the tools, knowing why and using them are each out of 10;
+// proven mastery follows from them, so it never stands above the least
+// of the three. A claim of 10 of 10 needs a score file that shows it.
+const AREAS = '(Knowing the tools|Knowing why|Using the tools'
+  + '|Proven mastery)';
+const AREA = new RegExp(`^- ${AREAS}: ([0-9.]+)`, 'm');
+export function masteryProblems(files, claims) {
+  const e = [];
+  let tens = false;
+  for (const [name, text] of Object.entries(files)) {
+    const m = Object.fromEntries([...text.matchAll(new RegExp(AREA, 'gm'))]
+      .map((x) => [x[1], Number(x[2])]));
+    if (Object.keys(m).length < 4) continue;
+    const base = [m['Knowing the tools'], m['Knowing why'],
+      m['Using the tools']];
+    if (Object.values(m).some((v) => v > 10)) e.push(`${name}: above 10`);
+    if (m['Proven mastery'] > Math.min(...base)) {
+      e.push(`${name}: proven mastery stands above what it rests on`);
+    }
+    if (base.every((v) => v === 10)) tens = true;
+  }
+  for (const [name, text] of Object.entries(claims)) {
+    if (!tens && /\bmastery\b[^.\n]{0,40}\b(10 of 10|10\/10)/i.test(text)) {
+      e.push(`${name}: claims 10 of 10 mastery, no score file shows it`);
+    }
+  }
+  return e;
+}
+const ROOT0 = path.resolve(import.meta.dirname, '..');
+const rd0 = (p) => rd(path.join(ROOT0, p));
+const dir = (d, re) => fs.readdirSync(path.join(ROOT0, d))
+  .filter((f) => re.test(f)).map((f) => [f, rd0(`${d}/${f}`)]);
+const scoreFiles = () => Object.fromEntries(
+  dir('docs/assessment/higgsfield', /^scores-.*\.md$/));
+const claimFiles = () => ({ 'HANDOVER.md': rd0('HANDOVER.md'),
+  ...Object.fromEntries(dir('skills/higgsfield', /\.md$/)) });
+test('4dm: mastery scores keep their order and no false ten', () => {
+  const seen = Object.values(scoreFiles()).filter((t) => AREA.test(t));
+  assert.ok(seen.length >= 2, 'at least two files score the four areas');
+  assert.deepEqual(masteryProblems(scoreFiles(), claimFiles()), []);
+});
+test('4dm: proven mastery above its base and a false ten are named', () => {
+  const f = scoreFiles();
+  const k = 'scores-hs-r2.md';
+  f[k] = f[k].replace('Proven mastery: 4.0 of 10', 'Proven mastery: 9.5 of 10');
+  const out = masteryProblems(f, { 'x.md': 'Higgsfield mastery is 10/10' });
+  assert.ok(out.some((p) => p.includes(`${k}: proven mastery stands`)));
+  assert.ok(out.some((p) => p.includes('x.md: claims 10 of 10')));
+});
+
+// ---- LEDGER 4dp: the nineteen repositories are read, not run ----
+const LINKED = /^- \*\*RP\d\*\*[\s\S]*?(?=\n\n|\n- \*\*RP\d|(?![\s\S]))/gm;
+export function repoProblems(brief, files, deps) {
+  const e = [];
+  const names = [...brief.matchAll(LINKED)].flatMap((m) =>
+    m[0].match(/[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]*[A-Za-z0-9]/g));
+  if (names.length !== 19) e.push(`the brief names ${names.length} repos`);
+  for (const n of names) {
+    const text = files[`${n.replace('/', '-')}.md`];
+    if (!text) { e.push(`${n}: no study file`); continue; }
+    if (!/licen[cs]e/i.test(text)) e.push(`${n}: no licence noted`);
+    if (!/^## Verdicts?\b[\s\S]*?\b(adopt|adapt|skip)\b/im.test(text)) {
+      e.push(`${n}: no verdict (adopt, adapt or skip)`);
+    }
+    const repo = n.split('/')[1].toLowerCase();
+    if (deps.toLowerCase().includes(repo)) e.push(`${n}: used by our code`);
+  }
+  return e;
+}
+const repoFiles = () => Object.fromEntries(
+  dir('docs/benchmarks/repos', /\.md$/));
+const depsText = () => execFileSync('git', ['ls-files', '-z', '--',
+  '.gitmodules', '*package.json', '*requirements*.txt', 'pnpm-lock.yaml'],
+{ cwd: ROOT0, encoding: 'utf8' }).split('\0').filter(Boolean)
+  .map((f) => rd0(f)).join('\n');
+test('4dp: each repository has a study, a licence, a verdict', () => {
+  const brief = rd0('docs/briefs/round-12.md');
+  assert.deepEqual(repoProblems(brief, repoFiles(), depsText()), []);
+});
+test('4dp: a missing study, verdict and a dependency are named', () => {
+  const brief = rd0('docs/briefs/round-12.md');
+  const f = repoFiles();
+  delete f['mfahsold-montage-ai.md'];
+  const k = 'wuyoscar-GPT-Image2-Skill.md';
+  f[k] = f[k].replace(/^## Verdicts?/m, '## Notes');
+  const out = repoProblems(brief, f, `${depsText()}\n"openmontage": "1"`);
+  assert.ok(out.some((p) => p.includes('mfahsold/montage-ai: no study')));
+  assert.ok(out.some((p) => p.includes('wuyoscar/GPT-Image2-Skill: no verd')));
+  assert.ok(out.some((p) => p.includes('OpenMontage: used by our code')));
 });
