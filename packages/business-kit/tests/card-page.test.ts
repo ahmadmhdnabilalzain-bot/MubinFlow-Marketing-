@@ -3,6 +3,7 @@ import { cardPage, nfcRecord, NTAG215_BYTES } from "../src/card-page";
 import { cardPageCheck } from "../src/card-check";
 import { viewOf } from "../src/gate";
 import { buildBusinessKit } from "../src/kit";
+import { parseSheet } from "../src/types";
 import { identity, rawSheet, sheet } from "./fixtures";
 
 const en = viewOf(sheet, "en"), ar = viewOf(sheet, "ar");
@@ -34,9 +35,47 @@ describe("digital card page", () => {
     expect(cardPageCheck("x", html, "ar", []).ok).toBe(false);
   });
   it("fails when the QR no longer matches the button's vCard", () => {
-    const bad = html.replace(/(<path fill="[^"]+" d=")M\d+ \d+h\d+/,
-      "$1M0 0h1");
+    const re = /(class="qr"><svg[\s\S]*?<path fill="[^"]+" d=")M\d+ \d+h\d+/;
+    const bad = html.replace(re, "$1M0 0h1");
     expect(cardPageCheck("x", bad, "en", []).ok).toBe(false);
+  });
+});
+
+describe("card page design and Arabic order", () => {
+  const pa = cardPage(identity, ar, en, ar, 0);
+  const html = cardPage(identity, en, en, ar, 0);
+  it("carries the client's logo and kit colours", () => {
+    expect(html).toContain('<div class="logo"><svg');
+    expect(html).toContain("#0B4F6C");
+    expect(html).toContain("Kuthban");
+  });
+  it("shows the portrait only when the sheet has one", () => {
+    expect(html).not.toContain('class="ph"');
+    const photo = "data:image/png;base64,iVBORw0KGgo=";
+    const p2 = viewOf(parseSheet({ ...rawSheet, people:
+      [{ ...rawSheet.people[0]!, photo }] }), "en");
+    expect(cardPage(identity, p2, p2, undefined, 0))
+      .toContain(`class="ph" src="${photo}"`);
+    expect(cardPageCheck("x", cardPage(identity, p2, p2, undefined, 0),
+      "en", []).ok).toBe(true);
+  });
+  it("sets numbers, emails and links left to right in Arabic", () => {
+    expect(pa).toContain('<bdi dir="ltr">+971 50 111 1111</bdi>');
+    expect(pa).toContain('<bdi dir="ltr">sara@kuthban.example</bdi>');
+  });
+  it("uses the Arabic comma between Arabic title and name", () => {
+    expect(pa).toContain("، ");
+    expect(pa).not.toMatch(/[\u0600-\u06FF], /);
+  });
+  it("fails on a bare number, a Latin comma and a missing logo", () => {
+    const bare = pa.replace('<bdi dir="ltr">+971 50 111 1111</bdi>',
+      "+971 50 111 1111");
+    expect(cardPageCheck("x", bare, "ar", []).ok).toBe(false);
+    const comma = pa.replace("، ", ", ");
+    expect(cardPageCheck("x", comma, "ar", []).ok).toBe(false);
+    const nologo = html.replace(/<div class="logo">[\s\S]*?<\/svg>\s*<\/div>/,
+      '<div class="logo"></div>');
+    expect(cardPageCheck("x", nologo, "en", []).ok).toBe(false);
   });
 });
 
@@ -60,4 +99,37 @@ describe("kit wiring", () => {
     expect(kit.checks.some((c) => c.name.startsWith("card-page:")))
       .toBe(true);
   }, 120_000);
+});
+
+describe("rendered Arabic page", () => {
+  it("reads the phone number in order in Chromium", async () => {
+    const { createRequire } = await import("node:module");
+    const { chromium } = createRequire(import.meta.url)("playwright");
+    const b = await chromium.launch();
+    const read = async (html: string) => {
+      const page = await b.newPage({ viewport: { width: 390,
+        height: 844 } });
+      await page.setContent(html);
+      const up = await page.evaluate(() => {
+        const li = document.querySelector("ul li b")!;
+        const t = (li.firstChild!.nodeType === 3 ? li.firstChild :
+          li.firstChild!.firstChild) as Text;
+        const xs: number[] = [];
+        for (let i = 0; i < t.length; i++) {
+          const g = document.createRange();
+          g.setStart(t, i); g.setEnd(t, i + 1);
+          xs.push(g.getBoundingClientRect().left);
+        }
+        return xs.every((x, i) => i === 0 || x >= xs[i - 1]!);
+      });
+      await page.close();
+      return up;
+    };
+    const html = cardPage(identity, ar, en, ar, 0);
+    const up = await read(html);
+    const down = await read(html.replace(/<\/?bdi[^>]*>/g, ""));
+    await b.close();
+    expect(up).toBe(true);
+    expect(down).toBe(false);   // the fault, planted: bare number
+  }, 60_000);
 });
