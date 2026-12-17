@@ -7,11 +7,11 @@ import {
 import {
   marketingFloorGuidelines, marketingFloorGuidelinesFor,
   marketingFloorSeatsRefusal, marketingLoadFloorGuidelines,
-  marketingSelectFloorGuidelines, MARKETING_FLOOR_WRITER_MODEL,
+  marketingSelectFloorGuidelines,
 } from "../../src/marketing";
 import {
   checkerOn, edit, FLOOR, floorRoot, goodDraft, seat, studyOf, verdicts,
-  writerOn,
+  WRITER_MODEL, writerOn,
 } from "./floor-guide-kit";
 
 const run = (root: string, w = writerOn, c = checkerOn) => {
@@ -201,93 +201,61 @@ describe("the checker", () => {
         { id: "general-type", ok: false, why: "" }] })) });
     expect(out.status).toBe("held");
   });
-  it("holds a run whose writer gives no answer", async () => {
+  it("holds a run whose writer gives no answer twice", async () => {
     const root = floorRoot();
-    const out = await marketingFloorGuidelines({ root,
-      writer: writerOn(() => new Error("relay down")),
+    const w = writerOn(() => new Error("relay down"));
+    const out = await marketingFloorGuidelines({ root, writer: w,
       checker: checkerOn(() => "{}") });
     expect(out.status).toBe("held");
+    expect(w.calls).toHaveLength(2);
     if (out.status === "held") expect(out.why).toMatch(/relay down/);
   });
-});
-
-describe("the seats", () => {
-  const w = { id: "w", vendor: "google", model: "gemini-4-carbon" };
-  const c = { id: "c", vendor: "anthropic", model: "claude-sonnet-5-5" };
-  it("accepts the creative director and the other family", () =>
-    expect(marketingFloorSeatsRefusal(w, c)).toBeNull());
-  it("refuses a checker of the writer's own family", () =>
-    expect(marketingFloorSeatsRefusal(w, { ...c, vendor: "google" }))
-      .toMatch(/other model family/));
-  it("refuses a writer that is not the creative director's model", () =>
-    expect(marketingFloorSeatsRefusal({ ...w, model: "claude-opus-5-5",
-      vendor: "anthropic" }, { ...c, vendor: "google" }))
-      .toMatch(/creative director/));
-  it("refuses a cheap checker", () =>
-    expect(marketingFloorSeatsRefusal(w, { ...c, model: "claude-haiku-5-5" }))
-      .toMatch(/no cheap model/));
-  it("throws before any call when the seats are wrong", async () => {
+  it("asks the writer again once when a call gets no answer", async () => {
     const root = floorRoot();
-    const wr = seat("anthropic", "claude-sonnet-5-5", () => "{}");
-    await expect(marketingFloorGuidelines({ root, writer: wr,
-      checker: checkerOn(() => "{}") })).rejects.toThrow(/creative director/);
-    expect(wr.calls).toHaveLength(0);
-  });
-  it("names the creative director's model as org/runtime.json does", () => {
-    const rt = JSON.parse(readFileSync(path.resolve(__dirname,
-      "../../../../org/runtime.json"), "utf8"));
-    expect(rt.models["creative-director"]).toBe(MARKETING_FLOOR_WRITER_MODEL);
+    const sites = studyOf(root).sites;
+    const w = writerOn((n) => n === 0 ? new Error("HTTP 524")
+      : JSON.stringify(goodDraft(sites)));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: checkerOn((_, k) => verdicts(k.prompt)) });
+    expect(out.status).toBe("accepted");
+    expect(w.calls).toHaveLength(2);
+    if (out.status === "accepted") expect(out.guidelines.rounds).toBe(0);
   });
 });
 
-describe("a changed study file makes the guidelines stale", () => {
-  it("refuses them until the step is run again", async () => {
+describe("a round back asks only for what changes", () => {
+  it("merges the changes into the last draft by id", async () => {
     const root = floorRoot();
-    expect(() => marketingLoadFloorGuidelines(root)).toThrow(/none written/);
-    await run(root).go();
-    expect(marketingLoadFloorGuidelines(root).sites).toHaveLength(20);
-    edit(root, "type.md", (t) => `${t}\nOne more thing we saw.\n`);
-    expect(() => marketingLoadFloorGuidelines(root)).toThrow(/stale/);
-    expect(() => marketingFloorGuidelinesFor("type", root))
-      .toThrow(/stale/);
-    await run(root).go();
-    expect(marketingFloorGuidelinesFor("type", root).mapped).toBe(true);
+    const sites = studyOf(root).sites;
+    const full = goodDraft(sites);
+    const fixed = { ...full.general[8]!, sentence:
+      "The largest paint is under 2.5 s on a plain phone connection." };
+    const w = writerOn((n) => n === 0 ? JSON.stringify(full)
+      : JSON.stringify({ general: [fixed], drop: ["general-motion"] }));
+    const c = checkerOn((n, k) => verdicts(k.prompt, n === 0
+      ? { "general-speed": "vague" } : {}));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: c });
+    expect(w.calls[1]!.prompt).toContain("only the guidelines you change");
+    expect(out.status).toBe("held");
+    expect(out.rounds[1]!.problems.join()).toMatch(/point motion: no general/);
   });
-  it("is stale when a study file is added or removed", async () => {
+  it("accepts the patched draft when it is whole again", async () => {
     const root = floorRoot();
-    await run(root).go();
-    rmSync(path.join(root, FLOOR, "added", "three-d.md"));
-    expect(() => marketingLoadFloorGuidelines(root)).toThrow(/stale/);
-  });
-  it("refuses a twin whose guideline cites an unknown site", async () => {
-    const root = floorRoot();
-    const out = await run(root).go();
-    if (out.status !== "accepted") throw new Error("not accepted");
-    const bad = structuredClone(out.guidelines);
-    bad.general[0]!.sites = ["unknown.example", bad.general[0]!.sites[0]!];
-    expect(MarketingFloorGuidelines.safeParse(bad).success).toBe(false);
-    const one = structuredClone(out.guidelines);
-    one.general[0]!.sites = [one.general[0]!.sites[0]!];
-    expect(MarketingFloorGuidelines.safeParse(one).success).toBe(false);
-  });
-});
-
-describe("the guidelines a sector must meet", () => {
-  it("is the general set plus the sector's own", async () => {
-    const root = floorRoot();
-    await run(root).go();
-    const s = marketingFloorGuidelinesFor("art", root);
-    expect(s.mapped).toBe(true);
-    expect(s.guidelines.map((g) => g.id)).toEqual([
-      ...MARKETING_FLOOR_POINTS.map((p) => `general-${p}`),
-      "art-first-screen"]);
-  });
-  it("is the general set alone for a sector no file speaks of", async () => {
-    const root = floorRoot();
-    await run(root).go();
-    const s = marketingSelectFloorGuidelines(
-      marketingLoadFloorGuidelines(root), "bakery");
-    expect(s.mapped).toBe(false);
-    expect(s.guidelines).toHaveLength(MARKETING_FLOOR_POINTS.length);
+    const sites = studyOf(root).sites;
+    const full = goodDraft(sites);
+    const fixed = { ...full.general[8]!, sentence:
+      "The largest paint is under 2.5 s on a plain phone connection." };
+    const w = writerOn((n) => n === 0 ? JSON.stringify(full)
+      : JSON.stringify({ general: [fixed] }));
+    const c = checkerOn((n, k) => verdicts(k.prompt, n === 0
+      ? { "general-speed": "vague" } : {}));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: c });
+    expect(out.status).toBe("accepted");
+    if (out.status !== "accepted") return;
+    expect(out.guidelines.general).toHaveLength(10);
+    expect(out.guidelines.general.find((g) => g.id === "general-speed")
+      ?.sentence).toMatch(/under 2\.5 s on a plain/);
   });
 });

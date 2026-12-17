@@ -1,0 +1,75 @@
+{
+ "status": "held",
+ "why": "the writer gave no answer: Error: google HTTP 524",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [],
+   "refused": [
+    {
+     "id": "consumer-interaction-cart-feedback",
+     "ok": false,
+     "why": "Only Polène's add-to-cart change is shown. No cited site shows a product helper updating a button state in place. Daydream's hover is not measured and its prompt box is unlabelled. Cite sites that show both parts, or split the rule."
+    },
+    {
+     "id": "consumer-content-terms-before-checkout",
+     "ok": false,
+     "why": "Below the floor. Consumer floor 5 requires delivery and returns terms before checkout. This rule leaves out returns and lets any one of shipping, dates or costs satisfy it."
+    },
+    {
+     "id": "events-motion-sound-off-default",
+     "ok": false,
+     "why": "Neither cited site shows the static reduced-motion state. C2's animated mark keeps playing under reduced motion, and one of Susie & Jay's videos keeps playing. Both are recorded faults. Cite sites that do it (UnD, Polène) or separate the sound toggle from the static state."
+    },
+    {
+     "id": "food-drink-speed-asset-budget",
+     "ok": false,
+     "why": "Below the files. The Casa Malka floor says the page stays under 10 MB and the hero under 400 KB. This rule allows 11 MB, which only fits Thunderbuns' 10.6 MB. Set the limit at 10 MB and add the hero weight."
+    },
+    {
+     "id": "hardware-interaction-tall-action-controls",
+     "ok": false,
+     "why": "Neither cited site shows labelled newsletter fields. The files record that Nothing's and Daylight's fields lack labels. Only the height and focus parts are backed. Cite sites with labelled fields or drop that clause."
+    },
+    {
+     "id": "law-type-authoritative-serif",
+     "ok": false,
+     "why": "Below the files. Law floor 3 requires body text of at least 16 px with lines under 75 characters. This rule allows 15 px."
+    },
+    {
+     "id": "law-imagery-partner-portraits",
+     "ok": false,
+     "why": "Bick is cited, but the files call its hero pictures stock-style, tinted metaphor photographs. Podhurst's office pictures are staged. A 'no stock' check cannot be backed by Bick. Cite ALH and Podhurst's portraits or reword."
+    },
+    {
+     "id": "law-motion-controlled-media",
+     "ok": false,
+     "why": "Both cited sites fail the reduced-motion part. ALH's founder video keeps playing under reduced motion, and Bick's 18 animations do not change. Their pause controls are real, but the stop-under-reduced-motion check is unbacked. Cite compliant sites."
+    },
+    {
+     "id": "law-phone-one-tap-calling",
+     "ok": false,
+     "why": "Not backed on the phone. ALH's modal and video widget cover the headline there, and Podhurst's phone panel was not opened. No cited site shows a clear, uncovered tap-to-call on the phone."
+    },
+    {
+     "id": "property-speed-zero-jump-gallery",
+     "ok": false,
+     "why": "Below the files. Property floor 8 says first paint under 1.5 s. This rule allows 1.6 s, which only fits Agent Frank's 1.5 s. Set 1.5 s."
+    }
+   ],
+   "costUsd": 1.068867,
+   "checked": true
+  },
+  {
+   "round": 1,
+   "problems": [
+    "the writer gave no answer: Error: google HTTP 524",
+    "the writer gave no answer: Error: google HTTP 524"
+   ],
+   "refused": [],
+   "costUsd": 0,
+   "checked": false
+  }
+ ],
+ "costUsd": 1.068867
+}

@@ -1,0 +1,119 @@
+{
+ "status": "held",
+ "why": "the writer gave no answer: Error: google HTTP 524",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [],
+   "refused": [
+    {
+     "id": "gen-type-faces",
+     "ok": false,
+     "why": "Nothing (nothing.tech) is cited but uses four faces: dot-matrix, mono, light serif and sans. It does not back 'at most three'. Dust (three faces, one job each) does. Replace Nothing with another site."
+    },
+    {
+     "id": "gen-layout-rhythm",
+     "ok": false,
+     "why": "'Clean rhythm' and 'consistent spacing' cannot be measured. Name a spacing base (the files show 8 px) and a band count (8 to 20 bands), and require a closing band or FAQ. The closing-band part is backed."
+    },
+    {
+     "id": "gen-interaction-focus",
+     "ok": false,
+     "why": "Two of the three cited sites miss it. Voiceflow's login shows no hover change, and Merit's hover change was not detected, although its 3 px ring is good. 'Every link' is also not testable. Cite Agent Frank, Compass and Oura, and limit the rule to buttons and fields."
+    },
+    {
+     "id": "con-interaction-cart",
+     "ok": false,
+     "why": "Only Polène shows an in-place added state. Merit's add-to-cart was not probed. Nothing in the files tests scroll position, so that part cannot be checked from the cited sites. Cite Polène alone and drop the scroll claim, or add a test."
+    },
+    {
+     "id": "evt-layout-facts",
+     "ok": false,
+     "why": "Susie & Jay's first screen is mood only, with no date, and OFFF Forum's live page has no schedule. Neither cited site shows both halves. Cite OFFF for the first-screen facts and Susie & Jay for the timeline, or split this into two guidelines."
+    },
+    {
+     "id": "evt-phone-dates",
+     "ok": false,
+     "why": "Below the files. The C2 floor says readable at 20 px or larger on a phone, not 18 px. OFFF Forum's phone text size was not recorded, and all 14 of its first-screen controls are under 44 px. Raise to 20 px and cite C2."
+    },
+    {
+     "id": "fd-nav-order",
+     "ok": false,
+     "why": "Delta shows a language switch but no order or shop button in its header. Only Thunderbuns pins order and language. Cite Thunderbuns, and Casa Malka for the pinned shop links, or drop Delta."
+    },
+    {
+     "id": "fd-interaction-gates",
+     "ok": false,
+     "why": "Casa Malka's gate has two equal buttons but no focus outline, which is a named fault. Delta's panel is consent, not an age gate. No cited site shows a gate with a visible ring. Whether the product may be marketed is the client's matter, not ours."
+    },
+    {
+     "id": "fd-speed-weight",
+     "ok": false,
+     "why": "Thunderbuns is cited but weighs about 10.6 MB, over the 10 MB limit. FineDine (3.8 MB) is the only cited site that fits. Casa Malka's floor (hero under 400 KB per view) backs the weight part. Cite FineDine and Casa Malka."
+    },
+    {
+     "id": "hw-type-signature",
+     "ok": false,
+     "why": "Daylight is cited but shows no mono face (a friendly grotesk with a 60 px serif), so it does not back the mono part. Nothing's headline size was not recorded. Cite Seasats (100 px serif with mono) and Shift5 (200 px with mono)."
+    },
+    {
+     "id": "hw-motion-chapters",
+     "ok": false,
+     "why": "Neither cited site shows a still for reduced motion. Daylight still ran 1 animation under reduced motion, and Nothing has 0 reduced-motion rules. The rule matches hardware floor point 5. Add Seasats and Shift5 as the named faults to beat, or add a test."
+    },
+    {
+     "id": "hw-interaction-order",
+     "ok": false,
+     "why": "Both cited sites miss it. Nothing's sale button is 40 px with no hover change, and its newsletter field has no label. Daylight's email fields have no label and its newsletter card shows no hover change. The 44 px figure is stricter than the files' 40 px, which is fine. Cite sites that pass or add a test."
+    },
+    {
+     "id": "hw-phone-bar",
+     "ok": false,
+     "why": "Nothing is cited but its consent box covers most of the phone screen and its button is 40 px, so it contradicts 'zero modal blockades' and the 44 px bar. Daylight (58 px bar, 20 px body) backs it. Cite Daylight only."
+    },
+    {
+     "id": "hlth-phone-actions",
+     "ok": false,
+     "why": "Parsley's menu does lead with verify insurance, but 5 of its 9 first-screen controls are under 44 px. Only Tia (1 of 7) meets the tap-target half. Cite Tia alone, or split the menu and tap-target rules."
+    },
+    {
+     "id": "law-phone-call",
+     "ok": false,
+     "why": "ALH has 9 of 11 and Podhurst 19 of 21 first-screen controls under 44 px, so neither cited site backs the 44 px part. The law floor says all three miss it. Cite them only for the call button, and test 44 px on our own build."
+    },
+    {
+     "id": "prop-motion-villa",
+     "ok": false,
+     "why": "Below the files. The property floor and the G52 looping-video rule both require a pause and a reduced-motion state, but this says 'counters or pause'. A counter alone is not enough. Agent Frank shows a counter and 26 reduced-motion rules but no stated pause. BBF's 7 videos do not play under reduced motion and there is no pause. Require a visible pause."
+    },
+    {
+     "id": "prop-speed-hero",
+     "ok": false,
+     "why": "Agent Frank, the closest site to our market, has a first paint of 1.5 s, which is not under 1.5 s. Compass (0.8 s) and BBF (0.8 s) pass. Cite those two, or relax the limit to 'at most 1.5 s'."
+    },
+    {
+     "id": "prop-phone-whatsapp",
+     "ok": false,
+     "why": "Compass is cited but has no WhatsApp and 43 of its 47 first-screen controls are under 44 px. Only Agent Frank (call and WhatsApp pinned, 1 of 40 under 44 px) backs it. Cite Agent Frank alone."
+    },
+    {
+     "id": "sw-type-hierarchy",
+     "ok": false,
+     "why": "The 56 to 100 px range contradicts cited sites. Baseten's headline is 104 px and Granola's display runs to 160 px. Granola has no mono face. Restate as 'at least 56 px, at least four times body' and cite LangChain and Baseten for the mono labels."
+    }
+   ],
+   "costUsd": 0.995895,
+   "checked": true
+  },
+  {
+   "round": 1,
+   "problems": [
+    "the writer gave no answer: Error: google HTTP 524"
+   ],
+   "refused": [],
+   "costUsd": 0,
+   "checked": false
+  }
+ ],
+ "costUsd": 0.995895
+}

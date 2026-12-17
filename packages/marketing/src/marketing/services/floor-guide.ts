@@ -13,10 +13,12 @@ import { marketingGulfDate } from "../ports/clock";
 import type { MarketingCouncilMember } from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckerPrompt,
-  floorWriterPrompt, readFloorDraft, readFloorVerdicts, type FloorVerdict,
+  floorWriterPrompt, readFloorDraft, readFloorPatch, readFloorVerdicts,
+  type FloorBack, type FloorVerdict,
 } from "./floor-guide-prompts";
 import {
   marketingFloorSeatsRefusal, marketingFloorNamedBrand,
+  marketingFloorWriterModel,
 } from "./floor-guide-seats";
 import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
@@ -65,34 +67,43 @@ async function ask(m: MarketingCouncilMember, phase: "draft" | "review",
 }
 
 type Step =
-  | { next: "again"; back: { draft: string; why: string[] } }
+  | { next: "again"; back: FloorBack }
   | { next: "accepted"; draft: MarketingFloorDraft }
   | { next: "held"; why: string };
 
 /** One round: the writer drafts, the gates and the checker read it. */
 async function oneRound(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, r: MarketingFloorRound,
-  back: { draft: string; why: string[] } | undefined,
-  signal: AbortSignal): Promise<Step> {
-  let text: string;
-  try {
-    const w = await ask(i.writer, "draft", FLOOR_WRITER_SYSTEM,
-      floorWriterPrompt(study, back), signal);
-    r.costUsd += w.costUsd; text = w.text;
-  } catch (e) {
-    r.problems.push(`the writer gave no answer: ${String(e)}`);
-    return { next: "held", why: r.problems[0] as string };
+  back: FloorBack | undefined, signal: AbortSignal): Promise<Step> {
+  let text = "";
+  // a call that gets no answer (a relay timeout on a long draft) is
+  // tried once more; the round is not used up, and a second silence
+  // holds the run
+  for (let go = 0; go < 2 && text === ""; go += 1) {
+    try {
+      const w = await ask(i.writer, "draft", FLOOR_WRITER_SYSTEM,
+        floorWriterPrompt(study, back), signal);
+      r.costUsd += w.costUsd; text = w.text;
+    } catch (e) {
+      r.problems.push(`the writer gave no answer: ${String(e)}`);
+    }
   }
+  if (text === "") return { next: "held", why: r.problems.at(-1) as string };
+  r.problems.length = 0;
   let draft: MarketingFloorDraft;
-  try { draft = readFloorDraft(text); } catch (e) {
+  try {
+    draft = back?.base === undefined ? readFloorDraft(text)
+      : readFloorPatch(text, back.base);
+  } catch (e) {
     r.problems.push(e instanceof Error ? e.message : String(e));
-    return { next: "again",
-      back: { draft: text.slice(0, 20_000), why: r.problems } };
+    return { next: "again", back: { draft: back?.draft
+      ?? text.slice(0, 20_000), why: r.problems,
+    ...(back?.base === undefined ? {} : { base: back.base }) } };
   }
   r.problems.push(...codeProblems(draft, study));
   if (r.problems.length > 0) {
-    return { next: "again",
-      back: { draft: JSON.stringify(draft), why: r.problems } };
+    return { next: "again", back: { draft: JSON.stringify(draft),
+      why: r.problems, base: draft } };
   }
   try {
     const c = await ask(i.checker, "review", FLOOR_CHECKER_SYSTEM,
@@ -104,7 +115,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     return { next: "held", why: r.problems.at(-1) as string };
   }
   return r.refused.length === 0 ? { next: "accepted", draft }
-    : { next: "again", back: { draft: JSON.stringify(draft),
+    : { next: "again", back: { draft: JSON.stringify(draft), base: draft,
       why: r.refused.map((v) => `${v.id}: ${v.why}`) } };
 }
 
@@ -113,13 +124,14 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
  * comes back as `held` with the rounds so far. */
 export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   Promise<MarketingFloorGuidelinesRun> {
-  const bad = marketingFloorSeatsRefusal(i.writer, i.checker);
+  const bad = marketingFloorSeatsRefusal(i.writer, i.checker,
+    marketingFloorWriterModel(i.root));
   if (bad !== null) throw new Error(`floor guidelines: ${bad}`);
   const study = marketingReadFloorStudy(i.root,
     i.floorDir ?? MARKETING_FLOOR_DIR);
   const signal = i.signal ?? new AbortController().signal;
   const rounds: MarketingFloorRound[] = [];
-  let back: { draft: string; why: string[] } | undefined;
+  let back: FloorBack | undefined;
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
   for (let n = 0; n <= MARKETING_FLOOR_ROUNDS_BACK_MAX; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],

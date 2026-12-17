@@ -72,3 +72,10 @@ Tests  2 failed | 28 passed (30)
 ```
       Tests  30 passed (30)
 ```
+
+## F9 dropped ids are not removed from a patched draft
+
+```
+Tests  1 failed | 32 passed (33)
+× merges the changes into the last draft by id
+```

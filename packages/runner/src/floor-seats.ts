@@ -6,7 +6,8 @@
 import { randomUUID } from "node:crypto";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  marketingFloorSeatsRefusal, marketingTestClock,
+  marketingFloorSeatsRefusal, marketingFloorWriterModel,
+  marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingGeminiCouncilMember } from
   "../../media-gen/src/council-member";
@@ -31,7 +32,8 @@ export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
     client: "mubinflow-floor", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 60, maxCostUsd: 4,
     maxSeconds: 900 });
-  const bad = marketingFloorSeatsRefusal(writer, checker);
+  const bad = marketingFloorSeatsRefusal(writer, checker,
+    marketingFloorWriterModel(c.root));
   if (bad !== null) throw new Error(`floor seats: ${bad}`);
   return { writer, checker };
 }

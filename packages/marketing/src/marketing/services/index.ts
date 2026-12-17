@@ -127,8 +127,8 @@ export type {
   MarketingFloorRound,
 } from "./floor-guide";
 export {
-  MARKETING_FLOOR_WRITER_MODEL, marketingFloorNamedBrand,
-  marketingFloorSeatsRefusal,
+  marketingFloorNamedBrand, marketingFloorSeatsRefusal,
+  marketingFloorWriterModel,
 } from "./floor-guide-seats";
 export {
   MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSectorOf,

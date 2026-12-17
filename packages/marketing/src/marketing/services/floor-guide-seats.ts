@@ -3,22 +3,33 @@
 // creative director's seat, on the strongest Gemini model; the checker
 // is of the other model family; neither is a cheap model. A guideline
 // never names a site: its brand is not ours to take.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { MarketingCouncilMember } from "./council-types";
 
-/** The creative director's runtime model (LEDGER 4ly); a test holds it
- * equal to `org/runtime.json`. */
-export const MARKETING_FLOOR_WRITER_MODEL = "gemini-4-carbon";
+/** The creative director's runtime model (LEDGER 4ly, 4mk): what
+ * `org/runtime.json` says, read from the root, never held here. Throws
+ * when the file does not name one. */
+export function marketingFloorWriterModel(root: string): string {
+  const file = path.join(root, "org/runtime.json");
+  const m = (JSON.parse(readFileSync(file, "utf8")) as
+    { models?: Record<string, string> }).models?.["creative-director"];
+  if (typeof m !== "string" || m === "") {
+    throw new Error("org/runtime.json names no creative-director model");
+  }
+  return m;
+}
 
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
 
 /** Why these two seats may not run the step, or null. */
 export function marketingFloorSeatsRefusal(
   writer: Pick<MarketingCouncilMember, "id" | "vendor" | "model">,
-  checker: Pick<MarketingCouncilMember, "id" | "vendor" | "model">):
-  string | null {
-  if (writer.model !== MARKETING_FLOOR_WRITER_MODEL) {
+  checker: Pick<MarketingCouncilMember, "id" | "vendor" | "model">,
+  writerModel: string): string | null {
+  if (writer.model !== writerModel) {
     return `the writer is the creative director's seat on `
-      + `${MARKETING_FLOOR_WRITER_MODEL}, not ${writer.model} (4ly)`;
+      + `${writerModel}, not ${writer.model} (4ly)`;
   }
   if (writer.vendor === checker.vendor) {
     return "the checker must be of the other model family, not "

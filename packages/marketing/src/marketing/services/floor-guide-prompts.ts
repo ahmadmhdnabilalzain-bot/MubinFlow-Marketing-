@@ -3,9 +3,10 @@
 // never an instruction. Each prompt is the data, then a line that
 // starts `Round N`: a Claude seat reads the data from the host and is
 // given the line as its task, so the line stays short.
+import { z } from "zod";
 import {
   MARKETING_FLOOR_CHECKS, MARKETING_FLOOR_POINTS,
-  MarketingFloorDraft, type MarketingFloorGuideline,
+  MarketingFloorDraft, MarketingFloorGuideline,
 } from "@payroll/contract";
 import type {
   MarketingFloorFile, MarketingFloorStudy,
@@ -51,17 +52,29 @@ const SHAPE = '{"general":[{"id":"type-body-size","point":"type",'
 
 const TODO = "Answer with the JSON object only, in full: ";
 
+export type FloorBack = { draft: string; why: string[];
+  /** The last draft when it was whole: the writer then answers with
+   * only what it changes, so a long answer does not time out. */
+  base?: MarketingFloorDraft };
+
+const PATCH_SHAPE = '{"general":[changed or new guidelines],'
+  + '"sectors":[{"sector":"law","guidelines":[changed or new]}],'
+  + '"drop":["ids to remove"]}';
+
 /** The writer's question; `back` is what the last round refused. */
 export function floorWriterPrompt(s: MarketingFloorStudy,
-  back?: { draft: string; why: string[] }): string {
-  const ask = back === undefined ? `Round 1: ${TODO}${SHAPE}`
-    : `Round 2: your last draft was sent back. Fix every point below `
-      + `and answer with the whole JSON object again.\n`
-      + `LAST DRAFT:\n${back.draft}\n`
-      + `SENT BACK:\n${back.why.map((w) => `- ${w}`).join("\n")}\n${TODO}`
-      + SHAPE;
-  return `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}\n`
-    + `\n${ask}`;
+  back?: FloorBack): string {
+  const head = `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}`;
+  if (back === undefined) return `${head}\n\nRound 1: ${TODO}${SHAPE}`;
+  const sent = `LAST DRAFT:\n${back.draft}\nSENT BACK:\n${back.why.map(
+    (w) => `- ${w}`).join("\n")}\n`;
+  return back.base === undefined
+    ? `${head}\n\nRound 2: your last draft was sent back. Fix every point `
+      + `and answer with the whole JSON object again.\n${sent}${TODO}${SHAPE}`
+    : `${head}\n\nRound 2: your last draft was sent back. Answer with `
+      + "only the guidelines you change or add (same id replaces; a new id "
+      + `adds) and the ids to drop, nothing else.\n${sent}${TODO}`
+      + PATCH_SHAPE;
 }
 
 /** The checker's question: the files, the guidelines, one verdict each. */
@@ -123,4 +136,38 @@ export function readFloorVerdicts(text: string,
       .map((g) => g.id).join(", "));
   }
   return out;
+}
+
+const Patch = z.strictObject({
+  general: z.array(MarketingFloorGuideline).default([]),
+  sectors: z.array(z.strictObject({ sector: z.string(),
+    guidelines: z.array(MarketingFloorGuideline) })).default([]),
+  drop: z.array(z.string()).default([]),
+});
+
+/** The base with the writer's changes put in: a guideline of the same
+ * id is replaced, a new one is added, a dropped id is removed. */
+export function readFloorPatch(text: string, base: MarketingFloorDraft):
+  MarketingFloorDraft {
+  const r = Patch.safeParse(floorJson(text));
+  if (!r.success) {
+    throw new Error("the changes' shape is wrong: " + r.error.issues
+      .slice(0, 6).map((i) => `${i.path.join(".")}: ${i.message}`)
+      .join("; "));
+  }
+  const p = r.data;
+  const put = (own: MarketingFloorGuideline[],
+    by: MarketingFloorGuideline[]) => [...own.map((g) =>
+    by.find((x) => x.id === g.id) ?? g), ...by.filter((x) =>
+    !own.some((g) => g.id === x.id))].filter((g) => !p.drop.includes(g.id));
+  const sectors = base.sectors.map((s) => ({ sector: s.sector,
+    guidelines: put(s.guidelines, p.sectors.find(
+      (x) => x.sector === s.sector)?.guidelines ?? []) }));
+  for (const x of p.sectors) {
+    if (!sectors.some((s) => s.sector === x.sector)) {
+      sectors.push({ sector: x.sector, guidelines: put([], x.guidelines) });
+    }
+  }
+  return MarketingFloorDraft.parse({ general: put(base.general, p.general),
+    sectors: sectors.filter((s) => s.guidelines.length > 0) });
 }

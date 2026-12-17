@@ -17,6 +17,10 @@ import {
 
 const CRAFT = path.resolve(__dirname,
   "../../../../skills/web-developer/library/craft");
+const REPO = path.resolve(__dirname, "../../../..");
+/** The creative director's model, as org/runtime.json names it. */
+export const WRITER_MODEL: string = JSON.parse(readFileSync(
+  path.join(REPO, "org/runtime.json"), "utf8")).models["creative-director"];
 export const FLOOR = "skills/web-developer/library/floor";
 
 /** A root holding the floor: type.md, art.md and added/three-d.md. */
@@ -24,6 +28,9 @@ export function floorRoot(): string {
   const root = mkdtempSync(path.join(tmpdir(), "floor-guide-"));
   const dir = path.join(root, FLOOR);
   mkdirSync(path.join(dir, "added"), { recursive: true });
+  mkdirSync(path.join(root, "org"));
+  cpSync(path.join(REPO, "org/runtime.json"),
+    path.join(root, "org/runtime.json"));
   cpSync(path.join(CRAFT, "study-set-type.md"), path.join(dir, "type.md"));
   cpSync(path.join(CRAFT, "study-set-art.md"), path.join(dir, "art.md"));
   cpSync(path.join(CRAFT, "study-set-3d.md"),
@@ -85,7 +92,7 @@ export function seat(vendor: string, model: string,
 }
 
 export const writerOn = (say: Parameters<typeof seat>[2]) =>
-  seat("google", "gemini-4-carbon", say);
+  seat("google", WRITER_MODEL, say);
 export const checkerOn = (say: Parameters<typeof seat>[2]) =>
   seat("anthropic", "claude-sonnet-5-5", say);
 

@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/floor-guidelines.mjs');
 const FLOOR = 'skills/web-developer/library/floor';
+const MODEL = JSON.parse(fs.readFileSync(path.join(root,
+  'org/runtime.json'), 'utf8')).models['creative-director'];
 const POINTS = ['type', 'colour', 'layout', 'navigation', 'imagery',
   'motion', 'interaction', 'content', 'speed', 'phone'];
 
@@ -36,7 +38,8 @@ const draft = (p) => {
 const seat = (vendor, model, say) => ({ id: vendor, vendor, model,
   ask: async (a) => ({ text: say(a.prompt), costUsd: 0.25 }) });
 export const floorSeats = () => ({
-  writer: seat('google', 'gemini-4-carbon', (p) => JSON.stringify(draft(p))),
+  writer: seat('google', ${JSON.stringify(MODEL)},
+    (p) => JSON.stringify(draft(p))),
   checker: seat('anthropic', 'claude-sonnet-5-5', (p) => JSON.stringify({
     verdicts: [...JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).general]
       .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' }))
@@ -56,6 +59,9 @@ const rig = () => {
     path.join(floor, 'type.md'));
   fs.copyFileSync(path.join(craft, 'study-set-art.md'),
     path.join(floor, 'art.md'));
+  fs.mkdirSync(path.join(dir, 'org'));
+  fs.copyFileSync(path.join(root, 'org/runtime.json'),
+    path.join(dir, 'org/runtime.json'));
   return { dir, floor };
 };
 const run = (dir, members) => spawnSync('node', ['--import', 'tsx', tool,
