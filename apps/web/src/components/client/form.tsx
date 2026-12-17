@@ -3,7 +3,12 @@
 import { cn } from "../../lib/cn";
 
 const box = "min-h-11 w-full rounded-xl border border-line bg-card px-3 "
-  + "text-base text-ink placeholder:text-ink-3 focus:border-accent";
+  + "text-base text-ink placeholder:text-ink-3 transition-shadow "
+  + "focus:border-accent "
+  + "focus:outline-none focus:ring-4 focus:ring-accent/15 "
+  + "file:me-3 file:rounded-lg file:border-0 file:bg-accent-wash "
+  + "file:px-3 file:py-1.5 file:text-sm file:font-medium "
+  + "file:text-accent";
 
 export function Field({ label, hint, children }: { label: string;
   hint?: string; children: React.ReactNode }) {

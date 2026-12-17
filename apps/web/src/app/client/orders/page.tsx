@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { withBase } from "../../../lib/base-path";
 import Link from "next/link";
-import { FileText } from "lucide-react";
+import { FileText, ReceiptText } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
 import { Badge } from "../../../components/ui/badge";
+import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
 import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
@@ -28,14 +29,18 @@ export default async function Orders() {
   const { orders, invoices } = r.value;
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <h2 className="mb-2 mt-5 text-lg font-semibold">{t("orders")}</h2>
-    {orders.length === 0 ? <Card className="text-ink-2"
-      data-testid="no-orders">{t("none")}</Card> : <div className="grid gap-3">
+    {orders.length === 0 ? <Empty Icon={ReceiptText} testId="no-orders"
+      title={t("none")} lead={t("noneLead")}>
+      <Link href="/client/plan" className={
+        "inline-flex min-h-11 items-center rounded-xl bg-accent px-4 "
+        + "text-sm font-medium text-accent-ink"
+      }>{t("seePlan")}</Link></Empty> : <div className="grid gap-3">
       {orders.map((o) => <Card key={o.id} data-testid="order">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold">{name(o.tier)}</span>
+          <span className="text-lg font-semibold">{name(o.tier)}</span>
           <span className="text-sm text-ink-2" dir="ltr">
             {day(locale, `${o.month}-01`)}</span>
           <Badge tone={o.state === "paid" ? "accent" : "warn"}>
@@ -52,15 +57,16 @@ export default async function Orders() {
           {t("cardInvoice")}</a> : null}
       </Card>)}</div>}
     <h2 className="mb-2 mt-6 text-lg font-semibold">{t("invoices")}</h2>
-    {invoices.length === 0 ? <Card className="text-ink-2"
-      data-testid="no-invoices">{t("noInvoice")}</Card>
+    {invoices.length === 0 ? <Empty Icon={FileText} testId="no-invoices"
+      title={t("noInvoice")} lead={t("noInvoiceLead")} />
       : <Card className="p-0"><ul>{invoices.map((i) => <li key={i.number}
         data-testid="invoice" className={"flex flex-wrap items-center "
           + "justify-between gap-2 border-b border-line p-3 last:border-0"}>
         <span dir="ltr" className="text-sm">{i.number} ·{" "}
           {day(locale, i.issuedOn)}</span>
         <span className="flex items-center gap-3 text-sm">
-          <span dir="ltr">{aed(locale, i.grossFils / 100)}</span>
+          <span dir="ltr" className="figure font-medium">
+            {aed(locale, i.grossFils / 100)}</span>
           <a className="flex min-h-11 items-center gap-1 text-accent"
             href={withBase(`/invoices/${seat.client}/${i.number}`)}>
             <FileText size={16} aria-hidden />{t("pdf")}</a></span>

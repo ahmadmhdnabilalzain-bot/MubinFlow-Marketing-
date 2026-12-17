@@ -6,6 +6,8 @@ import type {
 import { isLocale } from "../../i18n/config";
 import { dateTime, day as dayOf } from "../../lib/format";
 import { Badge } from "../ui/badge";
+import { Inbox } from "lucide-react";
+import { Empty } from "../states/empty";
 import { Card } from "../ui/card";
 
 export async function UnreadView({ days, operator }:
@@ -14,7 +16,7 @@ export async function UnreadView({ days, operator }:
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   if (days.length === 0) {
-    return <Card className="text-ink-2">{t("unread.none")}</Card>;
+    return <Empty compact Icon={Inbox} title={t("unread.none")} />;
   }
   return <Card><p className="text-sm text-ink-2">
     {t("unread.lead", { n: days.length })}</p>
@@ -34,7 +36,7 @@ export async function UnreadView({ days, operator }:
 
 export async function NoteView({ note }: { note: FiguresView["note"] }) {
   const t = await getTranslations("me.figures");
-  if (!note) return <Card className="text-ink-2">{t("learning.none")}</Card>;
+  if (!note) return <Empty compact Icon={Inbox} title={t("learning.none")} />;
   return <Card data-testid="note">
     <p className="text-xs text-ink-2">{t("learning.week",
       { week: note.week })}</p>
@@ -56,7 +58,7 @@ export async function AlarmsView({ alarms, operator }:
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   if (alarms.length === 0) {
-    return <Card className="text-ink-2">{t("alarms.none")}</Card>;
+    return <Empty compact Icon={Inbox} title={t("alarms.none")} />;
   }
   return <ul className="grid gap-3">{alarms.map((a) =>
     <li key={`${a.kind}/${a.subject}`}><Card data-testid="alarm"

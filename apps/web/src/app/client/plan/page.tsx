@@ -27,7 +27,7 @@ export default async function Plan() {
     && o.tier !== "study");
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <Card className="mt-5" data-testid="chosen">
       {order ? <>

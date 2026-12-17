@@ -11,7 +11,8 @@ import type { TargetDay } from "../../client/figures";
 export function FiguresChart({ days, low, high, actual, locale, label }: {
   days: TargetDay[]; low: string; high: string; actual: string;
   locale: string; label: string }) {
-  const f = new Intl.NumberFormat(locale);
+  const f = new Intl.NumberFormat(locale,
+    { maximumFractionDigits: 0 });
   const data = days.map((d) => ({ n: Number(d.day.slice(8)),
     day: d.day, low: d.low, high: d.high, actual: d.actual }));
   const every = days.length > 40 ? 13 : 4;
