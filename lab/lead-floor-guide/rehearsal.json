@@ -1,6 +1,6 @@
 {
  "inputsHash": "8b7b8fa7b7c8eab39d35e6ff543fbf4f0476c6be24bf10537fb36900d7de7c1c",
- "at": "2026-12-17T11:19:24.568Z",
+ "at": "2026-12-17T11:45:47.140Z",
  "rehearsal": {
   "steps": [
    "a slip of shape is repaired and a silent call holds the run",
@@ -8,6 +8,7 @@
    "every writer answer is limited to end before a call's time",
    "the run resumes, a checker slip is repaired and a refusal goes back as a revision",
    "kept parts are not asked again",
+   "kept checker answers are not asked again",
    "one round back was used",
    "the filed set matches the study",
    "the filed set is read back for a sector"
