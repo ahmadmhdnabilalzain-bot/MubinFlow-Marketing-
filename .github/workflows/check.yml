@@ -16,6 +16,9 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
       - run: pnpm install --frozen-lockfile
       - run: npm run check:a
       - run: npm run check:b
