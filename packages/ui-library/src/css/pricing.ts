@@ -1,12 +1,4 @@
 export const CSS_PRICING = `
-.mf-switch{display:inline-flex;gap:2px;padding:2px;
-border:2px solid var(--mf-rule);
-border-radius:var(--mf-r2);margin-block-end:calc(var(--mf-space)*3);}
-.mf-switch button{min-block-size:var(--mf-target);min-inline-size:6rem;
-padding-inline:16px;font:inherit;font-weight:600;border:0;cursor:pointer;
-background:transparent;color:var(--mf-fg);border-radius:var(--mf-r1);}
-.mf-switch button[aria-pressed="true"]{background:var(--mf-fg);
-color:var(--mf-bg);}
 .mf-plan{display:flex;flex-direction:column;align-items:flex-start;
 gap:calc(var(--mf-space)*2);position:relative;}
 .mf-plan-featured{border:3px solid var(--mf-fg);background:var(--mf-bg);}

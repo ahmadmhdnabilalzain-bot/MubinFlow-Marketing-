@@ -5,7 +5,7 @@ import type { MarketingLang } from "./theme";
 export type MarketingStrings = {
   menu: string; closeMenu: string; close: string; previous: string;
   next: string; play: string; pause: string; skip: string;
-  monthly: string; yearly: string; perMonth: string; perYear: string;
+  forDays: (n: number) => string;
   mostChosen: string; required: string; sent: string;
   dismiss: string; breadcrumb: string; pages: string; page: string;
   slide: string; of: string; zoom: string; compare: string;
@@ -18,8 +18,9 @@ export type MarketingStrings = {
 const en: MarketingStrings = {
   menu: "Menu", closeMenu: "Close menu", close: "Close",
   previous: "Previous", next: "Next", play: "Play", pause: "Pause",
-  skip: "Skip to content", monthly: "Monthly", yearly: "Yearly",
-  perMonth: "per month", perYear: "per year", mostChosen: "Most chosen",
+  skip: "Skip to content",
+  forDays: (n) => `for ${n} ${n === 1 ? "day" : "days"}`,
+  mostChosen: "Most chosen",
   required: "required", sent: "Thank you. We received it.",
   dismiss: "Dismiss", breadcrumb: "Breadcrumb", pages: "Pages",
   page: "Page", slide: "Slide", of: "of", zoom: "View larger",
@@ -33,8 +34,10 @@ const en: MarketingStrings = {
 const ar: MarketingStrings = {
   menu: "القائمة", closeMenu: "إغلاق القائمة", close: "إغلاق",
   previous: "السابق", next: "التالي", play: "تشغيل", pause: "إيقاف مؤقت",
-  skip: "انتقل إلى المحتوى", monthly: "شهري", yearly: "سنوي",
-  perMonth: "في الشهر", perYear: "في السنة", mostChosen: "الأكثر اختيارًا",
+  skip: "انتقل إلى المحتوى",
+  forDays: (n) => n === 1 ? "لمدة يوم واحد" : n === 2 ? "لمدة يومين"
+    : n <= 10 ? `لمدة ${n} أيام` : `لمدة ${n} يومًا`,
+  mostChosen: "الأكثر اختيارًا",
   required: "مطلوب", sent: "شكرًا لك. استلمنا طلبك.",
   dismiss: "تجاهل", breadcrumb: "مسار التصفح", pages: "الصفحات",
   page: "صفحة", slide: "شريحة", of: "من", zoom: "عرض أكبر",

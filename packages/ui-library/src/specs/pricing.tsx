@@ -5,21 +5,20 @@ import type { MarketingSpec } from "../spec";
 
 export const PRICING_SPECS: MarketingSpec[] = [
   { id: "pricing-tiers", name: "MarketingPricingTiers", family: "pricing",
-    summary: "Plans side by side with a monthly or yearly switch.",
+    summary: "Plans side by side; each price is for a stated period.",
     props: ["title*|string|Section heading.", "lede|string|Support line.",
-      "plans*|MarketingPlan[]|id, name, blurb, monthly, yearly, "
+      "plans*|MarketingPlan[]|id, name, blurb, price, periodDays, "
       + "features, cta, featured.",
       "currency|string|ISO code; default AED.",
-      "yearlyFirst|boolean|Start on yearly prices."],
-    parts: ["Switch|div|group of two toggle buttons|aria-pressed=",
-      "Plan|article|article named by its plan|<article",
+      "periodDays|number|Days each price covers, unless a plan "
+      + "sets its own; omit to show no period."],
+    parts: ["Plan|article|article named by its plan|<article",
       "Price|p|text with currency|class=\"mf-price\"",
-      "Badge|p|text, not colour alone|class=\"mf-badge\"",
-      "Status|p|status, announces the period|role=\"status\""],
-    keyboard: ["Tab reaches the switch then each plan's button; "
-      + "Space or Enter toggles.", TARGETS, FOCUS],
-    screenReader: ["The switch buttons report pressed or not.",
-      "Changing the period is announced.",
+      "Badge|p|text, not colour alone|class=\"mf-badge\""],
+    keyboard: ["Tab reaches each plan's button; Space or Enter "
+      + "activates it.", TARGETS, FOCUS],
+    screenReader: ["Each plan is an article named by its heading.",
+      "The period is read after the price, as text.",
       "Prices are formatted for the page language, Western digits."],
     motion: MOTION_COLOUR,
     sample: (s) => <MarketingPricingTiers title={s.titles.pricing}

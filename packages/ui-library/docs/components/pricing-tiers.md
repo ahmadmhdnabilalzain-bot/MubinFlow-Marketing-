@@ -1,6 +1,6 @@
 # MarketingPricingTiers
 
-Plans side by side with a monthly or yearly switch.
+Plans side by side; each price is for a stated period.
 
 Media, in `lab/w-component-library`:
 - `covers/pricing-tiers-1440.webp`
@@ -14,31 +14,30 @@ Family: pricing. Wrap it in `MarketingProvider`.
 
 - `title` (string, required): Section heading.
 - `lede` (string): Support line.
-- `plans` (MarketingPlan[], required): id, name, blurb, monthly, yearly,
+- `plans` (MarketingPlan[], required): id, name, blurb, price, periodDays,
   features, cta, featured.
 - `currency` (string): ISO code; default AED.
-- `yearlyFirst` (boolean): Start on yearly prices.
+- `periodDays` (number): Days each price covers, unless a plan sets its own;
+  omit to show no period.
 
 ## Parts (semantic table)
 
 | Part | Element | Role or name |
 | --- | --- | --- |
-| Switch | `div` | group of two toggle buttons |
 | Plan | `article` | article named by its plan |
 | Price | `p` | text with currency |
 | Badge | `p` | text, not colour alone |
-| Status | `p` | status, announces the period |
 
 ## Keyboard
 
-- Tab reaches the switch then each plan's button; Space or Enter toggles.
+- Tab reaches each plan's button; Space or Enter activates it.
 - Every control is at least 44px by 44px.
 - A 3px focus ring in the ink colour (accent in dark mode).
 
 ## Screen reader
 
-- The switch buttons report pressed or not.
-- Changing the period is announced.
+- Each plan is an article named by its heading.
+- The period is read after the price, as text.
 - Prices are formatted for the page language, Western digits.
 
 ## Motion and reduced motion

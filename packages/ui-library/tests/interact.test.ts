@@ -123,17 +123,15 @@ describe.each(["en", "ar"] as const)("keyboard in %s", (lang) => {
     });
   });
 
-  it("pricing: the switch changes the prices", async () => {
+  it("pricing: each price states its period in days", async () => {
     await on("pricing-tiers", lang, async (p) => {
-      const first = p.locator(".mf-price strong").first();
-      const before = await first.textContent();
-      await p.getByRole("button", { name: T(lang).yearly }).click();
-      expect(await first.textContent()).not.toBe(before);
-      expect(await first.textContent()).toContain("16,200");
-      expect(await p.getByRole("button", { name: T(lang).yearly })
-        .getAttribute("aria-pressed")).toBe("true");
-      expect(await p.getByRole("status").textContent())
-        .toBe(T(lang).yearly);
+      const first = p.locator(".mf-price").first();
+      expect(await first.textContent()).toContain("1,500");
+      expect(await first.textContent()).toContain(T(lang).forDays(30));
+      expect(await p.getByRole("button", { pressed: true }).count())
+        .toBe(0);
+      expect(await p.locator(".mf-plan").first()
+        .getAttribute("aria-labelledby")).toBeTruthy();
     });
   });
 

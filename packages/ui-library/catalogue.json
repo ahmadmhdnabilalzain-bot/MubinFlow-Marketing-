@@ -204,14 +204,12 @@
     "lede",
     "plans",
     "currency",
-    "yearlyFirst"
+    "periodDays"
    ],
    "parts": [
-    "Switch",
     "Plan",
     "Price",
-    "Badge",
-    "Status"
+    "Badge"
    ],
    "cover": "covers/pricing-tiers-1440.webp",
    "phone": "covers/pricing-tiers-390.webp",

@@ -7,30 +7,23 @@ import { MarketingButton, MarketingHeading, MarketingSection }
 import type { MarketingAction } from "../types";
 
 export type MarketingPlan = { id: string; name: string; blurb: string;
-  monthly: number; yearly: number; features: string[];
+  price: number; periodDays?: number; features: string[];
   cta: MarketingAction; featured?: boolean };
 
 export type MarketingPricingTiersProps = { title: string; lede?: string;
-  plans: MarketingPlan[]; currency?: string; yearlyFirst?: boolean };
+  plans: MarketingPlan[]; currency?: string; periodDays?: number };
 
-/** Plans side by side with a monthly or yearly switch. */
+/** Plans side by side; each price is an amount for a stated period. */
 export function MarketingPricingTiers(p: MarketingPricingTiersProps) {
   const { t, lang } = useMarketing();
-  const [yearly, setYearly] = useState(p.yearlyFirst ?? false);
   const uid = useId();
   return (
     <MarketingSection id={uid} title={p.title}
       {...(p.lede ? { lede: p.lede } : {})}>
-      <div className="mf-switch" role="group" aria-label={t.monthly + " / "
-        + t.yearly}>
-        {[false, true].map((y) => (
-          <button key={String(y)} type="button" aria-pressed={yearly === y}
-            onClick={() => setYearly(y)}>{y ? t.yearly : t.monthly}</button>
-        ))}
-      </div>
-      <p role="status" className="mf-sr">{yearly ? t.yearly : t.monthly}</p>
       <div className="mf-grid mf-plans">
-        {p.plans.map((pl) => (
+        {p.plans.map((pl) => {
+          const days = pl.periodDays ?? p.periodDays;
+          return (
           <article key={pl.id} className={`mf-card mf-plan${pl.featured
             ? " mf-plan-featured" : ""}`} aria-labelledby={`${uid}-${pl.id}`}>
             {pl.featured ? <p className="mf-badge">{t.mostChosen}</p> : null}
@@ -38,9 +31,9 @@ export function MarketingPricingTiers(p: MarketingPricingTiersProps) {
               {pl.name}</MarketingHeading>
             <p className="mf-muted">{pl.blurb}</p>
             <p className="mf-price"><strong>{marketingMoney(
-              yearly ? pl.yearly : pl.monthly, lang, p.currency)}</strong>
-              <span className="mf-muted"> {yearly ? t.perYear : t.perMonth}
-              </span></p>
+              pl.price, lang, p.currency)}</strong>
+              {days ? <span className="mf-muted"> {t.forDays(days)}
+              </span> : null}</p>
             <ul className="mf-ticks">
               {pl.features.map((f) => (
                 <li key={f}><MarketingIcon name="check" />{f}</li>
@@ -49,7 +42,8 @@ export function MarketingPricingTiers(p: MarketingPricingTiersProps) {
             <MarketingButton {...pl.cta} variant={pl.featured
               ? "primary" : "secondary"} />
           </article>
-        ))}
+          );
+        })}
       </div>
     </MarketingSection>
   );
