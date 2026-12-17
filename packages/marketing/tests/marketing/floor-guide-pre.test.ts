@@ -1,0 +1,172 @@
+// Nothing that can stop a paid run is left to the run (LEDGER 4mq): the
+// rehearsal, the receipt, every input check, the cap against the worst
+// case, and the guard on how long an answer may be.
+import {
+  existsSync, mkdtempSync, readFileSync, writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  marketingFloorMaxOut, marketingFloorPlan as floorPlan,
+  marketingFloorTimeoutProblems as floorTimeoutProblems,
+  marketingFloorWorstCaseUsd as floorWorstCaseUsd, marketingFloorPreflight,
+  marketingFloorReceiptProblems, marketingFloorRehearse,
+  marketingFloorWriteReceipt, MARKETING_FLOOR_LIMITS,
+} from "../../src/marketing";
+import {
+  floorNoArabic, floorPromptKey,
+} from "../../src/marketing/services/floor-guide-prompts";
+import {
+  edit, FLOOR, floorRoot, studyOf, WRITER_MODEL,
+} from "./floor-guide-kit";
+
+const PRICES = { inUsdPerToken: 3e-6, outUsdPerToken: 15e-6 };
+const seats = { writer: { id: "w", vendor: "google", model: WRITER_MODEL },
+  checker: { id: "c", vendor: "anthropic", model: "claude-sonnet-5-5" } };
+const pre = (root: string, o: object = {}) => marketingFloorPreflight({
+  root, job: "INT-floor-test", ...seats, prices: PRICES, cap: null,
+  live: false, ...o });
+
+describe("the rehearsal", () => {
+  it("passes every gate, the checker and the filing, in a copy",
+    async () => {
+      const root = floorRoot();
+      const r = await marketingFloorRehearse({ root,
+        writerModel: WRITER_MODEL, checkerModel: "claude-sonnet-5-5" });
+      expect(r.problems).toEqual([]);
+      expect(r.ok).toBe(true);
+      expect(r.steps).toHaveLength(7);
+      expect(r.repairs).toBeGreaterThanOrEqual(2);
+      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+        .toBe(false);
+    });
+  it("refuses to rehearse with a seat the run would refuse", async () => {
+    await expect(marketingFloorRehearse({ root: floorRoot(),
+      writerModel: "gemini-9-other", checkerModel: "claude-sonnet-5-5" }))
+      .rejects.toThrow(/creative director/);
+  });
+});
+
+describe("the receipt of a rehearsal", () => {
+  const file = () => path.join(mkdtempSync(path.join(tmpdir(), "rcpt-")),
+    "r.json");
+  const at = "2026-12-17T08:00:00.000Z";
+  const now = Date.parse(at);
+  it("is needed: none, old and other inputs are refused", () => {
+    const f = file();
+    expect(marketingFloorReceiptProblems(f, "abc", now)[0])
+      .toMatch(/no rehearsal passed/);
+    marketingFloorWriteReceipt(f, { inputsHash: "abc", at, rehearsal: {} });
+    expect(marketingFloorReceiptProblems(f, "abc", now + 59 * 60_000))
+      .toEqual([]);
+    expect(marketingFloorReceiptProblems(f, "abc", now + 61 * 60_000)[0])
+      .toMatch(/older than an hour/);
+    expect(marketingFloorReceiptProblems(f, "other", now)[0])
+      .toMatch(/other inputs/);
+    writeFileSync(f, "not json");
+    expect(marketingFloorReceiptProblems(f, "abc", now)[0])
+      .toMatch(/cannot be read/);
+  });
+  it("is for these inputs only: a changed study file voids it", () => {
+    const root = floorRoot();
+    const a = pre(root).inputsHash;
+    expect(a).toMatch(/^[a-f0-9]{64}$/);
+    expect(pre(root).inputsHash).toBe(a);
+    edit(root, "type.md", (t) => `${t}\nOne more thing.\n`);
+    expect(pre(root).inputsHash).not.toBe(a);
+    expect(pre(floorRoot(), { writer: { ...seats.writer, model:
+      "gemini-9-x" } }).inputsHash).not.toBe(a);
+  });
+});
+
+describe("every input check, up front", () => {
+  it("passes a good input, offline", () => {
+    const p = pre(floorRoot());
+    expect(p.problems).toEqual([]);
+    expect(p.plan.length).toBeGreaterThan(2);
+  });
+  it("refuses a study that is not there", () => {
+    const p = pre(mkdtempSync(path.join(tmpdir(), "empty-")));
+    expect(p.problems.join()).toMatch(/no study folder/);
+  });
+  it("refuses wrong seats and a job that is no job number", () => {
+    const p = pre(floorRoot(), { job: "my job", checker: { ...seats.checker,
+      vendor: "google" } });
+    expect(p.problems.join("\n")).toMatch(/other model family/);
+    expect(p.problems.join("\n")).toMatch(/not a job number/);
+  });
+  it("needs, for a live run, a cap and a relay", () => {
+    const p = pre(floorRoot(), { live: true });
+    expect(p.problems.join("\n")).toMatch(/no cap/);
+    expect(p.problems.join("\n")).toMatch(/no relay address/);
+  });
+  it("refuses a cap below the worst case, counting what is spent", () => {
+    const root = floorRoot();
+    const worst = pre(root).worstUsd;
+    const live = { live: true, relay: "https://relay.example.test" };
+    const low = pre(root, { ...live, cap: { capUsd: worst - 0.5,
+      spentUsd: 0 } });
+    expect(low.problems.join()).toMatch(/does not cover the worst case/);
+    expect(pre(root, { ...live, cap: { capUsd: worst + 0.5,
+      spentUsd: 0 } }).problems).toEqual([]);
+    expect(pre(root, { ...live, cap: { capUsd: worst + 0.5,
+      spentUsd: 1 } }).problems.join()).toMatch(/spent/);
+  });
+  it("refuses a folder it cannot write", () => {
+    const root = floorRoot();
+    const f = path.join(root, "a-file");
+    writeFileSync(f, "x");
+    expect(pre(root, { partsDir: path.join(f, "parts") }).problems.join())
+      .toMatch(/is not writable/);
+  });
+  it("sends no Arabic script to Gemini, whatever the study holds", () => {
+    const root = floorRoot();
+    edit(root, "type.md", (t) => `${t}\nA menu word: \u0627\u0644\u0639.\n`);
+    const p = pre(root);
+    expect(p.problems).toEqual([]);
+    expect(p.plan.some((c) => /[\u0600-\u06FF]/.test(c.prompt))).toBe(false);
+    expect(floorNoArabic("a \u0627\u0644 b"))
+      .toBe("a [Arabic word left out] b");
+  });
+});
+
+describe("the worst case and the time of an answer", () => {
+  it("counts every call tried again and repaired, at the full limit", () => {
+    const plan = floorPlan(studyOf(floorRoot()));
+    const w = floorWorstCaseUsd(plan, PRICES);
+    const first = plan.filter((c) => c.kind !== "revision").length;
+    const calls = first + 2;
+    expect(w).toBeGreaterThanOrEqual(calls * 2 * 2 * marketingFloorMaxOut()
+      * PRICES.outUsdPerToken);
+    expect(floorWorstCaseUsd(plan, { inUsdPerToken: 0,
+      outUsdPerToken: 0 })).toBe(0);
+  });
+  it("counts a kept part as costing nothing", () => {
+    const plan = floorPlan(studyOf(floorRoot()));
+    const kept = new Set(plan.filter((c) => c.kind !== "revision")
+      .map((c) => floorPromptKey(c.prompt)));
+    expect(floorWorstCaseUsd(plan, PRICES, kept))
+      .toBeLessThan(floorWorstCaseUsd(plan, PRICES));
+  });
+  it("limits an answer to what ends before the relay gives up", () => {
+    const L = MARKETING_FLOOR_LIMITS;
+    expect(marketingFloorMaxOut() / L.tokensPerSecond * 1000)
+      .toBeLessThanOrEqual(L.relayMs - L.marginMs);
+  });
+  it("refuses a plan with a call whose answer is expected too long", () => {
+    const plan = floorPlan(studyOf(floorRoot()));
+    expect(floorTimeoutProblems(plan)).toEqual([]);
+    const long = plan.map((c, i) => i === 1 ? { ...c, expectOut: 40_000 }
+      : c);
+    expect(floorTimeoutProblems(long)[0]).toMatch(/Split it/);
+  });
+  it("keeps every call of the real plan inside the limit", () => {
+    const plan = floorPlan(studyOf(floorRoot()));
+    for (const c of plan) {
+      expect(c.expectOut).toBeLessThanOrEqual(marketingFloorMaxOut());
+    }
+    expect(readFileSync(path.resolve(__dirname,
+      "../../../../org/gemini-limits.json"), "utf8")).toContain("maxOutput");
+  });
+});

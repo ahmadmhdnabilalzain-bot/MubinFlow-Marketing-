@@ -5,13 +5,13 @@
 // each from the files of its sectors alone. Each part is one short
 // answer; the parts are put together into one draft that goes through
 // the same gates as any other.
-import { createHash } from "node:crypto";
 import {
   existsSync, mkdirSync, readFileSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import {
-  floorGeneralPrompt, floorJson, floorSectorsPrompt,
+  floorGeneralPrompt, floorPromptKey, floorRepairPrompt, floorSectorsPrompt,
+  readFloorGeneralPart, readFloorSectorsPart,
 } from "./floor-guide-prompts";
 import type {
   MarketingFloorFile, MarketingFloorStudy,
@@ -48,39 +48,58 @@ export function floorBatches(s: MarketingFloorStudy,
   return batches;
 }
 
-type Ask = (prompt: string) => Promise<string>;
+export type Ask = (prompt: string) => Promise<string>;
+/** Answered parts, kept by the hash of their question. */
+export type PartStore = { get(key: string): string | undefined;
+  put(key: string, text: string): void };
 
-/** The first draft, in parts, as one JSON text. `ask` is one call with
- * its retry; a part with no answer throws. */
+/** One part: kept when there is one; else asked, read, and when it
+ * slips in shape, asked once more as a short repair turn (LEDGER 4mq).
+ * Only an answer that reads is kept. */
+async function part<T>(ask: Ask, store: PartStore | undefined,
+  prompt: string, read: (text: string) => T): Promise<T> {
+  const key = floorPromptKey(prompt);
+  const kept = store?.get(key);
+  if (kept !== undefined) {
+    try { return read(kept); } catch { /* asked again below */ }
+  }
+  const text = await ask(prompt);
+  try {
+    const v = read(text);
+    store?.put(key, text);
+    return v;
+  } catch (e) {
+    const fixed = await ask(floorRepairPrompt(text, String(
+      (e as Error).message)));
+    const v = read(fixed);
+    store?.put(key, fixed);
+    return v;
+  }
+}
+
+/** The first draft, in parts, as one JSON text. A part with no answer,
+ * or still wrong after its repair turn, throws; the parts kept so far
+ * stay kept. */
 export async function floorDraftInParts(s: MarketingFloorStudy,
-  ask: Ask, batchChars?: number): Promise<string> {
-  const g = floorJson(await ask(floorGeneralPrompt(s))) as
-    { general?: unknown };
-  const general = Array.isArray(g.general) ? g.general : [];
+  ask: Ask, batchChars?: number, store?: PartStore): Promise<string> {
+  const general = await part(ask, store, floorGeneralPrompt(s),
+    readFloorGeneralPart);
   const sectors: unknown[] = [];
   for (const b of floorBatches(s, batchChars)) {
-    const x = floorJson(await ask(floorSectorsPrompt(b, general))) as
-      { sectors?: { sector?: string }[] };
-    for (const one of x.sectors ?? []) {
-      if (b.sectors.includes(one.sector ?? "")
-        && !sectors.some((y) => (y as { sector: string }).sector
-          === one.sector)) sectors.push(one);
-    }
+    sectors.push(...await part(ask, store, floorSectorsPrompt(b, general),
+      (t) => readFloorSectorsPart(t, b.sectors)));
   }
   return JSON.stringify({ general, sectors });
 }
 
-/** Keeps each answered part of a draft under `dir`, by a hash of its
- * question, so a run held part-way is resumed without paying for the
- * parts it already has. */
-export function floorPartsKept(dir: string, ask: Ask): Ask {
-  return async (prompt) => {
-    const file = path.join(dir, `${createHash("sha256").update(prompt)
-      .digest("hex").slice(0, 24)}.txt`);
-    if (existsSync(file)) return readFileSync(file, "utf8");
-    const text = await ask(prompt);
+/** A folder of kept parts. */
+export const floorPartsDir = (dir: string): PartStore => ({
+  get: (key) => {
+    const f = path.join(dir, `${key}.txt`);
+    return existsSync(f) ? readFileSync(f, "utf8") : undefined;
+  },
+  put: (key, text) => {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(file, text);
-    return text;
-  };
-}
+    writeFileSync(path.join(dir, `${key}.txt`), text);
+  },
+});

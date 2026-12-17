@@ -54,6 +54,9 @@ export type ReviewContext = { http: Http; key: string; relay?: string;
   now?: () => number };
 export type ReviewInput = {
   system: string; task: string; files?: ReviewFile[];
+  /** A lower limit on the answer than the config's, so a call cannot
+   * run past the relay's time limit (about 100 s). */
+  maxOutputTokens?: number;
 };
 export type ReviewResult = {
   ok: true; text: string; model: string; inputTokens: number;
@@ -117,7 +120,9 @@ Promise<ReviewResult> {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: i.system }] },
         contents: [{ role: "user", parts: p }],
-        generationConfig: pick.config }) });
+        generationConfig: i.maxOutputTokens === undefined ? pick.config
+          : { ...pick.config, maxOutputTokens: Math.min(i.maxOutputTokens,
+            Number(pick.config["maxOutputTokens"])) } }) });
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");

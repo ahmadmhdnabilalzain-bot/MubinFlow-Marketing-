@@ -8,6 +8,9 @@ import type { MarketingCouncilPhase } from "@payroll/contract";
 export type MarketingCouncilAsk = {
   phase: MarketingCouncilPhase; system: string; prompt: string;
   signal: AbortSignal;
+  /** A limit on the answer's length, for a member on a relay with a
+   * time limit; a member that cannot set one ignores it. */
+  maxOutputTokens?: number;
 };
 
 /** A member's answer: its words and what the call cost, in USD. */

@@ -88,3 +88,38 @@ test('a set the checker keeps refusing is held and writes nothing', () => {
   assert.ok(!fs.existsSync(path.join(floor, 'guidelines.json')));
   assert.ok(!fs.existsSync(path.join(floor, 'guidelines.md')));
 });
+
+const tool2 = (dir, ...a) => spawnSync('node', ['--import', 'tsx', tool,
+  '--root', dir, ...a], { encoding: 'utf8', cwd: root,
+  env: { ...process.env, MF_JOBS_ROOT: path.join(dir, 'jobs') } });
+
+test('a rehearsal passes offline and writes the receipt (LEDGER 4mq)', () => {
+  const { dir } = rig();
+  const receipt = path.join(dir, 'rehearsal.json');
+  const r = tool2(dir, '--rehearse', '--receipt', receipt);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /REHEARSAL passed/);
+  const j = JSON.parse(fs.readFileSync(receipt, 'utf8'));
+  assert.match(j.inputsHash, /^[a-f0-9]{64}$/);
+  assert.equal(j.rehearsal.steps.length, 7);
+});
+
+test('a live run without a rehearsal, a cap or a relay never starts', () => {
+  const { dir } = rig();
+  const r = tool2(dir, '--job', 'INT-floor-test', '--receipt',
+    path.join(dir, 'none.json'));
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /REFUSED the job has no cap/);
+  assert.match(r.stdout, /REFUSED no rehearsal passed/);
+  assert.ok(!fs.existsSync(path.join(dir, 'jobs')));
+});
+
+test('a rehearsal of other inputs does not open a live run', () => {
+  const { dir, floor } = rig();
+  const receipt = path.join(dir, 'rehearsal.json');
+  assert.equal(tool2(dir, '--rehearse', '--receipt', receipt).status, 0);
+  fs.appendFileSync(path.join(floor, 'type.md'), '\nOne more thing.\n');
+  const r = tool2(dir, '--job', 'INT-floor-test', '--receipt', receipt);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /REFUSED the rehearsal was of other inputs/);
+});

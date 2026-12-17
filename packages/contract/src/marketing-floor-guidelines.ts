@@ -24,6 +24,10 @@ export type MarketingFloorCheck = z.infer<typeof MarketingFloorCheck>;
 
 /** A general guideline rests on at least this many sites. */
 export const MARKETING_FLOOR_GENERAL_SITES_MIN = 2;
+/** At most this many general guidelines, and this many for a sector:
+ * an answer of a known length can be timed against a relay's limit. */
+export const MARKETING_FLOOR_GENERAL_MAX = 50;
+export const MARKETING_FLOOR_SECTOR_MAX = 10;
 /** The writer is sent back at most this many times, then it is held
  * for the operator. */
 export const MARKETING_FLOOR_ROUNDS_BACK_MAX = 2;
@@ -51,9 +55,11 @@ export type MarketingFloorStudySite = z.infer<typeof MarketingFloorStudySite>;
 
 /** What the writer returns: the general set and each sector's extras. */
 export const MarketingFloorDraft = z.strictObject({
-  general: z.array(MarketingFloorGuideline).min(1).max(80),
+  general: z.array(MarketingFloorGuideline).min(1)
+    .max(MARKETING_FLOOR_GENERAL_MAX),
   sectors: z.array(z.strictObject({ sector: Slug,
-    guidelines: z.array(MarketingFloorGuideline).min(1).max(30) }))
+    guidelines: z.array(MarketingFloorGuideline).min(1)
+      .max(MARKETING_FLOOR_SECTOR_MAX) }))
     .min(1).max(40),
 });
 export type MarketingFloorDraft = z.infer<typeof MarketingFloorDraft>;

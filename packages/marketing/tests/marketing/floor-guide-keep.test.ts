@@ -165,7 +165,7 @@ describe("a long study is drafted in parts", () => {
       checker: checkerOn((_, k) => verdicts(k.prompt)) });
     expect(w.calls).toHaveLength(1);
   });
-  it("holds the run when a part gets no answer twice", async () => {
+  it("holds the run when a part gets no answer", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
     const f = partial(sites);
@@ -173,7 +173,7 @@ describe("a long study is drafted in parts", () => {
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: checkerOn(() => "{}"), oneCallChars: 0 });
     expect(out.status).toBe("held");
-    expect(w.calls).toHaveLength(3);
+    expect(w.calls).toHaveLength(2);
   });
 });
 

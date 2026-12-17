@@ -114,3 +114,72 @@ Tests  9 passed (9)
 Tests  1 failed | 45 passed (46)
 × does so by itself once the study is long
 ```
+
+# LEDGER 4mq faults (nothing that can stop a paid run is left to the run)
+
+## H1 the timeout guard finds nothing
+
+```
+Tests  1 failed | 63 passed (64)
+× refuses a plan with a call whose answer is expected too long
+```
+
+## H2 the cap is not held against the worst case
+
+```
+Tests  1 failed | 63 passed (64)
+× refuses a cap below the worst case, counting what is spent
+```
+
+## H3 a rehearsal of any age counts
+
+```
+Tests  1 failed | 63 passed (64)
+× is needed: none, old and other inputs are refused
+```
+
+## H4 a rehearsal of other inputs counts
+
+```
+Tests  1 failed | 63 passed (64)
+× is needed: none, old and other inputs are refused
+```
+
+## H5 a slip of shape is not repaired
+
+```
+Tests  3 failed | 61 passed (64)
+× passes every gate, the checker and the filing, in a copy
+× repairs a slip of shape in a short turn, using no round
+× repairs an answer that is not JSON, then holds a second slip
+```
+
+## H6 answered parts are not kept
+
+```
+Tests  2 failed | 62 passed (64)
+× asks only for the parts it does not have
+× passes every gate, the checker and the filing, in a copy
+```
+
+## H7 no limit on the answer is sent
+
+```
+Tests  1 failed | 63 passed (64)
+× limits every writer answer so it ends before the relay's
+```
+
+## H8 Arabic script is not left out of what is sent
+
+```
+Tests  1 failed | 63 passed (64)
+× sends no Arabic script to Gemini, whatever the study holds
+```
+
+## H9 the rehearsal does not run the resume
+
+```
+Tests  1 failed | 63 passed (64)
+× passes every gate, the checker and the filing, in a copy
+```
+

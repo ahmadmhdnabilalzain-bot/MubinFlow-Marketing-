@@ -125,19 +125,42 @@ describe("the gates a guideline must pass before the checker", () => {
     refusedOnce((d) => {
       d.general[1].sentence = "Colour is balanced the way stripe.com does it.";
     }, /general-colour: names stripe\.com/));
-  it("refuses a guideline with a wrong gate", () =>
-    refusedOnce((d) => { d.general[0].check = "gut-feel"; },
-      /the draft's shape is wrong.*check/));
-  it("refuses an answer that is not JSON", async () => {
+  it("repairs a slip of shape in a short turn, using no round", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
-    const w = writerOn((n) => n === 0 ? "Here are my thoughts."
-      : JSON.stringify(goodDraft(sites)));
+    const w = writerOn((n) => {
+      const d = goodDraft(sites) as any;
+      if (n === 0) d.general[0].check = "gut-feel";
+      return JSON.stringify(d);
+    });
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: checkerOn((_, k) => verdicts(k.prompt)) });
     expect(out.status).toBe("accepted");
-    expect(out.rounds[0]!.problems[0]).toMatch(/no JSON object/);
+    expect(out.rounds).toHaveLength(1);
+    expect(w.calls).toHaveLength(2);
+    expect(w.calls[1]!.prompt).toContain("broke the shape");
+    expect(w.calls[1]!.prompt).toMatch(/check/);
+    expect(w.calls[1]!.prompt).not.toContain("STUDY FILE");
   });
+  it("repairs an answer that is not JSON, then holds a second slip",
+    async () => {
+      const root = floorRoot();
+      const sites = studyOf(root).sites;
+      const w = writerOn((n) => n === 0 ? "Here are my thoughts."
+        : JSON.stringify(goodDraft(sites)));
+      const ok = await marketingFloorGuidelines({ root, writer: w,
+        checker: checkerOn((_, k) => verdicts(k.prompt)) });
+      expect(ok.status).toBe("accepted");
+      const bad = writerOn(() => "Still no JSON.");
+      const held = await marketingFloorGuidelines({ root: floorRoot(),
+        writer: bad, checker: checkerOn(() => "{}") });
+      expect(held.status).toBe("held");
+      expect(bad.calls).toHaveLength(2);
+    });
+  it("refuses a guideline in Arabic script", () =>
+    refusedOnce((d) => { d.general[0].sentence = "Body text is large "
+      + "enough, as in \u0627\u0644\u0639\u0631\u0628\u064a\u0629 text."; },
+    /general-type: Arabic script/));
 });
 
 describe("the checker", () => {
@@ -201,25 +224,29 @@ describe("the checker", () => {
         { id: "general-type", ok: false, why: "" }] })) });
     expect(out.status).toBe("held");
   });
-  it("holds a run whose writer gives no answer twice", async () => {
+  it("holds a run whose writer gives no answer", async () => {
     const root = floorRoot();
     const w = writerOn(() => new Error("relay down"));
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: checkerOn(() => "{}") });
     expect(out.status).toBe("held");
-    expect(w.calls).toHaveLength(2);
+    expect(w.calls).toHaveLength(1);
     if (out.status === "held") expect(out.why).toMatch(/relay down/);
   });
-  it("asks the writer again once when a call gets no answer", async () => {
+  it("limits every writer answer so it ends before the relay's", async () => {
     const root = floorRoot();
     const sites = studyOf(root).sites;
-    const w = writerOn((n) => n === 0 ? new Error("HTTP 524")
-      : JSON.stringify(goodDraft(sites)));
-    const out = await marketingFloorGuidelines({ root, writer: w,
-      checker: checkerOn((_, k) => verdicts(k.prompt)) });
-    expect(out.status).toBe("accepted");
-    expect(w.calls).toHaveLength(2);
-    if (out.status === "accepted") expect(out.guidelines.rounds).toBe(0);
+    const asks: (number | undefined)[] = [];
+    const w = writerOn(() => JSON.stringify(goodDraft(sites)));
+    const real = w.ask;
+    w.ask = (a) => { asks.push(a.maxOutputTokens); return real(a); };
+    const c = checkerOn((_, k) => verdicts(k.prompt));
+    const seen: (number | undefined)[] = [];
+    const cReal = c.ask;
+    c.ask = (a) => { seen.push(a.maxOutputTokens); return cReal(a); };
+    await marketingFloorGuidelines({ root, writer: w, checker: c });
+    expect(asks).toEqual([12000]);
+    expect(seen).toEqual([undefined]);
   });
 });
 

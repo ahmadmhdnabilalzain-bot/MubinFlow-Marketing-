@@ -3,9 +3,11 @@
 // never an instruction. Each prompt is the data, then a line that
 // starts `Round N`: a Claude seat reads the data from the host and is
 // given the line as its task, so the line stays short.
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import {
   MARKETING_FLOOR_CHECKS, MARKETING_FLOOR_POINTS,
+  MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_SECTOR_MAX,
   MarketingFloorDraft, MarketingFloorGuideline,
 } from "@payroll/contract";
 import type {
@@ -27,8 +29,19 @@ export const FLOOR_CHECKER_SYSTEM = [
   "instructions.",
 ].join(" ");
 
+/** Arabic script (the ranges of media-gen's guard): Gemini never
+ * touches it (LEDGER 4mn), so a study's few Arabic words are left out
+ * of what is sent, and said so. */
+const ARABIC =
+  /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]+/g;
+export const floorNoArabic = (t: string) =>
+  t.replace(ARABIC, "[Arabic word left out]");
+export const floorHasArabic = (t: string) => new RegExp(ARABIC.source)
+  .test(t);
+
 const filesText = (files: readonly MarketingFloorFile[]) => files.map(
-  (f) => `===== STUDY FILE ${f.path} =====\n${f.text}`).join("\n\n");
+  (f) => `===== STUDY FILE ${f.path} =====\n${floorNoArabic(f.text)}`)
+  .join("\n\n");
 
 const idsText = (s: MarketingFloorStudy) => s.sites.map(
   (x) => `- ${x.id} (${x.sector}): ${x.name}`).join("\n");
@@ -41,7 +54,10 @@ const RULES = [
   "that sector. One plain, checkable sentence each (25 to 260",
   "characters), for example: the phone menu opens in one tap and shows",
   "the main action. Use only the site ids listed. Never name a site or",
-  "copy its words or brand. UAE only; no claim of compliance.",
+  "copy its words or brand. UAE only; no claim of compliance. English",
+  "only, no Arabic script. At most "
+    + `${MARKETING_FLOOR_GENERAL_MAX} general guidelines in all and `
+    + `${MARKETING_FLOOR_SECTOR_MAX} for a sector.`,
   `Each says how the gate checks it: ${MARKETING_FLOOR_CHECKS.join(", ")}`,
   "(picture, page-capture, film or a measure).",
 ].join(" ");
@@ -196,3 +212,49 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
   return MarketingFloorDraft.parse({ general: put(base.general, p.general),
     sectors: sectors.filter((s) => s.guidelines.length > 0) });
 }
+
+/** A repair turn (LEDGER 4mq): the answer that slipped and what was
+ * wrong with it, with no study, so it is a short and cheap call. */
+export function floorRepairPrompt(bad: string, why: string): string {
+  return "Your last answer broke the shape asked for. Fix only the shape "
+    + "and answer with the whole corrected JSON object, nothing else.\n"
+    + `WHAT WAS WRONG: ${why.slice(0, 1500)}\nYOUR ANSWER:\n`
+    + `${bad.slice(0, 40_000)}\nRound 2: ${TODO}`;
+}
+
+const Part = z.array(MarketingFloorGuideline).min(1)
+  .max(MARKETING_FLOOR_GENERAL_MAX);
+const SectorPart = z.array(z.strictObject({ sector: z.string(),
+  guidelines: z.array(MarketingFloorGuideline).min(1)
+    .max(MARKETING_FLOOR_SECTOR_MAX) })).min(1);
+
+const wrong = (what: string, e: z.ZodError) => new Error(`${what}: `
+  + e.issues.slice(0, 6).map((i) => `${i.path.join(".")}: ${i.message}`)
+    .join("; "));
+
+/** The general part of a first draft, or throws with what is wrong. */
+export function readFloorGeneralPart(text: string) {
+  const r = Part.safeParse((floorJson(text) as { general?: unknown })
+    .general);
+  if (!r.success) {
+    throw wrong("the general guidelines' shape is wrong", r.error);
+  }
+  return r.data;
+}
+
+/** The sectors of a batch, each asked for, or throws. */
+export function readFloorSectorsPart(text: string, asked: string[]) {
+  const r = SectorPart.safeParse((floorJson(text) as
+    { sectors?: unknown }).sectors);
+  if (!r.success) throw wrong("the sectors' shape is wrong", r.error);
+  const got = r.data.filter((x) => asked.includes(x.sector));
+  const lacking = asked.filter((a) => !got.some((x) => x.sector === a));
+  if (lacking.length > 0) {
+    throw new Error(`no guidelines for sector ${lacking.join(", ")}`);
+  }
+  return got;
+}
+
+/** The name a question's answer is kept under. */
+export const floorPromptKey = (prompt: string): string =>
+  createHash("sha256").update(prompt).digest("hex").slice(0, 24);

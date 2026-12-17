@@ -13,8 +13,8 @@ import { marketingGulfDate } from "../ports/clock";
 import type { MarketingCouncilMember } from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckerPrompt,
-  floorWriterPrompt, readFloorDraft, readFloorPatch, readFloorVerdicts,
-  type FloorBack, type FloorVerdict,
+  floorHasArabic, floorRepairPrompt, floorWriterPrompt, readFloorDraft,
+  readFloorPatch,  readFloorVerdicts, type FloorBack, type FloorVerdict,
 } from "./floor-guide-prompts";
 import {
   marketingFloorSeatsRefusal, marketingFloorNamedBrand,
@@ -25,8 +25,9 @@ import {
   type MarketingFloorStudy,
 } from "./floor-guide-study";
 import {
-  floorDraftInParts, floorPartsKept, MARKETING_FLOOR_ONE_CALL_CHARS,
+  floorDraftInParts, floorPartsDir, MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
+import { marketingFloorMaxOut } from "./floor-guide-guard";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingFloorGuidelinesIn = {
@@ -61,17 +62,37 @@ function codeProblems(d: MarketingFloorDraft, s: MarketingFloorStudy):
   string[] {
   return [...marketingFloorGuidelineProblems(d, s.sites),
     ...[...d.general, ...d.sectors.flatMap((x) => x.guidelines)].flatMap(
-      (g) => marketingFloorNamedBrand(g.sentence, s.sites).map((n) =>
-        `${g.id}: names ${n}; never name a site or take its brand`))];
+      (g) => [...marketingFloorNamedBrand(g.sentence, s.sites).map((n) =>
+        `${g.id}: names ${n}; never name a site or take its brand`),
+      ...(floorHasArabic(g.sentence) ? [`${g.id}: Arabic script; the `
+        + "guidelines are in English (Gemini never touches Arabic)"] : [])])];
 }
 
 const allOf = (d: MarketingFloorDraft) => [...d.general,
   ...d.sectors.flatMap((x) => x.guidelines)];
 
-async function ask(m: MarketingCouncilMember, phase: "draft" | "review",
-  system: string, prompt: string, signal: AbortSignal) {
-  const a = await m.ask({ phase, system, prompt, signal });
-  return { text: a.text, costUsd: a.costUsd };
+type Seat = { m: MarketingCouncilMember; phase: "draft" | "review";
+  system: string; signal: AbortSignal; maxOut?: number;
+  spend: (usd: number) => void };
+
+/** One call of a seat, its cost noted; the answer's length limited so
+ * no call can run past the relay's time (LEDGER 4mq). */
+async function ask(q: Seat, prompt: string): Promise<string> {
+  const a = await q.m.ask({ phase: q.phase, system: q.system, prompt,
+    signal: q.signal, ...(q.maxOut === undefined ? {}
+      : { maxOutputTokens: q.maxOut }) });
+  q.spend(a.costUsd);
+  return a.text;
+}
+
+/** Reads an answer; one that slips in shape is asked again once as a
+ * short repair turn, which uses no round (LEDGER 4mq). */
+async function readOrRepair<T>(q: Seat, text: string,
+  read: (t: string) => T): Promise<T> {
+  try { return read(text); } catch (e) {
+    return read(await ask(q, floorRepairPrompt(text, String(
+      (e as Error).message))));
+  }
 }
 
 type Step =
@@ -79,58 +100,49 @@ type Step =
   | { next: "accepted"; draft: MarketingFloorDraft }
   | { next: "held"; why: string };
 
+/** The writer's draft of a round: the first in parts when the study is
+ * long, else one call; a round back asks for the changes only. */
+async function drafted(i: MarketingFloorGuidelinesIn,
+  study: MarketingFloorStudy, back: FloorBack | undefined, w: Seat):
+  Promise<MarketingFloorDraft> {
+  const long = back === undefined && study.files.reduce((n, f) =>
+    n + f.text.length, 0) > (i.oneCallChars
+    ?? MARKETING_FLOOR_ONE_CALL_CHARS);
+  if (long) {
+    const text = await floorDraftInParts(study, (p) => ask(w, p),
+      i.batchChars, i.partsDir === undefined ? undefined
+        : floorPartsDir(i.partsDir));
+    return readFloorDraft(text);
+  }
+  const text = await ask(w, floorWriterPrompt(study, back));
+  return readOrRepair(w, text, (t) => back?.base === undefined
+    ? readFloorDraft(t) : readFloorPatch(t, back.base));
+}
+
 /** One round: the writer drafts, the gates and the checker read it. */
 async function oneRound(i: MarketingFloorGuidelinesIn,
   study: MarketingFloorStudy, r: MarketingFloorRound,
   back: FloorBack | undefined, signal: AbortSignal): Promise<Step> {
-  // a call that gets no answer (a relay timeout on a long draft) is
-  // tried once more; the round is not used up, and a second silence
-  // holds the run
-  const call = async (prompt: string): Promise<string> => {
-    for (let go = 0; ; go += 1) {
-      try {
-        const w = await ask(i.writer, "draft", FLOOR_WRITER_SYSTEM, prompt,
-          signal);
-        r.costUsd += w.costUsd;
-        return w.text;
-      } catch (e) {
-        if (go === 1) throw e;
-      }
-    }
-  };
-  let text: string;
-  try {
-    const parts = back === undefined && study.files.reduce((n, f) =>
-      n + f.text.length, 0) > (i.oneCallChars
-      ?? MARKETING_FLOOR_ONE_CALL_CHARS);
-    const part = i.partsDir === undefined ? call
-      : floorPartsKept(i.partsDir, call);
-    text = parts ? await floorDraftInParts(study, part, i.batchChars)
-      : await call(floorWriterPrompt(study, back));
-  } catch (e) {
-    r.problems.push(`the writer gave no answer: ${String(e)}`);
-    return { next: "held", why: r.problems[0] as string };
-  }
+  const spend = (usd: number) => { r.costUsd += usd; };
+  const w: Seat = { m: i.writer, phase: "draft", system: FLOOR_WRITER_SYSTEM,
+    signal, maxOut: marketingFloorMaxOut(), spend };
   let draft: MarketingFloorDraft;
-  try {
-    draft = back?.base === undefined ? readFloorDraft(text)
-      : readFloorPatch(text, back.base);
-  } catch (e) {
-    r.problems.push(e instanceof Error ? e.message : String(e));
-    return { next: "again", back: { draft: back?.draft
-      ?? text.slice(0, 20_000), why: r.problems,
-    ...(back?.base === undefined ? {} : { base: back.base }) } };
+  try { draft = await drafted(i, study, back, w); } catch (e) {
+    r.problems.push(`the writer gave no usable answer: ${String(e)}`);
+    return { next: "held", why: r.problems[0] as string };
   }
   r.problems.push(...codeProblems(draft, study));
   if (r.problems.length > 0) {
     return { next: "again", back: { draft: JSON.stringify(draft),
       why: r.problems, base: draft } };
   }
+  const c: Seat = { m: i.checker, phase: "review",
+    system: FLOOR_CHECKER_SYSTEM, signal, spend };
   try {
-    const c = await ask(i.checker, "review", FLOOR_CHECKER_SYSTEM,
-      floorCheckerPrompt(study, draft), signal);
-    r.costUsd += c.costUsd; r.checked = true;
-    r.refused = readFloorVerdicts(c.text, allOf(draft)).filter((v) => !v.ok);
+    r.refused = (await readOrRepair(c, await ask(c, floorCheckerPrompt(
+      study, draft)), (t) => readFloorVerdicts(t, allOf(draft))))
+      .filter((v) => !v.ok);
+    r.checked = true;
   } catch (e) {
     r.problems.push(`the checker gave no usable verdicts: ${String(e)}`);
     return { next: "held", why: r.problems.at(-1) as string };
