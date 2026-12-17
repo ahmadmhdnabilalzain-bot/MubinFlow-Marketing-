@@ -174,3 +174,4 @@ export {
 export {
   marketingFloorRehearse, type Rehearsal,
 } from "./floor-guide-rehearse";
+export * from "./floor-pair";

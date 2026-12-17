@@ -1,0 +1,85 @@
+{
+ "measuredAt": "2026-12-17T14:26:03.501Z",
+ "viewport": "390x844 at pixel ratio 3, drawn at most 1.5",
+ "renderer": "software WebGL (SwiftShader) in a container: a floor for a phone chip, not a phone rate",
+ "seconds": 5,
+ "rows": [
+  {
+   "effect": "orb",
+   "fps": 17.6,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 6.8,
+   "pageGzipKb": 4.5,
+   "stillKb": 28.2,
+   "atlasKb": 0,
+   "firstLoadKb": 32.7
+  },
+  {
+   "effect": "blob",
+   "fps": 15,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 7.9,
+   "pageGzipKb": 4.9,
+   "stillKb": 14.7,
+   "atlasKb": 0,
+   "firstLoadKb": 19.6
+  },
+  {
+   "effect": "glass",
+   "fps": 7.4,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 7.7,
+   "pageGzipKb": 4.8,
+   "stillKb": 17.5,
+   "atlasKb": 0,
+   "firstLoadKb": 22.3
+  },
+  {
+   "effect": "gallery",
+   "fps": 60.2,
+   "live": true,
+   "canvas": "585x741",
+   "snippetKb": 11.6,
+   "pageGzipKb": 6.3,
+   "stillKb": 34.8,
+   "atlasKb": 426.7,
+   "firstLoadKb": 467.7
+  },
+  {
+   "effect": "tunnel",
+   "fps": 30.6,
+   "live": true,
+   "canvas": "585x1266",
+   "snippetKb": 11.7,
+   "pageGzipKb": 6.3,
+   "stillKb": 54,
+   "atlasKb": 426.7,
+   "firstLoadKb": 486.9
+  },
+  {
+   "effect": "chroma",
+   "fps": 8.4,
+   "live": true,
+   "canvas": "585x705",
+   "snippetKb": 11.9,
+   "pageGzipKb": 6.4,
+   "stillKb": 42.6,
+   "atlasKb": 426.7,
+   "firstLoadKb": 475.7
+  },
+  {
+   "effect": "film",
+   "fps": 45.2,
+   "live": true,
+   "canvas": "585x705",
+   "snippetKb": 12.7,
+   "pageGzipKb": 6.6,
+   "stillKb": 32.3,
+   "atlasKb": 426.7,
+   "firstLoadKb": 465.6
+  }
+ ]
+}
