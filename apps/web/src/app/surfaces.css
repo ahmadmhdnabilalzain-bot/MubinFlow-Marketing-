@@ -165,6 +165,7 @@ p { text-wrap: pretty; }
   @keyframes grow { from { transform: scaleX(0); } }
   .press { transition: transform 160ms var(--ease),
     box-shadow 220ms var(--ease); }
+  .press:hover { transform: translateY(-2px); }
   .press:active { transform: scale(.975); }
   .skeleton { animation: shimmer 1.4s linear infinite; }
   @keyframes shimmer { to { background-position: -200% 0; } }

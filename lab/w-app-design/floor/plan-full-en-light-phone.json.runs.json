@@ -1,0 +1,56 @@
+{
+  "runs": [
+    {
+      "oursOverall": 5.44,
+      "outcome": "fail",
+      "costUsd": 1.0350104
+    },
+    {
+      "oursOverall": 5.44,
+      "outcome": "fail",
+      "costUsd": 1.0053566
+    },
+    {
+      "oursOverall": 5.33,
+      "outcome": "fail",
+      "costUsd": 1.0005766
+    }
+  ],
+  "medians": {
+    "overall": 5.44,
+    "ours": {
+      "type": 6,
+      "colour": 6,
+      "layout": 5,
+      "navigation": 6,
+      "imagery": 3,
+      "motion": 4,
+      "interaction": 7,
+      "clarity": 5,
+      "speed": null,
+      "phone": 6
+    },
+    "summaryOurs": {
+      "aesthetics": 4.8,
+      "usability": 6,
+      "originality": 4
+    },
+    "summaryBest": {
+      "aesthetics": 8,
+      "usability": 8.33,
+      "originality": 7
+    },
+    "best": {
+      "type": null,
+      "colour": null,
+      "layout": null,
+      "navigation": null,
+      "imagery": null,
+      "motion": null,
+      "interaction": null,
+      "clarity": null,
+      "speed": null,
+      "phone": null
+    }
+  }
+}

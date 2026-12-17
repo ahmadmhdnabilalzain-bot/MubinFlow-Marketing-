@@ -21,6 +21,7 @@ export default async function Plan() {
   const seat = await requireClientPerson();
   const t = await getTranslations("me.plan");
   const n = await getTranslations("me.tier.name");
+  const o = await getTranslations("me.orders");
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const [tiers, money] = await Promise.all([
@@ -42,6 +43,11 @@ export default async function Plan() {
           <h2 className="display mt-3 text-4xl">{name(order.tier)}</h2>
           <p className="mt-1 text-deep-mute">
             {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
+          {order.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
+            className={"press mt-5 flex min-h-14 items-center "
+              + "justify-center rounded-2xl bg-deep-glow px-6 text-base "
+              + "font-semibold text-deep sm:inline-flex"}
+            data-testid="plan-pay">{o("pay")}</Link> : null}
           <div className="mt-5 text-deep-ink">
             <Money l={locale} amount={(order.grossFils
               - (order.creditFils ?? 0)) / 100} size="xl" />

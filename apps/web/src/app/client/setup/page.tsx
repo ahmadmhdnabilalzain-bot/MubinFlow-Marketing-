@@ -116,7 +116,7 @@ export default async function Setup({ searchParams }: {
         {MARKETING_EXPECTATION_TEXT[lang]}</p>
     </Card>
     <div className="mt-4 flex justify-between text-sm">
-      {at > 0 ? <Link className="min-h-11 py-3 text-ink-2"
+      {at > 0 ? <Link className="min-h-11 min-w-11 py-3 text-ink-2"
         href={`/client/setup?step=${STEPS[at - 1]}`}>
         {t("back")}</Link> : <span />}
       {next ? <Link className="min-h-11 py-3 font-medium text-accent"

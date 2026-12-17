@@ -81,6 +81,21 @@ const scoresOf = (r: Row): MarketingFloorScores => Object.fromEntries(
   MARKETING_FLOOR_CRITERIA.map((c) => [c, (POINTS as readonly string[])
     .includes(c) ? r[c] ?? null : null])) as MarketingFloorScores;
 
+/** The brief for a client app screen: product UI beside product UI,
+ * never a website beside an app (the first comparison, set against
+ * marketing pages, is superseded; LEDGER 4nt, 4nz). */
+export const APP_BRIEF = [
+  "These are screens of software products (product UI), not websites. "
+    + "Ours is a screenshot of one screen of a client app; the others "
+    + "are product screens or renders the products publish themselves, "
+    + "cropped to the interface. Judge as a senior product designer "
+    + "would: hierarchy, density, legibility of data, the one primary "
+    + "action, states, spacing, type and colour discipline, craft of "
+    + "surfaces and icons, and how it holds on a phone. Do not reward "
+    + "marketing polish that is not interface, and do not punish a "
+    + "screen for having no hero picture.",
+];
+
 /** The task: the candidates, blind, and the form of the answer. */
 export function marketingVisualTask(kind: string, n: number,
   names: string[]): string {
@@ -88,7 +103,8 @@ export function marketingVisualTask(kind: string, n: number,
   const form = [...POINTS.map((c) => `"${c}": n${c === "navigation"
     ? " or null" : ""}`), ...more.map((c) => `"${c}": n or null`)]
     .join(", ");
-  return [`${n} pieces of one kind (${kind}), unlabelled; you are not `
+  return [...(kind === "app-screen" ? APP_BRIEF : []),
+    `${n} pieces of one kind (${kind}), unlabelled; you are not `
     + "told whose any is. Files by letter:", ...names,
   "Score each from 0 to 10 on type (families, scale, rhythm), colour "
     + "(the palette and how it combines), layout (grid, hierarchy, "

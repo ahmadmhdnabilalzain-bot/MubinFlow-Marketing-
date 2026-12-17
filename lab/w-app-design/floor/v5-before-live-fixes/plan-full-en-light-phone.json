@@ -1,0 +1,333 @@
+{
+  "kind": "app-screen",
+  "subject": "plan-full-en-light-phone",
+  "version": "sha256:3dc044fc716bec49",
+  "judge": "claude-opus-5-5",
+  "costUsd": 2.5854384,
+  "references": [
+    {
+      "id": "appui-linear",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 7,
+        "imagery": 7,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 7,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "appui-stripe",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 7,
+        "imagery": 7,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 6
+    },
+    {
+      "id": "appui-notion",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 6,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 8
+    },
+    {
+      "id": "appui-vercel",
+      "scores": {
+        "type": 7,
+        "colour": 5,
+        "layout": 7,
+        "navigation": 7,
+        "imagery": 5,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 6,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 4
+    },
+    {
+      "id": "appui-mercury",
+      "scores": {
+        "type": 9,
+        "colour": 9,
+        "layout": 9,
+        "navigation": 8,
+        "imagery": 8,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 8,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    },
+    {
+      "id": "appui-feedbird",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 7,
+        "imagery": 7,
+        "motion": null,
+        "interaction": 10,
+        "clarity": 9,
+        "speed": null,
+        "phone": null
+      },
+      "originality": 7
+    }
+  ],
+  "notSeen": [],
+  "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": 5,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": 3,
+    "clarity": 6,
+    "speed": null,
+    "phone": 1.5
+  },
+  "oursOriginality": 4,
+  "aspects": {
+    "copy": {
+      "ours": 5,
+      "refs": {
+        "appui-linear": 7,
+        "appui-stripe": 7,
+        "appui-notion": 8,
+        "appui-vercel": 7,
+        "appui-mercury": 7,
+        "appui-feedbird": 8
+      }
+    },
+    "icons": {
+      "ours": 5,
+      "refs": {
+        "appui-linear": 8,
+        "appui-stripe": 7,
+        "appui-notion": 8,
+        "appui-vercel": 7,
+        "appui-mercury": 8,
+        "appui-feedbird": 7
+      }
+    },
+    "texture": {
+      "ours": 5,
+      "refs": {
+        "appui-linear": 8,
+        "appui-stripe": 7,
+        "appui-notion": 8,
+        "appui-vercel": 5,
+        "appui-mercury": 9,
+        "appui-feedbird": 8
+      }
+    },
+    "templates": {
+      "ours": 6,
+      "refs": {
+        "appui-linear": 8,
+        "appui-stripe": 8,
+        "appui-notion": 8,
+        "appui-vercel": 6,
+        "appui-mercury": 9,
+        "appui-feedbird": 8
+      }
+    },
+    "forms": {
+      "ours": 2,
+      "refs": {
+        "appui-linear": 7,
+        "appui-stripe": 8,
+        "appui-notion": 7,
+        "appui-vercel": 6,
+        "appui-mercury": 7,
+        "appui-feedbird": 8
+      }
+    },
+    "arabic": {
+      "ours": 1,
+      "refs": {
+        "appui-linear": null,
+        "appui-stripe": null,
+        "appui-notion": null,
+        "appui-vercel": null,
+        "appui-mercury": null,
+        "appui-feedbird": null
+      }
+    }
+  },
+  "aspectFalls": [
+    {
+      "aspect": "copy",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "aspect": "icons",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "aspect": "texture",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "aspect": "templates",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "aspect": "forms",
+      "ours": 2,
+      "floor": 8
+    }
+  ],
+  "liveAbsent": {},
+  "liveGaps": [
+    "appui-linear:motion",
+    "appui-stripe:motion",
+    "appui-notion:motion",
+    "appui-vercel:motion",
+    "appui-mercury:motion",
+    "appui-feedbird:motion",
+    "ours:speed",
+    "appui-linear:speed",
+    "appui-stripe:speed",
+    "appui-notion:speed",
+    "appui-vercel:speed",
+    "appui-mercury:speed",
+    "appui-feedbird:speed",
+    "appui-linear:phone",
+    "appui-stripe:phone",
+    "appui-notion:phone",
+    "appui-vercel:phone",
+    "appui-mercury:phone",
+    "appui-feedbird:phone"
+  ],
+  "liveExcused": [],
+  "best": {
+    "type": 9,
+    "colour": 9,
+    "layout": 9,
+    "navigation": 8,
+    "imagery": 8,
+    "motion": null,
+    "interaction": 10,
+    "clarity": 9,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 5,
+      "usability": 3.88,
+      "originality": 4
+    },
+    "best": {
+      "aesthetics": 8.75,
+      "usability": 8.67,
+      "originality": 8
+    }
+  },
+  "oursOverall": 4.5,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "colour",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "layout",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "criterion": "navigation",
+      "ours": 5,
+      "floor": 8
+    },
+    {
+      "criterion": "imagery",
+      "ours": 4,
+      "floor": 8
+    },
+    {
+      "criterion": "interaction",
+      "ours": 3,
+      "floor": 10
+    },
+    {
+      "criterion": "clarity",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 5,
+      "floor": 9.75
+    },
+    {
+      "criterion": "usability",
+      "ours": 3.88,
+      "floor": 9.67
+    },
+    {
+      "criterion": "originality",
+      "ours": 4,
+      "floor": 9
+    }
+  ],
+  "skipped": [
+    "speed"
+  ],
+  "notes": [
+    "motion: appui-linear has no recording held",
+    "motion: appui-stripe has no recording held",
+    "motion: appui-notion has no recording held",
+    "motion: appui-vercel has no recording held",
+    "motion: appui-mercury has no recording held",
+    "motion: appui-feedbird has no recording held",
+    "motion: ours holds at 6: 1 dead stop(s); 1 stepped move(s)",
+    "speed: ours has no lab figures (none)",
+    "speed: appui-linear has no figures",
+    "speed: appui-stripe has no figures",
+    "speed: appui-notion has no figures",
+    "speed: appui-vercel has no figures"
+  ],
+  "outcome": "fail",
+  "at": "2026-12-17T20:03:12.879Z"
+}

@@ -64,3 +64,36 @@ less imagery by nature; (b) 31 live gaps (motion, interaction, speed,
 phone) are unfilled: tools/capture.mjs and visual-probe cannot sign in,
 so ours has no recording or probe; I did not invent figures; (c) scores
 move +-0.3 between seeds, so single runs cannot show small gains.
+
+## Round 4 (lead: like-for-like references, signed-in capture, medians)
+(a) Product UI of the references, from their own public pages (no
+sign-in, no bot-check workaround; lab/w-app-design/capture-ui.mjs, chosen
+by eye, register-ui.mjs): Linear, Stripe, Notion, Vercel (templates
+showcase), Mercury, Feedbird (plan builder), 6 of 9. NOT SEEN as product
+UI: Arc (black video frames), Framer (one still under a consent banner),
+99dollarsocial (shows the posts it makes, not a UI). Held by sha256 in
+ui-pick.sha256, pushed private. The group `appui` judges kind
+app-screen with an app-screen brief (APP_BRIEF in floor-all-judge.ts);
+the round-2 marketing-page group `app` is superseded (kinds empty,
+entries kept with `superseded`), its verdicts kept in floor/v3-*.
+Refusal: productUiProblems() makes floor-all refuse any app-screen
+reference without product-UI evidence; planted (appui-linear marked
+productUi false) it refused; tests in tools/visual-floor.test.mjs.
+(b) Signed-in capture: `--demo-signin <person>` on capture.mjs and
+visual-probe.mjs, local only (host localhost/127.0.0.1, needs --local),
+seeds the cookies of a throw-away browser into the locked one (the
+locked browser never submits a form); refused for any remote address
+(web-capture tests, tools/demo-signin.test.mjs; planted fault seen).
+Live files: live/{home,plan,figures}-{capture,probe} (recordings stay
+untracked). The probe found and I fixed: two 44 px targets per phone
+page, a help panel that was laid out while closed, no hover answer on
+the first action, no action on the plan page (a real "Go to payment"
+link was added for an unpaid order).
+(c) --runs 3 with the median run kept (floor-median.mjs, tested).
+Floor, medians of 3 runs, live evidence on (before the probe fixes):
+home 390 5.33, plan 390 4.50, figures 1440 4.78 (interaction 3).
+After the fixes (floor/*.json, runs in *.runs.json):
+home 390 5.67 (runs 6.00 5.67 5.67), plan 390 5.44, figures 1440 5.00;
+interaction 3 to 7 on all three; aesthetics 4.4 to 5.4 against 8;
+usability 5.75 to 6.25 against 8.7; originality 4 to 5 against 7.
+All FAIL. Judging total about USD 39.4 of 40: nothing left to judge with.

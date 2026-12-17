@@ -299,8 +299,8 @@ describe("org/visual-evidence.json, as the lead filed it", () => {
 describe("the client app's screens are judged on the app set", () => {
   it("app-screen has its group, its fifteen aspects and its pictures", () => {
     const refs = marketingReferencesOf("app-screen");
-    expect(refs.length).toBeGreaterThanOrEqual(7);
-    expect(refs.every((r) => r.group === "app")).toBe(true);
+    expect(refs.length).toBeGreaterThanOrEqual(6);
+    expect(refs.every((r) => r.group === "appui")).toBe(true);
     expect(marketingAspectsOf("app-screen")).toHaveLength(15);
     const ev = marketingVisualEvidenceOf(org("visual-evidence.json"));
     for (const r of refs) {

@@ -68,3 +68,22 @@ describe("one set of tokens", () => {
     expect(css).not.toMatch(/gsap/i);
   });
 });
+
+describe("touch targets of 44 px", () => {
+  it.each([["components/lang-switch.tsx", "min-w-11"],
+    ["components/client/help-widget.tsx", "min-w-11"],
+    ["components/client/seo-geo-note.tsx", "min-h-11"],
+    ["components/client/figures-body.tsx", "min-h-11"]])(
+    "%s keeps %s", (f, cls) => {
+      expect(read(f)).toContain(cls);
+    });
+  it("every pressable answers a hover (a lift) and a press", () => {
+    const css = read("app/surfaces.css");
+    expect(css).toContain(".press:hover");
+    expect(css).toContain(".press:active");
+  });
+  it("the help send button answers a hover", () => {
+    expect(read("components/client/help-widget.tsx"))
+      .toContain("hover:-translate-y-0.5");
+  });
+});

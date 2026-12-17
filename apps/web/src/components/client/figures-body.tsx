@@ -25,7 +25,7 @@ export async function FiguresBody({ v, operator, base }:
       <span className="surface inline-flex gap-1 rounded-2xl p-1">
         {SPANS.map((s) => <Link key={s} href={`${base}?span=${s}`}
           aria-current={s === v.span ? "page" : undefined}
-          className={`press inline-flex min-h-10 items-center rounded-xl
+          className={`press inline-flex min-h-11 items-center rounded-xl
             px-4 text-sm font-semibold transition-colors ${s === v.span
             ? "bg-accent text-accent-ink" : "text-ink-2 hover:bg-sunk"}`}>
           {t(`span${s}`)}</Link>)}

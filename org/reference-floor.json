@@ -198,7 +198,8 @@
    {"id": "edelman", "url": "https://edelman.com"}
   ]
  },
- {"id": "app", "kinds": ["app-screen"],
+ {"id": "app", "kinds": [],
+  "superseded": "round 2: marketing pages; see appui",
   "source": "lab/w-app-design/register-refs.mjs",
   "references": [
    {"id": "app-linear", "url": "https://linear.app"},
@@ -210,6 +211,16 @@
    {"id": "app-framer", "url": "https://www.framer.com"},
    {"id": "app-feedbird", "url": "https://feedbird.com"},
    {"id": "app-99dollarsocial", "url": "https://99dollarsocial.com"}
+  ]},
+ {"id": "appui", "kinds": ["app-screen"],
+  "source": "lab/w-app-design/register-ui.mjs",
+  "references": [
+   {"id": "appui-linear", "url": "https://linear.app"},
+   {"id": "appui-stripe", "url": "https://stripe.com/billing"},
+   {"id": "appui-notion", "url": "https://www.notion.com/product"},
+   {"id": "appui-vercel", "url": "https://vercel.com/templates"},
+   {"id": "appui-mercury", "url": "https://mercury.com"},
+   {"id": "appui-feedbird", "url": "https://feedbird.com/pricing"}
   ]}
  ]
 }

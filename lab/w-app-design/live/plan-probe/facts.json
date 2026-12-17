@@ -1,0 +1,91 @@
+{
+ "url": "http://127.0.0.1:3101/client/plan",
+ "readOn": "2026-12-17",
+ "desktop": {
+  "svg": 8,
+  "smallImages": 0,
+  "iconFont": 0,
+  "images": 3,
+  "videos": 0,
+  "canvas": 0,
+  "forms": [
+   [
+    "Tell us in your own words"
+   ],
+   [
+    "Tell us in your own words"
+   ]
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "hreflang": [],
+  "repeatedBlock": 6,
+  "shadows": 8,
+  "blurs": 2,
+  "gradients": 1,
+  "grain": 0,
+  "transitions": 11,
+  "nav": [
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up",
+   "Home",
+   "Waiting",
+   "Figures",
+   "Set-up"
+  ],
+  "dropdowns": 0
+ },
+ "focus": {
+  "visible": true,
+  "ring": true,
+  "shadow": true,
+  "bg": "rgba(0, 0, 0, 0)",
+  "color": "rgb(16, 21, 28)",
+  "tag": "A"
+ },
+ "hover": {
+  "text": "Go to payment",
+  "before": {
+   "bg": "rgb(247, 201, 72)",
+   "color": "rgb(16, 21, 28)",
+   "shadow": "none",
+   "transform": "none",
+   "border": "rgb(16, 21, 28)",
+   "opacity": "1"
+  },
+  "after": {
+   "bg": "rgb(247, 201, 72)",
+   "color": "rgb(16, 21, 28)",
+   "shadow": "none",
+   "transform": "matrix(1, 0, 0, 1, 0, -2)",
+   "border": "rgb(16, 21, 28)",
+   "opacity": "1"
+  }
+ },
+ "desktopDropdown": false,
+ "phoneMenu": false,
+ "phoneWidths": [
+  {
+   "width": 390,
+   "overflow": false,
+   "targets": 11,
+   "smallTargets": 0,
+   "minFontPx": 9.3,
+   "bodyFontPx": 12,
+   "headline": true,
+   "action": true
+  },
+  {
+   "width": 360,
+   "overflow": false,
+   "targets": 11,
+   "smallTargets": 0,
+   "minFontPx": 9.3,
+   "bodyFontPx": 12,
+   "headline": true,
+   "action": true
+  }
+ ]
+}

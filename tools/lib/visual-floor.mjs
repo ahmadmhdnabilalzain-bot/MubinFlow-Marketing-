@@ -151,3 +151,18 @@ export function visualShownProblems(verdicts, want, evidence, at,
   return [`floor of the whole list: the passing verdict of ${name} is `
     + `out of date (${gaps[0].join('; ')}); it is not ${at}`];
 }
+
+/** An app-screen is judged beside product UI only (round 4): every
+ * reference of the kind must have an evidence entry marked `productUi`
+ * with pictures. Anything else is refused, so a marketing page is never
+ * set beside an app screen. [] for any other kind. */
+export function productUiProblems(kind, raw, ids = referencesOf(kind)) {
+  if (kind !== 'app-screen') return [];
+  const rows = Array.isArray(raw?.entries) ? raw.entries : [];
+  return ids.filter((id) => {
+    const e = rows.find((r) => r.id === id);
+    return !(e && e.productUi === true && !e.notSeen
+      && list(e.pictures).length > 0);
+  }).map((id) => `${id} has no product-UI evidence: an app-screen is `
+    + 'not judged beside it');
+}

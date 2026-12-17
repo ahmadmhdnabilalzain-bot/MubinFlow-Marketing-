@@ -19546,7 +19546,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-stripe",
@@ -19722,7 +19723,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-notion",
@@ -19898,7 +19900,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-vercel",
@@ -20074,7 +20077,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-mercury",
@@ -20250,7 +20254,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-arc",
@@ -20398,7 +20403,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-framer",
@@ -20574,7 +20580,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-feedbird",
@@ -20722,7 +20729,8 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
-   }
+   },
+   "superseded": "marketing pages; see appui-*"
   },
   {
    "id": "app-99dollarsocial",
@@ -20870,7 +20878,811 @@
     "speed": {
      "absent": "captured as still pictures; no recording was made"
     }
+   },
+   "superseded": "marketing pages; see appui-*"
+  },
+  {
+   "id": "appui-linear",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://linear.app",
+   "pictures": [
+    "lab/w-app-design/ui-pick/linear/1.png",
+    "lab/w-app-design/ui-pick/linear/2.png",
+    "lab/w-app-design/ui-pick/linear/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://linear.app",
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/linear/1.png",
+      "lab/w-app-design/ui-pick/linear/2.png",
+      "lab/w-app-design/ui-pick/linear/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://linear.app"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-stripe",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://stripe.com/billing",
+   "pictures": [
+    "lab/w-app-design/ui-pick/stripe/1.png",
+    "lab/w-app-design/ui-pick/stripe/2.png",
+    "lab/w-app-design/ui-pick/stripe/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://stripe.com/billing",
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/stripe/1.png",
+      "lab/w-app-design/ui-pick/stripe/2.png",
+      "lab/w-app-design/ui-pick/stripe/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://stripe.com/billing"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-notion",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://www.notion.com/product",
+   "pictures": [
+    "lab/w-app-design/ui-pick/notion/1.png",
+    "lab/w-app-design/ui-pick/notion/2.png",
+    "lab/w-app-design/ui-pick/notion/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://www.notion.com/product",
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/notion/1.png",
+      "lab/w-app-design/ui-pick/notion/2.png",
+      "lab/w-app-design/ui-pick/notion/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://www.notion.com/product"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-vercel",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://vercel.com/templates",
+   "pictures": [
+    "lab/w-app-design/ui-pick/vercel/1.png",
+    "lab/w-app-design/ui-pick/vercel/2.png",
+    "lab/w-app-design/ui-pick/vercel/3.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://vercel.com/templates",
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/vercel/1.png",
+      "lab/w-app-design/ui-pick/vercel/2.png",
+      "lab/w-app-design/ui-pick/vercel/3.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "3 product UI crops from https://vercel.com/templates"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-mercury",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://mercury.com",
+   "pictures": [
+    "lab/w-app-design/ui-pick/mercury/1.png",
+    "lab/w-app-design/ui-pick/mercury/2.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://mercury.com",
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/mercury/1.png",
+      "lab/w-app-design/ui-pick/mercury/2.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "2 product UI crops from https://mercury.com"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
+   }
+  },
+  {
+   "id": "appui-feedbird",
+   "source": "app",
+   "productUi": true,
+   "pictureSource": "capture",
+   "category": "app",
+   "date": "2026-12-17",
+   "url": "https://feedbird.com/pricing",
+   "pictures": [
+    "lab/w-app-design/ui-pick/feedbird/1.png"
+   ],
+   "mapKinds": {},
+   "pages": [
+    {
+     "label": "product UI",
+     "kind": "home",
+     "url": "https://feedbird.com/pricing",
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "labels and microcopy in the interface",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "pictures and renders inside the product",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "type scale and weights in the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "palette and surface colours of the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "hierarchy, density and spacing of the screen",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "icon set and its use in the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "surface, depth and borders of the UI",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-app-design/ui-pick/feedbird/1.png"
+     ],
+     "notes": [
+      "repeated rows, cards and panels",
+      "1 product UI crops from https://feedbird.com/pricing"
+     ]
+    },
+    "menus": {
+     "absent": "the crops show the content area, not the menus"
+    },
+    "phone": {
+     "absent": "the crops are desktop UI; no phone view is published"
+    },
+    "forms": {
+     "absent": "no form is shown in these crops"
+    },
+    "arabic": {
+     "absent": "English-only product pages; no right-to-left UI shown"
+    },
+    "motion": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "interaction": {
+     "absent": "stills of the UI; no recording was made"
+    },
+    "speed": {
+     "absent": "a published still has no load figure"
+    }
    }
   }
- ]
+ ],
+ "notSeenUi": {
+  "arc": "no product screen on its public page (black video frames)",
+  "framer": "one video still under a consent banner; no clean crop",
+  "99dollarsocial": "its pages show the posts it makes, not a UI"
+ }
 }

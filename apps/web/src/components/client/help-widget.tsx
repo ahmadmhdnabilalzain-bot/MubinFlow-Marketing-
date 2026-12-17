@@ -25,7 +25,8 @@ function Ask({ kind, label, l, page }: { kind: "stuck" | "complaint";
     <Area name="words" required maxLength={2000} dir="auto"
       aria-label={l.words} placeholder={l.words} />
     <button className={"press min-h-11 rounded-2xl bg-accent px-4 "
-      + "text-sm font-semibold text-accent-ink"}>{l.send}</button>
+      + "text-sm font-semibold text-accent-ink "
+      + "hover:-translate-y-0.5 hover:shadow-lg"}>{l.send}</button>
   </form>;
 }
 
@@ -42,14 +43,16 @@ export function HelpWidget({ labels }: { labels: HelpLabels }) {
         ? `${labels.sent} ${labels.assisted}` : labels.sent}</p> : null}
     <details className="group">
       <summary aria-label={labels.open} className={
-        "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2.5 "
+        "flex min-h-11 min-w-11 cursor-pointer items-center "
+        + "justify-center gap-2 rounded-xl px-2.5 "
         + "text-sm text-ink-2 hover:bg-sunk "
         + "group-open:bg-accent-wash group-open:text-accent"}>
         <LifeBuoy size={18} aria-hidden />
         <span className="hidden sm:inline">{labels.open}</span>
       </summary>
       <div className={
-        "surface-float fixed inset-x-3 top-[4.5rem] z-40 grid max-h-[75dvh] "
+        "[details:not([open])_&]:hidden surface-float fixed inset-x-3 "
+        + "top-[4.5rem] z-40 grid max-h-[75dvh] "
         + "gap-5 overflow-y-auto p-5 sm:absolute sm:inset-x-auto "
         + "sm:end-0 sm:top-12 sm:w-96"}>
         <p className="display text-xl">{labels.title}</p>

@@ -28,6 +28,9 @@ export type CaptureOptions = {
   chromium?: string;
   /** Follow the page's own link to Arabic or English, if it has one. */
   lang?: "ar" | "en";
+  /** Sign in as this made-up person of our own app first (needs
+   * allowLocal and a localhost address; refused anywhere else). */
+  demoSignIn?: string;
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
 };

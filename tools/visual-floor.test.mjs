@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import {
   coverageProblems, evidenceOf, kindOfArtifact, pictureVersion,
-  referencesOf, visualShownProblems,
+  productUiProblems, referencesOf, visualShownProblems,
 } from './lib/visual-floor.mjs';
 import {
   evidenceFile, passVisualRow, visualVerdictFile,
@@ -204,6 +204,7 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
   assert.deepEqual(Object.keys(got), Object.keys(
     c.marketingVisualEvidenceOf(raw)));
   for (const e of raw.entries) {
+    if (e.superseded) continue;
     assert.ok(referencesOf('post').concat(referencesOf('card-page'),
       referencesOf('report'), referencesOf('page'), referencesOf('logo'),
       referencesOf('app-screen'))
@@ -212,4 +213,20 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
     else assert.equal(got[e.id].length,
       e.pages.flatMap((p) => p.pictures).length, e.id);
   }
+});
+
+test('an app-screen is refused beside a reference with no product UI', () => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root,
+    'org/visual-evidence.json'), 'utf8'));
+  assert.deepEqual(productUiProblems('app-screen', raw), []);
+  const ids = referencesOf('app-screen');
+  assert.ok(ids.length >= 6);
+  const planted = { entries: raw.entries.map((e) => e.id === ids[0]
+    ? { ...e, productUi: false } : e) };
+  assert.match(productUiProblems('app-screen', planted)[0],
+    /no product-UI evidence/);
+  const marketing = { entries: raw.entries.filter((e) => e.id !== ids[1])
+    .concat([{ id: ids[1], pictures: ['x.png'] }]) };
+  assert.equal(productUiProblems('app-screen', marketing).length, 1);
+  assert.deepEqual(productUiProblems('post', planted), []);
 });

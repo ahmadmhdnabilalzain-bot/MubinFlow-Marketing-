@@ -8,7 +8,7 @@ const button = cva(
   + "rounded-2xl text-sm font-semibold transition-all min-h-11 px-5 "
   + "disabled:opacity-50 disabled:pointer-events-none cursor-pointer",
   { variants: { variant: {
-    solid: "bg-accent text-accent-ink hover:brightness-125 "
+    solid: "bg-accent text-accent-ink hover:-translate-y-0.5 hover:shadow-lg "
       + "shadow-[inset_0_1px_0_var(--edge-top),"
       + "0_10px_20px_-12px_var(--color-accent)]",
     quiet: "bg-sunk text-ink hover:bg-line",
