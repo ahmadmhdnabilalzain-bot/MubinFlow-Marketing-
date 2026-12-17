@@ -1,0 +1,223 @@
+{
+  "at": "2026-12-17T01:00:19.400Z",
+  "rows": [
+    {
+      "rule": "token verify fail is refused",
+      "file": "packages/domain-connect/src/cloudflare.ts",
+      "tests": "tests/connect-cloudflare.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × a token Cloudflare does not accept: nothing is made 13ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > what is refused > a token Cloudflare does not accept: nothing is made",
+        "AssertionError: expected { ok: true, done: true, …(7) } to match object { ok: false, code: 'token-refused' }",
+        "      Tests  1 failed | 12 passed (13)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "a zone the token does not reach is refused",
+      "file": "packages/domain-connect/src/cloudflare.ts",
+      "tests": "tests/connect-cloudflare.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × a zone the token does not reach: not in the grant 9ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > what is refused > a zone the token does not reach: not in the grant",
+        "AssertionError: expected { ok: true, done: true, …(7) } to match object { Object (ok, code) }",
+        "      Tests  1 failed | 12 passed (13)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "a change outside the two records is refused",
+      "file": "packages/domain-connect/src/site-rule.ts",
+      "tests": "tests/site-rule.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × another host for the apex A 5ms",
+        "     × another target for www 1ms",
+        "     × a sub-domain A record 1ms",
+        "     × a record removed 1ms",
+        "     × an AAAA record 1ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "mail record types are refused",
+      "file": "packages/domain-connect/src/grant.ts",
+      "tests": "tests/site-rule.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × mail: an MX record 5ms",
+        "     × mail: SPF text 1ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/site-rule.test.ts > everything else is refused and logged > mail: an MX record",
+        "AssertionError: expected 'mail records are never touched' to match /MX record type is not ours/",
+        " FAIL  tests/site-rule.test.ts > everything else is refused and logged > mail: SPF text"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "mail names are refused",
+      "file": "packages/domain-connect/src/grant.ts",
+      "tests": "tests/site-rule.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × mail: DMARC name 4ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/site-rule.test.ts > everything else is refused and logged > mail: DMARC name",
+        "AssertionError: expected 'only A client-site.ae and CNAME www.c…' to match /mail records are never touched/",
+        "      Tests  1 failed | 11 passed (12)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "an expired or revoked grant is refused",
+      "file": "packages/domain-connect/src/grant.ts",
+      "tests": "tests/connect-cloudflare.test.ts tests/site-rule.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × an expired grant refuses even the wanted change 6ms",
+        "     × an expired grant writes nothing and is logged as refused 9ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > what is refused > an expired grant writes nothing and is logged as refused",
+        "AssertionError: expected [ { method: 'POST', …(3) }, …(1) ] to have a length of +0 but got 2",
+        " FAIL  tests/site-rule.test.ts > everything else is refused and logged > an expired grant refuses even the wanted change"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the gate stands before every write",
+      "file": "packages/domain-connect/src/connect-cloudflare.ts",
+      "tests": "tests/connect-cloudflare.test.ts tests/structure.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × and it asks the gate with the site rule before every write 4ms",
+        "     × a grant without the records scope writes nothing 8ms",
+        "     × an expired grant writes nothing and is logged as refused 4ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > what is refused > a grant without the records scope writes nothing",
+        "AssertionError: expected true to be false // Object.is equality"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the grant is revoked after success",
+      "file": "packages/domain-connect/src/check.ts",
+      "tests": "tests/connect-cloudflare.test.ts tests/check.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × passes, then revokes the grant 11ms",
+        "     × writes the two records, checks, ends the grant, drops the token 37ms",
+        "     × destroys our copy of the token and tells where to delete theirs 6ms",
+        "     × DNS still wrong: not closed, token kept, then fixed on retry 6ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/check.test.ts > the check after the grant > passes, then revokes the grant"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the grant is not revoked when the check fails",
+      "file": "packages/domain-connect/src/check.ts",
+      "tests": "tests/connect-cloudflare.test.ts tests/check.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × fails on wrong DNS and leaves the grant to expire 5ms",
+        "     × fails when HTTPS does not answer 200 1ms",
+        "     × DNS still wrong: not closed, token kept, then fixed on retry 9ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/check.test.ts > the check after the grant > fails on wrong DNS and leaves the grant to expire",
+        "AssertionError: expected '2026-12-16T12:00:00.000Z' to be undefined"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "our copy of the token is destroyed on success",
+      "file": "packages/domain-connect/src/connect-cloudflare.ts",
+      "tests": "tests/connect-cloudflare.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × destroys our copy of the token and tells where to delete theirs 8ms",
+        "     × DNS still wrong: not closed, token kept, then fixed on retry 4ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > the client's token connects the domain > destroys our copy of the token and tells where to delete theirs",
+        "AssertionError: expected true to be false // Object.is equality",
+        " FAIL  tests/connect-cloudflare.test.ts > a problem is told in plain words; the grant stays > DNS still wrong: not closed, token kept, then fixed on retry"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the token never leaves in an error",
+      "file": "packages/domain-connect/src/cloudflare.ts",
+      "tests": "tests/connect-cloudflare.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × a Cloudflare error that echoes the token never reaches the client 10ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/connect-cloudflare.test.ts > a problem is told in plain words; the grant stays > a Cloudflare error that echoes the token never reaches the client",
+        "AssertionError: expected '{\"ok\":true,\"done\":false,\"ref\":\"secret…' not to contain 'cfut_secret_abc123'",
+        "      Tests  1 failed | 12 passed (13)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "GoDaddy: the agent has no route, the client says done",
+      "file": "packages/domain-connect/src/route.ts",
+      "tests": "tests/route.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × GoDaddy: the guide, then \"I have done this\"; no agent 38ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/route.test.ts > the route per provider > GoDaddy: the guide, then \"I have done this\"; no agent",
+        "AssertionError: expected true to be false // Object.is equality",
+        "      Tests  1 failed | 4 passed (5)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the web developer makes the grant's changes",
+      "file": "packages/marketing/src/marketing/services/step-agents.ts",
+      "tests": "tests/marketing/step-agents.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × dns-change is the web-developer 5ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/marketing/step-agents.test.ts > which agent is on each client step > dns-change is the web-developer",
+        "AssertionError: expected 'copywriter' to be 'web-developer' // Object.is equality",
+        "      Tests  1 failed | 7 passed (8)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the account manager receives the sign-up",
+      "file": "packages/signup/src/flow.ts",
+      "tests": "tests/step-agents.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × the account manager receives the sign-up 19ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/step-agents.test.ts > the agent on sign-up and payment > the account manager receives the sign-up",
+        "AssertionError: expected { kind: 'agent', …(3) } to match object { kind: 'agent', …(3) }",
+        "      Tests  1 failed | 1 passed (2)"
+      ],
+      "restored": "passed"
+    },
+    {
+      "rule": "the guide is served by the web developer",
+      "file": "packages/domain-connect/src/hosting-next.ts",
+      "tests": "tests/agents.test.ts",
+      "withFault": "FAILED (as it must)",
+      "failures": [
+        "     × cloudflare: who does what 20ms",
+        "     × godaddy: who does what 3ms",
+        "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯",
+        " FAIL  tests/agents.test.ts > agents on the hosting steps > cloudflare: who does what",
+        " FAIL  tests/agents.test.ts > agents on the hosting steps > godaddy: who does what",
+        "AssertionError: expected { kind: 'agent', …(3) } to match object { id: 'web-developer', …(2) }"
+      ],
+      "restored": "passed"
+    }
+  ]
+}

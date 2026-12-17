@@ -11,6 +11,10 @@ import { marketingData } from "./marketing-product-ids";
 import {
   MarketingBrandSource,
 } from "./marketing-brand-source";
+import { MarketingFloorSector } from "./marketing-floor";
+import {
+  MarketingCouncilFamily, MarketingCouncilRework, MarketingCouncilScope,
+} from "./marketing-council-family";
 
 /** At least three members sit, on at least two vendors. */
 export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
@@ -54,6 +58,25 @@ export type MarketingCouncilCore = z.infer<typeof MarketingCouncilCore>;
 /** The pack a Claude member must have read a file of. */
 export const MARKETING_COUNCIL_PACK = "website-guide";
 
+/** The floor of the client's sector (LEDGER 4mg): the reference sites
+ * no concept may be judged below, and the study files that say what a
+ * page of the sector must do to stand next to them. While a sector's
+ * files are not written the status is "pending" and no file is named;
+ * once any exist they are all named (a test holds this). */
+export const MarketingCouncilFloor = z.strictObject({
+  sector: z.union([MarketingFloorSector, z.literal("all")]),
+  sites: z.array(z.strictObject({ name: marketingData(80),
+    url: z.url() })).min(1),
+  criteria: z.strictObject({ status: z.enum(["pending", "written"]),
+    files: z.array(marketingData(200)) }),
+}).superRefine((f, ctx) => {
+  if ((f.criteria.status === "written") !== (f.criteria.files.length > 0)) {
+    ctx.addIssue({ code: "custom", path: ["criteria"],
+      message: "criteria are written exactly when files are named" });
+  }
+});
+export type MarketingCouncilFloor = z.infer<typeof MarketingCouncilFloor>;
+
 /** What the council is given (the signed intake, as data). */
 export const MarketingCouncilInput = z.strictObject({
   /** A job number (C-0001-J001) or an internal job (INT-council). */
@@ -69,6 +92,8 @@ export const MarketingCouncilInput = z.strictObject({
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
   core: MarketingCouncilCore,
+  /** The floor sites and criteria of the client's sector (LEDGER 4mg). */
+  floor: MarketingCouncilFloor,
   /** The brand source of the signed intake (LEDGER 4lu), and, when the
    * client had none, what the logo job delivered. */
   brandSource: MarketingBrandSource,
@@ -78,6 +103,10 @@ export const MarketingCouncilInput = z.strictObject({
   }).optional(),
   /** The owner's five, as text: the blind bench's reference. */
   benchReference: marketingData(20_000),
+  /** Set when the brief lists more than one product (LEDGER 4ih). */
+  family: MarketingCouncilFamily.optional(),
+  /** Set on a rework: the current site is read for facts only. */
+  rework: MarketingCouncilRework.optional(),
 });
 export type MarketingCouncilInput = z.infer<typeof MarketingCouncilInput>;
 
@@ -150,7 +179,9 @@ export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 export const MarketingCouncilDistinct = z.strictObject({
   judge: Slug,
   rounds: z.array(z.strictObject({ picks: z.array(Slug),
-    pairs: z.array(z.array(Slug).length(2)), why: marketingData(600) })),
+    pairs: z.array(z.array(Slug).length(2)), why: marketingData(600),
+    /** On a family brief: the verdict per concept on the scope. */
+    scope: z.array(MarketingCouncilScope).optional() })),
 });
 export type MarketingCouncilDistinct =
   z.infer<typeof MarketingCouncilDistinct>;
@@ -224,6 +255,9 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
   }
   if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
     out.push("the judge of distinctness has not cleared the five");
+  }
+  if (r.distinct?.rounds.at(-1)?.scope?.some((s) => !s.holds)) {
+    out.push("a concept of the five does not hold for the whole family");
   }
   if (r.bench === undefined || r.bench.result === "lost") {
     out.push("the set has not beaten or matched the owner's five");

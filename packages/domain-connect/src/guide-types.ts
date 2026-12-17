@@ -33,4 +33,9 @@ export type Guide = {
   steps: GuideStep[];
   /** Name servers (suffixes) for which this guide is the right one. */
   nameServers: string[];
+  /** Built by an agent from the provider's help pages and checked by a
+   * second (LEDGER 4mb); served in Arabic only once it passed the
+   * Arabic gate (LEDGER 4me). */
+  built?: true;
+  arabicApproved?: boolean;
 };

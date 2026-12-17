@@ -9673,3 +9673,409 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: X
 - supports: Honorable Mention, Jun 2026: description of 3D motion, RSVP and
   gallery, and the site it presents
+
+## S47330
+- title: arup.com home page, floor site for a missing sector
+- publisher: arup.com
+- url: https://www.arup.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Best opening of the sector:
+  serif line over one wide film; LCP 1.4 s desktop, 0.8 s phone;
+  full red phone menu.
+
+## S47331
+- title: alec.ae home page, floor site for a missing sector
+- publisher: alec.ae
+- url: https://www.alec.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE firm; real project
+  photography, clear range, LCP 0.6 s; weak reduced-motion and a
+  sparse first frame.
+
+## S47332
+- title: laingorourke.com home page, floor site for a missing sector
+- publisher: laingorourke.com
+- url: https://www.laingorourke.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Fast (LCP 1.3 s), clean
+  cards, easy full-screen menu; opening is a news item, so it sets
+  the lower edge.
+
+## S47333
+- title: big.dk home page, floor site for a missing sector
+- publisher: big.dk
+- url: https://big.dk
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Image-led feed, almost no
+  text; LCP 1.2 s desktop, 0.3 s phone.
+
+## S47334
+- title: hba.com home page, floor site for a missing sector
+- publisher: hba.com
+- url: https://hba.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Cream and green, staggered
+  hospitality photography, full dark phone menu; phone is heavy (LCP
+  2.0 s).
+
+## S47335
+- title: gensler.com home page, floor site for a missing sector
+- publisher: gensler.com
+- url: https://www.gensler.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Confident film opening,
+  clear menu, LCP 1.0 s desktop and 1.3 s phone; film makes it
+  heavy.
+
+## S47336
+- title: flexport.com home page, floor site for a missing sector
+- publisher: flexport.com
+- url: https://www.flexport.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Product window in the hero,
+  logos, map; LCP 0.7 s desktop, 0.3 s phone; phone layout not seen.
+
+## S47337
+- title: dpworld.com home page, floor site for a missing sector
+- publisher: dpworld.com
+- url: https://www.dpworld.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE group; port
+  photography, big numbers, indigo system; LCP 1.9 s desktop.
+
+## S47338
+- title: project44.com home page, floor site for a missing sector
+- publisher: project44.com
+- url: https://www.project44.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Fast (LCP 0.6 s), strong
+  figures, pinned phone action; abstract opening.
+
+## S47339
+- title: stripe.com home page, floor site for a missing sector
+- publisher: stripe.com
+- url: https://stripe.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Best statement-plus-product
+  opening; LCP 0.9 s; phone menu with pinned actions.
+
+## S47340
+- title: wise.com home page, floor site for a missing sector
+- publisher: wise.com
+- url: https://wise.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Working calculator in the
+  hero, strong type and colour system; LCP 1.7 s; 27 reduced-motion
+  rules.
+
+## S47341
+- title: ziina.com home page, floor site for a missing sector
+- publisher: ziina.com
+- url: https://ziina.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE payments app; rendered
+  Arabic-ornament art, clear UAE message, LCP 1.2 s.
+
+## S47342
+- title: kearney.com home page, floor site for a missing sector
+- publisher: kearney.com
+- url: https://www.kearney.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Film hero, "Impact First",
+  scannable reads and cases; phone LCP 2.9 s is over our line.
+
+## S47343
+- title: ideo.com home page, floor site for a missing sector
+- publisher: ideo.com
+- url: https://www.ideo.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Distinct ink and lime
+  system, LCP 0.6 s, document-like authority.
+
+## S47344
+- title: bcg.com home page, floor site for a missing sector
+- publisher: bcg.com
+- url: https://www.bcg.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Scannable proof tiles, fast
+  (LCP 1.0 s); thinner imagery.
+
+## S47345
+- title: mejuri.com home page, floor site for a missing sector
+- publisher: mejuri.com
+- url: https://www.mejuri.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Huge brand word over split
+  picture, diverse campaign photography; LCP 1.2 s.
+
+## S47346
+- title: ounass.ae home page, floor site for a missing sector
+- publisher: ounass.ae
+- url: https://www.ounass.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE retailer; clear three-
+  department opening, English and Arabic; lower page not seen.
+
+## S47347
+- title: tiffany.com home page, floor site for a missing sector
+- publisher: tiffany.com
+- url: https://www.tiffany.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Film hero, brand-colour
+  system, 20 reduced-motion rules; LCP 1.2 s but 17 to 30 MB.
+
+## S47348
+- title: mcmaster.com home page, floor site for a missing sector
+- publisher: mcmaster.com
+- url: https://www.mcmaster.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Speed and clarity
+  reference: LCP 0.5 s, buyer finds a part in two taps; no imagery
+  bar.
+
+## S47349
+- title: ega.ae home page, floor site for a missing sector
+- publisher: ega.ae
+- url: https://www.ega.ae
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: UAE producer; real people
+  at plant, English and Arabic menu; LCP 1.6 s.
+
+## S47350
+- title: hilti.com home page, floor site for a missing sector
+- publisher: hilti.com
+- url: https://www.hilti.com
+- published: 2026
+- retrieved: 2026-12-17
+- tier: X
+- supports: floor site (LEDGER 4mh), studied live: Strict red-and-black
+  system, LCP 0.8 s; promotion-led opening.
+
+## S47351
+- title: blindbarber.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.blindbarber.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47352
+- title: pallmallbarbers.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.pallmallbarbers.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47353
+- title: ayasalon.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.ayasalon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47354
+- title: equinox.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.equinox.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47355
+- title: remedyplace.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.remedyplace.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47356
+- title: thirdspace.london home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.thirdspace.london
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47357
+- title: jumeirah.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.jumeirah.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47358
+- title: editionhotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.editionhotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47359
+- title: 1hotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.1hotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47360
+- title: abercrombiekent.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.abercrombiekent.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47361
+- title: intrepidtravel.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.intrepidtravel.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47362
+- title: visitdubai.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.visitdubai.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47363
+- title: nyuad.nyu.edu home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://nyuad.nyu.edu
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47364
+- title: hyperisland.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.hyperisland.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47365
+- title: lewagon.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.lewagon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47366
+- title: rivian.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.rivian.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47367
+- title: lucidmotors.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.lucidmotors.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47368
+- title: turo.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.turo.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47369
+- title: orkin.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.orkin.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47370
+- title: fantasticservices.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.fantasticservices.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47371
+- title: bellhop.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.bellhop.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md

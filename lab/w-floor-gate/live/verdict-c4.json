@@ -1,0 +1,104 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "pictures",
+  "subject": "c4",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.062212,
+  "shown": [
+    "https://baseten.co",
+    "ours",
+    "https://dust.tt",
+    "https://attio.com"
+  ],
+  "ours": {
+    "type": 5,
+    "layout": 2,
+    "imagery": 2,
+    "motion": null,
+    "clarity": 0,
+    "speed": null
+  },
+  "floor": [
+    {
+      "url": "https://baseten.co",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 8,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://attio.com",
+      "scores": {
+        "type": 8,
+        "layout": 7,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 9,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://dust.tt",
+      "scores": {
+        "type": 7,
+        "layout": 8,
+        "imagery": 7,
+        "motion": 7,
+        "clarity": 8,
+        "speed": 0
+      }
+    }
+  ],
+  "lowest": {
+    "type": 7,
+    "layout": 7,
+    "imagery": 7,
+    "motion": null,
+    "clarity": 8,
+    "speed": null
+  },
+  "median": 8,
+  "oursOverall": 2.25,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 2,
+      "floor": 7
+    },
+    {
+      "criterion": "imagery",
+      "ours": 2,
+      "floor": 7
+    },
+    {
+      "criterion": "clarity",
+      "ours": 0,
+      "floor": 8
+    },
+    {
+      "criterion": "overall",
+      "ours": 2.25,
+      "floor": 8
+    }
+  ],
+  "skipped": [
+    "motion",
+    "speed"
+  ],
+  "notes": [
+    "https://raycast.com was not captured and was replaced: capture of https://raycast.com: failed: the capture took longer than 120 seconds"
+  ],
+  "outcome": "back",
+  "at": "2026-12-17T01:23:32.428Z"
+}

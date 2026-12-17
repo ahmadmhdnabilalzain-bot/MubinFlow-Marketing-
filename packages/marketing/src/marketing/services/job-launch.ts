@@ -9,6 +9,7 @@ import { marketingRoundKey } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
+import { marketingFloorPageProblems } from "./floor-gate";
 
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
@@ -31,7 +32,7 @@ export function marketingRecordHosting(env: Env, h: MarketingJobHosting): A {
 }
 
 type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
-  | "request">;
+  | "request" | "paidBy">;
 
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
@@ -77,7 +78,8 @@ export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
 }
 
 /** The client's approval of the final version, written once. Only the
- * client gives it (4lo): an agent's record of it is refused. */
+ * client gives it (4lo): an agent's record of it is refused. It is also
+ * refused until the page has passed the floor gate (4mg). */
 export function marketingFinalApproval(env: Env, by: MarketingJobBy,
   a: MarketingFinalApproval): A {
   if (by.kind !== "client") {
@@ -85,6 +87,11 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
       "only the client approves the final version"));
   }
   return env.store.transaction(a.client, async (tx) => {
+    const floor = await marketingFloorPageProblems(tx, a.client,
+      a.jobNumber, a.version);
+    if (floor.length > 0) {
+      return marketingRefuse("floor-gate", floor.join("; "));
+    }
     const put = await tx.create(a.client, "job-approval", a);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: a.client,

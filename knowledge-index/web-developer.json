@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"913c349697",
+   "hash":"ac25f3cd15",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1149,7 +1149,49 @@
    [9636,2,"S47326"],
    [9647,2,"S47327"],
    [9657,2,"S47328"],
-   [9667,2,"S47329"]
+   [9667,2,"S47329"],
+   [9677,2,"S47330"],
+   [9688,2,"S47331"],
+   [9699,2,"S47332"],
+   [9710,2,"S47333"],
+   [9720,2,"S47334"],
+   [9731,2,"S47335"],
+   [9742,2,"S47336"],
+   [9752,2,"S47337"],
+   [9762,2,"S47338"],
+   [9772,2,"S47339"],
+   [9782,2,"S47340"],
+   [9793,2,"S47341"],
+   [9803,2,"S47342"],
+   [9813,2,"S47343"],
+   [9823,2,"S47344"],
+   [9833,2,"S47345"],
+   [9843,2,"S47346"],
+   [9853,2,"S47347"],
+   [9863,2,"S47348"],
+   [9874,2,"S47349"],
+   [9884,2,"S47350"],
+   [9894,2,"S47351"],
+   [9903,2,"S47352"],
+   [9912,2,"S47353"],
+   [9921,2,"S47354"],
+   [9930,2,"S47355"],
+   [9939,2,"S47356"],
+   [9948,2,"S47357"],
+   [9957,2,"S47358"],
+   [9966,2,"S47359"],
+   [9975,2,"S47360"],
+   [9984,2,"S47361"],
+   [9993,2,"S47362"],
+   [10002,2,"S47363"],
+   [10011,2,"S47364"],
+   [10020,2,"S47365"],
+   [10029,2,"S47366"],
+   [10038,2,"S47367"],
+   [10047,2,"S47368"],
+   [10056,2,"S47369"],
+   [10065,2,"S47370"],
+   [10074,2,"S47371"]
   ]},
   {"file":
    "tools.md",
@@ -3744,6 +3786,60 @@
  ]},
  {"dir":"library/floor","files":[
   {"file":
+   "automotive.md",
+   "hash":"2ac6839d58",
+   "tags":[
+   "phone","offer","cards","buttons","menu","model","scroll","search"
+  ],"sections":[
+   [3,1,"Floor additions: Automotive"],
+   [16,2,"The floor for automotive"],
+   [35,2,"The three sites"],
+   [37,3,"Rivian (rivian.com) [S47366]"],
+   [81,3,"Lucid (lucidmotors.com) [S47367]"],
+   [123,3,"Turo (turo.com) [S47368]"],
+   [165,2,"What we did not check"]
+  ]},
+  {"file":
+   "beauty-salons.md",
+   "hash":"4d97c331a2",
+   "tags":[
+   "booking","phone","product","shops","menu","button","first","links"
+  ],"sections":[
+   [3,1,"Floor additions: Beauty salons"],
+   [17,2,"The floor for beauty salons"],
+   [38,2,"The three sites"],
+   [40,3,"Blind Barber (blindbarber.com) [S47351]"],
+   [91,3,"Pall Mall Barbers (pallmallbarbers.com) [S47352]"],
+   [138,3,"Aya Salon (ayasalon.com) [S47353]"],
+   [184,2,"What we did not check"]
+  ]},
+  {"file":
+   "construction.md",
+   "hash":"4950b484c2",
+   "tags":[
+   "phone","project","menu","desktop","logo","cards","dark","motion"
+  ],"sections":[
+   [1,1,"Floor additions: construction (contractors, engineering…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"arup.com (engineering and design firm) [S47330]"],
+   [64,2,"alec.ae (UAE construction group) [S47331]"],
+   [98,2,"laingorourke.com (engineering and construction contract…"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "consultancy.md",
+   "hash":"72c04d0b42",
+   "tags":[
+   "lime","phone","buttons","line","dark","desktop","figures","motion"
+  ],"sections":[
+   [1,1,"Floor additions: consultancy (management, HR, marketing…"],
+   [13,2,"The floor for this sector"],
+   [26,2,"kearney.com (management consultancy) [S47342]"],
+   [58,2,"ideo.com (design and innovation consultancy) [S47343]"],
+   [93,2,"bcg.com (strategy consultancy) [S47344]"],
+   [127,2,"Dropped candidates"]
+  ]},
+  {"file":
    "consumer-2.md",
    "hash":"39a7dfa290",
    "tags":[
@@ -3771,6 +3867,20 @@
    [199,2,"Unimatic (https://unimaticwatches.com) [S47304]"]
   ]},
   {"file":
+   "education.md",
+   "hash":"1014d1d2d3",
+   "tags":[
+   "buttons","links","menu","card","phone","film","first","load"
+  ],"sections":[
+   [3,1,"Floor additions: Education"],
+   [17,2,"The floor for education"],
+   [34,2,"The three sites"],
+   [36,3,"NYU Abu Dhabi (nyuad.nyu.edu) [S47363]"],
+   [84,3,"Hyper Island (hyperisland.com) [S47364]"],
+   [129,3,"Le Wagon (lewagon.com) [S47365]"],
+   [180,2,"What we did not check"]
+  ]},
+  {"file":
    "events.md",
    "hash":"5e3b287e27",
    "tags":[
@@ -3783,6 +3893,47 @@
    [156,2,"Susie & Jay (https://wedding.jongjeonglee.com) [S47326]…"],
    [211,2,"What we must never take, for all three"],
    [218,2,"Sources"]
+  ]},
+  {"file":
+   "fashion-jewellery.md",
+   "hash":"511c2b89be",
+   "tags":[
+   "phone","gifts","screen","desktop","footer","load","motion",
+   "photographs"
+  ],"sections":[
+   [1,1,"Floor additions: fashion, abayas, jewellery, perfume, w…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"mejuri.com (fine jewellery) [S47345]"],
+   [60,2,"ounass.ae (UAE luxury fashion retailer) [S47346]"],
+   [90,2,"tiffany.com (jewellery house) [S47347]"],
+   [121,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "finance.md",
+   "hash":"cbc96e2187",
+   "tags":[
+   "phone","card","load","screen","white","business","colour","motion"
+  ],"sections":[
+   [1,1,"Floor additions: finance (accounting, audit, insurance,…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"stripe.com (payments infrastructure) [S47339]"],
+   [62,2,"wise.com (international money transfer) [S47340]"],
+   [94,2,"ziina.com (UAE payments app) [S47341]"],
+   [128,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "fitness-wellness.md",
+   "hash":"bf6eeff301",
+   "tags":[
+   "club","phone","button","menu","motion","type","book","films"
+  ],"sections":[
+   [3,1,"Floor additions: Fitness and wellness"],
+   [17,2,"The floor for fitness and wellness"],
+   [35,2,"The three sites"],
+   [37,3,"Equinox (equinox.com) [S47354]"],
+   [86,3,"Remedy Place (remedyplace.com) [S47355]"],
+   [135,3,"Third Space (thirdspace.london) [S47356]"],
+   [182,2,"What we did not check"]
   ]},
   {"file":
    "food-drink.md",
@@ -3830,13 +3981,67 @@
    [269,2,"Sources"]
   ]},
   {"file":
-   "index.md",
-   "hash":"b49f437a79",
+   "home-services.md",
+   "hash":"86a561b271",
    "tags":[
-   "sites","software","concept","consumer","events","file","floor",
-   "hardware"
+   "button","phone","menu","review","book","service","first","cards"
+  ],"sections":[
+   [3,1,"Floor additions: Home services"],
+   [17,2,"The floor for home services"],
+   [35,2,"The three sites"],
+   [37,3,"Orkin (orkin.com) [S47369]"],
+   [84,3,"Fantastic Services (fantasticservices.com) [S47370]"],
+   [130,3,"Bellhop (bellhop.com) [S47371]"],
+   [173,2,"What we did not check"]
+  ]},
+  {"file":
+   "hotels-hospitality.md",
+   "hash":"d91d55975c",
+   "tags":[
+   "film","phone","menu","reserve","button","paints","checked","colour"
+  ],"sections":[
+   [3,1,"Floor additions: Hotels and hospitality"],
+   [16,2,"The floor for hotels and hospitality"],
+   [35,2,"The three sites"],
+   [37,3,"Jumeirah (jumeirah.com) [S47357]"],
+   [81,3,"Edition Hotels (editionhotels.com) [S47358]"],
+   [124,3,"1 Hotels (1hotels.com) [S47359]"],
+   [170,2,"What we did not check"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"a66ae29f68",
+   "tags":[
+   "industrial","owner's","sector","sites","software","automotive",
+   "concept","construction"
   ],"sections":[
    [1,1,"Floor sites: the least a page may be"]
+  ]},
+  {"file":
+   "industrial.md",
+   "hash":"2527eab2f2",
+   "tags":[
+   "phone","product","first","layout","speed","film","links","load"
+  ],"sections":[
+   [1,1,"Floor additions: industrial (manufacturing, trading, su…"],
+   [13,2,"The floor for this sector"],
+   [29,2,"mcmaster.com (industrial supply catalogue) [S47348]"],
+   [60,2,"ega.ae (UAE aluminium producer) [S47349]"],
+   [97,2,"hilti.com (construction and industrial tools) [S47350]"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "interiors-architecture.md",
+   "hash":"f0d9afcb99",
+   "tags":[
+   "project","phone","desktop","motion","load","menu","pictures","words"
+  ],"sections":[
+   [1,1,"Floor additions: interiors and architecture"],
+   [13,2,"The floor for this sector"],
+   [28,2,"big.dk (architecture studio) [S47333]"],
+   [56,2,"hba.com (hospitality interior design studio) [S47334]"],
+   [86,2,"gensler.com (global architecture and design firm) [S473…"],
+   [118,2,"Dropped candidates"]
   ]},
   {"file":
    "law.md",
@@ -3851,6 +4056,19 @@
    [157,2,"Bick Law (https://bicklawllp.com) [S47315]"],
    [206,2,"What we must never take, for all three"],
    [213,2,"Sources"]
+  ]},
+  {"file":
+   "logistics.md",
+   "hash":"6d90b9b89b",
+   "tags":[
+   "phone","screen","button","blue","colour","hero","load","photograph"
+  ],"sections":[
+   [1,1,"Floor additions: logistics (freight, couriers, warehous…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"flexport.com (freight forwarder and software) [S47336]"],
+   [59,2,"dpworld.com (UAE ports and logistics group) [S47337]"],
+   [94,2,"project44.com (supply-chain visibility software) [S4733…"],
+   [123,2,"Dropped candidates"]
   ]},
   {"file":
    "property.md",
@@ -3919,6 +4137,20 @@
    [79,3,"Granola (https://granola.ai)"],
    [139,3,"Baseten (https://baseten.co)"],
    [188,3,"Voiceflow (https://voiceflow.com)"]
+  ]},
+  {"file":
+   "travel-tourism.md",
+   "hash":"40360b2b9a",
+   "tags":[
+   "card","phone","trip","search","hero","layout","load","menu"
+  ],"sections":[
+   [3,1,"Floor additions: Travel and tourism"],
+   [17,2,"The floor for travel and tourism"],
+   [36,2,"The three sites"],
+   [38,3,"Abercrombie & Kent (abercrombiekent.com) [S47360]"],
+   [87,3,"Intrepid Travel (intrepidtravel.com) [S47361]"],
+   [131,3,"Visit Dubai (visitdubai.com) [S47362]"],
+   [176,2,"What we did not check"]
   ]}
  ]},
  {"dir":"library/j10","files":[

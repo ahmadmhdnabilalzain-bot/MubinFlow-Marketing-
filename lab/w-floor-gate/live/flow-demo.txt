@@ -1,0 +1,11 @@
+$ visual-flow init
+order opened: /tmp/claude-0/flowdemo/order.json
+$ visual-flow floor (live verdict of c1)
+RECORDED floor pictures c1 round 1: back (type, layout, clarity, overall fell short)
+$ visual-flow send c1 to client
+REFUSED floor gate: c1 has no passing floor verdict; it is not shown to the client or the owner
+REFUSED send: a clean original is not sent to a client; only the watermarked preview
+REFUSED send: the order is not paid
+REFUSED send: the picture is not approved
+$ same verdict again (round 1 twice)
+REFUSED floor gate: round 1 of c1 follows 1 earlier round(s); rounds run one by one

@@ -1,0 +1,614 @@
+[
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.blindbarber.com",
+    "kept": true,
+    "why": "Best barber-brand art and calm; see study"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.pallmallbarbers.com",
+    "kept": true,
+    "why": "Booking path and proof; faces, price list"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.ayasalon.com",
+    "kept": true,
+    "why": "A real salon: person hero, booking strip"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.rudysbarbershop.com",
+    "kept": false,
+    "why": "Desktop layout shift 0.33 at load; alternate"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.toniguy.com",
+    "kept": false,
+    "why": "Phone header text collides; academy-led"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.hershesons.com",
+    "kept": false,
+    "why": "30 MB on desktop, 31 MB on phone"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.murdocklondon.com",
+    "kept": false,
+    "why": "Email pop-up covers the first screen; store theme"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.tipsandtoes.com",
+    "kept": false,
+    "why": "UAE chain; template build; pop-up covers first screen"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.oliveandjune.com",
+    "kept": false,
+    "why": "139 MB transfer; nail-products shop"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.nailsinc.com",
+    "kept": false,
+    "why": "Phone paint 8 s on first pass; store theme"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.oribe.com",
+    "kept": false,
+    "why": "Hair-care shop; pop-up and cookie bar cover screen"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.truefittandhill.com",
+    "kept": false,
+    "why": "Layout shift 0.35 on first pass; store theme"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.trumpers.com",
+    "kept": false,
+    "why": "Layout shift 0.69, paint 5.6 s on first pass"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.glamsquad.com",
+    "kept": false,
+    "why": "Email pop-up covers the first screen, both sizes"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.hairstory.com",
+    "kept": false,
+    "why": "Hair-care shop, not a salon; cookie box over screen"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.bumbleandbumble.com",
+    "kept": false,
+    "why": "Refused capture (403); not studied"
+  },
+  {
+    "sector": "beauty-salons",
+    "url": "https://www.drybar.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.equinox.com",
+    "kept": true,
+    "why": "Top of sector: type, imagery, motion care"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.remedyplace.com",
+    "kept": true,
+    "why": "Type, colour, booking strip; 1.9 MB page"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.thirdspace.london",
+    "kept": true,
+    "why": "Enquiry dialog, serif plus sans, club finder"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.barrys.com",
+    "kept": false,
+    "why": "Promo-led first screen; phone paint 5.5 s"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.1rebel.com",
+    "kept": false,
+    "why": "UAE brand; root is a country picker; not studied"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.fitnessfirstme.com",
+    "kept": false,
+    "why": "UAE chain; paint 3.2 s, shift 0.17, template look"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.talisespa.com",
+    "kept": false,
+    "why": "UAE spa; proxy error 502; not captured"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.thewell.com",
+    "kept": false,
+    "why": "Proxy error 502; not captured"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.soulcycle.com",
+    "kept": false,
+    "why": "Store theme; paint 2.9 s on first pass"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.orangetheory.com",
+    "kept": false,
+    "why": "Template look; phone paint 6.6 s on first pass"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.lesmills.com",
+    "kept": false,
+    "why": "44 MB on desktop; paint 7 s on first pass"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.fitnessfirst.com",
+    "kept": false,
+    "why": "Numbers only; capture not reviewed"
+  },
+  {
+    "sector": "fitness-wellness",
+    "url": "https://www.gymnation.com",
+    "kept": false,
+    "why": "Numbers only; capture not reviewed"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.jumeirah.com",
+    "kept": true,
+    "why": "UAE; type, colour, nav; paint 1.0 s; heavy media"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.editionhotels.com",
+    "kept": true,
+    "why": "Owned 3D hero, serif identity; paint 2.5 s"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.1hotels.com",
+    "kept": true,
+    "why": "Purpose, live proof, fixed booking bar"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.aman.com",
+    "kept": false,
+    "why": "Strong type; desktop paint 4.9 s (film hero)"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.standardhotels.com",
+    "kept": false,
+    "why": "Home is one locked screen; sections not reachable"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.atlantis.com",
+    "kept": false,
+    "why": "UAE; consent wall over first screen; paint 3.6 s"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.rosewoodhotels.com",
+    "kept": false,
+    "why": "385 MB transfer; notices cover the first screen"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.thedrakehotel.ca",
+    "kept": false,
+    "why": "Desktop largest paint 8.5 s"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.citizenm.com",
+    "kept": false,
+    "why": "Layout shift 1.26 and phone paint 4.9 s, first pass"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.oneandonlyresorts.com",
+    "kept": false,
+    "why": "Consent wall over first screen; paint 3.4 s"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.nobuhotels.com",
+    "kept": false,
+    "why": "206 MB transfer"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.soho-house.com",
+    "kept": false,
+    "why": "Loaded 0.1 MB in timing; not studied"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.whitedesert.com",
+    "kept": false,
+    "why": "Loaded nothing in timing; not studied"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.sixsenses.com",
+    "kept": false,
+    "why": "Refused capture (403); not studied"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.acehotel.com",
+    "kept": false,
+    "why": "Refused capture (403); not studied"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.badruttspalace.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.anantara.com",
+    "kept": false,
+    "why": "UAE-linked group; desktop refused (403)"
+  },
+  {
+    "sector": "hotels-hospitality",
+    "url": "https://www.habitas.com",
+    "kept": false,
+    "why": "Proxy error 502; not captured"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.abercrombiekent.com",
+    "kept": true,
+    "why": "Type, imagery, one persistent action; paint 0.7 s"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.intrepidtravel.com",
+    "kept": true,
+    "why": "Search-first, trip cards, review proof"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.visitdubai.com",
+    "kept": true,
+    "why": "UAE; clear destination guide; scroll shift to avoid"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.platinum-heritage.com",
+    "kept": false,
+    "why": "UAE operator; thin page; layout shift 0.24 at load"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.exodus.co.uk",
+    "kept": false,
+    "why": "Busy banner-led layout; below kept three"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.originaltravel.co.uk",
+    "kept": false,
+    "why": "Paint 8.6 s; 42 MB"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.wildfrontiers.com",
+    "kept": false,
+    "why": "Paint 5.5 s on desktop; WordPress build"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.visitabudhabi.ae",
+    "kept": false,
+    "why": "UAE; paint 14 s on first pass"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.yasisland.ae",
+    "kept": false,
+    "why": "UAE; layout shift 2.3 on first pass"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.museumofthefuture.ae",
+    "kept": false,
+    "why": "UAE; works notice replaced the page when captured"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.louvreabudhabi.ae",
+    "kept": false,
+    "why": "UAE; desktop refused capture (403)"
+  },
+  {
+    "sector": "travel-tourism",
+    "url": "https://www.blacktomato.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "education",
+    "url": "https://nyuad.nyu.edu",
+    "kept": true,
+    "why": "UAE; best answer to what do I do next"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.hyperisland.com",
+    "kept": true,
+    "why": "Display type, one signal colour, audience split"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.lewagon.com",
+    "kept": true,
+    "why": "Clearest outcome and financing path"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.minerva.edu",
+    "kept": false,
+    "why": "Phone ticker overlaps header; alternate"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.reptondubai.org",
+    "kept": false,
+    "why": "UAE school; consent wall over first screen; plain"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.gemseducation.com",
+    "kept": false,
+    "why": "UAE; paint 2.5 to 9.6 s, 14 MB; dark hero slow"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.aus.edu",
+    "kept": false,
+    "why": "UAE; paint 3.6 s, shift 0.13 on first pass"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.mbzuai.ac.ae",
+    "kept": false,
+    "why": "UAE; desktop refused capture (403)"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.masterclass.com",
+    "kept": false,
+    "why": "Desktop refused capture (403)"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.khanacademy.org",
+    "kept": false,
+    "why": "App-like site; not a client type; numbers only"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.bhasvic.ac.uk",
+    "kept": false,
+    "why": "College; 25 MB; shift 0.24 on first pass"
+  },
+  {
+    "sector": "education",
+    "url": "https://www.ecole42.org",
+    "kept": false,
+    "why": "Name could not be resolved"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.rivian.com",
+    "kept": true,
+    "why": "Top of sector: scenes, type, restraint"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.lucidmotors.com",
+    "kept": true,
+    "why": "Offers, inventory, serif; dealer-like pattern"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.turo.com",
+    "kept": true,
+    "why": "Rental: search-first, clearest cards"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.lotuscars.com",
+    "kept": false,
+    "why": "Strong; same pattern as Rivian; alternate"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.polestar.com",
+    "kept": false,
+    "why": "Strong; consent wall over first screen; alternate"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.carswitch.com",
+    "kept": false,
+    "why": "UAE; clear but flat; desktop paint 3.1 s"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.dubicars.com",
+    "kept": false,
+    "why": "UAE marketplace; dense; sign-in prompt on phone"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.yelo.ae",
+    "kept": false,
+    "why": "UAE rental; name could not be resolved"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.porsche.com",
+    "kept": false,
+    "why": "Paint 6.3 s on desktop and phone (first pass)"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.lamborghini.com",
+    "kept": false,
+    "why": "Paint 6.4 s; consent wall over first screen"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.carvana.com",
+    "kept": false,
+    "why": "Refused capture (403); not studied"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.sixt.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.cazoo.co.uk",
+    "kept": false,
+    "why": "Refused capture (429); not studied"
+  },
+  {
+    "sector": "automotive",
+    "url": "https://www.bentleymotors.com",
+    "kept": false,
+    "why": "Refused capture (403); not studied"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.orkin.com",
+    "kept": true,
+    "why": "Clarity, bold type, fixed quote bar; paint 0.7 s"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.fantasticservices.com",
+    "kept": true,
+    "why": "Clearest proof and booking path"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.bellhop.com",
+    "kept": true,
+    "why": "Calm, number in header, figures band"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.servicemarket.com",
+    "kept": false,
+    "why": "UAE; broad catalogue but ad banner and dense grid"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.justlife.com",
+    "kept": false,
+    "why": "UAE; clear; pop-up over phone first screen"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.urbancompany.com",
+    "kept": false,
+    "why": "UAE page is a plain city picker; dated"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.justmop.com",
+    "kept": false,
+    "why": "UAE; numbers only; capture not reviewed"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.helpling.ae",
+    "kept": false,
+    "why": "UAE; proxy error 502; not captured"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.handy.com",
+    "kept": false,
+    "why": "Bookings closed notice; dated layout"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.taskrabbit.com",
+    "kept": false,
+    "why": "Layout shift 0.21 on first pass; market-style grid"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.thumbtack.com",
+    "kept": false,
+    "why": "Capture blank; phone paint 6.9 s on first pass"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.airtasker.com",
+    "kept": false,
+    "why": "Phone paint 8.8 s on first pass"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.molly-maid.com",
+    "kept": false,
+    "why": "Home page is only a city picker"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.rentokil.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.checkatrade.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  },
+  {
+    "sector": "home-services",
+    "url": "https://www.twomenandatruck.com",
+    "kept": false,
+    "why": "Desktop refused capture (403); not studied"
+  }
+]

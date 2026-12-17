@@ -1,0 +1,106 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "page",
+  "subject": "v1",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.11596,
+  "shown": [
+    "https://granola.ai",
+    "https://attio.com",
+    "https://gorgias.com",
+    "ours"
+  ],
+  "ours": {
+    "type": 5,
+    "layout": 3,
+    "imagery": 2,
+    "motion": 5,
+    "clarity": 1,
+    "speed": 10
+  },
+  "floor": [
+    {
+      "url": "https://gorgias.com",
+      "scores": {
+        "type": 7,
+        "layout": 6,
+        "imagery": 8,
+        "motion": 7,
+        "clarity": 8,
+        "speed": 10
+      }
+    },
+    {
+      "url": "https://granola.ai",
+      "scores": {
+        "type": 9,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 9,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://attio.com",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 8,
+        "motion": 8,
+        "clarity": 8,
+        "speed": 0
+      }
+    }
+  ],
+  "lowest": {
+    "type": 7,
+    "layout": 6,
+    "imagery": 8,
+    "motion": 7,
+    "clarity": 8,
+    "speed": 0
+  },
+  "median": 7,
+  "oursOverall": 4.33,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 3,
+      "floor": 6
+    },
+    {
+      "criterion": "imagery",
+      "ours": 2,
+      "floor": 8
+    },
+    {
+      "criterion": "motion",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "clarity",
+      "ours": 1,
+      "floor": 8
+    },
+    {
+      "criterion": "overall",
+      "ours": 4.33,
+      "floor": 7
+    }
+  ],
+  "skipped": [],
+  "notes": [
+    "https://raycast.com was not captured and was replaced: capture of https://raycast.com: failed: the capture took longer than 120 seconds"
+  ],
+  "outcome": "back",
+  "at": "2026-12-17T01:29:47.375Z"
+}

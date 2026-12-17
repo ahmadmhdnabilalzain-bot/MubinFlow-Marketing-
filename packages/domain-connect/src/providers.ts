@@ -2,7 +2,7 @@
 // simplest grant route for each (LEDGER 4mb). The suffixes are the
 // providers' own published name-server domains; an unlisted holder is
 // "other" and gets a guide or "guide needed". GoDaddy's delegate
-// invite is the one read from its help page; no other is claimed.
+// access is a person signing in; no agent route is claimed for it.
 export type ProviderId =
   | "cloudflare" | "godaddy" | "ionos" | "namecheap" | "tasjeel"
   | "aeserver" | "other";
@@ -10,14 +10,14 @@ export type ProviderId =
 export type Provider = {
   id: ProviderId; name: string; suffixes: readonly string[];
   /** The grant route to try first when Domain Connect is absent. */
-  fallback: "oauth-or-token" | "delegate-invite" | "manual-steps";
+  fallback: "oauth-or-token" | "manual-steps";
 };
 
 export const PROVIDERS: readonly Provider[] = [
   { id: "cloudflare", name: "Cloudflare", suffixes: ["ns.cloudflare.com"],
     fallback: "oauth-or-token" },
   { id: "godaddy", name: "GoDaddy", suffixes: ["domaincontrol.com"],
-    fallback: "delegate-invite" },
+    fallback: "manual-steps" },
   { id: "ionos", name: "IONOS",
     suffixes: ["ui-dns.com", "ui-dns.de", "ui-dns.org", "ui-dns.biz"],
     fallback: "manual-steps" },

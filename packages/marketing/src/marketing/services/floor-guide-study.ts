@@ -7,7 +7,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { MarketingFloorSite } from "@payroll/contract";
+import type { MarketingFloorStudySite } from "@payroll/contract";
 
 /** Where the floor lives, from the repository root. */
 export const MARKETING_FLOOR_DIR = "skills/web-developer/library/floor";
@@ -15,7 +15,7 @@ export const MARKETING_FLOOR_GUIDELINES_MD = "guidelines.md";
 export const MARKETING_FLOOR_GUIDELINES_JSON = "guidelines.json";
 
 export type MarketingFloorFile = { path: string; text: string };
-export type MarketingFloorSiteRef = MarketingFloorSite & {
+export type MarketingFloorSiteRef = MarketingFloorStudySite & {
   name: string; file: string;
 };
 export type MarketingFloorStudy = {

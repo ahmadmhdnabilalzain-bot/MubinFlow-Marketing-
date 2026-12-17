@@ -44,10 +44,10 @@ export const MarketingFloorGuideline = z.strictObject({
 });
 export type MarketingFloorGuideline = z.infer<typeof MarketingFloorGuideline>;
 
-export const MarketingFloorSite = z.strictObject({
+export const MarketingFloorStudySite = z.strictObject({
   id: SiteId, sector: Slug,
 });
-export type MarketingFloorSite = z.infer<typeof MarketingFloorSite>;
+export type MarketingFloorStudySite = z.infer<typeof MarketingFloorStudySite>;
 
 /** What the writer returns: the general set and each sector's extras. */
 export const MarketingFloorDraft = z.strictObject({
@@ -63,7 +63,7 @@ export type MarketingFloorDraft = z.infer<typeof MarketingFloorDraft>;
  * general guideline, a sector with none, a sector guideline on a site
  * of another sector, a repeated id. Empty when there are none. */
 export function marketingFloorGuidelineProblems(d: MarketingFloorDraft,
-  sites: readonly MarketingFloorSite[]): string[] {
+  sites: readonly MarketingFloorStudySite[]): string[] {
   const out: string[] = [];
   const sector = new Map(sites.map((s) => [s.id, s.sector]));
   const sectors = new Set(sites.map((s) => s.sector));
@@ -120,7 +120,7 @@ export const MarketingFloorGuidelines = z.strictObject({
   checker: z.strictObject({ vendor: marketingData(40),
     model: marketingData(80) }),
   rounds: z.number().int().min(0).max(MARKETING_FLOOR_ROUNDS_BACK_MAX),
-  sites: z.array(MarketingFloorSite).min(2).max(400),
+  sites: z.array(MarketingFloorStudySite).min(2).max(400),
   general: MarketingFloorDraft.shape.general,
   sectors: MarketingFloorDraft.shape.sectors,
 }).superRefine((g, ctx) => {

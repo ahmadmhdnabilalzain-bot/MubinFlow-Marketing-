@@ -24,7 +24,7 @@ Promise<Result<JobView>> {
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
-  | "checkConnected";
+  | "checkConnected" | "connectCloudflare";
 type Done = { ok: boolean; code?: string; message?: string };
 
 /** One of the client owner's acts on the job. */
@@ -38,7 +38,9 @@ export async function jobAct(seat: Seat, client: string, job: string,
     : act === "checkConnected"
       ? await d.checkConnected(s.value, client, job,
         String(f.get("lang")) === "ar" ? "ar" : "en", deps)
-      : await d[act](s.value, seat, client, job, f);
+      : act === "connectCloudflare"
+        ? await d.connectCloudflare(s.value, seat, client, job, f, deps)
+        : await d[act](s.value, seat, client, job, f);
   return r.ok ? { ok: true } : r;
 }
 
