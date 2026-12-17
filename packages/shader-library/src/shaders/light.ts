@@ -42,7 +42,7 @@ return c;}` },
     extra: { key: "rays", label: "Rays", min: 3, max: 14, step: 1,
       default: 7 },
     body: `vec3 shade(vec2 p){float r=length(p);float a=atan(p.y,p.x);
-float P=floor(u_x+.5);
+float P=floor(u_x+.5)*4.;
 float rays=pow(vp(vec2(a/TAU*P,0.)+lp(1.4)*vec2(0.,1.)+vec2(0.,5.),P),2.5);
 float cor=exp(-r*(2.4-rays*.8))*(1.+.15*sin(u_a*2.));
 vec3 c=ramp(.05+.9*cor*u_i);

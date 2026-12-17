@@ -37,7 +37,7 @@ return u_c[0]+acc*.5*u_i;}` },
       step: 1, default: 10 },
     body: `vec3 shade(vec2 p){vec2 q=p-vec2(0.,-.9);
 float r=length(q);float a=atan(q.x,q.y);
-float P=floor(u_x+.5);
+float P=floor(u_x+.5)*4.;
 float rays=smoothstep(.3,.9,vp(vec2(a/TAU*P,r*2.)+lp(.6)*vec2(0.,1.),P));
 float ring=.5+.5*sin(r*9.-u_a*2.+rays*3.);
 float m=smoothstep(.15,.5,r)*smoothstep(1.8,1.1,r);
