@@ -1,0 +1,11 @@
+ok 1 - 4ex: every agent has a stretch paper, bar the listed
+ok 2 - 4ex: a missing, short or unmarked paper is caught
+ok 3 - 4ex: stretch papers name no third-party franchise
+ok 4 - 4fc 4fi: the index holds every role once, as handed in
+ok 5 - 4fd: each written screen has 50 questions, 60 for content
+ok 6 - 4fc 4fd 4fi: a missing, short or half-handed row is caught
+ok 7 - 4fh 4fi: no exam answer, mark or sitting is tracked here
+ok 8 - 4fh 4fi: an answer file or a results folder is caught
+ok 9 - 4fh: the index says the answers stay in the private repo
+# pass 9
+# fail 0

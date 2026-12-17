@@ -497,9 +497,10 @@
       "skills/web-developer/library/bar/showcase-study.md",
       "skills/website-guide/minimum-bar.md",
       "tools/site-bar-check.test.mjs",
-      "packages/site-check/src/bar/index.mjs"
+      "packages/site-check/src/bar/index.mjs",
+      "tools/site-bar-check-page.test.mjs: a real run holds every check"
     ],
-    "fix": "Wire buildGateProblems into the website-build gate"
+    "fix": "wire buildGateProblems in the host build gate (not U07's)"
   },
   {
     "id": "4ir",

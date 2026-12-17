@@ -497,11 +497,11 @@
   {
     "id": "4ej",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/vector-kit/tests/wordmark.test.ts"
+      "packages/vector-kit/tests/wordmark.test.ts: app wordmark (4ej)"
     ],
-    "fix": "test app wordmark"
+    "fix": "none"
   },
   {
     "id": "4ek",
@@ -519,9 +519,10 @@
     "evidence": [
       "tools/site-bar-check.test.mjs",
       "packages/site-check/src/bar/index.mjs",
-      "tools/site-bar-check-page.test.mjs"
+      "tools/site-bar-check-page.test.mjs",
+      "tools/site-bar-check-page.test.mjs: a real run holds every check"
     ],
-    "fix": "Wire siteCheckProblems into the website-launch gate"
+    "fix": "wire siteCheckProblems in host job-launch-gate.ts (not U07's)"
   },
   {
     "id": "4em",
@@ -607,11 +608,12 @@
   {
     "id": "4eu",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts"
+      "packages/media-gen/tests/first-shot.test.ts: 4eu",
+      "org/gate.json"
     ],
-    "fix": "see 4cq"
+    "fix": "none"
   },
   {
     "id": "4ev",
@@ -639,9 +641,10 @@
     "grade": "text only",
     "evidence": [
       "evals/film-editor/questions-bar.md",
-      "evals/gulf-reader/scenarios-stretch.md"
+      "evals/gulf-reader/scenarios-stretch.md",
+      "tools/rules-u07.test.mjs: 4ex every agent has a stretch paper"
     ],
-    "fix": "test each agent has a paper"
+    "fix": "film-producer stretch paper (evals/film-producer, not U07's)"
   },
   {
     "id": "4ey",
@@ -660,9 +663,10 @@
     "evidence": [
       "packages/social-chain/tests/chain.test.ts",
       "packages/social-chain/tests/stops.test.ts",
-      "packages/e2e-agency/tests/agency.test.ts"
+      "packages/e2e-agency/tests/agency.test.ts",
+      "packages/social-chain/tests/chain.test.ts: 4ez step 9 extra takes"
     ],
-    "fix": "wire chain into host"
+    "fix": "wire chain into host (packages/marketing, not U07's)"
   },
   {
     "id": "4fa",
@@ -686,8 +690,9 @@
   {
     "id": "4fc",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
       "HANDOVER.md"
     ],
     "fix": "none"
@@ -695,8 +700,9 @@
   {
     "id": "4fd",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u07.test.mjs: 4fd 50 questions, 60 for content",
       "HANDOVER.md"
     ],
     "fix": "none"
@@ -733,8 +739,10 @@
   {
     "id": "4fh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
+      "tools/rules-u07.test.mjs: 4fh answers stay private",
       "HANDOVER.md"
     ],
     "fix": "none"
@@ -742,8 +750,10 @@
   {
     "id": "4fi",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u07.test.mjs: 4fc 4fi index holds every role",
+      "tools/rules-u07.test.mjs: 4fh 4fi no answer tracked",
       "HANDOVER.md"
     ],
     "fix": "none"
@@ -946,12 +956,12 @@
   {
     "id": "4gd",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/e2e-agency/tests/agency.test.ts",
+      "packages/e2e-agency/tests/agency.test.ts: approvals resolve (4gd)",
       "HANDOVER.md"
     ],
-    "fix": "test approvals resolve"
+    "fix": "none"
   },
   {
     "id": "4ge",
