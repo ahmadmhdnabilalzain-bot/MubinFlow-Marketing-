@@ -67,9 +67,10 @@ export function buildCouncilCore(files: MarketingCoreFile[],
     hash: createHash("sha256").update(text).digest("hex"), text,
     files: whole.map((f) => f.path),
     sections: parts.map((s) => ({ file: s.file, heading: s.heading })),
-    // an id of the whole guide may be cited: a member that reads its
-    // pack can open any file of it, and the id still exists there
-    ruleIds: [...new Set(files.map((f) => idsIn(f.text)).flat())] });
+    // only a rule the member was given may be cited (LEDGER 4lp): the
+    // whole files and the chosen sections, nothing it merely saw named
+    ruleIds: [...new Set([...whole.map((f) => idsIn(f.text)),
+      ...parts.map((s) => idsIn(s.body))].flat())] });
 }
 
 /** Whether a core's hash is the hash of its text. */
