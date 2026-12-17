@@ -1,74 +1,129 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { loadAll, run } from './check-visual-evidence.mjs';
-import { rivalIds, matrixRows } from './lib/visual-evidence.mjs';
+import { loadAll, required, run } from './check-visual-evidence.mjs';
+import { checkVisual, matrixRows, requiredRefs }
+  from './lib/visual-evidence.mjs';
+import { ASPECTS, referenceProblems } from './lib/visual-aspects.mjs';
+import { floorSites } from './lib/floor-sites.mjs';
 
 const NOW = Date.parse('2026-12-17T20:00:00Z');
-const fresh = () => structuredClone(loadAll());
+const ALL = () => true;
 const has = (probs, needle) => assert.ok(
   probs.some((p) => p.includes(needle)), `${needle} in ${probs}`);
-const looks = (a, file = 'brandM', id = 'digital-card-page') =>
-  a.matrices[file].rows.find((r) => r.id === id);
+const aspect = () => ({ pictures: ['a.webp'], notes: ['one', 'two'] });
+const ref = () => ({
+  category: 'brand', captured: '2026-12-17', url: 'https://x.test',
+  mapKinds: { case: 4, pricing: 1 },
+  pages: { home: { url: 'https://x.test', pictures: ['a.webp'] },
+    case: { url: 'https://x.test/c', pictures: ['a.webp'] },
+    pricing: { url: 'https://x.test/p', pictures: ['a.webp'] } },
+  aspects: Object.fromEntries(ASPECTS.map((n) => [n, aspect()])),
+});
+const mini = () => {
+  const r = ref();
+  r.aspects.motion.video = 'v.mp4';
+  return r;
+};
+const probs = (r, ex = ALL) => referenceProblems('x.test', r, ex);
+
+test('4nu a fully studied reference has no problems', () => {
+  assert.deepEqual(probs(mini()), []);
+});
+
+test('4nu a missing aspect fails, for each of the fifteen', () => {
+  assert.equal(ASPECTS.length, 15);
+  for (const n of ASPECTS) {
+    const r = mini();
+    delete r.aspects[n];
+    has(probs(r), `aspect ${n} is missing`);
+  }
+});
+
+test('4nu an aspect is absent only with a reason', () => {
+  const r = mini();
+  r.aspects.arabic = { absent: 'no Arabic version on the site' };
+  assert.deepEqual(probs(r), []);
+  r.aspects.arabic = { absent: ' ' };
+  has(probs(r), 'aspect arabic is absent with no reason');
+});
+
+test('4nu notes are two to four and pictures must exist', () => {
+  const r = mini();
+  r.aspects.icons.notes = ['one'];
+  has(probs(r), 'aspect icons has 1 notes');
+  r.aspects.icons.notes = ['1', '2', '3', '4', '5'];
+  has(probs(r), 'aspect icons has 5 notes');
+  r.aspects.icons = aspect();
+  has(probs(r, () => false), 'picture a.webp is missing');
+});
+
+test('4nu motion needs a recording on disk', () => {
+  const r = mini();
+  delete r.aspects.motion.video;
+  has(probs(r), 'aspect motion has no recording');
+  r.aspects.motion.video = 'gone.mp4';
+  has(probs(r, (p) => p !== 'gone.mp4'), 'no recording on disk');
+});
+
+test('4nv a page kind in the map must be captured or excused', () => {
+  const r = mini();
+  delete r.pages.pricing;
+  has(probs(r), 'page kind pricing is in the map but not captured');
+  r.missingKinds = { pricing: 'the page needs a sign-in' };
+  assert.deepEqual(probs(r), []);
+});
+
+test('4nv a reference without a home page fails unless excused', () => {
+  const r = mini();
+  delete r.pages.home;
+  has(probs(r), 'no home page and no reason');
+});
+
+test('4ns notSeen needs a reason; owner pictures are allowed', () => {
+  const r = { category: 'brand', notSeen: ' ' };
+  has(probs(r), 'notSeen has no reason');
+  r.notSeen = 'behind a bot check';
+  assert.deepEqual(probs(r), []);
+  const o = mini();
+  o.pages.home.pictures = [{ path: 'o.webp', source: 'owner' }];
+  assert.deepEqual(probs(o), []);
+});
+
+test('4nu a reference in a wrong category fails', () => {
+  const ev = { references: { 'x.test': mini() } };
+  has(checkVisual(ev, [{ id: 'x.test', category: 'seo' }],
+    loadAll().matrices, NOW, ALL), 'category brand, need seo');
+});
+
+test('4ns a required reference without an entry fails', () => {
+  const a = loadAll();
+  const have = structuredClone(a);
+  delete have.ev.references.feedbird;
+  has(run(have, NOW), 'rival feedbird has no visual evidence');
+});
 
 test('4ns the real repository passes the visual evidence gate', () => {
-  assert.deepEqual(run(fresh(), NOW), []);
+  assert.deepEqual(run(loadAll(), NOW), []);
 });
 
-test('4ns every rival of the four files has an entry', () => {
-  const a = fresh();
-  const ids = rivalIds(a.rivals);
-  assert.ok(ids.length >= 28, `${ids.length} rivals`);
-  const have = new Set(a.ev.entries.map((e) => e.id));
-  for (const id of ids) assert.ok(have.has(id), id);
+test('4nu every rival, floor site and named reference is required', () => {
+  const a = loadAll();
+  const ids = required(a).map((r) => r.id);
+  assert.ok(ids.length >= 70, `${ids.length} references`);
+  assert.equal(floorSites().length, 47);
+  for (const s of floorSites()) assert.ok(ids.includes(s.id), s.id);
+  assert.ok(ids.includes('horizonx'));
+  const n = requiredRefs(a.rivals).filter((r) => r.category === 'social');
+  assert.equal(n.length, 14);
 });
 
-test('4ns a rival without an entry fails', () => {
-  const a = fresh();
-  a.ev.entries = a.ev.entries.filter((e) => e.id !== 'feedbird');
-  has(run(a, NOW), 'rival feedbird has no visual evidence');
-});
-
-test('4ns a named reference without an entry fails', () => {
-  const a = fresh();
-  assert.deepEqual(a.refs, ['horizonx']);
-  a.ev.entries = a.ev.entries.filter((e) => e.id !== 'horizonx');
-  has(run(a, NOW), 'rival horizonx has no visual evidence');
-});
-
-test('4ns a picture that is not on disk fails', () => {
-  const a = fresh();
-  const e = a.ev.entries.find((x) => !x.notSeen);
-  e.pages[0].pictures[0] = 'lab/w-visual-evidence/shots/none.webp';
-  has(run(a, NOW), 'none.webp is missing');
-});
-
-test('4ns an entry with no pictures and no notSeen fails', () => {
-  const a = fresh();
-  const e = a.ev.entries.find((x) => !x.notSeen);
-  e.pages = [];
-  has(run(a, NOW), 'no pictures and not notSeen');
-});
-
-test('4ns notSeen needs a reason and lists no pictures', () => {
-  const a = fresh();
-  const e = a.ev.entries.find((x) => x.notSeen);
-  e.notSeen.reason = ' ';
-  has(run(a, NOW), 'notSeen needs a reason');
-  e.notSeen.reason = 'bot check';
-  e.pages = [{ label: 'home', pictures: ['x.webp'] }];
-  has(run(a, NOW), 'notSeen but pictures are listed');
-});
-
-test('4ns three to six notes are required', () => {
-  const a = fresh();
-  const e = a.ev.entries.find((x) => !x.notSeen);
-  e.notes = e.notes.slice(0, 2);
-  has(run(a, NOW), 'need 3 to 6');
-});
+const looks = (a, id = 'digital-card-page') => a.matrices.brandM.rows
+  .find((r) => r.id === id);
+const pass = () => structuredClone(loadAll());
 
 test('4ns a looks row cannot be held without a side-by-side', () => {
-  const a = fresh();
+  const a = pass();
   const r = looks(a);
   assert.equal(r.visual, true);
   delete r.gap;
@@ -77,55 +132,40 @@ test('4ns a looks row cannot be held without a side-by-side', () => {
 });
 
 test('4ns a held looks row needs a picture that exists and a date', () => {
-  const a = fresh();
-  const r = looks(a);
-  delete r.gap;
-  r.visualEvidence = {
-    picture: 'lab/w-visual-evidence/side-by-side-none.webp',
-    leadReviewed: '2026-12-17',
-  };
-  has(run(a, NOW), 'side-by-side');
-  r.visualEvidence.picture = 'lab/w-visual-evidence/shots/blinq.me/'
-    + 'home-desktop-first.webp';
-  has(run(a, NOW), 'side-by-side');
-});
-
-test('4ns a held looks row passes with picture and review date', () => {
-  const a = fresh();
+  const a = pass();
   const r = looks(a);
   delete r.gap;
   const pic = 'lab/w-visual-evidence/side-by-side-card.webp';
   r.visualEvidence = { picture: pic, leadReviewed: '2026-12-17' };
   const seen = (p) => p === pic || fs.existsSync(p);
   assert.deepEqual(run(a, NOW, seen), []);
-  r.visualEvidence.leadReviewed = '';
+  has(run(a, NOW), 'side-by-side');
+  r.visualEvidence.picture = 'lab/w-visual-evidence/card.webp';
+  has(run(a, NOW, seen), 'side-by-side');
+  r.visualEvidence = { picture: pic, leadReviewed: '' };
   has(run(a, NOW, seen), 'needs a leadReviewed date');
   r.visualEvidence.leadReviewed = '2027-01-01';
   has(run(a, NOW, seen), 'needs a leadReviewed date');
 });
 
-test('4ns a notSeen rival can never be scored as beaten', () => {
-  const a = fresh();
-  const n = a.ev.entries.find((e) => e.notSeen);
-  looks(a).beaten = [n.id];
-  has(run(a, NOW), `beaten ${n.id} but not seen`);
-});
-
-test('4ns a rival with no entry can never be scored as beaten', () => {
-  const a = fresh();
+test('4ns a notSeen reference can never be scored as beaten', () => {
+  const a = pass();
+  const n = Object.entries(a.ev.references)
+    .find(([, r]) => r.notSeen !== undefined)[0];
+  looks(a).beaten = [n];
+  has(run(a, NOW), `beaten ${n} but not seen`);
   looks(a).beaten = ['nobody.example'];
   has(run(a, NOW), 'beaten nobody.example but not seen');
 });
 
 test('4ns a row about looks without the visual flag fails', () => {
-  const a = fresh();
-  const r = looks(a);
-  delete r.visual;
+  const a = pass();
+  delete looks(a).visual;
   has(run(a, NOW), 'digital-card-page is about looks');
 });
 
 test('4ns the rows of all three matrices are checked', () => {
-  const rows = matrixRows(fresh().matrices);
+  const rows = matrixRows(loadAll().matrices);
   for (const f of ['brand', 'social', 'seo']) {
     assert.ok(rows.some((r) => r.file === f && r.row.visual), f);
   }
