@@ -48,11 +48,11 @@ export function aceternityFaults(root, dirs, skip = []) {
 
 /** Faults: shadcn/ui files in `ui` with no notice beside them. */
 export function shadcnFaults(root) {
-  const ui = path.join(root, 'packages/site-ui/ui');
+  const ui = path.join(root, 'library/shadcn/ui');
   if (!fs.existsSync(ui) || fs.readdirSync(ui).length === 0) return [];
   const bad = [];
-  const note = path.join(root, 'packages/site-ui/NOTICE.md');
-  const lic = path.join(root, 'packages/site-ui/LICENCE.shadcn-ui.md');
+  const note = path.join(root, 'library/shadcn/NOTICE.md');
+  const lic = path.join(root, 'library/shadcn/LICENCE.shadcn-ui.md');
   const n = fs.existsSync(note) ? fs.readFileSync(note, 'utf8') : '';
   if (!/shadcn/i.test(n) || !/MIT/.test(n)) bad.push('NOTICE.md lacks it');
   const l = fs.existsSync(lic) ? fs.readFileSync(lic, 'utf8') : '';

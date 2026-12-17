@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { aceternityFaults, shadcnFaults } from './lib/no-aceternity.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIRS = ['packages', 'tools', 'apps', 'engines'];
+const DIRS = ['packages', 'tools', 'apps', 'engines', 'library'];
 const SELF = ['tools/lib/no-aceternity.mjs', 'tools/no-aceternity.test.mjs'];
 
 test('4ni: the tree holds none of Aceternity UI', () => {
@@ -17,7 +17,7 @@ test('4ni: the tree holds none of Aceternity UI', () => {
 });
 test('4ni: shadcn/ui keeps its MIT notice', () => {
   assert.deepEqual(shadcnFaults(root), []);
-  assert.ok(fs.readdirSync(path.join(root, 'packages/site-ui/ui')).length);
+  assert.ok(fs.readdirSync(path.join(root, 'library/shadcn/ui')).length);
 });
 
 function temp() {
@@ -38,12 +38,12 @@ test('4ni: a component name of theirs fails', () => {
 });
 test('4ni: shadcn files without the notice fail', () => {
   const d = temp();
-  fs.mkdirSync(path.join(d, 'packages/site-ui/ui'), { recursive: true });
-  fs.writeFileSync(path.join(d, 'packages/site-ui/ui/button.tsx'), 'x');
+  fs.mkdirSync(path.join(d, 'library/shadcn/ui'), { recursive: true });
+  fs.writeFileSync(path.join(d, 'library/shadcn/ui/button.tsx'), 'x');
   assert.equal(shadcnFaults(d).length, 2);
-  fs.writeFileSync(path.join(d, 'packages/site-ui/NOTICE.md'),
+  fs.writeFileSync(path.join(d, 'library/shadcn/NOTICE.md'),
     'shadcn/ui is MIT');
-  fs.writeFileSync(path.join(d, 'packages/site-ui/LICENCE.shadcn-ui.md'),
+  fs.writeFileSync(path.join(d, 'library/shadcn/LICENCE.shadcn-ui.md'),
     'MIT License\n\nCopyright (c) 2023 shadcn');
   assert.deepEqual(shadcnFaults(d), []);
 });

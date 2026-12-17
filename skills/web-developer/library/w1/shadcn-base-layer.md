@@ -8,12 +8,12 @@ own. Verified: 2026-12-17.
 
 shadcn/ui is MIT licensed: commercial use is allowed if the notice is
 kept. It is meant to be copied into your code, not installed as a
-package. The notice lives in `packages/site-ui/NOTICE.md` and the
+package. The notice lives in `library/shadcn/NOTICE.md` and the
 licence text beside it; a test fails if either is missing.
 
 ## How a site uses it
 
-1. Copy the files you need from `packages/site-ui/ui/` into the site,
+1. Copy the files you need from `library/shadcn/ui/` into the site,
    with `lib/utils.ts`, and carry the notice into the site's own
    NOTICE file.
 2. Add what they import to the site's build: `radix-ui`,
@@ -21,7 +21,7 @@ licence text beside it; a test fails if either is missing.
 3. Set the colours and radius from the client's tokens (the design
    system), not shadcn's defaults. [judgment]
 4. To add another component, use shadcn's documented CLI or registry,
-   copy the result into `packages/site-ui/ui/`, wrap lines to 80.
+   copy the result into `library/shadcn/ui/`, wrap lines to 80.
 
 ## What it is not
 

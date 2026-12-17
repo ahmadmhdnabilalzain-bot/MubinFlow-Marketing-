@@ -27,8 +27,11 @@ export const PAID_HOSTS = {
 export const FALLBACK_MICROS = {
   google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
+// The Interactions API (Nano Banana 3, Veo through it) posts to
+// /interactions with the model in the body: paid like the others.
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
-  + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
+  + "|predict|predictLongRunning|embedContent|batchEmbedContents)$"
+  + "|/interactions$");
 const ELEVEN_PAID = new RegExp("/(text-to-speech|text-to-dialogue|"
   + "sound-generation|music|speech-to-text|speech-to-speech|"
   + "audio-isolation|dubbing|text-to-voice|forced-alignment)");
@@ -81,7 +84,8 @@ export function isPaid(r) {
 /** The model a request names. */
 export function modelOf(r) {
   if (r.provider === "google") {
-    return /\/models\/([^/:]+)/.exec(r.path)?.[1] ?? "unknown";
+    return /\/models\/([^/:]+)/.exec(r.path)?.[1]
+      ?? (typeof r.json?.model === "string" ? r.json.model : "unknown");
   }
   if (r.provider === "elevenlabs") {
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]

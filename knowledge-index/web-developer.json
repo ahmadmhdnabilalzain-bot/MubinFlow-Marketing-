@@ -4938,14 +4938,14 @@
   ]},
   {"file":
    "our-effects-library.md",
-   "hash":"939d411ef8",
+   "hash":"3984241131",
    "tags":[
-   "effects","card","still","gallery","client's","tunnel","blob","blur"
+   "card","effects","still","gallery","client's","tunnel","beams","blob"
   ],"sections":[
    [1,1,"Our live effects library"],
    [9,2,"What is in it"],
-   [17,2,"How to use one"],
-   [28,2,"Rules built in"]
+   [21,2,"How to use one"],
+   [32,2,"Rules built in"]
   ]},
   {"file":
    "repos-w1.md",
@@ -4963,9 +4963,9 @@
   ]},
   {"file":
    "shadcn-base-layer.md",
-   "hash":"0ae592fbc0",
+   "hash":"6ac3f753c1",
    "tags":[
-   "notice","component","packages","site","site-ui","allowed","build",
+   "notice","shadcn","library","component","site","allowed","build",
    "carry"
   ],"sections":[
    [1,1,"shadcn/ui as our base component layer"],

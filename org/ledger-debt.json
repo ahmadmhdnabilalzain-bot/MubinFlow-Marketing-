@@ -789,20 +789,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4ni",
-  "grade": "missing",
-  "unit": "w-effects-beat",
-  "plan": [
-   "shadcn/ui is the library's base with its MIT notice; Aceternity",
-   "is a studied rival, no code of it in the tree; tests hold both."
-  ],
-  "files": [
-   "org/design-rivals.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
   "id": "4nj",
   "grade": "partial",
   "unit": "w-seo-beat",

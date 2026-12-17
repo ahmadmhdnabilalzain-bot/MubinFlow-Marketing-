@@ -42,6 +42,23 @@ export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
     label: "Film cards",
   title: "Every frame, a thumbnail.",
   lead: "Film strips of stills; the frame you touch lifts and plays." },
+  { name: "tilt", hexes: SOFT, dark: false, layout: "side", atlas: true,
+    label: "3D tilt card", title: "Lean in.",
+    lead: "A card that tilts toward your pointer, with a moving glare." },
+  { name: "beams", hexes: ["#050813", "#2b6bff", "#7a3cff", "#ff4fa3",
+    "#ffd9a0"], dark: true, layout: "full", label: "Light beams",
+  title: "Light that lands.",
+  lead: "Beams fall across the dark and land in a glow." },
+  { name: "marquee", hexes: ["#0b0e1a", "#2b3fff", "#7a3cff", "#ff4fa3",
+    "#ffd9a0"], dark: true, layout: "full", atlas: true,
+  label: "3D marquee", title: "A wall in motion.",
+  lead: "Columns of cards slide in opposite directions in 3D." },
+  { name: "wobble", hexes: SOFT, dark: false, layout: "side", atlas: true,
+    label: "Wobble card", title: "Soft to the touch.",
+    lead: "The card ripples and drifts toward your pointer." },
+  { name: "carousel", hexes: SOFT, dark: false, layout: "band", atlas: true,
+    label: "Cards carousel", title: "One card at a time.",
+    lead: "A carousel that eases from card to card." },
 ];
 
 const CSS = `*{box-sizing:border-box;margin:0}
