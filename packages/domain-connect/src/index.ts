@@ -49,3 +49,15 @@ export { marketingPlainProblems } from "./plain";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
+export {
+  marketingKeptGuides, marketingGuideSentence, marketingNeedGuide,
+  MARKETING_GUIDE_ROUNDS, MARKETING_GUIDE_SENTENCES,
+} from "./guide-task";
+export type { NeedGuide } from "./guide-task";
+export { marketingGuideProblems } from "./guide-check";
+export type { GuidePage } from "./guide-check";
+export { marketingBuildGuide, MARKETING_GUIDE_ROLES } from "./guide-build";
+export type {
+  BuildGuideDeps, GuideArabicGate, GuideChecker, GuideDrafter,
+  GuideDrafterInput,
+} from "./guide-build";

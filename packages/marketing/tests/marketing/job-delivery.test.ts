@@ -125,6 +125,12 @@ describe("hosting, adjustments, approval, live check", () => {
   });
   it("an adjustment is recorded and opens one patch round", async () => {
     const w = await world();
+    const f = loadFixture("website-build");
+    const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+    await w.store.create(C, "document", { client: C, jobNumber: w.job,
+      envelope: { ...base, client: C, version: 40, status: "signed-off",
+        signOff: { by: "operations-manager", date: "2027-07-01" } },
+      body: f["body"] } as never);
     const a = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "Make the phone number larger");
     expect(a.ok && a.round).toBe(1);

@@ -1,0 +1,85 @@
+// Plants one fault at a time in the source, runs the tests that must
+// catch it, records what they said, and puts the file back. A fault
+// that no test catches is reported as MISSED and fails the script.
+// Run: node lab/w-adjust-guide/faults/run-faults.mjs
+import { spawnSync } from "node:child_process";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const M = "packages/marketing";
+const D = "packages/domain-connect";
+const CHAT = `${M}/tests/marketing/adjust-chat.test.ts`;
+const GUIDE = `${D}/tests/guide-build.test.ts`;
+const FAULTS = [
+  ["A1 a change is asked with no build", `${M}/src/marketing/services/job-adjust.ts`,
+    "if (built === 0)", "if (false as boolean)", M, CHAT],
+  ["A2 a change is asked after the client approved", `${M}/src/marketing/services/job-adjust.ts`,
+    "if (ap.ok && ap.records.length > 0)", "if (false as boolean)", M, CHAT],
+  ["A3 rounds are not limited", `${M}/src/marketing/services/job-adjust.ts`,
+    "if (all.length >= allowed)", "if (false as boolean)", M, CHAT],
+  ["A4 a confirmation with nothing said back is taken", `${M}/src/marketing/services/adjust-chat.ts`,
+    "if (t.confirmed === true && !pending) {", "if (false as boolean) {", M, CHAT],
+  ["A5 two requests in one confirmed message", `${M}/src/marketing/services/adjust-chat.ts`,
+    "if (t.confirmed === true) return \"one request for each confirmed \"", "if (false as boolean) return \"one request for each confirmed \"", M, CHAT],
+  ["A6 the request is not said back word for word", `${M}/src/marketing/services/adjust-chat.ts`,
+    "if (!say.toLowerCase().includes(r.toLowerCase())) {", "if (false as boolean) {", M, CHAT],
+  ["A7 the request is recorded when said back, not when confirmed", `${M}/src/marketing/services/adjust-chat.ts`,
+    "if (t.confirmed === true && st.pending) {", "if (t.request !== undefined) {", M, CHAT],
+  ["A8 the round is done without the reviewer's step", `${M}/src/marketing/services/job-adjust.ts`,
+    "  const rev = await marketingStartJobStep(env,\n    key(k, \"review\", MARKETING_BUILD_REVIEWER),\n    { kind: \"agent\", id: MARKETING_BUILD_REVIEWER }, \"sonnet\", 1);\n  return rev.ok ? marketingOk() : rev;",
+    "  return marketingOk();", M, CHAT],
+  ["A9 a reviewer who asks for changes still closes the round", `${M}/src/marketing/services/job-adjust.ts`,
+    "if (verdict !== \"approved\") return marketingOk({ backToClient: false });", "", M, CHAT],
+  ["G1 no task opens when the guide is refused", `${D}/src/guide-task.ts`,
+    "const put = await env.store.create(client, \"guide-task\", task);\n  if (!put.ok) return put;", "", D, GUIDE],
+  ["G2 a step with no cited page is accepted", `${D}/src/guide-check.ts`,
+    "if (g.sources[s.source] === undefined) {", "if (false as boolean) {", D, GUIDE],
+  ["G3 a page the agent did not read may be cited", `${D}/src/guide-check.ts`,
+    "else if (!page) out.push(", "else if (false as boolean) out.push(", D, GUIDE],
+  ["G4 an unchecked guide is served", `${D}/src/guide.ts`,
+    "if (!g.checked) return { ok: false,", "if (false as boolean) return { ok: false,", D, GUIDE],
+  ["G5 a step the checker is silent on counts as checked", `${D}/src/guide-build.ts`,
+    "return { id: s.id, ok: x?.ok === true,", "return { id: s.id, ok: x?.ok !== false,", D, GUIDE],
+  ["G6 three rounds, not two", `${D}/src/guide-task.ts`,
+    "MARKETING_GUIDE_ROUNDS = 2;", "MARKETING_GUIDE_ROUNDS = 3;", D, GUIDE],
+  ["G7 a guide the agent marks checked is accepted", `${D}/src/guide-check.ts`,
+    "if (g.checked) out.push(", "if (false as boolean) out.push(", D, GUIDE],
+  ["G8 the Arabic is served before the Arabic gate", `${D}/src/guide.ts`,
+    "if (lang === \"ar\" && g.built && g.arabicApproved !== true) {", "if (false as boolean) {", D, GUIDE],
+  ["G9 an unchecked task's draft is kept for the next client", `${D}/src/guide-task.ts`,
+    ".filter((g) => g.checked && g.built === true) as Guide[];", ".filter((g) => g.built === true) as Guide[];", D, GUIDE],
+];
+
+const run = (pkg, file) => spawnSync("npx", ["vitest", "run",
+  file.replace(`${pkg}/`, "")], { cwd: pkg, encoding: "utf8" });
+const tail = (r) => {
+  const t = `${r.stdout}${r.stderr}`;
+  const fails = [...t.matchAll(/ FAIL +(.+)/g)].map((m) => m[1]);
+  const sum = /Tests +([^\n]+)/.exec(t)?.[1] ?? "no summary";
+  return { sum, fails: [...new Set(fails)] };
+};
+
+const out = ["# Planted faults (w-adjust-guide)", "",
+  "Each fault is put in the source alone; the named test file is run; "
+  + "the fault is then removed.", ""];
+let missed = 0;
+for (const [name, file, from, to, pkg, test] of FAULTS) {
+  const orig = readFileSync(file, "utf8");
+  if (orig.split(from).length !== 2) {
+    out.push(`## ${name}`, "", `NOT PLANTED: pattern found ${
+      orig.split(from).length - 1} times`, ""); missed++; continue;
+  }
+  writeFileSync(file, orig.replace(from, to));
+  let r;
+  try { r = tail(run(pkg, test)); } finally { writeFileSync(file, orig); }
+  const caught = r.fails.length > 0;
+  if (!caught) missed++;
+  out.push(`## ${name}`, "", `file: ${file}`, `result with the fault: ${
+    r.sum}`, caught ? "CAUGHT by:" : "MISSED", ...r.fails.map((f) =>
+    `- ${f}`), "");
+}
+for (const [pkg, test] of [[M, CHAT], [D, GUIDE]]) {
+  out.push(`## Without any fault: ${test}`, "", tail(run(pkg, test)).sum, "");
+}
+writeFileSync("lab/w-adjust-guide/faults/faults.md", out.join("\n"));
+console.log(out.join("\n"));
+process.exit(missed ? 1 : 0);

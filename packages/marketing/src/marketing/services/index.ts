@@ -120,4 +120,6 @@ export * from "./job-folder";
 export * from "./council-index";
 export * from "./job-launch";
 export * from "./job-delivery";
+export * from "./job-adjust";
+export * from "./adjust-chat";
 export * from "./job-launch-gate";

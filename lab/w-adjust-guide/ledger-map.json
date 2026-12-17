@@ -1,0 +1,27 @@
+[
+  {
+    "id": "4lo-adjust",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/adjust-chat.test.ts",
+      "packages/marketing/tests/marketing/job-delivery.test.ts",
+      "apps/web/tests/job-delivery.test.ts",
+      "lab/w-adjust-guide/faults/faults.md",
+      "lab/w-adjust-guide/runs/adjust/chat-log.txt"
+    ],
+    "fix": "Merge into 4lo's entry; the make and review agents of a real change are not run live"
+  },
+  {
+    "id": "4mb-guide",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/guide-build.test.ts",
+      "apps/web/tests/job-delivery.test.ts",
+      "lab/w-adjust-guide/faults/faults.md",
+      "lab/w-adjust-guide/runs/guide-dynadot/summary.json"
+    ],
+    "fix": "Merge into 4mb's entry; Arabic is served only after marketingArabicApproved (w-arabic)"
+  }
+]

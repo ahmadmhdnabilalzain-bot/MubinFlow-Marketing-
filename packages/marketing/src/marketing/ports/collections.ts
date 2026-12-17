@@ -54,6 +54,7 @@ import {
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -226,6 +227,13 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
+  // The adjustment chat of a built site, and the guide tasks (LEDGER
+  // 4lo, 4mb). The guides kept for the next client sit under the
+  // operator's own client, one per provider, only once checked.
+  "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
+  "guide-task": def(MarketingGuideTask,
+    (r) => `${r.jobNumber}/${r.providerId}`),
+  "provider-guide": def(MarketingGuideDraft, (r) => r.id),
 } as const;
 
 /** The name of a collection. */

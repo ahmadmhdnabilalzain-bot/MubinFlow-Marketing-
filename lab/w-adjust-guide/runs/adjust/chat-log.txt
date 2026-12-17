@@ -1,0 +1,24 @@
+# Case 1: the client asks, then confirms
+
+CLIENT: Hello, the phone number in the header is a bit small on my phone. Can you make it bigger?
+AGENT: Hello, and thanks for flagging that. To confirm, I'll request this change: make the phone number in the website header larger so it's easier to read on mobile. Shall I go ahead?
+  rounds recorded: 0
+CLIENT: Yes, please go ahead.
+AGENT: Thank you, that's now requested: make the phone number in the website header larger so it's easier to read on mobile. You'll still have 3 rounds of change left after this one. We'll be in touch once it's ready for you to see.  [recorded round 1]
+  rounds recorded: 1
+
+step records: [["make","web-developer",1,false]]
+
+# Case 2: the client asks, then drops it
+
+CLIENT: Could you move the opening hours to the top of the page?
+AGENT: Happy to help! Just to confirm, I'll move the opening hours to the top of the page. Shall I go ahead?
+  rounds recorded: 0
+CLIENT: Actually no, leave it as it is.
+AGENT: No problem at all, I'll leave the opening hours exactly as they are. Nothing has been changed, and you still have 3 rounds of change left. Just tell me whenever you'd like something else adjusted.
+  rounds recorded: 0
+CLIENT: ok thanks
+AGENT: You're welcome! Everything stays as it is, and you still have 3 rounds of change left. Just message me whenever you'd like something adjusted.
+  rounds recorded: 0
+
+spend: {"calls":6,"costUsd":0.049579,"turns":12,"failed":0}

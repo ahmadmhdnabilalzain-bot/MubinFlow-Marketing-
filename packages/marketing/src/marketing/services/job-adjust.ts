@@ -1,0 +1,100 @@
+// The adjustments of a built website (LEDGER 4lo, 4lc): who may ask,
+// and the chain that follows an ask. Code holds the order: a change is
+// asked only on a built, not yet approved site, within the rounds the
+// order allows; the web developer makes it; the reviewer the roster
+// names for the build checks it; only then is the round done and the
+// changed build back with the client.
+import {
+  MARKETING_ARTIFACTS, type MarketingJobBy,
+} from "@payroll/contract";
+import { marketingOk, marketingRefuse, type MarketingAnswer }
+  from "../ports/common";
+import type { MarketingStoreOps } from "../ports/store";
+import {
+  marketingCloseStep, marketingStartJobStep, type MarketingJobEnv,
+  type MarketingStepKey,
+} from "./job";
+import { marketingDoneAdjustment } from "./job-launch";
+
+/** The rounds of change an order allows (LEDGER 4lo: "minor
+ * adjustments"). One place, so the form and the chat share it. */
+export const MARKETING_ADJUSTMENT_ROUNDS = 3;
+
+const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
+/** Who makes a build and who reviews it, from the roster. */
+export const MARKETING_BUILD_MAKER: string = BUILD?.producer
+  ?? "web-developer";
+export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
+  ?? "quality-reviewer";
+
+type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
+
+/** The refusal when a change may not be asked now, or null. */
+export async function marketingAdjustmentRefusal(s: MarketingStoreOps,
+  client: string, job: string, allowed = MARKETING_ADJUSTMENT_ROUNDS):
+  Promise<{ code: string; message: string } | null> {
+  const docs = await s.list(client, "document", (d) => d.jobNumber === job
+    && d.envelope.artifact === "website-build");
+  const built = docs.ok ? docs.records.reduce((m, d) =>
+    Math.max(m, d.record.envelope.version), 0) : 0;
+  if (built === 0) return { code: "no-build",
+    message: "there is no build to change yet" };
+  const ap = await s.list(client, "job-approval",
+    (x) => x.jobNumber === job && x.version === built);
+  if (ap.ok && ap.records.length > 0) return { code: "approved",
+    message: "the client has approved this version; no more changes" };
+  const rounds = await s.list(client, "job-adjustment",
+    (x) => x.jobNumber === job);
+  const all = rounds.ok ? rounds.records : [];
+  if (all.some((r) => !r.record.done)) return { code: "round-open",
+    message: "the last change is not done yet" };
+  if (all.length >= allowed) return { code: "rounds-used",
+    message: `the order allows ${allowed} rounds of change and all are `
+      + "used" };
+  return null;
+}
+
+type K = { client: string; job: string; round: number };
+const key = (k: K, kind: "make" | "review", role: string):
+MarketingStepKey => ({ client: k.client, job: k.job,
+  artifact: "website-build", kind, role, round: k.round });
+
+/** The web developer has made the round's change: its make step closes
+ * and the reviewer's step opens. The round stays open: it is done only
+ * when the reviewer approves. */
+export async function marketingAdjustmentMade(env: MarketingJobEnv,
+  k: K, by: MarketingJobBy, change: string): A {
+  if (by.kind !== "agent" || by.id !== MARKETING_BUILD_MAKER) {
+    return marketingRefuse("not-the-maker",
+      `only the ${MARKETING_BUILD_MAKER} makes the change`);
+  }
+  if (change.trim() === "") {
+    return marketingRefuse("no-change", "say what was changed");
+  }
+  const made = await marketingCloseStep(env,
+    key(k, "make", MARKETING_BUILD_MAKER), by, "approved");
+  if (!made.ok) return made;
+  const rev = await marketingStartJobStep(env,
+    key(k, "review", MARKETING_BUILD_REVIEWER),
+    { kind: "agent", id: MARKETING_BUILD_REVIEWER }, "sonnet", 1);
+  return rev.ok ? marketingOk() : rev;
+}
+
+/** The reviewer's verdict on the change. Approved: the round is done
+ * with the change on record, and the build goes back to the client.
+ * Otherwise the round stays open. */
+export async function marketingAdjustmentReviewed(env: MarketingJobEnv,
+  k: K, by: MarketingJobBy, verdict: "approved" | "changes-asked",
+  change: string): A<{ backToClient: boolean }> {
+  if (by.kind !== "agent" || by.id !== MARKETING_BUILD_REVIEWER) {
+    return marketingRefuse("not-the-reviewer",
+      `only the ${MARKETING_BUILD_REVIEWER} reviews the change`);
+  }
+  const closed = await marketingCloseStep(env,
+    key(k, "review", MARKETING_BUILD_REVIEWER), by, verdict);
+  if (!closed.ok) return closed;
+  if (verdict !== "approved") return marketingOk({ backToClient: false });
+  const done = await marketingDoneAdjustment(env, by,
+    { client: k.client, jobNumber: k.job, round: k.round }, change);
+  return done.ok ? marketingOk({ backToClient: true }) : done;
+}
