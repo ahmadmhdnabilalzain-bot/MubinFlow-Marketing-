@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/ui/badge";
 import { Tile } from "../../components/client/tile";
+import { Backdrop } from "../../components/ui/art";
 import { Ring } from "../../components/client/ring";
 import { pieceUrl } from "../../components/client/piece-frame";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
@@ -39,25 +40,27 @@ export default async function ClientHome() {
     .find((m) => !/\.(mp4|webm)$/i.test(m)) : undefined;
   return <div className="stagger grid gap-4 sm:gap-5">
     <section className={"surface-deep grid items-center gap-8 p-6 "
-      + "sm:p-10 md:grid-cols-[1.25fr_1fr]"}>
+      + "sm:p-14 md:grid-cols-[1.2fr_1fr]"}>
+      <Backdrop />
       <div>
         <p className={"flex items-center gap-1.5 text-sm font-medium "
           + "text-deep-glow"}>
           <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-        <h1 className="display mt-3 text-[2.5rem] sm:text-6xl">{t("title")}</h1>
-        <p className="mt-3 max-w-md text-deep-mute sm:text-lg">
+        <h1 className="display mt-3 text-[2.75rem] sm:text-7xl">
+          {t("title")}</h1>
+        <p className="mt-3 max-w-md text-deep-mute sm:text-xl">
           {waiting + open === 0 ? t("clear") : t("lead")}</p>
         <dl className="mt-7 flex flex-wrap gap-3">
           <Link href="/client/waiting" data-testid="tile-waiting" className={
-            "press rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15 "
+            "press rounded-3xl bg-white/10 px-5 py-4 ring-1 ring-white/15 "
             + "hover:bg-white/15"}>
-            <dd className="display text-3xl figure">{n(waiting)}</dd>
+            <dd className="display text-5xl figure">{n(waiting)}</dd>
             <dt className="text-sm text-deep-mute">{t("waiting")}</dt></Link>
           <Link href="/client/questions" data-testid="tile-questions"
-            className={"press rounded-2xl bg-white/10 px-4 py-3 ring-1 "
+            className={"press rounded-3xl bg-white/10 px-5 py-4 ring-1 "
               + "ring-white/15 hover:bg-white/15"}>
             <dd data-testid="questions-count"
-              className="display text-3xl figure">{n(open)}</dd>
+              className="display text-5xl figure">{n(open)}</dd>
             <dt className="text-sm text-deep-mute">{t("questions")}</dt></Link>
         </dl>
         {waiting > 0 ? <Link href="/client/waiting" className={
@@ -69,7 +72,8 @@ export default async function ClientHome() {
       </div>
       {cover && next && next.type === "piece" ? <Link
         href="/client/waiting" aria-label={t("nextUp")}
-        className="group relative mx-auto block w-full max-w-[17rem]">
+        className={"group relative mx-auto block w-full max-w-[13rem] "
+          + "sm:max-w-[20rem]"}>
         <span aria-hidden className={
           "absolute inset-0 rotate-6 rounded-3xl bg-white/10 ring-1 "
           + "ring-white/15"} />

@@ -25,7 +25,8 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
       const last = p.marks.filter((m) => m.state === "read").at(-1);
       const j = p.judgement;
       return <li key={p.post}><Card className="p-4" data-testid="post">
-        <p className="font-medium">{p.title || t(`kind.${p.kind}`)}</p>
+        <p dir="auto" className="font-medium">
+          {p.title || t(`kind.${p.kind}`)}</p>
         <p className="text-xs text-ink-2">{t(`platform.${p.platform}`)}
           {" · "}{dateTime(locale, p.postedAt)}</p>
         <dl className="mt-3 grid grid-cols-2 gap-2 text-center">

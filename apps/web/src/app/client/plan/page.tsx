@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
+import { Backdrop } from "../../../components/ui/art";
 import { Badge } from "../../../components/ui/badge";
 import { Card, PageHead } from "../../../components/ui/card";
 import { Money } from "../../../components/ui/money";
@@ -32,7 +33,7 @@ export default async function Plan() {
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
     <PageHead title={t("title")} lead={t("lead")} />
-    <Card deep data-testid="chosen">
+    <Card deep data-testid="chosen"><Backdrop />
       {order ? <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]
         md:items-center">
         <div>

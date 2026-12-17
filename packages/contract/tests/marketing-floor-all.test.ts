@@ -295,3 +295,19 @@ describe("org/visual-evidence.json, as the lead filed it", () => {
       .toBe(marketingReferencesOf("card-page").length);
   });
 });
+
+describe("the client app's screens are judged on the app set", () => {
+  it("app-screen has its group, its fifteen aspects and its pictures", () => {
+    const refs = marketingReferencesOf("app-screen");
+    expect(refs.length).toBeGreaterThanOrEqual(7);
+    expect(refs.every((r) => r.group === "app")).toBe(true);
+    expect(marketingAspectsOf("app-screen")).toHaveLength(15);
+    const ev = marketingVisualEvidenceOf(org("visual-evidence.json"));
+    for (const r of refs) {
+      expect(ev[r.id]?.length, `${r.id} has pictures`).toBeGreaterThan(0);
+      for (const a of marketingAspectsOf("app-screen")) {
+        expect(ev[r.id]?.aspects?.[a], `${r.id} ${a}`).toBeDefined();
+      }
+    }
+  });
+});

@@ -48,7 +48,7 @@ export async function NoteView({ note }: { note: FiguresView["note"] }) {
           <Badge>{t(`learning.${f.strength}`)}</Badge>
           <span className="text-xs text-ink-2">{t("learning.rests",
             { n: f.posts })}</span></div>
-        <p className="mt-1 text-sm">{f.says}</p></li>)}
+        <p dir="auto" className="mt-1 text-sm">{f.says}</p></li>)}
     </ul></Card>;
 }
 
@@ -70,11 +70,12 @@ export async function AlarmsView({ alarms, operator }:
           {dateTime(locale, a.raisedAt)}</span>
         {operator && a.escalated ? <Badge tone="bad">
           {t("alarms.escalated")}</Badge> : null}</div>
-      <p className="mt-2 text-sm">{a.words}</p>
+      <p dir="auto" className="mt-2 text-sm">{a.words}</p>
       <p className="mt-2 text-sm text-ink-2"><strong>
-        {t("alarms.doing")}: </strong>{a.answer
+        {t("alarms.doing")}: </strong><span dir="auto">{a.answer
         ? `${t(`alarms.${a.answer.kind}`)}: ${a.answer.words}`
-        : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}</p>
+        : t("alarms.waiting", { by: dateTime(locale, a.answerBy) })}
+      </span></p>
       {operator && a.figures ? <p lang="en" dir="ltr"
         className="mt-1 text-xs text-ink-2">{a.figures}</p> : null}
     </Card></li>)}</ul>;

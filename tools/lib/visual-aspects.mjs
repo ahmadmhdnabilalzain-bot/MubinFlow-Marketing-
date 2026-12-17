@@ -6,7 +6,7 @@ import fs from 'node:fs';
 export const ASPECTS = ['copy', 'imagery', 'type', 'colour', 'layout',
   'motion', 'icons', 'texture', 'templates', 'menus', 'interaction',
   'forms', 'arabic', 'speed', 'phone'];
-export const CATEGORIES = ['website', 'seo', 'brand', 'social'];
+export const CATEGORIES = ['website', 'seo', 'brand', 'social', 'app'];
 const IMG = /\.(webp|jpe?g|png)$/i;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const exists = (p) => fs.existsSync(p);
@@ -76,7 +76,7 @@ export function referenceProblems(id, ref, ex = exists) {
   const at = `reference ${id}`;
   const out = [];
   if (!CATEGORIES.includes(ref.category)) {
-    out.push(`${at}: category ${ref.category} is not one of the four`);
+    out.push(`${at}: category ${ref.category} is not a known category`);
   }
   if (ref.notSeen !== undefined) {
     if (!text(ref.notSeen).trim()) out.push(`${at}: notSeen has no reason`);

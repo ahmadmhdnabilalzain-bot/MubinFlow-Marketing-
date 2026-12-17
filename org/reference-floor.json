@@ -8,7 +8,7 @@
  ],
  "ledger": ["4nt", "4mg", "4ns"],
  "kinds": ["page", "concept", "logo", "kit", "card-page", "post",
-  "story", "ad", "report", "deck", "guide", "email"],
+  "story", "ad", "report", "deck", "guide", "email", "app-screen"],
  "unreachable": [],
  "artifacts": {
   "website-concept-pictures": "concept",
@@ -27,6 +27,9 @@
   "lifecycle-report": "report"
  },
  "aspects": {
+  "app-screen": ["copy", "imagery", "type", "colour", "layout",
+   "motion", "icons", "texture", "templates", "menus", "interaction",
+   "forms", "arabic", "speed", "phone"],
   "page": ["copy", "imagery", "type", "colour", "layout", "motion",
    "icons", "texture", "menus", "interaction", "forms", "arabic", "speed",
    "phone"],
@@ -194,6 +197,19 @@
    {"id": "ogilvy", "url": "https://ogilvy.com"},
    {"id": "edelman", "url": "https://edelman.com"}
   ]
- }
+ },
+ {"id": "app", "kinds": ["app-screen"],
+  "source": "lab/w-app-design/register-refs.mjs",
+  "references": [
+   {"id": "app-linear", "url": "https://linear.app"},
+   {"id": "app-stripe", "url": "https://stripe.com"},
+   {"id": "app-notion", "url": "https://www.notion.com"},
+   {"id": "app-vercel", "url": "https://vercel.com"},
+   {"id": "app-mercury", "url": "https://mercury.com"},
+   {"id": "app-arc", "url": "https://arc.net"},
+   {"id": "app-framer", "url": "https://www.framer.com"},
+   {"id": "app-feedbird", "url": "https://feedbird.com"},
+   {"id": "app-99dollarsocial", "url": "https://99dollarsocial.com"}
+  ]}
  ]
 }

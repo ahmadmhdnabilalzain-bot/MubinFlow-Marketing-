@@ -12,7 +12,7 @@ export async function Shell({ seat, home, children, wide, nav, actions }: {
   seat: Seat; home: string; children: React.ReactNode; wide?: boolean;
   nav?: React.ReactNode; actions?: React.ReactNode }) {
   const t = await getTranslations("shell");
-  const frame = `mx-auto px-4 sm:px-6 ${wide ? "max-w-7xl" : "max-w-5xl"}`;
+  const frame = `mx-auto px-4 sm:px-6 ${wide ? "max-w-7xl" : "max-w-6xl"}`;
   const initial = [...seat.signer.name][0] ?? "M";
   return <div className="min-h-dvh">
     <header className="sticky top-0 z-30 pt-2 sm:pt-3">

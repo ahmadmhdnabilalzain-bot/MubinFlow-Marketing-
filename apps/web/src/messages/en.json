@@ -604,6 +604,7 @@
         "piece": "{present} on {platform}",
         "pieceSeconds": "{present} on {platform}, {n} seconds",
         "boosting": "Boosting of published pieces",
+        "seoGeo": "SEO, GEO, AEO, AIO and SXO",
         "study": "Study of your business and its recommendation"
       }
     },

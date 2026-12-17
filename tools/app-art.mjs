@@ -2,7 +2,7 @@
 // our own pictures from Nano Banana 3 through the metered gateway
 // (job INT-app-art, a runaway guard only). Files go to
 // lab/w-app-visual-2/art/NN.jpg. Needs ffmpeg.
-//   node --import tsx tools/app-art.mjs [--redo]
+//   node --import tsx tools/app-art.mjs [--redo] [--ui]
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -27,12 +27,18 @@ export const SUBJECTS = [
   + 'plate, marble counter.',
 ];
 
-async function make(i, withUsage, gatedFetch, nb3Body, nb3Images) {
-  const body = nb3Body({ prompt: SUBJECTS[i] + TAIL, refs: [],
+const nameOf = (set, i) => set.names ? set.names[i]
+  : String(i + 1).padStart(2, '0');
+
+async function make(i, withUsage, gatedFetch, nb3Body, nb3Images,
+  set = FOOD) {
+  const OUT = set.out;
+  const body = nb3Body({ prompt: set.subjects[i] + set.tail, refs: [],
     ratio: '1:1', tier: '1K', thinking: 'minimal' });
   const r = await withUsage({ job: 'INT-app-art', step: 'app-art',
     role: 'media-generation' }, () => gatedFetch(RELAY, { method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json',
+      'x-goog-api-key': 'proxy-injected' },
     body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`art ${i + 1}: ${r.status} `
     + `${(await r.text()).slice(0, 200)}`);
@@ -42,14 +48,30 @@ async function make(i, withUsage, gatedFetch, nb3Body, nb3Images) {
   fs.writeFileSync(raw, Buffer.from(img.bytes));
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', raw, '-vf',
     'scale=640:-2', '-q:v', '4', path.join(OUT,
-      `${String(i + 1).padStart(2, '0')}.jpg`)], { stdio: 'inherit' });
+      `${nameOf(set, i)}.jpg`)], { stdio: 'inherit' });
   fs.rmSync(raw);
 }
 
+/** The app's own interface pictures (home hero when nothing waits,
+ * empty states): apps/web/src/app/art. `--ui` makes these. */
+export const UI = { out: path.join(root, 'apps/web/src/app/art'),
+  names: ['silk', 'cup', 'paper'],
+  tail: ' Wide 4:3 image, soft natural light, calm and premium, no text, '
+    + 'no letters, no logos, no people, no watermark.',
+  subjects: [
+    'Abstract silk folds in deep teal and warm sand with a thin gold '
+    + 'edge light, smooth gradients, studio photograph.',
+    'A single blue ceramic cup and a small sprig of olive on a pale '
+    + 'sand-coloured stone shelf, window light, quiet still life.',
+    'Soft layered paper shapes in teal, cream and amber, gentle '
+    + 'shadows, minimal tabletop composition.'] };
+const FOOD = { out: OUT, tail: TAIL, subjects: SUBJECTS };
+
 export async function main(argv) {
+  const set = argv.includes('--ui') ? UI : FOOD;
   await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-app-visual-2/jobs');
-  fs.mkdirSync(OUT, { recursive: true });
+  fs.mkdirSync(set.out, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
     'INT-app-art');
   const { writeCap, withUsage, gatedFetch } = await import(
@@ -59,10 +81,10 @@ export async function main(argv) {
     '../packages/media-gen/src/google-current-image.ts');
   const { nb3Images } = await import(
     '../packages/media-gen/src/google-current-out.ts');
-  for (let i = 0; i < SUBJECTS.length; i++) {
-    const f = path.join(OUT, `${String(i + 1).padStart(2, '0')}.jpg`);
+  for (let i = 0; i < set.subjects.length; i++) {
+    const f = path.join(set.out, `${nameOf(set, i)}.jpg`);
     if (fs.existsSync(f) && !argv.includes('--redo')) continue;
-    await make(i, withUsage, gatedFetch, nb3Body, nb3Images);
+    await make(i, withUsage, gatedFetch, nb3Body, nb3Images, set);
     console.log(`art ${i + 1} written`);
   }
 }
