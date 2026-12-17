@@ -13,21 +13,23 @@
   {
     "id": "4cm",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/enterprise-readiness.md",
-      "docs/briefs/production-quality.md"
-    ],
-    "fix": "lint judge rubrics"
+      "tools/rules-u05.test.mjs: 4cm"
+    ]
   },
   {
     "id": "4cn",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/assessment/production/test-plan.md"
+      "tools/rules-u05.test.mjs: 4cn",
+      "tools/rules-u05.test.mjs: 4cn"
     ],
-    "fix": "test-client allow-list"
+    "fix": [
+      "Allow-list: INT jobs and C-0001 only; one 1-character",
+      "lab voice line of 2026-12-16 is listed apart."
+    ]
   },
   {
     "id": "4co",
@@ -41,52 +43,42 @@
   {
     "id": "4cp",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/benchmarks/routes/README-gc1.md",
-      "docs/briefs/benchmarks.md",
-      "skills/taste/SKILL.md"
-    ],
-    "fix": "test taste pack is cited"
+      "tools/rules-u05.test.mjs: 4cp"
+    ]
   },
   {
     "id": "4cq",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md",
-      "docs/benchmarks/routes/a1-named-real-people.md"
-    ],
-    "fix": "launch switch tied to routes"
+      "tools/rules-u05.test.mjs: 4cq"
+    ]
   },
   {
     "id": "4cr",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/benchmarks.md",
-      "docs/benchmarks/2pdesigners-pieces-1.md"
-    ],
-    "fix": "check report per post"
+      "tools/rules-u05.test.mjs: 4cr"
+    ]
   },
   {
     "id": "4cs",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/quality-reviewer/checklists/set-consistency.md"
-    ],
-    "fix": "pin line in a test"
+      "tools/rules-u05.test.mjs: 4cs"
+    ]
   },
   {
     "id": "4ct",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/benchmarks/routes/README-gc1.md",
-      "docs/briefs/benchmarks.md"
-    ],
-    "fix": "check reports exist"
+      "tools/rules-u05.test.mjs: 4ct"
+    ]
   },
   {
     "id": "4cu",
@@ -99,12 +91,15 @@
   {
     "id": "4cv",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/benchmarks/routes/README-gc2.md",
-      "docs/briefs/benchmarks.md"
+      "tools/rules-u05.test.mjs: 4cv"
     ],
-    "fix": "check field coverage"
+    "fix": [
+      "Held as a ratchet: 10 of 13 fields still have no study",
+      "listed in the test; fails if a field is added unlisted",
+      "or the uncovered count rises."
+    ]
   },
   {
     "id": "4cw",
@@ -128,12 +123,11 @@
   {
     "id": "4cy",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md",
-      "docs/briefs/gap-routes.md"
-    ],
-    "fix": "proof spend ceiling"
+      "tools/rules-u05.test.mjs: 4cy",
+      "tools/rules-u05.test.mjs: 4cy"
+    ]
   },
   {
     "id": "4cz",

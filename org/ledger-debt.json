@@ -488,20 +488,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4bu",
-  "grade": "partial",
-  "unit": "U05",
-  "plan": [
-   "Apify is gone and ScrapeCreators is tested. Nothing blocks its",
-   "return: add Apify to a dependency deny check."
-  ],
-  "files": [
-   "packages/public-provider/tests/provider.test.ts",
-   "packages/public-provider/src/endpoints.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4bv",
   "grade": "partial",
   "unit": "U03",
@@ -514,19 +500,6 @@
    "packages/edit/tests/blender.test.ts",
    "packages/edit-remote/tests/remote.test.ts",
    "packages/media-studio/tests/shot-runpod.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4bw",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "No .claude/settings.json exists. Add a PreToolUse hook that blocks",
-   "lead edits outside LEDGER, HANDOVER and briefs."
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -599,119 +572,11 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4cm",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "lint judge rubrics"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cn",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "test-client allow-list"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4co",
   "grade": "text only",
   "unit": "U05",
   "plan": [
    "none (lead conduct)"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cp",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "test taste pack is cited"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cq",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "launch switch tied to routes"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cr",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check report per post"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cs",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "pin line in a test"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4ct",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check reports exist"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cv",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "check field coverage"
-  ],
-  "files": [
-   "tools/rules-u05.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4cy",
-  "grade": "text only",
-  "unit": "U05",
-  "plan": [
-   "proof spend ceiling"
   ],
   "files": [
    "tools/rules-u05.test.mjs"

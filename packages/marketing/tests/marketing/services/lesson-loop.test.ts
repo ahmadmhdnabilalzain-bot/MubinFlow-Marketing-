@@ -97,6 +97,19 @@ describe("proposing and deciding", () => {
       expect(x.lessons.list(CLIENT)).toHaveLength(1);
       expect(x.lessons.list(CLIENT)[0]!.also).toEqual(["strategy-v2-p3"]);
     });
+  it("logs each correction against the agent it corrects (4cg)",
+    async () => {
+      const x = await rig();
+      const id = await approved(x);
+      const mine = x.lessons.list(CLIENT).filter((l) =>
+        l.roles.includes("marketing-strategist" as never));
+      expect(mine.map((l) => l.id)).toEqual([id]);
+      expect(mine[0]).toMatchObject({ proposedBy: "creative-director",
+        client: CLIENT });
+      const other = x.lessons.list(CLIENT).filter((l) =>
+        l.roles.includes("copywriter" as never));
+      expect(other).toEqual([]);
+    });
   it("refuses an unknown role or artifact", async () => {
     const x = await rig();
     const h = await x.as("creative-director", "review");
