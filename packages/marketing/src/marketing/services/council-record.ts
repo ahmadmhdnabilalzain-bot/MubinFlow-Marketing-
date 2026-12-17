@@ -19,11 +19,6 @@ export function marketingCouncilRecordBody(run: MarketingCouncilRun):
   if (run.status !== "accepted") {
     throw new Error(`the council was refused: ${run.refusedWhy ?? "no why"}`);
   }
-  const bare = run.picks.find((p) => p.backers.length === 0);
-  if (bare !== undefined) {
-    throw new Error(`${bare.draft.id} is a refill: no review backed it, and `
-      + "the council record needs a backer other than its drafter");
-  }
   const vendors = new Set(run.seats.map((s) => vendorOf(s.vendor)));
   const id = (n: number) => `council-${n + 1}`;
   return MarketingCouncilRecordBody.parse({

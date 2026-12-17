@@ -59,6 +59,8 @@ export type Script = {
   /** On a family brief: the concepts (1 to 5) the judge says are out
    * of scope, by call. */
   outOfScope?: (call: number) => number[];
+  /** The refill drafts (R1, R2...) this member backs; the rest it rejects. */
+  refillBacks?: (labels: string[]) => string[];
   noCore?: boolean; logo?: string; palette?: string[]; screens?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
@@ -138,6 +140,15 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
   if (a.phase === "draft") return JSON.stringify({ concepts:
     [1, 2].map((n) => concept(id, n, s, given(a.prompt),
       dealtScreens(a.prompt))) });
+  if (a.phase === "review" && a.prompt.includes("Refill review")) {
+    const from = a.prompt.indexOf("[DATA refill drafts");
+    const all = [...new Set([...a.prompt.slice(from, a.prompt.indexOf(
+      "[END DATA]", from)).matchAll(/"label": "(R\d+)"/g)]
+      .map((m) => m[1]!))];
+    const yes = (s.refillBacks ?? ((x) => x))(all);
+    return JSON.stringify({ verdicts: all.map((label) => ({ label,
+      backs: yes.includes(label), why: "scripted" })) });
+  }
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),

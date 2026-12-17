@@ -171,19 +171,26 @@ export function draftPrompt(i: MarketingCouncilInput,
     .join("\n");
 }
 
-/** A draft as the reviewers see it: a neutral label, no drafter. */
-export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
-  draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
-  const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
-    ({ label, ...c }));
-  const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
-  const core = reads ? data("website knowledge core: where to read it",
+/** The core as a reviewer sees it: the never list and the cited items. */
+function reviewCore(i: MarketingCouncilInput, drafts: MarketingCouncilDraft[],
+  reads: boolean): string {
+  const cited = [...new Set(drafts.flatMap((x) => x.cites))];
+  return reads ? data("website knowledge core: where to read it",
     `${coreManifest(i)}\nThe drafts cite: ${cited.join(", ")}.`)
     : data(`website knowledge core, id ${coreId(i)}: the never list `
       + "whole, then the items the drafts cite", [coreNeverText(i.core),
       coreItemsText(i.core, cited)].join("\n"));
-  return [core, "",
-    data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
+}
+
+const hidden = (shown: { label: string; draft: MarketingCouncilDraft }[]) =>
+  shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
+    ({ label, ...c }));
+
+/** A draft as the reviewers see it: a neutral label, no drafter. */
+export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
+  draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
+  return [reviewCore(i, shown.map((x) => x.draft), reads), "",
+    data("drafts, drafter hidden", JSON.stringify(hidden(shown), null, 1)),
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
@@ -191,6 +198,18 @@ export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
     "idea or belief), no screen in more than two. Answer",
     `{"backs": [${backs} labels], "comment": a paragraph of at most`,
     "80 words}."].join("\n");
+}
+
+/** The review of refill drafts only: each is backed or rejected. */
+export function refillReviewPrompt(i: MarketingCouncilInput, shown: {
+  label: string; draft: MarketingCouncilDraft }[], reads = false): string {
+  return [reviewCore(i, shown.map((x) => x.draft), reads), "",
+    data("refill drafts, drafter hidden", JSON.stringify(hidden(shown),
+      null, 1)), "", "Refill review. These drafts replace ones the judge of",
+  "distinctness dropped. Back each that is a whole design, right for the",
+  "client, bold, and different from the others shown; reject the rest.",
+  'Answer {"verdicts": [{"label": "R1", "backs": true, "why": "one',
+  'line"}]} with exactly one entry for each label shown.'].join("\n");
 }
 
 const Notes = MarketingCouncilNote.omit({ member: true }).strip()
@@ -201,6 +220,8 @@ const Concepts = z.object({ concepts: z.array(
 const Refill = z.object({ concepts: z.array(
   MarketingCouncilConceptBody.strip()).min(1)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
+const Verdicts = z.object({ verdicts: z.array(z.object({ label: z.string(),
+  backs: z.boolean(), why: marketingData(300) })) });
 const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
@@ -240,4 +261,13 @@ export const readConcepts = (text: string): Body[] =>
   read(Concepts, text).concepts;
 export const readRefill = (text: string): Body[] =>
   read(Refill, text).concepts;
+/** The verdicts on the refill drafts shown: one for each label. */
+export function readVerdicts(text: string, labels: readonly string[]) {
+  const v = read(Verdicts, text).verdicts;
+  if (v.length !== labels.length
+    || !labels.every((l) => v.some((x) => x.label === l))) {
+    throw new Error("the verdicts are not one for each draft shown");
+  }
+  return v;
+}
 export const readBacks = (text: string) => read(Backs, text);

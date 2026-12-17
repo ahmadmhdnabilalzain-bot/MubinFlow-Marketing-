@@ -7,10 +7,12 @@ import {
   MARKETING_COUNCIL_PICKS, MARKETING_COUNCIL_REFILLS_MAX,
   MARKETING_SCREEN_MAX, type MarketingBrandKept, type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
-  type MarketingCouncilRefill,
+  type MarketingCouncilRefill, type MarketingCouncilReview,
 } from "@payroll/contract";
 import { choose, slotProblems, type Ranked } from "./council-gates";
-import { COUNCIL_SYSTEM, draftPrompt, readRefill } from "./council-prompts";
+import {
+  COUNCIL_SYSTEM, draftPrompt, readRefill, readVerdicts, refillReviewPrompt,
+} from "./council-prompts";
 import { each, type CouncilRun } from "./council-round";
 
 /** The part of the run's work a refill reads and adds to. */
@@ -18,6 +20,7 @@ export type Held = { notes: MarketingCouncilNote[];
   drafts: MarketingCouncilDraft[];
   dropped: { id: string; drafter: string; why: string }[];
   refills: MarketingCouncilRefill[];
+  reviews: MarketingCouncilReview[];
   distinct?: { rounds: { why: string;
     scope?: { holds: boolean; why: string }[] | undefined }[] } | undefined };
 
@@ -86,7 +89,7 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
       mine.map((n) => statements[n] as string),
       mine.map((n) => pools[n] ?? []), avoid);
   }, (_m, a) => readRefill(a.text), [...slots.keys()]);
-  const held: string[] = [];
+  const fresh: Ranked[] = [];
   for (const { member, value } of got) {
     const mine = slots.get(member.id) ?? [];
     value.forEach((d, n) => {
@@ -96,17 +99,60 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
         : statements[at], at === undefined ? [] : pools[at] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
         why: why.join("; ").slice(0, 600) });
-      else {
-        const draft = { ...d, id, drafter: member.id };
-        w.drafts.push(draft);
-        all.push({ draft, backers: [], score: 0 });
-        held.push(id);
-      }
+      else fresh.push({ draft: { ...d, id, drafter: member.id },
+        backers: [], score: 0 });
     });
   }
-  w.refills.push({ round, asked: [...slots.keys()], drafts: held, avoid });
   c.check(`refill round ${round}`);
+  const backed = await reviewed(c, fresh, round);
+  backed.forEach((x) => w.drafts.push(x.draft));
+  all.push(...backed);
+  refillsLast(all, new Set(w.refills.flatMap((f) => f.drafts)
+    .concat(backed.map((x) => x.draft.id))));
+  w.refills.push({ round, asked: [...slots.keys()],
+    drafts: backed.map((x) => x.draft.id), avoid });
   return true;
+}
+
+/** Puts the refills after the drafts of the main review, the most
+ * backed first; the order of the rest is kept. */
+function refillsLast(all: Ranked[], refills: ReadonlySet<string>): void {
+  const is = (x: Ranked) => refills.has(x.draft.id);
+  all.splice(0, all.length, ...all.filter((x) => !is(x)),
+    ...all.filter(is).sort((a, b) => b.backers.length - a.backers.length));
+}
+
+/** The refill drafts, reviewed by the seats that did not draft them:
+ * each is backed or rejected with a line why. A draft nobody backs is
+ * dropped. Returns the backed ones, with their backers. */
+async function reviewed(c: Refilling, fresh: Ranked[], round: number):
+  Promise<Ranked[]> {
+  const { r, i, w } = c;
+  if (fresh.length === 0) return [];
+  const shown = shuffled(fresh, r.rng).map((x, n) =>
+    ({ label: `R${n + 1}`, entry: x, draft: x.draft }));
+  const by = new Map(shown.map((s) => [s.label, s.entry]));
+  const others = (id: string) => shown.filter((s) => s.draft.drafter !== id);
+  const got = await each(r, "review", COUNCIL_SYSTEM, (m) =>
+    refillReviewPrompt(i, others(m.id), m.readsPacks === true),
+  (m, a) => readVerdicts(a.text, others(m.id).map((s) => s.label)),
+  r.members.filter((m) => others(m.id).length > 0).map((m) => m.id));
+  for (const { member, value } of got) {
+    const backs = value.filter((v) => v.backs);
+    backs.forEach((v) => {
+      const e = by.get(v.label) as Ranked;
+      e.backers.push(member.id);
+      e.score += 1;
+    });
+    w.reviews.push({ member: member.id, backs: backs.map((v) =>
+      (by.get(v.label) as Ranked).draft.id), comment: value.map((v) =>
+      `${v.label}: ${v.why}`).join("; ").slice(0, 1500) });
+  }
+  c.check(`refill review ${round}`);
+  fresh.filter((x) => x.backers.length === 0).forEach((x) =>
+    w.dropped.push({ id: x.draft.id, drafter: x.draft.drafter,
+      why: "no seat backed it in the refill review" }));
+  return fresh.filter((x) => x.backers.length > 0);
 }
 
 /** The five from the unbanned drafts, refilling (at most twice) while

@@ -283,9 +283,8 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
       out.push(`${s.id} read no file of the ${MARKETING_COUNCIL_PACK} pack`);
     }
   }
-  const refilled = new Set(r.refills?.flatMap((f) => f.drafts));
   for (const p of r.picks) {
-    if (p.backers.length === 0 && !refilled.has(p.draft.id)) {
+    if (p.backers.length === 0) {
       out.push(`${p.draft.id} has no backer besides its drafter`);
     }
   }

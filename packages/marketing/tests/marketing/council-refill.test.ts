@@ -39,7 +39,10 @@ describe("a refill instead of a refusal", () => {
       expect(asks(m)).toHaveLength(1);
       expect(r.picks).toHaveLength(5);
       expect(r.picks.at(-1)!.draft.id).toBe(f!.drafts[0]);
-      expect(r.picks.at(-1)!.backers).toEqual([]);
+      const last = r.picks.at(-1)!;
+      expect(last.backers.length).toBeGreaterThan(0);
+      expect(last.backers).not.toContain(last.draft.drafter);
+      expect(r.picks.every((p) => p.backers.length > 0)).toBe(true);
       expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
     });
   it("tells the seat what the judge said and which ideas are banned",
@@ -127,20 +130,67 @@ describe("a refill instead of a refusal", () => {
     expect(r.status).toBe("accepted");
     expect(r.refills).toBeUndefined();
   });
-  it("says plainly that the council record cannot take a refill pick",
+  it("files a refill pick in the council record, with its backers",
     async () => {
       resetJudge();
       const r = await go(input, three({ same: (n) => n === 0 ? BANS_TWO()
         : [] }));
-      expect(() => marketingCouncilRecordBody(r)).toThrow(/is a refill/);
+      const body = marketingCouncilRecordBody(r);
+      expect(body.five).toHaveLength(5);
+      expect(body.drafts.at(-1)!.backedBy.length).toBeGreaterThan(0);
     });
-  it("refuses a record with an unbacked pick that no refill made",
+  it("asks only the seats that did not draft a refill to review it",
     async () => {
       resetJudge();
-      const r = await go(input, three({ same: (n) => n === 0 ? BANS_TWO()
-        : [] }));
-      const bare = { ...r, refills: undefined };
-      expect(MarketingCouncilRun.safeParse(bare).success).toBe(false);
+      const m = three({ same: (n) => n === 0 ? BANS_TWO() : [] });
+      const r = await go(input, m);
+      const mine = r.refills![0]!.drafts[0]!.split("-r")[0];
+      const asked = m.filter((x) => x.calls.some((k) => k.phase === "review"
+        && k.prompt.includes("Refill review"))).map((x) => x.id);
+      expect(asked).not.toContain(mine);
+      expect(asked.length).toBe(2);
+      const note = r.reviews.filter((x) => x.comment.includes("R1:"));
+      expect(note.length).toBe(2);
+    });
+  it("drops a refill that no seat backs and runs the next refill",
+    async () => {
+      resetJudge();
+      let round = 0;
+      const m = three({ same: (n) => n === 0 ? BANS_TWO() : [],
+        refillBacks: (l) => { round += 1; return round <= 2 ? [] : l; } });
+      const r = await go(input, m);
+      const gone = r.dropped.filter((d) => d.id.includes("-r1-"));
+      expect(gone[0]?.why).toMatch(/no seat backed it/);
+      expect(r.refills![0]!.drafts).toEqual([]);
+      expect(r.refills).toHaveLength(2);
+      expect(r.status).toBe("accepted");
+      expect(r.picks.some((p) => p.draft.id === gone[0]!.id)).toBe(false);
+      expect(r.picks.every((p) => p.backers.length > 0)).toBe(true);
+    });
+  it("refuses after two refills when no seat ever backs one", async () => {
+    resetJudge();
+    const m = three({ same: (n) => n === 0 ? BANS_TWO() : [],
+      refillBacks: () => [], tick: runaway() });
+    const r = await go(input, m);
+    expect(r.status).toBe("refused");
+    expect(r.refills).toHaveLength(2);
+    expect(r.refills!.every((f) => f.drafts.length === 0)).toBe(true);
+    expect(r.refusedWhy).toMatch(/cannot make five/);
+  });
+  it("ranks backed refills by their backers, after the main five",
+    async () => {
+      resetJudge();
+      const m = three({ same: (n) => n === 0 ? [[1, 2], [1, 3], [1, 4],
+        [1, 5]] : [] });
+      const r = await go(input, m);
+      expect(r.status).toBe("accepted");
+      const ids = new Set(r.refills!.flatMap((f) => f.drafts));
+      const at = r.picks.map((p) => ids.has(p.draft.id));
+      expect(at.indexOf(true)).toBeGreaterThan(-1);
+      expect(at.slice(at.indexOf(true)).every(Boolean)).toBe(true);
+      const counts = r.picks.filter((p) => ids.has(p.draft.id))
+        .map((p) => p.backers.length);
+      expect(counts).toEqual([...counts].sort((a, b) => b - a));
     });
 });
 
