@@ -37,8 +37,8 @@ describe("the library", () => {
   it("holds the seven effects of the brief and our five card effects",
     () => {
     expect([...MARKETING_EFFECT_NAMES].sort()).toEqual(["beams", "blob",
-      "carousel", "chroma", "film", "gallery", "glass", "marquee", "orb",
-      "tilt", "tunnel", "wobble"]);
+      "carousel", "chroma", "film", "gallery", "glass", "glow", "helix",
+      "marquee", "orb", "sculpt", "star", "tilt", "tunnel", "wobble"]);
   });
   it("has a demo for every effect, in a spec of its own", () => {
     expect(MARKETING_DEMOS.map((d) => d.name).sort())
