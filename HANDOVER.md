@@ -1,6 +1,34 @@
 # Handover
 
-## Latest state (17 December 2026, afternoon)
+## Latest state (17 December 2026, 13:50 UTC)
+
+Read this first; the older sections below stay valid where this does
+not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
+
+- New owner rules today: 4nd (Claude uncapped until the build is done,
+  enforced), 4ne/4nf (client guides show none of our details, plain
+  enough for anyone; enforced), 4ng-4nm (beat named rivals: web
+  effects, SEO/GEO, brand kits, social; shadcn/ui is the library base,
+  Aceternity studied only), 4nl (HorizonX blueprint,
+  `docs/direction/horizonx-blueprint.md`), 4nn (master build plan,
+  `docs/direction/master-build-plan.md`: target picture, read with
+  the ledger), 4no (no credits or refunds, ever; one minor revision;
+  the paid order chat is the proof).
+- Rules units U01-U11 all merged: FROZEN_DEBT 173 -> 56.
+- Merged today also: chart 49 of 49 proven (w-chart-partials),
+  masked plain domain guides (w-guide-pdf; PDFs built by
+  `node tools/domain-connect.mjs guide-pdf`, not tracked, 4dd). Three
+  screens still missing (Cloudflare CNAME form, Tasjeel Domains menu,
+  Tasjeel after Save): owner said "not now".
+- Workers running: w-floor-converge (floor run fix, on a copy),
+  w-effects-beat, w-seo-beat, w-brand-beat, w-social-beat,
+  w-plan-gap (Phase 0 map; early conflicts: plan 17 vs 4lh, 11.3 vs
+  4na, 1.1 vs release levels, 10.2 vs 4io), w-leftovers (4mm,
+  4el/4iq, 4lh, 4ma, 4gj-4gl, 4jn, 4he, 4bw hook), w-no-refunds.
+- Next after floor run: council4 for five concepts (Claude).
+- Known: packages/pilot has 15 failing tests (older).
+
+## Earlier today (17 December 2026, afternoon)
 
 Read this first; the older sections below stay valid where this does
 not override them. Integration branch: `claude/keen-hawking-l3f8cw`.

@@ -1,0 +1,16 @@
+{
+ "note": [
+  "Our own details (LEDGER 4ne). No guide string, rendered page or",
+  "masked screen may show any of these. Checked by",
+  "packages/domain-connect/tests/guide-private.test.ts."
+ ],
+ "terms": [
+  "mubinflow.ae",
+  "quotesdone.com",
+  "quotesdone.ae",
+  "mubinflow.pages.dev",
+  "quotesdone",
+  "mubinflow",
+  "08/06/2027"
+ ]
+}

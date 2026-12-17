@@ -1,0 +1,99 @@
+{
+ "cloudflare.open-dns": {
+  "spec": "6f519012d24225aac50687fc",
+  "files": {
+   "cloudflare.open-dns.png": "b75b4da42c3ef749c81deb14",
+   "cloudflare.open-dns--title.png": "05ef508d4d2543d9b21ffcad",
+   "cloudflare.open-dns--add.png": "6b2989312109d27ad2be5d66"
+  }
+ },
+ "cloudflare.add-record": {
+  "spec": "84930adbabfb3bb00c8d9b19",
+  "files": {
+   "cloudflare.add-record.png": "c28b91c0ad241ce6e9373a90",
+   "cloudflare.add-record--type.png": "ed3de9a06dfc1553b77fd3e4",
+   "cloudflare.add-record--name.png": "2e607cf9974f5d45dac96872",
+   "cloudflare.add-record--value.png": "fcbf626d62dcd0e9214237e9",
+   "cloudflare.add-record--proxy.png": "27ac16d97063c9382020c9b1",
+   "cloudflare.add-record--save.png": "0d85e4b6dab82e02a231cd37"
+  }
+ },
+ "cloudflare.check-list": {
+  "spec": "8e470f3176cbdfdb38441990",
+  "files": {
+   "cloudflare.check-list.png": "cc631c965a46ef66faec7449",
+   "cloudflare.check-list--list.png": "83445774b126fdac447ce0ec",
+   "cloudflare.check-list--columns.png": "80957fc4e4cb4743138dc5c1"
+  }
+ },
+ "godaddy.sign-in": {
+  "spec": "ef23b348d0e629d4b3a47961",
+  "files": {
+   "godaddy.sign-in.png": "b6e15983f4f03afe7bb4f268",
+   "godaddy.sign-in--title.png": "1d60cf0b27a27798ff4a283b"
+  }
+ },
+ "godaddy.pick-domain": {
+  "spec": "f8c9337c88ed6b5e00028cc9",
+  "files": {
+   "godaddy.pick-domain.png": "35b6de42d6237f84596ea62a",
+   "godaddy.pick-domain--title.png": "ddf9c106f925a3105c679a36"
+  }
+ },
+ "godaddy.open-dns": {
+  "spec": "952f07eef82b2bafb75248cb",
+  "files": {
+   "godaddy.open-dns.png": "d61ec229f9d3a08fb15caf78",
+   "godaddy.open-dns--dns-tab.png": "f478da813769d534c6522c6a",
+   "godaddy.open-dns--subtab.png": "dc5e8402ff960979e07329f5"
+  }
+ },
+ "godaddy.add-record": {
+  "spec": "7610adbb158628760bcdfdd7",
+  "files": {
+   "godaddy.add-record.png": "53c35e1bcc362f86caf27f17",
+   "godaddy.add-record--type.png": "67e2b12a9056f1ca3a93ee4e",
+   "godaddy.add-record--name.png": "d98516d7367dfa622357266a",
+   "godaddy.add-record--value.png": "b82eeab6653ca51fbc20b6da",
+   "godaddy.add-record--save.png": "ac6447e29c0c2021c857ed22"
+  }
+ },
+ "tasjeel.sign-in": {
+  "spec": "109dfd9b7b18bf4a7ab3f60b",
+  "files": {
+   "tasjeel.sign-in.png": "df6e86ac8baaab5c109bb077",
+   "tasjeel.sign-in--title.png": "85e47712cb8376dcc0c6f4d1",
+   "tasjeel.sign-in--login.png": "9ff73ae1b29660cf63a75145"
+  }
+ },
+ "tasjeel.pick-domain": {
+  "spec": "cf41d666dc6c5526cadf8866",
+  "files": {
+   "tasjeel.pick-domain.png": "f9038f05d17c3c8f0b6fdd8a",
+   "tasjeel.pick-domain--manage.png": "8a4eb4bb67569443a31b7be2"
+  }
+ },
+ "tasjeel.open-dns": {
+  "spec": "f8725c76efaecc174cbeb3c8",
+  "files": {
+   "tasjeel.open-dns.png": "d49ec3fb5c1396103637c03f",
+   "tasjeel.open-dns--dns-mgmt.png": "9b3ca901f58d55c79efc5782"
+  }
+ },
+ "tasjeel.add-record": {
+  "spec": "6f6a472d6d3936a1a96dbd37",
+  "files": {
+   "tasjeel.add-record.png": "09d9cf28243e3984f869ee0c",
+   "tasjeel.add-record--host.png": "aa1fa547b9f4baa19e40b3ec",
+   "tasjeel.add-record--type.png": "398814238d4645e04e13cceb",
+   "tasjeel.add-record--value.png": "b43dadac4369dbcae2e76ed0"
+  }
+ },
+ "tasjeel.save": {
+  "spec": "c2338254f00de1cdae25ae27",
+  "files": {
+   "tasjeel.save.png": "b88856ddea52c3a79333ea27",
+   "tasjeel.save--save.png": "5e84e8ae8a6c4393b746683c"
+  }
+ }
+}

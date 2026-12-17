@@ -6927,3 +6927,96 @@ The owner's words are in
   must match or beat every row (4nh), a test fails on a row we lack.
   Global rivals are studied for what they offer, not for their
   markets: our packs stay UAE only (4fq).
+
+- **4nn** (2026-12-17) Owner handed over "Autonomous AI Company -
+  Master Build Plan", filed as `docs/direction/master-build-plan.md`:
+  "this would help you to understand what i have in mind". The lead's
+  reading: it is the target picture, read with the rules already here,
+  not a replacement for them. It fits our release model: the client's
+  one-time settings are the standing release (no person releases each
+  piece, no internal staff in delivery), and the system fails closed
+  and tells the client when it cannot act. Where it adds to the
+  ledger (one client business record shared by every service, a
+  policy gate before every outside action, green/amber/red risk
+  states, a client autonomy panel, the four studios, the first
+  release bundle) it is built by units in order, each with tests.
+  Its other markets stay out (4fq). Phase 0 first: a gap map of the
+  repository against the plan and a ranked backlog.
+
+- **4no** (2026-12-17) Owner, answering whether the system may give
+  credits or refunds: "no credits or refunds because the api cost was
+  paid already. and our terms and conditions should be extremely
+  clear about it. if someone is asking for a service and we do it,
+  and he gets one minor revision free and thats it. cause already the
+  chat should include a proof of what he selected and requested. so
+  if we match that then i see no reason for a refund since we
+  delivered our end of the deal". Meaning: no agent, flow or policy
+  issues a credit or a refund, on any service; the master plan's
+  credit and refund line (4nn) does not apply. The price holds one
+  minor revision (4ea); anything more is a change order. The order
+  chat keeps, unchanged, what the client selected and asked for, and
+  delivery is checked against that record. The terms say all of this
+  in plain English and Arabic, and the client accepts them before
+  paying. Where a law gives the client a right, the law prevails
+  `[judgment]`; no claim of legal compliance is made. The older line
+  "A refund can be partial" (4a-era billing) and the operator refund
+  for a dropped piece give way: a dropped piece is replaced (4ea,
+  "no excuse").
+
+- **4np** (2026-12-17) Owner: "the backup method for all those PDF
+  guides is that we ask the client for username and password
+  credentials, and the agent would open the browser, log in, and do
+  everything ... if someone is saying that I'm not able to do that or
+  I'm lost ... there should be a help guide, like help widget, so
+  people can raise a complaint or something." Meaning, with the
+  lead's technical calls:
+  - Order of paths at the hosting step: the provider's grant or
+    delegate invite (4lo above), then the picture guide (4ne, 4nf),
+    then, when the client says they are stuck or asks for it, the
+    assisted path: the client gives their provider login and the
+    agent signs in through a real browser and does the steps itself.
+    This amends "the client never pastes a password" for this one
+    path only.
+  - The login is never typed into the chat. It goes through a
+    one-time secure form, is stored encrypted, is readable only by
+    the hosting tool, never reaches a model prompt, a log or a
+    screenshot, and is deleted when the job is checked live or after
+    24 hours, whichever is first. A sign-in code (2FA) is asked of
+    the client live and not kept. The agent touches only the domain
+    and hosting pages it needs; every action is logged with a masked
+    screenshot, and the client is told what was done and advised to
+    change the password afterwards.
+  - A help widget on every client page: "I'm stuck" and "raise a
+    complaint", each opening a ticket on the job with the page, the
+    step and the client's words; a stuck ticket at the hosting step
+    offers the assisted path; a complaint follows the complaint rules
+    already in the ledger.
+
+- **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client
+  can share a common request as per the criteria he needs so after
+  who ever approves, then the client payment will be released
+  otherwise it will be reversed". Meaning: the client posts one open
+  request with their criteria to all matching creators. The client's
+  payment is held, not taken, while the request is open. When a
+  creator accepts it, the payment is released into the job (held by
+  the agency for the payout as 4gb says). If no creator accepts by
+  the deadline, the hold is reversed: the money never left the
+  client, so this is not a refund and 4no stands with no exception.
+  A creator who accepts and then does not respond (4gb, 3 working
+  days) is warned or banned as 4gb says, and the request reopens to
+  the other matching creators under the same deadline rule. This
+  replaces 4gb's "refunded in full" line.
+
+- **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a
+  month social offers with a cheap entry plan: "we dont have monthly
+  plans. its per job and our packages". Meaning: we sell per job and
+  as our packages; there is no monthly plan, subscription or
+  month-to-month contract, and no cheap entry plan. Code, prices,
+  terms, packs and pages that offer or assume a monthly plan (4lt "a
+  monthly plan is one order per month", the paid-month pay gate,
+  plan sizing per month) change to per job and package. Rival rows
+  for monthly plans are declined, not gaps.
+- **Owner, same day**: "we will decide those later once i get the
+  actual cost of each service". Meaning: package and job prices, and
+  whether any small entry package exists, wait for the measured cost
+  of each service; nothing is priced against the rivals' offers now.
