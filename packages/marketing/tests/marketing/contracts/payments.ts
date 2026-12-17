@@ -87,24 +87,11 @@ export function paymentsContract(make: () => Promise<PaymentsRig>) {
       expect(await r.payments.readCharge(A, "ch_none"))
         .toMatchObject({ code: "not-found" });
     });
-    it("refunds once for one key, and never above the charge", async () => {
+    it("has no refund or credit call at all (LEDGER 4no)", async () => {
       const r = await make();
-      const input = { idempotencyKey: "bill-0001", cardRef: await card(r),
-        amount: "100.00" };
-      const ch = ((await r.payments.charge(r.billing, A, input)) as any)
-        .charge;
-      const ref = { idempotencyKey: "refund-01", providerRef:
-        ch.providerRef, amount: "40.00" };
-      expect(await r.payments.refund(undefined as never, A, ref))
-        .toMatchObject({ code: "not-permitted" });
-      const a = (await r.payments.refund(r.billing, A, ref)) as any;
-      const b = (await r.payments.refund(r.billing, A, ref)) as any;
-      expect(a.charge.refundedAmount).toBe("40.00");
-      expect(b.charge.refundedAmount).toBe("40.00");
-      expect(r.effects()).toBe(2);
-      expect(await r.payments.refund(r.billing, A, { ...ref,
-        idempotencyKey: "refund-02", amount: "90.00" }))
-        .toMatchObject({ ok: false });
+      for (const name of ["refund", "credit", "reverse", "void"]) {
+        expect((r.payments as any)[name]).toBeUndefined();
+      }
     });
     it("verifies a signed event and refuses a forged one", async () => {
       const r = await make();

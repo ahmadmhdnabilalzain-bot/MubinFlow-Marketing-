@@ -159,3 +159,7 @@ Detail on each is in [method-routes-and-faults.md](method-routes-and-faults.md).
 
 Traps: starting at layer five (polish) before layer two (hierarchy)
 holds; reading the samples as rules; changing two layers at once.
+
+Website motion and 3D: read the
+[website guide](../website-guide/SKILL.md) (master guide, never list) first;
+its motion rules bind a page.

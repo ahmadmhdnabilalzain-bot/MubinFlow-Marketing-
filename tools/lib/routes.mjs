@@ -4,7 +4,7 @@
 const list = (v) => (Array.isArray(v) ? v : []);
 
 export const ROUTE_IDS = ['marketing', 'website', 'logo', 'profile',
-  'content', 'scheduling', 'campaigns', 'all-in-one',
+  'content', 'ugc', 'scheduling', 'campaigns', 'all-in-one',
   'all-in-one-plus-rework'];
 export const MARKETING = 'marketing';
 

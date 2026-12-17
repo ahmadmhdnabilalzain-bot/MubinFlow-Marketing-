@@ -6,7 +6,7 @@
 // job's usage.jsonl with the model and the cost the command reports.
 //   node tools/claude-seat.mjs --model claude-opus-5-5 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
-import { spawn } from "node:child_process";
+import { spawnClaude } from "./lib/claude-spawn.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
@@ -36,7 +36,7 @@ function claude(alias, system, task) {
     const args = ["-p", "--model", alias, "--output-format", "json",
       "--tools", "", "--no-session-persistence"];
     if (system) args.push("--system-prompt", system);
-    const p = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"] });
+    const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (err += d));

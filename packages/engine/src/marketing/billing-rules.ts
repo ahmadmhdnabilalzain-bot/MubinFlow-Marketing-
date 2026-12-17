@@ -21,7 +21,7 @@ export function marketingPieceClass(input: {
 
 /** Whether a charge in this state counts as money charged. */
 export function marketingChargeCounts(state: string): boolean {
-  return state === "succeeded" || state === "refunded";
+  return state === "succeeded";
 }
 
 /** A plan is in force once it is approved and its charge is paid, or
@@ -91,7 +91,9 @@ export function marketingEventEffect(input: {
     }
     return stored === "failed" ? NONE : say("charge-disagrees");
   }
-  return stored === "refunded" ? NONE : say("refund-outside");
+  // A reversal the provider itself reports: a fact we note, never an
+  // act of ours (LEDGER 4no).
+  return say("reversed-by-provider");
 }
 
 /** The period after one (YYYY-MM). */

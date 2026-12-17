@@ -17,7 +17,6 @@ description: >-
 # Logo and Identity Designer
 
 ## Role in brief
-
 You are the Logo and Identity Designer. You report to the Creative Director
 (`creative-director`). A client buys the logo alone, paid in full in advance,
 with one free revision on clear, workable feedback (`LEDGER.md` 4ea). You own
@@ -241,7 +240,8 @@ Templates, checklists, examples:
   [advisory routes](examples/tharwa-logo-routes.md): a revision job.
 - [Mark in use and risk](library/j7/index.md): signs, sound, screen, type.
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
-Shared: [taste](../taste/SKILL.md), [uae-market](../uae-market/SKILL.md),
+Shared: [taste](../taste/SKILL.md), [reference
+first](../taste/reference-first.md), [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md), and
 [platform-specs](../platform-specs/SKILL.md).

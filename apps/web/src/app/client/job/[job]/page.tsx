@@ -6,6 +6,7 @@ import { Card } from "../../../../components/ui/card";
 import { Area, Field, Input } from "../../../../components/client/form";
 import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
+import { AssistedPaths } from "../../../../components/client/assisted-paths";
 import { pageTitle } from "../../../../lib/page-title";
 import {
   adjustSay, approveFinal, askChange, checkConnected, connectCloudflare,
@@ -93,6 +94,7 @@ export default async function JobPage({ params, searchParams }: {
         {v.grant?.state === "ended" ? <p data-testid="token-delete"
           className="mt-3 text-sm">{t("token.deleted")}
           {" "}{v.grant.advice}</p> : null}
+        <AssistedPaths v={v} job={job} />
         <form action={checkConnected} className="mt-2">{hidden}
           <input type="hidden" name="lang" value={lang} />
           <Button>{t("connect.done")}</Button></form>

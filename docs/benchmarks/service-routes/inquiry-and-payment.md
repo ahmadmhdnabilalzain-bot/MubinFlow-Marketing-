@@ -70,8 +70,8 @@ billing-rules.ts`, `packages/pay-stripe/README.md`.
   `estimate-changed`, `order-not-open`).
 - `billing-events.ts`: a call-back on a `service` charge marks the
   order paid and starts the route; a failed charge leaves it unpaid.
-- `billing-refund.ts`: the refund of a `service` charge updates the
-  order state; the room rule is unchanged (`marketingRefundRoom`).
+- `billing-refund.ts`: removed (4no). We give no refund and no credit;
+  a provider's own reversal is a notice only.
 - `billing-invoice.ts`: unchanged in logic; the invoice line text is
   a count of pieces, not a cost (4bh) [check the contract's invoice
   shape].

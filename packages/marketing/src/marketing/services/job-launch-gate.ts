@@ -5,6 +5,7 @@
 // over prove none of this. The records a launch needs come from the
 // lifecycle data (`needsRecords`), so a change there changes the gate.
 import { MARKETING_LIFECYCLE } from "@payroll/contract";
+import { buildGateProblems } from "@payroll/marketing-site-check/bar";
 import type { MarketingStoreOps } from "../ports/store";
 
 const NEEDED: readonly string[] = (MARKETING_LIFECYCLE["website-launch"] as
@@ -79,9 +80,26 @@ async function live(s: Ops, c: string, job: string) {
   return out;
 }
 
+/** 4el, 4iq: the site bar record of the approved version holds no
+ * failing required check and a cold review that wins or ties. */
+async function siteBar(s: Ops, c: string, job: string) {
+  const ap = await s.list(c, "job-approval", (x) => x.jobNumber === job);
+  const top = ap.ok ? Math.max(0, ...ap.records.map((x) =>
+    x.record.version)) : 0;
+  const all = await s.list(c, "job-site-bar", (x) => x.jobNumber === job
+    && x.version === top);
+  const last = all.ok ? all.records.map((x) => x.record)
+    .sort((a, b) => a.at.localeCompare(b.at)).at(-1) : undefined;
+  if (!last) {
+    return [`the site bar was not checked on version ${top}: site_check `
+      + "and the cold review come first"];
+  }
+  return buildGateProblems({ results: last.results, cold: last.cold });
+}
+
 const CHECKS: Record<string, (s: Ops, c: string, j: string) =>
 Promise<string[]>> = { "hosting-record": hosting,
-  "final-approval": approval, "live-check": live };
+  "final-approval": approval, "live-check": live, "site-bar": siteBar };
 
 /** What stops the launch closing; [] when nothing does. */
 export async function marketingLaunchProblems(

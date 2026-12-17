@@ -1,0 +1,161 @@
+{
+ "ledger": [
+  "4nh"
+ ],
+ "note": [
+  "Pairs an effect has not yet won, each with its reason and the unit",
+  "that closes it. A pair that is now won must be taken off."
+ ],
+ "gaps": [
+  {
+   "effect": "blob",
+   "rival": "horizonx",
+   "piece": "tools-cobalt-sphere",
+   "reason": [
+    "Round 3 judged short on: colour 5 against 6, layout 5 against 6,",
+    "imagery 5 against 7, motion 4 against 6, aesthetics 4.75 against 7.25,",
+    "originality 3 against 6. Judge: B is better: its render is sharper and",
+    "more defined, the ridged form gives it more character, and its motion",
+    "is more legible, while A is a hazier, more generic blob with weaker",
+    "motion."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "blob",
+   "rival": "lusion",
+   "piece": "hero-objects",
+   "reason": [
+    "Round 3 judged short on: imagery 6 against 7, motion 5 against 6,",
+    "aesthetics 5.75 against 7, originality 3 against 7. Judge: A is the",
+    "stronger piece: its product-like objects, sharper finish and owned",
+    "palette give it more character and craft, while B is tidier in",
+    "composition but a generic blob with little purpose in its motion."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "chroma",
+   "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 7, layout 6 against 8,",
+    "imagery 5 against 8, motion 6 against 7, aesthetics 5.75 against 8.5,",
+    "originality 5 against 7. Judge: A is better: its imagery is richer and",
+    "more finished, and its distortion is controlled and confined to the",
+    "edges, while B leans on a heavy blur-and-split effect that degrades",
+    "legibility without adding much beyond a common carousel."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "film",
+   "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 7, layout 6 against 7,",
+    "imagery 5 against 8, motion 6 against 7, aesthetics 5.75 against 8.25,",
+    "originality 5 against 7. Judge: A is better: its depth, finish and",
+    "composition feel more polished and immersive, while B's film-strip",
+    "marquee is coherent but plainer in rendering and more ordinary in",
+    "idea."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "film",
+   "rival": "unicorn-studio",
+   "piece": "hero-scenes",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 8, layout 6 against 8,",
+    "imagery 6 against 8, motion 5 against 6, aesthetics 5.75 against 8.5,",
+    "originality 5 against 9. Judge: A is the stronger piece: its single",
+    "coherent palette, composed gallery layout and branded renders feel",
+    "art-directed, while B's scrolling film strip of mixed samples is",
+    "generic and less unified."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "gallery",
+   "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 7, layout 6 against 7,",
+    "imagery 5 against 8, aesthetics 5.75 against 8, originality 5 against",
+    "7. Judge: A is better: it uses the same curved-carousel idea with far",
+    "stronger, sharper imagery and a more refined edge treatment, while B's",
+    "stock-like illustrations and overall blur make it feel like a",
+    "template."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "gallery",
+   "rival": "horizonx",
+   "piece": "tools-spiral-flux",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 8, layout 5 against 7,",
+    "imagery 5 against 7, motion 5 against 7, aesthetics 5.25 against 8.25,",
+    "originality 4 against 9. Judge: A is clearly stronger because its",
+    "cohesive editorial palette, typographic system and spatial ribbon",
+    "motion go well beyond the stock carousel and generic renders of B."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "glass",
+   "rival": "horizonx",
+   "piece": "tools-glow",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 7, layout 6 against 7,",
+    "imagery 6 against 8, motion 6 against 7, aesthetics 6 against 8.25,",
+    "originality 5 against 8. Judge: B is better: its light reveal on a",
+    "distinctive mark is more controlled, cleaner in finish and more",
+    "purposeful than A's familiar refracting orb with its blown, smeary",
+    "highlights."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "orb",
+   "rival": "horizonx",
+   "piece": "tools-plasma-orb",
+   "reason": [
+    "Round 3 judged short on: colour 6 against 7, imagery 5 against 8,",
+    "aesthetics 5.75 against 7.75, originality 4 against 7. Judge: A is",
+    "better: its tighter palette and sharper, more refined render feel",
+    "premium and deliberate, while B's larger, livelier sphere is let down",
+    "by a smeary finish and a generic look."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "orb",
+   "rival": "unicorn-studio",
+   "piece": "scene-star",
+   "reason": [
+    "Round 3 judged short on: layout 5 against 7, aesthetics 6.25 against",
+    "7, originality 4 against 7. Judge: B renders and moves better as an",
+    "effect, while A is the more complete and purposeful piece of",
+    "communication, which makes A the slightly stronger brand asset overall",
+    "and B the better standalone visual."
+   ],
+   "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "tunnel",
+   "rival": "horizonx",
+   "piece": "tools-tunnel-fold",
+   "reason": [
+    "Round 3 judged short on: colour 5 against 8, layout 6 against 8,",
+    "imagery 5 against 8, motion 6 against 7, aesthetics 5.5 against 8.75,",
+    "originality 6 against 8. Judge: B is better: its restrained palette,",
+    "clean finish and controlled curved composition feel premium and",
+    "legible, while A's tunnel is an ambitious idea let down by murky",
+    "colour, heavy framing and soft, hard-to-read mirrored type."
+   ],
+   "unit": "w-effects-imagery"
+  }
+ ]
+}

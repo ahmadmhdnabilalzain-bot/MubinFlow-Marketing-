@@ -402,6 +402,8 @@
     "evidence": [
       "packages/marketing/tests/marketing/services/billing-order.test.ts",
       "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+      "packages/marketing/tests/marketing/services/paid-request.test.ts",
+      "packages/signup/tests/terms-plain.test.ts",
       "packages/contract/src/marketing-product.ts"
     ],
     "fix": "none"
@@ -515,14 +517,13 @@
   {
     "id": "4el",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/site-bar-check.test.mjs",
-      "packages/site-check/src/bar/index.mjs",
       "tools/site-bar-check-page.test.mjs",
-      "tools/site-bar-check-page.test.mjs: a real run holds every check"
+      "packages/marketing/tests/marketing/job-launch.test.ts: site bar gate"
     ],
-    "fix": "wire siteCheckProblems in host job-launch-gate.ts (not U07's)"
+    "fix": "None needed"
   },
   {
     "id": "4em",
@@ -1013,32 +1014,31 @@
   {
     "id": "4gj",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "org/services.json",
-      "evals/ppc-specialist/questions-t3-a.md"
+      "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
     ],
-    "fix": "add UGC service"
+    "fix": "None needed"
   },
   {
     "id": "4gk",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/build-agents.test.mjs",
-      "org/services.json"
+      "tools/leftovers.test.mjs: 4gj, 4gk UGC is a service"
     ],
-    "fix": "see 4gj"
+    "fix": "None needed"
   },
   {
     "id": "4gl",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/build-agents.test.mjs",
-      "apps/web/tests/connect.test.ts"
+      "apps/web/tests/content-zip.test.ts: the content zip"
     ],
-    "fix": "build content zip export"
+    "fix": "None needed"
   },
   {
     "id": "4gm",

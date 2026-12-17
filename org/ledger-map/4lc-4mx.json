@@ -42,12 +42,12 @@
   {
     "id": "4lh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4lh no tool, price row or lifecycle reaches Zernio or Meta spe"
+      "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
     ],
-    "fix": "the product packages hold no phase gate; add one there"
+    "fix": "None needed"
   },
   {
     "id": "4li",
@@ -217,12 +217,14 @@
   {
     "id": "4ma",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4ma the system prompt is byte-stable"
+      "packages/queue/tests/batch.test.ts: the batch path",
+      "packages/runner/tests/batchable.test.ts: a step may be batched",
+      "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
     ],
-    "fix": "cache half held; no batch path or not-live field yet"
+    "fix": "None needed"
   },
   {
     "id": "4mb",
@@ -287,12 +289,13 @@
   {
     "id": "4mm",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/rules-u11.test.mjs",
-      "test: 4mm no price changes until measured costs are recorded"
+      "tools/usage-command.test.mjs: pending line before the command (4mm)",
+      "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
     ],
-    "fix": "gatedCommand writes no pending line before a command call"
+    "fix": "None needed"
   },
   {
     "id": "4mr",
@@ -445,16 +448,25 @@
   {
     "id": "4ng",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-floor.test.ts",
+      "packages/site-shaders/tests/effects.test.ts",
+      "packages/site-shaders/tests/measures.test.ts",
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nh",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts",
+      "packages/marketing/tests/marketing/services/floor-pair.test.ts",
+      "tools/effects-beat.test.mjs"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4ni",
@@ -515,18 +527,18 @@
     "fix": "the map is held; the build is the backlog in master-plan-gap.md"
   },
   {
-    "id": "4no",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
-  },
-  {
     "id": "4np",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-assisted-connect"
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/assisted-login.test.ts",
+      "packages/domain-connect/tests/assisted-run.test.ts",
+      "packages/domain-connect/tests/assisted-path.test.ts",
+      "packages/domain-connect/tests/assisted-mock.test.ts",
+      "apps/web/tests/help-assisted.test.ts",
+      "lab/claude/w-assisted-connect/live-run.md"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nq",
@@ -574,5 +586,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by worker w-visual-evidence"
+  },
+  {
+    "id": "4nw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off approval to delete one branch; rule is 4mg"
   }
 ]

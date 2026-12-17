@@ -99,7 +99,8 @@ export const spec = (settings: object = {}, common: object = {}): any => ({
       [CR2]: "1001_502" }, ...settings } } });
 
 /** A rig whose seam can drop the connection on a create of an ad. */
-function mk(h: ReturnType<typeof ads>, start: string) {
+function mk(h: ReturnType<typeof ads>, start: string,
+  phase: number | "none" = 4) {
   const host = marketingMemoryHost({ start });
   const s = scripted(...h.handlers);
   const token = "USER-" + randomUUID();
@@ -117,13 +118,15 @@ function mk(h: ReturnType<typeof ads>, start: string) {
   };
   const m = createMetaConnector({ store: host.ports.store,
     secrets: host.ports.secrets, adapter: host.capabilities.adapter,
-    clock: host.ports.clock, http });
+    clock: host.ports.clock, http,
+    ...(phase === "none" ? {} : { phase }) });
   return { host, token, seen: s.seen, ...m };
 }
 
 /** A linked client with an ad account chosen and an audience stored. */
-export async function ready(h = ads(), start = START) {
-  const r = mk(h, start);
+export async function ready(h = ads(), start = START,
+  phase: number | "none" = 4) {
+  const r = mk(h, start, phase);
   await link(r as never, "facebook");
   await r.host.ports.store.create(CLIENT, "audience-spec", aud());
   const w = r.host.capabilities.worker;

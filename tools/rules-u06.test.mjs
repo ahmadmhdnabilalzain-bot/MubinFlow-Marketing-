@@ -290,7 +290,8 @@ test('4ee: an Envato record that is no longer "not readable" is named', () => {
 // ---- 4eg: no Claude API key in the repository, only gated callers ----
 const API_CALLERS = ['packages/package-plan/src/live.ts',
   'packages/rival-find/src/live-search.ts',
-  'packages/queue/src/metered-session.ts', 'packages/runner/src/env.ts'];
+  'packages/queue/src/metered-session.ts',
+  'packages/queue/src/batch-session.ts', 'packages/runner/src/env.ts'];
 const SRC = /^(packages\/[^/]+\/src|tools|apps\/[^/]+\/src)\/.*\.(ts|mjs)$/;
 export function keyProblems(src) {
   const e = [];

@@ -55,12 +55,27 @@ test('4bw: a worker branch, MF_ROLE or a detached head may edit', () => {
   assert.equal(lead(f, { branch: 'HEAD' }), null);
   assert.notEqual(lead(f, { branch: 'main' }), null);
 });
-function hookRun(branch, file) {
+test('4bw: settings.json wires the hook to the guard', () => {
+  const s = JSON.parse(read('.claude/settings.json'));
+  const h = s.hooks.PreToolUse.find((x) => /Edit/.test(x.matcher));
+  assert.ok(h, 'no PreToolUse hook for Edit');
+  for (const t of ['Edit', 'Write', 'NotebookEdit']) {
+    assert.match(h.matcher, new RegExp(t));
+  }
+  assert.match(h.hooks[0].command, /tools\/lead-edit-guard\.mjs/);
+  assert.ok(has('tools/lead-edit-guard.mjs'));
+});
+test('4bw: an in-session subagent of the lead may edit', () => {
+  const f = '/r/tools/a.mjs';
+  assert.equal(lead(f, { agentId: 'agent-1' }), null);
+  assert.notEqual(lead(f), null);
+});
+function hookRun(branch, file, extra = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lead-hook-'));
   const git = (...a) => execFileSync('git', a, { cwd: dir });
   git('init', '-q', '-b', branch);
   const input = JSON.stringify({ cwd: dir, tool_name: 'Edit',
-    tool_input: { file_path: path.join(dir, file) } });
+    tool_input: { file_path: path.join(dir, file) }, ...extra });
   const r = spawnSync('node', [path.join(ROOT, 'tools',
     'lead-edit-guard.mjs')], { input, encoding: 'utf8' });
   fs.rmSync(dir, { recursive: true, force: true });
@@ -72,6 +87,9 @@ test('4bw: the hook exits 2 for a lead edit, 0 otherwise', () => {
   assert.match(bad.stderr, /LEDGER 4bw/);
   assert.equal(hookRun('claude/keen-hawking-x', 'LEDGER.md').status, 0);
   assert.equal(hookRun('claude/w-x', 'tools/a.mjs').status, 0);
+  // a subagent call carries agent_id in the hook input
+  assert.equal(hookRun('claude/keen-hawking-x', 'tools/a.mjs',
+    { agent_id: 'a1b2c3' }).status, 0);
 });
 
 // ---- 4cm: judge rubrics score the work, not the paperwork ----

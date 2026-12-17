@@ -1,0 +1,162 @@
+{
+ "id": "lyfemarketing",
+ "url": "https://www.lyfemarketing.com",
+ "captured": "2026-12-17",
+ "source": "owner",
+ "aspects": {
+  "copy": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp",
+    "pricing-desktop-first.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Hero names the service and the award in two short lines.",
+    "Pricing page opens with a plain monthly range, so readers trust it.",
+    "Every section ends with the same call to action: Get a custom proposal."
+   ]
+  },
+  "imagery": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "work-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Real team photo behind the hero gives the agency a human face.",
+    "Work grid pairs each client logo with a tinted lifestyle photo.",
+    "Portraits sit beside quotes, and video thumbnails sit beside results."
+   ]
+  },
+  "type": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "pricing-desktop-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Wide-spaced light sans for the hero; bold geometric sans for headings.",
+    "Small dark body text on white keeps long guides easy to read."
+   ]
+  },
+  "colour": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "One sky-blue accent for buttons, links and the top promo bar.",
+    "Navy and charcoal bands break up long pages with strong contrast.",
+    "Pale grey-blue panels group the trust logos and call-out bars."
+   ]
+  },
+  "layout": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "pricing-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Hero, trust-logo strip, then four equal service cards in one row.",
+    "Alternating text and diagram rows keep the long page rhythmic.",
+    "Pricing guide has a sticky contents box beside a clean table."
+   ]
+  },
+  "motion": {
+   "pictures": [
+    "home-desktop-first.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Header and promo bar stay pinned while the page scrolls underneath.",
+    "The chat bubble fades in after load and waits at the corner."
+   ]
+  },
+  "icons": {
+   "pictures": [
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Four round badges mark the four main services, one colour each.",
+    "Line drawings in pale blue shapes illustrate the benefit blocks.",
+    "Blue ticks run down the process list as a visual guide line."
+   ]
+  },
+  "texture": {
+   "pictures": [
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Dark overlay on the hero photo lets white type stay crisp.",
+    "Team photos use soft rounded organic masks instead of plain boxes."
+   ]
+  },
+  "templates": {
+   "absent": "Managed service, so no template library or kit was seen."
+  },
+  "menus": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-phone-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Slim sticky bar: six links, a Schedule a call button and a call link.",
+    "Current page is highlighted in blue, so readers know where they are.",
+    "On phone it folds to one hamburger; the logo stays left."
+   ]
+  },
+  "interaction": {
+   "pictures": [
+    "work-desktop-first.webp",
+    "work-desktop-full.webp",
+    "pricing-desktop-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Work page filters by industry or service with tabs and chip rows.",
+    "A Load more button extends the Google reviews panel in place.",
+    "Pricing FAQs appear as navy question bars with short answers."
+   ]
+  },
+  "forms": {
+   "pictures": [
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Contact form sits low on the page under a bold lead-count headline.",
+    "Fields are few and labelled: name, phone, email, website, message.",
+    "The form is boxed on a dark band beside trust logos and a quote."
+   ]
+  },
+  "arabic": {
+   "absent": "English only; no language switcher or Arabic page seen."
+  },
+  "speed": {
+   "pictures": [],
+   "video": "",
+   "notes": [
+    "Hero text and calls to action appear first, with images below.",
+    "Work-grid photos load in as the page is scrolled."
+   ]
+  },
+  "phone": {
+   "pictures": [
+    "home-phone-first.webp",
+    "home-phone-full.webp",
+    "pricing-phone-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Single column with a large hero headline and a full-width button.",
+    "Promo bar, logo and hamburger fit the first screen cleanly.",
+    "Same sections in the same order as desktop."
+   ]
+  }
+ }
+}

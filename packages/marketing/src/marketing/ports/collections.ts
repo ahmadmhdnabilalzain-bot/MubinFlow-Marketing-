@@ -40,6 +40,7 @@ import {
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFirstShotRecord,
   MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
+  MarketingPaidRequest,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
@@ -53,11 +54,12 @@ import {
   MarketingJobEvent, MarketingStepRecord, MarketingJobReview,
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
-  MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
+  marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey,
+  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -173,6 +175,7 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.piece}/${r.pass}/${r.n}`),
   // A standalone service paid in advance (LEDGER 4dw, 4ea).
   "service-order": def(MarketingServiceOrder, (r) => r.id),
+  "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
   "service-price": def(MarketingServicePrice,
     (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public
@@ -230,6 +233,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
+  "job-site-bar": def(MarketingSiteBar,
+    (r) => `${r.jobNumber}/v${r.version}/${r.at}`, true),
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
@@ -245,6 +250,8 @@ export const MARKETING_COLLECTIONS = {
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
+  // The help widget's tickets (LEDGER 4np), written once.
+  "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
 } as const;
 
 /** The name of a collection. */

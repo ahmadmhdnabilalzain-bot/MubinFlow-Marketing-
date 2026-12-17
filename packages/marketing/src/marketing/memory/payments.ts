@@ -27,7 +27,11 @@ export interface MarketingPaymentHands {
   script(outcomes: MarketingPaymentOutcome[]): void;
   /** Signs an event as the provider would. */
   signEvent(payload: string): string;
-  /** How many charges and refunds really happened. */
+  /** The provider reverses part of a charge by its own act (a
+   * chargeback), as it reports it. Not a port call: we never refund or
+   * credit (LEDGER 4no); this only lets a test see the report. */
+  providerReverses(providerRef: string, amount: string): void;
+  /** How many charges really happened. */
   effects(): number;
   /** Makes the next charge slow: it waits until the returned function
    * is called, and nothing exists at the provider before. */
@@ -102,19 +106,6 @@ export function marketingDemoPayments(clock: MarketingClock):
           ? { code: "timeout", charge: ch, keep: true, timedOut: true }
           : { charge: ch, keep: true };
       });
-  const refund = async (client: string, ch: Charge,
-    i: { idempotencyKey: string; providerRef: string; amount: string }) =>
-    once(client, i.idempotencyKey, `r|${i.providerRef}|${i.amount}`,
-      async (): Promise<Memo> => {
-        const have = marketingMoneyToFils(ch.amount)!;
-        const gone = marketingMoneyToFils(ch.refundedAmount)!;
-        const want = marketingMoneyToFils(i.amount)!;
-        if (want > have - gone) return { code: "invalid-input", keep: false };
-        effects++;
-        ch.refundedAmount = marketingFilsToMoney(gone + want)!;
-        if (gone + want === have) ch.state = "refunded";
-        return { charge: ch, keep: true };
-      });
   const port: MarketingPayments = {
     saveCard: async (client, input) => {
       if (text(input?.providerRef)
@@ -141,22 +132,6 @@ export function marketingDemoPayments(clock: MarketingClock):
         return marketingRefuse("not-found", "no such card for this client");
       }
       return charge(client, i);
-    },
-    refund: async (cap, client, i) => {
-      if (!marketingHolds(cap, "billing")) {
-        return marketingRefuse("not-permitted", "billing alone refunds");
-      }
-      const x = shapes([i?.idempotencyKey], [i?.providerRef]);
-      if (x) return x;
-      if (!MarketingPositiveMoney.safeParse(i.amount).success) {
-        return bad("amount");
-      }
-      const ch = charges.get(i.providerRef);
-      if (!ch) return marketingRefuse("not-found", "no such charge");
-      if (ch.client !== client) {
-        return marketingRefuse("client-mismatch", "another client's charge");
-      }
-      return refund(client, ch, i);
     },
     readCharge: async (client, ref) => {
       const x = shapes([], [ref]);
@@ -192,6 +167,18 @@ export function marketingDemoPayments(clock: MarketingClock):
   };
   return { port: marketingGuard(port, "invalid-input"),
     test: { script: (o) => { queue.push(...o); }, signEvent: sign,
+      providerReverses: (ref, amount) => {
+        const ch = charges.get(ref);
+        const want = marketingMoneyToFils(amount);
+        const have = ch ? marketingMoneyToFils(ch.amount) : null;
+        if (!ch || want === null || have === null
+          || marketingMoneyToFils(ch.refundedAmount)! + want > have) {
+          throw new Error("no such charge, or more than it holds");
+        }
+        ch.refundedAmount = marketingFilsToMoney(
+          marketingMoneyToFils(ch.refundedAmount)! + want)!;
+        if (ch.refundedAmount === ch.amount) ch.state = "refunded";
+      },
       effects: () => effects,
       hold: () => {
         let release = () => {};

@@ -139,8 +139,6 @@ describe("payments take only lower-case UUID keys", () => {
     expect(one.ok).toBe(true);
     for (const f of [up, mixed]) {
       refused(await p.charge(b, client, input(f(key))));
-      refused(await p.refund(b, client, { idempotencyKey: f(key),
-        providerRef: one.charge.providerRef, amount: "1.00" }));
       refused(await p.readByKey(client, f(key)));
     }
     expect(t.effects()).toBe(1);

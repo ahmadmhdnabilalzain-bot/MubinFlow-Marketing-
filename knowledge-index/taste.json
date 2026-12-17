@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"506a2c47f0",
+   "hash":"acbc9e8d8e",
    "tags":[
-   "read","work","judges","arabic","making","slop","idea","design"
+   "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
    [17,1,"Taste (shared pack)"],
    [26,2,"How to use it"],
-   [35,2,"Operating principles"],
-   [55,2,"Definition of done"],
-   [64,2,"Router"],
-   [92,2,"Studied library"],
-   [110,2,"Routing from agents"]
+   [36,2,"Operating principles"],
+   [56,2,"Definition of done"],
+   [65,2,"Router"],
+   [96,2,"Studied library"],
+   [114,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -150,23 +150,38 @@
    [52,2,"Choosing"]
   ]},
   {"file":
-   "routine.md",
-   "hash":"903cad6112",
+   "reference-first.md",
+   "hash":"dcca98019b",
    "tags":[
-   "done","route","benchmark","three","steps","idea","slop","tells"
+   "reference","draft","every","references","kind","never","page","name"
+  ],"sections":[
+   [1,1,"Reference first: think and check as a senior"],
+   [9,2,"1. Before making: name the references"],
+   [42,2,"2. Before hand-off: the draft beside them"],
+   [64,2,"Beginner tells"],
+   [111,2,"How a reviewer uses this"],
+   [120,2,"UAE scope"],
+   [127,2,"Failure modes"]
+  ]},
+  {"file":
+   "routine.md",
+   "hash":"8e5591c137",
+   "tags":[
+   "done","route","steps","benchmark","three","tells","idea","never"
   ],"sections":[
    [1,1,"The routine"],
-   [6,2,"1. Benchmark (15 minutes of work, not of prose)"],
-   [13,2,"2. Many routes"],
-   [19,2,"3. Kill the first obvious route"],
-   [25,2,"4. Score each route against the benchmark"],
-   [31,2,"5. Push the best"],
-   [38,2,"6. Make it, then strip the slop"],
-   [43,2,"7. Cold re-read (never the author)"],
-   [50,2,"8. Score and hand off"],
-   [56,2,"When the routine is too heavy"],
-   [61,2,"Failure modes"],
-   [71,2,"Choosing"]
+   [6,2,"0. Visual work: references first (LEDGER 4nt)"],
+   [15,2,"1. Benchmark (15 minutes of work, not of prose)"],
+   [22,2,"2. Many routes"],
+   [28,2,"3. Kill the first obvious route"],
+   [34,2,"4. Score each route against the benchmark"],
+   [40,2,"5. Push the best"],
+   [47,2,"6. Make it, then strip the slop"],
+   [52,2,"7. Cold re-read (never the author)"],
+   [59,2,"8. Score and hand off"],
+   [65,2,"When the routine is too heavy"],
+   [70,2,"Failure modes"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "score-sheet.md",
