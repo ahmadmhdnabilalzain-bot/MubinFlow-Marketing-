@@ -138,13 +138,14 @@ export async function marketingHostingAnswered(env: Env, client: string,
  * allows, and not while an earlier round is open. The form and the
  * chat both come here. */
 export async function marketingAdjustmentAsked(env: Env, client: string,
-  job: string, by: MarketingJobBy, request: string, allowed?: number):
-  A<{ round: number }> {
+  job: string, by: MarketingJobBy, request: string, allowed?: number,
+  paidBy?: string): A<{ round: number }> {
   const no = await marketingAdjustmentRefusal(env.store, client, job,
-    allowed);
+    allowed, paidBy !== undefined);
   if (no) return marketingRefuse(no.code, no.message);
   const asked = await marketingAskAdjustment(env, by,
-    { client, jobNumber: job, request });
+    { client, jobNumber: job, request,
+      ...(paidBy ? { paidBy } : {}) });
   if (!asked.ok) return asked;
   const round = asked.round;
   const step = await marketingStartJobStep(env, { client, job,

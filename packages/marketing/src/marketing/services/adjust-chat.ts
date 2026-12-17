@@ -6,12 +6,15 @@
 // each confirmed message, and a confirmation only of what was said
 // back. The form on the job page comes to the same recording function.
 import type { MarketingAdjustChat } from "@payroll/contract";
+import { marketingRevisionCheck } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
 } from "../ports";
 import {
-  marketingAdjustmentRefusal, MARKETING_ADJUSTMENT_ROUNDS,
+  marketingAdjustmentRefusal, marketingFreeRoundsLeft,
+  MARKETING_ADJUSTMENT_ROUNDS,
 } from "./job-adjust";
+import { marketingChangeOrderOpen } from "./job-change-order";
 import { marketingAdjustmentAsked } from "./job-delivery";
 import { marketingChatClean } from "./intake-chat-fields";
 
@@ -21,6 +24,8 @@ export type MarketingAdjustAgentInput = {
   /** What it last said back and the client has not yet confirmed. */
   pending?: string | undefined;
   roundsLeft: number;
+  /** The delivered items a point may name as its target. */
+  delivered: readonly string[];
   /** Why its last try was refused. */
   notice?: string | undefined;
 };
@@ -28,7 +33,10 @@ export type MarketingAdjustAgentInput = {
  * change, in its own words), and whether the client's last message
  * confirms the pending request. */
 export type MarketingAdjustAgentTurn = { say: string;
-  request?: string | undefined; confirmed?: boolean | undefined;
+  request?: string | undefined;
+  /** The points of the request: the delivered item and the change. */
+  points?: { target: string; change: string; kind?: string | undefined }[]
+  | undefined; confirmed?: boolean | undefined;
   /** The client dropped the pending request. */
   withdrawn?: boolean | undefined };
 export type MarketingAdjustAgent =
@@ -37,16 +45,30 @@ export type MarketingAdjustAgent =
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingAdjustChatDeps = { ports: Ports;
   agent: MarketingAdjustAgent; tries?: number;
-  /** The rounds the order allows; the shared default when absent. */
-  rounds?: number };
-type Answer = MarketingAnswer<{ say: string; round?: number },
-  string>;
+  /** The free rounds the order includes; the shared default (one,
+   * LEDGER 4ea) when absent. */
+  rounds?: number;
+  /** The delivered items of the build a point may name. */
+  delivered?: readonly string[] };
+type Answer = MarketingAnswer<{ say: string; round?: number;
+  changeOrder?: number }, string>;
+
+/** The parts of a website a change may name, unless the host gives the
+ * build's own. */
+export const MARKETING_WEBSITE_PARTS = ["website", "header", "footer",
+  "home page", "about page", "contact page", "services page", "menu",
+  "gallery", "colours", "fonts", "text", "photos", "logo", "forms",
+  "buttons", "banner"] as const;
 
 const MAX_REQUEST = 600;
 
-/** The code's judgement of one turn, or why it is refused. */
-function judge(t: MarketingAdjustAgentTurn, pending: string | undefined):
-string | null {
+type Route = { route: "revision" | "change-order"; reason?: string };
+
+/** The code's judgement of one turn: why it is refused, or the route
+ * its request takes (LEDGER 4ea): the one free revision when the
+ * feedback is clear and workable, else a paid change order. */
+function judge(t: MarketingAdjustAgentTurn, pending: string | undefined,
+  delivered: readonly string[], left: number): string | Route | null {
   const say = marketingChatClean(t.say, 4000);
   if (say === "") return "say is empty";
   if (t.request !== undefined) {
@@ -60,6 +82,14 @@ string | null {
     if (!say.toLowerCase().includes(r.toLowerCase())) {
       return "say the request back to the client in `say`, word for word";
     }
+    const c = marketingRevisionCheck({ points: t.points ?? [], delivered,
+      roundsLeft: left });
+    if (c.verdict === "clarify") return "the feedback is not clear and "
+      + `workable (${c.vague.join(", ")}): ask the client for specific `
+      + "points on a delivered item, and do not set `request` yet";
+    return c.verdict === "start" ? { route: "revision" }
+      : { route: "change-order", reason: c.verdict === "no-round"
+        ? "the free revision is used" : "not a revision" };
   }
   if (t.confirmed === true && !pending) {
     return "nothing was said back to be confirmed";
@@ -88,11 +118,11 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     if (!at || said === "") return marketingRefuse("empty", "say something");
     const no = await marketingAdjustmentRefusal(store, client, job,
       d.rounds);
-    if (no) return marketingRefuse(no.code, no.message);
-    const used = await store.list(client, "job-adjustment",
-      (x) => x.jobNumber === job);
-    const left = (d.rounds ?? MARKETING_ADJUSTMENT_ROUNDS)
-      - (used.ok ? used.records.length : 0);
+    if (no && no.code !== "rounds-used") {
+      return marketingRefuse(no.code, no.message);
+    }
+    const left = await marketingFreeRoundsLeft(store, client, job,
+      d.rounds ?? MARKETING_ADJUSTMENT_ROUNDS);
     const had = await store.get(client, "adjust-chat", job);
     const base: MarketingAdjustChat = had.ok ? had.record
       : { client, jobNumber: job, turns: [] };
@@ -108,15 +138,18 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ turns: st.turns.map((x) => ({ from: x.from,
         text: x.text })), pending: st.pending?.request,
-      roundsLeft: left, notice }).catch((e: unknown) =>
+      roundsLeft: left,
+      delivered: d.delivered ?? MARKETING_WEBSITE_PARTS,
+      notice }).catch((e: unknown) =>
         e instanceof Error ? e : new Error(String(e)));
       if (t instanceof Error) {
         notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
       }
-      const bad = judge(t, st.pending?.request);
-      if (bad) { notice = bad; continue; }
-      return conclude(st, version, t, by, at);
+      const j = judge(t, st.pending?.request,
+        d.delivered ?? MARKETING_WEBSITE_PARTS, left);
+      if (typeof j === "string") { notice = j; continue; }
+      return conclude(st, version, t, j, by, at);
     }
     const held: MarketingAdjustChat = { ...st,
       notice: (notice ?? "no turn").slice(0, 1200) };
@@ -125,27 +158,40 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   }
 
   async function conclude(st: MarketingAdjustChat, version: number | null,
-    t: MarketingAdjustAgentTurn, by: { kind: "client"; id: string },
-    at: string): Promise<Answer> {
+    t: MarketingAdjustAgentTurn, j: Route | null,
+    by: { kind: "client"; id: string }, at: string): Promise<Answer> {
     const say = marketingChatClean(t.say, 4000);
     let next: MarketingAdjustChat = { ...st,
       turns: [...st.turns, { from: "agent", text: say, at }] };
     delete (next as { notice?: string }).notice;
     let round: number | undefined;
+    let changeOrder: number | undefined;
+    const env = { store, now: () => at };
     if (t.confirmed === true && st.pending) {
-      const r = await marketingAdjustmentAsked({ store, now: () => at },
-        st.client, st.jobNumber, by, st.pending.request, d.rounds);
-      if (!r.ok) return r;
-      round = r.round;
+      if (st.pending.route === "change-order") {
+        const r = await marketingChangeOrderOpen(env, by, {
+          client: st.client, job: st.jobNumber,
+          request: st.pending.request, reason: st.pending.reason
+            === "not a revision" ? "not-a-revision" : "second-adjustment" });
+        if (!r.ok) return r;
+        changeOrder = r.n;
+      } else {
+        const r = await marketingAdjustmentAsked(env, st.client,
+          st.jobNumber, by, st.pending.request, d.rounds);
+        if (!r.ok) return r;
+        round = r.round;
+      }
       delete (next as { pending?: unknown }).pending;
     } else if (t.withdrawn === true) {
       delete (next as { pending?: unknown }).pending;
     } else if (t.request !== undefined) {
-      next = { ...next, pending: { at,
+      next = { ...next, pending: { at, route: j?.route ?? "revision",
+        ...(j?.reason ? { reason: j.reason } : {}),
         request: marketingChatClean(t.request, MAX_REQUEST) } };
     }
     const w = await save(next, version);
-    return w ?? marketingOk({ say, ...(round ? { round } : {}) });
+    return w ?? marketingOk({ say, ...(round ? { round } : {}),
+      ...(changeOrder ? { changeOrder } : {}) });
   }
 
   return { reply,

@@ -1,0 +1,114 @@
+// A change beyond the one free revision, or that is not a revision at
+// all (LEDGER 4ea): it is quoted as a change order, paid, and only then
+// does a round open. The price is the engine's `marketingChangeOrderPrice`
+// (API cost times five); the payment is the client's own sign-up order,
+// paid at the quoted price. Nothing opens a round on an unpaid one.
+import {
+  marketingChangeOrderKey, type MarketingJobBy, type MarketingJobChangeOrder,
+} from "@payroll/contract";
+import {
+  marketingChangeOrderPrice, type MarketingChangeOrderInput,
+} from "@payroll/engine/marketing";
+import { marketingOk, marketingRefuse, type MarketingAnswer }
+  from "../ports/common";
+import type { MarketingJobEnv } from "./job";
+import { marketingLogIn } from "./job";
+import { marketingAdjustmentAsked } from "./job-delivery";
+
+type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
+type K = { client: string; job: string; n: number };
+
+/** Opens a change order for a request: waiting for its quote. */
+export function marketingChangeOrderOpen(env: MarketingJobEnv,
+  by: MarketingJobBy, o: { client: string; job: string; request: string;
+    reason: MarketingJobChangeOrder["reason"] }): A<{ n: number }> {
+  return env.store.transaction(o.client, async (tx) => {
+    const all = await tx.list(o.client, "job-change-order",
+      (x) => x.jobNumber === o.job);
+    if (!all.ok) return all;
+    const n = all.records.length + 1;
+    const rec: MarketingJobChangeOrder = { client: o.client,
+      jobNumber: o.job, n, request: o.request, reason: o.reason,
+      state: "awaiting-quote", askedAt: env.now() };
+    const put = await tx.create(o.client, "job-change-order", rec);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: o.client,
+      job: o.job, by, kind: "adjustment", ref: `change order ${n}`,
+      what: `Change order ${n} opened (${o.reason}): ${o.request}`
+        .slice(0, 300) });
+    return ev.ok ? marketingOk({ n }) : ev;
+  });
+}
+
+async function edit(env: MarketingJobEnv, k: K, by: MarketingJobBy,
+  from: MarketingJobChangeOrder["state"],
+  change: (r: MarketingJobChangeOrder, tx: Parameters<
+    Parameters<MarketingJobEnv["store"]["transaction"]>[1]>[0]) =>
+  Promise<Partial<MarketingJobChangeOrder> | string>, what: string): A {
+  return env.store.transaction(k.client, async (tx) => {
+    const key = marketingChangeOrderKey({ jobNumber: k.job, n: k.n });
+    const got = await tx.get(k.client, "job-change-order", key);
+    if (!got.ok) return marketingRefuse("no-change-order",
+      "no such change order");
+    if (got.record.state !== from) return marketingRefuse("wrong-state",
+      `the change order is ${got.record.state}, not ${from}`);
+    const c = await change(got.record, tx);
+    if (typeof c === "string") return marketingRefuse("refused", c);
+    const put = await tx.replace(k.client, "job-change-order",
+      { ...got.record, ...c }, got.version);
+    if (!put.ok) return put;
+    const ev = await marketingLogIn(tx, env.now, { client: k.client,
+      job: k.job, by, kind: "adjustment", ref: `change order ${k.n}`,
+      what: `Change order ${k.n}: ${what}` });
+    return ev.ok ? marketingOk() : ev;
+  }) as A;
+}
+
+/** Prices the change order with the engine's change-order price. */
+export function marketingChangeOrderQuote(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy, input: MarketingChangeOrderInput): A<{ priceFils:
+    number }> {
+  const p = marketingChangeOrderPrice(input);
+  if (!p.ok) return Promise.resolve(marketingRefuse(p.code, p.message));
+  if (p.netFils < 1) return Promise.resolve(marketingRefuse("no-price",
+    "a change order is quoted above zero"));
+  return edit(env, k, by, "awaiting-quote", async () => ({
+    state: "quoted" as const, priceFils: p.netFils,
+    quotedAt: env.now() }), `quoted ${p.net}`)
+    .then((r) => r.ok ? marketingOk({ priceFils: p.netFils }) : r);
+}
+
+/** The client's payment: the sign-up order is paid, at the quoted
+ * price, and no other change order took it. */
+export function marketingChangeOrderPaid(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy, orderId: string): A {
+  return edit(env, k, by, "quoted", async (r, tx) => {
+    const o = await tx.get(k.client, "signup-order", orderId);
+    if (!o.ok || o.record.state !== "paid") return "that order is not paid";
+    if (o.record.netFils !== r.priceFils) {
+      return "the order is not at the quoted price";
+    }
+    const all = await tx.list(k.client, "job-change-order",
+      (x) => x.order === orderId);
+    if (all.ok && all.records.length > 0) return "that order paid another";
+    return { state: "paid" as const, order: orderId, paidAt: env.now() };
+  }, `paid by order ${orderId}`);
+}
+
+/** The paid change order opens its round and the make step. Only a
+ * paid one does; it is then used. */
+export async function marketingChangeOrderRound(env: MarketingJobEnv,
+  k: K, by: MarketingJobBy): A<{ round: number }> {
+  const key = marketingChangeOrderKey({ jobNumber: k.job, n: k.n });
+  const got = await env.store.get(k.client, "job-change-order", key);
+  if (!got.ok) return marketingRefuse("no-change-order",
+    "no such change order");
+  if (got.record.state !== "paid") return marketingRefuse("unpaid",
+    "the change order is not paid: no round opens");
+  const r = await marketingAdjustmentAsked(env, k.client, k.job, by,
+    got.record.request, undefined, `change-order-${k.n}`);
+  if (!r.ok) return r;
+  const used = await edit(env, k, by, "paid", async () => ({
+    state: "used" as const, round: r.round }), `opened round ${r.round}`);
+  return used.ok ? marketingOk({ round: r.round }) : used;
+}

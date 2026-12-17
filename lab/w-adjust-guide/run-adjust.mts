@@ -5,7 +5,8 @@
 // Run: NODE_USE_ENV_PROXY=1 node --import tsx lab/w-adjust-guide/run-adjust.mts <out-dir>
 import { mkdirSync, writeFileSync } from "node:fs";
 import {
-  marketingAdjustChat, marketingMemoryStore, marketingOpenJob,
+  marketingAdjustChat, marketingAdjustmentMade, marketingAdjustmentReviewed,
+  marketingMemoryStore, marketingOpenJob,
   type MarketingJobEnv,
 } from "../../packages/marketing/src/marketing";
 import {
@@ -45,7 +46,7 @@ async function world() {
     instant: now() }) } as never;
   const chat = marketingAdjustChat({ ports: { store, clock },
     agent: runnerAdjustAgent(cfg, stats) });
-  return { store, job: j.job.number, chat };
+  return { store, env, job: j.job.number, chat };
 }
 
 async function say(w: Awaited<ReturnType<typeof world>>, text: string,
@@ -67,6 +68,31 @@ const steps = await a.store.list(C, "step-record");
 log.push("", `step records: ${JSON.stringify(steps.ok ? steps.records.map(
   (x) => [x.record.kind, x.record.role, x.record.round, x.record.done])
   : [])}`);
+log.push("", "# Case 1b: the free revision is used; the same chat takes a "
+  + "second request. The round is done first (make and review by the "
+  + "code's chain), then the client asks again.", "");
+{
+  const k = { client: C, job: a.job, round: 1 };
+  const me2 = { kind: "agent", id: "web-developer" } as const;
+  const rv = { kind: "agent", id: "quality-reviewer" } as const;
+  await marketingAdjustmentMade(a.env, k, me2, "Phone number set larger");
+  await marketingAdjustmentReviewed(a.env, k, rv, "approved",
+    "Phone number set larger");
+}
+await say(a, "Thanks, that looks good. Could you also make the "
+  + "logo bigger in the header?", log);
+await say(a, "Yes please.", log);
+const cos = await a.store.list(C, "job-change-order");
+log.push("", `change orders: ${JSON.stringify(cos.ok ? cos.records.map(
+  (x) => [x.record.n, x.record.state, x.record.reason]) : [])}`);
+const rds = await a.store.list(C, "job-adjustment");
+log.push(`rounds: ${rds.ok ? rds.records.length : "?"} (the second `
+  + "request opened none)");
+log.push("", "# Case 1c: a vague request, then a full rework", "");
+const v = await world();
+await say(v, "I don't like it, make it better.", log);
+await say(v, "Ok: the page names should be in bigger text on the menu.",
+  log);
 log.push("", "# Case 2: the client asks, then drops it", "");
 const b = await world();
 await say(b, "Could you move the opening hours to the top of the page?",

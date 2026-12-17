@@ -19,8 +19,10 @@ export const MarketingAdjustChat = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
   turns: z.array(Say).max(400),
-  pending: z.strictObject({ request: text(1, 600), at: Timestamp })
-    .optional(),
+  pending: z.strictObject({ request: text(1, 600), at: Timestamp,
+    /** A revision, or a change order (LEDGER 4ea). */
+    route: z.enum(["revision", "change-order"]).default("revision"),
+    reason: text(1, 200).optional() }).optional(),
   notice: text(1, 1200).optional(),
 });
 export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
@@ -79,3 +81,31 @@ export const MarketingGuideTask = z.strictObject({
   heldBecause: text(1, 600).optional(),
 });
 export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
+
+export const MARKETING_CHANGE_ORDER_STATES = ["awaiting-quote", "quoted",
+  "paid", "used"] as const;
+
+/** A change asked for beyond the one free revision, or that is not a
+ * revision (LEDGER 4ea): quoted, paid, and only then does a round
+ * open. Key: job and number. */
+export const MarketingJobChangeOrder = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  n: z.number().int().min(1),
+  request: text(1, 600),
+  reason: z.enum(["second-adjustment", "not-a-revision"]),
+  state: z.enum(MARKETING_CHANGE_ORDER_STATES),
+  askedAt: Timestamp,
+  /** The quoted price in fils, once quoted. */
+  priceFils: z.number().int().min(1).optional(),
+  quotedAt: Timestamp.optional(),
+  /** The sign-up order that paid it. */
+  order: text(1, 100).optional(),
+  paidAt: Timestamp.optional(),
+  /** The round it opened. */
+  round: z.number().int().min(1).optional(),
+});
+export type MarketingJobChangeOrder = z.infer<typeof MarketingJobChangeOrder>;
+export const marketingChangeOrderKey = (r:
+{ jobNumber: string; n: number }) =>
+  `${r.jobNumber}/${String(r.n).padStart(3, "0")}`;

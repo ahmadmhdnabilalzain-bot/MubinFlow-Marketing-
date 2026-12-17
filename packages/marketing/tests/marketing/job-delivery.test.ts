@@ -142,9 +142,13 @@ describe("hosting, adjustments, approval, live check", () => {
     const done = await marketingDoneAdjustment(w.env, agent,
       { client: C, jobNumber: w.job, round: 1 }, "Larger phone number");
     expect(done.ok).toBe(true);
+    // one free revision (LEDGER 4ea): a second is a paid change order
     const next = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
-    expect(next.ok && next.round).toBe(2);
+    expect(!next.ok && next.code).toBe("rounds-used");
+    const more = await marketingAdjustmentAsked(w.env, C, w.job, client,
+      "And the address", 2);
+    expect(more.ok && more.round).toBe(2);
   });
   it("only the client approves; an agent's approval is refused",
     async () => {

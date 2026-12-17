@@ -5,29 +5,83 @@ Each fault is put in the source alone; the named test file is run; the fault is 
 ## A1 a change is asked with no build
 
 file: packages/marketing/src/marketing/services/job-adjust.ts
-result with the fault: 1 failed | 12 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > no build: refused, and nothing is recorded
 
 ## A2 a change is asked after the client approved
 
 file: packages/marketing/src/marketing/services/job-adjust.ts
-result with the fault: 1 failed | 12 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > approved already: refused in the chat and in the form
 
-## A3 rounds are not limited
+## A3 a second free round is allowed
 
 file: packages/marketing/src/marketing/services/job-adjust.ts
-result with the fault: 2 failed | 11 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
-- tests/marketing/adjust-chat.test.ts > what the chat refuses > rounds used up: refused in the chat and in the form
-- tests/marketing/adjust-chat.test.ts > what the chat refuses > the order's own rounds are the limit
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > the free round used: the form refuses, the chat routes to a change order
+
+## B1 three free rounds, not one
+
+file: packages/marketing/src/marketing/services/job-adjust.ts
+result with the fault: 1 failed | 22 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > there is one free round by default (4ea)
+
+## B2 vague feedback starts a round
+
+file: packages/marketing/src/marketing/services/adjust-chat.ts
+result with the fault: 3 failed | 20 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > vague feedback is refused: the agent must ask the client
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > a point that names no delivered item is vague
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > a request with no points is refused
+
+## B3 a rework is taken as a revision
+
+file: packages/marketing/src/marketing/services/adjust-chat.ts
+result with the fault: 3 failed | 20 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > the free round used: the form refuses, the chat routes to a change order
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > a full rework is routed to a change order, not a round
+- tests/marketing/adjust-chat.test.ts > the rounds an order includes > the order's own rounds are the limit
+
+## B4 an unpaid change order opens a round
+
+file: packages/marketing/src/marketing/services/job-change-order.ts
+result with the fault: 3 failed | 20 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > unquoted and unpaid: no round opens
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > quoted but unpaid: no round opens
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > paid at the quote: the round opens once, with its make step
+
+## B5 an order that is not paid pays a change order
+
+file: packages/marketing/src/marketing/services/job-change-order.ts
+result with the fault: 1 failed | 22 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > an order not paid, or at another price, does not pay it
+
+## B6 an order at another price pays it
+
+file: packages/marketing/src/marketing/services/job-change-order.ts
+result with the fault: 1 failed | 22 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > an order not paid, or at another price, does not pay it
+
+## B7 a paid round uses up the free one
+
+file: packages/marketing/src/marketing/services/job-adjust.ts
+result with the fault: 1 failed | 22 passed (23)
+CAUGHT by:
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > a paid round does not use up the free one
 
 ## A4 a confirmation with nothing said back is taken
 
 file: packages/marketing/src/marketing/services/adjust-chat.ts
-result with the fault: 2 failed | 11 passed (13)
+result with the fault: 2 failed | 21 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > a confirmation with nothing said back is refused and held
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > a withdrawn request cannot be confirmed later
@@ -35,42 +89,45 @@ CAUGHT by:
 ## A5 two requests in one confirmed message
 
 file: packages/marketing/src/marketing/services/adjust-chat.ts
-result with the fault: 1 failed | 12 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > one request for each confirmed message
 
 ## A6 the request is not said back word for word
 
 file: packages/marketing/src/marketing/services/adjust-chat.ts
-result with the fault: 1 failed | 12 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > the request must be said back to the client word for word
 
 ## A7 the request is recorded when said back, not when confirmed
 
 file: packages/marketing/src/marketing/services/adjust-chat.ts
-result with the fault: 6 failed | 7 passed (13)
+result with the fault: 8 failed | 15 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > chat text to a confirmed request, to the review step > runs the whole chain, and the round is done only after review
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > unconfirmed: a request said back is not recorded
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > one request for each confirmed message
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > a confirmed request is recorded once: the next yes finds nothing
 - tests/marketing/adjust-chat.test.ts > what the chat refuses > a withdrawn request cannot be confirmed later
-- tests/marketing/adjust-chat.test.ts > what the chat refuses > the order's own rounds are the limit
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > the free round used: the form refuses, the chat routes to a change order
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > a full rework is routed to a change order, not a round
+- tests/marketing/adjust-chat.test.ts > the rounds an order includes > the order's own rounds are the limit
 
 ## A8 the round is done without the reviewer's step
 
 file: packages/marketing/src/marketing/services/job-adjust.ts
-result with the fault: 3 failed | 10 passed (13)
+result with the fault: 4 failed | 19 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > chat text to a confirmed request, to the review step > runs the whole chain, and the round is done only after review
-- tests/marketing/adjust-chat.test.ts > what the chat refuses > rounds used up: refused in the chat and in the form
-- tests/marketing/adjust-chat.test.ts > what the chat refuses > the order's own rounds are the limit
+- tests/marketing/adjust-chat.test.ts > what the chat refuses > the free round used: the form refuses, the chat routes to a change order
+- tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > a paid round does not use up the free one
+- tests/marketing/adjust-chat.test.ts > the rounds an order includes > the order's own rounds are the limit
 
 ## A9 a reviewer who asks for changes still closes the round
 
 file: packages/marketing/src/marketing/services/job-adjust.ts
-result with the fault: 1 failed | 12 passed (13)
+result with the fault: 1 failed | 22 passed (23)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > chat text to a confirmed request, to the review step > a review that asks for changes leaves the round open
 
@@ -153,7 +210,7 @@ CAUGHT by:
 
 ## Without any fault: packages/marketing/tests/marketing/adjust-chat.test.ts
 
-13 passed (13)
+23 passed (23)
 
 ## Without any fault: packages/domain-connect/tests/guide-build.test.ts
 

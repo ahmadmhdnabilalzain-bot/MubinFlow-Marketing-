@@ -15,9 +15,15 @@ LEDGER 4lo (adjustments), 4lq, 4lc, 4mb (a guide for each provider).
 - `job-adjust.ts`: `marketingAdjustmentRefusal` (no build, approved
   already, rounds used up, a round still open), used by
   `marketingAdjustmentAsked`, so the job-page form and the chat share
-  it. `MARKETING_ADJUSTMENT_ROUNDS = 3` is my default for "the rounds
-  the order allows": the code held no such number. `marketingAdjustChat`
-  takes `rounds` for an order that allows another count.
+  it. `MARKETING_ADJUSTMENT_ROUNDS = 1`: one free revision (LEDGER 4ea).
+  In the chat the agent gives `points` (a delivered item and the
+  change); the code runs the engine's `marketingRevisionCheck`: vague
+  points are refused (the agent must ask the client), a rework or
+  new direction or a second change is routed to a change order
+  (`job-change-order.ts`: open, quote with `marketingChangeOrderPrice`,
+  paid by the client's own sign-up order at the quoted price, then
+  `marketingChangeOrderRound` opens the round). An unpaid one opens
+  none. A paid round does not use the free one.
 - The chain: asked -> round recorded -> web-developer make step opens
   (`marketingAdjustmentAsked`) -> `marketingAdjustmentMade` closes it
   and opens the roster's reviewer step (quality-reviewer) ->
@@ -53,7 +59,7 @@ LEDGER 4lo (adjustments), 4lq, 4lc, 4mb (a guide for each provider).
 
 ## Proof
 
-- `faults/faults.md` (script `faults/run-faults.mjs`): 18 faults, each
+- `faults/faults.md` (script `faults/run-faults.mjs`): 25 faults, each
   planted alone and caught by a named test; none missed.
 - `runs/guide-dynadot/`: live run, Dynadot (an accredited .ae
   registrar, with no guide before), both agents real. Round 1 was
@@ -76,5 +82,5 @@ and `.../run-adjust.mts <out>`.
   the live run.
 - The Dynadot guide has no "tell us" step (the checker rejected it as
   unsupported by the pages). Its pictures are slots, not screenshots.
-- Spend: guide run USD 0.28, chat run USD 0.05 (Agent SDK costs; the
+- Spend: guide run USD 0.28, chat run USD 0.10 (Agent SDK costs; the
   help pages were read through tools/web.mjs, which is free).

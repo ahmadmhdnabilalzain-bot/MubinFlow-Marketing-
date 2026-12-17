@@ -16,9 +16,10 @@ import {
 } from "./job";
 import { marketingDoneAdjustment } from "./job-launch";
 
-/** The rounds of change an order allows (LEDGER 4lo: "minor
- * adjustments"). One place, so the form and the chat share it. */
-export const MARKETING_ADJUSTMENT_ROUNDS = 3;
+/** The free rounds of change an order includes: one revision (LEDGER
+ * 4ea). A further change is a paid change order. One place, so the
+ * form and the chat share it. */
+export const MARKETING_ADJUSTMENT_ROUNDS = 1;
 
 const BUILD = MARKETING_ARTIFACTS.find((a) => a.id === "website-build");
 /** Who makes a build and who reviews it, from the roster. */
@@ -31,7 +32,8 @@ type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
 /** The refusal when a change may not be asked now, or null. */
 export async function marketingAdjustmentRefusal(s: MarketingStoreOps,
-  client: string, job: string, allowed = MARKETING_ADJUSTMENT_ROUNDS):
+  client: string, job: string, allowed = MARKETING_ADJUSTMENT_ROUNDS,
+  paid = false):
   Promise<{ code: string; message: string } | null> {
   const docs = await s.list(client, "document", (d) => d.jobNumber === job
     && d.envelope.artifact === "website-build");
@@ -48,10 +50,20 @@ export async function marketingAdjustmentRefusal(s: MarketingStoreOps,
   const all = rounds.ok ? rounds.records : [];
   if (all.some((r) => !r.record.done)) return { code: "round-open",
     message: "the last change is not done yet" };
-  if (all.length >= allowed) return { code: "rounds-used",
-    message: `the order allows ${allowed} rounds of change and all are `
-      + "used" };
+  const free = all.filter((r) => !r.record.paidBy).length;
+  if (!paid && free >= allowed) return { code: "rounds-used",
+    message: `the order includes ${allowed} free round of change and it `
+      + "is used: a further change is a quoted, paid change order" };
   return null;
+}
+
+/** Free rounds still left on the job. */
+export async function marketingFreeRoundsLeft(s: MarketingStoreOps,
+  client: string, job: string, allowed = MARKETING_ADJUSTMENT_ROUNDS):
+  Promise<number> {
+  const r = await s.list(client, "job-adjustment",
+    (x) => x.jobNumber === job && !x.paidBy);
+  return Math.max(0, allowed - (r.ok ? r.records.length : 0));
 }
 
 type K = { client: string; job: string; round: number };
