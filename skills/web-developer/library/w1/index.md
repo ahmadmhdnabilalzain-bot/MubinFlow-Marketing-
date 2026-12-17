@@ -7,7 +7,9 @@ workshop, a product viewer, a scroll story with a camera. It extends
 rules](../../frameworks/3d-asset-rules.md) and [scene fallbacks and
 RTL](../../frameworks/scene-fallbacks-and-rtl.md) without repeating them.
 For a live shader object, curved gallery, tunnel or film cards, take
-[our effects library](our-effects-library.md) first.
+[our effects library](our-effects-library.md) first. For buttons, cards
+and forms, start from the
+[shadcn/ui base layer](shadcn-base-layer.md).
 Mastery bar: `LEDGER.md` 4dv, 4gs, 4gt, 4gv.
 
 Verified: 2026-12-13. Every code pattern in these files was built and
