@@ -8,7 +8,10 @@ import { family, behaviours, controls, price, licence }
 import { OURS } from './ours.mjs';
 
 const [rawFile, exFile] = process.argv.slice(2);
-const raw = JSON.parse(fs.readFileSync(rawFile, 'utf8'));
+// Part a owns every sound page (4853), so none is listed here.
+const raw = JSON.parse(fs.readFileSync(rawFile, 'utf8')).filter((r) =>
+  !(r.status && /-sound$/.test(r.slug))
+  && !(r.specs && r.specs.Subcategory === 'Sounds'));
 const ex = JSON.parse(fs.readFileSync(exFile, 'utf8'));
 const shots = 'lab/w-hx-b/shots';
 
