@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/pale-drop",
+ "family": "logos",
+ "slug": "pale-drop",
+ "status": 200,
+ "data": {
+  "title": "Pale Drop | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Pale Drop"
+  ],
+  "description": "Two thin light-blue arcs shape a drop above a short base line, airy and minimal.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#343c3f",
+   "#79aec9"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Pale Drop",
+  "tierSnippets": [
+   "t Colours #343c3f #79aec9 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 14.081,
+  "hover": 7.355,
+  "click": 0.5,
+  "drag": 33.051,
+  "scroll": 0.653
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:49.741Z"
+}

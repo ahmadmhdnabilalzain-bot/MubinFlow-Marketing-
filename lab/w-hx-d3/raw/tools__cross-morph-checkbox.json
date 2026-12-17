@@ -1,0 +1,249 @@
+{
+ "url": "https://horizonx.so/tools/cross-morph-checkbox",
+ "family": "tools",
+ "slug": "cross-morph-checkbox",
+ "status": 200,
+ "data": {
+  "title": "Cross Morph Checkbox: Interactive Checkbox | HorizonX",
+  "h1": [
+   "Cross Morph Checkbox"
+  ],
+  "description": "Cross Morph Checkbox: A checkbox that never swaps one glyph for another. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Size",
+    "min": 24,
+    "max": 120,
+    "step": "1",
+    "value": "50",
+    "group": "Checkbox"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "8",
+    "group": "Checkbox"
+   },
+   {
+    "label": "Stroke length",
+    "min": 30,
+    "max": 90,
+    "step": "1",
+    "value": "60",
+    "group": "Checkbox"
+   },
+   {
+    "label": "Stroke weight",
+    "min": 4,
+    "max": 20,
+    "step": "1",
+    "value": "8",
+    "group": "Checkbox"
+   },
+   {
+    "label": "Morph",
+    "min": 0,
+    "max": 1200,
+    "step": "20",
+    "value": "300",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "cross-morph-checkbox"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "checkbox",
+    "label": "Task complete",
+    "value": "on"
+   },
+   {
+    "type": "text",
+    "label": "Title",
+    "value": "Task complete"
+   },
+   {
+    "type": "text",
+    "label": "Description",
+    "value": "The cross resolves into a check."
+   },
+   {
+    "type": "color",
+    "label": "Ink",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Shadow",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#000000"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Checkbox",
+   "Card",
+   "Palette",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML",
+   "CSS"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 47,
+  "headings": [],
+  "intro": "Cross Morph Checkbox",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 6.982
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:29:27.215Z"
+}

@@ -1,0 +1,363 @@
+{
+ "url": "https://horizonx.so/tools/hands-of-light",
+ "family": "tools",
+ "slug": "hands-of-light",
+ "status": 200,
+ "data": {
+  "title": "Hands of Light: Interactive 3D Scene | HorizonX",
+  "h1": [
+   "Hands of Light"
+  ],
+  "description": "Hands of Light: An interactive 3D scene built in three.js. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Size",
+    "min": 0.3,
+    "max": 4,
+    "step": "0.01",
+    "value": "1.13",
+    "group": "Core"
+   },
+   {
+    "label": "Rotation",
+    "min": -180,
+    "max": 180,
+    "step": "1",
+    "value": "0",
+    "group": "Core"
+   },
+   {
+    "label": "Extrude depth",
+    "min": 0.01,
+    "max": 0.4,
+    "step": "0.005",
+    "value": "0.175",
+    "group": "Core"
+   },
+   {
+    "label": "Left / right",
+    "min": -10,
+    "max": 10,
+    "step": "0.05",
+    "value": "-5.65",
+    "group": "Top hand"
+   },
+   {
+    "label": "Up / down",
+    "min": -6,
+    "max": 6,
+    "step": "0.05",
+    "value": "2",
+    "group": "Top hand"
+   },
+   {
+    "label": "Depth",
+    "min": -10,
+    "max": 4,
+    "step": "0.05",
+    "value": "-4.6",
+    "group": "Top hand"
+   },
+   {
+    "label": "Left / right",
+    "min": -10,
+    "max": 10,
+    "step": "0.05",
+    "value": "7.8",
+    "group": "Bottom hand"
+   },
+   {
+    "label": "Up / down",
+    "min": -6,
+    "max": 6,
+    "step": "0.05",
+    "value": "-2.85",
+    "group": "Bottom hand"
+   },
+   {
+    "label": "Depth",
+    "min": -10,
+    "max": 4,
+    "step": "0.05",
+    "value": "-6.8",
+    "group": "Bottom hand"
+   },
+   {
+    "label": "Density",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.94",
+    "group": "Particles"
+   },
+   {
+    "label": "Dot size",
+    "min": 0.1,
+    "max": 1.5,
+    "step": "0.01",
+    "value": "0.4",
+    "group": "Particles"
+   },
+   {
+    "label": "Screen grid",
+    "min": 0,
+    "max": 200,
+    "step": "5",
+    "value": "0",
+    "group": "Particles"
+   },
+   {
+    "label": "Bloom",
+    "min": 0,
+    "max": 3,
+    "step": "0.01",
+    "value": "0.66",
+    "group": "Post"
+   },
+   {
+    "label": "Bloom threshold",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Post"
+   },
+   {
+    "label": "Chromatic aberration",
+    "min": 0,
+    "max": 0.02,
+    "step": "0.0001",
+    "value": "0.0037",
+    "group": "Post"
+   },
+   {
+    "label": "Levitation speed",
+    "min": 0,
+    "max": 3,
+    "step": "0.01",
+    "value": "0.59",
+    "group": "Motion"
+   },
+   {
+    "label": "Levitation height",
+    "min": 0,
+    "max": 0.5,
+    "step": "0.005",
+    "value": "0",
+    "group": "Motion"
+   },
+   {
+    "label": "Idle drift",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "2",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "hands-of-light"
+   }
+  ],
+  "radios": {
+   "editor-preset": [
+    "sailboat",
+    "star",
+    "mark",
+    "heart"
+   ],
+   "editor-mode": [
+    "neon",
+    "extrude",
+    "particles"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Choose an SVG logo",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Light",
+    "value": "#9fe8ff"
+   },
+   {
+    "type": "color",
+    "label": "Shadow",
+    "value": "#b02ad6"
+   },
+   {
+    "type": "color",
+    "label": "Core",
+    "value": "#ffb347"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#050508"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Core",
+   "Upload your SVG logo Filled shapes · up to 4 MB",
+   "More core controls 4",
+   "Top hand",
+   "More top hand controls 10",
+   "Bottom hand",
+   "More bottom hand controls 10",
+   "Particles",
+   "More particles controls 7",
+   "Post",
+   "More post controls 3",
+   "Colour",
+   "Motion",
+   "Stage",
+   "More stage controls 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "SVG"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 43,
+  "headings": [],
+  "intro": "Hands of Light",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 9.338,
+  "hover": 9.43,
+  "click": 9.363,
+  "drag": 10.297,
+  "scroll": 8.624
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:35:28.285Z"
+}

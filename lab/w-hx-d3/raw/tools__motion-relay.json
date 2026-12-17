@@ -1,0 +1,252 @@
+{
+ "url": "https://horizonx.so/tools/motion-relay",
+ "family": "tools",
+ "slug": "motion-relay",
+ "status": 200,
+ "data": {
+  "title": "Motion Relay: Interactive Carousel | HorizonX",
+  "h1": [
+   "Motion Relay"
+  ],
+  "description": "Motion Relay: Configure card geometry, timing and easing in a live editor, then export production-ready HTML, Svelte or React code.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Card width",
+    "min": 120,
+    "max": 420,
+    "step": "1",
+    "value": "300",
+    "group": "Scene"
+   },
+   {
+    "label": "Gap",
+    "min": 0,
+    "max": 420,
+    "step": "1",
+    "value": "237",
+    "group": "Scene"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 48,
+    "step": "1",
+    "value": "0",
+    "group": "Scene"
+   },
+   {
+    "label": "Viewport height",
+    "min": 280,
+    "max": 760,
+    "step": "1",
+    "value": "510",
+    "group": "Scene"
+   },
+   {
+    "label": "Step duration",
+    "min": 0.3,
+    "max": 4,
+    "step": "0.05",
+    "value": "1.15",
+    "group": "Timing"
+   },
+   {
+    "label": "Hold",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "1.1",
+    "group": "Timing"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "motion-relay"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Images. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "number",
+    "label": "Easing point 1",
+    "value": "0.33"
+   },
+   {
+    "type": "number",
+    "label": "Easing point 2",
+    "value": "0"
+   },
+   {
+    "type": "number",
+    "label": "Easing point 3",
+    "value": "0"
+   },
+   {
+    "type": "number",
+    "label": "Easing point 4",
+    "value": "1"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Assets",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "Scene",
+   "Timing",
+   "Easing",
+   "Glide",
+   "Cubic",
+   "Quart",
+   "Ease",
+   "Linear"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 43,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Motion Relay",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 5.75,
+  "hover": 5.902,
+  "click": 0.378,
+  "drag": 0.543,
+  "scroll": 11.566
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "No. 04",
+   "Black Veil",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:41:10.809Z"
+}

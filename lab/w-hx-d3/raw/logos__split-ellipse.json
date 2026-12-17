@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/split-ellipse",
+ "family": "logos",
+ "slug": "split-ellipse",
+ "status": 200,
+ "data": {
+  "title": "Split Ellipse | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Split Ellipse"
+  ],
+  "description": "A blue ellipse split by a flowing white curve, smooth and dynamic.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#00203f",
+   "#0131e9"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Split Ellipse",
+  "tierSnippets": [
+   "w Colours #00203f #0131e9 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 7.471,
+  "hover": 7.3,
+  "click": 0.36,
+  "drag": 33.264,
+  "scroll": 0.757
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:50:38.344Z"
+}

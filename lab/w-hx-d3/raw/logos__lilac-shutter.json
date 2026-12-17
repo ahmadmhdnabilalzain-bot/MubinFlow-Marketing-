@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/lilac-shutter",
+ "family": "logos",
+ "slug": "lilac-shutter",
+ "status": 200,
+ "data": {
+  "title": "Lilac Shutter | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Lilac Shutter"
+  ],
+  "description": "A lilac camera aperture with curved blades, soft and creative.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#61636b",
+   "#b671c6"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Lilac Shutter",
+  "tierSnippets": [
+   "e Colours #61636b #b671c6 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 6.555,
+  "hover": 7.239,
+  "click": 0.391,
+  "drag": 32.104,
+  "scroll": 0.745
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:48:56.692Z"
+}

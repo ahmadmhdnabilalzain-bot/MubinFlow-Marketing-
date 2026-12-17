@@ -1,0 +1,383 @@
+{
+ "url": "https://horizonx.so/textures/spectral-split-default-look",
+ "family": "textures",
+ "slug": "spectral-split-default-look",
+ "status": 200,
+ "data": {
+  "title": "Veil Signal: Split Glitch Photo Effect | HorizonX",
+  "h1": [
+   "Veil Signal"
+  ],
+  "description": "Veil Signal: online split glitch photo effect. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Cut position",
+    "min": 0.1,
+    "max": 0.9,
+    "step": "0.01",
+    "value": "0.47",
+    "group": "Split"
+   },
+   {
+    "label": "Cut glow",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.45",
+    "group": "Split"
+   },
+   {
+    "label": "Blocks across",
+    "min": 6,
+    "max": 60,
+    "step": "1",
+    "value": "20",
+    "group": "Blocks"
+   },
+   {
+    "label": "Block height",
+    "min": 0.3,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.85",
+    "group": "Blocks"
+   },
+   {
+    "label": "Irregular sizes",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Blocks"
+   },
+   {
+    "label": "Block flatness",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Blocks"
+   },
+   {
+    "label": "Spectral colour",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.9",
+    "group": "Spectrum"
+   },
+   {
+    "label": "Hue",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.55",
+    "group": "Spectrum"
+   },
+   {
+    "label": "Hue by tone",
+    "min": 0,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Spectrum"
+   },
+   {
+    "label": "Hue per block",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.9",
+    "group": "Spectrum"
+   },
+   {
+    "label": "Exposure",
+    "min": 0.5,
+    "max": 2.5,
+    "step": "0.01",
+    "value": "1.5",
+    "group": "Spectrum"
+   },
+   {
+    "label": "Streak length",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.35",
+    "group": "Streaks"
+   },
+   {
+    "label": "Streak amount",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.7",
+    "group": "Streaks"
+   },
+   {
+    "label": "Contrast",
+    "min": -0.8,
+    "max": 2,
+    "step": "0.01",
+    "value": "0",
+    "group": "Tone"
+   },
+   {
+    "label": "Brightness",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Tone"
+   },
+   {
+    "label": "Line spacing",
+    "min": 2,
+    "max": 12,
+    "step": "0.5",
+    "value": "4",
+    "group": "Scan"
+   },
+   {
+    "label": "Line depth",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.65",
+    "group": "Scan"
+   },
+   {
+    "label": "Channel slip",
+    "min": 0,
+    "max": 12,
+    "step": "0.5",
+    "value": "3",
+    "group": "Scan"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "spectral-split-default-look"
+   }
+  ],
+  "radios": {
+   "editor-side": [
+    "right",
+    "left"
+   ],
+   "editor-ground": [
+    "auto",
+    "dark",
+    "light"
+   ],
+   "editor-animate": [
+    "off",
+    "on"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · velo marfil with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · velo marfil with a local video",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · velo marfil with a local image",
+    "value": ""
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Video",
+   "Split",
+   "Blocks",
+   "Spectrum",
+   "Streaks",
+   "Ground",
+   "Tone",
+   "More tone controls 1",
+   "Motion",
+   "Scan"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 56,
+  "headings": [],
+  "intro": "Veil Signal",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 720"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:27:51.132Z"
+}

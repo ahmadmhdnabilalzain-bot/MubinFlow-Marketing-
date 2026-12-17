@@ -1,0 +1,265 @@
+{
+ "url": "https://horizonx.so/tools/light-rays-paper-light",
+ "family": "tools",
+ "slug": "light-rays-paper-light",
+ "status": 200,
+ "data": {
+  "title": "Paper Light Light Rays: Interactive Effect | HorizonX",
+  "h1": [
+   "Rooms drawn around daylight.",
+   "Paper Light Light Rays"
+  ],
+  "description": "Paper Light Light Rays: Paper Light is a patch of sun from a window falling on paper, crossed by the window frame and by leaves moving in the wind.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Sun on the wall",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.7",
+    "group": "Light"
+   },
+   {
+    "label": "Window softness",
+    "min": 1,
+    "max": 40,
+    "step": "1",
+    "value": "8",
+    "group": "Light"
+   },
+   {
+    "label": "Window bars",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Shadows"
+   },
+   {
+    "label": "Leaf shadow",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.9",
+    "group": "Shadows"
+   },
+   {
+    "label": "Wind",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "2.6",
+    "group": "Shadows"
+   },
+   {
+    "label": "Paper tooth",
+    "min": 0,
+    "max": 0.05,
+    "step": "0.001",
+    "value": "0.012",
+    "group": "Paper"
+   },
+   {
+    "label": "Animation speed",
+    "min": 0.2,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "light-rays-paper-light"
+   }
+  ],
+  "radios": {
+   "editor-showCopy": [
+    "true",
+    "false"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Headline",
+    "value": "Rooms drawn around daylight."
+   },
+   {
+    "type": "text",
+    "label": "Subline",
+    "value": "An architecture studio working in timber"
+   },
+   {
+    "type": "color",
+    "label": "Text colour",
+    "value": "#1a1814"
+   },
+   {
+    "type": "color",
+    "label": "Sunlight",
+    "value": "#fff6e6"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#efeae1"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Light",
+   "Shadows",
+   "Paper",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Rooms drawn around daylight. An architecture studio working in timber and stone.",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:38:27.333Z"
+}

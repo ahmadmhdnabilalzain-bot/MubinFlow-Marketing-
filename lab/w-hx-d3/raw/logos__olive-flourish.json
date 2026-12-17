@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/olive-flourish",
+ "family": "logos",
+ "slug": "olive-flourish",
+ "status": 200,
+ "data": {
+  "title": "Olive Flourish | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Olive Flourish"
+  ],
+  "description": "An olive calligraphic swirl beside a tall serif name, classic and crafted.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#c1be46",
+   "#092b1a"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Olive Flourish",
+  "tierSnippets": [
+   "c Colours #c1be46 #092b1a Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 12.872,
+  "hover": 7.306,
+  "click": 0.354,
+  "drag": 33.148,
+  "scroll": 0.677
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:32.112Z"
+}

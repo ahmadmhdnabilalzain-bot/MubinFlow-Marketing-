@@ -1,0 +1,240 @@
+{
+ "url": "https://horizonx.so/tools/horizonx-glow",
+ "family": "tools",
+ "slug": "horizonx-glow",
+ "status": 200,
+ "data": {
+  "title": "HorizonX Glow: Interactive Brands for WebGL | HorizonX",
+  "h1": [
+   "HorizonX Glow"
+  ],
+  "description": "HorizonX Glow: HorizonX Glow renders the HorizonX mark as glass lit from inside on a black stage, drawn in raw WebGL with no library.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Logo size",
+    "min": 0.3,
+    "max": 0.9,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Logo"
+   },
+   {
+    "label": "Glow",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "1.25",
+    "group": "Light"
+   },
+   {
+    "label": "Rim light",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Light"
+   },
+   {
+    "label": "Corner text",
+    "min": 0,
+    "max": 1,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "Light"
+   },
+   {
+    "label": "Light speed",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   },
+   {
+    "label": "Timeline offset",
+    "min": 0,
+    "max": 6,
+    "step": "0.05",
+    "value": "3",
+    "group": "Motion"
+   },
+   {
+    "label": "Stage width",
+    "min": 320,
+    "max": 1920,
+    "step": "10",
+    "value": "1120",
+    "group": "Stage"
+   },
+   {
+    "label": "Stage height",
+    "min": 240,
+    "max": 1080,
+    "step": "10",
+    "value": "660",
+    "group": "Stage"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "horizonx-glow"
+   }
+  ],
+  "radios": {
+   "editor-animate": [
+    "true",
+    "false"
+   ]
+  },
+  "others": [],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Logo",
+   "Light",
+   "Copy",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 33,
+  "headings": [],
+  "intro": "HorizonX Glow",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba",
+   "36 Carousel · 44 Pointer Physics · 46 Scroll · 28 Unlock the full catalog $24.99 /month Get Starter 5.0 on"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0.037,
+  "hover": 0.043,
+  "click": 0.049,
+  "drag": 0.043,
+  "scroll": 2.856
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "We value your privacy",
+   "We use cookies for analytics and ads. Learn more",
+   "Allow cookies",
+   "Reject"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:35:37.594Z"
+}

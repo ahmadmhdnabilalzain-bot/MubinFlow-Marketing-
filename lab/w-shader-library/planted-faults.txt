@@ -1,0 +1,44 @@
+== FAULT: loop closes at 13 s not 12
+   file src/render.ts: '/ LOOP_SECONDS)' -> '/ (LOOP_SECONDS + 1))'
+      Tests  33 failed | 23 skipped (56)
+ FAIL  tests/browser.test.ts > every shader, in a browser > arc-horizon: compiles, is not blank, moves, repeats at 12 s
+ FAIL  tests/browser.test.ts > every shader, in a browser > barcode-curtain: compiles, is not blank, moves, repeats at 12 s
+ FAIL  tests/browser.test.ts > every shader, in a browser > bloom-vortex: compiles, is not blank, moves, repeats at 12 s
+== REMOVED, re-run:
+      Tests  33 passed | 23 skipped (56)
+== FAULT: range settings not clamped
+   file src/schema.ts: 'return Math.min(c.max, Math.max(c.min, v));' -> 'return v;'
+      Tests  1 failed | 55 skipped (56)
+ FAIL  tests/library.test.ts > settings schema (the editor's control shape) > clamps ranges into their limits
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== REMOVED, re-run:
+      Tests  1 passed | 55 skipped (56)
+== FAULT: reduced motion ignored
+   file src/runtime.ts: 'if (choice.mode === "static") still();' -> 'if (false) still();'
+      Tests  2 failed | 4 passed | 50 skipped (56)
+ FAIL  tests/browser.test.ts > fallback, reduced motion, low power, budget > shows one still frame for reduced motion
+ FAIL  tests/browser.test.ts > fallback, reduced motion, low power, budget > shows one still frame on a low-power hint
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== REMOVED, re-run:
+      Tests  6 passed | 50 skipped (56)
+== FAULT: frame budget never trips
+   file src/runtime.ts: 'if (s["budget"] && budget' -> 'if (false && budget'
+      Tests  1 failed | 55 skipped (56)
+ FAIL  tests/browser.test.ts > fallback, reduced motion, low power, budget > trips the frame budget and stops on the still
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== REMOVED, re-run:
+      Tests  1 passed | 55 skipped (56)
+== FAULT: a blank shader (dawn-sky returns black)
+   file src/shaders/sky.ts: 'return c+u_c[3]*g*.5*u_i;}' -> 'return vec3(0.);}'
+      Tests  1 failed | 55 skipped (56)
+ FAIL  tests/browser.test.ts > every shader, in a browser > dawn-sky: compiles, is not blank, moves, repeats at 12 s
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== REMOVED, re-run:
+      Tests  1 passed | 55 skipped (56)
+== FAULT: unknown settings accepted
+   file src/schema.ts: 'if (!c) throw new Error(`unknown setting: ${k}`);' -> 'if (!c) continue;'
+      Tests  1 failed | 55 skipped (56)
+ FAIL  tests/library.test.ts > settings schema (the editor's control shape) > rejects unknown keys, wrong types and non-objects
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== REMOVED, re-run:
+      Tests  1 passed | 55 skipped (56)

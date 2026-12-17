@@ -1,0 +1,260 @@
+{
+ "url": "https://horizonx.so/tools/neon-edge-button",
+ "family": "tools",
+ "slug": "neon-edge-button",
+ "status": 200,
+ "data": {
+  "title": "Neon Edge Button: Interactive Buttons | HorizonX",
+  "h1": [
+   "Neon Edge Button"
+  ],
+  "description": "Neon Edge Button: Four hairline strips are parked just outside the edges of a dark rectangle, each one running longer than the side it borders and…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 40,
+    "max": 200,
+    "step": "1",
+    "value": "100",
+    "group": "Layout"
+   },
+   {
+    "label": "Aspect",
+    "min": 1.2,
+    "max": 4,
+    "step": "0.1",
+    "value": "2",
+    "group": "Layout"
+   },
+   {
+    "label": "Corner",
+    "min": 0,
+    "max": 50,
+    "step": "1",
+    "value": "0",
+    "group": "Layout"
+   },
+   {
+    "label": "Alpha gain",
+    "min": 1,
+    "max": 6,
+    "step": "0.1",
+    "value": "3",
+    "group": "Glow"
+   },
+   {
+    "label": "Reach",
+    "min": 0,
+    "max": 3,
+    "step": "0.1",
+    "value": "1",
+    "group": "Glow"
+   },
+   {
+    "label": "Bloom",
+    "min": 0,
+    "max": 3,
+    "step": "0.1",
+    "value": "1",
+    "group": "Glow"
+   },
+   {
+    "label": "Edge width",
+    "min": 0.5,
+    "max": 4,
+    "step": "0.1",
+    "value": "1",
+    "group": "Glow"
+   },
+   {
+    "label": "Hover ease",
+    "min": 0,
+    "max": 1200,
+    "step": "25",
+    "value": "300",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "neon-edge-button"
+   }
+  ],
+  "radios": {
+   "editor-tone": [
+    "ink",
+    "paper"
+   ],
+   "editor-dots": [
+    "on",
+    "off"
+   ],
+   "editor-interaction": [
+    "auto",
+    "idle",
+    "hover"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Label",
+    "value": "Button"
+   },
+   {
+    "type": "color",
+    "label": "Glow",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Button",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Label",
+   "Layout",
+   "Style",
+   "Glow",
+   "Motion",
+   "Preview"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Neon Edge Button",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 7.19
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:41:14.774Z"
+}

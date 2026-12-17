@@ -445,6 +445,31 @@
    "effect": "carousel",
    "rival": "aceternity",
    "piece": "cards-carousel"
+  },
+  {
+   "effect": "helix",
+   "rival": "horizonx",
+   "piece": "tools-spiral-flux"
+  },
+  {
+   "effect": "sculpt",
+   "rival": "horizonx",
+   "piece": "tools-cobalt-sphere"
+  },
+  {
+   "effect": "glow",
+   "rival": "horizonx",
+   "piece": "tools-glow"
+  },
+  {
+   "effect": "star",
+   "rival": "unicorn-studio",
+   "piece": "scene-star"
+  },
+  {
+   "effect": "star",
+   "rival": "horizonx",
+   "piece": "tools-plasma-orb"
   }
  ]
 }

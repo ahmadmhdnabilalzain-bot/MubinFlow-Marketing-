@@ -1,0 +1,242 @@
+{
+ "url": "https://horizonx.so/tools/glass-slab-crystal",
+ "family": "tools",
+ "slug": "glass-slab-crystal",
+ "status": 200,
+ "data": {
+  "title": "Glass Slab Crystal: Interactive Gallery for WebGL | HorizonX",
+  "h1": [
+   "Glass Slab Crystal"
+  ],
+  "description": "Glass Slab Crystal: One clear glass panel stands on a stage painted from its own picture, with a soft floor shadow and a faint reflection.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Panel size",
+    "min": 60,
+    "max": 130,
+    "step": "5",
+    "value": "100",
+    "group": "Panel"
+   },
+   {
+    "label": "Resting angle",
+    "min": -40,
+    "max": 40,
+    "step": "1",
+    "value": "21",
+    "group": "Panel"
+   },
+   {
+    "label": "Edge lines",
+    "min": 0,
+    "max": 100,
+    "step": "5",
+    "value": "50",
+    "group": "Panel"
+   },
+   {
+    "label": "Pointer tilt",
+    "min": 0,
+    "max": 20,
+    "step": "1",
+    "value": "10",
+    "group": "Panel"
+   },
+   {
+    "label": "Rest time",
+    "min": 1,
+    "max": 8,
+    "step": "0.1",
+    "value": "3.2",
+    "group": "Motion"
+   },
+   {
+    "label": "Turn time",
+    "min": 0.8,
+    "max": 4,
+    "step": "0.1",
+    "value": "1.9",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "glass-slab-crystal"
+   }
+  ],
+  "radios": {
+   "editor-captions": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Pictures. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#121212"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Pictures",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "Panel",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Glass Slab Crystal",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   400,
+   670
+  ],
+  "onLoad": 87.042,
+  "hover": 86.133,
+  "click": 83.008,
+  "drag": 85.004,
+  "scroll": 3.583
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:34:32.334Z"
+}

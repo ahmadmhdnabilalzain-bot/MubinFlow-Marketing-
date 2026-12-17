@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/violet-gem",
+ "family": "logos",
+ "slug": "violet-gem",
+ "status": 200,
+ "data": {
+  "title": "Violet Gem | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Violet Gem"
+  ],
+  "description": "A bold purple rounded hexagon split by a notch, like a cut gem.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#9a15f9"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Violet Gem",
+  "tierSnippets": [
+   "d Colours #000000 #9a15f9 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.989,
+  "hover": 7.404,
+  "click": 0.372,
+  "drag": 32.788,
+  "scroll": 0.775
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:51:10.842Z"
+}

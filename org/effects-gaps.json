@@ -50,29 +50,15 @@
   },
   {
    "effect": "film",
-   "rival": "horizonx",
-   "piece": "home-gallery",
-   "reason": [
-    "Round 5 judged short on: layout 6 against 7, imagery 6 against 7,",
-    "aesthetics 6 against 7.5, originality 5 against 7. Judge: A is the",
-    "stronger piece: its curved perspective, sharp imagery and depth-of-",
-    "field edges feel more crafted and dimensional than B's grainy,",
-    "conventional film-strip marquee, though neither reaches award level."
-   ],
-   "unit": "w-effects-imagery"
-  },
-  {
-   "effect": "film",
    "rival": "unicorn-studio",
    "piece": "hero-scenes",
    "reason": [
-    "Round 5 judged short on: colour 6 against 8, layout 6 against 8,",
-    "motion 5 against 6, aesthetics 6 against 8.25, originality 4 against",
-    "8. Judge: A is better: it combines one palette, a clear hierarchy and",
-    "live in-frame animation into a coherent and more distinctive piece,",
-    "while B is a well-rendered but generic scrolling film strip."
+    "Round 6 (rebuilt film) judged short on: layout 6 against 7,",
+    "originality 6 against 7; colour 7 and imagery 8 against 6 now hold.",
+    "Judge: the reference is a clear centred hero among framed cards; ours",
+    "is a strip with no focal frame."
    ],
-   "unit": "w-effects-imagery"
+   "unit": "w-effects-lift-2"
   },
   {
    "effect": "gallery",
@@ -113,6 +99,19 @@
    "unit": "w-effects-imagery"
   },
   {
+   "effect": "glow",
+   "rival": "horizonx",
+   "piece": "tools-glow",
+   "reason": [
+    "Round 6 judged short on: colour 5 against 8, layout 6 against 7,",
+    "imagery 6 against 8, motion 5 against 7, aesthetics 5.5 against 8.5,",
+    "originality 3 against 7. Judge: the reference has deep black with",
+    "warm-to-cool light; ours is warm-grey frosted glass. Next: a true",
+    "black ground, hard wedge light, warm and cool fringes on the panes."
+   ],
+   "unit": "w-effects-lift-2"
+  },
+  {
    "effect": "orb",
    "rival": "unicorn-studio",
    "piece": "scene-star",
@@ -124,6 +123,44 @@
     "and cleaner texture to match it."
    ],
    "unit": "w-effects-imagery"
+  },
+  {
+   "effect": "sculpt",
+   "rival": "horizonx",
+   "piece": "tools-cobalt-sphere",
+   "reason": [
+    "Round 6 judged short on: colour 5 against 7, layout 5 against 7,",
+    "imagery 4 against 8, motion 4 against 6, aesthetics 4.5 against 8,",
+    "originality 4 against 7. Judge: mustard on blue-grey reads dull and",
+    "the render is soft. Next: a saturated body on near-black, crisper",
+    "lobes, a clearer centred composition and a visible shape change."
+   ],
+   "unit": "w-effects-lift-2"
+  },
+  {
+   "effect": "star",
+   "rival": "horizonx",
+   "piece": "tools-plasma-orb",
+   "reason": [
+    "Round 6 judged short on: colour 5 against 7, layout 5 against 6,",
+    "imagery 4 against 7, motion 5 against 6, aesthetics 4.75 against 7.5;",
+    "originality 6 against 4 is ahead. Next: a richer, deeper picture in",
+    "the ring and a clearer light source."
+   ],
+   "unit": "w-effects-lift-2"
+  },
+  {
+   "effect": "star",
+   "rival": "unicorn-studio",
+   "piece": "scene-star",
+   "reason": [
+    "Round 6 judged short on: colour 5 against 7, layout 5 against 7,",
+    "imagery 5 against 6, aesthetics 5 against 7.25, originality 4 against",
+    "7. Judge: the stripes read muddy and like a test pattern. Next: a",
+    "richer picture in the ring (depth, copper-rose-violet light), a",
+    "tighter frame and a caption area."
+   ],
+   "unit": "w-effects-lift-2"
   },
   {
    "effect": "tunnel",

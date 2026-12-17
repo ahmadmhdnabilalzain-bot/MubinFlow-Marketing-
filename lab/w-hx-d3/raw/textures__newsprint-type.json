@@ -1,0 +1,310 @@
+{
+ "url": "https://horizonx.so/textures/newsprint-type",
+ "family": "textures",
+ "slug": "newsprint-type",
+ "status": 200,
+ "data": {
+  "title": "Newsprint Type: Dither Text Image Effect | HorizonX",
+  "h1": [
+   "Newsprint Type"
+  ],
+  "description": "Preview a dither text effect from your image. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Cell size",
+    "min": 4,
+    "max": 100,
+    "step": "1",
+    "value": "10",
+    "group": "Type"
+   },
+   {
+    "label": "Dither pixel size",
+    "min": 1,
+    "max": 8,
+    "step": "1",
+    "value": "2",
+    "group": "Dither"
+   },
+   {
+    "label": "Screen levels",
+    "min": 2,
+    "max": 8,
+    "step": "1",
+    "value": "2",
+    "group": "Dither"
+   },
+   {
+    "label": "Star flares",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Dither"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "newsprint-type"
+   }
+  ],
+  "radios": {
+   "editor-typeStyle": [
+    "Print",
+    "Marquee",
+    "Scaled"
+   ],
+   "editor-splitMode": [
+    "Text in shadows",
+    "Text in highlights",
+    "Dither only"
+   ],
+   "editor-ditherStyle": [
+    "Bayer 2x2",
+    "Bayer 4x4",
+    "Bayer 8x8",
+    "1-bit threshold",
+    "Halftone circle",
+    "Film grain",
+    "Stardust",
+    "Blue noise",
+    "Toner"
+   ],
+   "editor-colorMode": [
+    "Mono",
+    "Multi",
+    "Original",
+    "Tinted",
+    "Luminous",
+    "Toned"
+   ],
+   "editor-invert": [
+    "off",
+    "on"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · newsprint type source with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · newsprint type source with a local video",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · newsprint type source with a local image",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Text",
+    "value": "INKPAPERFORMANDLIGHT"
+   },
+   {
+    "type": "color",
+    "label": "Foreground",
+    "value": "#111111"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#f6f1e6"
+   },
+   {
+    "type": "color",
+    "label": "Midtone (Toned)",
+    "value": "#516a88"
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Video",
+   "Type",
+   "More type controls 1",
+   "Dither",
+   "More dither controls 1",
+   "Ink",
+   "More ink controls 2",
+   "Tone",
+   "More tone controls 10"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 55,
+  "headings": [],
+  "intro": "Newsprint Type",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 1080"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:27:20.413Z"
+}

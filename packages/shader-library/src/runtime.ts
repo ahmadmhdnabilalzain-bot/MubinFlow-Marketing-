@@ -1,0 +1,99 @@
+// Mounting a shader on a canvas: runs it, or shows a picture instead.
+// Rules (the same as site-shaders): no WebGL2 -> the CSS gradient;
+// reduced motion or a low-power hint -> one still frame, no loop; the
+// frame budget trips when frames run long -> the still frame, loop
+// stopped; a hidden tab or off-screen canvas -> no drawing.
+import { FrameBudget, choose, cssGradient, readHints,
+  type BudgetOptions, type Hints } from "@payroll/marketing-site-shaders";
+import { marketingRenderer } from "./render";
+import { marketingShaderById } from "./shaders";
+import { marketingShaderDefaults, marketingShaderNormalise,
+  marketingShaderSchema } from "./schema";
+import type { MarketingShaderSettings } from "./types";
+
+export type MarketingShaderMode = "shader" | "still" | "gradient";
+export type MarketingMountOptions = {
+  settings?: unknown;
+  /** Hints for tests; otherwise read from the window. */
+  hints?: Partial<Hints>;
+  /** Frame-budget limits; the defaults suit a page background. */
+  budget?: BudgetOptions;
+};
+export type MarketingMounted = {
+  readonly mode: MarketingShaderMode;
+  readonly reason: string | null;
+  readonly frames: number;
+  update: (settings: unknown) => void;
+  stop: () => void;
+};
+
+function size(canvas: HTMLCanvasElement, maxDpr: number): void {
+  const dpr = Math.min(maxDpr, globalThis.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+  const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
+}
+
+export function marketingMountShader(canvas: HTMLCanvasElement,
+  id: string, opts: MarketingMountOptions = {}): MarketingMounted {
+  const def = marketingShaderById(id);
+  const schema = marketingShaderSchema(def);
+  let s: MarketingShaderSettings = marketingShaderNormalise(
+    schema, opts.settings ?? marketingShaderDefaults(schema));
+  const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true });
+  const hints: Hints = { ...readHints(globalThis as never, gl !== null),
+    ...opts.hints, webgl: gl !== null && opts.hints?.webgl !== false };
+  const choice = choose(hints);
+  const state = { mode: "shader" as MarketingShaderMode,
+    reason: choice.reason as string | null, frames: 0 };
+  let raf = 0, stopped = false;
+  const budget = new FrameBudget(opts.budget);
+  const gradient = (): void => {
+    canvas.style.background = cssGradient(def.colours);
+    state.mode = "gradient";
+  };
+  if (!gl || choice.reason === "no-webgl") {
+    gradient();
+    return { get mode() { return state.mode; },
+      get reason() { return state.reason; }, frames: 0,
+      update: () => undefined, stop: () => undefined };
+  }
+  const r = marketingRenderer(gl, def);
+  const paint = (t: number): void => {
+    size(canvas, Number(s["maxDpr"]));
+    r.draw(t, s);
+    state.frames++;
+  };
+  const still = (): void => { paint(def.stillAt); state.mode = "still"; };
+  const tick = (now: number): void => {
+    if (stopped) return;
+    if (s["paused"]) paint(Number(s["time"]));
+    else paint(now / 1000);
+    if (s["budget"] && budget.frame(now) === "tripped") {
+      state.reason = "slow"; still(); return;
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const onVisible = (): void => {
+    const hidden = document.visibilityState === "hidden";
+    budget.setHidden(hidden);
+    cancelAnimationFrame(raf);
+    if (!hidden && state.mode === "shader" && !stopped)
+      raf = requestAnimationFrame(tick);
+  };
+  if (choice.mode === "static") still();
+  else {
+    document.addEventListener("visibilitychange", onVisible);
+    raf = requestAnimationFrame(tick);
+  }
+  return {
+    get mode() { return state.mode; },
+    get reason() { return state.reason; },
+    get frames() { return state.frames; },
+    update(next) { s = marketingShaderNormalise(schema, next);
+      if (state.mode === "still") still(); },
+    stop() { stopped = true; cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", onVisible); },
+  };
+}

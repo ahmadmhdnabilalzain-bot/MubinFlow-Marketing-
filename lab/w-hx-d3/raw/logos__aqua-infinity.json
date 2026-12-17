@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/aqua-infinity",
+ "family": "logos",
+ "slug": "aqua-infinity",
+ "status": 200,
+ "data": {
+  "title": "Aqua Infinity | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Aqua Infinity"
+  ],
+  "description": "An infinity loop that fades from aqua to blue, smooth and endless.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#003bf7",
+   "#56bbcc"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Aqua Infinity",
+  "tierSnippets": [
+   "t Colours #003bf7 #56bbcc Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 14.032,
+  "hover": 0.574,
+  "click": 7.349,
+  "drag": 32.953,
+  "scroll": 0.763
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:47:47.064Z"
+}

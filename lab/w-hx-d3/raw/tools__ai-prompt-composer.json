@@ -1,0 +1,315 @@
+{
+ "url": "https://horizonx.so/tools/ai-prompt-composer",
+ "family": "tools",
+ "slug": "ai-prompt-composer",
+ "status": 200,
+ "data": {
+  "title": "AI Prompt Composer: Interactive AI | HorizonX",
+  "h1": [
+   "AI Prompt Composer"
+  ],
+  "description": "AI Prompt Composer: A chat composer that starts as a single pill and opens into a full prompt surface on focus. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Text size",
+    "min": 13,
+    "max": 20,
+    "step": "1",
+    "value": "15",
+    "group": "HTML"
+   },
+   {
+    "label": "Collapsed width",
+    "min": 240,
+    "max": 460,
+    "step": "2",
+    "value": "320",
+    "group": "Layout"
+   },
+   {
+    "label": "Expanded width",
+    "min": 320,
+    "max": 640,
+    "step": "2",
+    "value": "480",
+    "group": "Layout"
+   },
+   {
+    "label": "Collapsed height",
+    "min": 44,
+    "max": 64,
+    "step": "1",
+    "value": "48",
+    "group": "Layout"
+   },
+   {
+    "label": "Attack",
+    "min": 10,
+    "max": 200,
+    "step": "5",
+    "value": "45",
+    "group": "Voice"
+   },
+   {
+    "label": "Release",
+    "min": 60,
+    "max": 900,
+    "step": "10",
+    "value": "280",
+    "group": "Voice"
+   },
+   {
+    "label": "Duration",
+    "min": 160,
+    "max": 900,
+    "step": "10",
+    "value": "420",
+    "group": "Motion"
+   },
+   {
+    "label": "Bounce",
+    "min": 0,
+    "max": 100,
+    "step": "1",
+    "value": "62",
+    "group": "Motion"
+   },
+   {
+    "label": "Scale",
+    "min": 50,
+    "max": 160,
+    "step": "1",
+    "value": "100",
+    "group": "Stage"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "ai-prompt-composer"
+   }
+  ],
+  "radios": {
+   "editor-voice": [
+    "simulated",
+    "microphone",
+    "off"
+   ],
+   "editor-interaction": [
+    "auto",
+    "collapsed",
+    "expanded",
+    "recording"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "textarea",
+    "label": "Prompt",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Placeholder",
+    "value": "Ask anything"
+   },
+   {
+    "type": "text",
+    "label": "Models",
+    "value": "Sonnet, Opus, Haiku, Frontier"
+   },
+   {
+    "type": "text",
+    "label": "Effort levels",
+    "value": "Low, Balanced, Max"
+   },
+   {
+    "type": "color",
+    "label": "Surface",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Text",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Muted",
+    "value": "#8a8a8a"
+   },
+   {
+    "type": "color",
+    "label": "Action",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Border",
+    "value": "#e6e6e6"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#000000"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Sonnet",
+   "Low",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Layout",
+   "More layout controls 2",
+   "Voice",
+   "Palette",
+   "Motion",
+   "Preview",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 54,
+  "headings": [],
+  "intro": "AI Prompt Composer",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 8.234
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:28:12.721Z"
+}

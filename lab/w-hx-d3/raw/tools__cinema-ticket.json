@@ -1,0 +1,251 @@
+{
+ "url": "https://horizonx.so/tools/cinema-ticket",
+ "family": "tools",
+ "slug": "cinema-ticket",
+ "status": 200,
+ "data": {
+  "title": "Cinema Ticket: Interactive Cards | HorizonX",
+  "h1": [
+   "Cinema Ticket"
+  ],
+  "description": "Cinema Ticket: A full cinema ticket on a dark navy stage. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Ticket scale",
+    "min": 0.55,
+    "max": 1,
+    "step": "0.01",
+    "value": "1",
+    "group": "Size"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "cinema-ticket"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Film",
+    "value": "Neon Harbor"
+   },
+   {
+    "type": "text",
+    "label": "Starts",
+    "value": "19:30"
+   },
+   {
+    "type": "text",
+    "label": "Ends",
+    "value": "22:16"
+   },
+   {
+    "type": "text",
+    "label": "Runtime",
+    "value": "2h 46m"
+   },
+   {
+    "type": "text",
+    "label": "Hall",
+    "value": "07 IMAX"
+   },
+   {
+    "type": "text",
+    "label": "Seat",
+    "value": "H12"
+   },
+   {
+    "type": "text",
+    "label": "Date",
+    "value": "2026/04/18"
+   },
+   {
+    "type": "color",
+    "label": "Ticket top",
+    "value": "#10275c"
+   },
+   {
+    "type": "color",
+    "label": "Ticket bottom",
+    "value": "#0a1a43"
+   },
+   {
+    "type": "color",
+    "label": "Stub top",
+    "value": "#3366f6"
+   },
+   {
+    "type": "color",
+    "label": "Stub bottom",
+    "value": "#1f48d2"
+   },
+   {
+    "type": "color",
+    "label": "Text",
+    "value": "#f3f6ff"
+   },
+   {
+    "type": "color",
+    "label": "Secondary text",
+    "value": "#9db1de"
+   },
+   {
+    "type": "color",
+    "label": "Accent",
+    "value": "#7ea6ff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Ticket text",
+   "Size",
+   "Colours"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 43,
+  "headings": [],
+  "intro": "Cinema Ticket",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0.037,
+  "hover": 0.287,
+  "click": 0.574,
+  "drag": 0.287,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:29:07.730Z"
+}
