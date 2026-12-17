@@ -69,7 +69,7 @@ File: frameworks/media-rates.md
 ### D7-Q70 (expert)
 May a benchmark move a price?
 
-Expected: No; price stays cost x 5; report the placement.
+Expected: No; price stays the owner's fixed price; report the placement.
 
 File: frameworks/uae-benchmarks.md
 
@@ -106,7 +106,7 @@ File: playbooks/estimate-a-package.md
 ### D7-Q75 (selection)
 Client wants a lower price on a package: discount or change?
 
-Expected: Change the package, never the multiplier.
+Expected: Change the package, never the price.
 
 File: playbooks/estimate-a-package.md
 
@@ -135,7 +135,7 @@ File: playbooks/cost-the-post-mix.md
 ### D7-Q79 (expert)
 In which order are changes applied?
 
-Expected: Shot count, seconds, languages, months; never the multiplier, tier
+Expected: Shot count, seconds, languages, months; never the price, tier
 or pass rate.
 
 File: playbooks/fit-a-package-to-a-budget.md
@@ -165,7 +165,7 @@ File: playbooks/estimate-from-an-inquiry.md
 ### D7-Q83 (expert)
 Work trends past the estimate: when is a change order raised?
 
-Expected: Before the work is done, costed and x 5 the same way.
+Expected: Before the work is done, costed the same way and priced by the owner.
 
 File: playbooks/estimate-from-an-inquiry.md
 

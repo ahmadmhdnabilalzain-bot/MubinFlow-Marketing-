@@ -21,7 +21,7 @@ one-line choice; the media source per piece; the costing desk's lines
    (checked), made by us from your material, or a shoot. Done when
    each piece has one.
 5. Show each real-world service as one line with its total. Done when
-   no shooter price, 20%, source or multiplier is on the page.
+   no shooter price, 20%, source or cost is on the page.
 6. Say when the shoot is booked: before the first piece that needs it,
    and the date the client confirms. Done when the date is in the
    message.

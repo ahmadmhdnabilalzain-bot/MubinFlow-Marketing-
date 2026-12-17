@@ -1,0 +1,40 @@
+fault: guard-exported-multiplier
+file: packages/engine/src/marketing/proposal-price.ts
+planted:
+export const MARKETING_PROPOSAL_MULTIPLIER = 5; // FAULT
+/** What an item with no price is told (4ml). */
+
+--- run with the fault (exit 1) ---
+# Subtest: no code exports a price multiplier or prices from cost x n (4ml)
+not ok 1 - no code exports a price multiplier or prices from cost x n (4ml)
+    +   'packages/engine/src/marketing/proposal-price.ts:33: exports a price multiplier',
+    +   'packages/engine/src/marketing/proposal-price.ts:33: a price multiplier is named'
+  name: 'AssertionError'
+    0: 'packages/engine/src/marketing/proposal-price.ts:33: exports a price multiplier'
+    1: 'packages/engine/src/marketing/proposal-price.ts:33: a price multiplier is named'
+# Subtest: no pack, agent, org or eval text says the price is cost x n (4ml)
+ok 2 - no pack, agent, org or eval text says the price is cost x n (4ml)
+# Subtest: planted: an exported multiplier fails the code guard
+ok 3 - planted: an exported multiplier fails the code guard
+# Subtest: planted: a price computed from cost x a constant fails
+ok 4 - planted: a price computed from cost x a constant fails
+# Subtest: planted: a settings field named multiplier fails in price code
+ok 5 - planted: a settings field named multiplier fails in price code
+# pass 6
+# fail 1
+
+--- fault removed (exit 0) ---
+# Subtest: no code exports a price multiplier or prices from cost x n (4ml)
+ok 1 - no code exports a price multiplier or prices from cost x n (4ml)
+# Subtest: no pack, agent, org or eval text says the price is cost x n (4ml)
+ok 2 - no pack, agent, org or eval text says the price is cost x n (4ml)
+# Subtest: planted: an exported multiplier fails the code guard
+ok 3 - planted: an exported multiplier fails the code guard
+# Subtest: planted: a price computed from cost x a constant fails
+ok 4 - planted: a price computed from cost x a constant fails
+# Subtest: planted: a settings field named multiplier fails in price code
+ok 5 - planted: a settings field named multiplier fails in price code
+# pass 7
+# fail 0
+
+verdict: CAUGHT

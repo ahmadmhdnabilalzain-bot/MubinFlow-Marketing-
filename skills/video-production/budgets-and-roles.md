@@ -84,5 +84,5 @@ and never quote from this file.
 Write the deliverables, languages, versions, revisions (one free
 revision on clear, workable feedback), usage rights and release process
 into the scope. Anything beyond that one revision, or feedback that
-is unclear or changes the brief, is a change order at cost sheet x 5,
+is unclear or changes the brief, is a change order at the owner's price,
 paid first; it goes through the project manager and the account manager.

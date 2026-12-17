@@ -5,9 +5,9 @@ Verified: 2026-12-13.
 Read for: the way in to everything added by unit G3 (4gs, 4gt, 4gx).
 Each method has a rule, a starting point, when to depart and the trap,
 and each file ends with a "Choosing" part: which brief the option fits,
-which it does not, and why. The price rule is fixed (sheet x 5, rounded
-up to AED 10, no discount); research and cost work change the package,
-never the multiplier. Methods are described as practice and checked
+which it does not, and why. The price rule is fixed (the owner's fixed price,
+rounded up to AED 10, no discount); research and cost work change the package,
+never the price. Methods are described as practice and checked
 against the source of the day; the client's or agency's adviser confirms.
 
 ## Start here

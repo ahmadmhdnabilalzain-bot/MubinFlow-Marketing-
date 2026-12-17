@@ -7,36 +7,69 @@ import {
 
 const RATE = { aedPerUsd: "3.6725", asOf: "2026-12-11",
   source: "peg" } as any;
-const base = { rate: RATE, multiplier: 5 };
+const base = { rate: RATE };
 
-describe("service price", () => {
-  it("is cost times five, rounded up to AED 10, rounds apart", () => {
-    // $10.00 work = 36.725 AED x 5 = 183.625 -> 190; $2.00 round
-    // = 7.345 x 5 = 36.725 -> 40.
-    const p: any = marketingServicePrice({ ...base,
+describe("service price (4ml: the owner's table, never cost x n)", () => {
+  it("is the fixed price of the route, whatever the sheet costs", () => {
+    for (const workMicros of [1_000_000, 10_000_000, 900_000_000]) {
+      expect(marketingServicePrice({ ...base, route: "website",
+        workMicros, roundMicros: 2_000_000 })).toMatchObject({ ok: true,
+        price: "2000.00", priceFils: 200_000 });
+      expect(marketingServicePrice({ ...base, route: "logo",
+        workMicros, roundMicros: 2_000_000 })).toMatchObject({ ok: true,
+        price: "1500.00" });
+    }
+  });
+  it("shows the cost, the margin and the half-price flag", () => {
+    // $12 = AED 44.07 = 4407 fils
+    const p: any = marketingServicePrice({ ...base, route: "website",
       workMicros: 10_000_000, roundMicros: 2_000_000 });
-    expect(p).toMatchObject({ ok: true, price: "230.00",
-      roundsPrice: "40.00" });
+    expect(p).toMatchObject({ costFils: 4407, marginFils: 195_593,
+      flag: false });
+    const dear: any = marketingServicePrice({ ...base, route: "website",
+      workMicros: 300_000_000, roundMicros: 0 });
+    expect(dear).toMatchObject({ price: "2000.00", flag: true });
   });
-  it("refuses a sheet with no work or a bad multiplier", () => {
-    expect(marketingServicePrice({ ...base, workMicros: 0,
-      roundMicros: 1_000_000 })).toMatchObject({ code: "no-work" });
-    expect(marketingServicePrice({ ...base, multiplier: 0,
-      workMicros: 1_000_000, roundMicros: 1_000_000 }))
-      .toMatchObject({ ok: false });
+  it("refuses a route not in the table: no price, the owner sets it", () => {
+    const p = marketingServicePrice({ ...base, route: "profile",
+      workMicros: 10_000_000, roundMicros: 1_000_000 });
+    expect(p).toMatchObject({ ok: false, code: "no-price" });
+    expect(!p.ok && p.message).toContain("no price: the owner sets it");
   });
-  it("a round with no cost is refused: the round is always sold", () => {
-    expect(marketingServicePrice({ ...base, workMicros: 1_000_000,
-      roundMicros: 0 })).toMatchObject({ ok: false });
+  it("refuses a sheet with no work or a bad rate", () => {
+    expect(marketingServicePrice({ ...base, route: "website",
+      workMicros: 0, roundMicros: 1_000_000 }))
+      .toMatchObject({ code: "no-work" });
+    expect(marketingServicePrice({ route: "website",
+      rate: { ...RATE, aedPerUsd: "0" }, workMicros: 1_000_000,
+      roundMicros: 1_000_000 })).toMatchObject({ code: "bad-rate" });
   });
 });
 
-describe("change price", () => {
-  it("is cost times five up to AED 10, with no rounds line", () => {
-    expect(marketingChangePrice({ ...base, workMicros: 10_000_000 }))
-      .toMatchObject({ ok: true, price: "190.00" });
-    expect(marketingChangePrice({ ...base, workMicros: 0 }))
-      .toMatchObject({ code: "no-work" });
+describe("change price (4ea, 4ml: open, the owner's)", () => {
+  it("is the price given, whatever the work costs", () => {
+    for (const workMicros of [10_000_000, 400_000_000]) {
+      expect(marketingChangePrice({ ...base, workMicros,
+        priceFils: 25_000 })).toMatchObject({ ok: true, price: "250.00",
+        priceFils: 25_000 });
+    }
+  });
+  it("flags a cost above half the price and shows the margin", () => {
+    expect(marketingChangePrice({ ...base, workMicros: 10_000_000,
+      priceFils: 5_000 })).toMatchObject({ costFils: 3_673,
+      marginFils: 1_327, flag: true });
+  });
+  it("refuses a missing or zero price: no price, the owner sets it", () => {
+    for (const priceFils of [0, -1, 1.5, undefined as never]) {
+      const r = marketingChangePrice({ ...base, workMicros: 10_000_000,
+        priceFils });
+      expect(r).toMatchObject({ ok: false, code: "no-price" });
+      expect(!r.ok && r.message).toContain("no price: the owner sets it");
+    }
+    // a cost is shown, not required: the owner's price stands alone
+    expect(marketingChangePrice({ ...base, workMicros: 0,
+      priceFils: 100 })).toMatchObject({ ok: true, costFils: 0,
+      flag: false });
   });
 });
 

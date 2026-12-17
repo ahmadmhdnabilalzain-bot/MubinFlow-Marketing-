@@ -57,8 +57,8 @@ added at their own price."
 - A service with no set price (a voice-over artist, a stylist, drone):
   write its spec (language and dialect, length, use, place). The
   costing desk prices it from the higher end of three dated UAE
-  sources, as its own line, never x 5. If one source cannot be read,
-  the quotation waits and says what is missing. You never guess it.
+  sources, as its own line, never cost times a number. If one source cannot be
+  read, the quotation waits and says what is missing. You never guess it.
 
 ## Failure modes
 - One source for every piece.

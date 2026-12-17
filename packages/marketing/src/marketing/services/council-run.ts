@@ -32,6 +32,7 @@ import {
   familyScreenProblems, familyStatementProblems, isFamily,
   reworkPacketProblems, reworkStatementProblems,
 } from "./council-family";
+import { hasArabic } from "./council-arabic";
 import { assignScreens, assignStatements } from "./council-assign";
 import { slotProblems, tally } from "./council-gates";
 import { refilled } from "./council-refill";
@@ -289,6 +290,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   members: MarketingCouncilMember[], options: MarketingCouncilOptions = {}):
   Promise<MarketingCouncilRun> {
   const r = startRun(members, options);
+  r.arabic = hasArabic(JSON.stringify(input));
   const timer = setTimeout(() => r.ctl.abort(), r.limitMs);
   const w: Work = { notes: [], drafts: [], refills: [], dropped: [],
     reviews: [], picks: [] };

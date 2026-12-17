@@ -90,6 +90,5 @@
     "email-marketing",
     "whatsapp-marketing"
   ],
-  "talentMultiplier": 1.2,
-  "otherMultiplier": 5
+  "talentMultiplier": 1.2
 }

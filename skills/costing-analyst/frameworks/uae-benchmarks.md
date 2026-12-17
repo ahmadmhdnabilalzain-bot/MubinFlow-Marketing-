@@ -22,14 +22,15 @@ Not seen: a page behind a sign-in (GoodFirms) was not read.
 3. Place the package price above, inside or below, with both
    figures. Say "inside AED X to Y", not "cheap".
 4. A package below the range is not raised and one above is not
-   cut: the price stays cost x 5 ([rule](method-and-formula.md)).
+   cut: the price stays the owner's fixed price ([rule](method-and-formula.md)).
    Report the placement to the Managing Director.
 
 Guidance for the agency's pricing, not legal or tax advice.
 
 ## Choosing
 - Use a range to place a package, not to set a price: the price is
-  cost x 5. A benchmark from a page a vendor sells against is tier X.
+  the owner's fixed price. A benchmark from a page a vendor sells against is
+  tier X.
 - Match scope first (posts, platforms, languages, films); then place
   "above, inside or below" with both figures and units.
 - Near alternative, a rival's rate card: only when public and dated;

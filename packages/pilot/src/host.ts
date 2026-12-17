@@ -130,17 +130,14 @@ export function realClock(): MarketingClock {
   };
 }
 
-/** What the tool host knows of prices: the settings' multiplier and
- * the rate of the day, from the rates port. */
-function pricingOf(ports: MarketingPorts,
-  read: () => Promise<{ multiplier: number }>,
-  clock: MarketingClock) {
+/** What the tool host knows of prices: the rate of the day, from the
+ * rates port. The owner sets no per-piece price here (4ml). */
+function pricingOf(ports: MarketingPorts, clock: MarketingClock) {
   return async () => {
     const day = await clock.localDate();
     if (!day.ok) return null;
     const r = await ports.rates.rateOn(day.date);
-    return r.ok ? { multiplier: (await read()).multiplier, rate: r.rate }
-      : null;
+    return r.ok ? { rate: r.rate } : null;
   };
 }
 
@@ -202,7 +199,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     ?? marketingScriptedClassifier(() => undefined);
   const flagger = marketingFlagger({ ...ports, classifier });
   const tools = withPictures(marketingToolHost(ports, flagger,
-    { pricing: pricingOf(ports, read, clock),
+    { pricing: pricingOf(ports, clock),
       finish: { runner: o.finishRunner
         ?? finishRunner({ files: ports.files }) },
       ...(src.speed ? { speed: src.speed } : {}) }), ports.files,

@@ -3,23 +3,19 @@ import type {
   MarketingContentKind,
   MarketingCostTable,
   MarketingDefaultMix,
-  MarketingRate,
   MarketingUsdMicros,
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { marketingCostFault, marketingPartsTotal } from "./cost-parts";
 import {
-  marketingFilsToMoney,
-  marketingIsMultiplier,
-  marketingMoneyToFils,
-  marketingRateScaled,
-  marketingUsdToFils,
+  MARKETING_MAX_FILS, marketingFilsToMoney, marketingMoneyToFils,
 } from "./plan-size";
+import { MARKETING_NO_PRICE_TEXT } from "./proposal-price";
 
 /** Why an expectation could not be worked out. */
 export const MARKETING_EXPECTATION_CODES = [
-  "bad-budget", "bad-multiplier", "bad-rate", "bad-units", "bad-cost",
+  "bad-budget", "bad-units", "bad-cost",
   "bad-weight", "too-large", "bad-span", "cost-missing", "cost-stale",
   "cost-unset",
 ] as const;
@@ -34,8 +30,10 @@ export type MarketingContentChoice =
 /** What an expectation is worked out from. */
 export type MarketingExpectationInput = {
   budget: string;
-  multiplier: number;
-  rate: MarketingRate;
+  /** The owner's price of one piece of each kind, in whole fils. A
+   * kind with none has no price and is left out (4ml): a price is
+   * never worked out from cost. */
+  ownerPriceFils?: Partial<Record<MarketingContentKind, number>>;
   choice: MarketingContentChoice;
   mix: MarketingDefaultMix;
   costTable: MarketingCostTable;
@@ -87,15 +85,16 @@ const whole = (n: unknown): n is number =>
 
 function whyOut(kind: MarketingContentKind, can: Set<MarketingContentKind>,
   weight: number | undefined, row: Row | undefined, cost: number,
-  fils: number | null): string | null {
+  fils: number | undefined): string | null {
   if (!can.has(kind)) return "No linked platform can carry it.";
   if (weight === undefined) return "The default mix gives it no share.";
   if (!row || cost === 0) return "The cost table gives it no cost.";
-  if (fils === 0) return "Its price rounds to nothing.";
+  if (fils === undefined) return `It has ${MARKETING_NO_PRICE_TEXT}.`;
+  if (fils === 0) return "Its price is nothing.";
   return null;
 }
 
-function candidates(i: MarketingExpectationInput, rate: bigint) {
+function candidates(i: MarketingExpectationInput) {
   const can = carried(i.capabilities);
   const cands: Cand[] = [];
   const left: Left[] = [];
@@ -105,10 +104,9 @@ function candidates(i: MarketingExpectationInput, rate: bigint) {
     const units = i.unitsEach?.[kind] ?? row?.defaultLength ?? 1;
     const cost = (row ? marketingPartsTotal(row) : 0) * units;
     if (!Number.isSafeInteger(cost)) return null;
-    const pieceFils = marketingUsdToFils(cost, rate, i.multiplier);
-    if (pieceFils === null) return null;
+    const pieceFils = i.ownerPriceFils?.[kind];
     const why = whyOut(kind, can, weight, row, cost, pieceFils);
-    if (why || !row || weight === undefined) {
+    if (why || !row || weight === undefined || pieceFils === undefined) {
       left.push({ kind, reason: why ?? "It cannot be priced." });
     } else cands.push({ kind, weight, row, units, pieceFils, cost });
   }
@@ -157,6 +155,14 @@ function badInput(i: MarketingExpectationInput):
     return marketingRefuse("bad-cost",
       "Each part of a cost must be a whole number of millionths.");
   }
+  const owner = Object.values(i.ownerPriceFils ?? {});
+  if (!owner.every(whole)) {
+    return marketingRefuse("bad-cost",
+      "An owner's price must be a whole number of fils.");
+  }
+  if (owner.some((n) => n > MARKETING_MAX_FILS)) {
+    return marketingRefuse("too-large", "An owner's price is too large.");
+  }
   for (const k of kindsOf(i)) {
     const row = i.costTable.rows.find((r) => r.kind === k);
     const fault = row ? marketingCostFault(row, i.today, i.sample) : null;
@@ -180,21 +186,12 @@ export function marketingExpectation(i: MarketingExpectationInput):
     leftFils: number; leftOut: Left[] }
   | MarketingRefusal<MarketingExpectationCode> {
   const budget = marketingMoneyToFils(i.budget);
-  const rate = marketingRateScaled(i.rate);
   if (budget === null) {
     return marketingRefuse("bad-budget", "The budget is not an amount.");
   }
-  if (!marketingIsMultiplier(i.multiplier)) {
-    return marketingRefuse("bad-multiplier",
-      "The multiplier must be a whole number of at least one.");
-  }
-  if (rate === null) {
-    return marketingRefuse("bad-rate",
-      "The exchange rate must be a decimal above zero.");
-  }
   const bad = badInput(i);
   if (bad) return bad;
-  const c = candidates(i, rate);
+  const c = candidates(i);
   if (!c) return marketingRefuse("too-large",
     "A price is too large to be money.");
   const a = c.cands.length > 0
@@ -258,8 +255,7 @@ function reasonsOf(i: MarketingExpectationInput, r: Sized,
     const w = i.mix.weights.find((x) => x.kind === k.kind)?.weight;
     const share = w === undefined ? "a share of" : `${w}/${total} of`;
     return `${k.count} x ${k.kind} at AED ${k.price} each: ${share} the `
-      + `AED ${budget} budget, priced from cost table version `
-      + `${i.costTable.version}.`;
+      + `AED ${budget} budget, at the owner's price.`;
   });
   return [...lines, ...r.leftOut.map((o) => `${o.kind}: ${o.reason}`)];
 }

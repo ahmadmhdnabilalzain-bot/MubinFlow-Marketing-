@@ -1,42 +1,51 @@
-# Price rule: sheet x 5, no discount (margin, K01 and K09)
+# Price rule: the owner's fixed prices, no discount (margin, K01 and K09)
 
 Two different things share the word "margin". Keep them apart.
 
 ## 1. The price rule (this pack)
-Selling price = the cost sheet total x 5, rounded up to AED 10. There
-is no minimum package price (owner, LEDGER 4ch, 4cl). The costing
-analyst sets no margin of its own and adds no floor to a sheet. A
-small package prices small.
+No price is ever cost times a number (owner, LEDGER 4ml; the old
+multiples of cost, 4ch and 4gr, were cancelled). A selling price is one of
+two things only:
+- the owner's fixed price from the table below, or
+- outside talent at their own price plus 20% (4hp, 4gc).
 
-Exception (owner, LEDGER 4hj): the two social packages sell at fixed
-prices, AED 5,000 and 8,000 a month, no VAT charged. Cost is worked out to
-show the margin and flag a plan over half the price
-([two-part costing](two-part-costing.md)); it does not set the price.
+An item in neither is not priced: the answer is "no price: the owner
+sets it", and nothing is guessed. There is no minimum package price
+(4cl). The costing analyst sets no margin of its own and adds no floor to
+a sheet. A small package prices small.
 
-Exception (owner, LEDGER 4ho, 4hq): these services also sell at fixed
-prices, plain AED with no VAT, replacing x 5: SEO (search engine
-optimisation) and GEO (generative engine optimisation, being named
-and cited in AI answers) 1,500 a month; scheduling 800 a month; paid
-ads management 3,000 a month with the daily comment and DM replies
-included (ad spend apart, 4hn); logo package (logo, three card
-drafts, company stamp) 1,500 once; website 2,000 once; Cloudflare
-hosting AED 500 a year on the lean plan when the agency hosts (4hs),
-Pro quoted apart. Email and WhatsApp marketing are not offered. Show each
-service's margin (AED and %) and flag cost over half the price to the
-Managing Director ([service costs](service-costs.md)).
+The fixed table (owner, LEDGER 4hj, 4ho, 4hq, 4hs, 4hz), plain AED with
+no VAT: social package 1 AED 5,000 a month and package 2 AED 8,000 a
+month (4hj); SEO (search engine optimisation) and GEO (generative engine
+optimisation, being named and cited in AI answers) 1,500 a month;
+scheduling 800 a month; paid ads management 3,000 a month with the
+daily comment and DM replies included (ad spend apart, 4hn); logo
+package (logo, three card drafts, company stamp) 1,500 once; website
+2,000 once; Cloudflare hosting AED 500 a year on the lean plan when the
+agency hosts (4hs), Pro quoted apart; an extra business-card name AED
+10 (4hz). Email and WhatsApp marketing are not offered.
 
-## 2. No discount (owner, LEDGER 4ch, 4bh)
+Cost is still worked out, never to set a price: it is shown with the
+margin (AED and %) and a cost over half the price is flagged to the
+Managing Director before the quote goes out ([two-part
+costing](two-part-costing.md), [service costs](service-costs.md)). The
+engine does the same: `marketingProposalPrice` prices only table items
+and refuses the rest with `no-price`.
+
+A change order (4ea) is priced by the owner: its price is open. The
+engine takes the price from the caller and refuses a missing or zero
+price; it still reports the cost and the margin.
+
+## 2. No discount (owner, LEDGER 4bh, 4ml)
 The engine refuses every discount, so no check can be used as a limit
 to discount up to. No fee review, retention offer or "special price"
 changes a price either. `packages/engine/src/marketing/proposal-discount.ts`
 is a refusal [S14]; read it as one, never as a number to stay above.
 A request for a lower price is answered with a smaller package at its
-own sheet x 5 ([ladder](price-ladder-and-cuts.md)).
+own fixed price ([ladder](price-ladder-and-cuts.md)).
 
 Test: "the client wants 10% off for a year's commitment". The answer is
-no. Offer the package the client can afford, priced from its own sheet.
-
-At x 5 the margin is 80% of price (cost is one fifth of price).
+no. Offer the package the client can afford, at its own fixed price.
 
 ## Reading the margin afterwards
 Margin = price minus cost, over price. The engine's
@@ -49,19 +58,21 @@ Operations Manager and Managing Director; the owner decides what
 follows (a price change, a package change).
 
 ## Worked
-Sheet total AED 439.89; price 2,200. Margin on the sheet: (2,200 -
-439.89) / 2,200 = 80.0%. A month's actual cost of AED 520 gives
-(2,200 - 520) / 2,200 = 76.4%. Say so; change nothing alone.
+Social package 1 at AED 5,000; sheet total AED 439.89. Margin on the
+sheet: (5,000 - 439.89) / 5,000 = 91.2%. A month's actual cost of AED
+520 gives (5,000 - 520) / 5,000 = 89.6%. The flag line is AED 2,500:
+over it, tell the Managing Director. Say so; change nothing alone.
 
 Guidance for the agency's pricing, not legal or tax advice.
 
 ## Choosing
-- Price from the sheet: every package, every month. A request for a
-  lower price: a smaller package at its own sheet x 5, never a lower
-  multiplier. Does not fit: reading `proposal-discount.ts` as a floor
-  to discount towards.
+- Price from the table: every package, every month. A request for a
+  lower price: a smaller package at its own fixed price, never a lower
+  price. Does not fit: reading `proposal-discount.ts` as a floor to
+  discount towards.
 - Margin after the fact: read it at the monthly check on actual cost.
   Near alternative, a margin floor on the sheet: refused (4cl); a small
   package prices small.
-- Campaigns are the one named exception (x 20, LEDGER 4gr), costed
-  on its own sheet, never as a discount or a premium on the others.
+- Campaigns are paid ads management at AED 3,000 (4hq), costed on their
+  own sheet to show the margin, never as a discount or a premium on the
+  others.

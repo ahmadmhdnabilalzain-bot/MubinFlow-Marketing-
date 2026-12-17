@@ -4,8 +4,8 @@ Verified: 2026-12-13. Trigger: the managing director asks "what will the
 market pay for this package", a standard package or tier set is being
 designed, or a rival's price is brought as proof that ours is high. Not
 for a single bespoke deal (use the managing director's value test). The
-price rule stands throughout: sheet x 5, no discount (4ch); the study
-changes the package, never the multiplier.
+price rule stands throughout: the owner's fixed price, no discount (4ml); the
+study changes the package, never the price.
 
 Inputs: the dated sheet of the package; the win and loss log; the
 rival price pages read today; the sample size available; the method
@@ -32,8 +32,8 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
    name and the date.
 6. **Read the result against the rule price** and the sheet. If the rule
    price is inside the range, say so. If above, list two variants whose
-   sheet x 5 lands inside it, each from its own dated sheet. If below,
-   say the package may be underbuilt; do not raise the price. Done when
+   the owner's fixed price lands inside it, each from its own dated sheet. If
+   below, say the package may be underbuilt; do not raise the price. Done when
    each variant has a sheet and a price.
 7. **Run the discount audit** on any request that came with the study
    ([discounts and ladders](../frameworks/discount-ladder.md)). Done when
@@ -57,8 +57,8 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 
 Before hand-in: the question names a package, a unit, VAT treatment and
 a decision; the sample size and dates are stated; the script output is
-attached; every price quoted is a dated sheet x 5, rounded up to AED 10;
-no sentence proposes a discount or a lower multiplier; what the study
+attached; every price quoted is the owner's fixed price;
+no sentence proposes a discount or a lower price; what the study
 cannot show is written in a line; sources are tagged.
 
 ## Output
@@ -87,4 +87,4 @@ collecting a panel is outside the analyst's reach.
 - A study for a standard package or tier set; not for one bespoke
   deal. Survey method by sample size and question, in
   [price research](../frameworks/price-research.md).
-- The study changes the package, never the multiplier.
+- The study changes the package, never the price.

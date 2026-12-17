@@ -24,7 +24,7 @@ describe("the order", () => {
     expect(o.lines[0]).toMatchObject({ quantity: 12, unitFils: 803,
       netFils: 9636 });
     expect(o.lines[2]!.taxNote).toBe("to-be-confirmed-by-accountant");
-    expect(o.netFils).toBe(9636 + 7547 * 8 + 40_000 + 13_772);
+    expect(o.netFils).toBe(9636 + 7547 * 8 + 40_000 + 150_000);
     expect(o.vat.amountFils).toBe(taxOn(o.netFils - BOOSTING_FILS, 500));
     expect(o.grossFils).toBe(o.netFils + o.vat.amountFils);
   });
@@ -92,7 +92,7 @@ describe("the tiers of a client", () => {
       expect(prices.ok && prices.records.map((r) => r.record.service))
         .toEqual(["search"]);
       const svc = order.lines.find((l) => l.kind === "service")!;
-      expect(svc.unitFils).toBe(13_772);
+      expect(svc.unitFils).toBe(150_000);
       const boost = order.lines.find((l) => l.kind === "boosting")!;
       const base = order.netFils - boost.netFils;
       expect(order.vat.amountFils).toBe(taxOn(base, AGENCY_VAT_BP));

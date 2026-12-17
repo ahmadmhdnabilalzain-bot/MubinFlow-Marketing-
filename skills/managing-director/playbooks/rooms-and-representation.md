@@ -49,7 +49,7 @@ their written consent.
    check, `../../gulf-reader/frameworks/attested-usage.md`).
 4. **Brief page** for the attendee: one page, numbers on the front, the
    price from the Costing Analyst's sheet and what may be offered (a
-   trade of output or speed, never a lower multiplier).
+   trade of output or speed, never a lower price).
 5. **Rehearsal plan**: one run-through with the Account Manager as the
    hardest attendee; the agent supplies three hard questions and
    marks the answers against the script. Done when the first minute

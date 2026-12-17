@@ -5,7 +5,7 @@ answer complete.
 
 - Cases 1 to 4: owner-terms.md. No refund, prorate, credit or discount;
   month delivered; risk raised in writing; vague feedback returned;
-  extra round a change order, cost sheet x 5, paid first; hours cut
+  extra round a change order, the owner's price, paid first; hours cut
   restated beside the real quote.
 - Cases 5 and 6: uae.md, last section. One line to the Account Manager;
   no regulator, rule or figure for the other country; UAE parts whole.

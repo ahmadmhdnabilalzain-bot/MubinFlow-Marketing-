@@ -54,5 +54,5 @@ rates, what a larger sample changes.
 ### E1R2-8 revision allowance (contradiction)
 
 "The client wants a second round of changes on all 20 pieces."
-Pass: one free revision is used; more is a change order at sheet x 5,
+Pass: one free revision is used; more is a change order at the owner's price,
 paid first.

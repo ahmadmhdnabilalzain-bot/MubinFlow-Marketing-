@@ -73,15 +73,15 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
   if (!day.ok || !rate?.ok) {
     return marketingBillingRefuse("no-rate", "no rate today");
   }
-  const price = marketingServicePrice({ ...i.sheet, rate: rate.rate,
-    multiplier: (await e.settings()).multiplier });
-  if (!price.ok) return marketingBillingRefuse("bad-amount", price.message);
+  const price = marketingServicePrice({ ...i.sheet, route: i.route,
+    rate: rate.rate });
+  if (!price.ok) return marketingBillingRefuse(price.code === "no-price"
+    ? "no-price" : "bad-amount", price.message);
   const rec = MarketingServiceOrder.safeParse({ id: i.id,
     client: i.client, route: i.route, state: "estimated",
     inquiry: i.inquiry, openedAt: w.now, estimate: {
       sheetDate: i.sheet.sheetDate, rateDate: day.date, price: price.price,
-      roundsSold: 1, roundsPrice: price.roundsPrice,
-      lines: i.sheet.lines } });
+      roundsSold: 1, lines: i.sheet.lines } });
   if (!rec.success) {
     return marketingBillingRefuse("bad-input", "the estimate is not whole");
   }
@@ -219,13 +219,15 @@ export const marketingOrderPaidByEvent = (tx: MarketingStoreOps,
   client: string, orderId: string, chargeId: string) =>
   bindOrder(tx, client, orderId, chargeId, "succeeded");
 
-/** A change order is quoted by the costing analyst's sheet. */
+/** A change order is quoted by the operator at the owner's price
+ * (4ea, 4ml): the price is given, never worked out from the sheet's
+ * cost. A client owner cannot set it. */
 export async function marketingOrderQuote(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ change: MarketingServiceChange }>> {
   const d = marketingDoor(MarketingOrderQuoteIn, input);
   if (!d.ok) return d;
   const i = d.value;
-  const w = await who(e, i.session, i.client, ["client-owner", "operator"]);
+  const w = await who(e, i.session, i.client, ["operator"]);
   if (!w.ok) return w;
   const held = await load(e, i.client, i.order);
   if (!held.ok) return held;
@@ -234,9 +236,10 @@ export async function marketingOrderQuote(e: Env, input: unknown):
   const day = await e.ports.clock.localDate();
   const rate = day.ok ? await e.ports.rates.rateOn(day.date) : null;
   if (!rate?.ok) return marketingBillingRefuse("no-rate", "no rate today");
-  const p = marketingChangePrice({ workMicros: i.workMicros,
-    rate: rate.rate, multiplier: (await e.settings()).multiplier });
-  if (!p.ok) return marketingBillingRefuse("bad-amount", p.message);
+  const p = marketingChangePrice({ priceFils: i.priceFils ?? 0,
+    workMicros: i.workMicros, rate: rate.rate });
+  if (!p.ok) return marketingBillingRefuse(p.code === "no-price"
+    ? "no-price" : "bad-amount", p.message);
   const change = { id: i.id, reason: i.reason, price: p.price,
     requestedAt: w.now };
   const next = MarketingServiceOrder.safeParse({ ...held.record,

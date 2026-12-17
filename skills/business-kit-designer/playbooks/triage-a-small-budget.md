@@ -48,7 +48,7 @@ the data sheet holds (licence, certificate, company number).
    of the number to agree in writing and a plan for who answers when,
    because the QR breaks if the number changes.
 10. Explain the one free revision at the start. A second round is a
-   change order at sheet x 5, paid first. Done when the plan says
+   change order at the owner's price, paid first. Done when the plan says
    what a second round costs.
 
 ## Decision points
@@ -56,7 +56,7 @@ the data sheet holds (licence, certificate, company number).
 - The budget moves the number of items and the finish. It never moves
   the one free revision, the quality gate, the claim rules or the
   payment in advance (4ea).
-- Price is cost sheet x 5 per item, in AED, no discount (4ch). A
+- Price is the owner's fixed price per item, in AED, no discount (4ml). A
   smaller budget never lowers the price of a kept item. Hours are a
   delivery plan only, never a price.
 
@@ -77,7 +77,7 @@ the data sheet holds (licence, certificate, company number).
 
 Worked (fictional): a tea seller's kit was planned at AED 4,000 for
 six items; the budget is now half. Kept: the card and the box sticker
-(the idea sits there), at the same sheet x 5 price each. Cut: the
+(the idea sits there), at the same the owner's fixed price each. Cut: the
 leaflet, the roll-up and the stationery set, moved to free digital or
 later. Finish removed: no foil, no spot gloss. The one free revision
 stays, with its rule (clear, workable feedback), and a second round is

@@ -96,6 +96,11 @@ export const MarketingJobChangeOrder = z.strictObject({
   reason: z.enum(["second-adjustment", "not-a-revision"]),
   state: z.enum(MARKETING_CHANGE_ORDER_STATES),
   askedAt: Timestamp,
+  /** The price the owner set for this change order, in fils (LEDGER
+   * 4mm: the owner decides each; nothing is priced by a formula). */
+  ownerPriceFils: z.number().int().min(1).optional(),
+  priceSetBy: text(1, 80).optional(),
+  priceSetAt: Timestamp.optional(),
   /** The quoted price in fils, once quoted. */
   priceFils: z.number().int().min(1).optional(),
   quotedAt: Timestamp.optional(),

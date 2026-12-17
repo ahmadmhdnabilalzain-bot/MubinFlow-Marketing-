@@ -45,8 +45,8 @@ relationship. Churn signal: single thread, noted 2026-04-20.
 
 Invoiced AED 116,000 (8 months at AED 14,500); paid AED 116,000; overdue days
 0. Hours worked 6 percent over the cost sheet. Extra hours: 9 a month (Urdu
-page tweaks), to go to a change order at sheet x 5, paid first. Pending change
-orders: none.
+page tweaks), to go to a change order at the owner's price, paid first. Pending
+change orders: none.
 
 ## Growth
 
@@ -91,8 +91,8 @@ Stop: absorbing tweak requests without a note. Start: the offer page and a
 second client contact. Continue: the weekly update and the bookings cap (the
 `performance-lead` pauses new bids when open jobs exceed 140). Renewal proof
 pack: the bookings curve, cost per job and review growth. Renewal review date:
-2026-05-03, 120 days before renewal. Trade: scope or timing only, at sheet x 5;
-no discount, whatever the term.
+2026-05-03, 120 days before renewal. Trade: scope or timing only, at the owner's
+fixed price; no discount, whatever the term.
 
 ## Open items
 

@@ -130,7 +130,8 @@ weekly and carry their own usage notes.
   where more than one person holds keys, so the admin controls the
   webhook secret and key rotation.
 - Not suited: using usage figures as a client invoice line; the price
-  to the client is cost x 5 on the agreed route, never a raw figure.
+  to the client is the owner's fixed price on the agreed route, never a raw
+  figure.
 
 
 ## Traps

@@ -30,7 +30,7 @@ open assumptions, validity.
    ([simulation](cost-simulation.md)); group linked lines.
 5. Run `node scripts/cost-simulate.mjs sheet.json`; keep the P50 and
    P80.
-6. Rebuild the price with `rebuildSheet` and compare it with the
+6. Rebuild the cost with `rebuildSheet` and compare it with the
    spreadsheet ([model craft](model-craft-and-documents.md)).
 7. Margin at risk = (price - P80 cost in AED) / price. If it falls
    under 70% [judgment], re-count before sending: a line is wrong.
@@ -40,7 +40,7 @@ open assumptions, validity.
    ([validity](quote-validity-and-change-orders.md)); list every
    `[unverified]` rate and any foreign-vendor VAT treatment
    ([VAT](fx-and-foreign-vendor-vat.md)).
-10. Price: sheet x 5, rounded up to AED 10; no contingency line; no
+10. Price: the owner's fixed price; no contingency line; no
     discount ([price rule](../../frameworks/price-rule.md)).
 
 ## Quality gate

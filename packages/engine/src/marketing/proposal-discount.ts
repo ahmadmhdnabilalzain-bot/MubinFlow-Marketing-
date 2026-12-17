@@ -1,5 +1,5 @@
-// Discount calculator. The owner's price rule (LEDGER 4ch, 4bh) is the
-// cost sheet x 5, in AED, with no discount, floor, fee review or
+// Discount calculator. The owner's price rule (LEDGER 4bh, 4ml) is the
+// fixed price table, in AED, with no discount, floor, fee review or
 // retention offer. Every discount is refused. The margin stays here
 // only as a measure, never as a price input.
 import { marketingRefuse } from "./common";
@@ -47,9 +47,9 @@ export function marketingApplyDiscount(i: MarketingDiscountInput):
       "Price, cost and discount must be whole fils, discount within price.");
   }
   if (i.discountFils > 0) {
-    return marketingRefuse("no-discount", "The price is the cost sheet "
-      + "x 5; no discount is given. Offer a smaller package at its own "
-      + "sheet x 5 instead.");
+    return marketingRefuse("no-discount", "The price is the owner's "
+      + "fixed price; no discount is given. Offer a smaller package at "
+      + "its own fixed price instead.");
   }
   return { ok: true, newPriceFils: i.priceFils,
     marginBps: marketingMarginBps(i.priceFils, i.costFils),

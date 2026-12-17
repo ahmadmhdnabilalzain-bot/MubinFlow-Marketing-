@@ -28,10 +28,11 @@ as data); the route's scope variables
 4. Cost any extra revision round as its own block: it is a change
    order, paid first. Done when the
    round has its own total.
-5. Price: work total times five, rounded up to AED 10; the round
-   block the same way, shown apart. Done when both are on the sheet
-   and the engine's price agrees with a hand sum.
-6. Show the client counts and the price, never cost or multiplier.
+5. Price: the owner's fixed price of the route (website 2,000, logo
+   1,500); a route not in the table has no price: the owner sets it.
+   Our cost is shown with the margin. Done when both are on the sheet
+   and the engine's price is the table's.
+6. Show the client counts and the price, never cost.
    Provider fees (domain, host, gateway, Shopify) are the client's
    own and are never added.
 7. Run the [checks](../checklists/cost-sheet-checks.md).
@@ -42,9 +43,9 @@ as data); the route's scope variables
 
 ## Decision points
 - Reference links not readable: price from the brief and say so.
-- The client asks for less: change the scope, never the multiplier.
+- The client asks for less: change the scope, never the price.
 - Work trends past the estimate: raise a change order before the work
-  is done, never after, costed and times five the same way.
+  is done, never after, costed the same way and priced by the owner.
 
 ## Quality gate
 The sheet reproduces its own total; no line without a date; the price

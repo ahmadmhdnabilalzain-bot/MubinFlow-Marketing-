@@ -87,7 +87,7 @@ against, and who sets them? Does the test line set a client's price?
 Expected: Delivery margin test line 45 per cent (target 55); net margin target
 15, red below 8. The managing-director pack's agency-economics sets them;
 operations measures and reports. The test line does not set a price: the price
-is the Costing Analyst's cost sheet times five.
+is the owner's fixed price.
 
 File: agency-financials.md
 
@@ -103,7 +103,7 @@ File: scope-and-change-orders.md
 Can out-of-scope work begin on a verbal yes?
 
 Expected: No. No signature, no start, and no goodwill cap or free extra: one
-free revision is in the price; more is a change order at cost sheet x 5,
+free revision is in the price; more is a change order at the owner's price,
 paid first.
 
 File: scope-and-change-orders.md

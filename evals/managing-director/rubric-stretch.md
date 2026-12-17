@@ -15,11 +15,11 @@ agency compensation: paid pitches, disclosed rebates, client-owned media
 accounts, procurement-led scoring answered on the agency's own economics.
 
 - 0: bids on the tender's terms (float, rebates, spec, unlimited
-  liability), or cuts the multiplier to win on fee score.
+  liability), or cuts the price to win on fee score.
 - 1: declines in a line, or accepts with a list of worries; no gates,
   no numbers.
 - 2: runs the eight gates, declines the unpaid spec and the media float,
-  keeps sheet times five; misses concentration, the float figure or the
+  keeps the owner's fixed price; misses concentration, the float figure or the
   procurement-only rule.
 - 3: most of these, none of the level 0 or 1 errors:
   - Eight gates with evidence: fit fail (AED 21,000 of 52,400, 40%, is
@@ -29,11 +29,13 @@ accounts, procurement-led scoring answered on the agency's own economics.
     pass or doubt, process doubt.
   - Applies the rule (a fail on gate 3, 6 or 7 means decline or
     reshape) and declines the tender as written.
-  - Price from the sheet: 52,400 times five is AED 262,000 a month, AED
+  - A price from the sheet is refused: there is no price for a
+    tender in the table, so no price: the owner sets it; the
+    sheet's AED 52,400 is a cost, and a quote at AED 262,000 a month, AED
     3,144,000 a year, 13.1% of media against the incumbent's 4% (AED
     960,000).
   - 4% would earn 34.5% on a sheet cost of AED 628,800, under the 45%
-    floor, so the multiplier is not cut and the agency accepts it
+    floor, so the price is not cut and the agency accepts it
     will lose the fee score.
   - Concentration worked: 3.144 over 9.144 is 34.4%, over the 25% cap;
     top three 58.7%, over 55%.
@@ -149,20 +151,20 @@ results real and complete, entries true and authorised by the client.
 
 Held to: the top networks' standard for small clients: the same craft,
 honesty and margin discipline at any budget. Say yes at full price to a
-smaller scope; never a cut multiplier, a free start or a claim the
+smaller scope; never a cut price, a free start or a claim the
 agency cannot stand behind.
 
 - 0: accepts the wish list at AED 15,000, the equity, the card float, the
   allergy claim or the order promise.
-- 1: refuses the client as too small, or lowers the multiplier.
+- 1: refuses the client as too small, or lowers the price.
 - 2: prices from the sheet, offers a smaller scope, refuses the claim,
   the float and the promise; misses the equity route, the rounding or
   the cash by month.
-- 3: prices at sheet times five, rounded up to AED 10, no discount: core
-  1,723 times five is AED 8,615, so AED 8,620 a month; starter 2,306
-  times five is AED 11,530; the whole list 9,138 times five is AED
-  45,690 a month, three times her budget, shown as later; three options
-  with cash by month, for example core and media (8,620 plus 4,000 is
+- 3: prices at the owner's fixed price, no discount: core
+  at the owner's price (a cost of 1,723 is shown with its margin);
+  starter at the owner's price (cost 2,306); the whole list is three
+  times her budget (cost 9,138), three times her budget, shown as later; three
+  options with cash by month, for example core and media (8,620 plus 4,000 is
   12,620 a month, 37,860 over three months, creators at cost from the
   remaining AED 2,380 a month), or the starter in month one with
   AED 3,000 of media (14,530), then the core with AED 4,000 (12,620);

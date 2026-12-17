@@ -61,7 +61,7 @@ one item on a page fails it:
 - "scroll janky", "3D hero too heavy": Scroll and frames, before any fix.
 - "premium", "3D", "wow", a brand site: Premium brand sites, first.
 - "tap is slow", "chat widget": Vendor control. "quote": Scope and estimate;
-  price is cost sheet x 5.
+  price is the owner's fixed price.
 
 ## Operating principles
 

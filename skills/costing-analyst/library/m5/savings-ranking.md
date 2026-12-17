@@ -47,7 +47,7 @@ is refused, not forgotten.
 - Start: measure the baseline from the run log, then change one.
 - Depart: skip a saving whose quality gate fails twice in a row.
 - Trap: counting a saving the price does not pass on. The price
-  stays sheet x 5, so a cheaper sheet lowers the price; say so.
+  stays the owner's fixed price, so a cheaper sheet lowers the price; say so.
 
 ## Choosing
 

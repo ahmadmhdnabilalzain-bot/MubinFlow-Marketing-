@@ -127,8 +127,7 @@ describe("operator settings", () => {
       "transcriptThresholds.maxDiffer", 3, "transcriptThresholds"],
     ["no operator client", "operatorClient", undefined],
     ["an operator client that is not a slug", "operatorClient", "Operator"],
-    ["a multiplier that is a float", "multiplier", 2.5],
-    ["a multiplier of zero", "multiplier", 0],
+    ["a multiplier, which sets no price (4ml)", "multiplier", 5, ""],
     ["attempts of zero", "attemptsPerStep", 0],
     ["days kept that are words", "masterKeptDays", "thirty"],
     ["a batch window of zero", "batchWindowDays", 0],
@@ -144,19 +143,13 @@ describe("operator settings", () => {
     const s = withPath(full, "transcriptThresholds.fail", n);
     expect(issuePath(MarketingOperatorSettings, s)).toBe(null);
   });
-  it("defaults to a multiplier of five and two attempts", () => {
-    const { multiplier: _m, attemptsPerStep: _a, pieceCeilingFactor: _p,
+  it("defaults to two attempts and holds no multiplier (4ml)", () => {
+    const { attemptsPerStep: _a, pieceCeilingFactor: _p,
       masterKeptDays: _k, batchWindowDays: _b, ...rest } = full;
     const r = MarketingOperatorSettings.parse(rest);
-    expect(r).toMatchObject({ multiplier: 5, attemptsPerStep: 2,
+    expect(r).toMatchObject({ attemptsPerStep: 2,
       pieceCeilingFactor: 2, masterKeptDays: 30, batchWindowDays: 7 });
-  });
-  it("the default multiplier is the price table's fallback (4ch)", () => {
-    const table = JSON.parse(readFileSync(
-      new URL("../../../org/prices.json", import.meta.url), "utf8"));
-    const { multiplier: _m, ...rest } = full;
-    expect(MarketingOperatorSettings.parse(rest).multiplier)
-      .toBe(table.otherMultiplier);
+    expect(r).not.toHaveProperty("multiplier");
   });
   it("accepts a registered tax with a number and a rate of 0 to 100", () => {
     for (const rate of ["0", "5", "100"]) {

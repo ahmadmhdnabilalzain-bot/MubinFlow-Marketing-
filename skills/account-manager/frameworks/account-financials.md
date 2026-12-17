@@ -17,9 +17,9 @@ Fee models and invoice facts live in
 One row per account, six lines, same dates as the report:
 1. Fee earned this month (AED, no VAT) and year to date.
 2. Hours worked by role against the hours on the cost sheet.
-3. Cost of those hours from the cost sheet; margin is the sheet total
-   x 5 less the sheet cost, read as a check, never as a price input.
-4. Extras absorbed (hours and AED at cost sheet x 5). An extra is a
+3. Cost of those hours from the cost sheet; margin is the owner's price
+   less the sheet cost, read as a check, never as a price input.
+4. Extras absorbed (hours and AED at the owner's fixed price). An extra is a
    change order, paid first; an absorbed one is a gap to close.
 5. Media: budget, spent, pace, forecast (client's money, not revenue).
 6. Receivables: invoiced, paid, overdue, days late.
@@ -77,8 +77,8 @@ extras above 10 per cent of fee; any invoice over 30 days late
 ## An over-serviced account
 
 Three months of flags: show the client the hours by task and the
-extras, and move the extras to change orders at cost sheet x 5, paid
-first. The price of the base scope stays the cost sheet x 5; no
+extras, and move the extras to change orders at the owner's price, paid
+first. The price of the base scope stays the owner's fixed price; no
 discount, fee review or retention offer is made. Go through the
 Managing Director; present with the data, in writing.
 
@@ -87,7 +87,7 @@ Managing Director; present with the data, in writing.
 Use before any scope talk. Inputs: sheet cost per month, hours per
 month on the sheet, hours worked.
 
-1. Price = sheet total x 5 (4ch). It is the only price.
+1. Price = the owner's fixed price (4ml). It is the only price.
 2. Cost to serve = the sheet cost of the hours actually worked.
 3. Gap = hours worked less hours on the sheet; each gap hour above the
    sheet is an extra for a change order, priced from its own sheet.
@@ -97,11 +97,11 @@ month on the sheet, hours worked.
 
 Worked example (invented): sheet cost AED 12,400 for 215 hours, price
 AED 62,000; 245 hours worked. The 30 extra hours are costed on a new
-sheet, priced x 5 and paid first. They are never absorbed and never
+sheet, priced by the owner and paid first. They are never absorbed and never
 traded for a lower fee.
 
 Not offered: a lower fee for a longer term, a reduction for the same
-hours, or any price below sheet x 5.
+hours, or any price below the owner's fixed price.
 
 ## Contract before booking, float and deposits
 
@@ -139,7 +139,7 @@ Media is booked against a signed schedule, never against a promise.
 
 Fee AED 9,000 (assumed for this example); hours 41 against 32
 on the sheet: 28 per cent over, flag. The 9 extra hours go to a change
-order at cost sheet x 5, paid first. Media AED 18,000: at
+order at the owner's fixed price, paid first. Media AED 18,000: at
 day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per
 cent. Flag: capacity is the limit (see the plan), so ask to slow
 spend. Forecast: May fee 9,000; a pending change order (AED 3,200)

@@ -18,7 +18,8 @@ workable alternative in the same reply (4gi). The method is in
 ## Scope and money
 
 - [ ] Every deliverable has a count; exclusions are named.
-- [ ] Fees are sheet x 5 on a dated sheet, VAT on its own line, in AED.
+- [ ] Fees are the owner's fixed price on a dated sheet, VAT on its own line, in
+      AED.
 - [ ] Payment in advance is final; no cancellation; no refund of work in
       progress; fixed term; no auto-renewal (4ea).
 - [ ] One revision round with clear, workable feedback; anything else is

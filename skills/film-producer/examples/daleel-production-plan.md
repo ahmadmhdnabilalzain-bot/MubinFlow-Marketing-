@@ -124,7 +124,7 @@ Not applicable: the owner films the plate; no shoot is booked.
     the filmed plate. Raise it: add the logo to the end card sooner.
   - platform, 8. Evidence: one 9:16 master, three nested cuts, sizes by
     pointer; first frame has a subject in every cut. Raise it: none.
-  - cost, 7. Evidence: price is the cost sheet x 5, in AED, with no
+  - cost, 7. Evidence: price is the owner's fixed price, in AED, with no
     discount and no margin floor; the figure comes from the host's
     estimate, not from this plan.
     Raise it: get the quote for the filming half day.

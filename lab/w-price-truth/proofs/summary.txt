@@ -1,0 +1,11 @@
+01-proposal-price-from-cost: verdict: CAUGHT
+02-change-order-price-from-cost: verdict: CAUGHT
+03-service-price-from-cost: verdict: CAUGHT
+04-expectation-guesses-a-price: verdict: CAUGHT
+05-cost-model-check-removed: verdict: CAUGHT
+06-top-up-guesses-a-price: verdict: CAUGHT
+07-client-owner-may-set-a-change-price: verdict: CAUGHT
+08-guard-exported-multiplier: verdict: CAUGHT
+09-guard-cost-times-constant: verdict: CAUGHT
+10-guard-pack-says-cost-times-five: verdict: CAUGHT
+11-guard-settings-multiplier: verdict: CAUGHT

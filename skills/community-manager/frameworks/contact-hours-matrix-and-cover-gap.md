@@ -4,7 +4,7 @@ Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
 are working rules [judgment] and every price is the costing analyst's
-cost sheet x 5, in AED, never a client rate card or a discount.
+the owner's fixed price, in AED, never a client rate card or a discount.
 
 ## Step 0: Which hours count
 
@@ -119,7 +119,7 @@ which tells the client, and the gap goes to "Cost the gap".
 2. Count what is actually promised in them: the wake-up phone route
    (the client's named on-call person, two numbers) and any replies.
 3. Send each kind of hour to the costing analyst; the price is the
-   cost sheet x 5 in AED, with a night or weekend line only if the
+   the owner's fixed price in AED, with a night or weekend line only if the
    sheet has one. No sheet yet means the line reads "price not known:
    asked of the costing analyst", never a guess.
 4. For true 24/7 replies: the agent drafts at any hour, but a reply

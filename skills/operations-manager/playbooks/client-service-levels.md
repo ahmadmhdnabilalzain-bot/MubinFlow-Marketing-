@@ -100,7 +100,7 @@ Monthly, per client, from the log:
   and, if capacity is the cause, a capacity fix before the next signing.
 - Remedies are in the contract only. We offer no credit or discount
   (4ch, 4ea): a miss is redone within the one free revision, or priced
-  as a change order, cost sheet x 5. Operations prices; the Managing
+  as a change order, the owner's price. Operations prices; the Managing
   Director decides.
 
 ## Set each target from the log, and name its attainment
@@ -148,7 +148,7 @@ A target and the percentile it came from are one number. State both.
 We offer no credit, no discount and no refund for a service miss (4ch,
 4ea). A service miss is cured by redoing the work within the one free
 revision (4ea), or priced as a change order when it is a new
-direction; the price is a new cost sheet x 5. The arithmetic below
+direction; the price is the owner's fixed price. The arithmetic below
 shows why a buyer's credit clause is declined: it is a cost line that
 Operations prices from the log so the Managing Director can say no with
 numbers. Counsel reads any clause a buyer proposes.
@@ -161,7 +161,7 @@ numbers. Counsel reads any clause a buyer proposes.
   of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
   the credit takes about half of it.
 - Do not propose a cap or a credit. The remedy is the redo inside the
-  one free revision (4ea), or a change order priced cost sheet x 5. No
+  one free revision (4ea), or a change order priced at the owner's price. No
   credit or discount. A clause a buyer insists on, and any wording that
   the Arabic text prevails, goes to counsel [S83].
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent

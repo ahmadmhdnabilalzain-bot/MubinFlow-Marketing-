@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c364bc61b6",
+   "hash":"7f1fa130e3",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -528,7 +528,7 @@
   ]},
   {"file":
    "sign-off.md",
-   "hash":"e98322f559",
+   "hash":"35f46c4ba2",
    "tags":[
    "plan","result","review","says","build","checklist","client","needs"
   ],"sections":[

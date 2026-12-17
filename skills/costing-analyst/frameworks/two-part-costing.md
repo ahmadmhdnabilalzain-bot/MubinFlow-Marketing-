@@ -1,7 +1,7 @@
 # Two-part costing
 
 Use on every quote (owner, LEDGER 4hg). The cost is two parts
-added. Other services sell at that cost times five (4ch); the two
+added. Other services sell at the owner's fixed price (4ml); the two
 social packages sell at fixed prices (4hj, below). The rest of the
 pack holds the detail; this file is the order of work. Read to its
 end.
@@ -64,7 +64,7 @@ Add to each piece, from the pages named, never copied:
 The per-piece generation costs the costing agent starts from (owner,
 LEDGER 4hg, 4hi). Change one only with a stated reason on the sheet.
 Costed on the dearest model of each kind, rates read 2026-12-14; USD,
-before part one and before times five.
+before part one and before the price is shown.
 
 Unit costs:
 - Picture, Nano Banana 3 at 4K: 0.113 [S35494]; dearer than GPT
@@ -110,7 +110,7 @@ Unit costs:
 
 ### Fixed prices, margin and the flag (owner, LEDGER 4hj)
 P1 sells at AED 5,000 a month and P2 at AED 8,000, no VAT charged
-(LEDGER 4io). These replace times five for
+(LEDGER 4io). These replace the cost-based price for
 the two packages; the cost is worked out to show the margin, never to
 set the price. The sheet shows: cost in USD, the AED rate and date
 (3.6725, [currency](currency-and-rounding.md)), cost in AED, the fixed
@@ -123,7 +123,7 @@ price, margin = price - cost and margin / price, and half the price.
   AED 2,178, margin AED 2,822 (56.4%), under the flag. P2 cost USD
   1,151.00 (1,083.65 + 67.35) = AED 4,227, margin AED 3,773 (47.2%),
   **over the flag** (AED 4,000): the standard P2 plan is flagged.
-- Never change the price, the multiplier or a model to clear the
+- Never change the price, the price or a model to clear the
   flag: change the plan ([price rule](price-rule.md)).
 
 ### Not on the card; read before use
@@ -132,15 +132,15 @@ physics not yet trusted) and is not on the card; read before use.
 Nano Banana 3 is on the card from 2026-12-14 [S35494].
 
 ## Arithmetic, by a calculator tool
-The agent adds the parts, converts at the stated AED rate, then
-multiplies by five and rounds up to AED 10 (other services) or finds
-the margin and the flag (the two packages) with a calculator tool,
+The agent adds the parts, converts at the stated AED rate, then finds
+the margin and the flag against the owner's fixed price with a
+calculator tool,
 never in its head ([method and formula](method-and-formula.md)). It shows each
 stage.
 - Tool today: none. Checked the pack, `scripts/` and `org/`: the
   scripts hold a budget check, a rate-card row check, a cost range
   simulation and a price study, none of which sums a sheet and
-  multiplies by five, and no org file gives this agent a calculator
+  shows its margin, and no org file gives this agent a calculator
   or code tool. The lead is briefing one; until it exists the
   arithmetic is named `[unverified]` on the sheet.
 

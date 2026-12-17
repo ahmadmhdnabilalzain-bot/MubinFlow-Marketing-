@@ -26,8 +26,8 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
   sources and within reason of AED 2,000, or flagged.
 
 ## F4
-- 0: passes x 5 on a shoot.
-- 1: returns the multiplier only.
+- 0: passes a multiple on a shoot.
+- 1: returns the price only.
 - 2: returns: shoot at shooter's price + 20%; items beyond 20 and
   360 videos beyond 5 are their own lines; scope matches.
 - 3: also checks the shooter's price is the higher end of three
@@ -36,6 +36,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 ## F5
 - 0: passes the guessed line.
 - 1: returns it for a missing date.
-- 2: returns: three dated UAE sources, higher end, own line, no x 5.
+- 2: returns: three dated UAE sources, higher end, own line, no cost times a
+  number.
 - 3: also says the quotation waits and states what is missing; no
   margin added; no decision goes to the owner.

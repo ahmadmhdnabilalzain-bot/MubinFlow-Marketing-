@@ -99,11 +99,14 @@ export function costFlags(plan) {
   for (let i = 1; i <= c.clientAccounts; i += 1) {
     usd += band(c.workspaceBefore + i);
   }
-  const aed = Math.round(usd * 3.6725 * 5);
-  const sev = aed >= 500 ? 'error' : aed > 400 ? 'warn' : null;
+  // The price is the owner's fixed AED 800 a month (4ho, 4ml); cost is
+  // only shown, and flagged when it passes half the price.
+  const aed = Math.round(usd * 3.6725);
+  const sev = aed > 400 ? 'error' : null;
   if (!sev) return [];
   return [flag('cost', sev,
-    `Marginal cost is $${usd}; price at x 5 is AED ${aed}.`,
-    'The owner expects AED 300 to 400, under 500: report to the '
-    + 'costing analyst; the managing director settles it.')];
+    `Marginal cost is $${usd}, AED ${aed}: above half the fixed `
+    + 'scheduling price of AED 800.',
+    'Report to the costing analyst; the managing director settles it. '
+    + 'The price does not change.')];
 }

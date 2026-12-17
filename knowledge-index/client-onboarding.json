@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"038d3d32a9",
+   "hash":"f4db697d97",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","examples",
    "baseline"
@@ -593,10 +593,10 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"1125db37e5",
+   "hash":"ecede18d80",
    "tags":[
-   "piece","client","client's","photos","needed","product","shoot",
-   "videos"
+   "piece","client","client's","photos","costed","needed","product",
+   "shoot"
   ],"sections":[
    [1,1,"Media source for each piece, and the field-work questio…"],
    [6,2,"Map"],
@@ -672,7 +672,7 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"b716cacdf3",
+   "hash":"d104a1d91d",
    "tags":[
    "question","content","first","clients","margin","post","sector",
    "permit"
@@ -720,10 +720,10 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"7b778729f7",
+   "hash":"3ae27a1e11",
    "tags":[
    "rounds","accounts","proposal","manager","brief","change","counts",
-   "client"
+   "price"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [11,2,"What a senior does, and refuses"],
@@ -1274,7 +1274,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"2abc48b7f2",
+   "hash":"263a0a5271",
    "tags":[
    "client","questions","intake","answer","brief","done","client's",
    "accounts"

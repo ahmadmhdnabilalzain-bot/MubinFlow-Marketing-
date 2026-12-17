@@ -11,10 +11,10 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Claude lines use the model in `org/runtime.json` or say which.
 - [ ] Generations are at 1 / 0.9 of the published unit price; text
       runs are counted from playbook steps; no retry factor or
-      revision multiplier; an extra round is a change order, paid
+      revision allowance; an extra round is a change order, paid
       first, on its own line.
 - [ ] No line, row or allowance for the one free revision: it is on
-      the agency, covered by the x 5 (LEDGER 4gg). A free-revision
+      the agency, covered by the fixed price (LEDGER 4gg). A free-revision
       line on the sheet is a fail.
 - [ ] One generation a piece; each paid resize is its own line; a
       plain crop is shown as none paid.
@@ -37,8 +37,10 @@ Each item passes or fails on evidence in the sheet.
       read (the sheet is incomplete, not priced, not issued).
 - [ ] The sheet's total equals the sum of its lines.
 - [ ] AED = USD x the stated rate, with the rate's date.
-- [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no
-      added margin, no discount.
+- [ ] Price = the owner's fixed price (or outside talent plus 20%),
+      never AED times a number; an item in neither says "no price: the
+      owner sets it"; the margin is shown and a cost over half the
+      price is flagged; no floor, no added margin, no discount.
 - [ ] Permits, licences, printing are apart, at cost; ad spend is on no
       line (the client's own, 4gr); no
       real-world service (crew, talent, voice, drone, travel) is "at
@@ -53,12 +55,12 @@ Each item passes or fails on evidence in the sheet.
       no run) went back to its producer, with what is missing.
 - [ ] Each piece names its media source (client's own, AI-made, shoot);
       the plan costed is the one the agent chose or the client asked.
-- [ ] A shoot is the shooter's price + 20%, never x 5; before the
-      sign-up the shooter's price is the higher end of three named,
+- [ ] A shoot is the shooter's price + 20%, never cost times a number; before
+      the sign-up the shooter's price is the higher end of three named,
       dated UAE sources. A quote far from AED 2,000 (venue) or AED
       4,000 (product set) is flagged and explained, not forced.
 - [ ] Every other real-world service is its own line at the higher
-      end of three named, dated sources: no x 5, no margin.
+      end of three named, dated sources: no cost times a number, no margin.
 - [ ] A price that cannot be read leaves the quotation waiting, with
       what is missing named; no guessed figure.
 - [ ] The shoot has a booking date before the first piece that uses
@@ -66,7 +68,7 @@ Each item passes or fails on evidence in the sheet.
 - [ ] No licence line unless the client asked for one.
 - [ ] The all-pictures and all-films prices are shown.
 - [ ] No client name, figure or secret from a real client.
-- [ ] Nothing here is worded for the client: no multiplier or cost.
+- [ ] Nothing here is worded for the client: no cost or margin.
 
 ## If the load doubles
 No human review is added (owner 4cx, 4er). Three lists:
@@ -77,9 +79,9 @@ No human review is added (owner 4cx, 4er). Three lists:
 - **Automate**: every check becomes a script. The script lists are the
   checks above: the total equals the sum of the lines; every line has
   provider, model, unit, price, currency, date, source; no line is
-  older than 30 days; price = AED x 5 rounded up to AED 10; apart
+  older than 30 days; price = the owner's fixed price; apart
   lines are outside the total; no price field is empty or untagged.
-- **Refuse to drop**: the price rule (sheet x 5, no discount), the
+- **Refuse to drop**: the price rule (the owner's fixed price, no discount), the
   date and source on every line, the total equals the lines.
 Record each dropped check with the role that accepted it (Operations
 Manager) and the date. A drop with no record is not allowed.

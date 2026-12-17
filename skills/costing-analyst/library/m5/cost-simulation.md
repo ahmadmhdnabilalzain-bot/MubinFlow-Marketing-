@@ -51,7 +51,7 @@ likely figure is the most common outcome, not the middle.
 | P90 | one in ten | the worst case shown to the owner |
 
 The agency's own cost sheet carries no contingency line and the
-price stays sheet x 5 (owner, LEDGER 4ch). The range does other
+price stays the owner's fixed price (owner, LEDGER 4ml). The range does other
 work there: it shows the margin at risk (price less the P80 cost,
 over price), tells which line to check first, and sets the retry
 allowance per line. A shoot budget apart does carry a contingency

@@ -1,32 +1,36 @@
 #!/usr/bin/env node
-// Prices the out-of-scope hours and the over-volume hours.
+// Shows the cost of the out-of-scope hours and the over-volume hours,
+// the owner's price for them, the margin and the half-price flag.
 // usage: node change-price.mjs --rate AED --in H --over H --out H
-//          [--extras AED] [--over-extras AED]
-// Price is the cost sheet x 5 (4ch). There is no discount option.
+//          --price AED [--extras AED] [--over-extras AED]
+// The price of a change is the owner's (4ea, 4ml): it is given, never
+// worked out from cost. There is no discount option.
 import { fileURLToPath } from "node:url";
 
-const MULTIPLE = 5;
-
 export function price(o) {
-  if ("discount" in o) throw new Error("no discount: price is cost x 5");
+  if ("discount" in o) throw new Error("no discount: the price is fixed");
   const { rate, inScope = 0, over = 0, out = 0 } = o;
+  if (!(o.price > 0)) throw new Error("no price: the owner sets it");
   const outCost = out * rate + (o.extras || 0);
   const overCost = over * rate + (o.overExtras || 0);
+  const totalCost = outCost + overCost;
   return {
     inScopeHours: inScope,
-    outCost, outPrice: outCost * MULTIPLE,
-    overCost, overPrice: overCost * MULTIPLE,
-    totalCost: outCost + overCost,
-    totalPrice: (outCost + overCost) * MULTIPLE,
+    outCost, overCost, totalCost, totalPrice: o.price,
+    margin: o.price - totalCost,
+    costOverHalf: totalCost * 2 > o.price,
   };
 }
 
 export function report(p) {
   return [
     `in scope: ${p.inScopeHours} h, not priced`,
-    `out of scope: cost AED ${p.outCost}, price AED ${p.outPrice}`,
-    `over volume: cost AED ${p.overCost}, price AED ${p.overPrice}`,
-    `total: cost AED ${p.totalCost}, price AED ${p.totalPrice}`,
+    `out of scope: cost AED ${p.outCost}`,
+    `over volume: cost AED ${p.overCost}`,
+    `total: cost AED ${p.totalCost}, owner's price AED ${p.totalPrice},`
+    + ` margin AED ${p.margin}`,
+    p.costOverHalf ? "flag: cost is above half the price"
+      : "flag: none; cost is within half the price",
     `contrast only: AED ${p.totalCost} of cost was worked unpaid`,
   ].join("\n");
 }
@@ -37,7 +41,7 @@ function parse(argv) {
   if ("discount" in o) return { discount: o.discount };
   return { rate: +o.rate, inScope: +(o.in || 0), over: +(o.over || 0),
     out: +(o.out || 0), extras: +(o.extras || 0),
-    overExtras: +(o["over-extras"] || 0) };
+    overExtras: +(o["over-extras"] || 0), price: +(o.price || 0) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

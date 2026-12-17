@@ -6,7 +6,7 @@ The costing desk writes the line; the Account Manager sends it, and
 the client's authorised user releases anything the client signs.
 The line is checked by automated readers before it leaves the desk.
 It carries counts and a plain price, with no VAT line. It never carries a
-cost, a model, a multiplier, a sheet or a provider's name.
+cost, a model, a sheet or a provider's name.
 
 ## Read an Arabic brief as written
 - Arabic-Indic digits: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩ are 0 to 9. The
@@ -78,7 +78,7 @@ slot with nothing in it.
 - Every count and amount equals the proposal's, digit for digit.
 - No VAT line, rate or amount appears; the price is the total.
 - No "ضمان", "معتمد", "مطابق" or any claim of compliance or
-  approval; no cost, model, multiplier or sheet.
+  approval; no cost, model or sheet.
 - Apart lines are named as separate and unmixed with the price.
 - Tone: short, courteous, the register of a UAE business message;
   no slogans, no exclamation.
@@ -98,4 +98,4 @@ Guidance for the agency's wording, not legal advice.
 - Trap: a VAT line or "+5%" added to the price; none is charged.
 - Decision: send the line in the language the client wrote in; when
   the brief mixes both, answer in Arabic and put the English figures
-  beside it. A cost, model or multiplier never appears in either.
+  beside it. A cost or model never appears in either.

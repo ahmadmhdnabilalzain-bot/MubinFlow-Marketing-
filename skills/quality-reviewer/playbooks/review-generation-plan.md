@@ -129,7 +129,7 @@ so.
 Before sending, ask yourself:
 - Is a nine-in-ten budget beside the expected cost, and at most five
   ranked questions, the first the one that changes the money?
-- Is the price the costing analyst's sheet x 5, with no discount
+- Is the price the owner's fixed price, with no discount
   moving it (4ch)?
 
 ## Effort

@@ -16,7 +16,9 @@ import { calendarBody } from "./w1-kit";
 
 const ask = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
-const PRICING = async () => ({ multiplier: 5,
+const OWNER = { "short-video": 7547, image: 803, carousel: 2270,
+  story: 546 };
+const PRICING = async () => ({ ownerPriceFils: OWNER,
   rate: { aedPerUsd: "3.6725", date: "2026-12-06", source: "fixture" } });
 
 async function rig(budget = "5000.00") {
@@ -128,7 +130,7 @@ describe("the host and the recommendation", () => {
     const a = ask(await host.call("artifact_submit", recommendation()));
     expect(a.ok, a.message).toBe(true);
   });
-  it("refuses a price that is not the cost times the multiplier",
+  it("refuses a price that is not the owner's price (4ml)",
     async () => {
       const r = await rig("50000.00");
       await signAll(r);
@@ -136,18 +138,50 @@ describe("the host and the recommendation", () => {
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
         b.tiers[1].plan[0].priceEach = "1.00";
       })));
-      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; its cost/);
-      expect(said(a)).toMatch(/times 5 is AED 8.03/);
+      expect(said(a)).toMatch(/prices a picture-post at AED 1.00; the/);
+      expect(said(a)).toMatch(/owner's price is AED 8.03/);
     });
-  it("refuses a service price that is not five times its cost",
+  it("refuses a service price that is not the owner's fixed price",
     async () => {
       const r = await rig("50000.00");
       await signAll(r);
       const host = await r.run("account-manager", "agency-recommendation");
       const a = ask(await host.call("artifact_submit", recommendation((b) => {
-        b.tiers[1].services[0].priceMonthly = "100.00";
+        b.tiers[1].services[0].priceMonthly = "137.72";
       })));
-      expect(said(a)).toMatch(/prices search at AED 100.00 a month.*137.72/);
+      expect(said(a)).toMatch(/prices search at AED 137.72 a month; the/);
+      expect(said(a)).toMatch(/owner's price is AED 1500.00/);
+    });
+  it("refuses a service the table does not price: no price (4ml)",
+    async () => {
+      const r = await rig("50000.00");
+      await signAll(r);
+      const host = await r.run("account-manager", "agency-recommendation");
+      const a = ask(await host.call("artifact_submit", recommendation((b) => {
+        b.tiers[1].services.push({ service: "email",
+          workId: "email-month", name: "Email programme",
+          priceMonthly: "69.78" });
+      })));
+      expect(said(a)).toMatch(/email has no price: the owner sets it/);
+    });
+  it("a cost model is priced from the owner's table only (4ml)",
+    async () => {
+      const r = await rig("50000.00");
+      const submit = async (edit: (b: any) => void) => {
+        const host = await r.run("costing-analyst", "cost-model");
+        const sub: any = submission("cost-model", 1, "draft");
+        edit(sub.document.body);
+        return said(ask(await host.call("artifact_submit", sub)));
+      };
+      expect(await submit(() => {})).not.toMatch(/owner's price|no price/);
+      expect(await submit((b) => {
+        b.items[0].price = "992.00"; b.totals.price = "992.00";
+        b.totals.margin = "793.60";
+      })).toMatch(/prices social-package-1 at AED 992.00; the owner's price/);
+      expect(await submit((b) => {
+        b.items[0].item = "poster-print";
+        for (const l of b.lines) l.item = "poster-print";
+      })).toMatch(/poster-print: no price: the owner sets it/);
     });
   it("refuses a service whose cost is not in the table", async () => {
     const r = await rig("50000.00");

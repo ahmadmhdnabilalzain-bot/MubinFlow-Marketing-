@@ -18,10 +18,22 @@ describe("cost-model", () => {
       "10.00"],
     ["a total that is not the sum of the lines", "body.totals.costTotal",
       "198.50"],
-    ["a price that is not five times, rounded up to AED 10",
+    ["a price that is not the sum of the items sold (4ml)",
       "body.totals.price", "992.00"],
+    ["a price worked from cost, not an item sold", "body.items", []],
+    ["a margin that is not the price less the cost",
+      "body.totals.margin", "4801.00"],
+    ["a line that costs an item not sold", "body.lines.0.item", "poster"],
+    ["an item cost that is not the sum of its lines",
+      "body.items.0.cost", "198.00"],
+    ["a flag that is not cost above half the price",
+      "body.items.0.costOverHalf", true],
     ["no line listed apart", "body.apart", []],
   ])("rejects %s, at its path", (_n, p, value) => {
     expect(path(p, value)).toBe(p);
+  });
+  it("holds no multiplier of cost anywhere (4ml)", () => {
+    const text = JSON.stringify(good);
+    expect(text).not.toMatch(/multipl|times five|x 5/i);
   });
 });

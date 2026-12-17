@@ -69,7 +69,7 @@ beside it; otherwise it goes back to the field-work card.
 When the budget, the cap or the capacity forces an element out (a film,
 a language, a shoot day, a report):
 1. Do not remove it silently and do not discount to keep it. The price
-   rule stays: sheet x 5, rounded, no discount.
+   rule stays: the owner's fixed price, rounded, no discount.
 2. Price the reduced package from its own sheet, and the dropped element
    from a second sheet. Done when both prices are on the page.
 3. Show the dropped element as an option the client can add, with its

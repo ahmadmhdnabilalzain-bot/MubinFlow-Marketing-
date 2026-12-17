@@ -88,8 +88,8 @@ stays the commercial source ([proposal template](
 - Negotiating from the other side's paper clause by clause without a
   list of what matters: the agency concedes five small points and
   loses the cap. Fix: the table in step 1 ranks by money and liability.
-- Conceding the multiplier. Fix: the sheet is dated and attached; every
-  alternative is its own sheet x 5.
+- Conceding the price. Fix: the sheet is dated and attached; every
+  alternative is its own fixed price.
 - Answering a questionnaire "yes" to an unrun control. Fix: step 6.
 - A clause in the agency's language only, signed by a client who reads
   Arabic. Fix: offer an Arabic text; the Arabic text goes through the

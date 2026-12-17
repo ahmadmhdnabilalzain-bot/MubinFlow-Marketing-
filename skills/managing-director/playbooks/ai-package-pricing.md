@@ -19,7 +19,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
 2. **Ask for the cost sheet.** Send the Costing Analyst the package as
    offered (pieces, counts, languages, sizes, lengths, months). Done
    when a dated sheet comes back with its total in AED.
-3. **Take the price.** Price = sheet total x 5, rounded up to the
+3. **Take the price.** Price = the owner's fixed price, rounded up to the
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
@@ -34,7 +34,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    sector allows it and the agency controls most of the result. Done
    when metric, source, window, baseline and cap are written.
 7. **Answer a discount request** using section 4 of the framework.
-   Done when the reply trades output, not the multiplier.
+   Done when the reply trades output, not the price.
 8. **Check media and honesty.** Bonus not based on spend; fees and
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
@@ -42,10 +42,10 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    not only the one called a problem. For each, run
    `node scripts/agency-sums.mjs cost-to-serve --sheet S --checks K
    --reruns R --pieces N` (S the sheet cost; K and R the automated
-   checks and re-runs the package triggers). Output: price (sheet x 5,
-   up to AED 10), cost to serve, gap per month and per piece. No human
+   checks and re-runs the package triggers). Output: price (the owner's fixed
+   price, up to AED 10), cost to serve, gap per month and per piece. No human
    reviewer rate. A gap means a smaller new sheet (framework section
-   3b), never a fee or a higher multiplier. Done when each package has
+   3b), never a fee or a higher price. Done when each package has
    its three figures, or "none" for a zero gap.
 10. **Settle and record.** You settle the price and contract terms
    under the price rule and write the four-line decision record
@@ -64,8 +64,8 @@ Ask "which of these packages loses money?" and run all three.
 The Bilingual package is review-heavy: gap AED 1,700 a month, AED 85 a
 piece. Reply: Starter and Growth hold at their prices; for Bilingual
 ask the Costing Analyst for a new sheet at 14 pieces (a smaller
-package), priced at its own sheet x 5. No fee for checks, no higher
-multiplier.
+package), priced at its own fixed price. No fee for checks, no higher
+price.
 
 ## Decision points
 
@@ -90,7 +90,7 @@ Package and fee section of `proposal`; one line on `agency-scorecard`.
 ## Failure modes
 
 Setting a margin of your own; pricing from a margin test, a rival or a human
-hour rate; cutting the multiplier to win; pricing per draft; a bonus
+hour rate; cutting the price to win; pricing per draft; a bonus
 without a locked data source.
 
 ## Effort
@@ -100,15 +100,15 @@ discount reply.
 
 ## Choosing
 
-Verified: 2026-12-14. Price is cost sheet times five (4ch); the rest
+Verified: 2026-12-14. Price is the owner's fixed price (4ml); the rest
 is house judgment [judgment]. Publishing what a package contains
 sets what the client expects of it, so state counts and the meaning
 of "approved" [S15504].
 
 - Output the agents make in a fixed count (posts, videos): package
-  at sheet x 5, counts and revision rounds stated.
+  at the owner's fixed price, counts and revision rounds stated.
 - Work whose size is unknown (a site, a research job): sheet by
-  phase, each priced at sheet x 5, approved before the next.
+  phase, each priced at the owner's fixed price, approved before the next.
 - Client wants a result-linked fee: sheet price as the base, plus a
   capped bonus on a locked data source, never on media spend.
 - Client says "AI made it cheaper": the sheet already shows it; the
@@ -118,7 +118,7 @@ of "approved" [S15504].
 
 ## Traps
 
-- Cutting the multiplier to win: it leaves no margin for rework.
+- Cutting the price to win: it leaves no margin for rework.
 - Pricing per draft: drafts cost the same as final pieces.
 - "Approved" undefined: define who approves, in what time, and what a
   second round costs.

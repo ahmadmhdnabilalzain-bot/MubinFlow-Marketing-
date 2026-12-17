@@ -132,7 +132,7 @@ receives.
     sum buys. Name each piece as a client reads it: picture post,
     carousel, reel, short film or creator-style film (with its length
     in seconds), story. Put the price of one from the product, never
-    your own sum: it is the cost times the operator's multiplier, and
+    your own sum: it is the owner's price, never worked from cost, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
     apart from content (SEO and GEO, website, conversion,

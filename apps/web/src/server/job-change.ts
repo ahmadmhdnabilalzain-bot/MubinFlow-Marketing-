@@ -1,12 +1,14 @@
 // The adjustment chat and the change order on the host (LEDGER 4lo,
 // 4ea, 4mm): after delivery the client talks to the account manager;
 // the free revision opens a round, a further change opens a change
-// order. The price is the owner's and is not set (4mm): with none the
-// quote refuses and the job waits. Payment is the existing checkout
+// order. The price is the owner's, set for each change order on the
+// operator page (4mm): with none set the quote refuses and the job
+// waits. Payment is the existing checkout
 // path; a paid order starts the round. Loaded by file address.
 import {
   marketingAdjustChat, marketingChangeOrderOrderId,
   marketingChangeOrderPaid, marketingChangeOrderQuote,
+  marketingChangeOrderSetPrice,
   marketingChangeOrderRound, type MarketingAdjustAgent,
   type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
@@ -44,13 +46,6 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
   return (slot.__mubinAdjust = m.runnerAdjustAgentOf(model));
 }
 
-/** The price of a change order in fils, as the owner sets it; null
- * while the owner has set none (LEDGER 4mm). */
-export function ownerChangePrice(): number | null {
-  const n = Number(process.env["MARKETING_CHANGE_ORDER_PRICE_FILS"]);
-  return Number.isSafeInteger(n) && n >= 1 ? n : null;
-}
-
 /** The client says something in the adjustment chat. A change order
  * it opens is quoted at once if the owner has set a price. */
 export async function adjustSay(k: HostKit, seat: Seat, client: string,
@@ -68,12 +63,15 @@ export async function adjustSay(k: HostKit, seat: Seat, client: string,
 const orderId = (job: string, n: number) =>
   marketingChangeOrderOrderId(job, n);
 
-/** Quotes a change order at the owner's price and makes its order
+/** Quotes a change order at the price the owner set for it and makes its order
  * for the client to pay. With no price set it refuses and waits. */
 export async function quoteChange(k: HostKit, client: string, job: string,
   n: number) {
-  const price = ownerChangePrice();
-  if (price === null) return fail("no-price",
+  const have = await k.ports.store.get(client, "job-change-order",
+    `${job}/${String(n).padStart(3, "0")}`);
+  if (!have.ok) return fail("no-change-order", "no such change order");
+  const price = have.record.ownerPriceFils;
+  if (price === undefined) return fail("no-price",
     "no price: the owner sets it");
   const env = envOf(k);
   const key = { client, job, n };
@@ -122,4 +120,29 @@ export async function startChange(k: HostKit, seat: Seat, client: string,
     if (!p.ok) return p;
   }
   return marketingChangeOrderRound(env, key, byClient(seat));
+}
+
+/** The owner sets the price of one change order; it is then quoted. */
+export async function setChangePrice(k: HostKit, seat: Seat, client: string,
+  job: string, n: number, aed: string) {
+  if (!/^\d{1,7}(\.\d{1,2})?$/.test(aed.trim())) return fail("bad-price",
+    "write the price in AED, such as 150 or 150.50");
+  const fils = Math.round(Number(aed) * 100);
+  const set = await marketingChangeOrderSetPrice(envOf(k), { client, job,
+    n }, { kind: "person", id: seat.signer.userId }, fils);
+  return set.ok ? quoteChange(k, client, job, n) : set;
+}
+
+/** The change orders waiting for the owner's price or the client's
+ * payment, of every client (the operator's view). */
+export async function waitingChangeOrders(k: HostKit) {
+  const w = await signupWorld();
+  const out = [];
+  for (const c of await w.book.clientIds()) {
+    const l = await k.ports.store.list(c, "job-change-order",
+      (x) => x.state === "awaiting-quote" || x.state === "quoted");
+    if (!l.ok) return fail(l.code, l.message);
+    out.push(...l.records.map((r) => r.record));
+  }
+  return { ok: true as const, rows: out };
 }

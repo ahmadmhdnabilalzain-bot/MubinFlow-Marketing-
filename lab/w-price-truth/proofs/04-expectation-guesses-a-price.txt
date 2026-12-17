@@ -1,0 +1,17 @@
+fault: expectation-guesses-a-price
+file: packages/engine/src/marketing/expectation.ts
+planted:
+const pieceFils = i.ownerPriceFils?.[kind] ?? cost * 5; // FAULT
+
+--- run with the fault (exit 1) ---
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/expectation.test.ts > marketingExpectation > leaves a kind with no owner price out: no price, the owner sets it
+AssertionError: expected 'One piece costs more than the whole b…' to contain 'no price: the owner sets it'
+
+--- fault removed (exit 0) ---
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+
+verdict: CAUGHT

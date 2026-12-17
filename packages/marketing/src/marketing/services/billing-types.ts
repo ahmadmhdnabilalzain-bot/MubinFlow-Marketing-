@@ -16,7 +16,7 @@ export type MarketingBillingCode =
   | "card-number-refused" // free text could hold a card number
   | "no-budget" // the period has no content creating budget to charge
   | "period-already-charged" // one plan charge for a client and period
-  | "no-rate" | "bad-amount" | "no-clock"
+  | "no-rate" | "bad-amount" | "no-price" | "no-clock"
   | "declined" | "timeout" | "payment-failed"
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked

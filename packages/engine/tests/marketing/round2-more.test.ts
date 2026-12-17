@@ -102,7 +102,7 @@ describe("7. standing releases and a switch", () => {
   const approval = { id: uid(1), client: CLIENT, period: "2026-12",
     approvedBy: { userId: "u", name: "Faisal", role: "client-owner" },
     approvedAt: "2026-12-03T08:00:00Z", budgets: { contentCreating:
-      "3000.00", boostingAndOthers: "1500.00" }, multiplier: "3",
+      "3000.00", boostingAndOthers: "1500.00" },
     documents: docs, standingReleases: [], charge: uid(2) };
   const plan = { approval: approval as never, replies: "agents" as const,
     releasedOn: "2026-12-03" };

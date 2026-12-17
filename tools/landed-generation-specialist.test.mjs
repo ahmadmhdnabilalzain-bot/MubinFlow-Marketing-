@@ -101,16 +101,16 @@ test('stale phrases are gone from the pack', () => {
   }
 });
 
-test('price line: one line per kept shot, unit / 0.9 x 5', () => {
+test('price line: one cost line per kept shot, unit / 0.9, no multiple', () => {
   const r = priceLine(10, 3, 0.9);
-  assert.equal(r.line, 55.56);
-  assert.equal(r.total, 166.68);
+  assert.equal(r.line, 11.11);
+  assert.equal(r.total, 33.33);
   assert.equal(r.gapPerShot, 0);
 });
 
 test('price line: a low observed rate is a gap, not a dearer line', () => {
   const r = priceLine(10, 4, 0.5);
-  assert.equal(r.line, 55.56);
+  assert.equal(r.line, 11.11);
   assert.equal(r.gapPerShot, 8.89);
   assert.equal(r.gapTotal, 35.56);
   assert.throws(() => priceLine(10, 0));

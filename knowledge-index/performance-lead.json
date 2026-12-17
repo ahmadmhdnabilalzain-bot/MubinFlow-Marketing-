@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8ebf96de3b",
+   "hash":"83fb1e3cb6",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -13,8 +13,8 @@
    [50,2,"Definition of done"],
    [56,2,"Acting alone"],
    [79,2,"Our fee"],
-   [91,2,"Escalate"],
-   [97,2,"Router"]
+   [92,2,"Escalate"],
+   [98,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -729,10 +729,10 @@
   ]},
   {"file":
    "our-fee.md",
-   "hash":"bb15d69e9d",
+   "hash":"2c37fd515f",
    "tags":[
-   "advice","bonus","offers","asks","checklist","client","client's",
-   "conflict"
+   "advice","bonus","offers","price","asks","checklist","client",
+   "client's"
   ],"sections":[
    [1,1,"Our fee: when a client offers a bonus or asks for a cut"]
   ]},
@@ -1593,7 +1593,7 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"e68a5c0d79",
+   "hash":"6577559668",
    "tags":[
    "credits","spend","test","terms","written","lift","meets","person"
   ],"sections":[
@@ -1758,9 +1758,9 @@
  {"dir":"worked","files":[
   {"file":
    "dental-clinic-fee-case.md",
-   "hash":"4b3090195e",
+   "hash":"7d722c294c",
    "tags":[
-   "sheet","month","booked","costing","price","bonus","buys","paid"
+   "price","month","sheet","booked","costing","paid","bonus","buys"
   ],"sections":[
    [1,1,"Fee case: a dental clinic offers a bonus (fictional)"],
    [7,2,"The request"],

@@ -10,7 +10,7 @@ describe("the operator's settings", () => {
     async () => {
       const h = await host(await freshDb());
       const first = await h.operator.read();
-      expect(first.multiplier).toBe(5);
+      expect(first).not.toHaveProperty("multiplier");
       const l = await h.ports.store.list("operator", "operator-settings");
       expect(l.ok && l.records).toHaveLength(1);
       await h.close();
@@ -18,17 +18,19 @@ describe("the operator's settings", () => {
   it("change by an operator only, a new version each, audited",
     async () => {
       const h = await host(await freshDb());
-      expect((await h.operator.change(CL, { multiplier: 7 }) as any).code)
+      expect((await h.operator.change(CL, { batchMax: 70 }) as any).code)
         .toBe("not-permitted");
-      const r: any = await h.operator.change(OP, { multiplier: 7,
+      const r: any = await h.operator.change(OP, { batchMax: 70,
         studyFee: "150.00" });
       expect(r).toMatchObject({ ok: true, version: 2 });
       const now = await h.operator.read();
-      expect(now).toMatchObject({ multiplier: 7, studyFee: "150.00" });
-      const bad: any = await h.operator.change(OP, { multiplier: 0 });
+      expect(now).toMatchObject({ batchMax: 70, studyFee: "150.00" });
+      const bad: any = await h.operator.change(OP, { batchMax: 0 });
       expect(bad.code).toBe("invalid-input");
+      const mult: any = await h.operator.change(OP, { multiplier: 5 });
+      expect(mult.code).toBe("invalid-input"); // no price multiplier (4ml)
       const trail: any = await h.ports.audit.list("operator");
-      expect(trail.entries).toHaveLength(2);
+      expect(trail.entries).toHaveLength(3);
       await h.close();
     });
   it("set a budget, limits and a cost row, each audited", async () => {

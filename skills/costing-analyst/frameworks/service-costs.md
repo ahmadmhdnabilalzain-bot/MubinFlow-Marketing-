@@ -2,7 +2,7 @@
 
 Use when a service other than the two social packages is quoted (LEDGER
 4hm). The owner's fixed prices (4ho, 4hq) are in the last section here and
-in section 6a; they replace times five. Each section lists the tasks,
+in section 6a; they replace the cost-based price. Each section lists the tasks,
 the agent and model, the runs a month or once, the tokens, the tool and
 data fees, and the total in USD and AED (USD 1 = AED 3.6725, [currency](
 currency-and-rounding.md)). The owner sets the prices; this file only

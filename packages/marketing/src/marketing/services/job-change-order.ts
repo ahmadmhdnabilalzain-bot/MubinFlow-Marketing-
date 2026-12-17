@@ -1,9 +1,9 @@
 // A change beyond the one free revision, or that is not a revision at
 // all (LEDGER 4ea): it is quoted as a change order, paid, and only then
 // does a round open. How a change order is priced is an OPEN owner
-// decision (LEDGER 4ml): the caller gives the price in fils, and no
-// multiplier is applied here. The payment is the client's own sign-up order,
-// paid at the quoted price. Nothing opens a round on an unpaid one.
+// decision (LEDGER 4ml, 4mm): the owner sets the price in fils and it
+// is used as given. The payment is the client's own sign-up order, paid
+// at the quoted price. Nothing opens a round on an unpaid one.
 import {
   marketingChangeOrderKey, type MarketingJobBy, type MarketingJobChangeOrder,
 } from "@payroll/contract";
@@ -65,6 +65,23 @@ async function edit(env: MarketingJobEnv, k: K, by: MarketingJobBy,
       what: `Change order ${k.n}: ${what}` });
     return ev.ok ? marketingOk() : ev;
   }) as A;
+}
+
+/** The owner sets this change order's price (LEDGER 4mm). Only a
+ * person does, only while the change order waits for its quote, and
+ * the price is a whole number of fils above zero. The quote reads it. */
+export function marketingChangeOrderSetPrice(env: MarketingJobEnv, k: K,
+  by: MarketingJobBy, priceFils: number): A<{ priceFils: number }> {
+  if (by.kind !== "person") return Promise.resolve(marketingRefuse(
+    "not-the-owner", "only the owner sets a change order's price"));
+  if (!Number.isSafeInteger(priceFils) || priceFils < 1) {
+    return Promise.resolve(marketingRefuse("no-price",
+      "a price is a whole number of fils above zero"));
+  }
+  return edit(env, k, by, "awaiting-quote", async () => ({
+    ownerPriceFils: priceFils, priceSetBy: by.id,
+    priceSetAt: env.now() }), `price set to ${priceFils} fils`)
+    .then((r) => r.ok ? marketingOk({ priceFils }) : r);
 }
 
 /** Records the quote. The price in fils comes from the caller, with

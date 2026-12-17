@@ -20,7 +20,7 @@ const topics = ["cots"];
 
 describe("the plan, spec and price for each package", () => {
   it.each([["twice-a-week", 9], ["four-a-week", 17], ["daily", 30]] as const)
-  ("%s: %i pieces, priced from their own cost lines", async (pkg, n) => {
+  ("%s: %i pieces, costed from their own cost lines", async (pkg, n) => {
     const input = { ...w.input, pkg };
     const p = await makePlan(rec.bars, topics, input, w.seams);
     expect(p.ok).toBe(true);
@@ -31,9 +31,10 @@ describe("the plan, spec and price for each package", () => {
     const { cost, price } = makeCost(p.value, w.seams);
     expect(spec.pieces).toHaveLength(n);
     expect(cost.pieces).toHaveLength(n);
-    const sum = cost.pieces.reduce((t, c) => t + c.priceAed, 0);
-    expect(price.priceAed).toBe(sum);
-    expect(price.priceAed).toBeGreaterThan(0);
+    const sum = cost.pieces.reduce((t, c) => t + c.costAedMicros, 0);
+    expect(price.costAedMicros).toBe(sum);
+    expect(price.costAedMicros).toBeGreaterThan(0);
+    expect(price).not.toHaveProperty("priceAed");
   });
 });
 

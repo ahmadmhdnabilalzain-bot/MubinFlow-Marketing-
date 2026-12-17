@@ -65,8 +65,8 @@ Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
 Filling note (never printed): each fee is the Costing Analyst's cost
-sheet total times five, rounded up to AED 10; quote the sheet's date
-in the file, not here. The client sees amounts, never the multiplier,
+the owner's fixed price; quote the sheet's date
+in the file, not here. The client sees amounts, never the price,
 the sheet or any cost (LEDGER 4bh).
 Fee model: retainer | project | performance | hybrid.
 Fees: plain amounts in AED; no VAT is charged.
@@ -79,12 +79,12 @@ Billing date, payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.
 Performance element: base, bonus, trigger, cap, data source, or Not
 applicable.
-Price changes: only by a new cost sheet at the changed scope, x 5.
+Price changes: only by the owner, at the changed scope.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 
 ## Change control
 How extra work is raised, estimated, approved and billed: a change
-order at cost sheet x 5, paid first; the client's named approver.
+order at the owner's fixed price, paid first; the client's named approver.
 
 ## Governance and AI use
 Contacts: named person and role on each side, one per line; the role is

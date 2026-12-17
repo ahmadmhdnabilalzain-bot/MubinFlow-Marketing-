@@ -327,7 +327,7 @@
   ]},
   {"file":
    "capacity-bias-abu-dhabi.md",
-   "hash":"135449a877",
+   "hash":"77108a1ed8",
    "tags":[
    "hours","cent","load","estimate","mean","planning","ratios","step"
   ],"sections":[
@@ -340,16 +340,17 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"0164bdf3d1",
+   "hash":"1dabc8d5f8",
    "tags":[
-   "cost","hours","price","scope","orders","out-of-scope","posts","step"
+   "cost","hours","price","scope","orders","owner's","out-of-scope",
+   "change"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
    [12,2,"Step 1. Label every hour against the signed scope"],
-   [23,2,"Step 2. Cost sheet and price"],
-   [28,2,"Step 3. Over-volume hours, priced the same way"],
-   [34,2,"The script's output"],
-   [46,2,"What goes to the account manager"]
+   [23,2,"Step 2. Cost sheet and the owner's price"],
+   [30,2,"Step 3. Over-volume hours, costed the same way"],
+   [36,2,"The script's output"],
+   [49,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
@@ -374,9 +375,9 @@
   ]},
   {"file":
    "margin-memo-ajman.md",
-   "hash":"17db114817",
+   "hash":"8796572c19",
    "tags":[
-   "line","monthly","orders","reels","memo","client","cost","price"
+   "line","monthly","orders","reels","memo","price","client","cost"
   ],"sections":[
    [1,1,"Worked example: a margin memo with a check row (Ajman f…"],
    [12,2,"The model, by line and by client"],
@@ -453,7 +454,7 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"61b32fc5f0",
+   "hash":"4cc4333c68",
    "tags":[
    "cent","hour","target","tier","credit","days","level","month"
   ],"sections":[
@@ -551,9 +552,9 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"860796a76e",
+   "hash":"6a41c60357",
    "tags":[
-   "margin","hours","costing","client","fees","monthly","cent","delivery"
+   "margin","hours","client","costing","fees","monthly","cent","delivery"
   ],"sections":[
    [1,1,"Agency financials: P&L, margin, realisation, forecast"],
    [17,2,"What a senior owns"],
@@ -1132,7 +1133,7 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"b806cf48a7",
+   "hash":"338871bef8",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
@@ -1161,7 +1162,7 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"6d3b3eabc7",
+   "hash":"c689c6598b",
    "tags":[
    "tiers","cent","monthly","hours","client","service","days","working"
   ],"sections":[
@@ -1337,9 +1338,9 @@
   ]},
   {"file":
    "scope-and-change-orders.md",
-   "hash":"41ae4269a5",
+   "hash":"770d5d18d4",
    "tags":[
-   "hours","change","cost","client","work","orders","rounds","price"
+   "hours","change","price","client","work","orders","rounds","cost"
   ],"sections":[
    [1,1,"Scope control and change orders (the operations side)"],
    [29,2,"What a senior does, in order"],

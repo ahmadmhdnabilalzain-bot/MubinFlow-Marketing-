@@ -5,7 +5,6 @@ import { MarketingPeriod } from "./marketing-fields";
 import {
   MarketingClientId,
   MarketingContentKind,
-  MarketingDecimal,
   MarketingUsdMicros,
 } from "./marketing-product-ids";
 
@@ -110,8 +109,8 @@ export const MarketingWorkService = z.enum(MARKETING_WORK_SERVICES);
 export type MarketingWorkService = z.infer<typeof MarketingWorkService>;
 
 /** The cost of a month of a service that makes no piece: its own
- * interfaces' cost, in the same parts. The price is the multiplier
- * times this cost. */
+ * interfaces' cost, in the same parts. A cost only: it sets no price
+ * (4ml). */
 const WorkRow = z.strictObject({
   id: text(1, 40),
   service: MarketingWorkService,
@@ -176,7 +175,6 @@ export const MarketingExpectation = z.strictObject({
   client: MarketingClientId,
   period: MarketingPeriod,
   label: z.literal("estimate"),
-  multiplier: MarketingDecimal,
   costTableVersion: z.number().int().min(1),
   perKind: z.array(Expected),
   left: Money,

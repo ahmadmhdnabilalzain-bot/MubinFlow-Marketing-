@@ -25,14 +25,14 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
 4. **Timing**: the decision date and start date are real. Doubt if
    either moves twice.
 5. **Process**: you know the decision steps, who scores and on what.
-   Fail for a tender whose scoring is price only, unless the cost sheet
-   times five can win on price.
+   Fail for a tender whose scoring is price only, unless the owner's price can
+   win on price.
 6. **Reputation and risk**: the client's sector, claims and behaviour are
    acceptable under the [risk register](risk-register.md). Fail for
    claims the agency cannot support or a client who will not accept
    platform rules.
-7. **Economics**: the likely price (the Costing Analyst's sheet
-   times five) leaves delivery margin in line with [agency economics](
+7. **Economics**: the likely price (the owner's price less the Costing Analyst's
+   sheet) leaves delivery margin in line with [agency economics](
    agency-economics.md) at planned hours.
 8. **Concentration and capacity**: taking the client keeps concentration
    under the cap and delivery within the capacity in
@@ -116,7 +116,7 @@ January 2027.
 Give the client the method, the questions and examples of past
 thinking; keep the client-specific strategy, the audit findings and the
 creative idea for paid work. If a client says other agencies pitch
-free, say what you do instead: a paid pitch priced as a sheet x 5
+free, say what you do instead: a paid pitch priced as the owner's fixed price
 line, paid in advance. State it in one sentence, without lecture. [judgment]
 
 The ANA and 4A's do not ban spec work. They say that when it is

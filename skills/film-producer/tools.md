@@ -63,17 +63,18 @@ records what a plan must know of each tool so a shot row is possible.
   cuts to the plan.
 - `packages/spec-cost`: from a spec to a shot list, takes and a cost
   sheet. Use: coverage ratios (hero and product 3:1, people 4:1,
-  plates 2:1) over a first-pass aim of 0.9, and the price as cost
-  times 5. A shot over 8 s is cut into clips first. The plan quotes
+  plates 2:1) over a first-pass aim of 0.9, and the cost beside the
+  owner's price. A shot over 8 s is cut into clips first. The plan quotes
   these rules; it never invents a price (the host's estimate does).
 - Worked sum (fictional client, Saffron Row): a generated line costs
   AED 18 a clip and the film needs 10 kept shots. At the 0.9 first-pass
   aim each kept shot costs 18 / 0.9 = AED 20, so the line is
-  10 x 20 = AED 200 on the sheet and AED 1,000 as price (x 5). No
+  10 x 20 = AED 200 on the sheet; the price is the owner's. No
   discount. If the client asks for a cheaper variant after paying the
   first instalment: the payment is final, the variant is a change order
-  priced the same way (sheet / 0.9, then x 5) and paid first. The
-  x 5 does not apply to a shoot (4gc): see "A shoot" below.
+  costed the same way (sheet / 0.9), priced by the owner and paid
+  first. A shoot is the shooter's price + 20% (4gc): see "A shoot"
+  below.
 - `packages/delivery-profiles`: each destination's size, rate and
   loudness as data, and the file checker. The plan names a profile
   id, never a copied figure.
@@ -88,8 +89,8 @@ price lines, never from the cost sheet (4gc, 4fz).
 1. Take the shooter's own price lines for the request: session length,
    per item, extras, travel, an added hour. Add them. Done when every
    line the shooter quoted is in the sum and none is invented.
-2. The agency price is that sum plus 20% (4gc). Not x 5: x 5 is the
-   cost sheet's rule for generation and compute. Done when the quote
+2. The agency price is that sum plus 20% (4gc). Never cost times a
+   number (4ml): our own work is the owner's fixed price. Done when the quote
    shows the sum, the 20% and the price.
 3. A change order that adds hours adds the shooter's line plus 20%.
    It is paid first, like any change order.
@@ -117,10 +118,10 @@ two-session product shoot, a mall display fee and a generated end card.
 | End card, 3 kept shots at 18 / 0.9 = 20 | generated | 60 | 300 |
 
 The shooter's own price lines add to 7,180; plus 20% is 8,616. The
-fee passes through at 1,200. The end card is sheet 60 x 5 = 300. The
-total is 10,116. If the client later adds an hour, the change order is
-400 x 1.2 = 480, paid first. The same 7,180 x 5 would be 35,900, which
-is wrong for a shoot.
+fee passes through at 1,200. The end card is sheet 60, at the owner's price 300.
+The total is 10,116. If the client later adds an hour, the change order is
+400 x 1.2 = 480, paid first. Marking 7,180 up by a multiple is wrong for a
+shoot.
 
 ## The finishing and mixing tools
 

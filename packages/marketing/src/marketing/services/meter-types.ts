@@ -19,7 +19,7 @@ export type MarketingMeterCode =
   | "bad-cost" // the amount cannot be turned into dirhams
   | "not-settleable" // the piece is not at its end
   | "no-clock" | "audit-failed" | "store-failed"
-  | "bad-money" | "bad-multiplier" | "bad-rate" | "bad-estimate"
+  | "bad-money" | "bad-rate" | "bad-estimate"
   | "bad-attempts" | "bad-factor" | "bad-amount" | "duplicate-step";
 
 /** An answer of the meter. */

@@ -38,34 +38,35 @@ once; add the Claude run, stills, voice, music and read.
 
 ## 4. Sheets
 - Month 1: 12 x 4.55 + 4 x 4.92 + 6 x 47.87 + 5.43 + 0.35 = USD
-  367.31; AED 1,348.96; x 5 = 6,744.80; price AED 6,750.
+  367.31; AED 1,348.96 of cost.
 - Month 2: 10 x 4.55 + 6 x 4.92 + 8 x 47.87 + 69.88 + 5.43 + 0.35 =
-  USD 533.69; AED 1,959.99; price AED 9,800.
+  USD 533.69; AED 1,959.99 of cost.
 - Month 3: 10 x 4.55 + 4 x 4.92 + 6 x 47.87 + 5.55 + 0.35 = USD
-  358.34; AED 1,316.01; price AED 6,590.
-Method: round up once a month, on that month's AED x 5.
+  358.34; AED 1,316.01 of cost.
+Method: cost each month on its own sheet; no price is worked from it.
 
 ## 5. The package figure
-Months added: AED 23,140. One sheet rounded once on the three months
-(USD 1,259.34) is AED 23,130: shown as a note only. The sum is the
-package figure, because each month is invoiced at its own price.
+The price is the owner's: three months of social package 1 at AED
+5,000 a month is AED 15,000, no VAT. The three costs add to AED
+4,624.96, a margin of AED 10,375.04; no month passes the flag line of
+AED 2,500. One sheet over the three months (USD 1,259.34, AED
+4,624.95) is shown as a note only.
 
-## 6. How each month moves (AED)
-All pictures: 1,950 / 2,200 / 1,780. As costed: 6,750 / 9,800 /
-6,590. All 20 s films: 19,450 / 22,090 / 17,700.
+## 6. How each month's cost moves (AED)
+All pictures: 390 / 440 / 356. As costed: 1,349 / 1,960 / 1,316. All
+20 s films: 3,890 / 4,418 / 3,540.
 
 ## 7. Notes for the Managing Director
-- A flat monthly price: declined. AED 23,140 over three is 7,713.33,
-  which bills Months 1 and 3 above their own price and Month 2 below.
-  The client sees the three monthly prices.
+- The monthly price is the owner's AED 5,000 in every month; the cost
+  varies and only the margin moves. The client sees the price.
 - If 4K were priced on the 30 s film (85 generated s at 2.6072,
-  `[unverified]`) Month 2 would be AED 13,200, 35% higher, for a
-  network that compresses it: not priced.
+  `[unverified]`) Month 2's cost would rise by about 35%, for a
+  network that compresses it: not costed.
 - Months 2 and 3 fall 30 days or more after the card: re-read the
   card before issuing each; the sheet is re-issued if the client
   count moves again.
 - Apart lines: none named; asked of the Account Manager.
-- Benchmarks place Month 1 inside the SME range (AED 6,000 to
-  26,000) and Month 2 inside the mid-tier range (8,000 to 40,000).
-Method: phasing is the monthly prices; no cost, multiplier or
-average is shown; each unverified or compressed line is named.
+- Benchmarks place the AED 5,000 price under the SME range (AED
+  6,000 to 26,000); the owner sets prices and decides what follows.
+Method: phasing is the monthly price; no cost or average is shown to
+the client; each unverified or compressed line is named.

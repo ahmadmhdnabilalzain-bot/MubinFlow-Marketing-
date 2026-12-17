@@ -60,7 +60,8 @@ round of review inside the range; add rounds on top.
 - Each revision round costs about 30 to 50 per cent of the original
   production time plus one approval cycle [judgment]. Plan for the
   one free revision; each further round is a change order at cost
-  sheet x 5, paid first ([change control](../playbooks/change-control.md)).
+  the owner's fixed price, paid first ([change
+  control](../playbooks/change-control.md)).
 - Regulator and platform reviews are fixed external durations: use
   the published figure and add the buffer, never the optimistic case
   ([UAE](../uae.md)).

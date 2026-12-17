@@ -57,7 +57,7 @@ describe("expectation", () => {
   checkRecord("expectation", MarketingExpectation, [
     ["a label that is not estimate", "label", "final"],
     ["a cost that is a float", "perKind.0.estimatedCost", 0.5],
-    ["a multiplier of zero", "multiplier", "0"],
+    ["a multiplier, which sets no price (4ml)", "multiplier", "5", ""],
     ["a left-over that is a number", "left", 12.4],
     ["a kind left out without a reason", "leftOut.0.reason", undefined],
   ]);

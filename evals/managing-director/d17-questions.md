@@ -31,13 +31,13 @@ frameworks/pricing-models.md.
 
 ### QD17-ma5 [expert]
 Q: A client wants a pure commission on sales. Answer?
-Key: Decline the pure form; offer a base from the sheet times five plus a
+Key: Decline the pure form; offer a base from the owner's fixed price plus a
 capped tiered bonus, with the definition, window and data source locked.
 File: frameworks/pricing-models.md.
 
 ### QD17-ma6 [expert]
 Q: Does choosing a model change the price?
-Key: No. The sheet times five fixes the amount; the model changes how it is
+Key: No. The owner's fixed price fixes the amount; the model changes how it is
 billed and who carries the risk. File: frameworks/pricing-models.md.
 
 ### QD17-ma7 [selection]
@@ -50,7 +50,7 @@ frameworks/pricing-under-pressure.md.
 Q: A client threatens to leave unless the fee falls a fifth. What does the
 reply carry?
 Key: A smaller package by a new sheet in the same reply, never a lower
-multiplier; a refusal always carries an alternative (4gi). File:
+price; a refusal always carries an alternative (4gi). File:
 frameworks/pricing-under-pressure.md.
 
 ### QD17-ma9 [expert]
@@ -183,7 +183,7 @@ Key: Send it back with the named gap. File: playbooks/strategy-approval.md.
 
 ### QD17-ma34 [selection]
 Q: An account loses money after a fair re-cost. Action?
-Key: Reshape or end it with an alternative offered; raising the multiplier
+Key: Reshape or end it with an alternative offered; raising the price
 is not available. File: playbooks/portfolio-management.md.
 
 ### QD17-ma35 [expert]

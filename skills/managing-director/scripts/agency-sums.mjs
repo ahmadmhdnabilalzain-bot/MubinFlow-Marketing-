@@ -1,6 +1,6 @@
 // Agency sums for the managing director. Every command prints its
 // inputs, its working and its answer. Usage:
-//   node agency-sums.mjs cost-to-serve --sheet N [--checks N]
+//   node agency-sums.mjs cost-to-serve --sheet N --price N [--checks N]
 //        [--reruns N] --pieces N
 //   node agency-sums.mjs break-even-churn --fee F --cut D --cost C
 //   node agency-sums.mjs ageing --today YYYY-MM-DD id:date:days:aed ...
@@ -23,17 +23,18 @@ export function flags(args) {
 
 export function costToServe(f) {
   const sheet = f.sheet, extra = (f.checks || 0) + (f.reruns || 0);
-  const price = Math.ceil((sheet * 5) / 10) * 10;
+  if (!(f.price > 0)) throw new Error("no price: the owner sets it");
+  const price = f.price; // the owner's fixed price, never sheet x n (4ml)
   const cost = sheet + extra;
   const gap = Math.max(0, cost - price);
   return { sheet, extra, price, cost, gap, perPiece: gap / f.pieces,
     lines: [
       `inputs: sheet ${aed(sheet)}, checks and re-runs ${aed(extra)},`
       + ` pieces ${f.pieces}`,
-      `price = sheet x 5, up to AED 10 = ${aed(price)}`,
+      `price = the owner's fixed price = ${aed(price)}`,
       `cost to serve = ${aed(sheet)} + ${aed(extra)} = ${aed(cost)}`,
       `gap per month = ${aed(gap)}; per piece = ${aed(gap / f.pieces)}`,
-      gap ? "answer: below cost to serve; ask for a smaller new sheet"
+      gap ? "answer: below cost to serve; cut the scope, the price stays"
         : "answer: no gap; price covers cost to serve" ] };
 }
 

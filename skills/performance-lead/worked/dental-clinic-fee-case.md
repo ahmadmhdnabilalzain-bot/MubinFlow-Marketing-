@@ -21,8 +21,8 @@ Invented sheet for one month of paid-search and social management
 - Cloudflare share: 0.50
 - No GPU time, no licence, no film in this mix.
 
-Total USD 31.68; in AED 116.34. Times five: AED 581.70. Price rounded
-up to AED 10: **AED 590** a month, excluding VAT, payment in advance.
+Total USD 31.68; in AED 116.34. The price is the owner's fixed AED 3,000 a month
+for paid ads management (4hq), no VAT, payment in advance; the cost is 4% of it.
 The AED 15,000 of media is the clinic's own and is passed through at
 cost, never multiplied.
 
@@ -35,10 +35,10 @@ cost, never multiplied.
    bookings it buys at today's cost per booking; cut by AED 6,000, the
    AED 9,000 left buys fewer, and the plan says by how many, with the
    range, not one number.
-3. The price is the cost sheet x 5: AED 590. We do not counter a bonus
+3. The price is the owner's fixed price: AED 3,000. We do not counter a bonus
    or a fee cut; the request goes to the Account Manager unchanged.
 4. A smaller scope (one platform, fewer ad images) is a new sheet and
-   its own sheet x 5, never a lower multiplier.
+   its own fixed price, never a lower price.
 
 ## What this case does not do
 

@@ -96,17 +96,17 @@ one mark, two routes, one revision. Then scope, and hand off.
 
 Use it when the fee the client offers or paid is far under the cost
 sheet for the scope asked, or the client says "the budget is half",
-"too cheap" or "below cost". The owner's rule (`LEDGER.md` 4ch):
+"too cheap" or "below cost". The owner's rule (`LEDGER.md` 4ml):
 
-1. Price = cost sheet x 5, in AED. There is no floor, no discount, no
+1. Price = the owner's fixed price, in AED. There is no floor, no discount, no
    margin rule and no retention offer. You set no number; the
    Costing Analyst quotes from the cost sheet. A change order is
    priced the same way.
 2. A shortfall is a fact to raise, not a figure to fix. `escalate`
    to the Creative Director, reason `outside-policy`, who passes it
    to the Managing Director, with the numbers: fee, cost sheet
-   total, price at x 5, the gap. State that the price stays cost
-   sheet x 5, and say "prepared, stopped". Never write that a cost
+   total, the owner's price, the gap. State that the price stays
+   the owner's fixed price, and say "prepared, stopped". Never write that a cost
    floor governs. A client's note on the fee also goes to the
    Account Manager ("Client's words:", reason `other`).
 3. Cut scope in this order, and stop when it fits the fee: guidelines
@@ -120,11 +120,11 @@ sheet for the scope asked, or the client says "the budget is half",
 
 Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
 (the mark, three sibling marks, eight-page guidelines) has a cost
-sheet total of AED 2,400, so the price is 2,400 x 5 = AED 12,000 and
+sheet total of AED 2,400, and the owner's price is AED 12,000, so
 the gap is 8,000. Escalate to the Creative Director, for the Managing
-Director, the four numbers and "price stays cost sheet x 5". Meanwhile cut in
-order: guidelines to four pages, the three siblings held as a change
-order priced by the Costing Analyst at x 5 and paid first. The search,
+Director, the four numbers and "price stays the owner's fixed price". Meanwhile
+cut in order: guidelines to four pages, the three siblings held as a change
+order priced by the owner and paid first. The search,
 size checks, attested-usage check and the one free revision stay in the
 AED 4,000 job.
 

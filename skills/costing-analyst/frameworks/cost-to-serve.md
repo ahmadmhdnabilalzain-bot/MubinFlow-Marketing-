@@ -5,9 +5,9 @@ the managing director asks which clients earn and which do not, when a
 new service or tool needs a break-even, or when a sheet seems to miss
 cost lines every month. The sheet estimates the direct cost of a package
 before it is sold; cost to serve is what the client actually costs the
-agency to serve, month by month. The price rule is untouched: sheet x 5,
-no discount (4ch). A gap between the two changes the next sheet or the
-scope, never the multiplier.
+agency to serve, month by month. The price rule is untouched: the owner's fixed
+price, no discount (4ch). A gap between the two changes the next sheet or the
+scope, never the price.
 
 Map: "Three measures" first; "Capacity rate and time equations" for the
 method; "Client profitability"; "Break-even"; "What to do with a loss";
@@ -20,14 +20,15 @@ method; "Client profitability"; "Break-even"; "What to do with a loss";
    package used, plus unbilled change work, plus the client's equal
    share of fixed and shared lines ([shared and fixed costs](
    shared-and-fixed-costs.md)).
-3. **Contribution** P - C, where P is the price (sheet x 5 rounded up to
-   AED 10). Contribution margin = (P - C) / P.
+3. **Contribution** P - C, where P is the price (the owner's fixed
+   price). Contribution margin = (P - C) / P.
 
-At x 5 and C = S the margin on the sheet is 80% of price. Every 10% by
-which C runs over S takes 2 points off the margin (margin = 0.8 - o / 5,
-where o is the overrun as a fraction of S). Example: a sheet of AED
-2,000 (price 10,000) with actual C of AED 2,600 leaves contribution
-7,400 (74%). The overrun is 30% of the sheet and 6 points of margin.
+The price does not move with cost, so every overrun comes off the
+margin whole. Example: social package 1 at AED 5,000 with a sheet S of
+AED 2,000 and an actual C of AED 2,600 leaves contribution 2,400
+(48%), against 3,000 (60%) on the sheet: the overrun is 30% of the
+sheet and 12 points of margin. A cost over half the price (AED 2,500)
+is flagged to the Managing Director.
 
 ## Capacity rate and time equations
 
@@ -91,10 +92,11 @@ reruns and pieces and prints the gap against the rule price.
 ## Break-even
 
 **For a package line.** Packages needed to cover fixed monthly cost F =
-F / (P - S) per package. At x 5, P - S is 80% of P (before overruns).
-Example: fixed monthly lines of AED 42,000 (shared tools and a share of
-the operator's cost) and an average price of AED 11,000 give 42,000 /
-8,800 = 4.8, so five packages cover them.
+F / (P - S) per package. P - S is the margin on the sheet (before
+overruns). Example: fixed monthly lines of AED 42,000 (shared tools
+and a share of the operator's cost), an average price of AED 8,000 and
+an average sheet of AED 2,400 give 42,000 / 5,600 = 7.5, so eight
+packages cover them.
 
 **For a new tool or service.** Months to recover = outlay / monthly
 contribution it adds. A tool that costs AED 3,600 a year and lets the
@@ -112,7 +114,7 @@ volume increase to repay a discount d at margin m is d / (m - d).
 2. If the client's behaviour made the cost (more rounds, changes), bill
    change orders from now; log the past ones.
 3. If the package shape is wrong, offer a variant at the next renewal at
-   its own sheet x 5 ([price ladder and cuts](price-ladder-and-cuts.md)).
+   its own fixed price ([price ladder and cuts](price-ladder-and-cuts.md)).
 4. Never end a client for cost alone (4gi). The decision is to
    re-scope and to fix the rule that let the overrun happen.
 

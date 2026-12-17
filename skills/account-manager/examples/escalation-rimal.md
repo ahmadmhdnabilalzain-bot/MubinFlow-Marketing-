@@ -49,7 +49,8 @@ phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
   working each morning.
 - c) Fix only, no new check. Cost: none. Risk: high chance of losing the
   account. Effect on the client: feels unheard.
-No credit, refund or free work is offered; the price stays sheet x 5.
+No credit, refund or free work is offered; the price stays the owner's fixed
+price.
 
 ## Recommendation
 

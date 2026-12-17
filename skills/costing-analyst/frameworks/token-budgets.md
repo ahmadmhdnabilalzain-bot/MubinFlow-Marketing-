@@ -118,7 +118,7 @@ read method file; output = the film-review template. One read a film:
 - Batch: 50% off for work that can wait [S1]. Not used: the runs are
   inside a client's cycle and the sheet does not assume the discount.
 - Where the log later shows hits, the saving is margin, never a lower
-  quote: price stays sheet x 5 on the counted figure.
+  quote: price stays the owner's fixed price on the counted figure.
 
 ## Rule, start, depart, trap
 - Rule: tokens are counted from the real files; one assumption (3

@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13. Read when a client asks for unlimited liability,
 an indemnity, a penalty for delay, proof of insurance, or "what
-happens if your AI gets it wrong". The agency's own sheet x 5 price
+happens if your AI gets it wrong". The agency's its own fixed price
 (4ch) carries no risk premium, so the limit and the checks, not a
 higher price, are the protection.
 

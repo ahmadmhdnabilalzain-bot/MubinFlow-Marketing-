@@ -4,9 +4,10 @@ Verified: 2026-12-13
 
 ## When to read
 
-When costing a scheduling client, checking the owner's AED 300 to 400
-expectation (LEDGER 4gq), or explaining a Zernio invoice line. The
-agency price is the formula (cost x 5, 4gr); this file gives the cost.
+When costing a scheduling client, checking its cost against half the
+fixed price (LEDGER 4ho, 4ml), or explaining a Zernio invoice line. The
+agency price is the owner's fixed AED 800 a month; this file gives the
+cost only.
 
 ## Map
 
@@ -41,34 +42,36 @@ prorates by the day [S5].
 
 Cost to the agency is the client's marginal cost on the ladder, in
 dollars, then dirhams at the peg of 3.6725 per dollar [judgment].
-Price is cost x 5 (4gr). The free two and the bands belong to the
-workspace, not the client, so work it by the workspace's count:
+The price is not worked from it (4ml). The free two and the bands
+belong to the workspace, not the client, so work it by the workspace's
+count:
 
 1. List the workspace's accounts before the client joins (n).
 2. The client's accounts take positions n+1 onward.
-3. Cost each position at its band [S5]; sum; convert; multiply by 5.
+3. Cost each position at its band [S5]; sum; convert.
 
 Five accounts (Instagram, TikTok, Facebook, LinkedIn, YouTube):
 
-| Workspace before | Positions | Cost USD | Cost AED | Price x 5 |
-|-|-|-|-|-|
-| 0 accounts | 1 to 5 | 18 | 66 | 330 |
-| 5 accounts | 6 to 10 | 30 | 110 | 551 |
-| 10 accounts | 11 to 15 | 15 | 55 | 276 |
-| 100 accounts | 101 to 105 | 5 | 18 | 92 |
+| Workspace before | Positions | Cost USD | Cost AED |
+|-|-|-|-|
+| 0 accounts | 1 to 5 | 18 | 66 |
+| 5 accounts | 6 to 10 | 30 | 110 |
+| 10 accounts | 11 to 15 | 15 | 55 |
+| 100 accounts | 101 to 105 | 5 | 18 |
 
-All from the ladder in [S5]; the peg and the x 5 rule are
-[judgment] and 4gr.
+All from the ladder in [S5]; the peg is [judgment]. The client's
+price is not worked out from this cost: scheduling is the owner's fixed
+AED 800 a month (4ho, 4ml).
 
-## The owner's check
+## The cost check
 
-The owner expected about AED 300 to 400 a month for four posts a
-week on all platforms, under 500 (4gq). The table shows the check
-holds for the first client (AED 330) and once the workspace passes
-10 accounts (AED 276), and fails in between (AED 551). That is a
+The cost column is shown with the margin against the fixed price and
+flagged when it passes half the price, AED 400 (4hj, 4ho). The first
+client (AED 66), the client past 10 accounts and the ordinary 5-account
+client all sit far under it; a client with dozens of accounts in the
+dear band does not (AED 496 for 40 accounts after 5). A flag is a
 finding, not an error: the costing analyst reports why, and the
-managing director settles it. The agency never shows the client an
-unchecked sum.
+managing director settles it. The price does not change.
 
 - Do not connect an ad account for a scheduling client; it adds a
   billed account and an ads right nobody asked for [S5].
@@ -78,7 +81,7 @@ unchecked sum.
 
 ## Failure modes
 
-- Quoting AED 300 to 400 without counting the client's accounts.
+- Showing a cost without counting the client's accounts.
 - Giving every client the free two; they are workspace-wide.
 - Forgetting an ad account connected for another service; it bills.
 - Forgetting the peg is a [judgment] figure: re-read it each quarter.
