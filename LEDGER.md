@@ -7016,3 +7016,7 @@ The owner's words are in
   monthly plan is one order per month", the paid-month pay gate,
   plan sizing per month) change to per job and package. Rival rows
   for monthly plans are declined, not gaps.
+- **Owner, same day**: "we will decide those later once i get the
+  actual cost of each service". Meaning: package and job prices, and
+  whether any small entry package exists, wait for the measured cost
+  of each service; nothing is priced against the rivals' offers now.
