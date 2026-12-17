@@ -6566,3 +6566,61 @@ The owner's words are in
   domain's name servers); a provider with no guide yet gets one made
   for it from that provider's own help pages, checked before it is
   sent, and kept for the next client. No generic guide is sent.
+
+### 4mc. Two more dollars for the council's own-site run (owner, 16 Dec)
+
+- **Owner**: approved USD 2.00 more for the council to run our own
+  site again, after the first run gave two concepts with one idea.
+- **Decided by the lead**: the unit's live cap becomes 4.50 (2.17
+  spent). The rerun waits for the distinctness gate to land in code;
+  the invented client's rerun uses what is left.
+
+### 4md. No spending caps until the work is done (owner, 16 Dec)
+
+- **Owner**: "dont put limits till we are done".
+- **Decided by the lead**: the units now running (council, delivery
+  wiring, chart, adjustments and guides) carry no USD cap. Every paid
+  call still goes through `tools/lib/usage.mjs` and is metered, and
+  each report states what was spent. The owner is told the total.
+
+### 4me. No human Arabic reviewer; the agents own Arabic quality (owner, 16 Dec)
+
+- **Owner**: "there wont be an arabic reviewer. you have to sort it
+  out".
+- **Decided by the lead**: no Arabic a client sees waits on, or is
+  said to need, a native human reader. Every fixed Arabic text (set-up
+  guides, plain "what is still wrong" sentences, job and checkout page
+  strings, site copy) is served only with a passing Arabic record:
+  the engine's Arabic checks (`marketingCheckArabicText`, bilingual
+  equivalence by `arabic-compare`), then the arabic-editor agent's
+  review, then a second review by a model of the other family
+  (gemini-4-carbon beside a Claude seat); a failed review goes back
+  to the writer, and a text with no passing record is not served.
+  Live chat replies pass the engine checks before they are sent.
+  Modern Standard Arabic; provider screen labels are quoted as the
+  provider's own screen shows them.
+- **Owner, later**: "you have to find a tool or upgrade the code so we
+  sort that".
+- **Decided by the lead**: real checking tools go in front of the
+  agents, run on our own machine so no text leaves it: Hunspell with
+  the Ayaspell Arabic dictionary (spelling), LanguageTool's Arabic
+  rules (grammar and style, run as a local server), and CAMeL Tools
+  (NYU Abu Dhabi; morphology, used to confirm agreement and MSA
+  forms). Each is vetted on known-good and known-bad Arabic before it
+  is trusted; a finding from any of them is a fault the agents must
+  clear or explain line by line.
+
+### 4mf. Stripe connected; one legal name on every bill (owner, 17 Dec)
+
+- **Owner**: Stripe is connected for every account: live, sandbox
+  and test. Every bill is in the trade licence's name, quotesdone
+  technologies (Dubai DET licence 1633275). MubinFlow is part of
+  QuotesDone Technologies.
+- **Decided by the lead**: one Stripe account, the company's; no
+  second legal entity. Invoices, receipts and checkout pages name
+  quotesdone technologies as the seller, with MubinFlow as the
+  product. Tests and live runs use the sandbox; live mode takes real
+  money only from real clients once the product is open. No VAT line
+  while 4j stands. The account's public profile describes only the
+  quotes marketplace today; widening it to the MubinFlow services is
+  the owner's call (asked 17 Dec).

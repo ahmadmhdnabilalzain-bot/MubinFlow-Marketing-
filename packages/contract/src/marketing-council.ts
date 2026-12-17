@@ -34,7 +34,7 @@ const Long = marketingData(1500);
 const Note400 = marketingData(400);
 
 export const MARKETING_COUNCIL_PHASES =
-  ["brainstorm", "draft", "review", "bench"] as const;
+  ["brainstorm", "draft", "review", "distinct", "bench"] as const;
 export const MarketingCouncilPhase = z.enum(MARKETING_COUNCIL_PHASES);
 export type MarketingCouncilPhase = z.infer<typeof MarketingCouncilPhase>;
 
@@ -62,9 +62,10 @@ export const MarketingCouncilInput = z.strictObject({
   brief: marketingData(60_000),
   /** What the study of the client's current website found, if any. */
   websiteStudy: marketingData(30_000).optional(),
-  /** The strategy statements a concept may carry. */
+  /** The strategy statements a concept may carry: each of the five
+   * carries a different one, so there are at least five. */
   statements: z.array(z.strictObject({ id: z.string()
-    .regex(/^S\d{1,2}$/), text: Para })).min(3),
+    .regex(/^S\d{1,2}$/), text: Para })).min(MARKETING_COUNCIL_PICKS),
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
   core: MarketingCouncilCore,
@@ -141,6 +142,19 @@ export const MarketingCouncilBench = z.strictObject({
 });
 export type MarketingCouncilBench = z.infer<typeof MarketingCouncilBench>;
 
+/** The judge of distinctness (the owner's rule: the five are totally
+ * different). After the text gate one judge reads the five and names
+ * any pair that shares a central idea; a named pair drops the lower
+ * ranked of the two and the five are taken again. Accepted only when
+ * the last round named none. */
+export const MarketingCouncilDistinct = z.strictObject({
+  judge: Slug,
+  rounds: z.array(z.strictObject({ picks: z.array(Slug),
+    pairs: z.array(z.array(Slug).length(2)), why: marketingData(600) })),
+});
+export type MarketingCouncilDistinct =
+  z.infer<typeof MarketingCouncilDistinct>;
+
 /** A member as it sat: its vendor, its model, its time and cost. */
 export const MarketingCouncilSeat = z.strictObject({
   id: Slug, vendor: marketingData(40), model: marketingData(80),
@@ -172,11 +186,12 @@ export const MarketingCouncilRun = z.strictObject({
   reviews: z.array(MarketingCouncilReview),
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
+  distinct: MarketingCouncilDistinct.optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
   limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),
   phaseMs: z.strictObject({ brainstorm: Ms, draft: Ms, review: Ms,
-    bench: Ms }),
+    distinct: Ms, bench: Ms }),
   costUsd: z.number().min(0),
 }).superRefine((r, ctx) => {
   const bad = (message: string) => ctx.addIssue({ code: "custom", message });
@@ -206,6 +221,9 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
     || new Set(sat.map((s) => s.vendor)).size
       < MARKETING_COUNCIL_VENDORS_MIN) {
     out.push("at least three members on two vendors sat every round");
+  }
+  if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
+    out.push("the judge of distinctness has not cleared the five");
   }
   if (r.bench === undefined || r.bench.result === "lost") {
     out.push("the set has not beaten or matched the owner's five");

@@ -46,6 +46,12 @@ o += `
 - agents of client-only nodes (pay, hosting) are not read from code: red.
 - 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
   the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
+- 4mb: the guide, its choice by name servers and the plain problems are
+  called by the web job page (marketingConnectNext, marketingPlainProblems).
+  The one-link grant, DNS-through-grant and revoke are built and tested but
+  no flow code calls them; guide-build and the client steps have no code.
+- 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
+  the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
 - 4mb: domain-connect is built and tested, but only its own command line
   calls it; no flow code does, so it is red. Guides, client steps: no code.
 `;

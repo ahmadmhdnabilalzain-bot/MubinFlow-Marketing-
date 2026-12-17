@@ -7,8 +7,8 @@
       "order": 1,
       "id": "sign-up",
       "title": "Client signs up and picks the service",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -49,13 +49,21 @@
         {
           "id": "signup-service",
           "ledger": "4lm 1",
-          "text": "the client picks the service",
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4lm 1: the service pick is a list of one",
-            "(\"website\") in the contract; no test proves a",
-            "pick"
+          "text": [
+            "the client picks the service and the pick opens",
+            "the website job, once a month; a service shown",
+            "as coming is not orderable"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/signup/src/flow.ts",
+              "fn": "createFlow",
+              "test": "packages/signup/tests/parts.test.ts",
+              "says": "the pick opens the website job",
+              "label": "packages/signup/src/flow.ts createFlow",
+              "problems": []
+            }
           ]
         }
       ],
@@ -1350,7 +1358,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
-            "tools/visual-flow.mjs"
+            "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -1429,7 +1437,7 @@
           "found": true,
           "calledBy": [
             "tools/lib/flow-graph-reqs.mjs",
-            "tools/visual-flow.mjs"
+            "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
             "tools/visual-flow.mjs"
@@ -2136,13 +2144,7 @@
                 "packages/domain-connect/src/link.ts",
                 "marketingGrantLink"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/link.ts",
-                  "marketingGrantLink: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2165,9 +2167,6 @@
             "the client presses one link and grants access",
             "(Domain Connect, OAuth, scoped token, invite or",
             "manual steps), with a scope and an expiry:",
-            "packages/domain-connect/src/link.ts",
-            "marketingGrantLink: no code of the flow calls",
-            "it, only tests;",
             "packages/domain-connect/src/grant.ts",
             "marketingOpenGrant: no code of the flow calls",
             "it, only tests"
@@ -2225,7 +2224,7 @@
             "servers and the route and steps are chosen for",
             "it"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/domain-connect/src/discover.ts",
@@ -2235,13 +2234,7 @@
                 "packages/domain-connect/src/discover.ts",
                 "marketingDiscover"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/discover.ts",
-                  "marketingDiscover: no code of the flow calls it,",
-                  "only tests"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "packages/domain-connect/src/guide.ts",
@@ -2261,23 +2254,8 @@
                 "packages/domain-connect/src/route.ts",
                 "marketingRoute"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/route.ts",
-                  "marketingRoute: no code of the flow calls it,",
-                  "only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the provider is found from the domain's name",
-            "servers and the route and steps are chosen for",
-            "it: packages/domain-connect/src/discover.ts",
-            "marketingDiscover: no code of the flow calls it,",
-            "only tests; packages/domain-connect/src/route.ts",
-            "marketingRoute: no code of the flow calls it,",
-            "only tests"
           ]
         },
         {
@@ -2302,7 +2280,7 @@
             "provider's guide (English and Arabic, their",
             "exact records, a picture per step)"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/domain-connect/src/guide.ts",
@@ -2312,22 +2290,8 @@
                 "packages/domain-connect/src/guide.ts",
                 "marketingSetupGuide"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/guide.ts",
-                  "marketingSetupGuide: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "until providers approve us, the client gets that",
-            "provider's guide (English and Arabic, their",
-            "exact records, a picture per step):",
-            "packages/domain-connect/src/guide.ts",
-            "marketingSetupGuide: no code of the flow calls",
-            "it, only tests"
           ]
         },
         {
@@ -2386,13 +2350,7 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingRevoke"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingRevoke: no code of the flow calls it,",
-                  "only tests"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "packages/domain-connect/src/check.ts",
@@ -2414,9 +2372,7 @@
           "gap": [
             "the grant is revoked or left to expire when the",
             "job is delivered:",
-            "packages/domain-connect/src/grant.ts",
-            "marketingRevoke: no code of the flow calls it,",
-            "only tests; packages/domain-connect/src/check.ts",
+            "packages/domain-connect/src/check.ts",
             "marketingCloseGrant: no code of the flow calls",
             "it, only tests"
           ]
@@ -2784,13 +2740,18 @@
           {
             "id": "signup-service",
             "ledger": "4lm 1",
-            "text": "the client picks the service",
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lm 1: the service pick is a list of one",
-              "(\"website\") in the contract; no test proves a",
-              "pick"
+            "text": [
+              "the client picks the service and the pick opens",
+              "the website job, once a month; a service shown",
+              "as coming is not orderable"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/signup/src/flow.ts createFlow",
+                "test": "packages/signup/tests/parts.test.ts",
+                "problems": []
+              }
             ]
           },
           {
@@ -4094,7 +4055,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "guide-have",
@@ -4104,7 +4065,7 @@
               "servers and the route and steps are chosen for",
               "it"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4112,13 +4073,7 @@
                   "marketingDiscover"
                 ],
                 "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/discover.ts",
-                    "marketingDiscover: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4134,23 +4089,8 @@
                   "marketingRoute"
                 ],
                 "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/route.ts",
-                    "marketingRoute: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it: packages/domain-connect/src/discover.ts",
-              "marketingDiscover: no code of the flow calls it,",
-              "only tests; packages/domain-connect/src/route.ts",
-              "marketingRoute: no code of the flow calls it,",
-              "only tests"
             ]
           },
           {
@@ -4208,7 +4148,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "host-guide",
@@ -4218,7 +4158,7 @@
               "provider's guide (English and Arabic, their",
               "exact records, a picture per step)"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4226,22 +4166,8 @@
                   "marketingSetupGuide"
                 ],
                 "test": "packages/domain-connect/tests/guide.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/guide.ts",
-                    "marketingSetupGuide: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "until providers approve us, the client gets that",
-              "provider's guide (English and Arabic, their",
-              "exact records, a picture per step):",
-              "packages/domain-connect/src/guide.ts",
-              "marketingSetupGuide: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -4353,13 +4279,7 @@
                   "marketingGrantLink"
                 ],
                 "test": "packages/domain-connect/tests/link.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/link.ts",
-                    "marketingGrantLink: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4380,9 +4300,6 @@
               "the client presses one link and grants access",
               "(Domain Connect, OAuth, scoped token, invite or",
               "manual steps), with a scope and an expiry:",
-              "packages/domain-connect/src/link.ts",
-              "marketingGrantLink: no code of the flow calls",
-              "it, only tests;",
               "packages/domain-connect/src/grant.ts",
               "marketingOpenGrant: no code of the flow calls",
               "it, only tests"
@@ -4524,13 +4441,7 @@
                   "marketingRevoke"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/grant.ts",
-                    "marketingRevoke: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4550,9 +4461,7 @@
             "gap": [
               "the grant is revoked or left to expire when the",
               "job is delivered:",
-              "packages/domain-connect/src/grant.ts",
-              "marketingRevoke: no code of the flow calls it,",
-              "only tests; packages/domain-connect/src/check.ts",
+              "packages/domain-connect/src/check.ts",
               "marketingCloseGrant: no code of the flow calls",
               "it, only tests"
             ]
@@ -5507,7 +5416,7 @@
               "servers and the route and steps are chosen for",
               "it"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5515,13 +5424,7 @@
                   "marketingDiscover"
                 ],
                 "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/discover.ts",
-                    "marketingDiscover: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -5537,27 +5440,12 @@
                   "marketingRoute"
                 ],
                 "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/route.ts",
-                    "marketingRoute: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it: packages/domain-connect/src/discover.ts",
-              "marketingDiscover: no code of the flow calls it,",
-              "only tests; packages/domain-connect/src/route.ts",
-              "marketingRoute: no code of the flow calls it,",
-              "only tests"
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "guide-have",
@@ -5576,7 +5464,7 @@
               "servers and the route and steps are chosen for",
               "it"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5584,13 +5472,7 @@
                   "marketingDiscover"
                 ],
                 "test": "packages/domain-connect/tests/discover.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/discover.ts",
-                    "marketingDiscover: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -5606,27 +5488,12 @@
                   "marketingRoute"
                 ],
                 "test": "packages/domain-connect/tests/route.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/route.ts",
-                    "marketingRoute: no code of the flow calls it,",
-                    "only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the provider is found from the domain's name",
-              "servers and the route and steps are chosen for",
-              "it: packages/domain-connect/src/discover.ts",
-              "marketingDiscover: no code of the flow calls it,",
-              "only tests; packages/domain-connect/src/route.ts",
-              "marketingRoute: no code of the flow calls it,",
-              "only tests"
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "guide-have",
@@ -5691,7 +5558,7 @@
               "records or site wrong: the client is told what",
               "is wrong and does the step again"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5699,25 +5566,12 @@
                   "marketingPlainProblems"
                 ],
                 "test": "packages/domain-connect/tests/plain.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/plain.ts",
-                    "marketingPlainProblems: no code of the flow",
-                    "calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "records or site wrong: the client is told what",
-              "is wrong and does the step again:",
-              "packages/domain-connect/src/plain.ts",
-              "marketingPlainProblems: no code of the flow",
-              "calls it, only tests"
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "host-ok",
@@ -7083,16 +6937,6 @@
   },
   "gaps": [
     {
-      "step": "sign-up",
-      "requirement": "signup-service",
-      "ledger": "4lm 1",
-      "gap": [
-        "4lm 1: the service pick is a list of one",
-        "(\"website\") in the contract; no test proves a",
-        "pick"
-      ]
-    },
-    {
       "step": "intake",
       "gap": [
         "tools/visual-flow.mjs does not run this step",
@@ -7139,9 +6983,6 @@
         "the client presses one link and grants access",
         "(Domain Connect, OAuth, scoped token, invite or",
         "manual steps), with a scope and an expiry:",
-        "packages/domain-connect/src/link.ts",
-        "marketingGrantLink: no code of the flow calls",
-        "it, only tests;",
         "packages/domain-connect/src/grant.ts",
         "marketingOpenGrant: no code of the flow calls",
         "it, only tests"
@@ -7161,38 +7002,11 @@
     },
     {
       "step": "hosting",
-      "requirement": "guide-have",
-      "ledger": "4mb",
-      "gap": [
-        "the provider is found from the domain's name",
-        "servers and the route and steps are chosen for",
-        "it: packages/domain-connect/src/discover.ts",
-        "marketingDiscover: no code of the flow calls it,",
-        "only tests; packages/domain-connect/src/route.ts",
-        "marketingRoute: no code of the flow calls it,",
-        "only tests"
-      ]
-    },
-    {
-      "step": "hosting",
       "requirement": "guide-build",
       "ledger": "4mb",
       "gap": [
         "4mb: no code builds, checks or keeps a provider",
         "guide yet"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "host-guide",
-      "ledger": "4mb",
-      "gap": [
-        "until providers approve us, the client gets that",
-        "provider's guide (English and Arabic, their",
-        "exact records, a picture per step):",
-        "packages/domain-connect/src/guide.ts",
-        "marketingSetupGuide: no code of the flow calls",
-        "it, only tests"
       ]
     },
     {
@@ -7211,9 +7025,7 @@
       "gap": [
         "the grant is revoked or left to expire when the",
         "job is delivered:",
-        "packages/domain-connect/src/grant.ts",
-        "marketingRevoke: no code of the flow calls it,",
-        "only tests; packages/domain-connect/src/check.ts",
+        "packages/domain-connect/src/check.ts",
         "marketingCloseGrant: no code of the flow calls",
         "it, only tests"
       ]

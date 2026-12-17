@@ -8,6 +8,7 @@ import {
 import { type BackupRecord, isFresh } from "./backup";
 import { type DeployOptions, type HostRef, withHost } from "./credential";
 import { type Http, text } from "./http";
+import { type BuildFolder, writeBuild } from "./build-folder";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
 
 export const PRE_LAUNCH = ["staging", "speed", "links", "forms",
@@ -54,7 +55,10 @@ export type GoLiveInput = {
   host: HostRef; files: SiteFile[]; backup: Backup;
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
-  now: number; watch?: { minutes: number; everyMinutes: number;
+  now: number;
+  /** Where the live check finds the built files (LEDGER 4lo). */
+  build?: BuildFolder;
+  watch?: { minutes: number; everyMinutes: number;
     sleep: (ms: number) => Promise<void> };
 };
 export type Live = {
@@ -113,6 +117,7 @@ export async function goLive(
     const bad = [...await smokeTest(o.http, i.smoke),
       ...await watchLive(i, o.http)];
     if (bad.length) return putBack(a, i, d, bad);
+    if (i.build) writeBuild(i.build, i.files);
     return { url: d.url, deployId: d.id,
       notify: ["operations-manager", "account-manager"] };
   });

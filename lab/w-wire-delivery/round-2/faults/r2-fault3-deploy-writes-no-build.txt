@@ -1,0 +1,8 @@
+FAULT r2-fault3-deploy-writes-no-build: in packages/site-deploy/src/golive.ts, 'if (i.build) writeBuild(i.build, i.files);' replaced by ''
+--- run with the fault planted
+     × deploy writes the built files; the live check reads them 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/build-folder.test.ts > the build folder > deploy writes the built files; the live check reads them
+      Tests  1 failed | 2 passed (3)
+--- run with the fault removed
+      Tests  3 passed (3)

@@ -91,8 +91,10 @@ export function draftPrompt(i: MarketingCouncilInput,
   "design of the landing page, differing from the others as whole",
   "designs. Other members draft too and the council keeps five: so",
   "write headlines and messages only you would write, and spread",
-  "your screens: no screen may be in more than two of the five, and",
-  "the five must carry at least three different statements.",
+  "your screens: no screen may be in more than two of the five. The",
+  "five must be totally different: no two share a statement, an idea,",
+  "a lead belief or a message, so pick a statement the others are",
+  "least likely to pick.",
   'Answer {"concepts": [ ... ]}; each concept has exactly these keys:',
   '"headline", "message" (its own, one line), "leadBelief", "centralIdea",',
   '"layout" (the sections in order, 3 to 20 short names), "palette" (2 to',
@@ -130,18 +132,18 @@ export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,
     "ones as a set: whole designs that differ from each other, bold,",
-    "right for the client, with at least three different statements",
-    "and no screen in more than two. Answer",
+    "right for the client, totally different (no two share a statement,",
+    "idea or belief), no screen in more than two. Answer",
     `{"backs": [${backs} labels], "comment": a paragraph of at most`,
     "80 words}."].join("\n");
 }
 
-const Notes = MarketingCouncilNote.omit({ member: true })
+const Notes = MarketingCouncilNote.omit({ member: true }).strip()
   .extend({ core: z.string() });
-const Concepts = z.strictObject({ concepts: z.array(
-  MarketingCouncilConceptBody).min(MARKETING_COUNCIL_DRAFTS_MIN)
+const Concepts = z.object({ concepts: z.array(
+  MarketingCouncilConceptBody.strip()).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
-const Backs = z.strictObject({ backs: z.array(z.string())
+const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
 /** The first JSON object in a model's text (it may add words after,

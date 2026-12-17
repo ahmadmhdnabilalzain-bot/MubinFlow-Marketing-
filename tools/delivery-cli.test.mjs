@@ -63,7 +63,8 @@ test('hosting: none yet shows the steps, a named host needs a domain', () => {
   assert.match(run(['launch', order]), /OPEN no domain and host recorded/);
   assert.match(run(['hosting', order, put('h3.json', { host: 'cloudflare',
     registrar: 'Cloudflare', domain: 'mubinflow.example',
-    dnsHolder: 'cloudflare' })]), /RECORDED hosting cloudflare/);
+    dnsHolder: 'cloudflare' })]),
+  /RECORDED hosting cloudflare\nNEXT no guide yet: give --ip and --cname/);
   assert.doesNotMatch(run(['launch', order]), /no hosting|no domain/);
 });
 

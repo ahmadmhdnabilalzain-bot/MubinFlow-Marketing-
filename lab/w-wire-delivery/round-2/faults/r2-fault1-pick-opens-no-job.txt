@@ -1,0 +1,13 @@
+FAULT r2-fault1-pick-opens-no-job: in packages/signup/src/flow.ts, 'const job = picked ? await d.book.openJob(' replaced by 'const job = false ? await d.book.openJob('
+--- run with the fault planted
+     × the pick opens the website job, named by the order 11ms
+     × a second pick of the same month opens no second job 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/parts.test.ts > the pick opens the job (LEDGER 4lm step 1) > the pick opens the website job, named by the order
+ FAIL  tests/parts.test.ts > the pick opens the job (LEDGER 4lm step 1) > a second pick of the same month opens no second job
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+      Tests  2 failed | 41 passed (43)
+--- run with the fault removed
+      Tests  43 passed (43)

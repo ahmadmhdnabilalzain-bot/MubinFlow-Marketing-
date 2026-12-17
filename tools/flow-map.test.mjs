@@ -35,8 +35,8 @@ test('every gate a step names is exported', () => {
 test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
-  for (const id of ['signup-service', 'host-grant', 'host-set',
-    'host-revoke', 'guide-build', 'host-guide', 'adjust-chat']) {
+  for (const id of ['host-grant', 'host-set', 'host-revoke',
+    'guide-build', 'host-steps', 'adjust-chat']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {

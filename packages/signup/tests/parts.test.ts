@@ -142,3 +142,41 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
   });
 });
+
+describe("the pick opens the job (LEDGER 4lm step 1)", () => {
+  it("the pick opens the website job, named by the order", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    const o = await w.flow.choose(client, "standard", "website");
+    if (!o.ok) throw new Error(o.message);
+    expect(o.job).toMatch(/^C-\d{4,}-J\d{3,}$/);
+    const j = await w.host.ports.store.get(client, "job", o.job ?? "");
+    expect(j.ok && j.record).toMatchObject({ kind: "website",
+      order: o.order.id });
+  });
+  it("a second pick of the same month opens no second job", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    const a = await w.flow.choose(client, "standard", "website");
+    const b = await w.flow.choose(client, "lean", "website");
+    expect(a.ok && b.ok && a.job === b.job).toBe(true);
+    const all = await w.host.ports.store.list(client, "job");
+    expect(all.ok && all.records.length).toBe(1);
+  });
+  it("no service picked opens no job", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    const all = await w.host.ports.store.list(client, "job");
+    expect(all.ok && all.records.length).toBe(0);
+  });
+  it("a service shown as coming is not orderable", async () => {
+    const w = world();
+    await w.ready;
+    const { client } = await signedUp(w);
+    expect(await w.flow.choose(client, "standard", "conversion"))
+      .toMatchObject({ ok: false, code: "service-coming" });
+  });
+});

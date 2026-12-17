@@ -7,7 +7,6 @@ import path from "node:path";
 import {
   marketingMonthOrderId, type MarketingSigner,
 } from "@payroll/contract";
-import { marketingOpenJob } from "@payroll/marketing/marketing";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { kit as hostKit } from "../src/server/host";
@@ -82,11 +81,9 @@ export async function jobWorld() {
   if (!chosen.ok) throw new Error(chosen.message);
   const orderId = marketingMonthOrderId(CLIENT, new Date().toISOString()
     .slice(0, 7));
-  const j = await marketingOpenJob({ store: s, now: () =>
-    new Date().toISOString() }, { client: CLIENT, kind: "website",
-    title: "Kestrel Bakery website", order: orderId,
-    by: { kind: "agent", id: "account-manager" } });
-  if (!j.ok) throw new Error(j.message);
+  // the pick opened the job, named by the order (LEDGER 4lm step 1)
+  if (!chosen.job) throw new Error("the pick opened no job");
+  const j = { job: { number: chosen.job } };
   await seedNeeds(kit, j.job.number);
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),

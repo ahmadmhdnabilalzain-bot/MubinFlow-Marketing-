@@ -140,7 +140,13 @@ function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
   return marketingOk({ terms: held });
 }
 
-/** The client owner pays the estimate in full, before any work. */
+/** The client owner pays the estimate in full, before any work.
+ *
+ * Which services use this: the one-off services sold by estimate (the
+ * logo and the company profile), whose order is a service order. The
+ * website job is NOT on this path: its order is a sign-up order paid on
+ * the checkout page, and its build gate reads that order from the
+ * sign-up book (`marketingOrderFacts`, LEDGER 4lt). */
 export async function marketingOrderPay(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ charge: object; already: boolean }>> {
   const d = marketingDoor(MarketingOrderPayIn, input);

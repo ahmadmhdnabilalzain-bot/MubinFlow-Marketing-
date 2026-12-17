@@ -25,9 +25,12 @@ export const REQS = {
       'the choice into an order with lines and a price',
     probes: [fn('packages/signup/src/order.ts', 'buildOrder',
       'packages/signup/tests/parts.test.ts')] },
-    { id: 'signup-service', ledger: '4lm 1', text: 'the client picks ' +
-      'the service', gap: '4lm 1: the service pick is a list of one ' +
-      '("website") in the contract; no test proves a pick' },
+    { id: 'signup-service', ledger: '4lm 1', text: 'the client picks the ' +
+      'service and the pick opens the website job, once a month; a ' +
+      'service shown as coming is not orderable', probes: [{ ...fn(
+      'packages/signup/src/flow.ts', 'createFlow',
+      'packages/signup/tests/parts.test.ts'),
+    says: 'the pick opens the website job' }] },
   ],
   intake: [
     { id: 'intake-chat', ledger: '4lm 1, 4lq', text: 'a chat that ' +

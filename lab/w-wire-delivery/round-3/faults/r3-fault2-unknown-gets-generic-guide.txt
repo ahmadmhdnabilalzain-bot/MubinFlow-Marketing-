@@ -1,0 +1,19 @@
+FAULT r3-fault2-unknown-gets-generic-guide: in packages/domain-connect/src/hosting-next.ts, ': { ready: false, text: r.refusal };' replaced by ': { ready: true, id: "generic", lang, steps: [], screens: [] };'
+--- run with the fault planted
+     × an unknown provider gets "guide needed", never a generic one 10ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/hosting-next.test.ts > after the client names the provider > an unknown provider gets "guide needed", never a generic one
+AssertionError: expected { ready: true, id: 'generic', …(3) } to deeply equal { ready: false, …(1) }
+- Expected
++ Received
+      Tests  1 failed | 6 passed (7)
+     × an unknown provider gets 'guide needed', not a generic guide 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/job-delivery.test.ts > connecting the domain (LEDGER 4mb) > an unknown provider gets 'guide needed', not a generic guide
+AssertionError: expected { ready: true, id: 'generic', …(3) } to deeply equal { ready: false, …(1) }
+- Expected
++ Received
+      Tests  1 failed | 12 passed (13)
+--- run with the fault removed
+      Tests  7 passed (7)
+      Tests  13 passed (13)

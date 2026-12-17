@@ -2,7 +2,8 @@
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
-  MARKETING_SIGNUP_SERVICES, marketingMonthOrderId,
+  MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
+  marketingMonthOrderId,
 } from "@payroll/contract";
 import type { Book, Order } from "./book";
 import type { EmailProof } from "./email-proof";
@@ -135,7 +136,11 @@ export function createFlow(d: FlowDeps) {
     /** The order of a chosen tier for this month; not once it is
      * paid. A paid study fee is credited to the first order. */
     async choose(client: string, tier: string, service?: string):
-    Promise<R<{ order: Order }>> {
+    Promise<R<{ order: Order; job?: string }>> {
+      if ((MARKETING_SIGNUP_COMING as readonly string[])
+        .includes(service ?? "")) {
+        return refuse("service-coming", "That service is coming soon.");
+      }
       const picked = serviceOf(service);
       if (picked === "bad") return refuse("bad-service",
         "That service cannot be ordered.");
@@ -170,7 +175,11 @@ export function createFlow(d: FlowDeps) {
       if (creditFils === order.grossFils) {
         await markPaid(client, id, "study-credit");
       }
-      return { ok: true, order: (await d.book.order(client, id))! };
+      // the pick opens the matching job, named by this order (4lm)
+      const job = picked ? await d.book.openJob(client, id, picked,
+        `Your ${picked}`) : null;
+      return { ok: true, order: (await d.book.order(client, id))!,
+        ...(job ? { job } : {}) };
     },
     async pay(client: string, id: string,
       urls: { success: string; cancel: string }):

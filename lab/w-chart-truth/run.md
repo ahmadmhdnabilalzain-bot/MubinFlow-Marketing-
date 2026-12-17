@@ -11,14 +11,14 @@ imports and calls it (itself or through one kit file), and non-test code
 that uses it. Exported and tested but called by nothing is MISSING.
 Models come from org/runtime.json. I read each BUILT probe by hand.
 
-## 1 sign-up (partial)
+## 1 sign-up (proven)
 
 - BUILT [4lm 1] the client signs up with a mobile number
   - packages/signup/src/flow.ts:normalMobile:packages/signup/tests/mobile-gate.test.ts
 - BUILT [4lm 1, 4lt] sign-up turns the choice into an order with lines and a price
   - packages/signup/src/order.ts:buildOrder:packages/signup/tests/parts.test.ts
-- MISSING [4lm 1] the client picks the service
-  - why: 4lm 1: the service pick is a list of one ("website") in the contract; no test proves a pick
+- BUILT [4lm 1] the client picks the service and the pick opens the website job, once a month; a service shown as coming is not orderable
+  - packages/signup/src/flow.ts:createFlow:packages/signup/tests/parts.test.ts
 
 ## 2 intake (proven)
 
@@ -135,22 +135,24 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - MISSING [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
   - why: a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other: packages/site-deploy/src/connect.ts connectPath: no code of the flow calls it, only tests
 - MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
-  - why: the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry: packages/domain-connect/src/link.ts marketingGrantLink: no code of the flow calls it, only tests; packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow calls it, only tests
+  - why: the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry: packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow calls it, only tests
 - MISSING [4mb] the agent changes DNS and hosting only through an active grant, every change logged
   - why: the agent changes DNS and hosting only through an active grant, every change logged: packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow calls it, only tests
-- MISSING [4mb] the provider is found from the domain's name servers and the route and steps are chosen for it
-  - why: the provider is found from the domain's name servers and the route and steps are chosen for it: packages/domain-connect/src/discover.ts marketingDiscover: no code of the flow calls it, only tests; packages/domain-connect/src/route.ts marketingRoute: no code of the flow calls it, only tests
+- BUILT [4mb] the provider is found from the domain's name servers and the route and steps are chosen for it
+  - packages/domain-connect/src/discover.ts:marketingDiscover:packages/domain-connect/tests/discover.test.ts
+  - packages/domain-connect/src/guide.ts:marketingGuideByNameServers:packages/domain-connect/tests/guide.test.ts
+  - packages/domain-connect/src/route.ts:marketingRoute:packages/domain-connect/tests/route.test.ts
 - MISSING [4mb] a provider with no guide gets one built from its help pages, checked and kept
   - why: 4mb: no code builds, checks or keeps a provider guide yet
-- MISSING [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
-  - why: until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step): packages/domain-connect/src/guide.ts marketingSetupGuide: no code of the flow calls it, only tests
+- BUILT [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
+  - packages/domain-connect/src/guide.ts:marketingSetupGuide:packages/domain-connect/tests/guide.test.ts
 - MISSING [4mb] the client does the steps and says when done
   - why: 4mb: no code records the client's set-up steps or their completion
 - BUILT [4mb] the agent checks the DNS records and the live site and says what is wrong
   - packages/site-deploy/src/resolve-check.ts:recordProblems:packages/site-deploy/tests/live.test.ts
   - packages/site-deploy/src/live-check.ts:liveCheck:packages/site-deploy/tests/live.test.ts
 - MISSING [4mb] the grant is revoked or left to expire when the job is delivered
-  - why: the grant is revoked or left to expire when the job is delivered: packages/domain-connect/src/grant.ts marketingRevoke: no code of the flow calls it, only tests; packages/domain-connect/src/check.ts marketingCloseGrant: no code of the flow calls it, only tests
+  - why: the grant is revoked or left to expire when the job is delivered: packages/domain-connect/src/check.ts marketingCloseGrant: no code of the flow calls it, only tests
 
 ## 14 adjustments (partial)
 
@@ -173,22 +175,19 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 
 ## Flowchart elements drawn red
 
-- step start: signup-service, agents
+- step start: agents
 - step pay: agents
 - step hosting: hosting-connect, agents
-- decision guide-have: guide-have, agents
+- decision guide-have: agents
 - step guide-build: guide-build, agents
-- step host-guide: host-guide, agents
+- step host-guide: agents
 - step host-steps: host-steps, agents
 - step host-grant: host-grant, agents
 - step host-set: host-set, agents
 - step host-revoke: host-revoke, agents
 - step adjust: adjust-chat
 - approval ok-grant: ok-grant-client
-- next hosting to guide-have: guide-have
-- yes guide-have to host-guide: guide-have
 - no guide-have to guide-build: guide-build
-- loop host-ok to host-steps: verify-loop
 
 ## Caveats
 
@@ -196,6 +195,12 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - pictures-prompts proves the plan checker, not that agents write plans.
 - row probes are proved by tools/flow-rows.test.mjs, which asserts each row.
 - agents of client-only nodes (pay, hosting) are not read from code: red.
+- 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
+  the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
+- 4mb: the guide, its choice by name servers and the plain problems are
+  called by the web job page (marketingConnectNext, marketingPlainProblems).
+  The one-link grant, DNS-through-grant and revoke are built and tested but
+  no flow code calls them; guide-build and the client steps have no code.
 - 4lp and the council: built, called by tools/lib/visual-flow-council.mjs;
   the seats are read by running marketingCouncilMembers (lib/flow-seats.mjs).
 - 4mb: domain-connect is built and tested, but only its own command line

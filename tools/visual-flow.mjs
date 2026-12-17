@@ -37,6 +37,8 @@
 //     (LEDGER 4lt: payment is by order; only the job's own order pays
 //     its build)
 //   node --import tsx tools/visual-flow.mjs hosting <order.json> <h.json>
+//     [--ip a --cname c]   (with them, the provider is read and its
+//     route shown; without, the guide is said to be needed)
 //   node --import tsx tools/visual-flow.mjs adjust <order.json> <a.json>
 //     ({"request": "..."} asks a round; {"round": n, "change": "..."}
 //     records it done)
@@ -58,22 +60,28 @@ import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
   pagePictureProblems,
   citeProblems, conceptLoopProblems, conceptProblems,
-  conceptReviewProblems, doneProblems, openPoints, pickProblems,
-  selfSignProblems, sendProblems, startProblems,
+  conceptReviewProblems, doneProblems, openPoints, selfSignProblems,
+  sendProblems, startProblems,
 } from './lib/step-loop.mjs';
 import { gateProblems } from './lib/step-gates.mjs';
 import { init } from './lib/visual-flow-init.mjs';
+import {
+  logo, motion, pay, pick,
+} from './lib/visual-flow-moves.mjs';
 import { councilCommand } from './lib/visual-flow-council.mjs';
+import {
+  NO_FILE, deliveryCommand, isDelivery,
+} from './lib/delivery-dispatch.mjs';
 import { judgementProblems } from './gemini-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import {
-  brandKept, brandStartProblems, designBrandProblems, logoJobProblems,
-  nextStep, sourceShapeProblems,
+  brandKept, brandStartProblems, designBrandProblems, nextStep,
+  sourceShapeProblems,
 } from './lib/brand-source.mjs';
 import {
-  councilProblems, designBuildProblems, heldNeeds, motionChoiceProblems,
-  onlyWhenProblems, orderIsPaid, payProblems, shortlistOf,
+  councilProblems, designBuildProblems, heldNeeds, onlyWhenProblems,
+  orderIsPaid, payProblems, shortlistOf,
 } from './lib/order-wiring.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -182,52 +190,6 @@ function step(file, recFile, opts) {
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
-function logo(file, recFile) {
-  const order = read(file);
-  const rec = read(recFile);
-  const bad = logoJobProblems(rec, order);
-  if (bad.length > 0) {
-    for (const b of bad) console.log(`REFUSED ${b}`);
-    process.exitCode = 1;
-    return;
-  }
-  order.logoJob = { delivered: true, approved: true, file: rec.file,
-    colours: rec.colours, approvedBy: rec.approvedBy };
-  order.logoOrder = { ...order.logoOrder, status: 'delivered' };
-  order.signed = [...new Set([...order.signed, 'logo-routes'])];
-  write(file, order);
-  console.log(`RECORDED the approved logo ${rec.file}`);
-}
-
-function pick(file, pickFile) {
-  const order = read(file);
-  const p = read(pickFile);
-  const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
-  if (bad.length > 0) {
-    for (const b of bad) console.log(`REFUSED ${b}`);
-    process.exitCode = 1;
-    return;
-  }
-  order.picks = [...(order.picks ?? []), p];
-  write(file, order);
-  console.log(`RECORDED the ${p.by?.role}'s pick ${p.pick}`);
-}
-
-function motion(file, choiceFile) {
-  const order = read(file);
-  const c = read(choiceFile);
-  const bad = motionChoiceProblems(c, order);
-  if (bad.length > 0) {
-    for (const b of bad) console.log(`REFUSED ${b}`);
-    process.exitCode = 1;
-    return;
-  }
-  order.motion = c;
-  order.signed = [...new Set([...order.signed, 'website-motion-choice'])];
-  write(file, order);
-  console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
-}
-
 function build(file, recFile) {
   const order = read(file);
   const rec = read(recFile);
@@ -243,16 +205,6 @@ function build(file, recFile) {
   order.signed.push('website-build');
   write(file, order);
   console.log(`RECORDED website-build ${rec.kind} by ${rec.role}`);
-}
-
-/** Records a payment: of the job's own order, or with --order of the
- * order named (which does not pay this job's build). */
-function pay(file, opts) {
-  const o = read(file);
-  const id = opts.order ?? o.orderId;
-  write(file, { ...o, payments: [...(o.payments ?? []),
-    { order: id, paid: true }] });
-  console.log(`PAID order ${id}`);
 }
 
 async function send(file, picture, opts) {
@@ -277,16 +229,13 @@ async function send(file, picture, opts) {
 async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
   const opts = {};
-  const delivery = ['hosting', 'adjust', 'approve', 'live-check', 'launch'];
-  const args = ['init', 'paid', 'next', 'council', 'approve', 'live-check',
-    'launch'].includes(cmd) ? [rec, ...rest] : rest;
+  const args = ['init', 'paid', 'next', 'council', ...NO_FILE]
+    .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length; i += 2) {
     if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
   }
-  if (delivery.includes(cmd)) {
-    const { deliveryCommand } = await import('./lib/delivery-cli.mjs');
-    await deliveryCommand(cmd, file, rec, opts);
-  } else if (cmd === 'init') init(file, opts);
+  if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
+  else if (cmd === 'init') init(file, opts);
   else if (cmd === 'step') step(file, rec, opts);
   else if (cmd === 'logo') logo(file, rec);
   else if (cmd === 'council') {
@@ -298,7 +247,6 @@ async function main(argv) {
   else if (cmd === 'build') {
     build(file, rec);
     if (opts.doc && !process.exitCode) {
-      const { deliveryCommand } = await import('./lib/delivery-cli.mjs');
       await deliveryCommand('file-build', file, opts.doc, opts);
     }
   }

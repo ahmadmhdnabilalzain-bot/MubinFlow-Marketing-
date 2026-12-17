@@ -11,6 +11,8 @@ export async function chooseTier(form: FormData) {
   const service = String(form.get("service") ?? "") || undefined;
   const r = await w.flow.choose(client, String(form.get("tier") ?? ""),
     service);
+  // the pick opens the job and the client lands in its intake chat
+  if (r.ok && r.job) redirect("/client/chat");
   redirect(`/checkout/${client}${r.ok ? "" : `?error=${r.code}`}`);
 }
 
