@@ -5,6 +5,11 @@
 // each from the files of its sectors alone. Each part is one short
 // answer; the parts are put together into one draft that goes through
 // the same gates as any other.
+import { createHash } from "node:crypto";
+import {
+  existsSync, mkdirSync, readFileSync, writeFileSync,
+} from "node:fs";
+import path from "node:path";
 import {
   floorGeneralPrompt, floorJson, floorSectorsPrompt,
 } from "./floor-guide-prompts";
@@ -14,13 +19,14 @@ import type {
 
 /** A study longer than this many characters is drafted in parts. */
 export const MARKETING_FLOOR_ONE_CALL_CHARS = 120_000;
-/** A batch of sectors holds about this many characters of files. */
-export const MARKETING_FLOOR_BATCH_CHARS = 70_000;
+/** A batch of sectors holds about this many characters of files; a
+ * call that thinks long on more is cut off by the relay (HTTP 524). */
+export const MARKETING_FLOOR_BATCH_CHARS = 25_000;
 
 export type FloorBatch = { sectors: string[];
   files: MarketingFloorFile[]; sites: MarketingFloorStudy["sites"] };
 
-/** The sectors in order, grouped so each batch is about 70,000 characters. */
+/** The sectors in order, grouped so each batch is about 25,000 characters. */
 export function floorBatches(s: MarketingFloorStudy,
   max: number = MARKETING_FLOOR_BATCH_CHARS): FloorBatch[] {
   const sectors = [...new Set(s.sites.map((x) => x.sector))];
@@ -62,4 +68,19 @@ export async function floorDraftInParts(s: MarketingFloorStudy,
     }
   }
   return JSON.stringify({ general, sectors });
+}
+
+/** Keeps each answered part of a draft under `dir`, by a hash of its
+ * question, so a run held part-way is resumed without paying for the
+ * parts it already has. */
+export function floorPartsKept(dir: string, ask: Ask): Ask {
+  return async (prompt) => {
+    const file = path.join(dir, `${createHash("sha256").update(prompt)
+      .digest("hex").slice(0, 24)}.txt`);
+    if (existsSync(file)) return readFileSync(file, "utf8");
+    const text = await ask(prompt);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, text);
+    return text;
+  };
 }

@@ -25,7 +25,7 @@ import {
   type MarketingFloorStudy,
 } from "./floor-guide-study";
 import {
-  floorDraftInParts, MARKETING_FLOOR_ONE_CALL_CHARS,
+  floorDraftInParts, floorPartsKept, MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
@@ -41,6 +41,8 @@ export type MarketingFloorGuidelinesIn = {
   /** A study longer than this is drafted in parts; a test sets it. */
   oneCallChars?: number;
   batchChars?: number;
+  /** Answered parts of the first draft are kept here, to resume. */
+  partsDir?: string;
 };
 
 /** What one round did, kept so a held run can be read. */
@@ -101,7 +103,9 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
     const parts = back === undefined && study.files.reduce((n, f) =>
       n + f.text.length, 0) > (i.oneCallChars
       ?? MARKETING_FLOOR_ONE_CALL_CHARS);
-    text = parts ? await floorDraftInParts(study, call, i.batchChars)
+    const part = i.partsDir === undefined ? call
+      : floorPartsKept(i.partsDir, call);
+    text = parts ? await floorDraftInParts(study, part, i.batchChars)
       : await call(floorWriterPrompt(study, back));
   } catch (e) {
     r.problems.push(`the writer gave no answer: ${String(e)}`);

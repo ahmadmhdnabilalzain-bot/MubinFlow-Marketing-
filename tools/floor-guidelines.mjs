@@ -7,7 +7,7 @@
 // job; nothing is written by hand.
 //
 //   node --import tsx tools/floor-guidelines.mjs [--job INT-name]
-//     [--out run.json] [--members module.mjs] [--root dir]
+//     [--out run.json] [--members module.mjs] [--root dir] [--parts-dir dir]
 //
 // `--members` names a module exporting floorSeats(job) -> {writer,
 // checker}, for a trial; by default the product's own seats are used.
@@ -40,7 +40,9 @@ async function main() {
       .marketingFloorSeats(job, { root: here });
   const { marketingFloorGuidelines } = await import(
     '../packages/marketing/src/marketing/index.ts');
-  const run = await marketingFloorGuidelines({ root, ...seats });
+  const run = await marketingFloorGuidelines({ root, ...seats,
+    ...(opts['parts-dir'] ? { partsDir: path.resolve(opts['parts-dir']) }
+      : {}) });
   if (opts.out) fs.writeFileSync(opts.out, `${JSON.stringify(run, null, 1)}\n`);
   if (run.status !== 'accepted') {
     console.log(`HELD for the operator: ${run.why}`);

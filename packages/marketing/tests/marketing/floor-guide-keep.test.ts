@@ -111,15 +111,16 @@ describe("the guidelines a sector must meet", () => {
   });
 });
 
+const partial = (sites: { id: string; sector: string }[]) =>
+  (_n: number, c: { prompt: string }) => {
+    const d = goodDraft(sites);
+    const asked = /guidelines of these sectors: ([^.]+)\./
+      .exec(c.prompt)?.[1]?.split(", ");
+    return JSON.stringify(asked === undefined ? { general: d.general }
+      : { sectors: d.sectors.filter((s) => asked.includes(s.sector)) });
+  };
+
 describe("a long study is drafted in parts", () => {
-  const partial = (sites: { id: string; sector: string }[]) =>
-    (_n: number, c: { prompt: string }) => {
-      const d = goodDraft(sites);
-      const asked = /guidelines of these sectors: ([^.]+)\./
-        .exec(c.prompt)?.[1]?.split(", ");
-      return JSON.stringify(asked === undefined ? { general: d.general }
-        : { sectors: d.sectors.filter((s) => asked.includes(s.sector)) });
-    };
   it("asks for the general set, then each batch from its own files",
     async () => {
       const root = floorRoot();
@@ -173,5 +174,34 @@ describe("a long study is drafted in parts", () => {
       checker: checkerOn(() => "{}"), oneCallChars: 0 });
     expect(out.status).toBe("held");
     expect(w.calls).toHaveLength(3);
+  });
+});
+
+describe("a held run resumes without paying for its answered parts", () => {
+  it("asks only for the parts it does not have", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const dir = path.join(root, "parts");
+    const d = goodDraft(sites);
+    const say = (n: number, c: { prompt: string }) => {
+      const asked = /guidelines of these sectors: ([^.]+)\./
+        .exec(c.prompt)?.[1]?.split(", ");
+      return n >= 2 && asked !== undefined ? new Error("HTTP 524")
+        : JSON.stringify(asked === undefined ? { general: d.general }
+          : { sectors: d.sectors.filter((s) => asked.includes(s.sector)) });
+    };
+    const first = writerOn(say);
+    const held = await marketingFloorGuidelines({ root, writer: first,
+      checker: checkerOn(() => "{}"), oneCallChars: 0, batchChars: 1,
+      partsDir: dir });
+    expect(held.status).toBe("held");
+    const again = writerOn(partial(sites));
+    const out = await marketingFloorGuidelines({ root, writer: again,
+      checker: checkerOn((_, k) => verdicts(k.prompt)), oneCallChars: 0,
+      batchChars: 1, partsDir: dir });
+    expect(out.status).toBe("accepted");
+    expect(again.calls.length).toBeLessThan(4);
+    expect(again.calls.some((c) => c.prompt.includes(
+      "write only the general"))).toBe(false);
   });
 });
