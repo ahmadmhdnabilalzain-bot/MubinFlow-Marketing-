@@ -77,3 +77,32 @@ pictures in committed files beyond the ids already in the floor.
 Three hours. Branch `claude/w-no-reskin`; push only there, open no
 pull request. Report to the lead: files changed, tests, check counts,
 the calibration numbers and threshold, and the live run's numbers.
+
+## Added by the lead (LEDGER 4mw)
+The pass rule of the floor gate becomes "noticeably above the floor".
+Today `marketingFloorCompare` (packages/contract/src/
+marketing-floor-verdict.ts) passes ours when it is not below the
+lowest floor site per point and not below their median overall.
+Change it to:
+- per point (of the ten), ours at least the HIGHEST floor score shown;
+- three summary scores, each 0 to 10: aesthetics = mean of type,
+  colour, layout, imagery, motion; usability = mean of navigation,
+  interaction, content clarity, speed, phone (use the criterion ids
+  in MARKETING_FLOOR_CRITERIA; map them, and for a still picture use
+  only the points it keeps); originality = a new score the judge
+  gives each candidate, blind, in the same answer (how far the design
+  goes beyond what is common in the sector, never a copy);
+- ours at least the best floor site's summary plus a margin on each
+  of the three; the margin is 1.0, held in one constant in org/
+  (a JSON file) with LEDGER 4mw.
+Every fall names the point, ours and the best floor score, so the
+maker knows what to raise. The makers' prompt constant (done-when
+item 4) also says: treat the references as the minimum; study their
+layout, visual hierarchy and polish as the baseline; make a design
+that noticeably exceeds them in aesthetics, usability and
+originality. Tests: equal to the best floor fails; one point above
+on all three and not below on any point passes; a missing
+originality score is a slip. Map them in
+org/ledger-map/4mw-above-floor.json. Contract tests in
+packages/contract (`npx vitest run`, tsc) must pass. Time limit now
+four hours.

@@ -6764,3 +6764,13 @@ The owner's words are in
   website design is finished shares one budget of USD 10, counted in
   code across all jobs; a call that would pass it is refused. Google
   is used only where nothing else does the work.
+
+- **4mw** (2026-12-17) Owner: "Treat these reference websites as the
+  minimum acceptable quality threshold (the floor, not the ceiling).
+  Analyze their layout, visual hierarchy, and polish as your
+  baseline, and generate a design that noticeably exceeds them in
+  aesthetics, usability, and originality". The floor gate's pass
+  moves from "not below the floor" to "noticeably above it": ours is
+  at least the best floor site shown on every point, and at least one
+  point (of ten) above the best on aesthetics, usability and
+  originality, each judged blind. The makers are told the same.
