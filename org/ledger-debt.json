@@ -2242,5 +2242,20 @@
    "tools/rules-u12.test.mjs"
   ],
   "due": "2026-12-18"
+ },
+ {
+  "id": "4nd",
+  "grade": "missing",
+  "unit": "lead-claude-uncapped",
+  "plan": [
+   "Claude calls pass no cost ceiling and no job cap refuses a",
+   "Claude-only run; a test fails on any Claude ceiling (4nd)."
+  ],
+  "files": [
+   "packages/runner/src/council-member.ts",
+   "packages/marketing/src/marketing/services/floor-guide.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

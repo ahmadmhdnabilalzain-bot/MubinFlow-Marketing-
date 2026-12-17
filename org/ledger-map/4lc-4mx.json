@@ -392,5 +392,12 @@
       "org/runtime.json"
     ],
     "fix": "None needed"
+  },
+  {
+    "id": "4nd",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by the lead's worker (Claude uncapped)"
   }
 ]

@@ -6825,3 +6825,12 @@ The owner's words are in
   sits on a seat that reasons, judges, writes for the public or
   decides. The mechanical seats are listed in code, and a test fails
   when Haiku sits anywhere else.
+
+- **4nd** (2026-12-17) Owner: "also i said clearly to remove caps and
+  limits till we finish the build" and "my only issue was gemini cause
+  i kept adding every few hours". Until the build is finished, Claude
+  seats run with no money cap and no cost ceiling, per call or per job;
+  spend is still metered and reported. Google (Gemini) spend stays
+  capped. Rehearsal, input checks, kept answers and resume (4mq) stay:
+  they guard against interruption, not money. Corrects the lead's
+  reading of 4mz as "a cap over the worst case".
