@@ -56,7 +56,7 @@ export function distinctPrompt(five: MarketingCouncilDraft[],
  * on a wrong shape or an index outside the five. */
 export function readPairs(text: string, n: number, scoped = false):
   { pairs: [number, number][]; why: string;
-    scope?: { n: number; holds: boolean; why: string }[] } {
+    scope?: { n: number; holds: boolean; why: string }[] | undefined } {
   const said = Said.parse(jsonOf(text));
   if (scoped && (said.scope === undefined || said.scope.length !== n
     || new Set(said.scope.map((x) => x.n)).size !== n

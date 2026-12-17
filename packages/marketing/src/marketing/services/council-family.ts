@@ -76,14 +76,33 @@ export function familyDraftProblems(d: Pick<MarketingCouncilDraft,
 
 const SHINGLE = 5;
 
+/** Names that are facts, not copy: a statement must say them. They are
+ * set aside from both sides before the current site is compared. */
+const FACTS = ["MubinFlow", "QuotesDone Technologies", "Dubai", "UAE",
+  "United Arab Emirates", "trade licence"];
+
+const factsOf = (i: MarketingCouncilInput) => [...FACTS,
+  ...(i.family?.products.map((p) => p.name) ?? [])];
+
+/** The words of `v` with the fact names taken out. */
+function wordsKept(v: string, keep: readonly string[]): string[] {
+  let flat = ` ${norm(v)} `;
+  for (let again = true; again;) {
+    const was = flat;
+    for (const k of keep) flat = flat.split(` ${k} `).join(" ");
+    again = flat !== was;
+  }
+  return flat.split(" ").filter((w) => w !== "");
+}
+
 /** The old copy as sentences of four words or more, and their
  * five-word runs. */
-function oldRuns(copy: readonly string[]) {
+function oldRuns(copy: readonly string[], keep: readonly string[]) {
   const whole: string[] = [];
   const runs = new Set<string>();
   for (const line of copy) {
     for (const sentence of line.split(/(?<=[.!?])\s+/)) {
-      const w = words(sentence);
+      const w = wordsKept(sentence, keep);
       if (w.length < 4) continue;
       whole.push(w.join(" "));
       for (let k = 0; k + SHINGLE <= w.length; k += 1) {
@@ -95,16 +114,18 @@ function oldRuns(copy: readonly string[]) {
 }
 
 /** The old-site sentence `text` quotes, if any: a whole sentence of
- * four words or more, or a run of five words. */
-export function oldCopyQuoted(text: string, copy: readonly string[]):
-  string | undefined {
-  const { whole, runs } = oldRuns(copy);
-  const w = words(text);
+ * four words or more, or a run of five words. `keep`: names that are
+ * facts, set aside from both sides. */
+export function oldCopyQuoted(text: string, copy: readonly string[],
+  keep: readonly string[] = []): string | undefined {
+  const k = keep.map(norm).sort((a, b) => b.length - a.length);
+  const { whole, runs } = oldRuns(copy, k);
+  const w = wordsKept(text, k);
   const flat = ` ${w.join(" ")} `;
   const hit = whole.find((s) => flat.includes(` ${s} `));
   if (hit !== undefined) return hit;
-  for (let k = 0; k + SHINGLE <= w.length; k += 1) {
-    const run = w.slice(k, k + SHINGLE).join(" ");
+  for (let at = 0; at + SHINGLE <= w.length; at += 1) {
+    const run = w.slice(at, at + SHINGLE).join(" ");
     if (runs.has(run)) return run;
   }
   return undefined;
@@ -116,7 +137,7 @@ export function reworkStatementProblems(i: MarketingCouncilInput):
   const copy = i.rework?.oldCopy;
   if (!copy) return [];
   return i.statements.flatMap((s) => {
-    const q = oldCopyQuoted(s.text, copy);
+    const q = oldCopyQuoted(s.text, copy, factsOf(i));
     return q === undefined ? [] : [`${s.id} quotes the current site's copy `
       + `("${q.slice(0, 60)}"): a rework reads it for facts only`];
   });
@@ -130,7 +151,7 @@ i: MarketingCouncilInput): string[] {
   if (!copy) return [];
   return (["headline", "message", "leadBelief", "centralIdea"] as const)
     .flatMap((k) => {
-      const q = oldCopyQuoted(d[k], copy);
+      const q = oldCopyQuoted(d[k], copy, factsOf(i));
       return q === undefined ? [] : [`the ${k} quotes the current site's `
         + `copy ("${q.slice(0, 60)}"): a rework reads it for facts only`];
     });

@@ -34,7 +34,7 @@ const withoutOldSite = (t) => t.split(/\n\s*\n/).filter((p) =>
   !OLD_SITE.test(p.trim())).join('\n\n');
 
 /** The family, screens and rework of the order (LEDGER 4ih, 4lc). */
-async function scopeOf(order, opts, signed, brief, screens) {
+export async function scopeOf(order, opts, signed, brief, screens) {
   const { marketingFamilyOfLines } = await import(
     '../../packages/marketing/src/marketing/index.ts');
   const lines = signed ? signed.brief?.snapshot?.serviceLines
@@ -46,7 +46,7 @@ async function scopeOf(order, opts, signed, brief, screens) {
     ...(opts['old-copy'] ?? '').split(',').filter(Boolean).flatMap(
       (f) => oldCopyLines(fs.readFileSync(f, 'utf8')))];
   const rework = order.scenario !== 'upgrade' && (order.ownSite
-    || signed?.websiteStudy !== undefined);
+    || Boolean(signed?.websiteStudy));
   return { screens: given,
     ...(products.length > 1 ? { family: { products,
       screenOf: Array.isArray(screens) ? {} : screens.screenOf ?? {} } }

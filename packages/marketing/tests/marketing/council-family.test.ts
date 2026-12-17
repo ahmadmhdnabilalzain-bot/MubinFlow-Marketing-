@@ -50,7 +50,8 @@ describe("a statement set that knows the family", () => {
         + "a marketing service for UAE businesses.") : s);
       const r = await go(fam({ statements: one }));
       expect(r.status).toBe("refused");
-      expect(r.refusedWhy).toMatch(/S1 names Marketing while the brief lists 3/);
+      expect(r.refusedWhy).toMatch(
+        /S1 names Marketing while the brief lists 3/);
     });
   it("refuses a live product with no statement of its own", async () => {
     const none = SET.map((s) => s.id === "S3" ? says("S3", "Other.") : s);
@@ -113,6 +114,22 @@ describe("the council checks scope", () => {
     const c = m[0]!.calls.find((k) => k.phase === "distinct")!;
     expect(c.prompt).not.toContain("[DATA the family]");
   });
+  it("tells every member the page is the whole family's", async () => {
+    resetJudge();
+    const m = three();
+    await go(fam(), m);
+    const asked = m.flatMap((x) => x.calls.filter((k) =>
+      k.phase === "draft"));
+    expect(asked.length).toBeGreaterThan(0);
+    for (const k of asked) {
+      expect(k.prompt).toContain("page of the whole family");
+      expect(k.prompt).toContain("Insurance Brokers: live");
+    }
+    const solo = three();
+    await go(input, solo);
+    expect(solo[0]!.calls.every((k) => !k.prompt.includes("whole family")))
+      .toBe(true);
+  });
   it("refuses a judge that gives no verdict for some concept", async () => {
     resetJudge();
     const m = three();
@@ -129,15 +146,16 @@ describe("the council checks scope", () => {
     expect(familyDraftProblems(d, fam())).toEqual([
       "its suite leaves out live product Insurance Brokers"]);
   });
-  it("is never accepted by the record with a concept out of scope", async () => {
-    resetJudge();
-    const r = await go(fam());
-    const rounds = r.distinct!.rounds.map((x) => ({ ...x,
-      scope: x.scope!.map((s, n) => ({ ...s, holds: n !== 0 })) }));
-    const e = MarketingCouncilRun.safeParse({ ...r, distinct: {
-      judge: "alpha", rounds } });
-    expect(JSON.stringify(e.error?.issues)).toMatch(/whole family/);
-  });
+  it("is never accepted by the record with a concept out of scope",
+    async () => {
+      resetJudge();
+      const r = await go(fam());
+      const rounds = r.distinct!.rounds.map((x) => ({ ...x,
+        scope: x.scope!.map((s, n) => ({ ...s, holds: n !== 0 })) }));
+      const e = MarketingCouncilRun.safeParse({ ...r, distinct: {
+        judge: "alpha", rounds } });
+      expect(JSON.stringify(e.error?.issues)).toMatch(/whole family/);
+    });
 });
 
 const OLD = ["You approve every piece.",
@@ -172,7 +190,8 @@ describe("a rework reads the current site for facts only", () => {
     const m = three({ headline: () => "You approve every piece" });
     const r = await go(rework(), m);
     expect(r.status).toBe("refused");
-    expect(JSON.stringify([r.refusedWhy, r.dropped])).toMatch(/headline quotes the current/);
+    expect(JSON.stringify([r.refusedWhy, r.dropped]))
+      .toMatch(/headline quotes the current/);
   });
   it("refuses a packet that carries the study of the current site",
     async () => {
@@ -191,6 +210,18 @@ describe("a rework reads the current site for facts only", () => {
     const all = m.flatMap((x) => x.calls.map((k) => k.prompt)).join("\n");
     expect(all).not.toMatch(/One long page/);
     expect(all).toMatch(/full rework/);
+  });
+  it("does not call a product name or the company a quote", () => {
+    const copy = ["MubinFlow - Marketing and MubinFlow - Insurance Brokers "
+      + "are live.", "Made by QuotesDone Technologies in Dubai, UAE."];
+    const keep = ["MubinFlow", "QuotesDone Technologies", "Dubai", "UAE",
+      "MubinFlow - Marketing", "MubinFlow - Insurance Brokers"];
+    const said = "MubinFlow - Marketing and MubinFlow - Insurance Brokers "
+      + "are live, made by QuotesDone Technologies in Dubai.";
+    expect(oldCopyQuoted(said, copy)).toBeDefined();
+    expect(oldCopyQuoted(said, copy, keep)).toBeUndefined();
+    expect(oldCopyQuoted("they are live and made fast", copy, keep))
+      .toBeUndefined();
   });
   it("finds a whole short sentence or a five-word run", () => {
     expect(oldCopyQuoted("they say fixed prices, one agency, one zip each "

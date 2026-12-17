@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a0b69ac366",
+   "hash":"44f4552783",
    "tags":[
    "read","frameworks","playbooks","examples","test","plan","strategy",
    "client"
@@ -14,8 +14,8 @@
    [62,2,"Acting alone"],
    [79,2,"Escalate to the Account Manager"],
    [87,2,"Start here: client words, then the file and section"],
-   [122,2,"Scope"],
-   [128,2,"Router"]
+   [123,2,"Scope"],
+   [129,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -2234,6 +2234,19 @@
    [91,2,"Quality gate"],
    [96,2,"Failure modes"],
    [102,2,"Worked example"]
+  ]},
+  {"file":
+   "family-statements.md",
+   "hash":"0c76aef35e",
+   "tags":[
+   "products","statements","name","family","live","coming","facts",
+   "product's"
+  ],"sections":[
+   [1,1,"Playbook: strategy statements for a family of products"],
+   [8,2,"Trigger"],
+   [14,2,"Inputs"],
+   [22,2,"Steps"],
+   [47,2,"Traps"]
   ]},
   {"file":
    "gulf-audience-research.md",
