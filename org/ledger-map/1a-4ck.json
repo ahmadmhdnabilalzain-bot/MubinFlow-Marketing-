@@ -9,9 +9,9 @@
  "counts": {
   "classes": {"rule": 94, "fact": 10, "superseded": 9},
   "rulesByGrade": {
-   "enforced": 42,
-   "partial": 37,
-   "text only": 13,
+   "enforced": 44,
+   "partial": 36,
+   "text only": 12,
    "missing": 0,
    "conflict": 2
   }
@@ -74,12 +74,12 @@
    "id": "3c",
    "title": "Public repository rules applied here",
    "class": "rule",
-   "grade": "text only",
-   "evidence": ["CLAUDE.md"],
-   "fix": [
-    "tools/check-public.mjs in check:a: scan tracked files for",
-    "key patterns and a hashed list of client names."
-   ]
+   "grade": "enforced",
+   "evidence": [
+    "tools/rules-u02.test.mjs: 3c: no tracked file names a client",
+    "tools/secret-scan.test.mjs"
+   ],
+   "fix": []
   },
   {
    "id": "3d",
@@ -132,18 +132,12 @@
    "id": "3g",
    "title": "Every changeable fact carries its source",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "tools/lib/sources.mjs",
-    "tools/lib/citations.mjs",
-    "tools/validate-pack.test.mjs"
+    "tools/rules-u02.test.mjs: 3g: untagged limit line is a problem",
+    "tools/lib/citations.mjs"
    ],
-   "fix": [
-    "Checked: source records are complete and every [S#]",
-    "resolves. Not checked: that a limit, price or law statement",
-    "has a citation or a [judgment] tag. Add a lint for numbers",
-    "with no tag."
-   ]
+   "fix": []
   },
   {
    "id": "3h",
