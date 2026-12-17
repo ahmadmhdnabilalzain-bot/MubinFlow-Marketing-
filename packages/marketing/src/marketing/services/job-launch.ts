@@ -32,7 +32,7 @@ export function marketingRecordHosting(env: Env, h: MarketingJobHosting): A {
 }
 
 type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
-  | "request">;
+  | "request" | "paidBy">;
 
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,

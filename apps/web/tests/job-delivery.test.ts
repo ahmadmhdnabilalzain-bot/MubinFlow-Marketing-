@@ -6,6 +6,8 @@ import { connectCloudflare, runLiveCheck } from "../src/server/job-delivery";
 import { cfWorld } from "../../../packages/domain-connect/tests/cf-kit";
 import type { HostingDeps } from "@payroll/marketing-domain-connect";
 import { CLIENT, jobWorld } from "./job-world";
+import { loadFixture } from
+  "../../../packages/contract/tests/marketing-fixture";
 import {
   fixture, lookupOf, NOW, scripted,
 } from "../../../packages/domain-connect/tests/kit";
@@ -73,6 +75,23 @@ describe("hosting, changes, approval and the live check", () => {
     expect((await view()).hosting).toMatchObject({ host: "cloudflare",
       domain: "kestrel.example" });
   });
+  it("a change before there is a build is refused", async () => {
+    const r = await jobAct(w.owner, CLIENT, w.job, "askChange",
+      form({ request: "Make the phone number larger" }));
+    expect(r.ok).toBe(false);
+    expect((await view()).rounds).toHaveLength(0);
+    const none = await jobAct(w.owner, CLIENT, w.job, "approveFinal",
+      form({}));
+    expect(none.ok).toBe(false);
+    const f = loadFixture("website-build");
+    const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+    const put = await w.kit.ports.store.create(CLIENT, "document", {
+      client: CLIENT, jobNumber: w.job, envelope: { ...base,
+        client: CLIENT, version: 40, status: "signed-off",
+        signOff: { by: "operations-manager", date: "2027-07-01" } },
+      body: f["body"] } as never);
+    expect(put.ok ? "" : put.message).toBe("");
+  });
   it("one change opens one round, and a second waits", async () => {
     const a = await jobAct(w.owner, CLIENT, w.job, "askChange",
       form({ request: "Make the phone number larger" }));
@@ -91,9 +110,6 @@ describe("hosting, changes, approval and the live check", () => {
     await marketingStartJobStep(env, k, agent, "sonnet", 1);
     const first = await marketingCloseStep(env, k, agent, "approved");
     expect(first.ok ? "" : first.message).toContain("not approved");
-    const none = await jobAct(w.owner, CLIENT, w.job, "approveFinal",
-      form({}));
-    expect(none.ok).toBe(false);
   });
   it("the live check is the operator's, and a client may not run it",
     async () => {
@@ -146,6 +162,34 @@ describe("connecting the domain (LEDGER 4mb)", () => {
         text: "guide needed for Zed Hosting",
         servedBy: { kind: "agent", id: "web-developer", step: "guide",
           verb: "serves" } });
+    });
+  it("an unknown provider opens a guide task; once checked it is served",
+    async () => {
+      const t = await w.kit.ports.store.get(CLIENT, "guide-task",
+        `${w.job}/zedhosting`);
+      expect(t.ok && t.record.state).toBe("drafting");
+      const at = new Date().toISOString();
+      const put = await w.kit.ports.store.create("operator-own",
+        "provider-guide", { id: "zedhosting", checked: true, built: true,
+          arabicApproved: false, read: "2026-12-17",
+          provider: { en: "Zed Hosting", ar: "زد" },
+          root: { en: "@", ar: "@" }, nameServers: [],
+          sources: [{ url: "https://help.zed.example/dns", about: at }],
+          steps: [{ id: "a", text: { en: "Open DNS.", ar: "افتح." },
+            screen: "DNS", source: 0 }, { id: "b", each: true,
+            text: { en: "Add {type} {name} {value}",
+              ar: "أضف {type} {name} {value}" }, screen: "Add",
+            source: 0 }] });
+      expect(put.ok ? "" : put.message).toBe("");
+      const off = { ...site("0.0.0.0"), http: async () => {
+        throw new Error("offline"); } };
+      const r = await jobOf(w.owner, CLIENT, w.job, off);
+      const n = r.ok ? r.value.next : null;
+      expect(n?.kind === "connect" && n.guide).toMatchObject({
+        ready: true, id: "zedhosting" });
+      const ar = await jobOf(w.owner, CLIENT, w.job, off, "ar");
+      const m = ar.ok ? ar.value.next : null;
+      expect(m?.kind === "connect" && m.guide.ready).toBe(false);
     });
   it("a missing record gets the plain sentence, in the language",
     async () => {

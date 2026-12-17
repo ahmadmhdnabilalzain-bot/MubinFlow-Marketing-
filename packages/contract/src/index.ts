@@ -146,6 +146,7 @@ export * from "./marketing-policy";
 export * from "./marketing-prepublish";
 export * from "./marketing-product";
 export * from "./marketing-product-action";
+export * from "./marketing-product-adjust";
 export * from "./marketing-product-agent";
 export * from "./marketing-product-analysis";
 export * from "./marketing-product-asset";

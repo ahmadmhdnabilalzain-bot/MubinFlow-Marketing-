@@ -56,6 +56,8 @@ import {
   MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey,
+  MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
+  MarketingJobChangeOrder, marketingChangeOrderKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -235,6 +237,14 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).
   "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
+  // The adjustment chat of a built site, and the guide tasks (LEDGER
+  // 4lo, 4mb). The guides kept for the next client sit under the
+  // operator's own client, one per provider, only once checked.
+  "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
+  "job-change-order": def(MarketingJobChangeOrder, marketingChangeOrderKey),
+  "guide-task": def(MarketingGuideTask,
+    (r) => `${r.jobNumber}/${r.providerId}`),
+  "provider-guide": def(MarketingGuideDraft, (r) => r.id),
 } as const;
 
 /** The name of a collection. */

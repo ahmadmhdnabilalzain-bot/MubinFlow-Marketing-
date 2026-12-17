@@ -126,6 +126,12 @@ describe("hosting, adjustments, approval, live check", () => {
   });
   it("an adjustment is recorded and opens one patch round", async () => {
     const w = await world();
+    const f = loadFixture("website-build");
+    const { release: _r, ...base } = f["envelope"] as { release?: unknown };
+    await w.store.create(C, "document", { client: C, jobNumber: w.job,
+      envelope: { ...base, client: C, version: 40, status: "signed-off",
+        signOff: { by: "operations-manager", date: "2027-07-01" } },
+      body: f["body"] } as never);
     const a = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "Make the phone number larger");
     expect(a.ok && a.round).toBe(1);
@@ -137,9 +143,13 @@ describe("hosting, adjustments, approval, live check", () => {
     const done = await marketingDoneAdjustment(w.env, agent,
       { client: C, jobNumber: w.job, round: 1 }, "Larger phone number");
     expect(done.ok).toBe(true);
+    // one free revision (LEDGER 4ea): a second is a paid change order
     const next = await marketingAdjustmentAsked(w.env, C, w.job, client,
       "And the address");
-    expect(next.ok && next.round).toBe(2);
+    expect(!next.ok && next.code).toBe("rounds-used");
+    const more = await marketingAdjustmentAsked(w.env, C, w.job, client,
+      "And the address", 2);
+    expect(more.ok && more.round).toBe(2);
   });
   it("only the client approves; an agent's approval is refused",
     async () => {

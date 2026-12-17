@@ -1,0 +1,162 @@
+{
+ "client": "live-run-client",
+ "jobNumber": "C-0007-J001",
+ "provider": "Dynadot",
+ "providerId": "dynadot",
+ "domain": "client-site.ae",
+ "state": "checked",
+ "rounds": 2,
+ "draft": {
+  "id": "dynadot",
+  "provider": {
+   "en": "Dynadot",
+   "ar": "داينادوت"
+  },
+  "checked": true,
+  "read": "2026-12-17",
+  "sources": [
+   {
+    "url": "https://www.dynadot.com/help/question/create-A-record",
+    "about": "How to create an A record (Dynadot help)"
+   },
+   {
+    "url": "https://www.dynadot.com/help/question/create-CNAME",
+    "about": "How to create a CNAME record (Dynadot help)"
+   },
+   {
+    "url": "https://www.dynadot.com/help/question/set-up-DNS",
+    "about": "How to set up DNS for your domain (Dynadot help)"
+   }
+  ],
+  "root": {
+   "en": "Dynadot does not use \"@\". A record for the domain's own name goes in the \"Domain Record\" section, and you do not type the \"@\" symbol itself.",
+   "ar": "لا يستخدم داينادوت الرمز \"@\". يُدخَل سجل الاسم الرئيسي للنطاق في قسم \"Domain Record\" ولا تكتب الرمز \"@\" نفسه."
+  },
+  "steps": [
+   {
+    "id": "sign-in",
+    "text": {
+     "en": "Sign in to your Dynadot account.",
+     "ar": "سجّل الدخول إلى حسابك في داينادوت."
+    },
+    "screen": "The Dynadot sign-in page with the account sign-in form.",
+    "source": 0
+   },
+   {
+    "id": "manage-domains",
+    "text": {
+     "en": "In the left-side menu bar select \"My Domains\", then click \"Manage Domains\" in the drop-down. Tick the box next to {domain} and click the \"Action\" button.",
+     "ar": "من القائمة الجانبية اليسرى اختر \"My Domains\" ثم انقر \"Manage Domains\" في القائمة المنسدلة. ضع علامة في المربع بجانب {domain} ثم انقر الزر \"Action\"."
+    },
+    "screen": "The Manage Domains list with the left menu open on \"My Domains\", the box next to the domain ticked and the \"Action\" button visible.",
+    "source": 0
+   },
+   {
+    "id": "dns-settings",
+    "text": {
+     "en": "Choose \"DNS Settings\" from the \"Action\" list. On the DNS Settings page, select the \"Dynadot DNS\" setting from the top drop-down menu. If your domain uses third-party name servers, DNS records are managed on those name servers, so contact your hosting provider instead.",
+     "ar": "اختر \"DNS Settings\" من قائمة \"Action\". في صفحة إعدادات DNS اختر الإعداد \"Dynadot DNS\" من القائمة المنسدلة في الأعلى. إذا كان نطاقك يستخدم خوادم أسماء لجهة أخرى فإدارة سجلات DNS تتم على تلك الخوادم، لذا تواصل مع مزوّد الاستضافة."
+    },
+    "screen": "The DNS Settings page with the top drop-down showing \"Dynadot DNS\", and the \"Domain Record\" and \"Subdomain Records (optional)\" sections visible.",
+    "source": 2
+   },
+   {
+    "id": "add-record",
+    "each": true,
+    "text": {
+     "en": "Add this record: type {type}, name {name}, value {value}. For the domain's own name, use the \"Domain Record\" section. For www, use the \"Subdomain Records (optional)\" section and enter \"www\" as the subdomain. Choose the record type from the drop-down menu, then enter the IP address or target host in the text box.",
+     "ar": "أضف هذا السجل: النوع {type}، الاسم {name}، القيمة {value}. للاسم الرئيسي للنطاق استخدم قسم \"Domain Record\". أما لـ www فاستخدم قسم \"Subdomain Records (optional)\" وأدخل \"www\" كنطاق فرعي. اختر نوع السجل من القائمة المنسدلة ثم أدخل عنوان IP أو المضيف المستهدف في مربع النص."
+    },
+    "screen": "The DNS Settings page with the record filled in: the \"Domain Record\" section for the A record, or the \"Subdomain Records (optional)\" section with www and the record type selected for the CNAME record.",
+    "source": 2
+   },
+   {
+    "id": "save",
+    "text": {
+     "en": "Scroll to the bottom of the page and click \"Save Settings\" to save your changes. Changes might take some time to propagate.",
+     "ar": "انتقل إلى أسفل الصفحة وانقر \"Save Settings\" لحفظ التغييرات. قد يستغرق انتشار التغييرات بعض الوقت."
+    },
+    "screen": "The bottom of the DNS Settings page with the \"Save Settings\" button and the entered records above it.",
+    "source": 1
+   }
+  ],
+  "nameServers": [],
+  "built": true,
+  "arabicApproved": false
+ },
+ "checks": [
+  {
+   "round": 1,
+   "by": "quality-reviewer",
+   "passed": false,
+   "steps": [
+    {
+     "id": "sign-in",
+     "ok": true,
+     "note": "Source 0 step 1: sign in to your Dynadot account. The Arabic matches."
+    },
+    {
+     "id": "manage-domains",
+     "ok": true,
+     "note": "Source 0 steps 2-3: My Domains in the left menu, Manage Domains in the drop-down, tick the domain box, click Action. The order and labels match. The Arabic matches."
+    },
+    {
+     "id": "dns-settings",
+     "ok": true,
+     "note": "Source 2 steps 5-6 give DNS Settings from the Action list and Dynadot DNS from the top drop-down. The Domain Record and Subdomain Records (optional) headings are on that page. The page's third-party name server note says records are managed on those servers and to contact the hosting provider. 'Tell us' is the agency's own addition and does not contradict the page. The Arabic m"
+    },
+    {
+     "id": "add-record",
+     "ok": false,
+     "note": "The cited source 0 is the A record page only. It supports the root Domain Record steps with 'IP Address / Destination', and www in Subdomain Records (optional) with an A record. It does not cover a CNAME for www. That is on the CNAME page (source 1), which uses the label 'Subdomain Record (optional)' and says to enter the CNAME record provided. The step also covers CNAME values"
+    },
+    {
+     "id": "save",
+     "ok": true,
+     "note": "Source 1 step 7: scroll to the bottom and click 'Save Settings'. It also says changes might take some time to propagate. The Arabic matches."
+    },
+    {
+     "id": "tell-us",
+     "ok": false,
+     "note": "Source 1 has no instruction to tell the agency once both records are saved, and no screen showing both the A and CNAME records after saving. This step is the agency's own process and is not supported by the cited page."
+    }
+   ],
+   "at": "2026-12-17T00:28:36.103Z"
+  },
+  {
+   "round": 2,
+   "by": "quality-reviewer",
+   "passed": true,
+   "steps": [
+    {
+     "id": "sign-in",
+     "ok": true,
+     "note": "Source 0 step 1: 'Sign in to your Dynadot account.' Arabic matches."
+    },
+    {
+     "id": "manage-domains",
+     "ok": true,
+     "note": "Source 0 steps 2–3: 'My Domains' in the left-side menu, then 'Manage Domains' in the drop-down. Tick the domain box and click 'Action'. Same order. Arabic matches."
+    },
+    {
+     "id": "dns-settings",
+     "ok": true,
+     "note": "Source 2 steps 5–6 give 'DNS Settings' from the 'Action' list and 'Dynadot DNS' from the top drop-down. The page's 'First, check which name servers' section gives the third-party name server advice. The Domain Record and Subdomain Records (optional) sections are on that page. Arabic matches."
+    },
+    {
+     "id": "add-record",
+     "ok": true,
+     "note": "Source 2 has the Domain Record section, the 'Domain Record' note about '@', the Subdomain Records (optional) section with 'www', and the 'Record Type' drop-down plus IP Address or Target Host box. A and CNAME are listed as supported in both sections. Arabic matches."
+    },
+    {
+     "id": "save",
+     "ok": true,
+     "note": "Source 1 step 7: 'Scroll to the bottom of the page and click \"Save Settings\"'. The 'might take some time' propagation note is also there. Arabic matches."
+    }
+   ],
+   "at": "2026-12-17T00:29:10.254Z"
+  }
+ ],
+ "openedAt": "2026-12-17T00:27:40.261Z",
+ "closedAt": "2026-12-17T00:29:10.256Z"
+}

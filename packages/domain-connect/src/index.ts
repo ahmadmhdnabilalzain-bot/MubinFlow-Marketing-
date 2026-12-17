@@ -62,3 +62,15 @@ export type { Cf, CfAnswer } from "./cloudflare";
 export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
 export type { SiteRecords } from "./site-rule";
 export type { ExtraRule } from "./grant";
+export {
+  marketingKeptGuides, marketingGuideSentence, marketingNeedGuide,
+  MARKETING_GUIDE_ROUNDS, MARKETING_GUIDE_SENTENCES,
+} from "./guide-task";
+export type { NeedGuide } from "./guide-task";
+export { marketingGuideProblems } from "./guide-check";
+export type { GuidePage } from "./guide-check";
+export { marketingBuildGuide, MARKETING_GUIDE_ROLES } from "./guide-build";
+export type {
+  BuildGuideDeps, GuideArabicGate, GuideChecker, GuideDrafter,
+  GuideDrafterInput,
+} from "./guide-build";

@@ -16,7 +16,7 @@ import {
   MARKETING_GUIDES, marketingGuideByNameServers, marketingProviderId,
   marketingSetupGuide,
 } from "./guide";
-import type { Lang } from "./guide-types";
+import type { Guide, Lang } from "./guide-types";
 import type { RenderedStep } from "./guide-render";
 import type { Lookup } from "./doh";
 import { marketingRoute, type Route } from "./route";
@@ -29,6 +29,9 @@ export type HostingDeps = {
   redirectUri: string;
   /** The client's language: the guide and the problems are written in it. */
   lang: Lang;
+  /** Guides built and checked for providers that had none (LEDGER
+   * 4mb), from `marketingKeptGuides`. */
+  kept?: readonly Guide[];
 };
 /** The provider's set-up guide for this client, or why there is none. */
 export type SetupGuide =
@@ -49,14 +52,16 @@ const TTL = 3600;
 export function marketingGuideFor(
   provider: string, domain: string, records: { ip: string; cname: string },
   lang: Lang, nameServers: readonly string[] = [],
+  kept: readonly Guide[] = [],
 ): SetupGuide {
-  const byNs = marketingGuideByNameServers(nameServers);
+  const all = [...MARKETING_GUIDES, ...kept];
+  const byNs = marketingGuideByNameServers(nameServers, all);
   const r = marketingSetupGuide(
-    MARKETING_GUIDES.some((g) => g.id === marketingProviderId(provider))
+    all.some((g) => g.id === marketingProviderId(provider))
       ? provider : byNs?.provider.en ?? provider, domain,
     [{ type: "A", name: "@", value: records.ip, ttl: TTL },
       { type: "CNAME", name: "www", value: records.cname, ttl: TTL }],
-    lang, { nameServers });
+    lang, { nameServers, extra: kept });
   const servedBy = marketingStepAgent("guide");
   return r.ok ? { ready: true, id: r.guide.id, lang, steps: r.steps,
     screens: r.screens, servedBy }
@@ -68,7 +73,7 @@ export async function marketingConnectNext(
   domain: string, provider: string, d: HostingDeps,
 ): Promise<HostingNext> {
   const guideOf = (name: string, ns: readonly string[] = []) =>
-    marketingGuideFor(name, domain, d.records, d.lang, ns);
+    marketingGuideFor(name, domain, d.records, d.lang, ns, d.kept);
   try {
     const discovery = await marketingDiscover(domain, d.http, d.lookup);
     const ds = discovery.domainConnect.settings;

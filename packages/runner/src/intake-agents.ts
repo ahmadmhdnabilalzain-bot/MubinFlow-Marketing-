@@ -136,9 +136,15 @@ const REVIEW_RULES = [
 
 type Run<T> = { value?: T; error?: string };
 
+/** More tools for one run: their definitions, the web tools the model
+ * may use itself, and how the host answers a call to them. */
+export type RunnerExtra = { tools: SessionTool[];
+  native?: ("web_search" | "web_fetch")[];
+  call: (name: string, input: unknown) => Promise<string | undefined> };
+
 async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   id: string, rules: string, tool: SessionTool, shape: z.ZodType<T>,
-  first: string): Promise<Run<T>> {
+  first: string, extra?: RunnerExtra): Promise<Run<T>> {
   const agent: AgentFile = readAgentFile(cfg.root, id);
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
@@ -149,7 +155,8 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   try {
     const end = await cfg.session.run({
       system: `${buildSystemPrompt(agent)}\n${rules}`, first,
-      model: cfg.model, tools: [...READ, tool], native: [],
+      model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      native: extra?.native ?? [],
       limits: cfg.limits, signal: ctl.signal, emit: () => {},
       dispatch: async (name, input): Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
@@ -159,6 +166,9 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           got = input;
           return { text: "Received.", images: [] };
         }
+        const own = await extra?.call(name, input);
+        if (own !== undefined) return { text: asData(name, own),
+          images: [] };
         try {
           const text = name === "read" ? packs.read(String(i["path"]))
             : name === "knowledge_search"
@@ -192,6 +202,10 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
     return { value: p.data };
   } finally { clearTimeout(timer); }
 }
+
+/** One run of an agent that hands back one answer, for the units that
+ * build on the intake's loop (the adjustment chat, the guide agents). */
+export const marketingRunnerOne = one;
 
 export function newStats(): IntakeAgentStats {
   return { calls: 0, costMicros: 0, turns: 0, failed: 0,

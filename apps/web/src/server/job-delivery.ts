@@ -16,7 +16,8 @@ import {
 } from "@payroll/marketing-site-deploy";
 import {
   marketingCfDeleteAdvice, marketingConnectCloudflare,
-  marketingConnectNext, marketingPlainProblems, marketingSiteCheck,
+  marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
+  marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
@@ -28,6 +29,11 @@ const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
   now: () => new Date().toISOString() });
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
+
+/** The operator's own client: the guides built for providers that had
+ * none are kept under it, for the next client (LEDGER 4mb). */
+const operatorClient = () => process.env["MARKETING_OPERATOR_CLIENT"]
+  ?? "operator-own";
 
 /** The folder the deploy step writes a job's built files to. */
 export const buildName = (job: string) => job.toLowerCase();
@@ -48,14 +54,16 @@ HostingDeps | null {
   redirectUri: `${origin}/client/job/${job}`, lang };
 }
 
-async function nextOf(h: { host: string; domain?: string | undefined;
-  registrar: string } | null, job: string,
+async function nextOf(k: HostKit, h: { host: string;
+  domain?: string | undefined; registrar: string } | null, job: string,
 deps: HostingDeps | null | undefined, lang: Lang):
 Promise<HostingNext | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;
   const provider = h.registrar || h.host;
-  const d = deps === undefined ? hostingDeps(job, lang)
+  const base = deps === undefined ? hostingDeps(job, lang)
     : deps && { ...deps, lang };
+  const d = base && { ...base, kept: await marketingKeptGuides(envOf(k),
+    operatorClient()) };
   return d ? marketingConnectNext(h.domain, provider, d)
     : { kind: "connect", provider, route: null, guide: { ready: false,
       text: "the site host's records are not set",
@@ -90,7 +98,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   steps: MARKETING_BUY_STEPS.map((x) => x.id),
-  next: await nextOf(h.ok ? h.record : null, job, deps, lang) };
+  next: await nextOf(k, h.ok ? h.record : null, job, deps, lang) };
 }
 
 /** The client's grant as the page shows it: never the token's
@@ -110,12 +118,18 @@ export async function saveHosting(k: HostKit, seat: Seat, client: string,
   job: string, f: FormData) {
   const host = text(f, "host") as MarketingHostChoice;
   const domain = text(f, "domain");
-  return marketingHostingAnswered(envOf(k), client, job, byClient(seat),
-    { host, registrar: text(f, "registrar"),
+  const registrar = text(f, "registrar");
+  const r = await marketingHostingAnswered(envOf(k), client, job,
+    byClient(seat), { host, registrar,
       ...(domain ? { domain } : {}),
       dnsHolder: host === "cloudflare" ? "cloudflare"
         : host === "godaddy" ? "godaddy"
           : host === "uae-registrar" ? "uae-registrar" : "unknown" });
+  if (!r.ok || host === "none-yet" || !domain) return r;
+  // a provider with no guide opens the task that makes one (LEDGER 4mb)
+  const g = await marketingNeedGuide(envOf(k), operatorClient(), client,
+    job, registrar || host, domain);
+  return g.ok || g.code === "not-a-guide-case" ? r : g;
 }
 
 /** A change the client asks for: one round, one patch step. */
