@@ -49,8 +49,9 @@ client (4nf), and it must show none of our own details (4ne).
    (domain -> "yourdomain.ae", date -> blank, our record rows ->
    cover, or crop). A tool command `domain-connect.mjs mask` writes
    masked PNGs to `screens/masked/` (use the pre-installed Playwright
-   Chromium and a canvas; no new native deps). Delete the unmasked
-   PNGs from the tree; only masked ones stay. Tests fail when: a
+   Chromium and a canvas; no new native deps). Keep the original
+   PNGs where they are (owner: do not remove them); guides and PDFs
+   use only the masked copies. Tests fail when: a
    screen has no mask entry; a guide string or rendered HTML contains
    a term from guide-private.json; a guide uses an unmasked file.
    Live proof: ask Claude (Haiku 5.5 is fine, simple reading) to list
