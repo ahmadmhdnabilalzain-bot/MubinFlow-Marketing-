@@ -173,12 +173,15 @@ describe("dropped piece decision", () => {
     ["a decision by a client member", "by.role", "client-member"],
   ]);
   // LEDGER 4no: a dropped piece is replaced, never refunded.
-  it("refuses a refund choice", () => {
-    const refund = { ...product("dropped-piece-replacement"),
-      choice: "refund", charge: "00000000-0000-4000-8000-000000000002",
+  it("refuses a refund choice, with or without its refund fields", () => {
+    const base = product("dropped-piece-replacement");
+    const old = { ...base, choice: "refund",
+      charge: "00000000-0000-4000-8000-000000000002",
       refundAmount: "19.84" };
-    expect(MarketingDroppedPieceDecision.safeParse(refund).success)
-      .toBe(false);
+    for (const r of [{ ...base, choice: "refund" }, old]) {
+      expect(MarketingDroppedPieceDecision.safeParse(r).success)
+        .toBe(false);
+    }
   });
 });
 
