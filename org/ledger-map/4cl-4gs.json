@@ -140,7 +140,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4cz tests (route files, verdicts, what would close a gap)",
+      "tools/rules-u06.test.mjs: 4cz tests",
       "docs/benchmarks/routes/README-gc1.md"
     ]
   },
@@ -181,7 +181,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4dd tests (no document file, no digests, no long quotation)"
+      "tools/rules-u06.test.mjs: 4dd tests"
     ]
   },
   {
@@ -210,7 +210,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4dg tests (each tool of the brief has a package README, no code copied)",
+      "tools/rules-u06.test.mjs: 4dg tests",
       "docs/briefs/build-in-code.md"
     ]
   },
@@ -228,7 +228,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4di tests (no proof piece filed, ask-first line kept)",
+      "tools/rules-u06.test.mjs: 4di tests",
       "docs/benchmarks/launch-gate.md"
     ]
   },
@@ -266,7 +266,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/landed-g1.test.mjs: 4dm tests (mastery scores keep their order, no false ten)",
+      "tools/landed-g1.test.mjs: 4dm tests",
       "skills/higgsfield/mcp-and-console.md"
     ]
   },
@@ -295,7 +295,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/landed-g1.test.mjs: 4dp tests (nineteen repos: study, licence, verdict, not used)",
+      "tools/landed-g1.test.mjs: 4dp tests",
       "docs/briefs/round-12.md"
     ]
   },
@@ -304,7 +304,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/landed-copywriter.test.mjs: 4dq tests (strict, blind, marked score files for the three word agents)",
+      "tools/landed-copywriter.test.mjs: 4dq tests",
       "tools/landed-creative-director.test.mjs"
     ]
   },
@@ -313,7 +313,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4dr tests (weekly, monthly, quarterly rhythm; five meeting kinds)",
+      "tools/rules-u06.test.mjs: 4dr tests",
       "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
       "packages/marketing/tests/marketing/services/p19-consult.test.ts",
       "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
@@ -439,7 +439,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4ed, 4ee tests (no picture, no embed, every pattern linked)",
+      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
       "skills/business-kit-designer/sources.md"
     ]
   },
@@ -448,7 +448,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4ed, 4ee tests (no picture, Envato recorded as not readable)",
+      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
       "skills/business-kit-designer/sources.md"
     ]
   },
@@ -475,7 +475,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4eg tests (no Claude key, no new caller that takes one)",
+      "tools/rules-u06.test.mjs: 4eg tests",
       "packages/package-plan/tests/live.test.ts: off with only the shared key"
     ]
   },
@@ -484,7 +484,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4eh tests (no code reaches a paid template or asset service)"
+      "tools/rules-u06.test.mjs: 4eh tests"
     ]
   },
   {
@@ -492,7 +492,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/rules-u06.test.mjs: 4ei tests (the look of the app is pinned to the owner-seen theme)",
+      "tools/rules-u06.test.mjs: 4ei tests",
       "docs/link/mubinflow.md"
     ]
   },

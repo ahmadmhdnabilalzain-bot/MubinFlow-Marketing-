@@ -1,0 +1,146 @@
+# Subtest: F1 the rule for the next read
+ok 1 - F1 the rule for the next read
+# Subtest: F2 price with a condition
+ok 2 - F2 price with a condition
+# Subtest: F3 a typical figure: base, period, what is left out
+ok 3 - F3 a typical figure: base, period, what is left out
+# Subtest: F4 discount base and VAT
+ok 4 - F4 discount base and VAT
+# Subtest: F5 read what the line implies
+ok 5 - F5 read what the line implies
+# Subtest: F6 landing page does not repeat a false promise
+ok 6 - F6 landing page does not repeat a false promise
+# Subtest: F7 radio: route said twice, flight read for the period
+ok 7 - F7 radio: route said twice, flight read for the period
+# Subtest: lines corrected
+ok 8 - lines corrected
+# Subtest: stale phrases are gone from the whole pack
+ok 9 - stale phrases are gone from the whole pack
+# Subtest: script test-decision: two fresh cases
+ok 10 - script test-decision: two fresh cases
+# Subtest: script typical-figure: two fresh cases
+ok 11 - script typical-figure: two fresh cases
+# Subtest: script price-base: two fresh cases
+ok 12 - script price-base: two fresh cases
+# Subtest: script promise-check: two fresh cases
+ok 13 - script promise-check: two fresh cases
+# Subtest: script radio-check: two fresh cases
+ok 14 - script radio-check: two fresh cases
+# Subtest: 4dq: the three word agents have strict, blind, marked scores
+ok 15 - 4dq: the three word agents have strict, blind, marked scores
+# Subtest: 4dq: a lost score file, method and answers file are named
+ok 16 - 4dq: a lost score file, method and answers file are named
+# Subtest: co: files exist, dated, sourced from pages read today
+ok 17 - co: files exist, dated, sourced from pages read today
+# Subtest: co: methods carry rule, depart, trap and a Choosing part
+ok 18 - co: methods carry rule, depart, trap and a Choosing part
+# Subtest: co: examples are fictional and give their reasons
+ok 19 - co: examples are fictional and give their reasons
+# Subtest: co: the script has a test with an edge case
+ok 20 - co: the script has a test with an edge case
+# Subtest: co: evals hold 30 keyed questions, depth, selection
+ok 21 - co: evals hold 30 keyed questions, depth, selection
+# Subtest: co: index links every file and SKILL routes it, within 250
+ok 22 - co: index links every file and SKILL routes it, within 250
+# Subtest: pl: files exist, dated, sourced from pages read today
+ok 23 - pl: files exist, dated, sourced from pages read today
+# Subtest: pl: methods carry rule, depart, trap and a Choosing part
+ok 24 - pl: methods carry rule, depart, trap and a Choosing part
+# Subtest: pl: examples are fictional and give their reasons
+ok 25 - pl: examples are fictional and give their reasons
+# Subtest: pl: the script has a test with an edge case
+ok 26 - pl: the script has a test with an edge case
+# Subtest: pl: evals hold 30 keyed questions, depth, selection
+ok 27 - pl: evals hold 30 keyed questions, depth, selection
+# Subtest: pl: index links every file and SKILL routes it, within 250
+ok 28 - pl: index links every file and SKILL routes it, within 250
+# Subtest: the DNS script flags what a senior checks
+ok 29 - the DNS script flags what a senior checks
+# Subtest: the alert script catches a break and clears a normal day
+ok 30 - the alert script catches a break and clears a normal day
+# Subtest: craft maps mark the G1 topics as held with their files
+ok 31 - craft maps mark the G1 topics as held with their files
+# Subtest: 4dm: mastery scores keep their order and no false ten
+ok 32 - 4dm: mastery scores keep their order and no false ten
+# Subtest: 4dm: proven mastery above its base and a false ten are named
+ok 33 - 4dm: proven mastery above its base and a false ten are named
+# Subtest: 4dp: each repository has a study, a licence, a verdict
+ok 34 - 4dp: each repository has a study, a licence, a verdict
+# Subtest: 4dp: a missing study, verdict and a dependency are named
+ok 35 - 4dp: a missing study, verdict and a dependency are named
+# Subtest: 4mx: the real ledger, map and debt list agree
+ok 36 - 4mx: the real ledger, map and debt list agree
+# Subtest: 4mx: a clean fixture passes
+ok 37 - 4mx: a clean fixture passes
+# Subtest: 4mx: an entry with no record fails
+ok 38 - 4mx: an entry with no record fails
+# Subtest: 4mx: a range record must list every id
+ok 39 - 4mx: a range record must list every id
+# Subtest: 4mx: a rule not enforced and not in debt fails
+ok 40 - 4mx: a rule not enforced and not in debt fails
+# Subtest: 4mx: enforced needs existing evidence with a test file
+ok 41 - 4mx: enforced needs existing evidence with a test file
+# Subtest: 4mx: a fact or superseded record needs a why
+ok 42 - 4mx: a fact or superseded record needs a why
+# Subtest: 4mx: a record with no class or grade fails
+ok 43 - 4mx: a record with no class or grade fails
+# Subtest: 4mx: debt cannot grow, name a stranger or pass its date
+ok 44 - 4mx: debt cannot grow, name a stranger or pass its date
+# Subtest: 4mx: both id forms and hyphen ids are read
+ok 45 - 4mx: both id forms and hyphen ids are read
+# Subtest: 4mx: a rule added after the freeze waits two days at most
+ok 46 - 4mx: a rule added after the freeze waits two days at most
+# Subtest: 4cz: every gap has a route file whose verdict is stated
+ok 47 - 4cz: every gap has a route file whose verdict is stated
+# Subtest: 4cz: a gap with no route file is named
+ok 48 - 4cz: a gap with no route file is named
+# Subtest: 4cz: a verdict the README table contradicts is named
+ok 49 - 4cz: a verdict the README table contradicts is named
+# Subtest: 4cz: "no route yet" without what closes it is named
+ok 50 - 4cz: "no route yet" without what closes it is named
+# Subtest: 4di: no proof piece is filed, the gate still asks first
+ok 51 - 4di: no proof piece is filed, the gate still asks first
+# Subtest: 4di: a filed proof piece is named
+ok 52 - 4di: a filed proof piece is named
+# Subtest: 4di: dropping the ask-first line is named
+ok 53 - 4di: dropping the ask-first line is named
+# Subtest: 4dd: no course file, digest or long quotation is in the repo
+ok 54 - 4dd: no course file, digest or long quotation is in the repo
+# Subtest: 4dd: a pdf, a digests folder and a long quotation are named
+ok 55 - 4dd: a pdf, a digests folder and a long quotation are named
+# Subtest: 4dg: each tool of the brief is rebuilt in a package, no code copied
+ok 56 - 4dg: each tool of the brief is rebuilt in a package, no code copied
+# Subtest: 4dg: a tool with no package README is named
+ok 57 - 4dg: a tool with no package README is named
+# Subtest: 4dg: a README that drops "no code copied" is named
+ok 58 - 4dg: a README that drops "no code copied" is named
+# Subtest: 4dr: weekly, monthly and quarterly rhythm and five meetings
+ok 59 - 4dr: weekly, monthly and quarterly rhythm and five meetings
+# Subtest: 4dr: a lost weekly update and a lost meeting kind are named
+ok 60 - 4dr: a lost weekly update and a lost meeting kind are named
+# Subtest: 4ed, 4ee: the libraries hold words and links, no picture
+ok 61 - 4ed, 4ee: the libraries hold words and links, no picture
+# Subtest: 4ed, 4ee: a picture, an embed, an unlinked pattern are named
+ok 62 - 4ed, 4ee: a picture, an embed, an unlinked pattern are named
+# Subtest: 4ee: an Envato record that is no longer "not readable" is named
+ok 63 - 4ee: an Envato record that is no longer "not readable" is named
+# Subtest: 4eg: no Claude key and no new caller that takes one
+ok 64 - 4eg: no Claude key and no new caller that takes one
+# Subtest: 4eg: a new key caller, an env key and a changed key are named
+ok 65 - 4eg: a new key caller, an env key and a changed key are named
+# Subtest: 4eh: no code reaches a paid template or asset service
+ok 66 - 4eh: no code reaches a paid template or asset service
+# Subtest: 4eh: code that reaches such a service is named
+ok 67 - 4eh: code that reaches such a service is named
+# Subtest: 4ei: the look of the app is the one the owner has seen
+ok 68 - 4ei: the look of the app is the one the owner has seen
+# Subtest: 4ei: a changed accent colour is refused until approved
+ok 69 - 4ei: a changed accent colour is refused until approved
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3147.882646
