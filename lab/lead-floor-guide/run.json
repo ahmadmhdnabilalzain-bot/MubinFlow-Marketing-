@@ -1,16 +1,16 @@
 {
  "status": "held",
- "why": "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (the sectors' shape is wrong: 0.guidelines.0.sentence: Invalid input: expected string, received undefined; 0.guidelines.0: Unrecognized key: \"text\"; 0.guidelines.1.sentence: Invalid input: expected str)",
+ "why": "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the run ended as failed: model session: no Gemini relay is set (MARKETING_GEMINI_RELAY))",
  "rounds": [
   {
    "round": 0,
    "problems": [
-    "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (the sectors' shape is wrong: 0.guidelines.0.sentence: Invalid input: expected string, received undefined; 0.guidelines.0: Unrecognized key: \"text\"; 0.guidelines.1.sentence: Invalid input: expected str)"
+    "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the run ended as failed: model session: no Gemini relay is set (MARKETING_GEMINI_RELAY))"
    ],
    "refused": [],
-   "costUsd": 0.546351,
+   "costUsd": 0,
    "checked": false
   }
  ],
- "costUsd": 0.546351
+ "costUsd": 0
 }

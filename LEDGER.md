@@ -6798,3 +6798,13 @@ The owner's words are in
   Claude seats may run within a cap that covers their worst case
   without asking again; the floor run's cap is USD 15. Google spend
   stays within the owner's USD 10 (4mv).
+
+- **4na** (2026-12-17) Owner: "through testing lest finish everything
+  with claude models. once app is live we will switch creative
+  director to neon", then "for image generations its fine to use nano
+  banana though". Until the app is live, every text seat is a Claude
+  model: the creative director sits on Claude Opus, and the council,
+  judges and checkers use Claude models (different models where a
+  second opinion is needed). No Gemini text call is made. Picture
+  generation may use Nano Banana. Going live switches the creative
+  director back to gemini-4-neon in one place.

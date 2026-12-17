@@ -301,9 +301,13 @@
   {
     "id": "4mu",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by the floor-run unit"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
+      "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
+      "packages/runner/tests/council-seat-session.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4mv",
@@ -341,5 +345,12 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: a spending approval for Claude seats, not a code rule"
+  },
+  {
+    "id": "4na",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by w-claude-testing"
   }
 ]

@@ -2232,14 +2232,16 @@
   "due": "2026-12-18"
  },
  {
-  "id": "4mu",
+  "id": "4na",
   "grade": "missing",
-  "unit": "U12",
+  "unit": "w-claude-testing",
   "plan": [
-   "being built by the floor-run unit"
+   "org/runtime.json stage testing: every text seat Claude; a",
+   "test fails on any Gemini text seat while testing (4na)."
   ],
   "files": [
-   "tools/rules-u12.test.mjs"
+   "org/runtime.json",
+   "tools/lib/gemini-role.mjs"
   ],
   "due": "2026-12-18"
  },
