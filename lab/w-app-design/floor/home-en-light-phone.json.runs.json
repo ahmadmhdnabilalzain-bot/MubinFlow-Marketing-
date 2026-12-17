@@ -1,23 +1,23 @@
 {
   "runs": [
     {
-      "oursOverall": 5.67,
+      "oursOverall": 5.78,
       "outcome": "fail",
-      "costUsd": 1.0235344000000002
-    },
-    {
-      "oursOverall": 5.67,
-      "outcome": "fail",
-      "costUsd": 0.5583393999999999
+      "costUsd": 1.0349104
     },
     {
       "oursOverall": 5.89,
       "outcome": "fail",
-      "costUsd": 0.9883978
+      "costUsd": 0.9994578000000001
+    },
+    {
+      "oursOverall": 5.78,
+      "outcome": "fail",
+      "costUsd": 0.9952218
     }
   ],
   "medians": {
-    "overall": 5.67,
+    "overall": 5.78,
     "ours": {
       "type": 6,
       "colour": 6,
@@ -31,14 +31,14 @@
       "phone": 6
     },
     "summaryOurs": {
-      "aesthetics": 5.2,
+      "aesthetics": 5.4,
       "usability": 6.5,
       "originality": 5
     },
     "summaryBest": {
-      "aesthetics": 8,
+      "aesthetics": 8.25,
       "usability": 8.67,
-      "originality": 8
+      "originality": 7
     },
     "best": {
       "type": null,

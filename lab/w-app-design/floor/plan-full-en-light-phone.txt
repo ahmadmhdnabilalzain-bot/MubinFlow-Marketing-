@@ -1,16 +1,16 @@
-(node:7403) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(node:8664) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
 (Use `node --trace-warnings ...` to show where the warning was created)
-floor of the whole list app-screen plan-full-en-light-phone: fail; ours 5.44; beside 6 references, not seen 0; summaries {"aesthetics":5.2,"usability":5.75,"originality":4} against best {"aesthetics":7.75,"usability":8.33,"originality":8}; cost USD 3.0550756000000003
-  falls short: type 6 < 8
-  falls short: colour 6 < 8
-  falls short: layout 5 < 8
+floor of the whole list app-screen plan-full-en-light-phone: fail; ours 5.33; beside 6 references, not seen 0; summaries {"aesthetics":4.8,"usability":6,"originality":5} against best {"aesthetics":8.25,"usability":8.67,"originality":8}; cost USD 3.0344116000000003
+  falls short: type 6 < 9
+  falls short: colour 5 < 8
+  falls short: layout 5 < 9
   falls short: navigation 6 < 7
   falls short: imagery 4 < 8
   falls short: interaction 7 < 10
-  falls short: clarity 5 < 9
-  falls short: aesthetics 5.2 < 8.75
-  falls short: usability 5.75 < 9.33
-  falls short: originality 4 < 9
+  falls short: clarity 6 < 9
+  falls short: aesthetics 4.8 < 9.25
+  falls short: usability 6 < 9.67
+  falls short: originality 5 < 9
   not judged: appui-linear:motion
   not judged: appui-stripe:motion
   not judged: appui-notion:motion

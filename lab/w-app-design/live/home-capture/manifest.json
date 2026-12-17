@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:3101/client",
   "finalUrl": "http://127.0.0.1:3101/client",
   "status": 200,
-  "capturedAt": "2026-12-17T20:33:24.248Z",
+  "capturedAt": "2026-12-17T21:13:36.590Z",
   "out": "lab/w-app-design/live/home-capture",
   "views": [
     {
@@ -12,7 +12,7 @@
         "w": 1440,
         "h": 900
       },
-      "pageHeightPx": 991,
+      "pageHeightPx": 1038,
       "truncated": false,
       "pictures": {
         "full": "desktop-full.png",
@@ -90,7 +90,7 @@
             "x": 168,
             "y": 108,
             "w": 1104,
-            "h": 472
+            "h": 491
           },
           "background": "#e4e7e9",
           "heading": "Your work",
@@ -122,7 +122,7 @@
                 "x": 168,
                 "y": 108,
                 "w": 1104,
-                "h": 472
+                "h": 491
               }
             },
             {
@@ -130,7 +130,7 @@
               "alt": "",
               "box": {
                 "x": 851,
-                "y": 213,
+                "y": 232,
                 "w": 267,
                 "h": 329
               }
@@ -143,9 +143,9 @@
           "role": "band",
           "box": {
             "x": 168,
-            "y": 600,
+            "y": 619,
             "w": 1104,
-            "h": 327
+            "h": 355
           },
           "background": "#e4e7e9",
           "heading": "",
@@ -184,27 +184,27 @@
       "firstScreenColours": [
         {
           "hex": "#161c24",
-          "share": 0.476
+          "share": 0.391
         },
         {
           "hex": "#e4e7e8",
-          "share": 0.323
+          "share": 0.337
         },
         {
-          "hex": "#2b323b",
-          "share": 0.056
+          "hex": "#2a323c",
+          "share": 0.117
         },
         {
-          "hex": "#595e64",
-          "share": 0.035
+          "hex": "#3c4753",
+          "share": 0.028
+        },
+        {
+          "hex": "#7b8187",
+          "share": 0.027
         },
         {
           "hex": "#a4a8ac",
-          "share": 0.029
-        },
-        {
-          "hex": "#c8cacb",
-          "share": 0.019
+          "share": 0.023
         }
       ]
     },
@@ -214,7 +214,7 @@
         "w": 390,
         "h": 844
       },
-      "pageHeightPx": 1230,
+      "pageHeightPx": 1384,
       "truncated": false,
       "pictures": {
         "full": "phone-full.png",
@@ -292,7 +292,7 @@
             "x": 16,
             "y": 88,
             "w": 358,
-            "h": 679
+            "h": 777
           },
           "background": "#e4e7e9",
           "heading": "Your work",
@@ -324,7 +324,7 @@
                 "x": 16,
                 "y": 88,
                 "w": 358,
-                "h": 679
+                "h": 777
               }
             },
             {
@@ -332,7 +332,7 @@
               "alt": "",
               "box": {
                 "x": 86,
-                "y": 460,
+                "y": 558,
                 "w": 217,
                 "h": 267
               }
@@ -342,12 +342,12 @@
         },
         {
           "index": 3,
-          "role": "band",
+          "role": "footer",
           "box": {
             "x": 16,
-            "y": 783,
+            "y": 881,
             "w": 358,
-            "h": 319
+            "h": 375
           },
           "background": "#e4e7e9",
           "heading": "",
@@ -372,7 +372,7 @@
           ],
           "buttons": [],
           "images": [],
-          "picture": "sections/phone-03-band.png"
+          "picture": "sections/phone-03-footer.png"
         }
       ],
       "consent": {
@@ -385,28 +385,28 @@
       "sectionsSkipped": 0,
       "firstScreenColours": [
         {
-          "hex": "#222a35",
-          "share": 0.389
+          "hex": "#2a3643",
+          "share": 0.404
         },
         {
           "hex": "#e4e6e8",
-          "share": 0.257
+          "share": 0.244
         },
         {
-          "hex": "#11171d",
-          "share": 0.11
+          "hex": "#151b23",
+          "share": 0.113
         },
         {
           "hex": "#f7c948",
-          "share": 0.049
+          "share": 0.051
         },
         {
-          "hex": "#b99676",
-          "share": 0.037
+          "hex": "#424d58",
+          "share": 0.031
         },
         {
-          "hex": "#999da1",
-          "share": 0.021
+          "hex": "#867439",
+          "share": 0.023
         }
       ]
     }
@@ -422,15 +422,15 @@
       "palette": [
         {
           "hex": "#f4f6f8",
-          "share": 0.828,
-          "asBackground": 0.875,
-          "asText": 0.735
+          "share": 0.817,
+          "asBackground": 0.867,
+          "asText": 0.715
         },
         {
           "hex": "#f7c948",
-          "share": 0.053,
-          "asBackground": 0.051,
-          "asText": 0.058
+          "share": 0.063,
+          "asBackground": 0.053,
+          "asText": 0.083
         },
         {
           "hex": "#f5f5f5",
@@ -440,21 +440,21 @@
         },
         {
           "hex": "#aeb7c4",
-          "share": 0.022,
+          "share": 0.021,
           "asBackground": 0,
-          "asText": 0.065
+          "asText": 0.063
         },
         {
           "hex": "#434c59",
-          "share": 0.021,
+          "share": 0.02,
           "asBackground": 0,
-          "asText": 0.062
+          "asText": 0.06
         },
         {
           "hex": "#10151c",
           "share": 0.019,
           "asBackground": 0,
-          "asText": 0.058
+          "asText": 0.056
         },
         {
           "hex": "#f6e5bb",
@@ -464,7 +464,7 @@
         },
         {
           "hex": "#cfd2d5",
-          "share": 0.008,
+          "share": 0.007,
           "asBackground": 0.011,
           "asText": 0
         },
@@ -484,27 +484,27 @@
       "firstScreen": [
         {
           "hex": "#161c24",
-          "share": 0.476
+          "share": 0.391
         },
         {
           "hex": "#e4e7e8",
-          "share": 0.323
+          "share": 0.337
         },
         {
-          "hex": "#2b323b",
-          "share": 0.056
+          "hex": "#2a323c",
+          "share": 0.117
         },
         {
-          "hex": "#595e64",
-          "share": 0.035
+          "hex": "#3c4753",
+          "share": 0.028
+        },
+        {
+          "hex": "#7b8187",
+          "share": 0.027
         },
         {
           "hex": "#a4a8ac",
-          "share": 0.029
-        },
-        {
-          "hex": "#c8cacb",
-          "share": 0.019
+          "share": 0.023
         }
       ]
     },
@@ -535,7 +535,7 @@
           18,
           20,
           30,
-          72
+          96
         ],
         "weights": [
           400,
@@ -624,7 +624,7 @@
       "common": [
         {
           "px": 0,
-          "n": 42
+          "n": 47
         },
         {
           "px": 16,
@@ -657,8 +657,8 @@
         16,
         20,
         24,
-        40,
-        56
+        56,
+        80
       ],
       "base": 4
     },
@@ -718,7 +718,7 @@
       "alt": "",
       "shown": {
         "w": 1104,
-        "h": 472
+        "h": 491
       },
       "natural": {
         "w": 640,
@@ -776,12 +776,12 @@
     "sections/desktop-03-band.png",
     "sections/phone-01-header.png",
     "sections/phone-02-hero.png",
-    "sections/phone-03-band.png"
+    "sections/phone-03-footer.png"
   ],
   "measures": {
-    "lcpMs": 344,
-    "loadMs": 349,
-    "transferKb": 1907,
+    "lcpMs": 2944,
+    "loadMs": 412,
+    "transferKb": 1908,
     "cls": 0
   },
   "description": null,

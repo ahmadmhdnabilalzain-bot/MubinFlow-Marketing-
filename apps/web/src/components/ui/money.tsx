@@ -17,11 +17,11 @@ export function moneyParts(l: Locale, amount: number):
 }
 
 export function Money({ l, amount, size = "md", className = "" }: {
-  l: Locale; amount: number; size?: "md" | "lg" | "xl";
+  l: Locale; amount: number; size?: "md" | "lg" | "xl" | "xxl";
   className?: string }) {
   const { whole, fils } = moneyParts(l, amount);
   const big = { md: "text-base", lg: "text-2xl",
-    xl: "text-4xl sm:text-5xl" }[size];
+    xl: "text-4xl sm:text-5xl", xxl: "text-6xl sm:text-7xl" }[size];
   return <span dir="ltr" className={`figure inline-flex items-baseline `
     + `gap-1 whitespace-nowrap ${className}`}>
     <span className="text-[.62em] font-medium opacity-60">AED</span>

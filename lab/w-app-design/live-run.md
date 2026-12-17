@@ -138,3 +138,15 @@ Judged (--runs 3, live evidence, seed 61): figures 1440 median 6.22
 usability 6.5 vs 8.3, originality 6 vs 8. plan 390 median 5.44
 (5.22, 5.44, 5.56), unchanged from 5.44. Home 390 5.67. All fail.
 Spend this round: USD 2.57 + 6.24 = 8.81 of 15.
+
+## Round 5c (plan strip, home sparks)
+Plan: the lead price at display size (60 to 72 px), the receipt behind a
+fold under the order chart, the three tiers as one comparison strip
+(scroll-snap on a phone, three columns on desktop) each with a short
+tick list and its receipt folded, the held tier on ink. Home: the
+set-up row got six pips, the figures row a spark line per target made
+of the real daily readings (spark.tsx; tests incl. planted fault).
+Judged (--runs 3, live evidence, seed 71): plan 390 median 5.33
+(5.33, 5.44, 5.11; was 5.44), home 390 median 5.78 (5.78, 5.89, 5.78;
+was 5.67). Neither clears +1.0; both fail. Spend 6.06; round 5 total
+about 14.87 of 15: the budget is used.

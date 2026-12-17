@@ -39,6 +39,8 @@
       - listitem:
         - link "My figures":
           - /url: /client/figures
+        - img "reach"
+        - img "profile visits"
         - text: Reach · Ahead Profile visits · Behind
       - listitem:
         - link "My plan and prices":

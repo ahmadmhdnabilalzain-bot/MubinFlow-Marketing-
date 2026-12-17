@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/ui/badge";
 import { Backdrop } from "../../components/ui/art";
+import { Spark } from "../../components/client/spark";
 import { pieceUrl } from "../../components/client/piece-frame";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { asksOf } from "../../server/data/mine-ask";
@@ -93,13 +94,18 @@ export default async function ClientHome() {
     <nav aria-label={t("title")} className="surface-deep p-2 sm:p-3">
       <ul className="divide-y divide-deep-ink/10">
         {[{ href: "/client/setup", Icon: ListChecks, title: t("setup"),
-          below: null,
           end: <span dir="ltr" className="display figure text-3xl
             text-deep-glow">{n(done)}<span className="text-lg
-            text-deep-mute"> / {n(6)}</span></span> },
+            text-deep-mute"> / {n(6)}</span></span>,
+          below: <span aria-hidden dir="ltr" className="flex gap-1">
+            {Array.from({ length: 6 }, (_, i) => <span key={i}
+              className={`h-2 w-8 rounded-full ${i < done
+                ? "bg-deep-glow" : "bg-deep-ink/20"}`} />)}</span> },
         { href: "/client/figures", Icon: BarChart3, title: t("figures"),
           end: null,
-          below: fig.ok ? <span className="flex flex-wrap gap-1.5">
+          below: fig.ok ? <span className="flex flex-wrap items-center gap-2">
+            {fig.value.targets.map((c) => <Spark key={`s${c.key}`}
+              label={c.measure} values={c.series.map((d) => d.actual)} />)}
             {fig.value.targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
               return <Badge key={c.key} tone={TONE[c.standing]}>

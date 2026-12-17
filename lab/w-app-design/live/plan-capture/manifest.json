@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:3101/client/plan",
   "finalUrl": "http://127.0.0.1:3101/client/plan",
   "status": 200,
-  "capturedAt": "2026-12-17T20:52:26.112Z",
+  "capturedAt": "2026-12-17T21:14:17.627Z",
   "out": "lab/w-app-design/live/plan-capture",
   "views": [
     {
@@ -12,7 +12,7 @@
         "w": 1440,
         "h": 900
       },
-      "pageHeightPx": 1637,
+      "pageHeightPx": 1531,
       "truncated": false,
       "pictures": {
         "full": "desktop-full.png",
@@ -118,11 +118,11 @@
             "x": 168,
             "y": 452,
             "w": 1104,
-            "h": 481
+            "h": 505
           },
           "background": "#e4e7e9",
           "heading": "",
-          "text": "Chosen for 1 Dec 2026 AED 2,600 .12 Go to payment Where one package goes Picture post on Instagram 4% AED 96.36 Reel on Instagram, 15 seconds 23% AED 603.76 Boosting of published pieces 15% AED 400.00 SEO, GEO, AEO, AIO and SXO 58% AED 1,500.00 Chosen Payment Your month 1 Dec 2026 Picture post on Instagram AED 96.36 12 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 400.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 2,600.12",
+          "text": "Chosen for 1 Dec 2026 AED 2,600 .12 Go to payment Where one package goes Picture post on Instagram 4% AED 96.36 Reel on Instagram, 15 seconds 23% AED 603.76 Boosting of published pieces 15% AED 400.00 SEO, GEO, AEO, AIO and SXO 58% AED 1,500.00 Chosen Payment Your month 1 Dec 2026 Lines and prices +",
           "links": [
             {
               "text": "Go to payment",
@@ -138,7 +138,7 @@
                 "x": 168,
                 "y": 452,
                 "w": 1104,
-                "h": 481
+                "h": 505
               }
             }
           ],
@@ -149,7 +149,7 @@
           "role": "band",
           "box": {
             "x": 168,
-            "y": 981,
+            "y": 1005,
             "w": 1104,
             "h": 32
           },
@@ -166,13 +166,13 @@
           "role": "footer",
           "box": {
             "x": 168,
-            "y": 1025,
+            "y": 1049,
             "w": 1104,
-            "h": 548
+            "h": 418
           },
           "background": "#e4e7e9",
           "heading": "Lean",
-          "text": "From recommendation 1 Lean AED 200 for one package Boosting of published pieces AED 200.00 Passed on at cost; tax treatment is for your accountant. Total AED 200.00 Standard Your tier AED 2,600 .12 for one package Picture post on Instagram AED 96.36 12 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 400.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 2,600.12 Ambitious AED 3,040 .27 for one package Picture post on Instagram AED 136.51 17 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 800.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 3,040.27",
+          "text": "From recommendation 1 Lean AED 200 for one package Boosting of published pieces Lines and prices Standard Your tier AED 2,600 .12 for one package Picture post on Instagram Reel on Instagram, 15 seconds Boosting of published pieces SEO, GEO, AEO, AIO and SXO Lines and prices Ambitious AED 3,040 .27 for one package Picture post on Instagram Reel on Instagram, 15 seconds Boosting of published pieces SEO, GEO, AEO, AIO and SXO Lines and prices",
           "links": [],
           "buttons": [],
           "images": [],
@@ -190,27 +190,27 @@
       "firstScreenColours": [
         {
           "hex": "#e4e7e8",
-          "share": 0.473
+          "share": 0.364
         },
         {
           "hex": "#11151b",
-          "share": 0.203
+          "share": 0.202
         },
         {
-          "hex": "#242c36",
-          "share": 0.152
+          "hex": "#242c37",
+          "share": 0.159
         },
         {
-          "hex": "#38424b",
-          "share": 0.057
+          "hex": "#39434c",
+          "share": 0.094
         },
         {
-          "hex": "#848c93",
-          "share": 0.03
+          "hex": "#57636c",
+          "share": 0.084
         },
         {
-          "hex": "#c6c8c9",
-          "share": 0.026
+          "hex": "#6b7984",
+          "share": 0.032
         }
       ]
     },
@@ -220,7 +220,7 @@
         "w": 390,
         "h": 844
       },
-      "pageHeightPx": 2806,
+      "pageHeightPx": 1560,
       "truncated": false,
       "pictures": {
         "full": "phone-full.png",
@@ -326,11 +326,11 @@
             "x": 16,
             "y": 357,
             "w": 358,
-            "h": 932
+            "h": 593
           },
           "background": "#e4e7e9",
           "heading": "",
-          "text": "Chosen for 1 Dec 2026 AED 2,600 .12 Go to payment Where one package goes Picture post on Instagram 4% AED 96.36 Reel on Instagram, 15 seconds 23% AED 603.76 Boosting of published pieces 15% AED 400.00 SEO, GEO, AEO, AIO and SXO 58% AED 1,500.00 Chosen Payment Your month 1 Dec 2026 Picture post on Instagram AED 96.36 12 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 400.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 2,600.12",
+          "text": "Chosen for 1 Dec 2026 AED 2,600 .12 Go to payment Where one package goes Picture post on Instagram 4% AED 96.36 Reel on Instagram, 15 seconds 23% AED 603.76 Boosting of published pieces 15% AED 400.00 SEO, GEO, AEO, AIO and SXO 58% AED 1,500.00 Chosen Payment Your month 1 Dec 2026 Lines and prices +",
           "links": [
             {
               "text": "Go to payment",
@@ -346,7 +346,7 @@
                 "x": 16,
                 "y": 357,
                 "w": 358,
-                "h": 932
+                "h": 593
               }
             }
           ],
@@ -357,7 +357,7 @@
           "role": "band",
           "box": {
             "x": 16,
-            "y": 1337,
+            "y": 998,
             "w": 358,
             "h": 32
           },
@@ -374,13 +374,13 @@
           "role": "footer",
           "box": {
             "x": 16,
-            "y": 1381,
+            "y": 1042,
             "w": 358,
-            "h": 1297
+            "h": 390
           },
           "background": "#e4e7e9",
           "heading": "Lean",
-          "text": "From recommendation 1 Lean AED 200 for one package Boosting of published pieces AED 200.00 Passed on at cost; tax treatment is for your accountant. Total AED 200.00 Standard Your tier AED 2,600 .12 for one package Picture post on Instagram AED 96.36 12 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 400.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 2,600.12 Ambitious AED 3,040 .27 for one package Picture post on Instagram AED 136.51 17 at AED 8.03 each Reel on Instagram, 15 seconds AED 603.76 8 at AED 75.47 each Boosting of published pieces AED 800.00 Passed on at cost; tax treatment is for your accountant. SEO, GEO, AEO, AIO and SXO AED 1,500.00 What this means Total AED 3,040.27",
+          "text": "From recommendation 1 Lean AED 200 for one package Boosting of published pieces Lines and prices Standard Your tier AED 2,600 .12 for one package Picture post on Instagram Reel on Instagram, 15 seconds Boosting of published pieces SEO, GEO, AEO, AIO and SXO Lines and prices Ambitious AED 3,040 .27 for one package Picture post on Instagram Reel on Instagram, 15 seconds Boosting of published pieces SEO, GEO, AEO, AIO and SXO Lines and prices",
           "links": [],
           "buttons": [],
           "images": [],
@@ -398,27 +398,27 @@
       "firstScreenColours": [
         {
           "hex": "#e3e6e8",
-          "share": 0.283
+          "share": 0.28
         },
         {
-          "hex": "#384553",
-          "share": 0.261
+          "hex": "#3a4653",
+          "share": 0.242
         },
         {
           "hex": "#11151b",
-          "share": 0.197
+          "share": 0.205
         },
         {
-          "hex": "#5a6874",
-          "share": 0.09
+          "hex": "#5b6873",
+          "share": 0.083
         },
         {
           "hex": "#f7c948",
-          "share": 0.051
+          "share": 0.047
         },
         {
-          "hex": "#a6adb3",
-          "share": 0.038
+          "hex": "#242d37",
+          "share": 0.04
         }
       ]
     }
@@ -428,95 +428,95 @@
     "colour": {
       "page": "#e4e7e9",
       "background": "#f4f6f8",
-      "text": "#5b6471",
+      "text": "#10151c",
       "accent": "#f7c948",
       "themeColour": "#F4F6F8",
       "palette": [
         {
           "hex": "#f4f6f8",
-          "share": 0.707,
-          "asBackground": 0.967,
-          "asText": 0.188
-        },
-        {
-          "hex": "#5b6471",
-          "share": 0.117,
-          "asBackground": 0,
-          "asText": 0.352
+          "share": 0.723,
+          "asBackground": 0.953,
+          "asText": 0.264
         },
         {
           "hex": "#10151c",
-          "share": 0.117,
+          "share": 0.12,
           "asBackground": 0,
-          "asText": 0.351
+          "asText": 0.359
+        },
+        {
+          "hex": "#5b6471",
+          "share": 0.096,
+          "asBackground": 0,
+          "asText": 0.288
         },
         {
           "hex": "#aeb7c4",
-          "share": 0.023,
+          "share": 0.021,
           "asBackground": 0.002,
-          "asText": 0.067
-        },
-        {
-          "hex": "#434c59",
-          "share": 0.012,
-          "asBackground": 0,
-          "asText": 0.037
+          "asText": 0.06
         },
         {
           "hex": "#f7c948",
+          "share": 0.013,
+          "asBackground": 0.02,
+          "asText": 0
+        },
+        {
+          "hex": "#f5f5f5",
           "share": 0.009,
           "asBackground": 0.014,
           "asText": 0
         },
         {
-          "hex": "#f5f5f5",
-          "share": 0.006,
-          "asBackground": 0.01,
-          "asText": 0
+          "hex": "#434c59",
+          "share": 0.009,
+          "asBackground": 0,
+          "asText": 0.026
         },
         {
           "hex": "#f6e5bb",
-          "share": 0.002,
-          "asBackground": 0.004,
+          "share": 0.003,
+          "asBackground": 0.005,
           "asText": 0
-        },
-        {
-          "hex": "#675a37",
-          "share": 0.002,
-          "asBackground": 0,
-          "asText": 0.005
         },
         {
           "hex": "#cfd2d5",
           "share": 0.002,
-          "asBackground": 0.002,
+          "asBackground": 0.003,
           "asText": 0
+        },
+        {
+          "hex": "#675a37",
+          "share": 0.001,
+          "asBackground": 0,
+          "asText": 0.004
         }
       ],
       "firstScreen": [
         {
           "hex": "#e4e7e8",
-          "share": 0.473
+          "share": 0.364
         },
         {
           "hex": "#11151b",
-          "share": 0.203
+          "share": 0.202
         },
         {
-          "hex": "#242c36",
-          "share": 0.152
+          "hex": "#242c37",
+          "share": 0.159
         },
         {
-          "hex": "#38424b",
-          "share": 0.057
+          "hex": "#39434c",
+          "share": 0.094
         },
         {
-          "hex": "#848c93",
-          "share": 0.03
+          "hex": "#57636c",
+          "share": 0.084
         },
         {
-          "hex": "#c6c8c9",
-          "share": 0.026
+          "hex": "#6b7984",
+          "share": 0.032
         }
       ]
     },
@@ -549,7 +549,7 @@
           15,
           16,
           18,
-          48
+          72
         ],
         "weights": [
           400,
@@ -557,7 +557,7 @@
           600,
           650
         ],
-        "share": 1
+        "share": 0.99
       },
       "buttons": {
         "family": "text",
@@ -624,7 +624,7 @@
       "common": [
         {
           "px": 0,
-          "n": 104
+          "n": 122
         },
         {
           "px": 12,
@@ -632,14 +632,14 @@
         },
         {
           "px": 16,
+          "n": 4
+        },
+        {
+          "px": 28,
           "n": 3
         },
         {
           "px": 20,
-          "n": 3
-        },
-        {
-          "px": 28,
           "n": 2
         }
       ],
@@ -733,7 +733,7 @@
       "alt": "",
       "shown": {
         "w": 1104,
-        "h": 481
+        "h": 505
       },
       "natural": {
         "w": 640,
@@ -783,9 +783,9 @@
     "sections/phone-05-footer.png"
   ],
   "measures": {
-    "lcpMs": 3656,
-    "loadMs": 1033,
-    "transferKb": 1891,
+    "lcpMs": 496,
+    "loadMs": 470,
+    "transferKb": 1892,
     "cls": 0
   },
   "description": null,

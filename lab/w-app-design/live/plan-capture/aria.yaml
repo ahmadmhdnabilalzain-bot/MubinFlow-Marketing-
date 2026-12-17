@@ -44,63 +44,31 @@
     - listitem:
       - paragraph: Your month
       - paragraph: 1 Dec 2026
-  - list:
-    - listitem:
-      - text: Picture post on Instagram AED 96.36
-      - paragraph: 12 at AED 8.03 each
-    - listitem:
-      - text: Reel on Instagram, 15 seconds AED 603.76
-      - paragraph: 8 at AED 75.47 each
-    - listitem:
-      - text: Boosting of published pieces AED 400.00
-      - paragraph: Passed on at cost; tax treatment is for your accountant.
-    - listitem:
-      - text: SEO, GEO, AEO, AIO and SXO AED 1,500.00
-      - group: What this means
-  - term: Total
-  - definition: AED 2,600.12
+  - group: Lines and prices
   - heading "The tiers on offer" [level=2]
   - paragraph: From recommendation 1
   - heading "Lean" [level=3]
-  - paragraph: AED 200 for one package
+  - paragraph: AED 200
+  - paragraph: for one package
   - list:
-    - listitem:
-      - text: Boosting of published pieces AED 200.00
-      - paragraph: Passed on at cost; tax treatment is for your accountant.
-  - term: Total
-  - definition: AED 200.00
+    - listitem: Boosting of published pieces
+  - group: Lines and prices
   - heading "Standard" [level=3]
   - text: Your tier
-  - paragraph: AED 2,600 .12 for one package
+  - paragraph: AED 2,600 .12
+  - paragraph: for one package
   - list:
-    - listitem:
-      - text: Picture post on Instagram AED 96.36
-      - paragraph: 12 at AED 8.03 each
-    - listitem:
-      - text: Reel on Instagram, 15 seconds AED 603.76
-      - paragraph: 8 at AED 75.47 each
-    - listitem:
-      - text: Boosting of published pieces AED 400.00
-      - paragraph: Passed on at cost; tax treatment is for your accountant.
-    - listitem:
-      - text: SEO, GEO, AEO, AIO and SXO AED 1,500.00
-      - group: What this means
-  - term: Total
-  - definition: AED 2,600.12
+    - listitem: Picture post on Instagram
+    - listitem: Reel on Instagram, 15 seconds
+    - listitem: Boosting of published pieces
+    - listitem: SEO, GEO, AEO, AIO and SXO
+  - group: Lines and prices
   - heading "Ambitious" [level=3]
-  - paragraph: AED 3,040 .27 for one package
+  - paragraph: AED 3,040 .27
+  - paragraph: for one package
   - list:
-    - listitem:
-      - text: Picture post on Instagram AED 136.51
-      - paragraph: 17 at AED 8.03 each
-    - listitem:
-      - text: Reel on Instagram, 15 seconds AED 603.76
-      - paragraph: 8 at AED 75.47 each
-    - listitem:
-      - text: Boosting of published pieces AED 800.00
-      - paragraph: Passed on at cost; tax treatment is for your accountant.
-    - listitem:
-      - text: SEO, GEO, AEO, AIO and SXO AED 1,500.00
-      - group: What this means
-  - term: Total
-  - definition: AED 3,040.27
+    - listitem: Picture post on Instagram
+    - listitem: Reel on Instagram, 15 seconds
+    - listitem: Boosting of published pieces
+    - listitem: SEO, GEO, AEO, AIO and SXO
+  - group: Lines and prices

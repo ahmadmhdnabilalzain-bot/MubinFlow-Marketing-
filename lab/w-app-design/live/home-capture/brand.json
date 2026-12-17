@@ -9,15 +9,15 @@
     "palette": [
       {
         "hex": "#f4f6f8",
-        "share": 0.828,
-        "asBackground": 0.875,
-        "asText": 0.735
+        "share": 0.817,
+        "asBackground": 0.867,
+        "asText": 0.715
       },
       {
         "hex": "#f7c948",
-        "share": 0.053,
-        "asBackground": 0.051,
-        "asText": 0.058
+        "share": 0.063,
+        "asBackground": 0.053,
+        "asText": 0.083
       },
       {
         "hex": "#f5f5f5",
@@ -27,21 +27,21 @@
       },
       {
         "hex": "#aeb7c4",
-        "share": 0.022,
+        "share": 0.021,
         "asBackground": 0,
-        "asText": 0.065
+        "asText": 0.063
       },
       {
         "hex": "#434c59",
-        "share": 0.021,
+        "share": 0.02,
         "asBackground": 0,
-        "asText": 0.062
+        "asText": 0.06
       },
       {
         "hex": "#10151c",
         "share": 0.019,
         "asBackground": 0,
-        "asText": 0.058
+        "asText": 0.056
       },
       {
         "hex": "#f6e5bb",
@@ -51,7 +51,7 @@
       },
       {
         "hex": "#cfd2d5",
-        "share": 0.008,
+        "share": 0.007,
         "asBackground": 0.011,
         "asText": 0
       },
@@ -71,27 +71,27 @@
     "firstScreen": [
       {
         "hex": "#161c24",
-        "share": 0.476
+        "share": 0.391
       },
       {
         "hex": "#e4e7e8",
-        "share": 0.323
+        "share": 0.337
       },
       {
-        "hex": "#2b323b",
-        "share": 0.056
+        "hex": "#2a323c",
+        "share": 0.117
       },
       {
-        "hex": "#595e64",
-        "share": 0.035
+        "hex": "#3c4753",
+        "share": 0.028
+      },
+      {
+        "hex": "#7b8187",
+        "share": 0.027
       },
       {
         "hex": "#a4a8ac",
-        "share": 0.029
-      },
-      {
-        "hex": "#c8cacb",
-        "share": 0.019
+        "share": 0.023
       }
     ]
   },
@@ -122,7 +122,7 @@
         18,
         20,
         30,
-        72
+        96
       ],
       "weights": [
         400,
@@ -211,7 +211,7 @@
     "common": [
       {
         "px": 0,
-        "n": 42
+        "n": 47
       },
       {
         "px": 16,
@@ -244,8 +244,8 @@
       16,
       20,
       24,
-      40,
-      56
+      56,
+      80
     ],
     "base": 4
   },

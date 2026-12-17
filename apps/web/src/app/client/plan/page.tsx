@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Refusal } from "../../../components/refusal";
+import { lineNamer } from "../../../lib/line-text";
 import { PricedLines } from "../../../components/client/priced";
 import { Backdrop } from "../../../components/ui/art";
 import { Badge } from "../../../components/ui/badge";
@@ -15,8 +16,6 @@ import { isLocale } from "../../../i18n/config";
 import { day } from "../../../lib/format";
 import { pageTitle } from "../../../lib/page-title";
 
-const MINE = "edge-mark shadow-[0_0_0_2px_var(--color-accent),"
-  + "var(--shadow-lift)]";
 export const generateMetadata = pageTitle("clientPlan");
 
 export default async function Plan() {
@@ -24,6 +23,8 @@ export default async function Plan() {
   const t = await getTranslations("me.plan");
   const n = await getTranslations("me.tier.name");
   const o = await getTranslations("me.orders");
+  const tt = await getTranslations("me.tier");
+  const nameLine = await lineNamer();
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   const [tiers, money] = await Promise.all([
@@ -50,7 +51,7 @@ export default async function Plan() {
             {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
           <div className="mt-2 text-deep-ink">
             <Money l={locale} amount={(order.grossFils
-              - (order.creditFils ?? 0)) / 100} size="xl" />
+              - (order.creditFils ?? 0)) / 100} size="xxl" />
           </div>
           {order.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
             className={"press mt-6 flex min-h-14 items-center "
@@ -60,8 +61,12 @@ export default async function Plan() {
           <div className="mt-8"><OrderViz lines={order.lines}
             state={order.state} month={order.month} /></div>
         </div>
-        <div className="min-w-0 rounded-2xl bg-card p-5 text-ink shadow-xl
-          shadow-deep/40"><PricedLines s={order} /></div>
+        <details className="min-w-0 rounded-2xl bg-card p-5 text-ink
+          shadow-xl shadow-deep/40">
+          <summary className={"flex min-h-11 cursor-pointer items-center "
+            + "justify-between font-semibold"}>{tt("lines")}
+            <span aria-hidden className="text-ink-3">+</span></summary>
+          <div className="mt-3"><PricedLines s={order} /></div></details>
       </div> : <p className="text-deep-mute">{t("notChosen")}{" "}
         <Link href="/client/waiting" className="font-semibold
           text-deep-glow underline underline-offset-4">
@@ -73,22 +78,37 @@ export default async function Plan() {
       : <div className="mt-3 grid gap-4">
         <p className="text-xs text-ink-3">
           {t("version", { n: tiers.value.version })}</p>
-        <div className="grid items-start gap-4 lg:grid-cols-3">
+        <div className={"-mx-4 flex snap-x snap-mandatory gap-4 "
+          + "overflow-x-auto px-4 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 "
+          + "lg:overflow-visible lg:px-0"}>
           {tiers.value.tiers.map((x) => {
             const mine = order?.tier === x.tier;
             return <Card key={x.tier} data-testid={`tier-${x.tier}`}
-              className={mine ? MINE : ""}>
+              deep={mine} className={"min-w-[82%] snap-center "
+                + "sm:min-w-[22rem] lg:min-w-0"}>
               <div className="flex items-center justify-between gap-2">
                 <h3 className="display text-xl">{name(x.tier)}</h3>
                 {mine ? <Badge tone="accent"><Check size={12}
                   aria-hidden />{t("yours")}</Badge> : null}
               </div>
-              <p className="mb-4 mt-4 flex flex-wrap items-baseline
-                gap-x-2 border-b border-line pb-4">
-                <Money l={locale} amount={x.grossFils / 100} size="xl" />
-                <span className="whitespace-nowrap text-sm text-ink-2">
-                  {t("perPackage")}</span></p>
-              <PricedLines s={x} /></Card>;
+              <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
+                <Money l={locale} amount={x.grossFils / 100} size="xxl" />
+              </p>
+              <p className={"mb-4 text-sm " + (mine ? "text-deep-mute"
+                : "text-ink-2")}>{t("perPackage")}</p>
+              <ul className="mb-4 grid gap-1.5 text-sm">
+                {x.lines.map((l, i) => <li key={i} className={
+                  "flex items-start gap-2"}><Check size={14} aria-hidden
+                  className={"mt-1 shrink-0 " + (mine ? "text-deep-glow"
+                    : "text-ink-3")} />
+                <span dir="auto">{nameLine(l.description)}</span></li>)}
+              </ul>
+              <details className={mine ? "text-deep-ink" : ""}>
+                <summary className={"flex min-h-11 cursor-pointer "
+                  + "items-center text-sm font-semibold"}>
+                  {tt("lines")}</summary>
+                <div className={mine ? "rounded-2xl bg-card p-4 text-ink"
+                  : ""}><PricedLines s={x} /></div></details></Card>;
           })}
         </div></div>}
   </div>;

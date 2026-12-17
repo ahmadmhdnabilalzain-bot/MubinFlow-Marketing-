@@ -2,7 +2,7 @@
  "url": "http://127.0.0.1:3101/client/plan",
  "readOn": "2026-12-17",
  "desktop": {
-  "svg": 8,
+  "svg": 17,
   "smallImages": 0,
   "iconFont": 0,
   "images": 4,
@@ -22,7 +22,7 @@
   "repeatedBlock": 6,
   "shadows": 10,
   "blurs": 2,
-  "gradients": 4,
+  "gradients": 5,
   "grain": 0,
   "transitions": 11,
   "nav": [
@@ -70,7 +70,7 @@
   {
    "width": 390,
    "overflow": false,
-   "targets": 11,
+   "targets": 15,
    "smallTargets": 0,
    "minFontPx": 9.3,
    "bodyFontPx": 12,
@@ -80,7 +80,7 @@
   {
    "width": 360,
    "overflow": false,
-   "targets": 11,
+   "targets": 15,
    "smallTargets": 0,
    "minFontPx": 9.3,
    "bodyFontPx": 12,
