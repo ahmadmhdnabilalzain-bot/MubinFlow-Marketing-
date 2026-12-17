@@ -66,12 +66,13 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
 export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
   system: string, prompt: (m: MarketingCouncilMember) => string,
   read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T,
-  only?: string):
+  only?: string | readonly string[]):
   Promise<{ member: MarketingCouncilMember; value: T }[]> {
   const t0 = r.now();
   const out = await Promise.all(r.members.filter((m) =>
     r.seats.get(m.id)?.failures.length === 0
-    && (only === undefined || m.id === only)).map(async (member) => {
+    && (only === undefined
+      || [only].flat().includes(m.id))).map(async (member) => {
     const m0 = r.now();
     try {
       const a = await Promise.race([member.ask({ phase, system,

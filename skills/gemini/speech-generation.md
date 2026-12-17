@@ -66,13 +66,9 @@ test must compare, or when a quick scratch voice-over is enough.
 
 ## Arabic and the Gulf
 
-- Listed Arabic: Standard Arabic in Arabic script and in Latin script, and
-  Egyptian Arabic, on both models. No Gulf or Khaleeji dialect is listed [S37].
-  A Gulf-accented read is therefore a test, not a promise: pass it through the
-  attested-usage voice step (`arabic-and-gulf.md`) [judgment].
-- Arabic script text needs full diacritics where a name or loan word is
-  ambiguous; add the spoken form in the transcript (write the name as
-  it should sound) and listen to the take [judgment].
+- Never Arabic (`LEDGER.md` 4mn): Gemini TTS is not given Arabic text,
+  in Arabic or Latin script. Arabic voice work is ElevenLabs.
+  (`arabic-and-gulf.md`).
 - Write numbers, prices and "AED" out in words in the transcript to
   avoid a wrong reading. The `text_normalization` control that
   `audio-models.md` lists is not on the TTS page read today, so test it
@@ -118,5 +114,5 @@ audio out only.
   yourself, since chunks carry no header.
 - A client voice: voice replication needs reference and consent
   audio; see [terms and rights](terms-and-rights.md).
-- Not suited: Arabic ad reads that need a Gulf accent; measure it
-  with the check in [Arabic and Gulf](arabic-and-gulf.md).
+- Not suited: any Arabic read; Gemini never touches Arabic (4mn), so
+  use ElevenLabs ([Arabic and Gulf](arabic-and-gulf.md)).

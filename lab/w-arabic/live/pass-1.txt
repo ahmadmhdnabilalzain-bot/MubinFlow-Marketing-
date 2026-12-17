@@ -1,0 +1,47 @@
+godaddy: HELD, 3 round(s), 3 line(s) changed by the writer; record lab/w-arabic/live/records/godaddy.json
+  godaddy.add-record
+    was: اختر «Add New Record» ثم اختر {type} من قائمة النوع. الاسم: {name}. القيمة: {value}. TTL: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+    now: اختر «Add New Record» ثم اختر {type} من قائمة «Type». «Name»: {name}. «Value»: {value}. «TTL»: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+  godaddy.verify
+    was: إذا طلبت جودادي رمز تحقق (بسبب Domain Protection) فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى.
+    now: إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») فأدخل الرمز الذي ترسله لك ثم احفظ مرة أخرى.
+  godaddy.tell-us
+    was: تعمل معظم التغييرات خلال ساعة، وقد تستغرق حتى 48 ساعة. أخبرنا في المحادثة عند حفظ السجلات.
+    now: تسري معظم التغييرات خلال ساعة، وقد يستغرق ذلك حتى 48 ساعة. أخبرنا في المحادثة عند حفظ السجلات.
+  held: 6 fault(s) stand after 2 rewrites
+cloudflare: APPROVED, 3 round(s), 4 line(s) changed by the writer; record lab/w-arabic/live/records/cloudflare.json
+  cloudflare.provider
+    was: كلاود فلير (Cloudflare)
+    now: Cloudflare
+  cloudflare.sign-in
+    was: سجّل الدخول إلى حسابك في كلاود فلير عبر dash.cloudflare.com.
+    now: سجّل الدخول إلى حسابك في Cloudflare عبر dash.cloudflare.com.
+  cloudflare.add-record
+    was: اختر «Add record». النوع: {type}. الاسم: {name}. القيمة: {value}. حالة الوكيل: DNS only (السحابة الرمادية). اترك TTL كما هو. ثم اختر «Save».
+    now: اختر «Add record». «Type»: {type}. «Name»: {name}. «Value»: {value}. «Proxy status»: DNS only (السحابة الرمادية). اترك TTL كما هو. ثم اختر «Save».
+  cloudflare.check-list
+    was: تأكد من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا أولًا.
+    now: تحقق من ظهور السجلات الجديدة في القائمة. وإذا كان هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا أولًا.
+  applied cloudflare.provider in guide-cloudflare.ts
+  applied cloudflare.sign-in in guide-cloudflare.ts
+  applied cloudflare.add-record in guide-cloudflare.ts
+  applied cloudflare.check-list in guide-cloudflare.ts
+node exited 1: (node:6260) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+refused: google HTTP 524
+
+tasjeel-cpanel: HELD, 3 round(s), 1 line(s) changed by the writer; record lab/w-arabic/live/records/tasjeel-cpanel.json
+  tasjeel-cpanel.tell-us
+    was: تعمل التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في المحادثة عند حفظ السجلات.
+    now: تسري التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في المحادثة عند حفظ السجلات.
+  held: 2 fault(s) stand after 2 rewrites
+aeserver: HELD, 3 round(s), 2 line(s) changed by the writer; record lab/w-arabic/live/records/aeserver.json
+  aeserver.open-dns
+    was: ضمن «Manage» في القائمة اليسرى اضغط «DNS Management». وإن لم تجدها فاضغط «Addons» وفعّل «DNS Host Record Management» (0.00 درهم، مرة واحدة).
+    now: ضمن «Manage» في القائمة اليسرى اضغط «DNS Management». وإن لم تجد هذا الخيار فاضغط «Addons» وفعّل «DNS Host Record Management» (0.00 درهم، مرة واحدة).
+  aeserver.tell-us
+    was: تعمل التغييرات عادةً خلال 15 دقيقة إلى ساعتين. أخبرنا في المحادثة عند الحفظ.
+    now: تسري التغييرات عادةً خلال مدة تتراوح من 15 دقيقة إلى ساعتين. أخبرنا في المحادثة بعد الحفظ.
+  held: 3 fault(s) stand after 2 rewrites
+plain: APPROVED, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/plain.json
+common: APPROVED, 1 round(s), 0 line(s) changed by the writer; record lab/w-arabic/live/records/common.json

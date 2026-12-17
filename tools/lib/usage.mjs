@@ -3,8 +3,13 @@
 // seam). A paid call needs a job number and a step; it is refused when
 // it would take the job past its cap; and each call, whether it
 // worked or not, adds one line to the job folder's usage.jsonl. The
-// file is only ever appended to. A call that failed, timed out or
-// got no answer is recorded with cost "unknown", never left out.
+// file is only ever appended to. Before a paid call is sent a
+// "pending" line is written (write-ahead); the answer's line closes
+// it, so a killed run leaves a record. A call that ended in a 5xx
+// (a 524 included), a time-out, an abort or no answer is recorded at
+// its full likely cost (the prompt and the call's whole output
+// limit), because Google goes on generating after the relay gives up.
+// A 4xx is the provider turning the request away: nothing held.
 //
 // Who is calling is read from `withUsage({ job, step, role }, fn)` or
 // from MF_USAGE_JOB, MF_USAGE_STEP, MF_USAGE_ROLE. The jobs folder is
@@ -14,6 +19,7 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
@@ -66,12 +72,24 @@ export function nowUae(d = new Date()) {
     .replace("Z", "+04:00");
 }
 
-/** Every line of a job's usage file, oldest first. */
-export function readUsage(dir) {
+/** Every raw line of a job's usage file, oldest first: pending
+ * lines and the lines that close them. */
+export function readUsageRaw(dir) {
   const f = path.join(dir, USAGE_FILE);
   if (!fs.existsSync(f)) return [];
   return fs.readFileSync(f, "utf8").split("\n").filter(Boolean)
     .map((l) => JSON.parse(l));
+}
+
+/** The calls of a job, oldest first: one line a call. A pending line
+ * that an answer line closed is left out; one nothing closed (the
+ * run was killed) stays, held at its worst case. */
+export function readUsage(dir) {
+  const raw = readUsageRaw(dir);
+  const closed = new Set(raw.filter((l) => l.outcome !== "pending"
+    && l.callId).map((l) => l.callId));
+  return raw.filter((l) => l.outcome !== "pending"
+    || !closed.has(l.callId));
 }
 
 /** The job's cap in USD, or null when its order file holds none. */
@@ -159,7 +177,7 @@ function checkCap(c, dir, e, provider) {
   const held = spentUsd(readUsage(dir));
   const next = usd(capMicros(e, provider));
   if (held + next > cap + 1e-9) {
-    fail(`job ${c.job}: this call is about USD ${next.toFixed(4)}, `
+    fail(`job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
       + `USD ${held.toFixed(4)} is spent and the cap is USD `
       + `${cap.toFixed(4)}`);
   }
@@ -171,12 +189,21 @@ function toLine(c, r, e, o) {
     role: c.role ?? "unknown",
     provider: r.provider, model: e.model, units: o.units ?? e.units,
     kind: kindOf({ provider: r.provider, model: e.model }),
-    priceTable: PRICE_FILE, priceRows: e.rows,
+    priceTable: PRICE_FILE, priceRows: o.rows ?? e.rows,
     costUsd: o.micros == null ? "unknown" : usd(o.micros),
     estimateUsd: usd(capMicros(e, r.provider)), basis: o.basis ?? e.basis,
-    outcome: o.outcome, status: o.status ?? null,
+    outcome: o.outcome, status: o.status ?? null, callId: o.callId,
     requestId: o.requestId ?? `local-${crypto.randomUUID()}`,
   };
+}
+
+/** What a call that went wrong cost, as far as can be told: a 5xx,
+ * a time-out, an abort or no answer is held at the worst case; a 4xx
+ * (turned away) at nothing. */
+function lost(e, r, status) {
+  const charged = status === undefined || status >= 500;
+  return charged ? { micros: capMicros(e, r.provider),
+    basis: "likely-full" } : { micros: null };
 }
 
 function append(dir, line) {
@@ -184,11 +211,17 @@ function append(dir, line) {
     `${JSON.stringify(line)}\n`);
 }
 
+/** The model a request names: in its path, or in its body. */
+const modelOf = (r) => /\/models\/([^/:]+)/.exec(r.path)?.[1]
+  ?? r.json?.model ?? "";
+
 const bodyOf = (init) => init?.body ?? undefined;
 
-function failed(err) {
-  const timedOut = /time(d)? ?out/i.test(`${err?.name} ${err?.message}`);
-  return { micros: null, outcome: timedOut ? "timeout" : "unknown" };
+function failed(err, e, r) {
+  const words = `${err?.name} ${err?.message}`;
+  const outcome = /abort/i.test(words) ? "aborted"
+    : /time(d)? ?out/i.test(words) ? "timeout" : "unknown";
+  return { ...lost(e, r), outcome };
 }
 
 /** `fetch`, with the paid calls metered. A call to any other address
@@ -198,16 +231,23 @@ export async function gatedFetch(url, init = {}) {
   const method = init.method ?? (url instanceof Request ? url.method
     : "GET");
   const r = readRequest(href, method, bodyOf(init));
-  if (!r || !isPaid(r)) return fetch(url, init);
+  if (!r) return fetch(url, init);
   const c = context();
+  const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
+    provider: r.provider, model: modelOf(r), body: bodyOf(init) });
+  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
+  if (!isPaid(r)) return fetch(url, init);
   const dir = folder(c);
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
+  const callId = crypto.randomUUID();
+  append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
+    callId, basis: "pending" }));
   let res;
   try { res = await fetch(url, init); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err), order }));
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
     throw err;
   }
   const buf = Buffer.from(await res.arrayBuffer());
@@ -215,8 +255,9 @@ export async function gatedFetch(url, init = {}) {
     .map(([k, v]) => [k.toLowerCase(), v]));
   const a = readAnswer(r, e, res.status, headers, buf);
   const good = res.status >= 200 && res.status < 300;
-  append(dir, toLine(c, r, e, { ...a, status: res.status, order,
-    outcome: good ? "ok" : "error", ...(good ? {} : { micros: null }) }));
+  append(dir, toLine(c, r, e, { ...a, status: res.status, order, callId,
+    outcome: good ? "ok" : "error",
+    ...(good ? {} : lost(e, r, res.status)) }));
   return new Response(buf, { status: res.status, headers: res.headers });
 }
 
@@ -229,4 +270,30 @@ export async function gatedHttp(r) {
   res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
   return { status: res.status, headers,
     body: new Uint8Array(await res.arrayBuffer()) };
+}
+
+/** A paid call that is not an HTTP request of ours (the Claude command
+ * line, which holds the credential itself): the same gateway as
+ * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
+ * the call and returns { costUsd, units?, requestId? }. The cap is
+ * checked on the estimate before `run`; the line is added whether the
+ * call worked or not, a failed one at cost "unknown". */
+export async function gatedCommand(spec, run) {
+  const c = context();
+  const dir = folder(c);
+  const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
+    micros: Math.round(spec.estimateUsd * 1e6) };
+  const r = { provider: spec.provider };
+  checkCap(c, dir, e, r.provider);
+  if (c.order) writeOrderId(dir, c.order);
+  const order = readOrderId(dir);
+  let a;
+  try { a = await run(); } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order }));
+    throw err;
+  }
+  append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
+    units: a.units, requestId: a.requestId, basis: "reported", order,
+    outcome: "ok", status: 200 }));
+  return a;
 }

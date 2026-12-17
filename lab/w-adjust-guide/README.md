@@ -85,14 +85,29 @@ and `.../run-adjust.mts <out>`.
 - Spend: guide run USD 0.28, chat run USD 0.10 (Agent SDK costs; the
   help pages were read through tools/web.mjs, which is free).
 
-## Open (out of scope here)
+## The route (apps/web)
 
-- The quote route and page for a change order, and who calls
-  `marketingChangeOrderQuote` (rate and pieces), are not built.
-- No web page or link for the client to pay a change order.
-- A sign-up order record has no field for a reference, so a change
-  order is tied to its payment by the order's id:
-  `marketingChangeOrderOrderId(job, n)` (`change-<job>-<n>`). The
-  order must also be unpaid-job-free (no job names it), made at or
-  after the quote, at the quoted price, and used once.
+`apps/web/src/server/job-change.ts`, reached from the client's job page
+(`client/job/[job]`, acts `adjustSay`, `quoteChange`, `payChange`,
+`startChange` in `data/mine-job.ts`): the chat after delivery; a change
+order opened by the chat is quoted at the OWNER's price
+(`MARKETING_CHANGE_ORDER_PRICE_FILS`; none set: "no price: the owner
+sets it" and the job waits, LEDGER 4mm); its sign-up order
+`change-<job>-<n>` is paid on the existing checkout path (`flow.pay`);
+`startChange` then pays the change order and opens the round.
+`tests/job-change.test.ts` drives all of it through `jobAct` with the
+scripted payment's call-back. The chat agent is `setAdjustAgent(...)` or
+the runner's account manager when `MARKETING_CHAT_MODEL` is set.
+
+## Open
+
+- The operator's own way to set or show the owner's price: only the
+  environment variable exists.
+- The Arabic of the new page strings (`me.job.adjust`, `me.job.change`,
+  `signup.checkout.tier.change`) is mine and has not passed the Arabic
+  gate (LEDGER 4me).
 - The make and review agents of a real change are not run live.
+- A sign-up order record has no field for a reference, so a change
+  order is tied to its payment by the order's id
+  (`marketingChangeOrderOrderId`), made after the quote, at the
+  quoted price, named by no job.

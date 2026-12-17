@@ -2,6 +2,9 @@
 // the Secrets port for one call (keys.ts) and the Gemini call goes
 // through the relay when one is set. Each call is bounded in time and
 // never repeated; a timeout is "money may have been taken".
+import {
+  hasArabicScript, isArabicCode, NO_ARABIC_TRANSCRIBER,
+} from "./arabic-guard";
 import { openKey } from "./keys";
 import { fetchHttp, withTimeout } from "./http";
 import { crossCheck, type Agreement } from "./stt-compare";
@@ -41,6 +44,11 @@ export async function speechToTextChecked(r: SttRun, audio: SttAudio,
   checkFailed?: string }> {
   const main = await speechToText(r, audio, o);
   if (!main.ok) return main;
+  // LEDGER 4mn: Arabic speech is never sent to Gemini for a check.
+  if (isArabicCode(o.language) || isArabicCode(main.transcript.language)
+    || (o.terms ?? []).some(hasArabicScript)) {
+    return { ...main, checkFailed: NO_ARABIC_TRANSCRIBER };
+  }
   let key = "";
   const pass = r.firstShot.consume(r.client, { provider: "google" });
   if (!pass.ok) return { ...main, checkFailed: pass.message };

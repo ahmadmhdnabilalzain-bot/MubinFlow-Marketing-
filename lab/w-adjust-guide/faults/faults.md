@@ -180,6 +180,54 @@ result with the fault: 1 failed | 27 passed (28)
 CAUGHT by:
 - tests/marketing/adjust-chat.test.ts > a change order opens a round only once it is paid (4ea) > a failed read refuses: the change orders, and the job's records
 
+## W1 no price set: the quote does not refuse
+
+file: apps/web/src/server/job-change.ts
+result with the fault: 1 failed | 9 passed (10)
+CAUGHT by:
+- tests/job-change.test.ts > a second change is a paid change order > with no owner price the quote refuses and the job waits
+
+## W2 a default price when the owner set none
+
+file: apps/web/src/server/job-change.ts
+result with the fault: 3 failed | 7 passed (10)
+CAUGHT by:
+- tests/job-change.test.ts > a second change is a paid change order > opens a change order, not a round, and waits for the owner's price
+- tests/job-change.test.ts > a second change is a paid change order > with no owner price the quote refuses and the job waits
+- tests/job-change.test.ts > a second change is a paid change order > with the owner's price it is quoted and its order is made
+
+## W3 the order is made at another price than the quote
+
+file: apps/web/src/server/job-change.ts
+result with the fault: 3 failed | 7 passed (10)
+CAUGHT by:
+- tests/job-change.test.ts > a second change is a paid change order > with the owner's price it is quoted and its order is made
+- tests/job-change.test.ts > a second change is a paid change order > pays through the checkout path (fake payment), then the round runs
+- tests/job-change.test.ts > a second change is a paid change order > the same payment starts no second round
+
+## W4 pay sends the client to another order
+
+file: apps/web/src/server/job-change.ts
+result with the fault: 2 failed | 8 passed (10)
+CAUGHT by:
+- tests/job-change.test.ts > a second change is a paid change order > pays through the checkout path (fake payment), then the round runs
+- tests/job-change.test.ts > a second change is a paid change order > the same payment starts no second round
+
+## W5 the route drops the payment link
+
+file: apps/web/src/server/data/mine-job.ts
+result with the fault: no tests
+CAUGHT by:
+- tests/job-change.test.ts [ tests/job-change.test.ts ]
+
+## W6 the chat of the page takes a change before a build
+
+file: packages/marketing/src/marketing/services/job-adjust.ts
+result with the fault: 2 failed | 8 passed (10)
+CAUGHT by:
+- tests/job-change.test.ts > the adjustment chat on the job page > refuses before there is a build
+- tests/job-change.test.ts > the adjustment chat on the job page > takes a request, says it back, records it on confirm
+
 ## G1 no task opens when the guide is refused
 
 file: packages/domain-connect/src/guide-task.ts
@@ -264,3 +312,7 @@ CAUGHT by:
 ## Without any fault: packages/domain-connect/tests/guide-build.test.ts
 
 15 passed (15)
+
+## Without any fault: apps/web/tests/job-change.test.ts
+
+10 passed (10)

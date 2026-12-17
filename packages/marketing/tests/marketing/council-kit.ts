@@ -9,7 +9,8 @@ import {
 
 let distinctCalls = 0;
 /** Starts the count of the judge's calls again, for a test. */
-export const resetJudge = () => { distinctCalls = 0; };
+export const resetJudge = () => { distinctCalls = 0; refillCalls = 0; };
+let refillCalls = 0;
 
 export const REF_MARK = "REFERENCE-ITEM";
 const SCREENS = ["home", "plan", "figures", "orders", "invoice", "tiers"];
@@ -52,12 +53,14 @@ export const input: MarketingCouncilInput = {
 export type Script = {
   vendor?: string; backs?: (labels: string[]) => string[];
   bench?: "council" | "reference" | "tie"; ms?: number;
-  fail?: "draft" | "review"; headline?: (n: number) => string;
+  fail?: "draft" | "review"; headline?: (n: number) => string | undefined;
   costUsd?: number; hang?: boolean; tick?: () => void;
   same?: (call: number) => number[][];
   /** On a family brief: the concepts (1 to 5) the judge says are out
    * of scope, by call. */
   outOfScope?: (call: number) => number[];
+  /** The refill drafts (R1, R2...) this member backs; the rest it rejects. */
+  refillBacks?: (labels: string[]) => string[];
   noCore?: boolean; logo?: string; palette?: string[]; screens?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
@@ -76,24 +79,24 @@ const IDX: Record<string, number> = { alpha: 0, beta: 1, gamma: 2 };
 const slot = (id: string) => IDX[id] ?? id.length;
 
 const concept = (id: string, n: number, s: Script,
-  mine: string[] = [], pools: string[][] = []) => ({
+  mine: string[] = [], pools: string[][] = [], at = n) => ({
   headline: s.headline?.(n) ?? `Headline of ${id} ${n}`,
   message: `Message ${id}${n}a ${id}${n}b`,
   leadBelief: `Belief ${id}${n}a ${id}${n}b`,
   centralIdea: `Idea ${id}${n}a ${id}${n}b`,
   layout: ["hero", `story ${id} ${n}`, "work", "contact"],
   logo: s.logo ?? "logo.svg",
-  palette: s.palette ?? ["0A0A0A", `${(n * 17 + id.length * 31).toString(16)
-    .padStart(2, "0").toUpperCase()}8844`],
+  palette: s.palette ?? ["0A0A0A", `${((n * 17 + id.length * 31) % 256)
+    .toString(16).padStart(2, "0").toUpperCase()}8844`],
   lookAndFeel: `Look ${id} ${n}`, type: { families: `Type ${id}`,
     scale: "Large" },
   heroTreatment: `Hero ${id} ${n}`,
   suite: { live: ["Marketing", "Insurance Brokers"], coming: ["Legal"],
     how: "As a row" },
   productAndWork: "Real screens shown", motion: "Slow scroll",
-  statement: mine[n - 1] ?? `S${((slot(id) * 2 + n) % 5) + 1}`,
+  statement: mine[at - 1] ?? `S${((slot(id) * 2 + n) % 5) + 1}`,
   shows: "product" as const,
-  screenIds: s.screens ?? pools[n - 1]?.slice(0, 1)
+  screenIds: s.screens ?? pools[at - 1]?.slice(0, 1)
     ?? [SCREENS[(slot(id) * 2 + n) % 6]!], sampleLabelled: true,
   pagePicturePrompt: `A whole page ${id} ${n}`,
   cites: s.cites ?? ["L1", "G1"] });
@@ -128,9 +131,24 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     sector: `sector ${id}`, attractive: `attractive ${id}`,
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : core.hash.slice(0, 16) });
+  if (a.phase === "draft" && a.prompt.includes("Refill round")) {
+    const no = 11 + 10 * refillCalls++;
+    return JSON.stringify({ concepts: given(a.prompt).map((_, k) =>
+      concept(id, no + k, s, given(a.prompt), dealtScreens(a.prompt),
+        k + 1)) });
+  }
   if (a.phase === "draft") return JSON.stringify({ concepts:
     [1, 2].map((n) => concept(id, n, s, given(a.prompt),
       dealtScreens(a.prompt))) });
+  if (a.phase === "review" && a.prompt.includes("Refill review")) {
+    const from = a.prompt.indexOf("[DATA refill drafts");
+    const all = [...new Set([...a.prompt.slice(from, a.prompt.indexOf(
+      "[END DATA]", from)).matchAll(/"label": "(R\d+)"/g)]
+      .map((m) => m[1]!))];
+    const yes = (s.refillBacks ?? ((x) => x))(all);
+    return JSON.stringify({ verdicts: all.map((label) => ({ label,
+      backs: yes.includes(label), why: "scripted" })) });
+  }
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),

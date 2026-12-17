@@ -60,7 +60,8 @@ brand's positioning before showing options.
    contrast). Done when each reads as the right word at 10 mm.
 3. Draw the joins first, then the dots. Keep the dot count and position the
    language requires: a moved or missing dot turns one letter into another (for
-   example beh, teh and theh differ only by dots). Done when a Gemini read-back
+   example beh, teh and theh differ only by dots). Done when a Claude Opus
+   read-back
    of the export (the transcript must match the approved text letter by letter)
    without context.
 4. Digitise with as few nodes as the curve allows. Done when a heavy
@@ -142,7 +143,8 @@ customised. Arabic: رمل ("sand"), three letters with no dots, which makes dot
 non-issue and the joins everything. Draw the raa and lam as the strongest
 strokes; keep the meem closed at 24 px by opening its counter 10 per cent in the
 small cut. Lockup: align the Arabic baseline to the Latin baseline and set the
-lam to the Latin cap height [judgment]. Record the licence line and the Gemini
+lam to the Latin cap height [judgment]. Record the licence line and the Claude
+Opus
 read-back.
 
 Sahaab Skin Clinic: سحاب ("clouds") carries a single dot under the
@@ -152,7 +154,8 @@ beh. Dots at 8 mm print must stay at least as large as a pencil point
 ## Failure modes
 
 - A wordmark that reads correctly to the designer and as another word in Arabic.
-  Detection: a Gemini read-back of the export (the transcript must match the
+  Detection: a Claude Opus read-back of the export (the transcript must match
+  the
   approved text letter by letter), and the attested-usage check on the word.
 - A heavy weight that closes dots. Detection: print at 8 mm.
 - Latin and Arabic with equal size values that do not look equal.

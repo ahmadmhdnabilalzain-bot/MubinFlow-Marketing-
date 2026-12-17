@@ -17,7 +17,8 @@ const URL_G = "https://mf-gemini-relay.mubinflow.workers.dev/"
 const real = globalThis.fetch;
 let root, dir, sent;
 const call = () => gatedFetch(URL_G, { method: "POST",
-  body: JSON.stringify({ contents: [{ parts: [{ text: "hi" }] }] }) });
+  body: JSON.stringify({ contents: [{ parts: [{ text: "hi" }] }],
+    generationConfig: { maxOutputTokens: 1000 } }) });
 const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
   role: "creative-director", root, ...over }, fn);
 

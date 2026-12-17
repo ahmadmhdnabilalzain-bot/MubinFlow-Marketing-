@@ -13,7 +13,8 @@ const URL_G = "https://mf-gemini-relay.mubinflow.workers.dev/"
   + "gemini-4-carbon:generateContent";
 const real = globalThis.fetch;
 let root, dir, sent;
-const call = (body = { contents: [{ parts: [{ text: "hello" }] }] }) =>
+const call = (body = { contents: [{ parts: [{ text: "hello" }] }],
+  generationConfig: { maxOutputTokens: 2000 } }) =>
   gatedFetch(URL_G, { method: "POST", body: JSON.stringify(body) });
 const as = (fn, over = {}) => withUsage({ job: "INT-test", step: "review",
   role: "creative-director", root, ...over }, fn);
@@ -59,7 +60,7 @@ test("a paid call is recorded with its units and cost", async () => {
   assert.match(l.at, /\+04:00$/);
 });
 
-test("a failed call is recorded with cost unknown", async () => {
+test("a 4xx call is recorded with cost unknown", async () => {
   globalThis.fetch = async () => new Response("{}", { status: 404 });
   await as(call);
   const [l] = readUsage(dir);
@@ -73,10 +74,18 @@ test("a call that gets no answer is recorded, then thrown", async () => {
   await assert.rejects(as(call), /timed out/);
   const [l] = readUsage(dir);
   assert.equal(l.outcome, "timeout");
-  assert.equal(l.costUsd, "unknown");
+  // held at the full likely cost: prompt plus the whole output limit
+  assert.equal(l.costUsd, (2 * 4 + 2000 * 20) / 1e6);
+  assert.equal(l.basis, "likely-full");
   globalThis.fetch = async () => { throw new Error("reset"); };
   await assert.rejects(as(call), /reset/);
   assert.equal(readUsage(dir)[1].outcome, "unknown");
+  globalThis.fetch = async () => {
+    throw Object.assign(new Error("x"), { name: "AbortError" });
+  };
+  await assert.rejects(as(call));
+  assert.equal(readUsage(dir)[2].outcome, "aborted");
+  assert.equal(readUsage(dir)[2].costUsd, l.costUsd);
 });
 
 test("a call over the cap is refused; unknown cost is held", async () => {
@@ -124,7 +133,9 @@ test("the usage file only grows", async () => {
   await as(call);
   const after = fs.readFileSync(path.join(dir, "usage.jsonl"), "utf8");
   assert.ok(after.startsWith(before));
-  assert.equal(after.split("\n").filter(Boolean).length, 2);
+  // a pending line and its answer line for each of the two calls
+  assert.equal(after.split("\n").filter(Boolean).length, 4);
+  assert.equal(readUsage(dir).length, 2);
 });
 
 test("cached prompt tokens are priced at the cached row (4ly)", async () => {

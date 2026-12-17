@@ -41,7 +41,7 @@ silent; the sheet always wins.
   welcome, a long Gulf sentence from a brand reads as acting.
 - **Voice-over and radio**: the hardest. Text cannot show how a Gulf
   line sounds; return `unsure`; the voice step of the attested-usage
-  check (Gemini transcript and accent rating) is the hearing.
+  check (Scribe transcript; accent not verified) is the hearing.
 - **Paid ad headline**: white dialect; Gulf only with a persona
   on the brand sheet, because an ad speaks for the brand to strangers.
 

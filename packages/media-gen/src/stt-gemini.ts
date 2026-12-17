@@ -14,6 +14,9 @@
 import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
+import {
+  isArabicCode, NO_ARABIC_TRANSCRIBER, refuseArabic,
+} from "./arabic-guard";
 import { GOOGLE_BASE } from "./google-common";
 import { priceOf } from "./prices";
 import {
@@ -71,6 +74,9 @@ export function geminiWords(raw: unknown[]): SttWord[] | null {
 export async function geminiTranscribe(c: SttContext, audio: SttAudio,
   o: SttOptions = {}): Promise<SttResult> {
   const model = GEMINI_STT_MODEL;
+  if (isArabicCode(o.language)) return refuse(NO_ARABIC_TRANSCRIBER);
+  const ar = refuseArabic("a Gemini transcript", ...(o.terms ?? []));
+  if (ar) return ar;
   if (audio.bytes.length === 0) return refuse("the audio is empty");
   const data = Buffer.from(audio.bytes).toString("base64");
   if (data.length > REQUEST_LIMIT - 8192) return refuse(

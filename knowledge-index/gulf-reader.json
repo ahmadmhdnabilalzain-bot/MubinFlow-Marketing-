@@ -250,18 +250,18 @@
   ]},
   {"file":
    "attested-usage.md",
-   "hash":"10a171b1d1",
+   "hash":"ad5e759666",
    "tags":[
    "line","read","source","word","attested","dated","plain","attestation"
   ],"sections":[
    [1,1,"The attested-usage check"],
    [12,2,"The seven steps"],
-   [41,2,"What counts as a source"],
-   [55,2,"Reading the result"],
-   [67,2,"A small panel of people is a signal, not a source"],
-   [79,2,"Limits to state"],
-   [87,2,"Choosing how much attestation a line needs"],
-   [103,2,"Traps and a worked case"]
+   [42,2,"What counts as a source"],
+   [56,2,"Reading the result"],
+   [68,2,"A small panel of people is a signal, not a source"],
+   [80,2,"Limits to state"],
+   [88,2,"Choosing how much attestation a line needs"],
+   [104,2,"Traps and a worked case"]
   ]},
   {"file":
    "dialect-markers-by-country.md",
@@ -377,7 +377,7 @@
   ]},
   {"file":
    "register-by-audience-and-channel.md",
-   "hash":"135df33216",
+   "hash":"84b783df5d",
    "tags":[
    "read","dialect","reader","line","gulf","emirati","register","sheet"
   ],"sections":[
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "panel-and-split-verdicts.md",
-   "hash":"5e078800a1",
+   "hash":"0546466b29",
    "tags":[
    "line","readers","check","rung","split","read","word","panels"
   ],"sections":[
@@ -859,9 +859,9 @@
  {"dir":"templates","files":[
   {"file":
    "review-attested-usage-sheet.md",
-   "hash":"0466d9459e",
+   "hash":"d381864dab",
    "tags":[
-   "lines","piece","check","date","sheet","attested-usage","gemini",
+   "lines","piece","check","date","sheet","attested-usage","claude",
    "items"
   ],"sections":[
    [1,1,"Template: attested-usage sheet"]

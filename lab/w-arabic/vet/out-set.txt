@@ -1,0 +1,112 @@
+
+== rules ran=true 
+caught 10/29 {"hamza":[0,7],"ta-marbuta":[0,5],"agreement":[0,6],"dialect":[5,6],"punct":[5,5]}
+false alarms 0 on 41 good lines
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: hamza: اذا ظهرت رسالة خطأ فأخبرنا.
+  missed: hamza: سنرسل اليك رابط التأكيد.
+  missed: hamza: هذا السوال شائع بين العملاء.
+  missed: hamza: مسؤل الحساب سيتواصل معك.
+  missed: hamza: انت من يختار التصميم.
+  missed: hamza: إبدأ من لوحة التحكم.
+  missed: ta-marbuta: هذه الصفحه جاهزه للنشر.
+  missed: ta-marbuta: أرسلنا لك رساله تأكيد.
+  missed: ta-marbuta: اختر الخدمه المناسبه لشركتك.
+  missed: ta-marbuta: تمت العمليه بنجاح.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: الصفحات الجديدة جاهز للنشر.
+  missed: agreement: هذا الخطوة سهلة.
+  missed: agreement: الرسالة الجديد وصلت إلى بريدك.
+  missed: agreement: هذا السجلان مطلوبان.
+  missed: agreement: أضفنا ثلاث سجلات جديدة.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: هذا زين مرة.
+
+== hunspell ran=true 
+caught 11/29 {"hamza":[5,7],"ta-marbuta":[4,5],"agreement":[0,6],"dialect":[2,6],"punct":[0,5]}
+false alarms 0 on 41 good lines
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: hamza: انت من يختار التصميم.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: الصفحات الجديدة جاهز للنشر.
+  missed: agreement: هذا الخطوة سهلة.
+  missed: agreement: الرسالة الجديد وصلت إلى بريدك.
+  missed: agreement: هذا السجلان مطلوبان.
+  missed: agreement: أضفنا ثلاث سجلات جديدة.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: شو تبي تسوي الحين؟
+  missed: dialect: أبغى أشوف الموقع الحين.
+  missed: dialect: وش تحتاج من المساعدة؟
+  missed: dialect: هذا زين مرة.
+  missed: punct: أضف السجل, ثم احفظ.
+  missed: punct: هل تم الحفظ?
+  missed: punct: أدخل القيمة; ثم اختر حفظ.
+  missed: punct: انتظر ساعة , ثم أخبرنا.
+  missed: punct: اختر "حفظ" ثم اخرج.
+
+== languagetool ran=true 
+caught 14/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[2,6],"dialect":[2,6],"punct":[0,5]}
+false alarms 0 on 41 good lines
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: الرسالة الجديد وصلت إلى بريدك.
+  missed: agreement: هذا السجلان مطلوبان.
+  missed: agreement: أضفنا ثلاث سجلات جديدة.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: شو تبي تسوي الحين؟
+  missed: dialect: أبغى أشوف الموقع الحين.
+  missed: dialect: وش تحتاج من المساعدة؟
+  missed: dialect: هذا زين مرة.
+  missed: punct: أضف السجل, ثم احفظ.
+  missed: punct: هل تم الحفظ?
+  missed: punct: أدخل القيمة; ثم اختر حفظ.
+  missed: punct: انتظر ساعة , ثم أخبرنا.
+  missed: punct: اختر "حفظ" ثم اخرج.
+
+== camel ran=true 
+caught 16/29 {"hamza":[4,7],"ta-marbuta":[4,5],"agreement":[4,6],"dialect":[4,6],"punct":[0,5]}
+false alarms 0 on 41 good lines
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: hamza: سنرسل اليك رابط التأكيد.
+  missed: hamza: انت من يختار التصميم.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: الصفحات الجديدة جاهز للنشر.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: أبغى أشوف الموقع الحين.
+  missed: dialect: هذا زين مرة.
+  missed: punct: أضف السجل, ثم احفظ.
+  missed: punct: هل تم الحفظ?
+  missed: punct: أدخل القيمة; ثم اختر حفظ.
+  missed: punct: انتظر ساعة , ثم أخبرنا.
+  missed: punct: اختر "حفظ" ثم اخرج.
+
+== camel+dialect-model ran=true 
+caught 21/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[4,6],"dialect":[6,6],"punct":[1,5]}
+false alarms 11 on 41 good lines
+  alarm: هذا السؤال شائع بين العملاء. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: مسؤول الحساب سيتواصل معك. -> dialect: reads as Levant Arabic, not Modern Standard Arabic
+  alarm: أرسلنا لك رسالة تأكيد. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: اختر الخدمة المناسبة لشركتك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: على العميل حفظ السجل. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: هذه الخطوة سهلة. -> dialect: reads as Gulf of Aden Arabic, not Modern Standard Arabic
+  alarm: الرسالة الجديدة وصلت إلى بريدك. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: هذا جيد جدا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: أدخل القيمة؛ ثم اختر حفظ. -> dialect: reads as Nile Basin Arabic, not Modern Standard Arabic
+  alarm: انتظر ساعة، ثم أخبرنا. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  alarm: يرجى مراجعة المسودة قبل النشر. -> dialect: reads as Gulf Arabic, not Modern Standard Arabic
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: الصفحات الجديدة جاهز للنشر.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: punct: أضف السجل, ثم احفظ.
+  missed: punct: هل تم الحفظ?
+  missed: punct: انتظر ساعة , ثم أخبرنا.
+  missed: punct: اختر "حفظ" ثم اخرج.
+
+== all together ran=true 
+caught 25/29 {"hamza":[6,7],"ta-marbuta":[4,5],"agreement":[5,6],"dialect":[5,6],"punct":[5,5]}
+false alarms 0 on 41 good lines
+  missed: hamza: اضف السجل ثم احفظ التغيير.
+  missed: ta-marbuta: علي العميل حفظ السجل.
+  missed: agreement: وصلوا الرسائل إلى العملاء.
+  missed: dialect: هذا زين مرة.

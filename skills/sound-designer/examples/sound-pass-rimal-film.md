@@ -95,7 +95,8 @@ Proof: LIC-music-a-2027.
 - Muted check: from the captions and frames the message reads "one
   batch, roasted today, try the first bag", equal to the story sentence.
 - notHeard: the voice on a phone speaker and in earphones; the Arabic reading
-  beyond Gemini's transcript and the attested-usage sheet; the cup contact E3 on
+  beyond the Scribe transcript and the attested-usage sheet; the cup contact E3
+  on
   a phone; the music against the brief. Not heard by anyone at this version.
 
 ## Stems

@@ -96,6 +96,9 @@ describe("the Gemini session", () => {
     expect(g.seen[0]!.body.system_instruction.parts[0].text).toBe("SYS");
     expect(g.seen[0]!.body.tools[0].function_declarations[0].name)
       .toBe("look");
+    // the meter holds the cap against this limit: it is always set
+    expect(g.seen[0]!.body.generationConfig.maxOutputTokens)
+      .toBeGreaterThan(0);
     const back = g.seen[1]!.body.contents;
     expect(back.map((c: { role: string }) => c.role))
       .toEqual(["user", "model", "user"]);

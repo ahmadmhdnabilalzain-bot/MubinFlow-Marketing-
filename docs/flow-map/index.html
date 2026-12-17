@@ -82,10 +82,10 @@ summary.bad{color:var(--bad)}
 <body>
 <main>
 <h1>Website job flow</h1>
-<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 13 of 15 steps proven by code and
+<p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 14 of 15 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 13 elements are red.</p>
+loops; pills are approvals. 10 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5388" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -197,11 +197,10 @@ marker-end="url(#arrow-ok)"/>
 <path class="edge no ok" d="M825,4968 V5093" marker-end="url(#arrow-ok)"/>
 <text x="833" y="4984" class="l ok" text-anchor="start">no: free round
 used</text>
-<path class="edge loop bad" d="M700,5130 H685 V4715.5 H500"
-marker-end="url(#arrow-bad)"/>
-<text x="681" y="4916.75" class="l bad" text-anchor="end">round done
-after</text>
-<text x="681" y="4928.75" class="l bad" text-anchor="end">payment</text>
+<path class="edge loop ok" d="M700,5130 H685 V4715.5 H500"
+marker-end="url(#arrow-ok)"/>
+<text x="681" y="4916.75" class="l ok" text-anchor="end">round done after</text>
+<text x="681" y="4928.75" class="l ok" text-anchor="end">payment</text>
 <path class="edge no ok" d="M375,4765 V4825" marker-end="url(#arrow-ok)"/>
 <text x="383" y="4781" class="l ok" text-anchor="start">no: final version
 agreed</text>
@@ -617,15 +616,15 @@ client</text>
 <text x="825" y="4932" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-corder">
-<rect class="shape bad" x="700" y="5093" width="250" height="74" rx="8"/>
+<rect class="shape ok" x="700" y="5093" width="250" height="74" rx="8"/>
 <text x="825" y="5112" class="t" text-anchor="middle">Change order: quote,
 client</text>
 <text x="825" y="5128" class="t" text-anchor="middle">pays, then the
 round</text>
 <text x="825" y="5142" class="s" text-anchor="middle">web-developer
 (sonnet-5-5)</text>
-<text x="825" y="5159" class="p bad" text-anchor="middle">missing:
-change-order</text>
+<text x="825" y="5159" class="p ok" text-anchor="middle">proof: 1 requirement
+proven</text>
 </g>
 <g id="n-floor2">
 <polygon class="shape ok" points="375,4825 500,4929 375,5033 250,4929"/>
@@ -645,13 +644,13 @@ claude-sonnet-web</text>
 <text x="375" y="4997" class="p ok" text-anchor="middle">proven (2)</text>
 </g>
 <g id="n-adjust">
-<rect class="shape bad" x="700" y="4622" width="250" height="58" rx="8"/>
+<rect class="shape ok" x="700" y="4622" width="250" height="58" rx="8"/>
 <text x="825" y="4641" class="t" text-anchor="middle">Adjustment through the
 chat</text>
 <text x="825" y="4655" class="s" text-anchor="middle">web-developer
 (sonnet-5-5), client</text>
-<text x="825" y="4672" class="p bad" text-anchor="middle">missing:
-adjust-chat</text>
+<text x="825" y="4672" class="p ok" text-anchor="middle">proof: 2 requirements
+proven</text>
 </g>
 <g id="n-live">
 <rect class="shape ok" x="250" y="5093" width="250" height="110" rx="8"/>
@@ -1553,19 +1552,11 @@ chat routes to a change order<br>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Change order: quote, client pays, then the round
-&mdash; missing</summary>
+<summary class="">step: Change order: quote, client pays, then the round &mdash;
+proven</summary>
 <ul>
-<li class="no">4ea, 4ml, 4mm: past the free round a change order is opened,
-quoted, paid and then worked; its price is the owner's and open &mdash; past the
-free round a change order is opened, quoted, paid and then worked; its price is
-the owner's and open:
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderQuote: no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderPaid: no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderRound: no code of the flow calls it, only tests<br>
+<li class="ok">4ea, 4ml, 4mm: past the free round a change order is opened,
+quoted, paid and then worked; its price is the owner's and open<br>
 <code>packages/marketing/src/marketing/services/job-change-order.ts</code>
 <br>
 <code>export: marketingChangeOrderOpen</code>
@@ -1615,7 +1606,7 @@ floor verdict of that very build<br>
 </ul>
 </details>
 <details>
-<summary class="bad">step: Adjustment through the chat &mdash; partial</summary>
+<summary class="">step: Adjustment through the chat &mdash; proven</summary>
 <ul>
 <li class="ok">4lo: each adjustment round is asked and done on a record<br>
 <code>packages/marketing/src/marketing/services/job-launch.ts</code>
@@ -1624,11 +1615,8 @@ floor verdict of that very build<br>
 <br>
 <code>test: packages/marketing/tests/marketing/job-launch.test.ts</code>
 </li>
-<li class="no">4lo: the client asks in the chat; the request is said back,
-confirmed, made by the maker and reviewed &mdash; the client asks in the chat;
-the request is said back, confirmed, made by the maker and reviewed:
-packages/marketing/src/marketing/services/adjust-chat.ts marketingAdjustChat: no
-code of the flow calls it, only tests<br>
+<li class="ok">4lo: the client asks in the chat; the request is said back,
+confirmed, made by the maker and reviewed<br>
 <code>packages/marketing/src/marketing/services/adjust-chat.ts</code>
 <br>
 <code>export: marketingAdjustChat</code>
@@ -2169,19 +2157,11 @@ chat routes to a change order<br>
 </ul>
 </details>
 <details>
-<summary class="bad">loop: corder to changes: round done after payment &mdash;
-missing</summary>
+<summary class="">loop: corder to changes: round done after payment &mdash;
+proven</summary>
 <ul>
-<li class="no">4ea, 4ml, 4mm: past the free round a change order is opened,
-quoted, paid and then worked; its price is the owner's and open &mdash; past the
-free round a change order is opened, quoted, paid and then worked; its price is
-the owner's and open:
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderQuote: no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderPaid: no code of the flow calls it, only tests;
-packages/marketing/src/marketing/services/job-change-order.ts
-marketingChangeOrderRound: no code of the flow calls it, only tests<br>
+<li class="ok">4ea, 4ml, 4mm: past the free round a change order is opened,
+quoted, paid and then worked; its price is the owner's and open<br>
 <code>packages/marketing/src/marketing/services/job-change-order.ts</code>
 <br>
 <code>export: marketingChangeOrderOpen</code>
@@ -2934,10 +2914,10 @@ aria-hidden="true">
 <path d="M10 0v16M4 10l6 8 6-8" fill="none" stroke="currentColor"
 stroke-width="2"/>
 </svg>
-<section class="lane partial">
+<section class="lane proven">
 <h2>
 <span class="n">14</span>Minor adjustments asked in the chat<span class="badge
-partial">partial</span>
+proven">proven</span>
 </h2>
 <div class="client">client: the fixes, in the chat</div>
 <div class="cols">
@@ -2948,11 +2928,11 @@ partial">partial</span>
 <code>packages/marketing/src/marketing/services/job-launch.ts
 marketingAskAdjustment</code>
 </li>
-<li class="no">4lo: the client asks in the chat; the request is said back,
-confirmed, made by the maker and reviewed &mdash; the client asks in the chat;
-the request is said back, confirmed, made by the maker and reviewed:
-packages/marketing/src/marketing/services/adjust-chat.ts marketingAdjustChat: no
-code of the flow calls it, only tests</li>
+<li class="ok">4lo: the client asks in the chat; the request is said back,
+confirmed, made by the maker and reviewed<br>
+<code>packages/marketing/src/marketing/services/adjust-chat.ts
+marketingAdjustChat</code>
+</li>
 </ul>
 </div>
 <div>
@@ -3029,7 +3009,7 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (16)</h2>
+<h2>Gaps the code reports (15)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
@@ -3042,10 +3022,6 @@ step loop; only static checks apply</li>
 <li class="no">hosting: 4lo: marketingConnectNext (hosting-next.ts) is called by
 the web job page but no test names it; connectPath is called by nothing; so the
 connection path is not proven by a test</li>
-<li class="no">adjustments: the client asks in the chat; the request is said
-back, confirmed, made by the maker and reviewed:
-packages/marketing/src/marketing/services/adjust-chat.ts marketingAdjustChat: no
-code of the flow calls it, only tests</li>
 <li class="no">live-deploy: tools/visual-flow.mjs does not run this step through
 the step loop; only static checks apply</li>
 <li class="no">document-shapes: a role loads skills/document-shapes, which

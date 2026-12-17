@@ -20,7 +20,7 @@ export const GUIDE_GODADDY: Guide = {
     { id: "pick-domain", source: 0, screen: "Domain list with {domain} "
       + "selected (Domain Settings page)",
     text: { en: "Select {domain} to open its Domain Settings page.",
-      ar: "اختر {domain} لفتح صفحة إعدادات النطاق (Domain Settings)." } },
+      ar: "اختر {domain} لفتح صفحة «Domain Settings»." } },
     { id: "open-dns", source: 0, screen: "Domain Settings with the DNS "
       + "tab selected",
     text: { en: "Select DNS to see your DNS records.",
@@ -30,15 +30,15 @@ export const GUIDE_GODADDY: Guide = {
     text: { en: "Select Add New Record, then choose {type} from the Type "
       + "menu. Name: {name}. Value: {value}. TTL: leave the default "
       + "(1 hour). Select Save.",
-    ar: "اختر «Add New Record» ثم اختر {type} من قائمة النوع. "
-      + "الاسم: {name}. القيمة: {value}. TTL: اترك القيمة الافتراضية "
-      + "(ساعة واحدة). ثم اختر «Save»." } },
+    ar: "اختر «Add New Record» ثم اختر {type} من القائمة «Type». «Name»: "
+      + "{name}. «Value»: {value}. «TTL»: اترك القيمة الافتراضية (ساعة "
+      + "واحدة). ثم اختر «Save»." } },
     { id: "verify", source: 0, screen: "The verification code prompt "
       + "(shown only when Domain Protection is on)",
     text: { en: "If GoDaddy asks for a code (Domain Protection), enter "
       + "the code it sends you, then save again.",
-    ar: "إذا طلبت جودادي رمز تحقق (بسبب Domain Protection) فأدخل "
-      + "الرمز الذي ترسله لك ثم احفظ مرة أخرى." } },
+    ar: "إذا طلبت جودادي رمز تحقق (بسبب «Domain Protection») فأدخل الرمز "
+      + "الذي ترسله لك ثم احفظ مرة أخرى." } },
     { id: "tell-us", source: 0, screen: "None needed (a message in our "
       + "chat)",
     text: { en: "Most changes work within an hour but can take up to 48 "

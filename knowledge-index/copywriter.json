@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c993a94465",
+   "hash":"8f245a0958",
    "tags":[
    "frameworks","read","playbooks","examples","copy","arabic","claims",
    "checks"
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "localisation-transcreation.md",
-   "hash":"360257c540",
+   "hash":"d2e1310281",
    "tags":[
    "arabic","english","translation","read","first","brief","check",
    "cultural"
@@ -989,8 +989,8 @@
    [56,2,"Worked mini-example"],
    [66,2,"Tone-posture and category check"],
    [80,2,"Quality gate"],
-   [88,2,"Failure modes"],
-   [95,2,"When results are bad"]
+   [89,2,"Failure modes"],
+   [96,2,"When results are bad"]
   ]},
   {"file":
    "machine-text-marks.md",

@@ -174,3 +174,20 @@ test('an accepted run is still refused by the flow\'s own gates',
     assert.equal(process.exitCode, 1);
     process.exitCode = 0;
   });
+
+test('an order the record step would refuse is refused before any '
+  + 'paid call', async () => {
+  // an order with no business read is refused by the record step: the
+  // order alone decides it, so no member may be asked
+  const f = openOrder('early', {}, true);
+  let asked = 0;
+  const counting = three().map((m) => ({ ...m, async ask(a) {
+    asked += 1; return m.ask(a); } }));
+  process.exitCode = 0;
+  await councilCommand(f, { 'job-number': 'C-0001-J001' },
+    deps({ members: counting }));
+  assert.equal(asked, 0);
+  assert.equal(process.exitCode, 1);
+  assert.deepEqual(read(f).records, []);
+  process.exitCode = 0;
+});

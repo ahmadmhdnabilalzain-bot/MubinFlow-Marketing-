@@ -30,6 +30,8 @@ export const MARKETING_COUNCIL_BACKS = 6;
 /** Each member drafts two. */
 export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
 export const MARKETING_COUNCIL_DRAFTS_MAX = 2;
+/** Refill rounds a run may hold when the bans leave fewer than five. */
+export const MARKETING_COUNCIL_REFILLS_MAX = 2;
 
 const Slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 const Line = marketingData(200);
@@ -197,6 +199,15 @@ export const MarketingCouncilDistinct = z.strictObject({
 export type MarketingCouncilDistinct =
   z.infer<typeof MarketingCouncilDistinct>;
 
+/** A refill round (the backed drafts left fewer than five): the seats
+ * asked for replacements, the ids that held the fixed facts, and the
+ * text of what they were told not to reuse. Refills had no review. */
+export const MarketingCouncilRefill = z.strictObject({
+  round: z.number().int().min(1).max(MARKETING_COUNCIL_REFILLS_MAX),
+  asked: z.array(Slug).min(1), drafts: z.array(Slug), avoid: Long,
+});
+export type MarketingCouncilRefill = z.infer<typeof MarketingCouncilRefill>;
+
 /** A member as it sat: its vendor, its model, its time and cost. */
 export const MarketingCouncilSeat = z.strictObject({
   id: Slug, vendor: marketingData(40), model: marketingData(80),
@@ -229,6 +240,8 @@ export const MarketingCouncilRun = z.strictObject({
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
   distinct: MarketingCouncilDistinct.optional(),
+  refills: z.array(MarketingCouncilRefill).max(
+    MARKETING_COUNCIL_REFILLS_MAX).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
   limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),

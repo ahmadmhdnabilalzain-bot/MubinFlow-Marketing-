@@ -1,0 +1,49 @@
+common: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/common.json
+plain: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/plain.json
+cloudflare: APPROVED, 2 round(s), 2 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/cloudflare.json
+  cloudflare.open-dns
+    was: اختر {domain} ثم افتح صفحة سجلات DNS (DNS Records).
+    now: اختر {domain} ثم افتح صفحة «DNS Records».
+  cloudflare.add-record
+    was: اختر «Add record». النوع: {type}. الاسم: {name}. القيمة: {value}. حالة الوكيل: DNS only (السحابة الرمادية). اترك TTL كما هو. ثم اختر «Save».
+    now: اختر «Add record». «Type»: {type}. «Name»: {name}. «Value»: {value}. «Proxy status»: «DNS only» (السحابة الرمادية). اترك «TTL» كما هو. ثم اختر «Save».
+  applied cloudflare.open-dns in guide-cloudflare.ts
+  applied cloudflare.add-record in guide-cloudflare.ts
+godaddy: APPROVED, 2 round(s), 2 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/godaddy.json
+  godaddy.pick-domain
+    was: اختر {domain} لفتح صفحة إعدادات النطاق (Domain Settings).
+    now: اختر {domain} لفتح صفحة «Domain Settings».
+  godaddy.add-record
+    was: اختر «Add New Record» ثم اختر {type} من قائمة النوع. الاسم: {name}. القيمة: {value}. TTL: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+    now: اختر «Add New Record» ثم اختر {type} من القائمة «Type». «Name»: {name}. «Value»: {value}. «TTL»: اترك القيمة الافتراضية (ساعة واحدة). ثم اختر «Save».
+  applied godaddy.pick-domain in guide-godaddy.ts
+  applied godaddy.add-record in guide-godaddy.ts
+tasjeel: APPROVED, 2 round(s), 1 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel.json
+  tasjeel.add-record
+    was: في الصف الفارغ أسفل الصفحة: الاسم: {name}. النوع: {type}. القيمة: {value}.
+    now: في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: {type}. «Value»: {value}.
+  applied tasjeel.add-record in guide-tasjeel.ts
+tasjeel-cpanel: HELD, 1 round(s), 1 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel-cpanel.json
+  tasjeel-cpanel.add-record
+    was: اضغط «+ Add Record». النوع: {type}. الاسم: {name}. القيمة: {value}. ثم اضغط «Add Record».
+    now: اضغط «+ Add Record». «Type»: {type}. «Name»: {name}. «Value»: {value}. ثم اضغط «Add Record».
+  held: the second-reviewer seat did not answer: node exited 1: (node:8773) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Cannot find package '@payroll/marketing-arabic-gate' imported from /home/user/MubinFlow-Marketing-/packages/marketing/src/marketing/services/intake-chat-apply.ts
+
+aeserver: APPROVED, 3 round(s), 2 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/aeserver.json
+  aeserver.provider
+    was: إي إي سيرفر (AEserver)
+    now: إيه إي سيرفر (AEserver)
+  aeserver.add-record
+    was: في الصف العلوي: اسم المضيف (Hostname): {name}. TTL: {ttl}. النوع: {type}. العنوان (Address): {value}. ثم اضغط «+ Add Record».
+    now: في الصف العلوي: «Hostname»: {name}. «TTL»: {ttl}. «Type»: {type}. «Address»: {value}. ثم اضغط «+ Add Record».
+  applied aeserver.provider in guide-aeserver.ts
+  applied aeserver.add-record in guide-aeserver.ts
+tasjeel-cpanel: HELD, 0 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel-cpanel.json
+  held: the second-reviewer seat did not answer: node exited 1: (node:9349) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+refused: google HTTP 524
+
+tasjeel-cpanel: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/tasjeel-cpanel.json
+aeserver: APPROVED, 1 round(s), 0 line(s) changed by the writer; record packages/domain-connect/guides/arabic-records/aeserver.json

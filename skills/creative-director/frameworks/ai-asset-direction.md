@@ -28,12 +28,12 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
   frame or a short animatic; judge it frame by frame.
 - **Google (Gemini family):** picture and video generation and
   editing, and models that watch and listen to a finished film. Use
-  the watching model to check a cut for Arabic text errors and sound
-  faults when the film is long.
+  the watching model to check a cut for picture and sound faults when
+  the film is long; never for Arabic text (Claude checks it, 4mn).
 - **ElevenLabs:** voice, music and sound effects, with Arabic and Gulf
   delivery and pronunciation controls. Brief the voice by dialect and
-  give a pronunciation list; the voice is transcribed and judged by
-  the Gemini reader against the script (4cx); no one listens.
+  give a pronunciation list; the voice is transcribed by Scribe and
+  compared with the script (4cx); no one listens.
 - The one-line rule: label, licence and record each (tool, version,
   date, prompt, edits, signer) before the client sees it.
 

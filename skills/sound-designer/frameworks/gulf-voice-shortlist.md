@@ -4,8 +4,8 @@ Verified: 2026-12-10. Re-read before every casting; the library
 changes weekly. Read when an Emirati Arabic voice is to be cast.
 
 This is a list of candidates to test, never a pick. Each one goes through the
-[voice test](../playbooks/native-listener-test.md) first: Gemini transcribes the
-audio and rates the accent for the named country.
+[voice test](../playbooks/native-listener-test.md) first: Scribe transcribes the
+audio and the transcript must match the script; no model rates the accent.
 
 ## How the list was made
 
@@ -16,9 +16,9 @@ returned none; every Gulf-accent voice carries another locale
 label. A label is the uploader's own word, not a test. [S23]
 [unverified: no one has heard them]. The agent cannot hear; the
 shortlist is data only. The one
-dated listening note (Gemini, 2026-12-10, previews only) scored
-Hamad 5, Dana 5, Mohammed 5 (Modern Standard), Yousuf 4.8 and
-Khalifa 3 of 5; the rest of the list is untested.
+earlier listening note (2026-12-10, previews only) was made by Gemini
+and is withdrawn (`LEDGER.md` 4mn: Gemini never touches Arabic); every
+voice on the list is untested.
 
 ## Candidates by job (read 2026-12-10)
 
@@ -30,11 +30,7 @@ Advertising and short films:
   most used of the 27 (134 million characters in a year); notice 90;
   moderated.
 - Khalifa Emirati, `pu898dCezKb5nwKM5RJV`: man, middle-aged,
-  narration; notice 730; moderated. Set aside: Gemini heard one
-  short preview line on 2026-12-10, "clearly an Emirati accent
-  but a robotic rhythm", 3 of 5 (listening note in
-  `docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md`).
-  Gemini's rating is a screen, not a verdict: not cast unless the
+  narration; notice 730; moderated. Not cast unless the
   speech-to-text read-back and the reader panel pass it on the
   client's own line. [judgment]
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
@@ -104,9 +100,8 @@ the pass. [judgment]
 ## Choosing
 
 - Advertising or short film with a man's voice: Fares, Yousuf,
-  Mohammed or Khalifa Emirati. Only previews were scored (Gemini,
-  2026-12-10): Yousuf 4.8, Mohammed 5 but heard as Modern Standard,
-  not Emirati, Khalifa 3 and set aside. Fares is unscored; test it.
+  Mohammed or Khalifa Emirati. No voice is scored
+  (the 2026-12-10 note is withdrawn, 4mn); test each on the client's line.
 - Social and conversational: Hamad, Misk or Dana; verified on v4, so
   the model need not be reopened. Misk and Dana for a woman-facing
   service.
@@ -124,7 +119,7 @@ says white dialect with one Gulf greeting. Shortlist: Fares, Sahl and
 Hamad (the best screen score on the list, 5 of 5 on previews; Khalifa
 is set aside above). Each reads the price line ("من مئتين وتسعين درهماً"), the
 brand name and the phone line. Khalid's reader (Mariam) reads the script;
-Gemini's transcript and Emirati accent rating fill the sheet; Sahl wins on the
+the Scribe transcript fills the sheet (accent not verified); Sahl wins on the
 number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
 No voice here is cleared until the read-back and the panel pass it.

@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "subject": "common",
+ "textHash": [
+  "b35a30742cda9613e3e4c728a723d7739a1a032277e65daf6c58",
+  "2aadb525eb56"
+ ],
+ "lines": [
+  {
+   "id": "render.title",
+   "ar": "ربط النطاق: دليل الإعداد",
+   "en": "Connect your domain: set-up guide"
+  },
+  {
+   "id": "render.slot",
+   "ar": "مكان صورة هذه الشاشة",
+   "en": "Picture of this screen goes here"
+  },
+  {
+   "id": "render.help",
+   "ar": "صفحة المساعدة لدى المزوّد",
+   "en": "The provider's own help page"
+  },
+  {
+   "id": "holding.guide",
+   "ar": [
+    "يجري إعداد النسخة العربية من هذا الدليل، وتجد أدناه ",
+    "النسخة الإنجليزية."
+   ],
+   "en": [
+    "The Arabic version of this guide is being prepared. ",
+    "The English version follows."
+   ]
+  },
+  {
+   "id": "holding.plain",
+   "ar": [
+    "يجري إعداد النسخة العربية من هذه الرسالة، وتجد ",
+    "أدناه النسخة الإنجليزية."
+   ],
+   "en": [
+    "The Arabic version of this message is being ",
+    "prepared. The English version follows."
+   ]
+  }
+ ],
+ "date": "2026-12-17T02:43:45.184Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "b35a30742cda9613e3e4c728a723d7739a1a032277e65daf6c58",
+    "2aadb525eb56"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:43:41.220Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T02:43:45.184Z"
+    }
+   ]
+  }
+ ]
+}

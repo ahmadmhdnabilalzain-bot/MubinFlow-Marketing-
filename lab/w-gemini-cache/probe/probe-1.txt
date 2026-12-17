@@ -1,0 +1,20 @@
+(Use `node --trace-warnings ...` to show where the warning was created)
+p1A no-thinking-cfg 200 {"promptTokenCount":15198,"candidatesTokenCount":2,"totalTokenCount":15243,"promptTokensDetails":[{"modality":"TEXT","tokenCount":15198}],"candidatesTokensDetails":[{"modality":"TEXT","tokenCount":2}],"thoughtsTokenCount":43,"serviceTier":"standard"}
+p1A no-thinking-cfg 200 {"promptTokenCount":15198,"candidatesTokenCount":2,"totalTokenCount":15213,"cachedContentTokenCount":13141,"promptTokensDetails":[{"modality":"TEXT","tokenCount":15198}],"cacheTokensDetails":[{"modality":"TEXT","tokenCount":13141}],"candidatesTokensDetails":[{"modality":"TEXT","tokenCount":2}],"thoughtsTokenCount":13,"serviceTier":"standard"}
+p1B thinking:low 200 {"promptTokenCount":15198,"candidatesTokenCount":2,"totalTokenCount":15213,"promptTokensDetails":[{"modality":"TEXT","tokenCount":15198}],"candidatesTokensDetails":[{"modality":"TEXT","tokenCount":2}],"thoughtsTokenCount":13,"serviceTier":"standard"}
+usage refused: job INT-cache-probe: this call may cost up to USD 0.0338, USD 0.1005 is spent and the cap is USD 0.1000
+file:///home/user/MubinFlow-Marketing-/tools/lib/usage.mjs:147
+  throw new UsageRefusal(msg);
+        ^
+
+UsageRefusal [Error]: usage refused: job INT-cache-probe: this call may cost up to USD 0.0338, USD 0.1005 is spent and the cap is USD 0.1000
+    at fail (file:///home/user/MubinFlow-Marketing-/tools/lib/usage.mjs:147:9)
+    at checkCap (file:///home/user/MubinFlow-Marketing-/tools/lib/usage.mjs:179:5)
+    at gatedFetch (file:///home/user/MubinFlow-Marketing-/tools/lib/usage.mjs:233:3)
+    at file:///home/user/MubinFlow-Marketing-/lab/w-gemini-cache/probe/probe.mjs:15:19
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at withUsage (file:///home/user/MubinFlow-Marketing-/tools/lib/usage.mjs:49:45)
+    at ask (file:///home/user/MubinFlow-Marketing-/lab/w-gemini-cache/probe/probe.mjs:12:33)
+    at file:///home/user/MubinFlow-Marketing-/lab/w-gemini-cache/probe/probe.mjs:32:54
+
+Node.js v22.23.5

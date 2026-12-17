@@ -1,0 +1,35 @@
+// LEDGER 4me: Arabic of the checkout and client job page is shown only
+// with a passing record. Edit those strings without running the gate and
+// the part falls back to English; this test fails to say so.
+import { describe, expect, it } from "vitest";
+import {
+  marketingArabicRecordProblems,
+} from "@payroll/marketing-arabic-gate";
+import {
+  marketingMessageLines,
+} from "@payroll/marketing-arabic-gate/messages";
+import {
+  ARABIC_RECORDS, GATED_ARABIC, gatedArabic,
+} from "../src/i18n/arabic-gate";
+import ar from "../src/messages/ar.json";
+import en from "../src/messages/en.json";
+
+describe("the Arabic of the checkout and the job page", () => {
+  it.each(GATED_ARABIC)("%s: its record passes for the text now", (p) => {
+    expect(marketingArabicRecordProblems(ARABIC_RECORDS[p],
+      marketingMessageLines(ar, en, p))).toEqual([]);
+    const g = gatedArabic(ar, en) as typeof ar;
+    expect(JSON.stringify(g)).toBe(JSON.stringify(ar));
+  });
+  it("shows English where a record is missing or the text was edited",
+    () => {
+      const edited = structuredClone(ar);
+      edited.me.job.live.passed = `${edited.me.job.live.passed} جدا`;
+      const g = gatedArabic(edited, en) as typeof ar;
+      expect(g.me.job).toEqual(en.me.job);
+      expect(g.signup.checkout).toEqual(ar.signup.checkout);
+      const none = gatedArabic(ar, en, {}) as typeof ar;
+      expect(none.signup.hosted).toEqual(en.signup.hosted);
+      expect(none.me.job).toEqual(en.me.job);
+    });
+});

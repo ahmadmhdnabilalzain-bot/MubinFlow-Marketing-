@@ -104,7 +104,8 @@ person must release is marked as waiting.
 - [Live API](live-api.md): read when a real-time voice agent, live
   translation or live captions is planned or costed.
 - [Speech generation](speech-generation.md): read when a script is voiced
-  through Gemini TTS, with voices, formats, Arabic and cost.
+  through Gemini TTS, with voices, formats and cost; never an Arabic
+  script (4mn).
 - [Music guide](music-guide.md): read when a track is made with Lyria:
   models, limits, prompt recipe, checks before release.
 - [Long video and audio](long-media.md): read when a rush, event or
@@ -120,8 +121,8 @@ person must release is marked as waiting.
   blocked, empty or slow call.
 - [Terms and rights](terms-and-rights.md): read before sending client
   material, and for training, ownership, watermark and region rules.
-- [Arabic and the Gulf](arabic-and-gulf.md): read when a film, picture
-  or reading involves Arabic, Gulf dress, places or people.
+- [Arabic and the Gulf](arabic-and-gulf.md): read for the rule that Gemini never
+  touches Arabic, and for Gulf dress, places and people.
 - [The product's adapters](adapters-today.md): read to see what the
   code calls today and what it cannot yet do.
 - [Sources](sources.md): read when a claim needs checking.

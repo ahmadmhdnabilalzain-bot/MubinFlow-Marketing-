@@ -1,5 +1,35 @@
 # Handover
 
+## Latest state (17 December 2026, night)
+
+Read this first; the older sections below stay valid where this does
+not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
+
+- Owner rules added tonight: 4ml (no x5 price; prices are the owner's
+  fixed AED), 4mm (no pricing until real cost is measured), 4mn (Opus
+  checks Arabic; Gemini never sees Arabic), 4mo (Gemini only for the
+  creative director), 4mp (SEO may use Neon only after a filed blind
+  comparison proves it better than Sonnet).
+- Gemini relay `mf-gemini-relay` has a `PAID` switch (plain_text
+  binding). It stays "off"; the lead opens it for one named run with
+  a cap in the job's `cap.json`, then closes it.
+- Creative director on `gemini-4-neon` (4mk). Implicit caching works
+  through the relay (probe: 13141 of 15198 tokens cached on a repeat);
+  council runs still show 0%: w-gemini-cache is finding why.
+- Merged tonight: w-floor-c and w-floor-d (14 added sectors, sources
+  S47330 to S47371), w-chart-truth (chart from code; red nodes:
+  floor guidelines, change order, adjust chat, hosting-connect),
+  w-adjust-guide, w-floor-gate, w-family-fit, w-council, w-grant-wire.
+- Family council run (`lab/lead-family-council/`) was refused: six
+  drafts, three sharing one hero idea. w-council-refill adds a refill
+  round with a review of refills; then the lead re-runs it.
+- Working: w-gemini-cache, w-price-truth, w-council-refill,
+  w-no-gemini-arabic (4mn, 4mo guards), w-arabic (Opus re-run),
+  w-floor-guide (one Neon run, cap 2.50), w-adjust-guide (wire adjust
+  chat and change order), w-chart-truth.
+- Open owner items: prices for items outside the fixed table, the
+  change-order price, Stripe business description.
+
 ## START HERE (15 December 2026: second move to another account, 4jl)
 
 You are the new **lead** (`CLAUDE.md`, "Lead"). The owner started

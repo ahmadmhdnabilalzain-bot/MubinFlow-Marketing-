@@ -64,10 +64,9 @@ Arabic sample exists to compare.
    language `ar` or `en`; a finished film in another language is
    dubbed there (`../../elevenlabs/dubbing.md`) before Sync. Gulf voices:
    Hamad, Dana, Yousuf (narrator), Mohammed (Modern Standard with a
-   Gulf tone). Not Khalifa: Gemini heard a robotic rhythm on one
-   preview line, 3 of 5, 2026-12-10 (a screen, not a native
-   listener; see the sound-designer's
-   `gulf-voice-shortlist.md`). Any other Gulf voice is "to test":
+   Gulf tone). Not Khalifa: set aside on one preview line, 2026-12-10 (see the
+   sound-designer's `gulf-voice-shortlist.md`). Any other Gulf voice is "to
+   test":
    listen for rhythm, number reading and the brand name on the
    client's own line. Numbers as words. Make 3
    takes with 2 voices; keep the take whose transcript matches.
@@ -76,10 +75,12 @@ Arabic sample exists to compare.
    the character passed to Sync Lipsync 3 with the audio. Front-facing,
    mouth clear, no hand near the face. Set duration mismatch to cut-off
    or silence, never bounce.
-5. Check with Gemini through the relay (cap USD 1 a unit): transcript
-   against script with `transcriptDiff` (zero word errors for Arabic),
-   `figuresLost` for prices and phone numbers, then mouth, teeth and
-   hands scored 1 to 5 against the sound. Watch the mouth on the
+5. Check the transcript (Scribe) against the script with
+   `transcriptDiff` (zero word errors for Arabic) and `figuresLost`
+   for prices and phone numbers. Then the creative
+   director scores mouth, teeth and hands 1 to 5 from frames against
+   the transcript's word times (only the creative director calls
+   Gemini, 4mo; no model hears the Arabic audio, 4mn). Watch the mouth on the
    pharyngeal sounds (ayn, ha), the emphatic consonants and qaf: a
    sync model gets these wrong first; slow the clip and check each
    in turn. Settle it free first (transcript, phoneme list, slot length);
@@ -100,13 +101,11 @@ Arabic sample exists to compare.
    transcript has zero word errors; a fail is a named cause and one
    change, never a retry of the same call (4eb). The full clip is made
    only from a passed proof.
-8. Native-listener read, as a step of the sheet. Ask the automated
-   reader (Gemini through the relay, cap USD 1 a unit) to listen as a
-   Gulf Arabic listener: rhythm and stress, how each number is read,
-   the brand name, anything that sounds robotic, each scored 1 to 5,
-   with the second at which it hears each fault. Write the result as
-   "automated read, not a native listener"; the native listen is "not
-   checked". Never write that a native speaker or a person checked it.
+8. Native-listener read, as a step of the sheet. No model listens to
+   Arabic speech for rhythm or accent (Gemini never touches Arabic,
+   4mn). Write "accent not verified; native listen not checked" and
+   keep to Modern Standard where the accent matters. Never write that
+   a native speaker or a person checked it.
    If the client wants a person's ear, name it as the client's own step;
    the client releases (4a).
 9. Record the sheet: script, voice id, model, attempts, transcript

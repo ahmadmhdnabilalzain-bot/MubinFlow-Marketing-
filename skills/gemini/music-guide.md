@@ -92,8 +92,8 @@ instruments, then structure, then vocals or "instrumental".
 
 - Song ends abruptly: no ending was asked for; add "final chord rings
   out".
-- Vocal mispronounces Arabic: English prompt with Arabic lyrics; write
-  the whole prompt in Arabic or keep the track instrumental.
+- Vocals in Arabic: never asked of Lyria (4mn); keep the track
+  instrumental and lay any Arabic voice on in the edit.
 - A different tempo each take: BPM missing from the prompt.
 - Real singer asked for by name: blocked by design.
 

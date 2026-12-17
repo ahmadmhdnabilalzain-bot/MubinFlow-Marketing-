@@ -30,7 +30,7 @@ description: >-
   then [testing copy](frameworks/testing-copy.md), "The rule for the next
   read".
 - "No time for review", "client wants it tonight", "the two checks disagree",
-  "Gemini says fine, the panel says no", "who checks the Arabic": [Arabic
+  "Opus says fine, the panel says no", "who checks the Arabic": [Arabic
   copy](playbooks/arabic-copy-and-transcreation.md), "Short on time" and "When
   checks disagree", then the [Arabic review]( checklists/arabic-review.md).
 - "The numbers do not match across documents", "the brochure says", "numbers in

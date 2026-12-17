@@ -45,7 +45,13 @@ export type { GuideOptions, GuideResult } from "./guide";
 export type { Guide, GuideRecord, GuideStep, Lang } from "./guide-types";
 export { marketingOffer } from "./offer";
 export type { MarketingOffer, Offer } from "./offer";
-export { marketingPlainProblems } from "./plain";
+export { marketingPlainArabicLines, marketingPlainProblems } from "./plain";
+export {
+  HOLDING_LINES, marketingCommonArabicLines, marketingGuideArabicLines,
+  marketingGuideArabicServed, RENDER_LABELS,
+} from "./guide-arabic";
+export type { ArabicRecords } from "./guide-arabic";
+export { MARKETING_ARABIC_RECORDS } from "./guide-records";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";

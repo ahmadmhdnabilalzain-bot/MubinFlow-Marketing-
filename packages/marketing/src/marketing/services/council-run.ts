@@ -16,7 +16,8 @@ import {
   type MarketingCouncilDistinct,
   type MarketingCouncilDraft,
   type MarketingCouncilInput, type MarketingCouncilNote,
-  type MarketingCouncilPick, type MarketingCouncilReview,
+  type MarketingCouncilPick, type MarketingCouncilRefill,
+  type MarketingCouncilReview,
 } from "@payroll/contract";
 import { benchPrompt, benchResult, BENCH_SYSTEM, councilItems,
   readVerdict, referenceItems } from "./council-bench";
@@ -32,7 +33,8 @@ import {
   reworkPacketProblems, reworkStatementProblems,
 } from "./council-family";
 import { assignScreens, assignStatements } from "./council-assign";
-import { choose, draftProblems, tally } from "./council-gates";
+import { slotProblems, tally } from "./council-gates";
+import { refilled } from "./council-refill";
 import {
   brainstormPrompt, COUNCIL_SYSTEM, coreId, draftPrompt, readBacks,
   readConcepts, readNote, reviewPrompt,
@@ -48,6 +50,7 @@ import type {
 type Work = { notes: MarketingCouncilNote[];
   distinct?: MarketingCouncilDistinct;
   drafts: MarketingCouncilDraft[];
+  refills: MarketingCouncilRefill[];
   dropped: { id: string; drafter: string; why: string }[];
   reviews: MarketingCouncilReview[]; picks: MarketingCouncilPick[];
   bench?: MarketingCouncilBench };
@@ -147,14 +150,8 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
-      const given = dealt.get(member.id)?.[n];
-      const own = rooms.get(member.id)?.[n] ?? [];
-      const off = own.length === 0 ? [] : c.screenIds.filter((x) =>
-        !own.includes(x));
-      const why = [...draftProblems(c, i, kept), ...(c.statement === given
-        ? [] : [`${c.statement} is not the statement given (${given})`]),
-      ...(off.length === 0 ? [] : [`${off.join(", ")} is not a screen `
-        + "dealt to this concept"])];
+      const why = slotProblems(c, i, kept, dealt.get(member.id)?.[n],
+        rooms.get(member.id)?.[n] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
         why: why.join("; ").slice(0, 600) });
       else w.drafts.push({ ...c, id, drafter: member.id });
@@ -178,16 +175,19 @@ const DISTINCT_ROUNDS = 3;
 
 /** The five by the text gate, then cleared by the judge of
  * distinctness: a named pair drops its lower-ranked concept and the
- * five are taken again, up to three times. */
+ * five are taken again, up to three times. When the bans leave fewer
+ * than five, a refill round asks for replacements (council-refill). */
 async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
-  ranked: ReturnType<typeof tally>, w: Work, named?: string) {
+  kept: MarketingBrandKept, ranked: ReturnType<typeof tally>, w: Work,
+  named?: string) {
   const kin = isFamily(i) ? i.family : undefined;
   const judge = judgeOf(r.members, named);
   if (!judge) stop("there is no member to judge distinctness");
   const banned = new Set<string>();
   const rounds: NonNullable<Work["distinct"]>["rounds"] = [];
   for (let n = 0; n < DISTINCT_ROUNDS; n += 1) {
-    const five = choose(ranked.filter((x) => !banned.has(x.draft.id)));
+    const five = await refilled({ r, i, kept, w, check: (x) =>
+      quorum(r, x) }, ranked, banned);
     if (five.length < MARKETING_COUNCIL_PICKS) stop("the backed drafts "
       + "cannot make five that are totally different");
     const ids = five.map((f) => f.draft.id);
@@ -220,7 +220,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    (m) => reviewPrompt(i, shown, count, m.readsPacks === true),
+    (m) => reviewPrompt(i, kept, shown, count, m.readsPacks === true),
     (_m, a) => {
       const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))
@@ -235,7 +235,7 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = await distinctFive(r, i, ranked, w, o.judge);
+  const five = await distinctFive(r, i, kept, ranked, w, o.judge);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
   const bad = [...brandProblems(w.picks, kept),
     ...conceptProblems(councilConcepts(w.picks))];
@@ -270,10 +270,12 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
   why?: string) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
+  const { refills, ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
-    seats, ...w, elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
+    seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
+    elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
       ([k, v]) => [k, Math.round(v)])),
@@ -288,8 +290,8 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
   Promise<MarketingCouncilRun> {
   const r = startRun(members, options);
   const timer = setTimeout(() => r.ctl.abort(), r.limitMs);
-  const w: Work = { notes: [], drafts: [], dropped: [], reviews: [],
-    picks: [] };
+  const w: Work = { notes: [], drafts: [], refills: [], dropped: [],
+    reviews: [], picks: [] };
   try {
     if (!coreHolds(input.core)) stop("the core's hash is not the hash of "
       + "its text");

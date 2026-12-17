@@ -70,7 +70,7 @@ Open questions to close, each with a dated answer:
 
 1. Pixel size of each tier and of 9:16.
 2. Typical render time at 5, 10 and 15 s, at 720p and 1080p.
-3. Does Arabic text or speech work, in what accent?
+3. Is any Arabic asked for? It must not be (4mn).
 4. Is the file's loudness near a broadcast target or too hot?
 5. How many shots appear when "no cuts" is omitted?
 6. How well does a product label survive image-to-video?
@@ -88,9 +88,8 @@ date read before acting.
 - A fault in one region of a good film: edit turn with "keep
   everything else the same" if the film is still in its thread;
   otherwise cut around it.
-- A fault in Arabic text or speech: do not retry; lay real Arabic on
-  in the edit (`arabic-and-gulf.md`), since Google has not evaluated
-  other languages [S1].
+- A fault in Arabic text or speech: do not retry; Gemini never touches
+  Arabic, so lay real Arabic on in the edit (`arabic-and-gulf.md`).
 - Stop and escalate after two named-cause takes (4dt): a third blind
   take is the habit, not the method [judgment].
 

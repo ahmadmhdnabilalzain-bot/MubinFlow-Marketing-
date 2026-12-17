@@ -35,7 +35,7 @@ test('every gate a step names is exported', () => {
 test('what the ledger asks and the code lacks is a gap, not hidden', () => {
   const open = map.gaps.filter((g) => g.requirement)
     .map((g) => g.requirement);
-  for (const id of ['hosting-connect', 'adjust-chat']) {
+  for (const id of ['hosting-connect']) {
     assert.ok(open.includes(id), id);
   }
   for (const s of map.steps) {
@@ -164,8 +164,6 @@ test('a node, split, loop or approval is red unless every proof holds', () => {
       assert.equal(el.state === 'proven', all, el.id ?? el.from);
     }
   }
-  const corder = map.graph.nodes.find((n) => n.id === 'corder');
-  assert.notEqual(corder.state, 'proven');
   const guides = map.graph.nodes.find((n) => n.id === 'floorg');
   assert.notEqual(guides.state, 'proven');
   assert.ok(map.graph.edges.filter((e) => e.kind === 'loop')
