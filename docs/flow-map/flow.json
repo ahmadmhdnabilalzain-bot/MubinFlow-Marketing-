@@ -2436,8 +2436,8 @@
       "order": 14,
       "id": "adjustments",
       "title": "Minor adjustments asked in the chat",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -2476,7 +2476,7 @@
             "the client asks in the chat; the request is said",
             "back, confirmed, made by the maker and reviewed"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": [
@@ -2493,21 +2493,8 @@
                 "packages/marketing/src/marketing/services/",
                 "adjust-chat.ts marketingAdjustChat"
               ],
-              "problems": [
-                [
-                  "packages/marketing/src/marketing/services/",
-                  "adjust-chat.ts marketingAdjustChat: no code of",
-                  "the flow calls it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the client asks in the chat; the request is said",
-            "back, confirmed, made by the maker and reviewed:",
-            "packages/marketing/src/marketing/services/",
-            "adjust-chat.ts marketingAdjustChat: no code of",
-            "the flow calls it, only tests"
           ]
         }
       ],
@@ -4787,7 +4774,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "change-order",
@@ -4797,7 +4784,7 @@
               "quoted, paid and then worked; its price is the",
               "owner's and open"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4819,13 +4806,7 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderQuote:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4836,13 +4817,7 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderPaid: no",
-                    "code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4853,28 +4828,8 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderRound:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "past the free round a change order is opened,",
-              "quoted, paid and then worked; its price is the",
-              "owner's and open: packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderQuote: no code of the flow",
-              "calls it, only tests; packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderPaid: no code of the flow",
-              "calls it, only tests; packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderRound: no code of the flow",
-              "calls it, only tests"
             ]
           }
         ]
@@ -4964,7 +4919,7 @@
             "model": "claude-sonnet-5-5"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "adjust-record",
@@ -4995,7 +4950,7 @@
               "the client asks in the chat; the request is said",
               "back, confirmed, made by the maker and reviewed"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5006,21 +4961,8 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "adjust-chat.ts marketingAdjustChat: no code of",
-                    "the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the client asks in the chat; the request is said",
-              "back, confirmed, made by the maker and reviewed:",
-              "packages/marketing/src/marketing/services/",
-              "adjust-chat.ts marketingAdjustChat: no code of",
-              "the flow calls it, only tests"
             ]
           }
         ]
@@ -6377,7 +6319,7 @@
               "quoted, paid and then worked; its price is the",
               "owner's and open"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -6399,13 +6341,7 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderQuote:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -6416,13 +6352,7 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderPaid: no",
-                    "code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -6433,32 +6363,12 @@
                   "packages/marketing/tests/marketing/",
                   "adjust-chat.test.ts"
                 ],
-                "problems": [
-                  [
-                    "packages/marketing/src/marketing/services/",
-                    "job-change-order.ts marketingChangeOrderRound:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "past the free round a change order is opened,",
-              "quoted, paid and then worked; its price is the",
-              "owner's and open: packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderQuote: no code of the flow",
-              "calls it, only tests; packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderPaid: no code of the flow",
-              "calls it, only tests; packages/marketing/src/",
-              "marketing/services/job-change-order.ts",
-              "marketingChangeOrderRound: no code of the flow",
-              "calls it, only tests"
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "changes",
@@ -7808,18 +7718,6 @@
         "called by the web job page but no test names it;",
         "connectPath is called by nothing; so the",
         "connection path is not proven by a test"
-      ]
-    },
-    {
-      "step": "adjustments",
-      "requirement": "adjust-chat",
-      "ledger": "4lo",
-      "gap": [
-        "the client asks in the chat; the request is said",
-        "back, confirmed, made by the maker and reviewed:",
-        "packages/marketing/src/marketing/services/",
-        "adjust-chat.ts marketingAdjustChat: no code of",
-        "the flow calls it, only tests"
       ]
     },
     {
