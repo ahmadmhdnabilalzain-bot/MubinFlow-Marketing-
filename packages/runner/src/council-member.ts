@@ -11,7 +11,8 @@ import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
 import {
-  marketingOk, marketingRefuse, type MarketingClock,
+  marketingCouncilQuestionAt, marketingOk, marketingRefuse,
+  type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
 } from "@payroll/marketing/marketing";
@@ -85,10 +86,10 @@ export function host(packet: string): MarketingToolHost {
 
 /** Splits the council's prompt into the part the agent reads from the
  * host (the data) and the question it is given as its task. */
-function split(prompt: string): { data: string; todo: string } {
-  const at = prompt.search(/\n(Round \d)/);
+export function split(prompt: string): { data: string; todo: string } {
+  const at = marketingCouncilQuestionAt(prompt);
   return at < 0 ? { data: "", todo: prompt }
-    : { data: prompt.slice(0, at), todo: prompt.slice(at + 1) };
+    : { data: prompt.slice(0, at), todo: prompt.slice(at) };
 }
 
 async function plain(c: MarketingClaudeMemberConfig,

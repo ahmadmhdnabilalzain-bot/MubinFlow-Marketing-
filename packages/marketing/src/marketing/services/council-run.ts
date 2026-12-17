@@ -276,6 +276,7 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
     seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
+    ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
     limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(

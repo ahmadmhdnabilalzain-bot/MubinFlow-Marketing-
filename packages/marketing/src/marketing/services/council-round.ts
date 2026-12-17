@@ -3,9 +3,11 @@
 // here, so no member's trouble is ever left out of the record.
 import {
   MARKETING_COUNCIL_LIMIT_MS, type MarketingCouncilPhase,
+  type MarketingCouncilRepair,
   type MarketingCouncilSeat,
 } from "@payroll/contract";
 import { seenBy } from "./council-arabic";
+import { withRepair } from "./council-repair";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
   MarketingCouncilOptions,
@@ -20,6 +22,8 @@ export type CouncilRun = {
   /** The input held Arabic script: a Gemini seat is told it is left out. */
   arabic: boolean;
   seats: Map<string, Seat>;
+  /** Each repair turn: the seat, the round, the problem, whether it held. */
+  repairs: MarketingCouncilRepair[];
   /** The core hash each member has said back, and the pack files each
    * has read. */
   acked: Map<string, string>; read: Map<string, Set<string>>;
@@ -35,6 +39,7 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
+    repairs: [],
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
       model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
@@ -63,6 +68,42 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
   else signal.addEventListener("abort", stop, { once: true });
 });
 
+/** One member's answer, read by `read`. A wrong shape or a missed
+ * reading check is asked once more with the exact problem; a second
+ * failure is the member's failure. Whatever `read` throws is such a
+ * check: content rules are applied after, to what was read. */
+async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
+  phase: MarketingCouncilPhase, system: string, text: string,
+  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T):
+  Promise<T> {
+  const ask = async (prompt: string) => {
+    const seen = seenBy(member, r.arabic, system, prompt);
+    const a = await Promise.race([member.ask({ phase, ...seen,
+      signal: r.ctl.signal }), late(r.ctl.signal)]);
+    spend(r, member.id, a);
+    const files = r.read.get(member.id) ?? new Set<string>();
+    (a.filesRead ?? []).forEach((f) => files.add(f));
+    r.read.set(member.id, files);
+    return a;
+  };
+  const a = await ask(text);
+  try {
+    return read(member, a);
+  } catch (first) {
+    if (r.ctl.signal.aborted) throw first;
+    const problem = first instanceof Error ? first.message : "no answer";
+    const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
+    try {
+      const value = read(member, await ask(withRepair(text, problem)));
+      r.repairs.push({ ...note, fixed: true });
+      return value;
+    } catch (second) {
+      r.repairs.push({ ...note, fixed: false });
+      throw second;
+    }
+  }
+}
+
 /** Asks every member that has not failed; each answer is read by
  * `read`, which throws on a wrong shape. Members run at the same time.
  * Returns what was read, with the member. */
@@ -78,15 +119,8 @@ export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
       || [only].flat().includes(m.id))).map(async (member) => {
     const m0 = r.now();
     try {
-      const seen = seenBy(member, r.arabic, system, prompt(member));
-      const a = await Promise.race([member.ask({ phase, ...seen,
-        signal: r.ctl.signal }),
-      late(r.ctl.signal)]);
-      spend(r, member.id, a);
-      const files = r.read.get(member.id) ?? new Set<string>();
-      (a.filesRead ?? []).forEach((f) => files.add(f));
-      r.read.set(member.id, files);
-      return { member, value: read(member, a) };
+      return { member, value: await answered(r, member, phase, system,
+        prompt(member), read) };
     } catch (e) {
       failed(r, member.id, phase, e instanceof Error ? e.message
         : "no answer");

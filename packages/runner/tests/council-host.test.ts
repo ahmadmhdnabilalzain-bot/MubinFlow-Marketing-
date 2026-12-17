@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
-import { host, lastMessage, pages } from "../src/council-member";
+import { host, lastMessage, pages, split } from "../src/council-member";
 import { toolNamesFor } from "../src/subsets";
 
 const root = path.resolve(__dirname, "../../..");
@@ -49,5 +49,18 @@ describe("the answer of a council member", () => {
   it("is the last message when none holds an object", () => {
     expect(lastMessage([say("a"), say("b")])).toBe("b");
     expect(lastMessage([])).toBe("");
+  });
+});
+
+describe("the council's question is split from its packet", () => {
+  it.each(["Round 2. Draft exactly 2", "Refill round. Draft exactly 1",
+    "Refill review. These drafts", "Round 3, cross-review."])(
+    "at %s", (q) => {
+      const got = split(`[DATA x]\ny\n[END DATA]\n\n${q} then more`);
+      expect(got.todo.startsWith(q)).toBe(true);
+      expect(got.data).toContain("[END DATA]");
+    });
+  it("leaves a prompt with no question whole, as the task", () => {
+    expect(split("[DATA five]")).toEqual({ data: "", todo: "[DATA five]" });
   });
 });
