@@ -102,6 +102,10 @@ export const REQS = {
       'one call per member on its own model, held to the time limit',
     probes: [fn(`${MK}council-run.ts`, 'marketingRunCouncil',
       `${MT}council.test.ts`)] },
+    { id: 'council-slots', ledger: '4ly', text: 'each of the five draft ' +
+      'slots is given its own statement, so the drafts differ by ' +
+      'design', probes: [fn(`${MK}council-assign.ts`, 'assignStatements',
+      `${MT}council.test.ts`)] },
     { id: 'council-seats', ledger: '4ly', text: 'the seats are a Gemini ' +
       'creative director and two Sonnet agents, none cheap',
     probes: [fn('packages/runner/src/council-members.ts',

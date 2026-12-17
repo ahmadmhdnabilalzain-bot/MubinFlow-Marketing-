@@ -40,7 +40,7 @@ export const NODES = [
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
   n('council', 'Council on different models', { step: 'council', seats: true,
-    reqs: ['council-mix', 'council-run', 'council-seats',
+    reqs: ['council-mix', 'council-run', 'council-slots', 'council-seats',
       'council-knowledge'] }),
   d('distinct', 'Judge: are the five distinct?', { seats: true,
     reqs: ['distinct-judge'] }),

@@ -332,7 +332,7 @@ seat</text>
 (sonnet-5-5), council seat</text>
 <text x="375" y="1548" class="s" text-anchor="middle">claude-sonnet-web
 (sonnet-5-5)</text>
-<text x="375" y="1565" class="p ok" text-anchor="middle">proof: 4 requirements
+<text x="375" y="1565" class="p ok" text-anchor="middle">proof: 5 requirements
 proven</text>
 </g>
 <g id="n-distinct">
@@ -949,6 +949,14 @@ model, held to the time limit<br>
 <code>packages/marketing/src/marketing/services/council-run.ts</code>
 <br>
 <code>export: marketingRunCouncil</code>
+<br>
+<code>test: packages/marketing/tests/marketing/council.test.ts</code>
+</li>
+<li class="ok">4ly: each of the five draft slots is given its own statement, so
+the drafts differ by design<br>
+<code>packages/marketing/src/marketing/services/council-assign.ts</code>
+<br>
+<code>export: assignStatements</code>
 <br>
 <code>test: packages/marketing/tests/marketing/council.test.ts</code>
 </li>
@@ -2098,6 +2106,11 @@ MarketingCouncilRecord</code>
 model, held to the time limit<br>
 <code>packages/marketing/src/marketing/services/council-run.ts
 marketingRunCouncil</code>
+</li>
+<li class="ok">4ly: each of the five draft slots is given its own statement, so
+the drafts differ by design<br>
+<code>packages/marketing/src/marketing/services/council-assign.ts
+assignStatements</code>
 </li>
 <li class="ok">4ly: the seats are a Gemini creative director and two Sonnet
 agents, none cheap<br>

@@ -819,6 +819,33 @@
           ]
         },
         {
+          "id": "council-slots",
+          "ledger": "4ly",
+          "text": [
+            "each of the five draft slots is given its own",
+            "statement, so the drafts differ by design"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "council-assign.ts"
+              ],
+              "fn": "assignStatements",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "council.test.ts"
+              ],
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "council-assign.ts assignStatements"
+              ],
+              "problems": []
+            }
+          ]
+        },
+        {
           "id": "council-seats",
           "ledger": "4ly",
           "text": [
@@ -3417,6 +3444,28 @@
                 "label": [
                   "packages/marketing/src/marketing/services/",
                   "council-run.ts marketingRunCouncil"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "council.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "council-slots",
+            "ledger": "4ly",
+            "text": [
+              "each of the five draft slots is given its own",
+              "statement, so the drafts differ by design"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "council-assign.ts assignStatements"
                 ],
                 "test": [
                   "packages/marketing/tests/marketing/",

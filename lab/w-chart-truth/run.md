@@ -65,6 +65,8 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
   - packages/contract/src/marketing-art-council-record.ts:MarketingCouncilRecord:packages/contract/tests/marketing-art-council-record.test.ts
 - BUILT [4lm 3] code runs the council: one call per member on its own model, held to the time limit
   - packages/marketing/src/marketing/services/council-run.ts:marketingRunCouncil:packages/marketing/tests/marketing/council.test.ts
+- BUILT [4ly] each of the five draft slots is given its own statement, so the drafts differ by design
+  - packages/marketing/src/marketing/services/council-assign.ts:assignStatements:packages/marketing/tests/marketing/council.test.ts
 - BUILT [4ly] the seats are a Gemini creative director and two Sonnet agents, none cheap
   - packages/runner/src/council-members.ts:marketingCouncilMembers:packages/runner/tests/council-members.test.ts
 - BUILT [4ly] a judge among the seats names any two of the five that are the same design, and the council goes back to drafting
