@@ -7,16 +7,17 @@ const css = `
 .fam-monolith{--hw:800;--lh:.98;--grain:.14}
 .fam-monolith .s{background:var(--i);color:var(--g);flex-direction:row}
 .fam-monolith h1{letter-spacing:-.03em}
-.fam-monolith .strip{position:relative;flex:none;width:42%}
+.fam-monolith .strip{position:relative;flex:none;width:46%}
 .fam-monolith .strip .ph{position:absolute;inset:0}
 .fam-monolith .strip::after{content:"";position:absolute;top:0;bottom:0;
   inset-inline-end:0;width:10px;background:var(--a)}
 .fam-monolith .col{flex:1;display:flex;flex-direction:column;
   padding:60px 56px 56px 52px;min-width:0}
 [dir=rtl] .fam-monolith .col{padding:60px 52px 56px 56px}
-.fam-monolith .big{display:block;font:800 230px/210px var(--fd);
+.fam-monolith .big{display:block;margin-top:22px;font:800 190px/210px var(--fd);
   color:var(--a);
   letter-spacing:-.07em}
+.shape-1x1.fam-monolith .big{font-size:130px;line-height:150px}
 .fam-monolith .k{display:block;font:700 28px var(--fb);letter-spacing:.2em;
   text-transform:uppercase;color:var(--a)}
 .fam-monolith .wm{color:var(--g);font-size:30px}

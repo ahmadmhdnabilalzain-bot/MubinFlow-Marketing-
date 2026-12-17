@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { BASE_CSS } from "./base-css";
 import { mix, tokensOf, checkBrand } from "./colour";
-import { checkCopy, esc, fitPx } from "./fit";
+import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { ICONS } from "./icons";
 import { familyOf } from "./families";
@@ -55,14 +55,16 @@ type Tokens = ReturnType<typeof tokensOf>;
 /** What each {name} of a layout becomes for this slide. */
 function valuesOf(inp: SlideInput, t: Tokens): Record<string, string> {
   const c = inp.copy, idx = inp.index ?? 1;
+  const d = (x: string) => esc(digitsFor(inp.lang, x));
   const mark = inp.brand.logoSvg
     ? `<span class="logo">${safeSvg(inp.brand.logoSvg)}</span>`
     : `<span class="wm">${esc(inp.brand.name)}</span>`;
-  return { headline: esc(c.headline), kicker: esc(c.kicker ?? ""),
-    body: esc(c.body ?? ""), cta: esc(c.cta ?? ""),
-    stat: esc(c.stat ?? ""), n: two(idx), total: two(inp.total ?? 1),
-    pair: `<bdi dir="ltr">${two(idx)} / ${two(inp.total ?? 1)}</bdi>`,
-    brand: mark, handle: inp.brand.handle
+  const [n, total] = [two(idx), two(inp.total ?? 1)];
+  return { headline: d(c.headline), kicker: d(c.kicker ?? ""),
+    body: d(c.body ?? ""), cta: d(c.cta ?? ""), stat: d(c.stat ?? ""),
+    n: d(n), total: d(total),
+    pair: `<bdi dir="ltr">${d(n)} / ${d(total)}</bdi>`, brand: mark,
+    handle: inp.brand.handle
       ? `<bdi dir="ltr">${esc(inp.brand.handle)}</bdi>` : "",
     bg: backgroundOf(inp.photo, t) };
 }

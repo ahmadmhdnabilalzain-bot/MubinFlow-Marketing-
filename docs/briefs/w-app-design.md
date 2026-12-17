@@ -85,6 +85,18 @@ stands beside the reference screens and is at or above them on all
    (keep the data, but format for reading); long service
    explanations crowd the cards (collapse behind "what this means").
 
+## Brand and flow (correction, lead, same day)
+- Logo and palette are fixed (LEDGER 4if, 4ej): the wordmark and icon
+  in `docs/briefs/site-v3-client/brand/` and the colours in
+  `docs/briefs/site-v3-client/palette.css`. No other colour; a state
+  colour is a tint or shade of a palette colour. The teal "M" badge
+  goes. A test fails on a colour outside the palette or a header
+  without the wordmark file.
+- The app is designed as client zero through the coded flow (4ek,
+  4lc): the art direction comes from the MubinFlow job's signed
+  brand-guidelines and creative-direction (w-client-zero). If they are
+  missing or do not cover the app, stop that part and report.
+
 ## Out of scope
 Prices themselves (owner decision), the marketing site
 (`apps/site`), payment providers, new functions. Do not touch

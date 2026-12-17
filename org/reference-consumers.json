@@ -42,6 +42,20 @@
    ]
   },
   {
+   "path": "tools/floor-social.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/effects-beat.mjs",
    "export": "main",
    "needs": [

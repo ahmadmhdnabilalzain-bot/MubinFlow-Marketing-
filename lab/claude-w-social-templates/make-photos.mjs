@@ -52,7 +52,7 @@ async function once(file, prompt, ratio) {
   if (fs.existsSync(file)) return;
   const body = { contents: [{ parts: [{ text: `${prompt}, ${STYLE}` }] }],
     generationConfig: { responseModalities: ["IMAGE"],
-      imageConfig: { aspectRatio: ratio, imageSize: "1K" } } };
+      imageConfig: { aspectRatio: ratio, imageSize: process.env.SIZE ?? "1K" } } };
   const res = await withUsage({ job: JOB, step: "photos", role: "worker",
     root }, () => gatedFetch(URL_, { method: "POST", headers: {
       "content-type": "application/json" },

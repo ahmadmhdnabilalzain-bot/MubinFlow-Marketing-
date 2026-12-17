@@ -17,14 +17,20 @@ const css = `
 .fam-ledger .body{flex:1;display:grid;grid-template-columns:1.15fr .85fr;
   gap:40px;padding-top:36px;min-height:0}
 .fam-ledger .col{display:flex;flex-direction:column;min-height:0}
+.fam-ledger .body{display:flex;flex-direction:column}
+.fam-ledger .col:nth-child(2){order:-1;flex:none;height:50%;
+  margin-bottom:30px}
+.fam-ledger .col:first-child{flex:1}
+.role-post.fam-ledger .b,.role-inner.fam-ledger .b,.fam-ledger .cap,
+.role-post.fam-ledger .stat,.role-inner.fam-ledger .num{display:none}
 .fam-ledger .fig{position:relative;min-height:0;flex:1}
 .fam-ledger .fig .ph{position:absolute;inset:0}
 .fam-ledger .cap{font:600 28px var(--fb);letter-spacing:.14em;
   text-transform:uppercase;color:var(--is);padding-top:12px;
   border-top:1px solid var(--is);margin-top:12px}
 .fam-ledger .b{font:400 33px/1.45 var(--fb);color:var(--is);margin-top:20px}
-.fam-ledger .stat{font:700 120px/1 var(--fd);color:var(--a);
-  letter-spacing:-.04em;margin-top:auto}
+.fam-ledger .stat{display:block;font:700 84px/1.1 var(--fd);
+  color:var(--a);letter-spacing:-.04em;margin-top:14px}
 .fam-ledger .num{display:block;margin-top:44px;font:600 190px/230px var(--fd);
   color:var(--a);
   letter-spacing:-.06em}
@@ -43,7 +49,8 @@ const css = `
   font:700 34px var(--fb);display:inline-flex;gap:14px;
   align-self:flex-start;margin-top:34px}
 .shape-1x1.fam-ledger h1{font-size:min(var(--hs),84px)}
-.shape-1x1.fam-ledger .stat{font-size:84px}
+.shape-1x1.fam-ledger .stat{font-size:64px}
+.shape-1x1.fam-ledger .col:nth-child(2){height:42%}
 .fam-ledger .story{padding:250px 56px 340px}
 .fam-ledger.f2 .story{background:var(--i);color:var(--g)}
 .fam-ledger.f2 .story .rule,.fam-ledger.f2 .story .foot{border-color:var(--g)}

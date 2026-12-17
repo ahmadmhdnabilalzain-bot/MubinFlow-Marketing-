@@ -39,7 +39,19 @@ const css = `
   rgba(255,255,255,.35)}
 .fam-blueprint .b{font:400 33px/1.45 var(--fb);opacity:.85;margin-top:14px}
 .fam-blueprint .stat{font:700 90px/1 var(--fd);color:var(--a)}
-.fam-blueprint .cv{display:flex}
+.fam-blueprint .cvr .full{position:absolute;inset:0;background-size:cover;
+  background-position:center}
+.fam-blueprint .cvr .head,.fam-blueprint .cvr h1{position:relative}
+.fam-blueprint .cm{position:absolute;inset:170px 70px 300px 70px}
+.fam-blueprint .cm i{position:absolute;width:60px;height:60px;
+  border:4px solid var(--a)}
+.fam-blueprint .cm i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.fam-blueprint .cm i:nth-child(2){top:0;right:0;border-left:0;
+  border-bottom:0}
+.fam-blueprint .cm i:nth-child(3){bottom:0;left:0;border-right:0;
+  border-top:0}
+.fam-blueprint .cm i:nth-child(4){bottom:0;right:0;border-left:0;
+  border-top:0}
 .fam-blueprint .cv .marks{margin:44px 26px 70px}
 .fam-blueprint .btn{border:3px solid var(--a);color:var(--a);
   padding:22px 40px;font:700 30px var(--fb);letter-spacing:.1em;
@@ -62,14 +74,14 @@ const marks = `<div class="marks"><div class="ph" style="{bg}"></div><i></i>
 const post = `<div class="s">${head}${marks}<h1 data-fit style="margin-top:
 60px">{headline}</h1><p class="b" data-fit data-if="body">{body}</p></div>`;
 
-const cover = `<div class="s">${head}${marks}<h1 data-fit style="margin-top:
-56px">{headline}</h1><span class="mono k" style="margin-top:20px">
-{icon:swipe}</span></div>`;
+const cover = `<div class="s cvr"><div class="full" style="{bg}"></div>
+<div class="scrim-b"></div>${head}<div class="cm"><i></i><i></i><i></i><i></i>
+</div><div style="margin-top:auto;position:relative"><h1 data-fit>
+{headline}</h1><span class="mono k">{icon:swipe}</span></div></div>`;
 
 const inner = `<div class="s">${head}<h1 data-fit style="margin-top:44px">
 {headline}</h1><p class="b" data-fit data-if="body">{body}</p>
-<div class="spec"><div class="mono">{pair}</div><div class="stat"
-data-if="stat">{stat}</div></div>${marks.replace('class="dim mono"',
+${marks.replace('class="dim mono"',
   'class="dim mono" hidden').replace("<div class=\"marks\"",
   "<div class=\"marks\" style=\"margin-top:60px\"")}</div>`;
 

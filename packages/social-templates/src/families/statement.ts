@@ -34,8 +34,18 @@ const css = `
 .fam-statement .lt .k{color:var(--as)}
 .fam-statement .lt .lens{border-color:var(--i)}
 .fam-statement .full{position:absolute;inset:0;background-size:cover;
-  background-position:center;opacity:.55;mix-blend-mode:luminosity}
-.fam-statement .cv>*{position:relative}
+  background-position:center;filter:brightness(.5) contrast(1.1)}
+.fam-statement .cv>*:not(.full){position:relative}
+.fam-statement .cv .k{color:#fff}
+.fam-statement .hero{outline:3px solid var(--a);outline-offset:14px}
+.fam-statement .main{flex:none}
+.fam-statement .hero{position:relative;flex:1;min-height:0;margin-top:34px;
+  border-radius:40px;overflow:hidden;border:8px solid var(--a)}
+.fam-statement .hero .ph{position:absolute;inset:0}
+.fam-statement .chipstat{position:absolute;inset-inline-start:0;bottom:0;
+  z-index:2;background:var(--a);color:var(--ai);font:800 64px/1 var(--fd);
+  padding:22px 36px;border-start-end-radius:32px}
+.fam-statement .lt .hero{border-color:var(--i)}
 .fam-statement .btn{background:var(--a);color:var(--ai);padding:28px 50px;
   border-radius:999px;font:800 36px var(--fb);display:inline-flex;gap:16px;
   align-self:flex-start;margin-top:40px}
@@ -56,35 +66,38 @@ const css = `
 const post = `<div class="s grain"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div><div class="main"><i
 class="bar"></i><h1 data-fit>{headline}</h1><p class="b" data-fit
-data-if="body">{body}</p></div><div class="lower"><span class="stat"
-data-if="stat">{stat}</span><div class="lens"><div class="ph" style="{bg}">
-</div></div></div></div>`;
+data-if="body">{body}</p></div><div class="hero"><div class="ph" style="{bg}">
+</div><span class="chipstat"
+data-if="stat">{stat}</span></div></div>`;
 
 const cover = `<div class="s cv grain"><div class="full" style="{bg}"></div>
 <div class="row"><span class="k" data-if="kicker">{kicker}</span>{brand}
-</div><div class="main"><span class="qm">&ldquo;</span><h1 data-fit>
+</div><div class="main"><h1 data-fit>
 {headline}</h1><i class="bar"></i></div><div class="row"><span class="k">
 {pair}</span><span class="k">{icon:swipe}</span></div></div>`;
 
 const inner = `<div class="s lt grain"><div class="row"><span class="k">
 {pair}</span>{brand}</div><div class="main"><i class="bar"></i>
 <h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">{body}
-</p></div><div class="lower"><span class="stat" data-if="stat">{stat}</span>
-<div class="lens"><div class="ph" style="{bg}"></div></div></div></div>`;
+</p></div><div class="hero"><div class="ph" style="{bg}"></div>
+<span class="chipstat"
+data-if="stat">{stat}</span></div></div>`;
 
 const closing = `<div class="s grain"><div class="row">{brand}<span class="k"
 data-if="kicker">{kicker}</span></div><div class="main"><i class="bar"></i>
 <h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span>
-<span class="handle" data-if="handle">{handle}</span></div></div>`;
+<span class="handle" data-if="handle">{handle}</span></div>
+<div class="hero" style="flex:none;height:30%"><div class="ph"
+style="{bg}"></div></div></div>`;
 
 const story = `<div class="s grain story"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div><div class="main"><i
 class="bar"></i><h1 data-fit>{headline}</h1><p class="b" data-fit
 data-if="body">{body}</p><span class="btn" data-if="cta">{cta}{icon:arrow}
-</span></div><div class="lower"><span class="stat" data-if="stat">{stat}
-</span><div class="lens" style="width:340px;height:340px"><div class="ph"
-style="{bg}"></div></div></div></div>`;
+</span></div><div class="hero"><div class="ph" style="{bg}"></div>
+<span class="chipstat"
+data-if="stat">{stat}</span></div></div>`;
 
 export const STATEMENT: FamilyDef = { id: "statement",
   sector: "professional", look: "one huge sentence on a dark ground",

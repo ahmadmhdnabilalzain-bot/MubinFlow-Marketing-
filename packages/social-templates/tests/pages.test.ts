@@ -158,6 +158,24 @@ describe("Arabic pages", () => {
   });
 });
 
+describe("one digit system per slide", () => {
+  it("sets every digit of an Arabic slide in Arabic-Indic", () => {
+    const copy = { ...AR, headline: "تسليم خلال 14 شهراً",
+      stat: "14 شهراً", body: "الطابق 2 من 3" };
+    for (const f of FAMILIES) for (const role of MARKETING_ROLES) {
+      const html = pageOf(input({ family: f.id, lang: "ar", copy, role,
+        index: 2, total: 4 }));
+      const text = html.slice(html.indexOf("<body")).replace(
+        /<bdi dir="ltr">@[^<]*<\/bdi>/g, "").replace(/<[^>]*>/g, " ");
+      expect(text.match(/[0-9]/g), `${f.id}/${role}`).toBeNull();
+    }
+  });
+  it("leaves an English slide's digits alone", () => {
+    expect(pageOf(input({ family: "crumb", copy: EN })))
+      .toContain("AED 49");
+  });
+});
+
 describe("the plan of a set", () => {
   const slide = (i: number) => ({ copy: { ...EN, headline: `Slide ${i}` } });
   const plan = (o: Partial<SetPlan>): SetPlan => ({ kind: "carousel",

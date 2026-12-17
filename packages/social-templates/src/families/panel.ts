@@ -23,6 +23,14 @@ const css = `
 .fam-panel .btn{background:var(--a);color:var(--ai);align-self:flex-start;
   padding:24px 44px;border-radius:14px;font:800 32px var(--fb);
   display:inline-flex;gap:14px;margin-top:26px}
+.fam-panel .txt::before{content:"";position:absolute;inset:0 0 0 0;
+  background:radial-gradient(var(--gs) 3px,transparent 3.5px) 0 0/34px 34px;
+  opacity:.9;z-index:-1}
+.fam-panel .stripe{position:absolute;left:0;right:0;height:38px;
+  background:var(--a);z-index:2;transform-origin:left top;
+  transform:skewY(var(--sk))}
+[dir=rtl] .fam-panel .stripe{transform-origin:right top;
+  transform:skewY(calc(var(--sk) * -1))}
 .fam-panel .full{position:absolute;inset:0;background-size:cover;
   background-position:center}
 .fam-panel .cv .box{position:relative;margin:auto 0 0;background:var(--a);
@@ -36,12 +44,13 @@ const css = `
 .fam-panel .end .btn{background:var(--ai);color:var(--a)}
 .fam-panel .end .chip{position:static;background:var(--ai);color:var(--a);
   align-self:flex-start}
-.fam-panel .story .pic{height:50%}
+.fam-panel .story .pic{height:60%}
 .fam-panel .story .chip,.fam-panel .story .k{top:250px}
 .fam-panel .story .txt{padding-bottom:340px}
 `;
 
-const post = `<div class="s"><div class="pic"><div class="ph" style="{bg}">
+const post = `<div class="s"><i class="stripe" style="top:45.9%;--sk:7.2deg">
+</i><div class="pic"><div class="ph" style="{bg}">
 </div></div><span class="chip">{brand}</span><span class="k"
 data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
 </h1><p class="b" data-fit data-if="body">{body}</p>
@@ -53,7 +62,8 @@ data-if="kicker">{kicker}</span><div class="box"><h1 data-fit>{headline}
 </h1><span class="btn" style="background:var(--ai);color:var(--a)">
 {icon:swipe}{pair}</span></div></div>`;
 
-const inner = `<div class="s"><div class="pic" style="height:44%"><div
+const inner = `<div class="s"><i class="stripe" style="top:36.1%;--sk:5.7deg">
+</i><div class="pic" style="height:44%"><div
 class="ph" style="{bg}"></div></div><span class="chip">{brand}</span>
 <div class="txt"><span class="nbig">{n}</span><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p></div></div>`;
@@ -65,7 +75,9 @@ color:var(--a);align-self:flex-start">{kicker}</span><h1 data-fit>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span>
 <span class="b" data-if="handle">{handle}</span></div>`;
 
-const story = `<div class="s story"><div class="pic"><div class="ph"
+const story = `<div class="s story">
+<i class="stripe" style="top:49.2%;--sk:10.8deg"></i><div class="pic">
+<div class="ph"
 style="{bg}"></div></div><span class="chip">{brand}</span><span class="k"
 data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
 </h1><p class="b" data-fit data-if="body">{body}</p>

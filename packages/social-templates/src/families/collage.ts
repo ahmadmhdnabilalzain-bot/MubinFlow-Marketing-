@@ -15,6 +15,13 @@ const css = `
   letter-spacing:.14em;text-transform:uppercase;padding:14px 24px;
   border-radius:999px}
 .fam-collage .chip .wm{font-size:28px;letter-spacing:0;text-transform:none}
+.fam-collage .pola{position:absolute!important;top:190px;
+  inset-inline-end:52px;width:240px;height:300px;border:10px solid #fff;
+  border-radius:10px;transform:rotate(6deg);filter:none;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);background-size:300%;
+  background-position:30% 55%}
+.fam-collage.role-story .pola{top:300px}
+[dir=rtl] .fam-collage .pola{transform:rotate(-6deg)}
 .fam-collage .glass{position:relative;margin:auto 40px 40px;
   background:rgba(14,14,18,.46);backdrop-filter:blur(26px) saturate(1.3);
   border:1.5px solid rgba(255,255,255,.35);border-radius:44px;
@@ -57,7 +64,8 @@ const css = `
 const bar = `<div class="dots"><i class="on"></i><i></i><i></i></div>`;
 
 const post = `<div class="s"><div class="full" style="{bg}"></div>
-<div class="scrim-b"></div><div class="chips"><span class="chip"
+<div class="scrim-b"></div><i class="pola ph" style="{bg}"></i>
+<div class="chips"><span class="chip"
 data-if="kicker">{kicker}</span><span class="chip">{brand}</span></div>
 <div class="glass"><h1 data-fit>{headline}</h1><p class="b" data-fit
 data-if="body">{body}</p><div class="go"><span class="btn" data-if="cta">
@@ -83,7 +91,8 @@ data-fit data-if="body">{body}</p><span class="btn" data-if="cta">{cta}
 {icon:arrow}</span><span class="b" data-if="handle">{handle}</span></div>`;
 
 const story = `<div class="s story"><div class="full" style="{bg}"></div>
-<div class="scrim-b"></div><div class="chips"><span class="chip"
+<div class="scrim-b"></div><i class="pola ph" style="{bg}"></i>
+<div class="chips"><span class="chip"
 data-if="kicker">{kicker}</span><span class="chip">{brand}</span></div>
 <div class="glass"><h1 data-fit>{headline}</h1><p class="b" data-fit
 data-if="body">{body}</p><div class="go"><span class="btn" data-if="cta">

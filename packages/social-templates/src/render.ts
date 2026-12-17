@@ -54,7 +54,8 @@ const AUDIT = `(() => {
   const fit = [...document.querySelectorAll("[data-fit]")];
   for (const e of fit) {
     const fs = parseFloat(getComputedStyle(e).fontSize);
-    if (e.scrollHeight > e.clientHeight + fs * 0.45) {
+    if (e.scrollHeight > e.clientHeight + fs * 0.45 ||
+      e.scrollWidth > e.clientWidth + 2) {
       out.push(name(e) + " spills");
     }
   }
