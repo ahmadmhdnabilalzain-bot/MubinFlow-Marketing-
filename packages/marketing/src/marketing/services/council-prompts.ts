@@ -61,8 +61,15 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
  * says a page must at least do (LEDGER 4mg). */
 export function floorText(i: MarketingCouncilInput): string {
   const f = i.floor;
-  return [`sector: ${f.sector}`, "floor sites (study their technique, "
-    + "never copy their brand, words or pictures):",
+  return [`sector: ${f.sector}`, "the floor is the whole site, judged on "
+    + "ten points: type, colour, layout and grid, navigation and menus "
+    + "(desktop, phone, footer, the way to the action), imagery, motion, "
+    + "interaction, content clarity, speed, the phone experience. Concept "
+    + "pictures are judged on the points a picture shows; built pages on "
+    + "all ten. The notes below say what each floor site does on them: "
+    + "they shape concept, design and build before the judge sees them.",
+  "floor sites (study their technique, never copy their brand, words or "
+    + "pictures):",
   ...f.sites.map((s) => `- ${s.name} ${s.url}`),
   f.criteria.status === "pending"
     ? "criteria: pending; the study files are not written yet."

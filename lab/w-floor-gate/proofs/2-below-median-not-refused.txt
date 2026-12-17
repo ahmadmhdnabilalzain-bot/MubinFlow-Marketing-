@@ -3,10 +3,10 @@ fault planted in packages/contract/src/marketing-floor-verdict.ts
   + 'if (false)'
 
 with the fault: exit 1
-     × is refused when it is above the lowest everywhere but below the median overall 6ms
-      Tests  1 failed | 15 passed (16)
+     × is refused when it is above the lowest everywhere but below the median overall 7ms
+      Tests  1 failed | 21 passed (22)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
  FAIL  tests/marketing/floor-judge.test.ts > ours against the lowest floor site > is refused when it is above the lowest everywhere but below the median overall
 
 fault removed: exit 0
-      Tests  16 passed (16)
+      Tests  22 passed (22)

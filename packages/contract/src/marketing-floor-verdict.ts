@@ -10,26 +10,34 @@ import { Timestamp, text } from "./primitives";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingFloorSector } from "./marketing-floor";
 
-export const MARKETING_FLOOR_CRITERIA = ["type", "layout", "imagery",
-  "motion", "clarity", "speed"] as const;
+/** The ten points of the floor (LEDGER 4mi), in the owner's order:
+ * type, colour, layout and grid, navigation and menus (desktop, phone,
+ * footer, the way to the action), imagery, motion, interaction (buttons,
+ * links, forms and their states), content clarity, speed, and the phone
+ * experience as a whole. */
+export const MARKETING_FLOOR_CRITERIA = ["type", "colour", "layout",
+  "navigation", "imagery", "motion", "interaction", "clarity", "speed",
+  "phone"] as const;
 export type MarketingFloorCriterion =
   typeof MARKETING_FLOOR_CRITERIA[number];
 /** Scored by the judge seat; speed comes from the capture's measures. */
-export const MARKETING_FLOOR_JUDGED = ["type", "layout", "imagery",
-  "motion", "clarity"] as const;
-/** The judge seat: the creative director's, on Google's strongest model
- * (LEDGER 4ly). */
-export const MARKETING_FLOOR_JUDGE_MODEL = "gemini-4-neon";
+export const MARKETING_FLOOR_JUDGED = MARKETING_FLOOR_CRITERIA.filter(
+  (c) => c !== "speed");
+/** What a concept picture can show (LEDGER 4mi): type, colour, layout,
+ * imagery and clarity always, navigation where a menu is drawn. The
+ * rest are for a built page, judged on all ten. */
+export const MARKETING_FLOOR_PICTURE_POINTS = ["type", "colour", "layout",
+  "imagery", "clarity"] as const;
 export const MARKETING_FLOOR_SITES_SHOWN = 3;
 /** The first judgement and the two returns the maker is given. */
 export const MARKETING_FLOOR_ROUNDS_MAX = 3;
 
 const Score = z.number().min(0).max(10).nullable();
-/** A score from 0 to 10 for each criterion; null where it was not
- * judged (a still picture has no film and no load time). */
-export const MarketingFloorScores = z.strictObject({
-  type: Score, layout: Score, imagery: Score, motion: Score,
-  clarity: Score, speed: Score });
+/** A score from 0 to 10 for each point; null where it was not judged
+ * (a still picture has no film, no load time and no phone). */
+export const MarketingFloorScores = z.strictObject(Object.fromEntries(
+  MARKETING_FLOOR_CRITERIA.map((c) => [c, Score])) as Record<
+  MarketingFloorCriterion, typeof Score>);
 export type MarketingFloorScores = z.infer<typeof MarketingFloorScores>;
 
 const mean = (v: number[]) => v.length === 0 ? 0
@@ -64,8 +72,8 @@ const median = (v: number[]) => [...v].sort((a, b) => a - b)[
 export function marketingFloorCompare(ours: MarketingFloorScores,
   floor: MarketingFloorScores[]): MarketingFloorComparison {
   const used = judged(ours);
-  const lowest = { ...Object.fromEntries(MARKETING_FLOOR_CRITERIA.map(
-    (c) => [c, null])) } as MarketingFloorScores;
+  const lowest = Object.fromEntries(MARKETING_FLOOR_CRITERIA.map(
+    (c) => [c, null])) as MarketingFloorScores;
   const falls: MarketingFloorFall[] = [];
   for (const c of used) {
     const seen = floor.map((f) => f[c]).filter((x): x is number =>
@@ -102,7 +110,9 @@ const shape = {
   subject: text(1, 120),
   round: z.number().int().min(1).max(MARKETING_FLOOR_ROUNDS_MAX),
   sector: z.union([MarketingFloorSector, z.literal("all")]),
-  judge: z.literal(MARKETING_FLOOR_JUDGE_MODEL),
+  /** The model that judged, as the call reported it: the creative
+   * director's seat in org/runtime.json (LEDGER 4ly, 4mk). */
+  judge: text(1, 80),
   costUsd: z.number().min(0),
   /** The order the four were shown in, blind: "ours" or a floor
    * site's address, first to last. */
@@ -117,6 +127,11 @@ const shape = {
     criterion: z.enum([...MARKETING_FLOOR_CRITERIA, "overall"]),
     ours: z.number(), floor: z.number() })),
   skipped: z.array(z.enum(MARKETING_FLOOR_CRITERIA)),
+  /** The sector's guidelines, each met or not met (LEDGER 4mi): the
+   * place for w-floor-guide's list. Empty until that step exists; the
+   * outcome does not read it yet. */
+  guidelines: z.array(z.strictObject({ id: text(1, 40), met: z.boolean(),
+    note: text(1, 300).optional() })).max(60),
   /** What the judge was not given (a film too large to send). */
   notes: z.array(text(1, 300)).max(12),
   outcome: z.enum(["pass", "back", "held"]),

@@ -6,7 +6,7 @@ with the fault: exit 1
      × refuses with no verdict at all 11ms
      × refuses a page that fell short, and says it went back 5ms
      × refuses a verdict of another version of the build 2ms
-     × holds the work after two returns, and a fourth is no round 7ms
+     × holds the work after two returns, and a fourth is no round 3ms
       Tests  4 failed | 5 passed (9)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
  FAIL  tests/marketing/floor-gate.test.ts > the final approval needs a passing floor verdict > refuses with no verdict at all

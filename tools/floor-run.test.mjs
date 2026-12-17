@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { captureFiles, shuffler, stillFiles } from './lib/floor-run.mjs';
+import {
+  captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
+} from './lib/floor-run.mjs';
 import { parseArgs } from './floor-gate.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-run-'));
@@ -23,7 +25,7 @@ test('a capture folder gives the desktop page, the phone and measures',
     write('manifest.json', JSON.stringify({ video: null,
       measures: { lcpMs: 2000, loadMs: 900, transferKb: 5 },
       views: [{ size: 'desktop', pictures: { full: 'd-full.png' } },
-        { size: 'phone', pictures: { first: 'p-first.png' } }] }));
+        { size: 'phone', pictures: { full: 'p-first.png' } }] }));
     const r = captureFiles(dir);
     assert.deepEqual(r.files.map((f) => f.name), ['desktop.png',
       'phone.png']);
@@ -52,4 +54,17 @@ test('the tool needs its kind, job, subject, sector and out', () => {
   assert.throws(() => parseArgs(ok.slice(2)), /--kind is required/);
   assert.throws(() => parseArgs(['--kind', 'film', ...ok.slice(2)]),
     /pictures or page/);
+});
+
+test('the seat is the creative director\'s model in org/runtime.json', () => {
+  const rt = JSON.parse(fs.readFileSync('org/runtime.json', 'utf8'));
+  assert.equal(seatModel(), rt.models['creative-director']);
+});
+
+test('a call answered by another model is refused', async () => {
+  const ask = checkedSeat(async () => ({ text: '{}', costUsd: 0,
+    model: 'other' }), 'seat');
+  await assert.rejects(ask({}), /answered by other/);
+  const ok = checkedSeat(async () => ({ model: 'seat' }), 'seat');
+  assert.equal((await ok({})).model, 'seat');
 });

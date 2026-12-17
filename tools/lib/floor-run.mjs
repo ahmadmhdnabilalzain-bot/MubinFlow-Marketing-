@@ -45,6 +45,27 @@ export function filmAsMp4(dir, rel) {
 
 const bytesOf = (f) => new Uint8Array(fs.readFileSync(f));
 
+/** The creative director's model, as org/runtime.json gives it (LEDGER
+ * 4mk): never a name written here. */
+export function seatModel(root = new URL('../../', import.meta.url)) {
+  const rt = JSON.parse(fs.readFileSync(new URL('org/runtime.json', root),
+    'utf8'));
+  const m = rt.models?.['creative-director'];
+  if (!m) throw new Error('org/runtime.json has no creative-director model');
+  return m;
+}
+
+/** The judge call, refused when the model that answered is not the
+ * seat's model in org/runtime.json. */
+export const checkedSeat = (judge, seat) => async (i) => {
+  const r = await judge(i);
+  if (r.model !== seat) {
+    throw new Error(`the judge seat is ${seat} in org/runtime.json; the `
+      + `call was answered by ${r.model}`);
+  }
+  return r;
+};
+
 /** A capture folder (its manifest.json) as the judge's files and
  * measures: the desktop page, the phone's first screen and, where there
  * is a film and the request stays small, the film. */
@@ -61,7 +82,7 @@ export function captureFiles(dir) {
   const d = m.views.find((v) => v.size === 'desktop');
   const p = m.views.find((v) => v.size === 'phone');
   add('desktop.png', d?.pictures.full);
-  add('phone.png', p?.pictures.first);
+  add('phone.png', p?.pictures.full);
   if (m.video && fs.existsSync(path.join(dir, m.video))) {
     const film = filmAsMp4(dir, m.video);
     const size = film.file ? fs.statSync(path.join(dir, film.file)).size : 0;

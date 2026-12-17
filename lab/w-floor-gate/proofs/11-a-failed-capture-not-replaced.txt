@@ -5,10 +5,10 @@ fault planted in packages/marketing/src/marketing/services/floor-judge.ts
 with the fault: exit 1
      × is replaced by the next, and the verdict says so 3ms
      × stops the judgement when fewer than three can be captured 4ms
-      Tests  2 failed | 14 passed (16)
+      Tests  2 failed | 20 passed (22)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
  FAIL  tests/marketing/floor-judge.test.ts > a floor site that cannot be captured > is replaced by the next, and the verdict says so
  FAIL  tests/marketing/floor-judge.test.ts > a floor site that cannot be captured > stops the judgement when fewer than three can be captured
 
 fault removed: exit 0
-      Tests  16 passed (16)
+      Tests  22 passed (22)

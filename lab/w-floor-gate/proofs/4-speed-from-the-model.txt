@@ -1,12 +1,12 @@
 fault planted in packages/marketing/src/marketing/services/floor-judge.ts
-  - 'speed: still || !m ? null : marketingFloorSpeed(m) };'
-  + 'speed: still || !m ? null : (j as any)?.speed ?? 10 };'
+  - 'c === "speed" ? (still || !m ? null : marketingFloorSpeed(m))'
+  + 'c === "speed" ? (still || !m ? null : (j as any)?.speed ?? 10)'
 
 with the fault: exit 1
-     × takes speed from the capture's measures, never from the model 5ms
-      Tests  1 failed | 15 passed (16)
+     × takes speed from the capture's measures, never from the model 6ms
+      Tests  1 failed | 21 passed (22)
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
  FAIL  tests/marketing/floor-judge.test.ts > speed and motion > takes speed from the capture's measures, never from the model
 
 fault removed: exit 0
-      Tests  16 passed (16)
+      Tests  22 passed (22)

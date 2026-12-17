@@ -42,3 +42,15 @@ Cost: USD 0.4952, from `jobs/internal/INT-floor-gate/usage.jsonl`. The
 job's cap file is USD 100, a ceiling that does not bind (LEDGER 4md: no
 cap). No capture picture is kept: they live in a temporary folder that
 the tool removes.
+
+## Update 17 Dec (LEDGER 4mi, 4mk)
+
+The judge now scores the owner's ten points (type, colour, layout,
+navigation, imagery, motion, interaction, clarity, speed, phone). A
+picture is judged on those it can show (type, colour, layout, imagery,
+clarity, and navigation where a menu is drawn); a page on all ten, from
+its film, phone capture and measures. The model is whatever org/runtime.json
+gives the creative director; the tool refuses a call answered by another.
+The verdict has an empty `guidelines` list for w-floor-guide. The live run
+above was made with six points on gemini-4-carbon and is not repeated:
+no paid call is made until the lead says the model switch has landed.

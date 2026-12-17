@@ -15,8 +15,9 @@ const cap = (who: string, lcp: number | null = 1000):
 measures: lcp === null ? null : { lcpMs: lcp, loadMs: 2000 } });
 
 type Table = Record<string, Record<string, number | null>>;
-const at = (n: number) => ({ type: n, layout: n, imagery: n, motion: n,
-  clarity: n });
+const at = (n: number) => ({ type: n, colour: n, layout: n,
+  navigation: n, imagery: n, motion: n, interaction: n, clarity: n,
+  phone: n });
 
 /** A judge that reads whose each letter is from the bytes it was sent,
  * as a real judge could not, and scores from `table`; `seen` keeps what
@@ -30,7 +31,8 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
       const who = new TextDecoder().decode(f.bytes);
       out[f.name[0] as string] = { ...(table[who] ?? at(5)), ...extra };
     }
-    return { text: JSON.stringify(out), costUsd: 0.25 };
+    return { text: JSON.stringify(out), costUsd: 0.25,
+      model: "gemini-test" };
   };
 }
 
@@ -78,7 +80,7 @@ describe("ours against the lowest floor site", () => {
   });
   it("records the judge seat's model and cost", async () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
-    expect(v.judge).toBe("gemini-4-neon");
+    expect(v.judge).toBe("gemini-test");
     expect(v.costUsd).toBe(0.25);
   });
 });
@@ -99,7 +101,8 @@ describe("the judge sees four, blind, in an order a caller fixes", () => {
     const seen: { names: string[]; task: string }[] = [];
     await run(deps({ ...floorAt(), ours: at(7) }, flip, seen));
     const all = JSON.stringify(seen);
-    for (const w of ["ours", "linear", "raycast", "cal.com", "http"]) {
+    expect(all).not.toMatch(/\bours\b/);
+    for (const w of ["linear", "raycast", "cal.com", "http"]) {
       expect(all.toLowerCase()).not.toContain(w);
     }
     expect(seen[0]?.names).toHaveLength(12);
@@ -156,15 +159,16 @@ describe("speed and motion", () => {
     });
   it("refuses a page whose capture has no measures", async () => {
     await expect(run(deps({ ...floorAt(), ours: at(7) }),
-      { ours: cap("ours", null) })).rejects.toThrow("measured speed");
+      { ours: cap("ours", null) })).rejects.toThrow("no score for speed");
   });
-  it("leaves motion and speed unjudged for a still picture", async () => {
+  it("judges a still picture on what it can show (4mi)", async () => {
     const still = { files: [{ name: "page.png", bytes: enc.encode("ours") }] };
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }),
       { kind: "pictures", subject: "concept-1", ours: still });
     expect(v.ours.motion).toBeNull();
     expect(v.ours.speed).toBeNull();
-    expect(v.skipped).toEqual(["motion", "speed"]);
+    expect(v.skipped).toEqual(["motion", "interaction", "speed",
+      "phone"]);
     expect(v.outcome).toBe("pass");
   });
 });
@@ -173,12 +177,52 @@ describe("a bad answer is refused loudly", () => {
   it("when a letter has no scores", async () => {
     const d = deps({});
     d.judge = async () => ({ text: JSON.stringify({ A: at(5), B: at(5) }),
-      costUsd: 0.1 });
+      costUsd: 0.1, model: "gemini-test" });
     await expect(run(d)).rejects.toThrow("C.type");
   });
   it("when a score is not 0 to 10", async () => {
     const d = deps({});
     d.judge = judgeOf({}, [], { type: 11 });
     await expect(run(d)).rejects.toThrow("not 0 to 10");
+  });
+});
+
+describe("the ten points (LEDGER 4mi)", () => {
+  it("asks about all ten, and the speed from the measures only", async () => {
+    const seen: { names: string[]; task: string }[] = [];
+    await run(deps({ ...floorAt(), ours: at(7) }, keep, seen));
+    for (const w of ["type", "colour", "layout", "navigation", "imagery",
+      "motion", "interaction", "clarity", "phone"]) {
+      expect(seen[0]?.task).toContain(`"${w}": n or null`);
+    }
+    expect(seen[0]?.task).not.toContain('"speed"');
+  });
+  it("scores a built page on all ten", async () => {
+    const v = await run(deps({ ...floorAt(), ours: at(7) }));
+    expect(Object.values(v.ours).every((x) => x !== null)).toBe(true);
+    expect(Object.keys(v.ours)).toHaveLength(10);
+  });
+  it("refuses a page the judge could not score on the phone", async () => {
+    const d = deps({ ...floorAt(), ours: { ...at(7), phone: null } });
+    d.judge = judgeOf({ ...floorAt(), ours: { ...at(7), phone: null } });
+    await expect(run(d)).rejects.toThrow("no score for phone");
+  });
+  it("refuses a picture the judge gave no colour", async () => {
+    const t = { ...floorAt(), ours: { ...at(7), colour: null } };
+    await expect(run(deps(t), { kind: "pictures", subject: "c1",
+      ours: { files: [{ name: "page.png", bytes: enc.encode("ours") }] } }))
+      .rejects.toThrow("no score for colour");
+  });
+  it("lets a picture with no menu drawn go without navigation", async () => {
+    const t = { ...floorAt(), ours: { ...at(7), navigation: null } };
+    const v = await run(deps(t), { kind: "pictures", subject: "c1",
+      ours: { files: [{ name: "page.png", bytes: enc.encode("ours") }] } });
+    expect(v.skipped).toContain("navigation");
+  });
+  it("holds a page below the lowest on any one of the ten", async () => {
+    const t = { ...floorAt(6, 7, 8), ours: { ...at(9), interaction: 5 } };
+    const v = await run(deps(t));
+    expect(v.falls).toEqual([{ criterion: "interaction", ours: 5,
+      floor: 6 }]);
   });
 });

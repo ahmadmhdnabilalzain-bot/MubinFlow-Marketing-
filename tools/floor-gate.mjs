@@ -1,7 +1,7 @@
 // The floor gate (LEDGER 4mg): our picture or page beside live captures
 // of three floor sites of its sector, judged blind by the creative
-// director's seat on the Gemini model of org/runtime.json, metered
-// through the usage gateway.
+// director's seat (the model of org/runtime.json), metered through the
+// usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
 // in a temporary folder that is removed, never committed.
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x
@@ -17,7 +17,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { captureFiles, shuffler, stillFiles } from './lib/floor-run.mjs';
+import {
+  captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
+} from './lib/floor-run.mjs';
 
 
 export function parseArgs(argv) {
@@ -72,6 +74,7 @@ async function main(argv) {
   const { text: system } = buildSystem('creative-director');
   const relay = geminiRelay() ?? 'https://mf-gemini-relay.mubinflow'
     + '.workers.dev';
+  const seat = seatModel();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-gate-'));
   try {
     const ours = await oursOf(a, tmp, capturePage);
@@ -84,8 +87,9 @@ async function main(argv) {
         role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
         key: '', relay }, { system, task, files }));
       if (!r.ok) throw new Error(`refused: ${r.message}`);
-      return { text: r.text, costUsd: r.costUsd };
+      return { text: r.text, costUsd: r.costUsd, model: r.model };
     } };
+    d.judge = checkedSeat(d.judge, seat);
     const v = await m.marketingFloorJudge(d, { job: a.job, kind: a.kind,
       subject: a.subject, round: Number(a.round ?? 1),
       sector: a.sector, ours });

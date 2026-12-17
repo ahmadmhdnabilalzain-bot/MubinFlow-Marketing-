@@ -41,9 +41,6 @@ test('every Gemini seat uses the model of org/runtime.json (4mk)', async () => {
   assert.equal(/GEMINI_REVIEW_MODEL = "([^"]+)"/.exec(src)?.[1], want);
   const { MODEL } = await import('./lib/concept-bench.mjs');
   assert.equal(MODEL, want);
-  const floor = fs.readFileSync(
-    'packages/contract/src/marketing-floor-verdict.ts', 'utf8');
-  assert.equal(/FLOOR_JUDGE_MODEL = "([^"]+)"/.exec(floor)?.[1], want);
   const agent = fs.readFileSync('agents/creative-director/agent.md', 'utf8');
   assert.match(agent, new RegExp(`^model: ${want}$`, 'm'));
 });
