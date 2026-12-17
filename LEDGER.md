@@ -6774,3 +6774,12 @@ The owner's words are in
   at least the best floor site shown on every point, and at least one
   point (of ten) above the best on aesthetics, usability and
   originality, each judged blind. The makers are told the same.
+
+- **4mx** (2026-12-17) Owner: "nothing i say stay in ledger only. it
+  has to be built in the code. this is a rule". Every owner entry in
+  this ledger is built into code: a test or check that fails when it
+  is broken, mapped in org/ledger-map/. A check in `npm run check`
+  fails on any entry with no map, on any rule graded other than
+  enforced that is not on the debt list, and on a debt list that
+  grows or passes its date. The debt list holds today's unbuilt rules
+  and only shrinks until it is empty.
