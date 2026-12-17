@@ -16,6 +16,7 @@
 //     --logo-order id]   (LEDGER 4lu: the signed intake's brandSource;
 //     with none, a linked logo order is recorded and the job waits)
 //   node tools/visual-flow.mjs council <order.json> [--run-dir d]
+//     [--rehearse]
 //     [--members <module, for a trial>] [--job-number C-NNNN-JNNN]
 //     [--screens file] [--old-copy file,...] [--out run.json]
 //     (--screens: ids, or {screens, screenOf: id -> product}; a family
@@ -246,8 +247,13 @@ async function main(argv) {
   const opts = {};
   const args = ['init', 'paid', 'next', 'council', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
-  for (let i = 0; i < args.length; i += 2) {
-    if (args[i]?.startsWith('--')) opts[args[i].slice(2)] = args[i + 1];
+  for (let i = 0; i < args.length;) {
+    const flag = args[i]?.startsWith('--');
+    const value = args[i + 1];
+    // a flag with no value after it (--rehearse) is on
+    const bare = flag && (value === undefined || value.startsWith('--'));
+    if (flag) opts[args[i].slice(2)] = bare ? true : value;
+    i += !flag || bare ? 1 : 2;
   }
   if (isDelivery(cmd)) await deliveryCommand(cmd, file, rec, opts);
   else if (cmd === 'init') init(file, opts);

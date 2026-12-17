@@ -1,0 +1,15 @@
+FAILS a1 no rehearsal needed
+FAILS a2 any order's stamp counts
+FAILS a3 an old stamp counts
+FAILS b input checks left out
+FAILS c cap not checked
+FAILS d repair/resume not required
+FAILS gate not applied to a live run
+FAILS rehearsal stamps a refused run
+FAILS rehearsal records the order
+FAILS resume never reads the answers
+FAILS resume key ignores the question
+FAILS same order is not dealt the same
+FAILS worst case leaves out repairs
+FAILS run ignores its own input checks
+restored: gate tests pass

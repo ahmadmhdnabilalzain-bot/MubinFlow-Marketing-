@@ -29,6 +29,8 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
     "members.jsonl"), `${JSON.stringify(v)}\n`);
   return { id: m.id, vendor: m.vendor, model: m.model,
     ...(m.readsPacks === undefined ? {} : { readsPacks: m.readsPacks }),
+    ...(m.worstCallUsd === undefined ? {}
+      : { worstCallUsd: (n: number) => m.worstCallUsd!(n) }),
     async ask(a) {
       const t0 = Date.now();
       try {

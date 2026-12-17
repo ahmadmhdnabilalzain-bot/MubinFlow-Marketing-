@@ -26,3 +26,11 @@ export {
   reworkStatementProblems as marketingReworkStatementProblems,
   statementsOfRead as marketingStatementsOfRead,
 } from "./council-family";
+export { councilPreflight as marketingCouncilPreflight } from
+  "./council-preflight";
+export { councilRehearsalMembers as marketingCouncilRehearsalMembers }
+  from "./council-rehearsal";
+export {
+  councilWorstCase as marketingCouncilWorstCase,
+  type MarketingCouncilWorst,
+} from "./council-worst";

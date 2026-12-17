@@ -27,6 +27,10 @@ export interface MarketingCouncilMember {
    * council then requires it to have read the website guide. */
   readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
+  /** The most one `ask` can cost, in USD, for a prompt of this many
+   * characters (a retry the seat makes inside `ask` included). Without
+   * it the council cannot be shown to fit a job's cap (LEDGER 4mq). */
+  worstCallUsd?(promptChars: number): number;
 }
 
 /** What the caller may set. All have working defaults. */
@@ -41,4 +45,7 @@ export type MarketingCouncilOptions = {
   /** The id of the member that judges distinctness; by default the
    * creative director's seat, else the first. */
   judge?: string;
+  /** Ask a seat once more after a shape or reading slip; on unless
+   * set to false (LEDGER 4mq: a paid run needs it on). */
+  repair?: boolean;
 };

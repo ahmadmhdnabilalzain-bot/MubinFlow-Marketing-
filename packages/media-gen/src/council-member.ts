@@ -6,8 +6,9 @@ import type {
   MarketingCouncilAnswer, MarketingCouncilAsk, MarketingCouncilMember,
 } from "@payroll/marketing/marketing";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import limits from "../../../org/gemini-limits.json" with { type: "json" };
 import {
-  GEMINI_REVIEW_MODEL, geminiReview,
+  GEMINI_REVIEW_MODEL, GEMINI_REVIEW_PRICES, geminiReview,
 } from "./gemini-review";
 import type { Http } from "./types";
 
@@ -21,6 +22,13 @@ export function marketingGeminiCouncilMember(
   c: MarketingGeminiMemberConfig): MarketingCouncilMember {
   return {
     id: c.id, vendor: "google", model: GEMINI_REVIEW_MODEL,
+    /** The whole prompt (four characters a token, as the meter holds
+     * it), the whole output limit, and the one retry `ask` makes. */
+    worstCallUsd: (chars) => 2 * (Math.ceil(chars / 4)
+      * (GEMINI_REVIEW_PRICES.rows[`${GEMINI_REVIEW_MODEL}:in`]?.micros ?? 0)
+      + limits.maxOutputTokens
+      * (GEMINI_REVIEW_PRICES.rows[`${GEMINI_REVIEW_MODEL}:out`]?.micros
+        ?? 0)) / 1e6,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
       const call = () => withUsage({ job: c.job, step: "council",

@@ -88,4 +88,12 @@ describe("a gateway timeout", () => {
     await expect(m.ask(ask())).rejects.toThrow();
     expect(s.seen).toHaveLength(1);
   });
+  it("says its worst case: the whole prompt, the output limit, one retry",
+    () => {
+      const m = marketingGeminiCouncilMember({ id: "gemini",
+        http: scripted(() => reply).http, relay: RELAY, job: "INT-council" });
+      // 4000 characters = 1000 tokens at 3 micros; 16384 out at 15 micros
+      expect(m.worstCallUsd?.(4000)).toBeCloseTo(
+        2 * (1000 * 3 + 16384 * 15) / 1e6, 9);
+    });
 });

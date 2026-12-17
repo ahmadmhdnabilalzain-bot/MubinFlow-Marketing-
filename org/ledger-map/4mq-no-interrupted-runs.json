@@ -1,0 +1,19 @@
+[
+  {
+    "id": "4mq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/council-gate.test.mjs",
+      "tools/lib/council-gate.mjs",
+      "tools/lib/council-resume.mjs",
+      "tools/lib/visual-flow-council.mjs",
+      "packages/marketing/tests/marketing/council-safety.test.ts",
+      "packages/marketing/tests/marketing/council-rehearsal.test.ts",
+      "packages/marketing/tests/marketing/council-repair.test.ts",
+      "lab/w-council-refill/plant.py",
+      "lab/w-council-refill/proofs/summary.txt"
+    ],
+    "fix": "None needed; the lead merges the map files"
+  }
+]

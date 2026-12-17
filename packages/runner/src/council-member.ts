@@ -151,6 +151,8 @@ export function marketingClaudeCouncilMember(
   c: MarketingClaudeMemberConfig): MarketingCouncilMember {
   return {
     id: c.id, vendor: "anthropic", model: c.model, readsPacks: true,
+    /** A run holds at most `maxCostUsd`; the bench and judge are plain. */
+    worstCallUsd: () => c.maxCostUsd,
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
       if (a.phase === "bench" || a.phase === "distinct") return plain(c, a);

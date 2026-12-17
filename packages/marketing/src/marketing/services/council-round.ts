@@ -21,6 +21,8 @@ export type CouncilRun = {
   ctl: AbortController;
   /** The input held Arabic script: a Gemini seat is told it is left out. */
   arabic: boolean;
+  /** A slip in shape or reading is asked once more. */
+  repair: boolean;
   seats: Map<string, Seat>;
   /** Each repair turn: the seat, the round, the problem, whether it held. */
   repairs: MarketingCouncilRepair[];
@@ -39,6 +41,7 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
+    repair: o.repair !== false,
     repairs: [],
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
@@ -90,7 +93,7 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
   try {
     return read(member, a);
   } catch (first) {
-    if (r.ctl.signal.aborted) throw first;
+    if (r.ctl.signal.aborted || !r.repair) throw first;
     const problem = first instanceof Error ? first.message : "no answer";
     const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
     try {
