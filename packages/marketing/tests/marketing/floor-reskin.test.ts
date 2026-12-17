@@ -22,7 +22,7 @@ const at = (n: number) => ({ type: n, colour: n, layout: n, navigation: n,
 const NOW = () => "2026-12-17T09:00:00.000Z";
 
 type Say = (letter: string, who: string) => unknown;
-/** A judge that scores every candidate 8 and answers the re-skin
+/** A judge that scores ours 10, the floor 8, and answers the re-skin
  * question with `say` (a letter and whose it is); `calls` keeps tasks. */
 const judge = (say: Say, calls: string[] = []):
   MarketingFloorJudgeDeps["judge"] => async ({ task, files }) => {
@@ -31,7 +31,8 @@ const judge = (say: Say, calls: string[] = []):
   const reskin: Record<string, unknown> = {};
   for (const f of files) {
     const l = f.name[0] as string, who = new TextDecoder().decode(f.bytes);
-    out[l] = at(8);
+    out[l] = { ...at(who === "ours" ? 10 : 8), originality:
+      who === "ours" ? 10 : 8 };
     const a = who === "ours" ? undefined : say(l, who);
     if (a !== undefined) reskin[l] = a;
   }
@@ -56,7 +57,8 @@ describe("the judge's re-skin question", () => {
     const v = await run(judge((l) => l === "C"
       ? { yes: true, reason: "same hero, grid and footer order" } : no()));
     expect(v.falls).toEqual([]);
-    expect(v.oursOverall).toBeGreaterThanOrEqual(v.median);
+    expect(v.summary.ours.aesthetics).toBeGreaterThanOrEqual(
+      v.summary.best.aesthetics! + 1);
     expect(v.outcome).toBe("back");
     expect(v.reskin).toHaveLength(1);
     expect(v.reskin[0]).toMatchObject({ by: "judge",

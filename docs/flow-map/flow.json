@@ -3797,7 +3797,7 @@
       {
         "id": "floor1",
         "kind": "decision",
-        "label": "Floor gate: ours at least equal?",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
@@ -3819,10 +3819,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -4873,7 +4876,7 @@
       {
         "id": "floor2",
         "kind": "decision",
-        "label": "Floor gate on the built page",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
@@ -4895,10 +4898,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -5923,10 +5929,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [

@@ -1,5 +1,5 @@
-// The floor gate (LEDGER 4mg): our picture or page beside live captures
-// of three floor sites of its sector, judged blind by the creative
+// The floor gate (LEDGER 4mg, 4mw): our picture or page beside live
+// captures of three floor sites of its sector, judged blind by the creative
 // director's seat (the model of org/runtime.json), metered through the
 // usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
@@ -74,7 +74,9 @@ async function capturePage(url, out, local) {
 function finish(a, v) {
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
-    + `${v.outcome}; ours ${v.oursOverall}, floor median ${v.median}; `
+    + `${v.outcome}; ours ${v.oursOverall}; summaries `
+    + `${JSON.stringify(v.summary.ours)} against best floor `
+    + `${JSON.stringify(v.summary.best)}; `
     + `cost USD ${v.costUsd}`);
   for (const f of v.falls) {
     console.log(`  falls short: ${f.criterion} ${f.ours} < ${f.floor}`);

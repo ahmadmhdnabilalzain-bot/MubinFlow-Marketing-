@@ -52,8 +52,8 @@ export const NODES = [
     reqs: ['pictures-prompts', 'pictures-make'] }),
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-loop'] }),
-  d('floor1', 'Floor gate: ours at least equal?', { seats: true,
-    reqs: ['floor-judge', 'floor-pics', 'no-reskin'] }),
+  d('floor1', 'Floor gate: clearly above the floor, not a copy?', {
+    seats: true, reqs: ['floor-judge', 'floor-pics', 'no-reskin'] }),
   n('shortlist', 'Shortlist to the client', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-director'] }),
   n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
@@ -89,8 +89,8 @@ export const NODES = [
     reqs: ['free-revision'] }),
   n('corder', 'Change order: quote, client pays, then the round', {
     col: 1, makers: ['website-build'], reqs: ['change-order'] }),
-  d('floor2', 'Floor gate on the built page', { seats: true,
-    reqs: ['floor-judge', 'floor-built', 'no-reskin'] }),
+  d('floor2', 'Floor gate: clearly above the floor, not a copy?', {
+    seats: true, reqs: ['floor-judge', 'floor-built', 'no-reskin'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
     makers: ['website-build'], step: 'adjustments',
     reqs: ['adjust-record', 'adjust-chat'] }),

@@ -75,7 +75,7 @@ export function marketingFloorLayoutVerdict(i: { job: string;
       + "the threshold, or fewer than three were compared");
   }
   const floor = i.nearest.slice(0, MARKETING_FLOOR_SITES_SHOWN).map((n) =>
-    ({ url: n.url, scores: none }));
+    ({ url: n.url, scores: none, originality: null }));
   const c = marketingFloorCompare(none, floor.map((f) => f.scores));
   const reskin = hit.map((n): MarketingFloorReskin => ({ url: n.url,
     by: "layout", reason: (`layout fingerprint ${n.similarity} (threshold `
@@ -85,7 +85,8 @@ export function marketingFloorLayoutVerdict(i: { job: string;
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
     judge: "layout-fingerprint", costUsd: 0, guidelines: [], reskin,
-    shown: ["ours", ...floor.map((f) => f.url)], ours: none, floor, ...c,
+    shown: ["ours", ...floor.map((f) => f.url)], ours: none,
+    oursOriginality: null, floor, ...c,
     notes: ["sent back by the layout fingerprint before any paid "
       + "judge call; nothing was scored"],
     outcome: marketingFloorOutcome(c.falls, i.round, 0, reskin.length),

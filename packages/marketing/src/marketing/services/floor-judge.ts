@@ -110,6 +110,10 @@ const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
   + "Phone: the phone experience as a whole, from the phone capture; "
   + "null where there is none. ";
 
+const ORIGINALITY = '"originality" (0 to 10, never null) is how far the '
+  + "design goes beyond what is common in its sector; a copy of another "
+  + "candidate scores low. ";
+
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string,
   guidelines: { id: string; sentence: string }[] = []): string {
@@ -122,7 +126,8 @@ export function marketingFloorTask(order: Entry[], kind: string,
   ...order.map(names), "Score each from 0 to 10 on these points, using "
     + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `
     + "only what you see. Reply with one JSON object only: "
-    + `{"A": {${form}}, ...} for every letter.`,
+    + `{"A": {${form}, "originality": n}, ...} for every letter. `
+    + ORIGINALITY,
   ...marketingFloorGuidelineAsk(order, guidelines),
   ...marketingFloorReskinAsk(oursLetter(order),
     floorSites(order).map((f) => f.letter))]
@@ -148,7 +153,7 @@ function marketingFloorGuidelineAsk(order: Entry[],
 }
 
 type Judged = Record<string, Partial<Record<
-  typeof MARKETING_FLOOR_JUDGED[number], number | null>>>;
+  typeof MARKETING_FLOOR_JUDGED[number] | "originality", number | null>>>;
 
 /** The judge's scores by letter; throws when one is missing or wrong. */
 export function marketingFloorParse(answer: string): Judged {
@@ -161,6 +166,11 @@ export function marketingFloorParse(answer: string): Judged {
       if (v !== null && !(typeof v === "number" && v >= 0 && v <= 10)) {
         throw new Error(`floor judge: ${l}.${c} is missing or not 0 to 10`);
       }
+    }
+    const o = j[l]?.originality;
+    if (!(typeof o === "number" && o >= 0 && o <= 10)) {
+      throw new Error(`floor judge: ${l}.originality is missing or not `
+        + "0 to 10");
     }
   }
   return j;
@@ -231,13 +241,18 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
       + (still ? "" : "; a page is judged on all ten points, from its "
         + "film, its phone capture and its measures"));
   }
-  const floor = sites.map((s) => ({ url: s.url, scores: by(s.url) }));
-  const c = marketingFloorCompare(ours, floor.map((f) => f.scores));
+  const original = (who: string) => j[LABELS[order.findIndex((e) =>
+    e.who === who)] as string]?.originality ?? null;
+  const floor = sites.map((s) => ({ url: s.url, scores: by(s.url),
+    originality: original(s.url) }));
+  const c = marketingFloorCompare(ours, floor.map((f) => f.scores),
+    { ours: original("ours"), floor: floor.map((f) => f.originality) });
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
     judge: r.model, costUsd: r.costUsd, guidelines: marks, reskin,
-    shown: order.map((e) => e.who), ours, floor, ...c,
+    shown: order.map((e) => e.who), ours, oursOriginality:
+      original("ours"), floor, ...c,
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome: marketingFloorOutcome(c.falls, i.round,
       marks.filter((g) => !g.met).length, reskin.length), at: d.now() });

@@ -72,11 +72,15 @@ export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
     "awwwards.com/sites/susie-jay-a-journey-of-love"),
 ];
 
-/** What every maker that is handed the floor sites is told (LEDGER 4mt):
- * the sites teach principles and are never a template. Said once, here;
- * the floor gate sends back any work that breaks it. */
-export const MARKETING_FLOOR_NO_RESKIN = "Learn the principles these "
-  + "sites teach (type, rhythm, hierarchy, motion, clarity, speed) and "
+/** What every maker that is handed the floor sites is told (LEDGER 4mt,
+ * 4mw): the sites are the minimum, a baseline to study and to exceed,
+ * never a template. Said once, here; the floor gate sends back work that
+ * breaks it. */
+export const MARKETING_FLOOR_NO_RESKIN = "Treat these references as the "
+  + "minimum, not the ceiling. Study their layout, visual hierarchy and "
+  + "polish as the baseline, and make a design that noticeably exceeds "
+  + "them in aesthetics, usability and originality. Learn the principles "
+  + "they teach (type, rhythm, hierarchy, motion, clarity, speed) and "
   + "never reproduce a reference's layout: its section order, grid or "
   + "composition kept with only colours, logo and words swapped is a "
   + "re-skin, and the floor gate sends it back however good it looks.";

@@ -63,9 +63,11 @@ export const GREQS = [
   probes: [fn('tools/lib/council-gate.mjs', 'floorProblem',
     'tools/council-gate.test.mjs'), fn('tools/lib/brand-source.mjs',
     'nextStep', 'tools/council-gate.test.mjs')] },
-  { id: 'floor-judge', ledger: '4mg, 4mi', text: 'the judge seat ' +
-    'compares ours with the sector\'s floor sites, blind, on the named ' +
-    'points', probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
+  { id: 'floor-judge', ledger: '4mg, 4mi, 4mw', text: 'the judge seat ' +
+    'compares ours with the sector\'s floor sites, blind; ours must be ' +
+    'at least the best floor score on every point and noticeably above ' +
+    'the best on aesthetics, usability and originality',
+  probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
     `${MT}floor-judge.test.ts`)] },
   { id: 'no-reskin', ledger: '4mt', text: 'a picture or page that ' +
     'is a floor site re-skinned goes back: the judge names it and a ' +
