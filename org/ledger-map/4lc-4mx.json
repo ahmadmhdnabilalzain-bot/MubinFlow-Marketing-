@@ -403,15 +403,19 @@
   {
     "id": "4ne",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-guide-pdf"
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/guide-private.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nf",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-guide-pdf"
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/guide-plain.test.ts"
+    ],
+    "fix": "None needed"
   }
 ]

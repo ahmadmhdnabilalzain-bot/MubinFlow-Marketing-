@@ -20,6 +20,13 @@ export type GuideStep = {
   screen: string;
   /** Index into the guide's `sources`: the page this step comes from. */
   source: number;
+  /** The picture to show, when it is not the one named by the step id
+   * (LEDGER 4nf): a masked screen and the red box on it. */
+  pic?: { screen: string; mark?: string };
+  /** Used instead of `text` for the record named "@" (the root). */
+  rootText?: Text;
+  /** A repeated step that is skipped for the first record. */
+  after?: true;
 };
 export type Guide = {
   id: string; provider: Text;
@@ -30,6 +37,9 @@ export type Guide = {
   sources: GuideSource[];
   /** How the provider writes the domain's own name (the root). */
   root: Text;
+  /** The label of the box that takes the record's value, per type
+   * (placeholder {field}); "Value" where the guide gives none. */
+  fields?: Record<GuideRecord["type"], Text>;
   steps: GuideStep[];
   /** Name servers (suffixes) for which this guide is the right one. */
   nameServers: string[];

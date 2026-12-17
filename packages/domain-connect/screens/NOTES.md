@@ -13,7 +13,11 @@ cancelled. Example values: A record, name @, value 192.0.2.10.
   PNG is a crop of that smaller image, not a full 1440x900 capture.
 - Each picture is cropped to the part the step is about. Sidebars,
   names, account icons, other domains and record lists are left out.
-- No picture was edited, drawn or generated.
+- The pictures as captured showed our own domains, a renewal date and
+  records. They are no longer kept (LEDGER 4ne). Clients see only the
+  masked pictures in `masked/`, made by `node tools/domain-connect.mjs
+  mask` from `masks.json` (covers over our details, red boxes on the
+  thing to click). Nothing else is drawn or generated.
 
 ## Screens
 
