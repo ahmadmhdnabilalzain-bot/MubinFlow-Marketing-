@@ -6609,3 +6609,18 @@ The owner's words are in
   forms). Each is vetted on known-good and known-bad Arabic before it
   is trusted; a finding from any of them is a fault the agents must
   clear or explain line by line.
+
+### 4mf. Stripe connected; one legal name on every bill (owner, 17 Dec)
+
+- **Owner**: Stripe is connected for every account: live, sandbox
+  and test. Every bill is in the trade licence's name, quotesdone
+  technologies (Dubai DET licence 1633275). MubinFlow is part of
+  QuotesDone Technologies.
+- **Decided by the lead**: one Stripe account, the company's; no
+  second legal entity. Invoices, receipts and checkout pages name
+  quotesdone technologies as the seller, with MubinFlow as the
+  product. Tests and live runs use the sandbox; live mode takes real
+  money only from real clients once the product is open. No VAT line
+  while 4j stands. The account's public profile describes only the
+  quotes marketplace today; widening it to the MubinFlow services is
+  the owner's call (asked 17 Dec).
