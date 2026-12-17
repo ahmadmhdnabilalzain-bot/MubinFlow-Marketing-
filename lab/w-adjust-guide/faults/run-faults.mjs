@@ -8,6 +8,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 const M = "packages/marketing";
 const D = "packages/domain-connect";
 const CHAT = `${M}/tests/marketing/adjust-chat.test.ts`;
+const WEB = "apps/web";
+const ROUTE = `${WEB}/tests/job-change.test.ts`;
 const GUIDE = `${D}/tests/guide-build.test.ts`;
 const FAULTS = [
   ["A1 a change is asked with no build", `${M}/src/marketing/services/job-adjust.ts`,
@@ -57,6 +59,18 @@ const FAULTS = [
     "  if (!ap.ok) return unread;\n  if (ap.records.length > 0) return", "  if (ap.ok && ap.records.length > 0) return", M, CHAT],
   ["C6 a failed read of the rounds lets a change be asked", `${M}/src/marketing/services/job-adjust.ts`,
     "  if (!rounds.ok) return unread;\n  const all = rounds.records;", "  const all = rounds.ok ? rounds.records : [];", M, CHAT],
+  ["W1 no price set: the quote does not refuse", `${WEB}/src/server/job-change.ts`,
+    "if (price === null) return fail(", "if (false as boolean) return fail(", WEB, ROUTE],
+  ["W2 a default price when the owner set none", `${WEB}/src/server/job-change.ts`,
+    "n >= 1 ? n : null;", "n >= 1 ? n : 1000;", WEB, ROUTE],
+  ["W3 the order is made at another price than the quote", `${WEB}/src/server/job-change.ts`,
+    "netFils: price, vat:", "netFils: price + 1, vat:", WEB, ROUTE],
+  ["W4 pay sends the client to another order", `${WEB}/src/server/job-change.ts`,
+    "orderId(job, n),\n    { success: back", "orderId(job, n + 1),\n    { success: back", WEB, ROUTE],
+  ["W5 the route drops the payment link", `${WEB}/src/server/data/mine-job.ts`,
+    "? { url: r.url } : {}) } : r;", ": {}) } : r;", WEB, ROUTE],
+  ["W6 the chat of the page takes a change before a build", `${M}/src/marketing/services/job-adjust.ts`,
+    "if (built === 0)", "if (false as boolean)", WEB, ROUTE],
   ["G1 no task opens when the guide is refused", `${D}/src/guide-task.ts`,
     "const put = await env.store.create(client, \"guide-task\", task);\n  if (!put.ok) return put;", "", D, GUIDE],
   ["G2 a step with no cited page is accepted", `${D}/src/guide-check.ts`,
@@ -105,7 +119,7 @@ for (const [name, file, from, to, pkg, test] of FAULTS) {
     r.sum}`, caught ? "CAUGHT by:" : "MISSED", ...r.fails.map((f) =>
     `- ${f}`), "");
 }
-for (const [pkg, test] of [[M, CHAT], [D, GUIDE]]) {
+for (const [pkg, test] of [[M, CHAT], [D, GUIDE], [WEB, ROUTE]]) {
   out.push(`## Without any fault: ${test}`, "", tail(run(pkg, test)).sum, "");
 }
 writeFileSync("lab/w-adjust-guide/faults/faults.md", out.join("\n"));

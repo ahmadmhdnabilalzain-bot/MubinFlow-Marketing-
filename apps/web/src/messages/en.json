@@ -698,6 +698,23 @@
         "open": "Until I take it away",
         "send": "Connect my site",
         "deleted": "Your site is connected. You can delete the token now."
+      },
+      "adjust": {
+        "title": "Ask for a change",
+        "say": "Tell us what you would like changed",
+        "send": "Send",
+        "you": "You",
+        "agent": "Account manager"
+      },
+      "change": {
+        "title": "Change order {n}",
+        "awaiting-quote": "Waiting for the price of this change.",
+        "quoted": "The price is AED {price}. Pay it and your change starts.",
+        "paid": "Paid. Start your change below.",
+        "used": "Your change is in progress.",
+        "askPrice": "Check the price",
+        "pay": "Pay for this change",
+        "start": "I have paid: start my change"
       }
     }
   },
@@ -744,7 +761,8 @@
       "tier": {
         "lean": "Lean",
         "standard": "Standard",
-        "ambitious": "Ambitious"
+        "ambitious": "Ambitious",
+        "change": "Change order"
       },
       "line": {
         "content": "Content",
