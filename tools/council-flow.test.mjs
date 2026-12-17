@@ -25,7 +25,9 @@ function openOrder(name, change = {}, noRead = false) {
       'Who buys': 'Families and offices in Dubai ordering for events.',
       'What is sold': 'Custom cakes, boxes of pastries and gift sets.',
       'The goal': 'More repeat orders and more office accounts.',
-      'The brand': 'Warm, homely and exact, in English and Arabic.' },
+      'The brand': 'Warm, homely and exact, in English and Arabic.',
+      'What sets it apart': 'Small batches baked the same morning.',
+      'Legal pages': 'The standard legal pages under UAE rules.' },
     ...change }));
   const order = path.join(dir, `${name}-order.json`);
   init(order, { intake, job: 'client', client: 'demo-bakery',
@@ -50,7 +52,7 @@ function member(id, vendor, bench = 'council') {
       }
       if (a.phase === 'draft') {
         return out({ concepts: [1, 2].map((n) => concept(id, n, logo,
-          cols, ids[((IDX[id] ?? 0) * 2 + n) % ids.length], p)) });
+          cols, given(p)[n - 1] ?? ids[0], p)) });
       }
       if (a.phase === 'review') {
         const rows = JSON.parse(p.slice(p.indexOf('\n[\n', p.indexOf(
@@ -72,7 +74,9 @@ function member(id, vendor, bench = 'council') {
     } };
 }
 
-const IDX = { alpha: 0, beta: 1, gamma: 2 };
+/** The statements dealt to the member, from its prompt. */
+const given = (p) => /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]
+  .split(', ') ?? [];
 
 function concept(id, n, logo, cols, statement, p) {
   const ruleId = /### ([A-Z]\d+)\./.exec(p)?.[1] ?? 'L1';
