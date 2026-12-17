@@ -20,10 +20,13 @@ const HTML_BEFORE: Record<string, string> = {
   noise: "fcd65f3ba3b4a4ad", orb: "2617c397265cc275",
   blob: "91f290b2464c4a98", glass: "42bfaf06254f6e65",
   gallery: "a8f8ac8dea1c9423", tunnel: "52d4eb64d1f73c28",
-  chroma: "adf5b1738e144631", film: "0ff5b070025626da",
+  chroma: "adf5b1738e144631", film: "496f04003f987437",
   tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
   marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
   carousel: "c32c4a3cae428b81",
+  // Added with the effects lift: new presets, and film rebuilt.
+  helix: "33747de0002905c4", sculpt: "88a79b91eadea675",
+  glow: "e729598fbae367d7", star: "dd45d785354f8266",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });
@@ -38,6 +41,7 @@ describe("the html export", () => {
         .digest("hex").slice(0, 16);
       expect(h, n).toBe(HTML_BEFORE[n]);
     }
+    expect(Object.keys(HTML_BEFORE).sort()).toEqual([...ALL].sort());
   });
   it("is the default format, and `code` is the same text", () => {
     const x = marketingExportEffect("orb", BRAND);
