@@ -6834,3 +6834,16 @@ The owner's words are in
   capped. Rehearsal, input checks, kept answers and resume (4mq) stay:
   they guard against interruption, not money. Corrects the lead's
   reading of 4mz as "a cap over the worst case".
+
+- **4ne** (2026-12-17) Owner: "my details should be hidden anyway cause
+  it will be shared with customers". Every guide or picture a client
+  sees shows none of our own details: no domain, account name, date,
+  record or address of ours. Screens taken in our accounts are masked
+  before any client sees them, and the unmasked ones are not kept.
+
+- **4nf** (2026-12-17) Owner: "the guide should be done clear enough so
+  even customers with low IQ would be able to apply it". A domain guide
+  is written for the least technical client: one action per step, short
+  plain sentences, no unexplained term, the exact button or field named
+  as the screen shows it, and a picture of that screen where we have
+  one. A plain reader must be able to finish it without guessing.

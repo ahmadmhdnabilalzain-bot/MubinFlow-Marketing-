@@ -2257,5 +2257,34 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4ne",
+  "grade": "missing",
+  "unit": "w-guide-pdf",
+  "plan": [
+   "Guide screens are masked from org/guide-private.json; a test",
+   "fails if a guide or masked screen shows our details (4ne)."
+  ],
+  "files": [
+   "packages/domain-connect/screens/masks.json",
+   "org/guide-private.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nf",
+  "grade": "missing",
+  "unit": "w-guide-pdf",
+  "plan": [
+   "A plain-guide check fails on long, jargon or multi-action",
+   "steps and a step without its screen where one exists (4nf)."
+  ],
+  "files": [
+   "packages/domain-connect/src/guide-plain-check.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

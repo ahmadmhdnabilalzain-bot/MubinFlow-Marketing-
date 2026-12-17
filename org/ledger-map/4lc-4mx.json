@@ -399,5 +399,19 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by the lead's worker (Claude uncapped)"
+  },
+  {
+    "id": "4ne",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-guide-pdf"
+  },
+  {
+    "id": "4nf",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-guide-pdf"
   }
 ]
