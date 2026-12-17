@@ -42,3 +42,37 @@ def sheet(modes, out, names=("contracting", "clinic", "cafe")):
     s.save(out)
 sheet(("light",), "side-by-side/three-samples-light.png")
 sheet(("dark",), "side-by-side/three-samples-dark.png")
+
+# nine references (see README): two sheets, ours beside each reference
+def p9(im, cap, h=900):
+    p = Image.new("RGB", (390, h + 34), (230, 230, 230))
+    if im is not None:
+        im = im.convert("RGB")
+        im = im.resize((390, round(im.height * 390 / im.width)))
+        p.paste(im.crop((0, 0, 390, min(h, im.height))), (0, 34))
+    ImageDraw.Draw(p).text((8, 10), cap, fill=(0, 0, 0))
+    return p
+def top(n):
+    im = Image.open(f"shots/{n}.png")
+    return im.crop((0, 0, im.width, round(im.width * 900 / 390)))
+def row(ps, out):
+    s = Image.new("RGB", (396 * len(ps), ps[0].height), "white")
+    for k, p in enumerate(ps):
+        s.paste(p, (k * 396, 0))
+    s.save(out)
+def first(d):
+    return Image.open(R + d + "/phone-first.png")
+blinq = Image.open(CROPS["blinq"][0]).crop(CROPS["blinq"][1])
+hih = Image.open(CROPS["hihello"][0]).crop(CROPS["hihello"][1])
+popl = Image.open(CROPS["popl"][0]).crop(CROPS["popl"][1])
+row([p9(top("contracting-en-light"), "ours (en) - for lead review"),
+     p9(blinq, "blinq.me product mockup"), p9(hih, "hihello.com mockup"),
+     p9(popl, "popl.co mockup"), p9(first("brandmark_io"), "brandmark.io"),
+     p9(first("www_brandcrowd_com"), "brandcrowd.com")],
+    "side-by-side/nine-refs-1-of-2.png")
+row([p9(top("cafe-ar-light"), "ours (ar) - for lead review"),
+     p9(first("skyne_com"), "skyne.com"), p9(first("marrow_red"), "marrow.red"),
+     p9(first("aimstyle_com"), "aimstyle.com"),
+     p9(first("vowels_ae"), "vowels.ae: loader only (not seen)"),
+     p9(None, "looka.com: walled (not seen)")],
+    "side-by-side/nine-refs-2-of-2.png")

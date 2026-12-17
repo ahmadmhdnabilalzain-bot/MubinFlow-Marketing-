@@ -59,8 +59,13 @@ function designBad(name: string, html: string): string[] {
   if (!/@media \(prefers-color-scheme:dark\)/.test(html)) {
     bad.push(`${name}: no dark scheme`);
   }
-  if (/@font-face|icomoon|fontawesome/i.test(html)) {
-    bad.push(`${name}: an icon font`);
+  if (/icomoon|fontawesome/i.test(html)) bad.push(`${name}: an icon font`);
+  for (const m of html.matchAll(/@font-face\{[^}]*?url\(([^)]{0,30})/g)) {
+    if (!m[1]!.startsWith("data:font/")) bad.push(`${name}: a font that ` +
+      "is fetched, not embedded");
+  }
+  if (!/@font-face\{font-family:"[^"]+"/.test(html)) {
+    bad.push(`${name}: the kit's faces are not embedded`);
   }
   if (!/<div class="bar"><a class="save" href="data:text\/vcard/
     .test(html)) bad.push(`${name}: no sticky save-contact bar`);

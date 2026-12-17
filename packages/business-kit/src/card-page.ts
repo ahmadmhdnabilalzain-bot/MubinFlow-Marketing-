@@ -23,8 +23,6 @@ import { telUri, vcard } from "./vcard";
 
 /** Smallest NDEF payload an NTAG215 tag holds, less the record header. */
 export const NTAG215_BYTES = 492;
-const LATIN = "Inter, Arial, Helvetica, sans-serif";
-const ARABIC = "'Noto Sans Arabic', Tahoma, Arial, sans-serif";
 const waUri = (p: string) => `https://wa.me/${telUri(p).slice(5)}`;
 const ltr = (s: string) => `<bdi dir="ltr">${esc(s)}</bdi>`;
 
@@ -139,7 +137,9 @@ export function cardPage(id: Identity, v: View, en: View,
     `<meta charset="utf-8"><meta name="viewport" content=` +
     `"width=device-width,initial-scale=1"><meta name="color-scheme" ` +
     `content="light dark"><title>${esc(p.name)}${comma}${esc(v.name)}` +
-    `</title><style>${cardCss(t, rtl ? ARABIC : LATIN)}</style></head>\n` +
+    `</title><!-- Fonts: Inter and Noto Sans Arabic, SIL Open Font ` +
+    `License 1.1 (openfontlicense.org); embedded unmodified, not sold ` +
+    `by themselves. -->\n<style>${cardCss(t, rtl)}</style></head>\n` +
     `<body><main class="${start ? "sta" : "cen"}"><header class="cover">` +
     `${cover}${cutSvg(cutOf(id))}<div class="logo">${lockupSvg(id,
       lockupFor(id, L), "colour")}</div></header>` +

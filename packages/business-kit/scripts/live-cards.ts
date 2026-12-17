@@ -3,17 +3,17 @@
 // and their check results: `tsx scripts/live-cards.ts <out dir>`.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { buildBusinessKit } from "../src/kit";
-import { identity, rawSheet } from "../tests/fixtures";
-import { cafeIdentity, cafeSheet, clinicIdentity, clinicSheet }
-  from "../tests/fixtures-more";
+import { identity } from "../tests/fixtures";
+import { cafeIdentity, cafeShot, clinicIdentity, clinicShot,
+  contractingShot } from "../tests/fixtures-more";
 
 const out = process.argv[2];
 if (!out) throw new Error("usage: live-cards <dir>");
 mkdirSync(out, { recursive: true });
 const again = (s: object): unknown => JSON.parse(JSON.stringify(s));
-const cases = [["contracting", identity, rawSheet],
-  ["clinic", clinicIdentity, again(clinicSheet)],
-  ["cafe", cafeIdentity, again(cafeSheet)]] as const;
+const cases = [["contracting", identity, again(contractingShot)],
+  ["clinic", clinicIdentity, again(clinicShot)],
+  ["cafe", cafeIdentity, again(cafeShot)]] as const;
 const log = [`run ${new Date().toISOString()} through buildBusinessKit`];
 for (const [n, id, sheet] of cases) {
   const kit = await buildBusinessKit({ identity: id, sheet });

@@ -7,7 +7,7 @@ export { contrast } from "./colour";
 export { loadRegistry } from "./fonts";
 export { masterFor, pickMaster } from "./masters";
 export type { Check } from "./checks";
-export { shape, fontRecord, type Shaped } from "./fonts";
+export { shape, fontRecord, fontFile, type Shaped } from "./fonts";
 export { place, type Cmd } from "./geometry";
 export { pathOps } from "./pdf";
 export { checkFrame, checkPiece, type SafeReport } from "./safe-check";

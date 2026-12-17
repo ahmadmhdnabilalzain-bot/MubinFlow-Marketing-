@@ -6,19 +6,19 @@ import { join } from "node:path";
 import { createRequire } from "node:module";
 import { cardPage } from "../src/card-page";
 import { viewOf } from "../src/gate";
-import { identity, sheet } from "../tests/fixtures";
-import { cafeIdentity, cafeSheet, clinicIdentity, clinicSheet }
-  from "../tests/fixtures-more";
+import { identity } from "../tests/fixtures";
+import { cafeIdentity, cafeShot, clinicIdentity, clinicShot,
+  contractingShot } from "../tests/fixtures-more";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const out = process.argv[2];
 if (!out) throw new Error("usage: shots <dir>");
 mkdirSync(out, { recursive: true });
-const samples = [["contracting", identity, sheet],
-  ["clinic", clinicIdentity, clinicSheet], ["cafe", cafeIdentity, cafeSheet]];
+const samples = [["contracting", identity, contractingShot],
+  ["clinic", clinicIdentity, clinicShot], ["cafe", cafeIdentity, cafeShot]];
 const browser = await chromium.launch();
 for (const [name, id, sh] of samples as [string, typeof identity,
-  typeof sheet][]) {
+  typeof contractingShot][]) {
   const en = viewOf(sh, "en"), ar = viewOf(sh, "ar");
   for (const v of [en, ar]) {
     const html = cardPage(id, v, en, ar, 0);

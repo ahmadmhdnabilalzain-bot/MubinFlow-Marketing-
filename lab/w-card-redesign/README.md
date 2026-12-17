@@ -53,3 +53,20 @@ scripts/shots.ts ../../lab/w-card-redesign/shots` then `python3 compose.py`.
   names Inter in a system stack: embedding a font needs a subsetter
   that business-kit does not have.
 - Planted faults: `planted/planted-faults-round2.txt`.
+
+## Round 3: pictures and kit faces
+
+- `images/*.jpg`: the 15 generated pictures (made-up people and places),
+  resized copies in `packages/business-kit/tests/assets/`. Job record:
+  `jobs/internal/INT-card-samples/usage.jsonl` (cap 100, runaway guard).
+  Model gemini-nano-banana-3 through the metered gateway,
+  `gen-images.mjs`. One earlier call (cafe portrait) went to the
+  `/interactions` route, which the gateway does not meter; it is not in
+  usage.jsonl (about one picture, under USD 0.06).
+- All card text is set in the kit's faces, embedded unmodified as data
+  (Inter Bold; Noto Sans Arabic Bold plus Inter on Arabic pages). Pages
+  are about 1.0 MB (English) and 1.4 MB (Arabic) with pictures. fontkit
+  cannot subset to a usable web font (its subsets have no cmap), so the
+  whole files are embedded; the kit holds bold faces only.
+- Page html files are not kept here (1 MB each); `scripts/shots.ts` and
+  `scripts/live-cards.ts` rebuild them.

@@ -59,7 +59,7 @@ describe("icon actions", () => {
       "Office%201");
   });
   it("uses no icon font and no outside image", () => {
-    expect(html).not.toMatch(/@font-face|icomoon|fontawesome/i);
+    expect(html).not.toMatch(/icomoon|fontawesome/i);
     expect(html).not.toMatch(/(src|href)="https?:\/\/[^"]*\.(png|svg|jpg)/);
   });
   it("links social profiles it knows, and skips what it does not", () => {

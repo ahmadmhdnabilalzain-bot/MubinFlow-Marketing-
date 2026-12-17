@@ -50,8 +50,9 @@ export const clinicSheet = parseSheet({
     { network: "TikTok", handle: "nakhla.example" },
   ],
   hours: { en: "Daily, 9 am to 9 pm", ar: "يومياً، من ٩ صباحاً إلى ٩ مساءً" },
-  about: { en: "A made-up business used only to test the card page.",
-    ar: "نشاط تجريبي يُستخدم لاختبار صفحة البطاقة فقط." },
+  about: { en: "Care for the whole family, from the first check-up " +
+      "to every follow-up.",
+    ar: "رعاية لكل أفراد الأسرة، من أول فحص إلى كل متابعة." },
   services: [{ en: "Service one", ar: "الخدمة الأولى" },
     { en: "Service two", ar: "الخدمة الثانية" },
     { en: "Service three", ar: "الخدمة الثالثة" }],
@@ -153,8 +154,9 @@ export const cafeSheet = parseSheet({
     { network: "TikTok", handle: "rayhan.example" },
   ],
   hours: { en: "Daily, 9 am to 9 pm", ar: "يومياً، من ٩ صباحاً إلى ٩ مساءً" },
-  about: { en: "A made-up business used only to test the card page.",
-    ar: "نشاط تجريبي يُستخدم لاختبار صفحة البطاقة فقط." },
+  about: { en: "Specialty coffee, warm pastries and a quiet table in " +
+      "the heart of the souk.",
+    ar: "قهوة مختصة ومعجنات دافئة ومقعد هادئ في قلب السوق." },
   services: [{ en: "Service one", ar: "الخدمة الأولى" },
     { en: "Service two", ar: "الخدمة الثانية" },
     { en: "Service three", ar: "الخدمة الثالثة" }],
@@ -167,3 +169,24 @@ export const cafeSheet = parseSheet({
   signed: { by: "Omar Example", role: "General Manager", on: "2026-12-17" },
 
 });
+
+// The same three clients with pictures made for them (generated, made-up
+// people and places; lab/w-card-redesign/jobs holds the usage record).
+import { readFileSync } from "node:fs";
+import { rawSheet } from "./fixtures";
+
+const pic = (n: string): string => "data:image/jpeg;base64," +
+  readFileSync(new URL(`./assets/${n}.jpg`, import.meta.url))
+    .toString("base64");
+const withPictures = (s: object, c: string) => {
+  const r = JSON.parse(JSON.stringify(s));
+  r.people[0].photo = pic(`${c}-portrait`);
+  r.cover = pic(`${c}-cover`);
+  r.work = ["w1", "w2", "w3"].map((k) => pic(`${c}-${k}`));
+  return r;
+};
+
+export const contractingShot = parseSheet(withPictures(rawSheet,
+  "contracting"));
+export const clinicShot = parseSheet(withPictures(clinicSheet, "clinic"));
+export const cafeShot = parseSheet(withPictures(cafeSheet, "cafe"));

@@ -24,6 +24,11 @@ export function loadRegistry(): Registry {
   return JSON.parse(readFileSync(join(FONT_DIR, "registry.json"), "utf8"));
 }
 
+/** The font file of a registered face, as it is on disk (to embed). */
+export function fontFile(id: string): Buffer {
+  return readFileSync(join(FONT_DIR, fontRecord(id).file));
+}
+
 export function fontRecord(id: string): FontRecord {
   const f = loadRegistry().fonts.find((x) => x.id === id);
   if (!f) throw new Error(`font ${id} is not in the registry`);

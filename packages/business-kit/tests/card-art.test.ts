@@ -20,7 +20,6 @@ describe("name set in the kit's face", () => {
   it("draws outlines, no font file, and names the text for readers", () => {
     const h = page();
     expect(h).toMatch(/<h1 class="dn" aria-label="Sara Example"><svg/);
-    expect(h).not.toMatch(/@font-face|font\/woff|font\/ttf/);
     expect(h.match(/<h1[\s\S]*?<\/h1>/)![0]).toContain("<path fill=");
   });
   it("shapes Arabic and breaks long names between words", () => {
@@ -37,6 +36,25 @@ describe("name set in the kit's face", () => {
     const bad = page().replace(/<h1 class="dn"[^>]*>[\s\S]*?<\/h1>/,
       "<h1>Sara Example</h1>");
     expect(ok(bad)).toBe(false);
+  });
+});
+
+describe("kit faces embedded, nothing fetched", () => {
+  it("embeds Inter for English and Noto Arabic plus Inter for Arabic", () => {
+    const e = page(), a = page(identity, sheet, "ar");
+    expect(e.match(/@font-face/g)).toHaveLength(1);
+    expect(e).toContain('font-family:"Inter latin"');
+    expect(e).toContain("src:url(data:font/otf;base64,");
+    expect(a.match(/@font-face/g)).toHaveLength(2);
+    expect(a).toContain('"Noto Sans Arabic arabic","Inter latin",sans-serif');
+    expect(e).toContain("SIL Open Font License 1.1");
+  });
+  it("fails on a fetched font and on missing faces", () => {
+    const h = page();
+    expect(ok(h.replace("url(data:font/otf;base64,",
+      "url(https://x.test/f.otf#"))).toBe(false);
+    expect(ok(h.replace(/@font-face\{font-family:/, "@x{font-family:")))
+      .toBe(false);
   });
 });
 
