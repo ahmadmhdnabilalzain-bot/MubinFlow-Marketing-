@@ -50,15 +50,19 @@ export async function passFloor(env: MarketingJobEnv, client: string,
 
 // The floor beside the whole reference list (LEDGER 4nt).
 import {
+  MARKETING_EXTRA_ASPECTS, marketingAspectsOf, marketingPicturesOf,
   marketingReferencesOf, type MarketingFloorPieceKind,
   type MarketingVisualEvidence, type MarketingVisualFiled,
 } from "@payroll/contract";
 import { marketingFileVisualVerdict } from "../../src/marketing";
 
-/** A picture for every reference of the kind: all are "seen". */
+/** A picture for every reference of the kind, each aspect of the kind
+ * shown: all are "seen" and the category is closed (LEDGER 4nu). */
 export const evidenceOf = (kind: MarketingFloorPieceKind):
   MarketingVisualEvidence => Object.fromEntries(marketingReferencesOf(
-  kind).map((r) => [r.id, ["capture.png"]]));
+  kind).map((r) => [r.id, marketingPicturesOf({ pictures: ["capture.png"],
+    aspects: Object.fromEntries(marketingAspectsOf(kind).map(
+      (a) => [a, { pictures: ["x.png"] }])) })]));
 
 /** A verdict beside every reference of the kind in `evidence` (the
  * rest named not seen); each reference scores `floor`, ours `ours`. */
@@ -75,9 +79,18 @@ export function visualVerdictOf(o: { client: string;
     (r) => r.scores), { ours: o.ours, floor: references.map(
       (r) => r.originality) });
   const notSeen = ids.filter((id) => !seen.includes(id));
-  const pass = c.falls.length === 0 && notSeen.length === 0
-    && references.length > 0;
-  return { client: o.client, kind: o.kind, subject: o.subject,
+  const extra = marketingAspectsOf(o.kind).filter((a) =>
+    (MARKETING_EXTRA_ASPECTS as readonly string[]).includes(a));
+  const aspects = Object.fromEntries(extra.map((a) => [a, { ours: o.ours,
+    refs: Object.fromEntries(references.map((r) => [r.id,
+      o.floor ?? 6])) }]));
+  const aspectFalls = Object.keys(aspects).flatMap((aspect) =>
+    o.ours < (o.floor ?? 6) ? [{ aspect, ours: o.ours,
+      floor: o.floor ?? 6 }] : []);
+  const pass = c.falls.length === 0 && aspectFalls.length === 0
+    && notSeen.length === 0 && references.length > 0;
+  return { aspects, aspectFalls, client: o.client, kind: o.kind,
+    subject: o.subject,
     version: o.version, judge: "claude-test", costUsd: 0.1, references,
     notSeen, ours: row(o.ours), oursOriginality: o.ours, ...c, notes: [],
     outcome: pass ? "pass" : "fail", at: o.at ?? "2026-12-17T09:00:00.000Z" };

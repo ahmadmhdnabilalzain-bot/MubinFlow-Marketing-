@@ -13,6 +13,11 @@ import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SUMMARIES,
   MarketingFloorScores, marketingFloorCompare,
 } from "./marketing-floor-verdict";
+import {
+  MarketingExtraAspect, marketingAspectCoverage, marketingAspectFalls,
+  marketingCategoryProblems, marketingPicturesOf,
+  type MarketingPictures,
+} from "./marketing-floor-aspects";
 import floor from "../../../org/reference-floor.json";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
@@ -43,9 +48,10 @@ export const marketingVisualKindOf = (artifact: string):
   return MarketingFloorPieceKind.safeParse(k).data ?? null;
 };
 
-/** The pictures filed for each reference: id to picture paths. */
+/** The pictures filed for each reference: id to picture paths, with
+ * the aspects each was studied on (LEDGER 4nu). */
 export type MarketingVisualEvidence = Readonly<Record<string,
-  readonly string[]>>;
+  MarketingPictures>>;
 
 /** Reads org/visual-evidence.json as it stands: references as an object
  * by id or a list of rows, each with `pictures`. Rows with no picture
@@ -56,11 +62,9 @@ export function marketingVisualEvidenceOf(raw: unknown):
   const rows: [string, unknown][] = Array.isArray(refs)
     ? refs.map((r) => [String((r as { id?: unknown }).id), r])
     : Object.entries(refs ?? {});
-  const out: Record<string, string[]> = {};
+  const out: Record<string, MarketingPictures> = {};
   for (const [id, r] of rows) {
-    const p = (r as { pictures?: unknown } | null)?.pictures;
-    const pics = Array.isArray(p) ? p.filter((x) => typeof x === "string")
-      : [];
+    const pics = marketingPicturesOf(r as object | null);
     if (pics.length > 0) out[id] = pics;
   }
   return out;
@@ -98,6 +102,12 @@ const shape = {
   /** References of the kind with no pictures: "not seen". */
   notSeen: z.array(text(1, 80)).max(100),
   ours: MarketingFloorScores, oursOriginality: Score,
+  /** The aspects scored beside the ten points (LEDGER 4nu): ours and
+   * each reference's score, by aspect. */
+  aspects: z.partialRecord(MarketingExtraAspect, z.strictObject({
+    ours: Score, refs: z.record(z.string(), Score) })).default({}),
+  aspectFalls: z.array(z.strictObject({ aspect: z.string(),
+    ours: z.number(), floor: z.number() })).default([]),
   best: MarketingFloorScores,
   summary: z.strictObject({ ours: Summary, best: Summary }),
   oursOverall: z.number().min(0).max(10),
@@ -127,8 +137,11 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
   if (!same(c.falls, v.falls)) out.push("falls are not what falls short");
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
-  const pass = c.falls.length === 0 && v.notSeen.length === 0
-    && v.references.length > 0;
+  const af = marketingAspectFalls(v.aspects);
+  if (!same(af, v.aspectFalls)) out.push("aspect falls are not what "
+    + "falls short");
+  const pass = c.falls.length === 0 && af.length === 0
+    && v.notSeen.length === 0 && v.references.length > 0;
   if (v.outcome !== (pass ? "pass" : "fail")) out.push("the outcome does "
     + "not follow from the falls, the references not seen and the count "
     + "of references judged");
@@ -175,11 +188,13 @@ export const marketingVisualKey = (v: { kind: string; subject: string;
 /** Why a verdict does not cover the references that have pictures now:
  * each must be judged, each without pictures must be named not seen. */
 export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
-  | "references" | "notSeen">, evidence: MarketingVisualEvidence,
+  | "references" | "notSeen" | "ours" | "aspects">,
+evidence: MarketingVisualEvidence,
 unreachable?: readonly string[]): string[] {
   const now = marketingVisualState(v.kind, evidence, unreachable);
   const have = v.references.map((r) => r.id);
-  const out: string[] = [];
+  const out: string[] = [...marketingCategoryProblems(v.kind, now.judge,
+    evidence), ...marketingAspectCoverage(v as never, evidence)];
   const missing = now.judge.filter((id) => !have.includes(id));
   if (missing.length > 0) out.push("not judged beside: "
     + missing.join(", "));
@@ -191,7 +206,7 @@ unreachable?: readonly string[]): string[] {
 }
 
 type Row = Pick<Shape, "kind" | "subject" | "version" | "outcome"
-  | "references" | "notSeen">;
+  | "references" | "notSeen" | "ours" | "aspects">;
 
 /** Why a piece may not be shown or delivered: no verdict that passed
  * for this kind, subject and version beside every reference that has

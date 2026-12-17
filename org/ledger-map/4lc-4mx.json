@@ -587,9 +587,15 @@
   {
     "id": "4nu",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by workers w-visual-evidence, w-floor-all"
+    "grade": "partial",
+    "evidence": [
+      "org/reference-floor.json",
+      "packages/contract/src/marketing-floor-aspects.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/visual-floor.test.mjs"
+    ],
+    "fix": "Gate side done; the certificate is w-visual-evidence."
   },
   {
     "id": "4nv",

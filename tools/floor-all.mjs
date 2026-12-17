@@ -50,7 +50,8 @@ export function picturesOf(kind, evidence, base = root) {
   const out = {};
   const seen = {};
   for (const id of referencesOf(kind)) {
-    const ok = (evidence[id] ?? []).map((p) => path.resolve(base, p))
+    const ok = [...(evidence[id] ?? []), ...(evidence[id]?.aspectPictures
+      ?? [])].map((p) => path.resolve(base, p))
       .filter((p) => fs.existsSync(p));
     if (ok.length > 0) { out[id] = ok.map(file); seen[id] = ok; }
   }

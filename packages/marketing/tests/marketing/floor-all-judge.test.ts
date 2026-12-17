@@ -15,11 +15,13 @@ const KIND = "card-page" as const;
 const ids = marketingReferencesOf(KIND).map((r) => r.id);
 const f = (n: string) => ({ name: n, bytes: new Uint8Array([1]) });
 const pictures = Object.fromEntries(ids.map((id) => [id, [f("a.png")]]));
-const row = (n: number) => ({ type: n, colour: n, layout: n, imagery: n,
-  clarity: n, navigation: n, originality: n });
+const row = (n: number, texture = n) => ({ type: n, colour: n, layout: n,
+  imagery: n, clarity: n, navigation: n, originality: n, copy: n,
+  icons: n, texture, forms: n });
 
 /** A scripted seat: the score of each candidate, found by its files. */
-function seat(score: (who: "ours" | string) => number, calls: string[]):
+function seat(score: (who: "ours" | string) => number, calls: string[],
+  texture?: (who: string) => number):
   MarketingVisualJudgeDeps {
   const letters = ["A", "B", "C", "D"];
   return { shuffle: (x) => [...x], now: () => "2026-12-17T09:00:00.000Z",
@@ -31,18 +33,20 @@ function seat(score: (who: "ours" | string) => number, calls: string[]):
       const refs = (seat as unknown as { next: string[] }).next ?? [];
       const out: Record<string, unknown> = {};
       letters.slice(0, n).forEach((l, k) => {
-        out[l] = row(score(k === 0 ? "ours" : refs[k - 1] ?? "x"));
+        const who = k === 0 ? "ours" : refs[k - 1] ?? "x";
+        out[l] = row(score(who), texture?.(who));
       });
       return { text: JSON.stringify(out), costUsd: 0.1, model: "claude-t" };
     } };
 }
 
-async function run(score: (who: string) => number, over: object = {}) {
+async function run(score: (who: string) => number, over: object = {},
+  texture?: (who: string) => number) {
   const calls: string[] = [];
   let at = 0;
   const batches = Array.from({ length: Math.ceil(ids.length / 3) },
     (_, b) => ids.slice(b * 3, b * 3 + 3));
-  const d = seat(score, calls);
+  const d = seat(score, calls, texture);
   const judge = d.judge;
   d.judge = (i) => { (seat as unknown as { next: string[] }).next =
     batches[at++] ?? []; return judge(i); };
@@ -65,6 +69,14 @@ describe("the judge beside the whole list", () => {
       : w === ids[4] ? 9.5 : 6);
     expect(v.outcome).toBe("fail");
     expect(v.falls.length).toBeGreaterThan(0);
+  });
+  it("4nu fails a piece below one aspect of one reference", async () => {
+    const { v } = await run((w) => w === "ours" ? 9 : 6, {},
+      (w) => w === "ours" ? 3 : 6);
+    expect(v.aspectFalls.map((f) => f.aspect)).toEqual(["texture"]);
+    expect(v.outcome).toBe("fail");
+    expect(Object.keys(v.aspects).sort()).toEqual(["copy", "forms",
+      "icons", "texture"]);
   });
   it("keeps ours lowest score of every call", async () => {
     let n = 0;

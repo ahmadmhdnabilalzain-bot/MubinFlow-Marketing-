@@ -23,14 +23,37 @@ export const referencesOf = (kind) => floor.groups.flatMap((g) =>
 export const kindOfArtifact = (artifact) => floor.artifacts[artifact]
   ?? null;
 
+/** The aspects a kind of piece is judged on (LEDGER 4nu). */
+export const aspectsOf = (kind) => floor.aspects[kind] ?? [];
+/** The aspects the ten points do not score: scored beside them. */
+export const POINT = { imagery: 'imagery', type: 'type', colour: 'colour',
+  layout: 'layout', motion: 'motion', menus: 'navigation',
+  interaction: 'interaction', speed: 'speed', phone: 'phone' };
+
+/** One entry's pictures, with `aspects` (pictures or absent, by aspect)
+ * and `aspectPictures` on the list. An entry marked notSeen has none. */
+function picturesOf(e) {
+  const pics = e?.notSeen ? [] : list(e?.pictures)
+    .filter((p) => typeof p === 'string');
+  const aspects = {};
+  const aspectPictures = [];
+  for (const [a, v] of Object.entries(e?.aspects ?? {})) {
+    const ps = list(v?.pictures).filter((p) => typeof p === 'string');
+    if (ps.length > 0) { aspects[a] = 'pictures'; aspectPictures.push(...ps); }
+    else if (typeof v?.absent === 'string' && v.absent.trim()) {
+      aspects[a] = 'absent';
+    }
+  }
+  return Object.assign(pics, { aspects, aspectPictures });
+}
+
 /** org/visual-evidence.json as id to picture paths (a reference with
  * none is left out, so it is not seen). */
 export function evidenceOf(raw) {
   const refs = raw?.references;
   const rows = Array.isArray(refs) ? refs.map((r) => [String(r?.id), r])
     : Object.entries(refs ?? {});
-  return Object.fromEntries(rows.map(([id, r]) => [id,
-    list(r?.pictures).filter((p) => typeof p === 'string')])
+  return Object.fromEntries(rows.map(([id, r]) => [id, picturesOf(r)])
     .filter(([, p]) => p.length > 0));
 }
 
@@ -55,6 +78,27 @@ export function coverageProblems(v, evidence, unreachable = floor
   const have = list(v.references).map((r) => r.id);
   const out = [];
   const seen = all.filter((id) => (evidence[id] ?? []).length > 0);
+  for (const id of seen) {
+    const lack = aspectsOf(v.kind).filter((a) => evidence[id].aspects?.[a]
+      === undefined);
+    if (lack.length > 0) out.push(`category not closed: ${id} lacks `
+      + lack.join(', '));
+  }
+  for (const a of aspectsOf(v.kind)) {
+    const shown = list(v.references).filter((r) => evidence[r.id]
+      ?.aspects?.[a] === 'pictures');
+    if (shown.length === 0) continue;
+    if (POINT[a]) {
+      if (v.ours?.[POINT[a]] === null) out.push(`${a} (${POINT[a]}) was `
+        + 'not judged on ours');
+      continue;
+    }
+    const got = v.aspects?.[a];
+    if (got?.ours == null) out.push(`${a} was not judged on ours`);
+    const gap = shown.filter((r) => got?.refs?.[r.id] == null);
+    if (gap.length > 0) out.push(`${a} was not judged on ${gap
+      .map((r) => r.id).join(', ')}`);
+  }
   const missing = seen.filter((id) => !have.includes(id));
   if (missing.length > 0) out.push(`not judged beside: ${missing.join(', ')}`);
   const unseen = all.filter((id) => !seen.includes(id)

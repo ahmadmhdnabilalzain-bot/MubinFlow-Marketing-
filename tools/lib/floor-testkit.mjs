@@ -30,12 +30,18 @@ export const passRow = (kind, subject) => ({ kind, subject, round: 1,
   outcome: 'pass' });
 
 // The floor beside the whole reference list (LEDGER 4nt), for tests.
-import { referencesOf } from './visual-floor.mjs';
+import {
+  aspectsOf, POINT, referencesOf,
+} from './visual-floor.mjs';
 
 /** A passing row of the whole list, as the flow keeps it on an order:
  * it names every reference of the kind. */
 export const passVisualRow = (kind, subject, version = 'v1') => ({
   kind, subject, version, outcome: 'pass', notSeen: [],
+  ours: Object.fromEntries(Object.values(POINT).map((c) => [c, 9])),
+  aspects: Object.fromEntries(aspectsOf(kind).filter((a) => !POINT[a])
+    .map((a) => [a, { ours: 9, refs: Object.fromEntries(
+      referencesOf(kind).map((id) => [id, 6])) }])),
   references: referencesOf(kind).map((id) => ({ id })) });
 
 /** Writes an evidence file giving every reference of `kinds` a
@@ -44,7 +50,9 @@ export function evidenceFile(dir, kinds, skip = []) {
   const refs = {};
   for (const k of kinds) {
     for (const id of referencesOf(k)) {
-      if (!skip.includes(id)) refs[id] = { pictures: ['capture.png'] };
+      if (skip.includes(id)) continue;
+      refs[id] = { pictures: ['capture.png'], aspects: Object.fromEntries(
+        aspectsOf(k).map((a) => [a, { pictures: ['x.png'] }])) };
     }
   }
   const f = path.join(dir, 'visual-evidence.json');

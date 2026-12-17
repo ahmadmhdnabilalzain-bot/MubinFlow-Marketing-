@@ -157,3 +157,39 @@ test('every kind of piece has a reference to be judged beside', () => {
     assert.ok(referencesOf(k).length > 0, k);
   }
 });
+
+test('4nu the gate reads the category\'s aspects and refuses a gap', () => {
+  const good = passVisualRow(KIND, 'k1', 'v1');
+  const open = { ...ev, [ids[0]]: evidenceOf({ references: { x: {
+    pictures: ['p'], aspects: { type: { pictures: ['t'] } } } } }).x };
+  assert.match(show([good], open)[0], /category not closed: .* lacks /);
+  assert.deepEqual(show([good]), []);
+  assert.deepEqual(show([good], open), c.marketingVisualShownProblems(
+    [good], want, open, at));
+});
+
+test('4nu a piece below one aspect of one reference does not pass',
+  async () => {
+    const f = visualVerdictFile(dir, 'aspect.json', { kind: KIND,
+      subject: 'k1', version: pictureVersion(PIC), ours: 9 });
+    const v = JSON.parse(fs.readFileSync(f, 'utf8'));
+    assert.equal(v.outcome, 'pass');
+    const asp = { ...v.aspects, texture: { ours: 3,
+      refs: v.aspects.texture.refs } };
+    const lie = path.join(dir, 'aspect-lie.json');
+    fs.writeFileSync(lie, JSON.stringify({ ...v, aspects: asp }));
+    assert.match((await ownerShowProblems(PIC, lie)).join(),
+      /aspect falls are not what falls short|outcome/);
+    const honest = { ...v, aspects: asp, outcome: 'fail',
+      aspectFalls: [{ aspect: 'texture', ours: 3, floor: 6 }] };
+    const ok = path.join(dir, 'aspect-fail.json');
+    fs.writeFileSync(ok, JSON.stringify(honest));
+    assert.match((await ownerShowProblems(PIC, ok)).join(),
+      /no passing verdict/);
+  });
+
+test('4nu an aspect nobody judged on ours blocks the pass', () => {
+  const thin = passVisualRow(KIND, 'k1', 'v1');
+  delete thin.aspects.texture;
+  assert.match(show([thin])[0], /texture was not judged on ours/);
+});

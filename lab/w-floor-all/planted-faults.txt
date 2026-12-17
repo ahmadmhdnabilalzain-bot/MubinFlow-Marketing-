@@ -20,3 +20,7 @@ PLANTED tools: owner-show stages without a pass: tests FAILED (good)
   restored: tests pass
 PLANTED tools: owner-show accepts a verdict of another picture: tests FAILED (good)
   restored: tests pass
+4nu fault (category and aspect reading removed): tests FAILED (good)
+  restored: pass
+4nu fault 2 (aspect falls ignored in pass): tests FAILED (good)
+  restored: pass

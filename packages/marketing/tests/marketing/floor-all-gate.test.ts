@@ -3,7 +3,9 @@
 // verdict beside every reference of the kind that has pictures. Each
 // rule has a planted fault below.
 import { describe, expect, it } from "vitest";
-import { marketingReferencesOf } from "@payroll/contract";
+import {
+  marketingPicturesOf, marketingReferencesOf,
+} from "@payroll/contract";
 import {
   marketingFileVisualVerdict, marketingFinalApproval,
   marketingMemoryStore, marketingOpenJob,
@@ -69,6 +71,19 @@ describe("a page's final approval needs the whole list", () => {
     expect((await marketingFileVisualVerdict(w.env, fall)).ok).toBe(true);
     expect(why(await approve(w, 1))).toContain("no passing verdict");
   });
+  it("4nu refuses the approval while a category aspect is missing",
+    async () => {
+      const w = await world();
+      await passVisual(w.env, C, "page", w.job, "v1");
+      const full = w.env.evidence!;
+      const id = web[0]!;
+      w.env.evidence = { ...full, [id]: marketingPicturesOf({
+        pictures: ["c.png"], aspects: { type: { pictures: ["x"] } } }) };
+      expect(why(await approve(w, 1))).toContain(
+        `category not closed: ${id} lacks`);
+      w.env.evidence = full;
+      expect((await approve(w, 1)).ok).toBe(true);
+    });
   it("refuses a pass of another version of the build", async () => {
     const w = await world();
     await passVisual(w.env, C, "page", w.job, "v1");
