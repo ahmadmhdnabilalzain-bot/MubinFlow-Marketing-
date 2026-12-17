@@ -70,3 +70,36 @@ prices as large dirhams with quiet fils, search explanation behind
 "What this means". Figures: large readings over a chart. Chat: bubbles.
 Set-up: a six-step rail. Help is in the header (a sheet under it on a
 phone), never over the bar or content.
+
+## Source lines and app extensions (as the lead asked)
+Quoted from the signed documents (brand-guidelines unless noted):
+- Palette: "Ink 10151C ... Paper F4F6F8 ... Never pure white."; Mark:
+  "Actions, links, focus on dark, progress, one edge light ... Not text
+  on paper."
+- Logo: "Reversed: wordmark in Paper on dark grounds"; "No stretch,
+  outline, shadow, glow or gradient on the wordmark or tile"; "No teal
+  app tile".
+- Type: "Inter or the system sans: the product app's own face";
+  "App: body 15 px Latin, 16.5 px Arabic"; "Arabic: none, ever (0)
+  tracking"; "Western digits (0 to 9) in both languages".
+- Motion: "UI enter 280 ms, exit 200 ms, ease cubic-bezier(.2,.7,.2,1)
+  (the app's value) ... stops when asked".
+- Imagery: "If a picture shows content, that content is the real product
+  screen"; "Cool ink blacks lifted slightly ... Mark as the one warm
+  accent."
+- Creative direction: "Light, depth and motion go around the plain real
+  screen, never into it."
+
+App extensions, not in the signed direction (so they can be reviewed):
+- Bricolage Grotesque / Noto Kufi Arabic as display faces (the signed
+  direction names Montserrat and IBM Plex Sans Arabic).
+- Dark and light forms of every token; Paper cards on a shaded Paper
+  ground; Ink 2 cards on an Ink ground.
+- The frosted-glass header and floating phone tab island; the dark hero
+  panel with the next piece tilted in a frame; the progress ring; the
+  receipt-style price panel; the 2 px Mark edge on hero panels and the
+  held tier.
+- Three generated abstract pictures (glass, tray, ribbon) used as
+  texture under panels (the signed direction asks for real screens; these
+  are illustration only, carry no content).
+- Price display (large dirhams, quiet fils); Help placed in the header.
