@@ -1,39 +1,35 @@
 // The seats of the floor-guidelines step and the one gate on words that
-// needs no judgement (LEDGER 4mj, 4ly, 4db). The writer is the
-// creative director's seat, on the strongest Gemini model; the checker
-// is of the other model family; neither is a cheap model. A guideline
-// never names a site: its brand is not ours to take.
-import { readFileSync } from "node:fs";
-import path from "node:path";
+// needs no judgement (LEDGER 4mj, 4mu, 4db). Claude Sonnet writes and
+// Claude Opus checks (as in 4mn); Gemini sits in neither seat, and no
+// cheap model sits. A guideline never names a site: its brand is not
+// ours to take.
 import type { MarketingCouncilMember } from "./council-types";
 
-/** The creative director's runtime model (LEDGER 4ly, 4mk): what
- * `org/runtime.json` says, read from the root, never held here. Throws
- * when the file does not name one. */
-export function marketingFloorWriterModel(root: string): string {
-  const file = path.join(root, "org/runtime.json");
-  const m = (JSON.parse(readFileSync(file, "utf8")) as
-    { models?: Record<string, string> }).models?.["creative-director"];
-  if (typeof m !== "string" || m === "") {
-    throw new Error("org/runtime.json names no creative-director model");
-  }
-  return m;
-}
+/** The writer's model: the creative director's seat, on Claude. */
+export const MARKETING_FLOOR_WRITER_MODEL = "claude-sonnet-5-5";
+/** The checker's model: always Opus, and never the writer's. */
+export const MARKETING_FLOOR_CHECKER_MODEL = "claude-opus-5-5";
 
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
+const GEMINI = /gemini|google/i;
 
 /** Why these two seats may not run the step, or null. */
 export function marketingFloorSeatsRefusal(
   writer: Pick<MarketingCouncilMember, "id" | "vendor" | "model">,
-  checker: Pick<MarketingCouncilMember, "id" | "vendor" | "model">,
-  writerModel: string): string | null {
-  if (writer.model !== writerModel) {
-    return `the writer is the creative director's seat on `
-      + `${writerModel}, not ${writer.model} (4ly)`;
+  checker: Pick<MarketingCouncilMember, "id" | "vendor" | "model">):
+  string | null {
+  const gem = [writer, checker].filter((m) => GEMINI.test(m.model)
+    || GEMINI.test(m.vendor));
+  if (gem.length > 0) {
+    return "no Gemini seat in this step (4mu): "
+      + gem.map((m) => `${m.id} on ${m.model}`).join(", ");
   }
-  if (writer.vendor === checker.vendor) {
-    return "the checker must be of the other model family, not "
-      + `${checker.vendor}`;
+  if (writer.model === checker.model) {
+    return `the writer and the checker must be different models, both `
+      + `${writer.model}`;
+  }
+  if (!/opus/i.test(checker.model)) {
+    return `the checker must be Opus, not ${checker.model} (4mu)`;
   }
   const cheap = [writer, checker].filter((m) => CHEAP.test(m.model));
   return cheap.length === 0 ? null : "no cheap model sits (4db): "

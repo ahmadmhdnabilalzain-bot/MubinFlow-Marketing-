@@ -16,12 +16,12 @@ import type {
 } from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckBatchPrompt,
+  FLOOR_DRAFT_SHAPE, FLOOR_PATCH_SHAPE, FLOOR_VERDICT_SHAPE,
   floorHasArabic, floorRepairPrompt, floorWriterPrompt, readFloorDraft,
   readFloorPatch,  readFloorVerdicts, type FloorBack, type FloorVerdict,
 } from "./floor-guide-prompts";
 import {
   marketingFloorSeatsRefusal, marketingFloorNamedBrand,
-  marketingFloorWriterModel,
 } from "./floor-guide-seats";
 import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
@@ -44,7 +44,7 @@ export type MarketingFloorGuidelinesIn = {
   root: string; floorDir?: string;
   /** The creative director's seat, on the strongest Gemini model. */
   writer: MarketingCouncilMember;
-  /** A seat of the other model family: the web developer. */
+  /** The web developer's seat, on Claude Opus. */
   checker: MarketingCouncilMember;
   /** The instant now, ISO; a test sets its own. */
   now?: () => string;
@@ -75,7 +75,7 @@ function codeProblems(d: MarketingFloorDraft, s: MarketingFloorStudy):
       (g) => [...marketingFloorNamedBrand(g.sentence, s.sites).map((n) =>
         `${g.id}: names ${n}; never name a site or take its brand`),
       ...(floorHasArabic(g.sentence) ? [`${g.id}: Arabic script; the `
-        + "guidelines are in English (Gemini never touches Arabic)"] : [])])];
+        + "guidelines are in English (no Arabic script in the guidelines)"] : [])])];
 }
 
 type Seat = { m: MarketingCouncilMember;
@@ -104,12 +104,13 @@ async function ask(q: Seat, prompt: string, limit?: number,
  * short repair turn, which takes one from the failure budget and uses
  * no round (LEDGER 4mq). */
 async function readOrRepair<T>(q: Seat, text: string,
-  limit: number | undefined, read: (t: string) => T, usd?: number):
+  limit: number | undefined, shape: string, read: (t: string) => T,
+  usd?: number):
   Promise<T> {
   try { return read(text); } catch (e) {
     const why = String((e as Error).message);
     q.budget.take(why);
-    return read(await ask(q, floorRepairPrompt(text, why), limit, usd));
+    return read(await ask(q, floorRepairPrompt(text, why, shape), limit, usd));
   }
 }
 
@@ -124,7 +125,7 @@ async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
     const usd = marketingFloorCheckerCallUsd(prompt.length);
     const text = await ask(c, prompt, undefined, usd);
     out.push(...await readOrRepair(c, text, undefined,
-      (t) => readFloorVerdicts(t, b.items), usd));
+      FLOOR_VERDICT_SHAPE, (t) => readFloorVerdicts(t, b.items), usd));
   }
   const folded = floorFoldVerdicts(out);
   for (const g of floorAllGuidelines(d)) {
@@ -152,7 +153,8 @@ async function drafted(i: MarketingFloorGuidelinesIn,
     const text = await floorDraftInParts(study, (p, n) => ask(w, p, n), {
       ...(i.batchChars === undefined ? {} : { batchChars: i.batchChars }),
       ...(i.partsDir === undefined ? {}
-        : { store: floorPartsDir(i.partsDir) }),
+        : { store: floorPartsDir(i.partsDir,
+          i.writer.model) }),
       slip: (why) => w.budget.take(why) });
     return readFloorDraft(text);
   }
@@ -161,7 +163,9 @@ async function drafted(i: MarketingFloorGuidelinesIn,
     ? MARKETING_FLOOR_GENERAL_MAX + sectors * MARKETING_FLOOR_SECTOR_MAX
     : MARKETING_FLOOR_LIMITS.patchMax));
   const text = await ask(w, floorWriterPrompt(study, back), limit);
-  return readOrRepair(w, text, limit, (t) => back?.base === undefined
+  const shape = back?.base === undefined ? FLOOR_DRAFT_SHAPE
+    : FLOOR_PATCH_SHAPE;
+  return readOrRepair(w, text, limit, shape, (t) => back?.base === undefined
     ? readFloorDraft(t) : readFloorPatch(t, back.base));
 }
 
@@ -203,8 +207,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
  * comes back as `held` with the rounds so far. */
 export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   Promise<MarketingFloorGuidelinesRun> {
-  const bad = marketingFloorSeatsRefusal(i.writer, i.checker,
-    marketingFloorWriterModel(i.root));
+  const bad = marketingFloorSeatsRefusal(i.writer, i.checker);
   if (bad !== null) throw new Error(`floor guidelines: ${bad}`);
   const study = marketingReadFloorStudy(i.root,
     i.floorDir ?? MARKETING_FLOOR_DIR);

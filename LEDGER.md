@@ -6760,10 +6760,11 @@ The owner's words are in
 
 - **4mv** (2026-12-17) Owner: "i have 10 usd left in the balance which
   i just recharged now and i want it to be enough till we finish the
-  whole website design". Every Google call from now until our own
-  website design is finished shares one budget of USD 10, counted in
-  code across all jobs; a call that would pass it is refused. Google
-  is used only where nothing else does the work.
+  whole website design", then: "that 10 usd is not for the code ...
+  thats not a technical matter". A business fact for the lead, not a
+  code rule: the lead plans the Google spend of the remaining website
+  design to fit USD 10 and shows it before each paid run. The budget
+  gate built for it was removed.
 
 - **4mw** (2026-12-17) Owner: "Treat these reference websites as the
   minimum acceptable quality threshold (the floor, not the ceiling).
