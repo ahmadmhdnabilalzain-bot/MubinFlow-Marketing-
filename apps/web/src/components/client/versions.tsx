@@ -24,7 +24,7 @@ export async function Versions({ post }: { post: PostView }) {
         {t("withMaker")}</span> : null}
     </div>
     <ol className="grid gap-2">{post.returned.map((r, i) =>
-      <li key={r.at} className="rounded-2xl border border-line bg-wash p-3"
+      <li key={r.at} className="rounded-2xl border border-line bg-sunk p-3"
         data-testid="your-comment">
         <p className="flex items-center gap-2 text-xs text-ink-2">
           <MessageSquareQuote size={14} aria-hidden />

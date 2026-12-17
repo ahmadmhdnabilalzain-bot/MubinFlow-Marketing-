@@ -12,7 +12,7 @@ export async function LangSwitch() {
     <button type="submit" lang={next} aria-label={t("language")}
       className={
         "inline-flex min-h-11 items-center gap-2 rounded-xl "
-        + "px-2.5 text-sm text-ink-2 hover:bg-wash"
+        + "px-2.5 text-sm text-ink-2 hover:bg-sunk"
       }>
       <Languages size={18} aria-hidden />
       <span className="hidden sm:inline">

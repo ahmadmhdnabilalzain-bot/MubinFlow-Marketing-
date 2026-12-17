@@ -13,7 +13,7 @@ import { isLocale } from "../../../i18n/config";
 import { day } from "../../../lib/format";
 import { pageTitle } from "../../../lib/page-title";
 
-const MINE = "shadow-[0_0_0_2px_var(--color-accent),"
+const MINE = "edge-mark shadow-[0_0_0_2px_var(--color-accent),"
   + "var(--shadow-lift)]";
 export const generateMetadata = pageTitle("clientPlan");
 
@@ -33,7 +33,7 @@ export default async function Plan() {
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
     <PageHead title={t("title")} lead={t("lead")} />
-    <Card deep data-testid="chosen"><Backdrop />
+    <Card deep data-testid="chosen"><Backdrop pane />
       {order ? <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]
         md:items-center">
         <div>
@@ -48,7 +48,7 @@ export default async function Plan() {
           </div>
         </div>
         <div className="rounded-2xl bg-card p-5 text-ink shadow-xl
-          shadow-black/25"><PricedLines s={order} /></div>
+          shadow-deep/40"><PricedLines s={order} /></div>
       </div> : <p className="text-deep-mute">{t("notChosen")}{" "}
         <Link href="/client/waiting" className="font-semibold
           text-deep-glow underline underline-offset-4">

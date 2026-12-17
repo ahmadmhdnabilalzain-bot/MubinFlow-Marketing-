@@ -2,7 +2,7 @@
    depth tokens live in globals.css; this file is what is built on
    them: base type, the atmosphere, surfaces, motion. */
 @layer base {
-html { background: var(--color-paper); color: var(--color-ink); }
+html { background: var(--ground); color: var(--color-ink); }
 body {
   font-family: var(--font-latin);
   -webkit-font-smoothing: antialiased;
@@ -11,7 +11,7 @@ body {
   background:
     radial-gradient(70rem 32rem at 12% -8rem, var(--aura), transparent 70%),
     radial-gradient(50rem 26rem at 96% -4rem, var(--aura-2), transparent 70%),
-    var(--color-paper);
+    var(--ground);
   background-repeat: no-repeat;
 }
 /* Arabic is its own face, a little larger and looser: designed, not
@@ -38,10 +38,12 @@ p { text-wrap: pretty; }
 .figure, td, dd, time { font-variant-numeric: tabular-nums; }
 .ltr-island { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 :focus-visible {
-  outline: 2px solid var(--color-accent); outline-offset: 2px;
+  outline: 2px solid var(--color-ink); outline-offset: 2px;
   border-radius: 8px;
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-deep-glow) 70%,
+    transparent);
 }
-::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+::selection { background: var(--color-deep-glow); color: var(--color-deep); }
 
 }
 
@@ -55,7 +57,7 @@ p { text-wrap: pretty; }
 }
 .surface-raise { background: var(--color-raise); }
 .surface-glass {
-  background: color-mix(in srgb, var(--color-card) 72%, transparent);
+  background: color-mix(in oklab, var(--color-card) 74%, transparent);
   backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 0 0 1px var(--edge), inset 0 1px 0 var(--edge-top);
 }
@@ -69,11 +71,22 @@ p { text-wrap: pretty; }
   position: relative; overflow: hidden; color: var(--color-deep-ink);
   border-radius: 1.75rem;
   background:
-    radial-gradient(60% 90% at 100% 0%, rgba(70,197,180,.38), transparent 62%),
-    radial-gradient(50% 70% at 0% 100%, rgba(233,187,98,.18), transparent 60%),
-    linear-gradient(155deg, #0f4a43 0%, var(--color-deep) 62%);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.08), var(--shadow-card),
-    inset 0 1px 0 rgba(255,255,255,.14);
+    radial-gradient(60% 90% at 100% 0%,
+      color-mix(in oklab, var(--color-deep-mute) 26%, transparent),
+      transparent 62%),
+    radial-gradient(50% 70% at 0% 100%,
+      color-mix(in oklab, var(--color-deep-glow) 12%, transparent),
+      transparent 60%),
+    linear-gradient(155deg, var(--ink-2-lit) 0%, var(--color-deep) 62%);
+  box-shadow: 0 0 0 1px var(--edge-top), var(--shadow-card),
+    inset 0 1px 0 var(--edge-top);
+}
+/* The one edge of Mark light along the top of a hero panel. */
+.surface-deep::before {
+  content: ""; position: absolute; inset-inline: 12%; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent,
+    var(--color-deep-glow), transparent);
+  opacity: .8; z-index: 2;
 }
 .surface-deep::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -81,51 +94,60 @@ p { text-wrap: pretty; }
   background-image: url("./grain.svg");
 }
 .surface-deep > * { position: relative; z-index: 1; }
-/* An icon chip: a tinted tile with a lit top edge. */
+/* An icon chip: a tile of ink on paper, paper on ink, lit top edge. */
 .chip {
   display: grid; place-items: center; flex: none;
-  color: var(--color-accent);
-  background: linear-gradient(160deg,
-    color-mix(in srgb, var(--color-accent-wash) 70%, #fff) 0%,
-    var(--color-accent-wash) 100%);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 14%,
-    transparent), inset 0 1px 0 var(--edge-top);
+  color: var(--color-accent-ink); background: var(--color-accent);
+  box-shadow: inset 0 1px 0 var(--edge-top);
 }
 .chip-warn {
-  color: var(--color-warn);
-  background: var(--color-warn-wash);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warn) 18%,
+  color: var(--color-warn); background: var(--color-warn-wash);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-warn) 25%,
     transparent), inset 0 1px 0 var(--edge-top);
+}
+.edge-mark { position: relative; overflow: hidden; }
+.edge-mark::before {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px;
+  background: var(--color-deep-glow);
 }
 .chip-gold { color: var(--color-gold); background: var(--color-gold-wash); }
 .skeleton {
-  background: linear-gradient(90deg, var(--color-wash) 0%,
-    var(--color-card) 45%, var(--color-wash) 90%);
+  background: linear-gradient(90deg, var(--color-sunk) 0%,
+    var(--color-card) 45%, var(--color-sunk) 90%);
   background-size: 200% 100%; border-radius: .75rem;
 }
 .brand-panel {
-  background: radial-gradient(120% 90% at 0% 0%, #0f8a7c 0%,
-    var(--color-accent) 38%, var(--accent-deep) 100%);
+  background: radial-gradient(120% 90% at 0% 0%, var(--ink-2-lit) 0%,
+    var(--color-deep) 70%);
 }
 .doc-body h2 { font-size: 1.15rem; font-weight: 600; margin-top: 1.6rem; }
 .doc-body h3 { font-size: 1rem; font-weight: 600; margin-top: 1.1rem; }
 .doc-body p, .doc-body li { max-width: 68ch; }
 
+/* The wordmark: its ink file on light grounds, its paper file on dark. */
+.wm-paper { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wm-ink { display: none; }
+  :root:not([data-theme="light"]) .wm-paper { display: block; }
+}
+:root[data-theme="dark"] .wm-ink { display: none; }
+:root[data-theme="dark"] .wm-paper { display: block; }
+
 /* Motion: CSS only. Rise on arrival, staggered; press and lift on
    touch; the progress ring draws itself; folds open smoothly. All of
    it stops for a person who asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .rise { animation: rise 420ms var(--ease) both; }
-  .stagger > * { animation: rise 520ms var(--ease) both; }
+  .rise { animation: rise 280ms var(--ease) both; }
+  .stagger > * { animation: rise 320ms var(--ease) both; }
   .stagger > :nth-child(2) { animation-delay: 60ms; }
   .stagger > :nth-child(3) { animation-delay: 120ms; }
   .stagger > :nth-child(4) { animation-delay: 180ms; }
   .stagger > :nth-child(5) { animation-delay: 240ms; }
   .stagger > :nth-child(n+6) { animation-delay: 300ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
-  .ring-arc { animation: ring 1100ms var(--ease) both; }
+  .ring-arc { animation: ring 900ms var(--ease) both; }
   @keyframes ring { from { stroke-dashoffset: var(--ring-len); } }
-  .bar-fill { animation: grow 900ms var(--ease) both;
+  .bar-fill { animation: grow 700ms var(--ease) both;
     transform-origin: left; }
   [dir="rtl"] .bar-fill { transform-origin: right; }
   @keyframes grow { from { transform: scaleX(0); } }

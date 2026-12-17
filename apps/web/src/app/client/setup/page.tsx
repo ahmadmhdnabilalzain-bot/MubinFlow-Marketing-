@@ -69,7 +69,7 @@ export default async function Setup({ searchParams }: {
             + "justify-center gap-1 rounded-2xl px-1 py-2 text-[11px] "
             + "font-medium transition-colors sm:text-xs",
           s === step ? "bg-accent text-accent-ink "
-            + "shadow-[inset_0_1px_0_rgba(255,255,255,.25)]"
+            + "shadow-[inset_0_1px_0_var(--edge-top)]"
             : v.steps[s] ? "surface text-accent"
               : "surface text-ink-2")}>
           <span className="grid size-6 place-items-center rounded-full

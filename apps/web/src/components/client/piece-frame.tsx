@@ -33,7 +33,7 @@ export async function PieceFrame({ post, client }:
     : <img key={ref} src={pieceUrl(client, ref)} style={style}
       alt={t("picture", { n: n + 1 })}
       className={"w-full shrink-0 snap-center rounded-[1.6rem] "
-        + "bg-wash object-cover"} />;
+        + "bg-sunk object-cover"} />;
   return <figure className={cn("mx-auto w-full overflow-hidden "
     + "rounded-[2rem] bg-card p-1.5 shadow-[0_0_0_1px_var(--edge),"
     + "var(--shadow-card),inset_0_1px_0_var(--edge-top)]", wide)}>
@@ -46,7 +46,7 @@ export async function PieceFrame({ post, client }:
         {dateTime(locale, post.dueAt)}</time>
     </figcaption>
     {post.media.length === 0 ? <div className={
-      "grid min-h-40 place-items-center bg-wash p-6 text-center "
+      "grid min-h-40 place-items-center bg-sunk p-6 text-center "
       + "text-ink-3"
     }>{t("noMedia")}</div> : carousel
       ? <div className="flex snap-x snap-mandatory overflow-x-auto"

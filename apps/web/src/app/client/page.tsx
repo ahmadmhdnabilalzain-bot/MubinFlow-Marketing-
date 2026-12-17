@@ -52,34 +52,34 @@ export default async function ClientHome() {
           {waiting + open === 0 ? t("clear") : t("lead")}</p>
         <dl className="mt-7 flex flex-wrap gap-3">
           <Link href="/client/waiting" data-testid="tile-waiting" className={
-            "press rounded-3xl bg-white/10 px-5 py-4 ring-1 ring-white/15 "
-            + "hover:bg-white/15"}>
+            "press rounded-3xl bg-deep-ink/10 px-5 py-4 ring-1 "
+            + "ring-deep-ink/15 hover:bg-deep-ink/15"}>
             <dd className="display text-5xl figure">{n(waiting)}</dd>
             <dt className="text-sm text-deep-mute">{t("waiting")}</dt></Link>
           <Link href="/client/questions" data-testid="tile-questions"
-            className={"press rounded-3xl bg-white/10 px-5 py-4 ring-1 "
-              + "ring-white/15 hover:bg-white/15"}>
+            className={"press rounded-3xl bg-deep-ink/10 px-5 py-4 ring-1 "
+              + "ring-deep-ink/15 hover:bg-deep-ink/15"}>
             <dd data-testid="questions-count"
               className="display text-5xl figure">{n(open)}</dd>
             <dt className="text-sm text-deep-mute">{t("questions")}</dt></Link>
         </dl>
         {waiting > 0 ? <Link href="/client/waiting" className={
           "press mt-6 inline-flex min-h-11 items-center gap-2 rounded-2xl "
-          + "bg-white px-5 text-sm font-semibold text-deep "
-          + "shadow-lg shadow-black/20"}>{t("reviewNow")}
+          + "bg-deep-glow px-5 text-sm font-semibold text-deep "
+          + "shadow-lg shadow-deep/40"}>{t("reviewNow")}
         <ArrowRight size={16} aria-hidden className="rtl:rotate-180" />
         </Link> : null}
       </div>
       {cover && next && next.type === "piece" ? <Link
         href="/client/waiting" aria-label={t("nextUp")}
-        className={"group relative mx-auto block w-full max-w-[13rem] "
-          + "sm:max-w-[20rem]"}>
+        className={"group relative mx-auto block w-full "
+          + "max-w-[13rem] sm:max-w-[20rem]"}>
         <span aria-hidden className={
-          "absolute inset-0 rotate-6 rounded-3xl bg-white/10 ring-1 "
-          + "ring-white/15"} />
+          "absolute inset-0 rotate-6 rounded-3xl bg-deep-ink/10 ring-1 "
+          + "ring-deep-ink/15"} />
         <figure className={
           "relative -rotate-3 overflow-hidden rounded-3xl bg-card "
-          + "text-ink shadow-2xl shadow-black/40 transition duration-500 "
+          + "text-ink shadow-2xl shadow-deep/40 transition duration-500 "
           + "group-hover:-rotate-1 group-hover:scale-[1.02]"}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={pieceUrl(seat.client, cover)} alt=""

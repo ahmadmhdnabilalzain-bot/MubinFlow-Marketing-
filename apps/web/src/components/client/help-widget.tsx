@@ -43,7 +43,7 @@ export function HelpWidget({ labels }: { labels: HelpLabels }) {
     <details className="group">
       <summary aria-label={labels.open} className={
         "flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2.5 "
-        + "text-sm text-ink-2 hover:bg-wash "
+        + "text-sm text-ink-2 hover:bg-sunk "
         + "group-open:bg-accent-wash group-open:text-accent"}>
         <LifeBuoy size={18} aria-hidden />
         <span className="hidden sm:inline">{labels.open}</span>

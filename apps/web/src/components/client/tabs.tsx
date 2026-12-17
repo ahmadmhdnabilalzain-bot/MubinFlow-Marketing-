@@ -55,7 +55,7 @@ export function TabBar() {
             + "justify-center gap-0.5 rounded-2xl text-[11px] "
             + "font-medium transition-colors",
           on(href) ? "bg-accent text-accent-ink "
-            + "shadow-[inset_0_1px_0_rgba(255,255,255,.25)]"
+            + "shadow-[inset_0_1px_0_var(--edge-top)]"
             : "text-ink-3")}>
           <Icon size={20} aria-hidden />{t(key)}</Link>
       </li>)}

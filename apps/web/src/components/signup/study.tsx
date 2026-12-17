@@ -58,7 +58,7 @@ export async function Progress({ p }: { p: ProgressView }) {
       {t("of", { done: p.done, all: p.of })}</p>
     <div role="progressbar" aria-valuemin={0} aria-valuemax={p.of}
       aria-valuenow={p.done} aria-label={t("title")} className={
-        "mt-3 h-2 overflow-hidden rounded-full bg-wash"}>
+        "mt-3 h-2 overflow-hidden rounded-full bg-sunk"}>
       <div className="h-full rounded-full bg-accent transition-all"
         style={{ width: `${pctDone}%` }} /></div>
     <ul className="mt-3 text-sm">{rows.map((r) =>

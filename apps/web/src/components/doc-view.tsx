@@ -26,7 +26,7 @@ function Table({ rows, label }:
   const cols = [...new Set(rows.flatMap((r) => Object.keys(r)))];
   return <div className="my-3 overflow-x-auto rounded-xl border border-line">
     <table className="w-full min-w-max text-start text-sm">
-      <thead className="bg-wash text-ink-2">
+      <thead className="bg-sunk text-ink-2">
         <tr>{cols.map((c) => <th key={c} scope="col"
           className="px-3 py-2 text-start font-medium">{label(c)}</th>)}</tr>
       </thead>

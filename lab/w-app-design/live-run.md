@@ -29,3 +29,19 @@ rules-u06 "4ei look" (see below); check-lines ok.
 Planted faults (seen failing, removed, seen passing): help widget fixed
 at the bottom; a hex colour in a client component; money keeps ".00";
 a font file missing; app group judging no app-screen (contract).
+
+## Rework 2 (lead correction: fixed brand, client-zero direction)
+Palette is now only palette.css (Ink, Ink 2, Paper, Text 2, Text 3,
+On-ink 2, Mark) plus color-mix tints; no teal. Header carries the client
+wordmark files (ink/paper), favicon and app icon are the client's.
+direction.md quotes the signed client-zero brand-guidelines and
+creative-direction. Pictures regenerated in the palette (3, ~USD 0.07).
+All 108 screens re-shot (after/), side-by-sides re-made and re-pushed.
+Floor, home 390 only (budget): FAIL 5.67 overall (aesthetics 5.75
+against 9.5 best, usability 5.5 against 9, originality 4 against 9); the
+first teal build scored 6.17 on the same screen. Verdict:
+floor/home-en-light-phone.json; the earlier four are in floor/v1-teal/.
+Judging total about USD 13.8 of 15; plan 390 NOT re-judged (a run costs
+about 2.7). Planted faults for the two new tests (app-brand.test.ts):
+teal literal in a client component, teal accent token in globals.css,
+header without the paper wordmark: each failed, removed, passed.

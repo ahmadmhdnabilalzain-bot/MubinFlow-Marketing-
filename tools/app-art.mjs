@@ -55,16 +55,17 @@ async function make(i, withUsage, gatedFetch, nb3Body, nb3Images,
 /** The app's own interface pictures (home hero when nothing waits,
  * empty states): apps/web/src/app/art. `--ui` makes these. */
 export const UI = { out: path.join(root, 'apps/web/src/app/art'),
-  names: ['silk', 'cup', 'paper'],
-  tail: ' Wide 4:3 image, soft natural light, calm and premium, no text, '
-    + 'no letters, no logos, no people, no watermark.',
+  names: ['glass', 'tray', 'ribbon'],
+  tail: ' Wide 4:3 image, cool ink-black and pale grey-blue palette with '
+    + 'one thin warm yellow edge light, no text, no letters, no logos, '
+    + 'no people, no purple, no teal, no watermark.',
   subjects: [
-    'Abstract silk folds in deep teal and warm sand with a thin gold '
-    + 'edge light, smooth gradients, studio photograph.',
-    'A single blue ceramic cup and a small sprig of olive on a pale '
-    + 'sand-coloured stone shelf, window light, quiet still life.',
-    'Soft layered paper shapes in teal, cream and amber, gentle '
-    + 'shadows, minimal tabletop composition.'] };
+    'Stacked panes of dark frosted glass on a near-black blue-grey '
+    + 'ground, soft depth, one thin warm yellow edge light on a pane.',
+    'A frosted glass tray with raised pale grey cards on a light '
+    + 'grey-blue ground, calm hierarchy by layers, soft shadows.',
+    'A looping dark metal ribbon with faint light trails on a near-black '
+    + 'blue-grey ground, one warm yellow glint.'] };
 const FOOD = { out: OUT, tail: TAIL, subjects: SUBJECTS };
 
 export async function main(argv) {

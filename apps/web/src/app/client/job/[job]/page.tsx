@@ -36,7 +36,7 @@ export default async function JobPage({ params, searchParams }: {
     <h1 className="text-3xl font-semibold tracking-tight">{v.job.title}</h1>
     {q.e ? <Refusal code={q.e} message={q.m ?? ""} /> : null}
     {q.r === "ok" ? <p role="status" className={
-      "rounded-xl bg-wash px-4 py-3 text-sm"}>{t("saved")}</p> : null}
+      "rounded-xl bg-sunk px-4 py-3 text-sm"}>{t("saved")}</p> : null}
     <Card data-testid="pay">
       <h2 className="text-lg font-semibold">{t("pay.title")}</h2>
       {v.paid ? <p data-testid="paid">{t("pay.paid")}</p> : <>

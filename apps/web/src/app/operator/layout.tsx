@@ -16,7 +16,7 @@ export default async function OperatorLayout({ children }:
     <nav aria-label={t("label")} className="mb-5 flex flex-wrap gap-2">
       {LINKS.map(([href, key]) => <Link key={key} href={href}
         className={"inline-flex min-h-11 items-center rounded-full "
-          + "border border-line px-4 text-sm text-ink-2 hover:bg-wash"}>
+          + "border border-line px-4 text-sm text-ink-2 hover:bg-sunk"}>
         {t(key)}</Link>)}
     </nav>
     {children}
