@@ -6876,3 +6876,21 @@ The owner's words are in
   and each concept is judged beside the rivals' best work by the floor
   judge, and must score above every one of them before it reaches a
   client. Where a rival wins, that is a gap with a unit to close it.
+
+- **4ni** (2026-12-17) Owner: "are these commercial free? shadcn/ui +
+  Aceternity UI. if yes then add them to our knowledge and library".
+  Checked on 2026-12-17: shadcn/ui is MIT (commercial use allowed,
+  notice kept). Aceternity UI's free components carry no licence file
+  (only its paid Pro has a licence), so nothing of it is copied: we
+  study its effects and build our own (4dg), judged above it (4nh).
+  shadcn/ui becomes the base component layer of the web developer's
+  library and pack.
+
+- **4nj** (2026-12-17) Owner: "in terms of SEO, GEO, ETC. we need to
+  beat these guys": seosherpa.com, ayrank.com, digitalgravity.ae,
+  seotechexperts.ae, mutant.ae. The lead's reading: these five are the
+  search rivals, kept in code. What each offers and shows (services,
+  methods, case results, their own sites' search health and how often
+  AI answers name them) is studied and held as a capability matrix;
+  our seo-specialist and ai-search work must match or beat every row,
+  and a test fails on any row a rival holds that we do not.

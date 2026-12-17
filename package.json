@@ -7,7 +7,7 @@
   },
   "scripts": {
     "lines": "node tools/check-lines.mjs",
-    "validate": "node tools/validate-pack.mjs --all",
+    "validate": "node tools/validate-pack.mjs --all --strict",
     "test:tools": "node --test tools/*.test.mjs",
     "test:packs": "node --test skills/*/scripts/*.test.mjs",
     "test:py": "python3 -m unittest discover -s engines/gpu-studio",

@@ -508,3 +508,60 @@ test('the owner may give the go on concepts, never approve pictures', () => {
   ['website-concept'], 'generation-specialist').some((p) =>
     /before the owner's go/.test(p)));
 });
+
+// --- U01 (LEDGER 4mx): the job folder, client zero, who gives the go ---
+import os from 'node:os';
+import { jobDir } from './lib/usage.mjs';
+import { capProblem } from './lib/council-gate.mjs';
+
+test('a website job with no job folder is refused (4ke)', () => {
+  const jobs = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-'));
+  // a capped (Google) seat: Claude seats are not capped (LEDGER 4nd)
+  const worst = { usd: 1, unknown: [],
+    seats: [{ id: 'gemini', usd: 1, asks: {} }] };
+  assert.equal(jobDir(jobs, 'C-9999-J001'), null);
+  assert.deepEqual(capProblem(worst, null),
+    ['the job holds no cap (order-file/cap.json)']);
+  const own = jobDir(jobs, 'INT-council');
+  assert.ok(own.startsWith(path.join(jobs, 'internal')));
+  fs.mkdirSync(path.join(jobs, 'clients/C-9999/jobs/J-1'), { recursive: true });
+  assert.equal(jobDir(jobs, 'C-9999-J001'), null, 'a folder of another job');
+});
+
+test('no concept without the signed chain, for each kind of job (4ky)', () => {
+  const rec = { artifact: 'website-concept', role: 'creative-director',
+    kind: 'make' };
+  for (const job of ['client', 'agency-only']) {
+    const none = refusals({ job, signed: [] }, rec, undefined, [],
+      'creative-director');
+    assert.match(none[0], /signed chain lacks client-brief/, job);
+    assert.deepEqual(refusals({ job, signed: CHAIN }, rec, undefined, [],
+      'creative-director').filter((p) => /signed chain/.test(p)), [], job);
+  }
+});
+
+test('the go on our own concepts is the owner\'s alone (4ld)', () => {
+  const list = five();
+  for (const role of ['client', 'creative-director', 'account-manager',
+    'managing-director']) {
+    const go = goOf(list, { by: { role } });
+    assert.match(conceptReviewProblems(own(list, go), 'agency-only')[0],
+      /given by the owner/, role);
+  }
+  const pick = { pick: 'a', order: ['a', 'b', 'c', 'd', 'e'],
+    by: { role: 'client' } };
+  assert.match(pickProblems(pick, 'agency-only', 5)[0], /owner picks/);
+  assert.match(pickProblems({ ...pick, by: { role: 'owner' } }, 'client',
+    5)[0], /client picks/);
+});
+
+test('the concept does not wait for creative direction (4ll)', () => {
+  const needs = (a) => (life[a].needs ?? []).map((n) => n.artifact);
+  assert.ok(!needs('website-concept').includes('creative-direction'));
+  assert.deepEqual(needs('website-concept').sort(),
+    ['client-brief', 'council-record']);
+  const all = Object.keys(life).filter((a) => needs(a)
+    .includes('website-concept'));
+  assert.ok(all.length > 0);
+  assert.ok(!needs('creative-direction').includes('website-concept'));
+});

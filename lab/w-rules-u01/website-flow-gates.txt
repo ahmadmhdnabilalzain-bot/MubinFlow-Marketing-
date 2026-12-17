@@ -1,0 +1,25 @@
+# Live run: website flow gates, 2026-12-17
+
+## job agency-only
+order opened: /tmp/tmp.hfJUeKhdtX/o-agency-only.json
+-- step: a concept with no signed chain (4ky)
+REFUSED website-concept: council-record is not signed off
+REFUSED website-concept: the signed chain lacks client-brief
+REFUSED website-concept: the signed chain lacks council-record
+REFUSED website-concept: no brand source is recorded
+
+## job client
+REFUSED no intake: a client job needs the signed intake of the chat (--intake <file>)
+-- step: a concept with no signed chain (4ky)
+ENOENT: no such file or directory, open '/tmp/tmp.hfJUeKhdtX/o-client.json'
+
+## paid-call gate: job with no job folder (4ke); no call is made
+usage refused: job C-9999-J001: no job folder (set MF_JOBS_ROOT)
+usage refused: job C-9999-J001: no job folder (set MF_JOBS_ROOT)
+exit 1
+
+## owner's go on our own five concepts (4ld), real functions
+
+See tools/website-flow.test.mjs "the go on our own concepts is the
+owner's alone": a go by client, creative-director, account-manager or
+managing-director is refused with "the go is given by the owner".
