@@ -32,8 +32,8 @@ not override them. Integration branch: `claude/keen-hawking-l3f8cw`.
 - Next: SEO bake-off (4mp); move viewer-av consumers to frames read
   by Claude; mf-google-relay needs a PAID switch.
 - Open owner items: prices for items outside the fixed table, the
-  change-order price (owner page `/operator/changes`), Stripe
-  business description.
+  change-order price (owner page `/operator/changes`). Stripe's public
+  description is done (4my, 4mz).
 
 ## START HERE (15 December 2026: second move to another account, 4jl)
 

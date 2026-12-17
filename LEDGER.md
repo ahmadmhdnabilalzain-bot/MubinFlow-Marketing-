@@ -6791,3 +6791,10 @@ The owner's words are in
   company; QuotesDone, MubinFlow and Suno are its products. Any text
   that names the seller (Stripe profile, invoices, the site's legal
   lines) follows this.
+
+- **4mz** (2026-12-17) Owner: "stripe done" (the public description
+  now names the company as a software development company with its
+  products, 4my) and "with opus and sonnet cost i have no issues".
+  Claude seats may run within a cap that covers their worst case
+  without asking again; the floor run's cap is USD 15. Google spend
+  stays within the owner's USD 10 (4mv).

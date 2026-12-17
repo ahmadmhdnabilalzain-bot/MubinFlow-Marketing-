@@ -334,5 +334,12 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: what the company is; seller naming is rule 4mf"
+  },
+  {
+    "id": "4mz",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a spending approval for Claude seats, not a code rule"
   }
 ]

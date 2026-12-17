@@ -1,11 +1,11 @@
 {
- "inputsHash": "e92f6ea62188257f6fd461bae7a4d9cf95fb49fc194c0f59f58390c3a491ec4e",
- "at": "2026-12-17T10:21:07.778Z",
+ "inputsHash": "bcf5ad86592208a593e642ff188d16e11b3acddc449100d2a343a1599ed23241",
+ "at": "2026-12-17T10:55:29.299Z",
  "rehearsal": {
   "steps": [
    "a slip of shape is repaired and a silent call holds the run",
    "answered parts are kept",
-   "every writer answer is limited to end before the relay's time",
+   "every writer answer is limited to end before a call's time",
    "the run resumes, a checker slip is repaired and a refusal goes back as a revision",
    "kept parts are not asked again",
    "one round back was used",
@@ -15,6 +15,6 @@
   "writerCalls": 18,
   "checkerCalls": 4,
   "repairs": 2,
-  "worstUsd": 8.600525000000001
+  "worstUsd": 13.629138
  }
 }
