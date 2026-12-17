@@ -255,6 +255,8 @@ describe("the website knowledge core", () => {
     expect(marketingBuildCouncilCore(FILES, { sector: "software",
       stage: "concept" }).hash).toBe(core.hash);
     expect(core.hash).toMatch(/^[a-f0-9]{64}$/);
+    // Spacing is not a chosen section, yet its id may be cited
+    expect(core.ruleIds).toContain("G11");
   });
   it("refuses a root without the never list", () => {
     expect(() => marketingBuildCouncilCore(FILES.slice(0, 2),
@@ -546,5 +548,24 @@ describe("the judge of distinctness", () => {
       .toEqual([[0, 3]]);
     expect(() => readPairs('{"same":[[1,9]],"why":"x"}', 5)).toThrow();
     expect(() => readPairs('{"same":[[2,2]],"why":"x"}', 5)).toThrow();
+  });
+});
+
+describe("an answer with a key more than asked", () => {
+  it("is read: the keys asked for count, the rest are set aside", async () => {
+    const extra = (p: string) => (text: string) => {
+      const o = JSON.parse(text);
+      return JSON.stringify({ ...o, files_opened: ["website-guide/x.md"] });
+    };
+    const base = member("alpha", { vendor: "anthropic" });
+    const ask = base.ask.bind(base);
+    const m = three();
+    m[0] = { ...base, async ask(a) {
+      const r = await ask(a);
+      return a.phase === "brainstorm" || a.phase === "bench" ? r
+        : { ...r, text: extra(a.phase)(r.text) };
+    } };
+    const r = await run(m);
+    expect(r.status).toBe("accepted");
   });
 });

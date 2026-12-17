@@ -18,7 +18,7 @@ export const DISTINCT_SYSTEM = [
   "empty when every concept has its own idea.",
 ].join(" ");
 
-const Said = z.strictObject({ same: z.array(z.array(
+const Said = z.object({ same: z.array(z.array(
   z.number().int()).length(2)), why: z.string() });
 
 /** The five as the judge sees them: numbered, no drafter. */

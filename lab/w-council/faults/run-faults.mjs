@@ -110,6 +110,9 @@ const faults = [
   { id: "F38-record-accepts-an-uncleared-five", file: C,
     from: "if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {",
     to: "if (false) {" },
+  { id: "F39-an-extra-key-refuses-a-review", file: `${S}/council-prompts.ts`,
+    from: "const Backs = z.object({ backs:",
+    to: "const Backs = z.strictObject({ backs:" },
 ];
 
 const test = (flow = false, vt = "tests/marketing/council.test.ts",

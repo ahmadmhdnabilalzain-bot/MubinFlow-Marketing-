@@ -138,12 +138,12 @@ export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
     "80 words}."].join("\n");
 }
 
-const Notes = MarketingCouncilNote.omit({ member: true })
+const Notes = MarketingCouncilNote.omit({ member: true }).strip()
   .extend({ core: z.string() });
-const Concepts = z.strictObject({ concepts: z.array(
-  MarketingCouncilConceptBody).min(MARKETING_COUNCIL_DRAFTS_MIN)
+const Concepts = z.object({ concepts: z.array(
+  MarketingCouncilConceptBody.strip()).min(MARKETING_COUNCIL_DRAFTS_MIN)
   .max(MARKETING_COUNCIL_DRAFTS_MAX) });
-const Backs = z.strictObject({ backs: z.array(z.string())
+const Backs = z.object({ backs: z.array(z.string())
   .max(MARKETING_COUNCIL_BACKS), comment: marketingData(1500) });
 
 /** The first JSON object in a model's text (it may add words after,
