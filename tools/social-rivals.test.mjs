@@ -80,3 +80,41 @@ test('4nm: a measured row missing or without verdicts fails', () => {
   k.runFile = 'lab/w-social-beat/measure/none.json';
   has(checkMeasure(k, rivals, root), 'is not kept');
 });
+
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const rowOf = (id) => matrix.rows.find((r) => r.id === id);
+
+test('4nm: stories are held in plan, cost, gate and post', () => {
+  const r = rowOf('stories');
+  assert.equal(r.gap, undefined);
+  for (const f of ['packages/package-plan/src/plan.ts',
+    'packages/spec-cost/src/lines.ts', 'packages/beat-gate/src/gate.ts',
+    'packages/piece-post/src/words.ts']) {
+    assert.ok(r.ours.includes(f), f);
+    assert.match(read(f), /story/, `${f} no longer knows a story`);
+  }
+});
+
+test('4nm: live selling is a playbook of the pack, sourced, tested', () => {
+  const r = rowOf('social-commerce');
+  assert.equal(r.gap, undefined);
+  const pb = 'skills/social-media-manager/playbooks/live-selling-show.md';
+  assert.ok(r.ours.includes(pb));
+  assert.match(read('skills/social-media-manager/SKILL.md'),
+    /playbooks\/live-selling-show\.md/);
+  assert.match(read(pb), /\[S41001\]/);
+  assert.match(read('skills/social-media-manager/sources.md'),
+    /## S41001/);
+  assert.match(read('evals/social-media-manager/scenarios.md'),
+    /live selling show for a gift shop/);
+  assert.match(read('evals/social-media-manager/rubric.md'),
+    /live selling show for a gift shop/);
+});
+
+test('4nm: a closed row that loses its holder file fails', () => {
+  const m = clone(matrix);
+  rowOf('stories');
+  const row = m.rows.find((x) => x.id === 'stories');
+  row.ours = ['skills/social-media-manager/playbooks/no-such.md'];
+  has(checkMatrix(m, rivals, root), 'no-such.md');
+});

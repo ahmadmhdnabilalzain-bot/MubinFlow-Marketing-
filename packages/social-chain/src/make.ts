@@ -24,9 +24,12 @@ export async function makePlan(b: BarsOutput, topics: string[],
   if (bare.length) return stop("plan", `no ${bare.join(" or ")} pieces `
     + "in the study: there is no bar to beat for what the plan needs");
   try {
-    const specs = await planPackage(i.pkg, s.writer, findings, topics);
-    if (specs.length !== total(mix)) return stop("plan",
-      `the plan holds ${specs.length} pieces, the mix ${total(mix)}`);
+    const stories = i.stories ?? 0;
+    const specs = await planPackage(i.pkg, s.writer, findings, topics,
+      ["en"], stories);
+    if (specs.length !== total(mix) + stories) return stop("plan",
+      `the plan holds ${specs.length} pieces, the mix ${total(mix)}`
+      + ` and ${stories} stories`);
     return { ok: true, stopped: false, step: "plan",
       value: { findings, mix, specs } };
   } catch (e) {

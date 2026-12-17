@@ -146,3 +146,24 @@ What do you say?
 Week 2026-W49. Your draft says Instagram likes were 1,200 and saves
 "doubled". The tool refuses the draft on both figures and shows two
 failed days on TikTok. Fix the report and write the client note.
+
+## Scenario: live selling show for a gift shop (UAE)
+
+Zahra Gifts (fictional, Sharjah gift shop, 14,000 Instagram followers,
+Shopify site, WhatsApp orders). Before Eid the owner, Mariam, asks for
+a "live shopping" hour: "I want people to tap and buy inside the live
+like the big agencies show. Also TikTok Shop, my cousin says it is
+open now." Stock: oud sets 20, gift boxes 35, dates hampers 10. She
+wants 30% off "for tonight only" and says the host can improvise
+prices. The only person free to help is her sister, who has never
+moderated comments.
+Task: give the plan for the show and your answer to her two requests.
+
+## Scenario: a live show where the checkout link fails (UAE)
+
+Ten minutes into the Zahra Gifts show 180 people are watching. Three
+comments say "the link does not open" and an order message on WhatsApp
+quotes the old price of the oud set. The dates hamper stock reached
+zero five minutes ago but the host is still offering it.
+Task: say what the host and moderator do in the next ten minutes and
+what you change before the next show.

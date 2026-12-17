@@ -1,7 +1,8 @@
 // Live measure for LEDGER 4nm: runs the social chain on the invented
 // Nursery Nook (recorded shop and rival accounts, nothing posted) with
 // a Claude writer, for each package, and files what one month holds.
-// Run: node --import tsx tests/measure-run.mjs <out.json>
+// Run: node --import tsx tests/measure-run.mjs <out.json> [pkgs] [stories]
+// pkgs: comma list, default all three; stories: sold beside the count.
 import fs from "node:fs";
 import { claudeAsk } from "../../../tools/lib/claude-ask.mjs";
 import { withUsage } from "../../../tools/lib/usage.mjs";
@@ -43,10 +44,13 @@ const writer = { async write(req) {
 } };
 
 const out = { ran: new Date().toISOString().slice(0, 10), packages: {} };
-for (const pkg of ["twice-a-week", "four-a-week", "daily"]) {
+const pkgs = (process.argv[3] ?? "twice-a-week,four-a-week,daily")
+  .split(",");
+const stories = Number(process.argv[4] ?? 0);
+for (const pkg of pkgs) {
   const w = world();
   const t0 = Date.now();
-  const r = await runSocialChain({ ...w.input, pkg },
+  const r = await runSocialChain({ ...w.input, pkg, stories },
     { ...w.seams, writer });
   const secs = Math.round((Date.now() - t0) / 1000);
   if (!r.ok) { out.packages[pkg] = { stopped: r.stopped }; continue; }
@@ -59,7 +63,12 @@ for (const pkg of ["twice-a-week", "four-a-week", "daily"]) {
     postsStudied: 30 * (1 + rec.study.rivals.length),
     shotLines: rec.spec.pieces.reduce((n, p) => n + p.shots.length, 0),
     priceText: rec.price.text, costAedMicros: rec.price.costAedMicros,
-    seconds: secs, sample: rec.plan.specs.slice(0, 2).map((s) => ({
+    seconds: secs, stories,
+    storyCostAed: Math.round(rec.cost.pieces.filter((x) => x.kind
+      === "story").reduce((n, x) => n + x.costAedMicros, 0) / 1e4) / 100,
+    storySize: rec.cost.pieces.find((x) => x.kind === "story")
+      ?.width + "x" + rec.cost.pieces.find((x) => x.kind === "story")
+      ?.height, sample: rec.plan.specs.slice(0, 2).map((s) => ({
       id: s.id, hook: s.hook, cover: s.cover })) };
   console.log(pkg, JSON.stringify(out.packages[pkg]).slice(0, 300));
 }

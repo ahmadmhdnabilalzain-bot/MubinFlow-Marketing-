@@ -44,6 +44,9 @@ function coverFault(p: Piece, a: Approval): PostResult | undefined {
 }
 
 function kindFault(p: Piece): PostResult | undefined {
+  if (p.spec.kind === "story" && p.network !== "instagram") {
+    return no("wrong-network", "a story goes to Instagram only");
+  }
   return p.network === "youtube" && !FILM.has(p.spec.kind)
     ? no("wrong-network", "YouTube takes films only") : undefined;
 }
@@ -65,7 +68,8 @@ export async function postPiece(piece: Piece, approval: Approval | undefined,
     ?? kindFault(piece) ?? coverFault(piece, approval!);
   if (refused) return refused;
   const words = wordsOf(piece);
-  const over = overLimit(piece.network, words);
+  const over = piece.spec.kind === "story" ? undefined
+    : overLimit(piece.network, words);
   if (over) return no("caption-too-long", over);
   const at = slotAt(slot, seams);
   if (!(at instanceof Date)) return at;

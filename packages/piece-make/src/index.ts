@@ -26,7 +26,8 @@ export async function makePiece(spec: PieceSpec, costSheet: PieceCost,
   try {
     c = context(spec, costSheet, refs, seams);
     if (spec.kind === "reel") return await makeReel(c);
-    if (spec.kind === "carousel" || spec.kind === "picture") {
+    if (spec.kind === "carousel" || spec.kind === "picture"
+      || spec.kind === "story") {
       return await makeStills(c);
     }
     throw new Stop("plan", `a ${spec.kind} piece is not made here`);
