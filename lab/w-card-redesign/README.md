@@ -70,3 +70,16 @@ scripts/shots.ts ../../lab/w-card-redesign/shots` then `python3 compose.py`.
   whole files are embedded; the kit holds bold faces only.
 - Page html files are not kept here (1 MB each); `scripts/shots.ts` and
   `scripts/live-cards.ts` rebuild them.
+
+## Rebuild every side-by-side (one command)
+
+Rival pictures are not committed (LEDGER 4mg). From the repository root,
+after `pnpm install --frozen-lockfile`:
+
+    python3 lab/w-card-redesign/compose.py
+
+It fetches any missing rival page with `tools/capture.mjs` (public URLs,
+phone view) into `rivals/` (git-ignored) and writes the side-by-side
+pictures. `side-by-side.sha256` lists the pictures as built on 2026-12-17
+(sha256 and path); a rebuild differs where the rival pages have changed.
+Our own pictures (`shots/`, `side-by-side/three-samples-*.png`) are kept.

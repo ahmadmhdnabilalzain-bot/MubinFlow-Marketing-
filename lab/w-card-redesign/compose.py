@@ -1,8 +1,28 @@
 # Builds the side-by-side pictures: our card page beside a crop of each
 # rival's public product-page mockup (captured with tools/capture.mjs).
 # Run from lab/w-card-redesign: python3 compose.py
+import os, subprocess
 from PIL import Image, ImageDraw, ImageFont
 R = "rivals/"
+# Rival pictures are never committed (LEDGER 4mg): fetched here when
+# missing, from the public pages, with tools/capture.mjs.
+SITES = {"blinq_me_solutions_digital-business-card":
+         "https://blinq.me/solutions/digital-business-card",
+         "www_hihello_com_digital-business-cards":
+         "https://www.hihello.com/digital-business-cards",
+         "popl_co_pages_digital-business-card":
+         "https://popl.co/pages/digital-business-card",
+         "brandmark_io": "https://brandmark.io",
+         "www_brandcrowd_com": "https://www.brandcrowd.com",
+         "skyne_com": "https://skyne.com", "marrow_red": "https://marrow.red",
+         "aimstyle_com": "https://aimstyle.com", "vowels_ae": "https://vowels.ae"}
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+for d, u in SITES.items():
+    if not os.path.exists(R + d + "/phone-first.png"):
+        subprocess.run(["node", "--import", "tsx", "tools/capture.mjs", u,
+            "--phone-only", "--out", os.path.join(ROOT, "lab/w-card-redesign",
+            R + d)], cwd=ROOT, check=False)
+
 CROPS = {
   "blinq": (R + "blinq_me_solutions_digital-business-card/sections/"
             "phone-01-hero.png", (0, 435, 390, 833), "blinq.me"),
