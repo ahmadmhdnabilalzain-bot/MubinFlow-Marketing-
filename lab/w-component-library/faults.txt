@@ -1,0 +1,101 @@
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+AssertionError: ('missing', 'min-block-size:var(--mf-target);min-inline-size:var(--mf-target);')
+RULE: 44px targets (audit)
+FAULT: src/css/base.ts: 'min-block-size:var(--mf-target);min-inline-size:var(--mf-target);' -> 'min-block-size:30px;min-inline-size:30px;'
+  planted:       Tests  16 passed | 756 skipped (772)
+  removed:       Tests  16 passed | 756 skipped (772)
+
+RULE: text contrast 4.5:1
+FAULT: src/css/base.ts: '.mf-lede{font-size:1.125rem;color:var(--mf-fg-2);' -> '.mf-lede{font-size:1.125rem;color:#c8c8c8;'
+  planted:      × passes the audit at en light 390px 6ms
+  planted:      × passes the audit at en light 1440px 1ms
+  planted:      × passes the audit at ar light 390px 1ms
+  planted:      × passes the audit at ar light 1440px 1ms
+  removed:       Tests  16 passed | 756 skipped (772)
+
+RULE: accessible names
+FAULT: src/components/nav.tsx: '<span className="mf-sr">{open ? t.closeMenu : t.menu}</span>' -> ''
+  planted:      × passes the audit at en light 390px 7ms
+  planted:      × passes the audit at en dark 390px 1ms
+  planted:      × passes the audit at ar light 390px 1ms
+  planted:      × passes the audit at ar dark 390px 1ms
+  removed:       Tests  16 passed | 756 skipped (772)
+
+RULE: no sideways overflow
+FAULT: src/css/pricing.ts: '.mf-scroll{position:relative;' -> '.mf-scroll{'
+  planted:      × does not overflow sideways at en light 390px 3ms
+  planted:      × does not overflow sideways at en dark 390px 1ms
+  planted:      × does not overflow sideways at ar light 390px 0ms
+  planted:      × does not overflow sideways at ar dark 390px 0ms
+  removed:       Tests  16 passed | 756 skipped (772)
+
+RULE: RTL mirror
+FAULT: src/css/hero.ts: '.mf-hero{padding' -> '.mf-hero{direction:ltr;padding'
+  planted:      × mirrors the split in Arabic 178ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/browser.test.ts > direction > mirrors the split in Arabic
+  planted: AssertionError: expected 144 to be greater than 795.59375
+  removed:       Tests  1 passed | 771 skipped (772)
+
+RULE: docs parts match markup
+FAULT: src/specs/nav.tsx: 'tab with selected state|role=\"tab\"' -> 'tab with selected state|role=\"nope\"'
+  planted:      × lists only parts that are really in the markup 9ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/render.test.tsx > tabs > lists only parts that are really in the markup
+  planted: AssertionError: tabs en: part "Tab": expected '<div class="mf-root" lang="en" dir="l…' to contain 'role="nope"'
+  removed:       Tests  48 passed | 292 skipped (340)
+
+RULE: keyboard: Home/End in tabs
+FAULT: src/components/nav.tsx: ': e.key === "Home" ? 0 : e.key === "End" ? p.tabs.length - 1 : null;' -> ': null;'
+  planted:      × tabs: arrows follow the reading direction, Home and End jump 214ms
+  planted:      × tabs: arrows follow the reading direction, Home and End jump 193ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/interact.test.ts > keyboard in en > tabs: arrows follow the reading direction, Home and End jump
+  removed:       Tests  2 passed | 32 skipped (34)
+
+RULE: logical CSS only
+FAULT: src/css/nav.ts: '.mf-brand{font-weight:800;' -> '.mf-brand{margin-left:0;font-weight:800;'
+  planted:      × uses start and end, never left and right 10ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/rules.test.ts > logical CSS only > uses start and end, never left and right
+  planted: AssertionError: expected [ 'margin-left' ] to be null
+  removed:       Tests  3 passed | 52 skipped (55)
+
+RULE: reduced motion
+FAULT: src/css/proof.ts: '@media (prefers-reduced-motion:no-preference){
+.mf-marquee-view' -> '@media all{
+.mf-marquee-view'
+  planted:      × guards every animation with a motion media query 6ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/rules.test.ts > logical CSS only > guards every animation with a motion media query
+  planted: AssertionError: expected '\n.mf-root{--mf-ink:oklch(0.194 0.016…' not to match /animation\s*:/
+  removed:       Tests  1 passed | 54 skipped (55)
+
+RULE: theme: readable accent
+FAULT: src/theme.ts: 'if (marketingContrast(on, c) >= 4.5 || c === ink)' -> 'if (true)'
+  planted:      × puts readable text on the accent 6ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/theme.test.ts > theme > puts readable text on the accent
+  planted: AssertionError: expected 4.252133573790129 to be greater than or equal to 4.5
+  removed:       Tests  1 passed | 8 skipped (9)
+
+RULE: export prefix
+FAULT: src/index.ts: 'export * from "./audit";' -> 'export * from "./audit";
+export const helper = 1;'
+  planted:      × exports nothing without the marketing prefix 8ms
+  planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+  planted:  FAIL  tests/render.test.tsx > the library as a whole > exports nothing without the marketing prefix
+  planted: AssertionError: expected [ 'helper' ] to deeply equal []
+  removed:       Tests  1 passed | 339 skipped (340)
+
+RULE: 44px targets (audit)
+FAULT: src/css/base.ts: 'gap:var(--mf-space);min-block-size:var(--mf-target);
+min-inline-size:var(--mf-target);' -> 'gap:var(--mf-space);min-block-size:30px;
+min-inline-size:30px;'
+  planted:      × passes the audit at en light 390px 8ms
+  planted:      × passes the audit at en light 1440px 1ms
+  planted:      × passes the audit at en dark 390px 1ms
+  planted:      × passes the audit at en dark 1440px 1ms
+  removed:       Tests  16 passed | 756 skipped (772)
+
