@@ -6691,3 +6691,24 @@ The owner's words are in
   calls at their full likely cost, caching and thinking limits in
   place. Gemini runs only when the lead opens the relay for one named
   run with a cap.
+
+- **4mn** (2026-12-17) Owner, on the Arabic check: "no need for that.
+  check it with opus". The second check of every Arabic record (4me)
+  is made by Claude Opus, not Gemini. Claude Sonnet still writes it.
+  The Arabic seats are read from org/runtime.json; no Gemini call is
+  made for Arabic.
+
+- **4mo** (2026-12-17) Owner: "gemini only role is the creative
+  director." A Gemini model is called only for the creative director's
+  seat (its own work, its council seat, its reviews and gates). No
+  other role calls Gemini, for text, checks, transcription, watching
+  or listening; they use Claude or a non-Gemini service. Google's
+  picture and film generators are tools, not roles; Arabic never goes
+  to any Google model (4mn).
+
+- **4mp** (2026-12-17) Owner: "and if google neon helps with seo
+  better than sonnet then we can use it there". The one possible
+  exception to 4mo: the SEO specialist may use Gemini Neon only if a
+  blind comparison on real SEO tasks shows Neon better than Sonnet,
+  filed in the repository; until then it stays on Claude. Arabic SEO
+  work never goes to Gemini (4mn).
