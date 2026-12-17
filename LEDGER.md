@@ -6894,3 +6894,36 @@ The owner's words are in
   AI answers name them) is studied and held as a capability matrix;
   our seo-specialist and ai-search work must match or beat every row,
   and a test fails on any row a rival holds that we do not.
+
+- **4nk** (2026-12-17) Owner: "for logos and business kit we need to
+  beat these": looka.com, brandmark.io, brandcrowd.com, blinq.me,
+  hihello.com, skyne.com, marrow.red, vowels.ae, aimstyle.com. The
+  lead's reading: these nine are the logo, brand-kit and business-kit
+  rivals (logo makers, digital business cards, UAE brand studios),
+  kept in code. Each rival's offer and output is studied and held as
+  a capability matrix; our logo-designer and business-kit-designer
+  work and the vector-kit, brand-kit and business-kit packages must
+  match or beat every row (4nh), and a test fails on any row a rival
+  holds that we do not.
+
+- **4nl** (2026-12-17) Owner handed over a benchmark of horizonx.so
+  and a blueprint for beating it, filed as
+  `docs/direction/horizonx-blueprint.md`. The lead's reading: it is
+  direction under 4ng and 4nh, not a spec to copy. Its scorecard
+  (section 12: thirteen capability rows and twelve 0-5 project
+  scores) and its hard gates (broken build, broken route, dead
+  primary action, severe accessibility fault, exposed secret,
+  unverified integration) join the rivals judgement in code, and a
+  test fails on a row we do not hold or a gate not wired.
+
+- **4nm** (2026-12-17) Owner: "for social media we need to beat
+  these": feedbird.com, mixbloom.com, lyfemarketing.com,
+  99dollarsocial.com, superside.com, vaynermedia.com, wearesocial.com,
+  jellyfish.com, monks.com, whalar.com, viralnation.com,
+  ignitesocialmedia.com, ogilvy.com, edelman.com. The lead's reading:
+  these fourteen are the social media rivals (low-cost managed social,
+  creative-as-a-service, creator and influencer firms, global
+  networks), kept in code with a capability matrix; our social work
+  must match or beat every row (4nh), a test fails on a row we lack.
+  Global rivals are studied for what they offer, not for their
+  markets: our packs stay UAE only (4fq).

@@ -873,5 +873,49 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nk",
+  "grade": "missing",
+  "unit": "w-brand-beat",
+  "plan": [
+   "Nine logo and business-kit rivals and a capability matrix in",
+   "code; a test fails on any rival row we neither hold nor list (4nk)."
+  ],
+  "files": [
+   "org/brand-rivals.json",
+   "org/brand-matrix.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nl",
+  "grade": "missing",
+  "unit": "w-effects-beat",
+  "plan": [
+   "The blueprint's 13 capability rows, 12 project scores and six",
+   "hard gates held in code with a failing test per gap (4nl)."
+  ],
+  "files": [
+   "docs/direction/horizonx-blueprint.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nm",
+  "grade": "missing",
+  "unit": "w-social-beat",
+  "plan": [
+   "Fourteen social media rivals and a capability matrix in code;",
+   "a test fails on any rival row we neither hold nor list (4nm)."
+  ],
+  "files": [
+   "org/social-rivals.json",
+   "org/social-matrix.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
