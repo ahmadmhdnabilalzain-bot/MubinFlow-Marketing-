@@ -71,3 +71,25 @@ package changed, `node --test tools/*.test.mjs`, `npm run -s check:a`,
 `npm run -s gen:check`, `node tools/check-lines.mjs` (read the output),
 validate-pack for each pack changed. Report the commit, files changed,
 test counts and planted faults.
+
+## Widened scope (LEDGER 4mo, added by the lead)
+
+Owner: "gemini only role is the creative director." Beyond Arabic:
+every Gemini call must be made for the `creative-director` role (its
+council seat, `tools/gemini-review.mjs`, `tools/floor-gate.mjs`, the
+concept bench). Find every other caller (start with
+`packages/viewer-av`, `packages/media-gen/src/stt-*.ts`,
+`packages/runner/src/runner.ts`, `packages/media-gen/src/
+council-member.ts`, `packages/scene-kit`, `make-routes.ts`) and move
+it: text and image checks to Claude (Sonnet; Opus for Arabic), speech
+to a non-Gemini transcriber already in the code, or refuse with a
+plain reason when nothing else can do it (and list those in your
+report). Google picture and film generators (Nano Banana, Veo) stay:
+they are generation tools, not roles, but never with Arabic script.
+Agents other than the creative director keep pack knowledge about
+Gemini prices (the costing analyst) but no pack tells them to call it.
+Guard (map as 4mo): the usage gateway refuses a Gemini call whose role
+is not `creative-director`, with a test; and a scan test fails on any
+Gemini call site outside an allow-list of creative-director call
+sites. Time limit for the whole unit: 3 hours. If a move needs a
+design choice the brief does not settle, stop and ask the lead.

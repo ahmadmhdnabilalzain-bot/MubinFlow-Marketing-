@@ -3,6 +3,7 @@
 // probe names the code and the test that imports and calls it; none
 // named means the chart draws it red, "missing".
 const MK = 'packages/marketing/src/marketing/services/';
+const MT = 'packages/marketing/tests/marketing/';
 const CHAT = 'packages/marketing/tests/marketing/services/intake-chat.test.ts';
 const OW = 'tools/lib/order-wiring.mjs';
 const OWT = 'tools/order-wiring.test.mjs';
@@ -52,6 +53,45 @@ export const GREQS = [
     'client is told what is wrong and does the step again',
   probes: [fn('packages/domain-connect/src/plain.ts',
     'marketingPlainProblems', 'packages/domain-connect/tests/plain.test.ts')] },
+  { id: 'floor-set', ledger: '4mg', text: 'the floor sites are in code by ' +
+    'sector, and a sector with none uses the whole set', probes: [fn(
+    'packages/contract/src/marketing-floor.ts', 'marketingFloorFor',
+    'packages/contract/tests/marketing-floor.test.ts')] },
+  { id: 'floor-guidelines', ledger: '4mj', text: 'the creative ' +
+    'director\'s agent turns the floor studies into guidelines, an agent ' +
+    'of the other family checks them, and the gate marks each met',
+  gap: '4mj: no code makes, checks or marks floor guidelines' },
+  { id: 'floor-judge', ledger: '4mg, 4mi', text: 'the judge seat ' +
+    'compares ours with the sector\'s floor sites, blind, on the named ' +
+    'points', probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
+    `${MT}floor-judge.test.ts`)] },
+  { id: 'floor-pics', ledger: '4mg', text: 'no concept picture reaches ' +
+    'the client or is signed without a floor pass', probes: [fn(
+    'tools/lib/floor-gate.mjs', 'floorSendProblems',
+    'tools/floor-gate.test.mjs'), fn('tools/lib/floor-gate.mjs',
+    'floorSignProblems', 'tools/floor-gate.test.mjs')] },
+  { id: 'floor-built', ledger: '4mg', text: 'the client\'s final ' +
+    'approval is refused without a passing floor verdict of that very ' +
+    'build', probes: [{ ...fn(`${MK}job-launch.ts`,
+    'marketingFinalApproval', `${MT}floor-gate.test.ts`),
+  says: 'the final approval needs a passing floor verdict' }] },
+  { id: 'floor-back', ledger: '4mg', text: 'a build that falls short ' +
+    'goes back, and is held after two returns', probes: [{ ...fn(
+    `${MK}floor-gate.ts`, 'marketingFileFloorVerdict',
+    `${MT}floor-gate.test.ts`), says: 'holds the work after two returns' }] },
+  { id: 'free-revision', ledger: '4ea', text: 'one revision is free; ' +
+    'once used, the form refuses and the chat routes to a change order',
+  probes: [{ ...fn(`${MK}job-adjust.ts`, 'marketingAdjustmentRefusal',
+    `${MT}adjust-chat.test.ts`), says: 'there is one free round' }] },
+  { id: 'change-order', ledger: '4ea, 4ml, 4mm', text: 'past the free ' +
+    'round a change order is opened, quoted, paid and then worked; its ' +
+    'price is the owner\'s and open', probes: [fn(
+    `${MK}job-change-order.ts`, 'marketingChangeOrderOpen',
+    `${MT}adjust-chat.test.ts`), fn(`${MK}job-change-order.ts`,
+    'marketingChangeOrderQuote', `${MT}adjust-chat.test.ts`), fn(
+    `${MK}job-change-order.ts`, 'marketingChangeOrderPaid',
+    `${MT}adjust-chat.test.ts`), fn(`${MK}job-change-order.ts`,
+    'marketingChangeOrderRound', `${MT}adjust-chat.test.ts`)] },
   { id: 'ok-brief-client', ledger: '4lm 1', text: 'the client confirms ' +
     'the brief', probes: [fn(INTAKE, 'signedIntakeProblems', INTAKET)] },
   { id: 'ok-brief-reviewer', ledger: '4lq', text: 'the reviewer\'s ' +

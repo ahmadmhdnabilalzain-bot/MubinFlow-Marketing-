@@ -140,31 +140,35 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 - BUILT [4lo] where the site is hosted is asked and recorded on the job
   - packages/marketing/src/marketing/services/job-launch.ts:marketingRecordHosting:packages/marketing/tests/marketing/job-launch.test.ts
 - MISSING [4lo] a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other
-  - why: a way to connect and host on Cloudflare, a UAE registrar, GoDaddy or other: packages/site-deploy/src/connect.ts connectPath: no code of the flow calls it, only tests
-- MISSING [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
-  - why: the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry: packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow calls it, only tests
-- MISSING [4mb] the agent changes DNS and hosting only through an active grant, every change logged
-  - why: the agent changes DNS and hosting only through an active grant, every change logged: packages/domain-connect/src/grant.ts marketingRecordChange: no code of the flow calls it, only tests
+  - why: 4lo: marketingConnectNext (hosting-next.ts) is called by the web job page but no test names it; connectPath is called by nothing; so the connection path is not proven by a test
+- BUILT [4mb] the client presses one link and grants access (Domain Connect, OAuth, scoped token, invite or manual steps), with a scope and an expiry
+  - packages/domain-connect/src/link.ts:marketingGrantLink:packages/domain-connect/tests/link.test.ts
+  - packages/domain-connect/src/grant.ts:marketingOpenGrant:packages/domain-connect/tests/grant.test.ts
+- BUILT [4mb] the agent changes DNS and hosting only through an active grant, every change logged
+  - packages/domain-connect/src/grant.ts:marketingAuthorise:packages/domain-connect/tests/grant.test.ts
+  - packages/domain-connect/src/grant.ts:marketingRecordChange:packages/domain-connect/tests/grant.test.ts
 - BUILT [4mb] the provider is found from the domain's name servers and the route and steps are chosen for it
   - packages/domain-connect/src/discover.ts:marketingDiscover:packages/domain-connect/tests/discover.test.ts
   - packages/domain-connect/src/guide.ts:marketingGuideByNameServers:packages/domain-connect/tests/guide.test.ts
   - packages/domain-connect/src/route.ts:marketingRoute:packages/domain-connect/tests/route.test.ts
-- MISSING [4mb] a provider with no guide gets one built from its help pages, checked and kept
-  - why: 4mb: no code builds, checks or keeps a provider guide yet
+- BUILT [4mb] a provider with no guide gets one task to build it from its help pages, checked, and the checked guides are kept
+  - packages/domain-connect/src/guide-task.ts:marketingNeedGuide:packages/domain-connect/tests/guide-build.test.ts
+  - packages/domain-connect/src/guide-task.ts:marketingKeptGuides:packages/domain-connect/tests/guide-build.test.ts
 - BUILT [4mb] until providers approve us, the client gets that provider's guide (English and Arabic, their exact records, a picture per step)
   - packages/domain-connect/src/guide.ts:marketingSetupGuide:packages/domain-connect/tests/guide.test.ts
 - BUILT [4mb] the agent checks the DNS records and the live site and says what is wrong
   - packages/site-deploy/src/resolve-check.ts:recordProblems:packages/site-deploy/tests/live.test.ts
   - packages/site-deploy/src/live-check.ts:liveCheck:packages/site-deploy/tests/live.test.ts
-- MISSING [4mb] the grant is revoked or left to expire when the job is delivered
-  - why: the grant is revoked or left to expire when the job is delivered: packages/domain-connect/src/check.ts marketingCloseGrant: no code of the flow calls it, only tests
+- BUILT [4mb] the grant is revoked or left to expire when the job is delivered
+  - packages/domain-connect/src/grant.ts:marketingRevoke:packages/domain-connect/tests/grant.test.ts
+  - packages/domain-connect/src/check.ts:marketingCloseGrant:packages/domain-connect/tests/check.test.ts
 
 ## 14 adjustments (partial)
 
 - BUILT [4lo] each adjustment round is asked and done on a record
   - packages/marketing/src/marketing/services/job-launch.ts:marketingAskAdjustment:packages/marketing/tests/marketing/job-launch.test.ts
-- MISSING [4lo] the client asks in the chat and the agent fixes it
-  - why: 4lo: the client asks on a job-page form (askChange), not in the chat, and no code has an agent make the fix
+- MISSING [4lo] the client asks in the chat; the request is said back, confirmed, made by the maker and reviewed
+  - why: the client asks in the chat; the request is said back, confirmed, made by the maker and reviewed: packages/marketing/src/marketing/services/adjust-chat.ts marketingAdjustChat: no code of the flow calls it, only tests
 
 ## 15 live-deploy (proven)
 
@@ -181,17 +185,18 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 ## Flowchart elements drawn red
 
 - step start: agents
+- step floorg: floor-guidelines, agents
 - step pay: agents
 - step hosting: hosting-connect, agents
 - decision guide-have: agents
-- step guide-build: guide-build, agents
+- step guide-build: agents
 - step host-guide: agents
-- step host-grant: host-grant, agents
-- step host-set: host-set, agents
-- step host-revoke: host-revoke, agents
+- step host-grant: agents
+- step host-set: agents
+- step host-revoke: agents
+- step corder: change-order
 - step adjust: adjust-chat
-- approval ok-grant: ok-grant-client
-- no guide-have to guide-build: guide-build
+- loop corder to changes: change-order
 
 ## Caveats
 
