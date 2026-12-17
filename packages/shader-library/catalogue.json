@@ -524,15 +524,15 @@
    ]
   },
   {
-   "id": "prism-beam",
-   "name": "Prism beam",
+   "id": "searchlight-sweep",
+   "name": "Searchlight sweep",
    "family": "light",
-   "about": "A white beam splitting into a fan of colour.",
+   "about": "A lamp low in the corner sweeping a cone across hazy air.",
    "stack": "React + TypeScript + WebGL2",
    "licence": "CC0-1.0",
    "loopSeconds": 12,
-   "cover": "lab/w-shader-library/covers/prism-beam.webp",
-   "loop": "prism-beam-loop.mp4",
+   "cover": "lab/w-shader-library/covers/searchlight-sweep.webp",
+   "loop": "searchlight-sweep-loop.mp4",
    "settings": [
     "colour0",
     "colour1",
