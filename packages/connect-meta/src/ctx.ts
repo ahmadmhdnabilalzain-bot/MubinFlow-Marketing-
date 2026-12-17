@@ -21,6 +21,9 @@ export type MetaOptions = {
   maxBytes?: number;
   /** Waits `ms`; used to slow down when Meta's usage is high. */
   sleep?: (ms: number) => Promise<void>;
+  /** The phase of the work the host is in (LEDGER 4lh). A call that
+   * can start spend is refused below phase 4; closed if unset. */
+  phase?: number;
   /** The Graph API version; the one the pages call latest. */
   version?: string;
   /** What each idempotency key has done; see `ledger.ts`. Memory if

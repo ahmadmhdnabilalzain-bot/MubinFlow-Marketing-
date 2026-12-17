@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e3cfb7d871",
+   "hash":"d5f1906f67",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -209,9 +209,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d247673352",
+   "hash":"e392f8d4c1",
    "tags":[
-   "host","read","checks","file","gemini","model","page","viewer"
+   "host","read","checks","file","page","gemini","model","viewer"
   ],"sections":[
    [1,1,"Tools the Quality Reviewer uses"],
    [7,2,"The viewer"],

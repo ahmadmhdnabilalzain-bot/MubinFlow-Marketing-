@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   marketingDaysLeft, marketingInvoiceSplit, marketingMonthPosition,
-  marketingReadyToSettle, marketingRefundRoom, marketingSumMoney,
+  marketingReadyToSettle, marketingSumMoney,
 } from "../../src/marketing";
 
 const fils = (m: string) => Number(m.replace(".", ""));
@@ -43,23 +43,23 @@ describe("invoice split", () => {
 });
 
 describe("month position", () => {
-  const charge = (amount: string, refunds: string[] = [],
-    state: any = "succeeded") => ({ amount, refunds, state });
-  it("charged is the charge less its refunds", () => {
+  const charge = (amount: string, state: any = "succeeded") =>
+    ({ amount, state });
+  it("charged is the charge: nothing is given back", () => {
     const p: any = marketingMonthPosition({
-      charges: [charge("1500.00", ["60.00", "40.00"])], delivered: ["19.84"],
+      charges: [charge("1500.00")], delivered: ["19.84"],
       open: ["40.00"], dropped: ["10.00"] });
-    expect(p).toMatchObject({ charged: "1400.00", spent: "19.84",
-      reserved: "40.00", owed: "10.00", left: "1340.16" });
+    expect(p).toMatchObject({ charged: "1500.00", spent: "19.84",
+      reserved: "40.00", owed: "10.00", left: "1440.16" });
   });
   it("leaves out a pending or failed charge", () => {
     const p: any = marketingMonthPosition({ charges: [
-      charge("50.00", [], "pending"), charge("60.00", [], "failed")],
+      charge("50.00", "pending"), charge("60.00", "failed")],
     delivered: [], open: [], dropped: [] });
     expect(p.charged).toBe("0.00");
   });
-  it("refuses a refund above the charge or a bad price", () => {
-    expect(marketingMonthPosition({ charges: [charge("1.00", ["2.00"])],
+  it("refuses a bad charge or a bad price", () => {
+    expect(marketingMonthPosition({ charges: [charge("x")],
       delivered: [], open: [], dropped: [] })).toMatchObject(
       { ok: false, code: "bad-money" });
     expect(marketingMonthPosition({ charges: [], delivered: ["x"],
@@ -171,28 +171,6 @@ describe("days left", () => {
       .toMatchObject({ ok: false, code: "bad-date" });
     expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-13" }))
       .toMatchObject({ ok: false, code: "bad-date" });
-  });
-});
-
-describe("refund room", () => {
-  const room = (more: object) => marketingRefundRoom({ amount: "1500.00",
-    refunds: [], ask: "100.00", ...more } as never);
-  it("allows a part, then the rest, and says when it is the whole", () => {
-    expect(room({})).toMatchObject({ ok: true, fits: true, full: false,
-      room: "1500.00", unrecorded: "0.00" });
-    expect(room({ refunds: ["100.00"], ask: "1400.00" })).toMatchObject(
-      { fits: true, full: true, room: "1400.00" });
-  });
-  it("does not fit above the room or at zero", () => {
-    expect(room({ refunds: ["1450.00"] })).toMatchObject({ fits: false });
-    expect(room({ ask: "0.00" })).toMatchObject({ fits: false });
-  });
-  it("shows a refund the provider made and the store lacks", () => {
-    expect(room({ providerRefunded: "100.00" })).toMatchObject(
-      { ok: true, unrecorded: "100.00" });
-    expect(room({ refunds: ["100.00"], providerRefunded: "50.00" }))
-      .toMatchObject({ ok: false, code: "bad-money" });
-    expect(room({ refunds: ["2000.00"] })).toMatchObject({ ok: false });
   });
 });
 

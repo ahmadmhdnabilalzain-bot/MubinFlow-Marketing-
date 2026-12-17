@@ -11,6 +11,7 @@ export type MountOptions = {
   colours: readonly string[];
   budget?: BudgetOptions;
   fallbackImage?: string; // url used instead of the CSS gradient
+  atlas?: string; // url of the card pictures (same origin)
 };
 export type Mounted = { choice: Choice; stop: () => void };
 
@@ -42,6 +43,11 @@ export function mount(el: HTMLElement, o: MountOptions,
 function loop(el: HTMLElement, canvas: HTMLCanvasElement,
   gl: WebGLRenderingContext, o: MountOptions): () => void {
   const drawer = makeDrawer(gl, buildPreset(o.preset, o.colours));
+  if (o.atlas) {
+    const img = new Image();
+    img.onload = (): void => drawer.setAtlas(img);
+    img.src = o.atlas;
+  }
   const budget = new FrameBudget(o.budget);
   let raf = 0;
   const tick = (ms: number): void => {

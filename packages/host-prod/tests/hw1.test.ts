@@ -1,6 +1,10 @@
 // Round 35, HW1: what the packages now offer, wired into the host. Each
 // part is live only behind its key and says what is missing without it.
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import {
+  MARKETING_TERMS_PLAIN_AR, MARKETING_TERMS_PLAIN_EN,
+} from "@payroll/marketing-signup";
 import { hostServices } from "../src";
 import { assumptionReopens } from "../src/reopens";
 import { briefBook } from "../src/first-shot";
@@ -12,7 +16,11 @@ const OWNER = { userId: "u-owner-1", name: "Sam Owner",
   role: "client-owner" };
 const OPERATOR = { userId: "u-op-1", name: "Olu Operator",
   role: "operator" };
-const HASH = "c".repeat(64);
+const WORDING = { version: "svc-1", wording: MARKETING_TERMS_PLAIN_EN,
+  wordingAr: MARKETING_TERMS_PLAIN_AR };
+const hashOf = (w: typeof WORDING) => createHash("sha256")
+  .update(`${w.wording}\n${w.wordingAr}`).digest("hex");
+const HASH = hashOf(WORDING);
 const part = (h: Awaited<ReturnType<typeof host>>, id: string) =>
   h.report().parts.find((p) => p.id === id);
 
@@ -77,23 +85,40 @@ describe("service terms reach billing", () => {
   it("takes payment once the operator has set them; only an operator",
     async () => {
       const { h, pay } = await setup();
-      const t = { version: "svc-1", wordingHash: HASH };
+      const t = WORDING;
       expect(await h.terms.set(OWNER, t)).toMatchObject(
         { ok: false, code: "not-permitted" });
-      expect(await h.terms.set(OPERATOR, { version: "x",
-        wordingHash: "nope" })).toMatchObject({ ok: false,
-        code: "invalid-input" });
-      expect(await h.terms.set(OPERATOR, t)).toMatchObject({ ok: true });
+      expect(await h.terms.set(OPERATOR, { ...t, version: "x y" }))
+        .toMatchObject({ ok: false, code: "invalid-input" });
+      expect(await h.terms.set(OPERATOR, t)).toMatchObject({ ok: true,
+        terms: { wordingHash: HASH } });
       expect(await pay()).toMatchObject({ ok: true, already: false });
+      await h.close();
+    });
+  it("refuses terms that lack a plain point, in either language",
+    async () => {
+      const { h } = await setup();
+      const lacksEn = { ...WORDING, wording: WORDING.wording
+        .replace("Payments are not refunded.\nWe give no credits.", "") };
+      const lacksAr = { ...WORDING, wordingAr: WORDING.wordingAr
+        .replace("لا تُرَدّ المبالغ المدفوعة.\nولا نمنح أرصدة.", "") };
+      expect(await h.terms.set(OPERATOR, lacksEn)).toMatchObject(
+        { ok: false, code: "invalid-input",
+          message: expect.stringContaining("en:money") });
+      expect(await h.terms.set(OPERATOR, lacksAr)).toMatchObject(
+        { ok: false, code: "invalid-input",
+          message: expect.stringContaining("ar:money") });
+      expect(h.terms.get()).toBeUndefined();
       await h.close();
     });
   it("keeps the terms across a restart", async () => {
     const db = await freshDb();
     const h = await host(db);
-    await h.terms.set(OPERATOR, { version: "svc-2", wordingHash: HASH });
+    const two = { ...WORDING, version: "svc-2" };
+    await h.terms.set(OPERATOR, two);
     const again = await host(db);
     expect(again.terms.get()).toEqual({ version: "svc-2",
-      wordingHash: HASH });
+      wordingHash: hashOf(two) });
     expect(part(again, "service-terms")).toMatchObject({ state: "on" });
     await h.close(); await again.close();
   });

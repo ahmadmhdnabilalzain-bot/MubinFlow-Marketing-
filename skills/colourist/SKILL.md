@@ -246,4 +246,5 @@ outdoor screens; [blender](../blender/SKILL.md) for colour management and ACES;
 [ffmpeg](../ffmpeg/SKILL.md) for colour tags, tone mapping and LUTs.
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
-clichés, benchmark and score sheet.
+clichés, benchmark and score sheet. Name the references first:
+[reference first](../taste/reference-first.md).

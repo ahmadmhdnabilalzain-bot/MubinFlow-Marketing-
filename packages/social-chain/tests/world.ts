@@ -102,8 +102,10 @@ export function writer(bad = false): Writer & { calls: number } {
     const cover = "Safe cots, Dubai";
     if (bad) return { hook, cover, beats: [] };
     if (r.kind === "picture") return { hook, cover, beats: [beat(0, "")] };
-    if (r.kind === "carousel") return { hook, cover, beats:
-      Array.from({ length: r.slides! }, (_, i) => beat(i, "")) };
+    if (r.kind === "carousel" || r.kind === "story") {
+      return { hook, cover, beats:
+        Array.from({ length: r.slides! }, (_, i) => beat(i, "")) };
+    }
     return { hook, cover, beats: [beat(0, "Sleep safe"), beat(2),
       beat(10), beat(16)] };
   } };

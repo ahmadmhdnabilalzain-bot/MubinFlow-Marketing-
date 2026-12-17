@@ -1,0 +1,131 @@
+=== PLANT: a refund method on the payments port (memory adapter)
+     × no port call does 6ms
+     × defines and calls none, outside what the provider reports 48ms
+     × is exactly the interface of each port, and no test hook 9ms
+     × answers every method of every port, for any input at all 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/no-refund.test.ts > no refund and no credit can be issued > no port call does
+--- removed: 1 files differ from commit
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+
+=== PLANT: a refund method on the billing service
+     × no billing service does 30ms
+     × defines and calls none, outside what the provider reports 49ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/no-refund.test.ts > no refund and no credit can be issued > no billing service does
+AssertionError: expected [ 'refund' ] to deeply equal []
+ FAIL  tests/marketing/no-refund.test.ts > the source holds no issuing path > defines and calls none, outside what the provider reports
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+=== PLANT: a function that refunds, in the source
+     × defines and calls none, outside what the provider reports 58ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/no-refund.test.ts > the source holds no issuing path > defines and calls none, outside what the provider reports
+AssertionError: expected [ Array(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+
+=== PLANT: a refund choice for a dropped piece (second run, test tightened)
+     × refuses a refund choice, with or without its refund fields 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing-product-round5.test.ts > dropped piece decision > refuses a refund choice, with or without its refund fields
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 108 passed (109)
+ Test Files  1 passed (1)
+      Tests  109 passed (109)
+
+=== PLANT: a refunds list back on a charge
+     × refuses a refund list on a charge 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing-product-billing.test.ts > charge (rule 9) > refuses a refund list on a charge
+AssertionError: expected null not to be null // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 55 passed (56)
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+
+=== PLANT: a change order that pays money back
+     × refuses a credit above the price: no money back (4no) 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/proposal.test.ts > change order (4ea, 4ml: the price is the owner's) > refuses a credit above the price: no money back (4no)
+AssertionError: expected { ok: true, addedFils: 250000, …(6) } to match object { ok: false, code: 'bad-credit' }
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+
+=== PLANT: terms without the no-refund points
+     × state every plain point, and are not a placeholder 10ms
+     × let a client sign up when whole 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/terms-plain.test.ts > the terms the client accepts before paying > state every plain point, and are not a placeholder
+AssertionError: expected [ 'money' ] to deeply equal []
+ FAIL  tests/terms-plain.test.ts > the terms the client accepts before paying > let a client sign up when whole
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+=== PLANT: web Arabic terms without the no-credit sentence
+     × the page's words are the package's words 4ms
+     × the page's Arabic says every point 2ms
+     × Arabic missing the chat point fails 1ms
+     × Arabic missing the record point fails 1ms
+     × Arabic missing the revision point fails 0ms
+     × Arabic missing the change point fails 0ms
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+
+=== PLANT: service terms set without the Arabic law point
+     × refuses terms that lack a plain point, in either language 88ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/hw1.test.ts > service terms reach billing > refuses terms that lack a plain point, in either language
+AssertionError: expected { ok: true, terms: { …(2) } } to match object { ok: false, …(2) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+
+=== PLANT: paid request no longer create-only
+     × is never replaced and never removed 14ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/paid-request.test.ts > the paid request is sealed at payment > is never replaced and never removed
+AssertionError: expected { ok: true, version: 2 } to match object { ok: false }
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+=== PLANT: delivery that does not read the paid record
+     × holds delivery when the order's selection was edited 15ms
+     × holds delivery when the order's inquiry or price changed 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/services/paid-request.test.ts > delivery reads the paid record > holds delivery when the order's selection was edited
+AssertionError: expected { ok: true, order: { …(12) } } to match object { ok: false, …(1) }
+ FAIL  tests/marketing/services/paid-request.test.ts > delivery reads the paid record > holds delivery when the order's inquiry or price changed
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+=== PLANT: no seal at payment
+     × holds the selection, the request and a hash 48ms
+     × is never replaced and never removed 10ms
+     × delivers an order that matches what was paid for 11ms
+     × holds delivery when the order's selection was edited 13ms
+     × holds delivery when the order's inquiry or price changed 6ms
+     × holds delivery when there is no sealed record 7ms
+--- removed: 1 files differ from commit
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+

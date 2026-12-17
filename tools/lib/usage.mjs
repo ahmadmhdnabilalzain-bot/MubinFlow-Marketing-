@@ -283,8 +283,10 @@ export async function gatedHttp(r) {
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
  * the call and returns { costUsd, units?, requestId? }. The cap is
- * checked on the estimate before `run`; the line is added whether the
- * call worked or not, a failed one at cost "unknown". */
+ * checked on the estimate before `run`; a pending line is written
+ * first (write-ahead, like `gatedFetch`), so a run that is stopped
+ * still leaves the record of the call; the answer line closes it,
+ * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
   const c = context();
   const dir = folder(c);
@@ -294,13 +296,16 @@ export async function gatedCommand(spec, run) {
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
+  const callId = crypto.randomUUID();
+  append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
+    callId, basis: "pending" }));
   let a;
   try { a = await run(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order }));
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
     throw err;
   }
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
-    outcome: "ok", status: 200 }));
+    callId, outcome: "ok", status: 200 }));
   return a;
 }

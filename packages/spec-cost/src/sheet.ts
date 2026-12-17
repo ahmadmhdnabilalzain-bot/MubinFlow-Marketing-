@@ -1,7 +1,7 @@
 // The cost sheet per piece and per month. It shows cost only: the
 // price is never worked out from it (LEDGER 4ml); it is the owner's
 // fixed price. A floor in any line makes the cost a "from" cost.
-import { outputFor } from "./network";
+import { outputFor, STORY_NETWORK } from "./network";
 import { pieceLines, type Line, type Settings } from "./lines";
 import type { PieceSpec } from "./shapes";
 
@@ -19,7 +19,8 @@ export interface MonthCost {
 export function costPiece(spec: PieceSpec, set: Settings): PieceCost {
   const lines = pieceLines(spec, set);
   const cost = lines.reduce((n, l) => n + l.aedMicros, 0);
-  const o = outputFor(set.network, set.clientAsked4k);
+  const o = outputFor(spec.kind === "story" ? STORY_NETWORK
+    : set.network, set.clientAsked4k);
   return { id: spec.id, kind: spec.kind, lines, costAedMicros: cost,
     width: o.width, height: o.height,
     floor: lines.some((l) => l.floor) };

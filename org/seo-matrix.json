@@ -491,6 +491,7 @@
   },
   {
    "id": "web-build",
+   "visual": true,
    "capability": "Website design and build",
    "heldBy": [
     "digitalgravity",
@@ -507,6 +508,7 @@
   },
   {
    "id": "ux-landing",
+   "visual": true,
    "capability": "UX audit and landing page design",
    "heldBy": [
     "digitalgravity"
@@ -707,6 +709,32 @@
     "sitemap. The brief bars changing the site in this unit."
    ],
    "unit": "site change unit for mubinflow.ae (lead)"
+  },
+  {
+   "id": "g-visual-web-build",
+   "row": "web-build",
+   "status": "open",
+   "reason": [
+    "No side-by-side picture of ours against the rivals' has been",
+    "reviewed by the lead yet (LEDGER 4ns)."
+   ],
+   "unit": [
+    "lead: pair ours with the pictures in org/visual-evidence.json,",
+    "then set visualEvidence on this row and remove this gap"
+   ]
+  },
+  {
+   "id": "g-visual-ux-landing",
+   "row": "ux-landing",
+   "status": "open",
+   "reason": [
+    "No side-by-side picture of ours against the rivals' has been",
+    "reviewed by the lead yet (LEDGER 4ns)."
+   ],
+   "unit": [
+    "lead: pair ours with the pictures in org/visual-evidence.json,",
+    "then set visualEvidence on this row and remove this gap"
+   ]
   }
  ]
 }

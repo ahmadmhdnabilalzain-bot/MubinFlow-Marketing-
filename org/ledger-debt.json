@@ -286,20 +286,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4el",
-  "grade": "partial",
-  "unit": "U07",
-  "plan": [
-   "wire siteCheckProblems in host job-launch-gate.ts (not U07's)"
-  ],
-  "files": [
-   "tools/site-bar-check.test.mjs",
-   "packages/site-check/src/bar/index.mjs",
-   "tools/site-bar-check-page.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4em",
   "grade": "text only",
   "unit": "U07",
@@ -516,44 +502,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4gj",
-  "grade": "partial",
-  "unit": "U01",
-  "plan": [
-   "add UGC service"
-  ],
-  "files": [
-   "org/services.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gk",
-  "grade": "partial",
-  "unit": "U01",
-  "plan": [
-   "see 4gj"
-  ],
-  "files": [
-   "tools/build-agents.test.mjs",
-   "org/services.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4gl",
-  "grade": "partial",
-  "unit": "U01",
-  "plan": [
-   "build content zip export"
-  ],
-  "files": [
-   "tools/build-agents.test.mjs",
-   "apps/web/tests/connect.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4gn",
   "grade": "text only",
   "unit": "U09",
@@ -613,9 +561,12 @@
   "grade": "partial",
   "unit": "U04",
   "plan": [
-   "Stored study is read, not searched (rivals.test). Still",
-   "open: proposal prerequisites in org/lifecycle/onboarding.json",
-   "(U01 owns it): proposal needs [] and sits before the costing."
+   "Stored study is read, not searched (rivals.test). Still open: the",
+   "proposal needs [] and sits before the costing in onboarding.json.",
+   "Not closable by a worker: needing the costing makes a cycle for a",
+   "client who came by a proposal (client-brief needsWhen proposal;",
+   "cost-model needs generation-plan and production-plan, which need",
+   "client-brief). The lead decides how that client is modelled."
   ],
   "files": [
    "tools/rivals.test.mjs"
@@ -639,34 +590,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4iq",
-  "grade": "partial",
-  "unit": "U07",
-  "plan": [
-   "wire buildGateProblems in the host build gate (not U07's)"
-  ],
-  "files": [
-   "tools/site-bar-check.test.mjs",
-   "packages/site-check/src/bar/index.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4jn",
-  "grade": "partial",
-  "unit": "U10",
-  "plan": [
-   "Judging packs (quality-reviewer, creative-director, motion-design,",
-   "seo-specialist, cro-specialist, copywriter) link skills/website-guide;",
-   "test is todo in rules-u10 until U25 edits those packs"
-  ],
-  "files": [
-   "tools/rules-u10.test.mjs",
-   "tools/site-rounds.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4kl",
   "grade": "partial",
   "unit": "U10",
@@ -679,19 +602,6 @@
    "test: 4kl: copy has no AI, in either language",
    "test: 4kl: footer links lead to built pages",
    "test: 4kl: after the build, every internal link has a built file"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4lh",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "Tools, price rows and lifecycle hold no Zernio or Meta spend (tested).",
-   "Left: a phase gate in connect-meta and conversions (not owned by U11)."
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
   ],
   "due": "2026-12-20"
  },
@@ -709,19 +619,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ma",
-  "grade": "text only",
-  "unit": "U11",
-  "plan": [
-   "Cache half tested: the system prompt is byte-stable per step.",
-   "Left: a batch path and a not-live field in the lifecycle (no code yet)."
-  ],
-  "files": [
-   "tools/rules-u11.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4mh",
   "grade": "partial",
   "unit": "U11",
@@ -731,20 +628,6 @@
   ],
   "files": [
    "tools/floor-added.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4mm",
-  "grade": "partial",
-  "unit": "U11",
-  "plan": [
-   "Price freeze tested (fingerprint of org/prices.json). Left:",
-   "gatedCommand in tools/lib/usage.mjs writes no pending line before a",
-   "Claude command call; add one (file not owned by U11)."
-  ],
-  "files": [
-   "packages/runner/tests/floor-seats.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -773,45 +656,30 @@
   "due": "2026-12-18"
  },
  {
-  "id": "4bw",
-  "grade": "partial",
-  "unit": "lead-4bw-hook",
+  "id": "4ne",
+  "grade": "missing",
+  "unit": "w-guide-pdf",
   "plan": [
-   "The guard tools/lead-edit-guard.mjs is built and tested. Not",
-   "wired as a hook: in-session subagents share the lead's branch",
-   "and would be refused. Wire it once it tells them apart."
+   "Guide screens are masked from org/guide-private.json; a test",
+   "fails if a guide or masked screen shows our details (4ne)."
   ],
   "files": [
-   "tools/lead-edit-guard.mjs",
-   ".claude/settings.json"
+   "packages/domain-connect/screens/masks.json",
+   "org/guide-private.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
  },
  {
-  "id": "4ng",
+  "id": "4nf",
   "grade": "missing",
-  "unit": "w-effects-beat",
+  "unit": "w-guide-pdf",
   "plan": [
-   "horizonx.so is in MARKETING_FLOOR_SITES with no sector, has a",
-   "study, and a test fails if it is dropped (4ng)."
+   "A plain-guide check fails on long, jargon or multi-action",
+   "steps and a step without its screen where one exists (4nf)."
   ],
   "files": [
-   "packages/contract/src/marketing-floor.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4nh",
-  "grade": "missing",
-  "unit": "w-effects-beat",
-  "plan": [
-   "Rivals list in code; each effect judged above every rival's",
-   "nearest piece, a test fails otherwise (4nh)."
-  ],
-  "files": [
-   "org/design-rivals.json"
+   "packages/domain-connect/src/guide-plain-check.ts"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -885,9 +753,10 @@
   "unit": "w-social-beat",
   "plan": [
    "Rivals, matrix and measured table filed and tested.",
-   "Open gaps (each a row in org/social-matrix.json): stories",
-   "kind, creator rate data, live commerce, price, refund, no-contract,",
-   "white-label, PR, talent. Most need an owner decision."
+   "Stories and the live selling show are closed. Seven rows stay",
+   "open in org/social-matrix.json: price, refund (declined),",
+   "no-contract, white-label, creator rates, PR, talent. All but",
+   "the refund need an owner decision."
   ],
   "files": [
    "org/social-rivals.json",
@@ -900,44 +769,17 @@
  },
  {
   "id": "4nn",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-plan-gap",
   "plan": [
-   "Gap map of the repository against the master build plan, a",
-   "ranked backlog, and a test that every plan section has a row (4nn)."
+   "The map, the gap document and the test are held. The build is the",
+   "ranked backlog U1 to U18 in docs/plan/master-plan-gap.md, built by",
+   "unit once the lead settles the conflicts C1 to C12 listed there."
   ],
   "files": [
    "docs/plan/master-plan-gap.md",
-   "org/master-plan-map.json"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4no",
-  "grade": "missing",
-  "unit": "w-no-refunds",
-  "plan": [
-   "No credit or refund path any agent can take; terms state it in",
-   "en and ar; the order chat keeps the selection as proof (4no)."
-  ],
-  "files": [
-   "packages/engine/src/marketing/billing-rules.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
- },
- {
-  "id": "4np",
-  "grade": "missing",
-  "unit": "w-assisted-connect",
-  "plan": [
-   "Assisted sign-in path (secure one-time form, encrypted, deleted",
-   "after use, never in prompts or logs) and a help widget (4np)."
-  ],
-  "files": [
-   "packages/domain-connect",
-   "apps/web"
+   "org/master-plan-map.json",
+   "tools/master-plan-map.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -966,6 +808,48 @@
   ],
   "files": [
    "packages/engine/src/marketing/pay-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nt",
+  "grade": "missing",
+  "unit": "w-floor-all",
+  "plan": [
+   "Every visual piece judged against the whole reference list of",
+   "its kind; nothing shown or delivered without a pass; senior packs."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/floor-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nu",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Each reference studied on every aspect with evidence; a category",
+   "closes only by a code-made certificate that the gate and agents use."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nv",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every public page kind of each reference captured, phone and",
+   "desktop, with motion; a check fails on a reference with one page."
+  ],
+  "files": [
+   "org/visual-evidence.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

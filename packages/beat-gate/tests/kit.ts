@@ -8,7 +8,8 @@ export function measures(kind: PieceKind, score: number,
   over: Partial<PieceMeasures> = {}): PieceMeasures {
   const judged = Object.fromEntries(DIMS.map((d) => [d, score])) as
     Record<Dimension, number>;
-  const still = kind === "carousel" || kind === "picture";
+  const still = kind === "carousel" || kind === "picture"
+    || kind === "story";
   return { kind, durationS: still ? null : 30, width: 1080,
     height: 1920, shots: 5, cutsPerMin: still ? null : 20,
     transitionKinds: ["cut"], voice: still ? "none" : "synthetic",

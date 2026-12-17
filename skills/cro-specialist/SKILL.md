@@ -80,7 +80,6 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 8. Every test ends in a decision and a written learning.
 
 ## Definition of done
-
 - Claims carry a source tag or client data; recommendations name
   implementer, measure, stop condition; test plans fix sample, end
   rule and sample-ratio check before launch.
@@ -129,6 +128,7 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 ## Router
 
 - [Website order](../industry-playbooks/website-order.md): a whole-site order.
+- Beside website references: [reference first](../taste/reference-first.md).
 
 Playbooks:
 - [B2B software funnel](playbooks/b2b-software-demo-funnel.md): demo, show rate.

@@ -1,6 +1,7 @@
 // The client's job page and its acts: the seat's own client only; the
 // Identity port decides (owner to act, owner or member to read).
 import { loadServer } from "../load";
+import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { no, seatFor, yes, type Result } from "./common";
 
@@ -9,8 +10,10 @@ type HostingDeps = import("@payroll/marketing-domain-connect")
 type Lang = "en" | "ar";
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
+type Assist0 = typeof import("../assisted");
 export type JobView = NonNullable<Awaited<ReturnType<
-  Delivery["jobView"]>>>;
+  Delivery["jobView"]>>> & { assisted: ReturnType<
+  Assist0["assistedState"]> };
 
 /** The job's state for its page. */
 export async function jobOf(seat: Seat, client: string, job: string,
@@ -20,17 +23,37 @@ Promise<Result<JobView>> {
   if (!s.ok) return s;
   const v = await (await delivery()).jobView(s.value, client, job, deps,
     lang);
-  return v ? yes(v) : no("no-job", "there is no such job");
+  if (!v) return no("no-job", "there is no such job");
+  const a = await loadServer<Assist0>("assisted.ts");
+  return yes({ ...v, assisted: a.assistedState(client, job) });
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
   | "checkConnected" | "connectCloudflare" | "adjustSay" | "quoteChange"
-  | "payChange" | "startChange";
+  | "payChange" | "startChange" | "keepLogin" | "startAssisted"
+  | "sendCode";
 type Done = { ok: boolean; code?: string; message?: string;
   url?: string };
 type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
 const nOf = (f: FormData) => Number(f.get("n"));
+type Assist = typeof import("../assisted");
+const assisted = () => loadServer<Assist>("assisted.ts");
+
+/** The assisted sign-in (LEDGER 4np): the one-time login form, the
+ * start of the run, and the sign-in code asked live. */
+async function assistedAct(k: HostKit, client: string, job: string,
+  act: "keepLogin" | "startAssisted" | "sendCode", f: FormData):
+Promise<Done> {
+  const a = await assisted();
+  if (act === "sendCode") {
+    return a.deliverCode(client, job, String(f.get("code") ?? ""))
+      ? { ok: true } : { ok: false, code: "no-run",
+        message: "no sign-in is waiting for a code" };
+  }
+  return act === "keepLogin" ? a.keepAssistedLogin(k, client, job, f)
+    : a.startAssisted(k, client, job);
+}
 
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
@@ -38,6 +61,10 @@ export async function jobAct(seat: Seat, client: string, job: string,
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const d = await delivery();
+  if (act === "keepLogin" || act === "startAssisted"
+    || act === "sendCode") {
+    return assistedAct(s.value, client, job, act, f);
+  }
   if (act === "adjustSay" || act === "quoteChange" || act === "payChange"
     || act === "startChange") {
     const c = await change();

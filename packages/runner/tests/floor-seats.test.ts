@@ -1,11 +1,12 @@
 // The checker is metered in the same job and counted against the same
 // cap as the writer (LEDGER 4mm, 4mq): held at its ceiling before the
 // call, a line with the reported cost after it.
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
+import { readUsage } from "../../../tools/lib/usage.mjs";
 import { marketingMeteredSeat } from "../src/floor-seats";
 
 const OLD = process.env["MF_JOBS_ROOT"];
@@ -23,8 +24,10 @@ function job(capUsd: number) {
   process.env["MF_JOBS_ROOT"] = root;
   return path.join(dir, "usage.jsonl");
 }
-const lines = (f: string) => readFileSync(f, "utf8").split("\n")
-  .filter(Boolean).map((l) => JSON.parse(l));
+// One line a call: a pending line that an answer line closed is left
+// out (the write-ahead of LEDGER 4mm).
+const lines = (f: string) => readUsage(path.dirname(f)) as
+  Record<string, unknown>[];
 
 const inner = (cost: number, vendor = "anthropic"):
   MarketingCouncilMember & { n: number } => {

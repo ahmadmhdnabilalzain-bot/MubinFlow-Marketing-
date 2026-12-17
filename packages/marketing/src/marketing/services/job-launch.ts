@@ -3,7 +3,7 @@
 // one record and one history event in one transaction.
 import type {
   MarketingAdjustmentRound, MarketingFinalApproval, MarketingJobBy,
-  MarketingJobHosting, MarketingLiveCheck,
+  MarketingJobHosting, MarketingLiveCheck, MarketingSiteBar,
 } from "@payroll/contract";
 import { marketingRoundKey } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
@@ -112,6 +112,20 @@ export function marketingFileLiveCheck(env: Env, by: MarketingJobBy,
       job: c.jobNumber, by, kind: "live-check", ref: c.domain,
       what: `Live check of ${c.domain} ${c.passed ? "passed" : "failed"}`
         + ` at version ${c.version}` });
+    return ev.ok ? marketingOk() : ev;
+  });
+}
+
+/** Files the site bar result of a build version (LEDGER 4el, 4iq). */
+export function marketingFileSiteBar(env: Env, by: MarketingJobBy,
+  b: MarketingSiteBar): A {
+  return env.store.transaction(b.client, async (tx) => {
+    const put = await tx.create(b.client, "job-site-bar", b);
+    if (!put.ok) return put;
+    const fails = b.results.filter((r) => r.status === "FAIL").length;
+    const ev = await marketingLogIn(tx, env.now, { client: b.client,
+      job: b.jobNumber, by, kind: "live-check", ref: `v${b.version}`,
+      what: `Site bar of version ${b.version} filed: ${fails} failing` });
     return ev.ok ? marketingOk() : ev;
   });
 }

@@ -17,7 +17,7 @@ const running: unique symbol = Symbol("marketing-run");
 export type MarketingWorkerCapability = {
   readonly [worker]: true;
 };
-/** Held by billing alone: it may charge and refund. */
+/** Held by billing alone: it may charge (never refund). */
 export type MarketingBillingCapability = {
   readonly [billing]: true;
 };

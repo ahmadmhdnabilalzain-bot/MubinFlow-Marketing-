@@ -7,8 +7,11 @@ import type { Comparison, Dimension, DimensionResult, GateOptions,
 const LUFS_MIN = -14;
 const LUFS_MAX = -9;
 
+/** A story is gone in a day, so no rival story can be studied: it is
+ * held to the bar of the rivals' pictures, the nearest designed still. */
+const barKind = (k: PieceKind): PieceKind => (k === "story" ? "picture" : k);
 const ofKind = (l: Sample[], k: PieceKind) =>
-  l.filter((s) => s.measures.kind === k);
+  l.filter((s) => s.measures.kind === barKind(k));
 
 function missing(c: Comparison, kind: PieceKind, min: number)
   : string | null {

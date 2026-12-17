@@ -5,10 +5,11 @@
 // job and a step, refused past the job's cap, one usage line with the
 // model and the cost the command reports. A film is never sent: it is
 // read as a few stills, sampled by ffmpeg.
-import { spawn, execFileSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnClaude } from "./claude-spawn.mjs";
 import { gatedCommand } from "./usage.mjs";
 
 /** What one call is held at against the cap, by model (the first runs:
@@ -64,7 +65,7 @@ function run(alias, system, content) {
       "--output-format", "stream-json", "--verbose", "--tools", "",
       "--no-session-persistence"];
     if (system) args.push("--system-prompt", system);
-    const p = spawn("claude", args, { stdio: ["pipe", "pipe", "pipe"] });
+    const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
     p.stderr.on("data", (d) => (err += d));

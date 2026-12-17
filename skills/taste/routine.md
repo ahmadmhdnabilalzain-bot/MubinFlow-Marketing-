@@ -3,6 +3,15 @@
 Use on every piece that goes to a client or the public. Steps end
 on a condition that tells you the step is done.
 
+## 0. Visual work: references first (LEDGER 4nt)
+
+Before step 1, for any visual piece, follow
+[reference first](reference-first.md): name every reference of the
+kind and what makes each premium. Before step 8, put the draft
+beside them and list where it falls short; never hand off while a
+point is below, or while a beginner tell stands. Done when the
+reference note and the comparison table exist.
+
 ## 1. Benchmark (15 minutes of work, not of prose)
 
 Write what the category ships now in this market: three real

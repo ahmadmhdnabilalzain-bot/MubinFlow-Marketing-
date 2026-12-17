@@ -1,0 +1,173 @@
+{
+ "id": "skyne",
+ "url": "https://skyne.com",
+ "captured": "2026-12-17",
+ "source": "owner",
+ "aspects": {
+  "copy": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "services-desktop-first.webp",
+    "services-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Hero line names the client benefit: big business breakthroughs.",
+    "Short bold headings, then two plain paragraphs, keep each case clear.",
+    "Case stories follow one arc: the shift, the breakthrough, the result."
+   ]
+  },
+  "imagery": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "work-desktop-first.webp",
+    "work-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Home grid of full-colour case thumbnails shows range at a glance.",
+    "Case heroes use one full-bleed photograph of the finished brand.",
+    "Mock-ups, stationery and portraits show the identity in real use."
+   ]
+  },
+  "type": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "work-desktop-first.webp",
+    "services-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "One clean humanist sans, in light and bold weights, runs the site.",
+    "Large capital headings give each section a confident opening.",
+    "Huge words with small photo chips make a bold typographic moment."
+   ]
+  },
+  "colour": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "services-desktop-first.webp",
+    "services-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "A single orange brand colour fills the hero and the call button.",
+    "Deep indigo, lilac and cream sections give each service its own mood.",
+    "Case pages borrow the client palette, so each story feels bespoke."
+   ]
+  },
+  "layout": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "work-desktop-full.webp",
+    "services-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Home is a tight five-column mosaic of case tiles under the hero.",
+    "Case pages alternate full-bleed images with two-column text.",
+    "Expertise page stacks three coloured bands, then stats and logos."
+   ]
+  },
+  "motion": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "work-desktop-first.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Intro screen reveals the headline on solid orange before the grid.",
+    "Hero text scrolls away as the case mosaic rises into view.",
+    "A round progress ring fills as the next case approaches."
+   ]
+  },
+  "icons": {
+   "pictures": [
+    "services-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Numbered, rotated labels 01 to 03 tag each service band.",
+    "Slim arrows and dots drive the carousels with little clutter.",
+    "Small circular social marks sit neatly in the footer."
+   ]
+  },
+  "texture": {
+   "pictures": [
+    "work-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "A frosted glass panel holds the client, country and duration facts.",
+    "Soft blur and gradient overlays keep white text readable on photos."
+   ]
+  },
+  "templates": {
+   "absent": "Bespoke agency site; no template library was seen."
+  },
+  "menus": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-phone-first.webp",
+    "services-phone-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Two-link header, Our expertise and Get in touch, stays pinned.",
+    "A round orange Get in touch button floats at the corner.",
+    "Same slim header on phone, so nothing needs a hamburger."
+   ]
+  },
+  "interaction": {
+   "pictures": [
+    "work-desktop-full.webp",
+    "services-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Case tiles lift and reveal on hover, then open the full story.",
+    "Testimonial and image carousels move with arrows and dots.",
+    "A pinned numbered carousel steps through the design system."
+   ]
+  },
+  "forms": {
+   "absent": "No form was seen on the pages visited; contact was not opened."
+  },
+  "arabic": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Many case thumbnails carry bilingual English and Arabic logos.",
+    "Arabic lettering is shown as a design craft, not an afterthought.",
+    "Site text itself is English; the Arabic work lives in the cases."
+   ]
+  },
+  "speed": {
+   "pictures": [],
+   "video": "",
+   "notes": [
+    "The orange intro screen appears at once while the grid loads.",
+    "Case thumbnails and photos fade in as the page is scrolled."
+   ]
+  },
+  "phone": {
+   "pictures": [
+    "home-phone-first.webp",
+    "home-phone-full.webp",
+    "work-phone-first.webp",
+    "work-phone-full.webp",
+    "services-phone-first.webp",
+    "services-phone-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Full-height hero photograph opens each case on the first screen.",
+    "Single column, large capital headings and generous line spacing.",
+    "Header and floating button stay put and within thumb reach."
+   ]
+  }
+ }
+}
