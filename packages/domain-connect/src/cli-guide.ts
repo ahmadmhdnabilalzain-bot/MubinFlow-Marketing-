@@ -66,7 +66,7 @@ export async function mediaCommand(cmd: string, f: Map<string, string>) {
   const m = await media();
   if (cmd === "mask") {
     const spec = JSON.parse(readFileSync(`${SCREENS}/masks.json`, "utf8"));
-    const from = f.get("from");
+    const from = f.get("from") ?? SCREENS;
     const done = await m.maskScreens({ ...(from ? { from } : {}), spec,
       out: `${SCREENS}/masked` });
     return `masked ${done.length} screens`;

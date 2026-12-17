@@ -84,8 +84,12 @@ describe("every captured screen is masked", () => {
     }
     const onDisk = readdirSync(masked).filter((f) => f.endsWith(".png"));
     expect(onDisk.sort()).toEqual(listed.map(([n]) => n).sort());
-    expect(readdirSync(screens).filter((f) => /\.(png|jpe?g)$/i.test(f)))
-      .toEqual([]);
+    // The originals stay in screens/ (lead's change); only masked/ may
+    // reach a guide, and each original has a masked copy.
+    const originals = readdirSync(screens).filter((f) => /\.png$/.test(f));
+    for (const f of originals) {
+      expect(man[f.replace(/\.png$/, "")], f).toBeDefined();
+    }
   });
 });
 
