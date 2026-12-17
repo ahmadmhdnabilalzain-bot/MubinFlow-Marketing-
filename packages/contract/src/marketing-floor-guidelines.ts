@@ -32,8 +32,8 @@ export const MARKETING_FLOOR_SITES_MAX = 4;
 export const MARKETING_FLOOR_GENERAL_MAX = 50;
 export const MARKETING_FLOOR_SECTOR_MAX = 10;
 /** The writer is sent back at most this many times, then it is held
- * for the operator. */
-export const MARKETING_FLOOR_ROUNDS_BACK_MAX = 2;
+ * for the operator (LEDGER 4mr: Claude runs uncapped, 4nd). */
+export const MARKETING_FLOOR_ROUNDS_BACK_MAX = 4;
 
 const Slug = z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
 /** A site's id: its address without scheme or `www.`, lower case. */

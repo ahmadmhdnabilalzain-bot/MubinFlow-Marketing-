@@ -1,0 +1,3 @@
+{"general":[{"id":"nav-short-menu","point":"navigation","sentence":"The main menu lists no more than seven entries, on desktop and on the phone, so a visitor can scan it at a glance and find the main action.","sites":["rivian.com","kearney.com"],"check":"page-capture"}],"sectors":[],"drop":[]}
+
+Files opened: the `client-brief` artifact, pages 1 and 2 of 15. These pages held the sent-back point and the study files for automotive, beauty-salons, construction, consultancy and the start of consumer-2. I did not open any pack files.

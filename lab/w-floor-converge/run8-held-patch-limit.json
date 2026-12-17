@@ -1,0 +1,1262 @@
+{
+ "status": "held",
+ "why": "the writer gave no usable answer: Error: 13 changes; a round back changes at most 12 guidelines",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [
+    "nav-short-menu: cites polene-paris.com, which is not in the study files"
+   ],
+   "refused": [],
+   "costUsd": 0,
+   "checked": false,
+   "dropped": []
+  },
+  {
+   "round": 1,
+   "problems": [],
+   "refused": [
+    {
+     "id": "type-size-jump",
+     "ok": false,
+     "why": "intrepidtravel.com: Intrepid's hero label is 28 px over 15 px body, under twice. The study's real jumps are about 4 to 9 times (72/15, 68/16, 160/16), so 'twice' asks for less than the study shows.; visitdubai.com: Visit Dubai's 68/16 is about 4.25 times, so 'twice' asks for less than the study shows. | sites left: rivian.com, turo.com (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "layout-one-idea-section",
+     "ok": false,
+     "why": "meritbeauty.com: Proof is thin, and there is no order from offer to proof to action.; arcteryx.com: No order from offer to proof to action, and no proof on the home page. | sites left: rivian.com (needs 2)"
+    },
+    {
+     "id": "motion-loops-muted",
+     "ok": false,
+     "why": "eng.polene-paris.com: A mute button exists, but muted by default and a poster picture are not recorded.; arcteryx.com: Muted, short and a poster picture are not recorded. | sites left: und-ny.com (needs 2)"
+    },
+    {
+     "id": "interact-consent-panel",
+     "ok": false,
+     "why": "ouraring.com: The choices are equal, but the panel covers the lower third, and not covering the first action on the phone is not shown.; eng.polene-paris.com: No consent panel is recorded.; visitdubai.com: On the phone the consent panel covers the lower third on first load, and equal accept and refuse buttons are not recorded (only a customise button). The site is the fault, not the backing. | sites left: none (needs 2)"
+    },
+    {
+     "id": "content-proof-near-offer",
+     "ok": false,
+     "why": "pallmallbarbers.com: Press and review proof come after the story, shops and founder sections, not near the first button.; ouraring.com: Member figures, quotes and press come later in the page, not near the first button.; abercrombiekent.com: The proof is a '60 years' claim and card prices. No review score, press name or named customer words sit near the first button, and no source is stated. | sites left: intrepidtravel.com (needs 2)"
+    },
+    {
+     "id": "speed-page-weight",
+     "ok": false,
+     "why": "visitdubai.com: Visit Dubai has no film, so the film-loading clause is unbacked. The page is 4.8 MB on the phone, so 10 MB asks for less than this site shows. | sites left: turo.com, ouraring.com, rivian.com (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "auto-one-vehicle-block",
+     "ok": false,
+     "why": "lucidmotors.com: Lucid shows two-up model cards rather than one block per screen, and no range, year or two actions per card are recorded.; turo.com: Turo uses four-up rails of cards, not one block per screen, with no lease figure or two actions. | sites left: rivian.com (needs 2)"
+    },
+    {
+     "id": "auto-model-name-scale",
+     "ok": false,
+     "why": "lucidmotors.com: Lucid's serif statement is a general line, not a model name. The site does not show the vehicle name as the top line, and the 'or' branch does not lead to the 'so'. | sites left: rivian.com (needs 2)"
+    },
+    {
+     "id": "auto-scroll-scene-stable",
+     "ok": false,
+     "why": "lucidmotors.com: Lucid has no scroll scenes, and its film keeps playing under reduced motion. | sites left: rivian.com (needs 2)"
+    },
+    {
+     "id": "salon-hero-person-or-still",
+     "ok": false,
+     "why": "blindbarber.com: The single still life says 'grooming products, not haircuts', so it fails 'shows what the salon does'.; pallmallbarbers.com: The hero is a slider, which the sentence forbids.; ayasalon.com: The hero is a full-bleed slider. | sites left: none (needs 2)"
+    },
+    {
+     "id": "salon-specific-numbers",
+     "ok": false,
+     "why": "ayasalon.com: Proof is thin: a badge and a welcome note, with no numbers. | sites left: pallmallbarbers.com (needs 2)"
+    },
+    {
+     "id": "salon-price-list-one-tap",
+     "ok": false,
+     "why": "ayasalon.com: No prices appear on the first page, and no price list is recorded. | sites left: pallmallbarbers.com (needs 2)"
+    },
+    {
+     "id": "salon-phone-menu-full-screen",
+     "ok": false,
+     "why": "ayasalon.com: The phone menu is a drawer, not recorded as full screen, and Book now comes last. | sites left: pallmallbarbers.com (needs 2)"
+    },
+    {
+     "id": "salon-no-cover-first-screen",
+     "ok": false,
+     "why": "pallmallbarbers.com: There is a cookie bar and a chat pill, but whether they cover the first screen is not recorded. | sites left: blindbarber.com (needs 2)"
+    },
+    {
+     "id": "con-card-over-photo-contrast",
+     "ok": false,
+     "why": "arup.com: Arup has no text card over a photograph, so there is nothing to back this. | sites left: laingorourke.com (needs 2)"
+    },
+    {
+     "id": "con-motion-reduced-hero",
+     "ok": false,
+     "why": "arup.com: Only 2 reduced-motion rules against 280 motion rules, and nothing shows the hero or the reveals stopping.; laingorourke.com: No reduced-motion rule was found, and the section does not mark this as a fault. | sites left: alec.ae (needs 2)"
+    },
+    {
+     "id": "cons-people-proof",
+     "ok": false,
+     "why": "kearney.com: Portraits are mentioned, but leaders with a name and a role are not recorded.; bcg.com: 'Thought leaders' are named as proof, but portraits, names and roles are not recorded. | sites left: ideo.com (needs 2)"
+    },
+    {
+     "id": "cons-thinking-entry",
+     "ok": false,
+     "why": "ideo.com: No short list of dated reads is recorded, only a report and cards.; bcg.com: A mosaic of stories, with no dated short list recorded. | sites left: kearney.com (needs 2)"
+    },
+    {
+     "id": "cons-subscribe-field",
+     "ok": false,
+     "why": "kearney.com: The newsletter band's fields, labels, consent and states are not recorded.; ideo.com: The form asks for name, title and company as well, which goes against 'only the fields it needs'. Error and success states are not checked.; bcg.com: The newsletter band's fields and states are not recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "cons-menu-by-buyer",
+     "ok": false,
+     "why": "ideo.com: Menu entries are about the firm, its cities and its units, not the buyer's industry or need.; bcg.com: Industries appear, but no Contact entry is recorded. | sites left: kearney.com (needs 2)"
+    },
+    {
+     "id": "cons-film-pause-reduced",
+     "ok": false,
+     "why": "kearney.com: A pause control is present, but the film stopping under reduced motion is not measured. Eight rules are only 'a good sign'.; ideo.com: There is no hero film, and only one reduced-motion rule. | sites left: none (needs 2)"
+    },
+    {
+     "id": "nav-family-helper",
+     "ok": false,
+     "why": "arcteryx.com: Category links are recorded, but no size or fit helper. | sites left: meritbeauty.com (needs 2)"
+    },
+    {
+     "id": "content-cost-shipping-faq",
+     "ok": false,
+     "why": "arcteryx.com: Only a one-line sale or shipping strip, with no FAQ or price and returns block. | sites left: aardvarkbookclub.com (needs 2)"
+    },
+    {
+     "id": "content-named-quotes",
+     "ok": false,
+     "why": "aardvarkbookclub.com: Proof is winners, author faces and press marks, not three customer quotes with names. | sites left: ouraring.com (needs 2)"
+    },
+    {
+     "id": "motion-product-film",
+     "ok": false,
+     "why": "und-ny.com: No pause control is recorded for the film.; arcteryx.com: The film is a styled flat-lay, not the product in use. | sites left: eng.polene-paris.com (needs 2)"
+    },
+    {
+     "id": "edu-content-proof-sequence",
+     "ok": false,
+     "why": "nyuad.nyu.edu: Figures and rankings come far down the page, and no named quote with a portrait is recorded.; lewagon.com: Ranking badges and a score are shown, but no three figures or named quote with a portrait. | sites left: hyperisland.com (needs 2)"
+    },
+    {
+     "id": "edu-navigation-arabic-switch",
+     "ok": false,
+     "why": "lewagon.com: Only a language icon, and no Arabic is recorded. | sites left: nyuad.nyu.edu (needs 2)"
+    },
+    {
+     "id": "edu-motion-hero-film",
+     "ok": false,
+     "why": "nyuad.nyu.edu: The film still plays under reduced motion.; hyperisland.com: One film keeps playing under reduced motion, and no pause is recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "edu-content-fees-route",
+     "ok": false,
+     "why": "nyuad.nyu.edu: Fees are in the resource panel, not a constant header button. | sites left: lewagon.com (needs 2)"
+    },
+    {
+     "id": "edu-layout-programme-cards",
+     "ok": false,
+     "why": "hyperisland.com: The cards link to programmes, but hours, format and a toggle are not recorded. | sites left: lewagon.com (needs 2)"
+    },
+    {
+     "id": "evt-content-practical-facts",
+     "ok": false,
+     "why": "offforum.com: Today's page shows only dates and a venue name. The schedule, address and transport notes were not seen live. | sites left: wedding.jongjeonglee.com (needs 2)"
+    },
+    {
+     "id": "evt-speed-film-shift",
+     "ok": false,
+     "why": "offforum.com: This page has no film, canvas or 3D, so it cannot back a rule for film-led pages. | sites left: wedding.jongjeonglee.com (needs 2)"
+    },
+    {
+     "id": "layout-calm-product-cards",
+     "ok": false,
+     "why": "mejuri.com: The card contents (price, one-tap add or save, the same order on every card) and the phone grid were not recorded.; ounass.ae: Below the first screen was not captured; no product cards were seen.; tiffany.com: Card contents (name, price, add or save) were not recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "nav-bag-wishlist-reach",
+     "ok": false,
+     "why": "ounass.ae: The country and language switch sits in the top bar, not the footer. The menu is split by department.; tiffany.com: The phone header shows only burger, search and bag, with no wishlist. The country switch was not recorded. | sites left: mejuri.com (needs 2)"
+    },
+    {
+     "id": "motion-hero-film-control",
+     "ok": false,
+     "why": "mejuri.com: Reduced motion was not checked and no mute control was recorded. Pause is recorded only on the carousels.; tiffany.com: Pause and mute are seen. Showing a still under reduced motion is inferred from a count of 20 style rules, not measured. | sites left: none (needs 2)"
+    },
+    {
+     "id": "content-delivery-line",
+     "ok": false,
+     "why": "mejuri.com: Only the order-by date is shown. No studied site shows returns in the line.; ounass.ae: The strip shows delivery time and gift packaging but no returns, and no studied site shows returns.; tiffany.com: The bar's text was not recorded. Shipping is covered further down the page, not in one top line. | sites left: none (needs 2)"
+    },
+    {
+     "id": "type-figure-scale",
+     "ok": false,
+     "why": "stripe.com: The headline is 48 to 56 px, but the size of the proof figures was not recorded. No site backs 'as large as the headline'.; wise.com: No proof-band figures with a recorded size.; ziina.com: The headline is 144 px, but no proof figures with a size were recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "layout-figure-band",
+     "ok": false,
+     "why": "stripe.com: Three figures sit on navy, but no source was recorded for each figure.; wise.com: No figure band was recorded; the proof is a comparison table. | sites left: none (needs 2)"
+    },
+    {
+     "id": "imagery-working-product",
+     "ok": false,
+     "why": "stripe.com: The page shows interface drawings and mock-ups, not a working tool.; ziina.com: Rendered coins and cards are art, not a working product. | sites left: wise.com (needs 2)"
+    },
+    {
+     "id": "motion-live-figures-reduced",
+     "ok": false,
+     "why": "stripe.com: Behaviour under reduced motion was not measured: only two rules were counted.; wise.com: 27 reduced-motion rules were counted, but behaviour under the setting was not measured.; ziina.com: No reduced-motion rule was found, and the looping hero was not checked under the setting. | sites left: none (needs 2)"
+    },
+    {
+     "id": "interact-large-state-inputs",
+     "ok": false,
+     "why": "stripe.com: The page has no money inputs. | sites left: wise.com (needs 2)"
+    },
+    {
+     "id": "nav-fixed-phone-action",
+     "ok": false,
+     "why": "remedyplace.com: The phone has a header Book button and stacked buttons, but no fixed full-width bar was recorded.; thirdspace.london: The phone shows a header Join us pill only; there is no fixed full-width bar. | sites left: equinox.com (needs 2)"
+    },
+    {
+     "id": "nav-club-finder-map",
+     "ok": false,
+     "why": "equinox.com: No club finder with a map or postcode field was recorded.; thirdspace.london: A map and postcode field are backed, but 'each club page in one tap' was not recorded on any site. | sites left: none (needs 2)"
+    },
+    {
+     "id": "imagery-people-in-rooms",
+     "ok": false,
+     "why": "remedyplace.com: Its floor allows at most 20 pictures, and its pictures are few and often macro textures, which conflicts with 18 to 25. | sites left: equinox.com (needs 2)"
+    },
+    {
+     "id": "motion-hero-film-paused",
+     "ok": false,
+     "why": "equinox.com: Pausing under reduced motion was measured, but no pause control was recorded on any site.; remedyplace.com: Its hero film keeps playing under reduced motion, and its floor states no motion rule.; thirdspace.london: The section contradicts itself on whether there is a hero film, and no pause control was recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "interact-enquiry-dialog",
+     "ok": false,
+     "why": "remedyplace.com: It has an inline booking widget, not an enquiry dialog. | sites left: thirdspace.london (needs 2)"
+    },
+    {
+     "id": "speed-page-weight-five",
+     "ok": false,
+     "why": "equinox.com: Desktop weight is 5.1 MB, over the limit, and 5 MB is below Remedy Place's 1.9 MB floor.; remedyplace.com: Below what the study shows: this site's floor is under 2 MB with a 0.7 s largest paint.; thirdspace.london: The site is graded slow (2.4 s largest paint), and the limit is below Remedy Place's 1.9 MB showing. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "fd-imagery-food-first",
+     "ok": false,
+     "why": "deltacafes.com: The film shows the roasting plant, not the drink, and the title and a consent panel come first.; casamalka.com: An age gate with text covers the first screen, and the bottle is dark, not the drink served. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-nav-order-always",
+     "ok": false,
+     "why": "casamalka.com: Shop is a menu link and checkout sits inside the phone panel. There is no header button and none on the hero. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-content-where-when",
+     "ok": false,
+     "why": "deltacafes.com: No places, hours or prices were recorded. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-layout-menu-cards",
+     "ok": false,
+     "why": "deltacafes.com: It has a pack colour bar, not photo cards with a see-all button. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-speed-hero-weight",
+     "ok": false,
+     "why": "deltacafes.com: The page is 31.7 MB and its floor states no weight rule.; thunderbuns.nl: The page is 10.6 MB, over the limit, and the hero weight was not recorded. | sites left: casamalka.com (needs 2)"
+    },
+    {
+     "id": "hw-layout-belief-then-spec",
+     "ok": false,
+     "why": "nothing.tech: The page opens with a sale, with no manifesto and no specification band. | sites left: daylightcomputer.com (needs 2)"
+    },
+    {
+     "id": "hw-interact-order-button",
+     "ok": false,
+     "why": "nothing.tech: No hover change and an unlabelled email field. Also, 40 px is below the 44 px the phone rule asks for.; daylightcomputer.com: The email fields have no label and the card shows no hover change.; seasats.com: The button is 38 px with a 1 px ring and no hover change. | sites left: none (needs 2)"
+    },
+    {
+     "id": "hw-speed-heavy-media",
+     "ok": false,
+     "why": "nothing.tech: 'The general limit' is vague, and the page is only 1.11 MB, so it is not media-heavy.; daylightcomputer.com: 'The general limit' is not stated, so the rule cannot be checked.; shift5.io: 'The general limit' is vague, and largest paint is 2.7 s.; seasats.com: 'The general limit' is vague, so the rule cannot be checked. | sites left: none (needs 2)"
+    },
+    {
+     "id": "health-cost-cover-by-button",
+     "ok": false,
+     "why": "asktia.com: Insurers come below the hero, not next to the booking button. | sites left: parsleyhealth.com (needs 2)"
+    },
+    {
+     "id": "health-real-clinicians",
+     "ok": false,
+     "why": "parsleyhealth.com: The portraits are of members, not named clinicians. | sites left: asktia.com (needs 2)"
+    },
+    {
+     "id": "health-popup-delayed-closable",
+     "ok": false,
+     "why": "nm.org: No sign-up pop-up was recorded; it has a consent panel only. | sites left: parsleyhealth.com (needs 2)"
+    },
+    {
+     "id": "home-call-and-quote-bar",
+     "ok": false,
+     "why": "bellhop.com: Not backed: the number is in the header, but no fixed quote bar at the foot of the phone screen is recorded. | sites left: orkin.com (needs 2)"
+    },
+    {
+     "id": "home-zip-first-control",
+     "ok": false,
+     "why": "fantasticservices.com: Not backed: the first control is a Check prices button. No ZIP or area field is recorded. | sites left: orkin.com (needs 2)"
+    },
+    {
+     "id": "home-rating-in-headline",
+     "ok": false,
+     "why": "bellhop.com: Not backed: the rating sits in a lower figures band, not in the first headline, and there is no press-logo row. | sites left: fantasticservices.com (needs 2)"
+    },
+    {
+     "id": "home-service-tiles",
+     "ok": false,
+     "why": "bellhop.com: Not backed: there are three service columns after the icon points, not a tile grid of the whole range. | sites left: fantasticservices.com (needs 2)"
+    },
+    {
+     "id": "home-figures-and-reviews",
+     "ok": false,
+     "why": "fantasticservices.com: Not backed: there is no figures band lower down (the rating sits in the hero, plus a loyalty counter). This pattern comes from Bellhop. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "home-estimate-line",
+     "ok": false,
+     "why": "fantasticservices.com: Not backed: only a button label mentions prices. No estimate or deposit line is recorded. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "home-bold-headline",
+     "ok": false,
+     "why": "orkin.com: Sets the bar below the study: the site's headline is 56 px and its floor says 56 px and above, but the sentence allows 36 px. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "home-menu-ends-book",
+     "ok": false,
+     "why": "orkin.com: Not backed: the site's phone menu is a list of arrow links. The quote action is a fixed bar, not a button at the end of the menu. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "hotel-proof-band",
+     "ok": false,
+     "why": "jumeirah.com: Only the loyalty band is backed. No list of destinations and no stated sources are recorded.; 1hotels.com: Only the band of totals is backed. No destination list and no stated sources are recorded. | sites left: editionhotels.com (needs 2)"
+    },
+    {
+     "id": "hotel-media-budget",
+     "ok": false,
+     "why": "jumeirah.com: No section states the 30 MB cap. It is below the study: 1 Hotels at 23 MB is called heavy, and poster-before-film is not recorded.; editionhotels.com: The 30 MB cap is not stated in any section and is below the study (23 MB is called heavy). The film keeps playing, and poster order is not recorded.; 1hotels.com: The section calls 23 MB heavy, so a 30 MB cap is below the study. Poster-first is not recorded. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "ind-first-screen-real",
+     "ok": false,
+     "why": "mcmaster.com: Not backed: there is no hero and no sentence saying what is sold or for whom. The site sets bars only for speed and clarity.; hilti.com: Not backed: the first screen is a sale promotion, not a statement of what is made and for whom. | sites left: ega.ae (needs 2)"
+    },
+    {
+     "id": "ind-colour-system",
+     "ok": false,
+     "why": "mcmaster.com: Section says the site sets no bar for colour. | sites left: hilti.com (needs 2)"
+    },
+    {
+     "id": "ind-product-ground",
+     "ok": false,
+     "why": "mcmaster.com: Section says the site sets no bar for imagery, and there are no plant pictures.; ega.ae: Only the plant people are backed. Product pictures on a plain ground were not seen, as the lower pictures were blank.; hilti.com: Not backed: tools are shown in use with graphic overlays, not on a plain ground. | sites left: none (needs 2)"
+    },
+    {
+     "id": "ind-facts-shown",
+     "ok": false,
+     "why": "ega.ae: Unchecked: section says details lower down were not checked, and no sources or standards are recorded.; hilti.com: Not backed: the proof is the company's own statements, with no sources. | sites left: none (needs 2)"
+    },
+    {
+     "id": "ind-phone-sublists",
+     "ok": false,
+     "why": "mcmaster.com: Not backed: the phone menu is a short flat list with no sub-lists and no Arabic switch. | sites left: ega.ae (needs 2)"
+    },
+    {
+     "id": "arch-short-menu",
+     "ok": false,
+     "why": "big.dk: Not backed: the menu is Architecture, Interiors, Landscape, Planning and Products, not Projects, Practice, People and Contact.; gensler.com: Not backed: the menu has eight entries plus share and search. | sites left: hba.com (needs 2)"
+    },
+    {
+     "id": "arch-phone-panel",
+     "ok": false,
+     "why": "gensler.com: Unchecked: a full panel and a close mark are not recorded. | sites left: hba.com (needs 2)"
+    },
+    {
+     "id": "arch-project-caption",
+     "ok": false,
+     "why": "hba.com: Unchecked: project captions with a place are not recorded. | sites left: big.dk (needs 2)"
+    },
+    {
+     "id": "arch-slow-motion",
+     "ok": false,
+     "why": "big.dk: Vague ('slow', 'gentle'), and below the study: there is no reduced-motion requirement, and the site has none.; hba.com: Vague and missing a reduced-motion requirement (the site has only one reduced-motion rule).; gensler.com: Vague, and there is no reduced-motion requirement (the site has none). | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "law-serif-calm-type",
+     "ok": false,
+     "why": "alhlaw.com: Unchecked: text runs from 12 px and line length is not measured.; podhurst.com: Not backed: text runs from 15 px and line length is unchecked.; bicklawllp.com: Not backed: the body is 14 to 18 px light, and line length is unchecked. | sites left: none (needs 2)"
+    },
+    {
+     "id": "law-call-in-header",
+     "ok": false,
+     "why": "alhlaw.com: Unchecked: call-first in the opened phone menu is not recorded, and there is no contact button in the header.; podhurst.com: Unchecked: the phone menu panel was not opened.; bicklawllp.com: Not backed: there is no call button in the header, and the phone number is in the footer only. | sites left: none (needs 2)"
+    },
+    {
+     "id": "logi-service-plain-words",
+     "ok": false,
+     "why": "flexport.com: Not backed: the section calls the opening line abstract.; project44.com: Not backed: the opening is abstract and needs a sentence to explain. | sites left: dpworld.com (needs 2)"
+    },
+    {
+     "id": "logi-phone-menu-pinned-action",
+     "ok": false,
+     "why": "flexport.com: Unchecked: the phone menu was not opened.; dpworld.com: Not backed: there is no pinned action, and the cookie panel covered the menu. | sites left: project44.com (needs 2)"
+    },
+    {
+     "id": "logi-film-map-controls",
+     "ok": false,
+     "why": "flexport.com: Unchecked: muted start and the reduced-motion still are not recorded. | sites left: dpworld.com (needs 2)"
+    },
+    {
+     "id": "property-listing-card-facts",
+     "ok": false,
+     "why": "compass.com: Not backed: no listing cards are recorded. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-trust-line",
+     "ok": false,
+     "why": "compass.com: Not backed: proof is thin on top, with no review score or portraits. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-contact-pinned-phone",
+     "ok": false,
+     "why": "bbf.com: Not backed: there is only a contact pill, with no call or WhatsApp. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-film-controls",
+     "ok": false,
+     "why": "agentfrank.ae: Unchecked: no pause control is recorded on the slideshow.; bbf.com: Not backed: there is no pause control and no reduced-motion rules. | sites left: none (needs 2)"
+    },
+    {
+     "id": "software-named-quotes",
+     "ok": false,
+     "why": "glean.com: Not backed: there is one named customer headline, with no quotes carrying name and role.; decagon.ai: The three quotes do have a name, role and firm, but they come straight after the logos and before the difference and the build/optimise/scale sections. The site contradicts the placement clause.; dust.tt: The carousel quotes carry name, role and company, but the carousel comes before most product bands (one system, hand-offs, data control). The site contradicts the placement clause.; cal.com: The review wall does come after the product bands, but the section only records quotes 'with names'. Role and company were not checked. | sites left: none (needs 2)"
+    },
+    {
+     "id": "software-accent-not-text",
+     "ok": false,
+     "why": "dust.tt: Dust's fault is white text on the sky-blue button at 3.2:1. The sentence lets the accent fill shapes and so does not catch this case, which is less than the study shows. It needs a clause that any text set on an accent fill also reaches 4.5:1.; attio.com: Attio has almost no colour and no bright accent, so the accent clause is unbacked. Only the grey clause is backed, as a fault (grey body 4.3:1). The sentence also has the same gap about text on an accent fill.; baseten.co: Baseten backs the shape-only use (signal green at 1.7:1 never sets text; grey 6.8:1). But the sentence as written misses the case the study shows at Dust, text on an accent fill below 4.5:1. Fix the sentence once, then this item passes. | sites left: linear.app (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "software-closing-band",
+     "ok": false,
+     "why": "glean.com: Only the closing demo band is backed. No FAQ or pricing section is recorded.; attio.com: The closing band does repeat the first action, but no FAQ or pricing section appears before the footer (changelog, dark closing band, footer).; granola.ai: The FAQ and a free-plan close come before the footer, but the section does not say the close repeats the first action (download). That clause is unchecked.; baseten.co: The closing band repeats both actions, but there is no FAQ or pricing section (statement, workloads, reliability, closing, footer). | sites left: none (needs 2)"
+    },
+    {
+     "id": "software-first-screen-no-wait",
+     "ok": false,
+     "why": "glean.com: Below the study: 4.5 s is looser than the measured 0.9 to 3.3 s, and the hero animates.; clay.com: Below the study: 4.5 s is looser than the measured loads, and 'complete' is unchecked.; decagon.ai: Decagon breaks the first clause: the hero art was still missing 6 s after load. Its load time was 6.5 s, so it is no evidence for the 4.5 s limit, and most study sites load in 1 to 3 s, so 4.5 s asks for less than the study shows.; gorgias.com: The Gorgias section records no finding that the first screen is complete without waiting, and a cookie panel covers the hero. Its 4.5 s load is the slow end of the study, not a floor; most sites load in 1 to 3 s. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "type-serif-caps-labels",
+     "ok": false,
+     "why": "abercrombiekent.com: The thin serif display, tracked caps and warm paper are backed. But the intro text is set large in the serif, which contradicts 'body copy stays in a plain face'. | sites left: none (needs 2)"
+    },
+    {
+     "id": "type-one-custom-sans-jump",
+     "ok": false,
+     "why": "intrepidtravel.com: 'Far larger' is vague and cannot be checked. Give a ratio; the study shows about 4.8 times (72/15).; visitdubai.com: One family at every level is backed, but 'far larger' is vague. Give a ratio; the site shows 68/16. | sites left: none (needs 2)"
+    },
+    {
+     "id": "layout-portrait-destination-cards",
+     "ok": false,
+     "why": "intrepidtravel.com: Intrepid uses card rails four across. No tall portrait cards three across are recorded. | sites left: abercrombiekent.com (needs 2)"
+    },
+    {
+     "id": "layout-trip-card-facts",
+     "ok": false,
+     "why": "abercrombiekent.com: The A&K cards show only a 'from' price. Duration, rating and the one-tag rule come from Intrepid, not this site. | sites left: intrepidtravel.com (needs 2)"
+    },
+    {
+     "id": "layout-rounded-cards-pale-ground",
+     "ok": false,
+     "why": "intrepidtravel.com: The 24 px cards with one cool interface colour come from Visit Dubai. Intrepid uses warm grey and red, with no measured card radius. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "nav-where-and-kind-of-trip",
+     "ok": false,
+     "why": "abercrombiekent.com: The where and trip-type tabs exist, but they sit below the long intro. Being in view on the first phone screen is not shown.; intrepidtravel.com: The search answers 'where' and dates, and the tabs sort by bestselling. 'What kind of trip' is not answered. | sites left: none (needs 2)"
+    },
+    {
+     "id": "content-review-score-count",
+     "ok": false,
+     "why": "abercrombiekent.com: The A&K section shows no review score or review count. | sites left: intrepidtravel.com (needs 2)"
+    },
+    {
+     "id": "interact-saved-places-heart",
+     "ok": false,
+     "why": "intrepidtravel.com: Only a heart in the header is recorded. A heart on every card and a saved state in place were not checked. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "content-season-led-hero",
+     "ok": false,
+     "why": "abercrombiekent.com: The hero is a slider with a 'next up' teaser and a three-line headline, which is not one line with one photograph. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "phone-headline-three-lines",
+     "ok": false,
+     "why": "intrepidtravel.com: The headline's line count on the phone was not checked for Intrepid.; visitdubai.com: On the phone the hero headline wraps to four lines, which contradicts the sentence. | sites left: none (needs 2)"
+    }
+   ],
+   "costUsd": 1.3870209999999998,
+   "checked": true,
+   "dropped": [
+    {
+     "guideline": "colour-one-action",
+     "site": "blindbarber.com",
+     "why": "The section says there is no interface accent, so this site does not back an accent for actions."
+    },
+    {
+     "guideline": "layout-first-screen",
+     "site": "rivian.com",
+     "why": "Rivian's first screen is a carousel with two pills, so it goes against both 'no slider' and 'one main button'."
+    },
+    {
+     "guideline": "layout-container-width",
+     "site": "intrepidtravel.com",
+     "why": "Intrepid measures 1127 to 1424 px, outside the stated 1100 to 1420 range. The margin and line-length clause was not checked."
+    },
+    {
+     "guideline": "nav-phone-menu",
+     "site": "meritbeauty.com",
+     "why": "The panel lists links and then a shop button. Leading with the main action and a close mark are not recorded."
+    },
+    {
+     "guideline": "nav-phone-menu",
+     "site": "visitdubai.com",
+     "why": "The phone menu is a full-screen list that leads with Home, not the main action, and no close mark is recorded."
+    },
+    {
+     "guideline": "img-one-style",
+     "site": "turo.com",
+     "why": "Owner-supplied photos share only a crop ratio. Nothing shows one ground or one light direction, and the site is graded as having no art direction."
+    },
+    {
+     "guideline": "img-one-style",
+     "site": "meritbeauty.com",
+     "why": "Macro, studio and model close-ups are mixed, and one ground or light is not recorded."
+    },
+    {
+     "guideline": "img-product-visible",
+     "site": "turo.com",
+     "why": "The hero is a search card, and the section does not say what the one hero picture shows."
+    },
+    {
+     "guideline": "motion-reduced",
+     "site": "rivian.com",
+     "why": "Only the films are measured stopping under reduced motion. There are 117 animated scroll elements and a carousel, and nothing says they stop, so 'every' is not backed."
+    },
+    {
+     "guideline": "motion-reduced",
+     "site": "eng.polene-paris.com",
+     "why": "12 animations still run under reduced motion ('reduced, not off'), so 'every' is not backed."
+    },
+    {
+     "guideline": "interact-state-change",
+     "site": "ouraring.com",
+     "why": "No hover change was detected on the first button."
+    },
+    {
+     "guideline": "speed-lcp",
+     "site": "intrepidtravel.com",
+     "why": "Intrepid measured 1.0 s on desktop and 0.9 s on the phone on an unthrottled link, and every travel site was 1.0 s or under. A 2.5 s limit asks far less, and 'plain connection' is not defined."
+    },
+    {
+     "guideline": "speed-lcp",
+     "site": "visitdubai.com",
+     "why": "Visit Dubai measured 0.9 s on desktop and 0.6 s on the phone. 2.5 s asks far less, and 'plain connection' is undefined."
+    },
+    {
+     "guideline": "phone-no-sideways",
+     "site": "intrepidtravel.com",
+     "why": "No sideways scroll is backed. But the hero caption 'sits low', and the main button being in the first phone screen was not checked."
+    },
+    {
+     "guideline": "phone-touch-targets",
+     "site": "turo.com",
+     "why": "Turo has 6 small header targets, above the cap of four, and the section does not flag it as a fault."
+    },
+    {
+     "guideline": "phone-touch-targets",
+     "site": "ouraring.com",
+     "why": "7 of 9 controls are under 44 px. The header count is not given and this is not flagged as a fault."
+    },
+    {
+     "guideline": "phone-own-design",
+     "site": "abercrombiekent.com",
+     "why": "No search or main field sits above the fold on the phone; there is only a search icon in the header. The site does not back the field clause."
+    },
+    {
+     "guideline": "salon-booking-every-viewport",
+     "site": "blindbarber.com",
+     "why": "Booking is only a small item in a header that is not sticky. There is no fixed phone button and no repeat under the first line."
+    },
+    {
+     "guideline": "con-first-screen-project",
+     "site": "alec.ae",
+     "why": "The first frame is dark and mostly empty with a typed line, and no project picture."
+    },
+    {
+     "guideline": "con-menu-core-entries",
+     "site": "alec.ae",
+     "why": "The seven entries are not listed, and the phone menu was not checked."
+    },
+    {
+     "guideline": "con-hero-film-visible-start",
+     "site": "arup.com",
+     "why": "Arup's lower sections were blank until scrolled in the capture, so it fails the second clause."
+    },
+    {
+     "guideline": "cons-idea-line-people",
+     "site": "kearney.com",
+     "why": "The film is a rowing boat, a metaphor rather than people at work."
+    },
+    {
+     "guideline": "cons-phone-menu-list",
+     "site": "bcg.com",
+     "why": "The panel has search and sub-entries, but no Contact entry is recorded."
+    },
+    {
+     "guideline": "nav-shop-tools-header",
+     "site": "meritbeauty.com",
+     "why": "Account and cart count are recorded, but no search field."
+    },
+    {
+     "guideline": "nav-shop-tools-header",
+     "site": "unimaticwatches.com",
+     "why": "The phone header is reduced to menu and cart, so search is not in the header on every screen."
+    },
+    {
+     "guideline": "content-edition-stock",
+     "site": "eng.polene-paris.com",
+     "why": "No scarcity or option fact is recorded on the cards."
+    },
+    {
+     "guideline": "content-footer-region-payment",
+     "site": "meritbeauty.com",
+     "why": "The footer has a country picker and sign-up, but no payment marks are recorded."
+    },
+    {
+     "guideline": "content-footer-region-payment",
+     "site": "unimaticwatches.com",
+     "why": "Four columns, but no picker or payment marks are recorded."
+    },
+    {
+     "guideline": "evt-content-date-place-action",
+     "site": "c2montreal.com",
+     "why": "This is a holding page for a paused event. It shows no dates, no venue and no ticket button."
+    },
+    {
+     "guideline": "evt-type-name-as-mark",
+     "site": "c2montreal.com",
+     "why": "The mark sits small at the lower left and the text leads the page. The page uses one face, not a display face plus a text face."
+    },
+    {
+     "guideline": "type-signature-face",
+     "site": "ounass.ae",
+     "why": "The serif is used for the logo only. Headlines were not recorded, and the page lets the pictures lead."
+    },
+    {
+     "guideline": "colour-brand-sparing",
+     "site": "mejuri.com",
+     "why": "Deep red fills 1,800 px campaign blocks, so it is not used sparingly."
+    },
+    {
+     "guideline": "content-money-job-line",
+     "site": "ziina.com",
+     "why": "'Move your money forward' is a slogan, not a money job. Get the app sits top right, not next to the main button."
+    },
+    {
+     "guideline": "hw-type-signature-voice",
+     "site": "daylightcomputer.com",
+     "why": "It pairs a serif with a grotesk; there is no mono face."
+    },
+    {
+     "guideline": "hw-colour-signal-base",
+     "site": "seasats.com",
+     "why": "No signal colour, and contrast of text on the photograph was not measured."
+    },
+    {
+     "guideline": "hw-nav-bar-and-label",
+     "site": "daylightcomputer.com",
+     "why": "A floating three-item card with an order button; no cart or account icons were recorded."
+    },
+    {
+     "guideline": "hw-imagery-product-edge",
+     "site": "shift5.io",
+     "why": "Below the type block is a photograph of a mast, not the product."
+    },
+    {
+     "guideline": "hw-motion-chapter-stills",
+     "site": "daylightcomputer.com",
+     "why": "One animation still runs under reduced motion, and no chapter stills were recorded."
+    },
+    {
+     "guideline": "hw-motion-chapter-stills",
+     "site": "shift5.io",
+     "why": "A video and three animations run under reduced motion."
+    },
+    {
+     "guideline": "hw-phone-order-bar",
+     "site": "seasats.com",
+     "why": "Body text is 13.9 px and the button is 38 px, both below the rule."
+    },
+    {
+     "guideline": "health-source-for-figures",
+     "site": "parsleyhealth.com",
+     "why": "An outcome percentage is stated with no source or footnote recorded."
+    },
+    {
+     "guideline": "health-phone-menu-actions",
+     "site": "nm.org",
+     "why": "The phone panel lists the six main menus first and the care actions after them."
+    },
+    {
+     "guideline": "health-calm-ground",
+     "site": "mavenclinic.com",
+     "why": "Most bands are deep green with white text, not a cream or white ground."
+    },
+    {
+     "guideline": "hotel-reserve-bar-phone",
+     "site": "jumeirah.com",
+     "why": "Not backed: Reserve sits in the header only. No fixed bar at the foot of the phone screen is recorded."
+    },
+    {
+     "guideline": "hotel-full-menu",
+     "site": "editionhotels.com",
+     "why": "Not backed: the menu lists the idea, residences, shop and bar. No close mark or language selector is recorded."
+    },
+    {
+     "guideline": "arch-work-fills",
+     "site": "gensler.com",
+     "why": "Not backed: the hero is a campaign film followed by a card grid, not project pictures filling the width."
+    },
+    {
+     "guideline": "arch-neutral-ground",
+     "site": "gensler.com",
+     "why": "Not backed: the site uses a red accent (#e82011)."
+    },
+    {
+     "guideline": "arch-one-family",
+     "site": "gensler.com",
+     "why": "One family, but the display is bold at 65 px: not light and small."
+    },
+    {
+     "guideline": "law-first-screen-identity",
+     "site": "bicklawllp.com",
+     "why": "Not backed: the first screen is a metaphor, with no place and no phone number on it."
+    },
+    {
+     "guideline": "law-real-lawyers",
+     "site": "podhurst.com",
+     "why": "Not backed: the photography is staged, with no names, roles or founder note recorded."
+    },
+    {
+     "guideline": "law-proof-with-number",
+     "site": "alhlaw.com",
+     "why": "Not backed: the awards and photos carry no number and no source."
+    },
+    {
+     "guideline": "law-practice-areas-set",
+     "site": "alhlaw.com",
+     "why": "Not backed: the practice areas are three tabs, not cards with a one-line answer and a link."
+    },
+    {
+     "guideline": "logi-track-quote-route",
+     "site": "dpworld.com",
+     "why": "Not backed: there is no demo, quote or contact button in the header, only icons."
+    },
+    {
+     "guideline": "software-product-in-first-screen",
+     "site": "dust.tt",
+     "why": "Dust's first screen shows an isometric drawing of platforms with tiny avatars and a chat bubble. It shows no real product and no figures, so it backs neither option."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [],
+   "refused": [
+    {
+     "id": "type-size-jump",
+     "ok": false,
+     "why": "intrepidtravel.com: Not backed for the main headline. The 72 px size belongs to section heads; the hero label is 28 px over 15 px body, which is under 2 times. The site also uses 15 px body, not the 16 px in the example. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "salon-price-list-one-tap",
+     "ok": false,
+     "why": "pallmallbarbers.com: Floor 4 and the phone menu back 'price list one tap from the menu'. Nothing in the study shows how long each service takes, so 'and its length' is not backed. Remove it or give a source.; ayasalon.com: Aya shows no prices on the first page, and its drawer lists Services and Specials but no price list. It does not back the rule. | sites left: none (needs 2)"
+    },
+    {
+     "id": "salon-phone-menu-full-screen",
+     "ok": false,
+     "why": "ayasalon.com: Aya's phone menu is a teal drawer with Book now listed last, and no close mark is recorded. It contradicts 'booking first' and is not shown full screen. | sites left: pallmallbarbers.com (needs 2)"
+    },
+    {
+     "id": "salon-no-cover-first-screen",
+     "ok": false,
+     "why": "pallmallbarbers.com: The section notes a cookie bar and a chat pill at the lower right. It does not record either covering the first screen or the booking control, or helpers clashing, so it does not back the rule. | sites left: blindbarber.com (needs 2)"
+    },
+    {
+     "id": "con-card-over-photo-contrast",
+     "ok": false,
+     "why": "arup.com: Arup's hero is a serif line over a rounded film, with no text card on a photograph. Nothing here backs a rule about card contrast. | sites left: laingorourke.com (needs 2)"
+    },
+    {
+     "id": "cons-people-proof",
+     "ok": false,
+     "why": "kearney.com: Kearney's proof is figures and case cards. Portraits appear only as imagery, and no named leaders with roles or named quotes are recorded.; bcg.com: BCG lists 'thought leaders' and photographs of people, but no portrait with name and role and no named quote is recorded. | sites left: ideo.com (needs 2)"
+    },
+    {
+     "id": "cons-thinking-entry",
+     "ok": false,
+     "why": "ideo.com: IDEO shows an annual report and a trio of cards, with no dated list of reads. Search sits only inside the burger overlay. It does not back the rule.; bcg.com: BCG shows a mosaic of stories and an insights newsletter band, with no short dated list recorded. Search sits only in the phone panel. | sites left: kearney.com (needs 2)"
+    },
+    {
+     "id": "cons-subscribe-field",
+     "ok": false,
+     "why": "kearney.com: Only 'a newsletter band' is recorded. Its labels, consent box, error and success states and fields were not checked.; ideo.com: IDEO's form asks first name, last name, email, title and company, which goes against 'only the fields it needs'. Error and success states were not checked.; bcg.com: Only a dark-green newsletter band is recorded. Its fields, labels, consent box and states were not checked. | sites left: none (needs 2)"
+    },
+    {
+     "id": "cons-menu-by-buyer",
+     "ok": false,
+     "why": "ideo.com: IDEO's menu is organised around the firm (About, Our leaders, Careers, studio cities), not by the buyer's industry or need.; bcg.com: BCG has Industries under Our Services, but no Contact entry is recorded in its menu or footer, so 'Contact always one step away' is not backed. | sites left: kearney.com (needs 2)"
+    },
+    {
+     "id": "cons-film-pause-reduced",
+     "ok": false,
+     "why": "ideo.com: IDEO's hero is a photograph, not a film, and only one reduced-motion rule was found. No pause control is recorded. | sites left: kearney.com (needs 2)"
+    },
+    {
+     "id": "nav-family-helper",
+     "ok": false,
+     "why": "arcteryx.com: Arc'teryx has seven category links and search, but no size or fit helper is recorded among them. | sites left: meritbeauty.com (needs 2)"
+    },
+    {
+     "id": "content-cost-shipping-faq",
+     "ok": false,
+     "why": "arcteryx.com: Arc'teryx shows a sale line and a services row. No price, delivery or returns FAQ or answer block is recorded on the page. | sites left: aardvarkbookclub.com (needs 2)"
+    },
+    {
+     "id": "content-named-quotes",
+     "ok": false,
+     "why": "aardvarkbookclub.com: Aardvark's proof is members' choice winners, author faces and press marks. There are no customer quotes with first names and faces, and no footnoted numbers. | sites left: ouraring.com (needs 2)"
+    },
+    {
+     "id": "motion-product-film",
+     "ok": false,
+     "why": "und-ny.com: UnD's clips are packaging still lifes, not the product in use, and no pause control is recorded. Only 'stop under reduced motion' is measured.; arcteryx.com: The hero film is a styled flat-lay still life, not the product in use, and muting is not recorded. Only the pause and the reduced-motion stop are backed. | sites left: eng.polene-paris.com (needs 2)"
+    },
+    {
+     "id": "edu-content-proof-sequence",
+     "ok": false,
+     "why": "nyuad.nyu.edu: NYUAD has figures and rankings lower down and a people grid. No named quote with a portrait and no ranking source are recorded.; lewagon.com: Le Wagon has ranking badges and a 4.98 score with its count. Three figures and a named quote with a portrait are not recorded. | sites left: hyperisland.com (needs 2)"
+    },
+    {
+     "id": "edu-navigation-arabic-switch",
+     "ok": false,
+     "why": "lewagon.com: Le Wagon has only a generic language icon and row, with no Arabic switch or right-to-left check recorded. | sites left: nyuad.nyu.edu (needs 2)"
+    },
+    {
+     "id": "edu-motion-hero-film",
+     "ok": false,
+     "why": "hyperisland.com: Hyper Island's hero is a duotone photograph. Its two films have no recorded pause, and one keeps playing under reduced motion. | sites left: nyuad.nyu.edu (needs 2)"
+    },
+    {
+     "id": "edu-content-fees-route",
+     "ok": false,
+     "why": "nyuad.nyu.edu: NYUAD puts fees in a first-screen resource panel, not in a constant second button in the header and phone menu. | sites left: lewagon.com (needs 2)"
+    },
+    {
+     "id": "edu-layout-programme-cards",
+     "ok": false,
+     "why": "hyperisland.com: Hyper Island's cards are thick-bordered links with no hours, format, start or toggle recorded.; lewagon.com: Floor 4 backs hour and format chips and a full-time or part-time toggle. 'Start' (date) appears nowhere in the study. Drop it or source it. | sites left: none (needs 2)"
+    },
+    {
+     "id": "evt-content-practical-facts",
+     "ok": false,
+     "why": "offforum.com: The live page is a teaser with dates and a venue name only. No schedule times, address or transport notes were seen. | sites left: wedding.jongjeonglee.com (needs 2)"
+    },
+    {
+     "id": "evt-speed-film-shift",
+     "ok": false,
+     "why": "offforum.com: OFFF has no film, canvas or 3D on today's page (no shift). It cannot back a rule for film- or 3D-led pages. | sites left: wedding.jongjeonglee.com (needs 2)"
+    },
+    {
+     "id": "layout-calm-product-cards",
+     "ok": false,
+     "why": "mejuri.com: Only a product row with reviews on the cards is recorded. Price, name, add or save, and the order across cards were not checked.; ounass.ae: Only three editorial pictures were captured, and the lower sections were not checked. No product cards were seen.; tiffany.com: Tiffany shows only 'products in even grids' and pairs of photographs. Name, price and add or save on the cards are not recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "nav-bag-wishlist-reach",
+     "ok": false,
+     "why": "ounass.ae: Ounass puts the country and Arabic switch in the top bar, not the footer, which contradicts the rule. Its menu splits by audience, not by occasion.; tiffany.com: Tiffany's phone header shows search and bag only, with no wishlist recorded. No country or currency switch in the footer is recorded. | sites left: mejuri.com (needs 2)"
+    },
+    {
+     "id": "motion-hero-film-control",
+     "ok": false,
+     "why": "mejuri.com: Mejuri's films autoplay, but a pause is recorded only on the carousels, no mute is recorded, and reduced motion was not checked. | sites left: tiffany.com (needs 2)"
+    },
+    {
+     "id": "type-figure-scale",
+     "ok": false,
+     "why": "stripe.com: A 48 to 56 px light display is backed, but the size of the proof-band figures is not recorded, so 'as large as the headline' is unchecked.; wise.com: Wise backs a heavy 89 px display headline. But its proof is a rating count, a comparison table and licence lines, and nothing records figures set as large as the headline.; ziina.com: Ziina backs a display headline of up to 144 px. Its proof is named cases and press, not figures, so the figure-size clause is not backed. | sites left: none (needs 2)"
+    },
+    {
+     "id": "layout-figure-band",
+     "ok": false,
+     "why": "wise.com: Wise has a dark-green transparent-pricing band with a provider comparison. It has no band of three or four trust figures, each with a stated source. | sites left: stripe.com (needs 2)"
+    },
+    {
+     "id": "motion-live-figures-reduced",
+     "ok": false,
+     "why": "wise.com: Not checked: Wise has live rates, a review carousel and 27 reduced-motion rules, but the section never records whether they stop or show a still under reduced motion.; ziina.com: The opposite is true: Ziina's styles show no reduced-motion rule, and the looping hero object is not recorded as stopping. | sites left: stripe.com (needs 2)"
+    },
+    {
+     "id": "interact-large-state-inputs",
+     "ok": false,
+     "why": "stripe.com: No inputs were studied on Stripe. Only full-width buttons on the phone are recorded, so input size, labels and states are not backed. | sites left: wise.com (needs 2)"
+    },
+    {
+     "id": "nav-fixed-phone-action",
+     "ok": false,
+     "why": "remedyplace.com: Remedy Place's Book button is in the phone header, and its booking strip sits under the hero. No fixed full-width bottom bar on the phone is recorded.; thirdspace.london: Third Space's Join us pill stays in the header on the phone, but no fixed full-width bottom bar is recorded. | sites left: equinox.com (needs 2)"
+    },
+    {
+     "id": "nav-club-finder-map",
+     "ok": false,
+     "why": "equinox.com: Equinox has only a Find a club button. No map, postcode field or one-tap club pages are recorded.; thirdspace.london: Third Space backs a club finder with a map and a postcode field. The one-tap route to each club's own page is not recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "imagery-people-in-rooms",
+     "ok": false,
+     "why": "remedyplace.com: Remedy Place uses few pictures (floor 5: at most 20), many of them macro textures, so 18 to 25 people pictures goes against its section. | sites left: equinox.com (needs 2)"
+    },
+    {
+     "id": "motion-hero-film-paused",
+     "ok": false,
+     "why": "equinox.com: Equinox backs the film being paused and nothing animating under reduced motion (floor 4). No pause control is recorded, so the first clause is not backed.; remedyplace.com: Remedy Place's hero film keeps playing under reduced motion (not matched), and no pause control is recorded.; thirdspace.london: Third Space's section contradicts itself (it records a hero film, then says there is no hero film to stop), and no pause control is recorded. | sites left: none (needs 2)"
+    },
+    {
+     "id": "interact-enquiry-dialog",
+     "ok": false,
+     "why": "remedyplace.com: Remedy Place has an inline booking widget, not an enquiry dialog with a club choice, consent and a tour alternative. | sites left: thirdspace.london (needs 2)"
+    },
+    {
+     "id": "speed-page-weight-five",
+     "ok": false,
+     "why": "equinox.com: Equinox's desktop page is 5.1 MB, which fails the under-5 MB bar. Its largest paint is 0.7 s on desktop and 0.6 s on phone, so a 2.5 s limit is far below what the site shows.; remedyplace.com: Below what the study shows: Remedy Place's own floor is under 2 MB (it measured 1.9 MB) with a largest paint of 0.7 s on desktop and 0.5 s on phone, so 5 MB and 2.5 s set a lower bar.; thirdspace.london: Third Space just passes on its own figures (2.6 MB desktop, 4.2 MB phone, 2.4 s paint), but it is graded slower than its peers. The sector study shows 1.9 MB and 0.7 s, so this bar is below it. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "fd-imagery-food-first",
+     "ok": false,
+     "why": "deltacafes.com: Delta Cafés' hero film shows the roasting plant, not the coffee itself. A typed title and a consent panel covering a third of the screen come with it.; casamalka.com: Casa Malka's hero is a dark close-up of the bottle, not well lit, and it sits behind an age-gate card full of text. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-nav-order-always",
+     "ok": false,
+     "why": "casamalka.com: Casa Malka's shop links sit among the desktop links and inside the phone MENU panel. No always-visible header button and no hero button are recorded. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-content-where-when",
+     "ok": false,
+     "why": "deltacafes.com: Delta Cafés records no places, hours, delivery partners or prices, only a product bar and a quiz. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-layout-menu-cards",
+     "ok": false,
+     "why": "deltacafes.com: Delta Cafés has a colour bar of packs and floating pack images. No product cards with matching facts and one see-all button are recorded. | sites left: thunderbuns.nl (needs 2)"
+    },
+    {
+     "id": "fd-speed-hero-weight",
+     "ok": false,
+     "why": "deltacafes.com: Delta Cafés' page is about 31.7 MB with 11 videos. It does not back a page under 10 MB or deferred films.; thunderbuns.nl: Thunderbuns' page is about 10.6 MB, over the 10 MB bar, and film deferral is not recorded. | sites left: casamalka.com (needs 2)"
+    },
+    {
+     "id": "hw-layout-belief-then-spec",
+     "ok": false,
+     "why": "nothing.tech: Nothing opens on a sale, not a belief, and records no specification band. | sites left: daylightcomputer.com (needs 2)"
+    },
+    {
+     "id": "hw-interact-order-button",
+     "ok": false,
+     "why": "nothing.tech: Nothing's sale button is 40 px with a 2 px focus ring, but it has no hover change and its email field has no label.; daylightcomputer.com: Daylight's order bar is 58 px, but its email fields have placeholders and no labels, and no hover change was found.; seasats.com: Seasats' button is 38 px (under 40), has no hover change and only a 1 px ring. | sites left: none (needs 2)"
+    },
+    {
+     "id": "hw-speed-heavy-media",
+     "ok": false,
+     "why": "nothing.tech: 'The general limit' is vague. Nothing moves 1.11 MB with a 0.8 s largest paint, so 6 MB is below what it shows, and film deferral is not recorded.; daylightcomputer.com: 'The general limit' cannot be checked as written, and Daylight records no film deferral (4.12 MB, 1.9 s paint).; shift5.io: Shift5's largest paint is 2.7 s and its page is 6.52 MB with a video that plays under reduced motion. It does not back the sentence.; seasats.com: Seasats loads 26 videos at desktop load, so films are not deferred, and 'the general limit' is vague. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "health-cost-cover-by-button",
+     "ok": false,
+     "why": "asktia.com: Tia's insurance sits in a separate band with its own check-coverage button. No price or cover line is recorded beside the book button. | sites left: parsleyhealth.com (needs 2)"
+    },
+    {
+     "id": "health-real-clinicians",
+     "ok": false,
+     "why": "parsleyhealth.com: Parsley Health shows member portraits and a 'board-certified' badge. No named clinician portraits with roles are recorded. | sites left: asktia.com (needs 2)"
+    },
+    {
+     "id": "health-popup-delayed-closable",
+     "ok": false,
+     "why": "nm.org: Northwestern Medicine has no sign-up pop-up, only a consent panel, so it cannot back the sentence. | sites left: parsleyhealth.com (needs 2)"
+    },
+    {
+     "id": "home-call-and-quote-bar",
+     "ok": false,
+     "why": "bellhop.com: Bellhop has its number and Book a move in the header. No fixed bar at the foot of the phone screen is recorded, so the second sentence is not backed. Correction: refuse. | sites left: orkin.com (needs 2)"
+    },
+    {
+     "id": "home-zip-first-control",
+     "ok": false,
+     "why": "fantasticservices.com: Fantastic Services records no ZIP or area field. Its first controls are tabs and a Check prices button. | sites left: orkin.com (needs 2)"
+    },
+    {
+     "id": "home-rating-in-headline",
+     "ok": false,
+     "why": "bellhop.com: Bellhop's rating sits in a lower figures band. Its headline carries no rating, and there is no press-logo row. | sites left: fantasticservices.com (needs 2)"
+    },
+    {
+     "id": "home-service-tiles",
+     "ok": false,
+     "why": "bellhop.com: Bellhop has three service columns after icon points. A tile grid with each tile linking to a service is not recorded. | sites left: fantasticservices.com (needs 2)"
+    },
+    {
+     "id": "home-figures-and-reviews",
+     "ok": false,
+     "why": "fantasticservices.com: Fantastic Services' proof is a rating widget, press logos and review quotes. No figures band of jobs, reviews and rating is recorded. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "home-estimate-line",
+     "ok": false,
+     "why": "fantasticservices.com: Fantastic Services shows no estimate or deposit line. The price check is the button itself, and the 'or' clause makes the sentence loose. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "home-bold-headline",
+     "ok": false,
+     "why": "orkin.com: Below what the study shows: Orkin's headline is 56 px at weight 600, and its floor 4 says 56 px and above, not 36. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "home-menu-ends-book",
+     "ok": false,
+     "why": "orkin.com: Orkin's phone menu is a list of arrow links. The quote bar is fixed outside the menu, and a menu ending in a button is not recorded. | sites left: bellhop.com (needs 2)"
+    },
+    {
+     "id": "hotel-proof-band",
+     "ok": false,
+     "why": "jumeirah.com: Jumeirah has a loyalty band, but no list of destinations follows it, and no source is recorded.; 1hotels.com: 1 Hotels has a band of giving and tree totals, but no destinations list follows, and no sources are recorded. | sites left: editionhotels.com (needs 2)"
+    },
+    {
+     "id": "hotel-media-budget",
+     "ok": false,
+     "why": "jumeirah.com: Below what the study shows: the sections call 23 MB to 28 MB heavy, so 30 MB is lax. Poster-before-film is not recorded.; editionhotels.com: Edition's 28 MB passes, but the section grades it heavy and thin. The 30 MB bar is lax, and poster-first is not recorded.; 1hotels.com: 1 Hotels' 23 MB is called heavy, so a 30 MB bar is below the study. Its film plays under reduced motion, and poster-first is not recorded. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "ind-first-screen-real",
+     "ok": false,
+     "why": "mcmaster.com: McMaster's first screen is a catalogue with no sentence saying what is sold or for whom, and the section says it sets no bar for imagery.; hilti.com: Not backed: the first screen is a sale ('Save $150') under a consent panel, and its tool photo is cut by red graphic shapes. It does not say what the firm makes or for whom, which is why the section ranks it third. | sites left: ega.ae (needs 2)"
+    },
+    {
+     "id": "ind-colour-system",
+     "ok": false,
+     "why": "mcmaster.com: McMaster's section says it sets no bar for colour, so it applies to speed and clarity only.; hilti.com: Contradicted: Hilti's red is a strict system with strong contrast, but it also forms diagonal decorative shapes that cut the pictures, against 'no decoration'. Red labels are not described. | sites left: none (needs 2)"
+    },
+    {
+     "id": "ind-product-ground",
+     "ok": false,
+     "why": "mcmaster.com: McMaster's section says it sets no bar for imagery, and no plant or people pictures are recorded.; ega.ae: Only the plant clause is backed (real people at a real plant). The lower picture bands were blank in our capture, so the product pictures, their ground and their ratio were never seen.; hilti.com: Contradicted: the pictures show tools in use on site with graphic overlays, not on an even plain ground in one ratio. | sites left: none (needs 2)"
+    },
+    {
+     "id": "ind-facts-shown",
+     "ok": false,
+     "why": "ega.ae: Not checked: scale statements and named UAE projects exist, but the section says the details lower down were not checked; whether each fact has a source was never seen.; hilti.com: Not backed: the proof is Hilti's own statements (years of knowledge, safety and green tiles) with no source shown. | sites left: none (needs 2)"
+    },
+    {
+     "id": "ind-phone-sublists",
+     "ok": false,
+     "why": "mcmaster.com: McMaster's phone menu is a short flat list. No expandable sub-lists or Arabic switch are recorded. | sites left: ega.ae (needs 2)"
+    },
+    {
+     "id": "arch-short-menu",
+     "ok": false,
+     "why": "big.dk: Not backed: BIG's menu is Architecture, Interiors, Landscape, Planning, Products and search. It has no Projects, Expertise or Practice, People or Contact entry.; hba.com: Not backed: HBA lists Projects, Expertise, Practice, Studios, Specialists, Contact us and search, which is over six with search counted. It has no People entry.; gensler.com: Contradicted: Gensler's desktop bar has eight entries plus share and search, well over six. | sites left: none (needs 2)"
+    },
+    {
+     "id": "arch-phone-panel",
+     "ok": false,
+     "why": "gensler.com: Not backed: a three-line icon opens a list. A full panel, large entries and a close mark are not recorded. | sites left: hba.com (needs 2)"
+    },
+    {
+     "id": "arch-project-caption",
+     "ok": false,
+     "why": "hba.com: Not checked: each project shows as a full-width hero picture plus two supporting pictures. Captions with name and place, and what a tap does, are not recorded. | sites left: big.dk (needs 2)"
+    },
+    {
+     "id": "arch-slow-motion",
+     "ok": false,
+     "why": "big.dk: Vague and below the study: 'slow' has no duration and there is no reduced-motion clause. BIG has very little motion (pictures load on scroll), no fade, slide or parallax was seen, and it has zero reduced-motion rules.; hba.com: Vague: 'slow' has no measure and there is no reduced-motion clause. HBA has a hero slider and scroll reveals with only one reduced-motion rule, so the sentence asks for less than a checkable floor.; gensler.com: Not backed: a slideshow hero and film with 386 motion rules and no reduced-motion rule. The section calls its weight a warning, not a model. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "logi-service-plain-words",
+     "ok": false,
+     "why": "flexport.com: Contradicted: the section itself calls the opening line abstract ('AI-powered logistics for the real world'). Only the demo screen and the button explain the service.; project44.com: Contradicted: the opening is abstract ('Meet Mo, the AI harness...') and the section says it needs a sentence to explain. Two buttons (Login and Demo), not one. | sites left: dpworld.com (needs 2)"
+    },
+    {
+     "id": "logi-phone-menu-pinned-action",
+     "ok": false,
+     "why": "flexport.com: Not checked: the burger was never opened and our phone capture returned only the search overlay.; dpworld.com: Contradicted: the cookie panel covered the opened phone menu, and no pinned action button is recorded.; project44.com: Half contradicted: the menu opens accordions with Login and 'Get a demo' pinned below, but the announcement bar and cookie panel take much of the first phone screen. | sites left: none (needs 2)"
+    },
+    {
+     "id": "logi-film-map-controls",
+     "ok": false,
+     "why": "flexport.com: Not backed for the map: the service film has a pause control, but the moving map has no recorded control, and there is only one reduced-motion rule, with a still picture not checked. | sites left: dpworld.com (needs 2)"
+    },
+    {
+     "id": "property-listing-card-facts",
+     "ok": false,
+     "why": "compass.com: Not backed: the Compass home page has no listing cards. It has a search hero, offer bands and city link lists. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-trust-line",
+     "ok": false,
+     "why": "compass.com: Not backed: the section calls the proof on top thin. There is no review score or agent portraits; only the licence notices in the footer. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-contact-pinned-phone",
+     "ok": false,
+     "why": "bbf.com: Contradicted: the phone shows only a contact pill and a menu word, with no call or WhatsApp button. | sites left: agentfrank.ae (needs 2)"
+    },
+    {
+     "id": "property-film-controls",
+     "ok": false,
+     "why": "agentfrank.ae: Not backed: the ten-slide slideshow has a counter and 26 reduced-motion rules, but no pause control is recorded, and four animations still run with one left under reduced motion.; bbf.com: Not backed: the full-screen hero film has no pause control recorded, and the style sheets have no reduced-motion rules. The videos merely do not play under reduced motion. | sites left: none (needs 2)"
+    },
+    {
+     "id": "software-closing-band",
+     "ok": false,
+     "why": "baseten.co: Asks for less than the study shows: Baseten's floor item 6 says the closing band repeats both actions, but the sentence only requires the first. It also adds something the site doesn't back: the page order is closing action then dark footer, with no FAQ or pricing section before the footer. | sites left: attio.com, glean.com, granola.ai (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "software-first-screen-no-wait",
+     "ok": false,
+     "why": "glean.com: Below the study: 4.5 s allows more than the set shows (most load in 0.9 to 3.3 s, Glean 3.3 s) and more than minimum bar item 20 (first screen within about 2 s).; clay.com: Below the study: Clay loads in 2.9 s with largest paint at 1.0 s, so a 4.5 s line asks less than it shows and less than minimum bar item 20 (about 2 s).; decagon.ai: Below the study: the late-art lesson is Decagon's floor point 4, but the 4.5 s line is above what most of the set achieves and above minimum bar item 20 (about 2 s).; gorgias.com: Below the study, and the line seems set to let Gorgias pass: its load is exactly 4.5 s. Its chat cards animate in sequence (not checked in detail) and the consent panel covers half the first screen. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "type-serif-caps-labels",
+     "ok": false,
+     "why": "abercrombiekent.com: Not backed. The site sets its intro text large in the serif, so 'body copy stays in a plain face' goes against what was captured. 'Where the brand is premium' is also a vague trigger. | sites left: none (needs 2)"
+    },
+    {
+     "id": "type-one-custom-sans-jump",
+     "ok": false,
+     "why": "intrepidtravel.com: 'Far larger' is vague and can't be checked. The study shows 72 px section heads over 15 px body (about 4.8 times), so the sentence should state a measurable ratio.; visitdubai.com: 'Far larger' is vague. Section-head sizes weren't recorded: the only sizes captured are the 68 px headline, 24 px card titles and 16 px body. State a measurable ratio. | sites left: none (needs 2)"
+    },
+    {
+     "id": "layout-portrait-destination-cards",
+     "ok": false,
+     "why": "intrepidtravel.com: Not backed. Intrepid's cards sit in rails of four across, and no portrait destination cards are recorded. | sites left: abercrombiekent.com (needs 2)"
+    },
+    {
+     "id": "layout-trip-card-facts",
+     "ok": false,
+     "why": "abercrombiekent.com: Not backed. The journey cards record only a 'from' price. No duration, rating or tag is recorded. | sites left: intrepidtravel.com (needs 2)"
+    },
+    {
+     "id": "layout-rounded-cards-pale-ground",
+     "ok": false,
+     "why": "intrepidtravel.com: Not backed. No 24 px card radius was measured. The interface accent is brand red, which is warm not cool, and premium trips use dark cards. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "nav-where-and-kind-of-trip",
+     "ok": false,
+     "why": "abercrombiekent.com: Not backed: the destination and trip-type tabs come after a long intro, so nothing shows them on the first phone screen. Below the study: floor item 2 also requires a 'from' price on every card, which the sentence drops.; intrepidtravel.com: Not backed: the search asks for destination and dates, and the tabs are bestselling, new and popular, so nothing answers 'what kind of trip'. Below the study: floor item 1 requires a search bar above the hero on every screen size, and the sentence lets tabs stand in for it. | sites left: none (needs 2); a threshold: meet or exceed the numbers the study measured"
+    },
+    {
+     "id": "content-review-score-count",
+     "ok": false,
+     "why": "abercrombiekent.com: Not backed. The site has no review score or review count. Its only proof is a '60 years' claim, 'from' prices and its lodging properties.; intrepidtravel.com: Mostly backed: there is a review-score line with its count under the hero, plus counts of trips, years and countries. But a named source for the score isn't recorded. Drop that clause or capture it first. | sites left: none (needs 2)"
+    },
+    {
+     "id": "interact-saved-places-heart",
+     "ok": false,
+     "why": "intrepidtravel.com: Not backed. The only recorded heart is in the header, for saved trips. A heart on every card and a saved state shown in place aren't recorded.; visitdubai.com: Partly backed: there is a heart on every card and favourites in the header. But the heart showing its saved state in place, or a count, wasn't checked. Drop that clause or capture it first. | sites left: none (needs 2)"
+    },
+    {
+     "id": "content-season-led-hero",
+     "ok": false,
+     "why": "abercrombiekent.com: Not backed. The hero is a slider with an inset portrait over the main photo and a three-line headline, not one photograph with one line. | sites left: visitdubai.com (needs 2)"
+    },
+    {
+     "id": "phone-headline-three-lines",
+     "ok": false,
+     "why": "intrepidtravel.com: Unchecked. The section only says the hero caption sits low on the phone. The number of lines and where the button sits weren't recorded.; visitdubai.com: Not derived from the study. The section records a four-line wrap on the phone but doesn't say the button was pushed off the first screen; the consent panel covering the lower third is the recorded problem. The three-line limit has no measurement behind it. | sites left: none (needs 2)"
+    }
+   ],
+   "costUsd": 2.483372,
+   "checked": true,
+   "dropped": [
+    {
+     "guideline": "content-delivery-line",
+     "site": "tiffany.com",
+     "why": "The teal bar's content is not recorded. Shipping and service appear lower down in 'The Tiffany Experience', not in a top line."
+    },
+    {
+     "guideline": "imagery-working-product",
+     "site": "ziina.com",
+     "why": "Ziina's hero is rendered gold coin art, and its card is a 3D render. No working calculator, form or rate table is shown."
+    },
+    {
+     "guideline": "law-serif-calm-type",
+     "site": "bicklawllp.com",
+     "why": "Not backed: the serif headings come with a condensed sans for labels, the body face is not named, and the body is light at 14 px with thin contrast that the section flags."
+    },
+    {
+     "guideline": "law-call-in-header",
+     "site": "bicklawllp.com",
+     "why": "Contradicted: the header is thin caps links on the picture with no call or contact button. The phone number appears only in the footer."
+    },
+    {
+     "guideline": "software-named-quotes",
+     "site": "glean.com",
+     "why": "Not backed: the proof is a logo line and a named customer headline. No quotes with name, role and company are recorded."
+    },
+    {
+     "guideline": "software-named-quotes",
+     "site": "decagon.ai",
+     "why": "Contradicted on position: the three quotes with name, role and firm sit straight after the logos, before 'the difference' and the build, optimise and scale product sections."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "the writer gave no usable answer: Error: 13 changes; a round back changes at most 12 guidelines"
+   ],
+   "refused": [],
+   "costUsd": 1.116085,
+   "checked": false,
+   "dropped": []
+  }
+ ],
+ "costUsd": 4.986478
+}
