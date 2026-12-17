@@ -1,0 +1,218 @@
+# Claims on faqs, mcp, docs, pricing, figma-plugin, download, tools.
+@ /faqs | catalogue | terms
+Every plan includes the entire library. You can browse the full
+catalog with no limits.
+@ /faqs | pricing | terms
+Regular assets: 10 downloads per day on Starter, 25 on Pro and 50 on
+Max, resetting every day.
+@ /faqs | pricing | terms
+Premium items (the ones with a gold Premium badge): 5 per month on
+Starter, 12 on Pro and 25 on Max, resetting on the 1st.
+@ /faqs | pricing | terms
+up to 30 different items a day and 100 every 30 days on Starter, 60
+and 200 on Pro, and 150 and 600 on Max.
+@ /faqs | mcp | capability
+Through MCP, your AI coding agent can search the Library and export
+from the Tools, Textures, Shaders, Mockups and Cursors editors.
+@ /faqs | mcp | capability
+Coding agents such as Claude Code, Codex, Cursor, VS Code, Windsurf
+and Gemini CLI connect through MCP, and there is a plugin for Codex
+and Claude Code.
+@ /faqs | figma | capability
+The Figma plugin is free to install from Figma Community and places
+components, shaders, textures and mockups straight into your file.
+@ /faqs | apps | capability
+The desktop app for Mac and Windows is a free download that keeps the
+catalog in its own window.
+@ /faqs | apps | capability
+In Claude and ChatGPT, add HorizonX from their app directories and
+sign in, with no key to paste
+@ /faqs | mockup | capability
+Browser editors for placing your designs on phones, laptops, tablets,
+watches and cards. Accounts without a plan can try every mockup
+editor; exporting needs a plan.
+@ /faqs | mockup | capability
+PNG with a transparent background or JPG up to 4096 px; MP4 H.264 up
+to 1920 px, 30 or 60 fps, 3 to 15 seconds, no audio; or an HTML
+interactive embed.
+@ /faqs | mcp | capability
+For mockups, MCP can search and export the HTML interactive embed;
+image and video renders are made in the browser editor.
+@ /faqs | catalogue | capability
+We release new drops regularly, and everything we add is
+automatically included in your subscription while it is active.
+@ /faqs | pricing | terms
+You can request a full refund within 7 days of your first payment, as
+long as no files have been downloaded or exported on your account.
+@ /faqs | legal | terms
+Projects you built while subscribed keep their license, including
+updates and maintenance of the same project.
+@ /faqs | legal | terms
+Your subscription includes a commercial license for HorizonX products.
+Use and adapt the files in your own personal, client and commercial
+projects at no extra cost.
+@ /faqs | legal | terms
+Your subscription is per-seat and non-transferable
+@ /faqs | pricing | terms
+Payments are processed securely via Stripe. We accept Visa,
+Mastercard, American Express, Apple Pay, and other major credit and
+debit cards.
+@ /mcp | mcp | capability
+Your agent gets nine tools: browse_catalogue to see every category
+and what is new or popular, three for components, textures, mockups,
+shaders and cursors, four for the Library, and get_quota to check
+your remaining allowance.
+@ /mcp | mcp | tool
+get_quota: Remaining exports and Library downloads, including
+Premium, reset times and whether export limits are shared with the
+website.
+@ /mcp | mcp | tool
+browse_catalogue: Every category and section with how many products
+it has today, the newest additions, and what members use most this
+month and this week.
+@ /mcp | search | tool
+Describe what you need in plain words, like "cards that tilt on hover"
+... Your agent gets the components, textures, mockups, shaders and cursors
+that match
+@ /mcp | effects | tool
+get_component: What one component does and looks like, which formats
+it exports to, and every setting with its current value and allowed
+range.
+@ /mcp | effects | tool
+export_component: The same code the Export button gives you on the
+site, as HTML, Svelte or React, with the settings your agent chose
+already applied.
+@ /mcp | search | tool
+search_library: Landing pages and site templates, UI kits, design
+systems, and image and video assets. Each result shows its image,
+preview video, stack and light or dark theme.
+@ /mcp | catalogue | tool
+get_library_item: What a Library product includes, its format, its
+live demo and the files it ships. It can also look inside the package
+
+@ /mcp | catalogue | tool
+download_library_item: Short-lived links to the product files, which
+your agent fetches straight into your project.
+@ /mcp | designsystem | tool
+get_design_md: A design system as a DESIGN.md file: colors, type,
+spacing, component styles and the rules for using them, so your agent
+builds in that style.
+@ /mcp | upgrade | capability
+Upgrade this landing with HorizonX components wherever one fits. Leave
+the pricing alone. ... It swaps in components where there is a good
+match and leaves the rest of your code alone.
+@ /mcp | effects | capability
+Export the fold carousel as Svelte with rounder corners, a dark
+background and longer light streaks. ... Added FoldCarousel.svelte with
+your settings baked in.
+@ /mcp | mcp | capability
+claude mcp add --transport http horizonx https://horizonx.so/api/mcp
+... Sign in and approve access; there is no key to copy.
+@ /docs | catalogue | capability
+Full pages and standalone heroes. ... Self-contained blocks: sliders,
+feature grids, pricing, FAQs, forms. ... The smaller pieces: cards,
+navs, buttons, micro-interactions.
+@ /docs | micro | capability
+Open a tool and the real component runs on the page ... Next to it
+sits a panel with every dial that component has. ... The preview is the
+component itself rather than a recording of it
+@ /docs | effects | capability
+You get a single HTML file that opens anywhere, a Svelte component,
+or React JSX. The Svelte and React versions are written from the same
+document you just approved.
+@ /docs | texture | capability
+A portrait turns into a field of typed characters. A product shot
+picks up the glow of an old CRT screen. Light becomes halftone ink or
+iridescent foil.
+@ /docs | texture | capability
+Still images come out as PNG or JPEG. Video sources and animated looks
+offer MP4 or a PNG sequence. Some looks add SVG, ASCII can hand you
+plain text, and WEB PACK bundles what a website needs.
+@ /docs | shader | capability
+None of it is a video file, so nothing loops visibly and nothing
+softens when the canvas gets bigger. ... The controls sit beside the
+canvas: palette, speed, scale, grain, direction.
+@ /docs | effects | capability
+There is no runtime to install and nothing that calls back to us.
+@ /docs | mockup | capability
+Open a mockup, drop in your design, then set the angle, lighting,
+backdrop and frame: 9:16, 4:5, 1:1 or 16:9. 3D scenes can also be
+animated with the keyframe timeline or Motion presets.
+@ /docs | mockup | capability
+MP4 video in H.264 with no audio, up to 1920 px on the long edge at
+30 or 60 fps ... a keyframe timeline can run from 1 to 30 seconds
+@ /docs | figma | capability
+this puts the piece on your clipboard in a shape Figma understands.
+Paste it into a file and it lands as real layers you can keep
+designing with, or as a flat image
+@ /docs | prompt | capability
+It reads your current setup and writes it in plain words, ready to
+paste into Claude, Cursor, ChatGPT or another AI tool.
+@ /docs | a11y | capability
+fill the container, stay sharp on a high resolution screen, hold
+still for anyone whose system asks for reduced motion, and ship
+working code with no placeholders
+@ /docs | ai | capability
+Many HorizonX layers are Figma-only ... connecting an AI coding agent
+like Claude Code) to Figma via the Figma MCP ... recreate each
+section with pixel-perfect fidelity
+@ /pricing | game | capability
+Game Assets: weapons, characters, props, sprites and game UI for your
+game
+@ /pricing | env3d | capability
+3D Environments: real-time three.js scenes for heroes and
+backgrounds, with a live demo
+@ /pricing | icon | capability
+Library: UI kits, components, templates, icons, 3D models & more
+@ /pricing | model3d | capability
+Library: UI kits, components, templates, icons, 3D models & more
+(3D models)
+@ /pricing | video | capability
+Export in 2K and 4K (mockup videos in 1080p)
+@ /pricing | support | terms
+Priority support with a response within 24 hours
+@ /pricing | pricing | terms
+Invite 3 teammates to share your downloads
+@ /figma-plugin | figma | capability
+Components, shaders, textures and mockups, tuned in the real
+HorizonX editor and placed on your canvas without leaving your file.
+@ /figma-plugin | mcp | capability
+it reads the frame through Figma MCP and gets the moving piece as
+code through HorizonX MCP
+@ /download | apps | capability
+Downloads that keep going. Pick a folder once. Each file shows its
+progress, can be cancelled and lands in your history.
+@ /download | figma | capability
+Library components come as editable Figma files with real layers and
+auto-layout.
+@ /sounds | sound | capability
+Tap any card to hear it, then download it as WAV or MP3.
+@ /cursors | cursor | capability
+41 cursors to play with, tune and copy
+@ /orbs-studio | orb | capability
+12 animated WebGL orbs to tune and export
+@ /svg-to-3d | svg3d | capability
+Turn any SVG into an interactive 3D object with depth, rounded edges,
+15 studio materials and lighting. Export a GLB model or an HTML scene.
+@ /image-effects | texture | capability
+Free image effects: ASCII art, dithering, halftone and CRT. ... Upload
+a photo or a video, pick an effect and tune it live in your browser.
+@ /tools/about | micro | capability
+Browser editors for the animated pieces that usually cost a day of
+fiddling: carousels, marquees, parallax columns, focus stacks.
+@ /shaders/about | shader | capability
+A shader is a small program your GPU runs for every pixel of every
+frame. It stays sharp at any size and can answer your pointer.
+@ /3d-environments | env3d | capability
+Real-time three.js worlds, ready to drop behind your hero, landing or
+product.
+@ /3d-models | model3d | capability
+Objects in glTF with PBR textures, ready for Blender, three.js or any
+3D tool.
+@ /game-assets | game | capability
+Weapons, characters, props, sprites, game UI and VFX for your games.
+@ /icons | icon | capability
+Complete libraries such as Lucide, Phosphor, Tabler and Heroicons,
+every icon as SVG, ready to download.
+@ /logos | logo | capability
+Copy the SVG, or open one in the editor and make it your own.

@@ -1,0 +1,72 @@
+# Claims in the files made for agents: llms.txt and mcp.json.
+@ /llms.txt | unseen | capability
+interactive browser editors (Tools, Textures, Shaders, Cursors,
+Mockups, Orbs Studio, Design Studio, SVG to 3D, Palette Colors)
+@ /llms.txt | cursor | capability
+41 custom mouse cursors for the whole page, from trails and
+spotlights to characters, each tuned live in its own editor under
+/cursors/ and exported as HTML, Svelte, or React.
+@ /llms.txt | orb | capability
+Tune each one in the browser and export it as PNG, MP4, or HTML,
+Svelte, and React code.
+@ /llms.txt | shader | capability
+Real-time WebGL backgrounds you tune live and export as HTML, Svelte,
+or React on every plan. Each shader has its own editor under
+/shaders/.
+@ /llms.txt | texture | capability
+Turn a photo or video into ASCII art, dithering, halftone dots, or a
+CRT screen; see each effect before and after
+@ /llms.txt | model3d | capability
+520 real-world-scale 3D models (furniture, props, plants, decor) as
+glTF 2.0 with PBR textures, CC0 1.0 public domain, ready for Blender,
+three.js, Unity, Unreal and Godot.
+@ /llms.txt | sound | capability
+4,853 UI sounds and game sound effects (clicks, toggles,
+notifications, 8-bit, explosions, voice lines). Each one plays in the
+browser before download and comes as WAV + MP3 under CC0 1.0
+@ /llms.txt | game | capability
+121 game-ready assets: weapons, characters, props, environments,
+sprites, game UI and VFX.
+@ /llms.txt | env3d | capability
+33 real-time 3D scenes built in three.js (landscapes, coasts, skies,
+interiors, abstract), each with its source code.
+@ /llms.txt | registry | capability
+Free shadcn-compatible React & WebGL registry components installable
+via `npx shadcn@latest add https://horizonx.so/r/<name>.json`
+@ /llms.txt | pricing | terms
+Paid plans export images and videos in 2K and 4K (mockup videos up to
+1080p); accounts without a plan are capped at 720p max. No one-off
+purchases and no watermark on any export.
+@ /llms.txt | mcp | capability
+Streamable HTTP endpoint at https://horizonx.so/api/mcp; agent
+discovery manifest at [mcp.json]
+@ /llms.txt | apps | capability
+Official listings in the Claude connectors directory and ChatGPT app
+directory using browser OAuth sign-in.
+@ /llms.txt | apps | capability
+Free desktop app for macOS (direct .dmg download for Apple Silicon and
+Intel) and Windows installer.
+@ /llms.txt | affiliate | capability
+40% recurring commission on every subscription and renewal for as long
+as the referral stays subscribed, 30-day attribution cookie
+@ /llms.txt | legal | terms
+Reselling, redistributing as a competing library, or training AI
+models is not permitted.
+@ /llms.txt | catalogue | capability
+Browse premium UI kits, components, Figma templates, landing pages,
+and design assets.
+@ /.well-known/mcp.json | mcp | capability
+Model Context Protocol server for HorizonX. Search and export
+production-ready React, Svelte, and HTML components, textures,
+shaders, 3D mockups, custom cursors, placeholder logos, color
+palettes, and Library design assets.
+@ /.well-known/mcp.json | mcp | capability
+Use OAuth 2.0 browser sign-in for native Claude and ChatGPT
+connectors, Claude Code, Codex, Cursor, VS Code, and Gemini CLI, or
+pass a personal API key from /settings/mcp via Authorization: Bearer.
+@ /.well-known/mcp.json | effects | tool
+Export component code as HTML, Svelte, or React (inline SVG for logos)
+with custom parameters.
+@ /llms-catalog.txt | search | capability
+Every published product with a citable page, plus enabled shaders and
+static cursor editors.
