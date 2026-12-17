@@ -5,7 +5,8 @@
 import path from "node:path";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
-  newStats, runnerIntakeAgent, runnerIntakeReviewer, sdkSession,
+  newStats, runnerAdjustAgent, runnerIntakeAgent, runnerIntakeReviewer,
+  sdkSession,
 } from "@payroll/marketing-runner";
 
 /** The agents on `model`, with the limits of one turn each. */
@@ -17,4 +18,11 @@ export function runnerChatPeople(model: string,
   return { stats, agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
+}
+
+/** The account manager as the adjustment chat's agent. */
+export function runnerAdjustAgentOf(model: string,
+  root = path.resolve(process.cwd(), "..", "..")) {
+  return runnerAdjustAgent({ root, session: sdkSession(), model,
+    limits: { maxTurns: 12, maxSeconds: 240, maxCostMicros: 400_000 } });
 }

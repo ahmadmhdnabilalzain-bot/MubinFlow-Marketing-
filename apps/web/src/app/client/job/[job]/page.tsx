@@ -8,7 +8,8 @@ import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
 import { pageTitle } from "../../../../lib/page-title";
 import {
-  approveFinal, askChange, checkConnected, connectCloudflare, saveHosting,
+  adjustSay, approveFinal, askChange, checkConnected, connectCloudflare,
+  payChange, quoteChange, saveHosting, startChange,
 } from "./actions";
 
 export const generateMetadata = pageTitle("clientJob");
@@ -120,6 +121,33 @@ export default async function JobPage({ params, searchParams }: {
         <Button>{t("changes.send")}</Button>
       </form>
     </Card>
+    {v.built > 0 ? <Card data-testid="adjust">
+      <h2 className="text-lg font-semibold">{t("adjust.title")}</h2>
+      <ul className="grid gap-1 text-sm">{v.chat.map((x, i) => <li key={i}
+        data-testid="turn" data-from={x.from}>
+        <b>{t(x.from === "client" ? "adjust.you" : "adjust.agent")}:</b>
+        {" "}{x.text}</li>)}</ul>
+      {v.approval ? null : <form action={adjustSay}
+        className="mt-3 grid gap-3">{hidden}
+        <Field label={t("adjust.say")}><Area name="words" /></Field>
+        <Button>{t("adjust.send")}</Button></form>}
+      {v.changeOrders.map((c) => <div key={c.n} data-testid="change-order"
+        data-state={c.state} className="mt-3 text-sm">
+        <p>{t("change.title", { n: c.n })}: {c.request}</p>
+        <p data-testid="change-state">{t(`change.${c.state}` as never,
+          { price: ((c.priceFils ?? 0) / 100).toFixed(2) } as never)}</p>
+        {c.state === "awaiting-quote" ? <form action={quoteChange}>
+          {hidden}<input type="hidden" name="n" value={c.n} />
+          <Button>{t("change.askPrice")}</Button></form> : null}
+        {c.state === "quoted" ? <form action={payChange}>
+          {hidden}<input type="hidden" name="n" value={c.n} />
+          <Button>{t("change.pay")}</Button></form> : null}
+        {c.state === "quoted" || c.state === "paid" ? <form
+          action={startChange}>{hidden}
+          <input type="hidden" name="n" value={c.n} />
+          <Button>{t("change.start")}</Button></form> : null}
+      </div>)}
+    </Card> : null}
     <Card data-testid="approval">
       <h2 className="text-lg font-semibold">{t("approve.title")}</h2>
       {v.approval ? <p data-testid="approved">{t("approve.done",

@@ -39,6 +39,8 @@ export const NODES = [
     agents: [INTAKE_FIELDS.reviewer], reqs: ['enough-decision'] }),
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
+  n('floorg', 'Floor guidelines from the studies, checked', {
+    reqs: ['floor-guidelines', 'floor-set'] }),
   n('council', 'Council on different models', { step: 'council', seats: true,
     reqs: ['council-mix', 'council-run', 'council-slots', 'council-seats',
       'council-knowledge'] }),
@@ -50,6 +52,8 @@ export const NODES = [
     reqs: ['pictures-prompts', 'pictures-make'] }),
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-loop'] }),
+  d('floor1', 'Floor gate: ours at least equal?', { seats: true,
+    reqs: ['floor-judge', 'floor-pics'] }),
   n('shortlist', 'Shortlist to the client', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-director'] }),
   n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
@@ -81,6 +85,12 @@ export const NODES = [
   n('host-revoke', 'Grant revoked or expired', { reqs: ['host-revoke'] }),
   d('changes', 'Client wants changes?', { actors: ['client'],
     makers: ['website-build'], reqs: ['changes-loop'] }),
+  d('free', 'Free revision left?', { col: 1, makers: ['website-build'],
+    reqs: ['free-revision'] }),
+  n('corder', 'Change order: quote, client pays, then the round', {
+    col: 1, makers: ['website-build'], reqs: ['change-order'] }),
+  d('floor2', 'Floor gate on the built page', { seats: true,
+    reqs: ['floor-judge', 'floor-built'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
     makers: ['website-build'], step: 'adjustments',
     reqs: ['adjust-record', 'adjust-chat'] }),
@@ -128,7 +138,8 @@ export const EDGES = [
     'go back to the chat', reqs: ['enough-loop'] }),
   e('enough', 'strategy', 'yes', { label: 'yes',
     reqs: ['enough-decision'] }),
-  e('strategy', 'council'), e('council', 'distinct'),
+  e('strategy', 'floorg'), e('floorg', 'council'),
+  e('council', 'distinct'),
   e('distinct', 'council', 'loop', { label: 'a pair is named: back to ' +
     'drafting', reqs: ['distinct-judge'] }),
   e('distinct', 'concepts', 'yes', { label: 'yes: five distinct',
@@ -138,8 +149,12 @@ export const EDGES = [
   e('concepts', 'pictures'), e('pictures', 'premium'),
   e('premium', 'pictures', 'loop', { label: 'not premium: made again',
     reqs: ['pictures-loop'] }),
-  e('premium', 'shortlist', 'yes', { label: 'yes',
+  e('premium', 'floor1', 'yes', { label: 'yes',
     reqs: ['pictures-loop'] }),
+  e('floor1', 'pictures', 'loop', { label: 'below the floor: the work ' +
+    'goes back', reqs: ['floor-pics'] }),
+  e('floor1', 'shortlist', 'yes', { label: 'yes: at least equal',
+    reqs: ['floor-judge'] }),
   e('shortlist', 'pick'), e('pick', 'motion-choice'),
   e('motion-choice', 'pay'), e('pay', 'details'),
   e('details', 'build'), e('build', 'hosting'),
@@ -160,9 +175,18 @@ export const EDGES = [
   e('host-revoke', 'changes'),
   e('changes', 'adjust', 'yes', { label: 'yes',
     reqs: ['changes-loop'] }),
-  e('adjust', 'changes', 'loop', { label: 'patch round done: client ' +
-    'looks again', reqs: ['changes-loop'] }),
-  e('changes', 'live', 'no', { label: 'no: final version agreed',
+  e('adjust', 'free'),
+  e('free', 'changes', 'loop', { label: 'free round: fixed, client ' +
+    'looks again', reqs: ['free-revision', 'changes-loop'] }),
+  e('free', 'corder', 'no', { label: 'no: free round used',
+    reqs: ['free-revision'] }),
+  e('corder', 'changes', 'loop', { label: 'round done after payment',
+    reqs: ['change-order'] }),
+  e('changes', 'floor2', 'no', { label: 'no: final version agreed',
     reqs: ['changes-loop'] }),
+  e('floor2', 'build', 'loop', { label: 'below the floor: back to the ' +
+    'build', reqs: ['floor-back'] }),
+  e('floor2', 'live', 'yes', { label: 'yes: passing verdict',
+    reqs: ['floor-built'] }),
   e('live', 'end'),
 ];

@@ -50,17 +50,20 @@ const heightOf = (n) => {
 };
 
 function layers(nodes, edges) {
-  const main = nodes.filter((n) => n.kind !== 'approval' && !n.beside);
+  const main = nodes.filter((n) => n.kind !== 'approval');
   const layer = Object.fromEntries(main.map((n) => [n.id, 0]));
   const fwd = edges.filter((e) => e.kind !== 'loop'
     && e.kind !== 'approval' && layer[e.from] !== undefined
     && layer[e.to] !== undefined);
+  const beside = main.filter((n) => n.beside);
+  const isBeside = new Set(beside.map((n) => n.id));
   for (let i = 0; i < main.length; i += 1) {
+    for (const n of beside) layer[n.id] = layer[n.beside];
     for (const e of fwd) {
+      if (isBeside.has(e.to)) continue;
       layer[e.to] = Math.max(layer[e.to], layer[e.from] + 1);
     }
   }
-  for (const n of nodes.filter((x) => x.beside)) layer[n.id] = layer[n.beside];
   return layer;
 }
 
