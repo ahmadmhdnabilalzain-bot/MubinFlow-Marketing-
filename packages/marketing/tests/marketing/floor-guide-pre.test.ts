@@ -49,7 +49,7 @@ describe("the rehearsal", () => {
       expect(r.ok).toBe(true);
       expect(r.steps).toHaveLength(11);
       expect(r.repairs).toBeGreaterThanOrEqual(2);
-      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
         .toBe(false);
     });
   it("refuses to rehearse with a seat the run would refuse", async () => {

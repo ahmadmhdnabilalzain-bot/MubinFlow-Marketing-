@@ -3932,7 +3932,30 @@
  ],
  "costUsd": 0,
  "files": [
-  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines.md",
-  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines.json"
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-general.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-automotive.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-beauty-salons.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-construction.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-consultancy.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-consumer.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-education.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-events.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-fashion-jewellery.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-finance.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-fitness-wellness.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-food-drink.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-hardware.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-health.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-home-services.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-hotels-hospitality.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-industrial.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-interiors-architecture.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-law.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-logistics.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-property.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-software.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/guidelines-travel-tourism.md",
+  "/home/user/MubinFlow-Marketing-/skills/web-developer/library/floor/index.md",
+  "/home/user/MubinFlow-Marketing-/org/floor-guidelines.json"
  ]
 }

@@ -42,9 +42,9 @@ describe("the checker", () => {
       expect(c.calls.slice(-2).every((k) => k.prompt.includes(
         "each of 2 items"))).toBe(true);
       expect(out.costUsd).toBeCloseTo((5 + c.calls.length) * 0.5);
-      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
         .toBe(false);
-      expect(existsSync(path.join(root, FLOOR, "guidelines.md")))
+      expect(existsSync(path.join(root, FLOOR, "guidelines-general.md")))
         .toBe(false);
     });
   it("holds a run whose checker leaves a guideline without a verdict",
@@ -60,7 +60,7 @@ describe("the checker", () => {
       if (out.status === "held") {
         expect(out.why).toMatch(/no verdict for|which is no guideline/);
       }
-      expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
+      expect(existsSync(path.join(root, "org/floor-guidelines.json")))
         .toBe(false);
     });
   it("holds a run whose checker refuses without a reason", async () => {

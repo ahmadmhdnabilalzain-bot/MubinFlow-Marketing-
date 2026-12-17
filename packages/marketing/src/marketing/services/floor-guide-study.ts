@@ -11,8 +11,6 @@ import type { MarketingFloorStudySite } from "@payroll/contract";
 
 /** Where the floor lives, from the repository root. */
 export const MARKETING_FLOOR_DIR = "skills/web-developer/library/floor";
-export const MARKETING_FLOOR_GUIDELINES_MD = "guidelines.md";
-export const MARKETING_FLOOR_GUIDELINES_JSON = "guidelines.json";
 
 export type MarketingFloorFile = { path: string; text: string };
 export type MarketingFloorSiteRef = MarketingFloorStudySite & {
@@ -23,7 +21,8 @@ export type MarketingFloorStudy = {
   hash: string;
 };
 
-const OUTPUT = new Set([MARKETING_FLOOR_GUIDELINES_MD]);
+/** The pages the guidelines step writes (not study files). */
+const OUTPUT = /^guidelines(-.+)?\.md$/;
 const DOMAIN = "(?:www\\.)?[a-z0-9][a-z0-9-]*(?:\\.[a-z0-9-]+)+(?:/[^)\\s]*)?";
 /** `## domain (what it is) [S47330]`: the added sectors' other form. */
 const TAGGED = new RegExp(`^#{2,3} (${DOMAIN}) \\(.*\\) \\[S\\d+\\]`, "i");
@@ -33,7 +32,7 @@ const SITE = new RegExp("^#{2,3} (.+?) \\((?:https?://)?((?:www\\.)?"
 const walk = (dir: string, rel = ""): string[] =>
   readdirSync(path.join(dir, rel), { withFileTypes: true })
     .flatMap((e) => e.isDirectory() ? walk(dir, path.posix.join(rel, e.name))
-      : e.name.endsWith(".md") && !OUTPUT.has(path.posix.join(rel, e.name))
+      : e.name.endsWith(".md") && !OUTPUT.test(path.posix.join(rel, e.name))
         ? [path.posix.join(rel, e.name)] : [])
     .sort();
 

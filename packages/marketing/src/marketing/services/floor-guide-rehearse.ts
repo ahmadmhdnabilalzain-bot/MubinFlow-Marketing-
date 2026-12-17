@@ -106,9 +106,12 @@ export async function marketingFloorRehearse(i: { root: string;
       path.join(tmp, "org/runtime.json"));
     cpSync(path.join(i.root, floor), path.join(tmp, floor),
       { recursive: true });
-    for (const f of ["guidelines.md", "guidelines.json"]) {
-      rmSync(path.join(tmp, floor, f), { force: true });
+    for (const f of readdirSync(path.join(tmp, floor))) {
+      if (/^guidelines(-.+)?\.md$/.test(f)) {
+        rmSync(path.join(tmp, floor, f), { force: true });
+      }
     }
+    rmSync(path.join(tmp, "org/floor-guidelines.json"), { force: true });
     const study = marketingReadFloorStudy(tmp, floor);
     const parts = path.join(tmp, "parts");
     const run = async (w: MarketingCouncilMember,

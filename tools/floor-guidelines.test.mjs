@@ -71,10 +71,10 @@ test('an accepted set is written, with its twin and hash', () => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /ACCEPTED 10 general and 2 sectors after 0 round/);
   const twin = JSON.parse(fs.readFileSync(
-    path.join(floor, 'guidelines.json'), 'utf8'));
-  assert.match(twin.studyHash, /^[a-f0-9]{64}$/);
+    path.join(dir, 'org/floor-guidelines.json'), 'utf8'));
+  assert.match(twin.studyHash.join(''), /^[a-f0-9]{64}$/);
   assert.equal(twin.sites.length, 12);
-  assert.ok(fs.existsSync(path.join(floor, 'guidelines.md')));
+  assert.ok(fs.existsSync(path.join(floor, 'guidelines-general.md')));
 });
 
 test('a set the checker keeps refusing is held and writes nothing', () => {
@@ -82,8 +82,8 @@ test('a set the checker keeps refusing is held and writes nothing', () => {
   const r = run(dir, seats(dir, true));
   assert.equal(r.status, 1);
   assert.match(r.stdout, /HELD for the operator/);
-  assert.ok(!fs.existsSync(path.join(floor, 'guidelines.json')));
-  assert.ok(!fs.existsSync(path.join(floor, 'guidelines.md')));
+  assert.ok(!fs.existsSync(path.join(dir, 'org/floor-guidelines.json')));
+  assert.ok(!fs.existsSync(path.join(floor, 'guidelines-general.md')));
 });
 
 const tool2 = (dir, ...a) => spawnSync('node', ['--import', 'tsx', tool,
