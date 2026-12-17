@@ -1,0 +1,29 @@
+# live run 2026-12-17 clean checkout of c6dfcfec
+$ ls lab/owner-captures/looka | head -3  (before pull)
+aspects.json
+
+$ node tools/references.mjs pull lab/owner-captures/pictures.sha256
+pulled 39, missing 0, refused 0
+exit 0
+
+$ node tools/references.mjs pull lab/w-effects-beat/rivals.sha256
+pulled 0, missing 326, refused 0
+  missing: lab/w-effects-beat/pairs/beams--aceternity--background-beams--r4/rival-1.png
+  missing: lab/w-effects-beat/pairs/beams--aceternity--background-beams--r4/rival-2.png
+  missing: lab/w-effects-beat/pairs/beams--aceternity--background-beams--r4/rival-3.png
+exit 1
+
+$ verify pulled owner-captures files against the list
+     39 OK
+
+$ git status --short  (pulled files must not appear)
+0
+
+$ pull of the visual-evidence list
+pulled 224, missing 0, refused 0
+
+$ missing-picture hint
+lab/w-effects-beat/pairs/beams--aceternity--background-beams--r4/rival-1.png is held, not on disk: run node tools/references.mjs pull lab/w-effects-beat/rivals.sha256
+
+$ missing clone
+references: no references clone at /nonexistent: attach ahmadmhdnabilalzain-bot/MubinFlow-References and run git clone --depth 1 <url> /nonexistent, or set MF_REFERENCES_DIR

@@ -26,6 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { claudeAsk } from "./lib/claude-ask.mjs";
+import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 
@@ -243,7 +244,7 @@ async function main() {
     + (bar ? premiumNote(a.media, a.refs) : "") + FORMAT_NOTE;
   const sendNames = [...a.media, ...(bar ? a.refs : [])];
   const files = sendNames.map((f) => ({ name: path.basename(f),
-    bytes: new Uint8Array(fs.readFileSync(f)) }));
+    bytes: new Uint8Array(readHeld(process.cwd(), f)) }));
   let c;
   try {
     c = await withUsage({ job: a.job, step: a.step, role: a.role },
