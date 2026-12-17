@@ -45,13 +45,21 @@ pricing and 8 language versions. HorizonX is a floor (LEDGER 4ns,
 4nt): we must hold or beat every kind of thing it offers, not only its
 pictures.
 
+Owner rule 4oa: the lead must confirm to the owner that our agents can
+do anything HorizonX claims to do, however complex and advanced the
+designs are. Leave nothing out because it is hard.
+
 ## Parts (your start message names yours; file sets never overlap)
 - part a: /explore items, first half of the sorted URL list.
 - part b: /explore items, second half.
 - part c: everything else: /collections, every family page above,
   /tools editors (their controls), /mcp and /docs (the agent
   interface: tools, inputs, outputs), figma-plugin, download formats,
-  pricing and licence terms, the language versions, sounds.
+  pricing and licence terms, the language versions, sounds, and every
+  claim the site makes about what it or its agent interface can do
+  (home, what-is-horizonx, about-us, faqs, compare, mcp, docs,
+  vibecoding): one row per claim, family `claim`, with the quoted
+  words, the page, and our holder or gap.
 Get the list with `node tools/web.mjs map https://horizonx.so` and sort
 it; part a takes the first ceil(n/2) /explore URLs.
 

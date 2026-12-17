@@ -790,5 +790,22 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4oa",
+  "grade": "partial",
+  "unit": "w-hx-study",
+  "plan": [
+   "Now: the full HorizonX catalogue (every /explore item, collection,",
+   "family, editor, agent-interface claim) is listed and captured in",
+   "three parts, each row held by our file or a named gap;",
+   "tools/horizonx-catalogue.test.mjs fails on a missing row. Then each",
+   "gap is built and judged against its HorizonX capture (4ns, 4nt)."
+  ],
+  "files": [
+   "docs/briefs/w-hx-study.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]

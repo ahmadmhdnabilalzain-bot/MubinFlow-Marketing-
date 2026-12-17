@@ -664,5 +664,13 @@
     "evidence": [
       "tools/lessons-export.test.mjs"
     ]
+  },
+  {
+    "id": "4oa",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ]
   }
 ]
