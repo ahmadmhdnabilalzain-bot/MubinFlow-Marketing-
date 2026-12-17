@@ -57,7 +57,7 @@ import {
   MarketingHostGrant, MarketingDnsChange,
   MarketingFloorFiled, marketingFloorKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
-  MarketingJobChangeOrder, marketingChangeOrderKey,
+  MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -245,6 +245,8 @@ export const MARKETING_COLLECTIONS = {
   "guide-task": def(MarketingGuideTask,
     (r) => `${r.jobNumber}/${r.providerId}`),
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
+  // The help widget's tickets (LEDGER 4np), written once.
+  "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
 } as const;
 
 /** The name of a collection. */
