@@ -26,7 +26,7 @@ faults, live run output path, cost, what is left.
 
 Time limit: 6 hours.
 
-# Unit: the digital business card page beats blinq and hihello by eye (LEDGER 4ns, 4nk, 4nh)
+# Unit: the card page beats blinq and hihello by eye (4ns, 4nk, 4nh)
 
 ## Why
 The owner looked at our sample card page (`lab/w-brand-beat/shots/
