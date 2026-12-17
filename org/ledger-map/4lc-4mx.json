@@ -352,5 +352,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by w-claude-testing"
+  },
+  {
+    "id": "4nb",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by w-claude-only with 4na"
   }
 ]

@@ -6808,3 +6808,12 @@ The owner's words are in
   second opinion is needed). No Gemini text call is made. Picture
   generation may use Nano Banana. Going live switches the creative
   director back to gemini-4-neon in one place.
+
+- **4nb** (2026-12-17) Owner: "actually even after testing. lets keep
+  it claude models only for the reasoning, judgement and logic". 4na
+  holds for good, not only until launch: every seat that reasons,
+  judges or decides is a Claude model, the creative director on
+  Claude Opus included, and there is no switch back to Neon. Google
+  models are used only to make pictures (Nano Banana) and films, and
+  as engines measured by ai-visibility work. This supersedes 4mk
+  (Neon creative director), 4mo and 4mp (Neon for SEO).
