@@ -396,9 +396,12 @@
   {
     "id": "4nd",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by the lead's worker (Claude uncapped)"
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-uncapped.test.mjs",
+      "packages/runner/tests/claude-uncapped.test.ts",
+      "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+    ]
   },
   {
     "id": "4ne",

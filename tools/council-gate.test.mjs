@@ -295,6 +295,7 @@ import { marketingCouncilRehearsalMembers } from ${JSON.stringify(
 export async function councilMembers() {
   const input = globalThis.__input;
   return marketingCouncilRehearsalMembers(input).map((m) => ({ ...m,
+    ...(globalThis.__vendor ? { vendor: globalThis.__vendor } : {}),
     worstAskUsd: () => 0.01,
     async ask(a) {
       globalThis.__asks.push(m.id + ':' + a.phase);
@@ -317,6 +318,7 @@ async function liveRun(name, extra, setup = () => {}) {
   process.env.MF_JOBS_ROOT = jobs.root;
   globalThis.__asks = [];
   globalThis.__fail = undefined;
+  globalThis.__vendor = extra.vendor;
   const { councilInput } = await import('./lib/visual-flow-council.mjs');
   globalThis.__input = await councilInput(read(f), { 'job-number':
     'C-0001-J001' });
@@ -352,9 +354,18 @@ test('the live command refuses when the order changed after the rehearsal',
   });
 test('the live command refuses when the cap is under the worst case',
   async () => {
-    const r = await liveRun('live-cap', { cap: 0.05 }, withStamp);
+    // Google seats keep their cap (LEDGER 4nd)
+    const r = await liveRun('live-cap', { cap: 0.05, vendor: 'google' },
+      withStamp);
     assert.equal(r.code, 1);
     assert.deepEqual(r.asks, []);
+  });
+test('a council of Claude seats is not refused for a cap (LEDGER 4nd)',
+  async () => {
+    const r = await liveRun('live-claude', { cap: 0.05,
+      vendor: 'anthropic' }, withStamp);
+    assert.equal(r.code, 0);
+    assert.ok(r.asks.length > 0);
   });
 test('the live command refuses with repair or resume off', async () => {
   for (const [k, name] of [['no-repair', 'live-norepair'],

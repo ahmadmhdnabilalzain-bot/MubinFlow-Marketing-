@@ -89,6 +89,11 @@ async function main() {
     + `and checker, one cap; the checker's calls alone, at their ceilings, `
     + `USD ${pre.checkerCeilingUsd.toFixed(2)}), ${pre.plan.length} planned `
     + 'writer calls');
+  const facts = await jobFacts(job);
+  if (facts !== null) {
+    console.log(`spent so far USD ${facts.spentUsd.toFixed(2)}; the job's `
+      + `cap USD ${facts.capUsd} does not hold Claude seats (LEDGER 4nd)`);
+  }
   const bad = [...pre.problems, ...(o.preflight || o.members ? []
     : m.marketingFloorReceiptProblems(receipt, pre.inputsHash, Date.now(),
       Number(o['max-age-min'] ?? 60) * 60_000))];

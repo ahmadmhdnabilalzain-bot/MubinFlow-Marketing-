@@ -101,9 +101,8 @@ describe("every input check, up front", () => {
     expect(p.problems.join("\n")).toMatch(/different models/);
     expect(p.problems.join("\n")).toMatch(/not a job number/);
   });
-  it("needs, for a live run, a cap", () => {
-    const p = pre(floorRoot(), { live: true });
-    expect(p.problems.join("\n")).toMatch(/no cap/);
+  it("holds Claude seats to no cap, whatever the job holds (4nd)", () => {
+    expect(pre(floorRoot(), { live: true }).problems).toEqual([]);
   });
   it("keeps parts per writer model, never reusing another's", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "parts-"));
@@ -111,18 +110,15 @@ describe("every input check, up front", () => {
     expect(floorPartsDir(dir, "claude-sonnet-5-5").get("k")).toBe("mine");
     expect(floorPartsDir(dir, "gemini-4-neon").get("k")).toBeUndefined();
   });
-  it("refuses a cap below the worst case, counting what is spent", () => {
-    const root = floorRoot();
-    const worst = pre(root).worstUsd;
-    const live = { live: true };
-    const low = pre(root, { ...live, cap: { capUsd: worst - 0.5,
-      spentUsd: 0 } });
-    expect(low.problems.join()).toMatch(/does not cover the worst case/);
-    expect(pre(root, { ...live, cap: { capUsd: worst + 0.5,
-      spentUsd: 0 } }).problems).toEqual([]);
-    expect(pre(root, { ...live, cap: { capUsd: worst + 0.5,
-      spentUsd: 1 } }).problems.join()).toMatch(/spent/);
-  });
+  it("passes with spend above the cap when every seat is Claude (4nd)",
+    () => {
+      const root = floorRoot();
+      const worst = pre(root).worstUsd;
+      expect(worst).toBeGreaterThan(0); // still computed, for information
+      const p = pre(root, { live: true, cap: { capUsd: 1, spentUsd: 50 } });
+      expect(p.problems).toEqual([]);
+      expect(p.worstUsd).toBe(worst);
+    });
   it("refuses a folder it cannot write", () => {
     const root = floorRoot();
     const f = path.join(root, "a-file");

@@ -138,6 +138,10 @@ export {
   MARKETING_FLOOR_CHECKER_MODEL, MARKETING_FLOOR_WRITER_MODEL,
 } from "./floor-guide-seats";
 export {
+  CLAUDE_UNCAPPED_DURING_BUILD as MARKETING_CLAUDE_UNCAPPED_DURING_BUILD,
+  marketingUncapped,
+} from "./claude-uncapped";
+export {
   MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSections,
   marketingFloorSectorOf,
   marketingFloorSiteId, marketingReadFloorStudy,

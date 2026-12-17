@@ -66,6 +66,8 @@ export function worstLines(worst) {
 /** (c) Why the cap does not cover the run's worst case, or null.
  * `held` is what the job has already spent or holds. */
 export function capProblem(worst, cap, held = 0) {
+  // LEDGER 4nd: a council of Claude seats alone has nothing the cap holds
+  if (worst.seats.length === 0 && worst.unknown.length === 0) return [];
   const list = worst.unknown.length === 0 ? [] : [`${worst.unknown.join(
     ', ')} say nothing of their worst case`];
   if (cap === null) list.push('the job holds no cap (order-file/cap.json)');

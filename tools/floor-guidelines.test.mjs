@@ -101,12 +101,12 @@ test('a rehearsal passes offline and writes the receipt (LEDGER 4mq)', () => {
   assert.equal(j.rehearsal.steps.length, 10);
 });
 
-test('a live run without a rehearsal, a cap or a relay never starts', () => {
+test('a live run without a rehearsal or a relay never starts', () => {
   const { dir } = rig();
   const r = tool2(dir, '--job', 'INT-floor-test', '--receipt',
     path.join(dir, 'none.json'));
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /REFUSED the job has no cap/);
+  assert.doesNotMatch(r.stdout, /REFUSED the job has no cap/); // 4nd
   assert.match(r.stdout, /REFUSED no rehearsal passed/);
   assert.ok(!fs.existsSync(path.join(dir, 'jobs')));
 });

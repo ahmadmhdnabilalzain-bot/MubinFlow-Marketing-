@@ -78,7 +78,10 @@ function options(r: SessionRequest, seen: string[]): Options {
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
   maxTurns: r.limits.maxTurns,
-  maxBudgetUsd: r.limits.maxCostMicros / 1e6, abortController: ctl };
+  // no money limit when none is set (LEDGER 4nd)
+  ...(Number.isFinite(r.limits.maxCostMicros)
+    ? { maxBudgetUsd: r.limits.maxCostMicros / 1e6 } : {}),
+  abortController: ctl };
 }
 
 type Msg = Record<string, any>;

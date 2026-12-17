@@ -39,6 +39,7 @@ import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
   marketingFloorCheckerCallUsd,
 } from "./floor-guide-limits";
+import { marketingUncapped } from "./claude-uncapped";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingFloorGuidelinesIn = {
@@ -96,7 +97,9 @@ async function ask(q: Seat, prompt: string, limit?: number,
       const a = await q.m.ask({ phase: q.phase, system: q.system, prompt,
         signal: q.signal, ...(limit === undefined ? {}
           : { maxOutputTokens: limit }),
-        ...(usd === undefined ? {} : { maxCostUsd: usd }) });
+        // LEDGER 4nd: no cost ceiling on a Claude call
+        ...(usd === undefined || marketingUncapped(q.m.vendor) ? {}
+          : { maxCostUsd: usd }) });
       q.spend(a.costUsd);
       return a.text;
     } catch (e) { q.budget.take(String((e as Error).message)); }

@@ -25,6 +25,7 @@ import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
   type MarketingFloorStudy,
 } from "./floor-guide-study";
+import { marketingUncapped } from "./claude-uncapped";
 import type { MarketingCouncilMember } from "./council-types";
 
 /** A request holds 20 MB at most; far less is asked. */
@@ -128,6 +129,11 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
  * that is left to do. */
 function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
   const out: string[] = [];
+  // LEDGER 4nd: no cap applies to Claude seats; the worst case and the
+  // spend are still printed by the tool, for information
+  if ([i.writer, i.checker].every((m) => marketingUncapped(m.vendor))) {
+    return out;
+  }
   if (i.cap === null) out.push("the job has no cap (order-file/cap.json)");
   else if (i.cap.spentUsd + worstUsd > i.cap.capUsd) {
     out.push(`the cap USD ${i.cap.capUsd} does not cover the worst case: `

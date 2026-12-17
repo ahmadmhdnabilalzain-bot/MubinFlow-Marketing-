@@ -26,8 +26,9 @@ function job(capUsd: number) {
 const lines = (f: string) => readFileSync(f, "utf8").split("\n")
   .filter(Boolean).map((l) => JSON.parse(l));
 
-const inner = (cost: number): MarketingCouncilMember & { n: number } => {
-  const m = { n: 0, id: "c", vendor: "anthropic", model: "claude-sonnet-5-5",
+const inner = (cost: number, vendor = "anthropic"):
+  MarketingCouncilMember & { n: number } => {
+  const m = { n: 0, id: "c", vendor, model: "claude-sonnet-5-5",
     async ask() { m.n += 1; return { text: "ok", costUsd: cost }; } };
   return m;
 };
@@ -52,7 +53,7 @@ describe("the metered checker seat", () => {
   it("is held against the one cap at its ceiling before it is called",
     async () => {
       const f = job(1);
-      const m = inner(0.4);
+      const m = inner(0.4, "google"); // Claude has no cap (LEDGER 4nd)
       const s = seat(m);
       await s.ask(ask(0.6));
       await expect(s.ask(ask(0.7))).rejects.toThrow(/cap/);
@@ -66,9 +67,18 @@ describe("the metered checker seat", () => {
       provider: "google", model: "gemini-4-neon", units: {}, kind: "models",
       priceTable: "t", priceRows: [], costUsd: 0.8, estimateUsd: 0.8,
       basis: "reported", outcome: "ok", status: 200, requestId: "r" })}\n`);
-    const m = inner(0.1);
+    const m = inner(0.1, "google");
     await expect(seat(m).ask(ask(0.3))).rejects.toThrow(/cap/);
     expect(m.n).toBe(0);
+  });
+  it("is not held to the cap when it is Claude (LEDGER 4nd)", async () => {
+    const f = job(0.5);
+    const m = inner(0.4);
+    const s = seat(m);
+    await s.ask(ask(0.6));
+    await s.ask(ask(0.7));
+    expect(m.n).toBe(2);
+    expect(lines(f)).toHaveLength(2); // still metered and reported
   });
   it("logs a call that failed, held at its ceiling", async () => {
     const f = job(5);

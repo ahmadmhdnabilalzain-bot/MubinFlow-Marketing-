@@ -36,7 +36,9 @@ test("a call is recorded with its model and the cost reported", async () => {
 
 test("a call that would pass the cap is not run", async () => {
   let ran = false;
-  const two = () => gatedCommand(spec, async () => {
+  // Google keeps its cap; Claude has none while the build runs (4nd)
+  const two = () => gatedCommand({ ...spec, provider: "google",
+    model: "gemini-4-neon" }, async () => {
     ran = true;
     return { costUsd: 0.7 };
   });

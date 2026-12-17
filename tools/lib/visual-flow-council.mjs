@@ -12,7 +12,10 @@ import {
   floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
-import { jobDir, readCap, readUsage, spentUsd } from './usage.mjs';
+import {
+  heldUsd, jobDir, readCap, readUsage,
+} from './usage.mjs';
+import { isUncapped } from './claude-uncapped.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -164,11 +167,13 @@ async function seatsFor(job, opts) {
 function liveProblemsOf(input, members, opts, council) {
   const root = process.env.MF_JOBS_ROOT;
   const dir = root && input.job ? jobDir(root, input.job) : null;
+  // LEDGER 4nd: the cap covers the seats that are not Claude only
+  const capped = members.filter((m) => !isUncapped(m.vendor));
   return liveProblems({ input, opts, now: Date.now(),
     preflight: council.marketingCouncilPreflight(input, members),
-    worst: council.marketingCouncilWorstCase(input, members),
+    worst: council.marketingCouncilWorstCase(input, capped),
     cap: dir ? readCap(dir) : null,
-    held: dir ? spentUsd(readUsage(dir)) : 0 });
+    held: dir ? heldUsd(readUsage(dir)) : 0 });
 }
 
 /** --preflight: what the live run would cost at worst, seat by seat,

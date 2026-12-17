@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
+import { isUncapped } from "./claude-uncapped.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
   usd,
@@ -167,14 +168,20 @@ export function recordCap(dir) {
   return rows.find((o) => typeof o.capUsd === "number")?.capUsd ?? null;
 }
 
+/** What is held against the cap: Claude's spend is metered and
+ * reported but not held while Claude runs uncapped (LEDGER 4nd). */
+export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
+  !isUncapped(l.provider)));
+
 function checkCap(c, dir, e, provider) {
+  if (isUncapped(provider)) return; // LEDGER 4nd: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `
     + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`);
   if (cap === null) fail(`job ${c.job}: its order file holds no cap `
     + `(${CAP_FILE})`);
-  const held = spentUsd(readUsage(dir));
+  const held = heldUsd(readUsage(dir));
   const next = usd(capMicros(e, provider));
   if (held + next > cap + 1e-9) {
     fail(`job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `

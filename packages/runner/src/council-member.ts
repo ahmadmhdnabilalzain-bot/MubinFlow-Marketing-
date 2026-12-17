@@ -16,6 +16,7 @@ import {
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
+  MARKETING_CLAUDE_UNCAPPED_DURING_BUILD as CLAUDE_UNCAPPED_DURING_BUILD,
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
@@ -41,6 +42,14 @@ const perPhase: Record<string, { ceilingUsd: number }> = ceilings.perPhaseUsd;
 export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
   phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
   ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
+
+/** The cost limit of a Claude ask: none while Claude runs uncapped
+ * (LEDGER 4nd, one switch in org/claude-uncapped.json), else the
+ * ceiling above. The turns and the time stay limited. */
+const askLimitMicros = (c: { maxCostUsd: number; model?: string },
+  phase: string, own?: number): number => CLAUDE_UNCAPPED_DURING_BUILD
+  ? Number.POSITIVE_INFINITY
+  : Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
 const PERIOD = /^(\d{4}-\d{2})/;
 
@@ -111,7 +120,8 @@ async function plain(c: MarketingClaudeMemberConfig,
   let cost = 0;
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd),
+      ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
+        : { maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd) }),
       systemPrompt: a.system, tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -174,8 +184,7 @@ export function marketingClaudeCouncilMember(
         ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
-          maxCostMicros: Math.round(askCeilingUsd(c, a.phase,
-            a.maxCostUsd) * 1e6) } });
+          maxCostMicros: askLimitMicros(c, a.phase, a.maxCostUsd) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       const period = PERIOD.exec(now.instant)?.[1] ?? "";
