@@ -814,8 +814,7 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: one free revision on clear feedback; reshoot is a change
-  order paid first; the one full refund (a creator who does not
-  respond in 3 working days) goes to the paying client
+  order paid first; no refund and no credit on any service (4no)
 
 ## S40306
 - title: About conversion windows (worked example, interaction March 1)

@@ -40,6 +40,7 @@ import {
   MarketingConnectorLedger, MarketingMediaAttempt,
   MarketingFirstShotRecord,
   MarketingFinishingAct, MarketingServicePrice, MarketingServiceOrder,
+  MarketingPaidRequest,
   MarketingConsult,
   MarketingPublicAccount, MarketingPublicPost, MarketingPublicUse,
   marketingPublicAccountKey, marketingPublicPostKey,
@@ -173,6 +174,7 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.piece}/${r.pass}/${r.n}`),
   // A standalone service paid in advance (LEDGER 4dw, 4ea).
   "service-order": def(MarketingServiceOrder, (r) => r.id),
+  "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
   "service-price": def(MarketingServicePrice,
     (r) => `${r.period}/${r.service}`),
   // A reading of a public account for a day, a reading of a public

@@ -11,106 +11,32 @@ export async function paid(more: object = {}) {
     standingReleases: [] });
   return { r, charge: a.charge };
 }
-const refund = (r: any, c: any, over = {}) => r.billing.refund({
-  session: r.operator, client: r.client, charge: c.id, amount: "100.00",
-  reason: "Plan changed", creditNote: "CN-2026-0001", ...over });
 const stored = async (r: any, c: any) => ((await r.host.ports.store.get(
   r.client, "charge", c.id)) as any).record;
 
-describe("billing: refunds", () => {
-  it("keeps a partial refund as one of a list, the charge still paid",
+describe("billing: no refund, no credit (LEDGER 4no)", () => {
+  it("has no call that gives money back", async () => {
+    const { r } = await paid();
+    const names = Object.keys(r.billing);
+    expect(names.filter((n) => /refund|credit|reverse|void|giveback/i
+      .test(n))).toEqual([]);
+    expect((r.billing as any).refund).toBeUndefined();
+  });
+  it("records a provider's own reversal as a notice, not an act",
     async () => {
       const { r, charge } = await paid();
-      const a: any = await refund(r, charge);
-      expect(a.ok).toBe(true);
-      expect(a.charge.state).toBe("succeeded");
-      expect(a.charge.refunds).toHaveLength(1);
-      expect(a.charge.refunds[0]).toMatchObject({ amount: "100.00",
-        reason: "Plan changed", creditNote: "CN-2026-0001",
-        by: { role: "operator" } });
+      r.host.test.payments.providerReverses(charge.providerRef, "100.00");
+      const payload = JSON.stringify({ id: "evt_rev", kind: "charge.refunded",
+        providerRef: charge.providerRef, at: "2026-12-06T09:00:00Z" });
+      const a: any = await r.billing.event({ payload,
+        signature: r.host.test.payments.signEvent(payload) });
+      expect(a).toMatchObject({ ok: true, applied: true,
+        notice: "reversed-by-provider" });
+      expect((await stored(r, charge)).state).toBe("succeeded");
       const p: any = await r.meter.position({ client: r.client,
         period: "2026-12" });
-      expect(p.position.charged).toBe("1400.00");
-      expect(r.books).toHaveLength(2);
+      expect(p.position.charged).toBe("1500.00");
     });
-  it("lets a further refund follow, and marks it refunded at the sum",
-    async () => {
-      const { r, charge } = await paid();
-      await refund(r, charge);
-      const b: any = await refund(r, charge, { amount: "1000.00",
-        creditNote: "CN-2" });
-      expect(b.charge.state).toBe("succeeded");
-      expect(await refund(r, charge, { amount: "400.01" })).toMatchObject(
-        { ok: false, code: "above-charge" });
-      const c: any = await refund(r, charge, { amount: "400.00",
-        creditNote: "CN-3" });
-      expect(c.charge.state).toBe("refunded");
-      expect(c.charge.refunds).toHaveLength(3);
-      expect(await refund(r, charge)).toMatchObject(
-        { ok: false, code: "not-refundable" });
-      const p: any = await r.meter.position({ client: r.client,
-        period: "2026-12" });
-      expect(p.position.charged).toBe("0.00");
-      expect(r.host.test.payments.effects()).toBe(4);
-    });
-  it("refuses anyone but an operator", async () => {
-    const { r, charge } = await paid();
-    for (const session of [r.owner, r.member, "none"]) {
-      expect(await refund(r, charge, { session })).toMatchObject(
-        { ok: false });
-    }
-    expect(await refund(r, charge, { session: r.owner })).toMatchObject(
-      { code: "wrong-role" });
-    expect(r.host.test.payments.effects()).toBe(1);
-  });
-  it("refuses more than the charge, and a missing reason", async () => {
-    const { r, charge } = await paid();
-    expect(await refund(r, charge, { amount: "1500.01" })).toMatchObject(
-      { ok: false, code: "above-charge" });
-    expect(await refund(r, charge, { reason: "" })).toMatchObject(
-      { ok: false, code: "bad-input" });
-    expect(await refund(r, charge, { charge: uid(77) })).toMatchObject(
-      { ok: false, code: "not-found" });
-    expect(await refund(r, charge, { reason: "card 4111 1111 1111 1111" }))
-      .toMatchObject({ ok: false, code: "card-number-refused" });
-    expect(await refund(r, charge, { creditNote: "4111-1111-1111-1111" }))
-      .toMatchObject({ ok: false, code: "card-number-refused" });
-    expect(r.host.test.payments.effects()).toBe(1);
-  });
-  describe("when the store fails after the provider refunded", () => {
-    async function broken() {
-      const x = await paid();
-      const real = x.r.host.ports.store.replace;
-      let down = true;
-      x.r.ports.store = { ...x.r.host.ports.store,
-        replace: async (...a: any[]) => down
-          ? { ok: false, code: "invalid-record", message: "down" }
-          : (real as any)(...a) } as any;
-      expect(await refund(x.r, x.charge)).toMatchObject(
-        { ok: false, code: "store-failed" });
-      expect(x.r.host.test.payments.effects()).toBe(2);
-      return { ...x, up: () => { down = false; } };
-    }
-    it("completes the record at the same amount, refunding once",
-      async () => {
-        const { r, charge, up } = await broken();
-        up();
-        const a: any = await refund(r, charge);
-        expect(a.ok).toBe(true);
-        expect(r.host.test.payments.effects()).toBe(2);
-        expect((await stored(r, charge)).refunds).toHaveLength(1);
-      });
-    it("refuses another amount, and says it is half recorded",
-      async () => {
-        const { r, charge, up } = await broken();
-        up();
-        const a: any = await refund(r, charge, { amount: "50.00" });
-        expect(a).toMatchObject({ ok: false, code: "half-recorded" });
-        expect(a.message).toMatch(/half|not yet recorded/);
-        expect(r.host.test.payments.effects()).toBe(2);
-        expect((await stored(r, charge)).refunds).toHaveLength(0);
-      });
-  });
 });
 
 describe("billing: provider events", () => {
@@ -166,7 +92,7 @@ describe("billing: provider events", () => {
           { ok: true, applied: true });
       }
       expect((await advice(r)).sort()).toEqual(
-        ["charge-disagrees", "charge-disputed", "refund-outside"]);
+        ["charge-disagrees", "charge-disputed", "reversed-by-provider"]);
       expect((await stored(r, charge)).state).toBe("succeeded");
     });
   it("trusts the stored charge, not the provider or the event, for the amount",

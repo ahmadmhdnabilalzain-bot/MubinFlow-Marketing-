@@ -75,11 +75,9 @@ describe("one key, calls at the same moment, one effect", () => {
         p.charge(b, client, input))) as any[];
       expect(t.effects()).toBe(1);
       expect(new Set(out.map((o) => o.charge.providerRef)).size).toBe(1);
-      const ref = { idempotencyKey: "refund-01", amount: "10.00",
-        providerRef: out[0].charge.providerRef };
-      await Promise.all([1, 2, 3].map(() => p.refund(b, client, ref)));
-      expect(t.effects()).toBe(2);
-      const g = (await p.readCharge(client, ref.providerRef)) as any;
+      const ref = out[0].charge.providerRef;
+      t.providerReverses(ref, "10.00");
+      const g = (await p.readCharge(client, ref)) as any;
       expect(g.charge.refundedAmount).toBe("10.00");
     });
 });
@@ -172,7 +170,7 @@ describe("a missing idempotency key", () => {
       }
     }
   });
-  it("is refused by charge and refund", async () => {
+  it("is refused by charge", async () => {
     const { host, client } = await rig();
     const p = host.ports.payments, b = host.capabilities.billing;
     const card = ((await p.saveCard(client,
@@ -180,9 +178,6 @@ describe("a missing idempotency key", () => {
     for (const k of [undefined, null, 7, "", "short"]) {
       expect(await p.charge(b, client, { cardRef: card, amount: "1.00",
         idempotencyKey: k as never }))
-        .toMatchObject({ ok: false, code: "invalid-input" });
-      expect(await p.refund(b, client, { providerRef: "ch_1",
-        amount: "1.00", idempotencyKey: k as never }))
         .toMatchObject({ ok: false, code: "invalid-input" });
     }
   });

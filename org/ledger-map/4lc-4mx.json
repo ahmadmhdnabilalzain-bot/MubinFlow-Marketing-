@@ -515,13 +515,6 @@
     "fix": "the map is held; the build is the backlog in master-plan-gap.md"
   },
   {
-    "id": "4no",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
-  },
-  {
     "id": "4np",
     "class": "rule",
     "grade": "missing",

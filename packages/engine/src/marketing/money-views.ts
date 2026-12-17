@@ -40,8 +40,7 @@ export function marketingInvoiceSplit(input: {
 
 /** One charge as the month sees it. */
 export type MarketingPositionCharge = {
-  amount: string; refunds: readonly string[];
-  state: "pending" | "succeeded" | "failed" | "refunded";
+  amount: string; state: "pending" | "succeeded" | "failed";
 };
 
 function total(xs: readonly string[]): number | null {
@@ -55,7 +54,7 @@ function total(xs: readonly string[]): number | null {
 }
 
 /** The month. It guarantees one sum: charged = spent + reserved + left,
- * where charged is what was charged less its refunds, spent is the price
+ * where charged is what was charged (nothing is given back), spent is the price
  * of pieces delivered, reserved the price of open pieces, and left may
  * be negative. Owed (the price of dropped pieces) is shown apart and is
  * not taken from left, so the money it stands for stays inside left. */
@@ -68,13 +67,8 @@ export function marketingMonthPosition(input: {
   let charged = 0;
   for (const c of input.charges) {
     const a = marketingMoneyToFils(c.amount);
-    const r = total(c.refunds);
-    if (a === null || r === null || r > a) {
-      return bad("A charge or its refunds are not amounts.");
-    }
-    if (marketingChargeCounts(c.state)) {
-      charged += a - r;
-    }
+    if (a === null) return bad("A charge is not an amount.");
+    if (marketingChargeCounts(c.state)) charged += a;
   }
   const spent = total(input.delivered), reserved = total(input.open);
   const owed = total(input.dropped);
@@ -137,27 +131,6 @@ export function marketingDaysLeft(input: { date: string; period: string }):
   const end = Date.UTC(Number(p[1]), Number(p[2]), 0);
   return { ok: true,
     days: Math.round((end - Date.parse(input.date)) / 86_400_000) };
-}
-
-/** What can still be refunded on a charge, and whether the provider has
- * refunded more than the store holds (a refund half recorded). */
-export function marketingRefundRoom(input: {
-  amount: string; refunds: readonly string[]; ask: string;
-  providerRefunded?: string;
-}): { ok: true; room: string; full: boolean; fits: boolean;
-  unrecorded: string } | Refused {
-  const a = marketingMoneyToFils(input.amount);
-  const ask = marketingMoneyToFils(input.ask);
-  const back = total(input.refunds);
-  const theirs = input.providerRefunded === undefined ? back
-    : marketingMoneyToFils(input.providerRefunded);
-  if (a === null || ask === null || back === null || theirs === null
-    || back > a || theirs < back || theirs > a) {
-    return bad("An amount or a refund is not valid.");
-  }
-  return { ok: true, room: marketingFilsToMoney(a - back)!,
-    fits: ask > 0 && ask <= a - back, full: ask === a - back,
-    unrecorded: marketingFilsToMoney(theirs - back)! };
 }
 
 /** The sum of amounts, to the fil. */
