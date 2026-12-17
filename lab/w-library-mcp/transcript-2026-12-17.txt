@@ -1,0 +1,357 @@
+tools: marketing_library_status, marketing_browse, marketing_search, marketing_inspect, marketing_export_effect, marketing_read_entry, marketing_design_md
+
+### marketing_library_status {}
+isError: false  (295 chars)
+{
+  "ok": true,
+  "counts": {
+    "effect": 15,
+    "library": 320,
+    "sound": 24,
+    "design": 2
+  },
+  "total": 361,
+  "exportFormats": [
+    "html"
+  ],
+  "billing": "free: no quota, no paid model call in any tool",
+  "kinds": [
+    "effect",
+    "library",
+    "sound",
+    "design"
+  ]
+}
+
+### marketing_browse {}
+isError: false  (254 chars)
+{
+  "ok": true,
+  "groups": [
+    {
+      "kind": "effect",
+      "count": 15
+    },
+    {
+      "kind": "library",
+      "count": 320
+    },
+    {
+      "kind": "sound",
+      "count": 24
+    },
+    {
+      "kind": "design",
+      "count": 2
+    }
+  ]
+}
+
+### marketing_browse {"kind":"effect","limit":4}
+isError: false  (2115 chars)
+{
+  "ok": true,
+  "kind": "effect",
+  "total": 15,
+  "offset": 0,
+  "items": [
+    {
+      "id": "effect/grain",
+      "kind": "effect",
+      "title": "Grain effect",
+      "summary": "Soft grained gradient background in the brand colours.",
+      "tags": [
+        "background",
+        "gradient",
+        "grain",
+        "hero"
+      ],
+      "moods": [
+        "calm",
+        "warm",
+        "quiet"
+      ],
+      "stacks": [
+        "html",
+        "webgl"
+      ],
+      "weight": "light",
+      "source": "packages/site-shaders/src",
+      "needsPictures": false
+    },
+    {
+      "id": "effect/mesh",
+      "kind": "effect",
+      "title": "Mesh effect",
+      "summary": "Slow mesh gradient: colour pools drifting behind the page.",
+      "tags": [
+        "background",
+        "gradient",
+        "mesh",
+        "hero"
+      ],
+      "moods": [
+        "calm",
+        "soft",
+        "friendly"
+      ],
+      "stacks": [
+        "html",
+        "webgl"
+      ],
+      "weight": "light",
+      "source": "packages/site-shaders/src",
+      "needsPictures": false
+    },
+    {
+      "id": "effect/noise",
+      "kind": "effect",
+      "title": "Noise effect",
+      "summary": "Quiet 
+…[cut]
+
+### marketing_search {"brand":"Dubai dental clinic","mood":["calm","clean"],"stack":["html"],"quality":"light","limit":4}
+isError: false  (1207 chars)
+{
+  "ok": true,
+  "total": 121,
+  "offset": 0,
+  "hits": [
+    {
+      "id": "effect/carousel",
+      "kind": "effect",
+      "title": "Carousel effect",
+      "summary": "Flat card carousel: large centre card, the rest smaller and dimmer.",
+      "score": 11,
+      "reasons": [
+        "mood calm",
+        "mood clean",
+        "stack html"
+      ]
+    },
+    {
+      "id": "effect/grain",
+      "kind": "effect",
+      "title": "Grain effect",
+      "summary": "Soft grained gradient background in the brand colours.",
+      "score": 10,
+      "reasons": [
+        "mood calm",
+        "stack html",
+        "weight light"
+      ]
+    },
+    {
+      "id": "effect/mesh",
+      "kind": "effect",
+      "title": "Mesh effect",
+      "summary": "Slow mesh gradient: colour pools drifting behind the page.",
+      "score": 10,
+      "reasons": [
+        "mood calm",
+        "stack html",
+        "weight light"
+      ]
+    },
+    {
+      "id": "effect/noise",
+      "kind": "effect",
+      "title": "Noise effect",
+      "summary": "Quiet flowing noise field as a page background.",
+      "score": 10,
+      "reasons": [
+        "mood calm",
+        "stack html",
+        "weight light"
+      ]
+    
+…[cut]
+
+### marketing_search {"mood":["dark","bold"],"quality":"rich","kinds":["effect"],"limit":4}
+isError: false  (1236 chars)
+{
+  "ok": true,
+  "total": 10,
+  "offset": 0,
+  "hits": [
+    {
+      "id": "effect/orb",
+      "kind": "effect",
+      "title": "Orb effect",
+      "summary": "Glass sphere with a turning energy field, filaments and a halo; the pointer tilts it.",
+      "score": 11,
+      "reasons": [
+        "mood dark",
+        "mood bold",
+        "weight rich"
+      ]
+    },
+    {
+      "id": "effect/tunnel",
+      "kind": "effect",
+      "title": "Tunnel effect",
+      "summary": "Square corridor of folded panels streaming toward the viewer, moved by scroll.",
+      "score": 11,
+      "reasons": [
+        "mood dark",
+        "mood bold",
+        "weight rich"
+      ]
+    },
+    {
+      "id": "effect/beams",
+      "kind": "effect",
+      "title": "Beams effect",
+      "summary": "Thin light beams falling over a dark ground with pulses that land in a glow.",
+      "score": 8,
+      "reasons": [
+        "mood dark",
+        "mood bold"
+      ]
+    },
+    {
+      "id": "effect/chroma",
+      "kind": "effect",
+      "title": "Chroma effect",
+      "summary": "Card gallery whose outer cards smear and split into red and blue fringes.",
+      "score": 7,
+      "reasons": [
+        "mood bold",
+     
+…[cut]
+
+### marketing_search {"text":"dialogue loudness","kinds":["sound"],"limit":3}
+isError: false  (1694 chars)
+{
+  "ok": true,
+  "total": 6,
+  "offset": 0,
+  "hits": [
+    {
+      "id": "sound/dialogue-premix",
+      "kind": "sound",
+      "title": "Dialogue premix: level, tone, room, then the stem",
+      "summary": "Read when a film or spot has several voice sources (production lines, ADR, a voice-over, a generated voice) that must sound like one person in one place before music and effects are added. It sits between [repair dialogue][repair-dialogue] and [mix the piece][mix-the-piece]. Space arithmetic is in [",
+      "score": 3,
+      "reasons": [
+        "dialogue in title"
+      ]
+    },
+    {
+      "id": "sound/file-metadata",
+      "kind": "sound",
+      "title": "File metadata: BWF bext, time reference, loudness fields, iXML",
+      "summary": "Read when a sound file goes to a broadcaster, a dubbing stage, a post house or an archive, or when \"the timecode shifted\", \"the loudness tag is missing\" or \"the take names vanished\" is the complaint. Naming and stems are in [stems and hand-off][stems-and-hand-off]; the broadcaster's spec is in [broa",
+      "score": 3,
+      "reasons": [
+        "loudness in title"
+      ]
+    },
+    {
+      "id": "sound/audio-open-tools",
+      "kind"
+…[cut]
+
+### marketing_inspect {"id":"effect/orb"}
+isError: false  (610 chars)
+{
+  "ok": true,
+  "item": {
+    "id": "effect/orb",
+    "kind": "effect",
+    "title": "Orb effect",
+    "summary": "Glass sphere with a turning energy field, filaments and a halo; the pointer tilts it.",
+    "tags": [
+      "hero",
+      "sphere",
+      "plasma",
+      "glass"
+    ],
+    "moods": [
+      "bold",
+      "tech",
+      "dark",
+      "futuristic"
+    ],
+    "stacks": [
+      "html",
+      "webgl"
+    ],
+    "weight": "rich",
+    "source": "packages/site-shaders/src",
+    "needsPictures": false
+  },
+  "exportFormats": [
+    "html"
+  ],
+  "next": "marketing_export_effect with brand colours"
+}
+
+### marketing_export_effect {"id":"effect/beams","colours":["#101820","#2d6bff","#ffee2d"],"elementId":"hero-fx"}
+isError: false  (6435 chars)
+{
+  "ok": true,
+  "id": "effect/beams",
+  "format": "html",
+  "text": "<div id=\"hero-fx\" class=\"mf-fx\" data-fx=\"still\"\nstyle=\"position:relative;overflow:hidden;width:100%;height:100%;\nbackground:radial-gradient(circle at 33% 25%,\n#2d6bff 0%,\ntransparent 60%),\nradial-gradient(circle at 67% 75%,\n#ffee2d 0%,\ntransparent 60%),\n#101820\"></div>\n<script>(function(){var C={id:\"hero-fx\",\nvs:[\n\"attribute vec2 p;\\nvoid main(){gl_Position=vec4(p,0.,1.);\",\n\"}\"\n].join(\"\"),\nfs:[\n\"#ifdef GL_FRAGMENT_PRECISION_HIGH\\nprecision highp float;\",\n\"\\n#else\\nprecision mediump flo
+…[cut]
+
+### marketing_export_effect {"id":"effect/mesh","format":"svelte","colours":["#1F4D3A","#B07A1E"]}
+isError: true  (152 chars)
+{
+  "ok": false,
+  "error": {
+    "code": "format_unavailable",
+    "message": "svelte export is not offered yet",
+    "hint": "offered now: html"
+  }
+}
+
+### marketing_read_entry {"id":"design/design-md-guide"}
+isError: false  (2392 chars)
+{
+  "ok": true,
+  "id": "design/design-md-guide",
+  "title": "DESIGN.md: how a builder reads and keeps one",
+  "text": "# DESIGN.md: how the web developer reads and keeps one\n\nA DESIGN.md is a plain note that says what a site may look like:\ncolours, type, spacing, corners, motion, and what to avoid. An agent\nthat builds the site reads it first, so the site cannot drift from\nthe brand. The convention is public (VoltAgent/awesome-design-md,\nMIT, [S11]); we took the idea of one readable file 
+…[cut]
+
+### marketing_design_md {"identity":{"name":"Sidra Tea House","slug":"sidra","palette":[{"id":"green","name":"Sidra green","hex":"#1F4D3A","role":"primary"},{"id":"gold","name":"Date gold","hex":"#B07A1E","role":"accent"},{"id":"cream","name":"Cream","hex":"#F7F1E3","role":"neutral"},{"id":"ink","name":"Charcoal","hex":"#1
+isError: false  (1866 chars)
+{
+  "ok": true,
+  "name": "Sidra Tea House",
+  "text": "# Sidra Tea House: design system\n\nRead this before you build. It lists every colour, type choice and rule you may use; anything missing is not approved.\n\n## Colour roles\n\nInk is `ink`; paper is `cream`.\n\n- **Sidra green** `#1F4D3A` (primary): token `green`.\n- **Date gold** `#B07A1E` (accent): token `gold`.\n- **Cream** `#F7F1E3` (neutral): token `cream`.\n- **Charcoal** `#1E2420` (neutral): token `ink`.\n\n## Approved pairs\n\nUse only these text and ground pairs. A pass needs WCAG 2.x and APCA to agree. Measured by script, not a legal claim.\n\n- `green` on `cream` for text: 8.55:1, Lc 84, passes both tests.\n- `ink` on `cream` for text: 14.04:1, Lc 95, passes both tests.\n- `cream` on `green` for text: 8.55:1, Lc -87, passes both tests.\n- `gold` on `cream` for graphic: 3.30:1, Lc 56, passes both tests.\n\n## Type\n\n- La
+…[cut]
+
+### marketing_inspect {"id":"effect/orbb"}
+isError: true  (176 chars)
+{
+  "ok": false,
+  "error": {
+    "code": "unknown_id",
+    "message": "no item with id \"effect/orbb\"",
+    "hint": "did you mean: effect/orb, effect/blob, effect/film"
+  }
+}
+
+### marketing_read_entry {"id":"effect/orb"}
+isError: true  (143 chars)
+{
+  "ok": false,
+  "error": {
+    "code": "not_text",
+    "message": "effect/orb is an effect",
+    "hint": "use marketing_export_effect"
+  }
+}
+
+### marketing_export_effect {"id":"effect/orb","colours":["red","#000000"]}
+isError: true  (114 chars)
+{
+  "ok": false,
+  "error": {
+    "code": "bad_colour",
+    "message": "\"red\" is not a #rrggbb hex colour"
+  }
+}
