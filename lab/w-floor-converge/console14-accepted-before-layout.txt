@@ -1,0 +1,5 @@
+worst case USD 27.71 in all (writer and checker, one cap; the checker's calls alone, at their ceilings, USD 22.20), 15 planned writer calls
+spent so far USD 34.21; the job's cap USD 25 does not hold Claude seats (LEDGER 4nd)
+ACCEPTED 35 general and 22 sectors after 4 round(s) back, USD 0.00
+WROTE skills/web-developer/library/floor/guidelines.md
+WROTE skills/web-developer/library/floor/guidelines.json

@@ -1,4 +1,5 @@
-// Billing: the only code that charges or refunds a card. It holds no
+// Billing: the only code that charges a card. It never refunds or
+// credits (LEDGER 4no). It holds no
 // rule of its own: sums come from the engine, the card from the
 // Payments port, and only the client owner's approval moves money in.
 import {
@@ -20,7 +21,6 @@ import {
   marketingOrderChange, marketingOrderEstimate, marketingOrderMove,
   marketingOrderPay, marketingOrderQuote, marketingOrderRevision,
 } from "./billing-order";
-import { marketingRefundCharge } from "./billing-refund";
 import { marketingRenewalNotice } from "./billing-renewal";
 import {
   marketingBillingRefuse, type MarketingBillingAnswer,
@@ -54,8 +54,6 @@ export function marketingBilling(
     approvePlan: guard((i) => approvePlan(env, i)),
     /** A top-up: priced by the engine, charged the same way. */
     topUp: guard((i) => topUp(env, i)),
-    /** A refund by the operator, never above what is left of the charge. */
-    refund: guard((i) => marketingRefundCharge(env, i)),
     /** A signed event from the provider, applied once. */
     event: guard((i) => marketingHandleEvent(env, i)),
     /** Tells the client the next plan awaits approval. */

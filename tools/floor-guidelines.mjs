@@ -4,7 +4,8 @@
 // writes the guidelines, a seat on Claude Opus 5.5 checks them, no
 // Gemini anywhere, and only an
 // accepted set is written to skills/web-developer/library/floor/
-// guidelines.md and its JSON twin. Nothing is written by hand.
+// guidelines-*.md pages (linked from index.md) and the twin org/
+// floor-guidelines.json. Nothing is written by hand.
 //
 //   node --import tsx tools/floor-guidelines.mjs --rehearse
 //     scripted seats, no network, no cost: every gate, the checker and

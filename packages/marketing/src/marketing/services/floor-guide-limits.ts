@@ -11,8 +11,12 @@ export const MARKETING_FLOOR_LIMITS = {
   thinkingTokens: 3_000,
   /** One guideline as JSON, in tokens. */
   tokensPerGuideline: 110,
-  /** A revision changes at most this many guidelines (more is a slip). */
-  patchMax: 12,
+  /** A revision changes at most this many guidelines (more is a slip).
+   * A check refuses a hundred guidelines in the first round and a fix
+   * of twelve a round never caught up (run 8, 17 Dec): this many still
+   * end in time (expected answer 14,000 tokens; the most that ends in
+   * time is 27,000). */
+  patchMax: 100,
   /** Failures the whole run may take, then it is held: any 5xx or
    * timeout, and any repair turn, counts one (LEDGER 4mq). */
   failureBudget: 2,
@@ -27,6 +31,9 @@ export const MARKETING_FLOOR_LIMITS = {
   /** The least a checker call is held at. */
   checkerCallMinUsd: 0.1,
 } as const;
+/** A draft that fails the gates (a made-up site, a count over its
+ * limit) is fixed this many times, apart from the rounds back. */
+export const MARKETING_FLOOR_GATE_FIXES_MAX = 2;
 const L = MARKETING_FLOOR_LIMITS;
 
 /** The limit on any answer: what ends in time at the measured rate. */

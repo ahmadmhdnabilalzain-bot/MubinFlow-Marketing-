@@ -1,0 +1,41 @@
+I've read all four pages of the packet and given a verdict on each of the 35 items: 28 accepted and 7 refused. The packet named no pack files, so I read only the packet itself.
+
+{"verdicts":[
+{"id":"phone-touch-targets@rivian.com","ok":false,"why":"The site section counts '2 small header targets' but never gives the size used for 'small'. Blind Barber, measured the same way, uses under 40 px. Rivian's count under 44 px is therefore not checked."},
+{"id":"auto-scroll-scene-stable@rivian.com","ok":true,"why":"Measured layout shift through a scripted desktop scroll is 0.00, which meets 0.01 or less."},
+{"id":"auto-scroll-scene-stable@lucidmotors.com","ok":true,"why":"Measured layout shift through a scripted desktop scroll is 0.01, which meets 0.01 or less."},
+{"id":"img-one-style@blindbarber.com","ok":true,"why":"Floor item 2 asks for one tinted ground and one light direction across all product pictures, shot as studio still life on a tinted seamless. That backs the sentence."},
+{"id":"cons-people-proof@kearney.com","ok":true,"why":"Its imagery lists portraits alongside the film and editorial pictures."},
+{"id":"cons-menu-by-buyer@kearney.com","ok":true,"why":"The phone burger lists 'Your industry' and 'Your needs' as top entries."},
+{"id":"cons-people-proof@ideo.com","ok":true,"why":"The home page has quotes from named leaders with portraits, and documentary photographs of people at a workshop."},
+{"id":"cons-menu-by-buyer@bcg.com","ok":true,"why":"The phone panel has Our Services with Industries as a sub-entry, which matches the sentence."},
+{"id":"img-one-style@und-ny.com","ok":true,"why":"Floor item 1 asks for packaging shot in one consistent studio style: still life on flat colour."},
+{"id":"phone-brand-and-cart@und-ny.com","ok":true,"why":"On the phone the brand letters stay with 3 first-screen controls, and the letters and a product frame fill the screen."},
+{"id":"nav-family-helper@arcteryx.com","ok":true,"why":"A sticky white card shows seven categories, search and cart. Floor item 1 asks for search and a cart count always visible."},
+{"id":"nav-family-helper@unimaticwatches.com","ok":true,"why":"A sticky floating pill shows seven links plus search, account, wishlist and cart. That is no more than seven, with search and cart always visible."},
+{"id":"phone-brand-and-cart@unimaticwatches.com","ok":false,"why":"The phone header is recorded only as two pills (menu, cart). The section does not record a brand mark in the phone header, and all 6 first-screen controls are under 44 px. The brand-mark part is unchecked."},
+{"id":"edu-content-proof-sequence@nyuad.nyu.edu","ok":true,"why":"The section says 'Proof: figures and rankings lower down', after the first screen."},
+{"id":"edu-content-proof-sequence@hyperisland.com","ok":true,"why":"After the hero come three figures, a logo wall and a named testimonial, as in floor item 2."},
+{"id":"edu-type-display-size@hyperisland.com","ok":true,"why":"The headline is in one condensed display grotesk at 96 px, which is above 60 px."},
+{"id":"edu-layout-programme-cards@hyperisland.com","ok":true,"why":"Floor item 4 asks for thick-bordered cards that link to programmes ('choose your path' cards)."},
+{"id":"edu-content-proof-sequence@lewagon.com","ok":true,"why":"Ranking badges with a 4.98 score and student projects follow the programmes, below the first screen."},
+{"id":"edu-type-display-size@lewagon.com","ok":true,"why":"The headline is 60 px in one rounded geometric sans; body text is in a second sans. That meets 'at least 60 px'."},
+{"id":"edu-layout-programme-cards@lewagon.com","ok":true,"why":"There are four programme cards with hour chips, and the section records the cards as links."},
+{"id":"motion-hero-film-control@mejuri.com","ok":false,"why":"Only the carousels are recorded with a pause. The two autoplay films have no recorded pause, and reduced motion was not checked. The study floor (Arc'teryx, NYUAD) asks for a pause on every film, so this sentence is below the study and the site does not back the film part."},
+{"id":"motion-hero-film-control@tiffany.com","ok":true,"why":"The autoplay hero film has pause and mute controls and a slide count."},
+{"id":"imagery-working-product@stripe.com","ok":true,"why":"The page shows interface drawings, code, charts and product mock-ups instead of photographs."},
+{"id":"imagery-working-product@wise.com","ok":true,"why":"A working calculator card is the hero object, showing send amount, fee and 'you get'."},
+{"id":"phone-touch-targets@equinox.com","ok":false,"why":"The section counts '2 small header targets' with no size given. The same study format elsewhere uses under 40 px, so the count under 44 px is not checked."},
+{"id":"imagery-people-in-rooms@equinox.com","ok":true,"why":"The pictures are dark editorial photographs of people in the club's rooms (sauna, studio, spa) from an art-directed shoot per club. Floor item 5 says 'never stock'."},
+{"id":"motion-hero-film-paused@equinox.com","ok":true,"why":"Measured: under reduced motion the film is paused and no animation runs."},
+{"id":"speed-page-weight@remedyplace.com","ok":true,"why":"Measured on the same unthrottled link: 1.9 MB at phone size, under 2 MB. This is floor item 5."},
+{"id":"imagery-people-in-rooms@remedyplace.com","ok":true,"why":"The section records moody interiors, faces in the ice bath and heavy art direction in one warm dark style."},
+{"id":"motion-hero-film-paused@thirdspace.london","ok":false,"why":"The section contradicts itself. It describes a full-bleed hero film, then says 'there is no hero film to stop'. A paused film under reduced motion is not verified."},
+{"id":"fd-speed-hero-weight@deltacafes.com","ok":true,"why":"Largest paint is 0.7 s with a 31.7 MB page of film and many pictures, so the 'even when heavy' case is shown."},
+{"id":"fd-layout-menu-cards@casamalka.com","ok":true,"why":"Both product blocks carry strength, tasting notes and a shop button. Floor item 2 asks for strength, size and notes before add to cart."},
+{"id":"fd-layout-menu-cards@thunderbuns.nl","ok":false,"why":"The section records only 'a photo each' and a 'see all' button. It does not record which facts each burger card shows or in what order."},
+{"id":"fd-speed-hero-weight@thunderbuns.nl","ok":true,"why":"Largest paint is 1.0 s with a film hero and a 10.6 MB page, under 2 s."},
+{"id":"fd-speed-hero-weight@finedinemenu.com/en","ok":true,"why":"Largest paint is 1.7 s, under 2 s. Note: the page has no video and little photography, so it does not show the 'even when films load' case."}
+]}
+
+Files I opened: none from the skills pack. I read only the client-brief packet, pages 1 to 4.

@@ -15,7 +15,11 @@ const big = (p) => !fs.existsSync(p) || fs.statSync(p).size > 2000;
 
 /** A picture is a path, or { path, source: "owner" }. */
 export const picPath = (p) => (typeof p === 'string' ? p : p?.path ?? '');
-const text = (v) => (Array.isArray(v) ? v.join(' ') : String(v ?? ''));
+const text = (v) => {
+  if (Array.isArray(v)) return v.join(' ');
+  if (v && typeof v === 'object') return text(v.reason);
+  return String(v ?? '');
+};
 
 function aspectProblems(at, a, name, ex) {
   const out = [];
@@ -42,9 +46,12 @@ function aspectProblems(at, a, name, ex) {
 }
 
 /** Page kinds the site map shows must each be captured or excused. */
+export const pagesByKind = (ref) => Object.fromEntries(
+  (ref.pages ?? []).map((p) => [p.kind ?? p.label, p]));
+
 function kindProblems(at, ref, ex) {
   const out = [];
-  const pages = ref.pages ?? {};
+  const pages = pagesByKind(ref);
   for (const [k, n] of Object.entries(ref.mapKinds ?? {})) {
     if (!n) continue;
     if (!pages[k] && !text(ref.missingKinds?.[k]).trim()) {
@@ -75,7 +82,7 @@ export function referenceProblems(id, ref, ex = exists) {
     if (!text(ref.notSeen).trim()) out.push(`${at}: notSeen has no reason`);
     return out;
   }
-  if (!DATE.test(ref.captured ?? '')) out.push(`${at}: no capture date`);
+  if (!DATE.test(ref.date ?? '')) out.push(`${at}: no capture date`);
   out.push(...kindProblems(at, ref, ex));
   for (const name of ASPECTS) {
     out.push(...aspectProblems(at, ref.aspects?.[name], name, ex));

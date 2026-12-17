@@ -2,27 +2,17 @@
 // soft noise. Each is a WebGL1 fragment shader reading the same
 // uniforms: u_time (s), u_res (px), u_n (colour count), u_c[6].
 import { palette, type Rgb01 } from "./colour";
+import { HEAD, MAX_COLOURS, VERTEX } from "./glsl";
+import { MARKETING_EFFECT_BODY, type MarketingEffectName,
+  type MarketingPlateName } from "./effects";
 
-export type PresetName = "grain" | "mesh" | "noise";
-export const PRESET_NAMES: readonly PresetName[] = ["grain", "mesh",
+export { MAX_COLOURS, VERTEX };
+
+type BackgroundName = "grain" | "mesh" | "noise";
+export type PresetName = BackgroundName | MarketingEffectName
+  | MarketingPlateName;
+export const PRESET_NAMES: readonly BackgroundName[] = ["grain", "mesh",
   "noise"];
-export const MAX_COLOURS = 6;
-
-export const VERTEX = `attribute vec2 p;
-void main(){gl_Position=vec4(p,0.,1.);}`;
-
-const HEAD = `precision mediump float;
-uniform float u_time;uniform vec2 u_res;uniform float u_n;
-uniform vec3 u_c[${MAX_COLOURS}];
-float h(vec2 s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5);}
-float vn(vec2 s){vec2 i=floor(s),f=fract(s);f=f*f*(3.-2.*f);
-return mix(mix(h(i),h(i+vec2(1,0)),f.x),
-mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-vec3 ramp(float t){float x=clamp(t,0.,1.)*(u_n-1.);vec3 a=u_c[0];
-for(int i=1;i<${MAX_COLOURS};i++){if(float(i)<u_n){
-a=mix(a,u_c[i],clamp(x-float(i-1),0.,1.));}}return a;}
-`;
-
 const MESH = `void main(){vec2 uv=gl_FragCoord.xy/u_res;vec3 c=u_c[0];
 for(int i=1;i<${MAX_COLOURS};i++){if(float(i)<u_n){float a=float(i)*2.1
 +u_time*.15;vec2 q=vec2(.5+.4*cos(a),.5+.4*sin(a*.8));
@@ -39,7 +29,7 @@ float g=h(gl_FragCoord.xy+floor(u_time*12.))-.5;
 gl_FragColor=vec4(ramp(v)+g*.12,1.);}`;
 
 const BODY: Record<PresetName, string> = {
-  mesh: MESH, noise: NOISE, grain: GRAIN };
+  mesh: MESH, noise: NOISE, grain: GRAIN, ...MARKETING_EFFECT_BODY };
 
 export type Preset = {
   name: PresetName;

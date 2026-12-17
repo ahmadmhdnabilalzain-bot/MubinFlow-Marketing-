@@ -84,13 +84,16 @@ change order for a new piece (paid first), and the piece goes out as
 it stands.
 
 ## Refunds and credits
-- A refund goes to the client that paid, on the managing director's word,
-  through the payment provider; never to a person (a contact, a
-  creator, a manager) and never as cash or a favour [S37601].
-- No refund exists for a final "no", cancelled work or a lost slot.
-- The one full refund: a UGC creator who does not respond within 3
-  working days; the paying client is refunded in full, the creator
-  gets a warning [S37601].
+- We give no refund and no credit, on any service, and no agent may
+  offer one: the API cost is already paid (LEDGER 4no). The client
+  gets what the chat records they chose and asked for, plus one minor
+  revision [S37601].
+- A final "no", cancelled work or a lost slot earns no refund.
+- A UGC creator who does not respond within 3 working days: the job
+  goes to another matching creator and the creator gets a warning;
+  the client is not refunded, the piece is made [S37601].
+- If a client says a law gives them a right, pass the facts to the
+  managing director; do not promise anything.
 - Do not offer a credit, voucher or discount; a credit note is only
   the correcting invoice document, issued to the client's company
   ([chase payment](../library/g8/chase-payment.md)).

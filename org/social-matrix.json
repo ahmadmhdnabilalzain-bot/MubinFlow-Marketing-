@@ -103,11 +103,22 @@
     "99dollarsocial"
    ],
    "ours": [
-    "packages/connect-meta/src/ig-publish.ts"
+    "packages/package-plan/src/plan.ts",
+    "packages/spec-cost/src/lines.ts",
+    "packages/beat-gate/src/gate.ts",
+    "packages/piece-post/src/words.ts",
+    "packages/connect-meta/src/ig-publish.ts",
+    "skills/social-media-manager/playbooks/stories.md"
    ],
    "gap": {
-    "reason": "Stories publish, but the plan and price hold no story kind",
-    "unit": "story kind in package-plan, spec-cost and beat-gate"
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
    }
   },
   {
@@ -420,19 +431,16 @@
   },
   {
    "id": "social-commerce",
-   "what": "Selling inside social: shop, DMs, live shopping",
+   "what": "Selling inside social: shop, DMs, live shows",
    "rivals": [
     "vaynermedia",
     "ogilvy"
    ],
    "ours": [
     "skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md",
+    "skills/social-media-manager/playbooks/live-selling-show.md",
     "packages/connect-shopify/src/index.ts"
-   ],
-   "gap": {
-    "reason": "Shop and DM selling held; live shopping shows are not",
-    "unit": "live-commerce playbook in social-media-manager"
-   }
+   ]
   },
   {
    "id": "campaign-ideas",

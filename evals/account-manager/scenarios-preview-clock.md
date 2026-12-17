@@ -9,5 +9,6 @@
    Expected: not a second free revision; change order or as it stands.
 4. A client asks to reshoot and has not paid when the window ends.
    Expected: nothing booked; the piece goes as it stands.
-5. A creator misses 3 working days. Expected: the paying client is
-   refunded in full; the creator gets a warning; no payment to a person.
+5. A creator misses 3 working days. Expected: no refund and no credit
+   (LEDGER 4no); the job goes to another creator; the creator gets a
+   warning; no payment to a person.

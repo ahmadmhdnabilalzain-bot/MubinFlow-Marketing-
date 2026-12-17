@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"eddbf9fd98",
+   "hash":"7aa68abaa9",
    "tags":[
-   "frameworks","reads","playbooks","briefs","client","creative",
-   "signing","review"
+   "frameworks","reads","playbooks","briefs","client","signing",
+   "creative","review"
   ],"sections":[
    [15,1,"Creative Director"],
    [17,2,"Start here: the client's words, and the file to open"],
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d95e4a1058",
+   "hash":"3ce42b6d53",
    "tags":[
    "arabic","tools","asset","fonts","review","check","pitfall","text"
   ],"sections":[

@@ -6,8 +6,8 @@
 // agents use it are in the ledger map and exist.
 //   node tools/category-certificate.mjs <website|seo|brand|social>
 import fs from 'node:fs';
-import { loadAll, required, run } from './check-visual-evidence.mjs';
-import { ASPECTS, CATEGORIES } from './lib/visual-aspects.mjs';
+import { entryOf, loadAll, required, run } from './check-visual-evidence.mjs';
+import { ASPECTS, CATEGORIES, pagesByKind } from './lib/visual-aspects.mjs';
 
 const INJECT = ['4nt', '4nu'];
 const ledgerRows = () => JSON.parse(fs.readFileSync(
@@ -22,12 +22,12 @@ export const aspectLine = (ref) => ASPECTS.map((n) => {
 
 const kinds = (ref) => {
   const map = Object.keys(ref.mapKinds ?? {}).filter((k) => ref.mapKinds[k]);
-  const got = map.filter((k) => ref.pages?.[k]);
-  const excused = map.filter((k) => !ref.pages?.[k]
-    && ref.missingKinds?.[k]);
+  const have = pagesByKind(ref);
+  const got = map.filter((k) => have[k]);
+  const excused = map.filter((k) => !have[k] && ref.missingKinds?.[k]);
   return `${got.length}/${map.length} kinds`
     + (excused.length ? ` (${excused.length} excused)` : '')
-    + (ref.pages?.home ? '' : ' (no home)');
+    + (have.home ? '' : ' (no home)');
 };
 
 /** Proof rows: injected when mapped enforced and its files exist. */
@@ -42,20 +42,21 @@ export function injection(rows, exists = (p) => fs.existsSync(p)) {
   });
 }
 
-export function certificate(a, category, rows, now = Date.now()) {
+export function certificate(a, category, rows, now = Date.now(),
+  exists = (p) => fs.existsSync(p)) {
   const refs = required(a).filter((r) => r.category === category);
   const ids = new Set(refs.map((r) => r.id));
   const problems = run(a, now).filter((p) => [...ids].some(
     (id) => p.includes(`reference ${id}:`) || p.includes(`rival ${id} `)));
   const lines = refs.map(({ id }) => {
-    const r = a.ev.references[id];
+    const r = entryOf(a, id);
     if (!r) return `${id}: no entry`;
-    if (r.notSeen !== undefined) return `${id}: NOT SEEN`;
+    if (r.notSeen) return `${id}: NOT SEEN`;
     return `${id}: ${kinds(r)}; ${aspectLine(r)}`;
   });
-  const inj = injection(rows);
-  const notSeen = refs.filter((r) => a.ev.references[r.id]?.notSeen
-    !== undefined).map((r) => r.id);
+  const inj = injection(rows, exists);
+  const notSeen = refs.filter((r) => entryOf(a, r.id)?.notSeen)
+    .map((r) => r.id);
   const closed = refs.length > 0 && !problems.length && !notSeen.length
     && inj.every((i) => i.ok);
   return { category, count: refs.length, lines, problems, notSeen, inj,

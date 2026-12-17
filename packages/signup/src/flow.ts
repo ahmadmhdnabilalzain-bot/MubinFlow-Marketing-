@@ -16,6 +16,7 @@ import { buildOrder, studyOrder } from "./order";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
+import { marketingTermsPlainProblems } from "./terms-plain";
 import type { Tiers } from "./tiers";
 
 export type FlowDeps = {
@@ -101,6 +102,10 @@ export function createFlow(d: FlowDeps) {
         || i.privacy !== d.texts.privacy.version) {
         return refuse("terms-not-accepted",
           "Accept the current terms and privacy notice.");
+      }
+      if (marketingTermsPlainProblems(d.texts.terms.body, "en").length) {
+        return refuse("terms-incomplete",
+          "The terms do not state the plain points yet.");
       }
       if (!i.mobile?.trim()) {
         return refuse("mobile-required",

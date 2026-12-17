@@ -1,57 +1,138 @@
-# Live run, 2026-12-17: visual evidence gate (LEDGER 4ns)
+# Live run 2026-12-17: visual evidence, aspects and certificates (LEDGER 4ns, 4nu, 4nv)
 
-Captures: tools/capture.mjs on 29 rivals and references, home and one page of shown work, phone and desktop. Pictures: lab/w-visual-evidence/shots/.
-Not seen (bot check or 403, never got round): looka.com, lyfemarketing, vowels.ae. horizonx home and /explore refused by the capture size guard; six other horizonx pages captured.
+Captured with tools/capture.mjs, tools/visual-probe.mjs; pictures stay untracked (4mg), listed in shots.sha256.
 
-## Real repository
-visual evidence: 29 rivals, 26 seen, 3 notSeen
+## Check on the real repository
+visual evidence: 76 references, 70 seen, 6 notSeen
 visual evidence: ok
 
-## Planted faults (each fails, then removed, passes)
-=== clean
---- before any fault
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
---- FAULT 1: a picture deleted from disk
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-  visual evidence feedbird: picture lab/w-visual-evidence/shots/feedbird/home-desktop-first.webp is missing
-exit 1
---- removed fault 1
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
---- FAULT 2: rival mutant has no entry
-visual evidence: 28 rivals, 25 seen, 3 notSeen
-  rival mutant has no visual evidence
-exit 1
---- removed fault 2
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
---- FAULT 3: card page row held with no side-by-side
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-  brand row digital-card-page: a looks row needs an existing side-by-side picture to be held
-  brand row digital-card-page: a looks row needs a leadReviewed date
-exit 1
---- removed fault 3
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
---- FAULT 4: notSeen rival looka.com scored as beaten
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-  brand row digital-card-page: beaten looka.com but not seen
-exit 1
---- removed fault 4
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
---- FAULT 5: looks row loses its visual flag
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-  brand row digital-card-page is about looks (card page) and lacks visual: true
-exit 1
---- removed fault 5
-visual evidence: 29 rivals, 26 seen, 3 notSeen
-visual evidence: ok
-exit 0
-?? org/visual-evidence.json
+## Certificate: website
+category website: 48 references
+  granola.ai: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  baseten.co: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  voiceflow.com: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cover
+  harvey.ai: NOT SEEN
+  glean.com: 3/4 kinds (1 excused); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templat
+  clay.com: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered me
+  linear.app: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  decagon.ai: NOT SEEN
+  sierra.ai: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  lindy.ai: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered me
+  relevanceai.com: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cov
+  dust.tt: 1/1 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered men
+  langchain.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cover
+  raycast.com: NOT SEEN
+  gorgias.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  attio.com: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  cal.com: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered men
+  nothing.tech: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  daylightcomputer.com: 1/2 kinds (1 excused); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:cove
+  shift5.io: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  seasats.com: 1/1 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  ouraring.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  eng.polene-paris.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered template
+  arcteryx.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  unimaticwatches.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates
+  aardvarkbookclub.com: 1/1 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered template
+  meritbeauty.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cov
+  daydream.ing: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  und-ny.com: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  deltacafes.com: NOT SEEN
+  casamalka.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cover
+  thunderbuns.nl: 1/1 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  finedinemenu.com-en: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates
+  alhlaw.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  podhurst.com: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  bicklawllp.com: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  onemedical.com: NOT SEEN
+  asktia.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  parsleyhealth.com: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:c
+  mavenclinic.com: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cov
+  nm.org: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menu
+  compass.com: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  agentfrank.ae: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cover
+  c2montreal.com: 1/1 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  awwwards-bbf: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  awwwards-offfforum: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:
+  awwwards-susie-jay: 2/2 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:
+  horizonx: 7/8 kinds (1 excused) (no home); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covere
+not seen: harvey.ai, decagon.ai, raycast.com, deltacafes.com, onemedical.com
+open problems: 0
+not yet injected 4nt: no enforced test in the ledger map
+not yet injected 4nu: no enforced test in the ledger map
+NOT CLOSED: website
+
+## Certificate: seo
+category seo: 5 references
+  seosherpa: 2/7 kinds (5 excused); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templat
+  ayrank: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menu
+  digitalgravity: 6/7 kinds (1 excused); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered te
+  seotechexperts: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  mutant: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menu
+not seen: none
+open problems: 0
+not yet injected 4nt: no enforced test in the ledger map
+not yet injected 4nu: no enforced test in the ledger map
+NOT CLOSED: seo
+
+## Certificate: brand
+category brand: 9 references
+  looka.com: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:absent templates:covered me
+  brandmark.io: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+  brandcrowd.com: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  blinq.me: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered me
+  hihello.com: 8/8 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  skyne.com: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  marrow.red: 5/5 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered 
+  vowels.ae: NOT SEEN
+  aimstyle.com: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covere
+not seen: vowels.ae
+open problems: 0
+not yet injected 4nt: no enforced test in the ledger map
+not yet injected 4nu: no enforced test in the ledger map
+NOT CLOSED: brand
+
+## Certificate: social
+category social: 14 references
+  feedbird: 5/6 kinds (1 excused); copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered template
+  mixbloom: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered me
+  lyfemarketing: 3/3 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:absen
+  99dollarsocial: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:cove
+  superside: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  vaynermedia: 4/4 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  wearesocial: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  jellyfish: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered m
+  monks: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menus
+  whalar: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menu
+  viralnation: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered
+  ignitesocialmedia: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:c
+  ogilvy: 6/6 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered menu
+  edelman: 7/7 kinds; copy:covered imagery:covered type:covered colour:covered layout:covered motion:covered icons:covered texture:covered templates:covered men
+not seen: none
+open problems: 0
+not yet injected 4nt: no enforced test in the ledger map
+not yet injected 4nu: no enforced test in the ledger map
+NOT CLOSED: social
+
+## Planted faults (each fails, then removed passes)
+--- FAULT aspect
+  reference mutant: aspect texture is missing
+removed: visual evidence: ok
+--- FAULT kind
+  reference mutant: page kind case is in the map but not captured
+removed: visual evidence: ok
+--- FAULT notes
+  reference mutant: aspect icons has 1 notes, need 2 to 4
+removed: visual evidence: ok
+--- FAULT entry
+  rival feedbird has no visual evidence
+removed: visual evidence: ok
+--- FAULT motion
+  reference mutant: aspect motion has no recording on disk
+removed: visual evidence: ok
+--- FAULT pic
+  reference mutant: page home picture lab/w-visual-evidence/s/none.webp is missing
+removed: visual evidence: ok
+--- FAULT beaten
+  brand row digital-card-page: beaten vowels.ae but not seen
+removed: visual evidence: ok

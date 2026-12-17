@@ -151,7 +151,7 @@ describe("network size", () => {
     expect(costPiece(REEL, { ...yt, clientAsked4k: true }).width)
       .toBe(3840);
     expect(fourK({ ...SET, clientAsked4k: true })).toBe(false);
-    expect(fourK({ ...SET, network: "tiktok.short-film",
+    expect(fourK({ ...SET, network: "instagram.feed-image",
       clientAsked4k: true })).toBe(false);
   });
   it("refuses an unknown network", () => {
@@ -292,5 +292,34 @@ describe("no revision line in the sheet (4gg)", () => {
       }
     }
     expect(renderSheet(m)).not.toMatch(/revis|rework/i);
+  });
+});
+
+describe("a story (4nm)", () => {
+  const STORY = { id: "nn-st-1", kind: "story" as const, durationS: null,
+    slides: 3, hook: "Cot of the week", cover: "oak cot",
+    languages: ["en" as const], voice: null, music: false,
+    beats: [0, 1, 2].map((t) => ({ t, picture: "cot", voice: "",
+      text: "" })) };
+
+  it("costs three pictures and edit hours by the existing rule", () => {
+    const c = costPiece(STORY, SET);
+    expect(pieceLines(STORY, SET).filter((l) => l.key === "pictures")[0]!
+      .qty).toBe(3);
+    expect(editHours(STORY)).toBe(0.5 + 0.25 * 3);
+    expect(c.costAedMicros).toBeGreaterThan(0);
+    expect(c.lines.some((l) => l.key === "voice" || l.key === "music"))
+      .toBe(false);
+  });
+
+  it("is sized for a story whatever network the month uses", () => {
+    const c = costPiece(STORY, { ...SET, network: "instagram.feed-image" });
+    expect([c.width, c.height]).toEqual([1080, 1920]);
+  });
+
+  it("adds its cost to the month", () => {
+    const m = costMonth([STORY, PICTURE], SET);
+    expect(m.costAedMicros).toBe(costPiece(STORY, SET).costAedMicros
+      + costPiece(PICTURE, SET).costAedMicros);
   });
 });

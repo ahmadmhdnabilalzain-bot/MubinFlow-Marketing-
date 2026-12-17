@@ -121,7 +121,7 @@
       "docs/plan/quote-flow-design.md",
       "tools/rivals.test.mjs"
     ],
-    "fix": "Stored study tested; proposal prerequisites in U01 files remain"
+    "fix": "Stored study tested; proposal prerequisites open (cycle)"
   },
   {
     "id": "4hf",
@@ -492,15 +492,13 @@
   {
     "id": "4iq",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "skills/web-developer/library/bar/showcase-study.md",
-      "skills/website-guide/minimum-bar.md",
       "tools/site-bar-check.test.mjs",
-      "packages/site-check/src/bar/index.mjs",
-      "tools/site-bar-check-page.test.mjs: a real run holds every check"
+      "packages/marketing/tests/marketing/job-launch.test.ts: site bar gate"
     ],
-    "fix": "wire buildGateProblems in the host build gate (not U07's)"
+    "fix": "None needed"
   },
   {
     "id": "4ir",
@@ -727,13 +725,12 @@
   {
     "id": "4jn",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
       "tools/site-rounds.test.mjs: manual rule to heading",
-      "lab/premium-bar/manual-coverage.md",
       "tools/rules-u10.test.mjs: 4jn"
     ],
-    "fix": "Link rules from judging packs (outside U25)"
+    "fix": "None needed"
   },
   {
     "id": "4jo",

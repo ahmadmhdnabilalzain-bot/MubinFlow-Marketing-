@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadAll } from './check-visual-evidence.mjs';
+import { entryOf, loadAll } from './check-visual-evidence.mjs';
 import { aspectLine, certificate, injection, render }
   from './category-certificate.mjs';
 import { ASPECTS } from './lib/visual-aspects.mjs';
@@ -24,7 +24,7 @@ test('4nu injection is proved by enforced rows with files', () => {
 
 test('4nu a category with every aspect and proof is closed', () => {
   const a = fresh();
-  const c = certificate(a, 'seo', ROWS, NOW);
+  const c = certificate(a, 'seo', ROWS, NOW, yes);
   assert.equal(c.problems.length, 0);
   assert.equal(c.closed, true);
   assert.match(render(c), /CLOSED: seo/);
@@ -33,8 +33,8 @@ test('4nu a category with every aspect and proof is closed', () => {
 
 test('4nu a missing aspect or injection leaves it not closed', () => {
   const a = fresh();
-  delete a.ev.references.mutant.aspects.texture;
-  const c = certificate(a, 'seo', ROWS, NOW);
+  delete entryOf(a, 'mutant').aspects.texture;
+  const c = certificate(a, 'seo', ROWS, NOW, yes);
   assert.equal(c.closed, false);
   assert.match(render(c), /NOT CLOSED: seo/);
   assert.match(render(c), /aspect texture is missing/);
@@ -46,13 +46,13 @@ test('4nu a missing aspect or injection leaves it not closed', () => {
 test('4nu a notSeen reference keeps its category open', () => {
   const a = fresh();
   const c = certificate(a, 'brand', ROWS, NOW);
-  assert.ok(c.notSeen.includes('looka.com'));
+  assert.ok(c.notSeen.includes('vowels.ae'));
   assert.equal(c.closed, false);
-  assert.match(render(c), /looka.com: NOT SEEN/);
+  assert.match(render(c), /vowels.ae: NOT SEEN/);
 });
 
 test('4nu the certificate line names all fifteen aspects', () => {
-  const r = fresh().ev.references.mutant;
+  const r = entryOf(fresh(), 'mutant');
   const line = aspectLine(r);
   for (const n of ASPECTS) assert.ok(line.includes(`${n}:`), n);
   assert.equal(aspectLine({ aspects: {} }).split('MISSING').length, 16);

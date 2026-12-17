@@ -14,6 +14,8 @@ import {
   marketingOk, type MarketingAnswer, type MarketingStoreOps,
 } from "../ports";
 import { marketingOpenJobIn } from "./job";
+import { marketingDeliveryReadsPaid, marketingSealPaid }
+  from "./paid-request";
 import {
   marketingAuditNow, marketingDoor, marketingNow, marketingTellUser,
 } from "./common";
@@ -122,7 +124,7 @@ function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
   const held = e.serviceTerms?.();
   if (!held) return marketingBillingRefuse("no-terms",
     "the service terms are not set; the operator sets them");
-  if (["refunded", "closed"].includes(o.state) || !o.estimate) {
+  if (o.state === "closed" || !o.estimate) {
     return marketingBillingRefuse("order-not-open", "the order is closed");
   }
   if (!marketingServiceAmountOk({ charged: i.expectedPrice,
@@ -210,6 +212,10 @@ async function bindOrder(tx: MarketingStoreOps, client: string,
   const ok = MarketingServiceOrder.safeParse(next);
   if (!ok.success) return { ok: false as const, code: "invalid-record",
     message: "the order does not fit its schema" };
+  if (state === "succeeded" && !change) {
+    const sealed = await marketingSealPaid(tx, ok.data, chargeId, at);
+    if (!sealed.ok) return sealed;
+  }
   return tx.replace(client, COLLECTION, ok.data, cur.version);
 }
 
@@ -336,6 +342,11 @@ export async function marketingOrderMove(e: Env, input: unknown):
   if (NEXT[held.record.state] !== i.to) {
     return marketingBillingRefuse("order-not-open",
       `an order that is ${held.record.state} cannot go to ${i.to}`);
+  }
+  if (i.to === "delivered" || i.to === "closed") {
+    const read = await marketingDeliveryReadsPaid(e.ports.store,
+      held.record);
+    if (!read.ok) return marketingBillingRefuse(read.code, read.message);
   }
   const next = MarketingServiceOrder.safeParse({ ...held.record,
     state: i.to });

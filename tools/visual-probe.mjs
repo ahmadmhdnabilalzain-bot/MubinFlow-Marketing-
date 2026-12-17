@@ -84,14 +84,14 @@ async function hoverNav(page, facts) {
 async function phone(l, facts) {
   const sc = await openAt(l, 'phone');
   try {
-    facts.phoneMenu = await sc.page.evaluate(openMenuButton);
-    await sc.page.waitForTimeout(900);
-    if (facts.phoneMenu) await shot(sc.page, 'menu-phone-open.png');
-    await sc.page.reload({ waitUntil: 'domcontentloaded' });
-    await sc.page.waitForTimeout(2500);
     await sc.page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await sc.page.waitForTimeout(1200);
     await shot(sc.page, 'footer-phone.png');
+    await sc.page.evaluate(() => scrollTo(0, 0));
+    await sc.page.waitForTimeout(500);
+    facts.phoneMenu = await sc.page.evaluate(openMenuButton);
+    await sc.page.waitForTimeout(900);
+    if (facts.phoneMenu) await shot(sc.page, 'menu-phone-open.png');
   } finally { await sc.context.close().catch(() => undefined); }
 }
 

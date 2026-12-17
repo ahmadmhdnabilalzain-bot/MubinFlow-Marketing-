@@ -3,7 +3,8 @@
 // gives it in fils and a missing or zero price is refused `no-price`.
 // Our API cost is still worked out, to show the margin and flag a cost
 // above half the price. Removed pieces are credited at the price they
-// were quoted; the result is the signed amount owed or credited.
+// were quoted, never beyond the price: the result is an amount owed,
+// never money paid back (LEDGER 4no).
 import type { MarketingRate } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
@@ -46,6 +47,11 @@ export function marketingChangeOrderPrice(i: MarketingChangeOrderInput):
   }
   const cost = marketingPiecesCost(i.pieces ?? [], i.rate);
   if (!cost.ok) return cost;
+  if (credit > added) {
+    return marketingRefuse("bad-credit",
+      "A change order never pays money back: the credit is not above "
+      + "the price (LEDGER 4no).");
+  }
   const netFils = added - credit;
   return { ok: true, addedFils: added, creditFils: credit, netFils,
     net: marketingSignedMoney(netFils)!, costFils: cost.fils,

@@ -19,14 +19,9 @@ async function paid() {
 }
 
 describe("a card number in text is never stored", () => {
-  it.each(ATTACKS)("refuses %s in a refund reason, a provider, a top-up",
+  it.each(ATTACKS)("refuses %s in a provider, a top-up",
     async (bad) => {
       const { r, charge, cardRef } = await paid();
-      const refund = await r.billing.refund({ session: r.operator,
-        client: r.client, charge: charge.id, amount: "10.00",
-        reason: bad, creditNote: "CN-1" });
-      expect(refund).toMatchObject({ ok: false,
-        code: "card-number-refused" });
       const cost = await r.meter.recordCost({ client: r.client,
         source: { type: "viewer", id: uid(9) }, provider: bad, cost: 1 });
       expect(cost).toMatchObject({ ok: false });

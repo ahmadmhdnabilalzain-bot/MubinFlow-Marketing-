@@ -12,12 +12,13 @@ const ALL = () => true;
 const has = (probs, needle) => assert.ok(
   probs.some((p) => p.includes(needle)), `${needle} in ${probs}`);
 const aspect = () => ({ pictures: ['a.webp'], notes: ['one', 'two'] });
+const page = (kind, url) => ({ label: kind, kind, url,
+  pictures: ['a.webp'] });
 const ref = () => ({
-  category: 'brand', captured: '2026-12-17', url: 'https://x.test',
-  mapKinds: { case: 4, pricing: 1 },
-  pages: { home: { url: 'https://x.test', pictures: ['a.webp'] },
-    case: { url: 'https://x.test/c', pictures: ['a.webp'] },
-    pricing: { url: 'https://x.test/p', pictures: ['a.webp'] } },
+  id: 'x.test', category: 'brand', date: '2026-12-17',
+  url: 'https://x.test', mapKinds: { case: 4, pricing: 1 },
+  pages: [page('home', 'https://x.test'), page('case', 'https://x.test/c'),
+    page('pricing', 'https://x.test/p')],
   aspects: Object.fromEntries(ASPECTS.map((n) => [n, aspect()])),
 });
 const mini = () => {
@@ -68,7 +69,7 @@ test('4nu motion needs a recording on disk', () => {
 
 test('4nv a page kind in the map must be captured or excused', () => {
   const r = mini();
-  delete r.pages.pricing;
+  r.pages = r.pages.filter((p) => p.kind !== 'pricing');
   has(probs(r), 'page kind pricing is in the map but not captured');
   r.missingKinds = { pricing: 'the page needs a sign-in' };
   assert.deepEqual(probs(r), []);
@@ -76,22 +77,22 @@ test('4nv a page kind in the map must be captured or excused', () => {
 
 test('4nv a reference without a home page fails unless excused', () => {
   const r = mini();
-  delete r.pages.home;
+  r.pages = r.pages.filter((p) => p.kind !== 'home');
   has(probs(r), 'no home page and no reason');
 });
 
 test('4ns notSeen needs a reason; owner pictures are allowed', () => {
-  const r = { category: 'brand', notSeen: ' ' };
+  const r = { category: 'brand', notSeen: { reason: ' ' } };
   has(probs(r), 'notSeen has no reason');
-  r.notSeen = 'behind a bot check';
+  r.notSeen = { reason: 'behind a bot check' };
   assert.deepEqual(probs(r), []);
   const o = mini();
-  o.pages.home.pictures = [{ path: 'o.webp', source: 'owner' }];
+  o.pages[0].pictures = [{ path: 'o.webp', source: 'owner' }];
   assert.deepEqual(probs(o), []);
 });
 
 test('4nu a reference in a wrong category fails', () => {
-  const ev = { references: { 'x.test': mini() } };
+  const ev = { entries: [mini()] };
   has(checkVisual(ev, [{ id: 'x.test', category: 'seo' }],
     loadAll().matrices, NOW, ALL), 'category brand, need seo');
 });
@@ -99,7 +100,7 @@ test('4nu a reference in a wrong category fails', () => {
 test('4ns a required reference without an entry fails', () => {
   const a = loadAll();
   const have = structuredClone(a);
-  delete have.ev.references.feedbird;
+  have.ev.entries = have.ev.entries.filter((e) => e.id !== 'feedbird');
   has(run(have, NOW), 'rival feedbird has no visual evidence');
 });
 
@@ -150,8 +151,7 @@ test('4ns a held looks row needs a picture that exists and a date', () => {
 
 test('4ns a notSeen reference can never be scored as beaten', () => {
   const a = pass();
-  const n = Object.entries(a.ev.references)
-    .find(([, r]) => r.notSeen !== undefined)[0];
+  const n = a.ev.entries.find((e) => e.notSeen).id;
   looks(a).beaten = [n];
   has(run(a, NOW), `beaten ${n} but not seen`);
   looks(a).beaten = ['nobody.example'];

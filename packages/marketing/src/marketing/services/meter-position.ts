@@ -23,7 +23,7 @@ export type MarketingPosition = {
   owed: string; left: string; costToDate: string;
 };
 
-/** Budget charged less refunds, spent, reserved, owed to the client
+/** Budget charged (nothing is given back), spent, reserved, owed to the client
  * for dropped pieces, and left, for a month. */
 export async function marketingPositionOf(
   p: MarketingMeterPorts, input: unknown,
@@ -50,7 +50,7 @@ export async function marketingPositionOf(
   const view = marketingMonthPosition({
     charges: charges.records.map((r) => r.record)
       .filter((x) => paid.has(x.id)).map((x) => ({ amount: x.amount,
-        state: x.state, refunds: x.refunds.map((f) => f.amount) })),
+        state: x.state })),
     ...classify(pieces.records.map((r) => r.record), settled, accepted) });
   if (!view.ok) return marketingRefuse("bad-amount", view.message);
   const cost = marketingSumMoney(costs.records.map((r) => r.record.costAed));

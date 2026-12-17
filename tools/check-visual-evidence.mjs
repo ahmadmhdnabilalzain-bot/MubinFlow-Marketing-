@@ -27,10 +27,32 @@ export const loadAll = () => ({
   },
 });
 
+/** Rival pictures are never committed (4mg): a picture counts as held
+ * when it is on disk or listed with its sha256 in a lab manifest. */
+export function hashedPictures(root = 'lab') {
+  const held = new Set();
+  for (const d of fs.readdirSync(root)) {
+    const dir = `${root}/${d}`;
+    if (!fs.statSync(dir).isDirectory()) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith('.sha256')) continue;
+      for (const l of fs.readFileSync(`${dir}/${f}`, 'utf8').split('\n')) {
+        const m = /^[0-9a-f]{64}\s+(\S+)$/.exec(l.trim());
+        if (m) held.add(m[1]);
+      }
+    }
+  }
+  return held;
+}
+
+const HELD = hashedPictures();
+/** The entry of a reference, by id. */
+export const entryOf = (a, id) => a.ev.entries.find((e) => e.id === id);
+
 export const required = (a) => requiredRefs(a.rivals, a.floor, a.named);
 
 export function run(a = loadAll(), now = Date.now(),
-  exists = (p) => fs.existsSync(p)) {
+  exists = (p) => fs.existsSync(p) || HELD.has(p)) {
   return [...checkVisual(a.ev, required(a), a.matrices, now, exists),
     ...unflaggedLooks(a.matrices)];
 }
@@ -38,8 +60,8 @@ export function run(a = loadAll(), now = Date.now(),
 if (import.meta.url === `file://${process.argv[1]}`) {
   const a = loadAll();
   const problems = run(a);
-  const refs = Object.values(a.ev.references);
-  const seen = refs.filter((r) => r.notSeen === undefined).length;
+  const refs = a.ev.entries;
+  const seen = refs.filter((r) => !r.notSeen).length;
   console.log(`visual evidence: ${refs.length} references, ${seen} `
     + `seen, ${refs.length - seen} notSeen`);
   for (const p of problems) console.error(`  ${p}`);

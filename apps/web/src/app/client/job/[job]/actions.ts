@@ -34,3 +34,9 @@ export const payChange = async (f: FormData) =>
   act(String(f.get("job")), "payChange", f);
 export const startChange = async (f: FormData) =>
   act(String(f.get("job")), "startChange", f);
+export const keepLogin = async (f: FormData) =>
+  act(String(f.get("job")), "keepLogin", f);
+export const startAssisted = async (f: FormData) =>
+  act(String(f.get("job")), "startAssisted", f);
+export const sendCode = async (f: FormData) =>
+  act(String(f.get("job")), "sendCode", f);

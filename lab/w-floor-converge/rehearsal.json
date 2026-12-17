@@ -1,0 +1,23 @@
+{
+ "inputsHash": "c4762cfaaf9c2cca38e557415d1831aa963459731249980c2f5f6347e9299cba",
+ "at": "2026-12-17T15:43:07.136Z",
+ "rehearsal": {
+  "steps": [
+   "a slip of shape is repaired and a silent call holds the run",
+   "answered parts are kept",
+   "every writer answer is limited to end before a call's time",
+   "the run resumes, a checker slip is repaired and a refusal goes back as a revision",
+   "a patch over a sector's limit is repaired",
+   "kept parts are not asked again",
+   "kept checker answers are not asked again",
+   "a site the checker does not accept is pruned and the guideline is filed with the rest",
+   "one round back was used",
+   "the filed set matches the study",
+   "the filed set is read back for a sector"
+  ],
+  "writerCalls": 19,
+  "checkerCalls": 4,
+  "repairs": 3,
+  "worstUsd": 27.976798000000002
+ }
+}

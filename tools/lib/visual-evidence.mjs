@@ -50,7 +50,11 @@ export function matrixRows({ brandM, socialM, seoM }) {
 export function checkVisual(ev, required, matrices, now = Date.now(),
   exists = (p) => fs.existsSync(p)) {
   const out = [];
-  const refs = ev.references ?? {};
+  const refs = {};
+  for (const e of ev.entries ?? []) {
+    if (refs[e.id]) out.push(`visual evidence ${e.id} twice`);
+    refs[e.id] = e;
+  }
   for (const { id, category } of required) {
     const r = refs[id];
     if (!r) { out.push(`rival ${id} has no visual evidence`); continue; }
