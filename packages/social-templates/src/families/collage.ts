@@ -11,16 +11,16 @@ const css = `
   padding:52px 52px 0;align-items:center;justify-content:space-between}
 .fam-collage .chip{display:inline-flex;gap:10px;align-items:center;
   background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);
-  backdrop-filter:blur(18px);color:#fff;font:700 24px var(--fb);
+  backdrop-filter:blur(18px);color:#fff;font:700 28px var(--fb);
   letter-spacing:.14em;text-transform:uppercase;padding:14px 24px;
   border-radius:999px}
-.fam-collage .chip .wm{font-size:26px;letter-spacing:0;text-transform:none}
+.fam-collage .chip .wm{font-size:28px;letter-spacing:0;text-transform:none}
 .fam-collage .glass{position:relative;margin:auto 40px 40px;
   background:rgba(14,14,18,.46);backdrop-filter:blur(26px) saturate(1.3);
   border:1.5px solid rgba(255,255,255,.35);border-radius:44px;
   padding:48px 52px}
 .fam-collage .glass h1{color:#fff}
-.fam-collage .b{font:500 29px/1.45 var(--fb);color:rgba(255,255,255,.92);
+.fam-collage .b{font:500 33px/1.45 var(--fb);color:rgba(255,255,255,.92);
   margin-top:16px}
 .fam-collage .go{display:flex;justify-content:space-between;
   align-items:center;margin-top:30px}
@@ -92,9 +92,9 @@ data-if="body">{body}</p><div class="go"><span class="btn" data-if="cta">
 export const COLLAGE: FamilyDef = { id: "collage", sector: "retail",
   look: "full-bleed picture, frosted chips and card", latin: "bricolage",
   arabic: "kufi", css,
-  boxes: { post: { w: 880, lines: 3, max: 90, min: 52 },
-    cover: { w: 880, lines: 3, max: 110, min: 58 },
-    inner: { w: 950, lines: 3, max: 84, min: 50 },
-    closing: { w: 900, lines: 4, max: 140, min: 60 },
-    story: { w: 880, lines: 4, max: 100, min: 56 } },
+  boxes: { post: { w: 880, lines: 3, max: 112, min: 52 },
+    cover: { w: 880, lines: 3, max: 138, min: 58 },
+    inner: { w: 950, lines: 3, max: 104, min: 50 },
+    closing: { w: 900, lines: 4, max: 156, min: 60 },
+    story: { w: 880, lines: 4, max: 124, min: 56 } },
   html: { post, cover, inner, closing, story } };

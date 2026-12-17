@@ -11,7 +11,7 @@ const css = `
 .fam-blueprint .s{background-color:var(--i);color:var(--g);padding:56px;
   background-image:${GRID.replace(/\n/g, "")};background-size:54px 54px}
 .fam-blueprint h1{letter-spacing:-.02em;text-transform:uppercase}
-.fam-blueprint .mono{font:500 22px var(--fb);letter-spacing:.14em;
+.fam-blueprint .mono{font:500 28px var(--fb);letter-spacing:.14em;
   text-transform:uppercase;font-variant-numeric:tabular-nums}
 .fam-blueprint .k{color:var(--a)}
 .fam-blueprint .wm{color:var(--g);font-size:30px;letter-spacing:.02em}
@@ -37,7 +37,7 @@ const css = `
   gap:0 30px;border-top:2px solid var(--g);margin-top:84px}
 .fam-blueprint .spec div{padding:14px 0;border-bottom:1px solid
   rgba(255,255,255,.35)}
-.fam-blueprint .b{font:400 28px/1.45 var(--fb);opacity:.85;margin-top:14px}
+.fam-blueprint .b{font:400 33px/1.45 var(--fb);opacity:.85;margin-top:14px}
 .fam-blueprint .stat{font:700 90px/1 var(--fd);color:var(--a)}
 .fam-blueprint .cv{display:flex}
 .fam-blueprint .cv .marks{margin:44px 26px 70px}
@@ -85,9 +85,9 @@ margin-top:56px">{headline}</h1><p class="b" data-fit data-if="body">{body}
 export const BLUEPRINT: FamilyDef = { id: "blueprint",
   sector: "property", look: "dark drawing sheet, crop marks, spec table",
   latin: "roboto", arabic: "kufi", em: 0.62, css,
-  boxes: { post: { w: 950, lines: 2, max: 84, min: 48 },
-    cover: { w: 950, lines: 3, max: 92, min: 50 },
-    inner: { w: 950, lines: 3, max: 88, min: 50 },
-    closing: { w: 950, lines: 4, max: 140, min: 58 },
-    story: { w: 950, lines: 3, max: 88, min: 50 } },
+  boxes: { post: { w: 950, lines: 2, max: 104, min: 48 },
+    cover: { w: 950, lines: 3, max: 116, min: 50 },
+    inner: { w: 950, lines: 3, max: 110, min: 50 },
+    closing: { w: 950, lines: 4, max: 156, min: 58 },
+    story: { w: 950, lines: 3, max: 110, min: 50 } },
   html: { post, cover, inner, closing, story } };

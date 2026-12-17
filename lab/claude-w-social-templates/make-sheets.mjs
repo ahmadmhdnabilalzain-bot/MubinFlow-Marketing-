@@ -11,7 +11,7 @@ import { marketingFamiliesOf } from
   "../../packages/social-templates/src/index.ts";
 
 const [live, shots] = process.argv.slice(2);
-const EV = path.resolve("../w-visual-evidence/shots");
+const EV = process.env.EV ?? path.resolve("../w-visual-evidence/shots");
 fs.mkdirSync(shots, { recursive: true });
 const ff = (args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y",
   ...args]);

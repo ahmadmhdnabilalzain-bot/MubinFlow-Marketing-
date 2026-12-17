@@ -13,13 +13,13 @@ const css = `
   z-index:2;display:flex;gap:16px;align-items:center;background:var(--g);
   color:var(--i);padding:14px 26px;border-radius:999px}
 .fam-panel .k{position:absolute;top:50px;inset-inline-end:56px;z-index:2;
-  background:var(--a);color:var(--ai);font:800 24px var(--fb);
+  background:var(--a);color:var(--ai);font:800 28px var(--fb);
   letter-spacing:.12em;text-transform:uppercase;padding:16px 26px;
   border-radius:12px}
 .fam-panel .txt{flex:1;margin-top:-6px;position:relative;z-index:3;
   padding:0 64px 56px;display:flex;flex-direction:column}
 .fam-panel h1{letter-spacing:-.02em}
-.fam-panel .b{font:400 29px/1.45 var(--fb);color:var(--is);margin-top:16px}
+.fam-panel .b{font:400 33px/1.45 var(--fb);color:var(--is);margin-top:16px}
 .fam-panel .btn{background:var(--a);color:var(--ai);align-self:flex-start;
   padding:24px 44px;border-radius:14px;font:800 32px var(--fb);
   display:inline-flex;gap:14px;margin-top:26px}
@@ -74,9 +74,9 @@ data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
 export const PANEL: FamilyDef = { id: "panel", sector: "professional",
   look: "slanted picture over a solid panel",
   latin: "bricolage", arabic: "kufi", css,
-  boxes: { post: { w: 950, lines: 3, max: 84, min: 50 },
-    cover: { w: 900, lines: 3, max: 104, min: 56 },
-    inner: { w: 950, lines: 3, max: 80, min: 48 },
-    closing: { w: 920, lines: 4, max: 134, min: 58 },
-    story: { w: 950, lines: 3, max: 90, min: 54 } },
+  boxes: { post: { w: 950, lines: 3, max: 104, min: 50 },
+    cover: { w: 900, lines: 3, max: 130, min: 56 },
+    inner: { w: 950, lines: 3, max: 100, min: 48 },
+    closing: { w: 920, lines: 4, max: 150, min: 58 },
+    story: { w: 950, lines: 3, max: 112, min: 54 } },
   html: { post, cover, inner, closing, story } };

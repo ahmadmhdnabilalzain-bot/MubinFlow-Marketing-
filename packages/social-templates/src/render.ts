@@ -9,7 +9,10 @@ import { MARKETING_SHAPES, type FamilyDef, type Rendered, type SlideInput }
 /** What must hold in every slide: text stays 24 px inside the edge,
  * text blocks never overlap, a headline does not outgrow its box, and
  * a story keeps its words out of the bands the app covers (250 px at
- * the top, 340 at the bottom). Pictures and marked bleeds are exempt. */
+ * the top, 340 at the bottom), and no text is set under 26 px (body
+ * copy under 30), the least a phone screen reads, and every word is
+ * on top, not hidden under a picture or a scrim. Pictures and marked
+ * bleeds are exempt. */
 const AUDIT = `(() => {
   const out = [], M = 24;
   const W = innerWidth, H = document.documentElement.clientHeight;
@@ -25,8 +28,27 @@ const AUDIT = `(() => {
     if (r.left < M || r.right > W - M || r.top < M || r.bottom > H - M) {
       out.push(name(e) + " leaves the slide");
     }
+    const t = document.elementFromPoint(Math.min(W - 1, Math.max(0,
+      (r.left + r.right) / 2)), Math.min(H - 1, Math.max(0,
+      (r.top + r.bottom) / 2)));
+    if (t && !e.contains(t)) out.push(name(e) + " is hidden under " + name(t));
+    const fs = parseFloat(getComputedStyle(e).fontSize);
+    if (fs < 26) out.push(name(e) + " is set at " + Math.round(fs) + " px");
+    if (e.classList.contains("b") && fs < 30) {
+      out.push(name(e) + " (body) is set at " + Math.round(fs) + " px");
+    }
     if (story && !e.closest(".bleed") && (r.top < 244 || r.bottom > H - 334)) {
       out.push(name(e) + " is inside the story's covered bands");
+    }
+  }
+  const box = (e) => e.getBoundingClientRect();
+  for (let i = 0; i < leaves.length; i++) for (let j = i + 1;
+    j < leaves.length; j++) {
+    const a = box(leaves[i]), b = box(leaves[j]);
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (w > 6 && h > 6) {
+      out.push(name(leaves[i]) + " overlaps " + name(leaves[j]));
     }
   }
   const fit = [...document.querySelectorAll("[data-fit]")];

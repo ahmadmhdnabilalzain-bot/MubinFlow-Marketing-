@@ -8,32 +8,33 @@ const css = `
 .fam-ledger h1{letter-spacing:-.03em}
 .fam-ledger .rule{border-top:2px solid var(--i);padding-top:16px;
   display:flex;justify-content:space-between;align-items:baseline;
-  font:600 22px var(--fb);letter-spacing:.12em;text-transform:uppercase}
+  font:600 28px var(--fb);letter-spacing:.12em;text-transform:uppercase}
 .fam-ledger .rule .sq{display:inline-block;width:18px;height:18px;
   background:var(--a);margin-inline-end:14px}
 .fam-ledger .wm{font-size:30px;letter-spacing:-.02em}
-.fam-ledger .k{color:var(--as);font:700 24px var(--fb);
+.fam-ledger .k{display:block;color:var(--as);font:700 28px var(--fb);
   letter-spacing:.16em;text-transform:uppercase}
 .fam-ledger .body{flex:1;display:grid;grid-template-columns:1.15fr .85fr;
   gap:40px;padding-top:36px;min-height:0}
 .fam-ledger .col{display:flex;flex-direction:column;min-height:0}
 .fam-ledger .fig{position:relative;min-height:0;flex:1}
 .fam-ledger .fig .ph{position:absolute;inset:0}
-.fam-ledger .cap{font:600 20px var(--fb);letter-spacing:.14em;
+.fam-ledger .cap{font:600 28px var(--fb);letter-spacing:.14em;
   text-transform:uppercase;color:var(--is);padding-top:12px;
   border-top:1px solid var(--is);margin-top:12px}
-.fam-ledger .b{font:400 28px/1.45 var(--fb);color:var(--is);margin-top:20px}
+.fam-ledger .b{font:400 33px/1.45 var(--fb);color:var(--is);margin-top:20px}
 .fam-ledger .stat{font:700 120px/1 var(--fd);color:var(--a);
   letter-spacing:-.04em;margin-top:auto}
-.fam-ledger .num{font:600 300px/.8 var(--fd);color:var(--a);
+.fam-ledger .num{display:block;margin-top:44px;font:600 190px/230px var(--fd);
+  color:var(--a);
   letter-spacing:-.06em}
 .fam-ledger .foot{border-top:2px solid var(--i);padding-top:16px;
-  display:flex;justify-content:space-between;font:600 22px var(--fb);
+  display:flex;justify-content:space-between;font:600 28px var(--fb);
   letter-spacing:.12em;text-transform:uppercase;margin-top:30px}
 .fam-ledger .cv{background:var(--i);color:var(--g)}
 .fam-ledger .cv .rule,.fam-ledger .cv .foot{border-color:var(--g)}
 .fam-ledger .cv .wm,.fam-ledger .cv .k{color:var(--g)}
-.fam-ledger .cv .fig{flex:none;height:34%}
+.fam-ledger .cv .fig{flex:none;height:28%}
 .fam-ledger .end{background:var(--a);color:var(--ai)}
 .fam-ledger .end .rule,.fam-ledger .end .foot{border-color:var(--ai)}
 .fam-ledger .end .k,.fam-ledger .end .b,.fam-ledger .end .wm{color:var(--ai)}
@@ -41,6 +42,8 @@ const css = `
 .fam-ledger .btn{background:var(--ai);color:var(--a);padding:24px 44px;
   font:700 34px var(--fb);display:inline-flex;gap:14px;
   align-self:flex-start;margin-top:34px}
+.shape-1x1.fam-ledger h1{font-size:min(var(--hs),84px)}
+.shape-1x1.fam-ledger .stat{font-size:84px}
 .fam-ledger .story{padding:250px 56px 340px}
 .fam-ledger.f2 .story{background:var(--i);color:var(--g)}
 .fam-ledger.f2 .story .rule,.fam-ledger.f2 .story .foot{border-color:var(--g)}
@@ -91,9 +94,9 @@ style="{bg}"></div></div><p class="b" data-fit data-if="body">{body}</p>
 export const LEDGER: FamilyDef = { id: "ledger", sector: "professional",
   look: "Swiss grid, hairline rules, numbered figures", latin: "bricolage",
   arabic: "kufi", css,
-  boxes: { post: { w: 560, lines: 5, max: 104, min: 46 },
-    cover: { w: 960, lines: 3, max: 132, min: 60 },
-    inner: { w: 560, lines: 5, max: 92, min: 42 },
-    closing: { w: 960, lines: 3, max: 156, min: 60 },
-    story: { w: 960, lines: 3, max: 104, min: 56 } },
+  boxes: { post: { w: 560, lines: 5, max: 130, min: 46 },
+    cover: { w: 960, lines: 3, max: 120, min: 60 },
+    inner: { w: 560, lines: 5, max: 116, min: 42 },
+    closing: { w: 960, lines: 3, max: 174, min: 60 },
+    story: { w: 960, lines: 3, max: 130, min: 56 } },
   html: { post, cover, inner, closing, story } };

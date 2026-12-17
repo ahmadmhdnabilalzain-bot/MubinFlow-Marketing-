@@ -7,7 +7,7 @@ const css = `
 .fam-poster .s{background:var(--a);color:var(--ai);padding:56px}
 .fam-poster h1{text-transform:uppercase;letter-spacing:-.035em}
 .fam-poster .k{display:inline-block;background:var(--ai);color:var(--a);
-  font:800 24px var(--fb);letter-spacing:.14em;text-transform:uppercase;
+  font:800 28px var(--fb);letter-spacing:.14em;text-transform:uppercase;
   padding:12px 20px;align-self:flex-start}
 .fam-poster .wm{color:var(--ai);font-size:34px;
   text-transform:uppercase;letter-spacing:-.01em}
@@ -21,7 +21,7 @@ const css = `
   border:6px solid var(--ai)}
 .fam-poster .cut .ph{position:absolute;inset:0}
 .fam-poster .burst{position:absolute;z-index:3;inset-inline-end:2%;
-  bottom:24%;width:200px;height:200px;background:var(--ai);color:var(--a);
+  bottom:5%;width:200px;height:200px;background:var(--ai);color:var(--a);
   display:flex;align-items:center;justify-content:center;text-align:center;
   font:800 44px/1 var(--fd);padding:20px;transform:rotate(-8deg);
   clip-path:polygon(50% 0,61% 12%,76% 6%,80% 21%,95% 25%,90% 40%,
@@ -29,7 +29,7 @@ const css = `
   24% 94%,20% 79%,5% 75%,10% 60%,0 50%,10% 40%,5% 25%,20% 21%,24% 6%,
   39% 12%)}
 .fam-poster .burst:empty{display:none}
-.fam-poster .b{font:600 28px/1.35 var(--fb);margin:18px 0 0}
+.fam-poster .b{font:600 33px/1.35 var(--fb);margin:18px 0 0}
 .fam-poster .foot{display:flex;justify-content:space-between;
   align-items:center;padding-top:26px;font:800 28px var(--fb)}
 .fam-poster .arrowc{width:84px;height:84px;border-radius:50%;
@@ -102,6 +102,6 @@ export const POSTER: FamilyDef = { id: "poster", sector: "retail",
   boxes: { post: { w: 960, lines: 3, max: 150, min: 70 },
     cover: { w: 960, lines: 3, max: 168, min: 76 },
     inner: { w: 960, lines: 3, max: 140, min: 66 },
-    closing: { w: 960, lines: 4, max: 150, min: 70 },
+    closing: { w: 960, lines: 4, max: 168, min: 70 },
     story: { w: 960, lines: 3, max: 150, min: 70 } },
   html: { post, cover, inner, closing, story } };

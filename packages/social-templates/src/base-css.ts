@@ -19,11 +19,13 @@ h1,h2{font-family:var(--fd);font-size:var(--hs);font-weight:var(--hw,700);
   line-height:var(--lh,1.06);letter-spacing:var(--hls,0);
   text-wrap:balance}
 p{text-wrap:pretty}
-.ph{background-size:cover;background-position:center;position:relative}
+.ph{background-size:cover;background-position:center;position:relative;
+  filter:contrast(1.05) saturate(1.07)}
 .ic{width:1em;height:1em;flex:none}
 [dir=rtl] .dir{transform:scaleX(-1)}
 [dir=rtl] *{letter-spacing:0!important;text-transform:none!important}
-[dir=rtl] h1,[dir=rtl] h2{line-height:1.28;font-style:normal!important}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.28;padding-block:.12em;
+  font-style:normal!important}
 [dir=rtl] p{line-height:1.7}
 .grain::after{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:${NOISE};opacity:var(--grain,.16);
@@ -31,7 +33,7 @@ p{text-wrap:pretty}
 .scrim-b{position:absolute;inset:0;background:linear-gradient(to top,
   rgba(9,9,12,.86) 0,rgba(9,9,12,.55) 38%,rgba(9,9,12,0) 68%)}
 .scrim-t{position:absolute;inset:0;background:linear-gradient(to bottom,
-  rgba(9,9,12,.7) 0,rgba(9,9,12,0) 45%)}
+  rgba(9,9,12,.8) 0,rgba(9,9,12,0) 48%)}
 .wm{font-family:var(--fd);font-weight:800;font-size:34px;
   letter-spacing:var(--wls,0)}
 .logo{display:inline-flex;height:52px;align-items:center}

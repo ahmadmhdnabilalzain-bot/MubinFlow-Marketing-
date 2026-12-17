@@ -23,10 +23,10 @@ const css = `
 [dir=rtl] .fam-billboard .band{
   clip-path:polygon(0 0,100% 14%,100% 100%,0 100%)}
 .fam-billboard .band h1{color:var(--ai)}
-.fam-billboard .b{font:600 29px/1.4 var(--fb);margin-top:16px;
+.fam-billboard .b{font:600 33px/1.4 var(--fb);margin-top:16px;
   color:var(--ai)}
 .fam-billboard .disc{position:absolute;z-index:3;inset-inline-end:48px;
-  bottom:300px;width:230px;height:230px;border-radius:50%;
+  top:160px;width:230px;height:230px;border-radius:50%;
   background:var(--i);color:#fff;display:flex;align-items:center;
   justify-content:center;text-align:center;font:800 46px/1.05 var(--fd);
   border:8px solid #fff;padding:20px;transform:rotate(-8deg)}
@@ -48,7 +48,7 @@ const css = `
 .fam-billboard .story .rib{top:250px}
 .fam-billboard .story .logo,.fam-billboard .story .wmw{top:254px}
 .fam-billboard .story .band{padding-bottom:400px}
-.fam-billboard .story .disc{bottom:620px}
+.fam-billboard .story .disc{top:400px}
 `;
 
 const post = `<div class="s"><div class="full" style="{bg}"></div>
@@ -65,8 +65,8 @@ const cover = `<div class="s"><div class="full" style="{bg}"></div>
 
 const inner = `<div class="s lt"><div class="tp"><div class="full"
 style="{bg}"></div><span class="rib bleed">{pair}</span><span
-class="wmw">{brand}</span></div><span class="disc" style="bottom:auto;
-top:44%">{stat}</span><div class="band"><h1 data-fit>{headline}</h1>
+class="wmw">{brand}</span></div><span class="disc">{stat}</span>
+<div class="band"><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p></div></div>`;
 
 const closing = `<div class="s end grain">{brand}<span class="rib bleed"
@@ -86,9 +86,9 @@ data-if="body">{body}</p><span class="btn" data-if="cta">{cta}{icon:arrow}
 export const BILLBOARD: FamilyDef = { id: "billboard",
   sector: "property", look: "full-bleed picture, slanted colour band",
   latin: "bricolage", arabic: "kufi", em: 0.66, css,
-  boxes: { post: { w: 960, lines: 2, max: 100, min: 54 },
-    cover: { w: 960, lines: 3, max: 112, min: 58 },
-    inner: { w: 960, lines: 3, max: 92, min: 52 },
-    closing: { w: 920, lines: 4, max: 144, min: 60 },
-    story: { w: 960, lines: 3, max: 104, min: 56 } },
+  boxes: { post: { w: 960, lines: 2, max: 124, min: 54 },
+    cover: { w: 960, lines: 3, max: 140, min: 58 },
+    inner: { w: 960, lines: 3, max: 116, min: 52 },
+    closing: { w: 920, lines: 4, max: 162, min: 60 },
+    story: { w: 960, lines: 3, max: 130, min: 56 } },
   html: { post, cover, inner, closing, story } };

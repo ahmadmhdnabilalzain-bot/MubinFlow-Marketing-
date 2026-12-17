@@ -92,3 +92,21 @@ AssertionError: expected 45 to be less than 14
       Tests  1 failed | 2 skipped (3)
 --- fault removed
       Tests  1 passed | 2 skipped (3)
+== no text under 26 px
+--- fault planted in packages/social-templates/src/render.ts
+ FAIL  tests/render.test.ts > the guards catch real faults > finds text set too small for a phone
+      Tests  1 failed | 13 skipped (14)
+--- fault removed
+      Tests  1 passed | 13 skipped (14)
+== words never hidden under a picture
+--- fault planted in packages/social-templates/src/render.ts
+ FAIL  tests/render.test.ts > the guards catch real faults > finds words hidden under a picture or a scrim
+      Tests  1 failed | 13 skipped (14)
+--- fault removed
+      Tests  1 passed | 13 skipped (14)
+== any two words never overlap
+--- fault planted in packages/social-templates/src/render.ts
+ FAIL  tests/render.test.ts > the guards catch real faults > finds two words laid over each other (any text)
+      Tests  1 failed | 13 skipped (14)
+--- fault removed
+      Tests  1 passed | 13 skipped (14)

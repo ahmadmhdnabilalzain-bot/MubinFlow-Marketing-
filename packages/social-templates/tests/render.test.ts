@@ -140,6 +140,26 @@ describe("the guards catch real faults", () => {
       style="position:absolute;left:60px;top:330px">{kicker}</p></div>`);
     expect((await run(input(), fam)).overflow.join()).toMatch(/overlaps/);
   });
+  it("finds words hidden under a picture or a scrim", async () => {
+    const fam = withHtml("post", `<div class="s"><p style="margin:300px 60px">
+      {headline}</p><div class="ph" style="position:absolute;inset:0;
+      {bg}"></div></div>`);
+    expect((await run(input(), fam)).overflow.join())
+      .toMatch(/is hidden under/);
+  });
+  it("finds text set too small for a phone", async () => {
+    const fam = withHtml("post", `<div class="s"><p style="margin:300px 60px;
+      font-size:18px">{headline}</p></div>`);
+    expect((await run(input(), fam)).overflow.join())
+      .toMatch(/is set at 18 px/);
+  });
+  it("finds two words laid over each other (any text)", async () => {
+    const fam = withHtml("post", `<div class="s"><p style="position:absolute;
+      left:60px;top:300px;font-size:60px">{headline}</p><span style="
+      position:absolute;left:80px;top:310px;font-size:40px">{kicker}</span>
+      </div>`);
+    expect((await run(input(), fam)).overflow.join()).toMatch(/overlaps/);
+  });
   it("stops a set whose slide spills, naming the slide", async () => {
     const copy = { headline: "Antidisestablishmentarianism".repeat(2) };
     await expect(renderSet({ kind: "post", shape: "4:5", lang: "en",

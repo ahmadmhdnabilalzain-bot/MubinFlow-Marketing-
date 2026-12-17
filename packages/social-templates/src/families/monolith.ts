@@ -14,15 +14,16 @@ const css = `
 .fam-monolith .col{flex:1;display:flex;flex-direction:column;
   padding:60px 56px 56px 52px;min-width:0}
 [dir=rtl] .fam-monolith .col{padding:60px 52px 56px 56px}
-.fam-monolith .big{font:800 260px/.82 var(--fd);color:var(--a);
+.fam-monolith .big{display:block;font:800 230px/210px var(--fd);
+  color:var(--a);
   letter-spacing:-.07em}
-.fam-monolith .k{font:700 22px var(--fb);letter-spacing:.2em;
+.fam-monolith .k{display:block;font:700 28px var(--fb);letter-spacing:.2em;
   text-transform:uppercase;color:var(--a)}
 .fam-monolith .wm{color:var(--g);font-size:30px}
-.fam-monolith .b{font:400 27px/1.45 var(--fb);opacity:.82;margin-top:20px}
+.fam-monolith .b{font:400 33px/1.45 var(--fb);opacity:.82;margin-top:20px}
 .fam-monolith .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
 .fam-monolith .chip{border:2px solid var(--g);padding:12px 22px;
-  border-radius:999px;font:700 24px var(--fb)}
+  border-radius:999px;font:700 28px var(--fb)}
 .fam-monolith .chip.on{background:var(--a);border-color:var(--a);
   color:var(--ai)}
 .fam-monolith .btn{background:var(--a);color:var(--ai);padding:24px 38px;
@@ -82,9 +83,9 @@ style="margin-top:30px"><span class="chip on" data-if="stat">{stat}</span>
 export const MONOLITH: FamilyDef = { id: "monolith", sector: "property",
   look: "tall picture strip, heavy numerals, figure chips",
   latin: "bricolage", arabic: "kufi", css,
-  boxes: { post: { w: 560, lines: 4, max: 76, min: 42 },
-    cover: { w: 900, lines: 4, max: 112, min: 56 },
-    inner: { w: 560, lines: 4, max: 70, min: 40 },
-    closing: { w: 920, lines: 4, max: 150, min: 60 },
-    story: { w: 960, lines: 3, max: 92, min: 52 } },
+  boxes: { post: { w: 560, lines: 4, max: 96, min: 42 },
+    cover: { w: 900, lines: 4, max: 140, min: 56 },
+    inner: { w: 560, lines: 4, max: 88, min: 40 },
+    closing: { w: 920, lines: 4, max: 168, min: 60 },
+    story: { w: 960, lines: 3, max: 116, min: 52 } },
   html: { post, cover, inner, closing, story } };

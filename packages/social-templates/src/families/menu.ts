@@ -11,7 +11,7 @@ const css = `
   position:relative}
 .fam-menu h1{font-stretch:68%;text-transform:uppercase;
   letter-spacing:.04em;font-weight:600}
-.fam-menu .k{font:600 24px var(--fb);letter-spacing:.34em;
+.fam-menu .k{font:600 28px var(--fb);letter-spacing:.34em;
   text-transform:uppercase;color:var(--as)}
 .fam-menu .wm{font-size:30px;letter-spacing:.3em;text-transform:uppercase;
   font-stretch:75%;font-weight:600}
@@ -24,14 +24,14 @@ const css = `
 .fam-menu .band{flex:1;width:100%;border:2px solid var(--i);padding:10px;
   min-height:0}
 .fam-menu .band .ph{width:100%;height:100%}
-.fam-menu .b{font:400 29px/1.45 var(--fb);color:var(--is);max-width:800px}
+.fam-menu .b{font:400 33px/1.45 var(--fb);color:var(--is);max-width:800px}
 .fam-menu .leader{width:100%;display:flex;align-items:baseline;gap:14px;
   font:600 34px var(--fb)}
 .fam-menu .leader::after{content:"";order:1;flex:1;
   border-bottom:3px dotted var(--is)}
 .fam-menu .leader b{order:2;font:700 44px var(--fd);color:var(--as)}
 .fam-menu .cta{border:2px solid var(--i);padding:18px 40px;
-  letter-spacing:.18em;text-transform:uppercase;font-size:26px}
+  letter-spacing:.18em;text-transform:uppercase;font-size:28px}
 .fam-menu .full{position:absolute;inset:0;background-size:cover;
   background-position:center}
 .fam-menu.f1 .cv .frame{background:rgba(247,240,228,.0);border-color:#fff;
@@ -90,9 +90,9 @@ const story = `<div class="s grain story"><div class="frame">{brand}
 export const MENU: FamilyDef = { id: "menu", sector: "hospitality",
   look: "printed menu board, condensed capitals, double rules",
   latin: "roboto", arabic: "kufi", css,
-  boxes: { post: { w: 800, lines: 2, max: 108, min: 56 },
-    cover: { w: 800, lines: 3, max: 130, min: 64 },
-    inner: { w: 820, lines: 3, max: 96, min: 54 },
-    closing: { w: 820, lines: 3, max: 150, min: 60 },
-    story: { w: 820, lines: 3, max: 112, min: 60 } },
+  boxes: { post: { w: 800, lines: 2, max: 136, min: 56 },
+    cover: { w: 800, lines: 3, max: 162, min: 64 },
+    inner: { w: 820, lines: 3, max: 120, min: 54 },
+    closing: { w: 820, lines: 3, max: 168, min: 60 },
+    story: { w: 820, lines: 3, max: 140, min: 60 } },
   html: { post, cover, inner, closing, story } };

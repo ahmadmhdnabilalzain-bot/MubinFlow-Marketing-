@@ -46,3 +46,9 @@ plant "the picture is used" $ST/src/page.ts \
   's/^  if (photo) {/  if (false as boolean \&\& photo) {/' $ST tests/render.test.ts -t "supplied picture"
 plant "Arabic is set right to left (in the browser)" $ST/src/base-css.ts \
   's/^\[dir=rtl\] \*{letter-spacing:0!important;text-transform:none!important}$//' $ST tests/render.test.ts -t "right to left"
+plant "no text under 26 px" $ST/src/render.ts \
+  's/if (fs < 26) out.push/if (false) out.push/' $ST tests/render.test.ts -t "too small"
+plant "words never hidden under a picture" $ST/src/render.ts \
+  's/if (t \&\& !e.contains(t)) out.push/if (false) out.push/' $ST tests/render.test.ts -t "hidden under"
+plant "any two words never overlap" $ST/src/render.ts \
+  's/if (w > 6 \&\& h > 6) {/if (false) {/' $ST tests/render.test.ts -t "any text"

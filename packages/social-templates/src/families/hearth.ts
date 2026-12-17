@@ -5,7 +5,7 @@ import type { FamilyDef } from "../types";
 const css = `
 .fam-hearth{--grain:.22;--hw:600}
 .fam-hearth .s{background:var(--g)}
-.fam-hearth .k{font:700 24px/1 var(--fb);letter-spacing:.22em;
+.fam-hearth .k{font:700 28px/1 var(--fb);letter-spacing:.22em;
   text-transform:uppercase;color:var(--as)}
 .fam-hearth .wm{font-weight:600;font-size:38px;font-style:italic}
 .fam-hearth .top{display:flex;justify-content:space-between;
@@ -16,14 +16,14 @@ const css = `
   border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .fam-hearth .foot{padding:44px 64px 56px;text-align:center}
 .fam-hearth h1{font-variation-settings:"SOFT" 100,"opsz" 120}
-.fam-hearth .b{font-size:30px;line-height:1.45;color:var(--is);
+.fam-hearth .b{font-size:33px;line-height:1.45;color:var(--is);
   margin-top:18px}
 .fam-hearth .cover .plate,.fam-hearth .plate{position:absolute;left:0;
   right:0;bottom:0;background:var(--g);padding:90px 72px 60px;
   border-radius:520px 520px 0 0 / 120px 120px 0 0;text-align:center}
 .fam-hearth .plate .k{display:block;margin-bottom:18px}
 .fam-hearth .swipe{display:inline-flex;gap:10px;align-items:center;
-  margin-top:26px;font:700 24px var(--fb);letter-spacing:.2em;
+  margin-top:26px;font:700 28px var(--fb);letter-spacing:.2em;
   text-transform:uppercase;color:var(--as)}
 .fam-hearth .swipe .ic{font-size:30px}
 .fam-hearth .inner{padding:84px 64px 64px;flex:1;display:flex;
@@ -108,9 +108,9 @@ margin-bottom:34px"><span class="k" data-if="kicker">{kicker}</span>
 export const HEARTH: FamilyDef = { id: "hearth", sector: "hospitality",
   look: "warm paper, serif, arched window", latin: "fraunces",
   arabic: "kufi", css,
-  boxes: { post: { w: 950, lines: 3, max: 92, min: 52 },
-    cover: { w: 900, lines: 3, max: 104, min: 56 },
-    inner: { w: 950, lines: 3, max: 84, min: 50 },
-    closing: { w: 880, lines: 4, max: 120, min: 54 },
-    story: { w: 950, lines: 4, max: 118, min: 58 } },
+  boxes: { post: { w: 950, lines: 3, max: 116, min: 52 },
+    cover: { w: 900, lines: 3, max: 130, min: 56 },
+    inner: { w: 950, lines: 3, max: 104, min: 50 },
+    closing: { w: 880, lines: 4, max: 134, min: 54 },
+    story: { w: 950, lines: 4, max: 148, min: 58 } },
   html: { post, cover, inner, closing, story } };

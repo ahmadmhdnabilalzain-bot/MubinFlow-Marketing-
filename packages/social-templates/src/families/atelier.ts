@@ -10,11 +10,11 @@ const css = `
   opacity:.55;pointer-events:none}
 .fam-atelier h1{font-style:italic;letter-spacing:-.015em;
   font-variation-settings:"opsz" 144,"SOFT" 0}
-.fam-atelier .k{font:500 21px var(--fb);letter-spacing:.38em;
+.fam-atelier .k{display:block;font:500 28px var(--fb);letter-spacing:.38em;
   text-transform:uppercase;color:var(--as)}
-.fam-atelier .wm{font-weight:400;font-size:24px;letter-spacing:.34em;
+.fam-atelier .wm{font-weight:400;font-size:28px;letter-spacing:.34em;
   text-transform:uppercase;font-style:normal}
-.fam-atelier .vert{position:absolute;inset-inline-start:60px;top:0;
+.fam-atelier .vert{z-index:3;position:absolute;inset-inline-start:60px;top:0;
   bottom:0;display:flex;align-items:center;justify-content:center;
   writing-mode:vertical-rl;
   transform:rotate(180deg)}
@@ -29,22 +29,23 @@ const css = `
   -26px 36px;border:1px solid var(--a);z-index:0}
 .fam-atelier .txt{padding:44px 0 0 70px;position:relative;z-index:2}
 [dir=rtl] .fam-atelier .txt{padding:44px 70px 0 0}
-.fam-atelier .b{font:300 27px/1.55 var(--fb);color:var(--is);margin-top:16px}
-.fam-atelier .no{font:300 italic 150px/1 var(--fd);color:var(--a)}
+.fam-atelier .b{font:300 33px/1.55 var(--fb);color:var(--is);margin-top:16px}
+.fam-atelier .no{display:block;font:300 italic 150px/.9 var(--fd);
+  color:var(--a);margin-bottom:14px}
 .fam-atelier .cv{color:#fff}
 .fam-atelier .full{position:absolute;inset:0;background-size:cover;
   background-position:center}
 .fam-atelier .cv .k,.fam-atelier .cv .wm{color:#fff}
 .fam-atelier .cv .hair{border-color:#fff;opacity:.8}
-.fam-atelier .cv .low{margin-top:auto;padding:0 56px 70px}
-.fam-atelier .cv .rl{display:flex;justify-content:space-between;
-  padding:56px 56px 0}
+.fam-atelier .cv .low{margin-top:auto;padding:0 56px 70px;position:relative}
+.fam-atelier .cv .rl{display:flex;justify-content:space-between;gap:30px;
+  padding:56px 56px 0;position:relative}
 .fam-atelier .end{background:var(--i);color:var(--g);
   justify-content:center;align-items:center;text-align:center;gap:34px}
 .fam-atelier .end .hair{border-color:var(--g)}
 .fam-atelier .end .wm,.fam-atelier .end .b,.fam-atelier .end .k{
   color:var(--g)}
-.fam-atelier .link{font:500 25px var(--fb);letter-spacing:.3em;
+.fam-atelier .link{font:500 28px var(--fb);letter-spacing:.3em;
   text-transform:uppercase;border-bottom:1px solid currentColor;
   padding-bottom:10px;display:inline-flex;gap:14px;align-items:center}
 .fam-atelier .story{padding:250px 56px 340px}
@@ -83,7 +84,7 @@ const closing = `<div class="s end grain"><i class="hair"></i>{brand}
 <span class="k" data-if="handle">{handle}</span></div>`;
 
 const story = `<div class="s grain story"><i class="hair"></i>
-<div style="display:flex;justify-content:space-between"><span class="k"
+<div style="display:flex;justify-content:space-between;gap:30px"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div>
 <div class="pic"><div class="ph" style="{bg}"></div></div>
 <div style="padding-top:44px"><h1 data-fit>{headline}</h1>
@@ -94,9 +95,9 @@ data-if="kicker">{kicker}</span>{brand}</div>
 export const ATELIER: FamilyDef = { id: "atelier", sector: "retail",
   look: "quiet luxury, hairline frame, vertical wordmark, light italic",
   latin: "fraunces", arabic: "kufi", css,
-  boxes: { post: { w: 700, lines: 3, max: 76, min: 46 },
-    cover: { w: 900, lines: 3, max: 112, min: 58 },
-    inner: { w: 700, lines: 4, max: 70, min: 44 },
-    closing: { w: 800, lines: 3, max: 132, min: 56 },
-    story: { w: 900, lines: 3, max: 96, min: 54 } },
+  boxes: { post: { w: 700, lines: 3, max: 96, min: 46 },
+    cover: { w: 900, lines: 3, max: 140, min: 58 },
+    inner: { w: 700, lines: 4, max: 88, min: 44 },
+    closing: { w: 800, lines: 3, max: 148, min: 56 },
+    story: { w: 900, lines: 3, max: 120, min: 54 } },
   html: { post, cover, inner, closing, story } };
