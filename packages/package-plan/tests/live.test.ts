@@ -38,6 +38,15 @@ describe("live writer", () => {
     expect(keyFrom({ MARKETING_CLAUDE_API_KEY: "m" })).toBe("m");
   });
 
+  it("stays off, calling nothing, when only the shared key is set",
+    async () => {
+      const rec = recorded([good]);
+      const env = { ANTHROPIC_API_KEY: "shared", CLAUDE_API_KEY: "other" };
+      await expect(make(rec, keyFrom(env) ?? "").write(reel)).rejects
+        .toThrow(/off/);
+      expect(rec.sent).toHaveLength(0);
+    });
+
   it("sends the direction, the schema and the key header", async () => {
     const rec = recorded([good]);
     expect(await make(rec).write(reel)).toEqual(good);

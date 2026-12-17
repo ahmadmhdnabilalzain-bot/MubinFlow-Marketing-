@@ -132,12 +132,11 @@
   {
     "id": "4cz",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/benchmarks/routes/a1-named-real-people.md",
-      "HANDOVER.md"
-    ],
-    "fix": "see 4cq"
+      "tools/rules-u06.test.mjs: 4cz tests",
+      "docs/benchmarks/routes/README-gc1.md"
+    ]
   },
   {
     "id": "4da",
@@ -174,11 +173,10 @@
   {
     "id": "4dd",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/course-upgrade.md"
-    ],
-    "fix": "course-material leak check"
+      "tools/rules-u06.test.mjs: 4dd tests"
+    ]
   },
   {
     "id": "4de",
@@ -204,11 +202,11 @@
   {
     "id": "4dg",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u06.test.mjs: 4dg tests",
       "docs/briefs/build-in-code.md"
-    ],
-    "fix": "check tool to package map"
+    ]
   },
   {
     "id": "4dh",
@@ -222,11 +220,11 @@
   {
     "id": "4di",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md"
-    ],
-    "fix": "see 4cq"
+      "tools/rules-u06.test.mjs: 4di tests",
+      "docs/benchmarks/launch-gate.md"
+    ]
   },
   {
     "id": "4dj",
@@ -260,12 +258,11 @@
   {
     "id": "4dm",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/higgsfield/mcp-and-console.md",
-      "tools/landed-g1.test.mjs"
-    ],
-    "fix": "none"
+      "tools/landed-g1.test.mjs: 4dm tests",
+      "skills/higgsfield/mcp-and-console.md"
+    ]
   },
   {
     "id": "4dn",
@@ -290,33 +287,31 @@
   {
     "id": "4dp",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
+      "tools/landed-g1.test.mjs: 4dp tests",
       "docs/briefs/round-12.md"
-    ],
-    "fix": "none"
+    ]
   },
   {
     "id": "4dq",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/round-16.md",
-      "tools/landed-copywriter.test.mjs",
+      "tools/landed-copywriter.test.mjs: 4dq tests",
       "tools/landed-creative-director.test.mjs"
-    ],
-    "fix": "none"
+    ]
   },
   {
     "id": "4dr",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "tools/rules-u06.test.mjs: 4dr tests",
       "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
       "packages/marketing/tests/marketing/services/p19-consult.test.ts",
       "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
-    ],
-    "fix": "test standing rhythm"
+    ]
   },
   {
     "id": "4ds",
@@ -436,22 +431,20 @@
   {
     "id": "4ed",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/business-kit-designer/library",
+      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
       "skills/business-kit-designer/sources.md"
-    ],
-    "fix": "check no images in library"
+    ]
   },
   {
     "id": "4ee",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "skills/business-kit-designer/library",
+      "tools/rules-u06.test.mjs: 4ed, 4ee tests",
       "skills/business-kit-designer/sources.md"
-    ],
-    "fix": "see 4ed"
+    ]
   },
   {
     "id": "4ef",
@@ -474,31 +467,28 @@
   {
     "id": "4eg",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "packages/package-plan/tests/live.test.ts",
-      "HANDOVER.md"
-    ],
-    "fix": "none"
+      "tools/rules-u06.test.mjs: 4eg tests",
+      "packages/package-plan/tests/live.test.ts: off with only the shared key"
+    ]
   },
   {
     "id": "4eh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "docs/briefs/build-in-code.md"
-    ],
-    "fix": "none"
+      "tools/rules-u06.test.mjs: 4eh tests"
+    ]
   },
   {
     "id": "4ei",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "HANDOVER.md",
+      "tools/rules-u06.test.mjs: 4ei tests",
       "docs/link/mubinflow.md"
-    ],
-    "fix": "brand-change approval gate"
+    ]
   },
   {
     "id": "4ej",
