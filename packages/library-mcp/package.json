@@ -1,0 +1,28 @@
+{
+  "name": "@payroll/marketing-library-mcp",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "marketing-library-mcp": "./src/bin.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "serve": "tsx src/bin.ts",
+    "live": "tsx scripts/live-run.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@payroll/marketing-brand-kit": "workspace:*",
+    "@payroll/marketing-site-shaders": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.23.15"
+  }
+}
