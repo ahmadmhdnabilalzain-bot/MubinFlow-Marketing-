@@ -502,7 +502,7 @@
       "test: 4nm: a row a rival holds with no holder and no gap fails",
       "test: 4nm: a measured table older than 30 days fails"
     ],
-    "fix": "nine gaps open in org/social-matrix.json, each with a unit"
+    "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
   },
   {
     "id": "4nn",

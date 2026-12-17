@@ -11,7 +11,7 @@ const recorded: Writer = {
     const hook = `Stop: ${r.topic}`;
     const cover = "Safe cots, Dubai";
     if (r.kind === "picture") return { hook, cover, beats: [beat(0, "")] };
-    if (r.kind === "carousel") {
+    if (r.kind === "carousel" || r.kind === "story") {
       return { hook, cover, beats: Array.from({ length: r.slides! },
         (_, i) => beat(i, "")) };
     }
@@ -128,5 +128,32 @@ describe("Arabic only on a recorded ground (4bm)", () => {
   it("refuses a plan that drops English", async () => {
     await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["ar"]))
       .rejects.toThrow(/English/);
+  });
+});
+
+describe("stories sold beside the package (4nm)", () => {
+  it("adds them after the count, three frames each", async () => {
+    const out = await planPackage("twice-a-week", recorded, {}, ["x"],
+      ["en"], 4);
+    expect(out).toHaveLength(9 + 4);
+    const st = out.filter((p) => p.kind === "story");
+    expect(st).toHaveLength(4);
+    expect(st.every((p) => p.slides === 3 && p.beats.length === 3
+      && p.voice === null && !p.music && p.durationS === null)).toBe(true);
+    expect(out.filter((p) => p.kind !== "story")).toHaveLength(9);
+  });
+
+  it("refuses a story with the wrong number of frames", async () => {
+    const bad = { async write(r: WriteRequest) {
+      const w = await recorded.write(r);
+      return r.kind === "story" ? { ...w, beats: w.beats.slice(0, 1) } : w;
+    } };
+    await expect(planPackage("twice-a-week", bad, {}, ["x"], ["en"], 1))
+      .rejects.toThrow(/story has 1 beats for 3 slides/);
+  });
+
+  it("refuses a count that is not a whole number", async () => {
+    await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["en"],
+      -1)).rejects.toThrow(/whole number/);
   });
 });

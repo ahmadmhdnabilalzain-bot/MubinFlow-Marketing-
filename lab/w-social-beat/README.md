@@ -24,3 +24,15 @@ Not yet: entry price (the cheap rivals sell 10 posts at USD 99), stories
 as a sold piece, refund promise, white-label view, creator rate data,
 live shopping, PR, talent. Each is a gap row in `org/social-matrix.json`
 with its reason and unit; most need an owner decision.
+
+## Stories (second run, same day)
+Same invented case, twice-a-week package with 4 stories sold beside the
+count: 13 pieces (9 + 4 stories of three 9:16 frames), 1080x1920, plan
+time 4 minutes, 13 Claude calls, USD 0.18. Cost of the four stories
+AED 605.55 (about AED 151 each, by the existing cost lines: three
+pictures and 1.25 edit hours). No selling price is set for a story:
+`org/prices.json` is the owner's, so a price is the owner's decision.
+Output: `measure/run-stories-2026-12-17.json`.
+
+The live selling show is a playbook of the social-media-manager pack
+(`playbooks/live-selling-show.md`, source S41001, two evals).

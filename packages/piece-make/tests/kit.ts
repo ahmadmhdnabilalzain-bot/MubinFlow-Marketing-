@@ -53,6 +53,10 @@ export const PICTURE: PieceSpec = {
   beats: [beat(0, "changing table", "", "New in the shop")],
 };
 
+export const STORY: PieceSpec = { ...CAROUSEL, id: "nn-story-1",
+  kind: "story", slides: 3, hook: "Cot of the week",
+  cover: "oak cot", languages: ["en"] };
+
 export const SET = { hourlyRateAed: 120, rate: 0.9,
   network: "instagram.reel" };
 

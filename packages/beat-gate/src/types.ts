@@ -1,5 +1,6 @@
 // Shared shapes (round 63 brief): copied exactly; round 64 joins them.
-export type PieceKind = "reel" | "motion" | "carousel" | "picture";
+export type PieceKind = "reel" | "motion" | "carousel" | "picture"
+  | "story";
 
 export type Dimension = "visual" | "transitions" | "voice" |
   "effects" | "animation" | "hook" | "cover";

@@ -60,3 +60,25 @@ describe("a plan that cannot go ahead", () => {
     expect(p.reason).toMatch(/beats refused for/);
   });
 });
+
+describe("stories sold beside the package (4nm)", () => {
+  it("adds them to the plan and their cost to the month", async () => {
+    const base = await makePlan(rec.bars, topics, w.input, w.seams);
+    const more = await makePlan(rec.bars, topics,
+      { ...w.input, stories: 4 }, w.seams);
+    if (!base.ok || !more.ok) throw new Error("plan stopped");
+    expect(more.value.specs).toHaveLength(POSTS[w.input.pkg] + 4);
+    expect(more.value.specs.filter((s) => s.kind === "story"))
+      .toHaveLength(4);
+    expect(makeCost(more.value, w.seams).price.costAedMicros)
+      .toBeGreaterThan(makeCost(base.value, w.seams).price.costAedMicros);
+  });
+
+  it("holds the package's own count at its size", async () => {
+    const p = await makePlan(rec.bars, topics, { ...w.input, stories: 2 },
+      w.seams);
+    if (!p.ok) throw new Error("plan stopped");
+    expect(p.value.specs.filter((s) => s.kind !== "story"))
+      .toHaveLength(POSTS[w.input.pkg]);
+  });
+});

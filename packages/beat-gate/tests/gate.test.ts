@@ -129,3 +129,25 @@ describe("beat gate", () => {
     expect(barFor([], [[]], "visual")).toBeNull();
   });
 });
+
+describe("a story (4nm)", () => {
+  it("is held to the bar of the rivals' pictures", async () => {
+    const win = await gate(ours("story", 9, { sharpness: 0.6 }),
+      field("picture"), byScore, O);
+    expect(win.cannotPass).toBeNull();
+    expect(win.kind).toBe("story");
+    expect(win.dimensions.map((d) => d.dimension).sort())
+      .toEqual(["cover", "hook", "visual"]);
+    expect(win.pass).toBe(true);
+    const lose = await gate(ours("story", 8, { sharpness: 0.6 }),
+      field("picture"), byScore, O);
+    expect(lose.pass).toBe(false);
+    expect(lose.dimensions[0]?.fix).toContain("bar of 8");
+  });
+
+  it("cannot pass when the field holds no pictures at all", async () => {
+    const r = await gate(ours("story", 9), field("reel"), byScore, O);
+    expect(r.pass).toBe(false);
+    expect(r.cannotPass).toMatch(/no story pieces to compare/);
+  });
+});

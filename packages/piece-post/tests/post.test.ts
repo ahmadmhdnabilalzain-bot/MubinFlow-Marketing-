@@ -15,7 +15,7 @@ const writer: Writer = { async write(r: WriteRequest) {
   const hook = `Stop: ${r.topic}`;
   const cover = "Safe cots, Dubai";
   if (r.kind === "picture") return { hook, cover, beats: [beat(0, "")] };
-  if (r.kind === "carousel") {
+  if (r.kind === "carousel" || r.kind === "story") {
     return { hook, cover, beats: Array.from({ length: r.slides! },
       (_, i) => beat(i, "")) };
   }
@@ -219,4 +219,32 @@ describe("posting-only scope", () => {
         "")).join("\n");
       expect(code.match(OTHER)).toBeNull();
     });
+});
+
+describe("a story (4nm)", () => {
+  const story = async () => {
+    const specs = await planPackage("twice-a-week", writer, {}, ["x"],
+      ["en"], 1);
+    return pieceOf(specs.find((s) => s.kind === "story")!, "instagram");
+  };
+
+  it("goes to Instagram with no caption and no hashtags", async () => {
+    const p = await story();
+    const { c, seams } = rig();
+    const r = await postPiece(p, approve(p), slot, seams);
+    expect(r.ok).toBe(true);
+    const sent = c.instagram.sent[0]!;
+    expect(sent.kind).toBe("story");
+    expect(sent.caption).toBe("");
+    expect(sent.hashtags).toEqual([]);
+  });
+
+  it("is refused on TikTok and YouTube", async () => {
+    const p = await story();
+    for (const n of ["tiktok", "youtube"] as const) {
+      const q = { ...p, network: n };
+      const r = await postPiece(q, approve(q), slot, rig().seams);
+      expect(r).toMatchObject({ ok: false, code: "wrong-network" });
+    }
+  });
 });
