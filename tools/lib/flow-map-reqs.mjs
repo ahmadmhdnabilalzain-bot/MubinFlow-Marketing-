@@ -209,10 +209,11 @@ export const REQS = {
       'hosted is asked and recorded on the job', probes: [fn(
       `${MK}job-launch.ts`, 'marketingRecordHosting',
       `${MT}job-launch.test.ts`)] },
-    { id: 'hosting-connect', ledger: '4lo', text: 'a way to connect ' +
-      'and host on Cloudflare, a UAE registrar, GoDaddy or other',
-    probes: [fn('packages/site-deploy/src/connect.ts', 'connectPath',
-      'packages/site-deploy/tests/connect.test.ts')] },
+    { id: 'hosting-connect', ledger: '4lo', text: 'a way to connect and ' +
+      'host on Cloudflare, a UAE registrar, GoDaddy or other',
+    gap: '4lo: marketingConnectNext (hosting-next.ts) is called by the ' +
+      'web job page but no test names it; connectPath is called by ' +
+      'nothing; so the connection path is not proven by a test' },
     { id: 'host-grant', ledger: '4mb', text: 'the client presses one ' +
       'link and grants access (Domain Connect, OAuth, scoped token, ' +
       'invite or manual steps), with a scope and an expiry',
@@ -232,8 +233,11 @@ export const REQS = {
     fn(`${DC}src/route.ts`, 'marketingRoute',
       `${DC}tests/route.test.ts`)] },
     { id: 'guide-build', ledger: '4mb', text: 'a provider with no guide ' +
-      'gets one built from its help pages, checked and kept',
-    gap: '4mb: no code builds, checks or keeps a provider guide yet' },
+      'gets one task to build it from its help pages, checked, and the ' +
+      'checked guides are kept', probes: [{ ...fn(`${DC}src/guide-task.ts`,
+      'marketingNeedGuide', `${DC}tests/guide-build.test.ts`),
+    says: 'opens one task' }, fn(`${DC}src/guide-task.ts`,
+      'marketingKeptGuides', `${DC}tests/guide-build.test.ts`)] },
     { id: 'host-guide', ledger: '4mb', text: 'until providers approve us, ' +
       'the client gets that provider\'s guide (English and Arabic, ' +
       'their exact records, a picture per step)', probes: [fn(
@@ -256,10 +260,11 @@ export const REQS = {
       'round is asked and done on a record', probes: [fn(
       `${MK}job-launch.ts`, 'marketingAskAdjustment',
       `${MT}job-launch.test.ts`)] },
-    { id: 'adjust-chat', ledger: '4lo', text: 'the client asks in ' +
-      'the chat and the agent fixes it', gap: '4lo: the client asks on a ' +
-      'job-page form (askChange), not in the chat, and no code has an ' +
-      'agent make the fix' },
+    { id: 'adjust-chat', ledger: '4lo', text: 'the client asks in the ' +
+      'chat; the request is said back, confirmed, made by the maker and ' +
+      'reviewed', probes: [{ ...fn(`${MK}adjust-chat.ts`,
+      'marketingAdjustChat', `${MT}adjust-chat.test.ts`),
+    says: 'runs the whole chain' }] },
   ],
   'live-deploy': [
     { id: 'live-needs', ledger: '4lo', text: 'the launch needs the ' +

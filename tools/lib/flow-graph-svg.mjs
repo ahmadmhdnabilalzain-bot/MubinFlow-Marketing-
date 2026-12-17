@@ -75,6 +75,12 @@ function route(e, from, to, ctx) {
 function loop(e, from, to, ctx) {
   const a = anchor(from);
   const b = anchor(to);
+  if (from.col > to.col) {
+    const x = ctx.channel + 8 - 8 * ctx.lanes.get(e);
+    const y = b.right[1] + 16 + 6 * ctx.lanes.get(e);
+    return { d: `M${a.left} H${x} V${y} H${b.right[0]}`,
+      lx: x - 4, ly: (a.left[1] + y) / 2, side: 'end' };
+  }
   if (from.col !== to.col) {
     const up = Math.min(a.top[1], b.top[1]) - 22;
     return { d: `M${a.top} V${up} H${b.top[0] + 30} V${b.top[1]}`,

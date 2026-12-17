@@ -2189,25 +2189,12 @@
             "registrar, GoDaddy or other"
           ],
           "proven": false,
-          "probes": [
-            {
-              "file": "packages/site-deploy/src/connect.ts",
-              "fn": "connectPath",
-              "test": "packages/site-deploy/tests/connect.test.ts",
-              "label": "packages/site-deploy/src/connect.ts connectPath",
-              "problems": [
-                [
-                  "packages/site-deploy/src/connect.ts connectPath:",
-                  "no code of the flow calls it, only tests"
-                ]
-              ]
-            }
-          ],
+          "probes": [],
           "gap": [
-            "a way to connect and host on Cloudflare, a UAE",
-            "registrar, GoDaddy or other:",
-            "packages/site-deploy/src/connect.ts connectPath:",
-            "no code of the flow calls it, only tests"
+            "4lo: marketingConnectNext (hosting-next.ts) is",
+            "called by the web job page but no test names it;",
+            "connectPath is called by nothing; so the",
+            "connection path is not proven by a test"
           ]
         },
         {
@@ -2319,14 +2306,39 @@
           "id": "guide-build",
           "ledger": "4mb",
           "text": [
-            "a provider with no guide gets one built from its",
-            "help pages, checked and kept"
+            "a provider with no guide gets one task to build",
+            "it from its help pages, checked, and the checked",
+            "guides are kept"
           ],
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4mb: no code builds, checks or keeps a provider",
-            "guide yet"
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/guide-task.ts",
+              "fn": "marketingNeedGuide",
+              "test": [
+                "packages/domain-connect/tests/",
+                "guide-build.test.ts"
+              ],
+              "says": "opens one task",
+              "label": [
+                "packages/domain-connect/src/guide-task.ts",
+                "marketingNeedGuide"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/domain-connect/src/guide-task.ts",
+              "fn": "marketingKeptGuides",
+              "test": [
+                "packages/domain-connect/tests/",
+                "guide-build.test.ts"
+              ],
+              "label": [
+                "packages/domain-connect/src/guide-task.ts",
+                "marketingKeptGuides"
+              ],
+              "problems": []
+            }
           ]
         },
         {
@@ -2461,15 +2473,41 @@
           "id": "adjust-chat",
           "ledger": "4lo",
           "text": [
-            "the client asks in the chat and the agent fixes",
-            "it"
+            "the client asks in the chat; the request is said",
+            "back, confirmed, made by the maker and reviewed"
           ],
           "proven": false,
-          "probes": [],
+          "probes": [
+            {
+              "file": [
+                "packages/marketing/src/marketing/services/",
+                "adjust-chat.ts"
+              ],
+              "fn": "marketingAdjustChat",
+              "test": [
+                "packages/marketing/tests/marketing/",
+                "adjust-chat.test.ts"
+              ],
+              "says": "runs the whole chain",
+              "label": [
+                "packages/marketing/src/marketing/services/",
+                "adjust-chat.ts marketingAdjustChat"
+              ],
+              "problems": [
+                [
+                  "packages/marketing/src/marketing/services/",
+                  "adjust-chat.ts marketingAdjustChat: no code of",
+                  "the flow calls it, only tests"
+                ]
+              ]
+            }
+          ],
           "gap": [
-            "4lo: the client asks on a job-page form",
-            "(askChange), not in the chat, and no code has an",
-            "agent make the fix"
+            "the client asks in the chat; the request is said",
+            "back, confirmed, made by the maker and reviewed:",
+            "packages/marketing/src/marketing/services/",
+            "adjust-chat.ts marketingAdjustChat: no code of",
+            "the flow calls it, only tests"
           ]
         }
       ],
@@ -3354,6 +3392,59 @@
         ]
       },
       {
+        "id": "floorg",
+        "kind": "step",
+        "label": "Floor guidelines from the studies, checked",
+        "actors": [],
+        "artifacts": [],
+        "agents": [],
+        "state": "partial",
+        "proof": [
+          {
+            "id": "floor-guidelines",
+            "ledger": "4mj",
+            "text": [
+              "the creative director's agent turns the floor",
+              "studies into guidelines, an agent of the other",
+              "family checks them, and the gate marks each met"
+            ],
+            "proven": false,
+            "probes": [],
+            "gap": [
+              "4mj: no code makes, checks or marks floor",
+              "guidelines"
+            ]
+          },
+          {
+            "id": "floor-set",
+            "ledger": "4mg",
+            "text": [
+              "the floor sites are in code by sector, and a",
+              "sector with none uses the whole set"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/contract/src/marketing-floor.ts",
+                  "marketingFloorFor"
+                ],
+                "test": "packages/contract/tests/marketing-floor.test.ts",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no agent of this node is read from code"
+          }
+        ]
+      },
+      {
         "id": "council",
         "kind": "step",
         "label": "Council on different models",
@@ -3703,6 +3794,74 @@
               {
                 "label": "tools/lib/step-loop.mjs chosenProblems",
                 "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "floor1",
+        "kind": "decision",
+        "label": "Floor gate: ours at least equal?",
+        "seats": true,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-neon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "floor-judge",
+            "ledger": "4mg, 4mi",
+            "text": [
+              "the judge seat compares ours with the sector's",
+              "floor sites, blind, on the named points"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-judge.ts marketingFloorJudge"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-judge.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "floor-pics",
+            "ledger": "4mg",
+            "text": [
+              "no concept picture reaches the client or is",
+              "signed without a floor pass"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/floor-gate.mjs floorSendProblems",
+                "test": "tools/floor-gate.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/floor-gate.mjs floorSignProblems",
+                "test": "tools/floor-gate.test.mjs",
                 "problems": []
               }
             ]
@@ -4143,23 +4302,12 @@
               "registrar, GoDaddy or other"
             ],
             "proven": false,
-            "probes": [
-              {
-                "label": "packages/site-deploy/src/connect.ts connectPath",
-                "test": "packages/site-deploy/tests/connect.test.ts",
-                "problems": [
-                  [
-                    "packages/site-deploy/src/connect.ts connectPath:",
-                    "no code of the flow calls it, only tests"
-                  ]
-                ]
-              }
-            ],
+            "probes": [],
             "gap": [
-              "a way to connect and host on Cloudflare, a UAE",
-              "registrar, GoDaddy or other:",
-              "packages/site-deploy/src/connect.ts connectPath:",
-              "no code of the flow calls it, only tests"
+              "4lo: marketingConnectNext (hosting-next.ts) is",
+              "called by the web job page but no test names it;",
+              "connectPath is called by nothing; so the",
+              "connection path is not proven by a test"
             ]
           },
           {
@@ -4239,20 +4387,40 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "guide-build",
             "ledger": "4mb",
             "text": [
-              "a provider with no guide gets one built from its",
-              "help pages, checked and kept"
+              "a provider with no guide gets one task to build",
+              "it from its help pages, checked, and the checked",
+              "guides are kept"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4mb: no code builds, checks or keeps a provider",
-              "guide yet"
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/guide-task.ts",
+                  "marketingNeedGuide"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "guide-build.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide-task.ts",
+                  "marketingKeptGuides"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "guide-build.test.ts"
+                ],
+                "problems": []
+              }
             ]
           },
           {
@@ -4568,6 +4736,219 @@
         ]
       },
       {
+        "id": "free",
+        "kind": "decision",
+        "label": "Free revision left?",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "free-revision",
+            "ledger": "4ea",
+            "text": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-adjust.ts marketingAdjustmentRefusal"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corder",
+        "kind": "step",
+        "label": "Change order: quote, client pays, then the round",
+        "col": 1,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "missing",
+        "proof": [
+          {
+            "id": "change-order",
+            "ledger": "4ea, 4ml, 4mm",
+            "text": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderOpen"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderQuote"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderPaid"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid: no",
+                    "code of the flow calls it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderRound"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open: packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: no code of the flow",
+              "calls it, only tests"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "floor2",
+        "kind": "decision",
+        "label": "Floor gate on the built page",
+        "seats": true,
+        "actors": [],
+        "artifacts": [],
+        "agents": [
+          {
+            "role": "council seat gemini-creative-director",
+            "model": "gemini-4-neon"
+          },
+          {
+            "role": "council seat claude-sonnet",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "council seat claude-sonnet-web",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
+        "proof": [
+          {
+            "id": "floor-judge",
+            "ledger": "4mg, 4mi",
+            "text": [
+              "the judge seat compares ours with the sector's",
+              "floor sites, blind, on the named points"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-judge.ts marketingFloorJudge"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-judge.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "floor-built",
+            "ledger": "4mg",
+            "text": [
+              "the client's final approval is refused without a",
+              "passing floor verdict of that very build"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingFinalApproval"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-gate.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "adjust",
         "kind": "step",
         "label": "Adjustment through the chat",
@@ -4611,15 +4992,35 @@
             "id": "adjust-chat",
             "ledger": "4lo",
             "text": [
-              "the client asks in the chat and the agent fixes",
-              "it"
+              "the client asks in the chat; the request is said",
+              "back, confirmed, made by the maker and reviewed"
             ],
             "proven": false,
-            "probes": [],
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "adjust-chat.ts marketingAdjustChat"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "adjust-chat.ts marketingAdjustChat: no code of",
+                    "the flow calls it, only tests"
+                  ]
+                ]
+              }
+            ],
             "gap": [
-              "4lo: the client asks on a job-page form",
-              "(askChange), not in the chat, and no code has an",
-              "agent make the fix"
+              "the client asks in the chat; the request is said",
+              "back, confirmed, made by the maker and reviewed:",
+              "packages/marketing/src/marketing/services/",
+              "adjust-chat.ts marketingAdjustChat: no code of",
+              "the flow calls it, only tests"
             ]
           }
         ]
@@ -5283,6 +5684,13 @@
       },
       {
         "from": "strategy",
+        "to": "floorg",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "floorg",
         "to": "council",
         "kind": "next",
         "proof": [],
@@ -5438,7 +5846,7 @@
       },
       {
         "from": "premium",
-        "to": "shortlist",
+        "to": "floor1",
         "kind": "yes",
         "label": "yes",
         "reqs": [
@@ -5457,6 +5865,73 @@
               {
                 "label": "tools/lib/step-loop.mjs chosenProblems",
                 "test": "tools/website-flow.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "floor1",
+        "to": "pictures",
+        "kind": "loop",
+        "label": "below the floor: the work goes back",
+        "reqs": [
+          "floor-pics"
+        ],
+        "proof": [
+          {
+            "id": "floor-pics",
+            "ledger": "4mg",
+            "text": [
+              "no concept picture reaches the client or is",
+              "signed without a floor pass"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/floor-gate.mjs floorSendProblems",
+                "test": "tools/floor-gate.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/floor-gate.mjs floorSignProblems",
+                "test": "tools/floor-gate.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "floor1",
+        "to": "shortlist",
+        "kind": "yes",
+        "label": "yes: at least equal",
+        "reqs": [
+          "floor-judge"
+        ],
+        "proof": [
+          {
+            "id": "floor-judge",
+            "ledger": "4mg, 4mi",
+            "text": [
+              "the judge seat compares ours with the sector's",
+              "floor sites, blind, on the named points"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-judge.ts marketingFloorJudge"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-judge.test.ts"
+                ],
                 "problems": []
               }
             ]
@@ -5623,18 +6098,38 @@
             "id": "guide-build",
             "ledger": "4mb",
             "text": [
-              "a provider with no guide gets one built from its",
-              "help pages, checked and kept"
+              "a provider with no guide gets one task to build",
+              "it from its help pages, checked, and the checked",
+              "guides are kept"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4mb: no code builds, checks or keeps a provider",
-              "guide yet"
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/guide-task.ts",
+                  "marketingNeedGuide"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "guide-build.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/domain-connect/src/guide-task.ts",
+                  "marketingKeptGuides"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "guide-build.test.ts"
+                ],
+                "problems": []
+              }
             ]
           }
         ],
-        "state": "missing"
+        "state": "proven"
       },
       {
         "from": "guide-build",
@@ -5775,9 +6270,201 @@
       },
       {
         "from": "adjust",
+        "to": "free",
+        "kind": "next",
+        "proof": [],
+        "state": "proven"
+      },
+      {
+        "from": "free",
         "to": "changes",
         "kind": "loop",
-        "label": "patch round done: client looks again",
+        "label": "free round: fixed, client looks again",
+        "reqs": [
+          "free-revision",
+          "changes-loop"
+        ],
+        "proof": [
+          {
+            "id": "free-revision",
+            "ledger": "4ea",
+            "text": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-adjust.ts marketingAdjustmentRefusal"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "changes-loop",
+            "ledger": "4lo",
+            "text": [
+              "each adjustment is a logged patch round, flagged",
+              "past the limit"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/step-gates.mjs patchProblems",
+                "test": "tools/flow-gates.test.mjs",
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "free",
+        "to": "corder",
+        "kind": "no",
+        "label": "no: free round used",
+        "reqs": [
+          "free-revision"
+        ],
+        "proof": [
+          {
+            "id": "free-revision",
+            "ledger": "4ea",
+            "text": [
+              "one revision is free; once used, the form",
+              "refuses and the chat routes to a change order"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-adjust.ts marketingAdjustmentRefusal"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "corder",
+        "to": "changes",
+        "kind": "loop",
+        "label": "round done after payment",
+        "reqs": [
+          "change-order"
+        ],
+        "proof": [
+          {
+            "id": "change-order",
+            "ledger": "4ea, 4ml, 4mm",
+            "text": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open"
+            ],
+            "proven": false,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderOpen"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderQuote"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderQuote:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderPaid"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderPaid: no",
+                    "code of the flow calls it, only tests"
+                  ]
+                ]
+              },
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-change-order.ts marketingChangeOrderRound"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "adjust-chat.test.ts"
+                ],
+                "problems": [
+                  [
+                    "packages/marketing/src/marketing/services/",
+                    "job-change-order.ts marketingChangeOrderRound:",
+                    "no code of the flow calls it, only tests"
+                  ]
+                ]
+              }
+            ],
+            "gap": [
+              "past the free round a change order is opened,",
+              "quoted, paid and then worked; its price is the",
+              "owner's and open: packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderQuote: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderPaid: no code of the flow",
+              "calls it, only tests; packages/marketing/src/",
+              "marketing/services/job-change-order.ts",
+              "marketingChangeOrderRound: no code of the flow",
+              "calls it, only tests"
+            ]
+          }
+        ],
+        "state": "missing"
+      },
+      {
+        "from": "changes",
+        "to": "floor2",
+        "kind": "no",
+        "label": "no: final version agreed",
         "reqs": [
           "changes-loop"
         ],
@@ -5802,26 +6489,66 @@
         "state": "proven"
       },
       {
-        "from": "changes",
-        "to": "live",
-        "kind": "no",
-        "label": "no: final version agreed",
+        "from": "floor2",
+        "to": "build",
+        "kind": "loop",
+        "label": "below the floor: back to the build",
         "reqs": [
-          "changes-loop"
+          "floor-back"
         ],
         "proof": [
           {
-            "id": "changes-loop",
-            "ledger": "4lo",
+            "id": "floor-back",
+            "ledger": "4mg",
             "text": [
-              "each adjustment is a logged patch round, flagged",
-              "past the limit"
+              "a build that falls short goes back, and is held",
+              "after two returns"
             ],
             "proven": true,
             "probes": [
               {
-                "label": "tools/lib/step-gates.mjs patchProblems",
-                "test": "tools/flow-gates.test.mjs",
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-gate.ts marketingFileFloorVerdict"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-gate.test.ts"
+                ],
+                "problems": []
+              }
+            ]
+          }
+        ],
+        "state": "proven"
+      },
+      {
+        "from": "floor2",
+        "to": "live",
+        "kind": "yes",
+        "label": "yes: passing verdict",
+        "reqs": [
+          "floor-built"
+        ],
+        "proof": [
+          {
+            "id": "floor-built",
+            "ledger": "4mg",
+            "text": [
+              "the client's final approval is refused without a",
+              "passing floor verdict of that very build"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "job-launch.ts marketingFinalApproval"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-gate.test.ts"
+                ],
                 "problems": []
               }
             ]
@@ -7077,19 +7804,10 @@
       "requirement": "hosting-connect",
       "ledger": "4lo",
       "gap": [
-        "a way to connect and host on Cloudflare, a UAE",
-        "registrar, GoDaddy or other:",
-        "packages/site-deploy/src/connect.ts connectPath:",
-        "no code of the flow calls it, only tests"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "guide-build",
-      "ledger": "4mb",
-      "gap": [
-        "4mb: no code builds, checks or keeps a provider",
-        "guide yet"
+        "4lo: marketingConnectNext (hosting-next.ts) is",
+        "called by the web job page but no test names it;",
+        "connectPath is called by nothing; so the",
+        "connection path is not proven by a test"
       ]
     },
     {
@@ -7097,9 +7815,11 @@
       "requirement": "adjust-chat",
       "ledger": "4lo",
       "gap": [
-        "4lo: the client asks on a job-page form",
-        "(askChange), not in the chat, and no code has an",
-        "agent make the fix"
+        "the client asks in the chat; the request is said",
+        "back, confirmed, made by the maker and reviewed:",
+        "packages/marketing/src/marketing/services/",
+        "adjust-chat.ts marketingAdjustChat: no code of",
+        "the flow calls it, only tests"
       ]
     },
     {
