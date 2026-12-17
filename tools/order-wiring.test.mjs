@@ -49,14 +49,14 @@ test('strategy, brand and brief are cited, never required', () => {
     ['brand-guidelines', 'marketing-strategy', 'website-brief']);
 });
 
-test('a council needs three members, two vendors, five, five minutes',
+test('a council needs three members, two models, five, five minutes',
   () => {
     assert.deepEqual(councilProblems(council), []);
     const edit = (f) => { const b = structuredClone(council); f(b);
       return councilProblems(b); };
     assert.match(edit((b) => { b.members.pop(); })[0], /fewer than three/);
     assert.match(edit((b) => b.members.forEach((m) => {
-      m.vendor = 'google'; }))[0], /one vendor/);
+      m.model = 'claude-sonnet-5-5'; }))[0], /one model/);
     assert.match(edit((b) => { b.timing.seconds = 301; })[0],
       /301s is not within 300s/);
     assert.match(edit((b) => { b.five.pop(); })[0], /five distinct/);

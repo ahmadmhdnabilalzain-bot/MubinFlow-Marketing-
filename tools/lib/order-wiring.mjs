@@ -31,7 +31,7 @@ export function onlyWhenProblems(step, row, order) {
   return [`${step}: skipped by rule, made only when ${w.when}`];
 }
 
-/** Why a council record is refused: three members on two vendors, five
+/** Why a council record is refused: three members on two models, five
  * distinct concepts each backed by another member, and a run of at most
  * five minutes. */
 export function councilProblems(body) {
@@ -39,8 +39,8 @@ export function councilProblems(body) {
   const members = list(body?.members);
   const ids = members.map((m) => m.id);
   if (members.length < 3) out.push('council: fewer than three members');
-  if (new Set(members.map((m) => m.vendor)).size < 2) {
-    out.push('council: the members sit on one vendor');
+  if (new Set(members.map((m) => m.model)).size < 2) {
+    out.push('council: the members sit on one model');
   }
   const secs = body?.timing?.seconds;
   if (!(secs > 0 && secs <= COUNCIL_LIMIT_SECONDS)) {

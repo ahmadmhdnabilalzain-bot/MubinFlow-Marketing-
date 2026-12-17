@@ -17,12 +17,12 @@ describe("the input checks as a list", () => {
     const bad = { ...input, job: "C-0001-J001",
       statements: input.statements.slice(0, 2) };
     const seats = [member("alpha", { model: "haiku-x", vendor: "a" }),
-      member("beta", { model: "b-model", vendor: "a" })];
+      member("beta", { model: "haiku-x", vendor: "a" })];
     const got = marketingCouncilPreflight(bad, seats);
     expect(got.join("\n")).toMatch(/2 strategy statements/);
     expect(got.join("\n")).toMatch(/no cheap seat/);
     expect(got.join("\n")).toMatch(/only 2 members/);
-    expect(got.join("\n")).toMatch(/one vendor/);
+    expect(got.join("\n")).toMatch(/one model/);
   });
   it("are the same refusals the run gives", async () => {
     resetJudge();

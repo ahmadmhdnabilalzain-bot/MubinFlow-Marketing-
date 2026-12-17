@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-/** What goes in one request is held below Gemini's inline limit. */
+/** A film over this size is left out of the request (the judge sees
+ * stills only). */
 export const FILM_LIMIT_BYTES = 12 * 1024 * 1024;
 
 /** A repeatable shuffle (mulberry32), or a random one with no seed. */

@@ -174,7 +174,7 @@ test('a new site needs no study, strategy, brand or direction', () => {
 
 // --- the taste review (LEDGER 4kc) on the concept step ---
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GOOD = 'lab/lead-neon/review.md';
+const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { signed: CHAIN, orderVersion: 1, job: 'client',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };
@@ -185,7 +185,7 @@ const judged = (r, doc) => refusals(order, rec(r), doc, [],
 
 test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({ kind: 'sign-off', reviewFile: GOOD }), []);
-  const none = 'website-concept: the judgement has no gemini-review file';
+  const none = 'website-concept: the judgement has no media-review file';
   assert.deepEqual(judged({ kind: 'sign-off' }), [none]);
   assert.deepEqual(judged({ verdict: 'approved' }), [none]);
   assert.deepEqual(judged({}), []);
@@ -193,7 +193,7 @@ test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({}, awaiting), [none]);
 });
 
-test('a missing or non-Gemini review file does not stand', () => {
+test('a missing or other-model review file does not stand', () => {
   assert.match(judged({ kind: 'sign-off', reviewFile: 'nope.md' })[0],
     /nope.md does not exist/);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-'));
@@ -201,7 +201,7 @@ test('a missing or non-Gemini review file does not stand', () => {
   fs.writeFileSync(badFile, 'Model: some-other-model\nCost: USD 0.01\n');
   assert.match(judged({ kind: 'sign-off',
     reviewFile: path.relative(root, badFile) })[0],
-  /is not a gemini-4-neon review with its cost/);
+  /is not a claude-opus-5-5 review with its cost/);
 });
 
 test('an approval by a role other than the director needs it too', () => {

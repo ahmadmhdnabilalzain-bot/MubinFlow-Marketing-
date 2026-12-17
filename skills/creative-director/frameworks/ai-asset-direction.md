@@ -217,8 +217,9 @@ real plate, cheaper and lower risk), and do not drop any shot unsaid.
 - Composite and paint over: fits any generation the client must own
   more of; human authorship you can document [judgment]. Raw
   generation: fits an internal board only.
-- Higgsfield for picture and video, Gemini to watch a cut, ElevenLabs
-  for voice: pick by the job; the generation specialist runs them.
+- Higgsfield for picture and video, the Opus seat to read stills of a
+  cut, ElevenLabs for voice: pick by the job; the generation
+  specialist runs them.
 - Label and keep Content Credentials: fits every realistic person,
   place or event [S47][S23][S24][S48]; unrealistic and minor edits may
   be exempt on YouTube [S24].

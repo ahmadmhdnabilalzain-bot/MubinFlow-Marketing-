@@ -83,7 +83,7 @@ import { floorCommand } from './lib/floor-cli.mjs';
 import {
   NO_FILE, deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
-import { judgementProblems } from './gemini-review.mjs';
+import { judgementProblems } from './media-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import {
@@ -107,7 +107,7 @@ const readText = (f) => (fs.existsSync(path.join(root, f))
 const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 
 // The concept step's approval, by anyone, is a judgement (LEDGER 4kc):
-// it needs the creative director's Gemini review file in the record.
+// it needs the creative director's media-review file in the record.
 const approves = (rec, doc) => rec.artifact === 'website-concept'
   && (rec.kind === 'sign-off' || rec.verdict === 'approved'
     || doc?.body?.conceptReview?.awaitingGo === true);

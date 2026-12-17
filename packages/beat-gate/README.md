@@ -24,7 +24,7 @@ client's own content and every rival's, per content kind.
   piece's evidence (its files and the stills of its dossier), never its
   owner. `recordedJudge(table)` answers from recordings, keyed with
   `pairKey`, and fails on a missing one. `liveJudge({ on, seams })`
-  asks the viewer (`askCompare` in viewer-av, a film over 14 MB through
-  the Files API) and refuses every call unless `on` is true; it is wired
-  off until a key is stored. A judge that fails means `cannotPass`, with
+  asks Claude through viewer-av (`askCompare`: stills and frames of each
+  film, 4na) and refuses every call unless `on` is true; it is wired off
+  until the host passes the model's door. A judge that fails means `cannotPass`, with
   the reason.

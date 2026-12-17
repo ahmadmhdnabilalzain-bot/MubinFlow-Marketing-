@@ -1,27 +1,32 @@
 [
   {
-    "id": "4mo",
-    "class": "rule",
-    "grade": "enforced",
+    "id": "4mk",
+    "class": "superseded",
+    "grade": "n/a",
+    "why": "4nb",
     "evidence": [
-      "tools/gemini-role.test.mjs",
-      "tools/lib/gemini-role.mjs",
-      "tools/no-gemini-arabic.test.mjs",
-      "tools/lib/no-gemini-arabic.mjs",
-      "lab/w-no-gemini-arabic/plant.py",
-      "lab/w-no-gemini-arabic/proofs/"
+      "LEDGER.md"
     ],
-    "fix": "None needed; the lead merges the map files"
+    "fix": "none"
+  },
+  {
+    "id": "4mo",
+    "class": "superseded",
+    "grade": "n/a",
+    "why": "4nb",
+    "evidence": [
+      "LEDGER.md"
+    ],
+    "fix": "none"
   },
   {
     "id": "4mp",
-    "class": "rule",
-    "grade": "enforced",
+    "class": "superseded",
+    "grade": "n/a",
+    "why": "4nb",
     "evidence": [
-      "tools/gemini-role.test.mjs",
-      "tools/no-gemini-arabic.test.mjs",
-      "tools/lib/no-gemini-arabic.mjs"
+      "LEDGER.md"
     ],
-    "fix": "None needed; the lead merges the map files"
+    "fix": "none"
   }
 ]

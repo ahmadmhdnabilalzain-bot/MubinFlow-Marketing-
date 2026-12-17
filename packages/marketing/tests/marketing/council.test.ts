@@ -40,8 +40,8 @@ describe("the council's happy path", () => {
       expect(p.backers).not.toContain(p.draft.drafter);
     }
     expect(MarketingCouncilRun.safeParse(r).success).toBe(true);
-    expect(r.seats.map((s) => s.vendor)).toEqual(
-      ["anthropic", "google", "anthropic"]);
+    expect(r.seats.map((s) => s.model)).toEqual(
+      ["claude-opus-5-5", "claude-sonnet-5-5", "claude-sonnet-5-5"]);
     expect(r.bench?.result).toBe("won");
   });
   it("passes the concept contract's breadth gates", async () => {
@@ -150,11 +150,11 @@ describe("who sits", () => {
     const r = await run([member("a"), member("b", { vendor: "v" })]);
     expect(r.status).toBe("refused");
   });
-  it("refuses three members of one vendor", async () => {
+  it("refuses three members of one model (4nb)", async () => {
     const r = await run(["alpha", "beta", "gamma"].map((id) =>
-      member(id, { vendor: "v" })));
+      member(id, { model: "claude-sonnet-5-5" })));
     expect(r.status).toBe("refused");
-    expect(r.refusedWhy).toMatch(/one vendor/);
+    expect(r.refusedWhy).toMatch(/one model/);
   });
   it("records a member that failed, and refuses below three", async () => {
     const m = three();
@@ -394,7 +394,7 @@ describe("the council-record artifact of the order", () => {
     expect(marketingCouncilRecordBody(r).five).toEqual(
       marketingCouncilConcepts(r.picks).map((c) => c.id));
   });
-  it("says another model of the same vendor when only two vendors sit",
+  it("says another model of the same vendor when two models sit",
     async () => {
       expect((await doc()).body.timing.thirdVendor)
         .toBe("another-model-same-vendor");

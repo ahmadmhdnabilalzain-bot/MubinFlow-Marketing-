@@ -4,7 +4,6 @@
 // whose next turn would pass its limit is stopped before that turn is
 // paid for. The figure is an estimate in dollars per million tokens;
 // the vendor's own total, which the run ends with, is the record.
-import { GOOGLE_USAGE_PRICES } from "../../media-gen/src/prices-google-text";
 import type { RunLimits, RunUsage } from "./types";
 
 type Price = { input: number; cacheRead: number; cacheWrite: number;
@@ -24,18 +23,8 @@ export const CHARS_PER_TOKEN = 3;
 /** What one turn may write, in tokens, for the estimate. */
 export const OUT_TOKENS = 1500;
 
-// A Gemini model is priced from the gateway's table (micros a token
-// is dollars per million), a cached token at the table's cached row.
-function geminiPrice(model: string): Price | undefined {
-  const i = GOOGLE_USAGE_PRICES.rows[`${model}:in`];
-  const o = GOOGLE_USAGE_PRICES.rows[`${model}:out`];
-  const c = GOOGLE_USAGE_PRICES.rows[`${model}:cached`];
-  return i && o ? { input: i.micros, cacheRead: c?.micros ?? i.micros,
-    cacheWrite: i.micros, output: o.micros } : undefined;
-}
-
 export const priceOf = (model: string): Price =>
-  geminiPrice(model) ?? PRICES.find(([re]) => re.test(model))?.[1] ?? TOP;
+  PRICES.find(([re]) => re.test(model))?.[1] ?? TOP;
 
 const tokens = (chars: number) => Math.ceil(chars / CHARS_PER_TOKEN);
 

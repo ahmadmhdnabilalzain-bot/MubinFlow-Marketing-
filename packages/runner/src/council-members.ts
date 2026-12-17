@@ -1,6 +1,8 @@
-// The council's seats (LEDGER 4ly, 4db): the creative director's seat
-// is Gemini 4 Neon through the owner's relay, and two seats are
-// Claude Sonnet on agents that read their packs. No cheap model sits;
+// The council's seats (LEDGER 4ly, 4db, 4na, 4nb): every seat is
+// Claude, on an agent that reads its packs: the creative director on
+// Opus (the model of org/runtime.json), the strategist and the web
+// developer (with the web) on Sonnet. The models differ, so the council
+// keeps a second opinion. No cheap model sits;
 // `marketingCheckCouncilSeats` refuses a list that has one. Every
 // question and answer can be filed under `dir`.
 import fs from "node:fs";
@@ -9,18 +11,19 @@ import { randomUUID } from "node:crypto";
 import type { MarketingCouncilPhase } from "@payroll/contract";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import { marketingTestClock } from "@payroll/marketing/marketing";
-import { marketingGeminiCouncilMember } from
-  "../../media-gen/src/council-member";
-import { fetchHttp } from "../../media-gen/src/http";
 import { marketingCheckCouncilSeats } from "./council-seats";
 import { marketingClaudeCouncilMember } from "./council-member";
 
-export const MARKETING_COUNCIL_RELAY_ENV = "MARKETING_GEMINI_RELAY";
-const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
+export type MarketingCouncilSeatsConfig = { root: string; dir?: string };
 
-export type MarketingCouncilSeatsConfig = {
-  root: string; relay?: string; dir?: string;
-};
+/** The creative director's model, as org/runtime.json gives it. */
+function directorModel(root: string): string {
+  const rt = JSON.parse(fs.readFileSync(path.join(root, "org",
+    "runtime.json"), "utf8")) as { models: Record<string, string> };
+  const m = rt.models["creative-director"];
+  if (m === undefined) throw new Error("no creative-director model");
+  return m;
+}
 
 /** Files each question and answer of a seat under `dir`. */
 function filed(m: MarketingCouncilMember, dir: string | undefined):
@@ -49,14 +52,15 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
 }
 
 /** The three seats of a council for a job. Throws if one is cheap. */
-export function marketingCouncilMembers(job: string,
+export function marketingCouncilMembers(_job: string,
   c: MarketingCouncilSeatsConfig): MarketingCouncilMember[] {
   const dir = c.dir;
   if (dir !== undefined) {
     fs.mkdirSync(path.join(dir, "agent-events"), { recursive: true });
   }
-  const claude = (id: string, agent: string) => marketingClaudeCouncilMember({
-    id, agent: agent as never, model: "claude-sonnet-5-5", root: c.root,
+  const claude = (id: string, agent: string, model = "claude-sonnet-5-5") =>
+    marketingClaudeCouncilMember({
+    id, agent: agent as never, model, root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 20, maxCostUsd: 0.35,
     maxSeconds: 150,
@@ -65,9 +69,8 @@ export function marketingCouncilMembers(job: string,
         e.kind === "start" ? { ...e, system: `[${e.system.length} chars: `
           + "the agent file]" } : e)}\n`) }) });
   const seats = [
-    marketingGeminiCouncilMember({ id: "gemini-creative-director",
-      http: fetchHttp, job, relay: c.relay
-        ?? process.env[MARKETING_COUNCIL_RELAY_ENV] ?? DEFAULT_RELAY }),
+    claude("claude-opus-creative-director", "creative-director",
+      directorModel(c.root)),
     claude("claude-sonnet", "marketing-strategist"),
     claude("claude-sonnet-web", "web-developer"),
   ];

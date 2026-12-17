@@ -1,5 +1,7 @@
-// A judgement from the creative director's Gemini, for a role.
-//   node --import tsx tools/gemini-review.mjs --role creative-director
+// A judgement from the creative director's Claude (Opus, the model of
+// org/runtime.json; LEDGER 4na, 4nb), for a role. Pictures go as
+// images, a film as a few stills; sound cannot be heard by Claude.
+//   node tools/media-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
@@ -16,20 +18,18 @@
 // the call. The output file holds the answer verbatim, then the
 // files sent, the model, the token counts and the cost (a line over
 // 80 characters is broken at a space; no word changes). No key is
-// read: the relay holds it. The call is paid, so it goes through the
-// usage gateway (tools/lib/usage.mjs): --job and --step are required,
-// MF_JOBS_ROOT names the jobs folder, the job's order file holds the
-// cap, and the call (failed or not) is added to the job's usage.jsonl.
-// Behind a proxy that injects the key, run
-// with NODE_USE_ENV_PROXY=1 so that Node's fetch goes through it.
+// read. The call is paid, so it goes through the usage gateway
+// (tools/lib/usage.mjs): --job and --step are required, MF_JOBS_ROOT
+// names the jobs folder, the job's order file holds the cap, and the
+// call (failed or not) is added to the job's usage.jsonl.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { claudeAsk } from "./lib/claude-ask.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
 
 export function parseArgs(argv) {
   const a = { media: [], refs: [], frameworks: [] };
@@ -215,7 +215,7 @@ export function reviewFile(r, model, usd, sent = []) {
 
 const JUDGED = ["creative-director"];
 
-/** 4kc: a creative judgement needs a gemini-review file in its step
+/** 4kc: a creative judgement needs a media-review file in its step
  * record, made by the creative director's model, with its cost.
  * `read(path)` gives the file's text or null. [] when it holds. */
 export function judgementProblems(rec, read) {
@@ -223,7 +223,7 @@ export function judgementProblems(rec, read) {
     (JUDGED.includes(rec?.role) && rec?.kind !== "make");
   if (!judged) return [];
   const at = `${rec.artifact}: the judgement`;
-  if (!rec.reviewFile) return [`${at} has no gemini-review file`];
+  if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
   const model = new RegExp(`^Model: ${REVIEW_MODEL}\\s*$`, 'm');
@@ -233,9 +233,6 @@ export function judgementProblems(rec, read) {
 }
 
 async function main() {
-  // Loaded here so the pure parts above run without tsx (tests).
-  const { fetchHttp, geminiRelay, geminiReview } = await import(
-    "../packages/media-gen/src/index.ts");
   const a = parseArgs(process.argv.slice(2));
   const bar = checkPremium(a.kit, a.refs);
   const { text: system, sent } = buildSystem(a.role, {
@@ -247,17 +244,19 @@ async function main() {
   const sendNames = [...a.media, ...(bar ? a.refs : [])];
   const files = sendNames.map((f) => ({ name: path.basename(f),
     bytes: new Uint8Array(fs.readFileSync(f)) }));
-  const relay = geminiRelay() ?? DEFAULT_RELAY;
-  const r = await withUsage({ job: a.job, step: a.step, role: a.role },
-    () => geminiReview({ http: fetchHttp, key: "", relay },
-      { phase: "media-review", system, task, files }));
-  if (!r.ok) {
+  let c;
+  try {
+    c = await withUsage({ job: a.job, step: a.step, role: a.role },
+      () => claudeAsk({ model: REVIEW_MODEL, system, task, files }));
+  } catch (e) {
     const why = lastRefusal();
     console.error(why ? `refused: usage refused: ${why} (not sent)`
-      : `refused: ${r.message}`
-      + (r.chargeUnknown ? " (cost unknown)" : ""));
+      : `refused: ${e.message}`);
     process.exit(1);
   }
+  const r = { text: c.text, costUsd: c.costUsd, model: c.model,
+    inputTokens: c.units.tokensIn, outputTokens: c.units.tokensOut,
+    thoughtTokens: 0 };
   const usd = r.costUsd.toFixed(4);
   fs.mkdirSync(path.dirname(path.resolve(a.out)), { recursive: true });
   const pv = bar ? premiumVerdict(r.text, a.media) : null;

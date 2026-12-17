@@ -582,7 +582,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "marketing-strategist",
@@ -761,7 +761,7 @@
           "ledger": "4lm 3",
           "text": [
             "a council of at least three members on two",
-            "vendors"
+            "models"
           ],
           "proven": true,
           "probes": [
@@ -847,10 +847,10 @@
         },
         {
           "id": "council-seats",
-          "ledger": "4ly",
+          "ledger": "4ly, 4na",
           "text": [
-            "the seats are a Gemini creative director and two",
-            "Sonnet agents, none cheap"
+            "the seats are an Opus creative director and two",
+            "Sonnet agents, all Claude, none cheap"
           ],
           "proven": true,
           "probes": [
@@ -926,7 +926,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "operations-manager",
@@ -1042,7 +1042,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "marketing-strategist",
@@ -1232,7 +1232,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "generation-specialist",
@@ -1699,7 +1699,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -1911,7 +1911,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -2038,7 +2038,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -3170,7 +3170,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "gulf-reader",
@@ -3347,7 +3347,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "marketing-strategist",
@@ -3392,8 +3392,9 @@
             "ledger": "4mj",
             "text": [
               "the creative director's agent turns the floor",
-              "studies into guidelines, an agent of the other",
-              "family checks them, and the gate marks each met"
+              "studies into guidelines, a different Claude",
+              "model (Opus) checks them, and the gate marks",
+              "each met"
             ],
             "proven": true,
             "probes": [
@@ -3451,7 +3452,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "operations-manager",
@@ -3462,8 +3463,8 @@
             "model": "claude-sonnet-5-5"
           },
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3481,7 +3482,7 @@
             "ledger": "4lm 3",
             "text": [
               "a council of at least three members on two",
-              "vendors"
+              "models"
             ],
             "proven": true,
             "probes": [
@@ -3550,10 +3551,10 @@
           },
           {
             "id": "council-seats",
-            "ledger": "4ly",
+            "ledger": "4ly, 4na",
             "text": [
-              "the seats are a Gemini creative director and two",
-              "Sonnet agents, none cheap"
+              "the seats are an Opus creative director and two",
+              "Sonnet agents, all Claude, none cheap"
             ],
             "proven": true,
             "probes": [
@@ -3602,8 +3603,8 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3653,7 +3654,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "marketing-strategist",
@@ -3711,7 +3712,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "generation-specialist",
@@ -3771,7 +3772,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3803,8 +3804,8 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3871,7 +3872,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3911,7 +3912,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3957,7 +3958,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "operations-manager",
@@ -4135,7 +4136,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "cro-specialist",
@@ -4190,7 +4191,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "cro-specialist",
@@ -4850,8 +4851,8 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -6637,7 +6638,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "gemini-4-neon",
+      "model": "claude-opus-5-5",
       "packs": [
         "creative-director",
         "blender",

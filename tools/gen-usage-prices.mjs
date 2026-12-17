@@ -15,7 +15,6 @@ async function tables() {
   return [
     await get("prices-google", "GOOGLE_PRICES"),
     await get("prices-google-current", "GOOGLE_CURRENT_PRICES"),
-    await get("gemini-review", "GEMINI_REVIEW_PRICES"),
     await get("prices-google-text", "GOOGLE_USAGE_PRICES"),
     await get("prices-anthropic", "ANTHROPIC_USAGE_PRICES"),
     await get("prices-eleven", "ELEVEN_PRICES"),

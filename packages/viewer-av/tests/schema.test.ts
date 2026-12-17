@@ -1,8 +1,7 @@
-// The schema, system instruction and answer reading, with stand-ins.
+// The question, the schema and answer reading, with stand-ins.
 import { describe, expect, it } from "vitest";
 import {
-  askBody, check, depth, parseAnswer, readAs, responseFormat,
-  type Schema,
+  check, depth, parseAnswer, questionOf, readAs, type Schema,
 } from "../src";
 
 const S: Schema = { type: "object", required: ["verdict", "score"],
@@ -12,27 +11,16 @@ const S: Schema = { type: "object", required: ["verdict", "score"],
     notes: { type: "array", maxItems: 2, items: { type: "string" } },
     at: { type: ["string", "null"], maxLength: 5 } } };
 
-describe("the request body", () => {
-  const o = { model: "m", parts: [{ type: "video", uri: "u" }],
-    prompt: "p", schema: S, system: "be strict", thinking: "low",
-    maxOut: 100 };
-  it("sends response_format, system_instruction and the limits", () => {
-    const b = JSON.parse(askBody(o));
-    expect(b.response_format).toEqual(responseFormat(S));
-    expect(b.response_format.mime_type).toBe("application/json");
-    expect(b.system_instruction).toBe("be strict");
-    expect(b.input).toEqual([{ type: "video", uri: "u" },
-      { type: "text", text: "p" }]);
-    expect(b.generation_config).toEqual({ thinking_level: "low",
-      max_output_tokens: 100 });
-    expect(b.store).toBe(false);
+describe("the question", () => {
+  const o = { model: "m", parts: [], prompt: "p", schema: S,
+    system: "be strict", maxOut: 100 };
+  it("carries the schema as words, so the answer can be checked", () => {
+    expect(questionOf(o)).toContain(JSON.stringify(S));
+    expect(questionOf(o).startsWith("p")).toBe(true);
   });
-  it("leaves out what was not asked for", () => {
-    const { schema: _s, system: _y, ...bare } = o;
-    const b = JSON.parse(askBody({ ...bare, noStore: false }));
-    expect(b).not.toHaveProperty("response_format");
-    expect(b).not.toHaveProperty("system_instruction");
-    expect(b).not.toHaveProperty("store");
+  it("is the prompt alone when no schema is asked for", () => {
+    const { schema: _s, ...bare } = o;
+    expect(questionOf(bare)).toBe("p");
   });
   it("measures how deep a schema nests", () => {
     expect(depth({ type: "string" })).toBe(1);

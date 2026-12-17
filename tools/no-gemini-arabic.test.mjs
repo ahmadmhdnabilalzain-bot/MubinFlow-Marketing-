@@ -11,15 +11,9 @@ import {
 // org/runtime.json, the source files, and the pack and agent text.
 const runtime = () => JSON.parse(fs.readFileSync('org/runtime.json'));
 const gate = fs.existsSync('packages/arabic-gate');
-const seoOk = () => {
-  try {
-    return JSON.parse(fs.readFileSync(
-      'lab/seo-bakeoff/verdict.json')).winner === 'gemini-4-neon';
-  } catch { return false; }
-};
 
 test('no Arabic seat is Gemini; the second check is Opus', () => {
-  assert.deepEqual(seatProblems(runtime(), gate, seoOk()), []);
+  assert.deepEqual(seatProblems(runtime(), gate), []);
 });
 
 test('a Gemini Arabic seat fails (planted)', () => {
@@ -78,8 +72,8 @@ test('a pack line that gives Arabic to Gemini fails (planted)', () => {
   for (const t of fine) assert.deepEqual(packProblems(t), [], t);
 });
 
-// LEDGER 4mo: Gemini is called for the creative director only.
-test('every Gemini call site is on the creative-director list', () => {
+// LEDGER 4na, 4nb: no source file calls a Gemini text route.
+test('every Google call site is a picture, film or speech route', () => {
   assert.deepEqual(callSiteProblems(), []);
 });
 
@@ -94,21 +88,19 @@ test('a new Gemini call site fails until it is listed (planted)', () => {
   assert.deepEqual(callSiteProblems(root, ['packages/x/src/a.ts']), []);
 });
 
-test('only the creative director runs Gemini; seo needs a verdict (4mp)',
-  () => {
+test('no seat runs Gemini, whoever asks (4na, 4nb)', () => {
+  for (const seat of ['creative-director', 'seo-specialist', 'copywriter']) {
     const r = runtime();
-    r.models['copywriter'] = 'gemini-4-neon';
-    assert.match(seatProblems(r)[0], /only creative-director/);
-    const s = runtime();
-    s.models['seo-specialist'] = 'gemini-4-neon';
-    assert.match(seatProblems(s, false, false)[0], /seo-bakeoff/);
-    assert.deepEqual(seatProblems(s, false, true), []);
-    // Arabic never, whatever the verdict.
-    s.models['arabic-editor'] = 'gemini-4-neon';
-    assert.match(seatProblems(s, false, true).join(), /arabic-editor/);
-  });
+    r.models[seat] = 'gemini-4-neon';
+    assert.match(seatProblems(r)[0], /every seat is Claude/);
+  }
+  // Arabic never, as well.
+  const a = runtime();
+  a.models['arabic-editor'] = 'gemini-4-neon';
+  assert.match(seatProblems(a).join(), /arabic-editor.*must be Claude/);
+});
 
-test('no pack of another role tells it to call Gemini (4mo)', () => {
+test('no pack tells a role to call Gemini for text (4na)', () => {
   assert.deepEqual(packCallFileProblems(), []);
 });
 

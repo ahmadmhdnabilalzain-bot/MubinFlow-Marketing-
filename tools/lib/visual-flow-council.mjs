@@ -149,7 +149,7 @@ export async function councilRecord(run, order, _input) {
 }
 
 /** The seats: a module named by --members (for a trial), else the
- * product's own (Gemini creative director and two Sonnet seats). */
+ * product's own (an Opus creative director and two Sonnet seats). */
 async function seatsFor(job, opts) {
   if (opts.members) {
     return (await import(path.resolve(opts.members))).councilMembers(job);

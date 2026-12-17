@@ -1,8 +1,8 @@
-# Review kits: what the Gemini creative director is sent
+# Review kits: what the creative director (Opus) is sent
 
 Verified: 2026-12-16
 
-`tools/gemini-review.mjs --kit <name>` sends the files listed under a
+`tools/media-review.mjs --kit <name>` sends the files listed under a
 kit as the model's system text, in this order. Paths are relative to
 `skills/`. A line that starts `- ` under a `##` heading is one file;
 everything else is for readers. The client's business read goes in

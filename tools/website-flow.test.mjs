@@ -20,7 +20,7 @@ import { passRow } from './lib/floor-testkit.mjs';
 const GATED = { orderVersion: 1, businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
-  { orderFileVersion: 1, reviewFile: 'lab/lead-neon/review.md', ...rec },
+  { orderFileVersion: 1, reviewFile: 'lab/w-claude-only/fixtures/review.md', ...rec },
   ...rest);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

@@ -6,17 +6,14 @@ import { describe, expect, it } from "vitest";
 import {
   hasArabicScript, isArabicCode,
 } from "../src/arabic-guard";
-import { geminiReview } from "../src/gemini-review";
 import { googleFilm } from "../src/google-film";
 import { googleImage } from "../src/google-image";
 import { googleNanoBanana3 } from "../src/google-current-image";
 import { geminiTranscribe } from "../src/stt-gemini";
-import { json, scripted } from "./kit";
 
 const AR = "اكتب هنا: مخبز الصباح";
 const AUDIO = { bytes: new Uint8Array([1, 2, 3]), mime: "audio/wav",
   name: "a.wav" };
-const none = scripted(() => json(200, {}));
 const bad = () => { throw new Error("a call was made"); };
 const req: any = { kind: "image", asked: {} };
 
@@ -34,22 +31,6 @@ describe("the Arabic guard", () => {
 });
 
 describe("Gemini refuses Arabic", () => {
-  it("a review with Arabic in the system or the task", async () => {
-    for (const i of [{ phase: "review", system: "x", task: AR },
-      { phase: "review", system: AR, task: "x" }]) {
-      const r: any = await geminiReview({ http: none.http, key: "",
-        relay: "https://r.test" }, i);
-      expect(r).toMatchObject({ ok: false, code: "invalid-input" });
-      expect(r.message).toContain("Arabic");
-    }
-    expect(none.seen).toHaveLength(0);
-  });
-  it("a review in English still goes out", async () => {
-    const r: any = await geminiReview({ http: none.http, key: "",
-      relay: "https://r.test" }, { phase: "review", system: "x", task: "y" });
-    expect(r.message ?? "").not.toContain("Arabic");
-    expect(none.seen).toHaveLength(1);
-  });
   it("a picture or film prompt with Arabic script", async () => {
     const sheet: any = { prompt: `a sign that says ${AR}` };
     for (const a of [googleImage, googleNanoBanana3, googleFilm]) {

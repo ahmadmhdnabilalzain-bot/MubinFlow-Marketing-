@@ -96,7 +96,7 @@ test('planted: no bench, a missing file, a wrong model, no cost', () => {
   assert.match(benchProblems(undefined, () => null)[0], /is not recorded/);
   assert.match(benchProblems('x.json', () => null)[0], /does not exist/);
   assert.match(benchProblems('bench.json', file(rec(7, 6,
-    { model: 'sonnet' }))).join(), /was not judged by gemini-4-neon/);
+    { model: 'sonnet' }))).join(), /was not judged by claude-opus-5-5/);
   assert.match(benchProblems('bench.json', file(rec(7, 6,
     { costUsd: undefined }))).join(), /no recorded cost/);
   assert.match(benchProblems('bench.json', () => 'not json')[0],

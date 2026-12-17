@@ -184,9 +184,10 @@ export function member(id: string, s: Script = {}): MarketingCouncilMember
 }
 
 export const three = (s: Script = {}) => [
-  member("alpha", { ...s, vendor: "anthropic" }),
-  member("beta", { ...s, vendor: "google" }),
-  member("gamma", { ...s, vendor: "anthropic" })];
+  member("alpha", { ...s, vendor: "anthropic", model: "claude-opus-5-5" }),
+  member("beta", { ...s, vendor: "anthropic", model: "claude-sonnet-5-5" }),
+  member("gamma", { ...s, vendor: "anthropic",
+    model: "claude-sonnet-5-5" })];
 
 /** One scripted draft, as JSON text, for a test to change. */
 export const draftOf = (id: string, n: number): string =>

@@ -13,7 +13,6 @@ import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
-import { marketingGeminiSession } from "./gemini-session";
 import { asData, buildSystemPrompt, buildTaskMessage } from "./prompt";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor } from "./subsets";
@@ -26,9 +25,6 @@ import type {
 export type RunnerConfig = {
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
-  /** The session for a `gemini-*` role; the one over the Google relay
-   * when unset. `session` runs the `claude-*` roles. */
-  gemini?: ModelSession;
   /** Client material every agent of the client shares (brand source,
    * business read, signed brief). It joins the system prompt, so it
    * is in the cached prefix, the same bytes on every turn and run. */
@@ -53,13 +49,11 @@ function overLimit(e: SessionEnd, l: RunLimits, secs: number):
   return undefined;
 }
 
-/** The session for a model: `claude-*` the Claude one, `gemini-*` the
- * Gemini one. Any other name is refused, never run on a guess. */
+/** The session for a model: `claude-*` the Claude one (LEDGER 4na, 4nb:
+ * every seat that reasons is Claude). Any other name, a Gemini one
+ * included, is refused, never run on a guess. */
 export function sessionFor(model: string, cfg: RunnerConfig): ModelSession {
   if (/^claude-/.test(model)) return cfg.session;
-  if (/^gemini-/.test(model)) {
-    return cfg.gemini ?? marketingGeminiSession();
-  }
   throw new Error(`no model session for the model "${model}"`);
 }
 

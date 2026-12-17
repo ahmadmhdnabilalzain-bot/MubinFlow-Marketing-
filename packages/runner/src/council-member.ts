@@ -33,10 +33,13 @@ export type MarketingClaudeMemberConfig = {
 };
 
 /** What a Claude ask of this phase may cost: the measured ceiling of
- * org/council-claude-limits.json, else the seat's own `maxCostUsd`. */
+ * org/council-claude-limits.json (measured on Sonnet; an Opus seat is
+ * held to it times `opusFactor`, the price ratio), else the seat's own
+ * `maxCostUsd`. */
 const perPhase: Record<string, { ceilingUsd: number }> = ceilings.perPhaseUsd;
-export const askCeilingUsd = (c: { maxCostUsd: number }, phase: string,
-  own?: number) => own ?? perPhase[phase]?.ceilingUsd ?? c.maxCostUsd;
+export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
+  phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
+  ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
 
 const PERIOD = /^(\d{4}-\d{2})/;
 
@@ -168,11 +171,10 @@ export function marketingClaudeCouncilMember(
       const events: RunEvent[] = [];
       const { data, todo } = split(a.prompt);
       // The seat's one session answers for every model an agent file
-      // names, so a Claude seat sitting as an agent whose file names
-      // a gemini-* model never reaches the Gemini relay (4mn, 4mo).
+      // names: the file is the agent's, the model is the seat's.
       const seat = sit(c.model, a.signal, c.exe);
       const runner = createRunner({ root: c.root, clock: c.clock,
-        ids: c.ids, session: seat, gemini: seat,
+        ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
           maxCostMicros: Math.round(askCeilingUsd(c, a.phase,
