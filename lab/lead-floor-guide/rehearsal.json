@@ -1,6 +1,6 @@
 {
- "inputsHash": "bcf5ad86592208a593e642ff188d16e11b3acddc449100d2a343a1599ed23241",
- "at": "2026-12-17T11:01:00.104Z",
+ "inputsHash": "8b7b8fa7b7c8eab39d35e6ff543fbf4f0476c6be24bf10537fb36900d7de7c1c",
+ "at": "2026-12-17T11:19:24.568Z",
  "rehearsal": {
   "steps": [
    "a slip of shape is repaired and a silent call holds the run",
@@ -15,6 +15,6 @@
   "writerCalls": 18,
   "checkerCalls": 4,
   "repairs": 2,
-  "worstUsd": 13.629138
+  "worstUsd": 13.629158
  }
 }
