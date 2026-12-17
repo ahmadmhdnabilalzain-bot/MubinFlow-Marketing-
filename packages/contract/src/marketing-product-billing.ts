@@ -10,7 +10,6 @@ import { marketingLooksLikeCardNumber } from "./marketing-product-payments";
 import { MarketingBudgets } from "./marketing-product-money";
 import {
   MarketingClientId,
-  MarketingDecimal,
   MarketingPositiveMoney,
   MarketingRatePercent,
   MarketingSigner,
@@ -35,7 +34,6 @@ export const MarketingPlanApproval = z.strictObject({
   approvedBy: MarketingSigner,
   approvedAt: Timestamp,
   budgets: MarketingBudgets,
-  multiplier: MarketingDecimal,
   documents: z.array(MarketingRef).min(1),
   standingReleases: z.array(MarketingStandingReleaseRecordId),
   charge: MarketingId.optional(),

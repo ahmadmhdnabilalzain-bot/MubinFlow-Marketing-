@@ -16,18 +16,25 @@ client revision rounds are sold. Change the mix here only.
 
 ## Cost lines
 
-- Text for a post: 12 at AED 0.90 = AED 10.80. Rate card read 2027-01-15.
-  Source: dated rate card (fictional).
-- A generated picture, retries counted: 8 at AED 4.20 = AED 33.60. Rate
+- Text for a post (`social-package-1`): 12 at AED 0.90 = AED 10.80. Rate
   card read 2027-01-15. Source: dated rate card (fictional).
-- A short film, retries counted: 4 at AED 38.50 = AED 154.00. Rate card
-  read 2027-01-15. Source: dated rate card (fictional).
+- A generated picture, retries counted (`social-package-1`): 8 at AED
+  4.20 = AED 33.60. Rate card read 2027-01-15. Source: dated rate card
+  (fictional).
+- A short film, retries counted (`social-package-1`): 4 at AED 38.50 =
+  AED 154.00. Rate card read 2027-01-15. Source: dated rate card
+  (fictional).
+
+## Priced items
+
+- `social-package-1`: 1 a month at the owner's fixed price, AED 5,000.00.
+  Our cost: AED 198.40. Cost above half the price: no.
 
 ## Total and price
 
 - Cost total: AED 198.40 a month.
-- Times five: AED 992.00. Selling price, rounded up to AED 10: AED 1,000
-  a month, no VAT charged.
+- Price: AED 5,000.00 a month, the owner's fixed price, no VAT charged.
+- Margin: AED 4,801.60 (price less cost).
 
 ## Listed apart
 

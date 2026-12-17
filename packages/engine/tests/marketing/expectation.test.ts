@@ -8,11 +8,11 @@ import type {
   MarketingExpectationInput,
 } from "../../src/marketing/expectation";
 import { marketingMoneyToFils } from "../../src/marketing/plan-size";
-import { CAPS, MIX, RATE, TABLE, TODAY, withCost } from "./e6-kit";
+import { CAPS, MIX, OWNER, TABLE, TODAY, withCost } from "./e6-kit";
 
 const base = (over: Partial<MarketingExpectationInput> = {}):
   MarketingExpectationInput => ({
-  budget: "1000.00", multiplier: 3, rate: RATE,
+  budget: "1000.00", ownerPriceFils: OWNER,
   choice: { mode: "ticked", kinds: ["short-video", "image"] },
   mix: MIX, costTable: TABLE, today: TODAY, capabilities: CAPS,
   unitsEach: { "short-video": 15 }, ...over,
@@ -64,6 +64,7 @@ describe("marketingExpectation", () => {
     const mix = { ...MIX, weights: [{ kind: "short-video" as const,
       weight: 1 }, { kind: "image" as const, weight: 5 }] };
     const r = run({ budget: "100.00", mix,
+      ownerPriceFils: { ...OWNER, image: 1000 },
       unitsEach: { "short-video": 15, image: 10 } });
     const v = r.perKind.find((k) => k.kind === "short-video");
     expect(v?.count).toBe(1);
@@ -85,8 +86,9 @@ describe("marketingExpectation", () => {
       return r.ok ? "ok" : r.code;
     };
     expect(code({ budget: "12" })).toBe("bad-budget");
-    expect(code({ multiplier: 0 })).toBe("bad-multiplier");
-    expect(code({ rate: { ...RATE, aedPerUsd: "0" } })).toBe("bad-rate");
+    expect(code({ ownerPriceFils: { image: 1.5 } })).toBe("bad-cost");
+    expect(code({ ownerPriceFils: { image: Number.MAX_SAFE_INTEGER } }))
+      .toBe("too-large");
     expect(code({ unitsEach: { image: 0 } })).toBe("bad-units");
     expect(code({})).toBe("ok");
   });
@@ -113,11 +115,11 @@ describe("marketingExpectation", () => {
     expect(heavy.perKind.map((k) => k.kind)).toEqual(["image",
       "short-video"]);
   });
-  it("gives a price that rounds to nothing its own reason", () => {
-    const r = run({ rate: { ...RATE, aedPerUsd: "0.00001" },
+  it("gives a price of nothing its own reason", () => {
+    const r = run({ ownerPriceFils: { ...OWNER, image: 0 },
       choice: { mode: "ticked", kinds: ["image"] } });
     expect(r.perKind).toEqual([]);
-    expect(r.leftOut[0]!.reason).toMatch(/rounds to nothing/);
+    expect(r.leftOut[0]!.reason).toMatch(/price is nothing/);
     const none = run({ costTable: { ...TABLE,
       rows: [withCost(TABLE.rows[1]!, 0)] },
     choice: { mode: "ticked", kinds: ["image"] } });
@@ -136,12 +138,12 @@ describe("marketingExpectation", () => {
       rows: rows(Number.NaN) } })).toBe("bad-cost");
     expect(c({ mix: { ...MIX, weights: [{ kind: "image", weight: 0 }] } }))
       .toBe("bad-weight");
-    expect(c({ multiplier: 1.5 })).toBe("bad-multiplier");
   });
   it("refuses sums too large for money", () => {
     const rows = [withCost(TABLE.rows[1]!, Number.MAX_SAFE_INTEGER)];
     const r = marketingExpectation(base({ costTable: { ...TABLE, rows },
-      multiplier: 1_000_000, unitsEach: { image: 1_000 },
+      ownerPriceFils: { image: Number.MAX_SAFE_INTEGER },
+      unitsEach: { image: 1_000 },
       choice: { mode: "ticked", kinds: ["image"] } }));
     expect(r).toMatchObject({ ok: false, code: "too-large" });
     const w = marketingExpectation(base({ mix: { ...MIX, weights: [
@@ -149,21 +151,36 @@ describe("marketingExpectation", () => {
       { kind: "short-video", weight: Number.MAX_SAFE_INTEGER }] } }));
     expect(w.ok || w.code).toBe("too-large");
   });
-  it("uses the multiplier it is given, not its own", () => {
-    const a = run({ multiplier: 1 }).perKind[0]!.price;
-    const b = run({ multiplier: 5 }).perKind[0]!.price;
-    expect(Number(b)).toBeGreaterThan(Number(a) * 4);
+  it("uses the owner's price it is given, never the cost (4ml)", () => {
+    const at = (image: number) => run({ ownerPriceFils: { image },
+      choice: { mode: "ticked", kinds: ["image"] } }).perKind[0]!.price;
+    expect(at(100)).toBe("1.00");
+    expect(at(500)).toBe("5.00");
+    const dear = { ...TABLE, rows: TABLE.rows.map((r) =>
+      r.kind === "image" ? withCost(r, 99_000_000) : r) };
+    expect(run({ costTable: dear, ownerPriceFils: { image: 100 },
+      choice: { mode: "ticked", kinds: ["image"] } }).perKind[0]!.price)
+      .toBe("1.00");
   });
+  it("leaves a kind with no owner price out: no price, the owner sets it",
+    () => {
+      const r = run({ ownerPriceFils: { image: 44 } });
+      expect(r.perKind.map((k) => k.kind)).toEqual(["image"]);
+      const out = r.leftOut.find((l) => l.kind === "short-video")!;
+      expect(out.reason).toContain("no price: the owner sets it");
+      expect(run({ ownerPriceFils: {} }).perKind).toEqual([]);
+    });
   it("never prices above the budget; what is left is not negative", () => {
     fc.assert(fc.property(
       fc.integer({ min: 0, max: 5_000_000 }), fc.integer({ min: 1, max: 9 }),
       fc.integer({ min: 1, max: 60 }), fc.integer({ min: 1, max: 9 }),
-      (fils, multiplier, secs, w) => {
+      (fils, price, secs, w) => {
         const budget = `${Math.floor(fils / 100)}.${
           String(fils % 100).padStart(2, "0")}`;
         const mix = { ...MIX, weights: [{ kind: "short-video" as const,
           weight: w }, { kind: "image" as const, weight: 3 }] };
-        const r = run({ budget, multiplier, mix,
+        const r = run({ budget, mix,
+          ownerPriceFils: { "short-video": price * 400, image: price * 10 },
           unitsEach: { "short-video": secs } });
         const spent = r.perKind.reduce((a, k) =>
           a + k.count * marketingMoneyToFils(k.price)!, 0);

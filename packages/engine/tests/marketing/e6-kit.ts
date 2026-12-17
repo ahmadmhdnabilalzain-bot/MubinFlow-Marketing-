@@ -24,6 +24,10 @@ export const withCost = (r: MarketingCostTable["rows"][number],
   typicalCost: number) => costRow(r.kind, r.craft, r.per, r.defaultLength,
   typicalCost);
 export const TODAY = "2026-12-01";
+/** The owner's price of one piece of each kind, in fils (4ml). A test
+ * value: nothing is worked out from cost. */
+export const OWNER = { "short-video": 1983, image: 44, "long-video": 9916,
+  text: 10, carousel: 10 } as const;
 export const TABLE: MarketingCostTable = {
   version: 1, updatedOn: "2026-12-01",
   rows: [costRow("short-video", "film-one-shot", "second", 15, 120000),

@@ -90,8 +90,7 @@ function toolsOf(d: QueueDeps) {
   const pricing = async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
-    return r?.ok ? { multiplier: (await d.settings()).multiplier,
-      rate: r.rate } : null;
+    return r?.ok ? { rate: r.rate } : null;
   };
   const host = marketingToolHost(d.ports, flagger, { ...d.tools,
     pricing });

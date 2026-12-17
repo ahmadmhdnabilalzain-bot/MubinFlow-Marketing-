@@ -32,7 +32,7 @@ describe("a card number in text is never stored", () => {
       expect(cost).toMatchObject({ ok: false });
       const top = await r.billing.topUp({ session: r.owner,
         client: r.client, id: uid(6), period: "2026-12", cardRef,
-        reason: bad, pieces: [{ id: uid(3), estimate: 1_000_000 }] });
+        reason: bad, pieces: [{ id: uid(3), item: "extra-card-name" }] });
       expect(top).toMatchObject({ ok: false, code: "card-number-refused" });
       const dump = JSON.stringify([
         (await r.host.ports.audit.list(r.client)),
@@ -47,7 +47,7 @@ describe("a card number in text is never stored", () => {
     let n = 0;
     const input = { session: r.owner, client: r.client, id: uid(6),
       period: "2026-12", cardRef, pieces: [{ id: uid(3),
-        estimate: 1_000_000 }],
+        item: "extra-card-name" }],
       get reason() { return ++n === 1 ? "fine" : CARD; } };
     const a: any = await r.billing.topUp(input);
     const l: any = await r.host.ports.store.list(r.client, "top-up");
@@ -66,7 +66,7 @@ describe("a card number in text is never stored", () => {
           .toMatchObject({ ok: false, code: "bad-input" });
         expect(await r.billing.topUp({ session: r.owner,
           client: r.client, id: uid(6), period: "2026-12", cardRef: num,
-          reason: "x", pieces: [{ id: uid(3), estimate: 1 }] }))
+          reason: "x", pieces: [{ id: uid(3), item: "extra-card-name" }] }))
           .toMatchObject({ ok: false, code: "bad-input" });
         expect(await r.meter.adviseFunding({ client: r.client,
           period: "2026-12", balances: [{ provider: num, balance: 1 }] }))
@@ -187,7 +187,7 @@ describe("invoice numbers", () => {
   const top = (r: any, cardRef: string, n: number) => r.billing.topUp({
     session: r.owner, client: r.client, id: uid(n), period: "2026-12",
     cardRef, reason: "More",
-    pieces: [{ id: uid(3), estimate: 1_000_000 }] });
+    pieces: [{ id: uid(3), item: "extra-card-name" }] });
   it("never repeats one, even at once or across clients", async () => {
     const r = await rig();
     const cardRef = await r.card();

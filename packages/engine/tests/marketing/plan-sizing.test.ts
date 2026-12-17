@@ -5,11 +5,11 @@ import {
 import type {
   MarketingSizingInput,
 } from "../../src/marketing/expectation";
-import { CAPS, MIX, RATE, TABLE, TODAY } from "./e6-kit";
+import { CAPS, MIX, OWNER, TABLE, TODAY } from "./e6-kit";
 
 const base = (over: Partial<MarketingSizingInput> = {}):
   MarketingSizingInput => ({
-  budget: "1000.00", spanDays: 30, multiplier: 3, rate: RATE,
+  budget: "1000.00", spanDays: 30, ownerPriceFils: OWNER,
   choice: { mode: "ticked", kinds: ["short-video", "image"] },
   mix: MIX, costTable: TABLE, today: TODAY, capabilities: CAPS,
   unitsEach: { "short-video": 15 }, ...over,
@@ -42,7 +42,7 @@ describe("marketingPlanSizing", () => {
   it("shows a reason for every kind it holds and every kind left out", () => {
     const r = run({ choice: { mode: "ticked",
       kinds: ["short-video", "long-video"] } });
-    expect(r.asked.reasons.some((x) => /cost table version/.test(x)))
+    expect(r.asked.reasons.some((x) => /at the owner's price/.test(x)))
       .toBe(true);
     expect(r.asked.reasons.some((x) => /^long-video: /.test(x))).toBe(true);
   });

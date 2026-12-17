@@ -1,64 +1,83 @@
 // Rules of the standalone services sold in advance (LEDGER 4dw, 4ea,
-// 4eb): the price from an inquiry, the free checks before any estimate
-// is made, the terms gate, when an order is in force, and whether the
-// feedback of the one free revision is specific and within the brief.
+// 4eb, 4ml): the price of an inquiry (fixed table only), the free
+// checks before any estimate is made, the terms gate, when an order is
+// in force, and whether the feedback of the one free revision is
+// specific and within the brief.
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
-import { marketingFilsToMoney, marketingTopUpPrice }
+import { marketingFilsToMoney, marketingRateScaled, marketingUsdToFils }
   from "./plan-size";
 import { marketingChargeCounts } from "./billing-rules";
+import {
+  MARKETING_NO_PRICE_TEXT, marketingFixedPriceFils,
+} from "./proposal-price";
 
-type Terms = Parameters<typeof marketingTopUpPrice>[0];
-type Rate = Terms["rate"];
+type Rate = Parameters<typeof marketingRateScaled>[0];
+type Why = "bad-money" | "bad-rate" | "too-large" | "no-work"
+  | "no-price";
 
-const TEN_AED = 1000; // fils
-const upTen = (fils: number) => Math.ceil(fils / TEN_AED) * TEN_AED;
+/** The item of the owner's fixed table each route is sold as (4ho).
+ * A route not here has no price: the owner sets it (4ml). */
+export const MARKETING_ROUTE_ITEM: Record<string, string> = {
+  website: "website", logo: "logo-identity",
+};
 
-/** The price of an order: the work at cost times the multiplier and
- * the one sold round apart, each rounded up to AED 10. Provider fees
- * are never part of it (4dy). */
+/** Our cost of a sheet in fils, shown with the margin; never a price. */
+function costOf(micros: number, rate: Rate):
+  { ok: true; fils: number } | MarketingRefusal<Why> {
+  const r = marketingRateScaled(rate);
+  if (r === null) return marketingRefuse("bad-rate",
+    "The exchange rate must be a decimal above zero.");
+  const fils = marketingUsdToFils(micros, r);
+  return fils === null ? marketingRefuse("too-large",
+    "The cost cannot be money.") : { ok: true, fils };
+}
+
+/** The price of an order: the owner's fixed price of its route. The
+ * sheet's cost is worked out only to show the margin and flag a cost
+ * above half the price (4hj, 4ho); it never sets the price (4ml). A
+ * route not in the fixed table is refused `no-price`. */
 export function marketingServicePrice(input: {
-  workMicros: number; roundMicros: number; rate: Rate;
-  multiplier: number;
-}): { ok: true; price: string; roundsPrice: string; priceFils: number }
-  | MarketingRefusal<"bad-money" | "bad-estimate" | "bad-rate"
-    | "bad-multiplier" | "too-large" | "no-work"> {
+  route: string; workMicros: number; roundMicros: number; rate: Rate;
+}): { ok: true; price: string; priceFils: number; costFils: number;
+  marginFils: number; flag: boolean }
+  | MarketingRefusal<Why> {
   if (!(input.workMicros > 0)) {
     return marketingRefuse("no-work", "The sheet has no work to price.");
   }
-  const one = (m: number) => marketingTopUpPrice({ rate: input.rate,
-    multiplier: input.multiplier, pieces: [{ id: "x", estimate: m }] });
-  const w = one(input.workMicros);
-  if (!w.ok) return w;
-  const r = one(input.roundMicros);
-  if (!r.ok) return r;
-  const rounds = upTen(r.priceFils);
-  const total = upTen(w.priceFils) + rounds;
-  const price = marketingFilsToMoney(total);
-  const apart = marketingFilsToMoney(rounds);
-  if (!price || !apart || rounds === 0) {
-    return marketingRefuse("too-large", "The price cannot be money.");
-  }
-  return { ok: true, price, roundsPrice: apart, priceFils: total };
+  const item = MARKETING_ROUTE_ITEM[input.route];
+  if (item === undefined) return marketingRefuse("no-price",
+    `${input.route}: ${MARKETING_NO_PRICE_TEXT}.`);
+  const fixed = marketingFixedPriceFils(item);
+  if (!fixed.ok) return marketingRefuse("no-price", fixed.message);
+  const cost = costOf(input.workMicros + input.roundMicros, input.rate);
+  if (!cost.ok) return cost;
+  const price = marketingFilsToMoney(fixed.fils);
+  if (!price) return marketingRefuse("too-large",
+    "The price cannot be money.");
+  return { ok: true, price, priceFils: fixed.fils, costFils: cost.fils,
+    marginFils: fixed.fils - cost.fils, flag: cost.fils * 2 > fixed.fils };
 }
 
-/** The price of work beyond the estimate (a change order): cost times
- * the multiplier, rounded up to AED 10, no rounds line. */
+/** The price of work beyond the estimate (a change order, 4ea): open,
+ * the owner's. It is given in whole fils and never worked out from
+ * cost; a missing or zero price is refused `no-price`. The cost is
+ * shown with the margin. */
 export function marketingChangePrice(input: {
-  workMicros: number; rate: Rate; multiplier: number;
-}): { ok: true; price: string; priceFils: number }
-  | MarketingRefusal<"bad-money" | "bad-estimate" | "bad-rate"
-    | "bad-multiplier" | "too-large" | "no-work"> {
-  if (!(input.workMicros > 0)) {
-    return marketingRefuse("no-work", "The change has no work to price.");
+  priceFils: number; workMicros: number; rate: Rate;
+}): { ok: true; price: string; priceFils: number; costFils: number;
+  marginFils: number; flag: boolean }
+  | MarketingRefusal<Why> {
+  const fils = input.priceFils;
+  if (!Number.isSafeInteger(fils) || fils <= 0) {
+    return marketingRefuse("no-price",
+      `A change order: ${MARKETING_NO_PRICE_TEXT}.`);
   }
-  const w = marketingTopUpPrice({ rate: input.rate,
-    multiplier: input.multiplier,
-    pieces: [{ id: "x", estimate: input.workMicros }] });
-  if (!w.ok) return w;
-  const fils = upTen(w.priceFils);
+  const cost = costOf(input.workMicros, input.rate);
+  if (!cost.ok) return cost;
   const price = marketingFilsToMoney(fils);
-  return price ? { ok: true, price, priceFils: fils }
+  return price ? { ok: true, price, priceFils: fils, costFils: cost.fils,
+    marginFils: fils - cost.fils, flag: cost.fils * 2 > fils }
     : marketingRefuse("too-large", "The price cannot be money.");
 }
 

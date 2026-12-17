@@ -72,7 +72,7 @@ export const MarketingPlanIn = z.object({
 export const MarketingTopUpIn = z.object({
   session: token, client, id, period, cardRef,
   reason: free(300), pieces: z.array(z.object({ id,
-    estimate: MarketingUsdMicros })).min(1).max(200),
+    item: slug })).min(1).max(200),
 });
 /** A refund. Free: reason, creditNote. */
 export const MarketingRefundIn = z.object({

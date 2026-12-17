@@ -4,13 +4,13 @@ import {
   marketingCostFault, marketingPartsTotal,
 } from "../../src/marketing/cost-parts";
 import { marketingExpectation } from "../../src/marketing/expectation";
-import { CAPS, MIX, RATE, TABLE, TODAY } from "./e6-kit";
+import { CAPS, MIX, OWNER, RATE, TABLE, TODAY } from "./e6-kit";
 
 const image = TABLE.rows[1]!;
 const without = (part: string) => ({ ...image,
   parts: image.parts.filter((p) => p.part !== part) });
 const sized = (row: typeof image, today = TODAY) =>
-  marketingExpectation({ budget: "1000.00", multiplier: 3, rate: RATE,
+  marketingExpectation({ budget: "1000.00", ownerPriceFils: OWNER,
     choice: { mode: "ticked", kinds: ["image"] }, mix: MIX, today,
     costTable: { ...TABLE, rows: [row] }, capabilities: CAPS });
 
@@ -50,26 +50,26 @@ describe("the parts of a cost", () => {
     expect(marketingCostFault(row, TODAY, true)).toBeNull();
   });
   it("does not look at a kind that is not in play", () => {
-    const r = marketingExpectation({ budget: "1000.00", multiplier: 3,
-      rate: RATE, choice: { mode: "ticked", kinds: ["short-video"] },
+    const r = marketingExpectation({ budget: "1000.00",
+      ownerPriceFils: OWNER, choice: { mode: "ticked", kinds: ["short-video"] },
       mix: MIX, today: TODAY, capabilities: CAPS,
       costTable: { ...TABLE, rows: [TABLE.rows[0]!, without("sound")] } });
     expect(r.ok).toBe(true);
   });
 });
 
-describe("the price of a piece", () => {
-  it("is its whole cost times the multiplier, at the rate", async () => {
-    const { marketingPiecePriceFils } = await import(
+describe("the cost of a piece (a cost, never a price: 4ml)", () => {
+  it("is its whole cost at the rate, with no multiplier", async () => {
+    const { marketingPieceCostFils } = await import(
       "../../src/marketing/cost-parts");
     const { marketingRateScaled } = await import(
       "../../src/marketing/plan-size");
     const rate = marketingRateScaled(RATE)!;
-    // 40,000 micros x 5 x 3.6725 = AED 0.73
-    expect(marketingPiecePriceFils(image, undefined, 5, rate)).toBe(73);
+    // 40,000 micros x 3.6725 = AED 0.15
+    expect(marketingPieceCostFils(image, undefined, rate)).toBe(15);
     // a film is its cost for each second
-    expect(marketingPiecePriceFils(TABLE.rows[0]!, 10, 5, rate))
-      .toBe(Math.round(120000 * 10 * 5 * 3.6725 / 10000));
+    expect(marketingPieceCostFils(TABLE.rows[0]!, 10, rate))
+      .toBe(Math.round(120000 * 10 * 3.6725 / 10000));
   });
 });
 

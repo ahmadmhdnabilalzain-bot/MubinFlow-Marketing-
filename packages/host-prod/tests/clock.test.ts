@@ -44,7 +44,7 @@ describe("one clock", () => {
       install();
       const h = await host(db, { now, http: { x: x.http },
         sleep: async () => {} });
-      await h.operator.change(OP, { multiplier: 6 });
+      await h.operator.change(OP, { batchMax: 60 });
       await h.operator.budget(OP, CLIENT, 9_000_000);
       await h.operator.costTable(OP, marketingFixture("cost-table"));
       const l: any = await h.ports.connector.link(h.capabilities.link,

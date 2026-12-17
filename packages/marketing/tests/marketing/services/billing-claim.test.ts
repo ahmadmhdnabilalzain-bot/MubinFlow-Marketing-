@@ -108,7 +108,7 @@ describe("one plan charge for a client and period", () => {
       const card = await r.card();
       const top = { session: r.owner, client: r.client, id: uid(6),
         period: "2026-12", cardRef: card, reason: "More",
-        pieces: [{ id: uid(3), estimate: 1_000_000 }] };
+        pieces: [{ id: uid(3), item: "extra-card-name" }] };
       r.host.test.payments.script(["fail"]);
       expect(await r.billing.topUp(top)).toMatchObject(
         { ok: false, code: "declined" });

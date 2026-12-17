@@ -13,7 +13,8 @@ import {
 import type { MarketingStoreOps } from "../ports";
 import { marketingSizingFor } from "./plan-sizing";
 import {
-  marketingNamesCheck, marketingPriceCheck, type PricedTier,
+  marketingCostModelPriceCheck, marketingNamesCheck, marketingPriceCheck,
+  type PricedTier, type SoldItem,
 } from "./toolhost-prices";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
@@ -321,6 +322,11 @@ export async function marketingRecommendCheck(env: MarketingToolEnv,
   if (named) return marketingToolNo("not-ready", named);
   const offered = await offersHeld(env, tx, artifact, i.document.body);
   if (offered) return marketingToolNo("not-ready", offered);
+  if (artifact === "cost-model") {
+    const items = (i.document.body as { items?: SoldItem[] }).items ?? [];
+    const priced = marketingCostModelPriceCheck(items);
+    return priced === null ? null : marketingToolNo("not-ready", priced);
+  }
   if (!CLIENT_SEES.includes(artifact)
     && !artifact.startsWith("assessment-")) return null;
   const body = i.document.body as Body;

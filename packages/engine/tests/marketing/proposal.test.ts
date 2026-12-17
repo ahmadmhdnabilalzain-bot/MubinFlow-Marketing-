@@ -1,10 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED,
-  MARKETING_PROPOSAL_MULTIPLIER, marketingCheckFixedLine,
-  marketingMarginFlag, marketingTalentPriceFils, marketingTopUpPrice,
-
+  MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
+  marketingCheckFixedLine, marketingFixedPriceFils,
+  marketingMarginFlag, marketingTalentPriceFils,
   marketingApplyDiscount, marketingChangeOrderPrice,
   marketingMaxDiscountFils, marketingPieceApiMicros,
   marketingProposalPrice,
@@ -14,28 +13,67 @@ const rate = { aedPerUsd: "3.6725" } as never;
 const piece = { id: "p1", generateMicros: 1_000_000,
   resizeMicros: 100_000, platforms: 3 };
 
-describe("proposal price", () => {
+describe("proposal price (4ml: never cost times a number)", () => {
   it("costs one generation plus resizes per further platform", () => {
     expect(marketingPieceApiMicros(piece)).toBe(1_200_000);
   });
-  it("sells at five times API cost with no minimum", () => {
-    const r = marketingProposalPrice({ rate, pieces: [
-      { id: "tiny", generateMicros: 1_000, resizeMicros: 0, platforms: 1 }] });
-    expect(r.ok && r.totalFils).toBe(2); // 0.001 USD x 3.6725 x 5 = 1.84 fils
+  it("sells an item at its fixed price whatever it costs", () => {
+    for (const generateMicros of [1_000, 1_000_000, 90_000_000]) {
+      const r = marketingProposalPrice({ rate, items: [{ item: "website",
+        pieces: [{ id: "p", generateMicros, resizeMicros: 0,
+          platforms: 1 }] }] });
+      expect(r.ok && r.totalFils).toBe(200_000);
+      expect(r.ok && r.fixedPriceFils).toBe(200_000);
+    }
   });
-  it("adds pass-through at cost, not multiplied", () => {
-    const r = marketingProposalPrice({ rate, pieces: [piece],
-      passThrough: [{ label: "music licence", fils: 5000 }] });
+  it("shows the cost, the margin and the flag, and sets no price", () => {
+    const cheap = marketingProposalPrice({ rate, items: [{
+      item: "logo-identity", pieces: [piece] }] });
+    // 1.2 USD x 3.6725 = AED 4.41 = 441 fils (half up)
+    expect(cheap).toMatchObject({ ok: true, costFils: 441,
+      marginFils: 150_000 - 441, totalFils: 150_000 });
+    const dear = marketingProposalPrice({ rate, items: [{
+      item: "logo-identity", pieces: [{ id: "p",
+        generateMicros: 250_000_000, resizeMicros: 0, platforms: 1 }] }] });
+    expect(dear.ok && dear.lines[0]!.flag).toBe(true);
+    expect(dear.ok && dear.totalFils).toBe(150_000);
+  });
+  it("multiplies the fixed price by the count, not the cost", () => {
+    const r = marketingProposalPrice({ rate, items: [
+      { item: "extra-card-name", count: 3 }] });
+    expect(r.ok && r.totalFils).toBe(3_000);
+  });
+  it("adds pass-through at cost", () => {
+    const r = marketingProposalPrice({ rate, items: [{ item: "website",
+      pieces: [piece] }], passThrough: [{ label: "music licence",
+      fils: 5000 }] });
     expect(r.ok && r.passThroughFils).toBe(5000);
-    expect(r.ok && r.totalFils).toBe(r.ok ? r.apiPriceFils + 5000 : 0);
+    expect(r.ok && r.totalFils).toBe(r.ok ? r.fixedPriceFils + 5000 : 0);
+  });
+  it("refuses an item not in the table: no price, the owner sets it",
+    () => {
+      const r = marketingProposalPrice({ rate, items: [{
+        item: "poster-print", pieces: [piece] }] });
+      expect(r).toMatchObject({ ok: false, code: "no-price" });
+      expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
+      expect(marketingFixedPriceFils("poster-print"))
+        .toMatchObject({ ok: false, code: "no-price" });
+    });
+  it("refuses what is not offered", () => {
+    expect(marketingProposalPrice({ rate, items: [
+      { item: "email-marketing" }] }))
+      .toMatchObject({ ok: false, code: "not-offered" });
   });
   it("refuses bad input", () => {
-    expect(marketingProposalPrice({ rate, pieces: [] }))
+    expect(marketingProposalPrice({ rate, items: [] }))
       .toMatchObject({ ok: false, code: "no-lines" });
     expect(marketingProposalPrice({ rate: { aedPerUsd: "0" } as never,
-      pieces: [piece] })).toMatchObject({ code: "bad-rate" });
-    expect(marketingProposalPrice({ rate, pieces: [
-      { ...piece, platforms: 0 }] })).toMatchObject({ code: "bad-piece" });
+      items: [{ item: "website" }] })).toMatchObject({ code: "bad-rate" });
+    expect(marketingProposalPrice({ rate, items: [{ item: "website",
+      pieces: [{ ...piece, platforms: 0 }] }] }))
+      .toMatchObject({ code: "bad-piece" });
+    expect(marketingProposalPrice({ rate, items: [{ item: "website",
+      count: 0 }] })).toMatchObject({ code: "bad-line" });
   });
 });
 
@@ -61,18 +99,39 @@ describe("discount", () => {
   });
 });
 
-describe("change order", () => {
-  it("nets added work against a credit", () => {
-    const r = marketingChangeOrderPrice({ rate, pieces: [piece],
-      creditFils: 1_000 });
-    expect(r.ok && r.netFils).toBe(r.ok ? r.addedFils - 1_000 : 0);
+describe("change order (4ea, 4ml: the price is the owner's)", () => {
+  it("nets the given price against a credit", () => {
+    const r = marketingChangeOrderPrice({ rate, priceFils: 250_000,
+      pieces: [piece], creditFils: 1_000 });
+    expect(r).toMatchObject({ ok: true, addedFils: 250_000,
+      netFils: 249_000, net: "2490.00", costFils: 441, flag: false });
+  });
+  it("does not move with the cost", () => {
+    const at = (generateMicros: number) => marketingChangeOrderPrice({
+      rate, priceFils: 100_000, pieces: [{ id: "p", generateMicros,
+        resizeMicros: 0, platforms: 1 }] });
+    expect(at(1_000_000)).toMatchObject({ addedFils: 100_000 });
+    expect(at(200_000_000)).toMatchObject({ addedFils: 100_000,
+      flag: true });
+  });
+  it("refuses a missing or zero price: no price, the owner sets it", () => {
+    for (const priceFils of [0, -5, 1.5, undefined as never]) {
+      const r = marketingChangeOrderPrice({ rate, priceFils,
+        pieces: [piece] });
+      expect(r).toMatchObject({ ok: false, code: "no-price" });
+      expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
+    }
+  });
+  it("refuses a bad credit", () => {
+    expect(marketingChangeOrderPrice({ rate, priceFils: 100,
+      creditFils: -1 })).toMatchObject({ code: "bad-credit" });
   });
 });
 
 const table = JSON.parse(readFileSync(
   new URL("../../../../org/prices.json", import.meta.url), "utf8")) as {
   items: { id: string; price: number }[]; notOffered: string[];
-  talentMultiplier: number; otherMultiplier: number; vat: string;
+  talentMultiplier: number; vat: string;
 };
 
 describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
@@ -82,9 +141,9 @@ describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
     expect(MARKETING_FIXED_PRICES).toEqual(fromFile);
     expect(table.vat).toBe("none");
     expect([...MARKETING_NOT_OFFERED]).toEqual(table.notOffered);
-    expect(table.otherMultiplier).toBe(MARKETING_PROPOSAL_MULTIPLIER);
+    expect(table).not.toHaveProperty("otherMultiplier");
   });
-  it("accepts the fixed amount, refuses x 5 and x 20 of the cost", () => {
+  it("accepts the fixed amount, refuses any other amount", () => {
     for (const [id, aed] of Object.entries(MARKETING_FIXED_PRICES)) {
       expect(marketingCheckFixedLine(id, aed * 100)).toEqual({ ok: true });
       for (const wrong of [aed * 5, aed * 20, aed - 1, aed + 1, 0]) {
@@ -118,32 +177,22 @@ describe("talent at x 1.2 (4hp, 4fz)", () => {
   it("joins the quote total for every talent type", () => {
     const talent = ["ugc creator", "photographer", "videographer"].map(
       (label) => ({ label, payoutFils: 100_000 }));
-    const r = marketingProposalPrice({ rate, pieces: [], talent });
+    const r = marketingProposalPrice({ rate, items: [], talent });
     expect(r.ok && r.talentFils).toBe(360_000);
     expect(r.ok && r.totalFils).toBe(360_000);
   });
   it("refuses a talent line with no label or a bad amount", () => {
-    expect(marketingProposalPrice({ rate, pieces: [], talent: [
+    expect(marketingProposalPrice({ rate, items: [], talent: [
       { label: " ", payoutFils: 100 }] })).toMatchObject({ code: "bad-line" });
-    expect(marketingProposalPrice({ rate, pieces: [], talent: [
+    expect(marketingProposalPrice({ rate, items: [], talent: [
       { label: "x", payoutFils: -1 }] })).toMatchObject({ code: "bad-line" });
   });
 });
 
-describe("one multiplier for what is not in the table (4ch)", () => {
-  it("the proposal path agrees with the plan path", () => {
-    for (const generateMicros of [1_000, 250_000, 1_000_000, 7_654_321]) {
-      const a = marketingProposalPrice({ rate, pieces: [
-        { id: "p", generateMicros, resizeMicros: 0, platforms: 1 }] });
-      const b = marketingTopUpPrice({ rate,
-        multiplier: table.otherMultiplier,
-        pieces: [{ id: "p", estimate: generateMicros }] });
-      expect(a.ok && b.ok && a.apiPriceFils === b.priceFils).toBe(true);
-    }
-  });
-  it("an item not in the table is sent to the x 5 path", () => {
+describe("nothing outside the table is guessed (4ml)", () => {
+  it("an item not in the table has no price", () => {
     expect(marketingCheckFixedLine("poster-print", 100))
-      .toMatchObject({ ok: false, code: "bad-price" });
+      .toMatchObject({ ok: false, code: "no-price" });
   });
 });
 
