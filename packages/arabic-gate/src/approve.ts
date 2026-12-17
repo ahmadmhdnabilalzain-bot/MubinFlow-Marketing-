@@ -59,10 +59,15 @@ async function review(role: "editor" | "second", s: MarketingSeat,
       : "faults", faults, clears: a.clears, at: now() };
 }
 
-async function evaluate(n: number, lines: readonly MarketingArabicLine[],
+const hasArabic = (l: MarketingArabicLine) =>
+  /[\u0621-\u064A]/u.test(l.ar);
+
+async function evaluate(n: number, all: readonly MarketingArabicLine[],
   drift: MarketingArabicFinding[], d: MarketingApprovalDeps,
   now: () => string): Promise<{ round: Round; faults: Fault[];
   unreadable?: string }> {
+  // A line with no Arabic letter (an "@") is in the hash, not in review.
+  const lines = all.filter(hasArabic);
   const runs = await (d.runTools ?? marketingRunDefaultTools)(lines);
   let k = 0;
   const ref = () => `F${++k}`;
@@ -71,7 +76,7 @@ async function evaluate(n: number, lines: readonly MarketingArabicLine[],
   const tools = runs.map((r) => ({ tool: r.tool, ran: r.ran,
     ...(r.ran ? {} : { why: r.why }),
     findings: r.ran ? r.findings.map((f) => tag(f, ref())) : [] }));
-  const round: Round = { n, textHash: marketingArabicTextHash(lines),
+  const round: Round = { n, textHash: marketingArabicTextHash(all),
     engineFaults: engine, tools, reviews: [] };
   const down = MARKETING_ARABIC_REQUIRED_TOOLS.filter((t) =>
     !runs.some((r) => r.tool === t && r.ran));

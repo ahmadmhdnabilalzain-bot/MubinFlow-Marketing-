@@ -65,3 +65,10 @@ describe("the hunspell reader", () => {
       { word: "اضف", fix: "أضف" }, { word: "xyz" }]);
   });
 });
+
+describe("a provider's own words", () => {
+  it("leaves a quoted screen label alone", () => {
+    expect(marketingArabicRules([{ id: "x",
+      ar: "اضغط «Yes, Create» ثم احفظ." }])).toEqual([]);
+  });
+});

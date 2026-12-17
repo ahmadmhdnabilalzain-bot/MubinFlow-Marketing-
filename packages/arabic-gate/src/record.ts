@@ -111,3 +111,4 @@ export function marketingArabicRecordProblems(
 export const marketingArabicRecordPasses = (
   raw: unknown, lines: readonly MarketingArabicLine[],
 ): boolean => marketingArabicRecordProblems(raw, lines).length === 0;
+export type { MarketingArabicLine } from "./types";

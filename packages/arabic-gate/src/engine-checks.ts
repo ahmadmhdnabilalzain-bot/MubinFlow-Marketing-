@@ -26,13 +26,24 @@ export function marketingProtectedTerms(en: string): string[] {
   return [...new Set(found)];
 }
 
+/** How a small figure reads in words, so "1 hour" may be written
+ * "ساعة واحدة" and "2 days" "يومان". */
+const WORDS: Record<string, RegExp> = {
+  "1": /واحد/u, "2": /اثن|ثنت|(يوم|ساعت|دقيقت|شهر|أسبوع|اسبوع)(ان|ين)/u,
+  "3": /ثلاث/u, "4": /[أا]ربع/u, "5": /خمس/u, "6": /ست/u, "7": /سبع/u,
+  "8": /ثمان/u, "9": /تسع/u, "10": /عشر/u };
+
+/** A currency code of the English is its name in the Arabic. */
+const NAMES: Record<string, RegExp> = { AED: /درهم|د\.إ/u, USD: /دولار/u };
+
 /** Terms of the English that the Arabic lacks. */
 export function marketingBilingualFaults(
   l: MarketingArabicLine,
 ): MarketingArabicFinding[] {
   if (l.en === undefined) return [];
   const ar = WESTERN(l.ar);
-  return marketingProtectedTerms(l.en).filter((t) => !ar.includes(t))
+  return marketingProtectedTerms(l.en).filter((t) => !ar.includes(t)
+    && !WORDS[t]?.test(ar) && !NAMES[t]?.test(ar))
     .map((t) => ({ source: "bilingual", line: l.id, excerpt: t,
       message: `"${t}" is in the English source and not in the Arabic` }));
 }
