@@ -251,6 +251,28 @@
    "before": [
     "JSON.parse"
    ]
+  },
+  {
+   "path": "tools/effects-imagery.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "gatedFetch"
+   ]
+  },
+  {
+   "path": "tools/effects-imagery-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

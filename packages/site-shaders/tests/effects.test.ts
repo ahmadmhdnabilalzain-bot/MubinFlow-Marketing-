@@ -7,7 +7,8 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
 import { MARKETING_EFFECT_NAMES } from "../src/effects";
-import { MARKETING_DEMOS, marketingDemoPage } from "../src/demo";
+import { MARKETING_DEMOS, marketingAtlasFile, marketingDemoPage }
+  from "../src/demo";
 import { marketingExportEffect } from "../src/export";
 import { chromiumPath, renderFrame } from "../src/render";
 
@@ -42,6 +43,26 @@ describe("the library", () => {
   it("has a demo for every effect, in a spec of its own", () => {
     expect(MARKETING_DEMOS.map((d) => d.name).sort())
       .toEqual([...MARKETING_EFFECT_NAMES].sort());
+  });
+  it("shows the imagery lifted for the lost pairs (4ns): curated sets "
+    + "and studio light, each file on disk, each page naming its own", () => {
+    const want: Record<string, string> = { gallery: "atlas-cobalt.jpg",
+      chroma: "atlas-cobalt.jpg", tunnel: "atlas-cobalt-plain.jpg",
+      film: "atlas-iris.jpg", blob: "env-indigo.jpg" };
+    for (const [name, file] of Object.entries(want)) {
+      const spec = MARKETING_DEMOS.find((d) => d.name === name)!;
+      expect(marketingAtlasFile(spec), name).toBe(file);
+      expect(existsSync(path.join(demo, file)), file).toBe(true);
+      expect(readFileSync(path.join(demo, `${name}.html`), "utf8"), name)
+        .toContain(`"${file}"`);
+    }
+  });
+  it("keeps the mixed atlas for the effects that already win", () => {
+    for (const name of ["tilt", "marquee", "wobble", "carousel", "glass",
+      "orb"]) {
+      const spec = MARKETING_DEMOS.find((d) => d.name === name)!;
+      expect(marketingAtlasFile(spec), name).toBe("atlas.jpg");
+    }
   });
   for (const name of MARKETING_EFFECT_NAMES) {
     const spec = MARKETING_DEMOS.find((d) => d.name === name)!;

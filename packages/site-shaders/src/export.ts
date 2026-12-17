@@ -117,7 +117,7 @@ export function marketingExportEffect(name: PresetName,
     + `fs:${pieces(pre.fragment)},\ncols:${numbers(cols)},\n`
     + `n:${pre.colours.length},scrollRate:${o.scrollRate ?? 0.6},`
     + `maxDpr:${o.maxDpr ?? 1.5},\nbudget:${o.budget !== false},`
-    + `force:${o.force === true},atlas:${JSON.stringify(o.atlas ?? null)}}`;
+    + `force:${o.force === true},\natlas:${JSON.stringify(o.atlas ?? null)}}`;
   const grad = cssGradient(hexes).replace(/, /g, ",\n").replace(/"/g, "'");
   const bg = o.poster
     ? `center / cover no-repeat url(${JSON.stringify(o.poster)
