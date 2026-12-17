@@ -11,6 +11,7 @@ import {
 } from "../../src/marketing";
 import {
   marketingApproveDocument, marketingReleaseDocument,
+  type MarketingDocumentArgs,
 } from "../../src/marketing/services/queue-document";
 import { evidenceOf, passVisual, visualVerdictOf } from "./floor-kit";
 
@@ -109,7 +110,8 @@ async function inTx(w: W, f: (tx: never) => Promise<unknown>) {
   if (got === undefined) throw new Error(JSON.stringify(t));
   return got as { ok: boolean; message?: string };
 }
-const args = (artifact: string, key: string, version = 1) => ({
+const args = (artifact: string, key: string, version = 1):
+  MarketingDocumentArgs => ({
   client: C, signer: { userId: "u1", name: "Layla",
     role: "client-owner" }, today: "2026-12-17", artifact, version,
   proof: "chat", key });

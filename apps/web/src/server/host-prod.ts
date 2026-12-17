@@ -10,6 +10,7 @@ import {
 import { MarketingSigner } from "@payroll/contract";
 import type { DevPerson, HostKit } from "./kit";
 import { connectDriver } from "./connect";
+import { withEvidence } from "./visual-evidence";
 
 /** What a caller may give besides the file: tests give scripted seams,
  * the running application gives the payment call-back it will apply. */
@@ -32,7 +33,7 @@ function servicesOf(host: ProdHost) {
 /** The kit of an opened production host. */
 export function kitOf(host: ProdHost): HostKit {
   return {
-    ports: host.ports,
+    ports: withEvidence(host.ports),
     capabilities: { billing: host.capabilities.billing,
       adapter: host.capabilities.adapter, link: host.capabilities.link,
       run: host.capabilities.run },

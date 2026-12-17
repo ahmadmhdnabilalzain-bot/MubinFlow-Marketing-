@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.06822120000000001
+```json
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 7, "navigation": 7, "originality": 7}, "B": {"type": 5, "colour": 5, "layout": 5, "imagery": 3, "clarity": 7, "navigation": 6, "originality": 2}, "C": {"type": 5, "colour": 5, "layout": 5, "imagery": 5, "clarity": 6, "navigation": 6, "originality": 3}, "D": {"type": 7, "colour": 7, "layout": 7, "imagery": 4, "clarity": 9, "navigation": 8, "originality": 4}}
+```
+--- claude-opus-5-5, USD 0.0628012
+{"A": {"type": 6, "colour": 6, "layout": 5, "imagery": 6, "clarity": 3, "navigation": 6, "originality": 5}, "B": {"type": 7, "colour": 7, "layout": 8, "imagery": 4, "clarity": 9, "navigation": 8, "originality": 3}, "C": {"type": 7, "colour": 7, "layout": 7, "imagery": 7, "clarity": 7, "navigation": 7, "originality": 5}, "D": {"type": 7, "colour": 6, "layout": 4, "imagery": 6, "clarity": 5, "navigation": 5, "originality": 5}}

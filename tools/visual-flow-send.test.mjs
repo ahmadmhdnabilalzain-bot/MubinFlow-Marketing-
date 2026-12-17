@@ -10,7 +10,10 @@ import { fileURLToPath } from 'node:url';
 import { sendProblems } from './lib/step-loop.mjs';
 import { makePreview } from './lib/watermark.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
-import { passRow } from './lib/floor-testkit.mjs';
+import {
+  evidenceFile, passRow, passVisualRow,
+} from './lib/floor-testkit.mjs';
+import { pictureVersion } from './lib/visual-floor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/visual-flow.mjs');
@@ -22,6 +25,7 @@ const intake = path.join(dir, 'intake.json');
 fs.writeFileSync(intake, JSON.stringify(signedIntake()));
 fs.writeFileSync(preview, (await makePreview(PIC, 'C-0042-J007')).jpeg);
 
+evidenceFile(dir, ['concept']);
 const flow = (...a) => spawnSync('node', [tool, ...a], { encoding: 'utf8' });
 const send = (file, ...more) => flow('send', order, file, '--job',
   'C-0042-J007', '--concept', 'c0', ...more);
@@ -41,6 +45,8 @@ test('the flow refuses a clean original before paid and approved', () => {
   flow('init', order, '--signed', 'brand-guidelines', '--intake', intake);
   const o = JSON.parse(fs.readFileSync(order, 'utf8'));
   o.floor = [passRow('pictures', 'c0')];
+  o.visualFloor = [passVisualRow('concept', 'c0', pictureVersion(PIC)),
+    passVisualRow('concept', 'c0', pictureVersion(preview))];
   fs.writeFileSync(order, JSON.stringify(o));
   const r = send(PIC);
   assert.equal(r.status, 1);

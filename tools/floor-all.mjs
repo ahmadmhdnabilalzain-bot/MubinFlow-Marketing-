@@ -1,0 +1,98 @@
+// The floor beside the whole reference list (LEDGER 4nt): our picture
+// judged blind, three references at a time, beside every reference of
+// its kind that has pictures in org/visual-evidence.json (or the file
+// MF_VISUAL_EVIDENCE names). The judge is the creative director's seat
+// (Claude, org/runtime.json), through tools/lib/claude-ask.mjs and the
+// usage gateway. The verdict is written for `visual-flow.mjs
+// visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
+//   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
+//     --subject <piece> --ours a.png [b.png ...] --out verdict.json
+//     [--seed n]
+// MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
+import {
+  evidenceNow, pictureVersion, referencesOf,
+} from './lib/visual-floor.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed'];
+
+export function parseArgs(argv) {
+  const a = { ours: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const k = argv[i];
+    if (k === '--ours') {
+      while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
+        a.ours.push(argv[++i]);
+      }
+    } else if (FLAGS.includes(k)) a[k.slice(2)] = argv[++i];
+    else throw new Error(`unknown argument ${k}`);
+  }
+  for (const k of ['kind', 'job', 'subject', 'out']) {
+    if (!a[k]) throw new Error(`--${k} is required`);
+  }
+  if (a.ours.length === 0) throw new Error('--ours names the pictures');
+  if (referencesOf(a.kind).length === 0) {
+    throw new Error(`no reference judges a ${a.kind}`);
+  }
+  return a;
+}
+
+const file = (p) => ({ name: path.basename(p),
+  bytes: new Uint8Array(fs.readFileSync(p)) });
+
+/** The pictures of each reference that has some on disk: a path that
+ * does not exist is no picture, so that reference is not seen. */
+export function picturesOf(kind, evidence, base = root) {
+  const out = {};
+  const seen = {};
+  for (const id of referencesOf(kind)) {
+    const ok = (evidence[id] ?? []).map((p) => path.resolve(base, p))
+      .filter((p) => fs.existsSync(p));
+    if (ok.length > 0) { out[id] = ok.map(file); seen[id] = ok; }
+  }
+  return { pictures: out, evidence: seen };
+}
+
+async function main(argv) {
+  const a = parseArgs(argv);
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const { withUsage } = await import('./lib/usage.mjs');
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
+  const { text: system } = buildSystem('creative-director');
+  const seat = seatModel();
+  const { pictures, evidence } = picturesOf(a.kind, evidenceNow());
+  const judge = checkedSeat(async ({ task, files }) => {
+    const r = await withUsage({ job: a.job, step: 'floor-all',
+      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      task, files }));
+    fs.appendFileSync(`${a.out}.answers.txt`,
+      `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
+    return { text: r.text, costUsd: r.costUsd, model: r.model };
+  }, seat);
+  const v = await m.marketingVisualJudge({ judge, now: () =>
+    new Date().toISOString(), shuffle: shuffler(a.seed === undefined
+      ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
+    version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
+    evidence });
+  fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
+  console.log(`floor of the whole list ${a.kind} ${a.subject}: `
+    + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
+    + `references, not seen ${v.notSeen.length}; summaries `
+    + `${JSON.stringify(v.summary.ours)} against best `
+    + `${JSON.stringify(v.summary.best)}; cost USD ${v.costUsd}`);
+  for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
+    + `${f.ours} < ${f.floor}`);
+  if (v.outcome !== 'pass') process.exitCode = 3;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2)).catch((e) => {
+    console.error(e.message);
+    process.exitCode = 1;
+  });
+}

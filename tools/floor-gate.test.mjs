@@ -12,7 +12,10 @@ import { register } from 'tsx/esm/api';
 import {
   floorSendProblems, floorShownProblems, floorSignProblems,
 } from './lib/floor-gate.mjs';
-import { passRow, verdictFile } from './lib/floor-testkit.mjs';
+import {
+  evidenceFile, passRow, passVisualRow, verdictFile, visualVerdictFile,
+} from './lib/floor-testkit.mjs';
+import { pictureVersion } from './lib/visual-floor.mjs';
 import { refusals } from './visual-flow.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 
@@ -25,6 +28,7 @@ const order = path.join(dir, 'order.json');
 const PIC = path.join(root, 'docs/references/owner-heroes/owner-r1.jpg');
 const intake = path.join(dir, 'intake.json');
 fs.writeFileSync(intake, JSON.stringify(signedIntake()));
+evidenceFile(dir, ['concept']);
 const flow = (...a) => spawnSync('node', ['--import', 'tsx', tool, ...a],
   { encoding: 'utf8', cwd: root });
 const fail = (subject, round = 1) => ({ kind: 'pictures', subject, round,
@@ -47,38 +51,44 @@ test('the flow\'s rule is the contract\'s rule', () => {
 });
 
 test('the set is not signed off before its pictures passed', () => {
-  assert.equal(floorSignProblems({}, body).length, 2);
+  assert.equal(floorSignProblems({}, body).length, 4);
   assert.equal(floorSignProblems({ floor: [fail('c0'), passRow('pictures',
-    'c1')] }, body).length, 1);
+    'c1')], visualFloor: [passVisualRow('concept', 'c0'),
+    passVisualRow('concept', 'c1')] }, body).length, 1);
   assert.deepEqual(floorSignProblems({ floor: [passRow('pictures', 'c0'),
-    passRow('pictures', 'c1')] }, body), []);
+    passRow('pictures', 'c1')], visualFloor: [passVisualRow('concept',
+    'c0'), passVisualRow('concept', 'c1')] }, body), []);
 });
 
 test('the sign-off in the flow carries the floor gate', () => {
   const o = { signed: ['brand-guidelines'], records: [] };
   const bad = refusals(o, sign, { body }, [], 'generation-specialist');
   assert.equal(bad.filter((p) => /floor gate/.test(p)).length, 2);
+  assert.equal(bad.filter((p) => /floor of the whole list/.test(p))
+    .length, 2);
 });
 
 test('only what the shortlist lets through needs a verdict', () => {
   const b = { ...body, shortlist: ['c1'] };
-  assert.deepEqual(floorSignProblems({ floor: [passRow('pictures', 'c1')] },
-    b), []);
+  assert.deepEqual(floorSignProblems({ floor: [passRow('pictures', 'c1')],
+    visualFloor: [passVisualRow('concept', 'c1')] }, b), []);
 });
 
 test('no picture reaches the client or the owner without a verdict', () => {
   const none = { floor: [] };
-  assert.equal(floorSendProblems(none, { to: 'client', concept: 'c0' })
-    .length, 1);
-  assert.equal(floorSendProblems(none, { to: 'owner', concept: 'c0' })
-    .length, 1);
+  const at = { concept: 'c0', picture: PIC };
+  assert.equal(floorSendProblems(none, { to: 'client', ...at })
+    .length, 2);
+  assert.equal(floorSendProblems(none, { to: 'owner', ...at })
+    .length, 2);
   assert.equal(floorSendProblems(none, { to: 'agency', ownSite: true,
-    concept: 'c0' }).length, 1);
+    ...at }).length, 2);
   assert.equal(floorSendProblems(none, { to: 'client' }).length, 1);
   assert.equal(floorSendProblems({ floor: [fail('c0')] }, { to: 'client',
-    concept: 'c0' }).length, 1);
-  assert.deepEqual(floorSendProblems({ floor: [passRow('pictures', 'c0')] },
-    { to: 'client', concept: 'c0' }), []);
+    ...at }).length, 2);
+  const whole = [passVisualRow('concept', 'c0', pictureVersion(PIC))];
+  assert.deepEqual(floorSendProblems({ floor: [passRow('pictures', 'c0')],
+    visualFloor: whole }, { to: 'client', ...at }), []);
   assert.deepEqual(floorSendProblems(none, { to: 'agency',
     concept: 'c0' }), []);
 });
@@ -89,6 +99,7 @@ test('the send command refuses before the floor, even a preview', () => {
     'c0');
   assert.equal(r.status, 1);
   assert.match(r.stdout, /REFUSED floor gate: c0 has no passing floor/);
+  assert.match(r.stdout, /REFUSED floor of the whole list: concept c0/);
 });
 
 test('the floor command files a verdict of a picture on the order', () => {
@@ -122,6 +133,10 @@ test('a verdict that lies about its scores is refused', () => {
 });
 
 test('once passed, the picture goes to the client', () => {
+  const v = visualVerdictFile(dir, 'whole.json', { kind: 'concept',
+    subject: 'c0', version: pictureVersion(PIC), ours: 9 });
+  assert.match(flow('visual-floor', order, v).stdout,
+    /RECORDED visual floor concept c0 .*: pass/);
   const r = flow('send', order, PIC, '--job', 'C-0042-J007', '--concept',
     'c0');
   assert.doesNotMatch(r.stdout, /floor gate/);

@@ -28,3 +28,49 @@ export function verdictFile(dir, name, o) {
 /** A passing row, as the flow keeps it on an order. */
 export const passRow = (kind, subject) => ({ kind, subject, round: 1,
   outcome: 'pass' });
+
+// The floor beside the whole reference list (LEDGER 4nt), for tests.
+import { referencesOf } from './visual-floor.mjs';
+
+/** A passing row of the whole list, as the flow keeps it on an order:
+ * it names every reference of the kind. */
+export const passVisualRow = (kind, subject, version = 'v1') => ({
+  kind, subject, version, outcome: 'pass', notSeen: [],
+  references: referencesOf(kind).map((id) => ({ id })) });
+
+/** Writes an evidence file giving every reference of `kinds` a
+ * picture, points MF_VISUAL_EVIDENCE at it, and returns its path. */
+export function evidenceFile(dir, kinds, skip = []) {
+  const refs = {};
+  for (const k of kinds) {
+    for (const id of referencesOf(k)) {
+      if (!skip.includes(id)) refs[id] = { pictures: ['capture.png'] };
+    }
+  }
+  const f = path.join(dir, 'visual-evidence.json');
+  fs.writeFileSync(f, JSON.stringify({ references: refs }));
+  process.env.MF_VISUAL_EVIDENCE = f;
+  return f;
+}
+
+/** A verdict file beside the whole list, made by the contract's own
+ * comparison through tsx (marketing's floor-kit `visualVerdictOf`). `o`:
+ * { kind, subject, version, ours, floor?, skip? }; every reference of
+ * the kind has a picture except those in `skip`. */
+export function visualVerdictFile(dir, name, o) {
+  const f = path.join(dir, name);
+  const kit = path.join(root, 'packages/marketing/tests/marketing/'
+    + 'floor-kit.ts');
+  const code = `import('${kit}').then((m) => { const e = `
+    + `m.evidenceOf('${o.kind}'); for (const s of ${JSON.stringify(
+      o.skip ?? [])}) delete e[s]; process.stdout.write(JSON.stringify(`
+    + `m.visualVerdictOf({ client: 'rimal-cafe', evidence: e, ...${
+      JSON.stringify(o)} })));});`;
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', code],
+    { cwd: root, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr);
+  const v = JSON.parse(r.stdout);
+  delete v.client;
+  fs.writeFileSync(f, JSON.stringify(v));
+  return f;
+}

@@ -552,8 +552,19 @@
   {
     "id": "4nt",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by workers w-floor-all, w-senior-bar"
+    "grade": "enforced",
+    "evidence": [
+      "org/reference-floor.json",
+      "packages/contract/src/marketing-floor-all.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/src/marketing/services/floor-gate.ts",
+      "packages/marketing/src/marketing/services/floor-all-judge.ts",
+      "packages/marketing/tests/marketing/floor-all-gate.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/visual-floor.test.mjs",
+      "tools/owner-show.mjs",
+      "tools/floor-all.mjs"
+    ],
+    "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
   }
 ]
