@@ -519,7 +519,9 @@
       "tools/social-rivals.test.mjs",
       "test: 4nm: the live files hold",
       "test: 4nm: a row a rival holds with no holder and no gap fails",
-      "test: 4nm: a measured table older than 30 days fails"
+      "test: 4nm: a measured table older than 30 days fails",
+      "packages/social-templates/tests/render.test.ts",
+      "test: 4nm: every family and role renders at its size in en and ar"
     ],
     "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
   },
@@ -584,7 +586,13 @@
       "packages/marketing/tests/marketing/floor-all-judge.test.ts",
       "tools/visual-floor.test.mjs",
       "tools/owner-show.mjs",
-      "tools/floor-all.mjs"
+      "tools/floor-all.mjs",
+      "packages/social-templates/tests/pages.test.ts",
+      "packages/social-templates/tests/render.test.ts",
+      "packages/piece-make/tests/social.test.ts",
+      "tools/floor-social.test.mjs",
+      "test: 4nt: families do not look like recolours of each other",
+      "test: 4nt: ours passes the social floor only at or above the best rival"
     ],
     "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
   },

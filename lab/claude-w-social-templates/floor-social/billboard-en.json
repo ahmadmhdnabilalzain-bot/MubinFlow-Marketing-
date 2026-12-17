@@ -1,0 +1,61 @@
+{
+  "job": "INT-social-templates",
+  "subject": "billboard-en",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.0892996,
+  "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 5,
+    "clarity": 8,
+    "originality": 4
+  },
+  "rivals": [
+    {
+      "type": 6,
+      "colour": 7,
+      "layout": 7,
+      "imagery": 7,
+      "clarity": 6,
+      "originality": 5
+    },
+    {
+      "type": 4,
+      "colour": 4,
+      "layout": 3,
+      "imagery": 5,
+      "clarity": 4,
+      "originality": 3
+    },
+    {
+      "type": 6,
+      "colour": 6,
+      "layout": 6,
+      "imagery": 6,
+      "clarity": 5,
+      "originality": 6
+    }
+  ],
+  "outcome": "back",
+  "best": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "imagery": 7,
+    "clarity": 6,
+    "originality": 6
+  },
+  "falls": [
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "originality",
+      "ours": 4,
+      "floor": 6
+    }
+  ]
+}

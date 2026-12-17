@@ -7,6 +7,12 @@ export const esc = (s: string): string => s.replace(/&/g, "&amp;")
   .replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const ARABIC = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+/** Arabic-Indic digits for an Arabic slide: one digit system per slide. */
+export function digitsFor(lang: Lang, s: string): string {
+  return lang === "ar" ? s.replace(/[0-9]/g, (d) =>
+    String.fromCharCode(0x0660 + Number(d))) : s;
+}
+
 export const hasArabic = (s: string): boolean => ARABIC.test(s);
 
 /** Lines a text takes in a box `width` px wide at `size` px. */

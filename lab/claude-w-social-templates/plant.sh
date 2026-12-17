@@ -52,3 +52,7 @@ plant "words never hidden under a picture" $ST/src/render.ts \
   's/if (t \&\& !e.contains(t)) out.push/if (false) out.push/' $ST tests/render.test.ts -t "hidden under"
 plant "any two words never overlap" $ST/src/render.ts \
   's/if (w > 6 \&\& h > 6) {/if (false) {/' $ST tests/render.test.ts -t "any text"
+plant "one digit system per Arabic slide" $ST/src/fit.ts \
+  's/return lang === "ar" ? s.replace/return false ? s.replace/' $ST tests/pages.test.ts -t "Arabic-Indic"
+plant "screen of text keeps the colour (reels)" packages/piece-make/src/overlay.ts \
+  's/format=gbrp\[b\]/format=yuv420p[b]/; s/format=gbrp\[t\]/format=yuv420p[t]/; s/shortest=1,format=yuv420p\[o\]/shortest=1[o]/' packages/piece-make tests/overlay.test.ts

@@ -7,3 +7,7 @@ hashes in `side-by-side.sha256`). Rebuild:
 (the rival strip is cropped from `lab/w-visual-evidence/shots`, captured
 with `node --import tsx tools/capture.mjs`). Not a like-for-like
 comparison: the strip shows rival home and work pages, not their posts.
+
+Social floor: `tools/floor-social.mjs` (verdicts in `floor-social/`).
+Reel screen fix, one frame before and after: `shots/reel-before-after.jpg`
+(made by `reel-screen.mts`).

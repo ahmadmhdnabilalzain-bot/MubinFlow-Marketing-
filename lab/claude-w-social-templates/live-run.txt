@@ -7,7 +7,7 @@ brand colours. For every family of the sector (12 in all) the real
 (4:5), a three-frame story (9:16) and a post (4:5), in English and in
 Arabic: 72 pieces. The "before" pieces (24) are the old path of the
 same stills route (text band over the picture), same pictures.
-Pictures: 24 made by Nano Banana 3 through the metered gateway
+Pictures: 24 (round 2: 2K) made by Nano Banana 3 through the metered gateway
 (`:generateContent`), job INT-social-templates, usage in usage/.
 Gate: the recorded judge (a stand-in; not a verdict on the pictures).
 Text read-back: skipped, no Tesseract on this machine.
@@ -19,154 +19,156 @@ shots/side-<sector>-<lang>.jpg (top: before and after of a post, a
 carousel cover and a story frame; bottom: the social rivals' shown
 work from lab/w-visual-evidence).
 
-## Families run (after), final code ##
-ok   hearth-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 2501 ms
+## Families run (after), round 2 ##
+ok   hearth-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 3455 ms
        text: 4 slide(s) laid by the hearth family (4:5, en), no text spilled
-ok   hearth-hosp-story-en: 3 file(s) 1080x1920, gate pass, 2261 ms
+ok   hearth-hosp-story-en: 3 file(s) 1080x1920, gate pass, 4237 ms
        text: 3 slide(s) laid by the hearth family (9:16, en), no text spilled
-ok   hearth-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 935 ms
+ok   hearth-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 1552 ms
        text: 1 slide(s) laid by the hearth family (4:5, en), no text spilled
-ok   hearth-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 2978 ms
+ok   hearth-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 5343 ms
        text: 4 slide(s) laid by the hearth family (4:5, ar), no text spilled
-ok   hearth-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 3022 ms
+ok   hearth-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 6335 ms
        text: 3 slide(s) laid by the hearth family (9:16, ar), no text spilled
-ok   hearth-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1083 ms
+ok   hearth-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1723 ms
        text: 1 slide(s) laid by the hearth family (4:5, ar), no text spilled
-ok   crumb-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 2569 ms
+ok   crumb-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 4420 ms
        text: 4 slide(s) laid by the crumb family (4:5, en), no text spilled
-ok   crumb-hosp-story-en: 3 file(s) 1080x1920, gate pass, 2211 ms
+ok   crumb-hosp-story-en: 3 file(s) 1080x1920, gate pass, 4100 ms
        text: 3 slide(s) laid by the crumb family (9:16, en), no text spilled
-ok   crumb-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 1017 ms
+ok   crumb-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 1562 ms
        text: 1 slide(s) laid by the crumb family (4:5, en), no text spilled
-ok   crumb-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 3208 ms
+ok   crumb-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 5749 ms
        text: 4 slide(s) laid by the crumb family (4:5, ar), no text spilled
-ok   crumb-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 2775 ms
+ok   crumb-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 4145 ms
        text: 3 slide(s) laid by the crumb family (9:16, ar), no text spilled
-ok   crumb-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1131 ms
+ok   crumb-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1632 ms
        text: 1 slide(s) laid by the crumb family (4:5, ar), no text spilled
-ok   menu-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 2458 ms
+ok   menu-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 3846 ms
        text: 4 slide(s) laid by the menu family (4:5, en), no text spilled
-ok   menu-hosp-story-en: 3 file(s) 1080x1920, gate pass, 2144 ms
+ok   menu-hosp-story-en: 3 file(s) 1080x1920, gate pass, 3644 ms
        text: 3 slide(s) laid by the menu family (9:16, en), no text spilled
-ok   menu-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 995 ms
+ok   menu-hosp-picture-en: 1 file(s) 1080x1350, gate pass, 1828 ms
        text: 1 slide(s) laid by the menu family (4:5, en), no text spilled
-ok   menu-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 2883 ms
+ok   menu-hosp-carousel-ar: 4 file(s) 1080x1350, gate pass, 4818 ms
        text: 4 slide(s) laid by the menu family (4:5, ar), no text spilled
-ok   menu-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 2544 ms
+ok   menu-hosp-story-ar: 3 file(s) 1080x1920, gate pass, 4498 ms
        text: 3 slide(s) laid by the menu family (9:16, ar), no text spilled
-ok   menu-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1136 ms
+ok   menu-hosp-picture-ar: 1 file(s) 1080x1350, gate pass, 1664 ms
        text: 1 slide(s) laid by the menu family (4:5, ar), no text spilled
-ok   atelier-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 2351 ms
+ok   atelier-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 3841 ms
        text: 4 slide(s) laid by the atelier family (4:5, en), no text spilled
-ok   atelier-ret-story-en: 3 file(s) 1080x1920, gate pass, 2167 ms
+ok   atelier-ret-story-en: 3 file(s) 1080x1920, gate pass, 3712 ms
        text: 3 slide(s) laid by the atelier family (9:16, en), no text spilled
-ok   atelier-ret-picture-en: 1 file(s) 1080x1350, gate pass, 869 ms
+ok   atelier-ret-picture-en: 1 file(s) 1080x1350, gate pass, 1602 ms
        text: 1 slide(s) laid by the atelier family (4:5, en), no text spilled
-ok   atelier-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 2825 ms
+ok   atelier-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 5130 ms
        text: 4 slide(s) laid by the atelier family (4:5, ar), no text spilled
-ok   atelier-ret-story-ar: 3 file(s) 1080x1920, gate pass, 2356 ms
+ok   atelier-ret-story-ar: 3 file(s) 1080x1920, gate pass, 4325 ms
        text: 3 slide(s) laid by the atelier family (9:16, ar), no text spilled
-ok   atelier-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 1052 ms
+ok   atelier-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 1624 ms
        text: 1 slide(s) laid by the atelier family (4:5, ar), no text spilled
-ok   poster-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 2414 ms
+ok   poster-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 3809 ms
        text: 4 slide(s) laid by the poster family (4:5, en), no text spilled
-ok   poster-ret-story-en: 3 file(s) 1080x1920, gate pass, 2050 ms
+ok   poster-ret-story-en: 3 file(s) 1080x1920, gate pass, 3837 ms
        text: 3 slide(s) laid by the poster family (9:16, en), no text spilled
-ok   poster-ret-picture-en: 1 file(s) 1080x1350, gate pass, 950 ms
+ok   poster-ret-picture-en: 1 file(s) 1080x1350, gate pass, 1681 ms
        text: 1 slide(s) laid by the poster family (4:5, en), no text spilled
-ok   poster-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 2934 ms
+ok   poster-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 5117 ms
        text: 4 slide(s) laid by the poster family (4:5, ar), no text spilled
-ok   poster-ret-story-ar: 3 file(s) 1080x1920, gate pass, 2495 ms
+ok   poster-ret-story-ar: 3 file(s) 1080x1920, gate pass, 4182 ms
        text: 3 slide(s) laid by the poster family (9:16, ar), no text spilled
-ok   poster-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 1116 ms
+ok   poster-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 1482 ms
        text: 1 slide(s) laid by the poster family (4:5, ar), no text spilled
-ok   collage-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 2432 ms
+ok   collage-ret-carousel-en: 4 file(s) 1080x1350, gate pass, 3737 ms
        text: 4 slide(s) laid by the collage family (4:5, en), no text spilled
-ok   collage-ret-story-en: 3 file(s) 1080x1920, gate pass, 2239 ms
+ok   collage-ret-story-en: 3 file(s) 1080x1920, gate pass, 3746 ms
        text: 3 slide(s) laid by the collage family (9:16, en), no text spilled
-ok   collage-ret-picture-en: 1 file(s) 1080x1350, gate pass, 969 ms
+ok   collage-ret-picture-en: 1 file(s) 1080x1350, gate pass, 1525 ms
        text: 1 slide(s) laid by the collage family (4:5, en), no text spilled
-ok   collage-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 2920 ms
+ok   collage-ret-carousel-ar: 4 file(s) 1080x1350, gate pass, 5058 ms
        text: 4 slide(s) laid by the collage family (4:5, ar), no text spilled
-ok   collage-ret-story-ar: 3 file(s) 1080x1920, gate pass, 2659 ms
+ok   collage-ret-story-ar: 3 file(s) 1080x1920, gate pass, 5696 ms
        text: 3 slide(s) laid by the collage family (9:16, ar), no text spilled
-ok   collage-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 1307 ms
+ok   collage-ret-picture-ar: 1 file(s) 1080x1350, gate pass, 2025 ms
        text: 1 slide(s) laid by the collage family (4:5, ar), no text spilled
-ok   ledger-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 2591 ms
+ok   ledger-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 3846 ms
        text: 4 slide(s) laid by the ledger family (4:5, en), no text spilled
-ok   ledger-pro-story-en: 3 file(s) 1080x1920, gate pass, 2112 ms
+ok   ledger-pro-story-en: 3 file(s) 1080x1920, gate pass, 3484 ms
        text: 3 slide(s) laid by the ledger family (9:16, en), no text spilled
-ok   ledger-pro-picture-en: 1 file(s) 1080x1350, gate pass, 905 ms
+ok   ledger-pro-picture-en: 1 file(s) 1080x1350, gate pass, 2076 ms
        text: 1 slide(s) laid by the ledger family (4:5, en), no text spilled
-STOP ledger-pro-carousel-ar: text: the template refused: slide 1 (cover, ledger): bdi leaves the slide; bdi is hidden under div.s shorten the copy of the slide named, or ask for a family with more room
-ok   ledger-pro-story-ar: 3 file(s) 1080x1920, gate pass, 2439 ms
+ok   ledger-pro-carousel-ar: 4 file(s) 1080x1350, gate pass, 5436 ms
+       text: 4 slide(s) laid by the ledger family (4:5, ar), no text spilled
+ok   ledger-pro-story-ar: 3 file(s) 1080x1920, gate pass, 5377 ms
        text: 3 slide(s) laid by the ledger family (9:16, ar), no text spilled
-ok   ledger-pro-picture-ar: 1 file(s) 1080x1350, gate pass, 1053 ms
+ok   ledger-pro-picture-ar: 1 file(s) 1080x1350, gate pass, 2232 ms
        text: 1 slide(s) laid by the ledger family (4:5, ar), no text spilled
-ok   statement-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 2358 ms
+ok   statement-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 5392 ms
        text: 4 slide(s) laid by the statement family (4:5, en), no text spilled
-ok   statement-pro-story-en: 3 file(s) 1080x1920, gate pass, 1956 ms
+ok   statement-pro-story-en: 3 file(s) 1080x1920, gate pass, 4829 ms
        text: 3 slide(s) laid by the statement family (9:16, en), no text spilled
-STOP statement-pro-picture-en: text: the template refused: slide 1 (post, statement): span.stat leaves the slide shorten the copy of the slide named, or ask for a family with more room
-STOP statement-pro-carousel-ar: text: the template refused: slide 1 (cover, statement): span.k is hidden under span.qm shorten the copy of the slide named, or ask for a family with more room
-ok   statement-pro-story-ar: 3 file(s) 1080x1920, gate pass, 2365 ms
+ok   statement-pro-picture-en: 1 file(s) 1080x1350, gate pass, 2227 ms
+       text: 1 slide(s) laid by the statement family (4:5, en), no text spilled
+ok   statement-pro-carousel-ar: 4 file(s) 1080x1350, gate pass, 6067 ms
+       text: 4 slide(s) laid by the statement family (4:5, ar), no text spilled
+ok   statement-pro-story-ar: 3 file(s) 1080x1920, gate pass, 4297 ms
        text: 3 slide(s) laid by the statement family (9:16, ar), no text spilled
-STOP statement-pro-picture-ar: text: the template refused: slide 1 (post, statement): span.stat leaves the slide shorten the copy of the slide named, or ask for a family with more room
-ok   panel-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 2385 ms
+ok   statement-pro-picture-ar: 1 file(s) 1080x1350, gate pass, 1853 ms
+       text: 1 slide(s) laid by the statement family (4:5, ar), no text spilled
+ok   panel-pro-carousel-en: 4 file(s) 1080x1350, gate pass, 4023 ms
        text: 4 slide(s) laid by the panel family (4:5, en), no text spilled
-ok   panel-pro-story-en: 3 file(s) 1080x1920, gate pass, 1944 ms
+ok   panel-pro-story-en: 3 file(s) 1080x1920, gate pass, 4190 ms
        text: 3 slide(s) laid by the panel family (9:16, en), no text spilled
-ok   panel-pro-picture-en: 1 file(s) 1080x1350, gate pass, 931 ms
+ok   panel-pro-picture-en: 1 file(s) 1080x1350, gate pass, 2083 ms
        text: 1 slide(s) laid by the panel family (4:5, en), no text spilled
-ok   panel-pro-carousel-ar: 4 file(s) 1080x1350, gate pass, 2839 ms
+ok   panel-pro-carousel-ar: 4 file(s) 1080x1350, gate pass, 5781 ms
        text: 4 slide(s) laid by the panel family (4:5, ar), no text spilled
-ok   panel-pro-story-ar: 3 file(s) 1080x1920, gate pass, 2398 ms
+ok   panel-pro-story-ar: 3 file(s) 1080x1920, gate pass, 4134 ms
        text: 3 slide(s) laid by the panel family (9:16, ar), no text spilled
-ok   panel-pro-picture-ar: 1 file(s) 1080x1350, gate pass, 1074 ms
+ok   panel-pro-picture-ar: 1 file(s) 1080x1350, gate pass, 1731 ms
        text: 1 slide(s) laid by the panel family (4:5, ar), no text spilled
-ok   blueprint-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 2419 ms
+ok   blueprint-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 4622 ms
        text: 4 slide(s) laid by the blueprint family (4:5, en), no text spilled
-ok   blueprint-prop-story-en: 3 file(s) 1080x1920, gate pass, 2141 ms
+ok   blueprint-prop-story-en: 3 file(s) 1080x1920, gate pass, 4005 ms
        text: 3 slide(s) laid by the blueprint family (9:16, en), no text spilled
-ok   blueprint-prop-picture-en: 1 file(s) 1080x1350, gate pass, 971 ms
+ok   blueprint-prop-picture-en: 1 file(s) 1080x1350, gate pass, 4486 ms
        text: 1 slide(s) laid by the blueprint family (4:5, en), no text spilled
-ok   blueprint-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 2841 ms
+ok   blueprint-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 8107 ms
        text: 4 slide(s) laid by the blueprint family (4:5, ar), no text spilled
-ok   blueprint-prop-story-ar: 3 file(s) 1080x1920, gate pass, 2393 ms
+ok   blueprint-prop-story-ar: 3 file(s) 1080x1920, gate pass, 4542 ms
        text: 3 slide(s) laid by the blueprint family (9:16, ar), no text spilled
-ok   blueprint-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 1055 ms
+ok   blueprint-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 2513 ms
        text: 1 slide(s) laid by the blueprint family (4:5, ar), no text spilled
-ok   billboard-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 2260 ms
+ok   billboard-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 4603 ms
        text: 4 slide(s) laid by the billboard family (4:5, en), no text spilled
-ok   billboard-prop-story-en: 3 file(s) 1080x1920, gate pass, 2093 ms
+ok   billboard-prop-story-en: 3 file(s) 1080x1920, gate pass, 3580 ms
        text: 3 slide(s) laid by the billboard family (9:16, en), no text spilled
-ok   billboard-prop-picture-en: 1 file(s) 1080x1350, gate pass, 964 ms
+ok   billboard-prop-picture-en: 1 file(s) 1080x1350, gate pass, 1803 ms
        text: 1 slide(s) laid by the billboard family (4:5, en), no text spilled
-ok   billboard-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 2939 ms
+ok   billboard-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 5077 ms
        text: 4 slide(s) laid by the billboard family (4:5, ar), no text spilled
-ok   billboard-prop-story-ar: 3 file(s) 1080x1920, gate pass, 2510 ms
+ok   billboard-prop-story-ar: 3 file(s) 1080x1920, gate pass, 4931 ms
        text: 3 slide(s) laid by the billboard family (9:16, ar), no text spilled
-ok   billboard-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 1142 ms
+ok   billboard-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 1952 ms
        text: 1 slide(s) laid by the billboard family (4:5, ar), no text spilled
-ok   monolith-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 2459 ms
+ok   monolith-prop-carousel-en: 4 file(s) 1080x1350, gate pass, 4317 ms
        text: 4 slide(s) laid by the monolith family (4:5, en), no text spilled
-ok   monolith-prop-story-en: 3 file(s) 1080x1920, gate pass, 2146 ms
+ok   monolith-prop-story-en: 3 file(s) 1080x1920, gate pass, 3654 ms
        text: 3 slide(s) laid by the monolith family (9:16, en), no text spilled
-ok   monolith-prop-picture-en: 1 file(s) 1080x1350, gate pass, 999 ms
+ok   monolith-prop-picture-en: 1 file(s) 1080x1350, gate pass, 1853 ms
        text: 1 slide(s) laid by the monolith family (4:5, en), no text spilled
-ok   monolith-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 2987 ms
+ok   monolith-prop-carousel-ar: 4 file(s) 1080x1350, gate pass, 5193 ms
        text: 4 slide(s) laid by the monolith family (4:5, ar), no text spilled
-ok   monolith-prop-story-ar: 3 file(s) 1080x1920, gate pass, 2458 ms
+ok   monolith-prop-story-ar: 3 file(s) 1080x1920, gate pass, 4813 ms
        text: 3 slide(s) laid by the monolith family (9:16, ar), no text spilled
-ok   monolith-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 1162 ms
+ok   monolith-prop-picture-ar: 1 file(s) 1080x1350, gate pass, 2052 ms
        text: 1 slide(s) laid by the monolith family (4:5, ar), no text spilled
 
-72 pieces, 4 stopped: ledger-pro-carousel-ar, statement-pro-picture-en, statement-pro-carousel-ar, statement-pro-picture-ar
+72 pieces, 0 stopped
 
-(statement and ledger were refused by the new audit on real copy:
- "span.stat leaves the slide", "bdi leaves the slide", "span.k is hidden
- under span.qm"; fixed, and those two families re-run: 12 pieces, 0
- stopped. The other ten families' lines above are from the same code.)
+(round 2, final code, pictures at 2K: 72 pieces, 0 stopped, with the audit
+ now also refusing a headline wider than its box.)
 
 ## Old path (before), as it was when run: the slide is cast magenta ##
 ok   old-hosp-carousel-en: 4 file(s) 1080x1350, gate pass, 49487 ms

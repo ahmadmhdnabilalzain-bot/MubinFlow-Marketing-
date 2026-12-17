@@ -99,9 +99,9 @@ style="{bg}"></div></div><span class="burst">{stat}</span></div>
 export const POSTER: FamilyDef = { id: "poster", sector: "retail",
   look: "flat colour field, shouted capitals, stamped picture",
   latin: "bricolage", arabic: "kufi", em: 0.66, css,
-  boxes: { post: { w: 960, lines: 3, max: 150, min: 70 },
+  boxes: { post: { w: 960, lines: 2, max: 150, min: 70 },
     cover: { w: 960, lines: 3, max: 168, min: 76 },
     inner: { w: 960, lines: 3, max: 140, min: 66 },
     closing: { w: 960, lines: 4, max: 168, min: 70 },
-    story: { w: 960, lines: 3, max: 150, min: 70 } },
+    story: { w: 960, lines: 2, max: 150, min: 70 } },
   html: { post, cover, inner, closing, story } };

@@ -110,3 +110,21 @@ AssertionError: expected 45 to be less than 14
       Tests  1 failed | 13 skipped (14)
 --- fault removed
       Tests  1 passed | 13 skipped (14)
+== one digit system per Arabic slide
+--- fault planted in packages/social-templates/src/fit.ts
+ FAIL  tests/pages.test.ts > one digit system per slide > sets every digit of an Arabic slide in Arabic-Indic
+      Tests  1 failed | 17 skipped (18)
+--- fault removed
+      Tests  1 passed | 17 skipped (18)
+== screen of text keeps the colour (reels)
+--- fault planted in packages/piece-make/src/overlay.ts
+ FAIL  tests/overlay.test.ts > screen of text over a take > keeps the take's colour outside the band
+      Tests  1 failed (1)
+--- fault removed
+      Tests  1 passed (1)
+# pass 2
+# fail 1
+# pass 3
+# fail 0
+(floor-social: first pair is with the comparison broken, second after it is put back)
+(rival-pictures side-/vs- rule: planted by removing the rule: pass 2, fail 1; restored: pass 3)

@@ -7,10 +7,9 @@ export const CLIENTS = {
       ink: "#3A2417", accent: "#B4572B", accentInk: "#FFF6EA" } },
   en: { car: [
     { headline: "Afternoon tea, the slow way", kicker: "Now open in Al Barsha" },
-    { headline: "Brass pots, fresh mint", body: "Poured from a height the "
-      + "old way, with dates from our own farm.", stat: "AED 29" },
+    { headline: "Brass pots, fresh mint", body: "Poured from a height, the old way.", stat: "AED 29" },
     { headline: "Three glasses, one long afternoon", kicker: "The ritual",
-      body: "Order the sharing pot and stay as long as you like." },
+      body: "One sharing pot. No rush." },
     { headline: "Book your table", body: "Open daily 3pm to midnight.",
       cta: "Book a table", kicker: "See you soon" }],
   story: [{ headline: "Afternoon tea, the slow way", kicker: "Al Barsha" },
@@ -22,10 +21,9 @@ export const CLIENTS = {
     stat: "AED 29", cta: "Book a table" } },
   ar: { car: [
     { headline: "شاي العصر على مهل", kicker: "افتتحنا في البرشاء" },
-    { headline: "إبريق نحاسي ونعناع طازج", body: "نسكب الشاي من علوّ على "
-      + "الطريقة القديمة، مع تمر من مزرعتنا.", stat: "٢٩ درهماً" },
+    { headline: "إبريق نحاسي ونعناع طازج", body: "نسكب الشاي من علوّ على الطريقة القديمة.", stat: "٢٩ درهماً" },
     { headline: "ثلاثة أكواب لعصر طويل", kicker: "الطقس",
-      body: "اطلب الإبريق المشترك وابقَ كما تشاء." },
+      body: "إبريق مشترك وبلا استعجال." },
     { headline: "احجز طاولتك", body: "نفتح يومياً من الثالثة عصراً حتى "
       + "منتصف الليل.", cta: "احجز طاولة", kicker: "نراك قريباً" }],
   story: [{ headline: "شاي العصر على مهل", kicker: "البرشاء" },
@@ -40,12 +38,10 @@ export const CLIENTS = {
       accent: "#A3763D", accentInk: "#FFF8EC" } },
   en: { car: [
     { headline: "A scent for long evenings", kicker: "The Amber Edit" },
-    { headline: "Rose, oud and amber", body: "Three notes that stay on the "
-      + "skin until the last coffee.", stat: "AED 480" },
+    { headline: "Rose, oud and amber", body: "Three notes that last all night.", stat: "AED 480" },
     { headline: "A bottle made to be given", kicker: "Gifting",
-      body: "Wrapped by hand, with a card in your own words." },
-    { headline: "Find your signature", body: "Ask for a sample before you "
-      + "decide.", cta: "Visit the shop", kicker: "Dubai Mall" }],
+      body: "Wrapped by hand, with your card." },
+    { headline: "Find your signature", body: "Ask for a sample first.", cta: "Visit the shop", kicker: "Dubai Mall" }],
   story: [{ headline: "A scent for long evenings", kicker: "The Amber Edit" },
     { headline: "Rose, oud and amber", body: "Notes that last all night.",
       stat: "AED 480" },
@@ -55,10 +51,9 @@ export const CLIENTS = {
     stat: "AED 480", cta: "Visit the shop" } },
   ar: { car: [
     { headline: "عطر لأمسيات طويلة", kicker: "تشكيلة العنبر" },
-    { headline: "ورد وعود وعنبر", body: "ثلاث نغمات تبقى على الجلد حتى "
-      + "آخر فنجان قهوة.", stat: "٤٨٠ درهماً" },
+    { headline: "ورد وعود وعنبر", body: "ثلاث نغمات تدوم الليل كله.", stat: "٤٨٠ درهماً" },
     { headline: "زجاجة صُنعت لتُهدى", kicker: "الهدايا",
-      body: "تغليف يدوي وبطاقة بكلماتك أنت." },
+      body: "تغليف يدوي وبطاقتك." },
     { headline: "اعثر على عطرك", body: "اطلب عيّنة قبل أن تقرر.",
       cta: "زر المتجر", kicker: "دبي مول" }],
   story: [{ headline: "عطر لأمسيات طويلة", kicker: "تشكيلة العنبر" },
@@ -72,10 +67,9 @@ export const CLIENTS = {
       "#F2F7F7", ink: "#0E2A33", accent: "#0E7C86", accentInk: "#FFFFFF" } },
   en: { car: [
     { headline: "A calmer visit to the dentist", kicker: "Dental clinic" },
-    { headline: "Same-day check-ups", body: "Book in the morning and leave "
-      + "with a clear plan before lunch.", stat: "30 min" },
+    { headline: "Same-day check-ups", body: "A clear plan before lunch.", stat: "30 min" },
     { headline: "Clear prices before we start", kicker: "No surprises",
-      body: "You see the cost in writing and agree to it first." },
+      body: "You see the cost in writing first." },
     { headline: "Book your check-up", body: "Open Saturday to Thursday.",
       cta: "Book a check-up", kicker: "Jumeirah" }],
   story: [{ headline: "A calmer visit to the dentist", kicker: "Jumeirah" },
@@ -87,10 +81,9 @@ export const CLIENTS = {
     "Dental clinic", stat: "30 min", cta: "Book a check-up" } },
   ar: { car: [
     { headline: "زيارة أهدأ إلى طبيب الأسنان", kicker: "عيادة أسنان" },
-    { headline: "فحص في اليوم نفسه", body: "احجز صباحاً واخرج بخطة "
-      + "علاج واضحة قبل الظهر.", stat: "٣٠ دقيقة" },
+    { headline: "فحص في اليوم نفسه", body: "خطة علاج واضحة قبل الظهر.", stat: "٣٠ دقيقة" },
     { headline: "أسعار واضحة قبل أن نبدأ", kicker: "بلا مفاجآت",
-      body: "ترى التكلفة مكتوبة وتوافق عليها أولاً." },
+      body: "ترى التكلفة مكتوبة أولاً." },
     { headline: "احجز فحصك", body: "نستقبلك من السبت إلى الخميس.",
       cta: "احجز فحصاً", kicker: "جميرا" }],
   story: [{ headline: "زيارة أهدأ إلى طبيب الأسنان", kicker: "جميرا" },
@@ -105,11 +98,10 @@ export const CLIENTS = {
       accent: "#2F6B4F", accentInk: "#F6F2E7" } },
   en: { car: [
     { headline: "Your villa, finished as you drew it", kicker: "New launch" },
-    { headline: "Handover in 14 months", body: "A written schedule for each "
-      + "stage, from foundations to keys.", stat: "14 months" },
+    { headline: "Handover in 14 months", body: "A written schedule, stage by stage.", stat: "14 months" },
     { headline: "Visit the show villa", kicker: "See it first",
-      body: "Half an hour is enough to judge the space and the finish." },
-    { headline: "Book your visit", body: "We arrange the time in one day.",
+      body: "Half an hour shows you the finish." },
+    { headline: "Book your visit", body: "We fix a time in one day.",
       cta: "Book a visit", kicker: "Dubai South" }],
   story: [{ headline: "Your villa, finished as you drew it", kicker:
     "Dubai South" }, { headline: "Handover in 14 months", body: "Written "
@@ -120,10 +112,9 @@ export const CLIENTS = {
     kicker: "Just launched", stat: "4 beds", cta: "Book a visit" } },
   ar: { car: [
     { headline: "فيلتك كما رسمتها", kicker: "إطلاق جديد" },
-    { headline: "تسليم خلال ١٤ شهراً", body: "جدول مكتوب لكل مرحلة، من "
-      + "الأساسات حتى المفتاح.", stat: "١٤ شهراً" },
+    { headline: "تسليم خلال ١٤ شهراً", body: "جدول مكتوب لكل مرحلة.", stat: "١٤ شهراً" },
     { headline: "زر الفيلا النموذجية", kicker: "شاهدها أولاً",
-      body: "نصف ساعة تكفي لتحكم على المساحة والتشطيب." },
+      body: "نصف ساعة تكفي لترى التشطيب." },
     { headline: "احجز زيارتك", body: "نرتب لك الموعد في يوم واحد.",
       cta: "احجز زيارة", kicker: "دبي الجنوب" }],
   story: [{ headline: "فيلتك كما رسمتها", kicker: "دبي الجنوب" },
