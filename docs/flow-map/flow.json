@@ -3395,11 +3395,18 @@
               "studies into guidelines, an agent of the other",
               "family checks them, and the gate marks each met"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4mj: no code makes, checks or marks floor",
-              "guidelines"
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/council-gate.mjs floorProblem",
+                "test": "tools/council-gate.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/council-gate.test.mjs",
+                "problems": []
+              }
             ]
           },
           {

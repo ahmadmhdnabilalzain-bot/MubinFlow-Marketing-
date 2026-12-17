@@ -130,12 +130,17 @@ export function designBrandProblems(body, kept) {
 
 /** What the website job does next while its brand is not settled: the
  * logo job (a linked order, recorded at intake) or the concepts. */
-export function nextStep(order) {
+export function nextStep(order, floorReady = true) {
   const s = order?.brand;
   if (!s) return { step: 'intake', why: 'the brand source is not recorded' };
   if (s.kind === 'none' && !brandKept(order)) {
     return { step: 'logo-job', order: order.logoOrder?.id,
       why: 'no brand: the logo job is delivered and approved first' };
+  }
+  if (!floorReady) {
+    return { step: 'floor-guidelines', command: 'node '
+      + 'tools/floor-guidelines.mjs', why: 'the makers work from the '
+      + 'floor guidelines (LEDGER 4mj): the council comes after them' };
   }
   return { step: 'council-record', why: 'the brand is settled' };
 }

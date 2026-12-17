@@ -345,8 +345,7 @@ the</text>
 <text x="375" y="1472" class="t" text-anchor="middle">studies, checked</text>
 <text x="375" y="1486" class="s" text-anchor="middle">
 </text>
-<text x="375" y="1503" class="p bad" text-anchor="middle">missing:
-floor-guidelines, agents</text>
+<text x="375" y="1503" class="p bad" text-anchor="middle">missing: agents</text>
 </g>
 <g id="n-council">
 <rect class="shape ok" x="250" y="1571" width="250" height="136" rx="8"/>
@@ -1014,9 +1013,21 @@ concepts<br>
 <summary class="bad">step: Floor guidelines from the studies, checked &mdash;
 partial</summary>
 <ul>
-<li class="no">4mj: the creative director's agent turns the floor studies into
+<li class="ok">4mj: the creative director's agent turns the floor studies into
 guidelines, an agent of the other family checks them, and the gate marks each
-met &mdash; 4mj: no code makes, checks or marks floor guidelines</li>
+met<br>
+<code>tools/lib/council-gate.mjs</code>
+<br>
+<code>export: floorProblem</code>
+<br>
+<code>test: tools/council-gate.test.mjs</code>
+<br>
+<code>tools/lib/brand-source.mjs</code>
+<br>
+<code>export: nextStep</code>
+<br>
+<code>test: tools/council-gate.test.mjs</code>
+</li>
 <li class="ok">4mg: the floor sites are in code by sector, and a sector with
 none uses the whole set<br>
 <code>packages/contract/src/marketing-floor.ts</code>

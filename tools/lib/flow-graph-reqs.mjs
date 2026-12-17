@@ -60,7 +60,9 @@ export const GREQS = [
   { id: 'floor-guidelines', ledger: '4mj', text: 'the creative ' +
     'director\'s agent turns the floor studies into guidelines, an agent ' +
     'of the other family checks them, and the gate marks each met',
-  gap: '4mj: no code makes, checks or marks floor guidelines' },
+  probes: [fn('tools/lib/council-gate.mjs', 'floorProblem',
+    'tools/council-gate.test.mjs'), fn('tools/lib/brand-source.mjs',
+    'nextStep', 'tools/council-gate.test.mjs')] },
   { id: 'floor-judge', ledger: '4mg, 4mi', text: 'the judge seat ' +
     'compares ours with the sector\'s floor sites, blind, on the named ' +
     'points', probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',

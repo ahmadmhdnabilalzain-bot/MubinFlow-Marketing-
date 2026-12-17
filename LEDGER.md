@@ -6722,3 +6722,20 @@ The owner's words are in
   run; and each step can repair a slip and resume from the last
   finished step, so a fault costs one call, never the run. The code
   refuses a paid run that lacks any of these.
+
+- **4mr** (2026-12-17) Owner, on the order of the runs: "shouldnt the
+  floor guidelines run happen before the council ?", then "Start
+  floor run" (cap USD 9, worst case USD 8.60) and "it should have
+  been in the code as its part of the workflow so fix that in
+  parallel". The floor guidelines are a step of the website order
+  flow before the council: `next` names it while the sector has no
+  guidelines, and the council is refused until they exist.
+
+- **4ms** (2026-12-17) Owner: "the floor guidelines are not used only
+  as a reference per sector. they are also about the website design
+  quality standards. so even if there is a client with no sector
+  related in the guidelines, that shouldnt be a problem". The general
+  guidelines are the design quality standards for every client; a
+  sector's guidelines are extras. A client whose sector has no extras
+  works from the general set and is never held for it; the flow sends
+  an order to the floor step only when no accepted set exists.

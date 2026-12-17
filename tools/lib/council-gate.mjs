@@ -89,6 +89,17 @@ export function safetyProblems(opts) {
   ];
 }
 
+/** (e) LEDGER 4mj: the makers work from the floor guidelines. Why a
+ * run may not start without them (file absent, or none for the
+ * order's sector), or null. */
+export function floorProblem(input) {
+  if (input?.floor?.guidelines?.status === 'written'
+    && input.floor.guidelines.items.length > 0) return null;
+  return 'floor guidelines (design quality standards) missing: '
+    + 'floor-guidelines comes first, run tools/floor-guidelines.mjs '
+    + 'first (LEDGER 4mj: the makers work from them)';
+}
+
 /** Everything that stops a paid council from starting; [] when none.
  * `check` carries the facts: input, members, preflight (the run's own
  * input checks), worst (the worst case), cap, held, now. */
@@ -97,6 +108,8 @@ export function liveProblems(c) {
   const out = [];
   const stamp = stampProblem(c.opts['run-dir'], hash, c.now);
   if (stamp) out.push(stamp);
+  const floor = floorProblem(c.input);
+  if (floor) out.push(floor);
   out.push(...c.preflight.map((p) => `input check: ${p}`));
   out.push(...capProblem(c.worst, c.cap, c.held));
   out.push(...safetyProblems(c.opts));

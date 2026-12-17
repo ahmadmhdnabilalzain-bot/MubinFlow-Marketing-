@@ -77,7 +77,7 @@ import { init } from './lib/visual-flow-init.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
-import { councilCommand } from './lib/visual-flow-council.mjs';
+import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
 import {
@@ -262,7 +262,10 @@ async function main(argv) {
   else if (cmd === 'council') {
     await councilCommand(file, opts, { read, write, needsOf, refusals });
   }
-  else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
+  else if (cmd === 'next') {
+    const o = read(file);
+    console.log(JSON.stringify(nextStep(o, await floorReady(o))));
+  }
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {
