@@ -1,6 +1,9 @@
-// The floor gate's judge (LEDGER 4mg): blind, in an order a caller can
-// fix, ours against three floor sites; code compares and decides.
+// The floor gate's judge (LEDGER 4mg, 4mw): blind, in an order a caller
+// can fix, ours against three floor sites; code compares and decides:
+// at least the best floor score on every point, and noticeably above the
+// best on aesthetics, usability and originality.
 import { describe, expect, it } from "vitest";
+import { MARKETING_FLOOR_MARGIN } from "@payroll/contract";
 import {
   marketingFloorJudge, marketingFloorPick,
   type MarketingFloorCapture, type MarketingFloorJudgeDeps,
@@ -27,10 +30,15 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
   return async ({ task, files }) => {
     seen.push({ names: files.map((f) => f.name), task });
     const out: Record<string, unknown> = {};
+    const reskin: Record<string, unknown> = {};
     for (const f of files) {
       const who = new TextDecoder().decode(f.bytes);
-      out[f.name[0] as string] = { ...(table[who] ?? at(5)), ...extra };
+      const row = table[who] ?? at(5);
+      out[f.name[0] as string] = { ...row, originality: row["type"] ?? 5,
+        ...extra };
+      if (who !== "ours") reskin[f.name[0] as string] = { yes: false };
     }
+    out["reskin"] = reskin;
     return { text: JSON.stringify(out), costUsd: 0.25,
       model: "gemini-test" };
   };
@@ -53,25 +61,54 @@ const SITES = marketingFloorPick("software", keep).map((s) => s.url);
 const floorAt = (...n: number[]) => Object.fromEntries(SITES.map((u, i) =>
   [u, at(n[i] ?? 6)]));
 
-describe("ours against the lowest floor site", () => {
-  it("is refused when it falls below the lowest on one criterion",
-    async () => {
-      const v = await run(deps({ ...floorAt(6, 7, 8),
-        ours: { ...at(9), layout: 5 } }));
-      expect(v.falls).toEqual([{ criterion: "layout", ours: 5, floor: 6 }]);
-      expect(v.outcome).toBe("back");
-    });
-  it("is refused when it is above the lowest everywhere but below the "
-    + "median overall", async () => {
-    const v = await run(deps({ ...floorAt(5, 8, 8), ours: at(6) }));
-    expect(v.falls.map((f) => f.criterion)).toEqual(["overall"]);
+describe("ours noticeably above the best floor site (LEDGER 4mw)", () => {
+  it("is refused when it falls below the best on one point, naming it "
+    + "with ours and the best", async () => {
+    const v = await run(deps({ ...floorAt(6, 7, 8),
+      ours: { ...at(9), layout: 5 } }));
+    expect(v.falls).toContainEqual({ criterion: "layout", ours: 5,
+      floor: 8 });
     expect(v.outcome).toBe("back");
   });
-  it("passes when it is at least equal to the lowest and the median",
+  it("is refused when it only equals the best floor site", async () => {
+    // Speed is measured, the same for all four, so usability is 8.4 for
+    // ours and for the best site.
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(8) }));
+    expect(v.falls).toEqual([
+      { criterion: "aesthetics", ours: 8, floor: 9 },
+      { criterion: "usability", ours: 8.4, floor: 9.4 },
+      { criterion: "originality", ours: 8, floor: 9 }]);
+    expect(v.outcome).toBe("back");
+  });
+  it("passes when one point above the best on all three and not below "
+    + "on any point", async () => {
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(10) }));
+    expect(v.falls).toEqual([]);
+    expect(v.summary.ours).toEqual({ aesthetics: 10, usability: 10,
+      originality: 10 });
+    expect(v.summary.best).toEqual({ aesthetics: 8, usability: 8.4,
+      originality: 8 });
+    expect(v.outcome).toBe("pass");
+  });
+  it("is refused when one summary is below the best plus the margin",
     async () => {
-      const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
-      expect(v.falls).toEqual([]);
-      expect(v.outcome).toBe("pass");
+      const t = { ...floorAt(6, 7, 8), ours: at(10) };
+      const d = deps(t);
+      const base = judgeOf(t);
+      d.judge = async (x) => {
+        const r = await base(x);
+        const o = JSON.parse(r.text) as Record<string, Record<string,
+          unknown>>;
+        for (const f of x.files) {
+          if (new TextDecoder().decode(f.bytes) === "ours") {
+            o[f.name[0] as string]!["originality"] = 8;
+          }
+        }
+        return { ...r, text: JSON.stringify(o) };
+      };
+      const v = await run(d);
+      expect(v.falls).toEqual([{ criterion: "originality", ours: 8,
+        floor: 9 }]);
     });
   it("is held for the operator after the two returns", async () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(2) }),
@@ -79,9 +116,33 @@ describe("ours against the lowest floor site", () => {
     expect(v.outcome).toBe("held");
   });
   it("records the judge seat's model and cost", async () => {
-    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(9) }));
     expect(v.judge).toBe("gemini-test");
     expect(v.costUsd).toBe(0.25);
+  });
+  it("takes the margin from org/floor-margin.json", () => {
+    expect(MARKETING_FLOOR_MARGIN).toBe(1);
+  });
+});
+
+describe("a missing originality score is a slip", () => {
+  it("is asked again once, then the judgement stops", async () => {
+    const t = { ...floorAt(6, 7, 8), ours: at(9) };
+    const calls: string[] = [];
+    const strip = (j: MarketingFloorJudgeDeps["judge"]):
+      MarketingFloorJudgeDeps["judge"] => async (x) => {
+      calls.push(x.task);
+      const r = await j(x);
+      const o = JSON.parse(r.text) as Record<string, Record<string,
+        unknown>>;
+      delete o["A"]?.["originality"];
+      return { ...r, text: JSON.stringify(o) };
+    };
+    const d = deps(t);
+    d.judge = strip(judgeOf(t));
+    await expect(run(d)).rejects.toThrow("A.originality");
+    expect(calls).toHaveLength(2);
+    expect(calls[0]).toContain('"originality"');
   });
 });
 
@@ -99,7 +160,7 @@ describe("the judge sees four, blind, in an order a caller fixes", () => {
     });
   it("names nothing: no file, no letter and no task says whose", async () => {
     const seen: { names: string[]; task: string }[] = [];
-    await run(deps({ ...floorAt(), ours: at(7) }, flip, seen));
+    await run(deps({ ...floorAt(), ours: at(9) }, flip, seen));
     const all = JSON.stringify(seen);
     expect(all).not.toMatch(/\bours\b/);
     for (const w of ["linear", "raycast", "cal.com", "http"]) {
@@ -124,7 +185,7 @@ describe("the judge sees four, blind, in an order a caller fixes", () => {
 
 describe("a floor site that cannot be captured", () => {
   it("is replaced by the next, and the verdict says so", async () => {
-    const d = deps({ ...floorAt(6, 7, 8), ours: at(7) });
+    const d = deps({ ...floorAt(6, 7, 8), ours: at(9) });
     const bad = SITES[0] as string;
     d.capture = async (url) => {
       if (url === bad) throw new Error("capture: refused: too heavy");
@@ -150,20 +211,20 @@ describe("a floor site that cannot be captured", () => {
 describe("speed and motion", () => {
   it("takes speed from the capture's measures, never from the model",
     async () => {
-      const d = deps({ ...floorAt(), ours: at(7) });
-      d.judge = judgeOf({ ...floorAt(), ours: at(7) }, [], { speed: 0 });
+      const d = deps({ ...floorAt(), ours: at(9) });
+      d.judge = judgeOf({ ...floorAt(), ours: at(9) }, [], { speed: 0 });
       const slow: MarketingFloorCapture = { ...cap("ours", 6000) };
       const v = await run(d, { ours: slow });
       expect(v.ours.speed).toBe(0);
       expect(v.floor[0]?.scores.speed).toBe(10);
     });
   it("refuses a page whose capture has no measures", async () => {
-    await expect(run(deps({ ...floorAt(), ours: at(7) }),
+    await expect(run(deps({ ...floorAt(), ours: at(9) }),
       { ours: cap("ours", null) })).rejects.toThrow("no score for speed");
   });
   it("judges a still picture on what it can show (4mi)", async () => {
     const still = { files: [{ name: "page.png", bytes: enc.encode("ours") }] };
-    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }),
+    const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(9) }),
       { kind: "pictures", subject: "concept-1", ours: still });
     expect(v.ours.motion).toBeNull();
     expect(v.ours.speed).toBeNull();
@@ -176,7 +237,8 @@ describe("speed and motion", () => {
 describe("a bad answer is refused loudly", () => {
   it("when a letter has no scores", async () => {
     const d = deps({});
-    d.judge = async () => ({ text: JSON.stringify({ A: at(5), B: at(5) }),
+    const a = { ...at(5), originality: 5 };
+    d.judge = async () => ({ text: JSON.stringify({ A: a, B: a }),
       costUsd: 0.1, model: "gemini-test" });
     await expect(run(d)).rejects.toThrow("C.type");
   });
@@ -190,7 +252,7 @@ describe("a bad answer is refused loudly", () => {
 describe("the ten points (LEDGER 4mi)", () => {
   it("asks about all ten, and the speed from the measures only", async () => {
     const seen: { names: string[]; task: string }[] = [];
-    await run(deps({ ...floorAt(), ours: at(7) }, keep, seen));
+    await run(deps({ ...floorAt(), ours: at(9) }, keep, seen));
     for (const w of ["type", "colour", "layout", "navigation", "imagery",
       "motion", "interaction", "clarity", "phone"]) {
       expect(seen[0]?.task).toContain(`"${w}": n or null`);
@@ -198,31 +260,33 @@ describe("the ten points (LEDGER 4mi)", () => {
     expect(seen[0]?.task).not.toContain('"speed"');
   });
   it("scores a built page on all ten", async () => {
-    const v = await run(deps({ ...floorAt(), ours: at(7) }));
+    const v = await run(deps({ ...floorAt(), ours: at(9) }));
     expect(Object.values(v.ours).every((x) => x !== null)).toBe(true);
     expect(Object.keys(v.ours)).toHaveLength(10);
   });
   it("refuses a page the judge could not score on the phone", async () => {
-    const d = deps({ ...floorAt(), ours: { ...at(7), phone: null } });
-    d.judge = judgeOf({ ...floorAt(), ours: { ...at(7), phone: null } });
+    const d = deps({ ...floorAt(), ours: { ...at(9), phone: null } });
+    d.judge = judgeOf({ ...floorAt(), ours: { ...at(9), phone: null } });
     await expect(run(d)).rejects.toThrow("no score for phone");
   });
   it("refuses a picture the judge gave no colour", async () => {
-    const t = { ...floorAt(), ours: { ...at(7), colour: null } };
+    const t = { ...floorAt(), ours: { ...at(9), colour: null } };
     await expect(run(deps(t), { kind: "pictures", subject: "c1",
       ours: { files: [{ name: "page.png", bytes: enc.encode("ours") }] } }))
       .rejects.toThrow("no score for colour");
   });
   it("lets a picture with no menu drawn go without navigation", async () => {
-    const t = { ...floorAt(), ours: { ...at(7), navigation: null } };
+    const t = { ...floorAt(), ours: { ...at(9), navigation: null } };
     const v = await run(deps(t), { kind: "pictures", subject: "c1",
       ours: { files: [{ name: "page.png", bytes: enc.encode("ours") }] } });
     expect(v.skipped).toContain("navigation");
   });
-  it("holds a page below the lowest on any one of the ten", async () => {
-    const t = { ...floorAt(6, 7, 8), ours: { ...at(9), interaction: 5 } };
+  it("holds a page below the best on any one of the ten", async () => {
+    const t = { ...floorAt(6, 7, 8), ours: { ...at(10), interaction: 5 } };
     const v = await run(deps(t));
-    expect(v.falls).toEqual([{ criterion: "interaction", ours: 5,
-      floor: 6 }]);
+    expect(v.falls[0]).toEqual({ criterion: "interaction", ours: 5,
+      floor: 8 });
+    expect(v.falls.map((f) => f.criterion)).toEqual(["interaction",
+      "usability"]);
   });
 });

@@ -6,7 +6,7 @@
 // answer; the parts are put together into one draft that goes through
 // the same gates as any other.
 import {
-  existsSync, mkdirSync, readFileSync, writeFileSync,
+  existsSync, mkdirSync, readFileSync, renameSync, writeFileSync,
 } from "node:fs";
 import path from "node:path";
 import {
@@ -62,11 +62,13 @@ export type PartsOptions = { batchChars?: number; store?: PartStore;
    * the run's failure budget takes one (LEDGER 4mq). */
   slip?: (why: string) => void };
 
-/** One part: kept when there is one; else asked, read, and when it
- * slips in shape, asked once more as a short repair turn. Only an
- * answer that reads is kept. The answer is limited to `limit`. */
-async function part<T>(ask: Ask, o: PartsOptions, prompt: string,
-  limit: number, shape: string, read: (text: string) => T):
+/** One answer (a part, a patch, a checker's verdicts): kept when
+ * there is one; else asked, read, and when it slips in shape, asked
+ * once more as a short repair turn. Only an answer that reads is kept,
+ * the moment it arrives. The answer is limited to `limit`. */
+export async function floorKeptPart<T>(ask: Ask, o: PartsOptions,
+  prompt: string, limit: number | undefined, shape: string,
+  read: (text: string) => T):
   Promise<T> {
   const key = floorPromptKey(prompt);
   const kept = o.store?.get(key);
@@ -93,12 +95,12 @@ async function part<T>(ask: Ask, o: PartsOptions, prompt: string,
  * stay kept. */
 export async function floorDraftInParts(s: MarketingFloorStudy,
   ask: Ask, o: PartsOptions = {}): Promise<string> {
-  const general = await part(ask, o, floorGeneralPrompt(s),
+  const general = await floorKeptPart(ask, o, floorGeneralPrompt(s),
     floorAnswerLimit(floorExpectOut(MARKETING_FLOOR_GENERAL_MAX)),
     FLOOR_GENERAL_SHAPE, readFloorGeneralPart);
   const sectors: unknown[] = [];
   for (const b of floorBatches(s, o.batchChars)) {
-    sectors.push(...await part(ask, o, floorSectorsPrompt(b, general),
+    sectors.push(...await floorKeptPart(ask, o, floorSectorsPrompt(b, general),
       floorAnswerLimit(floorExpectOut(b.sectors.length
         * MARKETING_FLOOR_SECTOR_MAX)), FLOOR_SECTORS_SHAPE,
       (t) => readFloorSectorsPart(t, b.sectors)));
@@ -119,7 +121,10 @@ export const floorPartsDir = (dir: string, model: string): PartStore => {
   },
   put: (key, text) => {
     mkdirSync(dir, { recursive: true });
-    writeFileSync(file(key), text);
+    // written whole or not at all: a restart mid-write keeps no half
+    const tmp = `${file(key)}.${process.pid}.tmp`;
+    writeFileSync(tmp, text);
+    renameSync(tmp, file(key));
   },
   };
 };

@@ -1,0 +1,5 @@
+{"general":[{"id":"nav-short-menu","point":"navigation","sentence":"The top menu holds no more than six entries, with the main action set apart as a button, so a visitor sees every route at once on desktop and in the opened phone menu.","sites":["rivian.com","lucidmotors.com","kearney.com","pallmallbarbers.com"],"check":"page-capture"}],"sectors":[],"drop":[]}
+
+Files opened: the client-brief packet, pages 1, 2, 15, 16, 17 and 18. They hold the study files for automotive, beauty-salons, construction, consultancy and consumer, and the earlier draft guidelines. I did not open the pack files.
+
+I could not see my earlier draft of nav-short-menu, only the point sent back. It cited polene-paris.com, which is not a listed id; the listed id is eng.polene-paris.com. So I wrote the guideline again from scratch and cited only listed ids. The replacement may differ in wording from the draft it replaces.

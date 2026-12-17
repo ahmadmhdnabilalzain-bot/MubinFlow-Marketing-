@@ -4,7 +4,8 @@
 // script makes the run meet what can go wrong: a slip of shape (repaired
 // in a short turn), a call with no answer (the run is held, its answered
 // parts kept), a resume from the kept parts, a checker that slips and
-// then refuses a guideline (a revision), and the filing of the set. It
+// then refuses a guideline (a revision), a rerun that asks no seat for an
+// answer already kept, and the filing of the set. It
 // runs in a copy of the study, so nothing of the real floor is written.
 import {
   cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync,
@@ -149,6 +150,16 @@ export async function marketingFloorRehearse(i: { root: string;
     need(w2.calls.length > 0 && !w2.calls.some((p) =>
       /write only the general/.test(p)), "kept parts are not asked again",
     "the general part was asked again");
+    // run 3: the same run again; every answer is kept, so no seat is asked
+    const w3: Script = { n: 0, calls: [], limits: [] };
+    const c3: Script = { n: 0, calls: [], limits: [] };
+    const none = () => new Error("asked again, though kept");
+    const third = await run(seat("anthropic", i.writerModel, w3, none),
+      seat("anthropic", i.checkerModel, c3, none));
+    need(third.status === "accepted" && c3.calls.length === 0
+      && w3.calls.length === 0, "kept checker answers are not asked again",
+    `${third.status}, ${c3.calls.length} checker and `
+      + `${w3.calls.length} writer calls`);
     if (second.status === "accepted") {
       need(second.rounds.length === 2, "one round back was used",
         `${second.rounds.length} rounds`);

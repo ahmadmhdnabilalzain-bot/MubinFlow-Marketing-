@@ -61,7 +61,8 @@ const rig = () => {
   return { dir, floor };
 };
 const run = (dir, members) => spawnSync('node', ['--import', 'tsx', tool,
-  '--root', dir, '--members', members, '--out', path.join(dir, 'run.json')],
+  '--root', dir, '--members', members, '--out', path.join(dir, 'run.json'),
+  '--parts-dir', path.join(dir, 'parts')],
 { encoding: 'utf8', cwd: root });
 
 test('an accepted set is written, with its twin and hash', () => {
@@ -97,7 +98,7 @@ test('a rehearsal passes offline and writes the receipt (LEDGER 4mq)', () => {
   assert.match(r.stdout, /REHEARSAL passed/);
   const j = JSON.parse(fs.readFileSync(receipt, 'utf8'));
   assert.match(j.inputsHash, /^[a-f0-9]{64}$/);
-  assert.equal(j.rehearsal.steps.length, 8);
+  assert.equal(j.rehearsal.steps.length, 9);
 });
 
 test('a live run without a rehearsal, a cap or a relay never starts', () => {

@@ -97,15 +97,18 @@ export function floorWriterPrompt(s: MarketingFloorStudy,
   const head = `${RULES}\n\nSITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}`;
   const ask = `${TODO}${KEYS}${FLOOR_DRAFT_SHAPE}`;
   if (back === undefined) return `${head}\n\nRound 1: ${ask}`;
+  // The draft and the points sent back are data, so they come before
+  // the `Round 2` line: a seat is given only that line as its task.
   const sent = `LAST DRAFT:\n${back.draft}\nSENT BACK:\n${back.why.map(
     (w) => `- ${w}`).join("\n")}\n`;
+  const above = "your last draft and the points sent back are above.";
   return back.base === undefined
-    ? `${head}\n\nRound 2: your last draft was sent back. Fix every point `
-      + `and answer with the whole JSON object again.\n${sent}${ask}`
-    : `${head}\n\nRound 2: your last draft was sent back. Answer with `
-      + "only the guidelines you change or add (same id replaces; a new id "
-      + `adds) and the ids to drop, nothing else.\n${sent}${TODO}`
-      + `${KEYS}${FLOOR_PATCH_SHAPE}`;
+    ? `${head}\n\n${sent}Round 2: ${above} Fix every point and answer `
+      + `with the whole JSON object again.\n${ask}`
+    : `${head}\n\n${sent}Round 2: ${above} Answer with only the `
+      + "guidelines you change or add (same id replaces; a new id adds) "
+      + `and the ids to drop, nothing else.\n${TODO}${KEYS}`
+      + FLOOR_PATCH_SHAPE;
 }
 
 /** The general guidelines alone, from the whole study (a draft in
@@ -247,11 +250,12 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
  * wrong with it, with no study, so it is a short and cheap call. */
 export function floorRepairPrompt(bad: string, why: string,
   shape: string): string {
-  return "Your last answer broke the shape asked for. Fix only the shape "
-    + "and answer with the whole corrected JSON object, nothing else.\n"
-    + (shape.includes('"sentence"') ? KEYS : "")
+  // What was wrong and the answer are data: they come before the line.
+  return "Your last answer broke the shape asked for.\n"
     + `WHAT WAS WRONG: ${why.slice(0, 1500)}\nYOUR ANSWER:\n`
-    + `${bad.slice(0, 40_000)}\nRound 2: ${TODO}${shape}`;
+    + `${bad.slice(0, 40_000)}\nRound 2: fix only the shape and answer `
+    + "with the whole corrected JSON object, nothing else. "
+    + (shape.includes('"sentence"') ? KEYS : "") + `${TODO}${shape}`;
 }
 
 const Part = z.array(MarketingFloorGuideline).min(1)

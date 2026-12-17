@@ -1,10 +1,11 @@
 // The floor of 47 reference sites (LEDGER 4mg), pinned.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SECTORS,
+  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_MARGIN,
+  MARKETING_FLOOR_SECTORS, MARKETING_FLOOR_SUMMARIES,
   MARKETING_FLOOR_SITES, MarketingFloorVerdict, type MarketingFloorScores,
   marketingFloorCompare, marketingFloorFileOf, marketingFloorFor,
-  marketingFloorSectorOf, marketingFloorSpeed,
+  marketingFloorOutcome, marketingFloorSectorOf, marketingFloorSpeed,
 } from "../src";
 
 // The 47 addresses of LEDGER 4mg. Dropping or changing one fails here.
@@ -68,12 +69,76 @@ describe("the floor list", () => {
 describe("the verdict's figures", () => {
   const row = (n: number | null) => Object.fromEntries(
     MARKETING_FLOOR_CRITERIA.map((c) => [c, n])) as MarketingFloorScores;
-  it("compares on what ours was judged on, to the lowest and the median",
+  it("compares on what ours was judged on, to the highest floor score",
     () => {
       const c = marketingFloorCompare(row(5), [row(6), row(7), row(8)]);
-      expect(c.falls.map((f) => f.criterion)).toContain("overall");
-      expect(c.falls).toHaveLength(11);
+      const points = c.falls.filter((f) => MARKETING_FLOOR_CRITERIA
+        .includes(f.criterion as never));
+      expect(points).toHaveLength(10);
+      expect(points.every((f) => f.floor === 8 && f.ours === 5)).toBe(true);
+      expect(c.best.type).toBe(8);
     });
+});
+
+describe("noticeably above the floor (LEDGER 4mw)", () => {
+  const row = (n: number | null) => Object.fromEntries(
+    MARKETING_FLOOR_CRITERIA.map((c) => [c, n])) as MarketingFloorScores;
+  const o = (ours: number | null, ...floor: (number | null)[]) =>
+    ({ ours, floor });
+  it("holds the margin in org/floor-margin.json, one for all three", () => {
+    expect(MARKETING_FLOOR_MARGIN).toBe(1);
+    expect(MARKETING_FLOOR_SUMMARIES).toEqual(["aesthetics", "usability",
+      "originality"]);
+  });
+  it("fails when ours only equals the best floor site", () => {
+    const c = marketingFloorCompare(row(8), [row(6), row(7), row(8)],
+      o(8, 6, 7, 8));
+    expect(c.falls.map((f) => f.criterion)).toEqual(["aesthetics",
+      "usability", "originality"]);
+    expect(c.falls[0]).toEqual({ criterion: "aesthetics", ours: 8,
+      floor: 9 });
+  });
+  it("passes one point above the best on all three, not below on any "
+    + "point", () => {
+    const c = marketingFloorCompare(row(9), [row(6), row(7), row(8)],
+      o(9, 6, 7, 8));
+    expect(c.falls).toEqual([]);
+    expect(c.summary.ours).toEqual({ aesthetics: 9, usability: 9,
+      originality: 9 });
+  });
+  it("fails on one point below the best even where the summaries pass",
+    () => {
+      const ours = { ...row(10), layout: 7 };
+      const c = marketingFloorCompare(ours, [row(6), row(7), row(8)],
+        o(10, 6, 7, 8));
+      expect(c.falls).toEqual([{ criterion: "layout", ours: 7,
+        floor: 8 }]);
+    });
+  it("names the summary that falls, with ours and the score to reach",
+    () => {
+      const c = marketingFloorCompare(row(9), [row(6), row(7), row(8)],
+        o(8.5, 6, 7, 8));
+      expect(c.falls).toEqual([{ criterion: "originality", ours: 8.5,
+        floor: 9 }]);
+    });
+  it("uses only the points a picture keeps", () => {
+    const keep = { ...row(null), type: 9, colour: 9, layout: 9,
+      imagery: 9, clarity: 9 };
+    const c = marketingFloorCompare(keep, [row(6), row(7), row(8)],
+      o(9, 6, 7, 8));
+    expect(c.falls).toEqual([]);
+    expect(c.summary.ours.usability).toBe(9);
+    expect(c.summary.ours.aesthetics).toBe(9);
+  });
+  it("refuses a verdict with a missing originality score", () => {
+    const v = MarketingFloorVerdict.safeParse({ oursOriginality: null });
+    expect(v.success).toBe(false);
+  });
+});
+
+describe("the verdict's figures", () => {
+  const row = (n: number | null) => Object.fromEntries(
+    MARKETING_FLOOR_CRITERIA.map((c) => [c, n])) as MarketingFloorScores;
   it("has the owner's ten points, in order (LEDGER 4mi)", () => {
     expect(MARKETING_FLOOR_CRITERIA).toEqual(["type", "colour", "layout",
       "navigation", "imagery", "motion", "interaction", "clarity", "speed",
@@ -88,5 +153,11 @@ describe("the verdict's figures", () => {
   it("refuses a page verdict whose subject is not a version", () => {
     const r = MarketingFloorVerdict.safeParse({ subject: "home" });
     expect(r.success).toBe(false);
+  });
+  it("sends a re-skin back whatever the scores, then holds it "
+    + "(LEDGER 4mt)", () => {
+    expect(marketingFloorOutcome([], 1, 0, 0)).toBe("pass");
+    expect(marketingFloorOutcome([], 1, 0, 1)).toBe("back");
+    expect(marketingFloorOutcome([], 3, 0, 1)).toBe("held");
   });
 });
