@@ -51,8 +51,8 @@ async function main(argv) {
       const html = fs.readFileSync(path.join(DEMO, `${s.name}.html`));
       const still = fs.statSync(path.join(DEMO, 'stills',
         `${s.name}.jpg`)).size;
-      const atlas = s.atlas ? fs.statSync(path.join(DEMO,
-        'atlas.jpg')).size : 0;
+      const atlas = s.atlas || s.env ? fs.statSync(path.join(DEMO,
+        m.marketingAtlasFile(s))).size : 0;
       const snippet = m.marketingExportEffect(s.name, s.hexes).bytes;
       const r = await fps(browser, pathToFileURL(path.join(DEMO,
         `${s.name}.measure.html`)).href, seconds);

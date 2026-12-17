@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.021235
+```json
+{"A": {"colour": 6, "layout": 7, "imagery": 5, "motion": 5, "originality": 6, "reason": "The composition is a finished card: a rounded-diamond frame with a four-point star cut-out, a calm serif headline and good negative space. The vertical streak texture reads as noisy and aliased, not refined, and the motion between stills is a small, low-energy texture shift inside a static frame."},
+ "B": {"colour": 6, "layout": 5, "imagery": 6, "motion": 6, "originality": 4, "reason": "A glossy teal, violet and blue marbled orb with a soft halo. The internal flow changes visibly and fairly richly across the stills, but the swirls smear in places, and a centred glowing sphere on a dark gradient is a very familiar web-hero trope with no compositional idea around it."},
+ "verdict": "A is the stronger piece because it is a designed, ownable composition with a mark and typography, though its texture finish is rough; B has better motion and render polish but is a generic orb with no layout or idea behind it."}
+```

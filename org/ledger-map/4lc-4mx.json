@@ -664,5 +664,20 @@
     "evidence": [
       "tools/lessons-export.test.mjs"
     ]
+  },
+  {
+    "id": "4oa",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ]
+  },
+  {
+    "id": "4ob",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off spend approval, not a code rule (4ob)"
   }
 ]

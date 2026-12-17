@@ -94,7 +94,7 @@ export async function runBar(browser, opts) {
 
 /** The CLI's form: its own browser, the old two widths. */
 export async function runChecks(opts) {
-  const { chromium } = createRequire(import.meta.url)('playwright');
+  const { chromium } = createRequire(import.meta.url)('playwright-core');
   const browser = await chromium.launch();
   try {
     const widths = opts.widths || [1440, 375];

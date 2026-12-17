@@ -79,12 +79,30 @@ background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .c span{position:absolute;left:30px;bottom:30px;font-size:20px;
 font-weight:500;opacity:.85}`;
 
+/** Captions of the curated sets (tools/effects-imagery.mjs): one word
+ * and one line a card, set small so no word runs off its card. */
+const WORDS = {
+  cobalt: [['Form', 'Ribbed, glazed'], ['Orb', 'One red point'],
+    ['Arch', 'Shadow as colour'], ['Vessel', 'Glass and block'],
+    ['Fold', 'Paper, edged'], ['Stack', 'Three and one'],
+    ['Ring', 'Held in air'], ['Vase', 'A single band'],
+    ['Drape', 'Cloth on block'], ['Echo', 'Rings, one red'],
+    ['Drop', 'Gloss on matte'], ['Stair', 'Curved steps']],
+  iris: [['Bloom', 'Chrome, lit'], ['Prism', 'Edge of light'],
+    ['Mercury', 'Liquid metal'], ['Film', 'Soap and sky'],
+    ['Foil', 'Folded colour'], ['Slab', 'Black, struck'],
+    ['Beads', 'Chrome cluster'], ['Halo', 'Glass ring'],
+    ['Pearl', 'Opal sheen'], ['Fan', 'Thin glass'],
+    ['Shell', 'Spiral, mirrored'], ['Seam', 'Split, glowing']] };
+const SET_CSS = `.c b{font-size:64px;letter-spacing:-.04em;bottom:70px}
+.c span{font-size:19px}`;
+
 /** The atlas: twelve of our own renders with a line of type over each,
  * set in a 2048 px square (4 by 3); a client swaps in its own. */
-async function writeAtlas(m, file) {
+async function writeAtlas(m, file, set, plain) {
   const { launch } = await import('./lib/effects-shoot.mjs');
   const cells = [];
-  const art = (i) => path.join(DEMO_DIR, 'art',
+  const art = (i) => path.join(DEMO_DIR, set ? `art-${set}` : 'art',
     `${String(i + 1).padStart(2, '0')}.jpg`);
   for (const [i, [name, hexes, t, id]] of CELLS.entries()) {
     if (fs.existsSync(art(i))) {
@@ -103,8 +121,10 @@ async function writeAtlas(m, file) {
       .toString('base64')}`);
     fs.rmSync(ppm); fs.rmSync(png);
   }
-  const html = `<style>${CARD_CSS}</style>${cells.map((src, i) => {
-    const [, , , , big, small] = CELLS[i];
+  const css = CARD_CSS + (set ? SET_CSS : '')
+    + (plain ? '.c i,.c u,.c b,.c span,.c::after{display:none}' : '');
+  const html = `<style>${css}</style>${cells.map((src, i) => {
+    const [big, small] = set ? WORDS[set][i] : CELLS[i].slice(4);
     const n = String(i + 1).padStart(2, '0');
     return `<div class="c"><img src="${src}"><i>N\u00b0 ${n}</i>`
       + `<u>${big.toUpperCase()}</u><b>${big}</b><span>${small}</span>`
@@ -124,14 +144,22 @@ async function main(argv) {
   const m = await import('../packages/site-shaders/src/index.ts');
   fs.mkdirSync(path.join(DEMO_DIR, 'stills'), { recursive: true });
   let stale = 0;
-  const atlasFile = path.join(DEMO_DIR, 'atlas.jpg');
+  const fileOf = (s) => path.join(DEMO_DIR, m.marketingAtlasFile(s));
+  const sets = [[undefined], ['iris'], ['cobalt'], ['cobalt', true]];
   if (!argv.includes('--check') && !argv.includes('--no-stills')) {
-    await writeAtlas(m, atlasFile);
-    console.log('atlas written');
+    for (const [set, plain] of sets) {
+      const f = path.join(DEMO_DIR, set ? `atlas-${set}${plain
+        ? '-plain' : ''}.jpg` : 'atlas.jpg');
+      if (set && !fs.existsSync(path.join(DEMO_DIR, `art-${set}`,
+        '12.jpg'))) continue;
+      await writeAtlas(m, f, set, plain);
+      console.log(`${path.basename(f)} written`);
+    }
   }
-  const atlas = fs.existsSync(atlasFile) ? `data:image/jpeg;base64,${
-    fs.readFileSync(atlasFile).toString('base64')}` : undefined;
+  const atlasOf = (s) => fs.existsSync(fileOf(s)) ? `data:image/jpeg;base64,${
+    fs.readFileSync(fileOf(s)).toString('base64')}` : undefined;
   for (const s of m.MARKETING_DEMOS) {
+    const atlas = atlasOf(s);
     const file = path.join(DEMO_DIR, `${s.name}.html`);
     const html = m.marketingDemoPage(s, `stills/${s.name}.jpg`);
     const measure = m.marketingDemoPage(s, `stills/${s.name}.jpg`,
@@ -148,7 +176,7 @@ async function main(argv) {
     fs.writeFileSync(mfile, measure);
     if (argv.includes('--no-stills')) continue;
     const f = await m.renderFrame(s.name, s.hexes, { w: STILL_AT.w,
-      h: STILL_AT.h }, STILL_AT.t, { ...(s.atlas && atlas
+      h: STILL_AT.h }, STILL_AT.t, { ...((s.atlas || s.env) && atlas
       ? { atlas } : {}) });
     if (!f) throw new Error('no software WebGL: cannot make the stills');
     writeStill(f, path.join(DEMO_DIR, 'stills', `${s.name}.jpg`));

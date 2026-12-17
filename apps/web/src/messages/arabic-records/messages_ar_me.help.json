@@ -1,0 +1,102 @@
+{
+ "version": 1,
+ "subject": "messages:ar:me.help",
+ "textHash": [
+  "b49ed50bfeb0a8c5ac9cd6bef8e43406d2f492e4b53edf26ffb5",
+  "ad6cab6926a9"
+ ],
+ "lines": [
+  {
+   "id": "me.help.open",
+   "ar": "تحتاج مساعدة؟",
+   "en": "Need help?"
+  },
+  {
+   "id": "me.help.title",
+   "ar": "المساعدة",
+   "en": "Help"
+  },
+  {
+   "id": "me.help.stuck",
+   "ar": "أنا عالق",
+   "en": "I'm stuck"
+  },
+  {
+   "id": "me.help.complaint",
+   "ar": "تقديم شكوى",
+   "en": "Raise a complaint"
+  },
+  {
+   "id": "me.help.words",
+   "ar": "أخبرنا بكلماتك",
+   "en": "Tell us in your own words"
+  },
+  {
+   "id": "me.help.send",
+   "ar": "إرسال",
+   "en": "Send"
+  },
+  {
+   "id": "me.help.sent",
+   "ar": "شكرًا لك. وصلتنا رسالتك وسيردّ عليك أحد من فريقنا.",
+   "en": [
+    "Thank you. We have your message and a person will ",
+    "answer."
+   ]
+  },
+  {
+   "id": "me.help.assisted",
+   "ar": "ويمكنك أن تطلب منا إجراء الربط: انظر خطوة الاستضافة.",
+   "en": "You can also ask us to connect it: see hosting."
+  },
+  {
+   "id": "me.help.failed",
+   "ar": "تعذّر إرسال رسالتك. حاول مرة أخرى.",
+   "en": "We could not send that. Please try again."
+  }
+ ],
+ "date": "2026-12-17T18:59:30.295Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "b49ed50bfeb0a8c5ac9cd6bef8e43406d2f492e4b53edf26ffb5",
+    "ad6cab6926a9"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T18:59:22.805Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T18:59:30.295Z"
+    }
+   ]
+  }
+ ]
+}

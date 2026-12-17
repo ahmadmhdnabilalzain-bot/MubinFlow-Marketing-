@@ -1,0 +1,64 @@
+[
+ {
+  "effect": "blob",
+  "rival": "horizonx",
+  "piece": "tools-cobalt-sphere"
+ },
+ {
+  "effect": "blob",
+  "rival": "lusion",
+  "piece": "hero-objects"
+ },
+ {
+  "effect": "chroma",
+  "rival": "horizonx",
+  "piece": "home-gallery"
+ },
+ {
+  "effect": "film",
+  "rival": "horizonx",
+  "piece": "home-gallery"
+ },
+ {
+  "effect": "film",
+  "rival": "unicorn-studio",
+  "piece": "hero-scenes"
+ },
+ {
+  "effect": "gallery",
+  "rival": "horizonx",
+  "piece": "home-gallery"
+ },
+ {
+  "effect": "gallery",
+  "rival": "horizonx",
+  "piece": "tools-spiral-flux"
+ },
+ {
+  "effect": "glass",
+  "rival": "horizonx",
+  "piece": "tools-glow"
+ },
+ {
+  "effect": "orb",
+  "rival": "unicorn-studio",
+  "piece": "scene-star"
+ },
+ {
+  "effect": "tunnel",
+  "rival": "horizonx",
+  "piece": "tools-tunnel-fold"
+ },
+ {
+  "effect": "orb",
+  "rival": "horizonx",
+  "piece": "tools-plasma-orb",
+  "guard": true
+ },
+ {
+  "effect": "glass",
+  "rival": "paper-shaders",
+  "piece": "image-filters",
+  "guard": true
+ }
+]

@@ -7131,3 +7131,17 @@ The owner's words are in
   own proven work, as a doctor stops opening the textbook for every
   answer. The final check against the reference list stays (4nt).
   Until then, no option shown to a client is ever deleted.
+- **4oa** (2026-12-17) Owner: "for horizonx its not just pictures.
+  those guys have many things", "you need to confirm to me that our
+  agents can do anything horizonx claim to do", "no matter how complex
+  and advanced the designs are". Meaning: every thing HorizonX offers
+  (all /explore items, collections, families, editors, the agent
+  interface, exports, sounds, 3D) and every claim it makes about what
+  it can do is listed, captured and held by a file of ours that really
+  does it, or carried as a named gap with its unit until closed. The
+  lead confirms to the owner only from that list, with the proof for
+  each row; complexity is never a reason to leave a row out.
+- **4ob** (2026-12-17) Owner approved USD 15 more model spend for
+  judging round 5 of the app-screen redesign (w-app-design): phone
+  home screen first, plan and figures only if it clearly rises. A
+  one-off spend approval, not a standing rule.

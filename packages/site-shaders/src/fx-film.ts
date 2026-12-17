@@ -22,25 +22,27 @@ hc=mix(hc,sky,.28*(2.-k)*smoothstep(.0,.6,uv.y));
 col=mix(col,hc,smoothstep(.012,.0,uv.y-y));}
 return col;}
 vec4 strip(vec2 p,float yc,float speed,float seed){
-float sh=.7;vec2 q=vec2(p.x,p.y-yc);
+float sh=.8;vec2 q=vec2(p.x,p.y-yc);
 float body=smoothstep(.01,-.01,abs(q.y)-sh*.5);
 float fw=.92,sp=1.02;
 float x=q.x+u_time*speed+u_scroll*sp+seed*3.;
 float id=floor(x/sp);float fx=fract(x/sp)*sp;
 vec2 fq=vec2(fx-sp*.5,q.y);
-vec2 half2=vec2(fw*.5,.255);
+vec2 half2=vec2(fw*.5,.3);
 vec2 mp=(u_mouse*2.-1.)*vec2(u_res.x/u_res.y,1.);
 float near=smoothstep(.62,.0,length(vec2(q.x-mp.x,(yc+q.y)-mp.y)*vec2(.55,1.)));
 near*=smoothstep(.5,.0,abs(mp.y-yc));
 vec2 d=abs(fq)-half2*(1.+.07*near)+.03;
-float fm=smoothstep(.006,-.006,length(max(d,0.))-.03
-+min(max(d.x,d.y),0.));
+float sdf=length(max(d,0.))-.03+min(max(d.x,d.y),0.);
+float fm=smoothstep(.006,-.006,sdf);
+float rim=exp(-abs(sdf)*110.);
 vec2 uv=(fq/(half2*2.*(1.+.07*near)))+.5;
-vec3 film=u_c[0]*.22+vec3(.01);
+vec3 film=u_c[0]*.5+vec3(.025);
 vec3 col=film;
-vec3 st=(u_hasTex>.5?face(vec2(uv.x,.3+uv.y*.4),id+seed*5.)
-:still(uv,id+seed*5.))*(.82+.4*near);
+vec3 st=(u_hasTex>.5?face(vec2(uv.x,.2+uv.y*.5),id+seed*5.)
+:still(uv,id+seed*5.))*(1.05+.4*near);
 col=mix(col,st,fm);
+col+=mix(pal(1.),vec3(1.),.45)*rim*(.35+.5*near);
 float vig=1.-.45*length(uv-.5);col=mix(col,col*vig,fm);
 vec2 hq=vec2(fract(x/.17)-.5,abs(q.y)-sh*.5+.065);
 float hole=smoothstep(.012,.0,length(max(abs(hq)-vec2(.04,.022),0.))-.012);
@@ -57,6 +59,8 @@ void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/u_res.y;
 float ang=-.1;p=mat2(cos(ang),sin(ang),-sin(ang),cos(ang))*p;
 vec3 g=mix(u_c[0],u_c[0]*.8,smoothstep(.0,1.6,length(p)));
-vec4 a=strip(p,.5,.09,.0);vec4 b=strip(p,-.5,-.06,1.);
+g+=u_c[1]*.16*exp(-length(p*vec2(.45,1.1))*1.5);
+g+=u_c[3]*.1*exp(-length((p-vec2(.9,-.7))*vec2(.6,1.))*2.);
+vec4 a=strip(p,.52,.17,.0);vec4 b=strip(p,-.52,-.12,1.);
 vec3 col=g;col=mix(col,a.rgb,a.a);col=mix(col,b.rgb,b.a);
 gl_FragColor=vec4(col,1.);}`;

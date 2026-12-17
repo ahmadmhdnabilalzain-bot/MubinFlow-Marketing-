@@ -11,23 +11,25 @@ import checkout from
 import hosted from
   "../messages/arabic-records/messages_ar_signup.hosted.json";
 import job from "../messages/arabic-records/messages_ar_me.job.json";
+import terms from
+  "../messages/arabic-records/messages_ar_signup.terms.json";
+import help from "../messages/arabic-records/messages_ar_me.help.json";
+import assisted from
+  "../messages/arabic-records/messages_ar_me.assisted.json";
 
 export const GATED_ARABIC = ["signup.checkout", "signup.hosted",
-  "me.job", "signup.terms"] as const;
+  "me.job", "signup.terms", "me.help", "me.assisted"] as const;
 /** Gated parts with no passing record yet: they show their English
- * until `tools/arabic-gate.mjs run messages:ar:signup.terms` files one
- * (the checkers it needs were not on the machine that wrote them).
- * `signup.checkout` waits too: its Arabic words changed for 4nr (a
- * package, not a month) and its old record no longer fits. */
-export const ARABIC_PENDING: readonly string[] = ["signup.terms",
-  "signup.checkout"];
-/** Parts whose Arabic is written (LEDGER 4np) and waits for its
- * record: the help widget and the assisted path. Until the gate has
- * passed a record for one, it shows its English. When a record is
- * filed, the part moves up to `GATED_ARABIC` and `ARABIC_RECORDS`. */
-export const PENDING_ARABIC = ["me.help", "me.assisted"] as const;
+ * until `tools/arabic-gate.mjs run messages:ar:<part>` files one. A
+ * part whose Arabic words change needs its record again. Empty now:
+ * every gated part has a record. */
+export const ARABIC_PENDING: readonly string[] = [];
+/** Parts written but not yet gated; none now. A part moves up to
+ * `GATED_ARABIC` and `ARABIC_RECORDS` once its record is filed. */
+export const PENDING_ARABIC: readonly string[] = [];
 export const ARABIC_RECORDS: Readonly<Record<string, unknown>> = {
-  "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job };
+  "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job,
+  "signup.terms": terms, "me.help": help, "me.assisted": assisted };
 
 type Messages = Parameters<typeof marketingGateMessages>[0];
 
