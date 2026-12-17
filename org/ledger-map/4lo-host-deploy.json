@@ -2,15 +2,12 @@
   {
     "id": "4lo",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/marketing/tests/marketing/job-launch.test.ts",
-      "packages/site-deploy/tests/connect.test.ts",
-      "packages/site-deploy/tests/godaddy.test.ts",
-      "packages/site-deploy/tests/live.test.ts",
       "tools/host-deploy.test.mjs",
-      "lab/w-host-deploy/live-run.md"
+      "test: 4lo pick, motion, pay, build, host, adjust, deploy live",
+      "tools/order-wiring.test.mjs"
     ],
-    "fix": "Payment before website-build is another unit"
+    "fix": "None needed"
   }
 ]

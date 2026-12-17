@@ -3,8 +3,12 @@
 import { describe, expect, it } from "vitest";
 import { marketingOpenGrant, marketingRecordChange } from "../src";
 import type { ChangeRequest } from "../src/grant";
+import { marketingDiscover } from "../src/discover";
+import { PROVIDERS, type ProviderId } from "../src/providers";
+import { marketingRoute } from "../src/route";
+import { marketingNewSigningKey } from "../src/sign";
 import { marketingSiteChanges, marketingSiteRule } from "../src/site-rule";
-import { hours, NOW } from "./kit";
+import { fixture, hours, lookupOf, NOW, scripted } from "./kit";
 
 const D = "client-site.ae";
 const recs = { ip: "192.0.2.10", cname: "site.host.test" };
@@ -60,5 +64,46 @@ describe("everything else is refused and logged", () => {
     const r = ask(marketingSiteChanges(D, recs)[0] as ChangeRequest,
       hours(25));
     expect(r.decision).toEqual({ ok: false, refusal: "the grant is expired" });
+  });
+});
+
+// LEDGER 4mb: one link, or the provider's own grant, or plain steps,
+// for each registrar: the client never pastes a password, the agent
+// acts only where it holds a grant, and a route that does not act
+// has a button for the client to say they are done.
+describe("the connection route for each registrar", () => {
+  const base = async (id: ProviderId) => {
+    const f = fixture("neither");
+    const d = await marketingDiscover(f.domain, scripted(f),
+      lookupOf(f, {}));
+    const provider = PROVIDERS.find((p) => p.id === id) ?? d.provider;
+    return { discovery: { ...d, provider },
+      records: { ip: "192.0.2.10", cname: "site.host.test" },
+      inviteTo: "ops@agency.test",
+      link: { settings: {}, redirectUri: "https://app.mubinflow.ae/back",
+        now: NOW, validForMinutes: 30,
+        signing: { privatePem: marketingNewSigningKey().privatePem } } };
+  };
+  const ids = [...PROVIDERS.map((p) => p.id), "other"] as ProviderId[];
+  it.each(ids)("%s: no password is asked, the records are exact",
+    async (id) => {
+    const r = marketingRoute(await base(id));
+    const text = r.steps.join(" ");
+    const asks = text.split(".").filter((x) => /password/i.test(x)
+      && !/never|do not/i.test(x));
+    expect(asks).toEqual([]);
+    if (r.agentActs) expect(r.confirm).toBeUndefined();
+    else {
+      expect(r.confirm).toBe("I have done this");
+      const guided = /set-up guide/.test(text);
+      if (!guided) {
+        expect(text).toContain("192.0.2.10");
+        expect(text).toContain("site.host.test");
+      }
+    }
+    expect(r.guide).toBeTruthy();
+  });
+  it("every registrar of the list gets a route", () => {
+    expect(ids.length).toBeGreaterThanOrEqual(7);
   });
 });

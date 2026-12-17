@@ -51,3 +51,33 @@ test('the default output is outside the repository', () => {
   assert.equal(ok.status, 0);
   assert.equal(JSON.parse(fs.readFileSync(out, 'utf8')).candidates.length, 1);
 });
+
+// LEDGER 4lb: a lesson that came from a rejected concept goes through
+// the one loop (4dt): it is a candidate for the creative director's
+// pack only when approved, agency-wide and met by two clients; one
+// client's lesson never leaves that client. The filing itself is
+// proved in packages/marketing/tests/.../lesson-concept.test.ts.
+const concept = { ...base, id: 'k', roles: ['creative-director'],
+  artifacts: ['website-concept'], ground: 'brief', trigger: 'return',
+  repeats: 2 };
+
+test('4lb: a rejected-concept lesson is a pack candidate only when '
+  + 'approved, agency-wide and shared by two clients', () => {
+  const got = candidates([concept,
+    { ...concept, id: 'p', status: 'proposed' },
+    { ...concept, id: 'c', scope: 'client', client: 'c-9' },
+    { ...concept, id: 'r', reach: 1 }]);
+  assert.deepEqual(got.map((c) => c.pack), ['skills/creative-director/']);
+  assert.deepEqual(got[0].artifacts, ['website-concept']);
+  assert.ok(!JSON.stringify(got).includes('c-9'));
+});
+
+test('4lb: the concept lessons use the existing store, no second loop',
+  () => {
+    const src = fs.readFileSync(
+      'packages/marketing/src/marketing/services/lesson-concept.ts',
+      'utf8');
+    assert.match(src, /from "\.\/lesson-store"/);
+    assert.match(src, /marketingLessonKey\(/);
+    assert.doesNotMatch(src, /writeFile|appendFile|fs\./);
+  });

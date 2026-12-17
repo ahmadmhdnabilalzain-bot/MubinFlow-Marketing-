@@ -1128,13 +1128,14 @@
   {
     "id": "4lb",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/lessons-export.mjs",
       "tools/lessons-export.test.mjs",
-      "packages/contract/src/marketing-lesson.ts"
+      "test: 4lb candidate tests",
+      "packages/marketing/tests/marketing/services/lesson-concept.test.ts",
+      "test: a rejected concept becomes a lesson candidate"
     ],
-    "fix": "Rejected concept to lesson candidate, with a test"
+    "fix": "None needed"
   },
   {
     "id": "4lg",
