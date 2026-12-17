@@ -1,0 +1,12 @@
+fault planted in packages/contract/src/marketing-floor-verdict.ts
+  - 'return round < MARKETING_FLOOR_ROUNDS_MAX ? "back" : "held";'
+  + 'return "back";'
+
+with the fault: exit 1
+     × is held for the operator after the two returns 8ms
+      Tests  1 failed | 21 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/floor-judge.test.ts > ours against the lowest floor site > is held for the operator after the two returns
+
+fault removed: exit 0
+      Tests  22 passed (22)

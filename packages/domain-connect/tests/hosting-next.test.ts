@@ -32,7 +32,7 @@ const deps = (name: string, extra = {}): HostingDeps => {
 };
 
 describe("after the client names the provider", () => {
-  it("records it and shows the guide needed and the invite", async () => {
+  it("records it and shows the guide and the done button", async () => {
     const w = await world();
     const f = fixture("godaddy");
     const r = await marketingHostingNext(w.env, C, w.job, client,
@@ -42,7 +42,8 @@ describe("after the client names the provider", () => {
     expect(r.next).toMatchObject({ kind: "connect" });
     if (r.next.kind !== "connect") return;
     expect(r.next.guide).toMatchObject({ ready: true, id: "godaddy" });
-    expect(r.next.route?.method).toBe("delegate-invite");
+    expect(r.next.route?.method).toBe("manual-steps");
+    expect(r.next.route?.agentActs).toBe(false);
     const h = await w.store.get(C, "job-hosting", w.job);
     expect(h.ok && h.record.host).toBe("godaddy");
   });
@@ -84,7 +85,7 @@ describe("after the client names the provider", () => {
         { host: "other", registrar: "Zed Hosting", domain: "bakery.example",
           dnsHolder: "unknown" }, bad);
       if (!r.ok || r.next.kind !== "connect") throw new Error("no next");
-      expect(r.next.guide).toEqual({ ready: false,
+      expect(r.next.guide).toMatchObject({ ready: false,
         text: "guide needed for Zed Hosting" });
     });
   it("the guide is in the client's language", async () => {

@@ -17,7 +17,7 @@ export { marketingCheckReturn, marketingGrantLink } from "./link";
 export type {
   GrantLink, LinkContext, PendingGrant, ReturnCheck,
 } from "./link";
-export { marketingRoute } from "./route";
+export { marketingRoute, MARKETING_DONE_BUTTON } from "./route";
 export type { Route, RouteInput } from "./route";
 export {
   marketingAuthorise, marketingGrantState, marketingOpenGrant,
@@ -55,3 +55,28 @@ export { MARKETING_ARABIC_RECORDS } from "./guide-records";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
+export {
+  marketingConnectCloudflare, marketingCfDeleteAdvice,
+  MARKETING_CF_PURPOSE,
+} from "./connect-cloudflare";
+export type {
+  Applied, CloudflareDeps, CloudflareInput, CloudflareOutcome,
+} from "./connect-cloudflare";
+export { marketingCfVerify, marketingCfZone, MARKETING_CF_API }
+  from "./cloudflare";
+export type { Cf, CfAnswer } from "./cloudflare";
+export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
+export type { SiteRecords } from "./site-rule";
+export type { ExtraRule } from "./grant";
+export {
+  marketingKeptGuides, marketingGuideSentence, marketingNeedGuide,
+  MARKETING_GUIDE_ROUNDS, MARKETING_GUIDE_SENTENCES,
+} from "./guide-task";
+export type { NeedGuide } from "./guide-task";
+export { marketingGuideProblems } from "./guide-check";
+export type { GuidePage } from "./guide-check";
+export { marketingBuildGuide, MARKETING_GUIDE_ROLES } from "./guide-build";
+export type {
+  BuildGuideDeps, GuideArabicGate, GuideChecker, GuideDrafter,
+  GuideDrafterInput,
+} from "./guide-build";

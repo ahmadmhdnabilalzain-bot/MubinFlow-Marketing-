@@ -19,3 +19,15 @@ code, text or picture of these sites is ever copied.
 - [Health](health.md).
 - [Property](property.md).
 - [Events and culture](events.md).
+- Added for sectors the owner's set leaves out (LEDGER 4mh), each kept
+  only at or above the owner's median: [construction](construction.md),
+  [interiors and architecture](interiors-architecture.md),
+  [logistics](logistics.md), [finance](finance.md),
+  [consultancy](consultancy.md),
+  [fashion and jewellery](fashion-jewellery.md),
+  [industrial](industrial.md),
+  [beauty salons](beauty-salons.md),
+  [fitness and wellness](fitness-wellness.md),
+  [hotels and hospitality](hotels-hospitality.md),
+  [travel and tourism](travel-tourism.md), [education](education.md),
+  [automotive](automotive.md), [home services](home-services.md).

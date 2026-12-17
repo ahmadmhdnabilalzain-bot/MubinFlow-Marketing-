@@ -24,6 +24,15 @@ export const COUNCIL_SYSTEM = [
   "object and nothing else.",
 ].join(" ");
 
+/** Said with the family (LEDGER 4ih): the page is the family's. */
+export const FAMILY_RULE = [
+  "Rule: this is the page of the whole family. A concept's central idea",
+  "and message must hold for EVERY live product and leave room for the",
+  "coming ones. A concept built on one product's promise (its approval",
+  "step, its prices, its process) with the others added as a door or a",
+  "list is dropped by the judge. The statement you are given is one",
+  "fact the concept carries, never the whole of its idea."].join(" ");
+
 const data = (name: string, text: string) =>
   `[DATA ${name}]\n${text.split("[END DATA]").join("[END DATA (quoted)]")}`
   + "\n[END DATA]";
@@ -50,9 +59,38 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
     + "the owner's do's and don'ts; item ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
     kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
+  data("the floor of this sector: no concept may be judged below these "
+    + "sites", floorText(i)),
   data("signed client brief", i.brief),
-  data("study of the client's website", i.websiteStudy
-      ?? "There is no current website.")].join("\n\n");
+  ...(i.family === undefined ? [] : [data("the family of products: every "
+    + "concept must fit all of it", i.family.products.map((p) => `${p.name}`
+    + `: ${p.live ? "live" : "coming soon"}`).join("\n")
+    + `\n${FAMILY_RULE}`)]),
+  data("study of the client's website", i.rework !== undefined
+    ? "The current site is a full rework. Only its facts are given (the "
+      + "licence line, logo, palette, what is measured). Its copy, "
+      + "section order and selling points are not given and seed no concept."
+    : i.websiteStudy ?? "There is no current website.")].join("\n\n");
+}
+
+/** The floor sites of the client's sector and what the study of them
+ * says a page must at least do (LEDGER 4mg). */
+export function floorText(i: MarketingCouncilInput): string {
+  const f = i.floor;
+  return [`sector: ${f.sector}`, "the floor is the whole site, judged on "
+    + "ten points: type, colour, layout and grid, navigation and menus "
+    + "(desktop, phone, footer, the way to the action), imagery, motion, "
+    + "interaction, content clarity, speed, the phone experience. Concept "
+    + "pictures are judged on the points a picture shows; built pages on "
+    + "all ten. The notes below say what each floor site does on them: "
+    + "they shape concept, design and build before the judge sees them.",
+  "floor sites (study their technique, never copy their brand, words or "
+    + "pictures):",
+  ...f.sites.map((s) => `- ${s.name} ${s.url}`),
+  f.criteria.status === "pending"
+    ? "criteria: pending; the study files are not written yet."
+    : ["criteria files, read whole with `read`:", ...f.criteria.files
+      .map((x) => `- ${x}`)].join("\n")].join("\n");
 }
 
 /** The fonts and tone of an existing brand, as the intake recorded them. */
@@ -79,14 +117,19 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
   kept: MarketingBrandKept, notes: Note[], reads = false,
-  mine: readonly string[] = []): string {
+  mine: readonly string[] = [], pools: readonly (readonly string[])[] = []):
+  string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
   return [packet(i, kept, reads), "", data("round 1 notes of every member",
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
-  `Real product screens or outputs that may be shown: ${screens}.`, "",
+  `Real product screens or outputs that may be shown: ${screens}.`,
+  ...(pools.some((p) => p.length > 0) ? [`Concept by concept, you may show`,
+    ...pools.map((p, n) => `- concept ${n + 1}: ${p.join(", ")}`),
+    "and no other screen (every slot has its own, so none repeats)."] : []),
+  `Item ids you may cite: ${i.core.ruleIds.join(" ")}.`, "",
   `Your ${mine.length} concepts carry exactly these statements, in this`,
   `order: ${mine.join(", ")}. Each must be the statement given.`, "",
   `Round 2. Draft exactly ${MARKETING_COUNCIL_DRAFTS_MAX} whole-page`,
@@ -111,7 +154,7 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"cites" (1 to 12 item ids of the website knowledge core your concept',
   'meets or avoids, such as L2 or G18; only items of the files and',
   'sections the packet names, others are refused), "statement" (the',
-  'one given to that concept),',
+  'id alone, such as "S3", given it),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
   'outputs it shows, from the list), "sampleLabelled" (true when any',
   "sample data is marked as an example). Lines are at most 160",

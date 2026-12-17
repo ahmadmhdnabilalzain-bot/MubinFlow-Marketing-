@@ -10,6 +10,7 @@ import {
   marketingMemoryStore, marketingOpenJob, marketingRecordHosting,
   marketingStartJobStep, type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
+import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
 // The pack example builds from versions up to 9, so ours start at 10.
@@ -49,10 +50,13 @@ const hosting = (w: W) => marketingRecordHosting(w.env, { client: C,
   jobNumber: w.job, host: "cpanel", registrar: "A UAE registrar",
   domain: "rimal.example",
   dnsHolder: "uae-registrar", at: w.now(), by: agent });
-const approve = (w: W, version: number) => marketingFinalApproval(w.env,
-  client, { client: C, jobNumber: w.job, version, at: w.now(),
+const approve = async (w: W, version: number) => {
+  await passFloor(w.env, C, w.job, version);
+  return marketingFinalApproval(w.env, client, { client: C,
+    jobNumber: w.job, version, at: w.now(),
     approvedBy: { name: "Layla", role: "founder" },
     proof: "chat message of the client, 16 Dec" });
+};
 const live = (w: W, version: number, ok = true) => marketingFileLiveCheck(
   w.env, agent, { client: C, jobNumber: w.job, domain: "rimal.example",
     version, at: w.now(), https: ok, dnsPointsAtHost: true,

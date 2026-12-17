@@ -6683,3 +6683,11 @@ The owner's words are in
   analyst still works out cost, to show the margin and flag a cost
   above half the price, never to set a price. A change order (4ea)
   is not priced by a multiplier; its price is open, owner's.
+
+- **4mm** (2026-12-17) Owner: "i wont do the pricing now. i need to
+  know the actual cost first properly". No price is set or changed
+  (the change order of 4ea included) until each service's real cost
+  is measured: every paid call logged before it is sent, timed-out
+  calls at their full likely cost, caching and thinking limits in
+  place. Gemini runs only when the lead opens the relay for one named
+  run with a cap.

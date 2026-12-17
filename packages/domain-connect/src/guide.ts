@@ -89,6 +89,10 @@ export function marketingSetupGuide(
   if (!g) return { ok: false, refusal: `guide needed for ${provider}` };
   if (!g.checked) return { ok: false,
     refusal: `the guide for ${provider} is built but not yet checked` };
+  if (lang === "ar" && g.built && g.arabicApproved !== true) {
+    return { ok: false, refusal: `the Arabic of the guide for ${provider} `
+      + "has not passed the Arabic check" };
+  }
   if (!HOST.test(domain)) return { ok: false, refusal: "not a domain" };
   if (records.length === 0) return { ok: false, refusal: "no records" };
   const bad = records.map(badRecord).find(Boolean);

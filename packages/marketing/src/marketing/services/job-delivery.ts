@@ -15,8 +15,11 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
 import { marketingStartJobStep, type MarketingJobEnv } from "./job";
+import { marketingAdjustmentRefusal } from "./job-adjust";
 import { marketingAskAdjustment, marketingRecordHosting }
   from "./job-launch";
+import { marketingStepAgent, type MarketingStepAgent }
+  from "./step-agents";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Env = MarketingJobEnv;
@@ -115,7 +118,8 @@ export type MarketingHostingAnswer = { host: MarketingHostChoice;
  * files no domain and returns the steps to buy one. */
 export async function marketingHostingAnswered(env: Env, client: string,
   job: string, by: MarketingJobBy, a: MarketingHostingAnswer):
-  A<{ steps: readonly { id: string; en: string }[] }> {
+  A<{ steps: readonly { id: string; en: string }[];
+    receivedBy: MarketingStepAgent }> {
   if (!MARKETING_HOST_CHOICES.includes(a.host)) {
     return marketingRefuse("bad-host", "that host is not one we know");
   }
@@ -127,22 +131,24 @@ export async function marketingHostingAnswered(env: Env, client: string,
     host: a.host, registrar: a.registrar || "not yet chosen",
     ...(none || !a.domain ? {} : { domain: a.domain }),
     dnsHolder: a.dnsHolder, at: env.now(), by });
-  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [] })
-    : r;
+  return r.ok ? marketingOk({ steps: none ? MARKETING_BUY_STEPS : [],
+    receivedBy: marketingStepAgent("hosting-answer") }) : r;
 }
 
 /** The client asks for a change: the round is recorded, and its one
- * patch round of the step loop opens on the build (LEDGER 4lo). A new
- * ask waits while an earlier round is open. */
+ * patch round of the step loop opens on the build (LEDGER 4lo). Asked
+ * only on a built site not yet approved, within the rounds the order
+ * allows, and not while an earlier round is open. The form and the
+ * chat both come here. */
 export async function marketingAdjustmentAsked(env: Env, client: string,
-  job: string, by: MarketingJobBy, request: string): A<{ round: number }> {
-  const open = await env.store.list(client, "job-adjustment",
-    (x) => x.jobNumber === job && !x.done);
-  if (open.ok && open.records.length > 0) {
-    return marketingRefuse("round-open", "the last change is not done yet");
-  }
+  job: string, by: MarketingJobBy, request: string, allowed?: number,
+  paidBy?: string): A<{ round: number }> {
+  const no = await marketingAdjustmentRefusal(env.store, client, job,
+    allowed, paidBy !== undefined);
+  if (no) return marketingRefuse(no.code, no.message);
   const asked = await marketingAskAdjustment(env, by,
-    { client, jobNumber: job, request });
+    { client, jobNumber: job, request,
+      ...(paidBy ? { paidBy } : {}) });
   if (!asked.ok) return asked;
   const round = asked.round;
   const step = await marketingStartJobStep(env, { client, job,

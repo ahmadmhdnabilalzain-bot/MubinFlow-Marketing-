@@ -1,0 +1,110 @@
+{
+ "job": "C-0001-J001",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 0 members are left, at least 3 are needed",
+ "coreHash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-carbon",
+   "ms": 152938,
+   "costUsd": 0.076584,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "google HTTP 524"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 29448,
+   "costUsd": 0.154202,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.statement Invalid string: must match pattern /^S\\d{1,2}$/; concepts.1.statement Invalid string: must match pattern /^S\\d{1,2}$/"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 32895,
+   "costUsd": 0.15813100000000002,
+   "core": {
+    "hash": "4c865be850bc8a052517703fc1847d83c9f94d051c15c98ac6ff66fc83dbcb2c",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.statement Invalid string: must match pattern /^S\\d{1,2}$/; concepts.1.statement Invalid string: must match pattern /^S\\d{1,2}$/"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "gemini-creative-director",
+   "sector": "Dubai desk workers, runners, and families caring for an older parent want calm clarity, not sterile clinical clutter. They look for named English- and Arabic-speaking therapists, transparent assessment steps, Jumeirah and Dubai Hills access, and instant phone booking.",
+   "attractive": "A warm courtyard canvas (#F4EFE6) with deep green accents (#1F6F5C), centred on a sunlit 3D sculpture of human motion on scroll. Bold editorial English and Arabic type frames regraded clinic photography and the 14 named therapists, replacing cold medical clichés.",
+   "extraValue": "An interactive preview of a bilingual written home plan showing what every visit delivers, a body-area selector matching back, neck, sport, or elder care to Jumeirah or Dubai Hills, and a dedicated stage elevating the dual-clinic monthly mobility membership."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "Dubai physiotherapy buyers are anxious and short of time. They want to know who treats them, what a first visit costs and involves, which clinic is near, and how to book fast on a phone, in English or Arabic. Trust comes from named therapists.",
+   "attractive": "A calm hero with the real clinic and a named therapist, one booking action, and text that loads first. Then a return-to-sport path, one membership across both clinics, and the bilingual home plan shown as a real sheet. Arabic designed right to left.",
+   "extraValue": "Offer a downloadable sample home plan in both languages, a short smart-software-free self-check by pain area that routes to the right visit, WhatsApp booking, clinic-by-clinic map and hours, and a membership explainer with fixed prices once supplied."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "Dubai physiotherapy buyers (desk workers, runners and gym-goers, families with an older parent) want trust first: named therapists, clear steps and prices, easy booking, English and Arabic, two clinics, and a page that loads fast on a phone.",
+   "attractive": "A calm, warm page in 1F6F5C and a warm off-white, led by the real clinic photography (not a stock smile). One clear booking action, a named-therapist return-to-sport story, and Arabic designed right to left. No pure black or white (L2, I2, S7, C6).",
+   "extraValue": "A bilingual sample home plan to preview, a clinic picker showing one membership covers both sites, WhatsApp booking beside the form, and a short guide to bringing an older parent. Proof limited to real, supplied specifics (C3, T3)."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 152941,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": false,
+ "phaseMs": {
+  "brainstorm": 26671,
+  "draft": 126267,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 0.388917
+}

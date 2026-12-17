@@ -11,7 +11,17 @@ export { buildCouncilCore as marketingBuildCouncilCore } from
   "./council-core";
 export type { MarketingCoreFile, MarketingCoreJob } from
   "./council-core";
+export { buildCouncilFloor as marketingBuildCouncilFloor } from
+  "./council-floor";
+export { packet as marketingCouncilPacket } from "./council-prompts";
 export { marketingCouncilRecordBody } from "./council-record";
 export {
   marketingRunCouncilStep, type MarketingCouncilStepIn,
 } from "./council-step";
+export {
+  familyOfLines as marketingFamilyOfLines,
+  familyScreenProblems as marketingFamilyScreenProblems,
+  familyStatementProblems as marketingFamilyStatementProblems,
+  reworkStatementProblems as marketingReworkStatementProblems,
+  statementsOfRead as marketingStatementsOfRead,
+} from "./council-family";

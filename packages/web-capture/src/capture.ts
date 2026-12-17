@@ -12,6 +12,7 @@ import {
 } from "./extra-steps";
 import { readAssetList, readBrand, readStructure } from "./extras";
 import { makeGate } from "./gate";
+import { readMeasures, type Measures } from "./measures";
 import {
   Failed, Refused, lockedBrowser, openScene, type SizeName,
 } from "./scene";
@@ -41,12 +42,14 @@ async function run(url: string, o: CaptureOptions, out: string,
     const views: ViewResult[] = [];
     const langNotes: string[] = [];
     let m: Partial<Manifest> = {};
+    let measures: Measures | undefined;
     for (const [i, size] of sizes.entries()) {
       const sc = await openScene(l, o, url, size, hosts, gate, ms);
       try {
         const v = await captureView(l, sc, size, out);
         views.push(v);
         if (sc.langNote) langNotes.push(`${size}: ${sc.langNote}`);
+        if (i === 0) measures = await readMeasures(sc.page);
         if (i === 0) m = { status: sc.status, finalUrl: sc.finalUrl,
           brand: await readBrand(sc, out, v),
           assets: await readAssetList(sc, v, out, o.assets === true),
@@ -61,7 +64,8 @@ async function run(url: string, o: CaptureOptions, out: string,
       m.finalUrl ?? url, status: m.status ?? 0,
     capturedAt: new Date().toISOString(), out, views,
     brand: m.brand, assets: m.assets ?? [], structure: m.structure,
-    video, files: [], description, notes: [...langNotes, ...notes(views)] };
+    video, files: [], ...(measures ? { measures } : {}), description,
+    notes: [...langNotes, ...notes(views)] };
     writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null,
       2));
     manifest.files = files(out);

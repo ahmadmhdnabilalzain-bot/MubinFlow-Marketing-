@@ -8,7 +8,7 @@ import { jobOf } from "../../../../server/data/mine-job";
 import { requireClientPerson } from "../../../../server/seat";
 import { pageTitle } from "../../../../lib/page-title";
 import {
-  approveFinal, askChange, checkConnected, saveHosting,
+  approveFinal, askChange, checkConnected, connectCloudflare, saveHosting,
 } from "./actions";
 
 export const generateMetadata = pageTitle("clientJob");
@@ -75,6 +75,23 @@ export default async function JobPage({ params, searchParams }: {
         <ol dir="auto" className="mt-1 list-decimal ps-5">
           {(v.next.route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}
         </ol>
+        {v.next.route?.agentActs && v.next.route.method === "scoped-token"
+          && v.grant?.state !== "ended" ? <form action={connectCloudflare}
+            data-testid="token-form" className="mt-3 grid gap-3">{hidden}
+          <Field label={t("token.label")}>
+            <Input name="token" type="password" dir="ltr" required
+              autoComplete="off" /></Field>
+          <p className="text-xs text-ink-3">{t("token.hint")}</p>
+          <Field label={t("token.hours")}>
+            <select name="hours" className={
+              "min-h-11 w-full rounded-xl border border-line bg-card px-3"}>
+              <option value="24">{t("token.h24")}</option>
+              <option value="open">{t("token.open")}</option></select>
+          </Field>
+          <Button>{t("token.send")}</Button></form> : null}
+        {v.grant?.state === "ended" ? <p data-testid="token-delete"
+          className="mt-3 text-sm">{t("token.deleted")}
+          {" "}{v.grant.advice}</p> : null}
         <form action={checkConnected} className="mt-2">{hidden}
           <input type="hidden" name="lang" value={lang} />
           <Button>{t("connect.done")}</Button></form>

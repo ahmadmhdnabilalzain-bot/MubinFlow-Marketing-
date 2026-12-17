@@ -1,0 +1,13 @@
+capture of https://harvey.ai: refused: the page is heavier than a look may load
+floor gate pictures c3 round 1: back; ours 3, floor median 8.25; cost USD 0.066148
+  falls short: type 0 < 8
+  falls short: layout 5 < 7
+  falls short: imagery 7 < 8
+  falls short: clarity 0 < 6
+  falls short: overall 3 < 8.25
+capture of https://raycast.com: failed: the capture took longer than 120 seconds
+floor gate pictures c5 round 1: back; ours 2.5, floor median 7.75; cost USD 0.123624
+  falls short: type 0 < 7
+  falls short: layout 2 < 8
+  falls short: clarity 0 < 8
+  falls short: overall 2.5 < 7.75
