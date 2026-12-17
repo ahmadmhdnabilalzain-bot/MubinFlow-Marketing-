@@ -9169,3 +9169,192 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: without a licence the default copyright applies: no one may
   reproduce, distribute or make derivative works
+
+## S46122
+- title: Granola home page, studied for floor criteria
+- publisher: Granola
+- url: https://granola.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46123
+- title: Baseten home page, studied for floor criteria
+- publisher: Baseten
+- url: https://baseten.co
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46124
+- title: Voiceflow home page, studied for floor criteria
+- publisher: Voiceflow
+- url: https://voiceflow.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46125
+- title: Harvey home page, studied for floor criteria
+- publisher: Harvey
+- url: https://harvey.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46126
+- title: Glean home page, studied for floor criteria
+- publisher: Glean
+- url: https://glean.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46127
+- title: Clay home page, studied for floor criteria
+- publisher: Clay
+- url: https://clay.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46128
+- title: Linear home page, studied for floor criteria
+- publisher: Linear
+- url: https://linear.app
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46129
+- title: Decagon home page, studied for floor criteria
+- publisher: Decagon
+- url: https://decagon.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46130
+- title: Sierra home page, studied for floor criteria
+- publisher: Sierra
+- url: https://sierra.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46131
+- title: Lindy home page, studied for floor criteria
+- publisher: Lindy
+- url: https://lindy.ai
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46132
+- title: Relevance AI home page, studied for floor criteria
+- publisher: Relevance AI
+- url: https://relevanceai.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46133
+- title: Dust home page, studied for floor criteria
+- publisher: Dust
+- url: https://dust.tt
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46134
+- title: LangChain home page, studied for floor criteria
+- publisher: LangChain
+- url: https://langchain.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46135
+- title: Raycast home page, studied for floor criteria
+- publisher: Raycast
+- url: https://raycast.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46136
+- title: Gorgias home page, studied for floor criteria
+- publisher: Gorgias
+- url: https://gorgias.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46137
+- title: Attio home page, studied for floor criteria
+- publisher: Attio
+- url: https://attio.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46138
+- title: Cal.com home page, studied for floor criteria
+- publisher: Cal.com
+- url: https://cal.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46139
+- title: Nothing home page, studied for floor criteria
+- publisher: Nothing
+- url: https://nothing.tech
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46140
+- title: Daylight home page, studied for floor criteria
+- publisher: Daylight Computer
+- url: https://daylightcomputer.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46141
+- title: Shift5 home page, studied for floor criteria
+- publisher: Shift5
+- url: https://shift5.io
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
+
+## S46142
+- title: Seasats home page, studied for floor criteria
+- publisher: Seasats
+- url: https://seasats.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: X
+- supports: first screen, section order, type, colour, speed
