@@ -6739,3 +6739,15 @@ The owner's words are in
   sector's guidelines are extras. A client whose sector has no extras
   works from the general set and is never held for it; the flow sends
   an order to the floor step only when no accepted set exists.
+
+- **4mt** (2026-12-17) Owner: "i dont want us copying these websites
+  which are used as a reference and then just change colors and logo
+  with the client ones. the whole point is that i am trying to let
+  the agents raise their standards of work and knowledge so we have
+  professional top quality designs and service". The floor and
+  reference sites teach principles; they are never a template. A
+  concept or built page that reads as a reference site re-skinned
+  (its layout, section order or composition kept, colours and logo
+  swapped) goes back, however good it looks. Checked in code twice:
+  the floor gate's judge names any reference ours re-skins, and a
+  free layout fingerprint compares our page with every capture.
