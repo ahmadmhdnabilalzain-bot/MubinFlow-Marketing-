@@ -32,7 +32,7 @@ export function startRun(members: MarketingCouncilMember[],
   return { members, now, acked: new Map(), read: new Map(),
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(),
-    phaseMs: { brainstorm: 0, draft: 0, review: 0, bench: 0 },
+    phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
       model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
 }
@@ -65,11 +65,13 @@ const late = (signal: AbortSignal) => new Promise<never>((_, reject) => {
  * Returns what was read, with the member. */
 export async function each<T>(r: CouncilRun, phase: MarketingCouncilPhase,
   system: string, prompt: (m: MarketingCouncilMember) => string,
-  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T):
+  read: (m: MarketingCouncilMember, a: MarketingCouncilAnswer) => T,
+  only?: string):
   Promise<{ member: MarketingCouncilMember; value: T }[]> {
   const t0 = r.now();
   const out = await Promise.all(r.members.filter((m) =>
-    r.seats.get(m.id)?.failures.length === 0).map(async (member) => {
+    r.seats.get(m.id)?.failures.length === 0
+    && (only === undefined || m.id === only)).map(async (member) => {
     const m0 = r.now();
     try {
       const a = await Promise.race([member.ask({ phase, system,

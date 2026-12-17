@@ -1,0 +1,40 @@
+[
+ {
+  "id": "claude-sonnet-1",
+  "drafter": "claude-sonnet",
+  "headline": "Approved, then sent.",
+  "message": [
+   "Smart software drafts the work; nothing leaves until you",
+   "approve it."
+  ],
+  "leadBelief": [
+   "An owner will only hand work to smart software if nothing",
+   "goes out without their say."
+  ],
+  "centralIdea": [
+   "One lit 3D gate in slate. A drafted piece rises to it and",
+   "waits. It passes only when the visitor presses approve.",
+   "Everything else on the page is read through that gate."
+  ],
+  "statement": "S4"
+ },
+ {
+  "id": "claude-sonnet-web-1",
+  "drafter": "claude-sonnet-web",
+  "headline": "Approved before it leaves",
+  "message": [
+   "Smart software drafts. You sign. Only then does anything go",
+   "out."
+  ],
+  "leadBelief": [
+   "An owner will hand over work only if nothing leaves without",
+   "their signature."
+  ],
+  "centralIdea": [
+   "One lit 3D gate in the middle of the page. Drafts queue",
+   "before it in shade. Only a signed piece passes into light,",
+   "and scroll moves the camera through it."
+  ],
+  "statement": "S4"
+ }
+]

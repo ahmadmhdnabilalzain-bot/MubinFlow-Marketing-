@@ -80,14 +80,31 @@ function feasible(chosen: MarketingCouncilDraft[]): boolean {
 const design = (d: MarketingCouncilDraft) =>
   `${d.layout.map(norm).join(">")}|${[...d.palette].sort().join(",")}`;
 
-/** Whether `d` repeats a headline, message, belief, idea, hero or whole
- * design of one chosen, or a screen too often. */
+const words = (t: string) => new Set(norm(t).split(" ")
+  .filter((w) => w.length > 3));
+
+/** Whether two lines say nearly the same: half their words are shared. */
+export function similar(a: string, b: string): boolean {
+  const x = words(a);
+  const y = words(b);
+  const both = [...x].filter((w) => y.has(w)).length;
+  return both / Math.max(1, x.size + y.size - both) >= SIMILAR;
+}
+const SIMILAR = 0.45;
+
+/** Whether `d` repeats a headline, message, belief, idea, hero, strategy
+ * statement or whole design of one chosen (the owner's rule: the five
+ * are totally different), or says nearly the same, or a screen too often. */
 function clashes(chosen: MarketingCouncilDraft[], d: MarketingCouncilDraft):
   boolean {
   if (chosen.some((c) => norm(c.headline) === norm(d.headline)
     || norm(c.message) === norm(d.message)
     || norm(c.leadBelief) === norm(d.leadBelief)
     || norm(c.centralIdea) === norm(d.centralIdea)
+    || c.statement === d.statement
+    || similar(c.centralIdea, d.centralIdea)
+    || similar(c.leadBelief, d.leadBelief)
+    || similar(c.message, d.message)
     || norm(c.heroTreatment) === norm(d.heroTreatment)
     || design(c) === design(d))) return true;
   return d.screenIds.some((s) => chosen.filter((c) =>
