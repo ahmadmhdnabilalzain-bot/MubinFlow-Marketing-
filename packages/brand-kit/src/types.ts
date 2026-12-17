@@ -85,6 +85,14 @@ export const identitySchema = z.object({
   type: z.object({ latin: typeFamily, arabic: typeFamily.optional() })
     .strict().optional(),     // none: "interface type not chosen yet"
   pngWidths: z.array(z.number().int().positive()).min(1),
+  // Words for the guide's story, voice and imagery pages. Optional: the
+  // guide never invents a story the designer did not sign.
+  story: z.object({
+    line: z.string().min(1), body: z.string().min(1),
+    values: z.array(z.string().min(1)).min(2).max(5).optional(),
+    voice: z.array(z.string().min(1)).min(2).max(5).optional(),
+    imagery: z.array(z.string().min(1)).min(2).max(5).optional(),
+  }).strict().optional(),
 }).strict();
 
 export type Identity = z.infer<typeof identitySchema>;

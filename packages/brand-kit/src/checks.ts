@@ -146,9 +146,15 @@ export function arabicCheck(id: Identity, lk: Lockup, svg: string): Check {
   }
   const chars = [...w.text].filter((c) => c.trim());
   const at = (cp: number) => s.codePoints.findIndex((g) => g.includes(cp));
-  const first = at(chars[0]!.codePointAt(0)!);
-  const last = at(chars[chars.length - 1]!.codePointAt(0)!);
-  if (first < 0 || last < 0 || s.glyphX[first]! <= s.glyphX[last]!) {
+  // Letters that do not join on (ر ز و د ذ ا) can shape to glyphs that
+  // name no character; then the line's own ends stand in for them:
+  // shaped right to left, its first letter is the rightmost.
+  const xs = s.glyphX, maxI = xs.indexOf(Math.max(...xs));
+  const minI = xs.indexOf(Math.min(...xs));
+  const f = at(chars[0]!.codePointAt(0)!);
+  const l = at(chars[chars.length - 1]!.codePointAt(0)!);
+  const first = f < 0 ? maxI : f, last = l < 0 ? minI : l;
+  if (chars.length > 1 && xs[first]! <= xs[last]!) {
     bad.push("the first letter is not at the right-hand end");
   }
   if (/transform\s*=|scale\(/i.test(svg)) bad.push("mirrored by transform");

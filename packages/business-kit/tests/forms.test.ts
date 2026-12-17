@@ -94,3 +94,34 @@ describe("the Arabic comes out joined", () => {
       expect(result.verdict).not.toBe("failed");
     }, 120000);
 });
+
+describe("the brand band", () => {
+  // The top of every form is a solid band of the main colour, in both
+  // directions; a form drawn without it is plain paper there.
+  const share = (g: ReturnType<typeof raster>, mm: number[]): number => {
+    const [x0, x1, y0, y1] = mm.map((v) => Math.round(v * g.dpi / 25.4)) as
+      [number, number, number, number];
+    let n = 0, t = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+      t++; if (g.px[y * g.w + x]! < 140) n++;
+    }
+    return n / t;
+  };
+  for (const kind of FORM_KINDS.filter((k) => k !== "certificate")) {
+    for (const lang of ["en", "ar"] as const) {
+      raster_(`${kind} in ${lang} opens with the main-colour band`,
+        async () => {
+          const g = raster(await make(lang, DATA[kind][lang]), 100);
+          expect(share(g, [1, 209, 1, 8])).toBeGreaterThan(0.9);
+          expect(share(g, [1, 209, 44, 48])).toBeLessThan(0.1);
+        });
+    }
+  }
+  for (const lang of ["en", "ar"] as const) {
+    raster_(`the certificate in ${lang} is framed in the main colour`,
+      async () => {
+        const g = raster(await make(lang, DATA.certificate[lang]), 100);
+        expect(share(g, [7.3, 8.3, 20, 270])).toBeGreaterThan(0.9);
+      });
+  }
+});

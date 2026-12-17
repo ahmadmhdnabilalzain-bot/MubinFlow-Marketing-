@@ -35,7 +35,9 @@ export type Input = { identity: unknown; sheet: unknown;
   logo?: boolean; langs?: Lang[]; front?: Lang;
   /** "html" (default) sets profile, cards and letterheads as HTML and
    *  CSS; "classic" keeps the outline writer. */
-  writer?: Writer; forms?: FormRequest[] };
+  writer?: Writer; forms?: FormRequest[];
+  /** A JPEG for the deck's title slide and the profile's cover. */
+  photo?: Buffer };
 export type BusinessKit = { files: Made[]; checks: Check[];
   manifest: string; held: string[]; arabic: ArabicLine[] };
 
@@ -74,7 +76,7 @@ async function classicProfile(id: Identity, v: View,
 }
 
 async function editionFiles(id: Identity, v: View, held: string[],
-  logo?: Logo): Promise<Made[]> {
+  logo?: Logo, photo?: Buffer): Promise<Made[]> {
   const l = v.lang, out: Made[] = [];
   const must = [v.name, v.about.split(" ")[0]!];
   const docx = await profileDocx(id, v, logo);
@@ -84,7 +86,7 @@ async function editionFiles(id: Identity, v: View, held: string[],
   const lh = await letterheadDocx(id, v, logo);
   out.push({ path: `letterhead/letterhead-${l}.docx`, bytes: lh,
     checks: [docxCheck(`letterhead-${l}`, lh, l, [v.name])] });
-  const deck = await deckPptx(id, v, logo);
+  const deck = await deckPptx(id, v, logo, photo ? { photo } : {});
   out.push({ path: `deck/deck-${l}.pptx`, bytes: deck, checks: [
     pptxCheck(`deck-${l}`, deck, l, [v.name]),
     secretCheck(`deck-${l}.pptx`, textOf(readZip(deck)), held)] });
@@ -152,10 +154,10 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
     (v) => v.lang === "ar");
   for (const v of vs) {
     files.push(...await editionFiles(id, v, held, inp.logo === false ?
-      undefined : logoFor(id, v.lang)));
+      undefined : logoFor(id, v.lang), inp.photo));
     if (!useHtml) files.push(await classicProfile(id, v, date));
   }
-  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date),
+  if (useHtml) files.push(...await htmlProfiles(id, vs, held, date, inp.photo),
     ...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
   if (en) files.push(...contactFiles(id, en, ar, sheet, held));

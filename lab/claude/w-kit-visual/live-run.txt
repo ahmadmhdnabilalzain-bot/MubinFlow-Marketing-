@@ -1,0 +1,41 @@
+Live run, w-kit-visual, 17 Dec 2026 (LEDGER 4kg). Real tools, made-up
+brands (Sidra Tea House, Kuthban Contracting), nothing sent to anyone.
+
+Pictures: 4 made through the Google relay, Nano Banana 3, 1K, job folder
+INT-kit-visual (cap file {"capUsd":100}), script make-pictures.mjs:
+tea-wide, tea-square, tea-detail, build-wide. No people, no lettering.
+FINDING: tools/lib/usage.mjs did not meter these calls. Its paid-call
+test (usage-meter.mjs GOOGLE_PAID) only knows ":generateContent" style
+paths; the Interactions path used by packages/media-gen
+(/v1beta/interactions) is treated as free, so no usage.jsonl line was
+written and the guard cap did not apply. Cost is therefore unmeasured
+here (4 pictures at 1K). Out of my scope (tools/lib); for the lead.
+
+Brand kit (live-brand.mts): buildKitFull on Sidra with the tea picture:
+334 files, 0 failing checks, 5 photo covers (cover-safe-box and
+cover-photo-contrast pass). Guide: 13 pages (guide.html in the kit has
+the words and device art; guide-photos.html adds the pictures). All 8
+misuse cells inside their view boxes (test) and screenshot at 1280 and
+390 wide. Six drawn wordmark options for "Sidra" in letterform-options.
+
+Business kit (live-business.mts): buildBusinessKit on Kuthban with the
+build picture and four forms: 29 files, 0 failing checks (palette,
+inside-the-page, kashida, print bleed, pdf, pptx, docx, qr, signature).
+Arabic and both-language forms rendered through renderForm.
+
+Pictures for lead review: side-by-side/*.jpg (before | after | a
+reference). Nothing here claims to match or beat a reference.
+Left unchanged: app icon, avatars, logo files (not redrawn).
+
+Second pass (lead review): the 4 unmetered pictures cost about USD 0.15
+(lead's figure; the gateway now meters the Interactions route). Print
+card: the reversed mark keeps its accent shape (it was a blank square),
+the device is the mark itself cropped at a set scale, text rendered at
+200 dpi for the review pictures. Guide: full-size pages, English and
+Arabic, in guide-pages/ (13 each, own pictures). The Arabic guide is
+right to left with the Arabic lockup, type and words; the brand's own
+story is shown as the designer signed it. Side-by-sides: rebuilt
+untracked, side-by-side.sha256 lists them, build-side-by-side.sh fetches
+the owner's rival captures. References are the owner's captured pages
+only (looka, skyne); a rival brand-guide or printed-card page was not
+captured in this pass.
