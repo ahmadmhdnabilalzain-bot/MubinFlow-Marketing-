@@ -4,7 +4,7 @@
 import type { Page } from "playwright-core";
 import { bundle, openPage } from "./bundle";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync }
+import { existsSync, mkdirSync, readFileSync, writeFileSync }
   from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -61,7 +61,9 @@ async function main() {
     MF: { MARKETING_SHADERS: { id: string; stillAt: number }[] } })
     .MF.MARKETING_SHADERS.map((s) => [s.id, s.stillAt] as const));
   const rows: Record<string, unknown>[] = [];
-  const shas: Record<string, string> = {};
+  const shaFile = path.join(out, "loops.sha256.json");
+  const shas: Record<string, string> = existsSync(shaFile)
+    ? JSON.parse(readFileSync(shaFile, "utf8")) : {};
   for (const [id, at] of ids) {
     if (only.length && !only.includes(id)) continue;
     const row: Record<string, unknown> = { id };
@@ -76,7 +78,7 @@ async function main() {
   const stamp = new Date().toISOString();
   if (want("check")) writeFileSync(path.join(out, "check.json"),
     JSON.stringify({ stamp, rows }, null, 1) + "\n");
-  if (want("loops")) writeFileSync(path.join(out, "loops.sha256.json"),
+  if (want("loops")) writeFileSync(shaFile,
     JSON.stringify(shas, null, 1) + "\n");
 }
 main().catch((e) => { console.error(e); process.exit(1); });
