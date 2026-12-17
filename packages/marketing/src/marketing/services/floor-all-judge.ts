@@ -17,6 +17,9 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import {
+  marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
+} from "./floor-live-judge";
 
 export type MarketingVisualJudgeDeps = {
   /** The judge seat: one call, metered by the caller. */
@@ -34,6 +37,9 @@ export type MarketingVisualJudgeInput = {
   /** What the evidence file says is seen. */
   evidence: MarketingVisualEvidence;
   unreachable?: readonly string[];
+  /** What motion, interaction, speed and the phone are judged from
+   * (floor-live-judge.ts); without it each of them is a gap. */
+  live?: MarketingLiveInput;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -122,6 +128,9 @@ async function ask(d: MarketingVisualJudgeDeps, task: string,
   }
 }
 
+const liveOf = (s: MarketingLiveResult["ours"] | undefined) =>
+  Object.fromEntries(Object.entries(s ?? {}).map(([k, v]) => [k, v ?? null]));
+
 const low = (a: number | null, b: number | null) => a === null ? b
   : b === null ? a : Math.min(a, b);
 
@@ -168,7 +177,10 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
         originality: row.originality ?? null });
     });
   }
-  return finish(d, i, { ids, refs, ours, oursOr, cost, model, extras,
+  const live = await marketingLiveJudge(d, i.kind, ids, i.evidence,
+    i.live ?? {});
+  return finish(d, i, { ids, refs, ours, oursOr, extras,
+    cost: cost + live.costUsd, model: model || live.model, live,
     notSeen: st.notSeen });
 }
 
@@ -176,10 +188,11 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
   r: { ids: string[]; refs: Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>; ours: Row;
   oursOr: number | null; extras: string[]; cost: number; model: string;
-  notSeen: string[] }) {
+  notSeen: string[]; live: MarketingLiveResult }) {
   const found = r.ids.map((id) => ({ id, ...r.refs.get(id)! }));
-  const references = found.map(({ extra: _e, ...x }) => x);
-  const mine = scoresOf(r.ours);
+  const references = found.map(({ extra: _e, ...x }) => ({ ...x,
+    scores: { ...x.scores, ...liveOf(r.live.refs[x.id]) } }));
+  const mine = { ...scoresOf(r.ours), ...liveOf(r.live.ours) };
   const c = marketingFloorCompare(mine, references.map((x) => x.scores),
     { ours: r.oursOr, floor: references.map((x) => x.originality) });
   const aspects = Object.fromEntries(r.extras.map((a) => [a, {
@@ -188,10 +201,13 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
         ?? null])) }]));
   const aspectFalls = marketingAspectFalls(aspects);
   const pass = c.falls.length === 0 && aspectFalls.length === 0
-    && r.notSeen.length === 0 && references.length > 0;
+    && r.notSeen.length === 0 && references.length > 0
+    && r.live.gaps.length === 0;
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
-    aspects, aspectFalls,
-    notes: [], outcome: pass ? "pass" : "fail", at: d.now() });
+    aspects, aspectFalls, liveAbsent: r.live.absent,
+    liveGaps: r.live.gaps, liveExcused: r.live.excused,
+    notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
+    outcome: pass ? "pass" : "fail", at: d.now() });
 }

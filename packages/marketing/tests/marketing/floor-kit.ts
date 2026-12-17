@@ -93,6 +93,7 @@ export function visualVerdictOf(o: { client: string;
     subject: o.subject,
     version: o.version, judge: "claude-test", costUsd: 0.1, references,
     notSeen, ours: row(o.ours), oursOriginality: o.ours, ...c, notes: [],
+    liveAbsent: {}, liveGaps: [], liveExcused: [],
     outcome: pass ? "pass" : "fail", at: o.at ?? "2026-12-17T09:00:00.000Z" };
 }
 

@@ -4,12 +4,13 @@
 // desktop and phone, and the footer. Runs through the same locked
 // browser as tools/capture.mjs: robots.txt first, one request a second,
 // no sign-in, no bot check passed. Files go to --out.
-//   node --import tsx tools/visual-probe.mjs <url> --out dir
+//   node --import tsx tools/visual-probe.mjs <url> --out dir [--local]
+// --local lets it open a page served on this machine (our own pages).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readFacts, findCta, styleAt, openMenuButton }
-  from './lib/probe-dom.mjs';
+import { readFacts, findCta, styleAt, openMenuButton, focusStyle,
+  readPhone } from './lib/probe-dom.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '../packages/web-capture/src');
@@ -28,7 +29,7 @@ const { dismissConsent } = layout;
 const host = new URL(url).hostname.toLowerCase();
 const hosts = [host, host.replace(/^www\./, ''),
   `www.${host.replace(/^www\./, '')}`];
-const o = {};
+const o = a.includes('--local') ? { allowLocal: true } : {};
 const gate = gateM.makeGate();
 
 async function openAt(l, size) {
@@ -47,12 +48,22 @@ async function desktop(l, facts) {
     facts.desktop = await sc.page.evaluate(readFacts);
     await shot(sc.page, 'menu-desktop-closed.png', { x: 0, y: 0,
       width: 1440, height: 160 });
+    await focusFact(sc.page, facts);
     await hoverCta(sc.page, facts);
     await hoverNav(sc.page, facts);
     await sc.page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await sc.page.waitForTimeout(1200);
     await shot(sc.page, 'footer-desktop.png');
   } finally { await sc.context.close().catch(() => undefined); }
+}
+
+/** Tab once: is there a visible focus state on the first stop. */
+async function focusFact(page, facts) {
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(300);
+  const f = await page.evaluate(focusStyle);
+  facts.focus = f ? { visible: f.ring || f.shadow, ...f } : null;
+  await page.evaluate(() => document.activeElement?.blur());
 }
 
 async function hoverCta(page, facts) {
@@ -95,6 +106,19 @@ async function phone(l, facts) {
   } finally { await sc.context.close().catch(() => undefined); }
 }
 
+/** The phone at each width ours is judged at (LEDGER 4nt): facts and
+ * the first screen, 390 and 360 wide. */
+async function phoneWidths(l, facts) {
+  facts.phoneWidths = [];
+  for (const w of [390, 360]) {
+    const sc = await openAt(l, `w${w}`);
+    try {
+      facts.phoneWidths.push(await sc.page.evaluate(readPhone));
+      await shot(sc.page, `phone-${w}-first.png`);
+    } finally { await sc.context.close().catch(() => undefined); }
+  }
+}
+
 const { register } = await import('tsx/esm/api');
 register();
 const l = await scene.lockedBrowser(o);
@@ -104,6 +128,7 @@ try {
   if (no !== null) throw new Error(no);
   await desktop(l, facts);
   await phone(l, facts);
+  await phoneWidths(l, facts);
 } catch (e) { facts.error = String(e.message ?? e); }
 finally { await l.close(); }
 fs.writeFileSync(path.join(out, 'facts.json'),

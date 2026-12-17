@@ -1,0 +1,366 @@
+{
+ "ours": {
+  "motion": 0,
+  "interaction": 5,
+  "speed": 2.4,
+  "phone": 0
+ },
+ "refs": {
+  "granola.ai": {
+   "interaction": 6,
+   "speed": 0.3
+  },
+  "baseten.co": {
+   "interaction": 6,
+   "speed": 0.2
+  },
+  "voiceflow.com": {
+   "interaction": 10,
+   "speed": 0.7
+  },
+  "glean.com": {
+   "interaction": 7,
+   "speed": 0.2
+  },
+  "clay.com": {
+   "interaction": 6,
+   "speed": 0.3
+  },
+  "linear.app": {
+   "interaction": 6,
+   "speed": 0.3
+  },
+  "sierra.ai": {
+   "interaction": 10,
+   "speed": 0.1
+  },
+  "lindy.ai": {
+   "interaction": 10,
+   "speed": 0.3
+  },
+  "relevanceai.com": {
+   "interaction": 10,
+   "speed": 1.6
+  },
+  "dust.tt": {
+   "speed": 0
+  },
+  "langchain.com": {
+   "interaction": 6,
+   "speed": 0.2
+  },
+  "gorgias.com": {
+   "interaction": 10,
+   "speed": 2.1
+  },
+  "attio.com": {
+   "interaction": 10,
+   "speed": 0.2
+  },
+  "cal.com": {
+   "interaction": 6,
+   "speed": 0.2
+  },
+  "nothing.tech": {
+   "interaction": 6,
+   "speed": 0.2
+  },
+  "daylightcomputer.com": {
+   "interaction": 6,
+   "speed": 0.5
+  },
+  "shift5.io": {
+   "interaction": 6,
+   "speed": 0.1
+  },
+  "seasats.com": {
+   "interaction": 6,
+   "speed": 0.2
+  },
+  "ouraring.com": {
+   "interaction": 6,
+   "speed": 0.3
+  },
+  "eng.polene-paris.com": {
+   "interaction": 6,
+   "speed": 0.1
+  },
+  "arcteryx.com": {
+   "interaction": 6,
+   "speed": 1.9
+  },
+  "unimaticwatches.com": {
+   "speed": 0.2
+  },
+  "aardvarkbookclub.com": {
+   "speed": 0.3
+  },
+  "meritbeauty.com": {
+   "speed": 0.2
+  },
+  "daydream.ing": {
+   "interaction": 10,
+   "speed": 0.4
+  },
+  "und-ny.com": {
+   "speed": 0.1
+  },
+  "casamalka.com": {
+   "interaction": 6,
+   "speed": 0
+  },
+  "thunderbuns.nl": {
+   "interaction": 6,
+   "speed": 0.6
+  },
+  "finedinemenu.com/en": {
+   "interaction": 6,
+   "speed": 0.7
+  },
+  "alhlaw.com": {
+   "interaction": 10,
+   "speed": 0.4
+  },
+  "podhurst.com": {
+   "interaction": 3,
+   "speed": 0.5
+  },
+  "bicklawllp.com": {
+   "speed": 0.3
+  },
+  "asktia.com": {
+   "interaction": 10,
+   "speed": 0
+  },
+  "parsleyhealth.com": {
+   "interaction": 10,
+   "speed": 0.7
+  },
+  "mavenclinic.com": {
+   "interaction": 10,
+   "speed": 0.8
+  },
+  "nm.org": {
+   "interaction": 6,
+   "speed": 0
+  },
+  "compass.com": {
+   "speed": 0.4
+  },
+  "agentfrank.ae": {
+   "interaction": 10,
+   "speed": 0.4
+  },
+  "c2montreal.com": {
+   "speed": 2.5
+  },
+  "awwwards.com/sites/bbf": {
+   "speed": 1.2
+  },
+  "awwwards.com/sites/offfforum": {
+   "speed": 0.8
+  },
+  "awwwards.com/sites/susie-jay-a-journey-of-love": {
+   "speed": 1.2
+  },
+  "horizonx": {
+   "interaction": 6,
+   "speed": 0.3
+  }
+ },
+ "gaps": [
+  "granola.ai:motion",
+  "baseten.co:motion",
+  "voiceflow.com:motion",
+  "glean.com:motion",
+  "clay.com:motion",
+  "linear.app:motion",
+  "sierra.ai:motion",
+  "lindy.ai:motion",
+  "relevanceai.com:motion",
+  "dust.tt:motion",
+  "langchain.com:motion",
+  "gorgias.com:motion",
+  "attio.com:motion",
+  "cal.com:motion",
+  "nothing.tech:motion",
+  "daylightcomputer.com:motion",
+  "shift5.io:motion",
+  "seasats.com:motion",
+  "ouraring.com:motion",
+  "eng.polene-paris.com:motion",
+  "arcteryx.com:motion",
+  "unimaticwatches.com:motion",
+  "aardvarkbookclub.com:motion",
+  "meritbeauty.com:motion",
+  "daydream.ing:motion",
+  "und-ny.com:motion",
+  "casamalka.com:motion",
+  "thunderbuns.nl:motion",
+  "finedinemenu.com/en:motion",
+  "alhlaw.com:motion",
+  "podhurst.com:motion",
+  "bicklawllp.com:motion",
+  "asktia.com:motion",
+  "parsleyhealth.com:motion",
+  "mavenclinic.com:motion",
+  "nm.org:motion",
+  "compass.com:motion",
+  "agentfrank.ae:motion",
+  "c2montreal.com:motion",
+  "awwwards.com/sites/bbf:motion",
+  "awwwards.com/sites/offfforum:motion",
+  "awwwards.com/sites/susie-jay-a-journey-of-love:motion",
+  "horizonx:motion",
+  "granola.ai:phone",
+  "baseten.co:phone",
+  "voiceflow.com:phone",
+  "glean.com:phone",
+  "clay.com:phone",
+  "linear.app:phone",
+  "sierra.ai:phone",
+  "lindy.ai:phone",
+  "relevanceai.com:phone",
+  "dust.tt:phone",
+  "langchain.com:phone",
+  "gorgias.com:phone",
+  "attio.com:phone",
+  "cal.com:phone",
+  "nothing.tech:phone",
+  "daylightcomputer.com:phone",
+  "shift5.io:phone",
+  "seasats.com:phone",
+  "ouraring.com:phone",
+  "eng.polene-paris.com:phone",
+  "arcteryx.com:phone",
+  "unimaticwatches.com:phone",
+  "aardvarkbookclub.com:phone",
+  "meritbeauty.com:phone",
+  "daydream.ing:phone",
+  "und-ny.com:phone",
+  "casamalka.com:phone",
+  "thunderbuns.nl:phone",
+  "finedinemenu.com/en:phone",
+  "alhlaw.com:phone",
+  "podhurst.com:phone",
+  "bicklawllp.com:phone",
+  "asktia.com:phone",
+  "parsleyhealth.com:phone",
+  "mavenclinic.com:phone",
+  "nm.org:phone",
+  "compass.com:phone",
+  "agentfrank.ae:phone",
+  "c2montreal.com:phone",
+  "awwwards.com/sites/bbf:phone",
+  "awwwards.com/sites/offfforum:phone",
+  "awwwards.com/sites/susie-jay-a-journey-of-love:phone",
+  "horizonx:phone"
+ ],
+ "excused": [
+  "dust.tt:interaction",
+  "unimaticwatches.com:interaction",
+  "aardvarkbookclub.com:interaction",
+  "meritbeauty.com:interaction",
+  "und-ny.com:interaction",
+  "bicklawllp.com:interaction",
+  "compass.com:interaction",
+  "c2montreal.com:interaction",
+  "awwwards.com/sites/bbf:interaction",
+  "awwwards.com/sites/offfforum:interaction",
+  "awwwards.com/sites/susie-jay-a-journey-of-love:interaction"
+ ],
+ "absent": {},
+ "notes": [
+  "motion: granola.ai has no recording held",
+  "motion: baseten.co has no recording held",
+  "motion: voiceflow.com has no recording held",
+  "motion: glean.com has no recording held",
+  "motion: clay.com has no recording held",
+  "motion: linear.app has no recording held",
+  "motion: sierra.ai has no recording held",
+  "motion: lindy.ai has no recording held",
+  "motion: relevanceai.com has no recording held",
+  "motion: dust.tt has no recording held",
+  "motion: langchain.com has no recording held",
+  "motion: gorgias.com has no recording held",
+  "motion: attio.com has no recording held",
+  "motion: cal.com has no recording held",
+  "motion: nothing.tech has no recording held",
+  "motion: daylightcomputer.com has no recording held",
+  "motion: shift5.io has no recording held",
+  "motion: seasats.com has no recording held",
+  "motion: ouraring.com has no recording held",
+  "motion: eng.polene-paris.com has no recording held",
+  "motion: arcteryx.com has no recording held",
+  "motion: unimaticwatches.com has no recording held",
+  "motion: aardvarkbookclub.com has no recording held",
+  "motion: meritbeauty.com has no recording held",
+  "motion: daydream.ing has no recording held",
+  "motion: und-ny.com has no recording held",
+  "motion: casamalka.com has no recording held",
+  "motion: thunderbuns.nl has no recording held",
+  "motion: finedinemenu.com/en has no recording held",
+  "motion: alhlaw.com has no recording held",
+  "motion: podhurst.com has no recording held",
+  "motion: bicklawllp.com has no recording held",
+  "motion: asktia.com has no recording held",
+  "motion: parsleyhealth.com has no recording held",
+  "motion: mavenclinic.com has no recording held",
+  "motion: nm.org has no recording held",
+  "motion: compass.com has no recording held",
+  "motion: agentfrank.ae has no recording held",
+  "motion: c2montreal.com has no recording held",
+  "motion: awwwards.com/sites/bbf has no recording held",
+  "motion: awwwards.com/sites/offfforum has no recording held",
+  "motion: awwwards.com/sites/susie-jay-a-journey-of-love has no recording held",
+  "motion: horizonx has no recording held",
+  "motion: ours holds at 0: 6 dead stop(s); 5 stepped move(s)",
+  "speed: ours is worse than the best reference on kb",
+  "phone: granola.ai has no phone picture held",
+  "phone: baseten.co has no phone picture held",
+  "phone: voiceflow.com has no phone picture held",
+  "phone: glean.com has no phone picture held",
+  "phone: clay.com has no phone picture held",
+  "phone: linear.app has no phone picture held",
+  "phone: sierra.ai has no phone picture held",
+  "phone: lindy.ai has no phone picture held",
+  "phone: relevanceai.com has no phone picture held",
+  "phone: dust.tt has no phone picture held",
+  "phone: langchain.com has no phone picture held",
+  "phone: gorgias.com has no phone picture held",
+  "phone: attio.com has no phone picture held",
+  "phone: cal.com has no phone picture held",
+  "phone: nothing.tech has no phone picture held",
+  "phone: daylightcomputer.com has no phone picture held",
+  "phone: shift5.io has no phone picture held",
+  "phone: seasats.com has no phone picture held",
+  "phone: ouraring.com has no phone picture held",
+  "phone: eng.polene-paris.com has no phone picture held",
+  "phone: arcteryx.com has no phone picture held",
+  "phone: unimaticwatches.com has no phone picture held",
+  "phone: aardvarkbookclub.com has no phone picture held",
+  "phone: meritbeauty.com has no phone picture held",
+  "phone: daydream.ing has no phone picture held",
+  "phone: und-ny.com has no phone picture held",
+  "phone: casamalka.com has no phone picture held",
+  "phone: thunderbuns.nl has no phone picture held",
+  "phone: finedinemenu.com/en has no phone picture held",
+  "phone: alhlaw.com has no phone picture held",
+  "phone: podhurst.com has no phone picture held",
+  "phone: bicklawllp.com has no phone picture held",
+  "phone: asktia.com has no phone picture held",
+  "phone: parsleyhealth.com has no phone picture held",
+  "phone: mavenclinic.com has no phone picture held",
+  "phone: nm.org has no phone picture held",
+  "phone: compass.com has no phone picture held",
+  "phone: agentfrank.ae has no phone picture held",
+  "phone: c2montreal.com has no phone picture held",
+  "phone: awwwards.com/sites/bbf has no phone picture held",
+  "phone: awwwards.com/sites/offfforum has no phone picture held",
+  "phone: awwwards.com/sites/susie-jay-a-journey-of-love has no phone picture held",
+  "phone: horizonx has no phone picture held",
+  "phone: ours holds at 0: 390: 31 of 74 tap targets under 44 px; 390: type as small as 10.9333 px; 390: body type 15 px; 390: first screen has no action; 360: 18 of 74 tap targets under 44 px; 360: type as small as 10.9333 px; 360: body type 15 px; 360: first screen has no action"
+ ],
+ "costUsd": 0.047747200000000004,
+ "model": "claude-opus-5-5"
+}

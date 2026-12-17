@@ -7,7 +7,12 @@
 // visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
 //   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
-//     [--seed n]
+//     [--seed n] [--capture dir] [--probe dir] [--film file]
+// Motion, interaction, speed and the phone (LEDGER 4nt) are judged from
+// what ours is measured as: --capture is a capture.mjs --video folder
+// (recording and lab figures), --probe a visual-probe.mjs folder (hover,
+// focus, menu, the phone at 390 and 360), --film the rendered mp4 of a
+// story or an ad. Without them each of those is a gap and fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,7 +27,8 @@ import {
 } from './lib/visual-floor.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed'];
+const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
+  '--capture', '--probe', '--film'];
 
 export function parseArgs(argv) {
   const a = { ours: [] };
@@ -78,6 +84,9 @@ export async function main(argv) {
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
+  const c = await import('../packages/contract/src/index.ts');
+  const { gatherLive } = await import('./lib/live-gather.mjs');
+  const { refsDir } = await import('./lib/references.mjs');
   const seat = seatModel();
   const { pictures, evidence } = picturesOf(a.kind, ev);
   const judge = checkedSeat(async ({ task, files }) => {
@@ -88,11 +97,16 @@ export async function main(argv) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
+  const live = await gatherLive({ ids: Object.keys(pictures), m, root,
+    refDir: refsDir(), ours: { capture: a.capture, probe: a.probe,
+      film: a.film },
+    aspects: c.marketingAspectsOf(a.kind).filter((x) =>
+      c.MARKETING_LIVE_ASPECTS.includes(x)) });
   const v = await m.marketingVisualJudge({ judge, now: () =>
     new Date().toISOString(), shuffle: shuffler(a.seed === undefined
       ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
     version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
-    evidence });
+    evidence, live });
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
@@ -101,6 +115,8 @@ export async function main(argv) {
     + `${JSON.stringify(v.summary.best)}; cost USD ${v.costUsd}`);
   for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
     + `${f.ours} < ${f.floor}`);
+  for (const g of v.liveGaps) console.log(`  not judged: ${g}`);
+  for (const n of v.notes) console.log(`  note: ${n}`);
   if (v.outcome !== 'pass') process.exitCode = 3;
 }
 

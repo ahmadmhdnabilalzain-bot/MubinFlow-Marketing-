@@ -601,7 +601,12 @@
       "tools/visual-evidence.test.mjs",
       "tools/category-certificate.test.mjs",
       "test: 4nu a missing aspect fails, for each of the fifteen",
-      "test: 4nu a category with every aspect and proof is closed"
+      "test: 4nu a category with every aspect and proof is closed",
+      "packages/marketing/tests/marketing/floor-live.test.ts",
+      "tools/live-gather.test.mjs",
+      "test: 4nu a figure worse than the best reference holds speed below",
+      "test: 4nu a dead stop, an overflow or a gap fails motion and phone",
+      "test: 4nu a pass that skipped one of the four live aspects is refused"
     ],
     "fix": "None needed"
   },
