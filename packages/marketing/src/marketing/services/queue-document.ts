@@ -1,7 +1,7 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
 import type {
-  MarketingSigner, MarketingStandingRelease,
+  MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingLifecycleRow, marketingScreenOf,
@@ -11,6 +11,7 @@ import {
 import { marketingOk, type MarketingStoreOps } from "../ports";
 import { marketingFindDocument, marketingMajorOf } from "./queue-docs";
 import { marketingScopeOf, marketingPaidOf } from "./orchestrator-facts";
+import { marketingVisualDocProblems } from "./floor-gate";
 import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
@@ -24,6 +25,8 @@ export type MarketingDocumentArgs = {
   tier?: string | undefined;
   /** Set only by the plan approval, which alone moves its documents. */
   via?: "plan";
+  /** The pictures filed per floor reference (LEDGER 4nt). */
+  visualEvidence?: MarketingVisualEvidence | undefined;
 };
 
 type Made = { level: 0 | 1 | 2; records: MarketingStandingRelease[] };
@@ -36,6 +39,11 @@ async function applied(s: MarketingStoreOps, a: MarketingDocumentArgs,
     === "plan") {
     return marketingActRefuse("plan-only", `${a.artifact} is approved and `
       + "released by the plan approval, once the plan is in force");
+  }
+  const floor = await marketingVisualDocProblems(s, a.client, a,
+    a.visualEvidence);
+  if (floor.length > 0) {
+    return marketingActRefuse("rule-refused", floor.join("; "));
   }
   const sw = await s.get(a.client, "switch", a.client);
   const st = await s.list(a.client, "standing-release");

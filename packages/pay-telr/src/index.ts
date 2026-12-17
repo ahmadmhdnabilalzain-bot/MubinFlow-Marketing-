@@ -9,6 +9,7 @@ import {
 import { checkOrder, type Checked } from "./check";
 import { cartIdOf, createPage, orderRefOf } from "./create";
 import { WEBHOOK_NAME, type TelrOptions } from "./options";
+import { telrHold } from "./hold";
 import { eventOf, signatureOk } from "./verify";
 
 export type { Http, HttpRequest, HttpResponse } from "./http";
@@ -16,6 +17,7 @@ export { AUTH_NAME, STORE_NAME, WEBHOOK_NAME } from "./options";
 export type { Mode, TelrOptions } from "./options";
 export type { Checked, OrderState } from "./check";
 export { cartIdOf, orderRefOf, API } from "./create";
+export { holdEventOf, remoteBody, REMOTE } from "./hold";
 export { adviceCheck, SIGNED_FIELDS } from "./verify";
 export { majorOf, filsOf } from "./money";
 export { chooseTelr, PURPOSE, type TelrSecrets } from "./secrets";
@@ -30,6 +32,7 @@ export type TelrPay = PayPort & {
 export function telrPay(o: TelrOptions): TelrPay {
   const made = new Map<string, { session: string; url: string }>();
   return {
+    hold: telrHold(o),
     async create(i) {
       const had = made.get(i.idempotencyKey);
       if (had) return { ok: true, ...had };

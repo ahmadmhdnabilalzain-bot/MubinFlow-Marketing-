@@ -23,10 +23,13 @@ describe("the Arabic of the checkout and the job page", () => {
   it("holds a part with no record in English until one is filed", () => {
     const g = gatedArabic(ar, en) as typeof ar;
     for (const p of ARABIC_PENDING) {
-      expect(ARABIC_RECORDS[p]).toBeUndefined();
+      const rec = ARABIC_RECORDS[p];
+      expect(rec === undefined || marketingArabicRecordProblems(rec,
+        marketingMessageLines(ar, en, p)).length > 0).toBe(true);
     }
     expect(g.signup.terms).toEqual(en.signup.terms);
-    expect(g.signup.checkout).toEqual(ar.signup.checkout);
+    expect(g.signup.checkout).toEqual(en.signup.checkout);
+    expect(g.signup.hosted).toEqual(ar.signup.hosted);
   });
   it("shows English where a record is missing or the text was edited",
     () => {
@@ -34,7 +37,7 @@ describe("the Arabic of the checkout and the job page", () => {
       edited.me.job.live.passed = `${edited.me.job.live.passed} جدا`;
       const g = gatedArabic(edited, en) as typeof ar;
       expect(g.me.job).toEqual(en.me.job);
-      expect(g.signup.checkout).toEqual(ar.signup.checkout);
+      expect(g.signup.hosted).toEqual(ar.signup.hosted);
       const none = gatedArabic(ar, en, {}) as typeof ar;
       expect(none.signup.hosted).toEqual(en.signup.hosted);
       expect(none.me.job).toEqual(en.me.job);

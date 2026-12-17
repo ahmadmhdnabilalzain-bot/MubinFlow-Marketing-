@@ -53,6 +53,8 @@
 //     [--version n]   (the same functions as the web app's job page)
 //   node --import tsx tools/visual-flow.mjs launch <order.json>
 //     (what still stops the website launch closing)
+//   node --import tsx tools/visual-flow.mjs visual-floor <order.json>
+//     <v.json> (LEDGER 4nt: files a verdict beside the whole list)
 //   node --import tsx tools/visual-flow.mjs floor <order.json> <v.json>
 //     (LEDGER 4mg: files a verdict of the floor gate, from
 //     tools/floor-gate.mjs; a page's also goes on the job)
@@ -80,6 +82,7 @@ import {
 import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
+import { visualFloorCommand } from './lib/visual-floor-cli.mjs';
 import {
   NO_FILE, deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
@@ -226,7 +229,8 @@ async function send(file, picture, opts) {
   const marked = (await readMark(picture)) === opts.job;
   const own = opts['own-site'] === 'yes';
   const bad = [...floorSendProblems(order, { to, ownSite: own,
-    concept: opts.concept }), ...sendProblems({ to, marked, ownSite: own,
+    concept: opts.concept, picture }),
+    ...sendProblems({ to, marked, ownSite: own,
     paid: orderIsPaid(order),
     approved: order.signed.includes('website-concept-pictures') })];
   if (bad.length > 0) {
@@ -277,6 +281,7 @@ async function main(argv) {
   else if (cmd === 'paid') pay(file, opts);
   else if (cmd === 'send') await send(file, rec, opts);
   else if (cmd === 'floor') await floorCommand(file, rec, opts);
+  else if (cmd === 'visual-floor') await visualFloorCommand(file, rec, opts);
   else throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
 }
 

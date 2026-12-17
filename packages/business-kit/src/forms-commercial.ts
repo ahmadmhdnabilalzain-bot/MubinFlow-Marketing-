@@ -52,6 +52,7 @@ function tableHead(d: Doc, lang: FormLang, y: number): void {
 function tableRows(d: Doc, f: Commercial, y: number): number {
   f.rows.forEach((r, i) => {
     const ry = y + i * PITCH;
+    if (i % 2 === 0) d.rect(M, ry, COL, PITCH, tint(d.t.primary, 0.07));
     d.text(r.description, M + COLS.desc[0], ry + 1, COLS.desc[1], PITCH - 1,
       { size: 8.5, lh: 1.15 });
     const nums: [keyof typeof COLS, string][] = [["qty", String(r.qty)],
@@ -84,14 +85,22 @@ function totalsBlock(d: Doc, f: Commercial, lang: FormLang,
       f.taxLabel ? `${f.taxLabel} ${f.taxRate}%` : undefined);
     yy += 6;
   }
-  d.rule(x, yy, COL + M - x, d.t.primary);
-  line("total", t.total, yy + 2, true);
-  return yy + 10;
+  const box = d.t.primary, fg = d.onFill(box);
+  d.rect(x - 3, yy + 0.5, COL + M - x + 3, 11, box);
+  const big = { size: 10, head: true, colour: fg };
+  if (lang === "both") {
+    d.text("Total", x, yy + 3.2, lw / 2, 5, big);
+    d.text("الإجمالي", x, yy + 3.2, lw, 5, { ...big, align: "end" });
+  } else lab(d, lang, "total", x, yy + 3.2, lw, big);
+  d.text(`${cur} ${money(t.total)}`, vx - 12, yy + 3.2, vw + 12, 5,
+    { ...big, align: "end" });
+  return yy + 14;
 }
 
 export function commercialPage(d: Doc, id: Identity, f: Commercial,
   views: View[], lang: FormLang): void {
   const y0 = header(d, id, views, lang);
+  d.rect(M, y0 + 10.5, 14, 1, d.t.accent);
   if (lang === "both") {
     d.text(f.kind === "quotation" ? "Quotation" : "Invoice", M, y0, 80, 9,
       { head: true, size: 20, colour: d.t.primary });

@@ -89,9 +89,12 @@ it stands.
   gets what the chat records they chose and asked for, plus one minor
   revision [S37601].
 - A final "no", cancelled work or a lost slot earns no refund.
-- A UGC creator who does not respond within 3 working days: the job
-  goes to another matching creator and the creator gets a warning;
-  the client is not refunded, the piece is made [S37601].
+- UGC is one open request to every matching creator. The client's
+  payment is held, not taken, while it is open; when a creator
+  accepts it is taken, and when none accepts by the deadline the hold
+  is let go: the card was never debited, so it is not a refund
+  [S37601]. A creator who accepts and is silent 3 working days gets a
+  warning, then a ban, and the request reopens to the others.
 - If a client says a law gives them a right, pass the facts to the
   managing director; do not promise anything.
 - Do not offer a credit, voucher or discount; a credit note is only

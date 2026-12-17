@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { checkVisual, requiredRefs, unflaggedLooks }
   from './lib/visual-evidence.mjs';
 import { floorSites } from './lib/floor-sites.mjs';
+import { offDisk } from './lib/references.mjs';
 
 const load = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 /** References named by the direction papers (HorizonX, 4nl). */
@@ -67,4 +68,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const p of problems) console.error(`  ${p}`);
   if (problems.length) process.exit(1);
   console.log('visual evidence: ok');
+  const lists = [...new Set(offDisk('.').map((o) => o.list))];
+  if (lists.length) console.log('visual evidence: held pictures are off '
+    + `disk; to study them run: node tools/references.mjs pull ${
+      lists.join(' ')}`);
 }

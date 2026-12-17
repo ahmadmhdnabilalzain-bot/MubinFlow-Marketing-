@@ -13,6 +13,7 @@ import { type Made, type QrPlan } from "./kit-print";
 import { label } from "./labels";
 import { A4_MM, CARD_MM, cardHtml, cardPdf, letterheadHtml,
   letterheadPdf } from "./takumi-cards";
+import { dataUri } from "./look";
 import { type Justified, bilingualProfile, pageHtml }
   from "./takumi-profile";
 import { SLUG_MM, withBleedAndMarks } from "./takumi-print";
@@ -69,12 +70,13 @@ async function htmlChecks(id: Identity, name: string, html: string,
 /** The profile page of one edition, and the two page bilingual file
  *  when both editions are built. */
 export async function htmlProfiles(id: Identity, vs: View[],
-  held: string[], date: string): Promise<Made[]> {
+  held: string[], date: string, photo?: Buffer): Promise<Made[]> {
   const t = tokensOf(id), fonts = fontsFor(t.body, t.heading);
+  const look = photo ? { hero: dataUri("image/jpeg", photo) } : {};
   const out: Made[] = [];
   for (const v of vs) {
     const stats: Justified = { lines: 0, bars: 0, short: 0 };
-    const html = pageHtml(id, v, stats);
+    const html = pageHtml(id, v, stats, look);
     const title = `${v.name}: ${label("profile", v.lang)}`;
     const pdf = await titled(await htmlToPdf(html, fonts, 210, 297),
       title, v.name, date);
@@ -89,7 +91,7 @@ export async function htmlProfiles(id: Identity, vs: View[],
   const en = vs.find((v) => v.lang === "en");
   const ar = vs.find((v) => v.lang === "ar");
   if (en && ar) {
-    const p = await bilingualProfile(id, en, ar, date);
+    const p = await bilingualProfile(id, en, ar, date, look);
     out.push({ path: "profile/profile-bilingual.pdf", bytes: p.pdf,
       checks: [await pdfCheck("profile-bilingual", p.pdf, 2, mm(210),
         mm(297))] });
@@ -144,8 +146,8 @@ export async function htmlCards(id: Identity, front: View, back: View,
     for (const [v, side, q] of [[front, "front", undefined],
       [back, "back", qr]] as const) {
       const name = `card-${i + 1}-${side}-${v.lang}`;
-      const html = cardHtml(id, v, i, q);
-      out.push(await sheetOf(id, await cardPdf(id, v, i, q), name,
+      const html = cardHtml(id, v, i, q, side);
+      out.push(await sheetOf(id, await cardPdf(id, v, i, q, side), name,
         `${v.people[i]!.name} card ${side}`, v.name, date, [w, h],
         html, await htmlChecks(id, name, html, held, w, h)));
     }

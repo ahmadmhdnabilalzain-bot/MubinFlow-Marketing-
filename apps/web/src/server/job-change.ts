@@ -19,7 +19,8 @@ import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
 const envOf = (k: HostKit): MarketingJobEnv => ({ store: k.ports.store,
-  now: () => new Date().toISOString() });
+  now: () => new Date().toISOString(),
+  ...(k.ports.visualEvidence ? { evidence: k.ports.visualEvidence } : {}) });
 const byClient = (s: Seat) => ({ kind: "client" as const,
   id: s.signer.userId });
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();

@@ -118,6 +118,26 @@ test("4bv: the repo's film proofs are well formed", () => {
 const tracked = () => execFileSync("git", ["ls-files"], { cwd: ROOT,
   encoding: "utf8", maxBuffer: 1 << 26 }).split("\n").filter(Boolean);
 
+const TOPAZ_KEY = /TOPAZ_[A-Z_]*(KEY|TOKEN)/;
+// A tracked path can be a submodule or a dangling link: not a file.
+const isFile = (p) => fs.statSync(p, { throwIfNoEntry: false })
+  ?.isFile() ?? false;
+/** Tracked files (other than this one) that name a Topaz key. */
+export function namesTopazKey(files, pattern = TOPAZ_KEY) {
+  return files.filter((f) => !f.endsWith("media-proofs.test.mjs")
+    && isFile(path.join(ROOT, f))
+    && pattern.test(read(f)));
+}
+
+test("4do: a Topaz key in any one file is found", () => {
+  const d = tmp();
+  fs.writeFileSync(path.join(d, "a.txt"), "fine");
+  fs.writeFileSync(path.join(d, "b.txt"), "x TOPAZ_API_KEY y");
+  const rel = path.relative(ROOT, d);
+  assert.deepEqual(namesTopazKey([`${rel}/a.txt`, `${rel}/b.txt`]),
+    [`${rel}/b.txt`]);
+});
+
 test("4do: no Topaz file, adapter, key or vendor study remains", () => {
   const files = tracked();
   assert.deepEqual(files.filter((f) => /topaz/i.test(f)), []);
@@ -126,10 +146,9 @@ test("4do: no Topaz file, adapter, key or vendor study remains", () => {
   const hits = code.filter((f) => /topaz/i.test(read(f)));
   // The only name left is the Higgsfield connector's own tool names.
   assert.deepEqual(hits, ["packages/media-gen/src/hf-tool-index.ts"]);
-  assert.ok(!/TOPAZ_[A-Z_]*(KEY|TOKEN)/.test(
-    files.filter((f) => !f.endsWith("media-proofs.test.mjs"))
-      .map((f) => { try { return read(f); } catch { return ""; } })
-      .join("\n")), "a Topaz key is named");
+  // File by file: joining all tracked files into one string nears
+  // V8's string limit (about 543 MB tracked).
+  assert.deepEqual(namesTopazKey(files), [], "a Topaz key is named");
   const lib = read("skills/generation-specialist/library/m9/"
     + "tools-outside-the-route.md");
   assert.ok(!/Topaz Labs/.test(lib), "the Topaz Labs study is back");

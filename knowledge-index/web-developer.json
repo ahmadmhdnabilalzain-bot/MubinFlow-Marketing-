@@ -5161,27 +5161,27 @@
   ]},
   {"file":
    "index.md",
-   "hash":"b935373d27",
+   "hash":"6f253da8a8",
    "tags":[
    "page","await","const","files","path","window","browser","console"
   ],"sections":[
    [1,1,"W1: real-time 3D on the web (index)"],
-   [22,2,"Methods (each: decision rule, default, when to depart, …"],
-   [45,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
-   [50,2,"Tools, libraries, questions"],
-   [58,2,"Reference: the check script that ran"],
-   [125,2,"Known gaps"]
+   [24,2,"Methods (each: decision rule, default, when to depart, …"],
+   [47,2,"Playbooks (brief to launch, quality gate, worked exampl…"],
+   [52,2,"Tools, libraries, questions"],
+   [60,2,"Reference: the check script that ran"],
+   [127,2,"Known gaps"]
   ]},
   {"file":
    "our-effects-library.md",
-   "hash":"939d411ef8",
+   "hash":"3984241131",
    "tags":[
-   "effects","card","still","gallery","client's","tunnel","blob","blur"
+   "card","effects","still","gallery","client's","tunnel","beams","blob"
   ],"sections":[
    [1,1,"Our live effects library"],
    [9,2,"What is in it"],
-   [17,2,"How to use one"],
-   [28,2,"Rules built in"]
+   [21,2,"How to use one"],
+   [32,2,"Rules built in"]
   ]},
   {"file":
    "repos-w1.md",
@@ -5196,6 +5196,18 @@
    [98,2,"The asset pipeline"],
    [124,2,"What the verdicts add up to"],
    [132,2,"Choosing"]
+  ]},
+  {"file":
+   "shadcn-base-layer.md",
+   "hash":"6ac3f753c1",
+   "tags":[
+   "notice","shadcn","library","component","site","allowed","build",
+   "carry"
+  ],"sections":[
+   [1,1,"shadcn/ui as our base component layer"],
+   [7,2,"Why it is allowed"],
+   [14,2,"How a site uses it"],
+   [26,2,"What it is not"]
   ]}
  ]},
  {"dir":"library/w2","files":[

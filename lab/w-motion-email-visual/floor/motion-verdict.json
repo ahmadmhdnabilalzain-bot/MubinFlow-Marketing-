@@ -1,0 +1,152 @@
+{
+  "jobNumber": "INT-motion-email-visual",
+  "kind": "pictures",
+  "subject": "motion-stills",
+  "round": 1,
+  "sector": "all",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.36225320000000005,
+  "shown": [
+    "https://daydream.ing",
+    "https://casamalka.com",
+    "ours",
+    "https://compass.com"
+  ],
+  "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 3,
+  "floor": [
+    {
+      "url": "https://daydream.ing",
+      "scores": {
+        "type": 8,
+        "colour": 6,
+        "layout": 4,
+        "navigation": 7,
+        "imagery": 1,
+        "motion": 5,
+        "interaction": 6,
+        "clarity": 8,
+        "speed": 10,
+        "phone": 5
+      },
+      "originality": 6
+    },
+    {
+      "url": "https://compass.com",
+      "scores": {
+        "type": 7,
+        "colour": 6,
+        "layout": 7,
+        "navigation": 8,
+        "imagery": 7,
+        "motion": 3,
+        "interaction": 6,
+        "clarity": 8,
+        "speed": 10,
+        "phone": 7
+      },
+      "originality": 3
+    },
+    {
+      "url": "https://casamalka.com",
+      "scores": {
+        "type": 3,
+        "colour": 5,
+        "layout": 2,
+        "navigation": null,
+        "imagery": 5,
+        "motion": 2,
+        "interaction": 3,
+        "clarity": 3,
+        "speed": 0,
+        "phone": 1
+      },
+      "originality": 5
+    }
+  ],
+  "best": {
+    "type": 8,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": 8,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 6.25,
+      "usability": 7,
+      "originality": 3
+    },
+    "best": {
+      "aesthetics": 6.75,
+      "usability": 8,
+      "originality": 6
+    }
+  },
+  "oursOverall": 6.4,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "layout",
+      "ours": 6,
+      "floor": 7
+    },
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 7
+    },
+    {
+      "criterion": "clarity",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 6.25,
+      "floor": 7.75
+    },
+    {
+      "criterion": "usability",
+      "ours": 7,
+      "floor": 9
+    },
+    {
+      "criterion": "originality",
+      "ours": 3,
+      "floor": 7
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "guidelines": [],
+  "reskin": [],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T15:18:48.453Z"
+}

@@ -471,9 +471,12 @@
   {
     "id": "4ni",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "tools/no-aceternity.test.mjs",
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nj",
@@ -500,9 +503,13 @@
   {
     "id": "4nl",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-effects-beat"
+    "grade": "enforced",
+    "evidence": [
+      "tools/horizonx-matrix.test.mjs",
+      "tools/lib/horizonx-matrix.mjs",
+      "org/horizonx-matrix.json"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4nm",
@@ -541,18 +548,15 @@
     "fix": "None needed"
   },
   {
-    "id": "4nq",
-    "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
-  },
-  {
     "id": "4nr",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by worker w-no-refunds"
+    "grade": "partial",
+    "evidence": [
+      "tools/no-monthly.test.mjs",
+      "packages/engine/tests/marketing/pay-order.test.ts",
+      "lab/w-pay-hold-monthly/part2-run.txt"
+    ],
+    "fix": "Month-keyed sign-up order, orchestrator gate, sizing, packs"
   },
   {
     "id": "4ns",
@@ -569,21 +573,37 @@
   {
     "id": "4nt",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by workers w-floor-all, w-senior-bar"
+    "grade": "enforced",
+    "evidence": [
+      "org/reference-floor.json",
+      "packages/contract/src/marketing-floor-all.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/src/marketing/services/floor-gate.ts",
+      "packages/marketing/src/marketing/services/floor-all-judge.ts",
+      "packages/marketing/tests/marketing/floor-all-gate.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/visual-floor.test.mjs",
+      "tools/owner-show.mjs",
+      "tools/floor-all.mjs"
+    ],
+    "fix": "Senior-bar packs (w-senior-bar) are built by that unit."
   },
   {
     "id": "4nu",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "org/reference-floor.json",
+      "packages/contract/src/marketing-floor-aspects.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/visual-floor.test.mjs",
       "tools/visual-evidence.test.mjs",
       "tools/category-certificate.test.mjs",
       "test: 4nu a missing aspect fails, for each of the fifteen",
       "test: 4nu a category with every aspect and proof is closed"
     ],
-    "fix": "gate and agents use it: w-floor-all, w-senior-bar"
+    "fix": "None needed"
   },
   {
     "id": "4nv",
@@ -602,5 +622,22 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: a one-off approval to delete one branch; rule is 4mg"
+  },
+  {
+    "id": "4nx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/references.test.mjs",
+      "tools/rival-pictures.test.mjs",
+      "tools/media-proofs.test.mjs"
+    ]
+  },
+  {
+    "id": "4ny",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": ["tools/references.test.mjs"],
+    "fix": "w-references-wired: gates and judges fetch or refuse"
   }
 ]

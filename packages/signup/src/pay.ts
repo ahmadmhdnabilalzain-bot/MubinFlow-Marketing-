@@ -15,8 +15,8 @@ export type PayLine = { description: string; quantity: number;
 
 export type CheckoutInput = {
   client: string; email: string;
-  /** The id of the order paid (LEDGER 4lt); a monthly plan is one
-   * order per month. Providers carry it as their "period". */
+  /** The id of the order paid (LEDGER 4lt, 4nr): a job or a package is
+   * one order. Providers carry it as their "period". */
   period: string;
   /** One key for one period: a repeat makes no second page. */
   idempotencyKey: string; amount: Fils; lines: PayLine[];
@@ -33,6 +33,9 @@ export type PayEvent = {
 };
 
 export interface PayPort {
+  /** Present only when the provider can authorise and capture apart
+   * (LEDGER 4nq). Absent: a UGC request is refused on this provider. */
+  hold?: import("./hold").MarketingHoldPort;
   /** A hosted payment page for an amount. */
   create(i: CheckoutInput):
   Promise<R<{ session: string; url: string }, PayCode>>;

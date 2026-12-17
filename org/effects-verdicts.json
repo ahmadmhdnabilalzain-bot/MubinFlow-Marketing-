@@ -5,6 +5,140 @@
  ],
  "verdicts": [
   {
+   "effect": "beams",
+   "round": 4,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "background-beams",
+    "url": "https://ui.aceternity.com/components/background-beams"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061105200000000005,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "B uses a rich navy field with blue, cream, magenta and violet light",
+     "beams that glow softly and land on a lit horizon line, with good depth",
+     "and no visible banding. The beams shift and fade between the stills",
+     "with clear life, though the piece carries no content or focal point",
+     "and the light-beam look is familiar."
+    ],
+    "rival": [
+     "A near-black page with a grey gradient headline and faint diagonal",
+     "streaks: tidy and centred, but the low-contrast body copy and nearly",
+     "invisible input placeholder make it hard to read, and the meteor",
+     "streaks are so faint that the motion barely shows across the stills.",
+     "It is a common waitlist template with no idea of its own."
+    ],
+    "verdict": [
+     "B is the stronger effect: its palette, glow finish and visible motion",
+     "give it presence. A is a legible but generic, low-contrast template",
+     "whose motion barely reads."
+    ]
+   },
+   "at": "2026-12-17T15:21:12.826Z"
+  },
+  {
+   "effect": "beams",
+   "round": 5,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "background-beams",
+    "url": "https://ui.aceternity.com/components/background-beams"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061105200000000005,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A saturated stage-light palette (blue, cream, pink, violet) on deep",
+     "navy, with soft glow and a lit floor edge that give real depth and no",
+     "visible banding. It is an empty backdrop with no focal point, though,",
+     "and the motion is a slow sweep of crossing beams, a familiar",
+     "laser-show look."
+    ],
+    "rival": [
+     "A near-black page with a grey gradient headline and faint diagonal",
+     "streaks. It is clean and centred, but the type stack is crowded and",
+     "the email field leaves the lower third empty. The motion is barely",
+     "visible meteor dashes, and the whole piece is a stock waitlist",
+     "template whose body copy and input have very low contrast."
+    ],
+    "verdict": [
+     "A is better: its light, depth and colour make a richer, more finished",
+     "render, while B is a common template whose motion is almost invisible",
+     "and whose text is hard to read."
+    ]
+   },
+   "at": "2026-12-17T15:37:35.341Z"
+  },
+  {
    "effect": "blob",
    "round": 1,
    "rival": {
@@ -288,6 +422,190 @@
   },
   {
    "effect": "blob",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-cobalt-sphere",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0640652,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A soft violet-blue blob with a rim glow and a gentle sheen gives some",
+     "depth, but the edges are hazy and the fold reads muddy. It floats",
+     "centred on plain black with no composition beyond that, and across the",
+     "stills it only drifts slightly, with no clear purpose."
+    ],
+    "rival": [
+     "A saturated cobalt form with rippled ridges and clean edges, set in a",
+     "rounded card with a heart icon, so it reads as a designed UI tile. The",
+     "lighting is fairly flat and the shading slightly plasticky, but the",
+     "ridges visibly roll and reshape across the stills, which feels richer",
+     "than A."
+    ],
+    "verdict": [
+     "B is slightly better: its rippled form, cleaner edges and more",
+     "visible, purposeful morph lift it above A's hazy drifting blob, though",
+     "neither goes far beyond the familiar glossy 3D blob."
+    ]
+   },
+   "at": "2026-12-17T15:13:12.965Z"
+  },
+  {
+   "effect": "blob",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-cobalt-sphere",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0611852,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glossy blue blob with soft halo bloom that reads as a slightly hazy,",
+     "washed rim; the form is a lumpy generic metaball sitting centred on",
+     "black with little to anchor it. Between stills it barely changes, so",
+     "the motion reads as a slow, aimless wobble."
+    ],
+    "rival": [
+     "A saturated ultramarine form with clean, crisp edges and convincing",
+     "soft-plastic shading, sitting in a well-framed rounded card. The",
+     "ridged shape visibly twists and morphs across the stills, giving",
+     "purposeful, rich motion, though the look is close to familiar 3D blob",
+     "trends."
+    ],
+    "verdict": [
+     "B is stronger: its render is cleaner and more finished, the ribbed",
+     "form gives it a clearer character, and its motion visibly transforms",
+     "the shape, while A is a hazier, more generic blob that hardly moves."
+    ]
+   },
+   "at": "2026-12-17T15:30:08.067Z"
+  },
+  {
+   "effect": "blob",
    "round": 1,
    "rival": {
     "id": "lusion",
@@ -537,6 +855,300 @@
     ]
    },
    "at": "2026-12-17T14:18:05.948Z"
+  },
+  {
+   "effect": "blob",
+   "round": 4,
+   "rival": {
+    "id": "lusion",
+    "name": "Lusion",
+    "piece": "hero-objects",
+    "url": "https://lusion.co/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.09676520000000001,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 2,
+    "layout": 1,
+    "navigation": null,
+    "imagery": 1,
+    "motion": 0,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 1,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, softly lit violet-blue morphing blob, centred on near-black,",
+     "with smooth shading, a gentle rim glow and no visible banding. It",
+     "deforms and rotates coherently across the stills. However, the",
+     "noise-displaced sphere is a very common WebGL hero trope, the",
+     "composition is a plain centre-and-void, and the highlights read",
+     "slightly soft rather than crisp."
+    ],
+    "rival": [
+     "A frozen loading state: a small grey progress bar with a white sliver,",
+     "plus a large '005' numeral cropped off the bottom-left edge, on flat",
+     "black. All three stills are identical, so the effect never left its",
+     "preloader and nothing moves."
+    ],
+    "verdict": [
+     "B is clearly better because it renders and moves as a competent if",
+     "familiar shader piece, while A shows only a stalled loader with a",
+     "clipped numeral and no visible effect at all."
+    ]
+   },
+   "at": "2026-12-17T15:14:07.992Z"
+  },
+  {
+   "effect": "blob",
+   "round": 5,
+   "rival": {
+    "id": "lusion",
+    "name": "Lusion",
+    "piece": "hero-objects",
+    "url": "https://lusion.co/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0955252,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A single violet-blue blob, centred on black, with soft subsurface glow",
+     "and clean edges. The finish is competent, but the form is a familiar",
+     "morphing-blob effect, the composition is static, and the motion",
+     "between stills is a slow, modest deformation with little purpose."
+    ],
+    "rival": [
+     "A dense cluster of glossy six-way connectors in a restrained palette",
+     "of blue, white and black, with convincing gloss and matte materials,",
+     "crisp reflections and real depth. It fills the frame with strong",
+     "diagonals; the rotation between stills is smooth but gentle, and some",
+     "of the darkest pieces sink into the background."
+    ],
+    "verdict": [
+     "B is the stronger piece: it has a richer material render, a more",
+     "deliberate palette and composition, and a more distinctive motif,",
+     "while A is a well-lit but generic glowing blob."
+    ]
+   },
+   "at": "2026-12-17T15:31:29.105Z"
+  },
+  {
+   "effect": "carousel",
+   "round": 4,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "cards-carousel",
+    "url": "https://ui.aceternity.com/components/apple-cards-carousel"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0584092,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 0,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 2,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A coverflow carousel of crisp, well-lit renders (glass, plasma, silk,",
+     "dunes, night city) on a warm off-white, with a clear focal card and",
+     "soft shadows. The stills show a smooth slide with the centre card",
+     "scaling. The micro-labels are too small to read, and the coverflow",
+     "pattern itself is familiar."
+    ],
+    "rival": [
+     "A clean, familiar card row with soft purple and green tones and",
+     "well-set white type, but the imagery is heavily blurred and the three",
+     "stills are identical, so no motion shows over two seconds. It closely",
+     "follows a common tech-brand card carousel and adds nothing of its own."
+    ],
+    "verdict": [
+     "B is better: it actually moves, its renders are sharp and varied with",
+     "a clear focal hierarchy, while A is a static, blurred version of a",
+     "well-worn card pattern."
+    ]
+   },
+   "at": "2026-12-17T15:22:58.917Z"
+  },
+  {
+   "effect": "carousel",
+   "round": 5,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "cards-carousel",
+    "url": "https://ui.aceternity.com/components/apple-cards-carousel"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0589292,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 2,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A balanced cover-flow carousel of rich renders (glass, plasma, silk,",
+     "night city) on a warm pale ground. The focus card visibly advances and",
+     "scales across the stills. The small card captions are illegible, and",
+     "the cover-flow pattern itself is well worn."
+    ],
+    "rival": [
+     "A clean, familiar card-rail layout with a muted purple and green",
+     "palette. The card imagery is heavily blurred and soft, and all three",
+     "stills are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "B is clearly better: it shows real motion, crisp and varied imagery",
+     "and a considered composition, while A is a static rail of blurred",
+     "placeholders."
+    ]
+   },
+   "at": "2026-12-17T15:39:23.407Z"
   },
   {
    "effect": "chroma",
@@ -817,6 +1429,177 @@
    "at": "2026-12-17T14:21:44.080Z"
   },
   {
+   "effect": "chroma",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.08992919999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B's palette is more coherent: dusk blues, violet and sand sit together",
+     "well. But the cards occupy a thin band with a lot of dead space, and",
+     "the images are generic AI subjects (glass sphere, plasma ball,",
+     "skyline) with haloed white labels. The chromatic-aberration motion",
+     "blur is so heavy that the outer cards and their text become illegible",
+     "smears rather than purposeful movement."
+    ],
+    "rival": [
+     "A curved wall of cards in perspective gives real depth and fills the",
+     "width well. The palette is an unplanned mix taken from whatever",
+     "thumbnails sit in the cards, and a cookie banner cuts into the frame.",
+     "The motion is a slow, smooth drift with tasteful RGB-split blur at the",
+     "edges, but the curved 3D gallery is a familiar pattern."
+    ],
+    "verdict": [
+     "A is slightly better: its curved perspective and more restrained edge",
+     "blur feel more crafted, while B's more cohesive colour is undercut by",
+     "generic imagery, a weak layout and overdone aberration."
+    ]
+   },
+   "at": "2026-12-17T15:18:42.587Z"
+  },
+  {
+   "effect": "chroma",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.08606919999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A cohesive set of renders (glass, plasma, silk, night city) in violet,",
+     "blue and black, with a warm dune for contrast, and a clear rotation",
+     "that advances one card per step. But the cards sit in a thin strip",
+     "with a lot of dead space above and below, the white titles overflow",
+     "the card edges, and the small labels can't be read."
+    ],
+    "rival": [
+     "The curved wall fills the width and its arc is well judged, with",
+     "crisp, clean thumbnails. The content is a mixed set of screenshots",
+     "with no shared palette, the motion across the stills is a slight",
+     "drift, and a cookie banner cuts into the frame."
+    ],
+    "verdict": [
+     "A is slightly better: its curated palette and visible, purposeful",
+     "rotation outweigh B's fuller composition, though both rely on the same",
+     "common curved-carousel effect with chromatic-aberration edges."
+    ]
+   },
+   "at": "2026-12-17T15:35:03.153Z"
+  },
+  {
    "effect": "film",
    "round": 2,
    "rival": {
@@ -1009,6 +1792,190 @@
     ]
    },
    "at": "2026-12-17T14:23:00.816Z"
+  },
+  {
+   "effect": "film",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0779892,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 7,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 7,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 8.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Two tilted film strips scroll in opposite directions over deep navy,",
+     "with a coherent moody palette and good CG frames (honey, prism,",
+     "ceramic spheres). The film-strip marquee is a familiar device. The",
+     "flat strips give little depth, and the motion is a plain linear scroll",
+     "with repeated tiles."
+    ],
+    "rival": [
+     "A curved 3D carousel of varied, high-finish product and UI renders on",
+     "clean white. The concave wall gives real depth and the edge",
+     "chromatic-blur adds pace. Across the stills it shows a smooth, slow",
+     "drift. The tiles' palettes are mixed rather than unified, and the",
+     "curved showcase wall is a known pattern."
+    ],
+    "verdict": [
+     "A is better: its curved 3D wall and motion-blurred edges create depth",
+     "and a more premium, purposeful movement, while B is a competent but",
+     "common flat marquee."
+    ]
+   },
+   "at": "2026-12-17T15:19:58.372Z"
+  },
+  {
+   "effect": "film",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.08432919999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Two diagonal film strips scroll in opposite directions across deep",
+     "navy, giving a moody, cohesive cinema feel. The renders (prism, glass",
+     "sphere, plasma ball, dunes) are decent but dimmed by heavy grain and",
+     "uneven in kind (a flat UI screenshot sits among the CG), and the",
+     "film-strip marquee is a common device with steady but plain linear",
+     "motion."
+    ],
+    "rival": [
+     "A curved 3D carousel of crisp, well-lit thumbnails on a clean white",
+     "field, with chromatic-aberration blur at the edges that gives it real",
+     "depth and a strong centre focus. The rotation across the stills is",
+     "smooth but slow and modest; the cookie banner cuts into the",
+     "composition, and the curved card wall is a familiar pattern done well",
+     "rather than a new one."
+    ],
+    "verdict": [
+     "A is the stronger piece: its curved perspective, sharp imagery and",
+     "depth-of-field edges feel more crafted and dimensional than B's",
+     "grainy, conventional film-strip marquee, though neither reaches award",
+     "level."
+    ]
+   },
+   "at": "2026-12-17T15:36:23.366Z"
   },
   {
    "effect": "film",
@@ -1300,6 +2267,190 @@
    "at": "2026-12-17T14:22:26.131Z"
   },
   {
+   "effect": "film",
+   "round": 4,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "hero-scenes",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1113252,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The individual renders are the strongest craft here: glass, glazed",
+     "ceramic, dunes and soft-lit spheres with convincing light, depth and",
+     "grain, and the two tilted strips scroll smoothly in counter-motion.",
+     "However, the palette is an assortment rather than a system, the frame",
+     "has no focal point or message, and the film-strip carousel is a",
+     "familiar device."
+    ],
+    "rival": [
+     "A restrained near-black ground lets one iridescent pink-blue palette",
+     "carry across every framed piece, and the layout is balanced around a",
+     "clear centred headline and call to action. The ornate baroque frames",
+     "around crisp product mock-ups are an unexpected, ownable twist, but",
+     "the motion is only slow in-place turning of each render, which reads",
+     "as ambient rather than purposeful."
+    ],
+    "verdict": [
+     "A is the better piece: it combines a coherent palette, a clear",
+     "hierarchy and a distinctive framing idea into a working first screen,",
+     "while B shows finer individual renders inside a common carousel with",
+     "no single idea or focus."
+    ]
+   },
+   "at": "2026-12-17T15:19:26.089Z"
+  },
+  {
+   "effect": "film",
+   "round": 5,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "hero-scenes",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1100252,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The individual renders are well lit and finished (glossy sculpture,",
+     "glass sphere, dunes, oasis), but on navy they form a mixed palette",
+     "with no shared colour logic. The diagonal film-strip carousel only",
+     "translates sideways, which makes it a familiar showcase device rather",
+     "than a composed idea."
+    ],
+    "rival": [
+     "A tight iridescent pink-and-blue palette on near-black ties every card",
+     "together. The centred headline and CTA are flanked by balanced ornate",
+     "frames, and the renders animate subtly inside them, though the motion",
+     "between stills is small and the frame ornament reads slightly murky at",
+     "this size."
+    ],
+    "verdict": [
+     "A is better: it combines one palette, a clear hierarchy and live",
+     "in-frame animation into a coherent and more distinctive piece, while B",
+     "is a well-rendered but generic scrolling film strip."
+    ]
+   },
+   "at": "2026-12-17T15:35:48.163Z"
+  },
+  {
    "effect": "gallery",
    "round": 1,
    "rival": {
@@ -1575,6 +2726,170 @@
     ]
    },
    "at": "2026-12-17T14:19:47.400Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.08490919999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A warm neutral ground with jewel-toned cards and soft shadows is",
+     "pleasant and cohesive. The bulging, warped cards, large cropped edge",
+     "tiles, illegible small captions and stock-like AI subjects make it",
+     "feel softer and more familiar."
+    ],
+    "rival": [
+     "A clean white field lets a varied, crisp set of real mockups carry the",
+     "colour, though the cookie banner intrudes on the frame. The curved",
+     "wall with chromatic-split blur at the edges gives the scroll real",
+     "depth and a signature feel."
+    ],
+    "verdict": [
+     "A is better: its sharper imagery, more controlled curve and",
+     "distinctive chromatic edge motion feel more crafted and ownable than",
+     "B's pleasant but generic fisheye card row."
+    ]
+   },
+   "at": "2026-12-17T15:16:38.673Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "home-gallery",
+    "url": "https://horizonx.so/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.08162919999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A curated set of renders (oasis, dune, glass, silk, arches) gives a",
+     "coherent, place-led palette. Rounded cards with a soft shadow and a",
+     "perspective swell at the edges read as a clean, tactile scroll. Small",
+     "captions are soft and barely legible, and the outer cards lean on",
+     "blur."
+    ],
+    "rival": [
+     "The curved cylindrical carousel with chromatic-aberration edge blur is",
+     "a confident effect. But the borrowed thumbnails clash in palette, and",
+     "the cookie banner and cropped headline crowd the frame. Across the",
+     "stills the motion is only a small drift, and the edge smear reads as",
+     "heavy rather than refined."
+    ],
+    "verdict": [
+     "B is better: its imagery and palette are coherent and its perspective",
+     "scroll reads clearly, while A's carousel mixes clashing borrowed",
+     "thumbnails and its motion is muddied by heavy edge smearing."
+    ]
+   },
+   "at": "2026-12-17T15:33:12.238Z"
   },
   {
    "effect": "gallery",
@@ -1867,6 +3182,191 @@
     ]
    },
    "at": "2026-12-17T14:20:20.731Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0691252,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The renders on each card are crisp and well lit (oasis, glass, silk,",
+     "arches), and the soft shadows give the cards weight. But the strip",
+     "floats in a wide empty field under an odd grey top band, the end cards",
+     "stretch awkwardly in the concave curve, the labels are small, and the",
+     "motion is a plain sideways slide of a common curved carousel."
+    ],
+    "rival": [
+     "A confident editorial palette of red, cobalt, orange and violet sits",
+     "on soft grey, and the cards wind in a helical ribbon that holds depth",
+     "and rhythm as it turns. The cards are hard-clipped at the right edge,",
+     "and the helix-of-cards idea is known from creative-dev demos."
+    ],
+    "verdict": [
+     "A is the better piece: its colour system, spatial composition and",
+     "turning helix motion feel designed and distinctive, while B has good",
+     "imagery inside a generic, loosely composed carousel."
+    ]
+   },
+   "at": "2026-12-17T15:17:15.474Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0647052,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 8,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 9
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean curved carousel of well-lit CG cards on a soft neutral ground,",
+     "but the palette is a mixed bag of unrelated photo colours, the small",
+     "titles sit unevenly, edges and card corners look soft, and the motion",
+     "is a plain horizontal pan. It is competent but a familiar cover-flow",
+     "pattern."
+    ],
+    "rival": [
+     "A twisting ribbon of editorial cards with a confident red, cobalt and",
+     "cream palette and sharp type-led compositions; the first still shows a",
+     "tinted crossfade that resolves into crisp images, which gives the",
+     "motion more depth than a pan. Cards clip hard at the container's right",
+     "edge and the stack feels crowded, which costs it on layout."
+    ],
+    "verdict": [
+     "B is better: its helix motion, curated palette and editorial",
+     "typography go well beyond A's competent but common 3D carousel, though",
+     "B needs its edge clipping and crowding fixed."
+    ]
+   },
+   "at": "2026-12-17T15:33:46.282Z"
   },
   {
    "effect": "glass",
@@ -2163,6 +3663,202 @@
   },
   {
    "effect": "glass",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061105200000000005,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glass bubble with chromatic dispersion over navy and blurred",
+     "magenta; the colour moves, but the rainbow fringe reads harsh and the",
+     "warm core blows out to a flat smear, the rim is uneven and wobbly, and",
+     "the refracted-orb look is a common WebGL demo."
+    ],
+    "rival": [
+     "A four-petal glass mark with a soft warm light sweeping across the",
+     "quadrants on black; the edges are clean, the falloff is controlled",
+     "with no banding, and the restrained palette feels premium and",
+     "on-brand, though the dark-glass logo reveal is a familiar genre."
+    ],
+    "verdict": [
+     "B is better: its controlled light sweep, clean finish and disciplined",
+     "composition read as a crafted brand moment, while A's blown",
+     "highlights, rough rim and stock refraction look feel like an",
+     "unpolished tech demo."
+    ]
+   },
+   "at": "2026-12-17T15:14:52.893Z"
+  },
+  {
+   "effect": "glass",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-glow",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061485200000000004,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glass bubble with chromatic dispersion and a moving light that reads",
+     "well, but the highlight blows out to a flat milky white blob and the",
+     "rim is uneven and slightly soft, so the finish looks more like a",
+     "filter than a render; the dark navy and magenta floor is pleasant but",
+     "generic."
+    ],
+    "rival": [
+     "A restrained four-petal glass mark on black with a warm",
+     "copper-to-lavender light sweeping across the quadrants; edges are",
+     "crisp, the bevels catch light cleanly and the glow falls off smoothly",
+     "without banding. The centred mark is balanced, and the light pass is",
+     "purposeful, though the composition is safe and the overlaid heart",
+     "button intrudes slightly."
+    ],
+    "verdict": [
+     "B is better: its light sweep across a crisp, ownable mark is",
+     "controlled and premium, whereas A's dispersion bubble blows out its",
+     "highlights and feels like a common shader demo."
+    ]
+   },
+   "at": "2026-12-17T15:32:03.525Z"
+  },
+  {
+   "effect": "glass",
    "round": 1,
    "rival": {
     "id": "paper-shaders",
@@ -2381,6 +4077,271 @@
     ]
    },
    "at": "2026-12-17T14:19:14.114Z"
+  },
+  {
+   "effect": "glass",
+   "round": 4,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061001200000000005,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A deep navy field with prismatic red, blue and white refraction gives",
+     "a rich, controlled palette, and the centred bubble is clear if static",
+     "in layout. The light sweeps smoothly across the sphere from frame to",
+     "frame, though the iridescent glass orb is a familiar idea and the",
+     "hotspot blows out slightly."
+    ],
+    "rival": [
+     "Warm orange on pale sky is pleasant, and the vertical slice distortion",
+     "has some character, but it reads as stepped and jagged rather than",
+     "finished, and the composition scatters without a clear focus. All",
+     "three stills are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "B is the better piece: it shows real, smooth motion and a more",
+     "finished render, while A shows no change over two seconds and its",
+     "slicing looks rough rather than crafted."
+    ]
+   },
+   "at": "2026-12-17T15:15:26.047Z"
+  },
+  {
+   "effect": "glass",
+   "round": 5,
+   "rival": {
+    "id": "paper-shaders",
+    "name": "Paper Shaders",
+    "piece": "image-filters",
+    "url": "https://shaders.paper.design/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0635812,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A single centred glass bubble on deep navy with a chromatic-dispersion",
+     "rim reads cleanly, and the light inside visibly sweeps and blooms",
+     "across the stills. The finish is soft but slightly muddy; the rim",
+     "wobbles a little and the glowing core blows out to a flat white. The",
+     "liquid-glass orb is a familiar effect."
+    ],
+    "rival": [
+     "The warm orange on pale sky is pleasant, but the fluted-glass",
+     "distortion tears the photo into jagged vertical streaks and smears,",
+     "and the frames scatter without a clear focal point. All three stills",
+     "are identical, so no motion shows over two seconds."
+    ],
+    "verdict": [
+     "B is the better piece because it actually moves with purpose and holds",
+     "a clear, controlled composition, while A is static over the sampled",
+     "frames and its distortion reads as artefacting rather than craft."
+    ]
+   },
+   "at": "2026-12-17T15:32:38.326Z"
+  },
+  {
+   "effect": "marquee",
+   "round": 4,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "marquee-3d",
+    "url": "https://ui.aceternity.com/components/3d-marquee"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0608852,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 7.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "B is a rich, varied palette held together by a dark base, and its",
+     "rendered cards (glass, dunes, silk, plasma) show good lighting, depth",
+     "and finish. Across the stills the diagonal grid scrolls smoothly and",
+     "consistently, but its repeated tiles and the common tilted-wall",
+     "pattern limit its originality."
+    ],
+    "rival": [
+     "A monochrome black-and-white isometric grid of dark UI cards: clean",
+     "and legible, but a flat palette and thin renders with only a small",
+     "particle glow; across the stills, motion is a slight drift and a",
+     "dissolve of the particles under the wordmark."
+    ],
+    "verdict": [
+     "B is better: its high-quality renders and richer palette make a far",
+     "more engaging wall, while A is a competent but generic monochrome",
+     "showcase with minimal visual or motion interest."
+    ]
+   },
+   "at": "2026-12-17T15:21:46.316Z"
+  },
+  {
+   "effect": "marquee",
+   "round": 5,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "marquee-3d",
+    "url": "https://ui.aceternity.com/components/3d-marquee"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0646452,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 3,
+   "oursOverall": 7.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A rich, varied palette of warm sand, amber, cobalt and violet sits",
+     "well against the dark ground, and the 3D renders are well lit with",
+     "real depth and clean finish. The tilted card wall drifts diagonally",
+     "and smoothly, but the card motif is familiar, and the repeated tiles",
+     "and generic sans labels weaken it."
+    ],
+    "rival": [
+     "Near-black cards on a pale grey ground give strong contrast but little",
+     "palette, and the content is UI screenshots and type with only a faint",
+     "blue glow, some of it cropped or hard to read. The motion is a slight",
+     "drift plus a small particle shimmer under the wordmark, which is",
+     "smooth but thin, and the isometric dark-UI showcase is very common."
+    ],
+    "verdict": [
+     "A is clearly better: its rendered imagery, varied palette and steady",
+     "diagonal motion give it richness and presence, while B is a competent",
+     "but sparse and conventional dark-UI showcase."
+    ]
+   },
+   "at": "2026-12-17T15:38:11.228Z"
   },
   {
    "effect": "orb",
@@ -2630,6 +4591,164 @@
   },
   {
    "effect": "orb",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0612452,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B fills the frame better with a soft navy halo, but the teal, blue and",
+     "violet bands look smeared and muddy rather than iridescent, and the",
+     "highlights read as painted streaks without depth or a convincing glass",
+     "finish; the swirl shifts between frames but looks like scrolled",
+     "texture rather than a fluid in motion."
+    ],
+    "rival": [
+     "A restrained cyan-on-black palette with a clean glass shell, a soft",
+     "rim light and fine filament detail that reads well; the filaments",
+     "churn plausibly from frame to frame, but it is the familiar energy-orb",
+     "look, centred and placed a little high in a card that leaves a heavy",
+     "empty band below."
+    ],
+    "verdict": [
+     "A is better: its render is cleaner and more controlled, with real",
+     "depth in the shell and filaments, while B's smeared texture and flat",
+     "highlights weaken the finish despite its fuller composition."
+    ]
+   },
+   "at": "2026-12-17T15:11:58.808Z"
+  },
+  {
+   "effect": "orb",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.06072520000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A rich teal, violet and blue marbled sphere with a soft halo; the",
+     "bands visibly flow and reform between stills, but the centred orb on a",
+     "vignette is a familiar look and the surface reads slightly painterly",
+     "and busy, with a muddy patch at the band seam."
+    ],
+    "rival": [
+     "B is a clean, crisp cyan energy orb with a convincing glass rim and",
+     "bright core, but it is near-monochrome, small in a heavy black frame",
+     "with UI chrome (heart button) intruding, and the filaments only jitter",
+     "slightly between stills, which reads as a stock plasma-ball effect."
+    ],
+    "verdict": [
+     "A is better: its palette is richer and its motion is more visible and",
+     "purposeful, while B is tidier in finish but generic, small in frame",
+     "and nearly static."
+    ]
+   },
+   "at": "2026-12-17T15:28:52.710Z"
+  },
+  {
+   "effect": "orb",
    "round": 2,
    "rival": {
     "id": "unicorn-studio",
@@ -2797,6 +4916,317 @@
     ]
    },
    "at": "2026-12-17T14:16:00.712Z"
+  },
+  {
+   "effect": "orb",
+   "round": 4,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.059349200000000005,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "An iridescent blue, teal and violet sphere with a soft halo: the",
+     "palette is pleasant but generic. It sits centred with no type or",
+     "hierarchy, and the inner swirls read as smeared noise with a faintly",
+     "jagged rim and a hazy glow. The surface flow changes visibly between",
+     "stills, but it looks like a stock glass-orb shader."
+    ],
+    "rival": [
+     "A warm copper and violet streaked texture is masked by a",
+     "rounded-diamond frame with a four-point star cut out, over near-black,",
+     "with a clear serif headline and sub-line beneath. This gives a",
+     "composed card with brand-like hierarchy. The vertical streaks show",
+     "some aliasing, and across the stills the texture barely shifts, so the",
+     "motion reads as minimal."
+    ],
+    "verdict": [
+     "B is the stronger piece because it is a designed, branded composition",
+     "with a distinctive mask and clear typography. A has more visible",
+     "motion but is a generic, centred orb with muddier rendering and no",
+     "idea beyond the effect."
+    ]
+   },
+   "at": "2026-12-17T15:12:39.528Z"
+  },
+  {
+   "effect": "orb",
+   "round": 5,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0647692,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glossy marbled orb with a clean rim light and a soft blue halo. The",
+     "swirls move visibly and fluidly between stills, giving it real life.",
+     "The composition is just a centred sphere with no hierarchy or message,",
+     "and the iridescent glass orb is one of the most common effects on the",
+     "web."
+    ],
+    "rival": [
+     "A restrained near-black card with a warm-pink and violet glow inside a",
+     "rounded diamond and star cutout, set over a confident serif headline.",
+     "It reads as a finished, branded piece. The vertical streaking inside",
+     "the shape looks like stretched pixels rather than deliberate texture,",
+     "and across the stills only that texture shifts slightly, so the motion",
+     "is thin."
+    ],
+    "verdict": [
+     "A is the better piece overall because it has a distinct form, a",
+     "typographic system and a brand feel, though B's render and motion are",
+     "smoother and A needs richer movement and cleaner texture to match it."
+    ]
+   },
+   "at": "2026-12-17T15:29:35.656Z"
+  },
+  {
+   "effect": "tilt",
+   "round": 4,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "3d-card",
+    "url": "https://ui.aceternity.com/components/3d-card-effect"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0629932,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 2,
+   "oursOverall": 5.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The dusk palette of violet, blue and warm window light works well on",
+     "the warm grey ground, and the photo is clean with good depth. But the",
+     "floating pill collides with the 'Night' headline and cuts off its last",
+     "letter, and across the stills the motion is only a faint tilt and",
+     "shadow shift."
+    ],
+    "rival": [
+     "This is a stock tutorial card: a pleasant forest photo in a plain grey",
+     "frame, with a large empty band at the bottom and the card cropped by",
+     "the viewport. The three stills are identical, so the promised",
+     "perspective effect never shows."
+    ],
+    "verdict": [
+     "A is better: it has a stronger palette, a more editorial composition",
+     "and at least some visible motion, though its overlapping pill needs",
+     "fixing, while B is a generic demo card with no motion to judge."
+    ]
+   },
+   "at": "2026-12-17T15:20:34.201Z"
+  },
+  {
+   "effect": "tilt",
+   "round": 5,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "3d-card",
+    "url": "https://ui.aceternity.com/components/3d-card-effect"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0644332,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 2,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The dusk-purple city photo, the clean white editorial type and the",
+     "single blue accent work well together, and the soft shadow gives the",
+     "card real depth. The motion is only a slight tilt and shadow shift,",
+     "and the floating pill collides with the 't' of 'Night', which weakens",
+     "the composition."
+    ],
+    "rival": [
+     "A plain grey card around a stock forest photo. The frame is cropped at",
+     "the bottom and leaves a large empty band. Across the three stills",
+     "nothing moves, even though the card promises a hover tilt, and it",
+     "reads as the standard 3D-card demo with its demo copy left in."
+    ],
+    "verdict": [
+     "B is better: it has a considered palette, editorial typography,",
+     "visible depth and at least some motion, while A is a static, cropped",
+     "stock demo with no visible effect."
+    ]
+   },
+   "at": "2026-12-17T15:36:59.724Z"
   },
   {
    "effect": "tunnel",
@@ -3096,6 +5526,330 @@
     ]
    },
    "at": "2026-12-17T14:21:01.652Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.061445200000000005,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 8.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A square tunnel of mirrored, upside-down word panels with flat",
+     "lavender frames and a washed-out glow at the vanishing point; the type",
+     "is cropped and reversed so it reads as a demo, and the imagery is",
+     "soft, muddy and low in contrast. The motion is a steady forward drift",
+     "that holds its perspective but adds little beyond the zoom."
+    ],
+    "rival": [
+     "A curved gallery of tiles in a tight palette of cobalt, vermilion and",
+     "cream on a pale field; it is balanced and calm, with crisp renders",
+     "such as the glass flower. The sideways scroll along the curve uses",
+     "blur as the cards pass, which reads as smooth and intended, though",
+     "curved card carousels are a familiar pattern."
+    ],
+    "verdict": [
+     "B is better: its palette, curved composition and finish are controlled",
+     "and premium, while A's mirrored type and muddy tunnel read as",
+     "unresolved."
+    ]
+   },
+   "at": "2026-12-17T15:17:58.263Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0652052,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 8.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The infinite-corridor fly-through is a bolder idea, and some renders",
+     "(glass, dune, form) are well lit. But the washed white overlays",
+     "flatten the palette, the oversized labels are clipped ('nber',",
+     "'Wight'), and the receding tiles turn into blurry clutter toward the",
+     "vanishing point."
+    ],
+    "rival": [
+     "A tight cobalt, red and off-white palette sits on a calm grey field,",
+     "and the curved ring is balanced, with quiet corner labels and clean",
+     "card finishes. The rotation reads smooth, with deliberate edge motion",
+     "blur. Still, the curved card carousel is a familiar gallery pattern,",
+     "and the heart button crowds the right edge."
+    ],
+    "verdict": [
+     "B is the better piece: its controlled palette, clean composition and",
+     "polished, smooth rotation outweigh A's more ambitious tunnel concept,",
+     "which is let down by cropped type, washed-out overlays and visual",
+     "clutter."
+    ]
+   },
+   "at": "2026-12-17T15:34:19.894Z"
+  },
+  {
+   "effect": "wobble",
+   "round": 4,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "wobble",
+    "url": "https://ui.aceternity.com/components/wobble-card"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0604492,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 2,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Three well-rendered photographic cards (warm dune, iridescent glass",
+     "sphere, blue plasma) sit on a quiet neutral ground with a clear",
+     "front-card hierarchy, and the renders are clean with good depth and no",
+     "visible banding. Motion is only a slight tilt and shift of the card",
+     "stack across the stills, and the fanned-card showcase is a familiar",
+     "pattern."
+    ],
+    "rival": [
+     "Two flat gradient tiles (magenta and violet) carry stock bento-card",
+     "type and a generic dark app screenshot, and the copy has a visible",
+     "typo ('mothly'). The stills are identical, so nothing moves, and the",
+     "look is template-standard."
+    ],
+    "verdict": [
+     "A is clearly better: it has richer imagery, a more considered",
+     "composition and at least some motion, while B is a static, generic",
+     "gradient-card template with a copy error."
+    ]
+   },
+   "at": "2026-12-17T15:22:22.683Z"
+  },
+  {
+   "effect": "wobble",
+   "round": 5,
+   "rival": {
+    "id": "aceternity",
+    "name": "Aceternity UI",
+    "piece": "wobble",
+    "url": "https://ui.aceternity.com/components/wobble-card"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.0615092,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A warm dune, a cool glass sphere and an electric plasma card sit well",
+     "together on a neutral ground, with good lighting and depth in the",
+     "renders. The fanned cards are a familiar pattern, and the motion over",
+     "the stills is only a faint shimmer in the images with no card",
+     "movement."
+    ],
+    "rival": [
+     "Pleasant magenta and violet gradient cards, but the layout is a stock",
+     "bento grid with a cropped UI screenshot. The copy has a typo",
+     "('mothly') and placeholder text, and nothing changes across the three",
+     "stills."
+    ],
+    "verdict": [
+     "B is better: its renders and palette are richer and it shows at least",
+     "some life, while A is a static, generic layout with a copy error."
+    ]
+   },
+   "at": "2026-12-17T15:38:47.843Z"
   }
  ]
 }

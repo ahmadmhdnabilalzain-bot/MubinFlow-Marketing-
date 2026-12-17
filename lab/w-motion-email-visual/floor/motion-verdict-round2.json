@@ -1,0 +1,147 @@
+{
+  "jobNumber": "INT-motion-email-visual",
+  "kind": "pictures",
+  "subject": "motion-stills",
+  "round": 2,
+  "sector": "all",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.30696120000000005,
+  "shown": [
+    "https://langchain.com",
+    "ours",
+    "https://daylightcomputer.com",
+    "https://alhlaw.com"
+  ],
+  "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 3,
+  "floor": [
+    {
+      "url": "https://daylightcomputer.com",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 6,
+        "navigation": 7,
+        "imagery": 9,
+        "motion": 8,
+        "interaction": 6,
+        "clarity": 7,
+        "speed": 10,
+        "phone": 8
+      },
+      "originality": 8
+    },
+    {
+      "url": "https://alhlaw.com",
+      "scores": {
+        "type": 5,
+        "colour": 6,
+        "layout": 6,
+        "navigation": 5,
+        "imagery": 7,
+        "motion": 4,
+        "interaction": 4,
+        "clarity": 7,
+        "speed": 0,
+        "phone": 5
+      },
+      "originality": 4
+    },
+    {
+      "url": "https://langchain.com",
+      "scores": {
+        "type": 8,
+        "colour": 7,
+        "layout": 6,
+        "navigation": 8,
+        "imagery": 6,
+        "motion": 5,
+        "interaction": 6,
+        "clarity": 6,
+        "speed": 0,
+        "phone": 6
+      },
+      "originality": 6
+    }
+  ],
+  "best": {
+    "type": 8,
+    "colour": 8,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 9,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 6.25,
+      "usability": 7,
+      "originality": 3
+    },
+    "best": {
+      "aesthetics": 7.75,
+      "usability": 7,
+      "originality": 8
+    }
+  },
+  "oursOverall": 6.4,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "colour",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "imagery",
+      "ours": 5,
+      "floor": 9
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 6.25,
+      "floor": 8.75
+    },
+    {
+      "criterion": "usability",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "originality",
+      "ours": 3,
+      "floor": 9
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "guidelines": [],
+  "reskin": [],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T15:29:30.197Z"
+}

@@ -1,23 +1,23 @@
 {
- "measuredAt": "2026-12-17T14:26:03.501Z",
+ "measuredAt": "2026-12-17T15:41:44.531Z",
  "viewport": "390x844 at pixel ratio 3, drawn at most 1.5",
  "renderer": "software WebGL (SwiftShader) in a container: a floor for a phone chip, not a phone rate",
- "seconds": 5,
+ "seconds": 4,
  "rows": [
   {
    "effect": "orb",
-   "fps": 17.6,
+   "fps": 15.5,
    "live": true,
    "canvas": "585x659",
-   "snippetKb": 6.8,
+   "snippetKb": 7,
    "pageGzipKb": 4.5,
-   "stillKb": 28.2,
+   "stillKb": 31.4,
    "atlasKb": 0,
-   "firstLoadKb": 32.7
+   "firstLoadKb": 36
   },
   {
    "effect": "blob",
-   "fps": 15,
+   "fps": 15.3,
    "live": true,
    "canvas": "585x659",
    "snippetKb": 7.9,
@@ -28,58 +28,113 @@
   },
   {
    "effect": "glass",
-   "fps": 7.4,
+   "fps": 6.8,
    "live": true,
    "canvas": "585x659",
-   "snippetKb": 7.7,
-   "pageGzipKb": 4.8,
-   "stillKb": 17.5,
+   "snippetKb": 8,
+   "pageGzipKb": 4.9,
+   "stillKb": 20.3,
    "atlasKb": 0,
-   "firstLoadKb": 22.3
+   "firstLoadKb": 25.2
   },
   {
    "effect": "gallery",
-   "fps": 60.2,
+   "fps": 60.3,
    "live": true,
    "canvas": "585x741",
    "snippetKb": 11.6,
    "pageGzipKb": 6.3,
-   "stillKb": 34.8,
-   "atlasKb": 426.7,
-   "firstLoadKb": 467.7
+   "stillKb": 42,
+   "atlasKb": 520.9,
+   "firstLoadKb": 569.1
   },
   {
    "effect": "tunnel",
-   "fps": 30.6,
+   "fps": 31.5,
    "live": true,
    "canvas": "585x1266",
    "snippetKb": 11.7,
    "pageGzipKb": 6.3,
-   "stillKb": 54,
-   "atlasKb": 426.7,
-   "firstLoadKb": 486.9
+   "stillKb": 63.9,
+   "atlasKb": 520.9,
+   "firstLoadKb": 591.1
   },
   {
    "effect": "chroma",
-   "fps": 8.4,
+   "fps": 9,
    "live": true,
    "canvas": "585x705",
    "snippetKb": 11.9,
    "pageGzipKb": 6.4,
-   "stillKb": 42.6,
-   "atlasKb": 426.7,
-   "firstLoadKb": 475.7
+   "stillKb": 51.4,
+   "atlasKb": 520.9,
+   "firstLoadKb": 578.7
   },
   {
    "effect": "film",
-   "fps": 45.2,
+   "fps": 44.8,
    "live": true,
    "canvas": "585x705",
    "snippetKb": 12.7,
    "pageGzipKb": 6.6,
-   "stillKb": 32.3,
-   "atlasKb": 426.7,
-   "firstLoadKb": 465.6
+   "stillKb": 41.1,
+   "atlasKb": 520.9,
+   "firstLoadKb": 568.6
+  },
+  {
+   "effect": "tilt",
+   "fps": 59,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 11.7,
+   "pageGzipKb": 6.3,
+   "stillKb": 25,
+   "atlasKb": 520.9,
+   "firstLoadKb": 552.1
+  },
+  {
+   "effect": "beams",
+   "fps": 4.5,
+   "live": true,
+   "canvas": "585x1266",
+   "snippetKb": 6,
+   "pageGzipKb": 4.1,
+   "stillKb": 27.6,
+   "atlasKb": 0,
+   "firstLoadKb": 31.7
+  },
+  {
+   "effect": "marquee",
+   "fps": 27.8,
+   "live": true,
+   "canvas": "585x1266",
+   "snippetKb": 11.2,
+   "pageGzipKb": 6.1,
+   "stillKb": 83.9,
+   "atlasKb": 520.9,
+   "firstLoadKb": 610.8
+  },
+  {
+   "effect": "wobble",
+   "fps": 44.3,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 11.5,
+   "pageGzipKb": 6.2,
+   "stillKb": 42.8,
+   "atlasKb": 520.9,
+   "firstLoadKb": 569.8
+  },
+  {
+   "effect": "carousel",
+   "fps": 21.8,
+   "live": true,
+   "canvas": "585x800",
+   "snippetKb": 11.3,
+   "pageGzipKb": 6.1,
+   "stillKb": 37.8,
+   "atlasKb": 520.9,
+   "firstLoadKb": 564.8
   }
  ]
 }

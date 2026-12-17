@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { readHeld } from './lib/references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -20,7 +21,7 @@ const JOB = 'INT-effects-beat';
 
 /** The files of a piece as the judge's input. */
 const bytesOf = (dir, names) => names.map((n) => ({ name: n,
-  bytes: new Uint8Array(fs.readFileSync(path.join(dir, n))) }));
+  bytes: new Uint8Array(readHeld(root, path.join(dir, n))) }));
 
 export function readVerdicts() {
   return fs.existsSync(VERDICTS)

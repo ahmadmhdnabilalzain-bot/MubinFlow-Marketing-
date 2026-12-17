@@ -88,7 +88,7 @@ describe("right to left", () => {
     const ar = lowerThird(brandAr, { title: "سارة الأحمد" });
     const en = lowerThird(brand, { title: "Sara Ahmed" });
     const slide = (p: typeof ar) =>
-      p.anims.find((a) => a.sel === "#txt")!.from.x!;
+      p.anims.find((a) => a.sel === "#sub")!.from.x!;
     expect(slide(ar)).toBeGreaterThan(0);
     expect(slide(en)).toBeLessThan(0);
   });

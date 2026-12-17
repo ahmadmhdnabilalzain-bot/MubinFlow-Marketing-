@@ -32,3 +32,8 @@ export { shadowTokens } from "./shadows";
 export { captureTokens, cssSources } from "./capture-tokens";
 export { designMd, type DesignExtras } from "./design-md";
 export { COVERS, coverFiles, inkOutside } from "./covers";
+export { coverPhotoFiles, coverFit, scrim, readJpg, weakShare }
+  from "./cover-photo";
+export { DEVICES, deviceShapes, deviceSvg, mixHex, type DeviceKind }
+  from "./device";
+export { render as renderLayers, encodePng } from "./raster";

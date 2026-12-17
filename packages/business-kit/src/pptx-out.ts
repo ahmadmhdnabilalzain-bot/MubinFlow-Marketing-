@@ -11,11 +11,10 @@ import { sections } from "./content";
 import type { View } from "./gate";
 import { label } from "./labels";
 import type { Logo } from "./docx-out";
+import { type Ctx, type DeckLook, cards, masters } from "./pptx-look";
 
 export const MAX_CHARS = 520;   // per text box
-export const MAX_ITEMS = 7;     // per list slide
-const W = 13.333, H = 7.5;
-const hex = (h: string) => h.replace("#", "");
+export const MAX_ITEMS = 6;     // per list slide
 
 export function chunks(text: string, max = MAX_CHARS): string[] {
   const out: string[] = [];
@@ -26,34 +25,6 @@ export function chunks(text: string, max = MAX_CHARS): string[] {
   }
   if (cur) out.push(cur);
   return out;
-}
-
-type Ctx = { p: PptxGenJS; v: View; font: string; ink: string;
-  primary: string; accent: string; rtl: boolean };
-
-function masters(c: Ctx, paper: string, logo?: Logo): void {
-  const t = (name: string, x: number, y: number, w: number, h: number,
-    size: number, colour: string, bold = false) => ({ placeholder: {
-    options: { name, type: "body" as const, x, y, w, h, fontFace: c.font,
-      fontSize: size, color: colour, bold, align: c.rtl ? "right" as const
-        : "left" as const, valign: "top" as const, rtlMode: c.rtl },
-    text: "" } });
-  const bar = { rect: { x: c.rtl ? W - 0.5 : 0, y: 0, w: 0.5, h: H,
-    fill: { color: hex(c.primary) } } };
-  const img = logo ? [{ image: { x: c.rtl ? 0.5 : W - 2.5, y: 0.35, w: 2,
-    h: 2 * logo.h / logo.w, data: `image/png;base64,${logo.bytes
-      .toString("base64")}` } }] : [];
-  const bg = { color: hex(paper) };
-  const x = c.rtl ? 0.9 : 1.1, w = W - 2;
-  c.p.defineSlideMaster({ title: "TITLE", background: bg,
-    objects: [bar, ...img, t("title", x, 2.6, w, 1.4, 44, hex(c.primary),
-      true), t("sub", x, 4.2, w, 1, 24, hex(c.ink))] });
-  for (const n of ["TEXT", "LIST", "CONTACT"]) {
-    c.p.defineSlideMaster({ title: n, background: bg,
-      objects: [bar, ...img, t("title", x, 0.5, w - 2.4, 1, 32,
-        hex(c.primary), true), t("body", x, 1.8, w, 4.8, 20,
-        hex(c.ink))] });
-  }
 }
 
 const textOpts = (c: Ctx, name: string) => ({ placeholder: name,
@@ -67,23 +38,30 @@ function titleSlide(c: Ctx): void {
 }
 
 function bodySlides(c: Ctx): void {
-  for (const sec of sections(c.v)) {
+  const secs = sections(c.v), divide = secs.length >= 4;
+  secs.forEach((sec, n) => {
+    if (divide) {
+      const d = c.p.addSlide({ masterName: "SECTION" });
+      d.addText(String(n + 1).padStart(2, "0"), textOpts(c, "sub"));
+      d.addText(sec.title, textOpts(c, "title"));
+    }
     for (const b of sec.blocks) {
       const pages = b.k === "para" ? chunks(b.text).map((x) => [x])
         : b.k === "list" ? split(b.items)
           : split(b.rows.map(([k, v]) => `${k}: ${v}`));
       pages.forEach((lines, i) => {
-        const s = c.p.addSlide({ masterName: b.k === "rows" ? "CONTACT"
-          : b.k === "list" ? "LIST" : "TEXT" });
+        const master = b.k === "rows" ? "CONTACT" : b.k === "list" ? "LIST"
+          : "TEXT";
+        const s = c.p.addSlide({ masterName: master });
         s.addText(i === 0 ? sec.title : `${sec.title} (${i + 1})`,
           textOpts(c, "title"));
-        const bullets = b.k === "list";
+        if (b.k === "list") { cards(c, s, lines); return; }
         s.addText(lines.map((text) => ({ text, options: {
-          breakLine: true, bullet: bullets, rtlMode: c.rtl,
-          paraSpaceAfter: 8 } })), textOpts(c, "body"));
+          breakLine: true, rtlMode: c.rtl, paraSpaceAfter: 10 } })),
+        textOpts(c, "body"));
       });
     }
-  }
+  });
 }
 
 const split = (xs: string[]): string[][] => {
@@ -95,7 +73,7 @@ const split = (xs: string[]): string[][] => {
 };
 
 export async function deckPptx(id: Identity, v: View,
-  logo?: Logo): Promise<Buffer> {
+  _logo?: Logo, look: DeckLook = {}): Promise<Buffer> {
   const t = tokensOf(id);
   const p = new PptxGenJS();
   p.layout = "LAYOUT_WIDE";
@@ -105,9 +83,8 @@ export async function deckPptx(id: Identity, v: View,
   p.rtlMode = v.dir === "rtl";
   const font = family(v.dir === "rtl" ? t.body.arabic ?? t.body.latin
     : t.body.latin);
-  const c: Ctx = { p, v, font, ink: t.ink, primary: t.primary,
-    accent: t.accent, rtl: v.dir === "rtl" };
-  masters(c, t.paper, logo);
+  const c: Ctx = { p, v, font, t, rtl: v.dir === "rtl", look };
+  masters(c, id);
   titleSlide(c);
   bodySlides(c);
   return Buffer.from(await p.write({ outputType: "nodebuffer" }) as Buffer);

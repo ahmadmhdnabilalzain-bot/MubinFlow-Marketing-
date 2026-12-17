@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { marketingFlagId } from "@payroll/contract";
 import { marketingSwitches } from "../../../src/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { marketingFileVisualVerdict } from "../../../src/marketing";
+import { evidenceOf, visualVerdictOf } from "../floor-kit";
 import { CLIENT, PERIOD, docOf } from "./m2a-kit";
 import {
   PICTURE_KEY, VIDEO_KEY, onlyPieces, planned, w1Rig, type W1Rig,
@@ -71,6 +73,14 @@ describe("the expert decides, on the orchestrator's walk", () => {
     const r = await w1Rig();
     await planned(r);
     await arabicOff(r, await choose(r));
+    // LEDGER 4nt: the piece passed the floor beside the whole list.
+    (r.ports as any).visualEvidence = evidenceOf("post");
+    const filed = await marketingFileVisualVerdict({ store: r.ports.store,
+      now: () => "2026-12-17T09:00:00.000Z",
+      evidence: evidenceOf("post") }, visualVerdictOf({ client: CLIENT,
+      kind: "post", subject: PICTURE_KEY, version: "1", ours: 9,
+      evidence: evidenceOf("post") }));
+    expect(filed.ok).toBe(true);
     const w = await walkAll(r);
     const env = await status(r, "design-deliverable");
     expect(env?.status).toBe("released");

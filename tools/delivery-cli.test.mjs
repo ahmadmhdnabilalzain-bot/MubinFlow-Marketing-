@@ -9,7 +9,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { verdictFile } from './lib/floor-testkit.mjs';
+import {
+  evidenceFile, verdictFile, visualVerdictFile,
+} from './lib/floor-testkit.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools', 'visual-flow.mjs');
@@ -87,11 +89,16 @@ test('a failed live check is filed and keeps the launch refused', () => {
   fs.mkdirSync(pages);
   fs.writeFileSync(path.join(pages, 'index.html'), '<h1>Home</h1>');
   assert.match(run(['approve', order, '--version', '1']),
-    /REFUSED floor gate: v1 has no passing floor verdict/);
+    /REFUSED floor of the whole list: page \S+ v1 has no passing verdict/);
+  evidenceFile(tmp, ['page']);
   for (const v of [1, 2]) {
     assert.match(run(['floor', order, verdictFile(tmp, `f${v}.json`,
       { kind: 'page', subject: `v${v}`, ours: 8 })]),
     /RECORDED floor page v\d round 1: pass/);
+    assert.match(run(['visual-floor', order, visualVerdictFile(tmp,
+      `w${v}.json`, { kind: 'page', subject: 'C-0001-J001',
+        version: `v${v}`, ours: 9 })]),
+    /RECORDED visual floor page C-0001-J001 v\d: pass/);
   }
   assert.match(run(['approve', order, '--version', '1']),
     /RECORDED approval of version 1/);
