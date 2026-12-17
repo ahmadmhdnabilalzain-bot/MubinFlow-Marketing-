@@ -133,9 +133,18 @@ in `sources.md` in this folder (long lines).
 
 - Namecheap, A record: found (first link in `sources.md`).
 - Namecheap, CNAME: found (second link in `sources.md`).
-- du: not found. A du document says record changes go through the
-  Account Manager or business customer care (third link).
-- e& (Etisalat): not found. Its FAQ tells customers to ask their
-  domain provider (fourth link).
+- du: no self-service page found. A du document says record
+  changes go through the Account Manager or business customer care
+  (third link). It also offers managing the domain at GoDaddy, where
+  the GoDaddy guide applies.
+- e& (Etisalat): no official help page found. Third-party steps
+  (Datahash, unofficial, with its own screenshots; link in
+  `sources.md`): sign in to the domain dashboard, search for the
+  domain, click Manage, click Edit under DNS Manager, click "ADD MORE
+  CNAME". That page covers CNAME only. The A record steps are not
+  confirmed. The .ae registry FAQ lists A and CNAME procedures
+  (link in `sources.md`); its pages were not opened.
+- No screenshots were taken for du or e&: no account. Third-party
+  pictures are not copied into this repository.
 - Other registrars in the owner's accounts: none beyond Cloudflare
   and GoDaddy.
