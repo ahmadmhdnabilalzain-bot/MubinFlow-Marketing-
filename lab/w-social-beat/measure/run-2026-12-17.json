@@ -1,0 +1,100 @@
+{
+ "ran": "2026-12-17",
+ "packages": {
+  "twice-a-week": {
+   "pieces": 9,
+   "kinds": {
+    "reel": 2,
+    "motion": 2,
+    "carousel": 2,
+    "picture": 3
+   },
+   "languages": [
+    "en"
+   ],
+   "rivalsStudied": 5,
+   "postsStudied": 180,
+   "shotLines": 11,
+   "priceText": "from AED 2609.30",
+   "costAedMicros": 2609300107,
+   "seconds": 171,
+   "sample": [
+    {
+     "id": "twice-a-week-01-reel",
+     "hook": "Your bed decides tomorrow.",
+     "cover": "Is your bed hurting your mornings?"
+    },
+    {
+     "id": "twice-a-week-02-reel",
+     "hook": "Nappy change at 3am? Your changing table matters.",
+     "cover": "Is your changing table ready?"
+    }
+   ]
+  },
+  "four-a-week": {
+   "pieces": 17,
+   "kinds": {
+    "reel": 3,
+    "motion": 5,
+    "carousel": 4,
+    "picture": 5
+   },
+   "languages": [
+    "en"
+   ],
+   "rivalsStudied": 5,
+   "postsStudied": 180,
+   "shotLines": 15,
+   "priceText": "from AED 4959.38",
+   "costAedMicros": 4959375901,
+   "seconds": 258,
+   "sample": [
+    {
+     "id": "four-a-week-01-reel",
+     "hook": "Tired before breakfast? Check your bed.",
+     "cover": "Is your bed hurting your sleep?"
+    },
+    {
+     "id": "four-a-week-02-reel",
+     "hook": "Nappy time. Where, exactly?",
+     "cover": "The changing table checklist"
+    }
+   ]
+  },
+  "daily": {
+   "pieces": 30,
+   "kinds": {
+    "reel": 5,
+    "motion": 10,
+    "carousel": 7,
+    "picture": 8
+   },
+   "languages": [
+    "en"
+   ],
+   "rivalsStudied": 5,
+   "postsStudied": 180,
+   "shotLines": 27,
+   "priceText": "from AED 9021.84",
+   "costAedMicros": 9021836457,
+   "seconds": 400,
+   "sample": [
+    {
+     "id": "daily-01-reel",
+     "hook": "Your bed decides your tomorrow.",
+     "cover": "Your Bed Decides Tomorrow"
+    },
+    {
+     "id": "daily-02-reel",
+     "hook": "Still changing nappies bent over the bed? Your back deserves better.",
+     "cover": "Changing tables: save your back"
+    }
+   ]
+  }
+ },
+ "claude": {
+  "calls": 56,
+  "costUsd": 1.2863,
+  "model": "claude-sonnet-5-5"
+ }
+}
