@@ -30,24 +30,31 @@ export const MARKETING_BUILD_REVIEWER: string = BUILD?.reviewers[0]
 
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
-/** The refusal when a change may not be asked now, or null. */
+const unread = { code: "read-failed",
+  message: "the job's records could not be read: try again" };
+
+/** The refusal when a change may not be asked now, or null. A record
+ * that cannot be read refuses; nothing passes on a failed read. */
 export async function marketingAdjustmentRefusal(s: MarketingStoreOps,
   client: string, job: string, allowed = MARKETING_ADJUSTMENT_ROUNDS,
   paid = false):
   Promise<{ code: string; message: string } | null> {
   const docs = await s.list(client, "document", (d) => d.jobNumber === job
     && d.envelope.artifact === "website-build");
-  const built = docs.ok ? docs.records.reduce((m, d) =>
-    Math.max(m, d.record.envelope.version), 0) : 0;
+  if (!docs.ok) return unread;
+  const built = docs.records.reduce((m, d) =>
+    Math.max(m, d.record.envelope.version), 0);
   if (built === 0) return { code: "no-build",
     message: "there is no build to change yet" };
   const ap = await s.list(client, "job-approval",
     (x) => x.jobNumber === job && x.version === built);
-  if (ap.ok && ap.records.length > 0) return { code: "approved",
+  if (!ap.ok) return unread;
+  if (ap.records.length > 0) return { code: "approved",
     message: "the client has approved this version; no more changes" };
   const rounds = await s.list(client, "job-adjustment",
     (x) => x.jobNumber === job);
-  const all = rounds.ok ? rounds.records : [];
+  if (!rounds.ok) return unread;
+  const all = rounds.records;
   if (all.some((r) => !r.record.done)) return { code: "round-open",
     message: "the last change is not done yet" };
   const free = all.filter((r) => !r.record.paidBy).length;
@@ -63,7 +70,7 @@ export async function marketingFreeRoundsLeft(s: MarketingStoreOps,
   Promise<number> {
   const r = await s.list(client, "job-adjustment",
     (x) => x.jobNumber === job && !x.paidBy);
-  return Math.max(0, allowed - (r.ok ? r.records.length : 0));
+  return r.ok ? Math.max(0, allowed - r.records.length) : 0;
 }
 
 type K = { client: string; job: string; round: number };

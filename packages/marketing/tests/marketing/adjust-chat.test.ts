@@ -5,7 +5,8 @@
 // in each rule and show the matching test failing.
 import { describe, expect, it } from "vitest";
 import {
-  marketingChangeOrderOpen, marketingChangeOrderPaid,
+  marketingChangeOrderOpen, marketingChangeOrderOrderId,
+  marketingChangeOrderPaid, marketingAdjustmentRefusal,
   marketingChangeOrderQuote, marketingChangeOrderRound,
   marketingAdjustChat, marketingAdjustmentAsked, marketingAdjustmentMade,
   marketingAdjustmentReviewed, marketingFinalApproval, marketingMemoryStore,
@@ -291,11 +292,14 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
     expect(o.ok && o.n).toBe(1);
     return { w, k: { client: C, job: w.job, n: 1 } };
   }
-  const paidOrder = (net: number, state = "paid") => ({ id: "ord-1",
-    client: C, month: "2026-12", tier: "website", lines: [{ kind: "service",
+  const OID = marketingChangeOrderOrderId("C-0042-J001", 1);
+  const LATE = "2027-01-01T00:00:00.000Z";
+  const paidOrder = (net: number, state = "paid", at = LATE,
+    id = OID) => ({ id, client: C, month: "2026-12", tier: "website",
+    lines: [{ kind: "service",
       description: "Change", quantity: 1, unitFils: net, netFils: net }],
     netFils: net, vat: { rateBp: 0, amountFils: 0 }, grossFils: net,
-    creditFils: 0, state, notices: [], createdAt: "2026-12-16T08:00:00.000Z" });
+    creditFils: 0, state, notices: [], createdAt: at });
   it("unquoted and unpaid: no round opens", async () => {
     const { w, k } = await opened();
     const r = await marketingChangeOrderRound(w.env, k, me);
@@ -319,14 +323,14 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
       const price = q.ok ? q.priceFils : 0;
       await w.store.create(C, "signup-order", paidOrder(price,
         "awaiting-payment") as never);
-      expect((await marketingChangeOrderPaid(w.env, k, op, "ord-1")).ok)
+      expect((await marketingChangeOrderPaid(w.env, k, op, OID)).ok)
         .toBe(false);
       const w2 = await opened();
       const q2 = await marketingChangeOrderQuote(w2.w.env, w2.k, op,
         { rate: RATE, pieces: [PIECE] });
       expect(q2.ok).toBe(true);
       await w2.w.store.create(C, "signup-order", paidOrder(price + 1) as never);
-      expect((await marketingChangeOrderPaid(w2.w.env, w2.k, op, "ord-1"))
+      expect((await marketingChangeOrderPaid(w2.w.env, w2.k, op, OID))
         .ok).toBe(false);
     });
   it("paid at the quote: the round opens once, with its make step",
@@ -337,7 +341,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
       const mk = await w.store.create(C, "signup-order", paidOrder(q.ok
         ? q.priceFils : 0) as never);
       expect(mk.ok ? "" : mk.message).toBe("");
-      const pd = await marketingChangeOrderPaid(w.env, k, op, "ord-1");
+      const pd = await marketingChangeOrderPaid(w.env, k, op, OID);
       expect(pd.ok ? "" : pd.message).toBe("");
       const r = await marketingChangeOrderRound(w.env, k, me);
       expect(r.ok && r.round).toBe(1);
@@ -346,13 +350,71 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
       const again = await marketingChangeOrderRound(w.env, k, me);
       expect(!again.ok && again.code).toBe("unpaid");
     });
+  const quoted = async () => {
+    const { w, k } = await opened();
+    const q = await marketingChangeOrderQuote(w.env, k, op,
+      { rate: RATE, pieces: [PIECE] });
+    return { w, k, price: q.ok ? q.priceFils : 0 };
+  };
+  it("an order that does not name this change order cannot pay it",
+    async () => {
+      const { w, k, price } = await quoted();
+      await w.store.create(C, "signup-order", paidOrder(price, "paid",
+        LATE, "some-other-order") as never);
+      const r = await marketingChangeOrderPaid(w.env, k, op,
+        "some-other-order");
+      expect(!r.ok && r.message).toContain("does not name");
+    });
+  it("the order that paid for a job cannot pay a change order",
+    async () => {
+      const { w, k, price } = await quoted();
+      await w.store.create(C, "signup-order", paidOrder(price) as never);
+      const j2 = await marketingOpenJob(w.env, { client: C,
+        kind: "website", title: "Other", order: OID, by: op });
+      expect(j2.ok).toBe(true);
+      const r = await marketingChangeOrderPaid(w.env, k, op, OID);
+      expect(!r.ok && r.message).toContain("payment of a job");
+    });
+  it("an order made before the quote cannot pay it", async () => {
+    const { w, k, price } = await quoted();
+    await w.store.create(C, "signup-order", paidOrder(price, "paid",
+      "2026-01-01T00:00:00.000Z") as never);
+    const r = await marketingChangeOrderPaid(w.env, k, op, OID);
+    expect(!r.ok && r.message).toContain("before the quote");
+  });
+  it("a failed read refuses: the change orders, and the job's records",
+    async () => {
+      const { w, k, price } = await quoted();
+      await w.store.create(C, "signup-order", paidOrder(price) as never);
+      const bad = (coll: string) => ({ ...w.store,
+        transaction: (c: string, fn: (tx: never) => Promise<never>) =>
+          w.store.transaction(c, (tx) => fn({ ...tx,
+            list: (cn: string, cl: string, f?: never) => cl === coll
+              ? Promise.resolve({ ok: false, code: "x", message: "down" })
+              : tx.list(cn, cl as never, f) } as never) as never) });
+      const env = { ...w.env, store: bad("job-change-order") as never };
+      const r = await marketingChangeOrderPaid(env, k, op, OID);
+      expect(!r.ok && r.message).toContain("could not be read");
+      const down = { ...w.store, list: (cn: string, cl: string, f?: never) =>
+        cl === "job-approval" ? Promise.resolve({ ok: false, code: "x",
+          message: "down" }) : w.store.list(cn, cl as never, f) };
+      const no = await marketingAdjustmentRefusal(down as never, C, w.job);
+      expect(no?.code).toBe("read-failed");
+      const down2 = { ...w.store, list: (cn: string, cl: string,
+        f?: never) => cl === "job-adjustment" ? Promise.resolve({
+        ok: false, code: "x", message: "down" })
+        : w.store.list(cn, cl as never, f) };
+      const no2 = await marketingAdjustmentRefusal(down2 as never, C,
+        w.job);
+      expect(no2?.code).toBe("read-failed");
+    });
   it("a paid round does not use up the free one", async () => {
     const { w, k } = await opened();
     const q = await marketingChangeOrderQuote(w.env, k, op,
       { rate: RATE, pieces: [PIECE] });
     await w.store.create(C, "signup-order", paidOrder(q.ok
       ? q.priceFils : 0) as never);
-    await marketingChangeOrderPaid(w.env, k, op, "ord-1");
+    await marketingChangeOrderPaid(w.env, k, op, OID);
     await marketingChangeOrderRound(w.env, k, me);
     const kk = { client: C, job: w.job, round: 1 };
     await marketingAdjustmentMade(w.env, kk, maker, "done");

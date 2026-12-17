@@ -84,3 +84,15 @@ and `.../run-adjust.mts <out>`.
   unsupported by the pages). Its pictures are slots, not screenshots.
 - Spend: guide run USD 0.28, chat run USD 0.10 (Agent SDK costs; the
   help pages were read through tools/web.mjs, which is free).
+
+## Open (out of scope here)
+
+- The quote route and page for a change order, and who calls
+  `marketingChangeOrderQuote` (rate and pieces), are not built.
+- No web page or link for the client to pay a change order.
+- A sign-up order record has no field for a reference, so a change
+  order is tied to its payment by the order's id:
+  `marketingChangeOrderOrderId(job, n)` (`change-<job>-<n>`). The
+  order must also be unpaid-job-free (no job names it), made at or
+  after the quote, at the quoted price, and used once.
+- The make and review agents of a real change are not run live.

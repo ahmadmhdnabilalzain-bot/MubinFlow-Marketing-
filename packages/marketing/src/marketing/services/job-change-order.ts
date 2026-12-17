@@ -18,6 +18,11 @@ import { marketingAdjustmentAsked } from "./job-delivery";
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 type K = { client: string; job: string; n: number };
 
+/** The one order that pays change order `n` of a job: its id says so,
+ * since an order record carries no reference of its own. */
+export const marketingChangeOrderOrderId = (job: string, n: number) =>
+  `change-${job.toLowerCase()}-${n}`;
+
 /** Opens a change order for a request: waiting for its quote. */
 export function marketingChangeOrderOpen(env: MarketingJobEnv,
   by: MarketingJobBy, o: { client: string; job: string; request: string;
@@ -83,14 +88,27 @@ export function marketingChangeOrderQuote(env: MarketingJobEnv, k: K,
 export function marketingChangeOrderPaid(env: MarketingJobEnv, k: K,
   by: MarketingJobBy, orderId: string): A {
   return edit(env, k, by, "quoted", async (r, tx) => {
+    if (orderId !== marketingChangeOrderOrderId(k.job, k.n)) {
+      return "that order does not name this change order";
+    }
+    const jobs = await tx.list(k.client, "job");
+    if (!jobs.ok) return "the jobs could not be read";
+    if (jobs.records.some((j) => j.record.order === orderId)) {
+      return "that order is the payment of a job";
+    }
     const o = await tx.get(k.client, "signup-order", orderId);
-    if (!o.ok || o.record.state !== "paid") return "that order is not paid";
+    if (!o.ok) return "that order could not be read";
+    if (o.record.state !== "paid") return "that order is not paid";
     if (o.record.netFils !== r.priceFils) {
       return "the order is not at the quoted price";
     }
+    if (!r.quotedAt || o.record.createdAt < r.quotedAt) {
+      return "the order was made before the quote";
+    }
     const all = await tx.list(k.client, "job-change-order",
       (x) => x.order === orderId);
-    if (all.ok && all.records.length > 0) return "that order paid another";
+    if (!all.ok) return "the change orders could not be read";
+    if (all.records.length > 0) return "that order paid another";
     return { state: "paid" as const, order: orderId, paidAt: env.now() };
   }, `paid by order ${orderId}`);
 }
