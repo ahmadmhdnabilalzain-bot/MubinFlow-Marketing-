@@ -1,0 +1,194 @@
+{
+ "url": "https://horizonx.so/mockups/glass-tile-mockup",
+ "family": "mockups",
+ "slug": "glass-tile-mockup",
+ "status": 200,
+ "data": {
+  "title": "Glass Tile Mockup: 3D Mockup Generator | HorizonX",
+  "h1": [
+   "Glass Tile Mockup"
+  ],
+  "description": "Glass Tile Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Position X",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Object"
+   },
+   {
+    "label": "Position Y",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Object"
+   },
+   {
+    "label": "Turn",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Camera"
+   },
+   {
+    "label": "Tilt",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Camera"
+   },
+   {
+    "label": "Zoom",
+    "min": 0.5,
+    "max": 2,
+    "step": "0.01",
+    "value": "1",
+    "group": "Camera"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch mockup",
+    "options": [
+     "Phone Mockup",
+     "Phone in Hand Mockup",
+     "Phone Duo Mockup",
+     "Rock Phone Mockup",
+     "Duo Fold Mockup",
+     "Wide Fold Mockup",
+     "Tablet Mockup",
+     "Rock Tablet Mockup",
+     "Daylight Tablet Mockup",
+     "Slate Tablet Mockup",
+     "Laptop Mockup",
+     "Slim Laptop Mockup",
+     "Night Laptop Mockup",
+     "Rock Laptop Mockup",
+     "Desktop Display Mockup",
+     "Watch Mockup",
+     "Home Display Mockup",
+     "Smart Display Mockup",
+     "Mailer Box Mockup",
+     "Shipping Box Mockup",
+     "Open Box Mockup",
+     "Half-Open Box Mockup",
+     "Cube Box Mockup",
+     "Gable Box Mockup",
+     "Coffee Bean Bed Mockup",
+     "Cup Carrier Mockup",
+     "Coffee Bag Mockup",
+     "Chips Bag Mockup",
+     "Vial Mockup",
+     "Coffee Pouch Mockup",
+     "Lighter Mockup",
+     "Matchbox Mockup",
+     "Chopsticks Mockup",
+     "Credit Card Mockup",
+     "Dune Card Mockup",
+     "Business Card Mockup",
+     "Lanyard Mockup",
+     "ID Badge Mockup",
+     "Glass Tile Mockup",
+     "Cap Mockup",
+     "T-Shirt Mockup",
+     "Tote Bag Mockup",
+     "Signboard Mockup",
+     "Banner Mockup",
+     "Billboard Mockup",
+     "Conference Stage Mockup"
+    ],
+    "value": "glass-tile-mockup"
+   }
+  ],
+  "radios": {
+   "editor-view": [
+    "photo",
+    "front",
+    "side",
+    "close-up"
+   ]
+  },
+  "others": [],
+  "buttons": [
+   "Screens · 18",
+   "Packaging · 15",
+   "Brand & Print · 6",
+   "Apparel & Merch · 3",
+   "Outdoor & Events · 4",
+   "Export",
+   "Object",
+   "Camera",
+   "Lights",
+   "Logo",
+   "Glow",
+   "Hand",
+   "Effects",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Export"
+  ],
+  "stacks": [],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 28,
+  "headings": [],
+  "intro": "Glass Tile Mockup",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 17.78,
+  "hover": 0,
+  "click": 0,
+  "drag": 10.492,
+  "scroll": 10.309
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export mockup",
+   "The shot as you see it, as an image, a video or an embed.",
+   "Format",
+   "PNG",
+   "Image, lossless",
+   "JPG",
+   "Image, small file",
+   "MP4",
+   "Video, H.264",
+   "HTML",
+   "Interactive embed",
+   "Frame",
+   "Fill",
+   "9:16",
+   "4:5",
+   "1:1",
+   "16:9",
+   "The editor’s shape",
+   "Size",
+   "1× · 1152 × 1920",
+   "2× · 2304 × 3840",
+   "The tile's scene fills the whole frame, so the image always keeps its background.",
+   "Export PNG · 2304 × 3840"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:52:11.233Z"
+}

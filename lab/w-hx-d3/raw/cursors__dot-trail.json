@@ -1,0 +1,90 @@
+{
+ "url": "https://horizonx.so/cursors/dot-trail",
+ "family": "cursors",
+ "slug": "dot-trail",
+ "status": 200,
+ "data": {
+  "title": "Dot Chain cursor: Cursors by HorizonX",
+  "h1": [],
+  "description": "A signal dot replaces the arrow and leaves a dotted path behind it, measured as you go: ticks mark every 100 px and the tip reads the distance travelled.",
+  "appType": [
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [
+   {
+    "label": "Your AI agent",
+    "options": [
+     "Claude Code",
+     "Codex CLI",
+     "Cursor"
+    ],
+    "value": "claude"
+   },
+   {
+    "label": "Format for the prompt",
+    "options": [
+     "HTML",
+     "Svelte",
+     "React"
+    ],
+    "value": "html"
+   }
+  ],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Reset all",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "HTML",
+   "Svelte",
+   "React"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 12,
+  "headings": [],
+  "intro": "",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   454,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0.385,
+  "click": 0.458,
+  "drag": 0.305,
+  "scroll": 0.165
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the cursor",
+   "Get it as HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "Already have an account? Log in"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:46:50.133Z"
+}

@@ -1,0 +1,241 @@
+{
+ "url": "https://horizonx.so/tools/noir-deck",
+ "family": "tools",
+ "slug": "noir-deck",
+ "status": 200,
+ "data": {
+  "title": "Noir Deck: Interactive Gallery | HorizonX",
+  "h1": [
+   "Noir Deck"
+  ],
+  "description": "Noir Deck: A scroll-driven card deck on a plain white stage. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Card size",
+    "min": 40,
+    "max": 80,
+    "step": "0.5",
+    "value": "66",
+    "group": "7"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 12,
+    "step": "0.1",
+    "value": "2.8",
+    "group": "7"
+   },
+   {
+    "label": "Cards behind",
+    "min": 1,
+    "max": 3,
+    "step": "1",
+    "value": "2",
+    "group": "7"
+   },
+   {
+    "label": "Stack spacing",
+    "min": 0.4,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "7"
+   },
+   {
+    "label": "Throw time",
+    "min": 0.3,
+    "max": 1.4,
+    "step": "0.05",
+    "value": "0.65",
+    "group": "Motion"
+   },
+   {
+    "label": "Throw tilt",
+    "min": 0,
+    "max": 20,
+    "step": "0.5",
+    "value": "7",
+    "group": "Motion"
+   },
+   {
+    "label": "Scroll per card",
+    "min": 0.2,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "noir-deck"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Card faces. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Cards",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 28,
+  "audios": 0,
+  "svgs": 34,
+  "headings": [],
+  "intro": "Noir Deck",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0.012,
+  "click": 0.012,
+  "drag": 0.061,
+  "scroll": 9.943
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:41:15.859Z"
+}

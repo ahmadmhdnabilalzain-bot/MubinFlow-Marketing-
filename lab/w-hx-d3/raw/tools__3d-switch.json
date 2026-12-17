@@ -1,0 +1,313 @@
+{
+ "url": "https://horizonx.so/tools/3d-switch",
+ "family": "tools",
+ "slug": "3d-switch",
+ "status": 200,
+ "data": {
+  "title": "3D Switch: Interactive Switch | HorizonX",
+  "h1": [
+   "3D Switch"
+  ],
+  "description": "3D Switch: Tune the stage, capsule geometry, metallic thumb, shadows and motion of a 3D toggle switch, then export it as standalone HTML.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Width",
+    "min": 80,
+    "max": 320,
+    "step": "2",
+    "value": "120",
+    "group": "Switch"
+   },
+   {
+    "label": "Height",
+    "min": 40,
+    "max": 160,
+    "step": "2",
+    "value": "60",
+    "group": "Switch"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 80,
+    "step": "1",
+    "value": "30",
+    "group": "Switch"
+   },
+   {
+    "label": "Size",
+    "min": 24,
+    "max": 120,
+    "step": "2",
+    "value": "40",
+    "group": "Thumb"
+   },
+   {
+    "label": "Inset",
+    "min": 0,
+    "max": 40,
+    "step": "1",
+    "value": "10",
+    "group": "Thumb"
+   },
+   {
+    "label": "Shadow depth",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Depth"
+   },
+   {
+    "label": "Thumb extrusion",
+    "min": 0,
+    "max": 18,
+    "step": "1",
+    "value": "0",
+    "group": "Depth"
+   },
+   {
+    "label": "Border",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Depth"
+   },
+   {
+    "label": "Lift",
+    "min": 0,
+    "max": 8,
+    "step": "0.5",
+    "value": "0",
+    "group": "Motion"
+   },
+   {
+    "label": "Tilt",
+    "min": 0,
+    "max": 12,
+    "step": "0.5",
+    "value": "5",
+    "group": "Motion"
+   },
+   {
+    "label": "Perspective",
+    "min": 50,
+    "max": 400,
+    "step": "10",
+    "value": "100",
+    "group": "Motion"
+   },
+   {
+    "label": "Duration",
+    "min": 0,
+    "max": 1200,
+    "step": "20",
+    "value": "400",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "3d-switch"
+   }
+  ],
+  "radios": {
+   "editor-state": [
+    "off",
+    "on"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Track colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Off dark",
+    "value": "#757272"
+   },
+   {
+    "type": "color",
+    "label": "Off highlight",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Off tail",
+    "value": "#726f6f"
+   },
+   {
+    "type": "color",
+    "label": "On dark",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "On highlight",
+    "value": "#414141"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#171717"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Switch",
+   "Thumb",
+   "Depth",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "CSS"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 46,
+  "headings": [],
+  "intro": "3D Switch",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 7.471
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:28:12.482Z"
+}

@@ -1,0 +1,720 @@
+{
+ "url": "https://horizonx.so/tools/binary-dna-gallery",
+ "family": "tools",
+ "slug": "binary-dna-gallery",
+ "status": 200,
+ "data": {
+  "title": "Binary DNA Gallery: Interactive Gallery | HorizonX",
+  "h1": [
+   "Binary DNA Gallery"
+  ],
+  "description": "Binary DNA Gallery: An interactive 3D portfolio built in three.js. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Binary mutation speed",
+    "min": 0,
+    "max": 6,
+    "step": "0.05",
+    "value": "0.35",
+    "group": "Helix"
+   },
+   {
+    "label": "Scroll sensitivity",
+    "min": 0,
+    "max": 4,
+    "step": "0.05",
+    "value": "1.3",
+    "group": "Helix"
+   },
+   {
+    "label": "Rotation damping",
+    "min": 0.4,
+    "max": 8,
+    "step": "0.05",
+    "value": "5.6",
+    "group": "Helix"
+   },
+   {
+    "label": "Step between cards",
+    "min": 2,
+    "max": 6,
+    "step": "0.05",
+    "value": "2",
+    "group": "Card ring"
+   },
+   {
+    "label": "Orbit radius",
+    "min": 3.2,
+    "max": 9,
+    "step": "0.05",
+    "value": "5.55",
+    "group": "Card ring"
+   },
+   {
+    "label": "Travel per scroll",
+    "min": -1.5,
+    "max": 1.5,
+    "step": "0.01",
+    "value": "-0.42",
+    "group": "Card ring"
+   },
+   {
+    "label": "Liquid strength",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "0.1",
+    "group": "Hover"
+   },
+   {
+    "label": "Reach of the cursor",
+    "min": 0.1,
+    "max": 0.6,
+    "step": "0.01",
+    "value": "0.11",
+    "group": "Hover"
+   },
+   {
+    "label": "Swirl",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "Hover"
+   },
+   {
+    "label": "Space distortion",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "0.1",
+    "group": "Showroom"
+   },
+   {
+    "label": "Distortion radius",
+    "min": 0.1,
+    "max": 0.8,
+    "step": "0.01",
+    "value": "0.28",
+    "group": "Showroom"
+   },
+   {
+    "label": "Ripples",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "0.6",
+    "group": "Showroom"
+   },
+   {
+    "label": "Flight duration",
+    "min": 0.8,
+    "max": 4,
+    "step": "0.05",
+    "value": "2",
+    "group": "Flight"
+   },
+   {
+    "label": "Soft light veil",
+    "min": 0,
+    "max": 1.6,
+    "step": "0.05",
+    "value": "1.45",
+    "group": "Flight"
+   },
+   {
+    "label": "Text reveal speed",
+    "min": 0.3,
+    "max": 3,
+    "step": "0.05",
+    "value": "1.5",
+    "group": "Flight"
+   },
+   {
+    "label": "Bloom intensity",
+    "min": 0,
+    "max": 4,
+    "step": "0.05",
+    "value": "0.55",
+    "group": "Post"
+   },
+   {
+    "label": "Bloom threshold",
+    "min": 0,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.34",
+    "group": "Post"
+   },
+   {
+    "label": "Bloom smoothing",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.1",
+    "group": "Post"
+   },
+   {
+    "label": "Star count",
+    "min": 0,
+    "max": 220,
+    "step": "1",
+    "value": "220",
+    "group": "Sky"
+   },
+   {
+    "label": "Star brightness",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1.1",
+    "group": "Sky"
+   },
+   {
+    "label": "Twinkle",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.92",
+    "group": "Sky"
+   },
+   {
+    "label": "Shooting stars per minute",
+    "min": 0,
+    "max": 8,
+    "step": "0.1",
+    "value": "3",
+    "group": "Sky"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "binary-dna-gallery"
+   }
+  ],
+  "radios": {
+   "editor-ringLoop": [
+    "Endless loop",
+    "Stop at the ends"
+   ],
+   "editor-hoverPreset": [
+    "Custom",
+    "Liquid",
+    "Ripples",
+    "Lens",
+    "Vortex",
+    "Silk",
+    "Prism",
+    "Jelly"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Pictures (three per card: cover and two slides). They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Title 1",
+    "value": "Signal Bloom"
+   },
+   {
+    "type": "text",
+    "label": "Title 2",
+    "value": "Helix Atlas"
+   },
+   {
+    "type": "text",
+    "label": "Title 3",
+    "value": "Orbital Courier"
+   },
+   {
+    "type": "text",
+    "label": "Title 4",
+    "value": "Paper Cosmos"
+   },
+   {
+    "type": "text",
+    "label": "Title 5",
+    "value": "Night Compiler"
+   },
+   {
+    "type": "text",
+    "label": "Title 6",
+    "value": "Glass Choir"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 1",
+    "value": "Sound that grows visible"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 2",
+    "value": "A living map of genomic data"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 3",
+    "value": "Deliver parcels across a tiny galaxy"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 4",
+    "value": "A galaxy folded from paper"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 5",
+    "value": "A roguelike inside a terminal"
+   },
+   {
+    "type": "text",
+    "label": "Subtitle 6",
+    "value": "Mixed reality for a voice and a crowd"
+   },
+   {
+    "type": "text",
+    "label": "Categories 1",
+    "value": "INSTALLATIONS"
+   },
+   {
+    "type": "text",
+    "label": "Categories 2",
+    "value": "WEBSITES, VR / AR / AI"
+   },
+   {
+    "type": "text",
+    "label": "Categories 3",
+    "value": "GAMES, MULTIPLAYER"
+   },
+   {
+    "type": "text",
+    "label": "Categories 4",
+    "value": "INSTALLATIONS, WEBSITES"
+   },
+   {
+    "type": "text",
+    "label": "Categories 5",
+    "value": "GAMES"
+   },
+   {
+    "type": "text",
+    "label": "Categories 6",
+    "value": "VR / AR / AI"
+   },
+   {
+    "type": "text",
+    "label": "Year 1",
+    "value": "2025"
+   },
+   {
+    "type": "text",
+    "label": "Year 2",
+    "value": "2026"
+   },
+   {
+    "type": "text",
+    "label": "Year 3",
+    "value": "2025"
+   },
+   {
+    "type": "text",
+    "label": "Year 4",
+    "value": "2024"
+   },
+   {
+    "type": "text",
+    "label": "Year 5",
+    "value": "2023"
+   },
+   {
+    "type": "text",
+    "label": "Year 6",
+    "value": "2024"
+   },
+   {
+    "type": "text",
+    "label": "Client 1",
+    "value": "Resonance Festival"
+   },
+   {
+    "type": "text",
+    "label": "Client 2",
+    "value": "Atlas Institute"
+   },
+   {
+    "type": "text",
+    "label": "Client 3",
+    "value": "Nova Games"
+   },
+   {
+    "type": "text",
+    "label": "Client 4",
+    "value": "Lumen Museum"
+   },
+   {
+    "type": "text",
+    "label": "Client 5",
+    "value": "Indie Forge"
+   },
+   {
+    "type": "text",
+    "label": "Client 6",
+    "value": "Aria Collective"
+   },
+   {
+    "type": "text",
+    "label": "Role 1",
+    "value": "Direction and Code"
+   },
+   {
+    "type": "text",
+    "label": "Role 2",
+    "value": "Creative Technology"
+   },
+   {
+    "type": "text",
+    "label": "Role 3",
+    "value": "Lead Developer"
+   },
+   {
+    "type": "text",
+    "label": "Role 4",
+    "value": "Experience Design"
+   },
+   {
+    "type": "text",
+    "label": "Role 5",
+    "value": "Game Design"
+   },
+   {
+    "type": "text",
+    "label": "Role 6",
+    "value": "XR Producer"
+   },
+   {
+    "type": "text",
+    "label": "Description 1",
+    "value": "A 14 meter LED installation that transla"
+   },
+   {
+    "type": "text",
+    "label": "Description 2",
+    "value": "An explorable atlas that streams real se"
+   },
+   {
+    "type": "text",
+    "label": "Description 3",
+    "value": "A cozy multiplayer delivery game set bet"
+   },
+   {
+    "type": "text",
+    "label": "Description 4",
+    "value": "A web experience and gallery piece where"
+   },
+   {
+    "type": "text",
+    "label": "Description 5",
+    "value": "A turn based roguelike played entirely i"
+   },
+   {
+    "type": "text",
+    "label": "Description 6",
+    "value": "A headset performance where each audienc"
+   },
+   {
+    "type": "text",
+    "label": "Title",
+    "value": "BINARY GENOME"
+   },
+   {
+    "type": "text",
+    "label": "Tagline",
+    "value": "Interactive work encoded in ones and zer"
+   },
+   {
+    "type": "text",
+    "label": "Question",
+    "value": "WHAT ARE YOU LOOKING FOR?"
+   },
+   {
+    "type": "color",
+    "label": "Accent 1",
+    "value": "#ff5500"
+   },
+   {
+    "type": "color",
+    "label": "Accent 2",
+    "value": "#ff0088"
+   },
+   {
+    "type": "color",
+    "label": "Accent 3",
+    "value": "#5d00ff"
+   },
+   {
+    "type": "color",
+    "label": "Accent 4",
+    "value": "#00c3ff"
+   },
+   {
+    "type": "color",
+    "label": "Accent 5",
+    "value": "#00ff77"
+   },
+   {
+    "type": "color",
+    "label": "Accent 6",
+    "value": "#ff00b7"
+   },
+   {
+    "type": "color",
+    "label": "DNA color A",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "DNA color B",
+    "value": "#000000"
+   },
+   {
+    "type": "color",
+    "label": "Buttons and links",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Card title",
+    "value": "#f0f0f2"
+   },
+   {
+    "type": "color",
+    "label": "Card subtitle",
+    "value": "#d0d5ec"
+   },
+   {
+    "type": "color",
+    "label": "Card year",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Card glass tint",
+    "value": "#221b27"
+   },
+   {
+    "type": "color",
+    "label": "Showroom title",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Showroom categories",
+    "value": "#8b8d94"
+   },
+   {
+    "type": "color",
+    "label": "Showroom year, client and role",
+    "value": "#8b8f9c"
+   },
+   {
+    "type": "color",
+    "label": "Showroom description",
+    "value": "#b9bbc2"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#332e38"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Assets",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "Titles",
+   "Subtitles",
+   "Categories",
+   "Years",
+   "Clients",
+   "Roles",
+   "Descriptions",
+   "Interface",
+   "Accents",
+   "Helix",
+   "More helix controls 9",
+   "Card ring",
+   "More card ring controls 5",
+   "Hover",
+   "More hover controls 7",
+   "Showroom",
+   "More showroom controls 5",
+   "Flight",
+   "Post",
+   "More post controls 6",
+   "Sky",
+   "Colors",
+   "Stage",
+   "More stage controls 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 55,
+  "headings": [
+   "BINARY GENOME"
+  ],
+  "intro": "Binary DNA Gallery",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 6.116,
+  "hover": 10.052,
+  "click": 8.258,
+  "drag": 28.888,
+  "scroll": 0.018
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:29:21.816Z"
+}

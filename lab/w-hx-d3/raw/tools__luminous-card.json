@@ -1,0 +1,249 @@
+{
+ "url": "https://horizonx.so/tools/luminous-card",
+ "family": "tools",
+ "slug": "luminous-card",
+ "status": 200,
+ "data": {
+  "title": "Luminous Card: Interactive Cards | HorizonX",
+  "h1": [
+   "Luminous Card"
+  ],
+  "description": "Luminous Card: A card that lights from the inside. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Card width",
+    "min": 96,
+    "max": 520,
+    "step": "2",
+    "value": "320",
+    "group": "Card"
+   },
+   {
+    "label": "Card height",
+    "min": 120,
+    "max": 680,
+    "step": "2",
+    "value": "428",
+    "group": "Card"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "30",
+    "group": "Card"
+   },
+   {
+    "label": "Light intensity",
+    "min": 0,
+    "max": 100,
+    "step": "1",
+    "value": "70",
+    "group": "Light"
+   },
+   {
+    "label": "Transition",
+    "min": 0,
+    "max": 1600,
+    "step": "10",
+    "value": "400",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "luminous-card"
+   }
+  ],
+  "radios": {
+   "editor-activation": [
+    "hover",
+    "always"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Title",
+    "value": "Midnight Atlas"
+   },
+   {
+    "type": "text",
+    "label": "Description",
+    "value": "Every coastline redrawn by the tide that"
+   },
+   {
+    "type": "color",
+    "label": "Ink",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Surface",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#000000"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Card",
+   "More card controls 2",
+   "Light",
+   "Palette",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 49,
+  "headings": [],
+  "intro": "Luminous Card",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 8.002
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:40:35.725Z"
+}

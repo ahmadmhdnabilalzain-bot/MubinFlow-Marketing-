@@ -1,0 +1,233 @@
+{
+ "url": "https://horizonx.so/tools/gallery-depth",
+ "family": "tools",
+ "slug": "gallery-depth",
+ "status": 200,
+ "data": {
+  "title": "Gallery Depth: Interactive Gallery | HorizonX",
+  "h1": [
+   "Gallery Depth"
+  ],
+  "description": "Gallery Depth: Configure Gallery Depth in the live HorizonX editor, replace the image deck, tune its geometry and motion, then export production-ready…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Intensity",
+    "min": 0.2,
+    "max": 1.8,
+    "step": "0.05",
+    "value": "1",
+    "group": "Formation"
+   },
+   {
+    "label": "Stagger",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.15",
+    "group": "Formation"
+   },
+   {
+    "label": "Depth",
+    "min": 0,
+    "max": 3600,
+    "step": "50",
+    "value": "3000",
+    "group": "Formation"
+   },
+   {
+    "label": "Loop duration",
+    "min": 3,
+    "max": 18,
+    "step": "0.5",
+    "value": "7",
+    "group": "Playback"
+   },
+   {
+    "label": "Scroll range",
+    "min": 600,
+    "max": 3000,
+    "step": "50",
+    "value": "1250",
+    "group": "Playback"
+   },
+   {
+    "label": "Viewport height",
+    "min": 420,
+    "max": 760,
+    "step": "10",
+    "value": "620",
+    "group": "Stage"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "gallery-depth"
+   }
+  ],
+  "radios": {
+   "editor-autoPlay": [
+    "true",
+    "false"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Images. They fill the sample slots first, in order.",
+    "value": ""
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Assets",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "Formation",
+   "More formation controls 2",
+   "Playback",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 28,
+  "audios": 0,
+  "svgs": 34,
+  "headings": [],
+  "intro": "Gallery Depth",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0.269,
+  "hover": 10.315,
+  "click": 5.615,
+  "drag": 3.07,
+  "scroll": 9.766
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:32:07.049Z"
+}

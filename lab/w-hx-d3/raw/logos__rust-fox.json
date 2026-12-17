@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/rust-fox",
+ "family": "logos",
+ "slug": "rust-fox",
+ "status": 200,
+ "data": {
+  "title": "Rust Fox | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Rust Fox"
+  ],
+  "description": "An angular rust-coloured fox head built from sharp facets, sly and energetic.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#bc3804",
+   "#331800"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Rust Fox",
+  "tierSnippets": [
+   "d Colours #bc3804 #331800 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.531,
+  "hover": 7.19,
+  "click": 0.47,
+  "drag": 33.185,
+  "scroll": 0.647
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:50:27.758Z"
+}

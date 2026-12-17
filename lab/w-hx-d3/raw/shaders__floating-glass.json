@@ -1,0 +1,218 @@
+{
+ "url": "https://horizonx.so/shaders/floating-glass",
+ "family": "shaders",
+ "slug": "floating-glass",
+ "status": 200,
+ "data": {
+  "title": "Floating Glass: Animated Glass Shader Background | HorizonX",
+  "h1": [
+   "Floating Glass"
+  ],
+  "description": "Floating Glass: animated WebGL glass shader background. Floating silver glass folds with luminous curved edges, graphite cavities and finely frosted light.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Size",
+    "min": 0.6,
+    "max": 1.6,
+    "step": "0.01",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Glass curvature",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Glass contrast",
+    "min": 0.5,
+    "max": 1.8,
+    "step": "0.05",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Glow",
+    "min": 0.3,
+    "max": 1.8,
+    "step": "0.05",
+    "value": "1",
+    "group": "Look"
+   },
+   {
+    "label": "Speed",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.65",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch shader",
+    "options": [
+     "Dust Vortex",
+     "Pixel Beams",
+     "Melting Grains",
+     "Halftone Orbit",
+     "Radial Spectrum",
+     "Halo Drift",
+     "Iridescent Flow",
+     "Iridescent Petal",
+     "Floating Glass",
+     "Color Eclipse",
+     "Phosphor Flow",
+     "Stripe Gradient",
+     "Shader R",
+     "Gradient Dots",
+     "Abalone Nacre Shell",
+     "Chroma Phase Ribbons",
+     "Holographic Aurora Sheet",
+     "Prism Laser Foil",
+     "Rainbow Diffraction Grooves",
+     "Soap Film Interference",
+     "Spectral Caustic Weave",
+     "Alabaster Cyan Lagoon",
+     "Amethyst Slate Canopy",
+     "Bamboo Jade Canopy",
+     "Borealis Teal Dome",
+     "Burnished Bronze Silk",
+     "Cassini Sky Aquamarine",
+     "Celadon Sea Veil",
+     "Cerulean Cobalt Vermilion",
+     "Chartreuse Aqua Wave",
+     "Cinnabar Flame Silk",
+     "Citrine Gold Plume",
+     "Cobalt Solar Silk",
+     "Electric Emerald Vortex",
+     "Flamingo Coral Wave",
+     "Glacial Sapphire Silk",
+     "Hyperion Scarlet Silk",
+     "Jade Moss Silk",
+     "Kinetic Fuchsia Silk",
+     "Luminous Jade Silk",
+     "Magnetar Prussian Silk",
+     "Mirage Indigo Orchid",
+     "Opaline Violet Swell",
+     "Orion Citrine Silk",
+     "Pacific Turquoise Reef",
+     "Periwinkle Rose Cloud",
+     "Phosphor Cobalt Ribbon",
+     "Prism Pearl Canopy",
+     "Rose Sage Ribbon",
+     "Solar Cobalt Wave",
+     "Terracotta Flame Silk",
+     "Tourmaline Teal Aurora",
+     "Violet Iris Glass",
+     "Vortex Chartreuse Mist",
+     "Arctic Cerulean Aurora",
+     "Cobalt Electric Ribbon",
+     "Crimson Amaranth Vortex",
+     "Deep Cyan Lagoon",
+     "Magenta Rose Jet",
+     "Midnight Indigo Flare",
+     "Molten Gold Horizon",
+     "Porcelain Azure Swell",
+     "Prism Plum Champagne",
+     "Sakura Orchid Wave",
+     "Solstice Copper Dawn",
+     "Sunset Coral Swirl",
+     "Verdigris Mint Lagoon",
+     "Warm Amber Silk",
+     "Wisteria Mist Sunburst",
+     "Zephyr Cyan Vortex",
+     "Cobalt Magenta Prism",
+     "Deep Trench Dawn",
+     "Horizon Arc Cobalt",
+     "Horizon Sunset Arc",
+     "Indigo Floor Horizon",
+     "Magma Ridge Wave",
+     "Nordic Slate Wave",
+     "Orchid Limb Glow",
+     "Scarlet Satin Wave",
+     "Sunset Thermal Crown"
+    ],
+    "value": "floating-glass"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "color",
+    "label": "Silver",
+    "value": "#9d9d9d"
+   },
+   {
+    "type": "color",
+    "label": "Light",
+    "value": "#f3f3f3"
+   },
+   {
+    "type": "color",
+    "label": "Graphite",
+    "value": "#171717"
+   }
+  ],
+  "buttons": [
+   "Particles · 5",
+   "Gradients · 89",
+   "Lines · 19",
+   "Ripples · 1",
+   "Waves · 21",
+   "Light · 29",
+   "Dither & Print · 60",
+   "Glass & Metal · 27",
+   "Copy Prompt",
+   "MCP",
+   "Export MP4",
+   "Colors",
+   "Look",
+   "More look controls 1",
+   "Motion",
+   "More motion controls 1"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export MP4"
+  ],
+  "stacks": [
+   "MP4"
+  ],
+  "canvases": 1,
+  "videos": 9,
+  "audios": 0,
+  "svgs": 33,
+  "headings": [],
+  "intro": "Floating Glass",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0.97,
+  "hover": 3.882,
+  "click": 0.995,
+  "drag": 5.573,
+  "scroll": 0.165
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": []
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:05:19.961Z"
+}

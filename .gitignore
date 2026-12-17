@@ -67,3 +67,5 @@ lab/w-capture-fixes/v/
 # to the private references repository (LEDGER 4mg, 4nx); only the
 # sha256 list is committed.
 lab/w-hx-b/shots/
+# w-hx-d3 rival captures: private references repo only (4mg, 4nx)
+lab/w-hx-d3/shots/

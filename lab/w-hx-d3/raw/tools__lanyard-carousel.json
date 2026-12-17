@@ -1,0 +1,214 @@
+{
+ "url": "https://horizonx.so/tools/lanyard-carousel",
+ "family": "tools",
+ "slug": "lanyard-carousel",
+ "status": 200,
+ "data": {
+  "title": "Lanyard Carousel: Interactive Carousel | HorizonX",
+  "h1": [
+   "Lanyard Carousel"
+  ],
+  "description": "Lanyard Carousel: Six place cards hang from a sagging string by lanyards, with the current one large in the middle and the others shrinking to the sides.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Card size",
+    "min": 70,
+    "max": 120,
+    "step": "5",
+    "value": "95",
+    "group": "Solid"
+   },
+   {
+    "label": "Time per card",
+    "min": 1500,
+    "max": 8000,
+    "step": "100",
+    "value": "4800",
+    "group": "Motion"
+   },
+   {
+    "label": "Swing",
+    "min": 0,
+    "max": 200,
+    "step": "10",
+    "value": "100",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "lanyard-carousel"
+   }
+  ],
+  "radios": {
+   "editor-playback": [
+    "playing",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Pictures. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Accent",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Cards",
+   "Images",
+   "Solid",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 43,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Lanyard Carousel",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 27.246,
+  "hover": 1.819,
+  "click": 21.057,
+  "drag": 8.661,
+  "scroll": 33.63
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "No. 04",
+   "Black Veil",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:37:42.184Z"
+}

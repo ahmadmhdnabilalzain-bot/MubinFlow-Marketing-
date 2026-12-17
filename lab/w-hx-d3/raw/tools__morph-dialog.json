@@ -1,0 +1,319 @@
+{
+ "url": "https://horizonx.so/tools/morph-dialog",
+ "family": "tools",
+ "slug": "morph-dialog",
+ "status": 200,
+ "data": {
+  "title": "Morph Dialog: Interactive Modal | HorizonX",
+  "h1": [
+   "Morph Dialog"
+  ],
+  "description": "Morph Dialog: A modal that grows out of its trigger. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 30,
+    "max": 120,
+    "step": "1",
+    "value": "92",
+    "group": "Layout"
+   },
+   {
+    "label": "Card corners",
+    "min": 4,
+    "max": 28,
+    "step": "1",
+    "value": "14",
+    "group": "Shape"
+   },
+   {
+    "label": "Dialog corners",
+    "min": 12,
+    "max": 36,
+    "step": "1",
+    "value": "26",
+    "group": "Shape"
+   },
+   {
+    "label": "Dim",
+    "min": 0,
+    "max": 80,
+    "step": "1",
+    "value": "34",
+    "group": "Backdrop"
+   },
+   {
+    "label": "Blur",
+    "min": 0,
+    "max": 16,
+    "step": "1",
+    "value": "8",
+    "group": "Backdrop"
+   },
+   {
+    "label": "Spring bounce",
+    "min": 0,
+    "max": 0.4,
+    "step": "0.02",
+    "value": "0.16",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "morph-dialog"
+   }
+  ],
+  "radios": {
+   "editor-demo": [
+    "off",
+    "loop"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Eyebrow",
+    "value": "Autumn edit"
+   },
+   {
+    "type": "text",
+    "label": "Heading",
+    "value": "The quiet tailoring"
+   },
+   {
+    "type": "text",
+    "label": "Look 1 title",
+    "value": "Morning linen"
+   },
+   {
+    "type": "text",
+    "label": "Look 2 title",
+    "value": "Sand suit"
+   },
+   {
+    "type": "text",
+    "label": "Look 3 title",
+    "value": "Coat at dusk"
+   },
+   {
+    "type": "text",
+    "label": "Button",
+    "value": "Save look"
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · look 1 with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 02 · look 2 with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 03 · look 3 with a local file",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Dialog",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Text and button",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Secondary text",
+    "value": "#5f5f5f"
+   },
+   {
+    "type": "color",
+    "label": "Accent",
+    "value": "#e2553f"
+   },
+   {
+    "type": "color",
+    "label": "Backdrop",
+    "value": "#1b1512"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Look 01 Shirt and shades Morning linen",
+   "Look 02 Two piece Sand suit",
+   "Look 03 Outerwear Coat at dusk",
+   "Save look",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Assets",
+   "Image",
+   "Solid",
+   "Image",
+   "Solid",
+   "Image",
+   "Solid",
+   "Layout",
+   "Shape",
+   "Backdrop",
+   "Palette",
+   "Motion",
+   "Preview",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 60,
+  "headings": [
+   "The quiet tailoring"
+  ],
+  "intro": "Morph Dialog",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 6.348
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:40:49.402Z"
+}

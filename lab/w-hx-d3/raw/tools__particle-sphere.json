@@ -1,0 +1,229 @@
+{
+ "url": "https://horizonx.so/tools/particle-sphere",
+ "family": "tools",
+ "slug": "particle-sphere",
+ "status": 200,
+ "data": {
+  "title": "Particle Sphere: Interactive Pointer Effect | HorizonX",
+  "h1": [
+   "Particle Sphere"
+  ],
+  "description": "Particle Sphere: A Fibonacci sphere rendered as a point cloud that keeps turning until the pointer reaches it, then displaces where the cursor lands and…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Particles",
+    "min": 1000,
+    "max": 20000,
+    "step": "500",
+    "value": "10000",
+    "group": "Sphere"
+   },
+   {
+    "label": "Particle size",
+    "min": 1,
+    "max": 10,
+    "step": "1",
+    "value": "4",
+    "group": "Sphere"
+   },
+   {
+    "label": "Sphere scale",
+    "min": 1,
+    "max": 10,
+    "step": "1",
+    "value": "10",
+    "group": "Sphere"
+   },
+   {
+    "label": "Speed",
+    "min": 0,
+    "max": 30,
+    "step": "1",
+    "value": "20",
+    "group": "Motion"
+   },
+   {
+    "label": "Smoothing",
+    "min": 0,
+    "max": 10,
+    "step": "1",
+    "value": "7",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "particle-sphere"
+   }
+  ],
+  "radios": {
+   "editor-rotationDirection": [
+    "clockwise",
+    "anticlockwise"
+   ],
+   "editor-stopOnHover": [
+    "off",
+    "on"
+   ],
+   "editor-drag": [
+    "off",
+    "on"
+   ],
+   "editor-cursorOn": [
+    "off",
+    "on"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Sphere colour",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Sphere",
+   "Motion",
+   "Interaction",
+   "More interaction controls 4",
+   "Stage 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 45,
+  "audios": 0,
+  "svgs": 33,
+  "headings": [],
+  "intro": "Particle Sphere",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   322,
+   322
+  ],
+  "onLoad": 58.96,
+  "hover": 61.041,
+  "click": 61.212,
+  "drag": 57.703,
+  "scroll": 60.254
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:42:10.879Z"
+}

@@ -1,0 +1,262 @@
+{
+ "url": "https://horizonx.so/tools/flip-gallery",
+ "family": "tools",
+ "slug": "flip-gallery",
+ "status": 200,
+ "data": {
+  "title": "Flip Gallery: Interactive Gallery | HorizonX",
+  "h1": [
+   "Flip Gallery"
+  ],
+  "description": "Flip Gallery: A scroll-driven picture gallery, with nothing around the animation. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Grid size",
+    "min": 60,
+    "max": 100,
+    "step": "1",
+    "value": "84",
+    "group": "Grid"
+   },
+   {
+    "label": "Gap",
+    "min": 0,
+    "max": 4,
+    "step": "0.1",
+    "value": "1.6",
+    "group": "Grid"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 32,
+    "step": "1",
+    "value": "14",
+    "group": "Grid"
+   },
+   {
+    "label": "Centre picture",
+    "min": 50,
+    "max": 100,
+    "step": "1",
+    "value": "90",
+    "group": "Start"
+   },
+   {
+    "label": "Side pictures",
+    "min": 50,
+    "max": 100,
+    "step": "1",
+    "value": "78",
+    "group": "Start"
+   },
+   {
+    "label": "Side tilt",
+    "min": 0,
+    "max": 20,
+    "step": "0.5",
+    "value": "5",
+    "group": "Start"
+   },
+   {
+    "label": "Side drop",
+    "min": -30,
+    "max": 30,
+    "step": "1",
+    "value": "5",
+    "group": "Start"
+   },
+   {
+    "label": "Delay between pictures",
+    "min": 0,
+    "max": 0.25,
+    "step": "0.01",
+    "value": "0.08",
+    "group": "Motion"
+   },
+   {
+    "label": "Smoothing",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.8",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "flip-gallery"
+   }
+  ],
+  "radios": {
+   "editor-ease": [
+    "Smooth",
+    "Linear",
+    "Strong",
+    "Ease out"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Pictures. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Pictures",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "Grid",
+   "Start",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 28,
+  "audios": 0,
+  "svgs": 34,
+  "headings": [],
+  "intro": "Flip Gallery",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 2.148,
+  "hover": 12.335,
+  "click": 10.168,
+  "drag": 0.262,
+  "scroll": 10.724
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:31:27.340Z"
+}
