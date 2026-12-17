@@ -1,0 +1,16 @@
+{
+ "status": "held",
+ "why": "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the run ended as failed: model session: no Gemini relay is set (MARKETING_GEMINI_RELAY))",
+ "rounds": [
+  {
+   "round": 0,
+   "problems": [
+    "the writer gave no usable answer: Error: the run's failure budget of 2 is used; held (claude-creative-director: the run ended as failed: model session: no Gemini relay is set (MARKETING_GEMINI_RELAY))"
+   ],
+   "refused": [],
+   "costUsd": 0,
+   "checked": false
+  }
+ ],
+ "costUsd": 0
+}

@@ -167,8 +167,12 @@ export function marketingClaudeCouncilMember(
       if (a.phase === "bench" || a.phase === "distinct") return plain(c, a);
       const events: RunEvent[] = [];
       const { data, todo } = split(a.prompt);
+      // The seat's one session answers for every model an agent file
+      // names, so a Claude seat sitting as an agent whose file names
+      // a gemini-* model never reaches the Gemini relay (4mn, 4mo).
+      const seat = sit(c.model, a.signal, c.exe);
       const runner = createRunner({ root: c.root, clock: c.clock,
-        ids: c.ids, session: sit(c.model, a.signal, c.exe),
+        ids: c.ids, session: seat, gemini: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
           maxCostMicros: Math.round(askCeilingUsd(c, a.phase,

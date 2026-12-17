@@ -6751,3 +6751,77 @@ The owner's words are in
   swapped) goes back, however good it looks. Checked in code twice:
   the floor gate's judge names any reference ours re-skins, and a
   free layout fingerprint compares our page with every capture.
+
+- **4mu** (2026-12-17) Owner: "if the floor run can avoid gemini that
+  would be better". The floor guidelines are written by Claude Sonnet
+  and checked by Claude Opus (as 4mn); no Gemini call in that step.
+  This narrows 4mj's "creative director's agent, other family check"
+  for this step only.
+
+- **4mv** (2026-12-17) Owner: "i have 10 usd left in the balance which
+  i just recharged now and i want it to be enough till we finish the
+  whole website design", then: "that 10 usd is not for the code ...
+  thats not a technical matter". A business fact for the lead, not a
+  code rule: the lead plans the Google spend of the remaining website
+  design to fit USD 10 and shows it before each paid run. The budget
+  gate built for it was removed.
+
+- **4mw** (2026-12-17) Owner: "Treat these reference websites as the
+  minimum acceptable quality threshold (the floor, not the ceiling).
+  Analyze their layout, visual hierarchy, and polish as your
+  baseline, and generate a design that noticeably exceeds them in
+  aesthetics, usability, and originality". The floor gate's pass
+  moves from "not below the floor" to "noticeably above it": ours is
+  at least the best floor site shown on every point, and at least one
+  point (of ten) above the best on aesthetics, usability and
+  originality, each judged blind. The makers are told the same.
+
+- **4mx** (2026-12-17) Owner: "nothing i say stay in ledger only. it
+  has to be built in the code. this is a rule". Every owner entry in
+  this ledger is built into code: a test or check that fails when it
+  is broken, mapped in org/ledger-map/. A check in `npm run check`
+  fails on any entry with no map, on any rule graded other than
+  enforced that is not on the debt list, and on a debt list that
+  grows or passes its date. The debt list holds today's unbuilt rules
+  and only shrinks until it is empty.
+
+- **4my** (2026-12-17) Owner: "quotesdone technologies is a software
+  development company and "quotesdone" "mubinflow" "suno" are just
+  products of it". The company is described as a software development
+  company; QuotesDone, MubinFlow and Suno are its products. Any text
+  that names the seller (Stripe profile, invoices, the site's legal
+  lines) follows this.
+
+- **4mz** (2026-12-17) Owner: "stripe done" (the public description
+  now names the company as a software development company with its
+  products, 4my) and "with opus and sonnet cost i have no issues".
+  Claude seats may run within a cap that covers their worst case
+  without asking again; the floor run's cap is USD 15. Google spend
+  stays within the owner's USD 10 (4mv).
+
+- **4na** (2026-12-17) Owner: "through testing lest finish everything
+  with claude models. once app is live we will switch creative
+  director to neon", then "for image generations its fine to use nano
+  banana though". Until the app is live, every text seat is a Claude
+  model: the creative director sits on Claude Opus, and the council,
+  judges and checkers use Claude models (different models where a
+  second opinion is needed). No Gemini text call is made. Picture
+  generation may use Nano Banana. Going live switches the creative
+  director back to gemini-4-neon in one place.
+
+- **4nb** (2026-12-17) Owner: "actually even after testing. lets keep
+  it claude models only for the reasoning, judgement and logic". 4na
+  holds for good, not only until launch: every seat that reasons,
+  judges or decides is a Claude model, the creative director on
+  Claude Opus included, and there is no switch back to Neon. Google
+  models are used only to make pictures (Nano Banana) and films, and
+  as engines measured by ai-visibility work. This supersedes 4mk
+  (Neon creative director), 4mo and 4mp (Neon for SEO).
+
+- **4nc** (2026-12-17) Owner: "and i think in some areas we can even
+  use haiku when its a very simple mechanical task". Claude Haiku 5.5
+  may sit on a seat whose work is plainly mechanical (reformatting,
+  extracting fields, counting, filling a fixed template). It never
+  sits on a seat that reasons, judges, writes for the public or
+  decides. The mechanical seats are listed in code, and a test fails
+  when Haiku sits anywhere else.

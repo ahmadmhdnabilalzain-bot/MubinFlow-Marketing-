@@ -13,8 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/floor-guidelines.mjs');
 const FLOOR = 'skills/web-developer/library/floor';
-const MODEL = JSON.parse(fs.readFileSync(path.join(root,
-  'org/runtime.json'), 'utf8')).models['creative-director'];
+const MODEL = 'claude-sonnet-5-5';
 const POINTS = ['type', 'colour', 'layout', 'navigation', 'imagery',
   'motion', 'interaction', 'content', 'speed', 'phone'];
 
@@ -38,9 +37,9 @@ const draft = (p) => {
 const seat = (vendor, model, say) => ({ id: vendor, vendor, model,
   ask: async (a) => ({ text: say(a.prompt), costUsd: 0.25 }) });
 export const floorSeats = () => ({
-  writer: seat('google', ${JSON.stringify(MODEL)},
+  writer: seat('anthropic', ${JSON.stringify(MODEL)},
     (p) => JSON.stringify(draft(p))),
-  checker: seat('anthropic', 'claude-sonnet-5-5', (p) => JSON.stringify({
+  checker: seat('anthropic', 'claude-opus-5-5', (p) => JSON.stringify({
     verdicts: JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).guidelines
       .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' })) })) });
 `);

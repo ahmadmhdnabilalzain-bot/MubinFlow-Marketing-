@@ -1,0 +1,16 @@
+```json
+{"sectors":[{"sector":"food-drink","guidelines":[
+{"id":"fd-imagery-food-first","point":"imagery","sentence":"The first picture or film shows the food or drink itself, large, well lit and real, so a stranger sees what is served or poured before any text.","sites":["deltacafes.com","casamalka.com","thunderbuns.nl"],"check":"picture"},
+{"id":"fd-nav-order-always","point":"navigation","sentence":"An order, book or shop button is visible in the header at all times, on the phone too, and a second one sits on the hero.","sites":["thunderbuns.nl","casamalka.com"],"check":"page-capture"},
+{"id":"fd-content-where-when","point":"content","sentence":"Places or delivery areas, hours or delivery partners, and the menu or a price are on the home page or one tap away.","sites":["thunderbuns.nl","deltacafes.com"],"check":"page-capture"},
+{"id":"fd-content-place-finder","point":"content","sentence":"A place finder or map, with a count of places and a find-my-nearest box, appears for any business with more than one outlet or delivery area.","sites":["thunderbuns.nl"],"check":"page-capture"},
+{"id":"fd-content-trust-line","point":"content","sentence":"Each trust line, such as an award, years in trade, or a halal, allergen, ingredient or sourcing note, is stated once, plainly, and only where the client can back it.","sites":["thunderbuns.nl","deltacafes.com"],"check":"page-capture"},
+{"id":"fd-interact-age-gate","point":"interaction","sentence":"Any age gate for age-limited goods has two equal buttons and a responsible-use line, and nothing else on the page needs to load behind it.","sites":["casamalka.com"],"check":"page-capture"},
+{"id":"fd-content-product-facts","point":"content","sentence":"Size, strength where it applies, and tasting or ingredient notes are visible before the add-to-cart button, and add to cart is reachable in two taps from the home page.","sites":["casamalka.com"],"check":"page-capture"},
+{"id":"fd-content-serve-idea","point":"content","sentence":"A recipe or serve idea with ingredients and steps shows the product in use and leads back to the shop or order button.","sites":["casamalka.com"],"check":"page-capture"},
+{"id":"fd-layout-menu-cards","point":"layout","sentence":"Menu or product cards each carry one real photo, the same facts in the same order, and one single see-all button leads to the full menu.","sites":["thunderbuns.nl","deltacafes.com"],"check":"picture"},
+{"id":"fd-speed-hero-weight","point":"speed","sentence":"Each hero picture is under 400 KB per view and the whole home page is under 10 MB, with films loaded only after the first picture shows.","sites":["casamalka.com","deltacafes.com","thunderbuns.nl"],"check":"measure"}
+]}]}
+```
+
+Files opened: the client-brief artifact only (one page, which includes the food-drink study file). It named no other pack files, so I read none.

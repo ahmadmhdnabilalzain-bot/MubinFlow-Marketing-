@@ -1,0 +1,2291 @@
+[
+ {
+  "id": "1a",
+  "grade": "text only",
+  "unit": "U01",
+  "plan": [
+   "tools/check-briefs.mjs: fail a brief with no ROLE: WORKER line,",
+   "branch or report target; add to check:a. Rule 6 (20 sessions) has",
+   "moved on: 4bd, 4bz, 4dj, 4fn."
+  ],
+  "files": [
+   "tools/rules-u01.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "1b",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "Roster, hand-offs and flow are checked. 'Equal to a senior expert'",
+   "is judged only by hand-run evals: add a graded-eval floor",
+   "(packages/eval-run) to check:all."
+  ],
+  "files": [
+   "org/org.json",
+   "org/lifecycle/onboarding.json",
+   "tools/check-org.mjs",
+   "tools/lifecycle.test.mjs",
+   "tools/validate-pack.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3c",
+  "grade": "text only",
+  "unit": "U02",
+  "plan": [
+   "tools/check-public.mjs in check:a: scan tracked files for key",
+   "patterns and a hashed list of client names."
+  ],
+  "files": [
+   "tools/rules-u02.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3f",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "A missing role pack fails check-org, but a missing shared pack",
+   "passes validate-pack --all (exit 0, ABSENT). Same fix as 3e. The",
+   "count of eight is long out of date."
+  ],
+  "files": [
+   "org/packs.json",
+   "tools/validate-pack.mjs",
+   "tools/check-org.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3g",
+  "grade": "partial",
+  "unit": "U02",
+  "plan": [
+   "Checked: source records are complete and every [S#] resolves. Not",
+   "checked: that a limit, price or law statement has a citation or a",
+   "[judgment] tag. Add a lint for numbers with no tag."
+  ],
+  "files": [
+   "tools/lib/sources.mjs",
+   "tools/lib/citations.mjs",
+   "tools/validate-pack.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3j",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "Release data per agent is checked. 'Acting alone' sections sit in",
+   "61 pack files but no check requires one: add it to",
+   "tools/lib/structure.mjs."
+  ],
+  "files": [
+   "tools/check-org.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3k",
+  "grade": "text only",
+  "unit": "U02",
+  "plan": [
+   "Session behaviour; nothing in the repo can fail. Keep as text."
+  ],
+  "files": [
+   "tools/rules-u02.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3m",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "Enforced: sign-off and review fields, major strategy, KPI tree.",
+   "Text only: the five defined words and 'one home for each fact'.",
+   "Add a words check for the five terms."
+  ],
+  "files": [
+   "packages/engine/tests/marketing/major.test.ts",
+   "packages/engine/tests/marketing/kpi-tree.test.ts",
+   "packages/contract/tests/marketing-envelope.test.ts",
+   "tools/check-org.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "3n",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "No test reads the fixture table. Add a test that pack examples use",
+   "the figures in fixture-clients.md."
+  ],
+  "files": [
+   "tools/rules-u03.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4c",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Twelve kinds, ticked-and-linked and customer-content permission",
+   "are checked. 'Shoppable needs a linked catalogue' appears nowhere",
+   "in code: add it to EM scope.ts with a test."
+  ],
+  "files": [
+   "packages/contract/src/marketing-product-ids.ts",
+   "packages/engine/tests/marketing/scope.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts",
+   "packages/connect-linkedin/tests/publish.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4d",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Two budgets and the boosting cap are tested. 'The module never",
+   "holds boosting money' rests on absence: add a test that the",
+   "payments port refuses a charge for ad spend."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-product-billing.test.ts",
+   "packages/engine/tests/marketing/round2.test.ts",
+   "packages/engine/tests/marketing/proof-outward.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4e",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "The pack exists and validates. Nothing fails if it is detached",
+   "from the four named agents: assert it in org/packs.json tests."
+  ],
+  "files": [
+   "org/packs.json",
+   "tools/build-agents.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4i",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "A job above the supplied right size is refused, but",
+   "marketingRightSize has no caller: the agent supplies rightSize.",
+   "Compute it in toolhost-render-ledger and test the mismatch."
+  ],
+  "files": [
+   "packages/engine/src/marketing/right-size.ts",
+   "packages/engine/tests/marketing/right-size.test.ts",
+   "packages/contract/src/marketing-product-media.ts",
+   "packages/contract/tests/marketing-product-media.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4l",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "The connection record allows wayIn scheduling-platform, but no",
+   "adapter package exists and 'never for boosting' is untested. Build",
+   "the adapter or record that 4az made it a stopgap."
+  ],
+  "files": [
+   "packages/contract/src/marketing-product-connection.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4n",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Campaign building exists for Meta and Google. LinkedIn, TikTok and",
+   "Snapchat have read-only ads tests. Add write adapters or state the",
+   "limit."
+  ],
+  "files": [
+   "packages/connect-meta/tests/ads-hard.test.ts",
+   "packages/connect-google/tests/gads-build.test.ts",
+   "packages/connect-linkedin/tests/ads-read.test.ts",
+   "packages/connect-tiktok/tests/ads-read.test.ts",
+   "packages/contract/tests/marketing-tools.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4q",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "The document, its cadence and readers are enforced. 'Public",
+   "sources only, contacts no one' is text: see 4aw."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-art-competitor-watch.test.ts",
+   "org/lifecycle/strategy.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4s",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Score sheet is tested; packs need 8 scenarios, not the ten worked",
+   "decisions asked. Raise MIN_SCENARIOS or add a ten-decision check",
+   "for the media packs."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-taste-score-sheet.test.ts",
+   "tools/lib/evals.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4t",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "No check fails if a pack was never run or graded. Add",
+   "tools/check-assessed.mjs: a dated graded run per pack."
+  ],
+  "files": [
+   "packages/eval-run/package.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4v",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Retention days and kept copies are tested. The library screen by",
+   "month, platform and kind is absent: no 'library' in apps/web/src."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-product-kept.test.ts",
+   "packages/media-gen/tests/retain.test.ts",
+   "packages/contract/tests/marketing-product-ids.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4x",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Gate built, runs pending: a release is refused until each of the",
+   "six practical tests (lab/practical-tests/manifest.json) has a",
+   "dated run file. No run has been made yet."
+  ],
+  "files": [
+   "packages/contract/src/marketing-art-review-decision-release.ts",
+   "packages/contract/tests/marketing-art-review-decision.test.ts",
+   "tools/lib/practical-tests.mjs",
+   "tools/practical-tests.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ae",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "settle.test.ts holds a finish check (finishGaps) that fails a",
+   "piece without blurSamples 2+ or a camera focus and aperture. It",
+   "lives in the test only: no src gate runs it before a render, ..."
+  ],
+  "files": [
+   "packages/studio/tests/core/settle.test.ts",
+   "packages/studio/tests/families/finish/optics.test.ts",
+   "packages/studio/tests/families/finish/grade.test.ts",
+   "packages/edit/tests/blender.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4af",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "Same fix as 3c: a public-safety scan in check:a."
+  ],
+  "files": [
+   "tools/rules-u03.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ag",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "Lead behaviour (frames looked at, 'not judged'). Viewer holds",
+   "cover the product side (4u)."
+  ],
+  "files": [
+   "tools/rules-u03.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ah",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "The generated studio catalogue is checked (gen:chks). Family",
+   "folders, order of work and the no-PR line are process; the no-PR",
+   "line is replaced by 4bb."
+  ],
+  "files": [
+   "tools/gen-studio.test.mjs",
+   "package.json",
+   "tools/build-agents.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4aj",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Skills come in by data and the run is audited. 'The lead touches",
+   "none of it' is text: stamp hand edits in the run record."
+  ],
+  "files": [
+   "packages/runner/tests/packs.test.ts",
+   "org/external-skills.json",
+   "tools/check-external-skills.mjs",
+   "packages/marketing/tests/marketing/audit-tamper.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4aq",
+  "grade": "text only",
+  "unit": "U04",
+  "plan": [
+   "Nothing fails if n8n or a like tool is added: add a deny list of",
+   "workflow tools to a package.json check."
+  ],
+  "files": [
+   "tools/rules-u04.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ar",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Setting, call record and the dated-record check are tested",
+   "(tools/media-proofs.test.mjs). Open: only the picture kind has a",
+   "record, by the blind model reader; the bake-off by native ..."
+  ],
+  "files": [
+   "packages/media-gen/tests/settings.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts",
+   "packages/reader-panel/tests/blind.test.ts",
+   "tools/media-proofs.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4aw",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "Papers and licences are read. 'No tool that breaks a platform's",
+   "terms' is text: add a deny test for platform scrapers."
+  ],
+  "files": [
+   "packages/intake-reader/tests/read.test.ts",
+   "packages/marketing/tests/marketing/services/intake-licence.test.ts",
+   "packages/ig-study/tests/study-limit.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bb",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "CI runs on every pull request. The 'no client names, figures or",
+   "secrets' half is text only (see 3c)."
+  ],
+  "files": [
+   ".github/workflows/check.yml"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bc",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Five accounts per leaf are checked. 'Never a sector' is not: add a",
+   "test that no category id is a bare sector."
+  ],
+  "files": [
+   "tools/rivals.test.mjs",
+   "tools/lib/rivals.mjs",
+   "packages/field-library/tests/library.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bd",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Parts are built and tested. Whether each phase proof exists lives",
+   "only in HANDOVER.md: add a phase-proof record check."
+  ],
+  "files": [
+   "packages/media-gen/tests/higgsfield.test.ts",
+   "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bj",
+  "grade": "text only",
+  "unit": "U04",
+  "plan": [
+   "Process. The client-name half needs the scan in 3c."
+  ],
+  "files": [
+   "tools/rules-u04.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bk",
+  "grade": "text only",
+  "unit": "U04",
+  "plan": [
+   "Process; nothing in code can fail."
+  ],
+  "files": [
+   "tools/rules-u04.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bu",
+  "grade": "partial",
+  "unit": "U05",
+  "plan": [
+   "Apify is gone and ScrapeCreators is tested. Nothing blocks its",
+   "return: add Apify to a dependency deny check."
+  ],
+  "files": [
+   "packages/public-provider/tests/provider.test.ts",
+   "packages/public-provider/src/endpoints.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bv",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Engine paths and the per-type proof-file check",
+   "(tools/media-proofs.test.mjs) are tested. Open: none of the four",
+   "film types has a proof file; each needs a paid film."
+  ],
+  "files": [
+   "packages/edit/tests/blender.test.ts",
+   "packages/edit-remote/tests/remote.test.ts",
+   "packages/media-studio/tests/shot-runpod.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bw",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "No .claude/settings.json exists. Add a PreToolUse hook that blocks",
+   "lead edits outside LEDGER, HANDOVER and briefs."
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bx",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "The six packs exist and validate. Nothing ties a provider adapter",
+   "to a pack: test that each adapter has one."
+  ],
+  "files": [
+   "org/packs.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4by",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Matrix shape is tested. Whether the gaps closed is judged by hand:",
+   "link each row to an eval."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cc",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "28 bars for 31 agents: film-producer, logo-designer and",
+   "business-kit-designer have none. Add a test that every org agent",
+   "has docs/assessment/bars/<id>.md."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cg",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "Corrections can be filed, but nothing stops client work before the",
+   "build ends. Add a run-start gate on an owner-site flag."
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/lesson-loop.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ci",
+  "grade": "partial",
+  "unit": "U05",
+  "plan": [
+   "9, 17 and 30 posts are tested in package-plan. The product record",
+   "takes any tier text (text 1 to 40). Make tier an enum of three."
+  ],
+  "files": [
+   "packages/package-plan/tests/plan.test.ts",
+   "packages/social-chain/tests/make.test.ts",
+   "packages/contract/src/marketing-product-signup.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cm",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "lint judge rubrics"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cn",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "test-client allow-list"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4co",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "none (lead conduct)"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cp",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "test taste pack is cited"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cq",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "launch switch tied to routes"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cr",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "check report per post"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cs",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "pin line in a test"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ct",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "check reports exist"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cv",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "check field coverage"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cy",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "proof spend ceiling"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cz",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "see 4cq"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dd",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "course-material leak check"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dg",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "check tool to package map"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4di",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "see 4cq"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dm",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/landed-g1.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dp",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dq",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/landed-copywriter.test.mjs",
+   "tools/landed-creative-director.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4dr",
+  "grade": "partial",
+  "unit": "U06",
+  "plan": [
+   "test standing rhythm"
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/mt1-meeting.test.ts",
+   "packages/marketing/tests/marketing/services/p19-consult.test.ts",
+   "packages/marketing/tests/marketing/services/rounds-meter.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ed",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "check no images in library"
+  ],
+  "files": [
+   "skills/business-kit-designer/library"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ee",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "see 4ed"
+  ],
+  "files": [
+   "skills/business-kit-designer/library"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4eg",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "packages/package-plan/tests/live.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4eh",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ei",
+  "grade": "text only",
+  "unit": "U06",
+  "plan": [
+   "brand-change approval gate"
+  ],
+  "files": [
+   "tools/rules-u06.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ej",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "test app wordmark"
+  ],
+  "files": [
+   "packages/vector-kit/tests/wordmark.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ek",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ef-c",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "host deny list test"
+  ],
+  "files": [
+   "packages/web-read/tests/read.test.ts",
+   "org/external-deny.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4el",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "Wire siteCheckProblems into the website-launch gate"
+  ],
+  "files": [
+   "tools/site-bar-check.test.mjs",
+   "packages/site-check/src/bar/index.mjs",
+   "tools/site-bar-check-page.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4em",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4en",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "matrix gate on service"
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4eo",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "see 4en"
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4et",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "see 4ef-c"
+  ],
+  "files": [
+   "packages/web-capture/tests/capture.test.ts",
+   "packages/web-read/tests/read.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4eu",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "see 4cq"
+  ],
+  "files": [
+   "packages/media-gen/tests/first-shot.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ev",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/check-external-skills.test.mjs",
+   "org/external-deny.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ex",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "test each agent has a paper"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ez",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "wire chain into host"
+  ],
+  "files": [
+   "packages/social-chain/tests/chain.test.ts",
+   "packages/social-chain/tests/stops.test.ts",
+   "packages/e2e-agency/tests/agency.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fc",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fd",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fe",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/landed-fix-0.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fg",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fh",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fi",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fk",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fl",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fn",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fo",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fq",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "repo-wide UAE-only check"
+  ],
+  "files": [
+   "tools/landed-g4.test.mjs",
+   "tools/landed-h5.test.mjs",
+   "tools/landed-blender-b3.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fr",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fs",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "see 4ft"
+  ],
+  "files": [
+   "apps/web/src/app/client",
+   "apps/web/src/app/operator",
+   "apps/web/src/app/sign-up"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ft",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "wire stage final and the 5 day and 24 h revision times"
+  ],
+  "files": [
+   "apps/web/tests/sign-in-code.test.ts",
+   "apps/web/tests/auth.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "packages/marketing/tests/marketing/services/release-silence.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fv",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fx",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Spec-cost call by call, proved; engine quote not wired (open)"
+  ],
+  "files": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/engine/tests/marketing/cost-parts.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fy",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "recorded intake eval"
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fz",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "test media source field"
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ga",
+  "grade": "missing",
+  "unit": "U08",
+  "plan": [
+   "build creator sign-up"
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gb",
+  "grade": "missing",
+  "unit": "U09",
+  "plan": [
+   "build UGC chat and clocks"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gc",
+  "grade": "missing",
+  "unit": "U08",
+  "plan": [
+   "build shooter sign-up"
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gd",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "test approvals resolve"
+  ],
+  "files": [
+   "packages/e2e-agency/tests/agency.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ge",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "brief model linter"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gh",
+  "grade": "text only",
+  "unit": "U01",
+  "plan": [
+   "test no licence refusal"
+  ],
+  "files": [
+   "tools/build-agents.test.mjs",
+   "packages/marketing/tests/marketing/services/intake-licence.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gi",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "stale-phrase test on skills"
+  ],
+  "files": [
+   "tools/build-agents.test.mjs",
+   "tools/landed-quality-reviewer.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gj",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "add UGC service"
+  ],
+  "files": [
+   "org/services.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gk",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "see 4gj"
+  ],
+  "files": [
+   "tools/build-agents.test.mjs",
+   "org/services.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gl",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "build content zip export"
+  ],
+  "files": [
+   "tools/build-agents.test.mjs",
+   "apps/web/tests/connect.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gm",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "pin one-click in packs"
+  ],
+  "files": [
+   "apps/web/tests/connect.test.ts",
+   "tools/build-agents.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gn",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "see 4go"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4go",
+  "grade": "missing",
+  "unit": "U09",
+  "plan": [
+   "build connect-zernio"
+  ],
+  "files": [
+   "tools/landed-t1.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gq",
+  "grade": "partial",
+  "unit": "U09",
+  "plan": [
+   "test posting-only scope"
+  ],
+  "files": [
+   "tools/landed-scheduling-bundles.test.mjs",
+   "tools/landed-t1.test.mjs",
+   "packages/piece-post/tests/post.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gr",
+  "grade": "conflict",
+  "unit": "U09",
+  "plan": [
+   "repin to 4hq price"
+  ],
+  "files": [
+   "tools/landed-scheduling-bundles.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gs",
+  "grade": "partial",
+  "unit": "U09",
+  "plan": [
+   "check evals for practicals"
+  ],
+  "files": [
+   "tools/landed-web-w4.test.mjs",
+   "tools/landed-web-w5.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gt",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Gate \"built\" rows on a dated run file in Backed by"
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs",
+   "tools/landed-blender-mastery.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gw",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "validate-pack: fail a pack line naming a session skill"
+  ],
+  "files": [
+   "tools/check-external-skills.mjs",
+   "org/external-deny.json",
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gx",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "validate-pack: techniques need fits and misfit lines"
+  ],
+  "files": [
+   "tools/landed-f3.test.mjs",
+   "tools/landed-f1.test.mjs",
+   "tools/landed-blender-mastery.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hb",
+  "grade": "partial",
+  "unit": "U09",
+  "plan": [
+   "Add a QR-without-number test; check organic posts too"
+  ],
+  "files": [
+   "skills/ppc-specialist/scripts/platform-flag.mjs",
+   "skills/ppc-specialist/scripts/check-meta-build.test.mjs",
+   "org/release-policy/never.json",
+   "packages/engine/src/marketing/flags-routes.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4he",
+  "grade": "text only",
+  "unit": "U04",
+  "plan": [
+   "Add proposal prerequisites to org/lifecycle and test them"
+  ],
+  "files": [
+   "tools/rivals.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hf",
+  "grade": "conflict",
+  "unit": "U01",
+  "plan": [
+   "Owner to confirm whether 4hf still stands; record it"
+  ],
+  "files": [
+   "org/lifecycle/production.json",
+   "packages/engine/src/marketing/points.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hg",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "check-org: Opus set = six agents (tools/runtime-models.test.mjs)"
+  ],
+  "files": [
+   "org/runtime.json",
+   "tools/lib/completeness.mjs",
+   "packages/spec-cost/tests/spec-cost.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hl",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Build the ten studies; allow per-emirate rows for legal"
+  ],
+  "files": [
+   "tools/rivals.test.mjs",
+   "tools/lib/rivals.mjs",
+   "org/category-rivals.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hn",
+  "grade": "partial",
+  "unit": "U09",
+  "plan": [
+   "Store the monthly figure at intake; refuse spend above it"
+  ],
+  "files": [
+   "packages/contract/src/marketing-art-service-plan.ts",
+   "packages/engine/src/marketing/spend-watch.ts",
+   "org/release-policy/never.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hr",
+  "grade": "partial",
+  "unit": "U09",
+  "plan": [
+   "Add the webhook handler, loop guard and a timing test"
+  ],
+  "files": [
+   "packages/connect-meta/src/dm-ops.ts",
+   "org/release-policy/never.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ht",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "Logo package steps as artifacts in org/ with a test"
+  ],
+  "files": [
+   "tools/lib/build-role.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hu",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "Same fix as 4ht"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hv",
+  "grade": "text only",
+  "unit": "U10",
+  "plan": [
+   "Same fix as 4ht"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hw",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "validate-pack: need a client-must-give list"
+  ],
+  "files": [
+   "tools/lib/build-role.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ic",
+  "grade": "text only",
+  "unit": "U10",
+  "plan": [
+   "None"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4iq",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "Wire buildGateProblems into the website-build gate"
+  ],
+  "files": [
+   "tools/site-bar-check.test.mjs",
+   "packages/site-check/src/bar/index.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ja",
+  "grade": "partial",
+  "unit": "U10",
+  "plan": [
+   "build-agents test: every item id appears in the agent file"
+  ],
+  "files": [
+   "org/role-notes.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4jd",
+  "grade": "partial",
+  "unit": "U10",
+  "plan": [
+   "None"
+  ],
+  "files": [
+   "engines/gpu-studio/test_handler.py",
+   "engines/gpu-studio/test_studio_jobs.py"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4je",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "check-org: tools named in packs must exist in agent tools"
+  ],
+  "files": [
+   "tools/build-agents.test.mjs",
+   "packages/runner/tests/runner.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4jn",
+  "grade": "partial",
+  "unit": "U10",
+  "plan": [
+   "Link rules from judging packs (outside U25)"
+  ],
+  "files": [
+   "tools/site-rounds.test.mjs: manual rule to heading"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ke",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "The lead flow tool refuses a website job with no job folder"
+  ],
+  "files": [
+   "tools/website-flow.test.mjs",
+   "org/step-record.json",
+   "org/services.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kg",
+  "grade": "text only",
+  "unit": "U10",
+  "plan": [
+   "Check: each landed-* test names a lab/ run file that exists"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kl",
+  "grade": "partial",
+  "unit": "U10",
+  "plan": [
+   "Open: contact, terms, privacy pages (4ky job); todo test"
+  ],
+  "files": [
+   "site-v2/tests/site.test.mjs",
+   "test: 4kl: copy has no AI, in either language",
+   "test: 4kl: footer links lead to built pages",
+   "test: 4kl: after the build, every internal link has a built file"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ku",
+  "grade": "missing",
+  "unit": "U10",
+  "plan": [
+   "Add concept-pictures artifact; refuse under five"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kv",
+  "grade": "missing",
+  "unit": "U10",
+  "plan": [
+   "Add a preview maker (visible + hidden mark) with tests"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kx",
+  "grade": "missing",
+  "unit": "U10",
+  "plan": [
+   "Add a concept fit gate to the flow; test it refuses a misfit"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ky",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "Build client zero and refuse concepts without a job"
+  ],
+  "files": [
+   "org/lifecycle/production.json",
+   "tools/website-flow.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kz",
+  "grade": "missing",
+  "unit": "U10",
+  "plan": [
+   "Add the five-approved gate to the flow and a test"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4la",
+  "grade": "missing",
+  "unit": "U10",
+  "plan": [
+   "Build the metered gateway; refuse calls with no job"
+  ],
+  "files": [
+   "tools/rules-u10.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lb",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "Rejected concept to lesson candidate, with a test"
+  ],
+  "files": [
+   "tools/lessons-export.mjs",
+   "tools/lessons-export.test.mjs",
+   "packages/contract/src/marketing-lesson.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lc",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "map and debt are tested; add a test that no brief skips the flow"
+  ],
+  "files": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ld",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "test the owner-go gate for our site and the director-final gate"
+  ],
+  "files": [
+   "packages/contract/tests/marketing-art-website-concept.test.ts",
+   "packages/marketing/tests/marketing/services/lesson-concept.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4le",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test that no gate scripts what an agent says or asks"
+  ],
+  "files": [
+   "tools/flow-gates.test.mjs",
+   "tools/lifecycle-order.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lf",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "assert account-manager and client-onboarding run the top model"
+  ],
+  "files": [
+   "tools/runtime-models.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lh",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "a check that blocks Zernio and Meta spend before phase 4"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4li",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "a usage-gateway test of the 3 USD cap and the owner-go gate"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lj",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "test a concept is a whole-page design, not a hero scene"
+  ],
+  "files": [
+   "tools/concept-breadth.test.mjs",
+   "packages/contract/tests/marketing-art-website-concept.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lk",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "bench test that concepts beat a plain chat draft"
+  ],
+  "files": [
+   "tools/concept-bench.test.mjs",
+   "tools/concept-breadth.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ll",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "test the order: concepts before creative direction is signed"
+  ],
+  "files": [
+   "tools/website-flow.test.mjs",
+   "tools/concept-breadth.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lm",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "one end-to-end order test covering every step of both cases"
+  ],
+  "files": [
+   "tools/visual-flow-intake.test.mjs",
+   "tools/order-wiring.test.mjs",
+   "tools/council-flow.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ln",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "live run proving each agent on the path reads its own pack"
+  ],
+  "files": [
+   "tools/flow-map.test.mjs",
+   "tools/flow-rows.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lo",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "Payment before website-build is another unit"
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/job-launch.test.ts",
+   "packages/site-deploy/tests/connect.test.ts",
+   "packages/site-deploy/tests/godaddy.test.ts",
+   "packages/site-deploy/tests/live.test.ts",
+   "tools/host-deploy.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lp",
+  "grade": "partial",
+  "unit": "U01",
+  "plan": [
+   "assert every council member lists the shared website pack"
+  ],
+  "files": [
+   "tools/website-guide-roles.test.mjs",
+   "tools/build-agents.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lq",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test no scripted question list exists in intake code"
+  ],
+  "files": [
+   "packages/runner/tests/intake-agents.test.ts",
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lr",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "lead conduct: a wrapper that logs branch deletes with a reason"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ls",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test the upgrade and new question sets differ"
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lu",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test an existing brand is never changed by any step"
+  ],
+  "files": [
+   "tools/brand-source.test.mjs",
+   "packages/engine/tests/marketing/gates-brand-source.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lv",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test every chart requirement names a file that holds it"
+  ],
+  "files": [
+   "tools/flow-map.test.mjs",
+   "tools/flow-rows.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lw",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "test that no per-website budget field exists in code"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lx",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test the chart shows each branch of both splits"
+  ],
+  "files": [
+   "tools/flow-map.test.mjs",
+   "tools/flow-rows.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ly",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "assert the creative director runs the strongest Gemini model"
+  ],
+  "files": [
+   "tools/runtime-models.test.mjs",
+   "tools/usage.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lz",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test no requirement is recorded before has-a-website"
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lz-a",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test an upgrade asks for the original logo file"
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ma",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "test that agent prompts use the cache and batch paths"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mb",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test the one-link flow end to end for each registrar"
+  ],
+  "files": [
+   "tools/domain-connect.test.mjs",
+   "packages/domain-connect/tests/site-rule.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4md",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test every paid call is metered; no cap is the owner rule"
+  ],
+  "files": [
+   "tools/usage.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mf",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "test invoices and checkout carry the one legal name"
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mh",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test three added sites per missing sector pass the floor gate"
+  ],
+  "files": [
+   "tools/floor-added.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mi",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test all ten floor points are used by studies and the gate"
+  ],
+  "files": [
+   "tools/floor-added.test.mjs",
+   "packages/contract/tests/marketing-floor.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mm",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "test no price changes until measured costs are recorded"
+  ],
+  "files": [
+   "packages/runner/tests/floor-seats.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mt",
+  "grade": "missing",
+  "unit": "U12",
+  "plan": [
+   "being built by w-no-reskin"
+  ],
+  "files": [
+   "tools/rules-u12.test.mjs"
+  ],
+  "due": "2026-12-18"
+ },
+ {
+  "id": "4na",
+  "grade": "missing",
+  "unit": "w-claude-testing",
+  "plan": [
+   "org/runtime.json stage testing: every text seat Claude; a",
+   "test fails on any Gemini text seat while testing (4na)."
+  ],
+  "files": [
+   "org/runtime.json",
+   "tools/lib/gemini-role.mjs"
+  ],
+  "due": "2026-12-18"
+ },
+ {
+  "id": "4mw",
+  "grade": "missing",
+  "unit": "U12",
+  "plan": [
+   "being built by the floor-gate unit"
+  ],
+  "files": [
+   "tools/rules-u12.test.mjs"
+  ],
+  "due": "2026-12-18"
+ },
+ {
+  "id": "4nb",
+  "grade": "missing",
+  "unit": "w-claude-only",
+  "plan": [
+   "Every reasoning, judging or deciding seat is Claude; a test",
+   "fails on any Google text seat outside ai-visibility (4nb)."
+  ],
+  "files": [
+   "org/runtime.json",
+   "tools/lib/gemini-role.mjs",
+   "tools/claude-only.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nc",
+  "grade": "missing",
+  "unit": "w-claude-only",
+  "plan": [
+   "Haiku only on seats listed as mechanical; a test fails if",
+   "Haiku sits on a reasoning, judging or deciding seat (4nc)."
+  ],
+  "files": [
+   "org/runtime.json",
+   "tools/claude-only.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ }
+]

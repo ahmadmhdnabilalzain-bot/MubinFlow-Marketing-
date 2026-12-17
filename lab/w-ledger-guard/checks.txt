@@ -1,0 +1,12 @@
+# tests 2108
+# pass 2064
+# fail 44
+gen:check exit 1
+line length ok (max 80)
+org ok
+
+Baseline before this work (git stash): tests pass 2054, fail 44;
+gen:check fails on docs/flow-map/flow.json. Same 44 failures after
+(missing package tsx in this container; flow-map drift): none is new.
+After: pass 2064 (+10 new ledger-map tests), fail 44.
+4mv mapped as fact per the lead (LEDGER 4ad3a514f); debt 173.

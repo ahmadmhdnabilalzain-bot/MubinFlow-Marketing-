@@ -1,0 +1,20 @@
+{
+ "inputsHash": "bcf5ad86592208a593e642ff188d16e11b3acddc449100d2a343a1599ed23241",
+ "at": "2026-12-17T11:01:00.104Z",
+ "rehearsal": {
+  "steps": [
+   "a slip of shape is repaired and a silent call holds the run",
+   "answered parts are kept",
+   "every writer answer is limited to end before a call's time",
+   "the run resumes, a checker slip is repaired and a refusal goes back as a revision",
+   "kept parts are not asked again",
+   "one round back was used",
+   "the filed set matches the study",
+   "the filed set is read back for a sector"
+  ],
+  "writerCalls": 18,
+  "checkerCalls": 4,
+  "repairs": 2,
+  "worstUsd": 13.629138
+ }
+}

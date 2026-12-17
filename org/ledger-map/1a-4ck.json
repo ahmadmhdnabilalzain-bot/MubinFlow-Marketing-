@@ -52,6 +52,7 @@
    "title": "Repository was empty; main created",
    "class": "fact",
    "grade": "n/a",
+   "why": "Record of the first commit; no behaviour to test",
    "evidence": [],
    "fix": []
   },
@@ -60,6 +61,7 @@
    "title": "Roster of 17 agents",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4bf",
    "evidence": ["org/org.json", "tools/check-org.test.mjs"],
    "fix": [
     "Count replaced. Placements still stand and check-org keeps",
@@ -84,6 +86,7 @@
    "title": "No pull requests",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4bb",
    "evidence": [".github/workflows/check.yml"],
    "fix": [],
    "supersededBy": "4bb",
@@ -160,6 +163,7 @@
    "title": "Reference material, read only",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4ak",
    "evidence": ["tools/check-external-skills.mjs", "org/external-deny.json"],
    "fix": [
     "Reading rule stands for research; bringing skills in is now",
@@ -242,6 +246,7 @@
    "title": "A shallow pack is rewritten, not patched",
    "class": "fact",
    "grade": "n/a",
+   "why": "Record of one rewrite; the depth bar is in the pack standard",
    "evidence": [],
    "fix": []
   },
@@ -292,6 +297,7 @@
    "title": "What the reviews of stage 2 changed",
    "class": "fact",
    "grade": "n/a",
+   "why": "Record of review fixes; each fix carries its own test",
    "evidence": ["packages/engine/tests/marketing/major.test.ts"],
    "fix": ["Record of fixes; each carries its own test."]
   },
@@ -421,6 +427,7 @@
    "title": "Boosting money and the margin",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4bh",
    "evidence": ["packages/engine/tests/marketing/agency-margin.test.ts"],
    "fix": ["Margin reporting stands. Only the multiplier moved."],
    "supersededBy": "4bh",
@@ -723,6 +730,7 @@
    "title": "Publishable by the leader of the category",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4ad",
    "evidence": [],
    "fix": [],
    "supersededBy": "4ad",
@@ -736,6 +744,7 @@
    "title": "A full toolbox for making video",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4ae",
    "evidence": ["skills/motion-design/SKILL.md"],
    "fix": [],
    "supersededBy": "4ae",
@@ -872,6 +881,7 @@
    "title": "The media maker runs on Fable 5.2",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4hg",
    "evidence": ["org/runtime.json"],
    "fix": [
     "runtime.json now holds claude-opus-5-5 for graphic-designer.",
@@ -888,6 +898,7 @@
    "title": "The first run: expert decides, one week",
    "class": "fact",
    "grade": "n/a",
+   "why": "One-off direction for the first run, long finished",
    "evidence": [],
    "fix": ["One-off run direction."]
   },
@@ -983,6 +994,7 @@
    "title": "More agents; editing software of first rank",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4bv",
    "evidence": ["org/org.json"],
    "fix": ["The six agents are in the roster. The software line moved."],
    "supersededBy": "4bv",
@@ -1136,6 +1148,7 @@
    "title": "What the connections found, and what follows",
    "class": "fact",
    "grade": "n/a",
+   "why": "Findings of one day; follow-ups have their own entries",
    "evidence": [],
    "fix": ["Findings of 2026-12-06."]
   },
@@ -1386,6 +1399,7 @@
    "title": "Up to 15 sub-sessions, checked every 5 min",
    "class": "superseded",
    "grade": "n/a",
+   "why": "Replaced by 4fn",
    "evidence": ["CLAUDE.md"],
    "fix": [],
    "supersededBy": "4fn",
@@ -1396,6 +1410,7 @@
    "title": "Each agent compared with a 20-year senior",
    "class": "fact",
    "grade": "n/a",
+   "why": "One-off assessment; the results are filed",
    "evidence": ["docs/assessment/"],
    "fix": ["One-off assessment; results are filed."]
   },
@@ -1404,6 +1419,7 @@
    "title": "The assessment may sit in the repository",
    "class": "fact",
    "grade": "n/a",
+   "why": "A permission to keep a file in the repository, not a duty",
    "evidence": ["docs/assessment/"],
    "fix": ["A permission, not a rule of work."]
   },
@@ -1424,6 +1440,7 @@
    "title": "The lead writes to Higgsfield itself",
    "class": "fact",
    "grade": "n/a",
+   "why": "A sent email, later corrected by 4ck",
    "evidence": ["skills/higgsfield/terms-and-ownership.md"],
    "fix": ["Email sent; later corrected by 4ck."]
   },
@@ -1444,6 +1461,7 @@
    "title": "ScrapeCreators key on the free tier",
    "class": "fact",
    "grade": "n/a",
+   "why": "State of a key; spend rules sit in other entries",
    "evidence": [],
    "fix": ["Key state. 'Free credits only on real work' is text."]
   },
@@ -1503,6 +1521,7 @@
    "title": "Confirm the app can serve a global brand",
    "class": "fact",
    "grade": "n/a",
+   "why": "Audit and rehearsal record, filed",
    "evidence": ["docs/assessment/enterprise/"],
    "fix": ["Audit and rehearsal record."]
   }

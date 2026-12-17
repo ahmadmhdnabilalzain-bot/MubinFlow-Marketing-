@@ -104,7 +104,7 @@ export async function marketingFloorRehearse(i: { root: string;
     // run 1: a slip in the general part, repaired; then a batch gets no
     // answer, so the run is held with the parts it has
     const w1: Script = { n: 0, calls: [], limits: [] };
-    const first = await run(seat("google", i.writerModel, w1, (n, p) =>
+    const first = await run(seat("anthropic", i.writerModel, w1, (n, p) =>
       n === 0 ? JSON.stringify({ general: [{ id: "x" }] })
         : /broke the shape/.test(p)
           ? JSON.stringify({ general: general(sitesOf(w1.calls[0]!)) })
@@ -122,7 +122,7 @@ export async function marketingFloorRehearse(i: { root: string;
     let refused = false;
     const w2: Script = { n: 0, calls: [], limits: [] };
     const c2: Script = { n: 0, calls: [], limits: [] };
-    const second = await run(seat("google", i.writerModel, w2, (_n, p) =>
+    const second = await run(seat("anthropic", i.writerModel, w2, (_n, p) =>
       /only the guidelines you change/.test(p) ? JSON.stringify({
         general: [gl("rh-type-0", "type", sitesOf(p).slice(0, 2).map(
           (s) => s.id), 0, "Body text is fixed to be plainly readable now.")]
@@ -142,7 +142,7 @@ export async function marketingFloorRehearse(i: { root: string;
     }));
     need([...w1.limits, ...w2.limits].every((n) => n !== undefined
       && n <= marketingFloorMaxOut()), "every writer answer is limited "
-      + "to end before the relay's time", "an answer had no limit");
+      + "to end before a call's time", "an answer had no limit");
     need(second.status === "accepted", "the run resumes, a checker slip "
       + "is repaired and a refusal goes back as a revision",
     second.status === "held" ? second.why : second.status);
