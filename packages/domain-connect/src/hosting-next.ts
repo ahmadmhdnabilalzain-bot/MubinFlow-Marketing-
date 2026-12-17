@@ -32,7 +32,10 @@ export type HostingDeps = {
 /** The provider's set-up guide for this client, or why there is none. */
 export type SetupGuide =
   | { ready: true; id: string; lang: Lang; steps: RenderedStep[];
-    screens: string[] }
+    screens: string[];
+    /** LEDGER 4me: Arabic was asked for and has no passing record, so
+     * `lang` is "en"; this is the Arabic line that says so, or none. */
+    holding?: string }
   | { ready: false; text: string };
 export type HostingNext =
   | { kind: "buy" }
@@ -56,8 +59,10 @@ export function marketingGuideFor(
     [{ type: "A", name: "@", value: records.ip, ttl: TTL },
       { type: "CNAME", name: "www", value: records.cname, ttl: TTL }],
     lang, { nameServers });
-  return r.ok ? { ready: true, id: r.guide.id, lang, steps: r.steps,
-    screens: r.screens } : { ready: false, text: r.refusal };
+  return r.ok ? { ready: true, id: r.guide.id, lang: r.lang,
+    steps: r.steps, screens: r.screens,
+    ...(r.arabicHeld?.line ? { holding: r.arabicHeld.line } : {}) }
+    : { ready: false, text: r.refusal };
 }
 
 /** What the client does next to connect `domain` at `provider`. */

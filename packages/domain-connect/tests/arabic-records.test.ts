@@ -41,3 +41,13 @@ describe("the filed Arabic records", () => {
     }
   });
 });
+
+describe("the guide of the hosting next step", () => {
+  it("takes the language it was served in", async () => {
+    const { marketingGuideFor } = await import("../src/hosting-next");
+    const ip = { ip: "192.0.2.10", cname: "site.host.example" };
+    const ar = marketingGuideFor("godaddy", "client-site.ae", ip, "ar");
+    expect(ar).toMatchObject({ ready: true, lang: "ar" });
+    expect(ar.ready && ar.holding).toBeUndefined();
+  });
+});
