@@ -16,7 +16,7 @@ import type { MarketingRefusal } from "./common";
 export const MARKETING_RIGHT_SIZE_CODES = [
   "no-destinations", "duplicate-destination", "no-ceiling",
   "above-right-size", "missing-dimension", "format-not-allowed",
-  "no-common-format", "bad-profile",
+  "no-common-format", "bad-profile", "right-size-mismatch",
 ] as const;
 export type MarketingRightSizeCode =
   (typeof MARKETING_RIGHT_SIZE_CODES)[number];
@@ -143,4 +143,25 @@ export function marketingFitsProfile(asked: P, rightSize: P):
     dimension: "format" };
   }
   return { ok: true };
+}
+
+const stable = (v: unknown): string => JSON.stringify(v, (_k, x) =>
+  x && typeof x === "object" && !Array.isArray(x)
+    ? Object.fromEntries(Object.entries(x).sort(([a], [b]) =>
+      (a < b ? -1 : 1))) : x);
+
+/** A right size an agent supplied must be the one the engine works out
+ * from the destinations (4i): the agent never states its own ceiling. */
+export function marketingCheckSuppliedRightSize(input: {
+  destinations: readonly MarketingDestination[];
+  capabilities: readonly MarketingCapability[];
+  supplied: P;
+}): { ok: true; rightSize: P } | Refused {
+  const r = marketingRightSize(input);
+  if (!r.ok) return r;
+  if (stable(r.rightSize) !== stable(input.supplied)) {
+    return marketingRefuse("right-size-mismatch",
+      "The right size given is not the one the destinations work out.");
+  }
+  return { ok: true, rightSize: r.rightSize };
 }

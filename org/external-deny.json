@@ -5,6 +5,25 @@
     "line. Kept as data: a new class of line is one more entry.",
     "A pattern's re is one expression or a list joined with |."
   ],
+  "sessionSkills": {
+    "why": "a pack that depends on a skill or plugin of a session",
+    "flags": "i",
+    "re": [
+      "\\.agents/skills|\\.claude/(skills|plugins|commands)",
+      "\\bskills add\\b|\\bclaude plugin\\b|/plugin (install|add)",
+      "\\bsession('s)? (installed )?(skills?|plugins?)\\b"
+    ],
+    "allow": [
+      {
+        "file": "skills/motion-design/tool-remotion.md",
+        "why": "names a vendor's own skills as material, not a need"
+      },
+      {
+        "file": "skills/motion-design/sources.md",
+        "why": "records where the vendor's skills were read"
+      }
+    ]
+  },
   "patterns": [
     {
       "id": "install",

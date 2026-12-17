@@ -4,10 +4,14 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/skill-matrix.test.mjs",
-      "tools/landed-blender-mastery.test.mjs"
+     "tools/skill-matrix.test.mjs",
+     "tools/landed-blender-mastery.test.mjs",
+     "tools/skill-matrix.test.mjs: 4gt"
     ],
-    "fix": "Gate \"built\" rows on a dated run file in Backed by"
+    "fix": [
+     "No new built row without a dated lab run; 99 built rows still",
+     "have none and the number may only fall."
+    ]
   },
   {
     "id": "4gu",
@@ -33,24 +37,28 @@
   {
     "id": "4gw",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/check-external-skills.mjs",
-      "org/external-deny.json",
-      "tools/skill-matrix.test.mjs"
+     "tools/check-external-skills.mjs",
+     "org/external-deny.json",
+     "tools/check-external-skills.test.mjs: 4gw"
     ],
-    "fix": "validate-pack: fail a pack line naming a session skill"
+    "fix": "check:a fails a pack line naming a session skill"
   },
   {
     "id": "4gx",
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/landed-f3.test.mjs",
-      "tools/landed-f1.test.mjs",
-      "tools/landed-blender-mastery.test.mjs"
+     "tools/landed-f3.test.mjs",
+     "tools/landed-f1.test.mjs",
+     "tools/landed-blender-mastery.test.mjs",
+     "tools/rules-u03.test.mjs: 4gx"
     ],
-    "fix": "validate-pack: techniques need fits and misfit lines"
+    "fix": [
+     "Fit and misfit lines: motion catalogue 17 and Blender 46 files",
+     "still lack them; the numbers may only fall."
+    ]
   },
   {
     "id": "4gy",

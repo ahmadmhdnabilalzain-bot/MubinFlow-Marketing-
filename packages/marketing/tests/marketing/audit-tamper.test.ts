@@ -1,3 +1,4 @@
+import { MarketingAuditWho } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { marketingMemoryAudit } from "../../src/marketing";
 import { uid } from "./kit";
@@ -51,5 +52,25 @@ describe("audit chain, tampered in the form's own storage", () => {
   it("calls an untouched trail intact", async () => {
     expect(await verdict(await trail())).toEqual({ intact: true,
       entries: 4 });
+  });
+});
+
+describe("only the module's agents and signers write the trail (4aj)",
+  () => {
+  const ok = (v: unknown) => MarketingAuditWho.safeParse(v).success;
+  it("accepts an agent of the module", () => {
+    expect(ok(WHO)).toBe(true);
+  });
+  it.each(["lead", "worker", "session", "human", "system"])(
+    "refuses a %s as the author of an entry", (kind) => {
+      expect(ok({ kind, agent: "account-manager" })).toBe(false);
+      expect(ok({ kind, name: "someone" })).toBe(false);
+    });
+  it("refuses an agent that is not in the module's org", () => {
+    expect(ok({ kind: "agent", agent: "the-lead" })).toBe(false);
+  });
+  it("refuses an agent entry that also names a person", () => {
+    expect(ok({ ...WHO, signer: { userId: "u", name: "n",
+      role: "operator" } })).toBe(false);
   });
 });
