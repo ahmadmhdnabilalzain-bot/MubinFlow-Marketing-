@@ -1,0 +1,28 @@
+```json
+{"sectors":[{"sector":"construction","guidelines":[
+{"id":"con-first-screen-project","point":"imagery","sentence":"The first screen shows a real project of the firm, such as a site, a structure or people at work, full width, with no stock sky or generic skyline.","sites":["arup.com","alec.ae","laingorourke.com"],"check":"picture"},
+{"id":"con-say-the-trade","point":"content","sentence":"The first screen or the menu names the trade (engineering, construction or fit-out) in plain words, so a stranger does not have to guess it from a purpose line alone.","sites":["arup.com","laingorourke.com","alec.ae"],"check":"picture"},
+{"id":"con-proof-named-projects","point":"content","sentence":"Proof appears as named projects with a place, or as news with dates, and never as a slogan alone.","sites":["alec.ae","laingorourke.com","arup.com"],"check":"page-capture"},
+{"id":"con-menu-core-entries","point":"navigation","sentence":"Markets or Services, Projects, About, Careers and Contact are each reachable from the menu in one step, on phone and on desktop.","sites":["arup.com","laingorourke.com","alec.ae"],"check":"page-capture"},
+{"id":"con-phone-panel-menu","point":"phone","sentence":"The phone menu opens a full-screen panel with the main entries set large, the minor entries below them and a clear Close button.","sites":["arup.com","laingorourke.com"],"check":"picture"},
+{"id":"con-card-over-photo-contrast","point":"colour","sentence":"Any text card laid over a project photograph keeps body and label text at 4.5:1 contrast against the card, on every slide.","sites":["laingorourke.com","arup.com"],"check":"picture"},
+{"id":"con-hero-film-visible-start","point":"motion","sentence":"The first frame already shows the message and a picture before any typing, slide or scroll effect runs. Lower sections are never blank until scrolled into view in a page capture.","sites":["alec.ae","arup.com","laingorourke.com"],"check":"page-capture"},
+{"id":"con-motion-reduced-hero","point":"motion","sentence":"The hero film, typed line, project slider and scroll reveals each have a reduced-motion rule that stops them or shows a still picture.","sites":["alec.ae","laingorourke.com","arup.com"],"check":"page-capture"},
+{"id":"con-heading-scale","point":"type","sentence":"The main heading on desktop sits near 48 to 68 px, in one family or a serif and sans pair, with calm spacing between large blocks.","sites":["arup.com","alec.ae"],"check":"page-capture"},
+{"id":"con-speed-two-seconds","point":"speed","sentence":"Largest paint is 2 seconds or less on desktop and on the phone size, with layout shift at 0.1 or less, even with a hero film or a photograph carousel.","sites":["arup.com","alec.ae","laingorourke.com"],"check":"measure"}
+]},
+{"sector":"consultancy","guidelines":[
+{"id":"cons-idea-line-people","point":"content","sentence":"The first screen leads with one confident idea in a large line, not a list of services, beside a real picture or film of people at work.","sites":["kearney.com","ideo.com","bcg.com"],"check":"picture"},
+{"id":"cons-display-type-brand","point":"type","sentence":"One display face is set large, at 64 px or more on desktop, for the main line, with a quiet body face, so the type carries the brand without decoration.","sites":["kearney.com","ideo.com"],"check":"page-capture"},
+{"id":"cons-figures-with-story","point":"content","sentence":"Proof is shown as large figures, each tied to a named client story or industry, so the results can be scanned in one scroll.","sites":["kearney.com","bcg.com"],"check":"picture"},
+{"id":"cons-people-proof","point":"content","sentence":"Leaders are shown with a portrait, a name and a role, and quotes name the speaker, so the expertise has faces.","sites":["ideo.com","bcg.com","kearney.com"],"check":"picture"},
+{"id":"cons-thinking-entry","point":"layout","sentence":"The thinking section offers a short list of dated reads with a visible search, so a visitor can enter the firm's ideas in one step.","sites":["kearney.com","ideo.com","bcg.com"],"check":"page-capture"},
+{"id":"cons-subscribe-field","point":"interaction","sentence":"The subscribe form has visible labels, a consent box and clear states for error and success, and asks only the fields it needs.","sites":["ideo.com","kearney.com","bcg.com"],"check":"page-capture"},
+{"id":"cons-menu-by-buyer","point":"navigation","sentence":"The menu names entries by what the buyer is looking for, such as industry or need, and Contact is always one step away.","sites":["kearney.com","bcg.com","ideo.com"],"check":"page-capture"},
+{"id":"cons-phone-menu-list","point":"phone","sentence":"The phone menu opens as a clean list with sub-lists, and its search and Contact entry are reachable without scrolling.","sites":["kearney.com","bcg.com","ideo.com"],"check":"picture"},
+{"id":"cons-film-pause-reduced","point":"motion","sentence":"A hero film has a visible pause control and stops on a still picture under the reduced-motion setting; reveals and carousels follow the same setting.","sites":["kearney.com","ideo.com"],"check":"page-capture"},
+{"id":"cons-speed-phone","point":"speed","sentence":"Largest paint is 2 seconds or less on desktop and under 2.5 seconds on the phone size, with layout shift at 0.1 or less, even with a hero film.","sites":["kearney.com","ideo.com","bcg.com"],"check":"measure"}
+]}]}
+```
+
+Files opened: the client-brief artifact, pages 1 and 2. It held the study files for construction and consultancy, and the list of general guidelines already written. It named no other pack files, so I opened none.
