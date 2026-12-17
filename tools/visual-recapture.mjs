@@ -7,12 +7,15 @@
 //   node tools/visual-recapture.mjs --from <dir...>     salvage old runs
 //   node tools/visual-recapture.mjs --missing [--par n] capture the rest
 //   node tools/visual-recapture.mjs --videos [--par n]  record the clips
+//   node tools/visual-recapture.mjs --probes [--par n]  probe pictures
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { probeJobs, placeProbe, runProbe } from './lib/probe-jobs.mjs';
 
 const LIST = 'lab/w-visual-evidence/shots.sha256';
+const PRIOR = 'lab/w-visual-evidence/prior.sha256';
 const NAMES = ['desktop-first', 'desktop-full', 'phone-first', 'phone-full'];
 const CODES = { d1: 'desktop-first', df: 'desktop-full',
   p1: 'phone-first', pf: 'phone-full' };
@@ -37,6 +40,18 @@ export function shaLines(files, read = (f) => fs.readFileSync(f)) {
   return files.sort().map((f) => `${crypto.createHash('sha256')
     .update(read(f)).digest('hex')}  ${f}`);
 }
+
+const pathOf = (l) => l.slice(66);
+
+/** Old lines whose file is absent stay; fresh lines replace the rest. */
+export function mergeLines(old, fresh) {
+  const have = new Set(fresh.map(pathOf));
+  return [...fresh, ...old.filter((l) => l.trim() && !have.has(pathOf(l)))]
+    .sort((x, y) => (pathOf(x) < pathOf(y) ? -1 : 1));
+}
+
+const readLines = (f) => (fs.existsSync(f)
+  ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean) : []);
 
 /** Paths of our own pictures and recordings that the evidence names. */
 export function namedFiles(ev, exists = fs.existsSync) {
@@ -152,6 +167,14 @@ function recordClip(j) {
     : { ok: false, why: `ffmpeg: ${f.stderr.slice(0, 100)}` };
 }
 
+async function reprobe(j) {
+  const tmp = fs.mkdtempSync('/tmp/recapture-probe-');
+  const r = await runProbe(withScheme(j.url), tmp);
+  const n = placeProbe(j, tmp, toWebp);
+  if (n === 0) return { ok: false, why: `no pictures: ${r.why}` };
+  return { ok: true, why: `${n}/${j.pics.length} placed` };
+}
+
 /** Run work(job) for every job, `par` at a time. */
 export async function pool(js, par, work) {
   let i = 0;
@@ -178,13 +201,22 @@ async function main() {
   if (a.includes('--hash')) {
     const ours = namedFiles(ev).filter((f) => f.startsWith(
       'lab/w-visual-evidence/'));
-    const lines = shaLines(ours);
+    const fresh = shaLines(ours);
+    const lines = mergeLines(readLines(LIST), fresh);
     fs.writeFileSync(LIST, `${lines.join('\n')}\n`);
-    console.log(`${lines.length} files hashed into ${LIST}`);
+    const got = new Set(fresh.map(pathOf));
+    const prior = readLines(PRIOR).filter((l) => !got.has(pathOf(l)));
+    fs.writeFileSync(PRIOR, `${prior.join('\n')}\n`);
+    console.log(`${fresh.length} hashed, ${lines.length} in ${LIST}, `
+      + `${prior.length} still prior`);
   } else if (a.includes('--from')) {
     const dirs = a.slice(a.indexOf('--from') + 1)
       .filter((x) => !x.startsWith('--'));
     console.log(`${salvage(jobs(ev, only), dirs)} pictures placed`);
+  } else if (a.includes('--probes')) {
+    const ps = probeJobs(ev, fs.existsSync, only);
+    console.log(`${ps.length} pages to probe`);
+    if (!a.includes('--dry')) await pool(ps, par, later(reprobe));
   } else if (a.includes('--videos')) {
     const vs = videoJobs(ev);
     console.log(`${vs.length} clips to record`);
