@@ -118,7 +118,8 @@ test("a call with no output limit is held at the model's ceiling",
   async () => {
     writeCap(dir, 0.5);
     globalThis.fetch = answer({});
-    const bare = withUsage({ job: "INT-truth", step: "s", root }, () =>
+    const bare = withUsage({ job: "INT-truth", step: "s",
+      role: "creative-director", root }, () =>
       gatedFetch(NEON, { method: "POST", body: JSON.stringify({
         contents: [{ parts: [{ text: "hi" }] }] }) }));
     await assert.rejects(bare, /may cost up to/);
