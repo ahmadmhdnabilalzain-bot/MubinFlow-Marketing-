@@ -1,14 +1,12 @@
 // A change beyond the one free revision, or that is not a revision at
 // all (LEDGER 4ea): it is quoted as a change order, paid, and only then
-// does a round open. The price is the engine's `marketingChangeOrderPrice`
-// (API cost times five); the payment is the client's own sign-up order,
+// does a round open. How a change order is priced is an OPEN owner
+// decision (LEDGER 4ml): the caller gives the price in fils, and no
+// multiplier is applied here. The payment is the client's own sign-up order,
 // paid at the quoted price. Nothing opens a round on an unpaid one.
 import {
   marketingChangeOrderKey, type MarketingJobBy, type MarketingJobChangeOrder,
 } from "@payroll/contract";
-import {
-  marketingChangeOrderPrice, type MarketingChangeOrderInput,
-} from "@payroll/engine/marketing";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingJobEnv } from "./job";
@@ -69,18 +67,19 @@ async function edit(env: MarketingJobEnv, k: K, by: MarketingJobBy,
   }) as A;
 }
 
-/** Prices the change order with the engine's change-order price. */
+/** Records the quote. The price in fils comes from the caller, with
+ * no default and no formula: it is an open owner decision (LEDGER
+ * 4ml). A missing, zero or fractional price is refused. */
 export function marketingChangeOrderQuote(env: MarketingJobEnv, k: K,
-  by: MarketingJobBy, input: MarketingChangeOrderInput): A<{ priceFils:
-    number }> {
-  const p = marketingChangeOrderPrice(input);
-  if (!p.ok) return Promise.resolve(marketingRefuse(p.code, p.message));
-  if (p.netFils < 1) return Promise.resolve(marketingRefuse("no-price",
-    "a change order is quoted above zero"));
+  by: MarketingJobBy, priceFils: number): A<{ priceFils: number }> {
+  if (!Number.isSafeInteger(priceFils) || priceFils < 1) {
+    return Promise.resolve(marketingRefuse("no-price",
+      "a change order is quoted at a whole number of fils above zero"));
+  }
   return edit(env, k, by, "awaiting-quote", async () => ({
-    state: "quoted" as const, priceFils: p.netFils,
-    quotedAt: env.now() }), `quoted ${p.net}`)
-    .then((r) => r.ok ? marketingOk({ priceFils: p.netFils }) : r);
+    state: "quoted" as const, priceFils, quotedAt: env.now() }),
+  `quoted ${priceFils} fils`)
+    .then((r) => r.ok ? marketingOk({ priceFils }) : r);
 }
 
 /** The client's payment: the sign-up order is paid, at the quoted

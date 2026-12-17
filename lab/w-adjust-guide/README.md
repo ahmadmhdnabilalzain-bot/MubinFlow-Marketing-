@@ -20,7 +20,7 @@ LEDGER 4lo (adjustments), 4lq, 4lc, 4mb (a guide for each provider).
   change); the code runs the engine's `marketingRevisionCheck`: vague
   points are refused (the agent must ask the client), a rework or
   new direction or a second change is routed to a change order
-  (`job-change-order.ts`: open, quote with `marketingChangeOrderPrice`,
+  (`job-change-order.ts`: open, quoted at a price in fils the caller gives: the pricing rule is open, LEDGER 4ml,
   paid by the client's own sign-up order at the quoted price, then
   `marketingChangeOrderRound` opens the round). An unpaid one opens
   none. A paid round does not use the free one.

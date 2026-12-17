@@ -43,6 +43,8 @@ const FAULTS = [
     "  return marketingOk();", M, CHAT],
   ["A9 a reviewer who asks for changes still closes the round", `${M}/src/marketing/services/job-adjust.ts`,
     "if (verdict !== \"approved\") return marketingOk({ backToClient: false });", "", M, CHAT],
+  ["C0 a zero or missing quote is accepted", `${M}/src/marketing/services/job-change-order.ts`,
+    "if (!Number.isSafeInteger(priceFils) || priceFils < 1) {", "if (false as boolean) {", M, CHAT],
   ["C1 the order that paid for a job pays a change order", `${M}/src/marketing/services/job-change-order.ts`,
     "if (jobs.records.some((j) => j.record.order === orderId)) {", "if (false as boolean) {", M, CHAT],
   ["C2 any order of the right amount pays a change order", `${M}/src/marketing/services/job-change-order.ts`,

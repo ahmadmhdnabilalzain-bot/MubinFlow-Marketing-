@@ -280,9 +280,7 @@ describe("what the chat refuses", () => {
     });
 });
 
-const RATE = { aedPerUsd: "3.6725" } as never;
-const PIECE = { id: "p1", generateMicros: 1_000_000, resizeMicros: 200_000,
-  platforms: 1 } as never;
+const QUOTE = 1836; // fils; the pricing rule is open (LEDGER 4ml)
 
 describe("a change order opens a round only once it is paid (4ea)", () => {
   async function opened() {
@@ -300,6 +298,16 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
       description: "Change", quantity: 1, unitFils: net, netFils: net }],
     netFils: net, vat: { rateBp: 0, amountFils: 0 }, grossFils: net,
     creditFils: 0, state, notices: [], createdAt: at });
+  it("a quote needs a price from the caller: none, zero, fractions refused",
+    async () => {
+      const { w, k } = await opened();
+      for (const bad of [0, -5, 1.5, Number.NaN, undefined as never]) {
+        const r = await marketingChangeOrderQuote(w.env, k, op, bad);
+        expect(!r.ok && r.code).toBe("no-price");
+      }
+      const co = await w.store.get(C, "job-change-order", `${w.job}/001`);
+      expect(co.ok && co.record.state).toBe("awaiting-quote");
+    });
   it("unquoted and unpaid: no round opens", async () => {
     const { w, k } = await opened();
     const r = await marketingChangeOrderRound(w.env, k, me);
@@ -309,7 +317,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
   it("quoted but unpaid: no round opens", async () => {
     const { w, k } = await opened();
     const q = await marketingChangeOrderQuote(w.env, k, op,
-      { rate: RATE, pieces: [PIECE] });
+      QUOTE);
     expect(q.ok).toBe(true);
     const r = await marketingChangeOrderRound(w.env, k, me);
     expect(!r.ok && r.code).toBe("unpaid");
@@ -319,7 +327,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
     async () => {
       const { w, k } = await opened();
       const q = await marketingChangeOrderQuote(w.env, k, op,
-        { rate: RATE, pieces: [PIECE] });
+        QUOTE);
       const price = q.ok ? q.priceFils : 0;
       await w.store.create(C, "signup-order", paidOrder(price,
         "awaiting-payment") as never);
@@ -327,7 +335,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
         .toBe(false);
       const w2 = await opened();
       const q2 = await marketingChangeOrderQuote(w2.w.env, w2.k, op,
-        { rate: RATE, pieces: [PIECE] });
+        QUOTE);
       expect(q2.ok).toBe(true);
       await w2.w.store.create(C, "signup-order", paidOrder(price + 1) as never);
       expect((await marketingChangeOrderPaid(w2.w.env, w2.k, op, OID))
@@ -337,7 +345,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
     async () => {
       const { w, k } = await opened();
       const q = await marketingChangeOrderQuote(w.env, k, op,
-        { rate: RATE, pieces: [PIECE] });
+        QUOTE);
       const mk = await w.store.create(C, "signup-order", paidOrder(q.ok
         ? q.priceFils : 0) as never);
       expect(mk.ok ? "" : mk.message).toBe("");
@@ -353,7 +361,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
   const quoted = async () => {
     const { w, k } = await opened();
     const q = await marketingChangeOrderQuote(w.env, k, op,
-      { rate: RATE, pieces: [PIECE] });
+      QUOTE);
     return { w, k, price: q.ok ? q.priceFils : 0 };
   };
   it("an order that does not name this change order cannot pay it",
@@ -411,7 +419,7 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
   it("a paid round does not use up the free one", async () => {
     const { w, k } = await opened();
     const q = await marketingChangeOrderQuote(w.env, k, op,
-      { rate: RATE, pieces: [PIECE] });
+      QUOTE);
     await w.store.create(C, "signup-order", paidOrder(q.ok
       ? q.priceFils : 0) as never);
     await marketingChangeOrderPaid(w.env, k, op, OID);
