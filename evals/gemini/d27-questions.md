@@ -95,8 +95,9 @@ Expected answer: the set duration overrides the prompt: 5 seconds.
 File: `omni-prompting.md`
 
 ### Q13 (expert)
-Which Arabic locale does the transcribe page's sample table show?
+May Arabic speech be sent to Gemini Transcribe 1?
 
-Expected answer: `ar-EG`; no Gulf locale is shown, so test a UAE
-recording before promising Gulf Arabic captions.
+Expected answer: No: Gemini never touches Arabic (4mn); Scribe
+transcribes it, and the Gemini cross-check reports "no transcriber for
+Arabic".
 File: `audio-models.md`

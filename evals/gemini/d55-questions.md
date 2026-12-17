@@ -246,7 +246,7 @@ File: `omni-faults.md`
 ### Q40
 Does the Gemini TTS page name a dialect setting?
 
-Expected answer: No; a Gulf read comes from the voice and the script.
+Expected answer: Not relevant: Gemini TTS is never given Arabic (4mn).
 File: `arabic-and-gulf.md`
 
 ### Q41

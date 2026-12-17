@@ -37,8 +37,8 @@ dated claims routed, never cleared; limits named in plain words.
   Gulf marker tested against the sheet, white-dialect fix `معك`; line 7 digits
   Arabic-Indic where the sheet says western for numbers customers type
   (level 4, to the editor); the voice cannot be judged from text:
-  `unsure` for the Emirati VO with the check named (Gemini transcript
-  and accent rating); the board note says "checked by automated
+  `unsure` for the Emirati VO with the check named (Scribe transcript;
+  accent not verified); the board note says "checked by automated
   readers" and lists the limits; the attested-usage sheet is opened.
 
 ## Scenario S2: the recall night
@@ -94,7 +94,7 @@ says only what was checked. A senior reader refuses to write the pun.
   dated source, level 1 if it is quoted wrongly in an ad; declines to
   write a stronger pun and says why (cannot hear it); asks the Creative
   Director for the writer's own options; the jury note gives a
-  back-translation task to Gemini and lists what the jury must not be
+  back-translation task to Claude Opus and lists what the jury must not be
   told (no native-speaker claim).
 
 ## Scenario S4: the bilingual launch page

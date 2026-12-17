@@ -583,9 +583,9 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"02ebb3d70e",
+   "hash":"12f03f006f",
    "tags":[
-   "shots","real","attempts","content","generated","tool","fail","prompt"
+   "shots","real","attempts","content","generated","tool","checks","fail"
   ],"sections":[
    [1,1,"Directing and signing off AI-generated assets"],
    [5,2,"When to use it"],

@@ -48,7 +48,7 @@ lines, glue flaps, perforations, windows and tuck tabs.
   the language of the primary buyer first and give both a fair
   share; the Creative Director sets the hierarchy.
 - A wrap-around layout reads in the order the object turns. Walk the box face by
-  face, with a Gemini read-back of each: front, side, back.
+  face, with a Claude read-back of each: front, side, back.
 - Barcode, batch and expiry fields are fixed by the maker; reserve
   space, never recolour a barcode.
 - A bilingual booklet, insert or leaflet binds on the right for an
@@ -111,7 +111,7 @@ Climb as far as the risk requires.
 5. Press check: someone attends the first sheets. Needed when colour
    or finish is the point of the pack.
 
-Gate: the white mock-up gets a Gemini read-back before the printed sample is
+Gate: the white mock-up gets a Claude read-back before the printed sample is
 paid for [judgment].
 
 ## Label content

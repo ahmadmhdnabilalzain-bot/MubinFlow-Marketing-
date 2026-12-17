@@ -31,19 +31,19 @@
   ]},
   {"file":
    "ai-video.md",
-   "hash":"3480b58ff9",
+   "hash":"93ac4f4b2e",
    "tags":[
-   "real","compliance","content","voice","checked","client","skill",
-   "text"
+   "real","compliance","content","voice","checked","client","arabic",
+   "skill"
   ],"sections":[
    [1,1,"AI-generated video, voice and avatars"],
    [9,2,"When AI helps and when it does not"],
    [25,2,"Workflow"],
    [48,2,"Disclosure and labels"],
    [85,2,"Voice and avatars"],
-   [105,2,"Rights"],
-   [116,2,"Failure modes"],
-   [129,2,"Choosing"]
+   [106,2,"Rights"],
+   [117,2,"Failure modes"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "budgets-and-roles.md",

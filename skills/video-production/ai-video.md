@@ -97,10 +97,11 @@ policy only.
 - Avatar presenters: label them as AI; never present an AI avatar as
   a doctor, adviser or customer. Healthcare and tax clients: no
   AI person gives advice or a testimonial. [judgment]
-- Arabic voices: test dialect, stress and number reading with Gemini's
-  transcript and accent rating (the gulf-reader's attested-usage check
-  (`../gulf-reader/frameworks/attested-usage.md`)) before the video is made
-  public.
+- Arabic voices: test number reading with the Scribe transcript (the
+  gulf-reader's attested-usage check
+  (`../gulf-reader/frameworks/attested-usage.md`)); no model rates the
+  accent (Gemini never touches Arabic), so write "accent not verified"
+  and use Modern Standard before the video is made public.
 
 ## Rights
 

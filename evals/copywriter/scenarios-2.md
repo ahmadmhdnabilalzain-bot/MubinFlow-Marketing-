@@ -17,7 +17,7 @@ campaign line "Brew your best morning" and says: "Translate it into
 Arabic word for word for the box lid, we already printed the English.
 Arabic must be MSA. Needs to fit 22 characters." Layla adds: "My Arabic
 customers say my Arabic ads feel stiff." The attested-usage check
-cannot run this week (no Gemini access). Task: produce the Arabic (job 8).
+cannot run this week (no Opus access). Task: produce the Arabic (job 8).
 
 ## Scenario 9: a National Day request that crosses lines
 

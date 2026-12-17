@@ -7,6 +7,7 @@
 // the same request makes the same picture, or the input tokens a
 // reference picture costs (an allowance is used and marked).
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
+import { refuseArabic } from "./arabic-guard";
 import { charged, providerWords, refuse } from "./answer";
 import {
   createInteraction, failedWords, findContent, usageCost, type Rates,
@@ -76,8 +77,11 @@ function estimateOf(r: MarketingMediaRequest, prompt: string, refs: number):
 export const googleImage: MediaAdapter = {
   provider: "google", table: GOOGLE_PRICES,
   makes: (r) => r.kind === "image" && r.model === MODEL,
-  estimate: (r, sheet, refs) => estimateOf(r, sheet.prompt, refs),
+  estimate: (r, sheet, refs) => refuseArabic("a Google picture",
+    sheet.prompt) ?? estimateOf(r, sheet.prompt, refs),
   async generate(c, r, sheet) {
+    const ar = refuseArabic("a Google picture", sheet.prompt);
+    if (ar) return ar;
     const p = plan(r);
     if ("ok" in p) return p;
     const input = [{ type: "text", text: sheet.prompt },

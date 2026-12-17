@@ -9,7 +9,8 @@ Task: say the steps in order and which read is written first.
 
 ## Scenario AR1-2: two reads that agree against the pack
 
-Both Gemini reads, Emirati and other-resident, call `محاصيل` natural for coffee
+Both Claude Opus reads, Emirati and other-resident, call `محاصيل` natural for
+coffee
 lots; the pack bans it. Task: say what you do.
 
 ## Scenario AR1-3: a slogan found nowhere

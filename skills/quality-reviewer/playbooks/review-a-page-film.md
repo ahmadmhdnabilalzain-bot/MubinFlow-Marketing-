@@ -5,8 +5,12 @@ Verified: 2026-12-16
 ## Trigger
 
 A website build round comes with films of the page (a scroll, a menu, a
-form, the Arabic edition), and a seeing model judges them (Gemini 4
-Carbon, `LEDGER.md` 4kc). Read [review a website](review-a-website.md)
+form, the Arabic edition), and a seeing model judges the English ones
+(the creative director's Gemini 4 Neon review, `LEDGER.md` 4kc, 4mo;
+the quality reviewer does not call Gemini). The Arabic edition's films never
+go to Gemini (`LEDGER.md` 4mn): Claude Opus (the `arabic-second` seat)
+judges them, from frames and the page text. Read [review a
+website](review-a-website.md)
 and the [website sheet](../checklists/website-sheet.md) first: they set
 the gates and the lines. This file says what a film can settle, how to
 shoot it, and how to keep a model's reading honest. The flow is in
@@ -16,8 +20,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - Settles: first-screen read, hierarchy, overlap and clipped text,
   motion (easing, jumps, a hero that pops in), scroll continuity,
-  sticky bars covering content, Arabic direction and alignment, and
-  whether any sound plays.
+  sticky bars covering content, Arabic direction and alignment (by
+  Claude Opus, not Gemini), and whether any sound plays.
 - Does not settle: speed, shift and responsiveness numbers, contrast
   ratios, keyboard order, headers, SEO. Those come from the meters
   ([web QA](../library/measured-qc/web-qa.md)). Responsiveness is
@@ -30,7 +34,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
    load and wait three seconds; scroll in even steps with a pause at
    each section; open the menu; tab to the first button and the form;
    resize nothing. Four films at least: phone (390 by 844) and laptop
-   (1440 by 900), English and Arabic [judgment]. One more with the
+   (1440 by 900), English and Arabic [judgment]; the Arabic ones go to
+   Claude Opus only. One more with the
    browser asking for reduced motion: the page must keep its meaning
    and stop non-essential motion [S40907].
 2. Shoot at a size the judge can read. The capture's scroll film is a

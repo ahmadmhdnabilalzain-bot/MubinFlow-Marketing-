@@ -10,6 +10,7 @@
 // how long a film takes, the roles of reference pictures (they are
 // given in the prompt, in words), or Arabic speech in film.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
+import { refuseArabic } from "./arabic-guard";
 import { providerWords, refuse, charged, scrub } from "./answer";
 import {
   createInteraction, failedWords, findContent, GOOGLE_BASE, googleUrl,
@@ -103,9 +104,11 @@ Promise<Uint8Array | Failure> {
 export const googleFilm: MediaAdapter = {
   provider: "google", table: GOOGLE_PRICES,
   makes: (r) => r.kind === "video" && r.model === MODEL,
-  estimate: (r, sheet, refs, e) =>
-    estimateOf(r, refs, e.delivery, sheet.prompt),
+  estimate: (r, sheet, refs, e) => refuseArabic("a Google film",
+    sheet.prompt) ?? estimateOf(r, refs, e.delivery, sheet.prompt),
   async generate(c, r, sheet) {
+    const ar = refuseArabic("a Google film", sheet.prompt);
+    if (ar) return ar;
     const p = plan(r, c.filmDelivery);
     if ("ok" in p) return p;
     if (c.references.length > 6) return refuse(

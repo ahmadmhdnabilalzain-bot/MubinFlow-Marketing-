@@ -128,8 +128,9 @@ was written from and on what date:
   needs `v1beta` and a client timeout of 300 s or more), 14 ratios,
   thinking minimal, medium or high, up to 14 references, background
   `auto`, `transparent` (png only) or `opaque`, an upscale task of 1
-  to 14 images, SynthID on every picture. It records two gaps: how
-  Arabic lettering renders, and the input tokens one reference costs.
+  to 14 images, SynthID on every picture. It refuses a prompt with
+  Arabic script (4mn) and records one gap: the input tokens one
+  reference costs.
 - `google-current-veo.ts`: makes no call. The Veo 3.1 preview models
   on the Gemini API were shut on 22 October 2026 and point to Omni;
   the GA Veo models are on Google Cloud, with fixed quota and
@@ -142,8 +143,9 @@ was written from and on what date:
   (20 MB a request including the prompt); word times come back as JSON
   and every time is checked on reading. The comparison reports where
   the two transcripts part; it never picks a winner, and Scribe's
-  words are the ones used. The pages list only `ar-EG` for Arabic, so
-  agreement on Gulf speech is a cross-check, not proof.
+  words are the ones used. Arabic is never sent to it (4mn): the
+  Scribe reading stands alone and the check reports "no transcriber for
+  Arabic".
 
 ## Choosing
 

@@ -26,7 +26,7 @@ the viewer; you call no paid generation service yourself.
   biases [S10]; ask each attempt alone, never two together; do not
   tell it what the piece is for. See
   [viewer](frameworks/reading-the-viewer.md).
-- The Gemini viewer cannot judge whether footage is real or synthetic
+- A viewer model cannot judge whether footage is real or synthetic
   (gemini synthid.md); read that file in the
   [gemini](../gemini/SKILL.md) pack before relying on its verdict.
 
@@ -141,4 +141,5 @@ operations manager, not a reason to refuse a picture.
   composite or mix.
 - A Higgsfield generation is judged against its models, prices and failure
   modes; read [higgsfield](../higgsfield/SKILL.md) first.
-- A Gemini generation or viewer verdict: read [gemini](../gemini/SKILL.md).
+- A Gemini generation or a creative director's Gemini verdict: read
+  [gemini](../gemini/SKILL.md).

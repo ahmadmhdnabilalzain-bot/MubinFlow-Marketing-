@@ -29,20 +29,20 @@
   ]},
   {"file":
    "arabic-and-gulf.md",
-   "hash":"4cb4967d38",
+   "hash":"fb5c22251d",
    "tags":[
    "arabic","voice","accents","english","read","gulf","words","line"
   ],"sections":[
    [1,1,"Arabic and Gulf delivery"],
    [9,2,"What the platform states"],
-   [31,2,"Which Arabic to write"],
-   [51,2,"Script rules for Arabic speech"],
-   [72,2,"Voice choice for Arabic"],
-   [82,2,"Code-switching"],
-   [89,2,"Review before release (required)"],
-   [101,2,"Calendar and tone"],
-   [108,2,"Checking Arabic output (cheap tells)"],
-   [122,2,"Choosing"]
+   [32,2,"Which Arabic to write"],
+   [52,2,"Script rules for Arabic speech"],
+   [73,2,"Voice choice for Arabic"],
+   [83,2,"Code-switching"],
+   [90,2,"Review before release (required)"],
+   [102,2,"Calendar and tone"],
+   [109,2,"Checking Arabic output (cheap tells)"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "audio-isolation-and-effects.md",

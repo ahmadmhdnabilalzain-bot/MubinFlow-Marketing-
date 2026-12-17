@@ -88,13 +88,11 @@ setup so the system prompt stays on the server [S35].
 
 ## Arabic and Gulf use
 
-- Arabic (`ar`) is on the supported list of 99 languages; the overview page says
-  70 [S31][S32]. Neither page names Gulf dialects: pass voices through the
-  attested-usage voice step before any client sees one (`arabic-and-gulf.md`)
-  [judgment].
+- Never Arabic (`LEDGER.md` 4mn): no Arabic speech or text goes through
+  the Live API; Arabic voice work is ElevenLabs (`arabic-and-gulf.md`).
 - Set `language_code` (BCP-47) or the voice defaults to `en-US`
   conditioning, which can override an accent in the prompt [S32].
-- Put brand names and Arabic names in `custom_vocabulary` for input
+- Put brand names in `custom_vocabulary` for input
   transcription: up to 1,000 terms, best at 100 or fewer [S32].
 - Telephone agents: send 8 kHz audio; the detector is tuned for it and
   for short replies like "yes" and "no" [S34].

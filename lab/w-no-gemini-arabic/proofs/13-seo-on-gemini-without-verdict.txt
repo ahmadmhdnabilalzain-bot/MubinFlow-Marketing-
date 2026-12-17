@@ -1,0 +1,142 @@
+fault: 13-seo-on-gemini-without-verdict in org/runtime.json
+planted run exit 1 (must not be 0)
+ handles Arabic, but the refusals
+  ---
+  duration_ms: 61.766787
+  type: 'test'
+  ...
+# Subtest: an Arabic prompt to Gemini in source fails (planted)
+ok 4 - an Arabic prompt to Gemini in source fails (planted)
+  ---
+  duration_ms: 0.281162
+  type: 'test'
+  ...
+# Subtest: a file listed as refusing must still refuse
+ok 5 - a file listed as refusing must still refuse
+  ---
+  duration_ms: 0.557581
+  type: 'test'
+  ...
+# Subtest: no pack or agent says Gemini reads Arabic
+ok 6 - no pack or agent says Gemini reads Arabic
+  ---
+  duration_ms: 77.829095
+  type: 'test'
+  ...
+# Subtest: a pack line that gives Arabic to Gemini fails (planted)
+ok 7 - a pack line that gives Arabic to Gemini fails (planted)
+  ---
+  duration_ms: 0.500039
+  type: 'test'
+  ...
+# Subtest: every Gemini call site is on the creative-director list
+ok 8 - every Gemini call site is on the creative-director list
+  ---
+  duration_ms: 66.948021
+  type: 'test'
+  ...
+# Subtest: a new Gemini call site fails until it is listed (planted)
+ok 9 - a new Gemini call site fails until it is listed (planted)
+  ---
+  duration_ms: 0.98542
+  type: 'test'
+  ...
+# Subtest: only the creative director runs Gemini; seo needs a verdict (4mp)
+ok 10 - only the creative director runs Gemini; seo needs a verdict (4mp)
+  ---
+  duration_ms: 0.548243
+  type: 'test'
+  ...
+# Subtest: no pack of another role tells it to call Gemini (4mo)
+ok 11 - no pack of another role tells it to call Gemini (4mo)
+  ---
+  duration_ms: 140.075824
+  type: 'test'
+  ...
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 12 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.236914
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 11
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 422.994287
+
+
+restored run exit 0 (must be 0)
+handles Arabic, but the refusals
+  ---
+  duration_ms: 60.046899
+  type: 'test'
+  ...
+# Subtest: an Arabic prompt to Gemini in source fails (planted)
+ok 4 - an Arabic prompt to Gemini in source fails (planted)
+  ---
+  duration_ms: 0.253138
+  type: 'test'
+  ...
+# Subtest: a file listed as refusing must still refuse
+ok 5 - a file listed as refusing must still refuse
+  ---
+  duration_ms: 0.485853
+  type: 'test'
+  ...
+# Subtest: no pack or agent says Gemini reads Arabic
+ok 6 - no pack or agent says Gemini reads Arabic
+  ---
+  duration_ms: 78.395636
+  type: 'test'
+  ...
+# Subtest: a pack line that gives Arabic to Gemini fails (planted)
+ok 7 - a pack line that gives Arabic to Gemini fails (planted)
+  ---
+  duration_ms: 0.820909
+  type: 'test'
+  ...
+# Subtest: every Gemini call site is on the creative-director list
+ok 8 - every Gemini call site is on the creative-director list
+  ---
+  duration_ms: 67.630398
+  type: 'test'
+  ...
+# Subtest: a new Gemini call site fails until it is listed (planted)
+ok 9 - a new Gemini call site fails until it is listed (planted)
+  ---
+  duration_ms: 0.908605
+  type: 'test'
+  ...
+# Subtest: only the creative director runs Gemini; seo needs a verdict (4mp)
+ok 10 - only the creative director runs Gemini; seo needs a verdict (4mp)
+  ---
+  duration_ms: 0.573001
+  type: 'test'
+  ...
+# Subtest: no pack of another role tells it to call Gemini (4mo)
+ok 11 - no pack of another role tells it to call Gemini (4mo)
+  ---
+  duration_ms: 145.732529
+  type: 'test'
+  ...
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 12 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.264102
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 428.290922
+

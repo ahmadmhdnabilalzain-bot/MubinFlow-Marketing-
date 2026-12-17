@@ -996,7 +996,7 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"376ed48de3",
+   "hash":"726a4652eb",
    "tags":[
    "image","layered","model","inputs","mask","text","edits","alpha"
   ],"sections":[
@@ -1399,7 +1399,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"5c68e5d706",
+   "hash":"b1d263403f",
    "tags":[
    "arabic","voice","line","accent","elevenlabs","read","tests","english"
   ],"sections":[
@@ -1817,7 +1817,7 @@
   ]},
   {"file":
    "arabic-text-model-test.md",
-   "hash":"3291f6f0cf",
+   "hash":"ac3b0b83f6",
    "tags":[
    "lettering","reading","arabic","test","lines","text","class","words"
   ],"sections":[
@@ -1828,15 +1828,15 @@
    [55,2,"The test set"],
    [104,2,"Method"],
    [138,2,"The six checks per sample"],
-   [158,2,"Pass line [judgment]"],
-   [174,2,"Choosing"],
-   [185,2,"What a pass buys"],
-   [198,2,"Decision points"],
-   [210,2,"Quality gate"],
-   [216,2,"Output"],
-   [221,2,"Record sheet"],
-   [239,2,"Failure modes"],
-   [251,2,"Effort"]
+   [159,2,"Pass line [judgment]"],
+   [175,2,"Choosing"],
+   [186,2,"What a pass buys"],
+   [199,2,"Decision points"],
+   [211,2,"Quality gate"],
+   [217,2,"Output"],
+   [222,2,"Record sheet"],
+   [240,2,"Failure modes"],
+   [252,2,"Effort"]
   ]},
   {"file":
    "audit-first-attempt.md",
@@ -2414,7 +2414,7 @@
   ]},
   {"file":
    "talking-head-lip-sync.md",
-   "hash":"ce5379fc49",
+   "hash":"b781d13c93",
    "tags":[
    "arabic","clip","sync","model","check","face","mouth","voice"
   ],"sections":[
@@ -2423,11 +2423,11 @@
    [12,2,"Inputs"],
    [19,2,"Choosing: pick by input type (searched 2026-12-10)"],
    [49,2,"Steps"],
-   [115,2,"Sync model, speaker and limits (read 2026-12-11)"],
-   [142,2,"Decision points"],
-   [150,2,"Quality gate"],
-   [158,2,"Failure modes"],
-   [165,2,"Effort"]
+   [114,2,"Sync model, speaker and limits (read 2026-12-11)"],
+   [141,2,"Decision points"],
+   [149,2,"Quality gate"],
+   [157,2,"Failure modes"],
+   [164,2,"Effort"]
   ]},
   {"file":
    "trailer-plates.md",

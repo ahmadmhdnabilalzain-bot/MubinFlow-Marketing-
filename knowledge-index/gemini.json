@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f3bc000b79",
+   "hash":"03b994c69f",
    "tags":[
    "reading","film","gemini","record","calling","limit","generation",
    "prompt"
@@ -16,9 +16,9 @@
   ]},
   {"file":
    "adapters-today.md",
-   "hash":"af10ce8037",
+   "hash":"345867ea3a",
    "tags":[
-   "read","table","tokens","film","code","output","thinking","cost"
+   "read","table","tokens","film","code","output","refused","thinking"
   ],"sections":[
    [1,1,"The product's adapters"],
    [9,2,"Rules both adapters keep"],
@@ -31,27 +31,27 @@
    [106,3,"Not yet supported (picture)"],
    [115,2,"Keeping the code and the pack honest"],
    [121,2,"Code added since the first reading (read 2026-12-14)"],
-   [148,2,"Choosing"]
+   [150,2,"Choosing"]
   ]},
   {"file":
    "arabic-and-gulf.md",
-   "hash":"5c41163abb",
+   "hash":"d50ec56e2d",
    "tags":[
-   "arabic","gulf","read","pages","text","check","omni","voice"
+   "arabic","text","gulf","checked","read","omni","pages","edit"
   ],"sections":[
    [1,1,"Arabic and the Gulf"],
-   [7,2,"What the platform says"],
-   [21,2,"Rules for work"],
-   [52,2,"Where each model names Arabic (pages read 2026-12-14)"],
-   [66,2,"Choosing"],
-   [79,2,"What to measure on the first Arabic brief"],
-   [91,2,"Traps"]
+   [14,2,"What the platform says"],
+   [23,2,"Rules for work"],
+   [55,2,"Where each model names Arabic (pages read 2026-12-14)"],
+   [67,2,"Choosing"],
+   [80,2,"What to measure on the first Arabic brief"],
+   [92,2,"Traps"]
   ]},
   {"file":
    "audio-models.md",
-   "hash":"457a396258",
+   "hash":"40ea5cd927",
    "tags":[
-   "text","audio","word","mode","speakers","names","voice","arabic"
+   "text","audio","word","mode","speakers","voice","models","music"
   ],"sections":[
    [1,1,"Audio, speech and music models"],
    [10,2,"Speech"],
@@ -65,7 +65,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"fdfe5e9a87",
+   "hash":"b2308fc839",
    "tags":[
    "retry","limit","project","blocked","model","billing","call","errors"
   ],"sections":[
@@ -115,9 +115,9 @@
   ]},
   {"file":
    "live-api.md",
-   "hash":"04ab7e72a6",
+   "hash":"3dba5e83fc",
    "tags":[
-   "live","audio","session","minutes","send","tokens","voice","server"
+   "live","audio","session","minutes","send","tokens","voice","never"
   ],"sections":[
    [1,1,"Live API"],
    [9,2,"When Live is the right route"],
@@ -127,9 +127,9 @@
    [68,2,"Keys in the browser"],
    [75,2,"Turn-taking settings"],
    [89,2,"Arabic and Gulf use"],
-   [102,2,"Cost"],
-   [117,2,"Failure modes"],
-   [130,2,"Choosing"]
+   [100,2,"Cost"],
+   [115,2,"Failure modes"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "long-media.md",
@@ -149,7 +149,7 @@
   ]},
   {"file":
    "music-guide.md",
-   "hash":"089da20a2f",
+   "hash":"1fb9d8efa9",
    "tags":[
    "prompt","lyrics","lyria","models","song","music","clip","judgment"
   ],"sections":[
@@ -201,9 +201,9 @@
   ]},
   {"file":
    "omni-faults.md",
-   "hash":"60746034d9",
+   "hash":"fe0423e39a",
    "tags":[
-   "edits","first","prompt","faults","label","duration","frames","last"
+   "edits","first","prompt","faults","label","arabic","duration","frames"
   ],"sections":[
    [1,1,"Omni: faults, tells and the measurement log"],
    [8,2,"Documented limits that look like faults"],
@@ -212,7 +212,7 @@
    [54,2,"Accept rows (what the Quality Reviewer agent passes bef…"],
    [65,2,"Measurement log (fill on the first briefs)"],
    [82,2,"Choosing"],
-   [97,2,"Traps"]
+   [96,2,"Traps"]
   ]},
   {"file":
    "omni-generate.md",
@@ -361,9 +361,9 @@
   ]},
   {"file":
    "speech-generation.md",
-   "hash":"ba94ab95fd",
+   "hash":"9e9663959d",
    "tags":[
-   "voice","reads","arabic","audio","text","voices","judgment","takes"
+   "voice","reads","arabic","audio","text","voices","aloud","consent"
   ],"sections":[
    [1,1,"Speech generation (TTS)"],
    [8,2,"Models and cost"],
@@ -371,10 +371,10 @@
    [38,2,"Output format"],
    [48,2,"Voices"],
    [67,2,"Arabic and the Gulf"],
-   [81,2,"Method for a voice-over [judgment]"],
-   [93,2,"Failure modes"],
-   [101,2,"Never"],
-   [110,2,"Choosing"]
+   [77,2,"Method for a voice-over [judgment]"],
+   [89,2,"Failure modes"],
+   [97,2,"Never"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "synthid.md",
@@ -443,7 +443,7 @@
   ]},
   {"file":
    "watch-and-hear.md",
-   "hash":"4b71d2c318",
+   "hash":"bb158d17ba",
    "tags":[
    "film","tokens","high","read","pages","check","judgment","medium"
   ],"sections":[

@@ -4,6 +4,13 @@ Verified: 2026-12-14. Pages: [S1][S2][S13][S14]. Gulf content rules and
 dress, calendar and culture sit in the shared packs; this file holds
 what changes for Gemini [judgment unless tagged].
 
+**The rule (`LEDGER.md` 4mn): Gemini never touches Arabic.** No Arabic
+text is written, checked, judged, rated, transcribed or put into a
+prompt for a Gemini model. Claude writes Arabic and Claude Opus checks
+it; ElevenLabs Scribe transcribes Arabic speech; lettering is laid over
+by code. The product's adapters refuse Arabic script. The platform
+facts below are kept to explain why, not as a route.
+
 ## What the platform says
 
 - Omni: English fully supported; other languages not evaluated and may
@@ -12,28 +19,24 @@ what changes for Gemini [judgment unless tagged].
 - An unsupported-language prompt can return a `language` block [S14].
 - Nano Banana lists "advanced text rendering" for infographics, menus
   and marketing assets but names no language [S13].
-- `gemini-3.8-flash-tts` covers regional dialects across 130
-  languages and `gemini-3.8-flash-lite-tts` 101 languages; the pages
-  read do not name Gulf Arabic as a voice style [S2]. Measure before use.
-- `gemini-3.5-transcribe` offers automatic language detection, speaker
-  diarisation, word timestamps and custom vocabulary [S2][S17].
 
 ## Rules for work
 
-1. Write prompts in English. Describe Arabic needs in English: "a
-   storefront sign in Arabic reading ..." gives the model words it
-   knows; paste the exact Arabic string inside quotation marks.
-2. Do not trust Arabic lettering in a generated film or picture. Arabic is right
-   to left, joined and shaped; a generator may reverse, disconnect or invent
-   letters. Treat any Arabic in the frame as unverified until it has passed the
-   attested-usage check (the gulf-reader's attested-usage check
-   (`../gulf-reader/frameworks/attested-usage.md`)), and prefer adding it in the
-   edit as live text.
+1. Write prompts in English, with no Arabic script in them (the
+   adapters refuse it). Describe the scene in English and leave the
+   sign blank; the Arabic is laid over in the edit by code, from text
+   Claude wrote.
+2. Do not ask for Arabic lettering in a generated film or picture.
+   Arabic is right to left, joined and shaped; a generator may reverse,
+   disconnect or invent letters. Any Arabic in the frame is unverified
+   until it has passed the attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`); add it in the edit
+   as live text.
 3. Do not rely on Omni for Arabic speech. Use the product's voice route
    for Arabic lines and mix them in the edit.
-4. For a viewer reading Arabic speech or text, ask for a quote and its
-   time, then have the Arabic editor check the quote; a viewer is not
-   the final reader.
+4. A Gemini viewer is never given Arabic speech or Arabic text to read.
+   Claude Opus reads Arabic frames and the Arabic editor checks the
+   quote.
 5. Gulf settings and dress: say what you want in plain terms (a clean
    white kandura, an abaya in a stated colour, a majlis with specific
    furniture, a villa in a stated district). Never leave it to default:
@@ -57,8 +60,6 @@ what changes for Gemini [judgment unless tagged].
   (Mexico), French, Hindi, Indonesian, Italian, Japanese, Korean,
   Portuguese (Brazil), Russian, Ukrainian, Vietnamese and Chinese. It
   gives no Gulf form, and no promise about letter joining.
-- Gemini Transcribe 1: the sample table shows Arabic (Egypt), `ar-EG`
-  only; detection and code-switching are claimed across 93 languages.
 - Omni: English only is evaluated.
 - So a UAE Arabic job is always a measurement, never a promise: the
   first brief must produce the dated rows below.

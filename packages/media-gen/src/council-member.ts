@@ -24,7 +24,7 @@ export function marketingGeminiCouncilMember(
     async ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
       if (a.signal.aborted) throw new Error("the council ran out of time");
       const call = () => withUsage({ job: c.job, step: "council",
-        role: c.id }, () => geminiReview(
+        role: "creative-director" }, () => geminiReview(
         { http: c.http, key: "", relay: c.relay },
         { system: a.system, task: a.prompt }));
       let r = await call();

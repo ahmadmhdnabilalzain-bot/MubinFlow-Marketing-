@@ -39,9 +39,12 @@ real-time voice in `live-api.md`, long recordings in `long-media.md`.
 - `transcription_config`: `language_codes` (BCP-47 hints),
   `custom_vocabulary`, mode `verbatim` or `smart`,
   `timestamp_granularities: ["word"]`, `diarization_mode: "speaker"`
-  [S17]. Put brand names and Arabic names in the vocabulary.
+  [S17]. Put brand names in the vocabulary.
 
 ## Gemini Transcribe 1 in use (page read 2026-12-14)
+
+Not for Arabic: Arabic speech is transcribed by ElevenLabs Scribe, and
+the product refuses to send it here (`LEDGER.md` 4mn).
 
 From the vendor's transcribe page [S14615]; Interactions API, with the
 file uploaded first (`files-api.md`):
@@ -58,14 +61,11 @@ file uploaded first (`files-api.md`):
   to 8 hours; with diarisation, up to 15 minutes. Without it, each
   `word_info` spans a whole segment. Offsets into the text
   (`start_index`, `end_index`) are UTF-8 byte offsets: slice the
-  encoded bytes, or Arabic text will be cut mid-letter.
+  encoded bytes, or non-Latin text will be cut mid-letter.
 - Languages: leave `language_codes` empty for detection and
-  code-switching, or give BCP-47 hints. The sample table names Arabic
-  (Egypt) `ar-EG`; no Gulf locale is shown, so test a real UAE
-  recording before promising Gulf Arabic captions
-  (`arabic-and-gulf.md`).
+  code-switching, or give BCP-47 hints. Never give Arabic (4mn).
 - `custom_vocabulary`: up to 1,000 terms; use for brand names, street
-  and clinic names, Arabic personal names in both scripts.
+  and clinic names, personal names in Latin script.
 - Voice editing (smart mode only): spoken instructions edit dictated
   text or a `source_text` of up to 64 KiB. Each unary call is
   independent: pass the last `output_text` back as `source_text` for

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "4mn",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/no-gemini-arabic.test.mjs",
+      "tools/lib/no-gemini-arabic.mjs",
+      "packages/media-gen/tests/no-arabic-gemini.test.ts",
+      "packages/media-gen/tests/stt.test.ts",
+      "lab/w-no-gemini-arabic/plant.py",
+      "lab/w-no-gemini-arabic/proofs/"
+    ],
+    "fix": "None needed; the lead merges the map files"
+  }
+]

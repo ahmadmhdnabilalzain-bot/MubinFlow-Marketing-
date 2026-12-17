@@ -5,7 +5,7 @@
 // and the script is never given to the Media or Viewer port.
 import { z } from "zod";
 import {
-  MarketingClientId, MarketingId, type MarketingAnalysis,
+  MarketingClientId, MarketingId,
 } from "@payroll/contract";
 import {
   marketingCarriesArabic, type MarketingArabicProblem,
@@ -19,7 +19,7 @@ import {
   marketingArabicFacts, type MarketingArabicFacts,
 } from "./arabic-facts";
 import {
-  marketingArabicViewer, type MarketingArabicSettings,
+  type MarketingArabicSettings,
 } from "./arabic-input";
 import { marketingArabicConfirm } from "./arabic-confirm";
 import { marketingArabicSee } from "./arabic-see";
@@ -82,16 +82,8 @@ export function marketingArabic(
       return { a: ok ? r.analysis : undefined, changed: ok };
     } catch { return { a: undefined, changed: false }; }
   };
-  const listen = async (c: string, f: MarketingArabicFacts,
-    x: { a: MarketingAnalysis | undefined; changed: boolean }) => {
-    if (!x.a || !f.master || marketingArabicViewer(x.a, f.master)) return x;
-    try {
-      const r = await ports.viewer.listen(c, f.master);
-      if (!r.ok || r.report.file !== f.master) return x;
-      return { changed: true, a: { ...x.a, parts: { ...x.a.parts,
-        viewerReport: { status: "present" as const, report: r.report } } } };
-    } catch { return x; }
-  };
+  // LEDGER 4mn: Arabic speech is never sent to a viewer (Gemini): the
+  // engine checks the Scribe transcript against the script instead.
   // The operator is told once of what only they can supply.
   const advise = async (c: string, p: string,
     ps: MarketingArabicProblem[]) => {
@@ -114,7 +106,7 @@ export function marketingArabic(
   const run = async (c: string, p: string) => {
     const first = await marketingArabicFacts(ports.store, c, p);
     const speech = marketingCarriesArabic(first.texts?.speechScriptData);
-    const got = speech ? await listen(c, first, await analyse(c, first))
+    const got = speech ? await analyse(c, first)
       : { a: undefined, changed: false };
     const now = await marketingNow(ports);
     if (!now.ok) return marketingRefuse("no-clock" as const, now.message);
