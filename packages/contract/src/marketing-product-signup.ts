@@ -51,6 +51,10 @@ export const MarketingSignupOrder = z.strictObject({
   markedBy: text(1, 80).optional(),
   paidAt: Timestamp.optional(),
   invoice: text(1, 60).optional(),
+  /** The payment provider's invoice, kept after a paid event so the
+   * client page and the operator can open it. */
+  providerInvoice: z.strictObject({
+    id: text(1, 100), url: text(1, 500).optional() }).optional(),
   notices: z.array(z.strictObject({
     kind: z.enum(["paid", "payment-failed"]), text: text(1, 300),
     at: Timestamp })),

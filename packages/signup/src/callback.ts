@@ -4,7 +4,7 @@
 // nothing the second time; a forged one does nothing at all.
 import type { Book } from "./book";
 import { ensureInvoice, type Supplier } from "./invoice";
-import type { PayPort } from "./pay";
+import type { PayEvent, PayPort } from "./pay";
 import { refuse, type R } from "./result";
 
 export type CallbackCode = "bad-signature" | "bad-event" | "not-connected"
@@ -28,7 +28,7 @@ export async function handleCallback(d: CallbackDeps, body: string,
     return refuse("amount-mismatch", "The sum is not the one asked.");
   }
   const at = d.now().toISOString();
-  const next = e.kind === "paid" ? paid(o, at)
+  const next = e.kind === "paid" ? paid(o, at, e.invoice)
     : o.state === "paid" ? o : failed(o, at);
   const first = await d.book.settle({ id: e.id, client: e.client,
     order: o.id, kind: e.kind, amountFils: e.amount, at }, next);
@@ -41,8 +41,12 @@ export async function handleCallback(d: CallbackDeps, body: string,
   return { ok: true, applied: first };
 }
 
-const paid = (o: Parameters<Book["saveOrder"]>[0], at: string) =>
-  o.state === "paid" ? o : { ...o, state: "paid" as const, paidAt: at,
+const paid = (o: Parameters<Book["saveOrder"]>[0], at: string,
+  invoice?: PayEvent["invoice"]) =>
+  o.state === "paid" ? (invoice && !o.providerInvoice
+    ? { ...o, providerInvoice: invoice } : o)
+    : { ...o, state: "paid" as const, paidAt: at,
+    ...(invoice ? { providerInvoice: invoice } : {}),
     notices: [...o.notices, { kind: "paid" as const, at,
       text: "Payment received. Your work has opened." }] };
 
