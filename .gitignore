@@ -14,3 +14,7 @@ __pycache__/
 .cache/
 .pytest_cache/
 .pytest_cache/
+# Rival pictures and clips stay out of git (4mg); sha256 lists are
+# lab/w-visual-evidence/*.sha256.
+lab/w-visual-evidence/shots/
+lab/w-visual-evidence/video/
