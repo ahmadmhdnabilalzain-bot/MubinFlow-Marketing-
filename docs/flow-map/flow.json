@@ -582,7 +582,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "marketing-strategist",
@@ -926,7 +926,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "operations-manager",
@@ -1042,7 +1042,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "marketing-strategist",
@@ -1232,7 +1232,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "generation-specialist",
@@ -1699,7 +1699,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "cro-specialist",
@@ -1911,7 +1911,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "cro-specialist",
@@ -2038,7 +2038,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-carbon"
+          "model": "gemini-4-neon"
         },
         {
           "role": "cro-specialist",
@@ -2218,7 +2218,7 @@
             "(Domain Connect, OAuth, scoped token, invite or",
             "manual steps), with a scope and an expiry"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/domain-connect/src/link.ts",
@@ -2238,22 +2238,8 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingOpenGrant"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingOpenGrant: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the client presses one link and grants access",
-            "(Domain Connect, OAuth, scoped token, invite or",
-            "manual steps), with a scope and an expiry:",
-            "packages/domain-connect/src/grant.ts",
-            "marketingOpenGrant: no code of the flow calls",
-            "it, only tests"
           ]
         },
         {
@@ -2263,7 +2249,7 @@
             "the agent changes DNS and hosting only through",
             "an active grant, every change logged"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2283,21 +2269,8 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingRecordChange"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/grant.ts",
-                  "marketingRecordChange: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the agent changes DNS and hosting only through",
-            "an active grant, every change logged:",
-            "packages/domain-connect/src/grant.ts",
-            "marketingRecordChange: no code of the flow calls",
-            "it, only tests"
           ]
         },
         {
@@ -2413,7 +2386,7 @@
             "the grant is revoked or left to expire when the",
             "job is delivered"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2433,21 +2406,8 @@
                 "packages/domain-connect/src/check.ts",
                 "marketingCloseGrant"
               ],
-              "problems": [
-                [
-                  "packages/domain-connect/src/check.ts",
-                  "marketingCloseGrant: no code of the flow calls",
-                  "it, only tests"
-                ]
-              ]
+              "problems": []
             }
-          ],
-          "gap": [
-            "the grant is revoked or left to expire when the",
-            "job is delivered:",
-            "packages/domain-connect/src/check.ts",
-            "marketingCloseGrant: no code of the flow calls",
-            "it, only tests"
           ]
         }
       ],
@@ -3185,7 +3145,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "gulf-reader",
@@ -3362,7 +3322,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "marketing-strategist",
@@ -3406,7 +3366,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "operations-manager",
@@ -3418,7 +3378,7 @@
           },
           {
             "role": "council seat gemini-creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3558,7 +3518,7 @@
         "agents": [
           {
             "role": "council seat gemini-creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3608,7 +3568,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "marketing-strategist",
@@ -3666,7 +3626,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "generation-specialist",
@@ -3726,7 +3686,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           }
         ],
         "state": "proven",
@@ -3758,7 +3718,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           }
         ],
         "state": "proven",
@@ -3798,7 +3758,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           }
         ],
         "state": "proven",
@@ -3844,7 +3804,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "operations-manager",
@@ -4022,7 +3982,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "cro-specialist",
@@ -4077,7 +4037,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-carbon"
+            "model": "gemini-4-neon"
           },
           {
             "role": "cro-specialist",
@@ -4398,7 +4358,7 @@
         ],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "host-grant",
@@ -4408,7 +4368,7 @@
               "(Domain Connect, OAuth, scoped token, invite or",
               "manual steps), with a scope and an expiry"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4424,22 +4384,8 @@
                   "marketingOpenGrant"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/grant.ts",
-                    "marketingOpenGrant: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the client presses one link and grants access",
-              "(Domain Connect, OAuth, scoped token, invite or",
-              "manual steps), with a scope and an expiry:",
-              "packages/domain-connect/src/grant.ts",
-              "marketingOpenGrant: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -4459,7 +4405,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "host-set",
@@ -4468,7 +4414,7 @@
               "the agent changes DNS and hosting only through",
               "an active grant, every change logged"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4484,21 +4430,8 @@
                   "marketingRecordChange"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/grant.ts",
-                    "marketingRecordChange: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the agent changes DNS and hosting only through",
-              "an active grant, every change logged:",
-              "packages/domain-connect/src/grant.ts",
-              "marketingRecordChange: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -4561,7 +4494,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "partial",
         "proof": [
           {
             "id": "host-revoke",
@@ -4570,7 +4503,7 @@
               "the grant is revoked or left to expire when the",
               "job is delivered"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -4586,21 +4519,8 @@
                   "marketingCloseGrant"
                 ],
                 "test": "packages/domain-connect/tests/check.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/check.ts",
-                    "marketingCloseGrant: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the grant is revoked or left to expire when the",
-              "job is delivered:",
-              "packages/domain-connect/src/check.ts",
-              "marketingCloseGrant: no code of the flow calls",
-              "it, only tests"
             ]
           },
           {
@@ -5040,7 +4960,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "missing",
+        "state": "proven",
         "proof": [
           {
             "id": "ok-grant-client",
@@ -5049,7 +4969,7 @@
               "the client's grant is recorded with its scope",
               "and expiry"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": [
@@ -5057,20 +4977,8 @@
                   "marketingOpenGrant"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": [
-                  [
-                    "packages/domain-connect/src/grant.ts",
-                    "marketingOpenGrant: no code of the flow calls",
-                    "it, only tests"
-                  ]
-                ]
+                "problems": []
               }
-            ],
-            "gap": [
-              "the client's grant is recorded with its scope",
-              "and expiry: packages/domain-connect/src/grant.ts",
-              "marketingOpenGrant: no code of the flow calls",
-              "it, only tests"
             ]
           }
         ]
@@ -7177,48 +7085,11 @@
     },
     {
       "step": "hosting",
-      "requirement": "host-grant",
-      "ledger": "4mb",
-      "gap": [
-        "the client presses one link and grants access",
-        "(Domain Connect, OAuth, scoped token, invite or",
-        "manual steps), with a scope and an expiry:",
-        "packages/domain-connect/src/grant.ts",
-        "marketingOpenGrant: no code of the flow calls",
-        "it, only tests"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "host-set",
-      "ledger": "4mb",
-      "gap": [
-        "the agent changes DNS and hosting only through",
-        "an active grant, every change logged:",
-        "packages/domain-connect/src/grant.ts",
-        "marketingRecordChange: no code of the flow calls",
-        "it, only tests"
-      ]
-    },
-    {
-      "step": "hosting",
       "requirement": "guide-build",
       "ledger": "4mb",
       "gap": [
         "4mb: no code builds, checks or keeps a provider",
         "guide yet"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "host-revoke",
-      "ledger": "4mb",
-      "gap": [
-        "the grant is revoked or left to expire when the",
-        "job is delivered:",
-        "packages/domain-connect/src/check.ts",
-        "marketingCloseGrant: no code of the flow calls",
-        "it, only tests"
       ]
     },
     {
