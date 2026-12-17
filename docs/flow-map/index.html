@@ -1127,6 +1127,20 @@ another order's payment does not count<br>
 <br>
 <code>test: tools/order-wiring.test.mjs</code>
 </li>
+<li class="ok">4mf: the checkout asks for an invoice in the seller's name (no
+tax line) and the paid order keeps the invoice id and link<br>
+<code>packages/pay-stripe/src/index.ts</code>
+<br>
+<code>export: sessionForm</code>
+<br>
+<code>test: packages/pay-stripe/tests/checkout-form.test.ts</code>
+<br>
+<code>packages/signup/src/callback.ts</code>
+<br>
+<code>export: handleCallback</code>
+<br>
+<code>test: packages/signup/tests/proof.test.ts</code>
+</li>
 <li class="ok">4lo, 4lt: the build gate reads the payment of the job's own order
 from the sign-up book; another order's payment does not release it<br>
 <code>packages/marketing/src/marketing/services/job-delivery.ts</code>
@@ -2327,6 +2341,11 @@ proven">proven</span>
 <li class="ok">4lo, 4lt: the build is refused until the job's own order is paid;
 another order's payment does not count<br>
 <code>tools/lib/order-wiring.mjs payProblems</code>
+</li>
+<li class="ok">4mf: the checkout asks for an invoice in the seller's name (no
+tax line) and the paid order keeps the invoice id and link<br>
+<code>packages/pay-stripe/src/index.ts sessionForm</code>
+<code>packages/signup/src/callback.ts handleCallback</code>
 </li>
 <li class="ok">4lo, 4lt: the build gate reads the payment of the job's own order
 from the sign-up book; another order's payment does not release it<br>

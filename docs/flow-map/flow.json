@@ -1530,6 +1530,34 @@
           ]
         },
         {
+          "id": "pay-invoice",
+          "ledger": "4mf",
+          "text": [
+            "the checkout asks for an invoice in the seller's",
+            "name (no tax line) and the paid order keeps the",
+            "invoice id and link"
+          ],
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/pay-stripe/src/index.ts",
+              "fn": "sessionForm",
+              "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+              "says": "asks Stripe for an invoice naming the seller",
+              "label": "packages/pay-stripe/src/index.ts sessionForm",
+              "problems": []
+            },
+            {
+              "file": "packages/signup/src/callback.ts",
+              "fn": "handleCallback",
+              "test": "packages/signup/tests/proof.test.ts",
+              "says": "providerInvoice",
+              "label": "packages/signup/src/callback.ts handleCallback",
+              "problems": []
+            }
+          ]
+        },
+        {
           "id": "pay-link",
           "ledger": "4lo, 4lt",
           "text": [
@@ -3879,6 +3907,28 @@
               {
                 "label": "tools/lib/order-wiring.mjs payProblems",
                 "test": "tools/order-wiring.test.mjs",
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "pay-invoice",
+            "ledger": "4mf",
+            "text": [
+              "the checkout asks for an invoice in the seller's",
+              "name (no tax line) and the paid order keeps the",
+              "invoice id and link"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": "packages/pay-stripe/src/index.ts sessionForm",
+                "test": "packages/pay-stripe/tests/checkout-form.test.ts",
+                "problems": []
+              },
+              {
+                "label": "packages/signup/src/callback.ts handleCallback",
+                "test": "packages/signup/tests/proof.test.ts",
                 "problems": []
               }
             ]

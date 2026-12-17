@@ -164,6 +164,15 @@ export const REQS = {
     { id: 'pay-gate', ledger: '4lo, 4lt', text: 'the build is ' +
       'refused until the job\'s own order is paid; another order\'s ' +
       'payment does not count', probes: [fn(OW, 'payProblems', OWT)] },
+    { id: 'pay-invoice', ledger: '4mf', text: 'the checkout asks for an ' +
+      'invoice in the seller\'s name (no tax line) and the paid order ' +
+      'keeps the invoice id and link', probes: [{ ...fn(
+      'packages/pay-stripe/src/index.ts', 'sessionForm',
+      'packages/pay-stripe/tests/checkout-form.test.ts'),
+    says: 'asks Stripe for an invoice naming the seller' }, { ...fn(
+      'packages/signup/src/callback.ts', 'handleCallback',
+      'packages/signup/tests/proof.test.ts'),
+    says: 'providerInvoice' }] },
     { id: 'pay-link', ledger: '4lo, 4lt', text: 'the build gate reads ' +
       'the payment of the job\'s own order from the sign-up book; ' +
       'another order\'s payment does not release it', probes: [{

@@ -58,7 +58,7 @@ export const NODES = [
     ['website-motion-choice'], step: 'motion-choice',
   reqs: ['motion-choice'] }),
   n('pay', 'Client pays the order', { step: 'payment',
-    reqs: ['pay-gate', 'pay-link', 'pay-order'] }),
+    reqs: ['pay-gate', 'pay-invoice', 'pay-link', 'pay-order'] }),
   n('details', 'Copy, visuals, design details', { step: 'details',
     reqs: ['details-agency'] }),
   n('build', 'Build, with motion when chosen', { step: 'build',

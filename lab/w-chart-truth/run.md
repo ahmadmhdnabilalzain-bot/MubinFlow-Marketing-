@@ -109,6 +109,9 @@ Models come from org/runtime.json. I read each BUILT probe by hand.
 
 - BUILT [4lo, 4lt] the build is refused until the job's own order is paid; another order's payment does not count
   - tools/lib/order-wiring.mjs:payProblems:tools/order-wiring.test.mjs
+- BUILT [4mf] the checkout asks for an invoice in the seller's name (no tax line) and the paid order keeps the invoice id and link
+  - packages/pay-stripe/src/index.ts:sessionForm:packages/pay-stripe/tests/checkout-form.test.ts
+  - packages/signup/src/callback.ts:handleCallback:packages/signup/tests/proof.test.ts
 - BUILT [4lo, 4lt] the build gate reads the payment of the job's own order from the sign-up book; another order's payment does not release it
   - packages/marketing/src/marketing/services/job-delivery.ts:marketingMayBuild:packages/marketing/tests/marketing/job-delivery.test.ts
   - packages/marketing/src/marketing/services/job-delivery.ts:marketingOrderFacts:packages/marketing/tests/marketing/job-delivery.test.ts
