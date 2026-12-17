@@ -78,7 +78,7 @@ describe("ours against the lowest floor site", () => {
   });
   it("records the judge seat's model and cost", async () => {
     const v = await run(deps({ ...floorAt(6, 7, 8), ours: at(7) }));
-    expect(v.judge).toBe("gemini-4-carbon");
+    expect(v.judge).toBe("gemini-4-neon");
     expect(v.costUsd).toBe(0.25);
   });
 });

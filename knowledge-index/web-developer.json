@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"913c349697",
+   "hash":"93f018c47d",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1149,7 +1149,28 @@
    [9636,2,"S47326"],
    [9647,2,"S47327"],
    [9657,2,"S47328"],
-   [9667,2,"S47329"]
+   [9667,2,"S47329"],
+   [9677,2,"S47330"],
+   [9688,2,"S47331"],
+   [9699,2,"S47332"],
+   [9710,2,"S47333"],
+   [9720,2,"S47334"],
+   [9731,2,"S47335"],
+   [9742,2,"S47336"],
+   [9752,2,"S47337"],
+   [9762,2,"S47338"],
+   [9772,2,"S47339"],
+   [9782,2,"S47340"],
+   [9793,2,"S47341"],
+   [9803,2,"S47342"],
+   [9813,2,"S47343"],
+   [9823,2,"S47344"],
+   [9833,2,"S47345"],
+   [9843,2,"S47346"],
+   [9853,2,"S47347"],
+   [9863,2,"S47348"],
+   [9874,2,"S47349"],
+   [9884,2,"S47350"]
   ]},
   {"file":
    "tools.md",
@@ -3744,6 +3765,32 @@
  ]},
  {"dir":"library/floor","files":[
   {"file":
+   "construction.md",
+   "hash":"4950b484c2",
+   "tags":[
+   "phone","project","menu","desktop","logo","cards","dark","motion"
+  ],"sections":[
+   [1,1,"Floor additions: construction (contractors, engineering…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"arup.com (engineering and design firm) [S47330]"],
+   [64,2,"alec.ae (UAE construction group) [S47331]"],
+   [98,2,"laingorourke.com (engineering and construction contract…"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "consultancy.md",
+   "hash":"72c04d0b42",
+   "tags":[
+   "lime","phone","buttons","line","dark","desktop","figures","motion"
+  ],"sections":[
+   [1,1,"Floor additions: consultancy (management, HR, marketing…"],
+   [13,2,"The floor for this sector"],
+   [26,2,"kearney.com (management consultancy) [S47342]"],
+   [58,2,"ideo.com (design and innovation consultancy) [S47343]"],
+   [93,2,"bcg.com (strategy consultancy) [S47344]"],
+   [127,2,"Dropped candidates"]
+  ]},
+  {"file":
    "consumer-2.md",
    "hash":"39a7dfa290",
    "tags":[
@@ -3783,6 +3830,33 @@
    [156,2,"Susie & Jay (https://wedding.jongjeonglee.com) [S47326]…"],
    [211,2,"What we must never take, for all three"],
    [218,2,"Sources"]
+  ]},
+  {"file":
+   "fashion-jewellery.md",
+   "hash":"511c2b89be",
+   "tags":[
+   "phone","gifts","screen","desktop","footer","load","motion",
+   "photographs"
+  ],"sections":[
+   [1,1,"Floor additions: fashion, abayas, jewellery, perfume, w…"],
+   [13,2,"The floor for this sector"],
+   [27,2,"mejuri.com (fine jewellery) [S47345]"],
+   [60,2,"ounass.ae (UAE luxury fashion retailer) [S47346]"],
+   [90,2,"tiffany.com (jewellery house) [S47347]"],
+   [121,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "finance.md",
+   "hash":"cbc96e2187",
+   "tags":[
+   "phone","card","load","screen","white","business","colour","motion"
+  ],"sections":[
+   [1,1,"Floor additions: finance (accounting, audit, insurance,…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"stripe.com (payments infrastructure) [S47339]"],
+   [62,2,"wise.com (international money transfer) [S47340]"],
+   [94,2,"ziina.com (UAE payments app) [S47341]"],
+   [128,2,"Dropped candidates"]
   ]},
   {"file":
    "food-drink.md",
@@ -3831,12 +3905,38 @@
   ]},
   {"file":
    "index.md",
-   "hash":"b49f437a79",
+   "hash":"873132dfc7",
    "tags":[
-   "sites","software","concept","consumer","events","file","floor",
-   "hardware"
+   "industrial","owner's","sector","sites","software","concept",
+   "construction","consultancy"
   ],"sections":[
    [1,1,"Floor sites: the least a page may be"]
+  ]},
+  {"file":
+   "industrial.md",
+   "hash":"2527eab2f2",
+   "tags":[
+   "phone","product","first","layout","speed","film","links","load"
+  ],"sections":[
+   [1,1,"Floor additions: industrial (manufacturing, trading, su…"],
+   [13,2,"The floor for this sector"],
+   [29,2,"mcmaster.com (industrial supply catalogue) [S47348]"],
+   [60,2,"ega.ae (UAE aluminium producer) [S47349]"],
+   [97,2,"hilti.com (construction and industrial tools) [S47350]"],
+   [131,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "interiors-architecture.md",
+   "hash":"f0d9afcb99",
+   "tags":[
+   "project","phone","desktop","motion","load","menu","pictures","words"
+  ],"sections":[
+   [1,1,"Floor additions: interiors and architecture"],
+   [13,2,"The floor for this sector"],
+   [28,2,"big.dk (architecture studio) [S47333]"],
+   [56,2,"hba.com (hospitality interior design studio) [S47334]"],
+   [86,2,"gensler.com (global architecture and design firm) [S473…"],
+   [118,2,"Dropped candidates"]
   ]},
   {"file":
    "law.md",
@@ -3851,6 +3951,19 @@
    [157,2,"Bick Law (https://bicklawllp.com) [S47315]"],
    [206,2,"What we must never take, for all three"],
    [213,2,"Sources"]
+  ]},
+  {"file":
+   "logistics.md",
+   "hash":"6d90b9b89b",
+   "tags":[
+   "phone","screen","button","blue","colour","hero","load","photograph"
+  ],"sections":[
+   [1,1,"Floor additions: logistics (freight, couriers, warehous…"],
+   [13,2,"The floor for this sector"],
+   [28,2,"flexport.com (freight forwarder and software) [S47336]"],
+   [59,2,"dpworld.com (UAE ports and logistics group) [S47337]"],
+   [94,2,"project44.com (supply-chain visibility software) [S4733…"],
+   [123,2,"Dropped candidates"]
   ]},
   {"file":
    "property.md",

@@ -1,6 +1,7 @@
 // The floor gate (LEDGER 4mg): our picture or page beside live captures
 // of three floor sites of its sector, judged blind by the creative
-// director's seat on gemini-4-carbon, metered through the usage gateway.
+// director's seat on the Gemini model of org/runtime.json, metered
+// through the usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
 // in a temporary folder that is removed, never committed.
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x

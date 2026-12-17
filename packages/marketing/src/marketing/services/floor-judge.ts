@@ -1,5 +1,5 @@
 // The floor gate's judge (LEDGER 4mg): our picture or page is shown to the
-// creative director's seat (gemini-4-carbon, metered; LEDGER 4ly) beside
+// creative director's seat (the Gemini model of org/runtime.json, metered; 4ly, 4mk) beside
 // live captures of three floor sites of its sector, unlabelled and in a
 // random order that a caller can fix. The seat scores each on type,
 // layout, imagery, motion and content clarity; speed comes from the

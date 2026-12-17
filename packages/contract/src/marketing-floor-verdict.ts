@@ -19,7 +19,7 @@ export const MARKETING_FLOOR_JUDGED = ["type", "layout", "imagery",
   "motion", "clarity"] as const;
 /** The judge seat: the creative director's, on Google's strongest model
  * (LEDGER 4ly). */
-export const MARKETING_FLOOR_JUDGE_MODEL = "gemini-4-carbon";
+export const MARKETING_FLOOR_JUDGE_MODEL = "gemini-4-neon";
 export const MARKETING_FLOOR_SITES_SHOWN = 3;
 /** The first judgement and the two returns the maker is given. */
 export const MARKETING_FLOOR_ROUNDS_MAX = 3;
