@@ -1,0 +1,3 @@
+# w-no-reskin live run, 2026-12-17: numbers only, no pictures
+# calibration on the floor sites' own captures
+calibrated on 43 sites (903 pairs): largest similarity 0.6555 (https://awwwards.com/sites/bbf and https://awwwards.com/sites/offfforum), margin 0.1, threshold 0.76

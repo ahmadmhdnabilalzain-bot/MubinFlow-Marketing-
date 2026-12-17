@@ -1,0 +1,76 @@
+{
+  "url": "http://127.0.0.1:8765/",
+  "failed": 2,
+  "results": [
+    {
+      "id": "voids",
+      "status": "FAIL",
+      "evidence": "largest empty 92.2% at 375px, scroll y=0 (limit 33.3%)"
+    },
+    {
+      "id": "font sizes",
+      "status": "PASS",
+      "evidence": "375px: 2 sizes [18, 36]; 1440px: 2 sizes [18, 36]; max 7"
+    },
+    {
+      "id": "type ratio",
+      "status": "INFO",
+      "evidence": "375px: display 36 / body 36 = 1; 1440px: display 36 / body 36 = 1; below the 4:1 guide (info only)"
+    },
+    {
+      "id": "overflow",
+      "status": "PASS",
+      "evidence": "no sideways scroll in 2 stops"
+    },
+    {
+      "id": "states",
+      "status": "PASS",
+      "evidence": "all 0 tested of 0 change on hover and focus"
+    },
+    {
+      "id": "covered controls",
+      "status": "PASS",
+      "evidence": "0 controls reachable at their centre point"
+    },
+    {
+      "id": "placeholders",
+      "status": "PASS",
+      "evidence": "no placeholder text"
+    },
+    {
+      "id": "first frame",
+      "status": "PASS",
+      "evidence": "panel cover 375px: 0%; 1440px: 0%; limit 15%"
+    },
+    {
+      "id": "timing",
+      "status": "INFO",
+      "evidence": "LCP 120 ms; CLS 0"
+    },
+    {
+      "id": "canvas",
+      "status": "FAIL",
+      "evidence": "0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)"
+    },
+    {
+      "id": "static fallback",
+      "status": "PASS",
+      "evidence": "reduced motion stops the scene; a still shows"
+    },
+    {
+      "id": "pure black or white",
+      "status": "PASS",
+      "evidence": "no opaque pure black or white"
+    },
+    {
+      "id": "preloader",
+      "status": "PASS",
+      "evidence": "no cover left at 2500 ms"
+    },
+    {
+      "id": "cursor",
+      "status": "PASS",
+      "evidence": "native pointer kept on touch and reduced motion"
+    }
+  ]
+}

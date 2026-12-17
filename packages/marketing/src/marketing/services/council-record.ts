@@ -19,7 +19,7 @@ export function marketingCouncilRecordBody(run: MarketingCouncilRun):
   if (run.status !== "accepted") {
     throw new Error(`the council was refused: ${run.refusedWhy ?? "no why"}`);
   }
-  const vendors = new Set(run.seats.map((s) => vendorOf(s.vendor)));
+  const models = new Set(run.seats.map((s) => s.model));
   const id = (n: number) => `council-${n + 1}`;
   return MarketingCouncilRecordBody.parse({
     members: run.seats.map((s) => ({ id: s.id,
@@ -33,6 +33,6 @@ export function marketingCouncilRecordBody(run: MarketingCouncilRun):
     timing: { seconds: Math.max(1, run.elapsedMs / 1000),
       targetSeconds: MARKETING_COUNCIL_TARGET_SECONDS,
       limitSeconds: MARKETING_COUNCIL_LIMIT_SECONDS,
-      thirdVendor: vendors.size >= 3 ? "different-vendor"
+      thirdVendor: models.size >= 3 ? "different-vendor"
         : "another-model-same-vendor" } });
 }

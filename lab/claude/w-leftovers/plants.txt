@@ -1,0 +1,12 @@
+PLANT 4mm gatedCommand writes no pending line => failed: tools/usage-command.test.mjs: the pending line is on disk before the command runs (4mm)|a stopped run leaves its pending line behind (4mm) (2 of 7) | after removal: 7 pass 0 fail
+PLANT 4el, 4iq site-bar check removed from CHECKS in job-launch-gate.ts => failed: packages/marketing job-launch.test.ts: 6 tests (the site bar gate x4, the launch closes x2) | after removal: 21 pass
+PLANT 4lh spendPhaseRefusal replaced by null in activate and boost => failed: packages/connect-meta tests/phase.test.ts: 6 of 8 | after removal: 8 pass, whole package 217 pass
+PLANT 4ma metered session never takes the batch path => failed: packages/queue tests/batch.test.ts: 2 of 3 | after removal: 3 pass
+PLANT 4ma BATCH_RATE 0.5 -> 1 (full price) => failed: packages/queue tests/batch.test.ts: 1 of 3 | after removal: 3 pass
+PLANT 4ma notLive removed from seo-audit in org/lifecycle/execution.json (then npm run gen) => failed: packages/runner tests/batchable.test.ts: 1 of 3 | after restore: 3 pass
+PLANT 4gl contentZip gate on paid removed => failed: apps/web tests/content-zip.test.ts: 1 of 4 | after restore: 4 pass
+PLANT 4jn website-guide link removed from skills/seo-specialist/tools.md => failed: tools/rules-u10.test.mjs: 4jn: judging packs link the website guide | after restore: 12 pass
+PLANT 3g untagged check not called in tools/lib/pack.mjs => failed: tools/leftovers.test.mjs: 3g: the pack check reports untagged facts over the baseline | after restore: 4 pass
+PLANT 4gj ugc route removed from org/services.json => failed: tools/leftovers.test.mjs: 4gj, 4gk: UGC content is a service on its own | after restore: 4 pass
+PLANT 4bw agentId test dropped from lead-edit-guard.mjs => failed: tools/rules-u05.test.mjs: 4bw: an in-session subagent of the lead may edit|4bw: the hook exits 2 for a lead edit, 0 otherwise | after restore: 18 pass
+PLANT 4bw .claude/settings.json removed => failed: tools/rules-u05.test.mjs: 4bw: settings.json wires the hook to the guard | after restore: 18 pass

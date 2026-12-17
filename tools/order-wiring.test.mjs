@@ -10,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
+import { intakeProblems } from './lib/intake-gate.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
   motionChoiceProblems, onlyWhenProblems, payProblems, shortlistOf,
@@ -49,14 +50,14 @@ test('strategy, brand and brief are cited, never required', () => {
     ['brand-guidelines', 'marketing-strategy', 'website-brief']);
 });
 
-test('a council needs three members, two vendors, five, five minutes',
+test('a council needs three members, two models, five, five minutes',
   () => {
     assert.deepEqual(councilProblems(council), []);
     const edit = (f) => { const b = structuredClone(council); f(b);
       return councilProblems(b); };
     assert.match(edit((b) => { b.members.pop(); })[0], /fewer than three/);
     assert.match(edit((b) => b.members.forEach((m) => {
-      m.vendor = 'google'; }))[0], /one vendor/);
+      m.model = 'claude-sonnet-5-5'; }))[0], /one model/);
     assert.match(edit((b) => { b.timing.seconds = 301; })[0],
       /301s is not within 300s/);
     assert.match(edit((b) => { b.five.pop(); })[0], /five distinct/);
@@ -177,4 +178,60 @@ test('the flow tool refuses the build until paid, then records it', () => {
   // our own site without a recorded stand-in does not even open (4lm)
   assert.match(flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only']), /REFUSED no intake/);
+});
+
+// LEDGER 4lm: one walk of the whole order, in the chart's order, for
+// both cases: the client's and our own site's. Each step is refused
+// until the one before it is held, and the two cases differ exactly
+// where the ledger says: the chat, the payment, the concept review and
+// who chooses the motion.
+const reachOf = (rows, id, seen = new Set()) => {
+  for (const n of [...(rows[id]?.needs ?? []), ...(rows[id]?.needsWhen
+    ?? [])]) {
+    if (!seen.has(n.artifact)) {
+      seen.add(n.artifact);
+      reachOf(rows, n.artifact, seen);
+    }
+  }
+  return seen;
+};
+const CHAIN = ['council-record', 'website-concept',
+  'website-concept-pictures', 'website-visuals', 'website-design',
+  'website-build', 'website-launch'];
+
+/** The chain's problems: a step that does not need the one before. */
+export function chainProblems(rows, chain) {
+  return chain.slice(1).flatMap((id, i) => reachOf(rows, id)
+    .has(chain[i]) ? [] : [`${id} does not need ${chain[i]}`]);
+}
+
+test('4lm: the whole order is walked in order, both cases', () => {
+  assert.deepEqual(chainProblems(life, CHAIN), []);
+  assert.ok(reachOf(life, 'website-launch').has('website-build'));
+  const broken = structuredClone(life);
+  broken['website-design'].needs = broken['website-design'].needs.filter(
+    (n) => n.artifact !== 'website-visuals');
+  assert.deepEqual(chainProblems(broken, CHAIN),
+    ['website-design does not need website-visuals']);
+  const row = life['website-build'];
+  for (const [label, own] of [['client', false], ['our own site', true]]) {
+    const job = own ? 'agency-only' : 'client';
+    const mine = own ? { ownSite: true } : { orderId: 'o-1' };
+    // 1 intake: the chat (client) or the recorded stand-in (own site)
+    assert.ok(intakeProblems({ job, ...(own ? {} : { intake: 'none.json' }) })
+      .length > 0, `${label}: no intake opens nothing`);
+    // 5 pick, 6 motion: chosen by the client; on our own site the owner
+    const choose = { motion: 'animated', by: { role: own ? 'owner'
+      : 'client' } };
+    assert.deepEqual(motionChoiceProblems(choose, { job,
+      picks: [{ pick: 'a' }] }), [], label);
+    assert.ok(motionChoiceProblems({ ...choose, by: { role: own ? 'client'
+      : 'owner' } }, { job, picks: [{ pick: 'a' }] }).length > 0, label);
+    assert.ok(motionChoiceProblems(choose, { job }).length > 0, label);
+    // 7 payment gates the build; 8 build; our own site by its stand-in
+    assert.ok(payProblems(row, { ...mine, payments: [] }).length > 0, label);
+    const ok = own ? { ownSite: true, standIn: { file: 'b.md' } }
+      : { orderId: 'o-1', payments: [{ order: 'o-1', paid: true }] };
+    assert.deepEqual(payProblems(row, ok), [], label);
+  }
 });

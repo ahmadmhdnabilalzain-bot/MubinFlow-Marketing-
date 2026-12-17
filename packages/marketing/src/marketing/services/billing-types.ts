@@ -20,8 +20,9 @@ export type MarketingBillingCode =
   | "declined" | "timeout" | "payment-failed"
   | "charge-pending" // the provider has not said yes: not in force
   | "amount-mismatch" // the provider's amount is not the one asked
-  | "not-found" | "not-refundable" | "above-charge"
-  | "half-recorded" // a refund the provider made is not yet recorded
+  | "not-found"
+  | "no-paid-record" // no sealed record of what the client paid for
+  | "paid-record-changed" // the order no longer matches what was paid
   | "bad-signature" | "bad-event" | "unknown-charge"
   | "no-estimate" | "estimate-changed" | "order-not-open"
   | "inquiry-thin" // the inquiry cannot be counted yet: questions first

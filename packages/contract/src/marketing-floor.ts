@@ -13,14 +13,18 @@ export const MARKETING_FLOOR_SECTORS = ["software", "hardware",
 export const MarketingFloorSector = z.enum(MARKETING_FLOOR_SECTORS);
 export type MarketingFloorSector = z.infer<typeof MarketingFloorSector>;
 
+/** A site's sector, or null for a general site: a design-level
+ * reference for every client, in no one sector (LEDGER 4ng). */
 export type MarketingFloorSite = { name: string; url: string;
-  sector: MarketingFloorSector };
+  sector: MarketingFloorSector | null };
 
-const site = (sector: MarketingFloorSector, name: string, host: string):
-  MarketingFloorSite => ({ name, url: `https://${host}`, sector });
+const site = (sector: MarketingFloorSector | null, name: string,
+  host: string): MarketingFloorSite => ({ name, url: `https://${host}`,
+  sector });
 
-/** The 47 sites, as the owner gave them (LEDGER 4mg). A test pins every
- * address so none can be dropped silently. */
+/** The 47 sites, as the owner gave them (LEDGER 4mg), and HorizonX, a
+ * general site the owner added (LEDGER 4ng). A test pins every address
+ * so none can be dropped silently. */
 export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
   site("software", "Granola", "granola.ai"),
   site("software", "Baseten", "baseten.co"),
@@ -70,7 +74,21 @@ export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
   site("events", "OFFF Forum", "awwwards.com/sites/offfforum"),
   site("events", "Susie Jay",
     "awwwards.com/sites/susie-jay-a-journey-of-love"),
+  site(null, "HorizonX", "horizonx.so"),
 ];
+
+/** What every maker that is handed the floor sites is told (LEDGER 4mt,
+ * 4mw): the sites are the minimum, a baseline to study and to exceed,
+ * never a template. Said once, here; the floor gate sends back work that
+ * breaks it. */
+export const MARKETING_FLOOR_NO_RESKIN = "Treat these references as the "
+  + "minimum, not the ceiling. Study their layout, visual hierarchy and "
+  + "polish as the baseline, and make a design that noticeably exceeds "
+  + "them in aesthetics, usability and originality. Learn the principles "
+  + "they teach (type, rhythm, hierarchy, motion, clarity, speed) and "
+  + "never reproduce a reference's layout: its section order, grid or "
+  + "composition kept with only colours, logo and words swapped is a "
+  + "re-skin, and the floor gate sends it back however good it looks.";
 
 /** Words in a business's own description, by floor sector. */
 const WORDS: Record<MarketingFloorSector, string> = {
@@ -109,12 +127,14 @@ export function marketingFloorSectorOf(sector: string):
 }
 
 /** The floor sites of a sector (a floor sector or a business's own
- * words), or the whole set when the sector has none. */
+ * words) and every general site, or the whole set when the sector has
+ * none. */
 export function marketingFloorFor(sector: string):
   readonly MarketingFloorSite[] {
   const id = marketingFloorSectorOf(sector);
   return id === null ? MARKETING_FLOOR_SITES
-    : MARKETING_FLOOR_SITES.filter((s) => s.sector === id);
+    : MARKETING_FLOOR_SITES.filter((s) => s.sector === id
+      || s.sector === null);
 }
 
 /** The study files of a floor sector, under

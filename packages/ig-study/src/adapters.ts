@@ -80,7 +80,7 @@ export function liveFetcher(enabled: boolean): MediaFetcher {
   } };
 }
 
-/** viewer-av's `askDetail` bound to its seams, over a local file. */
+/** viewer-av's `askDetail` bound to its seam, over a local file. */
 export type Detailer = (file: string) => Promise<
   { ok: true; detail: PieceDetail } | { ok: false; why: string }>;
 
@@ -91,8 +91,8 @@ export interface FilmDescriber {
       what: string }[] } } | { ok: false }>;
 }
 
-/** Live describer: viewer-av's Gemini route over a local file. The
- * model reads the whole film; each shot gets the segments that
+/** Live describer: viewer-av's Claude route over a local file. The
+ * model reads frames of the whole film; each shot gets the segments that
  * overlap it. Off unless the host built the viewer with a key. */
 export function liveDescriber(av: FilmDescriber | null, client: string,
   refOf: (file: string) => string, detailer: Detailer | null = null):

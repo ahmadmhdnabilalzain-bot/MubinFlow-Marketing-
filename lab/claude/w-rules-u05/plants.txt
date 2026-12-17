@@ -1,0 +1,22 @@
+PLANT 4bu apify dep => failed: 4bu: no manifest, lockfile or source names Apify| | after removal: # pass 17 # fail 0 
+1
+PLANT 4bw guard allows tools/ => failed: 4bw: a lead edit outside LEDGER, HANDOVER, briefs is refused|4bw: a worker branch, MF_ROLE or a detached head may edit|4bw: the hook exits 2 for a lead edit, 0 otherwise| | after removal: # pass 17 # fail 0 
+PLANT 4bw hook unwired => failed: 4bw: settings.json wires the hook to the guard| | after removal: # pass 17 # fail 0 
+PLANT 4cm insurance line => failed: 4cm: no score line is paperwork; the judge brief keeps the bar| | after removal: # pass 17 # fail 0 
+PLANT 4cm brief bar lost => failed: 4cm: no score line is paperwork; the judge brief keeps the bar| | after removal: # pass 17 # fail 0 
+PLANT 4cn paid video for client C-0002 => failed: 4cn: committed paid generation belongs to INT jobs or client zero|4cg: no client other than client zero has a committed job| | after removal: # pass 17 # fail 0 
+PLANT 4cn gate opened => failed: 4cn: the paid-generation gate is closed until the owner opens it|4cq: every gap has a route; the gate opens only on proofs|4cy: no proof job is capped over USD 50; the gate stays closed| | after removal: # pass 17 # fail 0 
+PLANT 4cg real client job C-0002 logged => failed: 4cg: no client other than client zero has a committed job| | after removal: # pass 17 # fail 0 
+PLANT 4cp benchmark cite removed => failed: 4cp: taste cites the study; judges and makers cite taste| | after removal: # pass 17 # fail 0 
+PLANT 4cq gate opened with no proofs => failed: 4cn: the paid-generation gate is closed until the owner opens it|4cq: every gap has a route; the gate opens only on proofs|4cy: no proof job is capped over USD 50; the gate stays closed| | after removal: # pass 17 # fail 0 
+PLANT 4cq route file removed => failed: 4cq: every gap has a route; the gate opens only on proofs| | after removal: # pass 17 # fail 0 
+PLANT 4cr report deleted => failed: 4cr: every pulled piece has a report; film covers every aspect| | after removal: # pass 17 # fail 0 
+PLANT 4cr film aspect missing => failed: 4cr: every pulled piece has a report; film covers every aspect| | after removal: # pass 17 # fail 0 
+PLANT 4ct cost log deleted => failed: 4ct: each account keeps its data, cost log, answers and report| | after removal: # pass 17 # fail 0 
+PLANT 4ct account report deleted => failed: 4ct: each account keeps its data, cost log, answers and report| | after removal: # pass 17 # fail 0 
+PLANT 4ct media file stored => failed: 4ct: each account keeps its data, cost log, answers and report| | after removal: # pass 17 # fail 0 
+PLANT 4cs fee line changed => failed: 4cs: the no-fee-comparison lines stay; rubrics do not score price| | after removal: # pass 17 # fail 0 
+PLANT 4cv study file of a covered field removed => failed: 4ct: each account keeps its data, cost log, answers and report|4cv: every ledger field is tracked, covered or listed uncovered| | after removal: # pass 17 # fail 0 
+PLANT 4cv ledger field list changed => failed: 4cv: every ledger field is tracked, covered or listed uncovered| | after removal: # pass 17 # fail 0 
+PLANT 4cy proof job capped USD 360 => failed: 4cy: no proof job is capped over USD 50; the gate stays closed| | after removal: # pass 17 # fail 0 
+PLANT 4cy gateway cap check broken => failed: 4cy: the gateway refuses the call that passes a USD 50 cap| | after removal: # pass 17 # fail 0 

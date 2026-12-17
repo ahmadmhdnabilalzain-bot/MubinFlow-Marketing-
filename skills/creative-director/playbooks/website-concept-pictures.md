@@ -72,8 +72,8 @@ from the job record.
    filter (`LEDGER.md` 4db): no draft or low-tier pass is made. Each
    approved concept gets one picture at the plan's size, and a client sees
    previews, never the originals.
-6. **Rank and choose.** Send the pictures and the references to Gemini 4
-   Neon (`tools/gemini-review.mjs`, kit `picture`) and file the answer
+6. **Rank and choose.** Send the pictures and the references to the
+   Opus seat (`tools/media-review.mjs`, kit `picture`) and file the answer
    as it is: `premium` or `not premium` each, rank from 1, each once. A
    `not premium` picture never wins. If none is premium nothing is
    chosen: the look is retired, not polished (`LEDGER.md` 4ks); words,

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   MarketingCompetitorWatch,
@@ -53,5 +55,24 @@ describe("competitor-watch", () => {
   it("rejects a sign-off by anyone but the account manager", () => {
     expect(path("envelope.signOff.by", "marketing-analyst"))
       .toBe("envelope.signOff.by");
+  });
+});
+
+describe("competitor-watch uses public sources only (4q)", () => {
+  it.each(["contacted", "signed-in", "bought", "called", "mystery-shop"])(
+    "rejects a page handled by being %s", (how) => {
+      expect(path("body.methodAndLimits.pagesHandled.0.handled", how))
+        .toBe("body.methodAndLimits.pagesHandled.0.handled");
+    });
+  it("rejects a method section that names no source", () => {
+    expect(path("body.methodAndLimits.sourcesVisited", []))
+      .toBe("body.methodAndLimits.sourcesVisited");
+  });
+  it("keeps the playbook's promise to contact no one", () => {
+    const text = readFileSync(join(__dirname, "../../../skills/" +
+      "marketing-strategist/playbooks/competitor-watch.md"), "utf8")
+      .replace(/\s+/g, " ");
+    expect(text).toMatch(/contact no one/i);
+    expect(text).toMatch(/sign in to no rival's account/i);
   });
 });

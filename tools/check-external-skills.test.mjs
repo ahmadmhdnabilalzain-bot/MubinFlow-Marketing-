@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { sessionSkillHits } from './check-external-skills.mjs';
 import { fileURLToPath } from 'node:url';
 import {
   problems, rehash, externalFor, formatData, sha256, scan, loadDeny,
@@ -247,4 +248,34 @@ test('the command: exit 0 when clean, 1 on a problem, names the file', () => {
     assert.equal(out.status, 1);
     assert.match(out.stderr, /alpha\/SKILL\.md/);
   } finally { done(root); }
+});
+
+test('4gw: no pack line names a skill or plugin of a session', () => {
+  assert.deepEqual(sessionSkillHits(ROOT), []);
+});
+
+test('4gw: a planted session-skill line is found, with file and line', () => {
+  const root = fixture();
+  try {
+    write(root, 'skills/pack/SKILL.md',
+      'Plain.\nRead the skill in .agents/skills/x first.\n');
+    write(root, 'skills/pack/more.md', 'Run `claude plugin add x`.\n');
+    write(root, 'skills/pack/ok.md', 'The pack holds its own rules.\n');
+    assert.deepEqual(sessionSkillHits(root).map((h) => h.split(': ')[0]),
+      ['skills/pack/SKILL.md:2', 'skills/pack/more.md:1']);
+    const cli = spawnSync('node', [SCRIPT, '--root', root],
+      { encoding: 'utf8' });
+    assert.equal(cli.status, 1);
+    assert.match(cli.stderr, /skills\/pack\/SKILL\.md:2/);
+  } finally { done(root); }
+});
+
+test('4gw: the allowed files each say why', () => {
+  const cfg = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/external-deny.json'), 'utf8')).sessionSkills;
+  assert.ok(cfg.allow.length <= 2);
+  for (const a of cfg.allow) {
+    assert.ok(fs.existsSync(path.join(ROOT, a.file)), a.file);
+    assert.ok(a.why.length > 10, a.file);
+  }
 });

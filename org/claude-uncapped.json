@@ -1,0 +1,3 @@
+{"CLAUDE_UNCAPPED_DURING_BUILD": true,
+ "ledger": "4nd: no money cap or cost ceiling on Claude until the build",
+ "switch_back": "is finished: set the flag to false (Gemini stays capped)"}

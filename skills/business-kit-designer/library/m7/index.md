@@ -31,6 +31,8 @@ signature file.
 - [signature data](email-client-feature-data-signature.md): read for
   padding, font-size, line-height, text-decoration or mailto: links in
   mail clients, and for the Gmail send-as API (`users.settings.sendAs`).
+- [digital-business-card](digital-business-card.md): read to make a
+  scan-and-save page, a vCard QR or an NFC tag record.
 - [vcard-property-registry](vcard-property-registry.md): read to pick a
   vCard property, parameter or value, a second language or an address.
 - [email-client-support-tables](email-client-support-tables.md): read

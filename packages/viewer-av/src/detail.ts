@@ -59,14 +59,16 @@ export const DETAIL_SCHEMA: Schema = obj({
     effects: list(obj({ at: num, what: str(160) }), 200) }),
 });
 
-export const DETAIL_SYSTEM = "You describe a film you are given, for a "
-  + "maker who wants to learn from it. Describe only what you see and "
-  + "hear. Never guess a count of views or likes. Every time is in "
-  + "seconds from the start. Where a field does not apply, give an "
-  + "empty string or an empty list, never an invention.";
+export const DETAIL_SYSTEM = "You describe a film you are given as "
+  + "frames in order, each with its time, for a maker who wants to learn "
+  + "from it. Describe only what you see; you cannot hear, so where "
+  + "the sound is not shown say so. Never guess a count of views or "
+  + "likes. Every time is in seconds from the start. Where a field does "
+  + "not apply, give an empty string or an empty list, never an "
+  + "invention.";
 
-export const DETAIL_PROMPT = "Watch and listen to this whole video, "
-  + "picture and sound together. Fill the structure: topic, product or "
+export const DETAIL_PROMPT = "Look at these frames of one video, in "
+  + "order. Fill the structure: topic, product or "
   + "offer shown, call to action (or null), what happens in the first "
   + "two seconds, every shot (framing, camera move, subject, action, "
   + "the transition into the next shot, text on screen, and whether it "

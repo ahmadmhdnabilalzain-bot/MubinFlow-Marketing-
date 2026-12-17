@@ -1,0 +1,44 @@
+{
+ "ran": "2026-12-17",
+ "packages": {
+  "twice-a-week": {
+   "pieces": 13,
+   "kinds": {
+    "reel": 2,
+    "motion": 2,
+    "carousel": 2,
+    "picture": 3,
+    "story": 4
+   },
+   "languages": [
+    "en"
+   ],
+   "rivalsStudied": 5,
+   "postsStudied": 180,
+   "shotLines": 12,
+   "priceText": "from AED 3244.82",
+   "costAedMicros": 3244824200,
+   "seconds": 223,
+   "stories": 4,
+   "storyCostAed": 605.55,
+   "storySize": "1080x1920",
+   "sample": [
+    {
+     "id": "twice-a-week-01-reel",
+     "hook": "Waking up tired? Look at your bed.",
+     "cover": "Is your bed the problem?"
+    },
+    {
+     "id": "twice-a-week-02-reel",
+     "hook": "Nappy time, made easier. Here's what to look for in a changing table.",
+     "cover": "Choosing the right changing table"
+    }
+   ]
+  }
+ },
+ "claude": {
+  "calls": 13,
+  "costUsd": 0.1843,
+  "model": "claude-sonnet-5-5"
+ }
+}

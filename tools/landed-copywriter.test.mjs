@@ -172,3 +172,59 @@ test('script radio-check: two fresh cases', () => {
     route: 'x', length: 30, lang: 'ar' });
   assert.equal(arabic.overMax, true);
 });
+
+// ---- LEDGER 4dq: the words are scored strictly, on blind answers ----
+// Copywriter, creative director and social media manager each have score
+// files: strict method, marks only from what the answers say, a mark out
+// of 10, and every answer, rubric and pack file they name exists.
+const WORDS = 'docs/assessment/words/';
+const SCORED = ['scores-copywriter.md', 'scores-iq-hooks.md',
+  'scores-creative-director.md', 'scores-creative-director-b.md',
+  'scores-iq-story.md', 'scores-social.md'];
+const BLIND = new RegExp('only what the answers? say|filled no gap|'
+  + 'did not (read the pack|fill)|from the answers? alone', 'i');
+const STRICT = /\b(strict|senior tells?|each rubric line|scored 0 to 3)/i;
+const MARKED = new RegExp('\\*\\*(Mark: )?\\d+(\\.\\d+)?( out of 10\\.)?\\*\\*'
+  + '|Mastery areas \\(out of 10\\)|Bar set mean: \\d', 'i');
+const NAMED = /`((?:answers-|evals\/|skills\/)[^`\s]+\.md)`/g;
+export function scoreProblems(files, exists) {
+  const e = [];
+  for (const name of SCORED) {
+    const t = files[name];
+    if (t === undefined) { e.push(`${name}: missing`); continue; }
+    const part = /Method and tables are in part one/.test(t);
+    if (!part && !STRICT.test(t)) e.push(`${name}: no strict method`);
+    if (!part && !BLIND.test(t)) {
+      e.push(`${name}: not marked on the answers alone`);
+    }
+    if (!MARKED.test(t)) e.push(`${name}: no mark of 10`);
+    for (const [, p] of t.matchAll(NAMED)) {
+      const at = p.startsWith('answers-') ? `${WORDS}${p}` : p;
+      if (!exists(at)) e.push(`${name}: names ${p}, which is missing`);
+    }
+  }
+  return e;
+}
+const wordFiles = () => Object.fromEntries(SCORED.map((n) => [n,
+  fs.readFileSync(path.join(ROOT, '../..', WORDS, n), 'utf8')]));
+const there = (p) => fs.existsSync(path.join(ROOT, '../..', p));
+test('4dq: the three word agents have strict, blind, marked scores', () => {
+  assert.deepEqual(scoreProblems(wordFiles(), there), []);
+});
+test('4dq: a lost score file, method and answers file are named', () => {
+  const f = wordFiles();
+  delete f['scores-social.md'];
+  f['scores-copywriter.md'] = f['scores-copywriter.md']
+    .replace(/I marked only what the answers say and did not fill/,
+      'I filled')
+    .replace('**8.2**', '8.2')
+    .replace('`answers-copywriter.md`', '`answers-gone.md`');
+  f['scores-iq-hooks.md'] = f['scores-iq-hooks.md']
+    .replace(/strict|senior tells?|each rubric line/gi, 'x');
+  const out = scoreProblems(f, there);
+  assert.ok(out.includes('scores-social.md: missing'));
+  assert.ok(out.some((p) => p.includes('scores-copywriter.md: not marked')));
+  assert.ok(out.some((p) => p.includes('names answers-gone.md')));
+  assert.ok(out.includes('scores-copywriter.md: no mark of 10'));
+  assert.ok(out.includes('scores-iq-hooks.md: no strict method'));
+});

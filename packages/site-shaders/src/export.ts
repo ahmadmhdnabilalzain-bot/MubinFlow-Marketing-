@@ -1,0 +1,131 @@
+// Export an effect into a client site (LEDGER 4ng): one self-contained
+// HTML snippet (a box, a few lines of CSS and one script, no library, no
+// request). The box shows the still first and the live effect only when
+// it may run: WebGL present, no reduced-motion request, no low-power
+// hint. It pauses off screen and in a hidden tab, lowers its resolution
+// when frames run long, and goes back to the still when they still do.
+import { cssGradient } from "./fallback";
+import { buildPreset, colourUniform, VERTEX, type PresetName }
+  from "./presets";
+
+export type MarketingExportOptions = {
+  id?: string;
+  /** The still shown first, instead of the CSS gradient (a url). */
+  poster?: string;
+  /** The card pictures, a 2048 px square of 4 by 3 cells, on the
+   * page's own origin; without it the cards are drawn in colour. */
+  atlas?: string;
+  /** Page-scroll to shader scroll, in cards per screen height. */
+  scrollRate?: number;
+  /** Widest pixel ratio drawn. */
+  maxDpr?: number;
+  /** False measures the raw frame rate: no lowering, no still. */
+  budget?: boolean;
+  /** Draw even when a low-power hint is present (tests only). */
+  force?: boolean;
+};
+export type MarketingExported = { html: string; bytes: number;
+  gzipHint: number };
+
+const RUNTIME = `(function(){var C=__CFG__,el=document.getElementById(C.id);
+if(!el)return;
+function still(why){el.setAttribute("data-fx","still");
+el.setAttribute("data-why",why);var c=el.querySelector("canvas");
+if(c)c.remove();}
+var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
+var cv=document.createElement("canvas"),gl=null;
+try{gl=cv.getContext("webgl",{antialias:false,
+powerPreference:"low-power"});}catch(e){}
+var cn=n.connection||{};
+var low=cn.saveData||(n.deviceMemory&&n.deviceMemory<=2)||
+(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
+if(!gl)return still("no-webgl");
+if(q.matches)return still("reduced-motion");
+if(low&&!C.force)return still("low-power");
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);
+gl.compileShader(o);if(!gl.getShaderParameter(o,35713))throw 1;
+return o;}
+var P=gl.createProgram();
+try{gl.attachShader(P,sh(35633,C.vs));gl.attachShader(P,sh(35632,C.fs));
+gl.linkProgram(P);if(!gl.getProgramParameter(P,35714))throw 1;}
+catch(e){return still("shader-failed");}
+gl.useProgram(P);gl.bindBuffer(34962,gl.createBuffer());
+gl.bufferData(34962,new Float32Array([-1,-1,1,-1,-1,1,1,1]),35044);
+var a=gl.getAttribLocation(P,"p");gl.enableVertexAttribArray(a);
+gl.vertexAttribPointer(a,2,5126,false,0,0);
+function U(k){return gl.getUniformLocation(P,k);}
+gl.uniform3fv(U("u_c"),new Float32Array(C.cols));gl.uniform1f(U("u_n"),C.n);
+if(C.atlas){var im=new Image();im.onload=function(){
+gl.bindTexture(3553,gl.createTexture());
+gl.texImage2D(3553,0,6408,6408,5121,im);
+gl.texParameteri(3553,10241,9729);gl.texParameteri(3553,10240,9729);
+gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);
+gl.uniform1i(U("u_tex"),0);gl.uniform1f(U("u_hasTex"),1);};
+im.src=C.atlas;}
+var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
+cv.setAttribute("aria-hidden","true");
+cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
+el.appendChild(cv);el.setAttribute("data-fx","live");
+var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
+var t0=performance.now();
+el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
+tx=(e.clientX-b.left)/b.width;ty=1-(e.clientY-b.top)/b.height;});
+function size(){var d=Math.min(devicePixelRatio||1,C.maxDpr)*sc;
+var w=Math.max(1,Math.round(el.clientWidth*d)),
+h=Math.max(1,Math.round(el.clientHeight*d));
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
+function stop(){cancelAnimationFrame(raf);raf=0;}
+function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
+gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);
+gl.uniform1f(uS,(scrollY/innerHeight)*C.scrollRate);
+gl.drawArrays(5,0,4);frames++;el.__frames=frames;
+if(C.budget&&last){slow.push(now-last>24?1:0);
+if(slow.length>30)slow.shift();
+if(slow.length>=30&&slow.reduce(function(x,y){return x+y;})>=12){
+if(sc>.55){sc*=.8;slow=[];}else{stop();return still("over-budget");}}}
+last=now;go();}
+document.addEventListener("visibilitychange",function(){last=0;
+if(document.hidden)stop();else go();});
+if(window.IntersectionObserver)new IntersectionObserver(function(e){
+seen=e[0].isIntersecting;last=0;if(seen)go();else stop();}).observe(el);
+q.addEventListener&&q.addEventListener("change",function(){
+if(q.matches){stop();still("reduced-motion");}});
+go();})();`;
+
+/** Text as a JS string built from short quoted pieces, one a line, so
+ * no line of the page runs long. */
+const pieces = (text: string, n = 56): string => "[\n"
+  + (text.match(new RegExp(`[^]{1,${n}}`, "g")) ?? []).map(
+    (c) => JSON.stringify(c)).join(",\n") + '\n].join("")';
+
+/** Numbers as a JS array, eight to a line. */
+const numbers = (v: number[]): string => "[\n" + Array.from(
+  { length: Math.ceil(v.length / 8) }, (_, i) => v.slice(i * 8, i * 8 + 8)
+    .join(",")).join(",\n") + "\n]";
+
+/** The snippet for `name` in the brand colours `hexes`. */
+export function marketingExportEffect(name: PresetName,
+  hexes: readonly string[], o: MarketingExportOptions = {}):
+  MarketingExported {
+  const pre = buildPreset(name, hexes);
+  const id = o.id ?? `mf-fx-${name}`;
+  const cols = Array.from(colourUniform(pre.colours)).map(
+    (v) => Math.round(v * 1e4) / 1e4);
+  const cfg = `{id:${JSON.stringify(id)},\nvs:${pieces(VERTEX)},\n`
+    + `fs:${pieces(pre.fragment)},\ncols:${numbers(cols)},\n`
+    + `n:${pre.colours.length},scrollRate:${o.scrollRate ?? 0.6},`
+    + `maxDpr:${o.maxDpr ?? 1.5},\nbudget:${o.budget !== false},`
+    + `force:${o.force === true},atlas:${JSON.stringify(o.atlas ?? null)}}`;
+  const grad = cssGradient(hexes).replace(/, /g, ",\n").replace(/"/g, "'");
+  const bg = o.poster
+    ? `center / cover no-repeat url(${JSON.stringify(o.poster)
+      .replace(/"/g, "'")}),\n${grad}` : grad;
+  const html = `<div id="${id}" class="mf-fx" data-fx="still"\n`
+    + `style="position:relative;overflow:hidden;width:100%;height:100%;\n`
+    + `background:${bg}"></div>\n`
+    + `<script>${RUNTIME.replace("__CFG__", () => cfg)}</script>\n`;
+  const bytes = new TextEncoder().encode(html).length;
+  return { html, bytes, gzipHint: Math.round(bytes / 3) };
+}

@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9b696eee5e",
+   "hash":"19f457762c",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -130,7 +130,7 @@
    [789,2,"S36409"],
    [798,2,"S37600"],
    [809,2,"S37601"],
-   [820,2,"S40306"]
+   [819,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -1543,9 +1543,9 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"80f4415fa4",
+   "hash":"c6bf230a16",
    "tags":[
-   "piece","change","client","order","window","final","first","hour"
+   "piece","client","change","order","revision","window","final","first"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
@@ -1553,7 +1553,7 @@
    [24,2,"Numbered checks (run in order)"],
    [68,2,"Worked case"],
    [86,2,"Refunds and credits"],
-   [98,2,"Linked facts"]
+   [101,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
@@ -1657,9 +1657,9 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"f84e697f54",
+   "hash":"e7515b870e",
    "tags":[
-   "client","round","orders","change","revision","asks","content","brief"
+   "client","orders","revision","round","change","asks","content","brief"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
@@ -1667,11 +1667,11 @@
    [18,2,"Inputs"],
    [22,2,"Steps"],
    [44,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [56,2,"Output"],
-   [59,2,"Failure modes"],
-   [64,2,"Effort"],
-   [67,2,"Choosing"]
+   [53,2,"Quality gate"],
+   [57,2,"Output"],
+   [60,2,"Failure modes"],
+   [65,2,"Effort"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "team-leadership.md",

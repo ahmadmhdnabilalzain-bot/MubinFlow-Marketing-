@@ -117,6 +117,18 @@ it gives no prompt text. Never sum it with prompt-set rates.
   it; a paid tracker pays for itself only when run weekly over 200+
   prompts [judgment], needs the owner to buy.
 
+## The audit sheet and the readiness score
+
+`packages/ai-visibility` builds two things for a client file.
+`marketingAuditSheet` gives one row per question and engine: runs, how
+many named the client, which rivals were named and which sites were
+cited, English and Arabic apart; `marketingSheetMarkdown` prints it as
+a table. `marketingReadinessScore` turns the readiness findings into one
+number (100 minus 15 per fix, 5 per check and 1 per note, each counted
+once per page) so a client can watch it move. The score is a reading
+of the pages as served. It is not a prediction of citations and not a
+vendor index, so never compare it with another tool's score. [judgment]
+
 ## What tools can and cannot show
 
 - Third-party trackers sample prompts from their own lists, and sell

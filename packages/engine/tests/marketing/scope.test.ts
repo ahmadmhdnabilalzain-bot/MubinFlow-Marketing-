@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
+  MARKETING_KIND_NEEDS,
   MARKETING_SERVICES,
+  MarketingContentKind,
   MarketingScope,
+  marketingKindsWithoutCatalogue,
 } from "@payroll/contract";
 import { marketingCanBoost, marketingScope }
   from "../../src/marketing/scope";
@@ -178,5 +181,23 @@ describe("marketingCanBoost", () => {
       .toMatchObject({ ok: false, code: "invalid-input" });
     expect(marketingCanBoost(null as never, "meta-ads", "x"))
       .toMatchObject({ ok: false, code: "invalid-input" });
+  });
+});
+
+describe("shoppable content needs a linked catalogue (4c)", () => {
+  const all = MarketingContentKind.options;
+  it("leaves shoppable out while no catalogue is linked", () => {
+    expect(marketingKindsWithoutCatalogue(all, false))
+      .toEqual(["shoppable"]);
+    expect(marketingKindsWithoutCatalogue(["image", "story"], false))
+      .toEqual([]);
+  });
+  it("lets shoppable in once a catalogue is linked", () => {
+    expect(marketingKindsWithoutCatalogue(all, true)).toEqual([]);
+  });
+  it("names only real kinds in the needs table", () => {
+    for (const k of Object.keys(MARKETING_KIND_NEEDS)) {
+      expect(all as readonly string[]).toContain(k);
+    }
   });
 });

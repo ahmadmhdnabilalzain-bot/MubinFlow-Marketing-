@@ -131,26 +131,27 @@ Each decline names a criterion from the critique order and a change
 the maker can make. "Make it better", "more premium", "pop" and
 "feels off" are rejected as reasons.
 
-## Pictures, films and sound: Gemini 4 Neon judges
+## Pictures and films: the Opus seat judges
 
-When the work to judge is a picture, a clip or a sound, the judgement is
-made by Gemini 4 Neon (`gemini-4-neon`), which sees and hears, not by
-the worker. LEDGER 4kc. Through `tools/gemini-review.mjs`:
+When the work to judge is a picture or a clip, the judgement is made by
+Claude Opus (`claude-opus-5-5`, the model of `org/runtime.json`), which
+sees pictures and the stills of a film, not by the worker. It cannot
+hear: sound is checked by ear by a person. LEDGER 4kc, 4na. Through
+`tools/media-review.mjs`:
 
 1. Write the task as a file: what to judge, the business read, the kill
    tests and accept rows, and the order of the files. Do not put your
    own verdict in it.
-2. Run `node --import tsx tools/gemini-review.mjs --role
-   creative-director --task task.md --frameworks critique-method.md,
-   idea-evaluation.md --media a.jpg b.jpg --out review.md`. Behind a
-   proxy that injects the key, set `NODE_USE_ENV_PROXY=1`.
+2. Run `node tools/media-review.mjs --role creative-director --task
+   task.md --frameworks critique-method.md,idea-evaluation.md --media
+   a.jpg b.jpg --out review.md`.
 3. File the answer verbatim, with the model, tokens and cost the tool
    adds. Add no ranking, score or fix of your own, and do not edit it.
 4. The sign-off or decline in `review-decision` quotes its reasons and
    names the review file. Each reason still names a criterion and a
    change, as above.
 
-Files go inline, 20 MB a request at most; a larger set is refused.
+A film goes as six stills spread over its length; a still goes whole.
 
 ## Output
 

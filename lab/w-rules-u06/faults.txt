@@ -1,0 +1,17 @@
+4cz gap file gone              planted: FAIL  removed: pass
+4cz README overstates          planted: FAIL  removed: pass
+4cz no way to close a gap      planted: FAIL  removed: pass
+4di proof piece filed          planted: FAIL  removed: pass
+4dd course pdf tracked         planted: FAIL  removed: pass
+4dd long quotation             planted: FAIL  removed: pass
+4dg tool unnamed               planted: FAIL  removed: pass
+4dm proven above base          planted: FAIL  removed: pass
+4dp verdict removed            planted: FAIL  removed: pass
+4dq mark removed               planted: FAIL  removed: pass
+4dr meeting kind renamed       planted: FAIL  removed: pass
+4ed picture in library         planted: FAIL  removed: pass
+4ee Envato readable            planted: FAIL  removed: pass
+4eg new key caller             planted: FAIL  removed: pass
+4eg writer reads shared key    planted: FAIL  removed: pass
+4eh subscription call          planted: FAIL  removed: pass
+4ei accent colour              planted: FAIL  removed: pass

@@ -1,0 +1,67 @@
+{
+  "note": "The AED 1,500 logo package as steps. LEDGER 4ho 4ht 4hu 4hv 4hw.",
+  "price": "logo-identity",
+  "costFlagShare": 0.5,
+  "steps": [
+    {
+      "id": "logo",
+      "owner": "logo-designer",
+      "after": null,
+      "gate": "the client confirms the logo",
+      "clientMustGive": [],
+      "excluded": [],
+      "pack": "logo-designer",
+      "playbook": "hand-over.md"
+    },
+    {
+      "id": "business-cards",
+      "owner": "business-kit-designer",
+      "after": "logo",
+      "drafts": 3,
+      "deliverable": "print-ready files",
+      "clientMustGive": [
+        "confirmed logo",
+        "six details",
+        "QR link"
+      ],
+      "sources": [
+        "S40609",
+        "S15814"
+      ],
+      "excluded": [
+        "printing"
+      ],
+      "pack": "business-kit-designer",
+      "playbook": "make-the-business-card.md"
+    },
+    {
+      "id": "stamp",
+      "owner": "business-kit-designer",
+      "after": "logo",
+      "versions": [
+        "blue",
+        "black"
+      ],
+      "deliverable": "vector file",
+      "needsLicence": true,
+      "takenFromLicence": [
+        "trade name in English",
+        "trade name in Arabic",
+        "licence number",
+        "emirate"
+      ],
+      "clientMustGive": [
+        "trade licence copy",
+        "shape"
+      ],
+      "sources": [
+        "S40609"
+      ],
+      "excluded": [
+        "making the physical stamp"
+      ],
+      "pack": "business-kit-designer",
+      "playbook": "make-the-stamp-artwork.md"
+    }
+  ]
+}

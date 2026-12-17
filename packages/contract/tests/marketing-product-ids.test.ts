@@ -10,6 +10,9 @@ import {
   marketingSameMoney,
 } from "../src/marketing-product-ids";
 import { MarketingOperatorSettings } from "../src/marketing-product-operator";
+import {
+  MARKETING_SCHEDULER_OPERATIONS, MarketingOperation, marketingWayInCarries,
+} from "../src/marketing-product-connection";
 import { withPath } from "./marketing-fixture";
 import { checkRecord, issuePath, product } from "./marketing-product-fixture";
 
@@ -167,5 +170,25 @@ describe("signed money", () => {
     "rejects %s", (v) => expect(ok(MarketingSignedMoney, v)).toBe(false));
   it("rejects a number", () => {
     expect(ok(MarketingSignedMoney, -5.16)).toBe(false);
+  });
+});
+
+describe("a scheduling platform never carries spend (4l)", () => {
+  const SPEND = ["boost", "createCampaign", "updateCampaign", "activate",
+    "setAccountLimit", "createAudience", "readSpend", "readInvoices"];
+  it.each(SPEND)("refuses %s through a scheduling platform", (op) => {
+    expect(marketingWayInCarries("scheduling-platform",
+      op as MarketingOperation)).toBe(false);
+  });
+  it.each(SPEND)("allows %s through the platform's own interface", (op) => {
+    for (const w of ["operator-app", "client-key"] as const) {
+      expect(marketingWayInCarries(w, op as MarketingOperation)).toBe(true);
+    }
+  });
+  it("lets a scheduling platform publish and read", () => {
+    expect(marketingWayInCarries("scheduling-platform", "publish"))
+      .toBe(true);
+    expect(MARKETING_SCHEDULER_OPERATIONS.every((o) =>
+      MarketingOperation.safeParse(o).success)).toBe(true);
   });
 });

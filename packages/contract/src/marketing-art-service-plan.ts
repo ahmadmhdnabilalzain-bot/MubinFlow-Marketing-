@@ -33,7 +33,11 @@ const Apart = z.strictObject({
   item: text(1, 160),
   paidBy: z.literal("client"),
   note: text(1, 300),
+  /** The client's monthly ad-spend figure, given at intake (LEDGER
+   * 4hn). The agency never spends above it. */
+  monthly: Money.optional(),
 });
+const AD_SPEND = /\b(ad|ads|advertising|boost\w*)\b.*\bspend\b|\bad spend\b/i;
 
 const Scope = marketingSection({
   languages: z.array(z.enum(["ar", "en"])).min(1).max(2),
@@ -69,6 +73,12 @@ export const MarketingServicePlanBody = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["price", "termsShownOn"],
       message: "the terms are shown on or after the sheet date" });
   }
+  b.apartLines.forEach((a, i) => {
+    if (AD_SPEND.test(a.item) && a.monthly === undefined) {
+      ctx.addIssue({ code: "custom", path: ["apartLines", i, "monthly"],
+        message: "an ad-spend line carries the client's monthly figure" });
+    }
+  });
   b.milestones.forEach((m, i) => {
     const before = i > 0 && (b.milestones[i - 1] as { date: string }).date
       > m.date;

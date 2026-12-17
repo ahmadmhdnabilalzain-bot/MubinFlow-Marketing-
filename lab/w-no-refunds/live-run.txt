@@ -1,0 +1,26 @@
+estimate: {"ok":true,"price":"1500.00"}
+paid: {"ok":true,"state":"succeeded"}
+sealed record: {"ok":true,"lines":[{"label":"logo routes","count":2}],"price":"1500.00","sha256":"b2dc4d33ff0d49c7224172f1feb87c1c1e144042dd3910e9a4459f1a118d4bfa"}
+edit the sealed record: {"ok":false,"code":"create-only","message":"this collection is written once"}
+remove the sealed record: {"ok":false,"code":"create-only","message":"this collection is written once"}
+to working: true
+deliver after the order's lines were edited: {"ok":false,"code":"paid-record-changed","message":"the selected lines changed"}
+deliver when it matches what was paid: true
+provider reports a reversal: {"ok":true,"applied":true,"notice":"reversed-by-provider"}
+our charge still reads: succeeded
+billing methods: approvePlan,event,orderChange,orderEstimate,orderMove,orderQuoteChange,orderRevision,orderService,planInForce,renewal,topUp
+refund method present: undefined
+terms plain-point problems (en): []
+terms body: These are the terms for every service. They are short on purpose.
+
+We do the work you selected and asked for in the order chat.
+The chat is kept as the record of what you selected.
+It cannot be changed after you pay.
+We check our delivery against it.
+The price includes one minor revision.
+Your feedback must be clear: name the points to change.
+Anything more is a paid change order.
+You pay for it before the work starts.
+Payments are not refunded.
+We give no credits.
+Where a law gives you a right, the law applies.

@@ -8,8 +8,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
-    "test": "vitest run --passWithNoTests",
-    "proof": "tsx scripts/proof.ts"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
     "@payroll/contract": "workspace:*",

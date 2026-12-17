@@ -4,23 +4,69 @@
 // repair and resume are on. Each condition has its own test; the
 // rehearsal and the resume are run through the real flow. Nothing is
 // paid: the "live" seats here are scripted and declare their cost.
-import test from 'node:test';
+import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  capProblem, liveProblems, orderHash, REHEARSAL_STAMP, safetyProblems,
+  capProblem, floorProblem, liveProblems, orderHash, REHEARSAL_STAMP,
+  safetyProblems,
   seededRng, stampProblem, writeStamp,
 } from './lib/council-gate.mjs';
+import { nextStep } from './lib/brand-source.mjs';
 import { resumable } from './lib/council-resume.mjs';
-import { councilCommand } from './lib/visual-flow-council.mjs';
+import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { EXISTING_BRAND, signedIntake } from './lib/intake-testkit.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'council-gate-'));
+
+const POINTS = ['type', 'colour', 'layout', 'navigation', 'imagery',
+  'motion', 'interaction', 'content', 'speed', 'phone'];
+const CHECKS = ['picture', 'page-capture', 'film', 'measure'];
+
+/** A temp root holding three study files and accepted guidelines: the
+ * ten general points and one extra per study sector. Never the
+ * repository's own files, which
+ * a live floor run may be writing. */
+async function writtenFloorRoot() {
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const dir = path.join(fs.mkdtempSync(path.join(tmp, 'floor-')),
+    'skills/web-developer/library/floor');
+  const rootDir = path.resolve(dir, '../../../..');
+  fs.mkdirSync(dir, { recursive: true });
+  const craft = 'skills/web-developer/library/craft';
+  for (const [f, t] of [['study-set-type.md', 'type.md'],
+    ['study-set-art.md', 'art.md'], ['study-set-3d.md', 'three-d.md']]) {
+    fs.copyFileSync(path.join(craft, f), path.join(dir, t));
+  }
+  const study = m.marketingReadFloorStudy(rootDir);
+  const sites = study.sites;
+  const g = (n) => ({ id: `general-${POINTS[n]}`, point: POINTS[n],
+    sentence: `A page keeps its ${POINTS[n]} plain and consistent.`,
+    sites: [sites[n % sites.length].id, sites[(n + 3) % sites.length].id],
+    check: CHECKS[n % 4] });
+  const sectors = [...new Set(sites.map((x) => x.sector))];
+  m.marketingWriteFloorGuidelines(rootDir, { version: 1,
+    studyHash: study.hash, date: '2026-01-01',
+    writer: { vendor: 'x', model: 'm1' },
+    checker: { vendor: 'y', model: 'm2' }, rounds: 0,
+    sites: sites.map((x) => ({ id: x.id, sector: x.sector })),
+    general: POINTS.map((_, n) => g(n)),
+    sectors: sectors.map((sector) => ({ sector, guidelines: [{
+      id: `${sector}-extra`, point: 'layout',
+      sentence: `The ${sector} first screen names the offer plainly.`,
+      sites: [sites.find((x) => x.sector === sector).id],
+      check: 'picture' }] })) });
+  return { root: rootDir, sectors };
+}
+
+before(async () => {
+  process.env.MF_FLOOR_ROOT = (await writtenFloorRoot()).root;
+});
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2));
 const deps = (extra = {}) => ({ read, write, needsOf, refusals, ...extra });
@@ -54,7 +100,8 @@ function jobsRoot(name, capUsd) {
   return { root, job };
 }
 
-const OK = { input: { a: 1 }, opts: { 'run-dir': tmp },
+const FLOOR = { guidelines: { status: 'written', items: [{ id: 'g1' }] } };
+const OK = { input: { a: 1, floor: FLOOR }, opts: { 'run-dir': tmp },
   preflight: [], cap: 2,
   worst: { usd: 1, seats: [], slips: { asks: 2, usd: 0.1 }, refills: 0,
     unknown: [] },
@@ -94,6 +141,64 @@ test('(a) the gate carries it: no stamp, a live run is refused', () => {
   const bad = liveProblems({ ...OK, opts: { 'run-dir': fs.mkdtempSync(
     path.join(tmp, 'g-')) } });
   assert.ok(bad.some((b) => /no rehearsal/.test(b)));
+});
+
+// ---- (e) LEDGER 4mj: the floor guidelines exist ---------------------
+test('(e) 4mj: no guidelines file, a live run is refused', async () => {
+  const { marketingReadCouncilFloor } = await import(
+    '../packages/runner/src/council-core.ts');
+  const empty = fs.mkdtempSync(path.join(tmp, 'noroot-'));
+  const floor = marketingReadCouncilFloor(empty, 'a bakery in Dubai');
+  assert.match(floorProblem({ floor }),
+    /floor guidelines \(design quality standards\) missing/);
+  assert.ok(liveProblems({ ...OK, input: { a: 1, floor } })
+    .some((b) => /floor-guidelines\.mjs first \(LEDGER 4mj/.test(b)));
+});
+test('(e) 4mj: guidelines for the sector, not refused by this check', () => {
+  assert.equal(floorProblem(OK.input), null);
+  assert.ok(!liveProblems(OK).some((b) => /floor guidelines/.test(b)));
+  assert.match(floorProblem({ floor: { guidelines: { status: 'pending',
+    items: [] } } }), /floor guidelines \(design quality standards\) missing/);
+});
+
+test('(e) 4mj: next names floor-guidelines before the council', async () => {
+  const order = { brand: { kind: 'existing' } };
+  assert.equal(nextStep({ brand: { kind: 'none' } }, false).step,
+    'logo-job');
+  const miss = nextStep(order, false);
+  assert.equal(miss.step, 'floor-guidelines');
+  assert.match(miss.command, /tools\/floor-guidelines\.mjs/);
+  assert.equal(nextStep(order, true).step, 'council-record');
+  const empty = fs.mkdtempSync(path.join(tmp, 'fr-'));
+  const intake = path.join(empty, 'brief.md');
+  fs.writeFileSync(intake, 'A home bakery in Dubai that sells cakes.');
+  const o = { intake: { kind: 'stand-in', file: intake } };
+  assert.equal(await floorReady(o, empty), false);
+});
+test('(e) 4mj: general guidelines serve a sector with no extras',
+  async () => {
+    const { root: r, sectors } = await writtenFloorRoot();
+    const { marketingReadCouncilFloor } = await import(
+      '../packages/runner/src/council-core.ts');
+    const bare = marketingReadCouncilFloor(r, 'a bakery in Dubai');
+    assert.equal(bare.guidelines.items.length, 10);
+    assert.equal(floorProblem({ floor: bare }), null);
+    assert.equal(liveProblems({ ...OK, input: { a: 1, floor: bare } })
+      .some((b) => /floor guidelines/.test(b)), false);
+    const intake = path.join(r, 'brief.md');
+    fs.writeFileSync(intake, 'A home bakery in Dubai that sells cakes.');
+    const o = { intake: { kind: 'stand-in', file: intake } };
+    assert.equal(await floorReady(o, r), true);
+    assert.equal(nextStep({ brand: { kind: 'existing' } }, true).step,
+      'council-record');
+    const { marketingFloorGuidelinesInUse: inUse } = await import(
+      '../packages/marketing/src/marketing/index.ts');
+    assert.equal(inUse('unknown-sector', 'any', r).length, 10);
+    assert.equal(inUse(sectors[0], 'any', r).length, 11);
+  });
+test('(e) 4mj: council out of sequence says floor-guidelines first', () => {
+  const bad = liveProblems({ ...OK, input: { a: 1 } });
+  assert.ok(bad.some((b) => /floor-guidelines comes first/.test(b)));
 });
 
 // ---- (b) every input check ----------------------------------------
@@ -190,6 +295,7 @@ import { marketingCouncilRehearsalMembers } from ${JSON.stringify(
 export async function councilMembers() {
   const input = globalThis.__input;
   return marketingCouncilRehearsalMembers(input).map((m) => ({ ...m,
+    ...(globalThis.__vendor ? { vendor: globalThis.__vendor } : {}),
     worstAskUsd: () => 0.01,
     async ask(a) {
       globalThis.__asks.push(m.id + ':' + a.phase);
@@ -212,6 +318,7 @@ async function liveRun(name, extra, setup = () => {}) {
   process.env.MF_JOBS_ROOT = jobs.root;
   globalThis.__asks = [];
   globalThis.__fail = undefined;
+  globalThis.__vendor = extra.vendor;
   const { councilInput } = await import('./lib/visual-flow-council.mjs');
   globalThis.__input = await councilInput(read(f), { 'job-number':
     'C-0001-J001' });
@@ -247,9 +354,18 @@ test('the live command refuses when the order changed after the rehearsal',
   });
 test('the live command refuses when the cap is under the worst case',
   async () => {
-    const r = await liveRun('live-cap', { cap: 0.05 }, withStamp);
+    // Google seats keep their cap (LEDGER 4nd)
+    const r = await liveRun('live-cap', { cap: 0.05, vendor: 'google' },
+      withStamp);
     assert.equal(r.code, 1);
     assert.deepEqual(r.asks, []);
+  });
+test('a council of Claude seats is not refused for a cap (LEDGER 4nd)',
+  async () => {
+    const r = await liveRun('live-claude', { cap: 0.05,
+      vendor: 'anthropic' }, withStamp);
+    assert.equal(r.code, 0);
+    assert.ok(r.asks.length > 0);
   });
 test('the live command refuses with repair or resume off', async () => {
   for (const [k, name] of [['no-repair', 'live-norepair'],

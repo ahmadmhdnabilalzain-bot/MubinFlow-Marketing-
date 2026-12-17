@@ -87,8 +87,8 @@ Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 - Pass line: every seeded fault found, each with a time within 1
   second; zero invented faults on the clean control film.
 - State: partly built
-- Backed by: packages/viewer-av/src/viewer.ts,
-  packages/viewer-av/tests/both.test.ts,
+- Backed by: packages/viewer-frames/src/viewer.ts,
+  packages/viewer-av/tests/compare.test.ts,
   skills/quality-reviewer/playbooks/audit-finished-film.md,
   skills/quality-reviewer/checklists/film-audit.md,
   skills/quality-reviewer/examples/daleel-film-audit.md

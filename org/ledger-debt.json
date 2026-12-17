@@ -1,0 +1,857 @@
+[
+ {
+  "id": "3k",
+  "grade": "text only",
+  "unit": "U02",
+  "plan": [
+   "Session behaviour; nothing in the repo can fail. Keep as text."
+  ],
+  "files": [
+   "tools/rules-u02.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4c",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "The rule and its test stand",
+   "(marketingKindsWithoutCatalogue). scope.ts, not in U03, must",
+   "call it."
+  ],
+  "files": [
+   "packages/contract/src/marketing-product-ids.ts",
+   "packages/engine/tests/marketing/scope.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts",
+   "packages/connect-linkedin/tests/publish.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4i",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "A supplied right size is checked. The caller in",
+   "packages/marketing toolhost-render must use it; not in U03.",
+   "No connector record states an output ceiling yet."
+  ],
+  "files": [
+   "packages/engine/src/marketing/right-size.ts",
+   "packages/engine/tests/marketing/right-size.test.ts",
+   "packages/contract/src/marketing-product-media.ts",
+   "packages/contract/tests/marketing-product-media.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4t",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "Gate in place: lab/assessed/<pack>-<date>.md, 60 packs, none",
+   "yet; the count may not grow. Runs are paid and pending."
+  ],
+  "files": [
+   "packages/eval-run/package.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4v",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Retention and kept copies are tested. The library screen is",
+   "in apps/web, which is not in U03."
+  ],
+  "files": [
+   "packages/contract/tests/marketing-product-kept.test.ts",
+   "packages/media-gen/tests/retain.test.ts",
+   "packages/contract/tests/marketing-product-ids.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4x",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Gate now needs score 90+, no critical failure, a reviewer",
+   "who is not the maker. No run has been made; runs are paid."
+  ],
+  "files": [
+   "packages/contract/src/marketing-art-review-decision-release.ts",
+   "packages/contract/tests/marketing-art-review-decision.test.ts",
+   "tools/lib/practical-tests.mjs",
+   "tools/practical-tests.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ae",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "finishGaps lives in settle.test.ts only. A gate in the",
+   "studio src (schema, renderer) is not in U03."
+  ],
+  "files": [
+   "packages/studio/tests/core/settle.test.ts",
+   "packages/studio/tests/families/finish/optics.test.ts",
+   "packages/studio/tests/families/finish/grade.test.ts",
+   "packages/edit/tests/blender.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4af",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "Secret files and key patterns are tested (4dl scan). The",
+   "client-name half is 3c (U02)."
+  ],
+  "files": [
+   "tools/rules-u03.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ag",
+  "grade": "text only",
+  "unit": "U03",
+  "plan": [
+   "Lead behaviour (frames looked at, 'not judged'): cannot be",
+   "enforced in the files U03 owns."
+  ],
+  "files": [
+   "tools/rules-u03.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4aj",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Only agents and signers can write the trail. Stamping a hand",
+   "edit needs a field in the run record (src, not in U03)."
+  ],
+  "files": [
+   "packages/runner/tests/packs.test.ts",
+   "org/external-skills.json",
+   "tools/check-external-skills.mjs",
+   "packages/marketing/tests/marketing/audit-tamper.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ar",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Setting and dated records are tested. The bake-off by native",
+   "Gulf readers needs people: only a model-read picture record",
+   "exists."
+  ],
+  "files": [
+   "packages/media-gen/tests/settings.test.ts",
+   "packages/contract/tests/marketing-product-media.test.ts",
+   "packages/reader-panel/tests/blind.test.ts",
+   "tools/media-proofs.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bj",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Every phase proof is on the owner's company (rules-u04).",
+   "Cannot be enforced in owned files: the client's name stays out",
+   "of the repository, so no list exists to scan for (3c)."
+  ],
+  "files": [
+   "tools/rules-u04.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bk",
+  "grade": "text only",
+  "unit": "U04",
+  "plan": [
+   "Conduct of the lead; nothing in owned files can fail.",
+   "The phase plan lists what waits on a key (rules-u04); two",
+   "phases (2, 5) have no such list in docs/plan/phases.md."
+  ],
+  "files": [
+   "tools/rules-u04.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4bv",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "The proof-file check exists. None of the four film types has",
+   "a proof file: each needs a paid film."
+  ],
+  "files": [
+   "packages/edit/tests/blender.test.ts",
+   "packages/edit-remote/tests/remote.test.ts",
+   "packages/media-studio/tests/shot-runpod.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4by",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Each matrix has an eval folder; rows are not linked to evals",
+   "one by one (555 of 563 name none)."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cc",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "No new agent without a bar. Three bars (film-producer, logo-",
+   "designer, business-kit-designer) are missing and",
+   "docs/assessment/bars is not in U03."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4cg",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "Corrections can be filed, but nothing stops client work before the",
+   "build ends. Add a run-start gate on an owner-site flag."
+  ],
+  "files": [
+   "packages/marketing/tests/marketing/services/lesson-loop.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4co",
+  "grade": "text only",
+  "unit": "U05",
+  "plan": [
+   "none (lead conduct)"
+  ],
+  "files": [
+   "tools/rules-u05.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ek",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ef-c",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Shut-out sites are recorded tier X. web-read has no host",
+   "deny list; packages/web-read/src is not in U03."
+  ],
+  "files": [
+   "packages/web-read/tests/read.test.ts",
+   "org/external-deny.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4em",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4et",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "See 4ef-c: the same deny list is needed in web-capture/src."
+  ],
+  "files": [
+   "packages/web-capture/tests/capture.test.ts",
+   "packages/web-read/tests/read.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ev",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "The licence rule is enforced (check:a). Adoption across",
+   "every group is unmet: only creative holds external skills."
+  ],
+  "files": [
+   "tools/check-external-skills.test.mjs",
+   "org/external-deny.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ex",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "film-producer stretch paper (evals/film-producer, not U07's)"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ez",
+  "grade": "partial",
+  "unit": "U07",
+  "plan": [
+   "wire chain into host (packages/marketing, not U07's)"
+  ],
+  "files": [
+   "packages/social-chain/tests/chain.test.ts",
+   "packages/social-chain/tests/stops.test.ts",
+   "packages/e2e-agency/tests/agency.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fe",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/landed-fix-0.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fg",
+  "grade": "text only",
+  "unit": "U07",
+  "plan": [
+   "none"
+  ],
+  "files": [
+   "tools/rules-u07.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fq",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Legacy mentions listed in tools/rules-u08.test.mjs may only",
+   "shrink (ratchet, enforced). Left: cut the territory lines in the",
+   "costing, creative and film packs; not in unit U08 files."
+  ],
+  "files": [
+   "tools/landed-g4.test.mjs",
+   "tools/landed-h5.test.mjs",
+   "tools/landed-blender-b3.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fs",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Client, operator and sign-up app features wait for the gate",
+   "(4fv); not built, so nothing to test in unit U08 files yet."
+  ],
+  "files": [
+   "apps/web/src/app/client",
+   "apps/web/src/app/operator",
+   "apps/web/src/app/sign-up"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ft",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Engine windows (5 d, 48 h, 24 h, 24 h) and email-code sign-in",
+   "are tested. Left: packages/worker-service/src/silence.ts never",
+   "passes stage final or the 24 h revision time; out of U08 files."
+  ],
+  "files": [
+   "apps/web/tests/sign-in-code.test.ts",
+   "apps/web/tests/auth.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "packages/marketing/tests/marketing/services/release-silence.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fx",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Spec-cost call by call is proved. Left: the engine quote does",
+   "not read the sheet; out of U08 files (engine src)."
+  ],
+  "files": [
+   "packages/spec-cost/tests/spec-cost.test.ts",
+   "packages/engine/tests/marketing/cost-parts.test.ts"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fy",
+  "grade": "text only",
+  "unit": "U08",
+  "plan": [
+   "Rubric and scenarios exist. Left: a recorded agent run scored",
+   "against evals/client-onboarding/rubric-4fy.md (paid run)."
+  ],
+  "files": [
+   "tools/rules-u08.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4fz",
+  "grade": "partial",
+  "unit": "U08",
+  "plan": [
+   "Left: skills/client-onboarding/templates/client-brief.md has no",
+   "media-source line per piece; out of U08 files."
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4ga",
+  "grade": "missing",
+  "unit": "U08",
+  "plan": [
+   "Price part enforced (flat 20%, rules-u08). Left: the creator",
+   "sign-up app, after the gate (4fv); the app sign-up page holds only",
+   "the client sign-up."
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gb",
+  "grade": "missing",
+  "unit": "U09",
+  "plan": [
+   "build UGC chat and clocks"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gc",
+  "grade": "missing",
+  "unit": "U08",
+  "plan": [
+   "Price part enforced (20% of the shoot lines, rules-u08). Left:",
+   "the shooter sign-up app, after the gate (4fv)."
+  ],
+  "files": [
+   "skills/quality-reviewer/scripts/creator-price.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gn",
+  "grade": "text only",
+  "unit": "U09",
+  "plan": [
+   "build connect-zernio package (out of unit files)"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs",
+   "tools/landed-t1.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4go",
+  "grade": "missing",
+  "unit": "U09",
+  "plan": [
+   "build connect-zernio package (out of unit files)"
+  ],
+  "files": [
+   "tools/rules-u09.test.mjs",
+   "tools/landed-t1.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gt",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "No new built row without a dated lab run; 99 built rows",
+   "still have none and the number may only fall."
+  ],
+  "files": [
+   "tools/skill-matrix.test.mjs",
+   "tools/landed-blender-mastery.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4gx",
+  "grade": "partial",
+  "unit": "U03",
+  "plan": [
+   "Fit and misfit lines: motion catalogue 17 and Blender 46",
+   "files still lack them; the numbers may only fall."
+  ],
+  "files": [
+   "tools/landed-f3.test.mjs",
+   "tools/landed-f1.test.mjs",
+   "tools/landed-blender-mastery.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4he",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Stored study is read, not searched (rivals.test). Still open: the",
+   "proposal needs [] and sits before the costing in onboarding.json.",
+   "Not closable by a worker: needing the costing makes a cycle for a",
+   "client who came by a proposal (client-brief needsWhen proposal;",
+   "cost-model needs generation-plan and production-plan, which need",
+   "client-brief). The lead decides how that client is modelled."
+  ],
+  "files": [
+   "tools/rivals.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4hl",
+  "grade": "partial",
+  "unit": "U04",
+  "plan": [
+   "Studies' structure and per-emirate legal rows are",
+   "enforced (rivals.test). Still open: the ten studies are",
+   "pending; they need live account data and a reasoned study."
+  ],
+  "files": [
+   "tools/rivals.test.mjs",
+   "tools/lib/rivals.mjs",
+   "org/category-rivals.json"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4kl",
+  "grade": "partial",
+  "unit": "U10",
+  "plan": [
+   "Three named site tests pass and run from rules-u10; the contact, terms",
+   "and privacy pages are built by the 4ky site job"
+  ],
+  "files": [
+   "site-v2/tests/site.test.mjs",
+   "test: 4kl: copy has no AI, in either language",
+   "test: 4kl: footer links lead to built pages",
+   "test: 4kl: after the build, every internal link has a built file"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4lr",
+  "grade": "text only",
+  "unit": "U11",
+  "plan": [
+   "Lead conduct; no owned file can log a branch delete with a reason.",
+   "Needs a wrapper or hook in the lead's tooling."
+  ],
+  "files": [
+   "tools/rules-u11.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mh",
+  "grade": "partial",
+  "unit": "U11",
+  "plan": [
+   "Three measured kept sites per sector tested. Left: run the paid",
+   "floor gate on the added sites against the owner's median."
+  ],
+  "files": [
+   "tools/floor-added.test.mjs"
+  ],
+  "due": "2026-12-20"
+ },
+ {
+  "id": "4mt",
+  "grade": "missing",
+  "unit": "U12",
+  "plan": [
+   "being built by w-no-reskin"
+  ],
+  "files": [
+   "tools/rules-u12.test.mjs"
+  ],
+  "due": "2026-12-18"
+ },
+ {
+  "id": "4mw",
+  "grade": "missing",
+  "unit": "U12",
+  "plan": [
+   "being built by the floor-gate unit"
+  ],
+  "files": [
+   "tools/rules-u12.test.mjs"
+  ],
+  "due": "2026-12-18"
+ },
+ {
+  "id": "4ne",
+  "grade": "missing",
+  "unit": "w-guide-pdf",
+  "plan": [
+   "Guide screens are masked from org/guide-private.json; a test",
+   "fails if a guide or masked screen shows our details (4ne)."
+  ],
+  "files": [
+   "packages/domain-connect/screens/masks.json",
+   "org/guide-private.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nf",
+  "grade": "missing",
+  "unit": "w-guide-pdf",
+  "plan": [
+   "A plain-guide check fails on long, jargon or multi-action",
+   "steps and a step without its screen where one exists (4nf)."
+  ],
+  "files": [
+   "packages/domain-connect/src/guide-plain-check.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4ni",
+  "grade": "missing",
+  "unit": "w-effects-beat",
+  "plan": [
+   "shadcn/ui is the library's base with its MIT notice; Aceternity",
+   "is a studied rival, no code of it in the tree; tests hold both."
+  ],
+  "files": [
+   "org/design-rivals.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nj",
+  "grade": "partial",
+  "unit": "w-seo-beat",
+  "plan": [
+   "Rivals, matrix and the 30-day test stand. Open gaps remain",
+   "in org/seo-matrix.json: case studies, reviews, live AI engines",
+   "(paid Gemini calls closed), and the own-site basics."
+  ],
+  "files": [
+   "org/seo-rivals.json",
+   "org/seo-matrix.json",
+   "tools/seo-rivals.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nk",
+  "grade": "partial",
+  "unit": "w-brand-beat",
+  "plan": [
+   "The rule and its test stand (tools/brand-rivals.test.mjs). Open",
+   "gaps, each named with its unit in org/brand-matrix.json: logo",
+   "editor, mock-up scenes, wallet pass, card scan, card analytics,",
+   "contact enrichment."
+  ],
+  "files": [
+   "org/brand-rivals.json",
+   "org/brand-matrix.json",
+   "tools/brand-rivals.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nl",
+  "grade": "missing",
+  "unit": "w-effects-beat",
+  "plan": [
+   "The blueprint's 13 capability rows, 12 project scores and six",
+   "hard gates held in code with a failing test per gap (4nl)."
+  ],
+  "files": [
+   "docs/direction/horizonx-blueprint.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nm",
+  "grade": "partial",
+  "unit": "w-social-beat",
+  "plan": [
+   "Rivals, matrix and measured table filed and tested.",
+   "Stories and the live selling show are closed. Seven rows stay",
+   "open in org/social-matrix.json: price, refund (declined),",
+   "no-contract, white-label, creator rates, PR, talent. All but",
+   "the refund need an owner decision."
+  ],
+  "files": [
+   "org/social-rivals.json",
+   "org/social-matrix.json",
+   "org/social-measure.json",
+   "tools/social-rivals.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nn",
+  "grade": "partial",
+  "unit": "w-plan-gap",
+  "plan": [
+   "The map, the gap document and the test are held. The build is the",
+   "ranked backlog U1 to U18 in docs/plan/master-plan-gap.md, built by",
+   "unit once the lead settles the conflicts C1 to C12 listed there."
+  ],
+  "files": [
+   "docs/plan/master-plan-gap.md",
+   "org/master-plan-map.json",
+   "tools/master-plan-map.test.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nq",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "UGC payment held on an open request, released when a creator",
+   "accepts, reversed if none by the deadline; no refund path (4nq)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/billing-rules.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nr",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "No monthly plan anywhere: pay gate, sizing, terms, packs and",
+   "pages sell per job and package; a test fails on a monthly offer (4nr)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/pay-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nt",
+  "grade": "missing",
+  "unit": "w-floor-all",
+  "plan": [
+   "Every visual piece judged against the whole reference list of",
+   "its kind; nothing shown or delivered without a pass; senior packs."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/floor-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nu",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Each reference studied on every aspect with evidence; a category",
+   "closes only by a code-made certificate that the gate and agents use."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nv",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every public page kind of each reference captured, phone and",
+   "desktop, with motion; a check fails on a reference with one page."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ }
+]

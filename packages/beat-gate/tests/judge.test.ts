@@ -1,6 +1,7 @@
 // The judge: recorded adapter, live adapter (off), and the gate's use
 // of it: the measured score is a floor, the judge decides above it.
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -86,8 +87,8 @@ describe("the measured score is a floor", () => {
 });
 
 describe("the live judge", () => {
-  const seams = { http: async () => { throw new Error("network used"); },
-    key: async () => "k", today: "2026-12-10" };
+  const seams = { ask: async (): Promise<never> => {
+    throw new Error("a model was asked"); } };
   it("is off unless switched on, and then makes no call", async () => {
     const j = liveJudge({ on: false, seams });
     const r = await gate(ours("reel", 9, GOOD), field("reel"), j, O);
@@ -98,18 +99,21 @@ describe("the live judge", () => {
     async () => {
       const dir = mkdtempSync(path.join(tmpdir(), "lj-"));
       const f = (n: string) => { const p = path.join(dir, n);
-        writeFileSync(p, new Uint8Array(4)); return p; };
+        execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+          "testsrc=size=160x120:rate=10:duration=2", "-pix_fmt", "yuvj420p",
+          ...(n.endsWith(".jpg") ? ["-frames:v", "1"] : []), p]);
+        return p; };
       const ev = (n: string) => ({ files: [f(`${n}.mp4`)],
         stills: [f(`${n}.jpg`)] });
       const seen: string[] = [];
-      const http = async (r: { body?: string | Uint8Array }) => {
-        seen.push(String(r.body));
-        return { status: 200, headers: {}, text: JSON.stringify({ steps: [
-          { content: [{ text: JSON.stringify(
-            { winner: "A", reason: "better light" }) }] }] }) };
+      const ask = async (r: { prompt: string }) => {
+        seen.push(r.prompt);
+        return { text: JSON.stringify(
+          { winner: "A", reason: "better light" }), costUsd: 0.01,
+        model: "claude-opus-5-5" };
       };
       const prices: Dimension[] = [];
-      const j = liveJudge({ on: true, seams: { ...seams, http },
+      const j = liveJudge({ on: true, seams: { ask },
         onPrice: (_p, d) => prices.push(d) });
       const a = { measures: measures("reel", 9), evidence: ev("a") };
       const b = { measures: measures("reel", 8), evidence: ev("b") };

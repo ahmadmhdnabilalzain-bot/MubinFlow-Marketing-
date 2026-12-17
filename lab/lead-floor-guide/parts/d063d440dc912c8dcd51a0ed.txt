@@ -1,0 +1,155 @@
+```json
+{
+  "sectors": [
+    {
+      "sector": "automotive",
+      "guidelines": [
+        {
+          "id": "automotive-one-vehicle-screen",
+          "point": "layout",
+          "sentence": "Each vehicle showcase screen presents one model with its name, starting price, monthly lease or daily rate, range or year, and two clear actions.",
+          "check": "page-capture",
+          "sites": [
+            "rivian.com",
+            "lucidmotors.com"
+          ]
+        },
+        {
+          "id": "automotive-rental-search-hero",
+          "point": "interaction",
+          "sentence": "Rental and used-stock sites place a three-field search for location, start date, and end date with one search button directly in the hero.",
+          "check": "page-capture",
+          "sites": [
+            "turo.com"
+          ]
+        },
+        {
+          "id": "automotive-rental-card-details",
+          "point": "content",
+          "sentence": "Every rental or used-stock vehicle card displays the model year, customer rating, daily rate, and total price clearly.",
+          "check": "page-capture",
+          "sites": [
+            "turo.com"
+          ]
+        },
+        {
+          "id": "automotive-offer-strip",
+          "point": "content",
+          "sentence": "Promotional offer strips above the header state a clear end date alongside starting prices and monthly figures on vehicle cards.",
+          "check": "page-capture",
+          "sites": [
+            "lucidmotors.com",
+            "rivian.com"
+          ]
+        },
+        {
+          "id": "automotive-action-colour-split",
+          "point": "colour",
+          "sentence": "Vehicle pages reserve one accent colour for the primary action and use black or near-black for the secondary action.",
+          "check": "picture",
+          "sites": [
+            "rivian.com",
+            "lucidmotors.com",
+            "turo.com"
+          ]
+        },
+        {
+          "id": "automotive-sticky-search",
+          "point": "navigation",
+          "sentence": "Rental marketplaces keep a compact search bar fixed in the header during scrolling and provide intent filter chips below the hero.",
+          "check": "film",
+          "sites": [
+            "turo.com"
+          ]
+        },
+        {
+          "id": "automotive-phone-header-targets",
+          "point": "phone",
+          "sentence": "Phone headers on automotive sites contain no more than four touch targets smaller than 44 px so controls stay easy to tap.",
+          "check": "measure",
+          "sites": [
+            "rivian.com",
+            "lucidmotors.com",
+            "turo.com"
+          ]
+        }
+      ]
+    },
+    {
+      "sector": "beauty-salons",
+      "guidelines": [
+        {
+          "id": "beauty-salons-booking-visible",
+          "point": "navigation",
+          "sentence": "A direct booking button or link remains visible in the header on desktop and fixed on the phone across every viewport.",
+          "check": "page-capture",
+          "sites": [
+            "blindbarber.com",
+            "pallmallbarbers.com",
+            "ayasalon.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-hero-subject",
+          "point": "imagery",
+          "sentence": "The first screen features one art-directed portrait of a client or a studio product still life rather than generic salon graphics.",
+          "check": "picture",
+          "sites": [
+            "blindbarber.com",
+            "pallmallbarbers.com",
+            "ayasalon.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-named-team",
+          "point": "content",
+          "sentence": "The team section displays a real portrait photograph and the name of each barber or stylist to build personal trust.",
+          "check": "page-capture",
+          "sites": [
+            "pallmallbarbers.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-price-list-access",
+          "point": "navigation",
+          "sentence": "The full service price list is reachable in a single tap from the main navigation menu on both desktop and phone.",
+          "check": "film",
+          "sites": [
+            "pallmallbarbers.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-real-spaces",
+          "point": "imagery",
+          "sentence": "Location sections show photographs of the actual salon rooms and chairs paired with a clear find-a-location button.",
+          "check": "page-capture",
+          "sites": [
+            "blindbarber.com",
+            "pallmallbarbers.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-product-consistency",
+          "point": "imagery",
+          "sentence": "Retail grooming and hair-care product photographs use one consistent tinted background and uniform lighting across all rows.",
+          "check": "picture",
+          "sites": [
+            "blindbarber.com",
+            "ayasalon.com"
+          ]
+        },
+        {
+          "id": "beauty-salons-thumb-tiles",
+          "point": "phone",
+          "sentence": "Key salon paths such as services, offers, and retail products appear as large tappable tiles sized for easy thumb reach on phones.",
+          "check": "page-capture",
+          "sites": [
+            "ayasalon.com",
+            "blindbarber.com"
+          ]
+        }
+      ]
+    }
+  ]
+}
+```

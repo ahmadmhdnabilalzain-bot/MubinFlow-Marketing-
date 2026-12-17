@@ -26,7 +26,8 @@ detectors or platform labels; labelling rules live in
 ## How to use it
 
 1. Making: read [the routine](routine.md), then the "great" file and
-   the "slop" file for your medium.
+   the "slop" file for your medium. For visual work read
+   [reference first](reference-first.md) before the first layout.
 2. Judging: score with [the score sheet](score-sheet.md). Never score
    work you made or edited.
 3. Hand-off: run the cold re-read in the routine and attach the
@@ -64,6 +65,9 @@ detectors or platform labels; labelling rules live in
 ## Router
 
 - [The routine](routine.md): read first, when starting or handing off.
+- [Reference first](reference-first.md): read before making or
+  reviewing any visual piece: name the references of its kind, put
+  the draft beside them, refuse the beginner tells (LEDGER 4nt).
 - [Great work by medium: words and idea](great-words.md): read when
   making or judging an idea, English copy, Arabic copy or a post.
 - [Great work: hook, script, story](great-hook-script-story.md): read

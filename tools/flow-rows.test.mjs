@@ -31,3 +31,31 @@ test('the launch needs the client\'s final approval record', () => {
 test('the operations manager signs off the launch', () => {
   assert.equal(cat.get('website-launch').signOff, 'operations-manager');
 });
+
+// LEDGER 4ln: the live run that each agent on the path reads its own
+// pack is filed (lab/w-rules-u11/pack-reach.txt, made by pack-reach.mjs
+// with the runner's own knowledge index). It must name every role of
+// the chart as OK, and none missing; a new role needs a new run.
+export function reachProblems(text, roles) {
+  const out = [];
+  for (const r of roles) {
+    if (!new RegExp(`^OK  ${r} \\(`, 'm').test(text)) {
+      out.push(`${r}: no OK line in the filed run`);
+    }
+  }
+  if (/^BAD /m.test(text)) out.push('the filed run has a BAD line');
+  if (!/bad: 0$/m.test(text)) out.push('the filed run does not end bad: 0');
+  return out;
+}
+
+test('4ln: every role on the chart has a filed pack-reach run', async () => {
+  const { buildFlowMap } = await import('./flow-map.mjs');
+  const roles = Object.keys(buildFlowMap().roles);
+  const text = fs.readFileSync('lab/w-rules-u11/pack-reach.txt', 'utf8');
+  assert.deepEqual(reachProblems(text, roles), []);
+  assert.match(reachProblems(text.replace(/^OK  copywriter.*$/m, ''),
+    roles).join(), /copywriter: no OK line/);
+  assert.match(reachProblems(`${text}BAD x\n`, roles).join(), /BAD line/);
+  assert.match(reachProblems(text, [...roles, 'new-role']).join(),
+    /new-role/);
+});

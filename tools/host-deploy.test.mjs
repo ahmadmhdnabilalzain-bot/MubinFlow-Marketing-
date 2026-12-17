@@ -23,7 +23,7 @@ const stages = (extra) => [{ stage: 'execution', order: ['plan'],
 
 test('website-launch needs the hosting record, approval, live check', () => {
   assert.deepEqual(exec.artifacts['website-launch'].needsRecords,
-    ['hosting-record', 'final-approval', 'live-check']);
+    ['hosting-record', 'final-approval', 'live-check', 'site-bar']);
 });
 
 test('website-build is not touched by this unit', () => {
@@ -35,7 +35,7 @@ test('the generated lifecycle carries the records of the launch', () => {
   const at = t.indexOf('"website-launch": {');
   assert.ok(at > 0);
   const row = t.slice(at, t.indexOf('feeds', at));
-  assert.match(row, /needsRecords: \["hosting-record", "final-approval", /);
+  assert.match(row, /needsRecords: \[\s*"hosting-record",\s*"final-approval",/);
 });
 
 test('lifecycle: needsRecords is carried when the data has it', () => {
@@ -65,4 +65,52 @@ test('the host answers are the same in the contract and in connect', () => {
   assert.deepEqual(list(c, 'MARKETING_DNS_HOLDERS'),
     list(s, 'DNS_HOLDERS'));
   assert.equal(list(s, "HOST_ANSWERS").length, 6);
+});
+
+// LEDGER 4lo: after the pick the client chooses the motion, pays, and
+// only then is the site built; hosting is asked during the build, the
+// adjustments are made in the chat, and the site goes live (a live
+// check), not only handed over as files.
+const rowsOf = (ex) => ex.artifacts;
+const names = (row) => (row.needs ?? []).map((n) => n.artifact);
+
+/** The problems of the order from the pick to the live site. */
+export function liveOrderProblems(ex) {
+  const rows = rowsOf(ex);
+  const out = [];
+  const build = rows['website-build'];
+  const launch = rows['website-launch'];
+  if (!names(build).includes('website-motion-choice')) {
+    out.push('the build does not wait for the motion choice');
+  }
+  if (build.needsPaid !== true) out.push('the build does not wait for pay');
+  if (!names(launch).includes('website-build')) {
+    out.push('the launch does not need the build');
+  }
+  for (const r of ['hosting-record', 'final-approval', 'live-check']) {
+    if (!(launch.needsRecords ?? []).includes(r)) {
+      out.push(`the launch does not need ${r}`);
+    }
+  }
+  if (launch.clientApproval !== 'always') {
+    out.push('the client does not approve the final version');
+  }
+  return out;
+}
+
+test('4lo: pick, motion, pay, build, host, adjust, deploy live', () => {
+  assert.deepEqual(liveOrderProblems(exec), []);
+  const bad = structuredClone(exec);
+  bad.artifacts['website-build'].needsPaid = false;
+  assert.deepEqual(liveOrderProblems(bad),
+    ['the build does not wait for pay']);
+  const bare = structuredClone(exec);
+  bare.artifacts['website-launch'].needsRecords = ['hosting-record'];
+  assert.match(liveOrderProblems(bare).join(), /live-check/);
+  // the adjustments are made in the chat, by an agent, in code
+  assert.match(read('packages/marketing/src/marketing/services/'
+    + 'adjust-chat.ts'), /export (async )?function/);
+  // the live check is a gate of the site package, not a file hand-over
+  assert.match(read('packages/site-deploy/src/live-check.ts'),
+    /export (async )?function/);
 });

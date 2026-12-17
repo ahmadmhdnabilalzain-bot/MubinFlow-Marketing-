@@ -13,8 +13,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tool = path.join(root, 'tools/floor-guidelines.mjs');
 const FLOOR = 'skills/web-developer/library/floor';
-const MODEL = JSON.parse(fs.readFileSync(path.join(root,
-  'org/runtime.json'), 'utf8')).models['creative-director'];
+const MODEL = 'claude-sonnet-5-5';
 const POINTS = ['type', 'colour', 'layout', 'navigation', 'imagery',
   'motion', 'interaction', 'content', 'speed', 'phone'];
 
@@ -38,9 +37,9 @@ const draft = (p) => {
 const seat = (vendor, model, say) => ({ id: vendor, vendor, model,
   ask: async (a) => ({ text: say(a.prompt), costUsd: 0.25 }) });
 export const floorSeats = () => ({
-  writer: seat('google', ${JSON.stringify(MODEL)},
+  writer: seat('anthropic', ${JSON.stringify(MODEL)},
     (p) => JSON.stringify(draft(p))),
-  checker: seat('anthropic', 'claude-sonnet-5-5', (p) => JSON.stringify({
+  checker: seat('anthropic', 'claude-opus-5-5', (p) => JSON.stringify({
     verdicts: JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).guidelines
       .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' })) })) });
 `);
@@ -62,7 +61,8 @@ const rig = () => {
   return { dir, floor };
 };
 const run = (dir, members) => spawnSync('node', ['--import', 'tsx', tool,
-  '--root', dir, '--members', members, '--out', path.join(dir, 'run.json')],
+  '--root', dir, '--members', members, '--out', path.join(dir, 'run.json'),
+  '--parts-dir', path.join(dir, 'parts')],
 { encoding: 'utf8', cwd: root });
 
 test('an accepted set is written, with its twin and hash', () => {
@@ -98,15 +98,15 @@ test('a rehearsal passes offline and writes the receipt (LEDGER 4mq)', () => {
   assert.match(r.stdout, /REHEARSAL passed/);
   const j = JSON.parse(fs.readFileSync(receipt, 'utf8'));
   assert.match(j.inputsHash, /^[a-f0-9]{64}$/);
-  assert.equal(j.rehearsal.steps.length, 8);
+  assert.equal(j.rehearsal.steps.length, 10);
 });
 
-test('a live run without a rehearsal, a cap or a relay never starts', () => {
+test('a live run without a rehearsal or a relay never starts', () => {
   const { dir } = rig();
   const r = tool2(dir, '--job', 'INT-floor-test', '--receipt',
     path.join(dir, 'none.json'));
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stdout, /REFUSED the job has no cap/);
+  assert.doesNotMatch(r.stdout, /REFUSED the job has no cap/); // 4nd
   assert.match(r.stdout, /REFUSED no rehearsal passed/);
   assert.ok(!fs.existsSync(path.join(dir, 'jobs')));
 });

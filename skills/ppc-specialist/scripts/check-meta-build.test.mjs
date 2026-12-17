@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkBuild } from './check-meta-build.mjs';
 
+import { permitFlags } from './platform-flag.mjs';
 const sound = () => ({
   client: { sector: 'cafe', catchmentKm: 5, customerListSize: 800 },
   campaignType: 'acquisition',
@@ -120,6 +121,33 @@ test('property build: a number alone, QR code missing, is held', () => {
   b.client.sector = 'property';
   b.permit = { number: 'P-1' };
   assert.ok(settings(b).includes('permit'));
+});
+
+test('property build: a QR code alone, number missing, is held', () => {
+  const b = sound();
+  b.client.sector = 'property';
+  b.permit = { qr: true };
+  const f = checkBuild(b).find((x) => x.setting === 'permit');
+  assert.ok(f, 'held');
+  assert.match(f.reason, /permit number/);
+});
+
+test('a blank permit number is no number (4hb)', () => {
+  const b = sound();
+  b.client.sector = 'property';
+  b.permit = { number: '   ', qr: true };
+  assert.ok(settings(b).includes('permit'));
+});
+
+test('an organic property post is held for its permit too (4hb)', () => {
+  const post = { organic: true, client: { sector: 'property' } };
+  const f = permitFlags(post);
+  assert.equal(f.length, 1);
+  assert.match(f[0].reason, /organic post has no permit number or QR/);
+  assert.equal(permitFlags({ ...post, permit: { number: 'P-1', qr: true } })
+    .length, 0);
+  assert.equal(permitFlags({ ...post, showsSpecificProperty: false })
+    .length, 0, 'a general brand post is not held');
 });
 
 test('property build with permit and housing category', () => {

@@ -6722,3 +6722,379 @@ The owner's words are in
   run; and each step can repair a slip and resume from the last
   finished step, so a fault costs one call, never the run. The code
   refuses a paid run that lacks any of these.
+
+- **4mr** (2026-12-17) Owner, on the order of the runs: "shouldnt the
+  floor guidelines run happen before the council ?", then "Start
+  floor run" (cap USD 9, worst case USD 8.60) and "it should have
+  been in the code as its part of the workflow so fix that in
+  parallel". The floor guidelines are a step of the website order
+  flow before the council: `next` names it while the sector has no
+  guidelines, and the council is refused until they exist.
+
+- **4ms** (2026-12-17) Owner: "the floor guidelines are not used only
+  as a reference per sector. they are also about the website design
+  quality standards. so even if there is a client with no sector
+  related in the guidelines, that shouldnt be a problem". The general
+  guidelines are the design quality standards for every client; a
+  sector's guidelines are extras. A client whose sector has no extras
+  works from the general set and is never held for it; the flow sends
+  an order to the floor step only when no accepted set exists.
+
+- **4mt** (2026-12-17) Owner: "i dont want us copying these websites
+  which are used as a reference and then just change colors and logo
+  with the client ones. the whole point is that i am trying to let
+  the agents raise their standards of work and knowledge so we have
+  professional top quality designs and service". The floor and
+  reference sites teach principles; they are never a template. A
+  concept or built page that reads as a reference site re-skinned
+  (its layout, section order or composition kept, colours and logo
+  swapped) goes back, however good it looks. Checked in code twice:
+  the floor gate's judge names any reference ours re-skins, and a
+  free layout fingerprint compares our page with every capture.
+
+- **4mu** (2026-12-17) Owner: "if the floor run can avoid gemini that
+  would be better". The floor guidelines are written by Claude Sonnet
+  and checked by Claude Opus (as 4mn); no Gemini call in that step.
+  This narrows 4mj's "creative director's agent, other family check"
+  for this step only.
+
+- **4mv** (2026-12-17) Owner: "i have 10 usd left in the balance which
+  i just recharged now and i want it to be enough till we finish the
+  whole website design", then: "that 10 usd is not for the code ...
+  thats not a technical matter". A business fact for the lead, not a
+  code rule: the lead plans the Google spend of the remaining website
+  design to fit USD 10 and shows it before each paid run. The budget
+  gate built for it was removed.
+
+- **4mw** (2026-12-17) Owner: "Treat these reference websites as the
+  minimum acceptable quality threshold (the floor, not the ceiling).
+  Analyze their layout, visual hierarchy, and polish as your
+  baseline, and generate a design that noticeably exceeds them in
+  aesthetics, usability, and originality". The floor gate's pass
+  moves from "not below the floor" to "noticeably above it": ours is
+  at least the best floor site shown on every point, and at least one
+  point (of ten) above the best on aesthetics, usability and
+  originality, each judged blind. The makers are told the same.
+
+- **4mx** (2026-12-17) Owner: "nothing i say stay in ledger only. it
+  has to be built in the code. this is a rule". Every owner entry in
+  this ledger is built into code: a test or check that fails when it
+  is broken, mapped in org/ledger-map/. A check in `npm run check`
+  fails on any entry with no map, on any rule graded other than
+  enforced that is not on the debt list, and on a debt list that
+  grows or passes its date. The debt list holds today's unbuilt rules
+  and only shrinks until it is empty.
+
+- **4my** (2026-12-17) Owner: "quotesdone technologies is a software
+  development company and "quotesdone" "mubinflow" "suno" are just
+  products of it". The company is described as a software development
+  company; QuotesDone, MubinFlow and Suno are its products. Any text
+  that names the seller (Stripe profile, invoices, the site's legal
+  lines) follows this.
+
+- **4mz** (2026-12-17) Owner: "stripe done" (the public description
+  now names the company as a software development company with its
+  products, 4my) and "with opus and sonnet cost i have no issues".
+  Claude seats may run within a cap that covers their worst case
+  without asking again; the floor run's cap is USD 15. Google spend
+  stays within the owner's USD 10 (4mv).
+
+- **4na** (2026-12-17) Owner: "through testing lest finish everything
+  with claude models. once app is live we will switch creative
+  director to neon", then "for image generations its fine to use nano
+  banana though". Until the app is live, every text seat is a Claude
+  model: the creative director sits on Claude Opus, and the council,
+  judges and checkers use Claude models (different models where a
+  second opinion is needed). No Gemini text call is made. Picture
+  generation may use Nano Banana. Going live switches the creative
+  director back to gemini-4-neon in one place.
+
+- **4nb** (2026-12-17) Owner: "actually even after testing. lets keep
+  it claude models only for the reasoning, judgement and logic". 4na
+  holds for good, not only until launch: every seat that reasons,
+  judges or decides is a Claude model, the creative director on
+  Claude Opus included, and there is no switch back to Neon. Google
+  models are used only to make pictures (Nano Banana) and films, and
+  as engines measured by ai-visibility work. This supersedes 4mk
+  (Neon creative director), 4mo and 4mp (Neon for SEO).
+
+- **4nc** (2026-12-17) Owner: "and i think in some areas we can even
+  use haiku when its a very simple mechanical task". Claude Haiku 5.5
+  may sit on a seat whose work is plainly mechanical (reformatting,
+  extracting fields, counting, filling a fixed template). It never
+  sits on a seat that reasons, judges, writes for the public or
+  decides. The mechanical seats are listed in code, and a test fails
+  when Haiku sits anywhere else.
+
+- **4nd** (2026-12-17) Owner: "also i said clearly to remove caps and
+  limits till we finish the build" and "my only issue was gemini cause
+  i kept adding every few hours". Until the build is finished, Claude
+  seats run with no money cap and no cost ceiling, per call or per job;
+  spend is still metered and reported. Google (Gemini) spend stays
+  capped. Rehearsal, input checks, kept answers and resume (4mq) stay:
+  they guard against interruption, not money. Corrects the lead's
+  reading of 4mz as "a cap over the worst case".
+
+- **4ne** (2026-12-17) Owner: "my details should be hidden anyway cause
+  it will be shared with customers". Every guide or picture a client
+  sees shows none of our own details: no domain, account name, date,
+  record or address of ours. Screens taken in our accounts are masked
+  before any client sees them. Owner, later the same day: "dont
+  remove them. just hide the details": the original screens stay in
+  the repository; only masked copies reach a client. Then: "once you
+  are done and have the clean guide with no details you can delete
+  whatever": once the masked guides are accepted, the lead may delete
+  the original screens.
+
+- **4nf** (2026-12-17) Owner: "the guide should be done clear enough so
+  even customers with low IQ would be able to apply it". A domain guide
+  is written for the least technical client: one action per step, short
+  plain sentences, no unexplained term, the exact button or field named
+  as the screen shows it, and a picture of that screen where we have
+  one. A plain reader must be able to finish it without guessing.
+
+- **4ng** (2026-12-17) Owner: "how can we match this company in
+  websites design. i seriously like their stuff: https://horizonx.so/".
+  The lead's reading: horizonx.so joins the floor reference sites as a
+  design-level reference for every client (no sector), studied like
+  the others, so our sites must meet or exceed its craft (4mw): large
+  tight headlines, generous white space, a curved 3D card gallery,
+  live shader objects and film thumbnails, soft pill controls. Its
+  effects are built by us, never copied or re-skinned (4mt), and no
+  kit of theirs is bought without the owner.
+  Owner, then: "of course i dont wanna subscribe. but if they can do
+  such stuff, we have to beat them". No subscription. We build our own
+  library of live effects (shaders, 3D galleries, glass, film) that
+  the web developer uses, and each is judged against HorizonX's and
+  must score above it.
+
+- **4nh** (2026-12-17) Owner: "i dont wanna find a single website
+  design provider better than us". The aim is the best website design
+  provider there is, not one of the good ones. The lead's reading: a
+  list of rival providers (studios, template and effect libraries,
+  agencies; HorizonX first) is kept in code; each of our live effects
+  and each concept is judged beside the rivals' best work by the floor
+  judge, and must score above every one of them before it reaches a
+  client. Where a rival wins, that is a gap with a unit to close it.
+
+- **4ni** (2026-12-17) Owner: "are these commercial free? shadcn/ui +
+  Aceternity UI. if yes then add them to our knowledge and library".
+  Checked on 2026-12-17: shadcn/ui is MIT (commercial use allowed,
+  notice kept). Aceternity UI's free components carry no licence file
+  (only its paid Pro has a licence), so nothing of it is copied: we
+  study its effects and build our own (4dg), judged above it (4nh).
+  shadcn/ui becomes the base component layer of the web developer's
+  library and pack.
+
+- **4nj** (2026-12-17) Owner: "in terms of SEO, GEO, ETC. we need to
+  beat these guys": seosherpa.com, ayrank.com, digitalgravity.ae,
+  seotechexperts.ae, mutant.ae. The lead's reading: these five are the
+  search rivals, kept in code. What each offers and shows (services,
+  methods, case results, their own sites' search health and how often
+  AI answers name them) is studied and held as a capability matrix;
+  our seo-specialist and ai-search work must match or beat every row,
+  and a test fails on any row a rival holds that we do not.
+
+- **4nk** (2026-12-17) Owner: "for logos and business kit we need to
+  beat these": looka.com, brandmark.io, brandcrowd.com, blinq.me,
+  hihello.com, skyne.com, marrow.red, vowels.ae, aimstyle.com. The
+  lead's reading: these nine are the logo, brand-kit and business-kit
+  rivals (logo makers, digital business cards, UAE brand studios),
+  kept in code. Each rival's offer and output is studied and held as
+  a capability matrix; our logo-designer and business-kit-designer
+  work and the vector-kit, brand-kit and business-kit packages must
+  match or beat every row (4nh), and a test fails on any row a rival
+  holds that we do not.
+
+- **4nl** (2026-12-17) Owner handed over a benchmark of horizonx.so
+  and a blueprint for beating it, filed as
+  `docs/direction/horizonx-blueprint.md`. The lead's reading: it is
+  direction under 4ng and 4nh, not a spec to copy. Its scorecard
+  (section 12: thirteen capability rows and twelve 0-5 project
+  scores) and its hard gates (broken build, broken route, dead
+  primary action, severe accessibility fault, exposed secret,
+  unverified integration) join the rivals judgement in code, and a
+  test fails on a row we do not hold or a gate not wired.
+
+- **4nm** (2026-12-17) Owner: "for social media we need to beat
+  these": feedbird.com, mixbloom.com, lyfemarketing.com,
+  99dollarsocial.com, superside.com, vaynermedia.com, wearesocial.com,
+  jellyfish.com, monks.com, whalar.com, viralnation.com,
+  ignitesocialmedia.com, ogilvy.com, edelman.com. The lead's reading:
+  these fourteen are the social media rivals (low-cost managed social,
+  creative-as-a-service, creator and influencer firms, global
+  networks), kept in code with a capability matrix; our social work
+  must match or beat every row (4nh), a test fails on a row we lack.
+  Global rivals are studied for what they offer, not for their
+  markets: our packs stay UAE only (4fq).
+
+- **4nn** (2026-12-17) Owner handed over "Autonomous AI Company -
+  Master Build Plan", filed as `docs/direction/master-build-plan.md`:
+  "this would help you to understand what i have in mind". The lead's
+  reading: it is the target picture, read with the rules already here,
+  not a replacement for them. It fits our release model: the client's
+  one-time settings are the standing release (no person releases each
+  piece, no internal staff in delivery), and the system fails closed
+  and tells the client when it cannot act. Where it adds to the
+  ledger (one client business record shared by every service, a
+  policy gate before every outside action, green/amber/red risk
+  states, a client autonomy panel, the four studios, the first
+  release bundle) it is built by units in order, each with tests.
+  Its other markets stay out (4fq). Phase 0 first: a gap map of the
+  repository against the plan and a ranked backlog.
+
+- **4no** (2026-12-17) Owner, answering whether the system may give
+  credits or refunds: "no credits or refunds because the api cost was
+  paid already. and our terms and conditions should be extremely
+  clear about it. if someone is asking for a service and we do it,
+  and he gets one minor revision free and thats it. cause already the
+  chat should include a proof of what he selected and requested. so
+  if we match that then i see no reason for a refund since we
+  delivered our end of the deal". Meaning: no agent, flow or policy
+  issues a credit or a refund, on any service; the master plan's
+  credit and refund line (4nn) does not apply. The price holds one
+  minor revision (4ea); anything more is a change order. The order
+  chat keeps, unchanged, what the client selected and asked for, and
+  delivery is checked against that record. The terms say all of this
+  in plain English and Arabic, and the client accepts them before
+  paying. Where a law gives the client a right, the law prevails
+  `[judgment]`; no claim of legal compliance is made. The older line
+  "A refund can be partial" (4a-era billing) and the operator refund
+  for a dropped piece give way: a dropped piece is replaced (4ea,
+  "no excuse").
+
+- **4np** (2026-12-17) Owner: "the backup method for all those PDF
+  guides is that we ask the client for username and password
+  credentials, and the agent would open the browser, log in, and do
+  everything ... if someone is saying that I'm not able to do that or
+  I'm lost ... there should be a help guide, like help widget, so
+  people can raise a complaint or something." Meaning, with the
+  lead's technical calls:
+  - Order of paths at the hosting step: the provider's grant or
+    delegate invite (4lo above), then the picture guide (4ne, 4nf),
+    then, when the client says they are stuck or asks for it, the
+    assisted path: the client gives their provider login and the
+    agent signs in through a real browser and does the steps itself.
+    This amends "the client never pastes a password" for this one
+    path only.
+  - The login is never typed into the chat. It goes through a
+    one-time secure form, is stored encrypted, is readable only by
+    the hosting tool, never reaches a model prompt, a log or a
+    screenshot, and is deleted when the job is checked live or after
+    24 hours, whichever is first. A sign-in code (2FA) is asked of
+    the client live and not kept. The agent touches only the domain
+    and hosting pages it needs; every action is logged with a masked
+    screenshot, and the client is told what was done and advised to
+    change the password afterwards.
+  - A help widget on every client page: "I'm stuck" and "raise a
+    complaint", each opening a ticket on the job with the page, the
+    step and the client's words; a stuck ticket at the hosting step
+    offers the assisted path; a complaint follows the complaint rules
+    already in the ledger.
+
+- **4nq** (2026-12-17) Owner, on UGC under 4no: "for ugc the client
+  can share a common request as per the criteria he needs so after
+  who ever approves, then the client payment will be released
+  otherwise it will be reversed". Meaning: the client posts one open
+  request with their criteria to all matching creators. The client's
+  payment is held, not taken, while the request is open. When a
+  creator accepts it, the payment is released into the job (held by
+  the agency for the payout as 4gb says). If no creator accepts by
+  the deadline, the hold is reversed: the money never left the
+  client, so this is not a refund and 4no stands with no exception.
+  A creator who accepts and then does not respond (4gb, 3 working
+  days) is warned or banned as 4gb says, and the request reopens to
+  the other matching creators under the same deadline rule. This
+  replaces 4gb's "refunded in full" line.
+
+- **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a
+  month social offers with a cheap entry plan: "we dont have monthly
+  plans. its per job and our packages". Meaning: we sell per job and
+  as our packages; there is no monthly plan, subscription or
+  month-to-month contract, and no cheap entry plan. Code, prices,
+  terms, packs and pages that offer or assume a monthly plan (4lt "a
+  monthly plan is one order per month", the paid-month pay gate,
+  plan sizing per month) change to per job and package. Rival rows
+  for monthly plans are declined, not gaps.
+- **Owner, same day**: "we will decide those later once i get the
+  actual cost of each service". Meaning: package and job prices, and
+  whether any small entry package exists, wait for the measured cost
+  of each service; nothing is priced against the rivals' offers now.
+
+- **4ns** (2026-12-17) Owner, on our sample digital card page:
+  "extremely cheap design. are you checking the references i am
+  sharing?", "i seriously feel like you dont actually check", and
+  "visuals are far more important than text". Finding: the brand,
+  social and SEO rival studies read the rivals' pages as text
+  (prices, features) and captured none of their visuals, so the
+  "beat" scores said nothing about how our work looks. Meaning:
+  every rival or reference study captures the rival's actual
+  visuals (screenshots of the product pages and of the delivered
+  work they show, phone and desktop) before anything is scored;
+  visual quality is scored first and weighs most; no unit may claim
+  to match or beat a rival on design without a side-by-side picture
+  of ours against theirs, reviewed by the lead by eye. Text facts
+  (prices, features) are secondary. A rival that blocks capture is
+  marked "not seen", never scored as beaten.
+
+- **4nt** (2026-12-17) Owner: "from now on never generate or build
+  for me anything that has visuals below any of the whole reference
+  list that i shared. its totally un acceptable. and the agents
+  should also thinking like beginners". Read as: the agents think
+  like beginners now, and must not. Meaning:
+  1. The floor is the whole reference list, not three sites: every
+     rival and reference site the owner has named (website design,
+     SEO, logo and business kit, social, HorizonX), grouped by the
+     kind of work. Every visual piece we make (page, concept, logo,
+     kit file, card page, post, story, ad, report, deck, guide,
+     email) is judged beside the references of its kind and must be
+     at or above every one of them (4mg rules: every point at least
+     the best reference; aesthetics, usability and originality above
+     it by the margin).
+  2. Nothing visual is shown to the owner or a client, or delivered,
+     without a passing verdict; this holds for the lead too.
+  3. Every agent that makes or reviews visual work thinks and checks
+     as the senior practitioner the references show: it names the
+     references it is measured against before it starts, compares
+     its draft to them before hand-off, and rejects its own
+     beginner-level work (plain lists, default type, stock layouts,
+     no imagery, weak hierarchy).
+
+- **4nu** (2026-12-17) Owner: "once you finish a category i need a
+  confirmation that i has been studied fully from aspects including
+  text, visuals, motion, icons, texture, templates, menus,,,etc and
+  now its fully injected to the code in a way the agents will use it
+  as a reference that they can never go below." Meaning: a category
+  of references (website, SEO, brand and card, social, and any later
+  one) is closed only when every reference in it is studied on every
+  aspect: text and copy, visuals and imagery, type, colour, layout
+  and grid, motion, icons, texture and surface, templates and
+  repeated formats, menus and navigation (desktop, phone, footer),
+  interaction and states, forms, Arabic and right-to-left where
+  shown, speed and the phone experience. Each aspect per reference
+  has evidence (pictures, a recording for motion, notes) or is
+  marked absent from that site with a reason. Then the category is
+  injected: the floor gate and the agents' reference routine read it,
+  a test proves an agent and the gate use it, and a piece below it
+  fails. The lead then sends the owner a confirmation per category,
+  produced by code from those checks, never written by hand.
+
+- **4nv** (2026-12-17) Owner, on the USD 2 image cap for the card
+  samples and the rival captures: "no cap. i need everything
+  captured". Meaning: no spending cap on studying the references or
+  on the sample pictures our own visual work needs during the build;
+  the metered gateway still records every call, with a high ceiling
+  kept only as a guard against a runaway loop (it is not a budget),
+  and spend is reported. "Everything captured" widens 4nu: each
+  reference is captured across all of its public pages that differ
+  in kind (home, every service or product page, work, case studies,
+  pricing, about, blog article, contact, footer and menus), phone and
+  desktop, first screen and full page, with motion recorded, not one
+  home page and one sample.
+
+- **4nw** (2026-12-17) Owner, on the rival pictures their local
+  session committed to the public branch `claude/owner-captures`:
+  "Delete branch after". Meaning: once the study holds those pictures
+  untracked (checked against `lab/owner-captures/pictures.sha256`),
+  the lead deletes that branch from the public repository. A one-off
+  approval; 4mg already rules that no rival picture is committed.

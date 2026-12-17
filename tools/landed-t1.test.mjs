@@ -85,3 +85,25 @@ test('owner rules are in the pack', () => {
   }
   assert.match(read('pricing-and-cost.md'), /AED 800/);
 });
+
+// LEDGER 4gq: the scheduling service connects for posting rights only.
+const accountsWith = (scopes) => ({ accounts: [{ id: 'a1',
+  platform: 'instagram', scopes }], posts: [], cost: {} });
+const scopeFaults = (scopes) => checkPlan(accountsWith(scopes))
+  .filter((f) => f.setting === 'scopes' && f.severity === 'error');
+
+test('posting-only scope: ads or every scope is an error (4gq)', () => {
+  assert.deepEqual(scopeFaults(['posting']), []);
+  assert.deepEqual(scopeFaults(['posting', 'analytics']), []);
+  assert.equal(scopeFaults(['posting', 'ads']).length, 1);
+  assert.equal(scopeFaults([]).length, 1, 'no list means every scope');
+});
+
+test('posting-only scope: the playbook and the pack say so (4gq)', () => {
+  const play = read('playbook-schedule-a-month.md').toLowerCase();
+  assert.match(play, /scopes=posting/);
+  const scopes = read('scopes-and-access.md');
+  assert.match(scopes.replace(/\s+/g, ' '),
+    /posting rights only \(LEDGER 4gq\)/);
+  assert.match(scopes, /## Posting only/);
+});

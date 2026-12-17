@@ -13,7 +13,7 @@ export type View = {
   social: { network: string; handle: string }[];
   hours?: string; about: string; services: string[];
   people: { name: string; title: string; phone?: string;
-    email?: string }[];
+    email?: string; photo?: string }[];
   credentials: { kind: string; name: string; body: string;
     number?: string }[];
   held: string[]; sector: DataSheet["sector"];
@@ -47,6 +47,7 @@ function who(p: Person, lang: Lang, miss: string[]) {
     title: pick(p.title, lang, `title of ${p.name.en}`, miss) };
   if (p.phone) o.phone = p.phone;
   if (p.email) o.email = p.email;
+  if (p.photo) o.photo = p.photo;
   return o;
 }
 

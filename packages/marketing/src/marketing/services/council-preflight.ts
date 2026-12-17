@@ -5,7 +5,7 @@
 import {
   marketingBrandKept, marketingBrandSourceProblems,
   MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
-  MARKETING_COUNCIL_VENDORS_MIN, type MarketingCouncilInput,
+  MARKETING_COUNCIL_MODELS_MIN, type MarketingCouncilInput,
 } from "@payroll/contract";
 import { coreHolds } from "./council-core";
 import {
@@ -54,10 +54,10 @@ export function councilPreflight(i: MarketingCouncilInput,
     out.push(`after the call to sit only ${members.length} members are `
       + `left, at least ${MARKETING_COUNCIL_MEMBERS_MIN} are needed`);
   }
-  if (new Set(members.map((m) => m.vendor)).size
-    < MARKETING_COUNCIL_VENDORS_MIN) {
-    out.push("after the call to sit the members left are of one vendor, "
-      + `at least ${MARKETING_COUNCIL_VENDORS_MIN} are needed`);
+  if (new Set(members.map((m) => m.model)).size
+    < MARKETING_COUNCIL_MODELS_MIN) {
+    out.push("after the call to sit the members left are of one model, "
+      + `at least ${MARKETING_COUNCIL_MODELS_MIN} are needed`);
   }
   const brand = brandProblem(i);
   if (brand !== undefined) out.push(brand);

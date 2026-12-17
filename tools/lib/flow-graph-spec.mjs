@@ -19,6 +19,7 @@ const BRIEF = ['client-brief'];
 
 export const NODES = [
   n('start', 'Inquiry and sign-up', { step: 'sign-up',
+    codeAgents: ['step:sign-up'],
     reqs: ['signup-mobile', 'signup-order', 'signup-service'] }),
   n('open', 'Intake chat opens', { artifacts: BRIEF,
     reqs: ['intake-chat', 'intake-agent'] }),
@@ -40,6 +41,7 @@ export const NODES = [
   n('strategy', 'Strategy, brand and direction', { step:
     'strategy-chain', reqs: ['chain-signed'] }),
   n('floorg', 'Floor guidelines from the studies, checked', {
+    codeAgents: ['floor-seat'],
     reqs: ['floor-guidelines', 'floor-set'] }),
   n('council', 'Council on different models', { step: 'council', seats: true,
     reqs: ['council-mix', 'council-run', 'council-slots', 'council-seats',
@@ -52,8 +54,8 @@ export const NODES = [
     reqs: ['pictures-prompts', 'pictures-make'] }),
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-loop'] }),
-  d('floor1', 'Floor gate: ours at least equal?', { seats: true,
-    reqs: ['floor-judge', 'floor-pics'] }),
+  d('floor1', 'Floor gate: clearly above the floor, not a copy?', {
+    seats: true, reqs: ['floor-judge', 'floor-pics', 'no-reskin'] }),
   n('shortlist', 'Shortlist to the client', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-director'] }),
   n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
@@ -62,35 +64,42 @@ export const NODES = [
     ['website-motion-choice'], step: 'motion-choice',
   reqs: ['motion-choice'] }),
   n('pay', 'Client pays the order', { step: 'payment',
+    codeAgents: ['step:payment'],
     reqs: ['pay-gate', 'pay-invoice', 'pay-link', 'pay-order'] }),
   n('details', 'Copy, visuals, design details', { step: 'details',
     reqs: ['details-agency'] }),
   n('build', 'Build, with motion when chosen', { step: 'build',
     agents: ['web-developer'], reqs: ['build-done', 'motion-build'] }),
   n('hosting', 'Client names the hosting provider', { step: 'hosting',
+    codeAgents: ['step:hosting-answer', 'step:connection'],
     reqs: ['hosting-ask', 'hosting-connect'] }),
   d('guide-have', 'Guide for this provider?', { col: 1,
+    codeAgents: ['step:guide'],
     reqs: ['guide-have'] }),
   n('guide-build', 'Guide built from the provider\'s help pages, ' +
-    'checked, kept', { beside: 'guide-have', reqs: ['guide-build'] }),
+    'checked, kept', { beside: 'guide-have',
+    codeAgents: ['guide-drafter', 'guide-checker'], reqs: ['guide-build'] }),
   n('host-guide', 'The provider\'s guide and its steps, with pictures, sent', {
-    col: 1, reqs: ['host-guide'] }),
+    col: 1, codeAgents: ['step:guide'], reqs: ['host-guide'] }),
   d('host-ok', 'Records and site right?', { col: 1,
     makers: ['website-launch'], reqs: ['host-verify'] }),
   n('host-grant', 'One link: the client grants access', {
+    codeAgents: ['step:connection'],
     reqs: ['host-grant'] }),
-  n('host-set', 'Agent sets the DNS and hosting', { reqs: ['host-set'] }),
+  n('host-set', 'Agent sets the DNS and hosting', {
+    codeAgents: ['step:dns-change'], reqs: ['host-set'] }),
   n('host-check', 'Live check of the site', { artifacts: ['qa-report'],
     reqs: ['live-check'] }),
-  n('host-revoke', 'Grant revoked or expired', { reqs: ['host-revoke'] }),
+  n('host-revoke', 'Grant revoked or expired', {
+    codeAgents: ['step:grant-close'], reqs: ['host-revoke'] }),
   d('changes', 'Client wants changes?', { actors: ['client'],
     makers: ['website-build'], reqs: ['changes-loop'] }),
   d('free', 'Free revision left?', { col: 1, makers: ['website-build'],
     reqs: ['free-revision'] }),
   n('corder', 'Change order: quote, client pays, then the round', {
     col: 1, makers: ['website-build'], reqs: ['change-order'] }),
-  d('floor2', 'Floor gate on the built page', { seats: true,
-    reqs: ['floor-judge', 'floor-built'] }),
+  d('floor2', 'Floor gate: clearly above the floor, not a copy?', {
+    seats: true, reqs: ['floor-judge', 'floor-built', 'no-reskin'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
     makers: ['website-build'], step: 'adjustments',
     reqs: ['adjust-record', 'adjust-chat'] }),

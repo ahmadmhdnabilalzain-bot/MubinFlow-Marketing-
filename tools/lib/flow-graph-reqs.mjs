@@ -58,13 +58,23 @@ export const GREQS = [
     'packages/contract/src/marketing-floor.ts', 'marketingFloorFor',
     'packages/contract/tests/marketing-floor.test.ts')] },
   { id: 'floor-guidelines', ledger: '4mj', text: 'the creative ' +
-    'director\'s agent turns the floor studies into guidelines, an agent ' +
-    'of the other family checks them, and the gate marks each met',
-  gap: '4mj: no code makes, checks or marks floor guidelines' },
-  { id: 'floor-judge', ledger: '4mg, 4mi', text: 'the judge seat ' +
-    'compares ours with the sector\'s floor sites, blind, on the named ' +
-    'points', probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
+    'director\'s agent turns the floor studies into guidelines, a ' +
+    'different Claude model (Opus) checks them, and the gate marks each met',
+  probes: [fn('tools/lib/council-gate.mjs', 'floorProblem',
+    'tools/council-gate.test.mjs'), fn('tools/lib/brand-source.mjs',
+    'nextStep', 'tools/council-gate.test.mjs')] },
+  { id: 'floor-judge', ledger: '4mg, 4mi, 4mw', text: 'the judge seat ' +
+    'compares ours with the sector\'s floor sites, blind; ours must be ' +
+    'at least the best floor score on every point and noticeably above ' +
+    'the best on aesthetics, usability and originality',
+  probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
     `${MT}floor-judge.test.ts`)] },
+  { id: 'no-reskin', ledger: '4mt', text: 'a picture or page that ' +
+    'is a floor site re-skinned goes back: the judge names it and a ' +
+    'free layout fingerprint compares every floor site first',
+  probes: [fn(`${MK}floor-reskin.ts`, 'marketingFloorReskins',
+    `${MT}floor-reskin.test.ts`), fn('tools/lib/reskin-check.mjs',
+    'layoutCheck', 'tools/layout-fingerprint.test.mjs')] },
   { id: 'floor-pics', ledger: '4mg', text: 'no concept picture reaches ' +
     'the client or is signed without a floor pass', probes: [fn(
     'tools/lib/floor-gate.mjs', 'floorSendProblems',

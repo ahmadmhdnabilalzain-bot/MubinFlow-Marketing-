@@ -122,6 +122,14 @@ describe("change order (4ea, 4ml: the price is the owner's)", () => {
       expect(!r.ok && r.message).toContain(MARKETING_NO_PRICE_TEXT);
     }
   });
+  it("refuses a credit above the price: no money back (4no)", () => {
+    expect(marketingChangeOrderPrice({ rate, priceFils: 250_000,
+      pieces: [piece], creditFils: 250_001 }))
+      .toMatchObject({ ok: false, code: "bad-credit" });
+    expect(marketingChangeOrderPrice({ rate, priceFils: 250_000,
+      pieces: [piece], creditFils: 250_000 }))
+      .toMatchObject({ ok: true, netFils: 0 });
+  });
   it("refuses a bad credit", () => {
     expect(marketingChangeOrderPrice({ rate, priceFils: 100,
       creditFils: -1 })).toMatchObject({ code: "bad-credit" });

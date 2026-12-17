@@ -94,7 +94,7 @@ export const REQS = {
   ],
   council: [
     { id: 'council-mix', ledger: '4lm 3', text: 'a council of at ' +
-      'least three members on two vendors', probes: [
+      'least three members on two models', probes: [
       fn(OW, 'councilProblems', OWT), fn('packages/contract/src/' +
       'marketing-art-council-record.ts', 'MarketingCouncilRecord',
       'packages/contract/tests/marketing-art-council-record.test.ts')] },
@@ -106,8 +106,8 @@ export const REQS = {
       'slots is given its own statement, so the drafts differ by ' +
       'design', probes: [fn(`${MK}council-assign.ts`, 'assignStatements',
       `${MT}council.test.ts`)] },
-    { id: 'council-seats', ledger: '4ly', text: 'the seats are a Gemini ' +
-      'creative director and two Sonnet agents, none cheap',
+    { id: 'council-seats', ledger: '4ly, 4na', text: 'the seats are an Opus ' +
+      'creative director and two Sonnet agents, all Claude, none cheap',
     probes: [fn('packages/runner/src/council-members.ts',
       'marketingCouncilMembers',
       'packages/runner/tests/council-members.test.ts')] },
@@ -211,9 +211,10 @@ export const REQS = {
       `${MT}job-launch.test.ts`)] },
     { id: 'hosting-connect', ledger: '4lo', text: 'a way to connect and ' +
       'host on Cloudflare, a UAE registrar, GoDaddy or other',
-    gap: '4lo: marketingConnectNext (hosting-next.ts) is called by the ' +
-      'web job page but no test names it; connectPath is called by ' +
-      'nothing; so the connection path is not proven by a test' },
+    probes: [fn(`${DC}src/hosting-next.ts`, 'marketingConnectNext',
+      `${DC}tests/connect-paths.test.ts`), fn(
+      'packages/site-deploy/src/connect.ts', 'connectPath',
+      `${DC}tests/connect-paths.test.ts`)] },
     { id: 'host-grant', ledger: '4mb', text: 'the client presses one ' +
       'link and grants access (Domain Connect, OAuth, scoped token, ' +
       'invite or manual steps), with a scope and an expiry',

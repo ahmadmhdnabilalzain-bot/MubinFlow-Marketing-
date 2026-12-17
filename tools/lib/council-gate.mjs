@@ -66,6 +66,8 @@ export function worstLines(worst) {
 /** (c) Why the cap does not cover the run's worst case, or null.
  * `held` is what the job has already spent or holds. */
 export function capProblem(worst, cap, held = 0) {
+  // LEDGER 4nd: a council of Claude seats alone has nothing the cap holds
+  if (worst.seats.length === 0 && worst.unknown.length === 0) return [];
   const list = worst.unknown.length === 0 ? [] : [`${worst.unknown.join(
     ', ')} say nothing of their worst case`];
   if (cap === null) list.push('the job holds no cap (order-file/cap.json)');
@@ -89,6 +91,17 @@ export function safetyProblems(opts) {
   ];
 }
 
+/** (e) LEDGER 4mj: the makers work from the floor guidelines. Why a
+ * run may not start without them (file absent, or none for the
+ * order's sector), or null. */
+export function floorProblem(input) {
+  if (input?.floor?.guidelines?.status === 'written'
+    && input.floor.guidelines.items.length > 0) return null;
+  return 'floor guidelines (design quality standards) missing: '
+    + 'floor-guidelines comes first, run tools/floor-guidelines.mjs '
+    + 'first (LEDGER 4mj: the makers work from them)';
+}
+
 /** Everything that stops a paid council from starting; [] when none.
  * `check` carries the facts: input, members, preflight (the run's own
  * input checks), worst (the worst case), cap, held, now. */
@@ -97,6 +110,8 @@ export function liveProblems(c) {
   const out = [];
   const stamp = stampProblem(c.opts['run-dir'], hash, c.now);
   if (stamp) out.push(stamp);
+  const floor = floorProblem(c.input);
+  if (floor) out.push(floor);
   out.push(...c.preflight.map((p) => `input check: ${p}`));
   out.push(...capProblem(c.worst, c.cap, c.held));
   out.push(...safetyProblems(c.opts));

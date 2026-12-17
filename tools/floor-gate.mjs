@@ -1,7 +1,8 @@
-// The floor gate (LEDGER 4mg): our picture or page beside live captures
-// of three floor sites of its sector, judged blind by the creative
-// director's seat (the model of org/runtime.json), metered through the
-// usage gateway.
+// The floor gate (LEDGER 4mg, 4mw): our picture or page beside live
+// captures of three floor sites of its sector, judged blind by the
+// creative director's seat (Claude Opus, the model of org/runtime.json;
+// LEDGER 4na, 4nb), which reads the captures as images (a film as six
+// stills), metered through the usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
 // in a temporary folder that is removed, never committed.
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x
@@ -20,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import {
   captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
 } from './lib/floor-run.mjs';
+import { layoutGate } from './lib/floor-layout-gate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,15 +47,19 @@ export function parseArgs(argv) {
   return a;
 }
 
+/** Ours as the judge is given it, and the capture folder of a page. */
 async function oursOf(a, tmp, cap) {
   if (a.kind === 'pictures') {
     if (a.ours.length === 0) throw new Error('--ours names the pictures');
-    return stillFiles(a.ours);
+    return { ours: stillFiles(a.ours) };
   }
-  if (a['ours-dir']) return captureFiles(a['ours-dir']);
+  if (a['ours-dir']) {
+    return { ours: captureFiles(a['ours-dir']), dir: a['ours-dir'] };
+  }
   if (!a['ours-url']) throw new Error('a page needs --ours-url or '
     + '--ours-dir');
-  return cap(a['ours-url'], path.join(tmp, 'ours'), true);
+  const dir = path.join(tmp, 'ours');
+  return { ours: await cap(a['ours-url'], dir, true), dir };
 }
 
 /** Captures a page into `out`, with a film, and reads it. */
@@ -65,46 +71,63 @@ async function capturePage(url, out, local) {
   return captureFiles(out);
 }
 
+/** Writes the verdict and says what it is; exit code 3 unless it passed. */
+function finish(a, v) {
+  fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
+  console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
+    + `${v.outcome}; ours ${v.oursOverall}; summaries `
+    + `${JSON.stringify(v.summary.ours)} against best floor `
+    + `${JSON.stringify(v.summary.best)}; `
+    + `cost USD ${v.costUsd}`);
+  for (const f of v.falls) {
+    console.log(`  falls short: ${f.criterion} ${f.ours} < ${f.floor}`);
+  }
+  for (const r of v.reskin) console.log(`  re-skin (${r.by}): ${r.url}: `
+    + r.reason);
+  if (v.outcome !== 'pass') process.exitCode = 3;
+}
+
 async function main(argv) {
   const a = parseArgs(argv);
   const m = await import('../packages/marketing/src/marketing/index.ts');
-  const { fetchHttp, geminiRelay, geminiReview } = await import(
-    '../packages/media-gen/src/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
-  const { buildSystem } = await import('./gemini-review.mjs');
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { buildSystem } = await import('./media-review.mjs');
   const { text: system } = buildSystem('creative-director');
-  const relay = geminiRelay() ?? 'https://mf-gemini-relay.mubinflow'
-    + '.workers.dev';
   const seat = seatModel();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-gate-'));
   try {
-    const ours = await oursOf(a, tmp, capturePage);
+    const { ours, dir } = await oursOf(a, tmp, capturePage);
+    const round = Number(a.round ?? 1);
+    const now = () => new Date().toISOString();
+    if (dir) {
+      // LEDGER 4mt: the free layout check comes before any paid call.
+      const g = layoutGate(m.marketingFloorLayoutVerdict, { dir, root,
+        job: a.job, kind: a.kind, subject: a.subject, round,
+        sector: a.sector, now });
+      if (g.verdict) return finish(a, g.verdict);
+      ours.notes = [...(ours.notes ?? []), g.note];
+    }
     let n = 0;
     const d = { shuffle: shuffler(a.seed === undefined ? undefined
-      : Number(a.seed)), now: () => new Date().toISOString(),
+      : Number(a.seed)), now,
     capture: (url) => capturePage(url, path.join(tmp, `site-${n++}`)),
     judge: async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
-        role: 'creative-director' }, () => geminiReview({ http: fetchHttp,
-        key: '', relay },
-        { phase: 'floor-judge', system, task, files }));
-      if (!r.ok) throw new Error(`refused: ${r.message}`);
+        role: 'creative-director' }, () => claudeAsk({ model: seat,
+        system, task, files }));
+      // Every answer is filed beside the verdict, as the judge said it.
+      fs.appendFileSync(`${a.out}.answers.txt`,
+        `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
       return { text: r.text, costUsd: r.costUsd, model: r.model };
     } };
     d.judge = checkedSeat(d.judge, seat);
     const v = await m.marketingFloorJudge(d, { job: a.job, kind: a.kind,
-      subject: a.subject, round: Number(a.round ?? 1),
+      subject: a.subject, round,
       sector: a.sector, ours, guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
-    fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
-    console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
-      + `${v.outcome}; ours ${v.oursOverall}, floor median ${v.median}; `
-      + `cost USD ${v.costUsd}`);
-    for (const f of v.falls) {
-      console.log(`  falls short: ${f.criterion} ${f.ours} < ${f.floor}`);
-    }
-    if (v.outcome !== 'pass') process.exitCode = 3;
+    finish(a, v);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

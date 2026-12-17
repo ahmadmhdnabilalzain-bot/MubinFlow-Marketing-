@@ -1,5 +1,6 @@
 import { MarketingPublicAccount } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
+import { ENDPOINTS } from "../src/endpoints";
 import { bakeryProfile, bakeryVideos, ep, FBP, FBV, IGC, IGP, IGV, json,
   NOW, rig, TTP, TTV } from "./kit";
 
@@ -446,5 +447,28 @@ describe("other refusals", () => {
     expect(a.ok).toBe(true);
     expect(a.posts).toHaveLength(2);
     expect(a.complete).toBe(false);
+  });
+});
+
+describe("Apify is gone (LEDGER 4bu)", () => {
+  it("sends every call to ScrapeCreators, and to no other host",
+    async () => {
+      const r = await rig({ routes: [ep(TTP, bakeryProfile),
+        ep(TTV, { aweme_list: bakeryVideos(2), has_more: false })] });
+      await r.provider.account("c", tt);
+      await r.provider.posts("c", { ...tt, since, max: 10 });
+      expect(r.seen.length).toBeGreaterThan(1);
+      for (const q of r.seen) {
+        expect(new URL(q.url).host).toBe("api.scrapecreators.com");
+        expect(q.url.toLowerCase()).not.toContain("apify");
+      }
+    });
+  it("lists no Apify path in the endpoint table", () => {
+    const paths = Object.values(ENDPOINTS).flatMap((t) =>
+      [...t.account, t.posts].map((e) => e.path));
+    expect(paths.length).toBeGreaterThan(3);
+    for (const p of paths) {
+      expect(p).toMatch(/^\/v\d\/(tiktok|instagram|facebook)\//);
+    }
   });
 });

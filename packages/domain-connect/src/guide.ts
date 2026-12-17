@@ -12,7 +12,9 @@ import {
   type ArabicRecords,
 } from "./guide-arabic";
 import { MARKETING_ARABIC_RECORDS } from "./guide-records";
-import { renderGuide, type RenderedStep } from "./guide-render";
+import {
+  renderGuide, type PictureLoader, type RenderedStep,
+} from "./guide-render";
 import type { Guide, GuideRecord, Lang } from "./guide-types";
 
 export const MARKETING_GUIDES: readonly Guide[] = [GUIDE_CLOUDFLARE,
@@ -31,6 +33,9 @@ export type GuideOptions = {
   extra?: readonly Guide[];
   /** The Arabic review records (LEDGER 4me); the filed ones by default. */
   arabicRecords?: ArabicRecords;
+  /** Pictures for the steps (LEDGER 4nf): the masked screens. Without
+   * it a step has a slot that names its screen. */
+  pictures?: PictureLoader;
 };
 export type GuideResult =
   | { ok: true; guide: Guide; lang: Lang; html: string;
@@ -100,10 +105,11 @@ export function marketingSetupGuide(
   const recs = o.arabicRecords ?? MARKETING_ARABIC_RECORDS;
   if (lang === "ar" && !marketingGuideArabicServed(g, recs)) {
     const line = marketingCommonServed(recs) ? HOLDING_LINES.guide.ar : null;
-    const r = renderGuide(g, domain, records, "en", line !== null);
+    const r = renderGuide(g, domain, records, "en", line !== null,
+      o.pictures);
     return { ok: true, guide: g, lang: "en", ...r, arabicHeld: { line } };
   }
-  const r = renderGuide(g, domain, records, lang);
+  const r = renderGuide(g, domain, records, lang, false, o.pictures);
   return { ok: true, guide: g, lang, ...r };
 }
 

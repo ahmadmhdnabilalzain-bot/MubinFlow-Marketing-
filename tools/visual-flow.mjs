@@ -77,13 +77,13 @@ import { init } from './lib/visual-flow-init.mjs';
 import {
   logo, motion, pay, pick,
 } from './lib/visual-flow-moves.mjs';
-import { councilCommand } from './lib/visual-flow-council.mjs';
+import { councilCommand, floorReady } from './lib/visual-flow-council.mjs';
 import { floorSendProblems, floorSignProblems } from './lib/floor-gate.mjs';
 import { floorCommand } from './lib/floor-cli.mjs';
 import {
   NO_FILE, deliveryCommand, isDelivery,
 } from './lib/delivery-dispatch.mjs';
-import { judgementProblems } from './gemini-review.mjs';
+import { judgementProblems } from './media-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
 import {
@@ -107,7 +107,7 @@ const readText = (f) => (fs.existsSync(path.join(root, f))
 const STEPS = ['council-record', 'website-concept', ...PICTURE_STEPS];
 
 // The concept step's approval, by anyone, is a judgement (LEDGER 4kc):
-// it needs the creative director's Gemini review file in the record.
+// it needs the creative director's media-review file in the record.
 const approves = (rec, doc) => rec.artifact === 'website-concept'
   && (rec.kind === 'sign-off' || rec.verdict === 'approved'
     || doc?.body?.conceptReview?.awaitingGo === true);
@@ -262,7 +262,10 @@ async function main(argv) {
   else if (cmd === 'council') {
     await councilCommand(file, opts, { read, write, needsOf, refusals });
   }
-  else if (cmd === 'next') console.log(JSON.stringify(nextStep(read(file))));
+  else if (cmd === 'next') {
+    const o = read(file);
+    console.log(JSON.stringify(nextStep(o, await floorReady(o))));
+  }
   else if (cmd === 'pick') pick(file, rec);
   else if (cmd === 'motion') motion(file, rec);
   else if (cmd === 'build') {

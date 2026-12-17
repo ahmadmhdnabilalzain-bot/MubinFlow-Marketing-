@@ -2,7 +2,10 @@
 // render. Draws one full-screen triangle pair with a preset.
 import { colourUniform, VERTEX, type Preset } from "./presets";
 
-export type Drawer = { draw: (timeS: number) => void };
+export type Pose = { mouse?: [number, number]; scroll?: number };
+export type Drawer = { draw: (timeS: number, pose?: Pose) => void;
+  /** Gives the card effects their pictures (the atlas). */
+  setAtlas: (img: TexImageSource) => void };
 
 function compile(gl: WebGLRenderingContext, type: number,
   src: string): WebGLShader {
@@ -40,11 +43,25 @@ export function makeDrawer(gl: WebGLRenderingContext,
   const u = (n: string) => gl.getUniformLocation(prog, n);
   gl.uniform3fv(u("u_c"), colourUniform(preset.colours));
   gl.uniform1f(u("u_n"), preset.colours.length);
-  return { draw(t: number) {
+  const setAtlas = (img: TexImageSource): void => {
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA,
+      gl.UNSIGNED_BYTE, img);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER])
+      gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
+      gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.uniform1i(u("u_tex"), 0);
+    gl.uniform1f(u("u_hasTex"), 1);
+  };
+  return { setAtlas, draw(t: number, pose: Pose = {}) {
     const c = gl.canvas;
     gl.viewport(0, 0, c.width, c.height);
     gl.uniform2f(u("u_res"), c.width, c.height);
     gl.uniform1f(u("u_time"), t);
+    gl.uniform2f(u("u_mouse"), pose.mouse?.[0] ?? 0.5,
+      pose.mouse?.[1] ?? 0.5);
+    gl.uniform1f(u("u_scroll"), pose.scroll ?? 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   } };
 }

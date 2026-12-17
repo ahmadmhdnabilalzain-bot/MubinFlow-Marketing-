@@ -1,0 +1,597 @@
+[
+  {
+    "id": "4lc",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "test: 4lc no brief makes a deliverable outside the coded flow",
+      "tools/ledger-map.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ld",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/website-flow.test.mjs: 4ld the go is the owner's alone"
+    ]
+  },
+  {
+    "id": "4le",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "test: 4le no lifecycle or gate row scripts what an agent says",
+      "tools/flow-gates.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lf",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/runtime-models.test.mjs",
+      "test: 4lf agent files run Opus"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lh",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "packages/connect-meta/tests/phase.test.ts: spend waits for phase 4"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4li",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/usage.test.mjs",
+      "test: 4li a job capped at 3 USD refuses",
+      "tools/rules-u11.test.mjs",
+      "test: 4li no picture call without the owner go"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lj",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/concept-breadth.test.mjs: 4lj hero scene is not a design"
+    ]
+  },
+  {
+    "id": "4lk",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/concept-bench.test.mjs: 4lk benchmark holds owner five"
+    ]
+  },
+  {
+    "id": "4ll",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/website-flow.test.mjs: 4ll concept before direction"
+    ]
+  },
+  {
+    "id": "4lm",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/order-wiring.test.mjs",
+      "test: 4lm the whole order is walked"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ln",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/flow-rows.test.mjs",
+      "test: 4ln pack-reach run is filed",
+      "lab/w-rules-u11/pack-reach.txt"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lp",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/website-guide-roles.test.mjs: 4lp council seats"
+    ]
+  },
+  {
+    "id": "4lq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "test: 4lq the intake code holds no scripted question list",
+      "packages/runner/tests/intake-agents.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lr",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "lead conduct: no owned file can log a branch delete"
+  },
+  {
+    "id": "4ls",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+      "test: two scenarios, two sets of questions"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lu",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/brand-source.test.mjs",
+      "test: 4lu only the intake writes the brand",
+      "packages/engine/tests/marketing/gates-brand-source.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lv",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/flow-map.test.mjs",
+      "test: 4lv every probe names a file"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lw",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "test: 4lw no per-website budget field exists"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/flow-map.test.mjs",
+      "test: 4lx every split shows both branches"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ly",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [
+      "tools/runtime-models.test.mjs: no role runs a Gemini model (4na, 4nb)"
+    ],
+    "fix": "None; 4nb supersedes the Gemini seat",
+    "why": "Replaced by 4nb: the director runs Opus",
+    "supersededBy": "4nb"
+  },
+  {
+    "id": "4lz",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+      "test: the site comes first (LEDGER 4lz)"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4lz-a",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts",
+      "test: an upgrade asks for the original logo file"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ma",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "packages/queue/tests/batch.test.ts: the batch path",
+      "packages/runner/tests/batchable.test.ts: a step may be batched",
+      "tools/leftovers.test.mjs: 4ma notLive in the lifecycle"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mb",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/site-rule.test.ts",
+      "test: the connection route for each registrar"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mc",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "supersededBy": "4md",
+    "why": "One-off USD 2 raise; 4md lifted the caps"
+  },
+  {
+    "id": "4md",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/usage.test.mjs",
+      "test: 4md paid call on file before sent",
+      "tools/rules-u11.test.mjs",
+      "test: 4md no tool sends a paid call except through the gateway"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mf",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "test: 4mf invoices and checkout carry the one legal name"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/floor-added.test.mjs",
+      "test: 4mh three measured kept sites per missing sector"
+    ],
+    "fix": "the paid floor gate has not run on the added sites"
+  },
+  {
+    "id": "4mi",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/floor-added.test.mjs",
+      "test: 4mi studies, guidelines and the gate use all ten points"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mm",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rules-u11.test.mjs",
+      "tools/usage-command.test.mjs: pending line before the command (4mm)",
+      "tools/usage-command.test.mjs: stopped run leaves pending line (4mm)"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mr",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/council-gate.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ms",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/council-gate.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mt",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by w-no-reskin"
+  },
+  {
+    "id": "4mu",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/floor-guide-pre.test.ts",
+      "packages/marketing/tests/marketing/floor-guide-keep.test.ts",
+      "packages/runner/tests/council-seat-session.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mv",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a business budget the lead manages, not a code rule (4mv)"
+  },
+  {
+    "id": "4mw",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by the floor-gate unit"
+  },
+  {
+    "id": "4mx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4my",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: what the company is; seller naming is rule 4mf"
+  },
+  {
+    "id": "4mz",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a spending approval for Claude seats, not a code rule"
+  },
+  {
+    "id": "4na",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "tools/gemini-role.test.mjs",
+      "tools/lib/gemini-role.mjs",
+      "tools/no-gemini-arabic.test.mjs",
+      "tools/lib/no-gemini-arabic.mjs",
+      "tools/runtime-models.test.mjs",
+      "org/runtime.json",
+      "packages/runner/tests/council-members.test.ts",
+      "lab/w-claude-only/README.md"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nb",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "tools/gemini-role.test.mjs",
+      "tools/lib/gemini-role.mjs",
+      "tools/no-gemini-arabic.test.mjs",
+      "tools/lib/no-gemini-arabic.mjs",
+      "tools/runtime-models.test.mjs",
+      "org/runtime.json",
+      "packages/runner/tests/council-members.test.ts",
+      "lab/w-claude-only/README.md"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nc",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-only.test.mjs",
+      "tools/lib/claude-only.mjs",
+      "org/runtime.json"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nd",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/claude-uncapped.test.mjs",
+      "packages/runner/tests/claude-uncapped.test.ts",
+      "packages/marketing/tests/marketing/floor-guide-ceiling.test.ts"
+    ]
+  },
+  {
+    "id": "4ne",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/guide-private.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nf",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/guide-plain.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ng",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-floor.test.ts",
+      "packages/site-shaders/tests/effects.test.ts",
+      "packages/site-shaders/tests/measures.test.ts",
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nh",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/effects-beat.test.ts",
+      "packages/marketing/tests/marketing/services/floor-pair.test.ts",
+      "tools/effects-beat.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ni",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-effects-beat"
+  },
+  {
+    "id": "4nj",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/seo-rivals.test.mjs: rivals, matrix, 30-day table",
+      "tools/lib/seo-rivals.mjs",
+      "org/seo-rivals.json",
+      "org/seo-matrix.json"
+    ],
+    "fix": "close the open gaps in org/seo-matrix.json"
+  },
+  {
+    "id": "4nk",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/brand-rivals.test.mjs",
+      "test: 4nk a row a rival holds with no holder of ours fails"
+    ],
+    "fix": "open gaps in org/brand-matrix.json: editor, mock-ups, wallet"
+  },
+  {
+    "id": "4nl",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-effects-beat"
+  },
+  {
+    "id": "4nm",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/social-rivals.test.mjs",
+      "test: 4nm: the live files hold",
+      "test: 4nm: a row a rival holds with no holder and no gap fails",
+      "test: 4nm: a measured table older than 30 days fails"
+    ],
+    "fix": "seven rows stay open in org/social-matrix.json: six for the owner"
+  },
+  {
+    "id": "4nn",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/master-plan-map.test.mjs",
+      "test: 4nn the real map covers the real plan"
+    ],
+    "fix": "the map is held; the build is the backlog in master-plan-gap.md"
+  },
+  {
+    "id": "4np",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/domain-connect/tests/assisted-login.test.ts",
+      "packages/domain-connect/tests/assisted-run.test.ts",
+      "packages/domain-connect/tests/assisted-path.test.ts",
+      "packages/domain-connect/tests/assisted-mock.test.ts",
+      "apps/web/tests/help-assisted.test.ts",
+      "lab/claude/w-assisted-connect/live-run.md"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nq",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-no-refunds"
+  },
+  {
+    "id": "4nr",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-no-refunds"
+  },
+  {
+    "id": "4ns",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/visual-evidence.test.mjs",
+      "test: 4ns a notSeen rival can never be scored as beaten",
+      "test: 4ns a looks row cannot be held without a side-by-side",
+      "test: 4ns a rival without an entry fails"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4nt",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by workers w-floor-all, w-senior-bar"
+  },
+  {
+    "id": "4nu",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by workers w-visual-evidence, w-floor-all"
+  },
+  {
+    "id": "4nv",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-visual-evidence"
+  },
+  {
+    "id": "4nw",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off approval to delete one branch; rule is 4mg"
+  }
+]

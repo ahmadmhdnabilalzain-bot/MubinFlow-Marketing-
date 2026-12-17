@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0257efca7b",
+   "hash":"7aa68abaa9",
    "tags":[
-   "frameworks","reads","playbooks","briefs","client","creative","review",
-   "signing"
+   "frameworks","reads","playbooks","briefs","client","signing",
+   "creative","review"
   ],"sections":[
    [15,1,"Creative Director"],
    [17,2,"Start here: the client's words, and the file to open"],
@@ -17,12 +17,12 @@
   ]},
   {"file":
    "review-kits.md",
-   "hash":"8b953f9c7d",
+   "hash":"5b2b34972d",
    "tags":[
    "creative-director","frameworks","taste","skills","tokens",
    "critique-method","great-visual","gulf-cliches"
   ],"sections":[
-   [1,1,"Review kits: what the Gemini creative director is sent"],
+   [1,1,"Review kits: what the creative director (Opus) is sent"],
    [17,2,"route"],
    [39,2,"picture"],
    [60,2,"render"],
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d95e4a1058",
+   "hash":"3ce42b6d53",
    "tags":[
    "arabic","tools","asset","fonts","review","check","pitfall","text"
   ],"sections":[
@@ -371,10 +371,10 @@
   ]},
   {"file":
    "najma-council-record.md",
-   "hash":"de8f184d85",
+   "hash":"09126c41a3",
    "tags":[
-   "claude-second","gemini-lead","claude-lead","seconds","vendor",
-   "anthropic","bright-day","calm-room"
+   "claude-opus-lead","claude-second","claude-lead","anthropic","seconds",
+   "vendor","bright-day","calm-room"
   ],"sections":[
    [1,1,"Council record (council-record)"],
    [11,2,"Members"],
@@ -583,9 +583,9 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"12f03f006f",
+   "hash":"52e0103f94",
    "tags":[
-   "shots","real","attempts","content","generated","tool","checks","fail"
+   "shots","real","attempts","content","generated","tool","read","checks"
   ],"sections":[
    [1,1,"Directing and signing off AI-generated assets"],
    [5,2,"When to use it"],
@@ -602,8 +602,8 @@
    [194,2,"When the standard move is wrong"],
    [201,2,"Failure modes"],
    [211,2,"Choosing"],
-   [228,2,"What the sources add, read 14 Dec 2026"],
-   [237,2,"More traps"]
+   [229,2,"What the sources add, read 14 Dec 2026"],
+   [238,2,"More traps"]
   ]},
   {"file":
    "brand-architecture-naming.md",
@@ -2404,9 +2404,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"3709849df9",
+   "hash":"e287d57dcb",
    "tags":[
-   "notes","sign","changes","fail","files","brief","decline","order"
+   "notes","sign","changes","fail","brief","checking","decline","files"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
    [5,2,"Trigger"],
@@ -2416,10 +2416,10 @@
    [104,2,"Who decides"],
    [116,2,"Choosing"],
    [128,2,"Quality gate"],
-   [134,2,"Pictures, films and sound: Gemini 4 Neon judges"],
-   [155,2,"Output"],
-   [159,2,"Failure modes"],
-   [172,2,"Effort"]
+   [134,2,"Pictures and films: the Opus seat judges"],
+   [156,2,"Output"],
+   [160,2,"Failure modes"],
+   [173,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",
@@ -2461,7 +2461,7 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"b838e55276",
+   "hash":"ce771677b6",
    "tags":[
    "concept","five","picture","client","never","approved","loop","chosen"
   ],"sections":[

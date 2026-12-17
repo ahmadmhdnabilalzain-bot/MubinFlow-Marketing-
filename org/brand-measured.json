@@ -1,0 +1,114 @@
+{
+ "measuredOn": "2026-12-17",
+ "case": [
+  "Kuthban Contracting LLC (made up), Dubai, English and",
+  "Arabic"
+ ],
+ "paidCalls": 0,
+ "modelPictures": 0,
+ "files": 270,
+ "checksPassed": 362,
+ "formats": [
+  "css",
+  "docx",
+  "eps",
+  "html",
+  "ico",
+  "jpg",
+  "json",
+  "md",
+  "pdf",
+  "png",
+  "pptx",
+  "svg",
+  "txt",
+  "vcf",
+  "webmanifest",
+  "webp",
+  "xml"
+ ],
+ "logoFormats": [
+  "css",
+  "eps",
+  "html",
+  "ico",
+  "jpg",
+  "json",
+  "md",
+  "pdf",
+  "png",
+  "svg",
+  "txt",
+  "webmanifest",
+  "webp",
+  "xml"
+ ],
+ "counts": {
+  "logoFiles": 180,
+  "variants": 4,
+  "languages": 2,
+  "socialAvatars": 12,
+  "socialCovers": 10,
+  "appIcons": 32,
+  "businessCards": 2,
+  "digitalCardPages": 2,
+  "vcards": 1,
+  "nfcRecords": 1,
+  "qrCodes": 1,
+  "emailSignatures": 1,
+  "letterheads": 2,
+  "profiles": 5,
+  "decks": 2
+ },
+ "has": {
+  "brandGuide": true,
+  "colourFile": true,
+  "typeFile": true,
+  "tokens": true,
+  "printVectorPdf": true,
+  "arabic": true,
+  "licences": true
+ },
+ "verdict": [
+  "Measured by running our kit flow once; rivals' figures",
+  "are what each publishes, not files we received."
+ ],
+ "versus": {
+  "looka.com": {
+   "entry": "one low-res PNG (about $20)",
+   "top": "15+ logo versions and about 300 branded templates"
+  },
+  "brandmark.io": {
+   "entry": "PNG and vector files, source files",
+   "top": "adds guidelines, card, social, deck, site designs"
+  },
+  "brandcrowd.com": {
+   "entry": "template logo, high-res and vector",
+   "top": "adds cards, covers, posts, stories"
+  },
+  "blinq.me": {
+   "entry": "digital card with QR, tap, link",
+   "top": "adds team admin, CRM sync, scans, signatures"
+  },
+  "hihello.com": {
+   "entry": "digital card, QR, wallet, signature, NFC",
+   "top": "adds team directory, CRM, lead capture"
+  },
+  "skyne.com": {
+   "entry": "not public",
+   "top": "strategy, identity, packaging"
+  },
+  "marrow.red": {
+   "entry": "not public",
+   "top": "full-service branding"
+  },
+  "vowels.ae": {
+   "entry": "not public",
+   "top": "logo, guidelines, naming, web, packaging, profile"
+  },
+  "aimstyle.com": {
+   "entry": "not public",
+   "top": "strategy, identity"
+  }
+ }
+}

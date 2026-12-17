@@ -1,0 +1,32 @@
+== baseline, no fault (expect fail 0)
+# pass 12
+# fail 0
+== F1 plan heading with no row
+    +   'no row for plan 4.4'
+# pass 11
+# fail 1
+== F2 held row cites a path that does not exist
+    +   'row 18.1: no such path tools/not-there.mjs'
+# pass 11
+# fail 1
+== F3 row with an empty gap
+    +   'row 2.1: no gap',
+    +   'row 2.1: rival row must be partial and name w-social-beat'
+# pass 11
+# fail 1
+== F4 row with no status
+    +   'row 2.3: bad status undefined',
+    +   'row 2.3: rival row must be partial and name w-seo-beat'
+# pass 11
+# fail 1
+== F5 a row deleted
+    +   'no row for plan 5.3'
+# pass 11
+# fail 1
+== F6 conflict cites a ledger id that does not exist
+    +   'conflict C4: no ledger 9zz'
+# pass 11
+# fail 1
+== faults removed, restored (expect fail 0)
+# pass 12
+# fail 0

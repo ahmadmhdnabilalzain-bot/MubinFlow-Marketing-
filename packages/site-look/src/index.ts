@@ -13,3 +13,5 @@ export { startDoor, type Door } from "./proxy";
 export { lock } from "./session";
 export { watch } from "./net";
 export { signInWall, WALL_WORDS } from "./wall";
+export { marketingReadVitals, marketingVitalsBands, type MarketingBand,
+  type MarketingVitals, type MarketingVitalsBands } from "./vitals";

@@ -146,4 +146,15 @@ describe("the trade licence", () => {
         none.client, 1);
       expect((await read(none, "Clinic")).code).toBe("no-profile");
     });
+  it("never turns a client away for an activity off the list (4gh)",
+    async () => {
+      const r = await rig();
+      await r.setRegulated(false);
+      const a = await read(r, "Camel racing trophies");
+      expect(a.verdict).not.toBe("prohibited");
+      const { marketingMayAdvertise } = await import("@payroll/contract");
+      expect(marketingMayAdvertise(await r.profile())).toBe(true);
+      expect((await advice(r)).filter((x: any) =>
+        /declin|refus|reject/.test(x.refersTo[0]))).toHaveLength(0);
+    });
 });

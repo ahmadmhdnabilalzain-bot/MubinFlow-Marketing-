@@ -1,0 +1,47 @@
+# U03 live run, 2026-12-17: real tools on this repository
+
+## 3n, 4s, 4af, 4cc, 4gx, 4t (tools/rules-u03.test.mjs)
+ok 1 - 3n: the fixture table agrees with itself
+ok 2 - 3n: every pack and eval uses the fixture figures
+ok 3 - 3n: a planted wrong figure is found
+ok 4 - 4s: each media pack holds ten worked decisions, in full
+ok 5 - 4s: a short decision or one with no choice is found
+ok 6 - 4n: snapchat states that it builds no campaign or boost
+ok 7 - 4af: no tracked file is a secret file, and git ignores them
+ok 8 - 4af: the key-pattern scan is part of the tool tests
+ok 9 - 4cc: no agent beyond the three known lacks a bar
+ok 10 - 4cc: a planted agent with no bar is found
+ok 11 - 4ef-c, 4et: shut-out sites are recorded as not relied on
+ok 12 - 4gx: the motion catalogue: files with no fit and misfit line never grow
+ok 13 - 4gx: the Blender genres: files with no fit and misfit line never grow
+ok 14 - 4gx: a technique with no misfit line is found
+ok 15 - 4t: a pack with no graded run, or an old or bad one, is found
+ok 16 - 4t: the repo has no more unassessed packs than on the set day
+# pass 16
+# fail 0
+
+## 4gw: npm run ext (check:a)
+external skills ok
+
+## 4en, 4eo, 4gt, 4by (tools/skill-matrix.test.mjs)
+ok 161 - 4gt: built rows without a dated run file never grow
+ok 162 - 4gt: a built row with no dated run is found
+ok 163 - 4en, 4eo: web and logo cannot be all built without the owner
+ok 164 - 4eo: the web matrix holds the Lovable, Figma and Wix rows
+ok 165 - 4eo: websites only, no row is an app or a user database
+ok 166 - 4by: every agent matrix has an eval folder to link rows to
+# pass 166
+# fail 0
+
+## 4x: the gate on the real manifest
+practical test A (Short-form campaign): no dated run file recording a pass; the release is refused
+practical test B (Product explainer): no dated run file recording a pass; the release is refused
+practical test C (Interview edit): no dated run file recording a pass; the release is refused
+practical test D (Generated visual sequence): no dated run file recording a pass; the release is refused
+practical test E (Multilingual delivery): no dated run file recording a pass; the release is refused
+practical test F (End-to-end delivery): no dated run file recording a pass; the release is refused
+
+## fault found on a planted wrong figure (3n)
+not ok 2 - 3n: every pack and eval uses the fixture figures
+    +   'skills/ppc-specialist/frameworks/break-even.md:42 break-even 2.80'
+    0: 'skills/ppc-specialist/frameworks/break-even.md:42 break-even 2.80'

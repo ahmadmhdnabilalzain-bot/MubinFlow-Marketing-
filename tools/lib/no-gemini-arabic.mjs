@@ -8,11 +8,11 @@ const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
 export const SECOND_SEAT = 'arabic-second';
 export const SECOND_MODEL = 'claude-opus-5-5';
 /** The only source files that may name Gemini and handle Arabic: the
- * ones that refuse Arabic (each is tested in packages/media-gen/
- * tests/no-arabic-gemini.test.ts and tests/stt.test.ts) and the
- * visibility study, which measures how answer engines reply. */
+ * picture, film and speech-to-text routes, which refuse Arabic (each
+ * is tested in packages/media-gen/tests/no-arabic-gemini.test.ts and
+ * tests/stt.test.ts), the gateway's rule, and the visibility study,
+ * which measures how answer engines reply. */
 export const SOURCE_ALLOWED = [
-  'packages/media-gen/src/gemini-review.ts',
   'packages/media-gen/src/google-image.ts',
   'packages/media-gen/src/google-current-image.ts',
   'packages/media-gen/src/google-film.ts',
@@ -37,18 +37,15 @@ const SECOND = /^arabic-second/;
  * `models` (one a role) and its `seats` (the Arabic gate's second
  * check, once packages/arabic-gate is merged). Absent is allowed
  * until the gate exists; present, it must be Opus. */
-export function seatProblems(runtime, gateExists = false,
-  seoOk = false) {
+export function seatProblems(runtime, gateExists = false) {
   const out = [];
   const all = { ...(runtime?.models ?? {}), ...(runtime?.seats ?? {}) };
   for (const [seat, model] of Object.entries(all)) {
     if (ARABIC_SEAT.test(seat) && !/^claude-/.test(model)) {
       out.push(`${seat} is ${model}: an Arabic seat must be Claude`);
     }
-    if (/^gemini-/.test(model) && seat !== 'creative-director'
-      && !(seat === 'seo-specialist' && seoOk)) {
-      out.push(`${seat} is ${model}: only creative-director runs Gemini`
-        + ' (seo-specialist only with lab/seo-bakeoff/verdict.json)');
+    if (!/^claude-/.test(model)) {
+      out.push(`${seat} is ${model}: every seat is Claude (4na, 4nb)`);
     }
     if (SECOND.test(seat) && model !== SECOND_MODEL) {
       out.push(`${seat} is ${model}, not ${SECOND_MODEL}`);
@@ -146,38 +143,30 @@ export function packFileProblems(root = '.') {
   return out;
 }
 
-/** LEDGER 4mo: Gemini is called for the creative director only. The
- * call sites, and the plumbing that holds the route. The usage gateway
- * (tools/lib/gemini-role.mjs) refuses any other role at run time; this
- * list makes a new call site a decision, not an accident. */
-export const CD_CALL_SITES = [
-  'tools/floor-gate.mjs', 'tools/gemini-review.mjs',
-  'tools/concept-bench.mjs', 'packages/media-gen/src/council-member.ts',
-  'packages/runner/src/council-members.ts', 'packages/runner/src/runner.ts',
-  // the floor guidelines writer is the creative director (LEDGER 4mj)
-  'tools/floor-guidelines.mjs', 'packages/runner/src/floor-seats.ts',
-];
-export const GEMINI_PLUMBING = [
-  'packages/media-gen/src/gemini-review.ts',
-  'packages/media-gen/src/index.ts', 'packages/media-gen/src/types.ts',
+/** LEDGER 4na, 4nb: no source file calls a Gemini text route. The files
+ * that may name the relay or a Google endpoint: the picture, film and
+ * speech-to-text routes and the plumbing they share, and the usage
+ * gateway that meters and refuses. A new site is a decision, not an
+ * accident: the usage gateway (tools/lib/gemini-role.mjs) refuses a
+ * Google text call at run time, and this list holds the source. */
+export const GOOGLE_ROUTES = [
   'packages/media-gen/src/google-common.ts',
+  'packages/media-gen/src/index.ts', 'packages/media-gen/src/types.ts',
   'packages/media-gen/src/relay.ts', 'packages/media-gen/src/stt-run.ts',
   'packages/media-gen/src/stt-gemini.ts',
-  'packages/runner/src/index.ts', 'packages/runner/src/gemini-session.ts',
-  'packages/viewer-av/src/index.ts', 'packages/viewer-av/src/source.ts',
-  'packages/viewer-av/src/relay.ts', 'packages/viewer-av/src/viewer.ts',
   'tools/lib/usage-meter.mjs', 'tools/lib/gemini-role.mjs',
   'tools/lib/no-gemini-arabic.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',
   'createAvViewer\\(', 'speechToTextChecked\\(', 'geminiRelay\\(',
-  'GEMINI_RELAY', 'mf-gemini-relay', 'generativelanguage',
-  'gemini-session', 'GeminiSession', 'createGemini'].join('|'));
+  'GEMINI_RELAY', 'mf-gemini-relay', 'mf-google-relay', 'generativelanguage',
+  'gemini-session', 'GeminiSession', 'createGemini',
+  'GEMINI_REVIEW'].join('|'));
 
 /** Source files that hold a Gemini call and are on neither list. */
 export function callSiteProblems(root = '.',
-  allowed = [...CD_CALL_SITES, ...GEMINI_PLUMBING]) {
+  allowed = GOOGLE_ROUTES) {
   const dirs = ['tools', 'apps/web/src'];
   for (const p of fs.readdirSync(path.join(root, 'packages'))) {
     dirs.push(path.join('packages', p, 'src'));
@@ -189,10 +178,9 @@ export function callSiteProblems(root = '.',
     .filter((f) => CALL.test(fs.readFileSync(path.join(root, f), 'utf8')));
 }
 
-/** Packs whose roles may speak of Gemini's calls: the creative
- * director's own, the Gemini pack and the costing analyst's prices. */
-export const GEMINI_PACKS = ['gemini', 'creative-director',
-  'costing-analyst'];
+/** Packs whose roles may speak of Gemini's calls: the Gemini pack (its
+ * picture and film routes) and the costing analyst's prices. */
+export const GEMINI_PACKS = ['gemini', 'costing-analyst'];
 const CALLS_GEMINI = new RegExp([
   'gemini[^.\\n]{0,30}(through|via) the relay',
   '(ask|asks|asked|send|sends|call|calls|use|uses|run|runs)\\s+'
@@ -201,8 +189,8 @@ const CALLS_GEMINI = new RegExp([
   'gemini viewer', 'viewer \\(gemini\\)', 'gemini read-back',
   'gemini (transcript|rating|review)'].join('|'), 'i');
 
-/** Places in a pack text of another role that tell it to call Gemini
- * (LEDGER 4mo): only the creative director does. */
+/** Places in a pack text that tell a role to call Gemini (LEDGER 4na,
+ * 4nb): no role does, for text. */
 export function packCallProblems(text) {
   return text.split('\n').filter((l) => CALLS_GEMINI.test(l)
     && !KEPT_AWAY.test(l)).map((l) => l.trim().slice(0, 80));

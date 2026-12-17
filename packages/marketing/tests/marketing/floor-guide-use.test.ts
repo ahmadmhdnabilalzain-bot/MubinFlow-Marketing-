@@ -30,12 +30,18 @@ const written = async () => {
   return root;
 };
 
-/** A judge that scores everyone 7 and marks ours by `met`. */
+/** A judge that scores ours 10 and the floor 7, and marks ours by
+ * `met`. */
 const judge = (met: (id: string) => boolean | undefined) =>
   async ({ task, files }: { task: string;
     files: { name: string; bytes: Uint8Array }[] }) => {
     const out: Record<string, unknown> = {};
-    for (const f of files) out[f.name[0] as string] = at(7);
+    for (const f of files) {
+      const n = new TextDecoder().decode(f.bytes) === "ours" ? 10 : 7;
+      out[f.name[0] as string] = { ...at(n), originality: n };
+    }
+    out["reskin"] = Object.fromEntries(["A", "B", "C", "D"].filter((l) =>
+      files.some((f) => f.name[0] === l)).map((l) => [l, { yes: false }]));
     const ids = [...task.matchAll(/^- (\S+): /gm)].map((m) => m[1] as string);
     out["guidelines"] = Object.fromEntries(ids.flatMap((id) =>
       met(id) === undefined ? [] : [[id, { met: met(id), note: "seen" }]]));

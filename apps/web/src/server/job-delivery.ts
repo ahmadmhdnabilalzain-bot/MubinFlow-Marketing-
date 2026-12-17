@@ -4,7 +4,8 @@
 // the Store and hands them over. Loaded by file address (load.ts).
 import path from "node:path";
 import {
-  marketingAdjustmentAsked, marketingBuildFactsOf, marketingFinalApproval,
+  marketingAdjustmentAsked, marketingBuildFactsOf,
+  marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   marketingStepAgent,
   MARKETING_BUY_STEPS, MARKETING_HOST_CHOICES,
@@ -12,12 +13,12 @@ import {
 } from "@payroll/marketing/marketing";
 import {
   fetchHttp, marketingCheckLiveAndFile, readBuildOf, systemResolver,
-  withTimeout, type Http,
+  withTimeout, type Http, type HostingAnswer,
 } from "@payroll/marketing-site-deploy";
 import {
   marketingCfDeleteAdvice, marketingConnectCloudflare,
   marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
-  marketingPlainProblems, marketingSiteCheck,
+  marketingHostingPaths, marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
@@ -54,8 +55,9 @@ HostingDeps | null {
   redirectUri: `${origin}/client/job/${job}`, lang };
 }
 
-async function nextOf(k: HostKit, h: { host: string;
-  domain?: string | undefined; registrar: string } | null, job: string,
+async function nextOf(k: HostKit, h: { host: HostingAnswer["host"];
+  domain?: string | undefined; registrar: string;
+  dnsHolder: HostingAnswer["dnsHolder"] } | null, job: string,
 deps: HostingDeps | null | undefined, lang: Lang):
 Promise<HostingNext | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;
@@ -99,6 +101,8 @@ export async function jobView(k: HostKit, client: string, job: string,
     s.list(client, "job-change-order", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
+  const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
+  const tickets = await marketingTicketsOf(s, client, job);
   const waiting = gate.missing.map((m) => m.artifact);
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
@@ -111,7 +115,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
   built: await builtVersion(s, client, job),
   steps: MARKETING_BUY_STEPS.map((x) => x.id),
-  next: await nextOf(k, h.ok ? h.record : null, job, deps, lang) };
+  next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
+    offers: t.offers })),
+  paths: marketingHostingPaths(next, { asked: false, tickets }) };
 }
 
 /** The client's grant as the page shows it: never the token's

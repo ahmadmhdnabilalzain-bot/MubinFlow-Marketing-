@@ -1,4 +1,4 @@
-import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { readdirSync, rmSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -11,7 +11,7 @@ import {
 } from "../../src/marketing";
 import {
   checkerOn, edit, FLOOR, floorRoot, goodDraft, seat, studyOf, verdicts,
-  WRITER_MODEL, writerOn,
+  CHECKER_MODEL, WRITER_MODEL, writerOn,
 } from "./floor-guide-kit";
 
 const run = (root: string) => {
@@ -23,39 +23,29 @@ const run = (root: string) => {
 };
 
 describe("the seats", () => {
-  const w = { id: "w", vendor: "google", model: WRITER_MODEL };
-  const c = { id: "c", vendor: "anthropic", model: "claude-sonnet-5-5" };
-  it("accepts the creative director and the other family", () =>
-    expect(marketingFloorSeatsRefusal(w, c, WRITER_MODEL)).toBeNull());
-  it("refuses a checker of the writer's own family", () =>
-    expect(marketingFloorSeatsRefusal(w, { ...c, vendor: "google" },
-      WRITER_MODEL))
-      .toMatch(/other model family/));
-  it("refuses a writer that is not the creative director's model", () =>
-    expect(marketingFloorSeatsRefusal({ ...w, model: "claude-opus-5-5",
-      vendor: "anthropic" }, { ...c, vendor: "google" }, WRITER_MODEL))
-      .toMatch(/creative director/));
-  it("refuses a cheap checker", () =>
-    expect(marketingFloorSeatsRefusal(w, { ...c, model: "claude-haiku-5-5" },
-      WRITER_MODEL))
-      .toMatch(/no cheap model/));
+  const w = { id: "w", vendor: "anthropic", model: WRITER_MODEL };
+  const c = { id: "c", vendor: "anthropic", model: CHECKER_MODEL };
+  it("accepts Sonnet writing and Opus checking", () =>
+    expect(marketingFloorSeatsRefusal(w, c)).toBeNull());
+  it("refuses a Gemini seat, writer or checker", () => {
+    const g = { id: "g", vendor: "google", model: "gemini-4-neon" };
+    expect(marketingFloorSeatsRefusal(g, c)).toMatch(/no Gemini/);
+    expect(marketingFloorSeatsRefusal(w, g)).toMatch(/no Gemini/);
+  });
+  it("refuses the same model in both seats", () =>
+    expect(marketingFloorSeatsRefusal(c, c)).toMatch(/different models/));
+  it("refuses a checker that is not Opus", () =>
+    expect(marketingFloorSeatsRefusal({ ...w, model: CHECKER_MODEL },
+      { ...c, model: "claude-sonnet-5-5" })).toMatch(/must be Opus/));
+  it("refuses a cheap writer", () =>
+    expect(marketingFloorSeatsRefusal({ ...w, model: "claude-haiku-5-5" },
+      c)).toMatch(/no cheap model/));
   it("throws before any call when the seats are wrong", async () => {
     const root = floorRoot();
-    const wr = seat("anthropic", "claude-sonnet-5-5", () => "{}");
+    const wr = seat("google", "gemini-9-test", () => "{}");
     await expect(marketingFloorGuidelines({ root, writer: wr,
-      checker: checkerOn(() => "{}") })).rejects.toThrow(/creative director/);
+      checker: checkerOn(() => "{}") })).rejects.toThrow(/no Gemini/);
     expect(wr.calls).toHaveLength(0);
-  });
-  it("follows org/runtime.json, not a model held in code", async () => {
-    const root = floorRoot();
-    const rt = path.join(root, "org/runtime.json");
-    const j = JSON.parse(readFileSync(rt, "utf8"));
-    j.models["creative-director"] = "gemini-9-test";
-    writeFileSync(rt, JSON.stringify(j));
-    const w = writerOn(() => "{}");
-    await expect(marketingFloorGuidelines({ root, writer: w,
-      checker: checkerOn(() => "{}") })).rejects.toThrow(/gemini-9-test/);
-    expect(w.calls).toHaveLength(0);
   });
 });
 
@@ -219,5 +209,40 @@ describe("a held run resumes without paying for its answered parts", () => {
     expect(again.calls.length).toBeLessThan(4);
     expect(again.calls.some((c) => c.prompt.includes(
       "write only the general"))).toBe(false);
+  });
+});
+
+describe("a resumed run does not pay for its checker answers again", () => {
+  it("makes no checker call when every answer is kept", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const dir = path.join(root, "parts");
+    const go = (checker: ReturnType<typeof checkerOn>) =>
+      marketingFloorGuidelines({ root, checker, partsDir: dir,
+        writer: writerOn(() => JSON.stringify(goodDraft(sites))) });
+    const first = checkerOn((_, k) => verdicts(k.prompt));
+    expect((await go(first)).status).toBe("accepted");
+    expect(first.calls.length).toBeGreaterThan(0);
+    const again = checkerOn(() => new Error("must not be asked"));
+    expect((await go(again)).status).toBe("accepted");
+    expect(again.calls).toHaveLength(0);
+  });
+  it("does not keep a checker answer that fails to read", async () => {
+    const root = floorRoot();
+    const sites = studyOf(root).sites;
+    const dir = path.join(root, "parts");
+    const bad = checkerOn(() => "words, no verdicts");
+    const held = await marketingFloorGuidelines({ root, checker: bad,
+      partsDir: dir, writer: writerOn(() =>
+        JSON.stringify(goodDraft(sites))) });
+    expect(held.status).toBe("held");
+    expect(readdirSync(dir).filter((f) => f.endsWith(".tmp")))
+      .toHaveLength(0);
+    const again = checkerOn((_, k) => verdicts(k.prompt));
+    const out = await marketingFloorGuidelines({ root, checker: again,
+      partsDir: dir, writer: writerOn(() =>
+        JSON.stringify(goodDraft(sites))) });
+    expect(out.status).toBe("accepted");
+    expect(again.calls.length).toBeGreaterThan(0);
   });
 });

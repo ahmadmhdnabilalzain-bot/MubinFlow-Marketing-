@@ -9,10 +9,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import {
-  liveProblems, orderHash, seededRng, worstLines, writeStamp,
+  floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
-import { jobDir, readCap, readUsage, spentUsd } from './usage.mjs';
+import {
+  heldUsd, jobDir, readCap, readUsage,
+} from './usage.mjs';
+import { isUncapped } from './claude-uncapped.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -70,6 +73,11 @@ export function oldCopyLines(src) {
     .map((x) => x.slice(0, 390));
 }
 
+/** Where the floor guidelines are read from: the repository, or
+ * (a trial or a test) --floor-root or MF_FLOOR_ROOT. */
+const floorRootOf = (opts) => opts?.['floor-root']
+  ?? process.env.MF_FLOOR_ROOT ?? root;
+
 /** The council's input from the order: its intake, brand and core. */
 export async function councilInput(order, opts) {
   const { marketingReadCouncilCore, marketingReadCouncilFloor } =
@@ -96,10 +104,24 @@ export async function councilInput(order, opts) {
     statements: own5, ...scope,
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
       stage: 'concept' }),
-    floor: marketingReadCouncilFloor(root, sector),
+    floor: marketingReadCouncilFloor(floorRootOf(opts), sector),
     brandSource: order.brand,
     ...(order.logoJob ? { logoJob: order.logoJob } : {}),
     benchReference: fs.readFileSync(path.join(root, BENCH), 'utf8') };
+}
+
+/** Whether the floor guidelines of the order's sector are written
+ * (LEDGER 4mj): the step before the council. `rootDir` is the repo. */
+export async function floorReady(order, rootDir = floorRootOf()) {
+  const { marketingReadCouncilFloor } = await import(
+    '../../packages/runner/src/council-core.ts');
+  const file = path.resolve(order.intake?.file ?? '.');
+  const own = order.intake?.kind === 'stand-in';
+  const sector = !fs.existsSync(file) ? '' : own
+    ? fs.readFileSync(file, 'utf8')
+    : Object.values(json(file).brief ?? {}).join(' ');
+  return floorProblem({ floor: marketingReadCouncilFloor(rootDir,
+    sector) }) === null;
 }
 
 /** For a stand-in brief (a text file): its paragraphs are statements. */
@@ -130,7 +152,7 @@ export async function councilRecord(run, order, _input) {
 }
 
 /** The seats: a module named by --members (for a trial), else the
- * product's own (Gemini creative director and two Sonnet seats). */
+ * product's own (an Opus creative director and two Sonnet seats). */
 async function seatsFor(job, opts) {
   if (opts.members) {
     return (await import(path.resolve(opts.members))).councilMembers(job);
@@ -145,11 +167,13 @@ async function seatsFor(job, opts) {
 function liveProblemsOf(input, members, opts, council) {
   const root = process.env.MF_JOBS_ROOT;
   const dir = root && input.job ? jobDir(root, input.job) : null;
+  // LEDGER 4nd: the cap covers the seats that are not Claude only
+  const capped = members.filter((m) => !isUncapped(m.vendor));
   return liveProblems({ input, opts, now: Date.now(),
     preflight: council.marketingCouncilPreflight(input, members),
-    worst: council.marketingCouncilWorstCase(input, members),
+    worst: council.marketingCouncilWorstCase(input, capped),
     cap: dir ? readCap(dir) : null,
-    held: dir ? spentUsd(readUsage(dir)) : 0 });
+    held: dir ? heldUsd(readUsage(dir)) : 0 });
 }
 
 /** --preflight: what the live run would cost at worst, seat by seat,
@@ -203,6 +227,8 @@ export async function councilCommand(file, opts, deps) {
   if (rehearsal && !opts['run-dir']) {
     return fail(['a rehearsal files its stamp in --run-dir: give one']);
   }
+  const noFloor = floorProblem(input);
+  if (rehearsal && noFloor) console.log(`REFUSED (live run) ${noFloor}`);
   if (opts.preflight !== undefined) {
     return preflight(input, members, opts, council, fail);
   }

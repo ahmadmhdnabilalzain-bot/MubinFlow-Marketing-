@@ -178,9 +178,9 @@
   ]},
   {"file":
    "measurement.md",
-   "hash":"9ee8239ba5",
+   "hash":"1cb583b50a",
    "tags":[
-   "reports","page","search","prompt","shows","citations","judgment",
+   "page","reports","search","prompt","shows","citations","judgment",
    "queries"
   ],"sections":[
    [1,1,"Measuring AI visibility"],
@@ -190,9 +190,10 @@
    [67,2,"Arabic and English are reported apart"],
    [81,2,"Reading the Search Console AI data"],
    [103,2,"Choosing"],
-   [120,2,"What tools can and cannot show"],
-   [128,2,"Report format"],
-   [136,2,"Failure modes"]
+   [120,2,"The audit sheet and the readiness score"],
+   [132,2,"What tools can and cannot show"],
+   [140,2,"Report format"],
+   [148,2,"Failure modes"]
   ]},
   {"file":
    "paid-in-answers.md",
@@ -371,21 +372,22 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"aea8dc7164",
+   "hash":"27a6884f1b",
    "tags":[
-   "link","placements","list","brief","cited","directories","domain",
-   "judgment"
+   "link","placements","list","brief","cited","directories","judgment",
+   "answers"
   ],"sections":[
    [1,1,"Earning third-party citations"],
    [6,2,"Evidence base"],
    [18,2,"Method"],
    [41,2,"Choosing"],
-   [57,2,"Link and mention rules read from Google, 2026-12-14"],
-   [75,2,"Advanced methods"],
-   [94,2,"More Choosing"],
-   [106,2,"More traps"],
-   [113,2,"Rules"],
-   [122,2,"Failure modes"]
+   [57,2,"Roundups and comparison posts"],
+   [77,2,"Link and mention rules read from Google, 2026-12-14"],
+   [95,2,"Advanced methods"],
+   [114,2,"More Choosing"],
+   [126,2,"More traps"],
+   [133,2,"Rules"],
+   [142,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[

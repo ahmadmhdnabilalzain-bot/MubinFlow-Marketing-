@@ -16,7 +16,7 @@ export const MARKETING_COUNCIL_TARGET_SECONDS = 120;
 export const MARKETING_COUNCIL_LIMIT_SECONDS = 300;
 /** At least three members, on at least two model vendors. */
 export const MARKETING_COUNCIL_MIN_MEMBERS = 3;
-export const MARKETING_COUNCIL_MIN_VENDORS = 2;
+export const MARKETING_COUNCIL_MIN_MODELS = 2;
 export const MARKETING_COUNCIL_VENDORS =
   ["anthropic", "google", "openai", "other"] as const;
 
@@ -71,11 +71,14 @@ function checkMembers(b: Body, ctx: Ctx) {
   if (new Set(ids).size !== ids.length) {
     fail(ctx, ["members"], "each member is listed once");
   }
-  const vendors = new Set(b.members.map((m) => m.vendor));
-  if (vendors.size < MARKETING_COUNCIL_MIN_VENDORS) {
-    fail(ctx, ["members"], "the council sits on at least two vendors");
+  // 4nb: every seat is Claude; the second opinion is another model.
+  // `thirdVendor` keeps its name in filed records: "different-vendor"
+  // now reads as a third model.
+  const models = new Set(b.members.map((m) => m.model));
+  if (models.size < MARKETING_COUNCIL_MIN_MODELS) {
+    fail(ctx, ["members"], "the council sits on at least two models");
   }
-  const third = vendors.size >= 3 ? "different-vendor"
+  const third = models.size >= 3 ? "different-vendor"
     : "another-model-same-vendor";
   if (b.timing.thirdVendor !== third) {
     fail(ctx, ["timing", "thirdVendor"], `the record says ${third}`);

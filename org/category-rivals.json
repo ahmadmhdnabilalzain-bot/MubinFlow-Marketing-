@@ -4,6 +4,10 @@
   "staleAfterDays": 45,
   "refreshedBy": "trend-analyst",
   "signedBy": "marketing-strategist",
+  "perEmirate": [
+    "legal-services"
+  ],
+  "perEmirateNote": "Per emirate where the emirate changes the work.",
   "categories": [
     {
       "category": "restaurants-and-cafes",
@@ -70,6 +74,62 @@
     },
     {
       "category": "professional-services",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "abu-dhabi",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "dubai",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "sharjah",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "ajman",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "umm-al-quwain",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "ras-al-khaimah",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "legal-services",
+      "emirate": "fujairah",
       "accounts": [],
       "readOn": null,
       "signedBy": null,

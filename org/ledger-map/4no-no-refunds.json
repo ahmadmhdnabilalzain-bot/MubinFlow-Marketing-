@@ -1,0 +1,24 @@
+[
+  {
+    "id": "4no",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/no-refund.test.ts",
+      "packages/contract/tests/marketing-product-billing.test.ts",
+      "packages/contract/tests/marketing-product-round5.test.ts",
+      "packages/engine/tests/marketing/proposal.test.ts",
+      "packages/marketing/tests/marketing/services/paid-request.test.ts",
+      "packages/marketing/tests/marketing/services/billing-more.test.ts",
+      "packages/signup/tests/terms-plain.test.ts",
+      "apps/web/tests/terms-plain.test.ts",
+      "packages/host-prod/tests/hw1.test.ts",
+      "packages/marketing/src/marketing/services/paid-request.ts",
+      "packages/signup/src/terms-plain.ts",
+      "lab/w-no-refunds/README.md",
+      "lab/w-no-refunds/planted-faults.txt",
+      "lab/w-no-refunds/live-run.txt"
+    ],
+    "fix": "The lead files the Arabic record of signup.terms (arabic-gate)"
+  }
+]

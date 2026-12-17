@@ -1,0 +1,11 @@
+{
+  "note": "Write with any NFC writer app onto NTAG215 or larger. We do not sell or ship tags.",
+  "mime": {
+    "type": "text/vcard",
+    "bytes": 673,
+    "fitsNtag215": false,
+    "payload": "BEGIN:VCARD\r\nVERSION:4.0\r\nFN;ALTID=1;LANGUAGE=en:Sara Example\r\nFN;ALTID=1;LANGUAGE=ar:سارة المثال\r\nNICKNAME;LANGUAGE=ar:سارة المثال\r\nORG;ALTID=2;LANGUAGE=en:Kuthban Contracting LLC\r\nORG;ALTID=2;LANGUAGE=ar:كثبان للمقاولات\r\nTITLE;ALTID=3;LANGUAGE=en:Managing Director\r\nTITLE;ALTID=3;LANGUAGE=ar:المدير العام\r\nTEL;VALUE=uri;TYPE=work,voice;PREF=1:tel:+971501111111\r\nTEL;VALUE=uri;TYPE=work,voice:tel:+97140000000\r\nEMAIL;TYPE=work:sara@kuthban.example\r\nURL;TYPE=work:https://kuthban.example\r\nADR;TYPE=work;LABEL=\"Office 1, Example Tower, Dubai\":;;Office 1\\, Example T\r\n ower\\, Dubai;;;;\r\nLANG;PREF=1:en\r\nLANG;PREF=2:ar\r\nEND:VCARD\r\n"
+  },
+  "uri": "https://kuthban.example",
+  "advice": "vCard too large for NTAG215: write the uri record, or use a larger tag"
+}

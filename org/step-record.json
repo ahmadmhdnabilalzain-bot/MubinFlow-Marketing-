@@ -46,7 +46,7 @@
       "string or absent: route, picture, render, film,",
       "sound, web (4kc)"
     ],
-    "reviewFile": "string: the gemini-review file of a judgement (4kc)",
+    "reviewFile": "string: the media-review file of a judgement (4kc)",
     "patches": "list: each patch round {round, what}, logged (4it)",
     "patchFlagged": "boolean: true once there are more than two patches (4it)",
     "ownerQuestions": "list of {text, kind} sent to the owner (4ik)",

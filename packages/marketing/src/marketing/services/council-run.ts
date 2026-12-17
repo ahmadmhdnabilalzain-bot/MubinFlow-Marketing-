@@ -12,7 +12,7 @@ import {
   MARKETING_COUNCIL_PACK,
   MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
   MARKETING_COUNCIL_PICKS,
-  MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
+  MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_MODELS_MIN,
   type MarketingBrandKept, type MarketingCouncilBench,
   type MarketingCouncilDistinct,
   type MarketingCouncilDraft,
@@ -79,10 +79,10 @@ function quorum(r: CouncilRun, round: string): void {
     stop(`after ${round} only ${left.length} members are left, at least `
       + `${MARKETING_COUNCIL_MEMBERS_MIN} are needed`);
   }
-  if (new Set(left.map((s) => s.vendor)).size
-    < MARKETING_COUNCIL_VENDORS_MIN) {
-    stop(`after ${round} the members left are of one vendor, at least `
-      + `${MARKETING_COUNCIL_VENDORS_MIN} are needed`);
+  if (new Set(left.map((s) => s.model)).size
+    < MARKETING_COUNCIL_MODELS_MIN) {
+    stop(`after ${round} the members left are of one model, at least `
+      + `${MARKETING_COUNCIL_MODELS_MIN} are needed`);
   }
 }
 

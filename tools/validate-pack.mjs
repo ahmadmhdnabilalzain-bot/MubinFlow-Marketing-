@@ -11,7 +11,8 @@ import { UsageError } from './lib/util.mjs';
 
 const USAGE = 'usage: node tools/validate-pack.mjs <skills/pack-id> '
   + '[--root <dir>] [--json]\n'
-  + '       node tools/validate-pack.mjs --all [--root <dir>] [--json]';
+  + '       node tools/validate-pack.mjs --all [--strict] [--root <dir>]\n'
+  + '         [--json]  (--strict: a pack with no folder fails)';
 
 function runOne(opts, packs) {
   const packDir = path.resolve(opts.root, opts.pack);
@@ -38,13 +39,18 @@ function runAll(opts, packs) {
     console.log(`ALL: ${results.length} validated, ${absent.length} absent, `
       + `${failed} failed`);
   }
-  return failed === 0 ? 0 : 1;
+  // LEDGER 3f: with --strict a pack in org/packs.json that has no
+  // folder fails the run.
+  const lost = opts.strict && absent.length > 0;
+  return failed === 0 && !lost ? 0 : 1;
 }
 
 export function main(argv) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   try {
-    const opts = parseArgs(argv, path.resolve(here, '..'));
+    const opts = parseArgs(argv.filter((a) => a !== '--strict'),
+      path.resolve(here, '..'));
+    opts.strict = argv.includes('--strict');
     const packs = loadPacks(opts.root);
     return opts.all ? runAll(opts, packs) : runOne(opts, packs);
   } catch (err) {

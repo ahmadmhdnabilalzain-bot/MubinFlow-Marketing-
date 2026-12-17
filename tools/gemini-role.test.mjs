@@ -1,5 +1,5 @@
-// LEDGER 4mo, 4mn, 4mp: the gateway refuses a Gemini call whose role
-// is not the creative director, and any Arabic script to Google.
+// LEDGER 4na, 4nb, 4mn: the gateway refuses every Google text call but
+// the ai-visibility measurement, and any Arabic script to Google.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -13,6 +13,7 @@ import {
 const G = "https://mf-gemini-relay.mubinflow.workers.dev/"
   + "generativelanguage.googleapis.com/v1beta/models/";
 const TEXT = `${G}gemini-4-neon:generateContent`;
+const STT = `${G}gemini-transcribe-1:generateContent`;
 const PIC = "https://generativelanguage.googleapis.com/v1beta/"
   + "interactions";
 const real = globalThis.fetch;
@@ -38,53 +39,47 @@ beforeEach(() => {
 });
 afterEach(() => { globalThis.fetch = real; });
 
-test("the creative director may call Gemini", async () => {
-  assert.equal((await as("creative-director", text)).status, 200);
-  assert.equal(sent, 1);
-});
-
-test("any other role, or none, is refused and nothing is sent",
+test("the ai-visibility measurement may call a Google text model",
   async () => {
-    for (const role of ["copywriter", "quality-reviewer", "arabic-editor",
-      "seo-specialist", "unknown", undefined]) {
+    assert.equal((await as("ai-visibility", text)).status, 200);
+    assert.equal(sent, 1);
+  });
+
+test("every other role, or none, is refused and nothing is sent",
+  async () => {
+    for (const role of ["creative-director", "seo-specialist", "copywriter",
+      "quality-reviewer", "arabic-editor", "unknown", undefined]) {
       await assert.rejects(as(role, text), UsageRefusal);
     }
     assert.equal(sent, 0);
     assert.equal(readUsage(dir).length, 0);
   });
 
-test("no Arabic script goes to Google, even for the director",
-  async () => {
-    await assert.rejects(as("creative-director", () => text("مخبز")),
-      /Arabic script/);
-    const pic = () => gatedFetch(PIC, { method: "POST", body: JSON.stringify(
-      { model: "gemini-nano-banana-2.1", input: [{ type: "text",
-        text: "a sign: مخبز" }] }) });
-    await assert.rejects(as("graphic-designer", pic), /Arabic script/);
-    assert.equal(sent, 0);
-  });
-
-test("the rule as a function: generators need no role", () => {
-  const g = { provider: "google", model: "gemini-nano-banana-2.1" };
-  assert.equal(geminiRefusal({ ...g, role: "graphic-designer" }), null);
-  assert.equal(geminiRefusal({ provider: "elevenlabs", model: "x",
-    role: "copywriter" }), null);
-  assert.match(geminiRefusal({ provider: "google", model: "gemini-4-neon",
-    role: "copywriter" }), /creative-director only/);
+test("no Arabic script goes to Google, even to measure", async () => {
+  await assert.rejects(as("ai-visibility", () => text("مخبز")),
+    /Arabic script/);
+  const pic = () => gatedFetch(PIC, { method: "POST", body: JSON.stringify(
+    { model: "gemini-nano-banana-2.1", input: [{ type: "text",
+      text: "a sign: مخبز" }] }) });
+  await assert.rejects(as("graphic-designer", pic), /Arabic script/);
+  assert.equal(sent, 0);
 });
 
-test("seo-specialist only with a filed Neon verdict (4mp)", () => {
-  const m = { provider: "google", model: "gemini-4-neon",
-    role: "seo-specialist" };
-  const v = path.join(root, "lab/seo-bakeoff");
-  assert.match(geminiRefusal(m, root), /creative-director only/);
-  fs.mkdirSync(v, { recursive: true });
-  fs.writeFileSync(path.join(v, "verdict.json"),
-    JSON.stringify({ winner: "claude-sonnet-5-5" }));
-  assert.match(geminiRefusal(m, root), /creative-director only/);
-  fs.writeFileSync(path.join(v, "verdict.json"),
-    JSON.stringify({ winner: "gemini-4-neon" }));
-  assert.equal(geminiRefusal(m, root), null);
-  assert.match(geminiRefusal({ ...m, body: body("مخبز") }, root),
+test("the rule as a function: generators and speech need no role", () => {
+  const g = { provider: "google", model: "gemini-nano-banana-2.1" };
+  assert.equal(geminiRefusal({ ...g, role: "graphic-designer" }), null);
+  const s = { provider: "google", model: "gemini-transcribe-1" };
+  assert.equal(geminiRefusal({ ...s, role: "copywriter" }), null);
+  assert.equal(geminiRefusal({ provider: "elevenlabs", model: "x",
+    role: "copywriter" }), null);
+  for (const role of ["creative-director", "seo-specialist", undefined]) {
+    assert.match(geminiRefusal({ provider: "google", model: "gemini-4-neon",
+      role }), /ai-visibility measurement only/);
+  }
+});
+
+test("a speech-to-text call is still under the Arabic rule", async () => {
+  const stt = (t) => gatedFetch(STT, { method: "POST", body: body(t) });
+  await assert.rejects(as("copywriter", () => stt("مخبز")),
     /Arabic script/);
 });

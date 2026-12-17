@@ -1,0 +1,9 @@
+connector records with an output ceiling: 0 (none yet: the ceilings are not in the connector data)
+destinations: [{"platform":"instagram","placement":"reel"},{"platform":"tiktok","placement":"feed"}]
+right size: {"ok":true,"rightSize":{"format":"mp4","allowedFormats":["mp4"],"width":1080,"height":1920,"frameRate":30,"lengthSeconds":90},"cuts":[{"platform":"instagram","placement":"reel","profile":{"width":1080,"height":1920,"frameRate":30,"lengthSeconds":90,"format":"mp4"}},{"platform":"tiktok","placement":"feed","profile":{"width":1080,"height":1920,"frameRate":30,"lengthSeconds":60,"format":"mp4"}}]}
+agent supplies the same: {"ok":true,"rightSize":{"format":"mp4","allowedFormats":["mp4"],"width":1080,"height":1920,"frameRate":30,"lengthSeconds":90}}
+agent inflates the width: {"ok":false,"code":"right-size-mismatch","message":"The right size given is not the one the destinations work out."}
+4c needs: {"shoppable":"catalogue"} shoppable without catalogue: ["shoppable"]
+4l scheduling platform carries publish = true
+4l scheduling platform carries boost = false
+4l scheduling platform carries createCampaign = false

@@ -3,7 +3,7 @@
 // stand-in answers; nothing here calls TikTok.
 import { describe, expect, it } from "vitest";
 import { AdSpendRow } from "@payroll/contract";
-import { createTikTokAdSpend } from "../src";
+import { capabilityRecords, createTikTokAdSpend } from "../src";
 import { at, CLIENT, json, rig, scripted, signedIn, tokens, user }
   from "./kit";
 
@@ -111,4 +111,17 @@ describe("tiktok ad spend", () => {
       const n: any = await reader.readAdSpend("nobody", ask);
       expect(n.code).toBe("not-linked");
     });
+});
+
+describe("the stated limit: no campaign is built here (4n)", () => {
+  const WRITES = ["createCampaign", "updateCampaign", "createAudience",
+    "activate", "setAccountLimit", "boost"];
+  it("offers no advertising write, and says so in its records", () => {
+    const caps = capabilityRecords();
+    for (const op of WRITES) {
+      const rows = caps.filter((c) => c.operation === op);
+      expect(rows.length, op).toBeGreaterThan(0);
+      expect(rows.every((c) => c.offered === false), op).toBe(true);
+    }
+  });
 });

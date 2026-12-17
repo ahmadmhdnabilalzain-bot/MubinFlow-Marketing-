@@ -1,0 +1,341 @@
+{
+ "ledger": [
+  "4ng",
+  "4nh"
+ ],
+ "note": [
+  "Rival website design providers and the pages that show their best",
+  "work. Each of our live effects is judged beside the nearest piece of",
+  "these (org/effects-verdicts.json) and must score above it. Studied",
+  "2026-12-17 with tools/capture.mjs and tools/lib/effects-shoot.mjs;",
+  "the pictures are filed in lab/w-effects-beat/rivals/ for study only",
+  "and no code, shader or picture of theirs is used (LEDGER 4mt)."
+ ],
+ "studied": "2026-12-17",
+ "rivals": [
+  {
+   "id": "horizonx",
+   "name": "HorizonX",
+   "url": "https://horizonx.so",
+   "kind": "effect and UI-kit library",
+   "pages": [
+    {
+     "key": "home-gallery",
+     "url": "https://horizonx.so/",
+     "shows": [
+      "the hero: a row of picture cards on a wide arc that bends toward the",
+      "viewer, edge cards larger, blurred and split into colour fringes, on",
+      "white"
+     ],
+     "clip": {
+      "x": 0,
+      "y": 300,
+      "width": 1440,
+      "height": 420
+     },
+     "dsf": 1,
+     "waitMs": 9000
+    },
+    {
+     "key": "tools-plasma-orb",
+     "url": "https://horizonx.so/tools",
+     "shows": [
+      "Plasma Orb: a small glowing electric orb on black"
+     ],
+     "clip": {
+      "x": 370,
+      "y": 200,
+      "width": 331,
+      "height": 248
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    },
+    {
+     "key": "tools-spiral-flux",
+     "url": "https://horizonx.so/tools",
+     "shows": [
+      "Spiral Flux: picture cards fanned in a spiral in 3D on grey"
+     ],
+     "clip": {
+      "x": 723,
+      "y": 200,
+      "width": 332,
+      "height": 248
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    },
+    {
+     "key": "tools-cobalt-sphere",
+     "url": "https://horizonx.so/tools",
+     "shows": [
+      "Cobalt Sphere: a glossy deformed cobalt-blue blob on black"
+     ],
+     "clip": {
+      "x": 1076,
+      "y": 200,
+      "width": 331,
+      "height": 248
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    },
+    {
+     "key": "tools-tunnel-fold",
+     "url": "https://horizonx.so/tools",
+     "shows": [
+      "Tunnel Fold Slider: picture panels folded along a curved tunnel",
+      "receding to a vanishing point"
+     ],
+     "clip": {
+      "x": 370,
+      "y": 545,
+      "width": 331,
+      "height": 248
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    },
+    {
+     "key": "tools-glow",
+     "url": "https://horizonx.so/tools",
+     "shows": [
+      "HorizonX Glow: a four-petal glass and metal mark lit with bright",
+      "reflections on black"
+     ],
+     "clip": {
+      "x": 1076,
+      "y": 545,
+      "width": 331,
+      "height": 248
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    }
+   ]
+  },
+  {
+   "id": "unicorn-studio",
+   "name": "Unicorn Studio",
+   "url": "https://unicorn.studio",
+   "kind": "WebGL scene tool and template library",
+   "pages": [
+    {
+     "key": "hero-scenes",
+     "url": "https://unicorn.studio/",
+     "shows": [
+      "the hero: five framed live scenes (a glowing four-point star,",
+      "ribbons, a stair of blocks, a ring) on near-black"
+     ],
+     "clip": {
+      "x": 0,
+      "y": 90,
+      "width": 1440,
+      "height": 720
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    },
+    {
+     "key": "scene-star",
+     "url": "https://unicorn.studio/",
+     "shows": [
+      "one framed live scene: a glowing four-point star in translucent pink",
+      "and violet glass on near-black"
+     ],
+     "clip": {
+      "x": 1195,
+      "y": 125,
+      "width": 210,
+      "height": 345
+     },
+     "dsf": 2,
+     "waitMs": 12000
+    }
+   ]
+  },
+  {
+   "id": "lusion",
+   "name": "Lusion",
+   "url": "https://lusion.co",
+   "kind": "award-winning creative studio",
+   "pages": [
+    {
+     "key": "hero-objects",
+     "url": "https://lusion.co/",
+     "shows": [
+      "the showreel panel: a cluster of glossy and matt 3D connector pieces",
+      "in black, white and blue, lit with soft reflections"
+     ],
+     "clip": {
+      "x": 60,
+      "y": 190,
+      "width": 1320,
+      "height": 670
+     },
+     "dsf": 1,
+     "waitMs": 30000
+    }
+   ]
+  },
+  {
+   "id": "igloo",
+   "name": "Igloo Inc",
+   "url": "https://igloo.inc",
+   "kind": "award-winning product site",
+   "pages": [
+    {
+     "key": "hero-dome",
+     "url": "https://igloo.inc/",
+     "shows": [
+      "the first screen: a white wireframe dome with drifting facets on a",
+      "flat grey ground"
+     ],
+     "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+     },
+     "dsf": 1,
+     "waitMs": 30000
+    }
+   ]
+  },
+  {
+   "id": "paper-shaders",
+   "name": "Paper Shaders",
+   "url": "https://shaders.paper.design",
+   "kind": "open shader library",
+   "pages": [
+    {
+     "key": "image-filters",
+     "url": "https://shaders.paper.design/",
+     "shows": [
+      "a grid of photographs with shader filters: paper texture, fluted",
+      "glass, water, dithering"
+     ],
+     "clip": {
+      "x": 396,
+      "y": 394,
+      "width": 300,
+      "height": 225
+     },
+     "dsf": 2,
+     "waitMs": 9000
+    }
+   ]
+  },
+  {
+   "id": "react-bits",
+   "name": "React Bits",
+   "url": "https://reactbits.dev",
+   "kind": "animated component library",
+   "pages": [
+    {
+     "key": "hero",
+     "url": "https://reactbits.dev/",
+     "shows": [
+      "the first screen: a bold headline, a code panel and a live gradient-",
+      "waves background on black"
+     ],
+     "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+     },
+     "dsf": 1,
+     "waitMs": 9000
+    }
+   ]
+  },
+  {
+   "id": "aceternity",
+   "name": "Aceternity UI",
+   "url": "https://ui.aceternity.com",
+   "kind": "component and template library",
+   "pages": [
+    {
+     "key": "hero",
+     "url": "https://ui.aceternity.com/",
+     "shows": [
+      "the first screen: a bold headline beside a faded wall of live",
+      "component previews"
+     ],
+     "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 900
+     },
+     "dsf": 1,
+     "waitMs": 12000
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "effect": "orb",
+   "rival": "horizonx",
+   "piece": "tools-plasma-orb"
+  },
+  {
+   "effect": "orb",
+   "rival": "unicorn-studio",
+   "piece": "scene-star"
+  },
+  {
+   "effect": "blob",
+   "rival": "horizonx",
+   "piece": "tools-cobalt-sphere"
+  },
+  {
+   "effect": "blob",
+   "rival": "lusion",
+   "piece": "hero-objects"
+  },
+  {
+   "effect": "glass",
+   "rival": "horizonx",
+   "piece": "tools-glow"
+  },
+  {
+   "effect": "glass",
+   "rival": "paper-shaders",
+   "piece": "image-filters"
+  },
+  {
+   "effect": "gallery",
+   "rival": "horizonx",
+   "piece": "home-gallery"
+  },
+  {
+   "effect": "gallery",
+   "rival": "horizonx",
+   "piece": "tools-spiral-flux"
+  },
+  {
+   "effect": "tunnel",
+   "rival": "horizonx",
+   "piece": "tools-tunnel-fold"
+  },
+  {
+   "effect": "chroma",
+   "rival": "horizonx",
+   "piece": "home-gallery"
+  },
+  {
+   "effect": "film",
+   "rival": "unicorn-studio",
+   "piece": "hero-scenes"
+  },
+  {
+   "effect": "film",
+   "rival": "horizonx",
+   "piece": "home-gallery"
+  }
+ ]
+}

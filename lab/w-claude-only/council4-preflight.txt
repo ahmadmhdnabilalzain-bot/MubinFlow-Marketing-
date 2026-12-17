@@ -1,0 +1,10 @@
+$ node tools/visual-flow.mjs council order.json --preflight (same arguments)
+WORST CASE (no call is made):
+  claude-opus-creative-director: 1 brainstorm, 3 draft, 3 review, 3 distinct, 1 bench = USD 3.85
+  claude-sonnet: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40
+  claude-sonnet-web: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40
+  2 slips at the largest ask = USD 0.91
+  total USD 7.57 (of which both refill rounds USD 3.22)
+REFUSED floor guidelines (design quality standards) missing: floor-guidelines comes first, run tools/floor-guidelines.mjs first (LEDGER 4mj: the makers work from them)
+REFUSED the worst case of the run is USD 7.57 (claude-opus-creative-director: 1 brainstorm, 3 draft, 3 review, 3 distinct, 1 bench = USD 3.85; claude-sonnet: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40; claude-sonnet-web: 1 brainstorm, 3 draft, 3 review, 1 bench = USD 1.40; 2 slips at the largest ask = USD 0.91; total USD 7.57 (of which both refill rounds USD 3.22)) and USD 0.00 is held against the cap of USD 6.00
+exit 1

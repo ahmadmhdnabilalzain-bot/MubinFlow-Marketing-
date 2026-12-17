@@ -96,7 +96,7 @@ test('planted: no bench, a missing file, a wrong model, no cost', () => {
   assert.match(benchProblems(undefined, () => null)[0], /is not recorded/);
   assert.match(benchProblems('x.json', () => null)[0], /does not exist/);
   assert.match(benchProblems('bench.json', file(rec(7, 6,
-    { model: 'sonnet' }))).join(), /was not judged by gemini-4-neon/);
+    { model: 'sonnet' }))).join(), /was not judged by claude-opus-5-5/);
   assert.match(benchProblems('bench.json', file(rec(7, 6,
     { costUsd: undefined }))).join(), /no recorded cost/);
   assert.match(benchProblems('bench.json', () => 'not json')[0],
@@ -108,4 +108,12 @@ test('planted: not five against five', () => {
   r.mapping.A = r.mapping.A === 'ours' ? 'theirs' : 'ours';
   assert.match(benchProblems('bench.json', file(r)).join(),
     /not five of ours against five of theirs/);
+});
+
+test('the benchmark holds the owner\'s five by name (4lk)', () => {
+  const five = theirFive(fs.readFileSync(
+    'docs/references/owner-concepts/gemini-five.md', 'utf8'));
+  assert.deepEqual(five.map((c) => c.title.replace(/^The /, '')), [
+    'Constellation Core', 'Sovereign Campus', 'Spatial App Dock',
+    'Bilingual Multiverse', 'Unified Governance Prism']);
 });

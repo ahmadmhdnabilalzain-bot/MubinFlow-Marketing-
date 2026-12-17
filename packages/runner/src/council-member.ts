@@ -11,10 +11,12 @@ import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
 import {
+  MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
   type MarketingCouncilMember, type MarketingToolHost,
+  MARKETING_CLAUDE_UNCAPPED_DURING_BUILD as CLAUDE_UNCAPPED_DURING_BUILD,
 } from "@payroll/marketing/marketing";
 import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
@@ -33,10 +35,21 @@ export type MarketingClaudeMemberConfig = {
 };
 
 /** What a Claude ask of this phase may cost: the measured ceiling of
- * org/council-claude-limits.json, else the seat's own `maxCostUsd`. */
+ * org/council-claude-limits.json (measured on Sonnet; an Opus seat is
+ * held to it times `opusFactor`, the price ratio), else the seat's own
+ * `maxCostUsd`. */
 const perPhase: Record<string, { ceilingUsd: number }> = ceilings.perPhaseUsd;
-export const askCeilingUsd = (c: { maxCostUsd: number }, phase: string,
-  own?: number) => own ?? perPhase[phase]?.ceilingUsd ?? c.maxCostUsd;
+export const askCeilingUsd = (c: { maxCostUsd: number; model?: string },
+  phase: string, own?: number) => own ?? (perPhase[phase]?.ceilingUsd
+  ?? c.maxCostUsd) * (/opus/i.test(c.model ?? "") ? ceilings.opusFactor : 1);
+
+/** The cost limit of a Claude ask: none while Claude runs uncapped
+ * (LEDGER 4nd, one switch in org/claude-uncapped.json), else the
+ * ceiling above. The turns and the time stay limited. */
+const askLimitMicros = (c: { maxCostUsd: number; model?: string },
+  phase: string, own?: number): number => CLAUDE_UNCAPPED_DURING_BUILD
+  ? Number.POSITIVE_INFINITY
+  : Math.round(askCeilingUsd(c, phase, own) * 1e6);
 
 const PERIOD = /^(\d{4}-\d{2})/;
 
@@ -107,7 +120,8 @@ async function plain(c: MarketingClaudeMemberConfig,
   let cost = 0;
   try {
     const q = query({ prompt: a.prompt, options: { model: c.model,
-      maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd),
+      ...(CLAUDE_UNCAPPED_DURING_BUILD ? {}
+        : { maxBudgetUsd: askCeilingUsd(c, a.phase, a.maxCostUsd) }),
       systemPrompt: a.system, tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -135,21 +149,17 @@ const abortOn = (s: AbortSignal) => {
   return ctl;
 };
 
-const PREFACE = [
-  "Council task, not a client job. Read the packet: `artifact_read` of",
-  "client-brief, page by page until it says it was the last page; it",
-  "names the pack files to read whole before you answer. Write and",
-  "submit nothing. Your LAST message is the JSON object itself, in",
-  "full; never point to an earlier message. Then the files you opened.",
-].join(" ");
+export const PREFACE = MARKETING_COUNCIL_PREFACE;
+/** The most a task holds, preface and question together. */
+export const TASK_MAX = MARKETING_COUNCIL_TASK_MAX;
 
 /** The council's question as a task for the agent. A question too long
  * for a task is an error, never cut short. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
   const text = `${PREFACE}\n\n${todo}`;
-  if (text.length > 2000) throw new Error(`${c.id}: the question is `
-    + `${text.length} characters, a task holds 2000`);
+  if (text.length > TASK_MAX) throw new Error(`${c.id}: the question is `
+    + `${text.length} characters, a task holds ${TASK_MAX}`);
   return { id: c.ids(), client: c.client, agent: c.agent,
     artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };
@@ -167,12 +177,14 @@ export function marketingClaudeCouncilMember(
       if (a.phase === "bench" || a.phase === "distinct") return plain(c, a);
       const events: RunEvent[] = [];
       const { data, todo } = split(a.prompt);
+      // The seat's one session answers for every model an agent file
+      // names: the file is the agent's, the model is the seat's.
+      const seat = sit(c.model, a.signal, c.exe);
       const runner = createRunner({ root: c.root, clock: c.clock,
-        ids: c.ids, session: sit(c.model, a.signal, c.exe),
+        ids: c.ids, session: seat,
         sink: { event: (e) => { events.push(e); c.onEvent?.(c.id, e); } },
         limits: { maxTurns: c.maxTurns, maxSeconds: c.maxSeconds,
-          maxCostMicros: Math.round(askCeilingUsd(c, a.phase,
-            a.maxCostUsd) * 1e6) } });
+          maxCostMicros: askLimitMicros(c, a.phase, a.maxCostUsd) } });
       const now = await c.clock.now();
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       const period = PERIOD.exec(now.instant)?.[1] ?? "";

@@ -84,7 +84,7 @@ Note: The line about the client confirming the five is withdrawn by 4az.
 ### 4ay. Film judged by watching and hearing it
 rule, enforced
 Evidence:
-- packages/viewer-av/tests/watch.test.ts
+- packages/viewer-av/tests/detail.test.ts
 - packages/contract/tests/marketing-art-review-decision-viewer.test.ts
 - packages/marketing/tests/marketing/services/hv-review-viewer.test.ts
 

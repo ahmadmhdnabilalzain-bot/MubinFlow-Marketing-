@@ -112,7 +112,7 @@ tools/check-assessed.mjs: a dated graded run per pack.
 rule, enforced
 Evidence:
 - packages/engine/src/marketing/viewer-hold.ts
-- packages/viewer-av/tests/watch.test.ts
+- packages/viewer-av/tests/detail.test.ts
 - packages/engine/tests/marketing/release-rules.test.ts
 - packages/marketing/tests/marketing/services/hv-review-viewer.test.ts
 

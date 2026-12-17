@@ -582,7 +582,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "marketing-strategist",
@@ -761,7 +761,7 @@
           "ledger": "4lm 3",
           "text": [
             "a council of at least three members on two",
-            "vendors"
+            "models"
           ],
           "proven": true,
           "probes": [
@@ -847,10 +847,10 @@
         },
         {
           "id": "council-seats",
-          "ledger": "4ly",
+          "ledger": "4ly, 4na",
           "text": [
-            "the seats are a Gemini creative director and two",
-            "Sonnet agents, none cheap"
+            "the seats are an Opus creative director and two",
+            "Sonnet agents, all Claude, none cheap"
           ],
           "proven": true,
           "probes": [
@@ -926,7 +926,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "operations-manager",
@@ -1042,7 +1042,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "marketing-strategist",
@@ -1232,7 +1232,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "generation-specialist",
@@ -1699,7 +1699,7 @@
         },
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -1911,7 +1911,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -2038,7 +2038,7 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "gemini-4-neon"
+          "model": "claude-opus-5-5"
         },
         {
           "role": "cro-specialist",
@@ -2148,8 +2148,8 @@
       "order": 13,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [
         "client"
       ],
@@ -2188,13 +2188,31 @@
             "a way to connect and host on Cloudflare, a UAE",
             "registrar, GoDaddy or other"
           ],
-          "proven": false,
-          "probes": [],
-          "gap": [
-            "4lo: marketingConnectNext (hosting-next.ts) is",
-            "called by the web job page but no test names it;",
-            "connectPath is called by nothing; so the",
-            "connection path is not proven by a test"
+          "proven": true,
+          "probes": [
+            {
+              "file": "packages/domain-connect/src/hosting-next.ts",
+              "fn": "marketingConnectNext",
+              "test": [
+                "packages/domain-connect/tests/",
+                "connect-paths.test.ts"
+              ],
+              "label": [
+                "packages/domain-connect/src/hosting-next.ts",
+                "marketingConnectNext"
+              ],
+              "problems": []
+            },
+            {
+              "file": "packages/site-deploy/src/connect.ts",
+              "fn": "connectPath",
+              "test": [
+                "packages/domain-connect/tests/",
+                "connect-paths.test.ts"
+              ],
+              "label": "packages/site-deploy/src/connect.ts connectPath",
+              "problems": []
+            }
           ]
         },
         {
@@ -2685,7 +2703,8 @@
           "needsRecords": [
             "hosting-record",
             "final-approval",
-            "live-check"
+            "live-check",
+            "site-bar"
           ],
           "clientApproval": "always",
           "release": true
@@ -2704,7 +2723,8 @@
       "records": [
         "hosting-record",
         "final-approval",
-        "live-check"
+        "live-check",
+        "site-bar"
       ],
       "roles": [
         "cro-specialist",
@@ -2763,8 +2783,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "signup-mobile",
@@ -2811,14 +2836,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -3170,7 +3187,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "gulf-reader",
@@ -3347,7 +3364,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "marketing-strategist",
@@ -3384,22 +3401,35 @@
         "label": "Floor guidelines from the studies, checked",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "creative-director",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "floor-guidelines",
             "ledger": "4mj",
             "text": [
               "the creative director's agent turns the floor",
-              "studies into guidelines, an agent of the other",
-              "family checks them, and the gate marks each met"
+              "studies into guidelines, a different Claude",
+              "model (Opus) checks them, and the gate marks",
+              "each met"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4mj: no code makes, checks or marks floor",
-              "guidelines"
+            "proven": true,
+            "probes": [
+              {
+                "label": "tools/lib/council-gate.mjs floorProblem",
+                "test": "tools/council-gate.test.mjs",
+                "problems": []
+              },
+              {
+                "label": "tools/lib/brand-source.mjs nextStep",
+                "test": "tools/council-gate.test.mjs",
+                "problems": []
+              }
             ]
           },
           {
@@ -3420,14 +3450,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -3444,7 +3466,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "operations-manager",
@@ -3455,8 +3477,8 @@
             "model": "claude-sonnet-5-5"
           },
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3474,7 +3496,7 @@
             "ledger": "4lm 3",
             "text": [
               "a council of at least three members on two",
-              "vendors"
+              "models"
             ],
             "proven": true,
             "probes": [
@@ -3543,10 +3565,10 @@
           },
           {
             "id": "council-seats",
-            "ledger": "4ly",
+            "ledger": "4ly, 4na",
             "text": [
-              "the seats are a Gemini creative director and two",
-              "Sonnet agents, none cheap"
+              "the seats are an Opus creative director and two",
+              "Sonnet agents, all Claude, none cheap"
             ],
             "proven": true,
             "probes": [
@@ -3595,8 +3617,8 @@
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3646,7 +3668,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "marketing-strategist",
@@ -3704,7 +3726,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "generation-specialist",
@@ -3764,7 +3786,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3790,14 +3812,14 @@
       {
         "id": "floor1",
         "kind": "decision",
-        "label": "Floor gate: ours at least equal?",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -3812,10 +3834,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -3852,6 +3877,35 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
+                "problems": []
+              }
+            ]
           }
         ]
       },
@@ -3864,7 +3918,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3904,7 +3958,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           }
         ],
         "state": "proven",
@@ -3950,7 +4004,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "operations-manager",
@@ -3998,8 +4052,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "pay-gate",
@@ -4093,14 +4152,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4128,7 +4179,7 @@
           },
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "cro-specialist",
@@ -4183,7 +4234,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "gemini-4-neon"
+            "model": "claude-opus-5-5"
           },
           {
             "role": "cro-specialist",
@@ -4256,8 +4307,17 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "account-manager",
+            "model": "claude-opus-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "hosting-ask",
@@ -4288,22 +4348,28 @@
               "a way to connect and host on Cloudflare, a UAE",
               "registrar, GoDaddy or other"
             ],
-            "proven": false,
-            "probes": [],
-            "gap": [
-              "4lo: marketingConnectNext (hosting-next.ts) is",
-              "called by the web job page but no test names it;",
-              "connectPath is called by nothing; so the",
-              "connection path is not proven by a test"
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/domain-connect/src/hosting-next.ts",
+                  "marketingConnectNext"
+                ],
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "connect-paths.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "packages/site-deploy/src/connect.ts connectPath",
+                "test": [
+                  "packages/domain-connect/tests/",
+                  "connect-paths.test.ts"
+                ],
+                "problems": []
+              }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4314,8 +4380,13 @@
         "col": 1,
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "guide-have",
@@ -4352,14 +4423,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4373,8 +4436,17 @@
         "beside": "guide-have",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "quality-reviewer",
+            "model": "claude-sonnet-5-5"
+          },
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "guide-build",
@@ -4409,14 +4481,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4430,8 +4494,13 @@
         "col": 1,
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-guide",
@@ -4452,14 +4521,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4512,8 +4573,13 @@
           "client"
         ],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-grant",
@@ -4542,14 +4608,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4559,8 +4617,13 @@
         "label": "Agent sets the DNS and hosting",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-set",
@@ -4588,14 +4651,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4648,8 +4703,13 @@
         "label": "Grant revoked or expired",
         "actors": [],
         "artifacts": [],
-        "agents": [],
-        "state": "partial",
+        "agents": [
+          {
+            "role": "web-developer",
+            "model": "claude-sonnet-5-5"
+          }
+        ],
+        "state": "proven",
         "proof": [
           {
             "id": "host-revoke",
@@ -4677,14 +4737,6 @@
                 "problems": []
               }
             ]
-          },
-          {
-            "id": "agents",
-            "ledger": "4lx",
-            "proven": false,
-            "text": "every agent of the node is read from code",
-            "probes": [],
-            "gap": "no agent of this node is read from code"
           }
         ]
       },
@@ -4837,14 +4889,14 @@
       {
         "id": "floor2",
         "kind": "decision",
-        "label": "Floor gate on the built page",
+        "label": "Floor gate: clearly above the floor, not a copy?",
         "seats": true,
         "actors": [],
         "artifacts": [],
         "agents": [
           {
-            "role": "council seat gemini-creative-director",
-            "model": "gemini-4-neon"
+            "role": "council seat claude-opus-creative-director",
+            "model": "claude-opus-5-5"
           },
           {
             "role": "council seat claude-sonnet",
@@ -4859,10 +4911,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -4897,6 +4952,35 @@
                   "packages/marketing/tests/marketing/",
                   "floor-gate.test.ts"
                 ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
                 "problems": []
               }
             ]
@@ -5858,10 +5942,13 @@
         "proof": [
           {
             "id": "floor-judge",
-            "ledger": "4mg, 4mi",
+            "ledger": "4mg, 4mi, 4mw",
             "text": [
               "the judge seat compares ours with the sector's",
-              "floor sites, blind, on the named points"
+              "floor sites, blind; ours must be at least the",
+              "best floor score on every point and noticeably",
+              "above the best on aesthetics, usability and",
+              "originality"
             ],
             "proven": true,
             "probes": [
@@ -6630,7 +6717,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "gemini-4-neon",
+      "model": "claude-opus-5-5",
       "packs": [
         "creative-director",
         "blender",
@@ -6676,6 +6763,7 @@
         "industry-playbooks",
         "measurement",
         "platform-specs",
+        "taste",
         "uae-market",
         "website-guide"
       ],
@@ -7707,17 +7795,6 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
-      ]
-    },
-    {
-      "step": "hosting",
-      "requirement": "hosting-connect",
-      "ledger": "4lo",
-      "gap": [
-        "4lo: marketingConnectNext (hosting-next.ts) is",
-        "called by the web job page but no test names it;",
-        "connectPath is called by nothing; so the",
-        "connection path is not proven by a test"
       ]
     },
     {

@@ -16,19 +16,20 @@ import type {
 } from "./council-types";
 import {
   FLOOR_CHECKER_SYSTEM, FLOOR_WRITER_SYSTEM, floorCheckBatchPrompt,
-  floorHasArabic, floorRepairPrompt, floorWriterPrompt, readFloorDraft,
+  FLOOR_DRAFT_SHAPE, FLOOR_PATCH_SHAPE, FLOOR_VERDICT_SHAPE,
+  floorHasArabic, floorWriterPrompt, readFloorDraft,
   readFloorPatch,  readFloorVerdicts, type FloorBack, type FloorVerdict,
 } from "./floor-guide-prompts";
 import {
   marketingFloorSeatsRefusal, marketingFloorNamedBrand,
-  marketingFloorWriterModel,
 } from "./floor-guide-seats";
 import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
   type MarketingFloorStudy,
 } from "./floor-guide-study";
 import {
-  floorDraftInParts, floorPartsDir, MARKETING_FLOOR_ONE_CALL_CHARS,
+  floorDraftInParts, floorKeptPart, floorPartsDir, type PartStore,
+  MARKETING_FLOOR_ONE_CALL_CHARS,
 } from "./floor-guide-parts";
 import {
   floorAllGuidelines, floorCheckBatches, floorFoldVerdicts,
@@ -38,13 +39,14 @@ import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
   marketingFloorCheckerCallUsd,
 } from "./floor-guide-limits";
+import { marketingUncapped } from "./claude-uncapped";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
 export type MarketingFloorGuidelinesIn = {
   root: string; floorDir?: string;
   /** The creative director's seat, on the strongest Gemini model. */
   writer: MarketingCouncilMember;
-  /** A seat of the other model family: the web developer. */
+  /** The web developer's seat, on Claude Opus. */
   checker: MarketingCouncilMember;
   /** The instant now, ISO; a test sets its own. */
   now?: () => string;
@@ -75,15 +77,17 @@ function codeProblems(d: MarketingFloorDraft, s: MarketingFloorStudy):
       (g) => [...marketingFloorNamedBrand(g.sentence, s.sites).map((n) =>
         `${g.id}: names ${n}; never name a site or take its brand`),
       ...(floorHasArabic(g.sentence) ? [`${g.id}: Arabic script; the `
-        + "guidelines are in English (Gemini never touches Arabic)"] : [])])];
+        + "guidelines are in English"] : [])])];
 }
 
 type Seat = { m: MarketingCouncilMember;
   phase: MarketingCouncilAsk["phase"]; system: string; signal: AbortSignal;
-  spend: (usd: number) => void; budget: FloorBudget };
+  spend: (usd: number) => void; budget: FloorBudget;
+  /** Answers that read are kept here, to resume without paying. */
+  store?: PartStore };
 
 /** One call of a seat, its cost noted and its answer limited so it ends
- * before the relay's time (LEDGER 4mq). A call that fails (a 5xx, a
+ * before a call's time ends (LEDGER 4mq). A call that fails (a 5xx, a
  * timeout) takes one from the run's failure budget and is asked again;
  * the call that finds the budget used holds the run. */
 async function ask(q: Seat, prompt: string, limit?: number,
@@ -93,25 +97,26 @@ async function ask(q: Seat, prompt: string, limit?: number,
       const a = await q.m.ask({ phase: q.phase, system: q.system, prompt,
         signal: q.signal, ...(limit === undefined ? {}
           : { maxOutputTokens: limit }),
-        ...(usd === undefined ? {} : { maxCostUsd: usd }) });
+        // LEDGER 4nd: no cost ceiling on a Claude call
+        ...(usd === undefined || marketingUncapped(q.m.vendor) ? {}
+          : { maxCostUsd: usd }) });
       q.spend(a.costUsd);
       return a.text;
     } catch (e) { q.budget.take(String((e as Error).message)); }
   }
 }
 
-/** Reads an answer; one that slips in shape is asked again once as a
- * short repair turn, which takes one from the failure budget and uses
- * no round (LEDGER 4mq). */
-async function readOrRepair<T>(q: Seat, text: string,
-  limit: number | undefined, read: (t: string) => T, usd?: number):
-  Promise<T> {
-  try { return read(text); } catch (e) {
-    const why = String((e as Error).message);
-    q.budget.take(why);
-    return read(await ask(q, floorRepairPrompt(text, why), limit, usd));
-  }
-}
+const keep = (dir: string | undefined, model: string):
+  { store?: PartStore } => dir === undefined ? {}
+  : { store: floorPartsDir(dir, model) };
+
+/** A seat's answer, kept the moment it reads (LEDGER 4mq): asked only
+ * when no kept answer to the same question reads. */
+const kept = <T>(q: Seat, prompt: string, limit: number | undefined,
+  usd: number | undefined, shape: string, read: (t: string) => T):
+  Promise<T> => floorKeptPart((p, n) => ask(q, p, n, usd),
+  { ...(q.store === undefined ? {} : { store: q.store }),
+    slip: (why) => q.budget.take(why) }, prompt, limit, shape, read);
 
 /** The checker's verdicts on a draft: one call for each batch (the
  * study of the cited sites only), each held to its ceiling. A guideline
@@ -122,9 +127,8 @@ async function checked(study: MarketingFloorStudy, d: MarketingFloorDraft,
   for (const b of floorCheckBatches(study, d, known)) {
     const prompt = floorCheckBatchPrompt(b);
     const usd = marketingFloorCheckerCallUsd(prompt.length);
-    const text = await ask(c, prompt, undefined, usd);
-    out.push(...await readOrRepair(c, text, undefined,
-      (t) => readFloorVerdicts(t, b.items), usd));
+    out.push(...await kept(c, prompt, undefined, usd,
+      FLOOR_VERDICT_SHAPE, (t) => readFloorVerdicts(t, b.items)));
   }
   const folded = floorFoldVerdicts(out);
   for (const g of floorAllGuidelines(d)) {
@@ -152,7 +156,8 @@ async function drafted(i: MarketingFloorGuidelinesIn,
     const text = await floorDraftInParts(study, (p, n) => ask(w, p, n), {
       ...(i.batchChars === undefined ? {} : { batchChars: i.batchChars }),
       ...(i.partsDir === undefined ? {}
-        : { store: floorPartsDir(i.partsDir) }),
+        : { store: floorPartsDir(i.partsDir,
+          i.writer.model) }),
       slip: (why) => w.budget.take(why) });
     return readFloorDraft(text);
   }
@@ -160,9 +165,11 @@ async function drafted(i: MarketingFloorGuidelinesIn,
   const limit = floorAnswerLimit(floorExpectOut(back?.base === undefined
     ? MARKETING_FLOOR_GENERAL_MAX + sectors * MARKETING_FLOOR_SECTOR_MAX
     : MARKETING_FLOOR_LIMITS.patchMax));
-  const text = await ask(w, floorWriterPrompt(study, back), limit);
-  return readOrRepair(w, text, limit, (t) => back?.base === undefined
-    ? readFloorDraft(t) : readFloorPatch(t, back.base));
+  const shape = back?.base === undefined ? FLOOR_DRAFT_SHAPE
+    : FLOOR_PATCH_SHAPE;
+  return kept(w, floorWriterPrompt(study, back), limit, undefined, shape,
+    (t) => back?.base === undefined
+      ? readFloorDraft(t) : readFloorPatch(t, back.base));
 }
 
 /** One round: the writer drafts, the gates and the checker read it. */
@@ -172,7 +179,8 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   budget: FloorBudget, known: Map<string, string>): Promise<Step> {
   const spend = (usd: number) => { r.costUsd += usd; };
   const w: Seat = { m: i.writer, phase: "floor-guideline",
-    system: FLOOR_WRITER_SYSTEM, signal, spend, budget };
+    system: FLOOR_WRITER_SYSTEM, signal, spend, budget,
+    ...keep(i.partsDir, i.writer.model) };
   let draft: MarketingFloorDraft;
   try { draft = await drafted(i, study, back, w); } catch (e) {
     r.problems.push(`the writer gave no usable answer: ${String(e)}`);
@@ -184,7 +192,8 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
       why: r.problems, base: draft } };
   }
   const c: Seat = { m: i.checker, phase: "review",
-    system: FLOOR_CHECKER_SYSTEM, signal, spend, budget };
+    system: FLOOR_CHECKER_SYSTEM, signal, spend, budget,
+    ...keep(i.partsDir, i.checker.model) };
   try {
     r.refused = (await checked(study, draft, c, known))
       .filter((v) => !v.ok);
@@ -203,8 +212,7 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
  * comes back as `held` with the rounds so far. */
 export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   Promise<MarketingFloorGuidelinesRun> {
-  const bad = marketingFloorSeatsRefusal(i.writer, i.checker,
-    marketingFloorWriterModel(i.root));
+  const bad = marketingFloorSeatsRefusal(i.writer, i.checker);
   if (bad !== null) throw new Error(`floor guidelines: ${bad}`);
   const study = marketingReadFloorStudy(i.root,
     i.floorDir ?? MARKETING_FLOOR_DIR);

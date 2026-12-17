@@ -21,6 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { kindOf } from "./usage-kind.mjs";
+import { isUncapped } from "./claude-uncapped.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
   usd,
@@ -167,14 +168,20 @@ export function recordCap(dir) {
   return rows.find((o) => typeof o.capUsd === "number")?.capUsd ?? null;
 }
 
+/** What is held against the cap: Claude's spend is metered and
+ * reported but not held while Claude runs uncapped (LEDGER 4nd). */
+export const heldUsd = (lines) => spentUsd(lines.filter((l) =>
+  !isUncapped(l.provider)));
+
 function checkCap(c, dir, e, provider) {
+  if (isUncapped(provider)) return; // LEDGER 4nd: no cap for Claude
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `
     + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`);
   if (cap === null) fail(`job ${c.job}: its order file holds no cap `
     + `(${CAP_FILE})`);
-  const held = spentUsd(readUsage(dir));
+  const held = heldUsd(readUsage(dir));
   const next = usd(capMicros(e, provider));
   if (held + next > cap + 1e-9) {
     fail(`job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
@@ -276,8 +283,10 @@ export async function gatedHttp(r) {
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }; `run` makes
  * the call and returns { costUsd, units?, requestId? }. The cap is
- * checked on the estimate before `run`; the line is added whether the
- * call worked or not, a failed one at cost "unknown". */
+ * checked on the estimate before `run`; a pending line is written
+ * first (write-ahead, like `gatedFetch`), so a run that is stopped
+ * still leaves the record of the call; the answer line closes it,
+ * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
   const c = context();
   const dir = folder(c);
@@ -287,13 +296,16 @@ export async function gatedCommand(spec, run) {
   checkCap(c, dir, e, r.provider);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
+  const callId = crypto.randomUUID();
+  append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
+    callId, basis: "pending" }));
   let a;
   try { a = await run(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err, e, r), order }));
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId }));
     throw err;
   }
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,
-    outcome: "ok", status: 200 }));
+    callId, outcome: "ok", status: 200 }));
   return a;
 }

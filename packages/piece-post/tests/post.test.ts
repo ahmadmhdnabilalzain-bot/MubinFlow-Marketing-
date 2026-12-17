@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { planPackage, type Beat, type PieceSpec, type WriteRequest,
   type Writer } from "@payroll/marketing-package-plan";
@@ -14,7 +15,7 @@ const writer: Writer = { async write(r: WriteRequest) {
   const hook = `Stop: ${r.topic}`;
   const cover = "Safe cots, Dubai";
   if (r.kind === "picture") return { hook, cover, beats: [beat(0, "")] };
-  if (r.kind === "carousel") {
+  if (r.kind === "carousel" || r.kind === "story") {
     return { hook, cover, beats: Array.from({ length: r.slides! },
       (_, i) => beat(i, "")) };
   }
@@ -186,5 +187,64 @@ describe("a month of 9 posts from a package plan", () => {
       rig().seams);
     expect(out.filter((r) => r.ok)).toHaveLength(8);
     expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
+  });
+});
+
+// LEDGER 4gq: scheduling asks for posting rights only: it posts and
+// reads back its own post, and nothing else (no comment replies, no ad
+// spend, no account settings).
+describe("posting-only scope", () => {
+  const METHODS = ["network", "schedule", "status"];
+  const OTHER = new RegExp("comment|reply|replies|\\bdm\\b|\\bads?\\b|"
+    + "budget|boost|bid|spend|campaign|setting|password|token", "i");
+
+  it("a connector can schedule and read a post, nothing more", () => {
+    expect(Object.keys(liveConnector("instagram")).sort()).toEqual(METHODS);
+    const rec = Object.keys(recordedConnector("tiktok")).sort();
+    expect(rec).toEqual([...METHODS, "publish", "sent"].sort());
+  });
+
+  it("a request carries a post and no ad or account field", () => {
+    const keys = ["key", "network", "kind", "fingerprint",
+      "coverFingerprint", "caption", "title", "hashtags", "altText",
+      "publishAt", "gulf"];
+    for (const k of keys) expect(k).not.toMatch(OTHER);
+  });
+
+  it("the source names no comment, ad-spend or account-setting call",
+    () => {
+      const dir = new URL("../src/", import.meta.url);
+      const code = readdirSync(dir).map((f) => readFileSync(
+        new URL(f, dir), "utf8").replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm,
+        "")).join("\n");
+      expect(code.match(OTHER)).toBeNull();
+    });
+});
+
+describe("a story (4nm)", () => {
+  const story = async () => {
+    const specs = await planPackage("twice-a-week", writer, {}, ["x"],
+      ["en"], 1);
+    return pieceOf(specs.find((s) => s.kind === "story")!, "instagram");
+  };
+
+  it("goes to Instagram with no caption and no hashtags", async () => {
+    const p = await story();
+    const { c, seams } = rig();
+    const r = await postPiece(p, approve(p), slot, seams);
+    expect(r.ok).toBe(true);
+    const sent = c.instagram.sent[0]!;
+    expect(sent.kind).toBe("story");
+    expect(sent.caption).toBe("");
+    expect(sent.hashtags).toEqual([]);
+  });
+
+  it("is refused on TikTok and YouTube", async () => {
+    const p = await story();
+    for (const n of ["tiktok", "youtube"] as const) {
+      const q = { ...p, network: n };
+      const r = await postPiece(q, approve(q), slot, rig().seams);
+      expect(r).toMatchObject({ ok: false, code: "wrong-network" });
+    }
   });
 });

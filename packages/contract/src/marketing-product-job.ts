@@ -160,7 +160,7 @@ export const MarketingStepRecord = z.strictObject({
    * (LEDGER 4ka). */
   recommendation: text(1, 400).optional(),
   recommendedBy: text(1, 80).optional(),
-  /** The gemini-review file behind a creative judgement (LEDGER 4kc). */
+  /** The media-review file behind a creative judgement (LEDGER 4kc). */
   judgement: z.enum(["route", "picture", "render", "film", "sound",
     "web"]).optional(),
   reviewFile: text(1, 200).optional(),
@@ -241,6 +241,6 @@ export const MARKETING_JOB_COLLECTIONS = [
   "order-file", "service-order", "task", "agent-run", "document", "media-asset",
   "cost-entry", "step-record", "job-review", "job-test",
   "job-hosting", "job-adjustment", "job-approval", "job-live-check",
-  "job-grant", "job-dns-change", "job-floor",
+  "job-site-bar", "job-grant", "job-dns-change", "job-floor",
   "adjust-chat", "guide-task", "job-change-order",
 ] as const;

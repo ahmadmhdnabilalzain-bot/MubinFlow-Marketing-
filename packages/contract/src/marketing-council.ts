@@ -1,5 +1,5 @@
 // The concept council (LEDGER 4lm steps 3 and 4, 4lj): members on
-// different model vendors brainstorm, draft whole-page concepts and
+// different Claude models brainstorm, draft whole-page concepts and
 // cross-review, and the council returns five. The record is the proof:
 // who sat, who drafted and who backed each of the five, how long it
 // took and what it cost. A record that took more than five minutes is
@@ -16,9 +16,10 @@ import {
   MarketingCouncilFamily, MarketingCouncilRework, MarketingCouncilScope,
 } from "./marketing-council-family";
 
-/** At least three members sit, on at least two vendors. */
+/** At least three members sit, on at least two different models (4nb:
+ * every seat is Claude, so the second opinion is another model). */
 export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
-export const MARKETING_COUNCIL_VENDORS_MIN = 2;
+export const MARKETING_COUNCIL_MODELS_MIN = 2;
 /** The aim and the hard limit of the whole council, in milliseconds. */
 export const MARKETING_COUNCIL_TARGET_MS = 120_000;
 export const MARKETING_COUNCIL_LIMIT_MS = 300_000;
@@ -289,9 +290,9 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
   }
   const sat = r.seats.filter((s) => s.failures.length === 0);
   if (sat.length < MARKETING_COUNCIL_MEMBERS_MIN
-    || new Set(sat.map((s) => s.vendor)).size
-      < MARKETING_COUNCIL_VENDORS_MIN) {
-    out.push("at least three members on two vendors sat every round");
+    || new Set(sat.map((s) => s.model)).size
+      < MARKETING_COUNCIL_MODELS_MIN) {
+    out.push("at least three members on two models sat every round");
   }
   if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
     out.push("the judge of distinctness has not cleared the five");

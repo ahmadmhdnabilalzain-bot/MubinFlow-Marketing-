@@ -3,12 +3,18 @@
     "Per-ask ceilings of the council's Claude seats (LEDGER 4mq): 1.5 x",
     "the largest ask cost measured for the phase in lab/lead-family-",
     "council, lead-family-council2, lead-family-council3 and",
-    "lab/w-gemini-cache/runs/invented (members.jsonl, Claude seats).",
-    "The seat's run is held to this budget. A refill draft uses draft,",
-    "a refill review uses review. distinct has no Claude measure (the",
-    "judge is Gemini): it takes review's ceiling."
+    "lab/w-gemini-cache/runs/invented (members.jsonl, Claude seats, Sonnet).",
+    "The seat's run is held to this budget; an Opus seat to it times",
+    "opusFactor. A refill draft uses draft, a refill review uses review.",
+    "distinct has no measure: it takes review's ceiling."
   ],
   "factor": 1.5,
+  "opusFactor": 2,
+  "opusFactorWhy": [
+    "Opus 5.5 is USD 4 in, 20 out a million; Sonnet 5.5 is 2 and 10:",
+    "twice. Not yet measured on an Opus council run; replace it by the",
+    "measure (4mq) once one is filed."
+  ],
   "perPhaseUsd": {
     "brainstorm": {
       "measuredUsd": 0.117606,

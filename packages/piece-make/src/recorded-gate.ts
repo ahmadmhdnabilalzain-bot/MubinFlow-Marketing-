@@ -26,7 +26,8 @@ export function recordedJudge(ours: number | Partial<Record<Dimension,
 
 function sample(id: string, owner: string, kind: PieceKind, score: number,
   w: number, h: number): Sample {
-  const still = kind === "carousel" || kind === "picture";
+  const still = kind === "carousel" || kind === "picture"
+    || kind === "story";
   const m: PieceMeasures = { kind, durationS: still ? null : 30, width: w,
     height: h, shots: 5, cutsPerMin: still ? null : 20,
     transitionKinds: ["cut"], voice: still ? "none" : "synthetic",

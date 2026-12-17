@@ -8,12 +8,16 @@
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
 import {
+  marketingFloorReskinAsk, marketingFloorReskins,
+} from "./floor-reskin";
+import {
+  MARKETING_FLOOR_ABSENT_MAX, MARKETING_FLOOR_ALWAYS_PRESENT,
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_JUDGED,
   MARKETING_FLOOR_PICTURE_POINTS,
   MARKETING_FLOOR_SITES, MARKETING_FLOOR_SITES_SHOWN, MarketingFloorVerdict,
   marketingFloorCompare, marketingFloorFor, marketingFloorOutcome,
   marketingFloorSectorOf, marketingFloorSpeed,
-  type MarketingFloorScores,
+  type MarketingFloorCriterion, type MarketingFloorScores,
 } from "@payroll/contract";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
@@ -107,6 +111,16 @@ const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
   + "Phone: the phone experience as a whole, from the phone capture; "
   + "null where there is none. ";
 
+const ABSENT = "Where you give null for a point, add to that candidate's "
+  + 'object "absent": {"<point>": "a short reason that what the point '
+  + 'scores is not in the piece, e.g. no words in the picture"}; a null '
+  + "with no reason is refused. Layout and colour are never null, and "
+  + `a candidate has at most ${MARKETING_FLOOR_ABSENT_MAX} nulls. `;
+
+const ORIGINALITY = '"originality" (0 to 10, never null) is how far the '
+  + "design goes beyond what is common in its sector; a copy of another "
+  + "candidate scores low. ";
+
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string,
   guidelines: { id: string; sentence: string }[] = []): string {
@@ -119,9 +133,19 @@ export function marketingFloorTask(order: Entry[], kind: string,
   ...order.map(names), "Score each from 0 to 10 on these points, using "
     + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `
     + "only what you see. Reply with one JSON object only: "
-    + `{"A": {${form}}, ...} for every letter.`,
-  ...marketingFloorGuidelineAsk(order, guidelines)].join("\n");
+    + `{"A": {${form}, "originality": n}, ...} for every letter. `
+    + ABSENT + ORIGINALITY,
+  ...marketingFloorGuidelineAsk(order, guidelines),
+  ...marketingFloorReskinAsk(oursLetter(order),
+    floorSites(order).map((f) => f.letter))]
+    .join("\n");
 }
+
+const oursLetter = (order: Entry[]) => LABELS[order.findIndex((e) =>
+  e.who === "ours")] as string;
+/** Each floor site shown, with the letter it was shown under. */
+const floorSites = (order: Entry[]) => order.flatMap((e, i) =>
+  e.who === "ours" ? [] : [{ letter: LABELS[i] as string, url: e.who }]);
 
 /** The extra question: each guideline, for the one that is ours. */
 function marketingFloorGuidelineAsk(order: Entry[],
@@ -136,7 +160,9 @@ function marketingFloorGuidelineAsk(order: Entry[],
 }
 
 type Judged = Record<string, Partial<Record<
-  typeof MARKETING_FLOOR_JUDGED[number], number | null>>>;
+  typeof MARKETING_FLOOR_JUDGED[number] | "originality", number | null>>
+  & { absent?: Record<string, unknown> }>;
+type Absent = Partial<Record<MarketingFloorCriterion, string>>;
 
 /** The judge's scores by letter; throws when one is missing or wrong. */
 export function marketingFloorParse(answer: string): Judged {
@@ -149,6 +175,15 @@ export function marketingFloorParse(answer: string): Judged {
       if (v !== null && !(typeof v === "number" && v >= 0 && v <= 10)) {
         throw new Error(`floor judge: ${l}.${c} is missing or not 0 to 10`);
       }
+    }
+    const ab = j[l]?.absent;
+    if (ab !== undefined && (typeof ab !== "object" || ab === null)) {
+      throw new Error(`floor judge: ${l}.absent is not an object`);
+    }
+    const o = j[l]?.originality;
+    if (!(typeof o === "number" && o >= 0 && o <= 10)) {
+      throw new Error(`floor judge: ${l}.originality is missing or not `
+        + "0 to 10");
     }
   }
   return j;
@@ -168,11 +203,70 @@ function scoresOf(j: Judged[string], cap: MarketingFloorCapture,
   return out;
 }
 
-/** The points ours must have a score for: a picture's, or all ten. */
-function missing(ours: MarketingFloorScores, still: boolean): string[] {
-  const need = still ? MARKETING_FLOOR_PICTURE_POINTS
-    : MARKETING_FLOOR_CRITERIA;
-  return need.filter((c) => ours[c] === null);
+/** The points ours must be judged on: a picture's, or all ten. */
+const needed = (still: boolean) => still ? MARKETING_FLOOR_PICTURE_POINTS
+  : MARKETING_FLOOR_CRITERIA;
+
+/** The points ours must have a score for, and has none, and gave no
+ * reason for: a picture's, or all ten. */
+function missing(ours: MarketingFloorScores, still: boolean,
+  absent: Absent): string[] {
+  return needed(still).filter((c) => ours[c] === null
+    && absent[c] === undefined);
+}
+
+/** The reasons the judge gave for ours having no score on a point (the
+ * ones it was asked for); throws (a slip, asked again once) when a null
+ * has no reason, when layout or colour is null, or when ours has more
+ * nulls than MARKETING_FLOOR_ABSENT_MAX. */
+export function marketingFloorAbsent(j: Judged[string] | undefined,
+  still: boolean): Absent {
+  const nulls = needed(still).filter((c) => c !== "speed"
+    && (j as Record<string, unknown> | undefined)?.[c] === null);
+  const given = j?.absent ?? {};
+  const out: Absent = {};
+  const bad: string[] = [];
+  for (const c of nulls) {
+    const why = given[c];
+    if (typeof why === "string" && why.trim() !== "") {
+      out[c] = why.trim().slice(0, 200);
+    } else bad.push(`null for ${c} with no reason that it is absent `
+      + `(add "absent": {"${c}": "<reason>"})`);
+  }
+  const never = nulls.filter((c) => (MARKETING_FLOOR_ALWAYS_PRESENT as
+    readonly string[]).includes(c));
+  if (never.length > 0) bad.push(`null for ${never.join(", ")}: every `
+    + "picture and page has them, so score them");
+  if (bad.length > 0) throw new Error(`floor judge: ours has ${bad
+    .join("; ")}`);
+  if (nulls.length > MARKETING_FLOOR_ABSENT_MAX) {
+    throw new Error(`floor judge: ours has ${nulls.length} nulls; at `
+      + `most ${MARKETING_FLOOR_ABSENT_MAX} points may be absent`);
+  }
+  return out;
+}
+
+/** One judge call, read. An answer that slips in shape (a score, a
+ * guideline mark or a re-skin answer missing or wrong) is asked again
+ * once, with the same pictures: the judgement's one slip, as the repair
+ * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
+async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
+  task: string, want: { id: string }[], still: boolean) {
+  const files = blindFiles(order);
+  const read = (t: string) => ({ j: marketingFloorParse(t),
+    absent: marketingFloorAbsent(marketingFloorParse(t)[oursLetter(order)],
+      still), marks: marketingFloorMarks(t, want),
+    reskin: marketingFloorReskins(t, floorSites(order)) });
+  const r = await d.judge({ task, files });
+  try { return { ...read(r.text), r }; } catch (e) {
+    const again = await d.judge({ files, task: `${task}\n\nYour last `
+      + "answer broke the shape asked for: "
+      + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
+      + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
+      + "corrected JSON object, nothing else." });
+    return { ...read(again.text), r: { ...again,
+      costUsd: r.costUsd + again.costUsd } };
+  }
 }
 
 /** Judges ours beside three floor sites and returns the verdict. */
@@ -182,33 +276,37 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },
     ...caps]);
   const want = i.guidelines ?? [];
-  const r = await d.judge({ task: marketingFloorTask(order, i.kind, want),
-    files: blindFiles(order) });
-  const j = marketingFloorParse(r.text);
-  const marks = marketingFloorMarks(r.text, want);
   const still = i.kind === "pictures";
+  const { j, marks, reskin, absent, r } = await askAndRead(d, order,
+    marketingFloorTask(order, i.kind, want), want, still);
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,
       still && who === "ours");
   };
   const ours = by("ours");
-  const gaps = missing(ours, still);
+  const gaps = missing(ours, still, absent);
   if (gaps.length > 0) {
     throw new Error(`floor judge: ours has no score for ${gaps.join(", ")}`
       + (still ? "" : "; a page is judged on all ten points, from its "
         + "film, its phone capture and its measures"));
   }
-  const floor = sites.map((s) => ({ url: s.url, scores: by(s.url) }));
-  const c = marketingFloorCompare(ours, floor.map((f) => f.scores));
+  const original = (who: string) => j[LABELS[order.findIndex((e) =>
+    e.who === who)] as string]?.originality ?? null;
+  const floor = sites.map((s) => ({ url: s.url, scores: by(s.url),
+    originality: original(s.url) }));
+  const c = marketingFloorCompare(ours, floor.map((f) => f.scores),
+    { ours: original("ours"), floor: floor.map((f) => f.originality) });
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: r.model, costUsd: r.costUsd, guidelines: marks,
-    shown: order.map((e) => e.who), ours, floor, ...c,
+    judge: r.model, costUsd: r.costUsd, guidelines: marks, reskin,
+    shown: order.map((e) => e.who), ours, oursOriginality:
+      original("ours"), floor, ...c,
+    ...(Object.keys(absent).length > 0 ? { absent } : {}),
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome: marketingFloorOutcome(c.falls, i.round,
-      marks.filter((g) => !g.met).length), at: d.now() });
+      marks.filter((g) => !g.met).length, reskin.length), at: d.now() });
 }
 
 /** The judge's mark on each guideline: every id, once; throws when one
