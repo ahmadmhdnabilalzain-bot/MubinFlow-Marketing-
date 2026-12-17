@@ -107,8 +107,8 @@ describe("cadence in the gates", () => {
     over: Partial<MarketingHave> = {}) => have(p.n, { period, ...over });
   it("a monthly need is met by the version for the period only", () => {
     expect(go(monthly, [at(monthly, PERIOD)]).ok).toBe(true);
-    expect(go(monthly, [at(monthly, "2026-11")]).ok).toBe(false);
-    expect(go(monthly, [at(monthly, "2027-01")]).ok).toBe(false);
+    expect(go(monthly, [at(monthly, "2026-11-01-31d")]).ok).toBe(false);
+    expect(go(monthly, [at(monthly, "2027-01-01-31d")]).ok).toBe(false);
   });
   it("a monthly need takes the latest version of the period", () => {
     const old = at(monthly, PERIOD, { version: 1 });
@@ -119,22 +119,25 @@ describe("cadence in the gates", () => {
     const early = at(weekly, PERIOD, { version: 1 });
     const late = at(weekly, PERIOD, { version: 2, status: "draft" });
     expect(go(weekly, [early, late]).ok).toBe(true);
-    expect(go(weekly, [at(weekly, "2026-11")]).ok).toBe(false);
+    expect(go(weekly, [at(weekly, "2026-11-01-31d")]).ok).toBe(false);
   });
   it("a quarterly need is met by a version at most two periods old", () => {
-    expect(go(quarterly, [at(quarterly, "2026-10")]).ok).toBe(true);
-    expect(go(quarterly, [at(quarterly, "2026-09")]).ok).toBe(false);
-    expect(go(quarterly, [at(quarterly, "2027-01")]).ok).toBe(false);
+    expect(go(quarterly, [at(quarterly, "2026-10-01-31d")]).ok).toBe(true);
+    expect(go(quarterly, [at(quarterly, "2026-09-01-31d")]).ok).toBe(false);
+    expect(go(quarterly, [at(quarterly, "2027-01-01-31d")]).ok).toBe(false);
   });
   it("a quarterly need counts across the year end", () => {
-    expect(go(quarterly, [at(quarterly, "2026-11")], "2027-01").ok)
+    expect(go(quarterly, [at(quarterly, "2026-11-01-31d")],
+      "2027-01-01-31d").ok)
       .toBe(true);
-    expect(go(quarterly, [at(quarterly, "2026-10")], "2027-01").ok)
+    expect(go(quarterly, [at(quarterly, "2026-10-01-31d")],
+      "2027-01-01-31d").ok)
       .toBe(false);
   });
   it("a quarterly need takes the latest of the versions in range", () => {
-    const old = at(quarterly, "2026-10", { version: 3 });
-    const draft = at(quarterly, "2026-12", { version: 1, status: "draft" });
+    const old = at(quarterly, "2026-10-01-31d", { version: 3 });
+    const draft = at(quarterly, "2026-12-01-31d", { version: 1,
+      status: "draft" });
     expect(go(quarterly, [old, draft]).ok).toBe(false);
   });
   it("every cadence of the data is one the gates know", () => {
@@ -185,7 +188,7 @@ describe("weekly needs", () => {
     const late = have(n, { key: "2026-W51", version: 2, status: "draft" });
     expect(go("learning-log" as Id, others, [early, late], held).ok)
       .toBe(true);
-    expect(go("learning-log" as Id, others, [have(n, { period: "2026-11",
+    expect(go("learning-log" as Id, others, [have(n, { period: "2026-11-01-30d",
       key: "2026-W49" })], held).ok).toBe(false);
   });
 });

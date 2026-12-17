@@ -1,9 +1,11 @@
-// Pays a month for the made-up client: a succeeded charge and the
+// Pays a period for the made-up client: a succeeded charge and the
 // approved plan it pays for, as the product reads them (LEDGER 4ez,
-// step 11). The month is taken from the pieces' own due instants by the
-// product's rule, never from the clock. Called by the other scripts.
+// step 11). The period starts on the day the pieces fall due, by the
+// product's rule, never from the clock, and runs for the days given.
+// Called by the other scripts.
 import { marketingFixture } from "@payroll/marketing/marketing";
-import { monthOfDue } from "../src/server/data/revisions";
+import { marketingPeriodFrom, marketingPeriodKey } from "@payroll/contract";
+import { dayOfDue } from "../src/server/data/revisions";
 import { CLIENT } from "../../../packages/pilot/tests/kit";
 
 type Store = {
@@ -14,11 +16,13 @@ type Store = {
 const id = (n: number) =>
   `00000000-0000-4000-8000-${(0xb00700 + n).toString(16).padStart(12, "0")}`;
 
-/** Pays the month that holds `dueAt`; returns the month paid. */
-export async function payMonthOf(store: Store, dueAt: string):
-  Promise<string> {
-  const period = monthOfDue(dueAt);
-  const at = `${period}-06T09:00:00Z`;
+/** Pays the period that starts the day `dueAt` falls on and runs for
+ * `days`; returns the key of the period paid. */
+export async function payPeriodOf(store: Store, dueAt: string,
+  days = 45): Promise<string> {
+  const day = dayOfDue(dueAt);
+  const period = marketingPeriodKey(marketingPeriodFrom(day, days)!);
+  const at = `${day}T09:00:00Z`;
   const charge = { ...marketingFixture("charge"), id: id(1),
     client: CLIENT, state: "succeeded", chargedAt: at,
     for: { kind: "plan", planApproval: id(2),

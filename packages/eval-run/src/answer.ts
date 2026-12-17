@@ -38,7 +38,7 @@ export function taskFor(root: string, agent: string, s: Scenario,
   const named = own.find((a) => s.input.includes(`\`${a}\``)) ?? own[0];
   const text = `${s.input}`.replace(/\s+/g, " ").trim();
   return MarketingTask.parse({ id, client: "eval-client", agent,
-    artifact: named, step: "make", period: "2026-12", version: 1,
+    artifact: named, step: "make", period: "2026-12-01-31d", version: 1,
     state: "running", builtFrom: [], createdAt: new Date().toISOString(),
     todo: `${text}`.slice(0, 1990) });
 }

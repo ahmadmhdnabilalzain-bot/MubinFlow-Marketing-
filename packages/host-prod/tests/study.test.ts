@@ -15,7 +15,7 @@ describe("the trend watch and the rivals' study", () => {
     expect(r.rows).toHaveLength(1);
     const task = (r.rows[0]!.payload as any).task;
     expect(task).toMatchObject({ agent: "trend-analyst",
-      artifact: "trend-watch", period: "2026-12" });
+      artifact: "trend-watch", period: "2026-12-07-1d" });
     await h.close();
   });
   it("says not connected where the maps source has no key", async () => {

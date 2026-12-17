@@ -6,7 +6,7 @@ import {
   PLAN_DOCS, getDoc, peopleRig, plannedRig, setSwitch, storePlanDocs, storePost,
 } from "./people-kit";
 
-const SET = { client: "demo-bakery", period: "2026-12" };
+const SET = { client: "demo-bakery", period: "2026-12-01-31d" };
 const PLAN = (MARKETING_SCREENS.plan.documents as readonly
   { artifact: string }[]).map((d) => d.artifact);
 const list = async (r: any, c: string) =>
@@ -16,7 +16,7 @@ const status = async (r: any, a: string) =>
   (await list(r, "document")).find((d: any) =>
     d.envelope.artifact === a).envelope.status;
 const approveIn = async (r: any) => ({ session: r.owner, client: r.client,
-  id: uid(1), period: "2026-12", cardRef: await r.card(),
+  id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
   documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
 async function fresh() {
   const r = await peopleRig();

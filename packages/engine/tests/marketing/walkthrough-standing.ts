@@ -70,7 +70,7 @@ export function decide(
 ) {
   const rec = patch.record;
   const usage = rec === undefined ? {} : { usage: { record: rec.id,
-    client: rec.client, period: base.today.slice(0, 7),
+    client: rec.client, period: `${base.today.slice(0, 7)}-01-31d`,
     amountSpent: "0.00", actionsPerDay: [] } };
   return marketingDecideAction({
     action: c.id, agent: c.owner as MarketingActionRequest["agent"],

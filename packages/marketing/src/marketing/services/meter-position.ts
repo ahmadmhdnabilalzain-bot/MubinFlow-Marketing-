@@ -1,7 +1,7 @@
 // The month's position for a client, and the advice on what each
 // provider's balance must hold. Both are read-only advice.
 import {
-  marketingFundingNeed, marketingMonthPosition, marketingPieceClass,
+  marketingFundingNeed, marketingPeriodPosition, marketingPieceClass,
   marketingSumMoney,
 } from "@payroll/engine/marketing";
 import {
@@ -47,7 +47,7 @@ export async function marketingPositionOf(
   const accepted = new Set(jobs.records.map((r) => r.record)
     .filter((j) => j.state === "accepted").map((j) => j.piece));
   const settled = new Set(sets.records.map((r) => r.record.piece));
-  const view = marketingMonthPosition({
+  const view = marketingPeriodPosition({
     charges: charges.records.map((r) => r.record)
       .filter((x) => paid.has(x.id)).map((x) => ({ amount: x.amount,
         state: x.state })),

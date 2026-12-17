@@ -479,9 +479,9 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"5adfe0f9eb",
+   "hash":"3a9d72970e",
    "tags":[
-   "price","cost","sheet","client","monthly","never","package","pricing"
+   "price","cost","sheet","client","never","package","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [11,2,"1. Sort services by repeatability and measurability"],
@@ -489,10 +489,10 @@
    [77,2,"2b. When a brief gives other costs"],
    [116,2,"3. Actual spend against the sheet"],
    [134,2,"3b. Cost to serve against the rule price"],
-   [163,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [178,2,"5. Hybrid fee with a base"],
-   [205,2,"6. Context: the holding companies and outcome pricing"],
-   [224,2,"Failure modes"]
+   [164,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [179,2,"5. Hybrid fee with a base"],
+   [206,2,"6. Context: the holding companies and outcome pricing"],
+   [225,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"afaf141379",
+   "hash":"6d4b4cd55e",
    "tags":[
    "months","cash","client","date","days","forecasting","weight","agency"
   ],"sections":[
@@ -1508,9 +1508,9 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"f76d7ce0e1",
+   "hash":"315afe7ce8",
    "tags":[
-   "price","sheet","package","costing","months","fixed","owner's",
+   "price","sheet","package","costing","periods","fixed","owner's",
    "prices"
   ],"sections":[
    [1,1,"Playbook: price and package services"],

@@ -1,6 +1,6 @@
 {
   "client": "sample-cafe",
-  "period": "2026-12",
+  "period": "2026-12-01-31d",
   "platform": "meta-ads",
   "campaign": "00000000-0000-4000-8000-000000000008",
   "day": "2026-12-10",

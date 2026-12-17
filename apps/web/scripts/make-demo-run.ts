@@ -20,7 +20,7 @@ const MEMBER = { userId: "u-member-3", name: "Sami Member",
 const at = () => new Date().toISOString();
 
 export function decisions(): Decisions {
-  return { client: CLIENT, period: "2026-12",
+  return { client: CLIENT, period: "2026-12-01-31d",
     people: { owner: OWNER, member: MEMBER }, platforms: [], only: ONLY,
     costTable: operatorCosts(),
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",

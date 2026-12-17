@@ -41,7 +41,7 @@ export default async function Piece({ params, searchParams }: {
     <Versions post={post} />
     {view.paid
       ? <PieceFrame post={post} client={seat.client} />
-      : <Unpaid month={view.month} />}
+      : <Unpaid period={view.period} />}
     {view.paid && ask && ask.type === "piece" ? <div className={
       "mt-5 grid gap-1"}>
       <ApprovePiece action={ask.action} hash={ask.hash} to={here} />

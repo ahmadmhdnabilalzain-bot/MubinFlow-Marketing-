@@ -1,7 +1,9 @@
 // The engine's list of open steps for a view, with the triggers that
 // call for work. The reviewers asked are those in scope; a version that
 // carries Arabic is marked so, and the engine adds the Arabic editor.
-import type { MarketingStoredDocument } from "@payroll/contract";
+import {
+  marketingPeriodHas, type MarketingStoredDocument,
+} from "@payroll/contract";
 import {
   marketingCurrent,
   marketingNextSteps,
@@ -93,7 +95,7 @@ export async function marketingTriggers(ops: MarketingStoreOps,
   }
   const asked = await ops.list(v.client, "client-request");
   for (const r of asked.ok ? asked.records.map((x) => x.record) : []) {
-    if (r.at.slice(0, 7) !== v.period) continue;
+    if (!marketingPeriodHas(v.period, r.at)) continue;
     out.push({ artifact: "work-request", key: r.id, period: v.period,
       from: { event: "client-request" } });
   }

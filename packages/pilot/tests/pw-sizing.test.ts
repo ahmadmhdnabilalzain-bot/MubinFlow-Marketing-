@@ -38,7 +38,7 @@ async function calendarSaid(choices: Decisions["choices"]) {
     have = answerAll(stop.waiting, have);
   }
   const b = await o.pilot.ports.store.get(CLIENT, "period-budget",
-    "2026-12");
+    "2026-12-01-31d");
   await o.pilot.close();
   return { said, days: b.ok ? b.record.days : undefined };
 }
@@ -68,7 +68,7 @@ describe("the days the client asked for", () => {
     const d = decisionsOf();
     await drive(o.pilot, { ...d, intake: { ...d.intake!, days: 7 } });
     const b = await o.pilot.ports.store.get(CLIENT, "period-budget",
-      "2026-12");
+      "2026-12-01-31d");
     await o.pilot.close();
     expect(b.ok && b.record.days).toBe(7);
   }, 120_000);

@@ -7,7 +7,7 @@
 import path from "node:path";
 import {
   AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpend, mayStudy, scriptedPay, scriptedProof,
+  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, type Supplier, type Tiers,
 } from "@payroll/marketing-signup";
@@ -22,16 +22,16 @@ const row = (platform: string, presents: string, kind: string,
   ({ platform, presents, kind, perWeek, priceEach,
     ...(lengthSeconds ? { lengthSeconds } : {}) });
 const SEARCH = { service: "search", workId: "search-month",
-  name: "SEO, GEO, AEO, AIO and SXO", priceMonthly: "137.72" };
+  name: "SEO, GEO, AEO, AIO and SXO", priceForPeriod: "137.72" };
 const DEMO: unknown[] = [
-  { tier: "lean", monthlyBoosting: "0.00",
+  { tier: "lean", boostingForPeriod: "0.00",
     plan: [row("instagram", "picture-post", "image", 2, "8.03")],
     services: [] },
-  { tier: "standard", monthlyBoosting: "400.00",
+  { tier: "standard", boostingForPeriod: "400.00",
     plan: [row("instagram", "picture-post", "image", 3, "8.03"),
       row("instagram", "reel", "short-video", 2, "75.47", 15)],
     services: [SEARCH] },
-  { tier: "ambitious", monthlyBoosting: "900.00",
+  { tier: "ambitious", boostingForPeriod: "900.00",
     plan: [row("instagram", "picture-post", "image", 4, "8.03"),
       row("instagram", "reel", "short-video", 3, "75.47", 15),
       row("tiktok", "creator-film", "short-video", 1, "210.00", 30)],
@@ -85,12 +85,14 @@ async function open(k: HostKit) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
     tiers: tiersOf(k, now), studyFee });
-  const month = () => now().toISOString().slice(0, 7);
   return { flow, book, proof, texts, now, showAed, fromFils,
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,
-    spend: (client: string) => maySpend(book, client, month()),
+    /** May this client's spending work start today: its period of the
+     * day (its plan, budget or order) must be paid. */
+    spend: (client: string) => maySpendOn(book, k.ports.store, client,
+      now().toISOString().slice(0, 10)),
     /** The study fee in fils (null: none) and whether the study of
      * a client may start. */
     studyFee,

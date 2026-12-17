@@ -1,17 +1,17 @@
-# Cost sheet: Package C, daily, 30 posts a month
+# Cost sheet: Package C, daily, 30 posts in the period (30 days)
 
 Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
-- 30 posts a month: 8 pictures, 7 carousels (5 slides),
+- 30 posts in the period: 8 pictures, 7 carousels (5 slides),
   15 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
 - Pictures 2K high. Films: 4 start stills each, voice in both
   languages, one music track. No Blender, no licence, no client
   revision rounds sold. 90% of generations pass first time.
 
-## Lines (USD, one month)
+## Lines (USD, one period)
 - Claude pictures x8: 35.56 (counted runs)
 - Claude carousels x7: 30.65 (counted runs)
 - Claude films x15: 111.88 (counted runs)
@@ -30,7 +30,8 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 Total: USD 415.95. In AED: 1527.59.
 Price: none. This mix is not in the owner's price table, so it has no
 price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 a month the margin is AED 3,472.41, and the
+social package 1 at AED 5,000 for the period, the margin is AED 3,472.41, and
+  the
 flag line is half that price, AED 2,500.
 
 ## How the cost moves

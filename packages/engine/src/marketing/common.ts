@@ -160,12 +160,13 @@ export function marketingIsoWeek(date: unknown): string | null {
   return `${year}-W${String(week).padStart(2, "0")}`;
 }
 
-/** The period (`YYYY-MM`) a week is filed under: the one that holds its
- * Thursday, which is the ISO rule that gives a week to one year. */
-export function marketingWeekPeriod(date: unknown): string | null {
+/** The Thursday (`YYYY-MM-DD`) of the ISO week a day is in: a week is
+ * filed under the period that holds its Thursday, which is the ISO rule
+ * that gives a week to one year. */
+export function marketingWeekThursday(date: unknown): string | null {
   const t = dateTime(date);
   return t === null ? null
-    : new Date(thursday(t)).toISOString().slice(0, 7);
+    : new Date(thursday(t)).toISOString().slice(0, 10);
 }
 
 /** True when `by` is, or is written as, an agent id: compared after

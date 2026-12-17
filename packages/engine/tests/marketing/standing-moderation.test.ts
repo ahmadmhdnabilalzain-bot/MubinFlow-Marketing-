@@ -14,7 +14,8 @@ const rec = (states: Record<string, string> = {}) => {
 };
 
 const used = (r: { id: string }) => ({ record: r.id, client: CLIENT,
-  period: TODAY.slice(0, 7), amountSpent: "0.00", actionsPerDay: [] });
+  period: `${TODAY.slice(0, 7)}-01-31d`, amountSpent: "0.00",
+    actionsPerDay: [] });
 
 const fits = (over: { record?: ReturnType<typeof rec> } = {}) => {
   const record = over.record ?? rec();

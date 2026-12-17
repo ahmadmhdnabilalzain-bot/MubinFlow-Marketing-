@@ -60,6 +60,16 @@ export default async function Checkout({ params, searchParams }: {
     <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
       : <form action={chooseTier} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
+      <label className="grid gap-1 text-sm">{t("start")}
+        <input type="date" name="start" required dir="ltr"
+          defaultValue={new Date().toISOString().slice(0, 10)}
+          className="min-h-11 rounded-xl border border-line px-3" />
+      </label>
+      <label className="grid gap-1 text-sm">{t("days")}
+        <input type="number" name="days" required min={1} max={366}
+          step={1} inputMode="numeric" dir="ltr"
+          className="min-h-11 rounded-xl border border-line px-3" />
+      </label>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" name="service" value="website" />
         {t("service.website")}</label>
@@ -73,7 +83,9 @@ export default async function Checkout({ params, searchParams }: {
     </form>}</Card>
     {order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
-        {t(`tier.${order.tier}` as never)} · {order.month}</h2>
+        {t(`tier.${order.tier}` as never)} ·{" "}
+        <span dir="ltr">{order.period.start} → {order.period.end}</span>
+        </h2>
       <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">

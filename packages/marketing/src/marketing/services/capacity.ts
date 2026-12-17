@@ -2,8 +2,9 @@
 // agent has done in this period and the last, what is open on it now,
 // and a flag where its open tasks are over twice what it finishes in an
 // ordinary period. The host's own view; no agent writes any of it.
-import type {
-  MarketingAgentId, MarketingEffortRow, MarketingEffortSum,
+import {
+  marketingPeriodShift, type MarketingAgentId, type MarketingEffortRow,
+  type MarketingEffortSum,
 } from "@payroll/contract";
 import { marketingHotList } from "./hot-list";
 import type { MarketingToolEnv } from "./toolhost-types";
@@ -26,10 +27,10 @@ export type MarketingCapacityRow = {
 
 const none = (): MarketingEffortSum => ({ tasks: 0, runs: 0, cost: 0 });
 
-/** The month before `YYYY-MM`. */
+/** The period of the same length that ends the day before this one
+ * starts. */
 export function marketingPeriodBefore(period: string): string {
-  const [y, m] = period.split("-").map(Number) as [number, number];
-  return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
+  return marketingPeriodShift(period, -1) ?? period;
 }
 
 function sumOf(rows: MarketingEffortRow[]): MarketingEffortSum {

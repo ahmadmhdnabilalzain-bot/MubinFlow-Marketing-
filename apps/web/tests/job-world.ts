@@ -5,7 +5,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import {
-  marketingMonthOrderId, type MarketingSigner,
+  marketingPeriodFrom, marketingPeriodOrderId, type MarketingSigner,
 } from "@payroll/contract";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
@@ -77,10 +77,12 @@ export async function jobWorld() {
     business: "Kestrel Bakery", email: "owner@kestrel.example",
     mobile: "+971500000000", createdAt: at });
   const w = await world(kit);
-  const chosen = await w.flow.choose(CLIENT, "lean", "website");
+  const start = new Date().toISOString().slice(0, 10);
+  const chosen = await w.flow.choose(CLIENT, "lean", { start, days: 45 },
+    "website");
   if (!chosen.ok) throw new Error(chosen.message);
-  const orderId = marketingMonthOrderId(CLIENT, new Date().toISOString()
-    .slice(0, 7));
+  const orderId = marketingPeriodOrderId(CLIENT,
+    marketingPeriodFrom(start, 45)!);
   // the pick opened the job, named by the order (LEDGER 4lm step 1)
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };

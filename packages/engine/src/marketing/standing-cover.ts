@@ -8,6 +8,7 @@ import {
   MarketingStandingRelease,
   MarketingStandingUsage as UsageShape,
   Money,
+  marketingPeriodHas,
 } from "@payroll/contract";
 import type {
   MarketingArtifactId,
@@ -180,7 +181,7 @@ function usageFit(i: MarketingFitInput, r: MarketingFitRecord): Fit {
   if (u.record !== r.id || u.client !== r.client) {
     return no("usage-wrong-record", "The usage is of another record.");
   }
-  return u.period === i.today.slice(0, 7) ? null
+  return marketingPeriodHas(u.period, i.today) ? null
     : no("usage-wrong-period", "The usage is of another period.");
 }
 

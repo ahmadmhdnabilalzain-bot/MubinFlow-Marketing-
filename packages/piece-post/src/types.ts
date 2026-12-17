@@ -4,7 +4,7 @@ export type Network = "instagram" | "tiktok" | "youtube";
 
 /** An approved piece, as the client saw it: the exact file bytes. */
 export interface Piece {
-  client: string; month: string; network: Network; spec: PieceSpec;
+  client: string; period: string; network: Network; spec: PieceSpec;
   file: Uint8Array; cover: Uint8Array | null;
   /** The client's own tags, written without or with the hash. */
   brandTags: string[];
@@ -12,7 +12,7 @@ export interface Piece {
 
 /** What the client's authorised user approved (LEDGER 4a, 4ez 11). */
 export interface Approval {
-  client: string; month: string; pieceId: string;
+  client: string; period: string; pieceId: string;
   /** sha-256 of the file the user was shown. */
   fingerprint: string; coverFingerprint?: string;
   by: string; at: string;
@@ -42,7 +42,7 @@ export interface Connector {
 
 /** One row of the publishing log for a piece. */
 export interface LogEntry {
-  logId: string; client: string; month: string; pieceId: string;
+  logId: string; client: string; period: string; pieceId: string;
   network: Network; state: "scheduled" | "published";
   planned: string; published: string | null; address: string | null;
   scheduledId: string; fingerprint: string; approvedBy: string;
@@ -54,7 +54,7 @@ export interface LogSink {
 }
 
 export interface Seams {
-  monthPaid(client: string, month: string): Promise<boolean>;
+  periodPaid(client: string, period: string): Promise<boolean>;
   authorised(client: string, user: string): Promise<boolean>;
   connector(network: Network): Connector;
   log: LogSink;

@@ -624,8 +624,8 @@
         "type": "object",
         "properties": {
           "tier": {"type": "string", "enum": ["lean", "standard", "ambitious"]},
-          "monthlyContent": {"$ref": "#/$defs/__schema36"},
-          "monthlyBoosting": {"$ref": "#/$defs/__schema36"},
+          "contentForPeriod": {"$ref": "#/$defs/__schema36"},
+          "boostingForPeriod": {"$ref": "#/$defs/__schema36"},
           "plan": {
             "type": "array",
             "items": {
@@ -702,9 +702,9 @@
                 },
                 "workId": {"type": "string", "minLength": 1, "maxLength": 40},
                 "name": {"type": "string", "minLength": 1, "maxLength": 80},
-                "priceMonthly": {"$ref": "#/$defs/__schema36"}
+                "priceForPeriod": {"$ref": "#/$defs/__schema36"}
               },
-              "required": ["service", "workId", "name", "priceMonthly"],
+              "required": ["service", "workId", "name", "priceForPeriod"],
               "additionalProperties": false
             }
           },
@@ -765,8 +765,8 @@
         },
         "required": [
           "tier",
-          "monthlyContent",
-          "monthlyBoosting",
+          "contentForPeriod",
+          "boostingForPeriod",
           "plan",
           "services",
           "otherWork",

@@ -5,6 +5,7 @@ import {
   MarketingArtifactId, MarketingClientId, MarketingHash, MarketingId,
   MarketingSigner, Timestamp, marketingCanonicalJson, marketingSha256,
   type MarketingStoredDocument,
+  MarketingPeriod,
 } from "@payroll/contract";
 import { z } from "zod";
 
@@ -16,7 +17,7 @@ import { z } from "zod";
 /** The documents of a plan approval as they were shown. */
 export const MarketingPlanShown = z.strictObject({
   client: MarketingClientId, approval: MarketingId,
-  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  period: MarketingPeriod,
   by: MarketingSigner, at: Timestamp,
   documents: z.array(z.strictObject({ artifact: MarketingArtifactId,
     version: z.number().int().min(1), hash: MarketingHash })).min(1),

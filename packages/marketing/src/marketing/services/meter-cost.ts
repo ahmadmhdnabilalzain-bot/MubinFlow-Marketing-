@@ -2,7 +2,10 @@
 import {
   marketingRateScaled, marketingUsdToFils, marketingFilsToMoney,
 } from "@payroll/engine/marketing";
-import { MarketingCostEntry } from "@payroll/contract";
+import {
+  MarketingCostEntry, marketingDayPeriodKey,
+} from "@payroll/contract";
+import { marketingPeriodAt } from "./period-at";
 import { marketingOk, marketingRefuse } from "../ports";
 import {
   MARKETING_METER_ACTOR, marketingAuditNow, marketingDoor,
@@ -131,7 +134,9 @@ async function build(
   const aed = fils === null ? null : marketingFilsToMoney(fils);
   if (aed === null) return marketingRefuse("bad-cost", "not money");
   const parsed = MarketingCostEntry.safeParse({
-    id, client: i.client, period: f.period ?? day.date.slice(0, 7),
+    id, client: i.client, period: f.period
+      ?? await marketingPeriodAt(p.store, i.client, day.date)
+      ?? marketingDayPeriodKey(day.date),
     ...(f.piece === undefined ? {} : { piece: f.piece }),
     ...(i.task === undefined ? {} : { task: i.task }),
     ...(i.agent === undefined ? {} : { agent: i.agent }),

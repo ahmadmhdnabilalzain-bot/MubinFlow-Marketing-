@@ -1,3 +1,4 @@
+import { MarketingPeriod } from "@payroll/contract";
 import { z } from "zod";
 
 /** The cadences of a document that starts by itself, each period. */
@@ -23,7 +24,7 @@ export const MarketingTriggerFrom = z.union([
 export const MarketingTrigger = z.object({
   artifact: z.string(),
   key: z.string().min(1).max(80),
-  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  period: MarketingPeriod,
   from: MarketingTriggerFrom,
   /** The conditions (`whenId`s) the thing the trigger names declares:
    * what a slot of a released calendar says of its piece. They are

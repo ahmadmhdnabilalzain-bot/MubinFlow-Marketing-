@@ -234,7 +234,7 @@ describe("consult: through the orchestrator", () => {
       await (await import("./m2a-kit")).askAsClient(r,
         "00000000-0000-4000-8000-0000000000a1");
       const w = await r.make().runClient({ client: CLIENT,
-        period: "2026-12" });
+        period: "2026-12-01-31d" });
       expect(w.ok).toBe(true);
       const ran = w.ok ? w.walk.ran : [];
       const consulted = ran.filter((x) => x.artifact === "consult");

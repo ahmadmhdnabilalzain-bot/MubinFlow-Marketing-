@@ -4,7 +4,7 @@
 // the Store and hands them over. Loaded by file address (load.ts).
 import path from "node:path";
 import {
-  marketingAdjustmentAsked, marketingBuildFactsOf,
+  marketingAdjustmentAsked, marketingBuildFactsOf, marketingPeriodAt,
   marketingTicketsOf, marketingFinalApproval,
   marketingHostingAnswered, marketingMayBuild, marketingOrderFacts,
   marketingStepAgent,
@@ -22,7 +22,9 @@ import {
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
-import type { MarketingHostGrant } from "@payroll/contract";
+import {
+  marketingDayPeriodKey, type MarketingHostGrant,
+} from "@payroll/contract";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
 
@@ -89,7 +91,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
-  const period = new Date().toISOString().slice(0, 7);
+  const period = await marketingPeriodAt(s, client,
+    new Date().toISOString().slice(0, 10))
+    ?? marketingDayPeriodKey(new Date().toISOString());
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);

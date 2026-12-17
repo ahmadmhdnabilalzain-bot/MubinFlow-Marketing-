@@ -2,8 +2,10 @@
 // that wait for a person. Read from the product's own facts and the
 // engine's list; nothing here is a rule.
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { marketingDayPeriodKey } from "@payroll/contract";
 import {
-  marketingReadView, marketingStepsOf, marketingTriggers,
+  marketingPeriodAt, marketingReadView, marketingStepsOf,
+  marketingTriggers,
   type MarketingView,
 } from "@payroll/marketing/marketing";
 import type { ServicePorts } from "./types";
@@ -18,8 +20,14 @@ export type ClientWork = {
 
 const isAgent = (s: MarketingStep) => s.by !== "person" && s.by !== "client";
 
-/** The month of a Gulf date: the period a client is walked in. */
-export const periodOf = (date: string) => date.slice(0, 7);
+/** The period a client is walked in on a Gulf date: the one of its
+ * plan, budget or order that holds the day; with none, the day alone
+ * (a one-day period), never a month (LEDGER 4nr). */
+export async function periodOf(ports: ServicePorts, client: string,
+  date: string): Promise<string> {
+  return await marketingPeriodAt(ports.store, client, date)
+    ?? marketingDayPeriodKey(date);
+}
 
 /** Reads one client's open work, or says why it cannot be read. */
 export async function readWork(ports: ServicePorts, client: string,

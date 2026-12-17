@@ -179,7 +179,7 @@ function badInput(i: MarketingExpectationInput):
   return null;
 }
 
-/** What a month is expected to hold: an estimate, always the same, and
+/** What a period is expected to hold: an estimate, always the same, and
  * not dependent on the order of the caller's lists. */
 export function marketingExpectation(i: MarketingExpectationInput):
   | { ok: true; perKind: MarketingExpectedKind[]; left: string;
@@ -209,12 +209,12 @@ export function marketingExpectation(i: MarketingExpectationInput):
  * it is an estimate, and the plan the client approves is final. */
 export const MARKETING_EXPECTATION_TEXT = {
   en: "Tick the kinds of content and enter the content budget to see "
-    + "what a month is expected to hold: how many pieces of each kind "
+    + "what your period is expected to hold: how many pieces of each kind "
     + "and, for video and voice, how long each is. This is an "
     + "estimate. The plan you approve states the final numbers.",
   ar: "اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ما يُتوقع "
-    + "أن يشمله الشهر: عدد القطع من كل نوع، ومدة كل قطعة في الفيديو "
-    + "والصوت. هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام "
+    + "أن تشمله الفترة التي اخترتها: عدد القطع من كل نوع، ومدة كل قطعة "
+    + "في الفيديو والصوت. هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام "
     + "النهائية.",
 } as const;
 
@@ -226,8 +226,8 @@ export function marketingExpectationLines(
       : `, ${k.lengthEachSeconds} seconds each`));
 }
 
-/** Days a month and a week hold when sizing a plan. */
-export const MARKETING_MONTH_DAYS = 30;
+/** Days a week holds when sizing a plan: the one reference length
+ * (LEDGER 4nr: the client's own days are the length that counts). */
 export const MARKETING_WEEK_DAYS = 7;
 
 /** A budget stated for a span of days, and what else the sizing needs. */
@@ -270,13 +270,13 @@ function sizeFor(i: MarketingExpectationInput, fils: number, days: number):
 }
 
 /** How many pieces of which kind the stated budget holds for the span
- * the client asked for, and for a week and a month on the same terms,
- * each with its reason. A client who asks for one week is sized for
- * one week (`asked`); the month is only a reference. Pure: the same
- * inputs give the same answer. */
+ * the client asked for, and for a week on the same terms, each with
+ * its reason. A client is sized for the days it asked (`asked`), whatever
+ * their number; the week is only a reference. Pure: the same inputs
+ * give the same answer. */
 export function marketingPlanSizing(i: MarketingSizingInput):
-  | { ok: true; asked: MarketingSizedPeriod; perWeek: MarketingSizedPeriod;
-    perMonth: MarketingSizedPeriod }
+  | { ok: true; asked: MarketingSizedPeriod;
+    perWeek: MarketingSizedPeriod }
   | MarketingRefusal<MarketingExpectationCode> {
   const fils = marketingMoneyToFils(i.budget);
   if (fils === null) {
@@ -293,7 +293,5 @@ export function marketingPlanSizing(i: MarketingSizingInput):
   if (!("budget" in asked)) return asked;
   const perWeek = at(MARKETING_WEEK_DAYS);
   if (!("budget" in perWeek)) return perWeek;
-  const perMonth = at(MARKETING_MONTH_DAYS);
-  if (!("budget" in perMonth)) return perMonth;
-  return { ok: true, asked, perWeek, perMonth };
+  return { ok: true, asked, perWeek };
 }

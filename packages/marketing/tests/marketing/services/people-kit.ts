@@ -59,7 +59,7 @@ export function document(name: string, client: string, more = {}) {
   // the fixture's rules send alone, which only a level 2 release may
   if (name === "community-rules") body.machineBoundaries.sendAlone = [];
   return { client, envelope, body,
-    ...(cadence === "once" ? {} : { period: "2026-12" }),
+    ...(cadence === "once" ? {} : { period: "2026-12-01-31d" }),
     ...(cadence === "weekly" ? { key: "2026-W49" } : {}),
     ...(["on-event", "per-campaign"].includes(cadence)
       ? { key: "campaign-1" } : {}) };
@@ -124,10 +124,11 @@ export async function plannedRig(more: object = {}, stated?: any) {
   await setSwitch(r, { planApproved: false });
   await storePlanDocs(r);
   const a: any = await r.plan.approve({ session: r.owner, client: r.client,
-    id: uid(1), period: "2026-12", cardRef: await r.card(),
+    id: uid(1), period: "2026-12-01-31d", cardRef: await r.card(),
     documents: PLAN_DOCS.map((artifact) => ({ artifact, version: 1 })) });
   if (!a.ok) throw new Error(a.message);
-  const s: any = await r.plan.settle({ client: r.client, period: "2026-12" });
+  const s: any = await r.plan.settle({ client: r.client,
+    period: "2026-12-01-31d" });
   if (!s.ok) throw new Error(s.message);
   return r;
 }

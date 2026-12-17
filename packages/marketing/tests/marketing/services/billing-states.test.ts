@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { rig, uid } from "./kit";
 
 const input = (r: any, cardRef: string, id = uid(1)) => ({
-  session: r.owner, client: r.client, id, period: "2026-12", cardRef,
+  session: r.owner, client: r.client, id, period: "2026-12-01-31d", cardRef,
   documents: [{ artifact: "budget-allocation", version: 1 }],
   standingReleases: [] });
 const send = (r: any, ev: any) => {
@@ -18,7 +18,7 @@ const list = async (r: any, c: string) =>
 const inbox = async (r: any) => ((await r.host.ports.notify.list(r.client,
   { kind: "user", userId: "u-owner-1", role: "client-owner" })) as any).items;
 const inForce = async (r: any) => ((await r.billing.planInForce(
-  { client: r.client, period: "2026-12" })) as any).inForce;
+  { client: r.client, period: "2026-12-01-31d" })) as any).inForce;
 
 describe("a provider answer of failed", () => {
   it("tells the client, audits, and puts no plan in force", async () => {

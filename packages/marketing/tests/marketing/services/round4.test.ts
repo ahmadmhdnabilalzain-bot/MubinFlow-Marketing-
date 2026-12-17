@@ -15,7 +15,7 @@ async function paid() {
   const r = await rig();
   const cardRef = await r.card();
   const a: any = await r.billing.approvePlan({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12", cardRef,
+    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
     documents: [{ artifact: "budget-allocation", version: 1 }],
     standingReleases: [] });
   return { r, charge: a.charge, cardRef };
@@ -26,7 +26,7 @@ describe("every form a pasted card number can take", () => {
     async (_n, bad) => {
       const { r, cardRef } = await paid();
       const top = await r.billing.topUp({ session: r.owner,
-        client: r.client, id: uid(6), period: "2026-12", cardRef,
+        client: r.client, id: uid(6), period: "2026-12-01-31d", cardRef,
         reason: bad as string,
         pieces: [{ id: uid(3), item: "extra-card-name" }] });
       expect(top).toMatchObject({ ok: false, code: "card-number-refused" });
@@ -74,7 +74,7 @@ describe("two kinds of string", () => {
     for (const ownerUserId of ["٤١١١٤١١١٤١١١٤١١١", "４１１１４１１１４１１１４１１１",
       "4111 1111 1111 1111", "+4111111111111111"]) {
       expect(await r.billing.renewal({ client: r.client,
-        period: "2026-12", daysBefore: 5, ownerUserId })).toMatchObject(
+        period: "2026-12-01-31d", daysBefore: 5, ownerUserId })).toMatchObject(
         { ok: false, code: "bad-input" });
     }
     const n: any = await r.host.ports.notify.list(r.client,
@@ -163,7 +163,7 @@ describe("a failed audit write after a late cost", () => {
 
 describe("the claim is the gate", () => {
   const input = (r: any, cardRef: string) => ({ session: r.owner,
-    client: r.client, id: uid(1), period: "2026-12", cardRef,
+    client: r.client, id: uid(1), period: "2026-12-01-31d", cardRef,
     documents: [{ artifact: "budget-allocation", version: 1 }],
     standingReleases: [] });
   it("the same approval sent at once with five cards: one call, one notice",

@@ -4,7 +4,7 @@ import { MarketingTask } from "../src";
 const task = { id: "00000000-0000-4000-8000-0000000000f1",
   client: "internal", agent: "copywriter", artifact: "website-copy",
   step: "start", todo: "Answer the question.", builtFrom: [],
-  period: "2026-12", version: 1, state: "running",
+  period: "2026-12-01-31d", version: 1, state: "running",
   createdAt: "2026-12-16T09:00:00.000Z" };
 const ok = (jobNumber?: string) => MarketingTask.safeParse(
   jobNumber === undefined ? task : { ...task, jobNumber }).success;

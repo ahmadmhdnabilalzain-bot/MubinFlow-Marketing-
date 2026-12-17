@@ -66,8 +66,7 @@ describe("the set-up steps", () => {
     const o: any = await r.setup.saveBudgets({ session: r.owner,
       client: r.client, contentCreating: "500.00" });
     expect(o.ok).toBe(true);
-    const day: any = await r.host.ports.clock.localDate();
-    const b = await rec(r, "period-budget", day.date.slice(0, 7));
+    const b = await rec(r, "period-budget", "2026-12-01-31d");
     expect(b.budgets).toEqual({ contentCreating: "500.00",
       boostingAndOthers: "0.00" });
   });

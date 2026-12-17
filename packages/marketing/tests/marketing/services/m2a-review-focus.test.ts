@@ -185,7 +185,8 @@ describe("fuzz: nothing throws", () => {
       const a = await host.call(t, { client: CLIENT });
       expect(typeof a.ok, t).toBe("boolean");
     }
-    const o = await r.make().runClient({ client: CLIENT, period: "2026-12" });
+    const o = await r.make().runClient({ client: CLIENT,
+      period: "2026-12-01-31d" });
     expect(typeof o.ok).toBe("boolean");
   });
 });

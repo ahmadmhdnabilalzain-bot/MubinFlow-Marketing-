@@ -1,7 +1,8 @@
 // What the set-up steps take. Names, sector and place are free text
 // and carry the card rule; the rest are contract shapes.
 import {
-  Lang, MarketingBilingualName, MarketingClientId, MarketingClientSettings,
+  IsoDate, Lang, MarketingBilingualName, MarketingClientId,
+    MarketingClientSettings,
   MarketingContentKind,
   MarketingPlatformId, Money, marketingData, marketingLooksLikeCardNumber,
 } from "@payroll/contract";
@@ -34,10 +35,13 @@ export const MarketingSetupContentIn = z.strictObject({
   ]),
 });
 
-/** The two monthly sums; each may be left out. */
+/** The two sums for the plan's period; each may be left out. With
+ * no period yet, `start` and `days` open one (the start defaults to
+ * the day itself). */
 export const MarketingSetupBudgetsIn = z.strictObject({
   session, client, contentCreating: Money.optional(),
   boostingAndOthers: Money.optional(),
+  start: IsoDate.optional(),
   days: z.number().int().min(1).max(366).optional(),
 });
 
