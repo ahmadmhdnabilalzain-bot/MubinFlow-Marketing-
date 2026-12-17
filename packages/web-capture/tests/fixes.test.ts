@@ -135,6 +135,11 @@ describe("a page too heavy to load", () => {
     expect(r).toMatchObject({ ok: false, status: "refused" });
     expect((r as { why: string }).why).toMatch(/heavier than a look/);
   }, 60000);
+  it("is taken whole at 70 MB, over the old 60 MB limit", async () => {
+    const m = await get("/huge");
+    expect(m.notes.join(" ")).not.toMatch(/heavier|first try/);
+    expect(m.views[0]!.ready).toBe(true);
+  }, 90000);
   it("leaves video unloaded in the lite run, loads it otherwise",
     async () => {
       const hits = () => s.seen.filter((x) => /big\.mp4/.test(x)).length;

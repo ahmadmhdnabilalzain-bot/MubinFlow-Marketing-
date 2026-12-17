@@ -204,6 +204,12 @@ export async function site(): Promise<Site> {
     if (u === "/video") return send("text/html", VIDEO);
     if (u === "/big.png") return send("image/png",
       Buffer.concat([PNG, Buffer.alloc(3e6)]));
+    if (u === "/huge") return send("text/html", `<html><body><h1>Huge</h1>
+<p>${"Words above a very heavy picture. ".repeat(12)}</p><a href="/a">A</a>
+<a href="/b">B</a> <a href="/c">C</a><img src="/huge.png" width="50"></body>
+</html>`);
+    if (u === "/huge.png") return send("image/png",
+      Buffer.concat([PNG, Buffer.alloc(70e6)]));
     if (u === "/big.mp4") return send("video/mp4", Buffer.alloc(3e6));
     if (u === "/purple") return send("text/html", PURPLE);
     if (u === "/loader") return send("text/html", LOADER);
