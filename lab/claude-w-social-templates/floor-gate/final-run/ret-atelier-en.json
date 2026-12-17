@@ -1,0 +1,147 @@
+{
+  "jobNumber": "INT-social-templates",
+  "kind": "pictures",
+  "subject": "atelier-en",
+  "round": 1,
+  "sector": "consumer",
+  "judge": "claude-opus-5-5",
+  "costUsd": 0.30650360000000004,
+  "shown": [
+    "https://arcteryx.com",
+    "https://daydream.ing",
+    "ours",
+    "https://und-ny.com"
+  ],
+  "ours": {
+    "type": 8,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+  },
+  "oursOriginality": 3,
+  "floor": [
+    {
+      "url": "https://und-ny.com",
+      "scores": {
+        "type": 8,
+        "colour": 8,
+        "layout": 8,
+        "navigation": 6,
+        "imagery": 8,
+        "motion": 7,
+        "interaction": 4,
+        "clarity": 5,
+        "speed": 10,
+        "phone": 6
+      },
+      "originality": 8
+    },
+    {
+      "url": "https://arcteryx.com",
+      "scores": {
+        "type": 7,
+        "colour": 6,
+        "layout": 7,
+        "navigation": 8,
+        "imagery": 9,
+        "motion": 3,
+        "interaction": 5,
+        "clarity": 8,
+        "speed": 8.7,
+        "phone": 7
+      },
+      "originality": 4
+    },
+    {
+      "url": "https://daydream.ing",
+      "scores": {
+        "type": 7,
+        "colour": 6,
+        "layout": 3,
+        "navigation": 6,
+        "imagery": 1,
+        "motion": 5,
+        "interaction": 6,
+        "clarity": 8,
+        "speed": 10,
+        "phone": 4
+      },
+      "originality": 6
+    }
+  ],
+  "best": {
+    "type": 8,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 9,
+    "motion": null,
+    "interaction": null,
+    "clarity": 8,
+    "speed": null,
+    "phone": null
+  },
+  "summary": {
+    "ours": {
+      "aesthetics": 7.25,
+      "usability": 6,
+      "originality": 3
+    },
+    "best": {
+      "aesthetics": 8,
+      "usability": 8,
+      "originality": 8
+    }
+  },
+  "oursOverall": 7,
+  "falls": [
+    {
+      "criterion": "layout",
+      "ours": 7,
+      "floor": 8
+    },
+    {
+      "criterion": "imagery",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "clarity",
+      "ours": 6,
+      "floor": 8
+    },
+    {
+      "criterion": "aesthetics",
+      "ours": 7.25,
+      "floor": 9
+    },
+    {
+      "criterion": "usability",
+      "ours": 6,
+      "floor": 9
+    },
+    {
+      "criterion": "originality",
+      "ours": 3,
+      "floor": 9
+    }
+  ],
+  "skipped": [
+    "navigation",
+    "motion",
+    "interaction",
+    "speed",
+    "phone"
+  ],
+  "guidelines": [],
+  "reskin": [],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T17:00:34.803Z"
+}

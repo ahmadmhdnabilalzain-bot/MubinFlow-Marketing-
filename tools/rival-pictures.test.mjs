@@ -18,6 +18,7 @@ export function trackedRivalPictures(tracked, ev) {
   }
   return tracked.filter((f) => IMG.test(f) && (named.has(f)
     || /(^|\/)(rivals|side-by-side)\//.test(f)
+    || /(^|\/)(side|vs)-[^/]*$/.test(f)
     || /w-visual-evidence\/shots\//.test(f)));
 }
 
@@ -37,4 +38,12 @@ test('4mg: a planted rival picture is caught', () => {
   assert.deepEqual(trackedRivalPictures(
     ['lab/c/side-by-side/y.png', 'lab/c/rivals/z.jpg', 'ours.png'], ev),
   ['lab/c/side-by-side/y.png', 'lab/c/rivals/z.jpg']);
+});
+
+test('4mg: a picture named side- or vs- is caught in any folder', () => {
+  const ev = { entries: [] };
+  assert.deepEqual(trackedRivalPictures(
+    ['lab/u/shots/side-retail-en.jpg', 'x/vs-ours.png', 'x/sidebar.png',
+      'x/side-notes.md'], ev),
+  ['lab/u/shots/side-retail-en.jpg', 'x/vs-ours.png']);
 });

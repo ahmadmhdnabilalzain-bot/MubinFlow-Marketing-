@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureReferences } from './lib/ensure-references.mjs';
 import { benchRecord, benchTask, blindSet, MODEL, parseScores }
   from './lib/concept-bench.mjs';
 
@@ -36,12 +37,14 @@ export function ourFive(doc) {
       `Suite: ${c.suite.how}`, `Motion: ${c.motion}`].join(' ') }));
 }
 
-async function main(argv) {
+export async function main(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i += 2) a[argv[i].slice(2)] = argv[i + 1];
   for (const k of ['doc', 'job', 'out']) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
+  await ensureReferences({ pack: ['creative-director'],
+    files: [path.relative(ROOT, THEIRS)] });
   const doc = JSON.parse(fs.readFileSync(a.doc, 'utf8'));
   const { items, mapping } = blindSet(ourFive(doc),
     theirFive(fs.readFileSync(THEIRS, 'utf8')), Number(a.seed ?? 1));

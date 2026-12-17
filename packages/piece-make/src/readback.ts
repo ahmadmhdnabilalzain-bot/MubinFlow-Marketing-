@@ -52,6 +52,20 @@ export async function readBand(png: string, lang: "ar" | "en",
   return got;
 }
 
+/** The whole slide read at three sizes, for a template that puts its
+ * words where its layout wants them, not in the fixed band. */
+export async function readWhole(png: string, lang: "ar" | "en",
+  ocr: Ocr, dir: string): Promise<string[]> {
+  const got: string[] = [];
+  for (const k of SCALES) {
+    const out = path.join(dir, `whole-${path.basename(png)}-${k}.png`);
+    await ffmpeg(["-i", png, "-vf", `scale=trunc(iw*${k}/2)*2:-2`,
+      "-frames:v", "1", out]);
+    got.push(...await ocr.words(out, lang));
+  }
+  return got;
+}
+
 export interface Seen { beat: number; text: string; lang: "ar" | "en";
   want: string[]; got: string[]; ok: boolean }
 

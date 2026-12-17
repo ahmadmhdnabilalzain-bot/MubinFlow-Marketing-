@@ -44,6 +44,12 @@ export const section = (id: string, title: string, intro: string,
   + `<p class=intro>${esc(intro)}</p>${inner}</section>`;
 
 /** Money as the product keeps it: millionths of a dollar. */
+/** A figure for a reader: grouped, two places at most, never a raw
+ * float such as 4816.000000000001. */
+export const fig = (v: unknown): string => typeof v === "number"
+  && Number.isFinite(v) ? new Intl.NumberFormat("en-GB",
+    { maximumFractionDigits: 2 }).format(v) : String(v ?? "");
+
 export const usd = (micros: number) =>
   `USD ${(micros / 1e6).toFixed(4)}`;
 

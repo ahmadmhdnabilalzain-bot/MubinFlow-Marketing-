@@ -46,6 +46,14 @@ Slides come from the picture route, text is laid by motion-html, each
 slide is fitted (cover crop) to the network's feed size and checked
 against the profile.
 
+With `Refs.social` set (sector, client key, brand kit, optional family),
+the slides are laid by a code-made template family instead
+(`@payroll/marketing-social-templates`): feed post, carousel cover,
+inner and closing slides, a three-frame story, English or Arabic. A
+slide whose text spills, leaves the margin or sits under a story's
+covered bands stops the piece at the `text` stage, naming the slide.
+Words are read back from the whole slide, not the old text band.
+
 ## Recorded and live
 
 Tests use recorded makers (FFmpeg-made clips with faults planted,

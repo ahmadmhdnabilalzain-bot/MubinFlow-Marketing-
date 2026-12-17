@@ -7,6 +7,8 @@ import { SPANS, type FiguresView } from "../../client/figures";
 import { isLocale } from "../../i18n/config";
 import { day as dayOf, dateTime } from "../../lib/format";
 import { Badge } from "../ui/badge";
+import { Inbox } from "lucide-react";
+import { Empty } from "../states/empty";
 import { Card, SectionTitle } from "../ui/card";
 import { AlarmsView, NoteView, UnreadView } from "./figures-more";
 import { PostsView } from "./figures-posts";
@@ -18,14 +20,15 @@ export async function FiguresBody({ v, operator, base }:
   const raw = await getLocale();
   const locale = isLocale(raw) ? raw : "en";
   return <>
-    <nav aria-label={t("spanLabel")} className="mt-4 flex gap-2">
+    <nav aria-label={t("spanLabel")} className="mt-4 flex flex-wrap gap-2">
       {SPANS.map((s) => <Link key={s} href={`${base}?span=${s}`}
         aria-current={s === v.span ? "page" : undefined}
         className={`inline-flex min-h-11 items-center rounded-full border
           px-4 text-sm ${s === v.span ? "border-accent bg-accent-wash"
           + " text-accent" : "border-line text-ink-2"}`}>
         {t(`span${s}`)}</Link>)}
-      <span className="ms-auto self-center text-xs text-ink-2">
+      <span className={"w-full text-xs text-ink-2 sm:ms-auto sm:w-auto "
+        + "sm:self-center"}>
         {t("asOf", { day: dayOf(locale, v.today) })}</span>
     </nav>
     {v.alarms.length > 0 ? <>
@@ -34,8 +37,9 @@ export async function FiguresBody({ v, operator, base }:
     </> : null}
     <SectionTitle hint={t("targets.lead")}>{t("targets.title")}
     </SectionTitle>
-    {v.targets.length === 0 ? <Card className="text-ink-2">
-      {t("targets.none")}</Card> : <div className="grid gap-4 xl:grid-cols-2">
+    {v.targets.length === 0 ? <Empty compact Icon={Inbox}
+      title={t("targets.none")} />
+      : <div className="grid gap-4 xl:grid-cols-2">
       {v.targets.map((c) => <TargetView key={c.key} c={c}
         operator={operator} />)}</div>}
     <SectionTitle>{t("unread.title")}</SectionTitle>

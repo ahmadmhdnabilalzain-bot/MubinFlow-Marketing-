@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getProfile } from "@payroll/marketing-delivery-profiles";
 import { localOcr, makePiece, ocrReady } from "../src";
@@ -71,3 +72,31 @@ describe("a story (4nm)", () => {
       expect(r.gate.kind).toBe("story");
     });
 });
+
+describe("the old text band keeps the picture's colour", () => {
+  it("does not cast the slide magenta (a screen in YUV did)", async () => {
+    const dir = work("colour");
+    const s = seams(PICTURE);
+    const r = await makePiece(PICTURE, sheetOf(PICTURE, NET_FEED),
+      refs(PICTURE, dir, { network: NET_FEED }, 1080, 1350), s);
+    if (!r.ok) throw new Error(`${r.stage}: ${r.reason} ${r.fixes}`);
+    const raw = path.join(dir, PICTURE.id, "picture-0.png");
+    // The top-left corner, clear of the band: same colour in and out.
+    const [a, b] = [await rgbAt(raw), await rgbAt(r.file)];
+    for (let i = 0; i < 3; i++) {
+      expect(Math.abs(a[i]! - b[i]!), `${a.join(",")} vs ${b.join(",")}`)
+        .toBeLessThan(14);
+    }
+  });
+});
+
+const NET_FEED = "instagram.feed-image";
+
+/** The mean colour of a 100x100 patch in the top-left corner. */
+async function rgbAt(f: string): Promise<number[]> {
+  const { execFileSync } = await import("node:child_process");
+  const out = execFileSync("ffmpeg", ["-loglevel", "error", "-i", f, "-vf",
+    "crop=100:100:0:0,scale=1:1", "-frames:v", "1", "-f", "rawvideo",
+    "-pix_fmt", "rgb24", "-"]);
+  return [out[0]!, out[1]!, out[2]!];
+}

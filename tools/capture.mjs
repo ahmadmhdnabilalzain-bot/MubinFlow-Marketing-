@@ -4,12 +4,12 @@
 // folder), never into the repository. It loads TypeScript itself, so
 // it runs with plain node after `pnpm install --frozen-lockfile`:
 //   node tools/capture.mjs <url> [--out dir] [--phone-only] [--video]
-//     [--assets] [--lang ar|en]
+//     [--assets] [--lang ar|en] [--local]
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const USAGE = 'usage: capture.mjs <url> [--out dir] [--phone-only] '
-  + '[--video] [--assets] [--lang ar|en]';
+  + '[--video] [--assets] [--lang ar|en] [--local]';
 const a = process.argv.slice(2);
 if (a.includes('--help') || a.includes('-h')) {
   console.log(USAGE);
@@ -37,7 +37,8 @@ const { capture } = await import(pathToFileURL(path.join(
 const r = await capture(url, { ...(out ? { out } : {}),
   ...(lang ? { lang } : {}),
   phoneOnly: a.includes('--phone-only'), video: a.includes('--video'),
-  assets: a.includes('--assets') });
+  assets: a.includes('--assets'),
+  ...(a.includes('--local') ? { allowLocal: true } : {}) });
 if (!r.ok) {
   console.error(`${r.status}: ${r.why}`);
   process.exit(1);

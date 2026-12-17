@@ -1,13 +1,16 @@
 // The pictures filed for each reference of the floor (LEDGER 4nt),
 // read from org/visual-evidence.json (or MF_VISUAL_EVIDENCE) each time
 // a gate asks, so a new capture counts at once. A missing or unreadable
-// file means no reference is seen, and then no visual piece can pass.
+// file is refused as a missing reference (LEDGER 4ny): never read as
+// "nothing seen", never a smaller set.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import {
   marketingVisualEvidenceOf, type MarketingVisualEvidence,
 } from "@payroll/contract";
-import type { MarketingPorts } from "@payroll/marketing/marketing";
+import {
+  marketingEnsureReferences, type MarketingPorts,
+} from "@payroll/marketing/marketing";
 
 /** The file's place: the variable, else org/ up from where we run. */
 export function evidenceFile(env: Record<string, string | undefined> =
@@ -22,7 +25,12 @@ export function evidenceFile(env: Record<string, string | undefined> =
 
 export function readEvidence(file = evidenceFile()):
   MarketingVisualEvidence {
-  if (file === null) return {};
+  if (file === null) {
+    throw new Error("references missing: evidence: no "
+      + "org/visual-evidence.json found");
+  }
+  marketingEnsureReferences({ evidence: true },
+    { env: { ...process.env, MF_VISUAL_EVIDENCE: file } });
   return marketingVisualEvidenceOf(JSON.parse(readFileSync(file, "utf8")));
 }
 

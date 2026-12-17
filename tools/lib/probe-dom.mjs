@@ -85,3 +85,59 @@ export function openMenuButton() {
   if (b) b.click();
   return !!b;
 }
+
+/** The style of the focused element, to tell a focus state from none. */
+export function focusStyle() {
+  const e = document.activeElement;
+  if (!e || e === document.body) return null;
+  const s = getComputedStyle(e);
+  const ring = s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0;
+  return { ring, shadow: s.boxShadow !== 'none', bg: s.backgroundColor,
+    color: s.color, tag: e.tagName };
+}
+
+/** What the phone shows at the width the page is open at (LEDGER 4nt):
+ * sideways overflow, tap targets under 44 px, the smallest and the body
+ * type, and whether the first screen holds a headline and an action. */
+export function readPhone() {
+  const vw = innerWidth;
+  const vh = innerHeight;
+  const q = (s) => [...document.querySelectorAll(s)];
+  const shown = (e) => {
+    const r = e.getBoundingClientRect();
+    const s = getComputedStyle(e);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'
+      && s.display !== 'none' && s.opacity !== '0';
+  };
+  const targets = q('button,[role=button],input:not([type=hidden]),select,'
+    + 'textarea,summary,header a,nav a,footer a,a[class*=btn],'
+    + 'a[class*=button]').filter(shown);
+  const small = targets.filter((e) => {
+    const r = e.getBoundingClientRect();
+    return Math.min(r.width, r.height) < 44;
+  });
+  const sizes = q('body *').filter((e) => shown(e) && [...e.childNodes]
+    .some((n) => n.nodeType === 3 && n.textContent.trim().length > 1))
+    .map((e) => parseFloat(getComputedStyle(e).fontSize));
+  const para = q('p').filter(shown).map((e) => parseFloat(
+    getComputedStyle(e).fontSize)).sort((a, b) => a - b);
+  const top = (e) => e.getBoundingClientRect().top;
+  const head = q('h1,h2,[role=heading]').find((e) => shown(e)
+    && top(e) < vh && (e.textContent || '').trim().length > 2);
+  const act = q('a,button').find((e) => {
+    const r = e.getBoundingClientRect();
+    const s = getComputedStyle(e);
+    const t = (e.textContent || '').trim();
+    return shown(e) && r.top > 0 && r.top < vh && r.width > 80
+      && r.height > 28 && t.length > 2 && t.length < 40
+      && (s.backgroundColor !== 'rgba(0, 0, 0, 0)'
+        || parseFloat(s.borderTopWidth) > 0);
+  });
+  return { width: vw,
+    overflow: document.documentElement.scrollWidth > vw + 1,
+    targets: targets.length, smallTargets: small.length,
+    minFontPx: sizes.length ? Math.min(...sizes) : 0,
+    bodyFontPx: para.length ? para[Math.floor(para.length / 2)]
+      : parseFloat(getComputedStyle(document.body).fontSize),
+    headline: !!head, action: !!act };
+}

@@ -774,16 +774,19 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4ny",
+  "id": "4nz",
   "grade": "partial",
-  "unit": "w-references-wired",
+  "unit": "w-learning-library",
   "plan": [
-   "Held: a pull tool with hash checks. Left: every gate, judge and",
-   "maker fetches its references and knowledge before acting and",
-   "refuses on a missing one, with a test that finds them all (4ny)."
+   "Now: dropped website concepts are kept as lesson candidates",
+   "(lesson-concept.ts); a test that no shown option is deleted is due",
+   "now. After the four category certificates: keep every",
+   "option shown to a client with its pick, every passing piece and every",
+   "rejection; derive why the pick won; feed the agents from the library;",
+   "the final reference check stays (4nt, 4nz)."
   ],
   "files": [
-   "tools/lib/references.mjs"
+   "packages/marketing/src/marketing/services/lesson-concept.ts"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

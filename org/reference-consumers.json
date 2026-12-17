@@ -1,0 +1,263 @@
+{
+ "ledger": [
+  "4ny",
+  "4nx"
+ ],
+ "note": [
+  "Every entry point that judges or makes a visual piece, with",
+  "what it reaches before it acts. needs: pack (the agent's",
+  "skills/<id>/SKILL.md), guidelines (org/floor-guidelines.json,",
+  "study hash current), evidence (org/visual-evidence.json),",
+  "pictures (held ones fetched by hash from the references clone),",
+  "files (other repository files). `before` names what the call must",
+  "come ahead of. tools/reference-consumers.test.mjs holds the list",
+  "and the code together; exempt names a judging export that makes no",
+  "visual piece, with the reason."
+ ],
+ "consumers": [
+  {
+   "path": "tools/floor-gate.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/floor-all.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/floor-social.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/effects-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/media-review.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "pictures",
+    "files"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/app-art.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "gatedFetch"
+   ]
+  },
+  {
+   "path": "tools/card-art.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "gatedFetch"
+   ]
+  },
+  {
+   "path": "tools/concept-bench.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "files"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "withUsage"
+   ]
+  },
+  {
+   "path": "tools/claude-seat.mjs",
+   "export": "main",
+   "needs": [
+    "files"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "withUsage"
+   ]
+  },
+  {
+   "path": "tools/visual-flow.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "deliveryCommand"
+   ]
+  },
+  {
+   "path": "tools/owner-show.mjs",
+   "export": "ownerShow",
+   "needs": [
+    "evidence"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "ownerShowProblems"
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-judge.ts",
+   "export": "marketingFloorJudge",
+   "needs": [
+    "pack",
+    "guidelines"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "captureThree"
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-all-judge.ts",
+   "export": "marketingVisualJudge",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "ask("
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-live-judge.ts",
+   "export": "marketingLiveJudge",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "asked("
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-pair.ts",
+   "export": "marketingEffectPairJudge",
+   "needs": [
+    "pack"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "ask("
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-gate.ts",
+   "export": "marketingFileFloorVerdict",
+   "needs": [
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "env.store.transaction"
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/floor-gate.ts",
+   "export": "marketingFileVisualVerdict",
+   "needs": [
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "marketingVisualCoverageProblems"
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/job-launch.ts",
+   "export": "marketingFinalApproval",
+   "needs": [
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "env.store.transaction"
+   ]
+  },
+  {
+   "path": "packages/marketing/src/marketing/services/toolhost-make-judge.ts",
+   "export": "marketingToolJudge",
+   "needs": [
+    "pack"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "attempts.update"
+   ]
+  },
+  {
+   "path": "apps/web/src/server/visual-evidence.ts",
+   "export": "readEvidence",
+   "needs": [
+    "evidence"
+   ],
+   "call": "marketingEnsureReferences",
+   "before": [
+    "JSON.parse"
+   ]
+  }
+ ],
+ "exempt": [
+  {
+   "path": "packages/marketing/src/marketing/services/queue-judge.ts",
+   "export": "marketingJudge",
+   "why": "judges release actions against engine rules; no piece, no picture"
+  }
+ ]
+}

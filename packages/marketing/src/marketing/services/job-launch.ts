@@ -10,6 +10,7 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
 import { marketingVisualProblems } from "./floor-gate";
+import { marketingEnsureReferences } from "./references";
 
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
@@ -87,6 +88,7 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
     return Promise.resolve(marketingRefuse("not-the-client",
       "only the client approves the final version"));
   }
+  marketingEnsureReferences({ evidence: true });
   return env.store.transaction(a.client, async (tx) => {
     const floor = await marketingVisualProblems(tx, a.client,
       { kind: "page", subject: a.jobNumber, version: `v${a.version}` },

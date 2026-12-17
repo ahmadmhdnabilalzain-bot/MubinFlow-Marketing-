@@ -1,0 +1,80 @@
+// Sample pictures for the social templates (LEDGER 4nv): made-up
+// places and objects, no people, no lettering, through the metered
+// gateway in an INT job folder (cap {"capUsd": 100} as a runaway guard).
+// Usage: node --import tsx make-photos.mjs <photos-dir> <jobs-root>
+import fs from "node:fs";
+import path from "node:path";
+import { withUsage, gatedFetch, writeCap, jobDir }
+  from "../../tools/lib/usage.mjs";
+
+const [out, root] = process.argv.slice(2);
+const RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
+// generateContent, not Interactions: the gateway meters only the
+// ":generateContent" routes, so this is the metered picture route.
+const URL_ = `${RELAY}/generativelanguage.googleapis.com/v1beta/models/`
+  + "gemini-nano-banana-3:generateContent";
+const JOB = "INT-social-templates";
+const STYLE = "editorial photograph, natural light, rich colour, shallow "
+  + "depth of field, no people, no lettering, no logos";
+const SCENES = {
+  hosp: ["a brass teapot and small glasses of amber tea on a low wooden "
+    + "table beside a dish of dates, soft window light",
+  "overhead of baklava and cardamom coffee on a copper tray, warm light",
+  "a tea house corner with patterned cushions and brass lanterns glowing "
+    + "at dusk"],
+  ret: ["a glass perfume bottle with a gold cap on pale stone, soft long "
+    + "shadow, studio light",
+  "an amber perfume bottle among dried rose petals and oud chips, "
+    + "dramatic side light",
+  "two minimal perfume bottles on a marble plinth with a curved shadow"],
+  pro: ["a bright modern dental clinic reception in white and teal, empty",
+    "a dental treatment room with a chair and soft overhead lamp, clean",
+    "a leather desk with a brass lamp and an open book at dusk, city view"],
+  prop: ["a modern villa exterior with a pool at golden hour, desert "
+    + "architecture", "a bright empty living room with large windows and "
+    + "oak floor", "a spirit level, tape measure and rolled blueprint on a "
+    + "workbench, warm light"],
+};
+const dir = jobDir(root, JOB);
+fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
+writeCap(dir, 100);
+
+async function make(file, prompt, ratio) {
+  for (let t = 1; ; t++) {
+    try { return await once(file, prompt, ratio); } catch (e) {
+      if (t >= 4) throw e;
+      console.log("retry", file, String(e).slice(0, 80));
+    }
+  }
+}
+
+async function once(file, prompt, ratio) {
+  if (fs.existsSync(file)) return;
+  const body = { contents: [{ parts: [{ text: `${prompt}, ${STYLE}` }] }],
+    generationConfig: { responseModalities: ["IMAGE"],
+      imageConfig: { aspectRatio: ratio, imageSize: process.env.SIZE ?? "1K" } } };
+  const res = await withUsage({ job: JOB, step: "photos", role: "worker",
+    root }, () => gatedFetch(URL_, { method: "POST", headers: {
+      "content-type": "application/json" },
+    body: JSON.stringify(body) }));
+  const j = await res.json();
+  const img = (j.candidates?.[0]?.content?.parts ?? []).find((x) =>
+    x.inlineData)?.inlineData;
+  if (!img?.data) throw new Error(`${file}: ${JSON.stringify(j).slice(0, 300)}`);
+  fs.writeFileSync(file, Buffer.from(img.data, "base64"));
+  console.log("made", file);
+}
+fs.mkdirSync(out, { recursive: true });
+const jobs = [];
+for (const [k, list] of Object.entries(SCENES)) {
+  list.forEach((p, i) => {
+    jobs.push(() => make(path.join(out, `${k}-${i + 1}-45.jpg`), p, "4:5"));
+    jobs.push(() => make(path.join(out, `${k}-${i + 1}-916.jpg`), p,
+      "9:16"));
+  });
+}
+if (process.env.ONE) jobs.length = 1;
+let n = 0;
+await Promise.all(Array.from({ length: 4 }, async () => {
+  while (n < jobs.length) await jobs[n++]();
+}));

@@ -1,0 +1,8 @@
+ok  a figure worse than the best reference is not held below it: planted exit 1, removed exit 0
+ok  a dead stop does not lower the motion cap: planted exit 1, removed exit 0
+ok  a sideways overflow does not lower the phone: planted exit 1, removed exit 0
+ok  an unknown fact of ours is given the benefit of the doubt: planted exit 1, removed exit 0
+ok  a reference not judged is left unnamed: planted exit 1, removed exit 0
+ok  the verdict skips the live-aspect check: planted exit 1, removed exit 0
+ok  a gap no longer fails the verdict: planted exit 1, removed exit 0
+ok  a held file is copied without its hash checked: planted exit 1, removed exit 0

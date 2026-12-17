@@ -47,3 +47,8 @@ lab/w-motion-email-visual/compare/
 
 # Old rival shots, held by hash in the private references repo (4mg, 4nx)
 lab/w-visual-evidence/shots/
+lab/claude-w-social-templates/shots/side-*.jpg
+
+# Rival pictures of the app round (4mg, 4nx): held by hash in refs.sha256
+lab/w-app-visual-2/rivals/
+lab/w-app-visual-2/shots/

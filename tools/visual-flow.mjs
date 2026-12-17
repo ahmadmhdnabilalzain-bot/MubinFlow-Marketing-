@@ -89,6 +89,7 @@ import {
 import { judgementProblems } from './media-review.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
 import { readMark } from './lib/watermark.mjs';
+import { ensureReferences } from './lib/ensure-references.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems, nextStep,
   sourceShapeProblems,
@@ -246,8 +247,12 @@ async function send(file, picture, opts) {
     `(${marked ? 'preview' : 'original'})`);
 }
 
-async function main(argv) {
+export async function main(argv) {
   const [cmd, file, rec, ...rest] = argv;
+  if (!['init', 'paid', 'next'].includes(cmd)) {
+    await ensureReferences({ pack: ['creative-director'],
+      guidelines: true, evidence: true });
+  }
   const opts = {};
   const args = ['init', 'paid', 'next', 'council', ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;

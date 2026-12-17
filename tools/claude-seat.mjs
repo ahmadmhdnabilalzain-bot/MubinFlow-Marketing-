@@ -9,6 +9,7 @@
 import { spawnClaude } from "./lib/claude-spawn.mjs";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { ensureReferences } from "./lib/ensure-references.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
 /** What one call is held at against the cap, by model: about twice the
@@ -49,6 +50,8 @@ function claude(alias, system, task) {
 
 export async function main(argv) {
   const a = parse(argv);
+  await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
+    : [])] });
   const alias = aliasOf(a.model);
   const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
   const task = fs.readFileSync(a.task, "utf8");

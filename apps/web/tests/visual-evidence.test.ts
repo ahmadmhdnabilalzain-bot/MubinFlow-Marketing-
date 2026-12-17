@@ -1,5 +1,5 @@
 // The floor's pictures are read each time a gate asks (LEDGER 4nt); a
-// missing file means nothing is seen.
+// missing file is refused as a missing reference (LEDGER 4ny).
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -9,11 +9,13 @@ import {
 } from "../src/server/visual-evidence";
 
 describe("visual evidence at the edge", () => {
-  it("is empty when no file exists, so nothing passes", () => {
+  it("refuses when no file exists, so nothing passes", () => {
     const d = mkdtempSync(path.join(tmpdir(), "ve-"));
     try {
       expect(evidenceFile({}, d)).toBeNull();
-      expect(readEvidence(null)).toEqual({});
+      expect(() => readEvidence(null)).toThrow(/references missing/);
+      expect(() => readEvidence(path.join(d, "none.json")))
+        .toThrow(/references missing/);
     } finally { rmSync(d, { recursive: true, force: true }); }
   });
   it("reads the file again at each ask", () => {

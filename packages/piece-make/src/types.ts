@@ -4,6 +4,8 @@ import type { Comparison, Dimension, GateResult, Judge, PieceMeasures }
   from "@payroll/marketing-beat-gate";
 import type { CaptionWord } from "@payroll/marketing-delivery-profiles";
 import type { BrandInput } from "@payroll/marketing-motion-html";
+import type { MarketingSector, MarketingSlideCopy, MarketingSocialBrand }
+  from "@payroll/marketing-social-templates";
 import type { ShotLine } from "@payroll/marketing-spec-cost";
 
 /** AED micros, as the cost sheet counts them. */
@@ -54,6 +56,22 @@ export interface Seams {
   ocr?: Ocr;
 }
 
+/** Code-made social templates (LEDGER 4nt): when set, a picture,
+ * carousel or story is laid by a template family, not a text band. */
+export interface SocialRef {
+  sector: MarketingSector;
+  /** Stable key of the client: the same client keeps the same look. */
+  clientKey: string;
+  brand: MarketingSocialBrand;
+  /** A family id; without one the client's pick for the sector. */
+  family?: string;
+  /** Families other clients of the sector already have. */
+  taken?: string[];
+  /** Kicker, body, call to action and figure of each slide, by index;
+   * the headline of a slide is its beat's text. */
+  slides?: Partial<MarketingSlideCopy>[];
+}
+
 /** What a piece is made from, besides the spec and the sheet. */
 export interface Refs {
   /** Delivery profile id, e.g. `instagram.reel`. */
@@ -69,6 +87,7 @@ export interface Refs {
   work: string;
   /** Blender's Python, when not at the usual place. */
   blenderPython?: string;
+  social?: SocialRef;
 }
 
 export interface LogEntry { at: string; step: string; note: string }

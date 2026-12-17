@@ -99,6 +99,21 @@ export function pull(root, refDir, lists, tracks = gitTracks) {
   return res;
 }
 
+/** Copy one held file from the clone after its hash checks; returns the
+ * gap, or null when it is now on disk. Never writes a tracked path. */
+export function fetchOne(root, refDir, rel, hash, tracks = gitTracks) {
+  const from = path.join(refDir, rel);
+  if (!fs.existsSync(path.join(refDir, '.git'))) {
+    return `${rel}: held, and no references clone at ${refDir}`;
+  }
+  if (tracks(root, rel)) return `${rel}: tracked here; media never are`;
+  if (!fs.existsSync(from)) return `${rel}: held, not in the references clone`;
+  if (sha256(from) !== hash) return `${rel}: clone copy differs from its hash`;
+  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  fs.copyFileSync(from, path.join(root, rel));
+  return null;
+}
+
 /** Copy listed local files (all, or `only`) into the clone after a
  * hash check; the list itself goes too. Throws on any mismatch before
  * writing anything. Returns the repository paths written. */

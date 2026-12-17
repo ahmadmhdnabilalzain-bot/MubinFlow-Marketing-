@@ -11,6 +11,7 @@ import { probe } from "./ff";
 import { renderText, TEXT_BAND } from "./overlay";
 import { frameAt } from "./readback";
 import { made, Stop, type Ctx } from "./run";
+import { laidSocial } from "./social";
 import type { PieceMade } from "./types";
 
 const TEXT_S = 3;
@@ -34,8 +35,9 @@ async function laid(c: Ctx, src: string, text: string, i: number) {
   const ext = c.profile.container?.[0]?.toLowerCase() === "png"
     ? "png" : "jpg";
   const out = path.join(c.dir, `slide-${i + 1}.${ext}`);
-  const fit = `scale=${w}:${h}:force_original_aspect_ratio=increase,`
-    + `crop=${w}:${h},format=yuv420p`;
+  const cover = `scale=${w}:${h}:force_original_aspect_ratio=increase,`
+    + `crop=${w}:${h}`;
+  const fit = `${cover},format=yuv420p`;
   if (!text) {
     await ffmpeg(["-i", src, "-vf", fit, "-frames:v", "1", "-q:v", "2",
       out]);
@@ -48,10 +50,11 @@ async function laid(c: Ctx, src: string, text: string, i: number) {
   const y = Math.round(h * TEXT_BAND.y);
   const bh = Math.round(h * TEXT_BAND.h);
   await ffmpeg(["-i", src, "-i", png, "-filter_complex",
-    `[0:v]${fit},drawbox=x=0:y=${y}:w=iw:h=${bh}:color=black@`
-    + `${TEXT_BAND.alpha}:t=fill,format=yuv420p[b];[1:v]scale=${w}:${h}:`
-    + `force_original_aspect_ratio=increase,crop=${w}:${h},`
-    + `format=yuv420p[t];[b][t]blend=all_mode=screen[o]`, "-map", "[o]",
+    // Screened in RGB: a screen on the planes of a YUV picture lifts
+    // both chroma planes and casts the whole slide magenta.
+    `[0:v]${cover},drawbox=x=0:y=${y}:w=iw:h=${bh}:color=black@`
+    + `${TEXT_BAND.alpha}:t=fill,format=gbrp[b];[1:v]${cover},format=gbrp[t];`
+    + `[b][t]blend=all_mode=screen,format=yuv420p[o]`, "-map", "[o]",
   "-frames:v", "1", "-q:v", "2", out]);
   c.log.add("text", `slide ${i + 1}: "${text}" drawn by motion-html`);
   return out;
@@ -59,11 +62,14 @@ async function laid(c: Ctx, src: string, text: string, i: number) {
 
 export async function makeStills(c: Ctx): Promise<PieceMade> {
   const n = pictureCount(c.spec);
-  const files: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const raw = await slide(c, i);
-    const text = c.spec.beats[i]?.text ?? "";
-    files.push(await laid(c, raw, text, i));
+  let files: string[] = [];
+  const raws: string[] = [];
+  for (let i = 0; i < n; i++) raws.push(await slide(c, i));
+  if (c.refs.social) files = await laidSocial(c, raws);
+  else {
+    for (const [i, raw] of raws.entries()) {
+      files.push(await laid(c, raw, c.spec.beats[i]?.text ?? "", i));
+    }
   }
   for (const f of files) {
     const ck = await checkFile(f, c.profile);
@@ -82,13 +88,15 @@ export async function makeStills(c: Ctx): Promise<PieceMade> {
 }
 
 async function readStills(c: Ctx, files: string[]): Promise<void> {
-  const { isArabic, matched, need, readBand } = await import("./readback");
+  const { isArabic, matched, need, readBand, readWhole } =
+    await import("./readback");
   const { wordsOf } = await import("./ocr-local");
   for (const [i, f] of files.entries()) {
     const text = c.spec.beats[i]?.text;
     if (!text) continue;
     const want = wordsOf(text);
-    const got = await readBand(f, isArabic(text) ? "ar" : "en",
+    const read = c.refs.social ? readWhole : readBand;
+    const got = await read(f, isArabic(text) ? "ar" : "en",
       c.seams.ocr as NonNullable<typeof c.seams.ocr>, c.dir);
     const ok = matched(want, got) >= need(want.length,
       isArabic(text) ? "ar" : "en");

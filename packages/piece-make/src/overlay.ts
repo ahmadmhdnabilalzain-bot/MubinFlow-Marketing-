@@ -49,10 +49,12 @@ export async function screen(base: string, over: string, out: string,
   seconds: number, c: Canvas, band: Band): Promise<void> {
   const y = Math.round(c.height * band.y);
   const h = Math.round(c.height * band.h);
+  // Screened in RGB: a screen on the planes of a YUV picture lifts both
+  // chroma planes and casts the whole film magenta.
   const f = `[0:v]drawbox=x=0:y=${y}:w=iw:h=${h}:color=black@${band.alpha}`
-    + `:t=fill[b];[1:v]${fit(c)},tpad=stop_mode=clone:stop_duration=2,`
-    + `format=yuv420p[t];[b]format=yuv420p[bb];`
-    + `[bb][t]blend=all_mode=screen:shortest=1[o]`;
+    + `:t=fill,format=gbrp[b];[1:v]${fit(c)},tpad=stop_mode=clone:`
+    + `stop_duration=2,format=gbrp[t];`
+    + `[b][t]blend=all_mode=screen:shortest=1,format=yuv420p[o]`;
   await ffmpeg(["-i", base, "-i", over, "-filter_complex", f, "-map",
     "[o]", "-t", String(seconds), "-an", "-c:v", "libx264", "-preset",
     "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", out]);

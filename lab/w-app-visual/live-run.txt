@@ -1,0 +1,27 @@
+Live run, 2026-12-17 (for lead review; nothing here is a claim).
+Real tool: apps/web under `next dev` on a demo run folder made by
+scripts/make-demo-run.ts + add-pieces/add-figures/add-returned (a
+made-up bakery), signed in with the development sign-in as its owner.
+Pictures: lab/w-visual-audit/shoot-app.mjs, 30 pages (15 pages, phone
+and desktop, English and Arabic home), all HTTP 200.
+Before: lab/w-visual-audit/shots/.  After: lab/w-app-visual/after/.
+Side by side (before | after): rebuild with python3 lab/w-app-visual/compose.py (ignored folder, sha256 in side-by-side.sha256). No like-for-like app-screen reference was captured; none compared..
+Checks seen passing today: pnpm -r typecheck; check:a; gen:check;
+tools/check-lines.mjs; node --test tools/rules-u06.test.mjs (4ei);
+vitest apps/web, non-browser: 30 files, 261 tests.
+Planted faults (seen failing, removed, seen passing):
+ - `.toFixed(2)` added to a client component: client-numbers test
+   failed (1); removed, passed.
+ - count() set to six decimals: 8 client-numbers tests failed; undone,
+   63 passed.
+ - app/client/loading.tsx moved away: client-states test failed;
+   restored, passed.
+ - (found by the existing browser tests, then fixed) a language button
+   placed before the form button broke sign-up and unsubscribe
+   journeys; moved after the page in reading order.
+Browser tests (tests/e2e, journeys and signup): 11 of 16 pass. The 5
+that fail: questions page redirects to set-up by design (the test
+still expects a list), plan has no tiers in this demo run, invoice PDF
+route returns HTML here. None touches a file of this unit; not
+confirmed against a clean baseline.
+Cost: no paid calls. No sample pictures were made.

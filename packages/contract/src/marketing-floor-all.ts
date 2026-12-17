@@ -14,8 +14,9 @@ import {
   MarketingFloorScores, marketingFloorCompare,
 } from "./marketing-floor-verdict";
 import {
-  MarketingExtraAspect, marketingAspectCoverage, marketingAspectFalls,
-  marketingCategoryProblems, marketingPicturesOf,
+  MARKETING_LIVE_ASPECTS, MarketingExtraAspect, marketingAspectCoverage,
+  marketingAspectFalls, marketingAspectsOf, marketingCategoryProblems,
+  marketingPicturesOf,
   type MarketingPictures,
 } from "./marketing-floor-aspects";
 import floor from "../../../org/reference-floor.json";
@@ -115,6 +116,17 @@ const shape = {
     ours: Score, refs: z.record(z.string(), Score) })).default({}),
   aspectFalls: z.array(z.strictObject({ aspect: z.string(),
     ours: z.number(), floor: z.number() })).default([]),
+  /** Motion, interaction, speed and phone are judged from recordings,
+   * facts, figures and phone captures (LEDGER 4nt). `liveAbsent`: the
+   * evidence marks the aspect absent for every reference, with the
+   * reason, so ours needs no score. `liveGaps`: "<id>:<aspect>" (or
+   * "ours:<aspect>") that could not be judged (no recording held, no
+   * figures); any gap fails. `liveExcused`: the same, where the evidence marks
+   * that reference absent on the aspect, with a reason. */
+  liveAbsent: z.partialRecord(z.enum(MARKETING_LIVE_ASPECTS),
+    text(1, 200)).default({}),
+  liveGaps: z.array(text(1, 160)).max(300).default([]),
+  liveExcused: z.array(text(1, 160)).max(300).default([]),
   best: MarketingFloorScores,
   summary: z.strictObject({ ours: Summary, best: Summary }),
   oursOverall: z.number().min(0).max(10),
@@ -130,6 +142,31 @@ type Shape = z.infer<z.ZodObject<typeof shape>>;
 
 const same = (a: unknown, b: unknown) =>
   JSON.stringify(a) === JSON.stringify(b);
+
+/** Why a verdict skipped one of the four live aspects of its kind: ours
+ * or a reference has no score on one and it is neither a named gap
+ * ("ours:<aspect>", "<id>:<aspect>") nor excused by the evidence. Any
+ * named gap fails the verdict, so a skipped aspect is never a pass. */
+export function marketingVisualLiveProblems(v: Shape): string[] {
+  const out: string[] = [];
+  const listed = [...v.liveGaps, ...v.liveExcused];
+  for (const a of marketingAspectsOf(v.kind)) {
+    if (!(MARKETING_LIVE_ASPECTS as readonly string[]).includes(a)
+      || v.liveAbsent[a as keyof typeof v.liveAbsent] !== undefined) {
+      continue;
+    }
+    const k = a as keyof Shape["ours"];
+    if (v.ours[k] === null && !listed.includes(`ours:${a}`)) {
+      out.push(`${a} was skipped on ours`);
+    }
+    for (const r of v.references) {
+      if (r.scores[k] === null && !listed.includes(`${r.id}:${a}`)) {
+        out.push(`${a} was skipped on ${r.id}`);
+      }
+    }
+  }
+  return out;
+}
 
 /** Why a verdict's figures do not follow from its scores; []. */
 export function marketingVisualFigureProblems(v: Shape): string[] {
@@ -147,8 +184,11 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
   const af = marketingAspectFalls(v.aspects);
   if (!same(af, v.aspectFalls)) out.push("aspect falls are not what "
     + "falls short");
+  const live = marketingVisualLiveProblems(v);
+  out.push(...live);
   const pass = c.falls.length === 0 && af.length === 0
-    && v.notSeen.length === 0 && v.references.length > 0;
+    && v.notSeen.length === 0 && v.references.length > 0
+    && v.liveGaps.length === 0 && live.length === 0;
   if (v.outcome !== (pass ? "pass" : "fail")) out.push("the outcome does "
     + "not follow from the falls, the references not seen and the count "
     + "of references judged");

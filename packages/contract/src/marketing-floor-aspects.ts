@@ -24,6 +24,12 @@ export const MARKETING_ASPECT_POINT: Partial<Record<MarketingFloorAspect,
   menus: "navigation", interaction: "interaction", speed: "speed",
   phone: "phone" };
 
+/** The four a still picture cannot show: they are scored from a
+ * recording, probe facts, lab figures and phone captures (LEDGER 4nt). */
+export const MARKETING_LIVE_ASPECTS = ["motion", "interaction", "speed",
+  "phone"] as const;
+export type MarketingLiveAspect = typeof MARKETING_LIVE_ASPECTS[number];
+
 /** The aspects scored beside the ten points. */
 export const MARKETING_EXTRA_ASPECTS = MARKETING_FLOOR_ASPECTS.filter(
   (a) => MARKETING_ASPECT_POINT[a] === undefined);
