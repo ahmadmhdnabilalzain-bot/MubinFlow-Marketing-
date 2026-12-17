@@ -1,0 +1,68 @@
+== baseline (no change)
+# pass 10
+# fail 0
+
+== 1. remove one map record (4lz)
+    + actual - expected
+    + [
+    +   'no record: 4lz'
+    + ]
+# pass 9
+# fail 1
+
+== 2. add a debt id not in the ledger (9zz)
+    + actual - expected
+    + [
+    +   'debt 9zz: not in the ledger',
+    +   'debt has 175 ids, frozen at 174'
+    + ]
+# pass 9
+# fail 1
+
+== 3. add a debt id that is in the ledger (4cl, enforced): list grows
+    + actual - expected
+    + [
+    +   'debt has 175 ids, frozen at 174'
+    + ]
+# pass 9
+# fail 1
+
+== 4. past due date on one debt entry
+    + actual - expected
+    + [
+    +   'debt 1a: due 2026-12-16 passed'
+    + ]
+# pass 9
+# fail 1
+
+== 5. a rule dropped from the debt list while still text only
+    + actual - expected
+    + [
+    +   '4lc-4mx.json 4lh: not enforced, no debt'
+    + ]
+# pass 9
+# fail 1
+
+== 6. an enforced record loses its test evidence (4mr)
+    + actual - expected
+    + [
+    +   '4lc-4mx.json 4mr: enforced with no test file as evidence'
+    + ]
+# pass 9
+# fail 1
+
+== 7. a fact loses its why (3a)
+    + actual - expected
+    + [
+    +   '1a-4ck.json 3a: fact needs a one-line why'
+    + ]
+# pass 9
+# fail 1
+
+== 8. a new ledger entry with no record
+    + actual - expected
+    + [
+    +   'no record: 4my'
+    + ]
+# pass 9
+# fail 1

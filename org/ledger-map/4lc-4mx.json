@@ -1,0 +1,331 @@
+[
+  {
+    "id": "4lc",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs",
+      "CLAUDE.md"
+    ],
+    "fix": "map and debt are tested; add a test that no brief skips the flow"
+  },
+  {
+    "id": "4ld",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/contract/tests/marketing-art-website-concept.test.ts",
+      "packages/marketing/tests/marketing/services/lesson-concept.test.ts"
+    ],
+    "fix": "test the owner-go gate for our site and the director-final gate"
+  },
+  {
+    "id": "4le",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/flow-gates.test.mjs",
+      "tools/lifecycle-order.test.mjs"
+    ],
+    "fix": "test that no gate scripts what an agent says or asks"
+  },
+  {
+    "id": "4lf",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/runtime-models.test.mjs"
+    ],
+    "fix": "assert account-manager and client-onboarding run the top model"
+  },
+  {
+    "id": "4lh",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "a check that blocks Zernio and Meta spend before phase 4"
+  },
+  {
+    "id": "4li",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "a usage-gateway test of the 3 USD cap and the owner-go gate"
+  },
+  {
+    "id": "4lj",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/concept-breadth.test.mjs",
+      "packages/contract/tests/marketing-art-website-concept.test.ts"
+    ],
+    "fix": "test a concept is a whole-page design, not a hero scene"
+  },
+  {
+    "id": "4lk",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/concept-bench.test.mjs",
+      "tools/concept-breadth.test.mjs"
+    ],
+    "fix": "bench test that concepts beat a plain chat draft"
+  },
+  {
+    "id": "4ll",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/website-flow.test.mjs",
+      "tools/concept-breadth.test.mjs"
+    ],
+    "fix": "test the order: concepts before creative direction is signed"
+  },
+  {
+    "id": "4lm",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/visual-flow-intake.test.mjs",
+      "tools/order-wiring.test.mjs",
+      "tools/council-flow.test.mjs"
+    ],
+    "fix": "one end-to-end order test covering every step of both cases"
+  },
+  {
+    "id": "4ln",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/flow-map.test.mjs",
+      "tools/flow-rows.test.mjs"
+    ],
+    "fix": "live run proving each agent on the path reads its own pack"
+  },
+  {
+    "id": "4lp",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/website-guide-roles.test.mjs",
+      "tools/build-agents.test.mjs"
+    ],
+    "fix": "assert every council member lists the shared website pack"
+  },
+  {
+    "id": "4lq",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/runner/tests/intake-agents.test.ts",
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+    ],
+    "fix": "test no scripted question list exists in intake code"
+  },
+  {
+    "id": "4lr",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "lead conduct: a wrapper that logs branch deletes with a reason"
+  },
+  {
+    "id": "4ls",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+    ],
+    "fix": "test the upgrade and new question sets differ"
+  },
+  {
+    "id": "4lu",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/brand-source.test.mjs",
+      "packages/engine/tests/marketing/gates-brand-source.test.ts"
+    ],
+    "fix": "test an existing brand is never changed by any step"
+  },
+  {
+    "id": "4lv",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/flow-map.test.mjs",
+      "tools/flow-rows.test.mjs"
+    ],
+    "fix": "test every chart requirement names a file that holds it"
+  },
+  {
+    "id": "4lw",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "test that no per-website budget field exists in code"
+  },
+  {
+    "id": "4lx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/flow-map.test.mjs",
+      "tools/flow-rows.test.mjs"
+    ],
+    "fix": "test the chart shows each branch of both splits"
+  },
+  {
+    "id": "4ly",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/runtime-models.test.mjs",
+      "tools/usage.test.mjs"
+    ],
+    "fix": "assert the creative director runs the strongest Gemini model"
+  },
+  {
+    "id": "4lz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+    ],
+    "fix": "test no requirement is recorded before has-a-website"
+  },
+  {
+    "id": "4lz-a",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/marketing/tests/marketing/services/intake-chat.test.ts"
+    ],
+    "fix": "test an upgrade asks for the original logo file"
+  },
+  {
+    "id": "4ma",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "test that agent prompts use the cache and batch paths"
+  },
+  {
+    "id": "4mb",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/domain-connect.test.mjs",
+      "packages/domain-connect/tests/site-rule.test.ts"
+    ],
+    "fix": "test the one-link flow end to end for each registrar"
+  },
+  {
+    "id": "4mc",
+    "class": "superseded",
+    "grade": "n/a",
+    "evidence": [],
+    "supersededBy": "4md",
+    "why": "One-off USD 2 raise; 4md lifted the caps"
+  },
+  {
+    "id": "4md",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/usage.test.mjs"
+    ],
+    "fix": "test every paid call is metered; no cap is the owner rule"
+  },
+  {
+    "id": "4mf",
+    "class": "rule",
+    "grade": "text only",
+    "evidence": [],
+    "fix": "test invoices and checkout carry the one legal name"
+  },
+  {
+    "id": "4mh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/floor-added.test.mjs"
+    ],
+    "fix": "test three added sites per missing sector pass the floor gate"
+  },
+  {
+    "id": "4mi",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/floor-added.test.mjs",
+      "packages/contract/tests/marketing-floor.test.ts"
+    ],
+    "fix": "test all ten floor points are used by studies and the gate"
+  },
+  {
+    "id": "4mm",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "packages/runner/tests/floor-seats.test.ts"
+    ],
+    "fix": "test no price changes until measured costs are recorded"
+  },
+  {
+    "id": "4mr",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/council-gate.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4ms",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/council-gate.test.mjs"
+    ],
+    "fix": "None needed"
+  },
+  {
+    "id": "4mt",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by w-no-reskin"
+  },
+  {
+    "id": "4mu",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by the floor-run unit"
+  },
+  {
+    "id": "4mv",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a business budget the lead manages, not a code rule (4mv)"
+  },
+  {
+    "id": "4mw",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by the floor-gate unit"
+  },
+  {
+    "id": "4mx",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "fix": "None needed"
+  }
+]

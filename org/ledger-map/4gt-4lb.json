@@ -56,6 +56,7 @@
     "id": "4gy",
     "class": "fact",
     "grade": "n/a",
+    "why": "Overnight instruction for one night, over",
     "evidence": [
       "CLAUDE.md"
     ],
@@ -65,6 +66,7 @@
     "id": "4gz",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off hand-over to another account, done",
     "evidence": [],
     "fix": "None"
   },
@@ -72,6 +74,7 @@
     "id": "4ha",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off decision on where exam 3 starts, done",
     "evidence": [],
     "fix": "None"
   },
@@ -91,6 +94,7 @@
     "id": "4hc",
     "class": "fact",
     "grade": "n/a",
+    "why": "Finish-all instruction for exam 3, done",
     "evidence": [],
     "fix": "None"
   },
@@ -98,6 +102,7 @@
     "id": "4hd",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -136,6 +141,7 @@
     "id": "4hh",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -164,6 +170,7 @@
     "id": "4hk",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -290,6 +297,7 @@
     "id": "4hx",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -297,6 +305,7 @@
     "id": "4hy",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -314,6 +323,7 @@
     "id": "4ia",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -338,6 +348,7 @@
     "id": "4id",
     "class": "fact",
     "grade": "n/a",
+    "why": "Replaced by the later web-developer role entries",
     "evidence": [],
     "fix": "None"
   },
@@ -345,6 +356,7 @@
     "id": "4ie",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -357,13 +369,14 @@
       "packages/site-check/tests/never.test.ts",
       "lab/gaps/U24/proofs.md",
       "docs/briefs/site-v3-client/palette.css",
-      "never.test.ts: fails a colour outside palette.css (4if)"
+      "packages/site-check/tests/never.test.ts"
     ]
   },
   {
     "id": "4ig",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -393,6 +406,7 @@
     "id": "4ij",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -514,6 +528,7 @@
     "id": "4iu",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -544,7 +559,7 @@
       "packages/site-check/tests/never.test.ts",
       "lab/gaps/U24/proofs.md",
       "docs/briefs/site-v3-client/palette.css",
-      "never.test.ts: fails three-column grids and card grids (L1, 4ix)"
+      "packages/site-check/tests/never.test.ts"
     ]
   },
   {
@@ -556,7 +571,7 @@
       "packages/site-check/tests/never.test.ts",
       "lab/gaps/U24/proofs.md",
       "docs/briefs/site-v3-client/palette.css",
-      "never.test.ts: fails SVG-only imagery (I1, 4iy)"
+      "packages/site-check/tests/never.test.ts"
     ]
   },
   {
@@ -589,13 +604,14 @@
       "packages/site-check/tests/never.test.ts",
       "lab/gaps/U24/proofs.md",
       "docs/briefs/site-v3-client/palette.css",
-      "never.test.ts: fails mock browsers and pill buttons (4jb)"
+      "packages/site-check/tests/never.test.ts"
     ]
   },
   {
     "id": "4jc",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval to spend on a GPU upgrade, used",
     "evidence": [],
     "fix": "None"
   },
@@ -623,6 +639,7 @@
     "id": "4jf",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval of GPU storage, used",
     "evidence": [],
     "fix": "None"
   },
@@ -647,7 +664,7 @@
       "packages/site-check/tests/never.test.ts",
       "lab/gaps/U24/proofs.md",
       "docs/briefs/site-v3-client/palette.css",
-      "never.test.ts: fails Learn more and Click here, both languages (4jh)"
+      "packages/site-check/tests/never.test.ts"
     ]
   },
   {
@@ -673,6 +690,7 @@
     "id": "4jk",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the 4lc audit; later entries govern",
     "evidence": [],
     "fix": "None"
   },
@@ -680,6 +698,7 @@
     "id": "4jl",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off hand-over to another account, done",
     "evidence": [],
     "fix": "None"
   },
@@ -687,6 +706,7 @@
     "id": "4jm",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -704,6 +724,7 @@
     "id": "4jo",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -711,6 +732,7 @@
     "id": "4jp",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -735,6 +757,7 @@
     "id": "4js",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -742,6 +765,7 @@
     "id": "4jt",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval to build video tools, built",
     "evidence": [
       "packages/edit/src/deinterlace.ts",
       "packages/edit/src/dead-air.ts"
@@ -752,6 +776,7 @@
     "id": "4ju",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval to build three ideas, built",
     "evidence": [
       "docs/briefs/w-shot-recipes.md"
     ],
@@ -761,6 +786,7 @@
     "id": "4jv",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval to build three ideas, built",
     "evidence": [
       "docs/briefs/w-sound-packs.md"
     ],
@@ -782,6 +808,7 @@
     "id": "4jx",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -828,6 +855,7 @@
     "id": "4kb",
     "class": "fact",
     "grade": "n/a",
+    "why": "Replaced: site-v3 was retired by 4ks",
     "evidence": [],
     "fix": "None"
   },
@@ -848,6 +876,7 @@
     "id": "4kd",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -913,6 +942,7 @@
     "id": "4kj",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval of copy changes, applied",
     "evidence": [],
     "fix": "None"
   },
@@ -920,6 +950,7 @@
     "id": "4kk",
     "class": "fact",
     "grade": "n/a",
+    "why": "One-off approval of picture calls, spent",
     "evidence": [],
     "fix": "None"
   },
@@ -949,6 +980,7 @@
     "id": "4kn",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -956,6 +988,7 @@
     "id": "4ko",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
@@ -983,6 +1016,7 @@
     "id": "4kr",
     "class": "fact",
     "grade": "n/a",
+    "why": "Record of a prepay topped up and spent against",
     "evidence": [],
     "fix": "None"
   },
@@ -990,6 +1024,7 @@
     "id": "4ks",
     "class": "fact",
     "grade": "n/a",
+    "why": "Records a retired design; nothing left to test",
     "evidence": [],
     "fix": "None"
   },
@@ -997,6 +1032,7 @@
     "id": "4kt",
     "class": "superseded",
     "grade": "n/a",
+    "why": "Marked superseded in the audit; 4ks retired site-v3",
     "evidence": [],
     "fix": "None"
   },
