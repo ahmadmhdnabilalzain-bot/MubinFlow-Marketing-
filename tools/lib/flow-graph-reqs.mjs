@@ -67,6 +67,12 @@ export const GREQS = [
     'compares ours with the sector\'s floor sites, blind, on the named ' +
     'points', probes: [fn(`${MK}floor-judge.ts`, 'marketingFloorJudge',
     `${MT}floor-judge.test.ts`)] },
+  { id: 'no-reskin', ledger: '4mt', text: 'a picture or page that ' +
+    'is a floor site re-skinned goes back: the judge names it and a ' +
+    'free layout fingerprint compares every floor site first',
+  probes: [fn(`${MK}floor-reskin.ts`, 'marketingFloorReskins',
+    `${MT}floor-reskin.test.ts`), fn('tools/lib/reskin-check.mjs',
+    'layoutCheck', 'tools/layout-fingerprint.test.mjs')] },
   { id: 'floor-pics', ledger: '4mg', text: 'no concept picture reaches ' +
     'the client or is signed without a floor pass', probes: [fn(
     'tools/lib/floor-gate.mjs', 'floorSendProblems',

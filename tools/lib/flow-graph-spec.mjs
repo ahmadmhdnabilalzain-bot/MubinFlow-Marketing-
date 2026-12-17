@@ -53,7 +53,7 @@ export const NODES = [
   d('premium', 'Director: premium?', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-loop'] }),
   d('floor1', 'Floor gate: ours at least equal?', { seats: true,
-    reqs: ['floor-judge', 'floor-pics'] }),
+    reqs: ['floor-judge', 'floor-pics', 'no-reskin'] }),
   n('shortlist', 'Shortlist to the client', { agents: [PICTURE_APPROVER],
     reqs: ['pictures-director'] }),
   n('pick', 'Client picks one', { agents: [PICTURE_APPROVER],
@@ -90,7 +90,7 @@ export const NODES = [
   n('corder', 'Change order: quote, client pays, then the round', {
     col: 1, makers: ['website-build'], reqs: ['change-order'] }),
   d('floor2', 'Floor gate on the built page', { seats: true,
-    reqs: ['floor-judge', 'floor-built'] }),
+    reqs: ['floor-judge', 'floor-built', 'no-reskin'] }),
   n('adjust', 'Adjustment through the chat', { beside: 'changes',
     makers: ['website-build'], step: 'adjustments',
     reqs: ['adjust-record', 'adjust-chat'] }),

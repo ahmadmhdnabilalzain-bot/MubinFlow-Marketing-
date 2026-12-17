@@ -27,10 +27,13 @@ function judgeOf(table: Table, seen: { names: string[]; task: string }[] = [],
   return async ({ task, files }) => {
     seen.push({ names: files.map((f) => f.name), task });
     const out: Record<string, unknown> = {};
+    const reskin: Record<string, unknown> = {};
     for (const f of files) {
       const who = new TextDecoder().decode(f.bytes);
       out[f.name[0] as string] = { ...(table[who] ?? at(5)), ...extra };
+      if (who !== "ours") reskin[f.name[0] as string] = { yes: false };
     }
+    out["reskin"] = reskin;
     return { text: JSON.stringify(out), costUsd: 0.25,
       model: "gemini-test" };
   };

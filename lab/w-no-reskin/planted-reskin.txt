@@ -1,0 +1,18 @@
+# planted re-skin of one floor capture (colours, words, logo, pictures swapped)
+threshold 0.76; BACK
+  1.0000 https://linear.app (header 1/1, hero 2/2, text 3/3, split 4/4, split 5/5, text 6/6, split 7/7, split 8/8)
+  0.6038 https://arcteryx.com (header 1/1, hero 2/2, split 5/3, split 8/5, text 9/6, footer 11/7)
+  0.5225 https://dust.tt (hero 2/1, split 4/3, text 6/5, text 9/7, footer 11/11)
+exit code 3
+# planted re-skin of one floor capture (colours, words, logo, pictures swapped)
+threshold 0.76; BACK
+  1.0000 https://glean.com (header 1/1, hero 2/2, text 3/3, split 4/4, text 5/5, split 6/6, split 7/7, text 8/8)
+  0.4802 https://dust.tt (split 4/3, text 5/5, split 6/6, text 8/7, form 13/10)
+  0.4777 https://decagon.ai (split 6/3, list 9/6, list 11/9, form 13/11)
+exit code 3
+# planted re-skin of one floor capture (colours, words, logo, pictures swapped)
+threshold 0.76; BACK
+  1.0000 https://ouraring.com (hero 1/1, grid 2/2, media 3/3, grid 4/4, split 5/5, split 6/6, text 7/7, footer 8/8)
+  0.6125 https://nothing.tech (hero 1/1, media 3/3, grid 4/4, text 7/10, footer 8/12)
+  0.6053 https://eng.polene-paris.com (hero 1/1, grid 2/5, media 3/6, grid 4/7, split 5/8, text 7/9, footer 8/11)
+exit code 3

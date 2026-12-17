@@ -4,6 +4,7 @@
 import {
   MarketingCouncilConceptBody, MarketingCouncilNote,
   marketingData, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_DRAFTS_MAX,
+  MARKETING_FLOOR_NO_RESKIN,
   MARKETING_COUNCIL_DRAFTS_MIN, MARKETING_COUNCIL_PICKS,
   type MarketingCouncilConceptBody as Body, type MarketingCouncilInput,
   type MarketingCouncilNote as Note, type MarketingCouncilDraft,
@@ -87,8 +88,8 @@ export function floorText(i: MarketingCouncilInput): string {
     + "pictures are judged on the points a picture shows; built pages on "
     + "all ten. The notes below say what each floor site does on them: "
     + "they shape concept, design and build before the judge sees them.",
-  "floor sites (study their technique, never copy their brand, words or "
-    + "pictures):",
+  `floor sites (${MARKETING_FLOOR_NO_RESKIN} Never copy their brand, `
+    + "words or pictures either):",
   ...f.sites.map((s) => `- ${s.name} ${s.url}`),
   f.criteria.status === "pending"
     ? "criteria: pending; the study files are not written yet."

@@ -8,6 +8,9 @@
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
 import {
+  marketingFloorReskinAsk, marketingFloorReskins,
+} from "./floor-reskin";
+import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_JUDGED,
   MARKETING_FLOOR_PICTURE_POINTS,
   MARKETING_FLOOR_SITES, MARKETING_FLOOR_SITES_SHOWN, MarketingFloorVerdict,
@@ -120,8 +123,17 @@ export function marketingFloorTask(order: Entry[], kind: string,
     + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `
     + "only what you see. Reply with one JSON object only: "
     + `{"A": {${form}}, ...} for every letter.`,
-  ...marketingFloorGuidelineAsk(order, guidelines)].join("\n");
+  ...marketingFloorGuidelineAsk(order, guidelines),
+  ...marketingFloorReskinAsk(oursLetter(order),
+    floorSites(order).map((f) => f.letter))]
+    .join("\n");
 }
+
+const oursLetter = (order: Entry[]) => LABELS[order.findIndex((e) =>
+  e.who === "ours")] as string;
+/** Each floor site shown, with the letter it was shown under. */
+const floorSites = (order: Entry[]) => order.flatMap((e, i) =>
+  e.who === "ours" ? [] : [{ letter: LABELS[i] as string, url: e.who }]);
 
 /** The extra question: each guideline, for the one that is ours. */
 function marketingFloorGuidelineAsk(order: Entry[],
@@ -175,6 +187,28 @@ function missing(ours: MarketingFloorScores, still: boolean): string[] {
   return need.filter((c) => ours[c] === null);
 }
 
+/** One judge call, read. An answer that slips in shape (a score, a
+ * guideline mark or a re-skin answer missing or wrong) is asked again
+ * once, with the same pictures: the judgement's one slip, as the repair
+ * turn of LEDGER 4mq; a second slip stops it. Both calls are paid. */
+async function askAndRead(d: MarketingFloorJudgeDeps, order: Entry[],
+  task: string, want: { id: string }[]) {
+  const files = blindFiles(order);
+  const read = (t: string) => ({ j: marketingFloorParse(t),
+    marks: marketingFloorMarks(t, want),
+    reskin: marketingFloorReskins(t, floorSites(order)) });
+  const r = await d.judge({ task, files });
+  try { return { ...read(r.text), r }; } catch (e) {
+    const again = await d.judge({ files, task: `${task}\n\nYour last `
+      + "answer broke the shape asked for: "
+      + `${String((e as Error).message).slice(0, 500)}\nYOUR ANSWER:\n`
+      + `${r.text.slice(0, 20_000)}\nAnswer again with the whole `
+      + "corrected JSON object, nothing else." });
+    return { ...read(again.text), r: { ...again,
+      costUsd: r.costUsd + again.costUsd } };
+  }
+}
+
 /** Judges ours beside three floor sites and returns the verdict. */
 export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   i: MarketingFloorJudgeInput): Promise<MarketingFloorVerdict> {
@@ -182,10 +216,8 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },
     ...caps]);
   const want = i.guidelines ?? [];
-  const r = await d.judge({ task: marketingFloorTask(order, i.kind, want),
-    files: blindFiles(order) });
-  const j = marketingFloorParse(r.text);
-  const marks = marketingFloorMarks(r.text, want);
+  const { j, marks, reskin, r } = await askAndRead(d, order,
+    marketingFloorTask(order, i.kind, want), want);
   const still = i.kind === "pictures";
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
@@ -204,11 +236,11 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: r.model, costUsd: r.costUsd, guidelines: marks,
+    judge: r.model, costUsd: r.costUsd, guidelines: marks, reskin,
     shown: order.map((e) => e.who), ours, floor, ...c,
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome: marketingFloorOutcome(c.falls, i.round,
-      marks.filter((g) => !g.met).length), at: d.now() });
+      marks.filter((g) => !g.met).length, reskin.length), at: d.now() });
 }
 
 /** The judge's mark on each guideline: every id, once; throws when one

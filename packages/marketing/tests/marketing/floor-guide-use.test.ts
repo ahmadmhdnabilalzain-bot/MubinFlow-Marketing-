@@ -36,6 +36,8 @@ const judge = (met: (id: string) => boolean | undefined) =>
     files: { name: string; bytes: Uint8Array }[] }) => {
     const out: Record<string, unknown> = {};
     for (const f of files) out[f.name[0] as string] = at(7);
+    out["reskin"] = Object.fromEntries(["A", "B", "C", "D"].filter((l) =>
+      files.some((f) => f.name[0] === l)).map((l) => [l, { yes: false }]));
     const ids = [...task.matchAll(/^- (\S+): /gm)].map((m) => m[1] as string);
     out["guidelines"] = Object.fromEntries(ids.flatMap((id) =>
       met(id) === undefined ? [] : [[id, { met: met(id), note: "seen" }]]));

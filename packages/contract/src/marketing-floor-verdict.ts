@@ -96,10 +96,11 @@ export function marketingFloorCompare(ours: MarketingFloorScores,
 /** What the verdict says to do (a guideline not met counts like a fall
  * short, LEDGER 4mj): pass, send the work back to its maker
  * (a picture to the generation step, a page to the make step), or hold
- * it for the operator once the returns are used. */
+ * it for the operator once the returns are used. A re-skin of a floor
+ * site (LEDGER 4mt) sends it back whatever the scores say. */
 export function marketingFloorOutcome(falls: unknown[], round: number,
-  unmet = 0): "pass" | "back" | "held" {
-  if (falls.length + unmet === 0) return "pass";
+  unmet = 0, reskins = 0): "pass" | "back" | "held" {
+  if (falls.length + unmet + reskins === 0) return "pass";
   return round < MARKETING_FLOOR_ROUNDS_MAX ? "back" : "held";
 }
 
@@ -133,6 +134,13 @@ const shape = {
    * like a low score: the outcome follows from the falls and these. */
   guidelines: z.array(z.strictObject({ id: text(1, 40), met: z.boolean(),
     note: text(1, 300).optional() })).max(60),
+  /** The floor sites ours re-skins (LEDGER 4mt): the judge's "yes" on
+   * a site shown, or the layout fingerprint's match with any floor
+   * site. Any one sends the work back whatever the scores; the reason
+   * goes to the makers. */
+  reskin: z.array(z.strictObject({ url: Url,
+    by: z.enum(["judge", "layout"]), reason: text(1, 300) })).max(60)
+    .default([]),
   /** What the judge was not given (a film too large to send). */
   notes: z.array(text(1, 300)).max(12),
   outcome: z.enum(["pass", "back", "held"]),
@@ -153,9 +161,14 @@ export function marketingFloorFigureProblems(v: Shape): string[] {
   if (!same(c.skipped, v.skipped)) out.push("skipped is not what was "
     + "not judged");
   const unmet = v.guidelines.filter((g) => !g.met).length;
-  if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet)) {
+  if (v.outcome !== marketingFloorOutcome(c.falls, v.round, unmet,
+    v.reskin.length)) {
     out.push("the outcome does not follow from the falls, the guidelines "
-      + "not met and the round");
+      + "not met, the re-skins and the round");
+  }
+  if (judged(v.ours).length === 0 && v.reskin.length === 0) {
+    out.push("ours was not judged on any point and no re-skin sends it "
+      + "back");
   }
   if (new Set(v.guidelines.map((g) => g.id)).size !== v.guidelines.length) {
     out.push("a guideline is listed twice");

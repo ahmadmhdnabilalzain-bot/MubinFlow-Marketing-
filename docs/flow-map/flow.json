@@ -3859,6 +3859,35 @@
                 "problems": []
               }
             ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
+                "problems": []
+              }
+            ]
           }
         ]
       },
@@ -4904,6 +4933,35 @@
                   "packages/marketing/tests/marketing/",
                   "floor-gate.test.ts"
                 ],
+                "problems": []
+              }
+            ]
+          },
+          {
+            "id": "no-reskin",
+            "ledger": "4mt",
+            "text": [
+              "a picture or page that is a floor site",
+              "re-skinned goes back: the judge names it and a",
+              "free layout fingerprint compares every floor",
+              "site first"
+            ],
+            "proven": true,
+            "probes": [
+              {
+                "label": [
+                  "packages/marketing/src/marketing/services/",
+                  "floor-reskin.ts marketingFloorReskins"
+                ],
+                "test": [
+                  "packages/marketing/tests/marketing/",
+                  "floor-reskin.test.ts"
+                ],
+                "problems": []
+              },
+              {
+                "label": "tools/lib/reskin-check.mjs layoutCheck",
+                "test": "tools/layout-fingerprint.test.mjs",
                 "problems": []
               }
             ]

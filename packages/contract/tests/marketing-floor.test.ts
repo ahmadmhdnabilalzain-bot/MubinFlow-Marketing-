@@ -4,7 +4,7 @@ import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SECTORS,
   MARKETING_FLOOR_SITES, MarketingFloorVerdict, type MarketingFloorScores,
   marketingFloorCompare, marketingFloorFileOf, marketingFloorFor,
-  marketingFloorSectorOf, marketingFloorSpeed,
+  marketingFloorOutcome, marketingFloorSectorOf, marketingFloorSpeed,
 } from "../src";
 
 // The 47 addresses of LEDGER 4mg. Dropping or changing one fails here.
@@ -88,5 +88,11 @@ describe("the verdict's figures", () => {
   it("refuses a page verdict whose subject is not a version", () => {
     const r = MarketingFloorVerdict.safeParse({ subject: "home" });
     expect(r.success).toBe(false);
+  });
+  it("sends a re-skin back whatever the scores, then holds it "
+    + "(LEDGER 4mt)", () => {
+    expect(marketingFloorOutcome([], 1, 0, 0)).toBe("pass");
+    expect(marketingFloorOutcome([], 1, 0, 1)).toBe("back");
+    expect(marketingFloorOutcome([], 3, 0, 1)).toBe("held");
   });
 });

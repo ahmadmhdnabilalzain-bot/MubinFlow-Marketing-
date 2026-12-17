@@ -1,0 +1,27 @@
+[
+  {
+    "id": "4mt",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/src/marketing/services/floor-reskin.ts",
+      "packages/marketing/src/marketing/services/floor-judge.ts",
+      "packages/marketing/tests/marketing/floor-reskin.test.ts",
+      "packages/contract/src/marketing-floor-verdict.ts",
+      "packages/contract/src/marketing-floor.ts",
+      "packages/contract/tests/marketing-floor.test.ts",
+      "tools/lib/layout-fingerprint.mjs",
+      "tools/lib/reskin-check.mjs",
+      "tools/lib/floor-layout-gate.mjs",
+      "tools/floor-gate.mjs",
+      "tools/layout-fingerprint.mjs",
+      "tools/layout-fingerprint.test.mjs",
+      "org/layout-fingerprint-calibration.json",
+      "org/floor-fingerprints.json",
+      "lab/w-no-reskin/calibration.txt",
+      "lab/w-no-reskin/ours-site-v2.txt",
+      "lab/w-no-reskin/planted-reskin.txt"
+    ],
+    "fix": "The lead runs the paid judge on a real concept and page"
+  }
+]

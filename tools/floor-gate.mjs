@@ -20,6 +20,7 @@ import { fileURLToPath } from 'node:url';
 import {
   captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
 } from './lib/floor-run.mjs';
+import { layoutGate } from './lib/floor-layout-gate.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,15 +46,19 @@ export function parseArgs(argv) {
   return a;
 }
 
+/** Ours as the judge is given it, and the capture folder of a page. */
 async function oursOf(a, tmp, cap) {
   if (a.kind === 'pictures') {
     if (a.ours.length === 0) throw new Error('--ours names the pictures');
-    return stillFiles(a.ours);
+    return { ours: stillFiles(a.ours) };
   }
-  if (a['ours-dir']) return captureFiles(a['ours-dir']);
+  if (a['ours-dir']) {
+    return { ours: captureFiles(a['ours-dir']), dir: a['ours-dir'] };
+  }
   if (!a['ours-url']) throw new Error('a page needs --ours-url or '
     + '--ours-dir');
-  return cap(a['ours-url'], path.join(tmp, 'ours'), true);
+  const dir = path.join(tmp, 'ours');
+  return { ours: await cap(a['ours-url'], dir, true), dir };
 }
 
 /** Captures a page into `out`, with a film, and reads it. */
@@ -63,6 +68,20 @@ async function capturePage(url, out, local) {
     ...(local ? { allowLocal: true } : {}) });
   if (!r.ok) throw new Error(`capture of ${url}: ${r.status}: ${r.why}`);
   return captureFiles(out);
+}
+
+/** Writes the verdict and says what it is; exit code 3 unless it passed. */
+function finish(a, v) {
+  fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
+  console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
+    + `${v.outcome}; ours ${v.oursOverall}, floor median ${v.median}; `
+    + `cost USD ${v.costUsd}`);
+  for (const f of v.falls) {
+    console.log(`  falls short: ${f.criterion} ${f.ours} < ${f.floor}`);
+  }
+  for (const r of v.reskin) console.log(`  re-skin (${r.by}): ${r.url}: `
+    + r.reason);
+  if (v.outcome !== 'pass') process.exitCode = 3;
 }
 
 async function main(argv) {
@@ -78,10 +97,20 @@ async function main(argv) {
   const seat = seatModel();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-gate-'));
   try {
-    const ours = await oursOf(a, tmp, capturePage);
+    const { ours, dir } = await oursOf(a, tmp, capturePage);
+    const round = Number(a.round ?? 1);
+    const now = () => new Date().toISOString();
+    if (dir) {
+      // LEDGER 4mt: the free layout check comes before any paid call.
+      const g = layoutGate(m.marketingFloorLayoutVerdict, { dir, root,
+        job: a.job, kind: a.kind, subject: a.subject, round,
+        sector: a.sector, now });
+      if (g.verdict) return finish(a, g.verdict);
+      ours.notes = [...(ours.notes ?? []), g.note];
+    }
     let n = 0;
     const d = { shuffle: shuffler(a.seed === undefined ? undefined
-      : Number(a.seed)), now: () => new Date().toISOString(),
+      : Number(a.seed)), now,
     capture: (url) => capturePage(url, path.join(tmp, `site-${n++}`)),
     judge: async ({ task, files }) => {
       const r = await withUsage({ job: a.job, step: 'floor-gate',
@@ -93,18 +122,11 @@ async function main(argv) {
     } };
     d.judge = checkedSeat(d.judge, seat);
     const v = await m.marketingFloorJudge(d, { job: a.job, kind: a.kind,
-      subject: a.subject, round: Number(a.round ?? 1),
+      subject: a.subject, round,
       sector: a.sector, ours, guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });
-    fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
-    console.log(`floor gate ${a.kind} ${a.subject} round ${v.round}: `
-      + `${v.outcome}; ours ${v.oursOverall}, floor median ${v.median}; `
-      + `cost USD ${v.costUsd}`);
-    for (const f of v.falls) {
-      console.log(`  falls short: ${f.criterion} ${f.ours} < ${f.floor}`);
-    }
-    if (v.outcome !== 'pass') process.exitCode = 3;
+    finish(a, v);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 

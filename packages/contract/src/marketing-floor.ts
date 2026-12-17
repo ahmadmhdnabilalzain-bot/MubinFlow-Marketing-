@@ -72,6 +72,15 @@ export const MARKETING_FLOOR_SITES: readonly MarketingFloorSite[] = [
     "awwwards.com/sites/susie-jay-a-journey-of-love"),
 ];
 
+/** What every maker that is handed the floor sites is told (LEDGER 4mt):
+ * the sites teach principles and are never a template. Said once, here;
+ * the floor gate sends back any work that breaks it. */
+export const MARKETING_FLOOR_NO_RESKIN = "Learn the principles these "
+  + "sites teach (type, rhythm, hierarchy, motion, clarity, speed) and "
+  + "never reproduce a reference's layout: its section order, grid or "
+  + "composition kept with only colours, logo and words swapped is a "
+  + "re-skin, and the floor gate sends it back however good it looks.";
+
 /** Words in a business's own description, by floor sector. */
 const WORDS: Record<MarketingFloorSector, string> = {
   law: "law legal lawyer solicitor advocate litigation notary",

@@ -26,8 +26,9 @@ export function verdictOf(o: { job: string; kind?: "pictures" | "page";
   const floor = SITES.map((url) => ({ url, scores: row(6) }));
   const c = marketingFloorCompare(ours, floor.map((f) => f.scores));
   return { jobNumber: o.job, kind, subject: o.subject, round,
-    sector: "software", judge: "gemini-test", costUsd: 0.1, guidelines: [],
-    shown: ["ours", ...SITES], ours, floor, ...c, notes: [],
+    sector: "software", judge: "gemini-test", costUsd: 0.1,
+    guidelines: [], reskin: [], shown: ["ours", ...SITES], ours, floor,
+    ...c, notes: [],
     outcome: marketingFloorOutcome(c.falls, round),
     at: o.at ?? "2026-12-17T09:00:00.000Z" };
 }
