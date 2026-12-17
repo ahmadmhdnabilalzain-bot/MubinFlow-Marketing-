@@ -17,6 +17,7 @@ import {
 import { checkedSeat, seatModel, shuffler, stillFiles }
   from './lib/floor-run.mjs';
 import { evidenceNow, referencesOf } from './lib/visual-floor.mjs';
+import { splitRefused } from './lib/refused.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -77,10 +78,14 @@ export async function main(argv) {
   const a = parseArgs(argv);
   const rel = (p) => path.relative(root, path.resolve(p))
     .split(path.sep).join('/');
+  const pictures = [...new Set([
+    ...evidencePictures(evidenceNow(), referencesOf('post'), root),
+    ...a.rivals.map(rel)])];
+  const { reach, refused } = splitRefused(pictures);
+  for (const r of refused) console.log(`refused at source: ${r.path} `
+    + `(${r.date}, ${r.reason})`);
   await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: [...new Set([
-      ...evidencePictures(evidenceNow(), referencesOf('post'), root),
-      ...a.rivals.map(rel)])] });
+    guidelines: true, evidence: true, pictures: reach });
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const seat = seatModel();
   const runs = [];

@@ -810,21 +810,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
- },
- {
-  "id": "4od",
-  "grade": "partial",
-  "unit": "w-social-templates",
-  "plan": [
-   "Now: org/refused-references.json lists each refused picture",
-   "with date and reason; tools/floor-social.mjs leaves out only those",
-   "and names them; tools/refused.test.mjs fails if a record lacks a",
-   "reason or an unlisted missing picture is let through."
-  ],
-  "files": [
-   "docs/briefs/w-social-templates.md"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
  }
 ]
