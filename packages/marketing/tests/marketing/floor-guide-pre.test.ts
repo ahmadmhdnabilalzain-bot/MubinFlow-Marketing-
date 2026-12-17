@@ -8,7 +8,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingFloorMaxOut, marketingFloorPlan as floorPlan,
+  marketingFloorCheckerCallUsd, marketingFloorMaxOut,
+  marketingFloorPlan as floorPlan,
   marketingFloorTimeoutProblems as floorTimeoutProblems,
   marketingFloorWorstCaseUsd as floorWorstCaseUsd, marketingFloorPreflight,
   marketingFloorReceiptProblems, marketingFloorRehearse,
@@ -153,7 +154,13 @@ describe("the worst case and the time of an answer", () => {
       }
     });
   it("puts the checker's ceiling apart, one call for each round", () => {
-    expect(pre(floorRoot()).checkerCeilingUsd).toBe(3);
+    const root = floorRoot();
+    const chars = studyOf(root).files.reduce((n, f) => n + f.text.length, 0);
+    const call = marketingFloorCheckerCallUsd(chars);
+    expect(call).toBeCloseTo(1.5 * 0.8553 / 161_588 * chars, 1);
+    expect(pre(root).checkerCeilingUsd).toBeCloseTo(3 * call, 8);
+    // a bigger study costs the checker more
+    expect(marketingFloorCheckerCallUsd(chars * 2)).toBeGreaterThan(call);
   });
   it("counts a kept part as costing nothing", () => {
     const plan = floorPlan(studyOf(floorRoot()));

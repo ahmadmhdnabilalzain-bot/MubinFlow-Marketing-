@@ -56,7 +56,8 @@ Date: 2026-12-17. Branch claude/w-floor-guide.
 - Worst case, computed exactly in `--preflight`: every planned call at
   its limit, the revision once for each round back, plus 2 calls at the
   dearest call's cost. 15 planned calls: USD 3.55 (`plan-calls.txt`).
-  The Claude checker has its own ceiling: USD 1 a call, 3 rounds, USD 3.
+  The Claude checker has its own ceiling: 1.5 times its measured cost, a
+  call for the first draft and one for each round back.
 - Proofs: `planted-faults.md` H1 to H9 and I1 to I8; `plan-calls.txt`.
 
 ## Live run

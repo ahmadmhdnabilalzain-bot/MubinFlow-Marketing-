@@ -120,7 +120,8 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
     }
   }
   return { problems, worstUsd, plan, study,
-    checkerCeilingUsd: marketingFloorCheckerCeilingUsd(),
+    checkerCeilingUsd: marketingFloorCheckerCeilingUsd(
+      study.files.reduce((n, f) => n + f.text.length, 0)),
     inputsHash: floorInputsHash(
     study, floorPlan(study), { writer: i.writer.model,
       checker: i.checker.model }) };

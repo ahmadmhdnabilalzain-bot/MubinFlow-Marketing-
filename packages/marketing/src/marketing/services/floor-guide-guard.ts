@@ -20,7 +20,7 @@ import {
 } from "./floor-guide-prompts";
 import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
-  marketingFloorMaxOut,
+  marketingFloorCheckerCallUsd, marketingFloorMaxOut,
 } from "./floor-guide-limits";
 import type { MarketingFloorStudy } from "./floor-guide-study";
 
@@ -28,7 +28,7 @@ const L = MARKETING_FLOOR_LIMITS;
 
 export {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
-  marketingFloorMaxOut,
+  marketingFloorCheckerCallUsd, marketingFloorMaxOut,
 } from "./floor-guide-limits";
 export type FloorCall = { name: string;
   kind: "general" | "batch" | "revision"; prompt: string;
@@ -87,8 +87,9 @@ export function floorWorstCaseUsd(plan: FloorCall[], p: FloorPrices,
 }
 
 /** The checker's ceiling: a call for the first draft and each round. */
-export const marketingFloorCheckerCeilingUsd = (): number =>
-  (1 + MARKETING_FLOOR_ROUNDS_BACK_MAX) * L.checkerCallUsd;
+export const marketingFloorCheckerCeilingUsd = (studyChars: number):
+  number => (1 + MARKETING_FLOOR_ROUNDS_BACK_MAX)
+  * marketingFloorCheckerCallUsd(studyChars);
 
 /** The failures a run may take (LEDGER 4mq): one budget for the whole
  * run, shared by every call; one more than it holds stops the run. */

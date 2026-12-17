@@ -75,7 +75,9 @@ async function main() {
   const seats = o.members
     ? (await import(path.resolve(o.members))).floorSeats(job)
     : (await import('../packages/runner/src/floor-seats.ts'))
-      .marketingFloorSeats(job, { root: here });
+      .marketingFloorSeats(job, { root: here, checkerCallUsd:
+        m.marketingFloorCheckerCallUsd(m.marketingReadFloorStudy(root).files
+          .reduce((n, f) => n + f.text.length, 0)) });
   const pre = m.marketingFloorPreflight({ root, job, ...seats,
     prices: prices(writerModel), cap: await jobFacts(job),
     live: !o.members, relay: o.members ? 'https://trial.invalid'

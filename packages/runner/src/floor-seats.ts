@@ -6,7 +6,7 @@
 import { randomUUID } from "node:crypto";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import {
-  MARKETING_FLOOR_LIMITS, marketingFloorSeatsRefusal,
+  marketingFloorSeatsRefusal,
   marketingFloorWriterModel, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingGeminiCouncilMember } from
@@ -17,7 +17,9 @@ import { MARKETING_COUNCIL_RELAY_ENV } from "./council-members";
 
 const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
 
-export type MarketingFloorSeatsConfig = { root: string; relay?: string };
+export type MarketingFloorSeatsConfig = { root: string; relay?: string;
+  /** What one call of the checker may spend, USD. */
+  checkerCallUsd: number };
 
 /** The writer and the checker of the step. Throws when the pair is not
  * allowed (same family, a cheap model, not the creative director's). */
@@ -31,7 +33,7 @@ export function marketingFloorSeats(job: string, c: MarketingFloorSeatsConfig):
     agent: "web-developer", model: "claude-sonnet-5-5", root: c.root,
     client: "mubinflow-floor", clock: marketingTestClock().port,
     ids: () => randomUUID(), maxTurns: 60,
-    maxCostUsd: MARKETING_FLOOR_LIMITS.checkerCallUsd,
+    maxCostUsd: c.checkerCallUsd,
     maxSeconds: 900 });
   const bad = marketingFloorSeatsRefusal(writer, checker,
     marketingFloorWriterModel(c.root));

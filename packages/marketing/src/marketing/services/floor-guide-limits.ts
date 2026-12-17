@@ -17,8 +17,10 @@ export const MARKETING_FLOOR_LIMITS = {
   failureBudget: 2,
   /** An answer is limited to this many times what is expected. */
   limitFactor: 1.5,
-  /** The checker, on Claude, may spend this much a call (its seat). */
-  checkerCallUsd: 1,
+  /** The checker, on Claude, read a study of 161,588 characters and a
+   * draft for USD 0.68 and 0.86 in two runs (17 Dec, lab/w-floor-guide
+   * /attempts): the dearer, for each character of study. */
+  checkerUsdPerStudyChar: 0.8553 / 161_588,
 } as const;
 const L = MARKETING_FLOOR_LIMITS;
 
@@ -33,3 +35,10 @@ export const floorExpectOut = (guidelines: number): number =>
 export const floorAnswerLimit = (expectOut: number): number => Math.min(
   marketingFloorMaxOut(), Math.ceil(expectOut * L.limitFactor));
 
+
+/** What one call of the checker may spend: 1.5 times what reading this
+ * study cost when measured, to the cent. A call that would pass it is
+ * stopped by its seat. */
+export const marketingFloorCheckerCallUsd = (studyChars: number): number =>
+  Math.ceil(L.limitFactor * L.checkerUsdPerStudyChar * studyChars * 100)
+  / 100;
