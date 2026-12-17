@@ -7,7 +7,7 @@ import { openPilot } from "@payroll/marketing-pilot";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { CLIENT, ROOT, scripted } from
   "../../../packages/pilot/tests/kit";
-import { png } from "./add-pieces";
+import { picture } from "./add-pieces";
 
 const ID = "00000000-0000-4000-8000-000000b00003";
 const OLD = "00000000-0000-4000-8000-000000b00103";
@@ -18,8 +18,8 @@ async function main(folder: string) {
     parallel: 4 });
   if (!o.ok) throw new Error(o.message);
   const { store, files } = o.pilot.ports;
-  const f = await files.put(CLIENT, { purpose: "media", extension: "png",
-    bytes: png(160, 200, [90, 120, 190]) });
+  const f = await files.put(CLIENT, { purpose: "media",
+    ...picture(2, [90, 120, 190]) });
   if (!f.ok) throw new Error(f.message);
   const post = { ...marketingFixture("post"), id: ID, client: CLIENT,
     platform: "instagram", kind: "image", media: [f.ref],

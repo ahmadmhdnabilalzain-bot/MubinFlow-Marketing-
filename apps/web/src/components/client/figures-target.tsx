@@ -30,6 +30,12 @@ export async function TargetView({ c, operator }:
         <p className="text-xs text-ink-2">{platform}</p></div>
       <Badge tone={TONE[c.standing]}>{t(`standing.${c.standing}`)}</Badge>
     </div>
+    {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
+      items-baseline gap-x-2">
+      <span dir="ltr" className="text-4xl font-semibold tracking-tight"
+        data-testid="hero">{n(c.actual)}</span>
+      <span className="text-sm text-ink-2">{t("heroPath", {
+        low: n(c.pathLow), high: n(c.pathHigh) })}</span></p>}
     <p className="mt-2 text-sm text-ink-2">{t(`says.${c.standing}`)}
       {" "}{c.standing === "not-read" ? t("neverFill") : t("pace", {
         actual: n(c.actual), low: n(c.pathLow), high: n(c.pathHigh) })}</p>

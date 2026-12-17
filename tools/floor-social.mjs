@@ -11,9 +11,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aggregate, parseScores, taskOf } from './lib/floor-social.mjs';
-import { ensureReferences } from './lib/ensure-references.mjs';
+import {
+  ensureReferences, evidencePictures,
+} from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler, stillFiles }
   from './lib/floor-run.mjs';
+import { evidenceNow, referencesOf } from './lib/visual-floor.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  '..');
 
 export function parseArgs(argv) {
   const a = { ours: [], rivals: [] };
@@ -69,7 +75,12 @@ async function once(a, i, seat, claudeAsk) {
 
 export async function main(argv) {
   const a = parseArgs(argv);
-  await ensureReferences({ pack: ['creative-director'] });
+  const rel = (p) => path.relative(root, path.resolve(p))
+    .split(path.sep).join('/');
+  await ensureReferences({ pack: ['creative-director'],
+    guidelines: true, evidence: true, pictures: [...new Set([
+      ...evidencePictures(evidenceNow(), referencesOf('post'), root),
+      ...a.rivals.map(rel)])] });
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const seat = seatModel();
   const runs = [];

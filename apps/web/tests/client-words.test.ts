@@ -42,7 +42,8 @@ vi.mock("next-intl/server", async () => {
 
 vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "C-0042", person: "p-1",
-    role: "client-owner" }),
+    role: "client-owner",
+    signer: { name: "Noor Owner", role: "client-owner" } }),
 }));
 vi.mock("../src/app/client/actions", () => Object.fromEntries(
   ["saveBusiness", "saveFiles", "saveAnswers", "savePlatforms",

@@ -7,7 +7,7 @@ import { Card } from "../../../components/ui/card";
 import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
-import { day } from "../../../lib/format";
+import { aedFils, day } from "../../../lib/format";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientPlan");
@@ -27,7 +27,7 @@ export default async function Plan() {
     && o.tier !== "study");
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
-    <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+    <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <Card className="mt-5" data-testid="chosen">
       {order ? <>
@@ -49,10 +49,26 @@ export default async function Plan() {
       : <div className="grid gap-3">
         <p className="text-xs text-ink-3">
           {t("version", { n: tiers.value.version })}</p>
-        {tiers.value.tiers.map((x) => <Card key={x.tier}
-          data-testid={`tier-${x.tier}`}>
-          <h3 className="mb-2 text-base font-semibold">{name(x.tier)}</h3>
-          <PricedLines s={x} /></Card>)}
-      </div>}
+        <div className="grid items-start gap-3 lg:grid-cols-3">
+          {tiers.value.tiers.map((x) => {
+            const mine = order?.tier === x.tier;
+            return <Card key={x.tier} data-testid={`tier-${x.tier}`}
+              className={mine ? "border-accent ring-2 ring-accent/20"
+                : ""}>
+              <div className="mb-3 flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-semibold">{name(x.tier)}
+                </h3>
+                {mine ? <Badge tone="accent">{t("yours")}</Badge> : null}
+              </div>
+              <p className="mb-3 flex flex-wrap items-baseline gap-x-1.5
+                border-b border-line pb-3">
+                <span dir="ltr" className="whitespace-nowrap text-xl
+                  font-semibold tracking-tight">
+                  {aedFils(locale, x.grossFils)}</span>
+                <span className="whitespace-nowrap text-sm text-ink-2">
+                  {t("perPackage")}</span></p>
+              <PricedLines s={x} /></Card>;
+          })}
+        </div></div>}
   </div>;
 }
