@@ -1,13 +1,15 @@
 // The floor gate's judge (LEDGER 4mg): our picture or page is shown to the
-// creative director's seat (gemini-4-carbon, metered; LEDGER 4ly) beside
-// live captures of three floor sites of its sector, unlabelled and in a
-// random order that a caller can fix. The seat scores each on type,
-// layout, imagery, motion and content clarity; speed comes from the
+// creative director's seat (the model of org/runtime.json, metered;
+// LEDGER 4ly, 4mk) beside live captures of three floor sites of its
+// sector, unlabelled and in a random order that a caller can fix. The
+// seat scores each on the ten points of the floor (LEDGER 4mi); speed
+// comes from the
 // capture's own measures, never from the model. Code compares (the
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
 import {
-  MARKETING_FLOOR_JUDGE_MODEL, MARKETING_FLOOR_JUDGED,
+  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_JUDGED,
+  MARKETING_FLOOR_PICTURE_POINTS,
   MARKETING_FLOOR_SITES, MARKETING_FLOOR_SITES_SHOWN, MarketingFloorVerdict,
   marketingFloorCompare, marketingFloorFor, marketingFloorOutcome,
   marketingFloorSectorOf, marketingFloorSpeed,
@@ -24,7 +26,7 @@ export type MarketingFloorJudgeDeps = {
   capture: (url: string) => Promise<MarketingFloorCapture>;
   /** The judge seat: one call, metered by the caller. */
   judge: (i: { task: string; files: MarketingFloorFile[] }) =>
-    Promise<{ text: string; costUsd: number }>;
+    Promise<{ text: string; costUsd: number; model: string }>;
   /** The random order, injectable so a run can be replayed. */
   shuffle: <T>(items: T[]) => T[];
   now: () => string;
@@ -90,21 +92,30 @@ const blindFiles = (order: Entry[]): MarketingFloorFile[] =>
   order.flatMap((e, i) => e.cap.files.map((f) => ({
     name: blindName(i, f), bytes: f.bytes })));
 
+const POINTS = "Type: families, scale, rhythm. Colour: the palette and "
+  + "how colours combine (ground, text, accent, contrast). Layout: grid, "
+  + "hierarchy, section order, spacing. Navigation: the desktop menu, "
+  + "the phone menu, the footer, how a visitor reaches the action; null "
+  + "where none is shown. Imagery: the quality and fit of picture, 3D "
+  + "and film. Motion: load, scroll, hover and transitions, from the "
+  + "film; null where there is no film. Interaction: buttons, links, "
+  + "forms and their states, from the film; null where not shown. "
+  + "Clarity: how fast a stranger knows what is sold and to whom. "
+  + "Phone: the phone experience as a whole, from the phone capture; "
+  + "null where there is none. ";
+
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string): string {
   const names = (e: Entry, i: number) => `${LABELS[i]}: ${e.cap.files
     .map((f) => blindName(i, f)).join(", ")}`;
+  const form = MARKETING_FLOOR_JUDGED.map((c) => `\"${c}\": n or null`)
+    .join(", ");
   return [`Four ${kind === "page" ? "web pages" : "landing-page pictures"}`
     + ", unlabelled; you are not told whose any is. Files by letter:",
-  ...order.map(names), "Score each from 0 to 10 on: "
-    + `${MARKETING_FLOOR_JUDGED.join(", ")}. Type: families, scale, `
-    + "rhythm. Layout: grid, hierarchy, spacing. Imagery: the quality "
-    + "and fit of picture, 3D and film. Motion: judge from the film "
-    + "where there is one; null where a letter has no film. Clarity: how "
-    + "fast a stranger knows what is sold and to whom. Judge only what "
-    + "you see. Reply with one JSON object only: {\"A\": {\"type\": n, "
-    + "\"layout\": n, \"imagery\": n, \"motion\": n or null, "
-    + "\"clarity\": n}, ...} for every letter."].join("\n");
+  ...order.map(names), "Score each from 0 to 10 on these points, using "
+    + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `
+    + "only what you see. Reply with one JSON object only: "
+    + `{"A": {${form}}, ...} for every letter.`].join("\n");
 }
 
 type Judged = Record<string, Partial<Record<
@@ -118,8 +129,7 @@ export function marketingFloorParse(answer: string): Judged {
   for (const l of LABELS) {
     for (const c of MARKETING_FLOOR_JUDGED) {
       const v = j[l]?.[c];
-      const bare = c === "motion" && v === null;
-      if (!bare && !(typeof v === "number" && v >= 0 && v <= 10)) {
+      if (v !== null && !(typeof v === "number" && v >= 0 && v <= 10)) {
         throw new Error(`floor judge: ${l}.${c} is missing or not 0 to 10`);
       }
     }
@@ -127,13 +137,25 @@ export function marketingFloorParse(answer: string): Judged {
   return j;
 }
 
+/** One candidate's ten scores. A still picture of ours keeps only what a
+ * picture can show (and navigation where a menu is drawn). */
 function scoresOf(j: Judged[string], cap: MarketingFloorCapture,
   still: boolean): MarketingFloorScores {
   const m = cap.measures;
-  return { type: j?.type ?? null, layout: j?.layout ?? null,
-    imagery: j?.imagery ?? null, clarity: j?.clarity ?? null,
-    motion: still ? null : j?.motion ?? null,
-    speed: still || !m ? null : marketingFloorSpeed(m) };
+  const keep = (c: typeof MARKETING_FLOOR_JUDGED[number]) =>
+    !still || c === "navigation"
+    || (MARKETING_FLOOR_PICTURE_POINTS as readonly string[]).includes(c);
+  const out = Object.fromEntries(MARKETING_FLOOR_CRITERIA.map((c) => [c,
+    c === "speed" ? (still || !m ? null : marketingFloorSpeed(m))
+      : keep(c) ? j?.[c] ?? null : null])) as MarketingFloorScores;
+  return out;
+}
+
+/** The points ours must have a score for: a picture's, or all ten. */
+function missing(ours: MarketingFloorScores, still: boolean): string[] {
+  const need = still ? MARKETING_FLOOR_PICTURE_POINTS
+    : MARKETING_FLOOR_CRITERIA;
+  return need.filter((c) => ours[c] === null);
 }
 
 /** Judges ours beside three floor sites and returns the verdict. */
@@ -152,16 +174,18 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
       still && who === "ours");
   };
   const ours = by("ours");
-  if (!still && (ours.motion === null || ours.speed === null)) {
-    throw new Error("floor judge: a page needs a motion score and a "
-      + "measured speed; the capture gave one of them none");
+  const gaps = missing(ours, still);
+  if (gaps.length > 0) {
+    throw new Error(`floor judge: ours has no score for ${gaps.join(", ")}`
+      + (still ? "" : "; a page is judged on all ten points, from its "
+        + "film, its phone capture and its measures"));
   }
   const floor = sites.map((s) => ({ url: s.url, scores: by(s.url) }));
   const c = marketingFloorCompare(ours, floor.map((f) => f.scores));
   return MarketingFloorVerdict.parse({ jobNumber: i.job, kind: i.kind,
     subject: i.subject, round: i.round,
     sector: marketingFloorSectorOf(i.sector) ?? "all",
-    judge: MARKETING_FLOOR_JUDGE_MODEL, costUsd: r.costUsd,
+    judge: r.model, costUsd: r.costUsd, guidelines: [],
     shown: order.map((e) => e.who), ours, floor, ...c,
     notes: [...notes, ...order.flatMap((e) => e.cap.notes ?? [])],
     outcome: marketingFloorOutcome(c.falls, i.round), at: d.now() });

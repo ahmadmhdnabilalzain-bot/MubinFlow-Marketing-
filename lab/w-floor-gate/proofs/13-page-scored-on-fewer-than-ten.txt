@@ -1,0 +1,14 @@
+fault planted in packages/marketing/src/marketing/services/floor-judge.ts
+  - 'const need = still ? MARKETING_FLOOR_PICTURE_POINTS\n    : MARKETING_FLOOR_CRITERIA;'
+  + 'const need = MARKETING_FLOOR_PICTURE_POINTS;'
+
+with the fault: exit 1
+     × refuses a page whose capture has no measures 7ms
+     × refuses a page the judge could not score on the phone 2ms
+      Tests  2 failed | 20 passed (22)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/floor-judge.test.ts > speed and motion > refuses a page whose capture has no measures
+ FAIL  tests/marketing/floor-judge.test.ts > the ten points (LEDGER 4mi) > refuses a page the judge could not score on the phone
+
+fault removed: exit 0
+      Tests  22 passed (22)

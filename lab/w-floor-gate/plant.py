@@ -24,8 +24,8 @@ FAULTS = [
   'const order: Entry[] = [{ who: "ours", cap: i.ours }, ...caps];',
   VT + 'floor-judge.test.ts'),
  ('4-speed-from-the-model', J,
-  'speed: still || !m ? null : marketingFloorSpeed(m) };',
-  'speed: still || !m ? null : (j as any)?.speed ?? 10 };',
+  'c === "speed" ? (still || !m ? null : marketingFloorSpeed(m))',
+  'c === "speed" ? (still || !m ? null : (j as any)?.speed ?? 10)',
   VT + 'floor-judge.test.ts'),
  ('5-final-approval-without-verdict', L, 'if (floor.length > 0) {',
   'if (false) {', VT + 'floor-gate.test.ts'),
@@ -51,6 +51,12 @@ FAULTS = [
   '''    } catch (e) {
       throw e;
       notes.push(''', VT + 'floor-judge.test.ts'),
+ ('12-judge-model-not-checked', 'tools/lib/floor-run.mjs',
+  'if (r.model !== seat) {', 'if (false) {',
+  'node --test tools/floor-run.test.mjs'),
+ ('13-page-scored-on-fewer-than-ten', J,
+  'const need = still ? MARKETING_FLOOR_PICTURE_POINTS\n    : MARKETING_FLOOR_CRITERIA;',
+  'const need = MARKETING_FLOOR_PICTURE_POINTS;', VT + 'floor-judge.test.ts'),
 ]
 def run(cmd):
     r = subprocess.run(cmd, shell=True, capture_output=True, text=True)

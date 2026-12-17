@@ -1,7 +1,8 @@
 // The floor of 47 reference sites (LEDGER 4mg), pinned.
 import { describe, expect, it } from "vitest";
 import {
-  MARKETING_FLOOR_SECTORS, MARKETING_FLOOR_SITES, MarketingFloorVerdict,
+  MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_SECTORS,
+  MARKETING_FLOOR_SITES, MarketingFloorVerdict, type MarketingFloorScores,
   marketingFloorCompare, marketingFloorFileOf, marketingFloorFor,
   marketingFloorSectorOf, marketingFloorSpeed,
 } from "../src";
@@ -65,14 +66,19 @@ describe("the floor list", () => {
 });
 
 describe("the verdict's figures", () => {
-  const row = (n: number | null) => ({ type: n, layout: n, imagery: n,
-    motion: n, clarity: n, speed: n });
+  const row = (n: number | null) => Object.fromEntries(
+    MARKETING_FLOOR_CRITERIA.map((c) => [c, n])) as MarketingFloorScores;
   it("compares on what ours was judged on, to the lowest and the median",
     () => {
       const c = marketingFloorCompare(row(5), [row(6), row(7), row(8)]);
       expect(c.falls.map((f) => f.criterion)).toContain("overall");
-      expect(c.falls).toHaveLength(7);
+      expect(c.falls).toHaveLength(11);
     });
+  it("has the owner's ten points, in order (LEDGER 4mi)", () => {
+    expect(MARKETING_FLOOR_CRITERIA).toEqual(["type", "colour", "layout",
+      "navigation", "imagery", "motion", "interaction", "clarity", "speed",
+      "phone"]);
+  });
   it("scores speed from the largest paint, else the load", () => {
     expect(marketingFloorSpeed({ lcpMs: 1000, loadMs: null })).toBe(10);
     expect(marketingFloorSpeed({ lcpMs: 6500, loadMs: null })).toBe(0);
