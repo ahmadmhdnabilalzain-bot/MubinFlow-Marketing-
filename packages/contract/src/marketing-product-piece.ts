@@ -138,18 +138,12 @@ const Dropped = {
   at: Timestamp,
 };
 
-/** What the operator chose for a piece dropped after the client paid,
- * and what it led to: a replacement piece, or a refund. Key: the
- * piece. */
-export const MarketingDroppedPieceDecision = z.discriminatedUnion("choice", [
-  z.strictObject({
-    ...Dropped, choice: z.literal("replace"), replacement: MarketingId,
-  }),
-  z.strictObject({
-    ...Dropped, choice: z.literal("refund"), charge: MarketingId,
-    refundAmount: MarketingPositiveMoney,
-  }),
-]).superRefine((d, ctx) => {
+/** What the operator chose for a piece dropped after the client paid:
+ * a replacement piece, never a refund or a credit (LEDGER 4no, 4ea).
+ * Key: the piece. */
+export const MarketingDroppedPieceDecision = z.strictObject({
+  ...Dropped, choice: z.literal("replace"), replacement: MarketingId,
+}).superRefine((d, ctx) => {
   if (d.by.role !== "operator") {
     fail(ctx, ["by", "role"], "the operator chooses");
   }

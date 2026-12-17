@@ -892,7 +892,22 @@
       "already-paid": "This month is paid.",
       "other": "Something did not work. Please try again.",
       "mobile-required": "Please give your mobile number.",
-      "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567."
+      "bad-mobile": "Please give a UAE mobile number, such as 050 123 4567.",
+      "terms-incomplete": "The terms do not state the plain points yet."
+    },
+    "terms": {
+      "title": "Our terms in short",
+      "chat_1": "We do the work you selected and asked for in the order chat.",
+      "record_1": "The chat is kept as the record of what you selected.",
+      "record_2": "It cannot be changed after you pay.",
+      "record_3": "We check our delivery against it.",
+      "revision_1": "The price includes one minor revision.",
+      "revision_2": "Your feedback must be clear: name the points to change.",
+      "change_1": "Anything more is a paid change order.",
+      "change_2": "You pay for it before the work starts.",
+      "money_1": "Payments are not refunded.",
+      "money_2": "We give no credits.",
+      "law_1": "Where a law gives you a right, the law applies."
     }
   },
   "standing": {

@@ -402,6 +402,8 @@
     "evidence": [
       "packages/marketing/tests/marketing/services/billing-order.test.ts",
       "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+      "packages/marketing/tests/marketing/services/paid-request.test.ts",
+      "packages/signup/tests/terms-plain.test.ts",
       "packages/contract/src/marketing-product.ts"
     ],
     "fix": "none"

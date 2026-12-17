@@ -80,7 +80,7 @@ export function billingJobsContract(make0: () => Promise<MarketingStore>) {
         "unknown") as any).inScope as string[];
       expect(await scope()).not.toContain("website");
       for (const [n, route, state] of [[5, "website", "estimated"],
-        [6, "logo", "paid"], [7, "website", "refunded"]] as const) {
+        [6, "logo", "paid"], [7, "website", "estimated"]] as const) {
         await s.create(C, "service-order", order(C, n, route, state));
       }
       expect(await scope()).not.toContain("website");

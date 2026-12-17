@@ -13,7 +13,11 @@ import hosted from
 import job from "../messages/arabic-records/messages_ar_me.job.json";
 
 export const GATED_ARABIC = ["signup.checkout", "signup.hosted",
-  "me.job"] as const;
+  "me.job", "signup.terms"] as const;
+/** Gated parts with no passing record yet: they show their English
+ * until `tools/arabic-gate.mjs run messages:ar:signup.terms` files one
+ * (the checkers it needs were not on the machine that wrote them). */
+export const ARABIC_PENDING: readonly string[] = ["signup.terms"];
 export const ARABIC_RECORDS: Readonly<Record<string, unknown>> = {
   "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job };
 

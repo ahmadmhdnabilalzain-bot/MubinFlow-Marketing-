@@ -107,18 +107,8 @@ const ChargeFor = z.discriminatedUnion("kind", [
   }),
 ]);
 
-/** What the operator gave back once, and the credit note for it. */
-const Refund = z.strictObject({
-  amount: MarketingPositiveMoney,
-  at: Timestamp,
-  by: MarketingSigner,
-  reason: text(1, 300).refine((v) => !marketingLooksLikeCardNumber(v),
-    { message: "no card number in a reason" }),
-  creditNote: text(1, 40).refine((v) => !marketingLooksLikeCardNumber(v),
-    { message: "no card number in a credit note" }),
-});
-
-/** One card charge, its invoice and any refund. Its amount equals the
+/** One card charge and its invoice. Nothing here gives money back:
+ * we issue no refund and no credit (LEDGER 4no). Its amount equals the
  * content creating budget of its plan approval (or its top-up's
  * amount): the snapshot is held here and the engine checks it against
  * the approval across records. Key: its id. */
@@ -127,10 +117,9 @@ export const MarketingCharge = z.strictObject({
   client: MarketingClientId,
   providerRef: text(1, 120),
   amount: MarketingPositiveMoney,
-  state: z.enum(["pending", "succeeded", "failed", "refunded"]),
+  state: z.enum(["pending", "succeeded", "failed"]),
   for: ChargeFor,
   invoice: MarketingInvoice.optional(),
-  refunds: z.array(Refund).default([]),
   chargedAt: Timestamp,
 }).superRefine((c, ctx) => {
   const due = c.for.kind === "plan" ? c.for.contentCreatingBudget
@@ -139,30 +128,12 @@ export const MarketingCharge = z.strictObject({
     fail(ctx, ["amount"],
       "a charge equals the content budget or the top-up it is for");
   }
-  const billed = c.state === "succeeded" || c.state === "refunded";
+  const billed = c.state === "succeeded";
   if (c.invoice && !billed) {
     fail(ctx, ["invoice"], "an invoice is for a charge that succeeded");
   }
   if (c.invoice && !marketingSameMoney(c.invoice.gross, c.amount)) {
     fail(ctx, ["invoice", "gross"], "the invoice is for the charge");
-  }
-  const back = c.refunds.reduce((a, r) => a + cents(Number(r.amount)), 0);
-  c.refunds.forEach((r, i) => {
-    if (r.by.role !== "operator") {
-      fail(ctx, ["refunds", i, "by", "role"], "the operator refunds");
-    }
-  });
-  if (back > cents(Number(c.amount))) {
-    fail(ctx, ["refunds"], "the refunds are not above the charge");
-  }
-  if ((c.state === "refunded") !== (c.refunds.length > 0
-    && back === cents(Number(c.amount)))) {
-    fail(ctx, ["refunds"],
-      "a charge is refunded only when its refunds equal it");
-  }
-  if (c.refunds.length > 0 && c.state !== "succeeded"
-    && c.state !== "refunded") {
-    fail(ctx, ["state"], "only a paid charge carries refunds");
   }
 });
 export type MarketingCharge = z.infer<typeof MarketingCharge>;

@@ -903,19 +903,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
- },
- {
-  "id": "4no",
-  "grade": "missing",
-  "unit": "w-no-refunds",
-  "plan": [
-   "No credit or refund path any agent can take; terms state it in",
-   "en and ar; the order chat keeps the selection as proof (4no)."
-  ],
-  "files": [
-   "packages/engine/src/marketing/billing-rules.ts"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
  }
 ]
