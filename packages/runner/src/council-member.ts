@@ -11,6 +11,7 @@ import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import type { MarketingAgentId, MarketingTask } from "@payroll/contract";
 import {
+  MARKETING_COUNCIL_PREFACE, MARKETING_COUNCIL_TASK_MAX,
   marketingCouncilQuestionAt, marketingOk, marketingRefuse,
   type MarketingClock,
   type MarketingCouncilAnswer, type MarketingCouncilAsk,
@@ -135,21 +136,17 @@ const abortOn = (s: AbortSignal) => {
   return ctl;
 };
 
-const PREFACE = [
-  "Council task, not a client job. Read the packet: `artifact_read` of",
-  "client-brief, page by page until it says it was the last page; it",
-  "names the pack files to read whole before you answer. Write and",
-  "submit nothing. Your LAST message is the JSON object itself, in",
-  "full; never point to an earlier message. Then the files you opened.",
-].join(" ");
+export const PREFACE = MARKETING_COUNCIL_PREFACE;
+/** The most a task holds, preface and question together. */
+export const TASK_MAX = MARKETING_COUNCIL_TASK_MAX;
 
 /** The council's question as a task for the agent. A question too long
  * for a task is an error, never cut short. */
 function council(c: MarketingClaudeMemberConfig, todo: string,
   a: MarketingCouncilAsk, period: string, at: string): MarketingTask {
   const text = `${PREFACE}\n\n${todo}`;
-  if (text.length > 2000) throw new Error(`${c.id}: the question is `
-    + `${text.length} characters, a task holds 2000`);
+  if (text.length > TASK_MAX) throw new Error(`${c.id}: the question is `
+    + `${text.length} characters, a task holds ${TASK_MAX}`);
   return { id: c.ids(), client: c.client, agent: c.agent,
     artifact: "consult", step: "loop-council", todo: text,
     builtFrom: [], period, version: 1, state: "running", createdAt: at };
