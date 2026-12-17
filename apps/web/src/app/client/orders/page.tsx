@@ -46,6 +46,10 @@ export default async function Orders() {
         {o.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
           className="mt-2 flex min-h-11 items-center font-medium text-accent">
           {t("pay")}</Link> : null}
+        {o.cardInvoiceUrl ? <a href={o.cardInvoiceUrl}
+          rel="noopener noreferrer" target="_blank" data-testid="card-invoice"
+          className="mt-2 flex min-h-11 items-center font-medium text-accent">
+          {t("cardInvoice")}</a> : null}
       </Card>)}</div>}
     <h2 className="mb-2 mt-6 text-lg font-semibold">{t("invoices")}</h2>
     {invoices.length === 0 ? <Card className="text-ink-2"

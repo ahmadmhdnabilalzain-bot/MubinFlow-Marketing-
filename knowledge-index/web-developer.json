@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c676c0807d",
+   "hash":"f35558c8d6",
    "tags":[
-   "frameworks","playbooks","read","pages","checklists","library","build",
+   "frameworks","playbooks","read","pages","library","checklists","build",
    "sites"
   ],"sections":[
    [13,1,"Web Developer"],
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c759089a79",
+   "hash":"913c349697",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1099,7 +1099,57 @@
    [9135,2,"S46108"],
    [9145,2,"S46109"],
    [9154,2,"S46110"],
-   [9163,2,"S46111"]
+   [9163,2,"S46111"],
+   [9173,2,"S46122"],
+   [9182,2,"S46123"],
+   [9191,2,"S46124"],
+   [9200,2,"S46125"],
+   [9209,2,"S46126"],
+   [9218,2,"S46127"],
+   [9227,2,"S46128"],
+   [9236,2,"S46129"],
+   [9245,2,"S46130"],
+   [9254,2,"S46131"],
+   [9263,2,"S46132"],
+   [9272,2,"S46133"],
+   [9281,2,"S46134"],
+   [9290,2,"S46135"],
+   [9299,2,"S46136"],
+   [9308,2,"S46137"],
+   [9317,2,"S46138"],
+   [9326,2,"S46139"],
+   [9335,2,"S46140"],
+   [9344,2,"S46141"],
+   [9353,2,"S46142"],
+   [9362,2,"S47301"],
+   [9373,2,"S47302"],
+   [9384,2,"S47303"],
+   [9395,2,"S47304"],
+   [9406,2,"S47305"],
+   [9417,2,"S47306"],
+   [9428,2,"S47307"],
+   [9439,2,"S47308"],
+   [9450,2,"S47309"],
+   [9461,2,"S47310"],
+   [9472,2,"S47311"],
+   [9483,2,"S47312"],
+   [9494,2,"S47313"],
+   [9505,2,"S47314"],
+   [9516,2,"S47315"],
+   [9527,2,"S47316"],
+   [9537,2,"S47317"],
+   [9548,2,"S47318"],
+   [9559,2,"S47319"],
+   [9570,2,"S47320"],
+   [9581,2,"S47321"],
+   [9592,2,"S47322"],
+   [9603,2,"S47323"],
+   [9614,2,"S47324"],
+   [9625,2,"S47325"],
+   [9636,2,"S47326"],
+   [9647,2,"S47327"],
+   [9657,2,"S47328"],
+   [9667,2,"S47329"]
   ]},
   {"file":
    "tools.md",
@@ -3690,6 +3740,185 @@
    [69,2,"Escape, validate, nonce"],
    [93,2,"Choosing"],
    [111,2,"Quality gate"]
+  ]}
+ ]},
+ {"dir":"library/floor","files":[
+  {"file":
+   "consumer-2.md",
+   "hash":"39a7dfa290",
+   "tags":[
+   "colour","product","button","first","motion","load","screen","white"
+  ],"sections":[
+   [1,1,"Floor sites: consumer goods, part 2"],
+   [9,2,"Aardvark Book Club (https://aardvarkbookclub.com) [S473…"],
+   [53,2,"Merit (https://meritbeauty.com) [S47306]"],
+   [97,2,"Daydream (https://daydream.ing) [S47307]"],
+   [138,2,"UnD (https://und-ny.com) [S47308]"],
+   [187,2,"What we must never take, for all eight"],
+   [194,2,"Sources"]
+  ]},
+  {"file":
+   "consumer.md",
+   "hash":"a2857c8277",
+   "tags":[
+   "button","product","first","links","film","motion","page","cards"
+  ],"sections":[
+   [1,1,"Floor sites: consumer goods"],
+   [17,2,"The floor for this sector"],
+   [56,2,"Oura (https://ouraring.com) [S47301]"],
+   [105,2,"Polène (https://eng.polene-paris.com) [S47302]"],
+   [154,2,"Arc'teryx (https://arcteryx.com) [S47303]"],
+   [199,2,"Unimatic (https://unimaticwatches.com) [S47304]"]
+  ]},
+  {"file":
+   "events.md",
+   "hash":"5e3b287e27",
+   "tags":[
+   "page","events","date","motion","sites","first","contact","mark"
+  ],"sections":[
+   [1,1,"Floor sites: events and culture"],
+   [23,2,"The floor for this sector"],
+   [60,2,"C2 Montréal (https://c2montreal.com) [S47324]"],
+   [104,2,"OFFF Forum (https://www.offforum.com) [S47325][S47328]"],
+   [156,2,"Susie & Jay (https://wedding.jongjeonglee.com) [S47326]…"],
+   [211,2,"What we must never take, for all three"],
+   [218,2,"Sources"]
+  ]},
+  {"file":
+   "food-drink.md",
+   "hash":"2ff268c2ca",
+   "tags":[
+   "button","first","colour","menus","motion","page","order","text"
+  ],"sections":[
+   [1,1,"Floor sites: food and drink"],
+   [15,2,"The floor for this sector"],
+   [50,2,"Delta Cafés (https://deltacafes.com) [S47309]"],
+   [101,2,"Casa Malka (https://casamalka.com) [S47310]"],
+   [148,2,"Thunderbuns (https://thunderbuns.nl) [S47311]"],
+   [199,2,"FineDine (https://finedinemenu.com/en/) [S47312]"],
+   [249,2,"What we must never take, for all four"],
+   [255,2,"Sources"]
+  ]},
+  {"file":
+   "hardware.md",
+   "hash":"88cd174f3a",
+   "tags":[
+   "pages","screen","menu","product","phone","button","first","motion"
+  ],"sections":[
+   [1,1,"Floor sites: technology hardware"],
+   [18,2,"The floor for this sector"],
+   [55,2,"Sites"],
+   [57,3,"Nothing (https://nothing.tech)"],
+   [110,3,"Daylight (https://daylightcomputer.com)"],
+   [157,3,"Shift5 (https://shift5.io)"],
+   [206,3,"Seasats (https://seasats.com)"]
+  ]},
+  {"file":
+   "health.md",
+   "hash":"09611ac7d3",
+   "tags":[
+   "button","phone","colour","page","link","first","health","menus"
+  ],"sections":[
+   [1,1,"Floor sites: health"],
+   [17,2,"The floor for this sector"],
+   [54,2,"One Medical (https://onemedical.com) [S47316]"],
+   [64,2,"Tia (https://asktia.com) [S47317]"],
+   [114,2,"Parsley Health (https://parsleyhealth.com) [S47318]"],
+   [163,2,"Maven Clinic (https://mavenclinic.com) [S47319]"],
+   [213,2,"Northwestern Medicine (https://nm.org) [S47320]"],
+   [262,2,"What we must never take, for all five"],
+   [269,2,"Sources"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"b49f437a79",
+   "tags":[
+   "sites","software","concept","consumer","events","file","floor",
+   "hardware"
+  ],"sections":[
+   [1,1,"Floor sites: the least a page may be"]
+  ]},
+  {"file":
+   "law.md",
+   "hash":"a89d601328",
+   "tags":[
+   "phone","button","link","text","colour","first","video","practice"
+  ],"sections":[
+   [1,1,"Floor sites: law"],
+   [17,2,"The floor for this sector"],
+   [56,2,"ALH Law Group (https://alhlaw.com) [S47313]"],
+   [107,2,"Podhurst Orseck (https://podhurst.com) [S47314]"],
+   [157,2,"Bick Law (https://bicklawllp.com) [S47315]"],
+   [206,2,"What we must never take, for all three"],
+   [213,2,"Sources"]
+  ]},
+  {"file":
+   "property.md",
+   "hash":"c91ec5709e",
+   "tags":[
+   "linking","first","page","listings","phone","button","film","colour"
+  ],"sections":[
+   [1,1,"Floor sites: property"],
+   [18,2,"The floor for this sector"],
+   [56,2,"Compass (https://compass.com) [S47321]"],
+   [100,2,"Agent Frank (https://agentfrank.ae) [S47322]"],
+   [156,2,"BBF (https://bbf.com) [S47323][S47327]"],
+   [212,2,"What we must never take, for all three"],
+   [219,2,"Sources"]
+  ]},
+  {"file":
+   "software-2.md",
+   "hash":"6affb7788d",
+   "tags":[
+   "black","headline","phone","first","product","colour","text","demo"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 2)"],
+   [16,2,"Sites"],
+   [18,3,"Harvey (https://harvey.ai)"],
+   [70,3,"Glean (https://glean.com)"],
+   [120,3,"Clay (https://clay.com)"],
+   [171,3,"Linear (https://linear.app)"],
+   [222,3,"Decagon (https://decagon.ai)"]
+  ]},
+  {"file":
+   "software-3.md",
+   "hash":"486ba6c760",
+   "tags":[
+   "page","white","button","bands","blue","headline","logo","phone"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 3)"],
+   [16,2,"Sites"],
+   [18,3,"Sierra (https://sierra.ai)"],
+   [66,3,"Lindy (https://lindy.ai)"],
+   [112,3,"Relevance AI (https://relevanceai.com)"],
+   [158,3,"Dust (https://dust.tt)"],
+   [206,3,"LangChain (https://langchain.com)"]
+  ]},
+  {"file":
+   "software-4.md",
+   "hash":"0b8a0ee5a8",
+   "tags":[
+   "white","phone","button","band","page","dark","footer","product"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 4)"],
+   [16,2,"Sites"],
+   [18,3,"Raycast (https://raycast.com)"],
+   [62,3,"Gorgias (https://gorgias.com)"],
+   [109,3,"Attio (https://attio.com)"],
+   [157,3,"Cal.com (https://cal.com)"]
+  ]},
+  {"file":
+   "software.md",
+   "hash":"cdf84cf347",
+   "tags":[
+   "button","product","first","screen","action","phone","headline","text"
+  ],"sections":[
+   [1,1,"Floor sites: software and AI (part 1)"],
+   [19,2,"The floor for this sector"],
+   [77,2,"Sites"],
+   [79,3,"Granola (https://granola.ai)"],
+   [139,3,"Baseten (https://baseten.co)"],
+   [188,3,"Voiceflow (https://voiceflow.com)"]
   ]}
  ]},
  {"dir":"library/j10","files":[
