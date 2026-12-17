@@ -1,0 +1,69 @@
+
+## 1 the pick opened the job, named by the order
+{
+  "job": "C-0012-J001",
+  "order": "kestrel-bakery-2026-12"
+}
+
+## 2 hosting named: the provider read, route and guide shown
+{
+  "hosted": {
+    "ok": true
+  },
+  "next": {
+    "kind": "connect",
+    "provider": "your DNS provider",
+    "route": {
+      "method": "manual-steps",
+      "provider": "your DNS provider",
+      "steps": [
+        "Sign in to your your DNS provider account yourself.",
+        "Open the domain, then its DNS or name-server settings.",
+        "Write down what is there now before you change anything.",
+        "Add or change exactly these records: A visitdubai.com -> 23.193.200.92; CNAME www.visitdubai.com -> site.host.invalid.",
+        "Save, and tell us the time you saved. We then check the change.",
+        "Do not change the owner, contacts or transfer settings.",
+        "Never send us your registrar password or code."
+      ],
+      "note": "your DNS provider has no API we can use: the client makes this change by hand; the operator is told"
+    },
+    "guide": {
+      "ready": false,
+      "text": "guide needed for your DNS provider"
+    },
+    "note": "your DNS provider has no API we can use: the client makes this change by hand; the operator is told"
+  }
+}
+
+## 3 the client says done before anything is connected
+{
+  "ok": false,
+  "code": "not-ready",
+  "message": "A www.visitdubai.com gives 23.213.186.45, 23.213.186.51, not 23.193.200.92; HTTPS did not answer 200 on every path"
+}
+
+## 4 the deploy step ran and wrote the build folder
+{
+  "ok": true,
+  "folder": "c-0012-j001"
+}
+
+## 5 the client says done: what is still wrong, or ready
+{
+  "ok": false,
+  "code": "not-ready",
+  "message": "A www.visitdubai.com gives 23.195.81.208, 23.195.81.161, not 23.193.200.92"
+}
+
+## 6 live check read the folder the deploy wrote
+{
+  "ok": true,
+  "passed": true,
+  "problems": []
+}
+
+## 7 launch problems
+[
+  "the client has not approved the final version",
+  "the live site is version 1, the approved one is 0"
+]
