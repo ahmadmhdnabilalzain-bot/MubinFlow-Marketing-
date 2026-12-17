@@ -109,3 +109,7 @@ every line of Arabic you wrote before sending. Zero flags to pass.
 - A free plan used for client work whose terms forbid it.
 - Review notes kept in a chat, not in the tool.
 - An API used without the client's consent for the data.
+
+Websites and landing pages: hold the
+[website guide](../website-guide/SKILL.md) (never list, minimum bar, master
+guide) before routes and sign-off.

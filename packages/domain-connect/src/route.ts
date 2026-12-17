@@ -3,8 +3,9 @@
 // it; else Cloudflare's scoped token from a pre-filled link; else the
 // guide and "I have done this" (GoDaddy's delegate access is a person
 // signing in, so no agent route); else the manual steps, written for
-// that provider. The client never pastes a password. Facts: see
-// SOURCES.md (what was read, and what was left out).
+// that provider. The client never pastes a password here; the one
+// exception is the assisted backup (LEDGER 4np, assisted-*.ts). Facts:
+// see SOURCES.md (what was read, and what was left out).
 import type { MarketingGrantMethod } from "@payroll/contract";
 import { marketingStepAgent, type MarketingStepAgent }
   from "@payroll/marketing/marketing";

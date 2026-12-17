@@ -51,6 +51,9 @@ export type MarketingLifecycleRow = {
   needsFields?: readonly string[];
   /** Job records the document needs before it closes (LEDGER 4lo). */
   needsRecords?: readonly string[];
+  /** No live answer is waited for (LEDGER 4ma): a single request of
+   * the step goes through the batch endpoint, at about half price. */
+  notLive?: true;
   clientApproval: "always" | "none" | "unless-standing";
   release: boolean;
   cadence?: string;

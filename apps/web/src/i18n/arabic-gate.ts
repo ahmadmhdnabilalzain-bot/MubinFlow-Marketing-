@@ -13,7 +13,16 @@ import hosted from
 import job from "../messages/arabic-records/messages_ar_me.job.json";
 
 export const GATED_ARABIC = ["signup.checkout", "signup.hosted",
-  "me.job"] as const;
+  "me.job", "signup.terms"] as const;
+/** Gated parts with no passing record yet: they show their English
+ * until `tools/arabic-gate.mjs run messages:ar:signup.terms` files one
+ * (the checkers it needs were not on the machine that wrote them). */
+export const ARABIC_PENDING: readonly string[] = ["signup.terms"];
+/** Parts whose Arabic is written (LEDGER 4np) and waits for its
+ * record: the help widget and the assisted path. Until the gate has
+ * passed a record for one, it shows its English. When a record is
+ * filed, the part moves up to `GATED_ARABIC` and `ARABIC_RECORDS`. */
+export const PENDING_ARABIC = ["me.help", "me.assisted"] as const;
 export const ARABIC_RECORDS: Readonly<Record<string, unknown>> = {
   "signup.checkout": checkout, "signup.hosted": hosted, "me.job": job };
 
@@ -24,3 +33,9 @@ type Messages = Parameters<typeof marketingGateMessages>[0];
 export const gatedArabic = (ar: Messages, en: Messages,
   records = ARABIC_RECORDS) =>
   marketingGateMessages(ar, en, GATED_ARABIC, records);
+
+/** What the pages serve: the gated parts, and the pending parts, which
+ * show English until they have a record (LEDGER 4np, 4me). */
+export const servedArabic = (ar: Messages, en: Messages,
+  records = ARABIC_RECORDS) => marketingGateMessages(
+  gatedArabic(ar, en, records), en, PENDING_ARABIC, records);

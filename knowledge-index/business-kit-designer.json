@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0b36f6a1ad",
+   "hash":"877c18953c",
    "tags":[
    "playbook","frameworks","read","library","arabic","files","print",
    "cards"
   ],"sections":[
    [16,1,"Business Kit Designer"],
    [18,2,"Role in brief"],
-   [32,2,"The studied library"],
-   [42,2,"The method"],
-   [56,2,"Operating principles"],
-   [102,2,"Definition of done"],
-   [114,2,"Acting alone"],
-   [134,2,"Escalate"],
-   [147,2,"Router"]
+   [31,2,"The studied library"],
+   [41,2,"The method"],
+   [55,2,"Operating principles"],
+   [101,2,"Definition of done"],
+   [113,2,"Acting alone"],
+   [133,2,"Escalate"],
+   [146,2,"Router"]
   ]},
   {"file":
    "sources.md",

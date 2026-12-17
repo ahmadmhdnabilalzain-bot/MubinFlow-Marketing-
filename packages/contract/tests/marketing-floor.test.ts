@@ -23,29 +23,43 @@ const PINNED = [
   "onemedical.com", "asktia.com", "parsleyhealth.com", "mavenclinic.com",
   "nm.org", "compass.com", "agentfrank.ae", "c2montreal.com",
   "awwwards.com/sites/bbf", "awwwards.com/sites/offfforum",
-  "awwwards.com/sites/susie-jay-a-journey-of-love",
+  "awwwards.com/sites/susie-jay-a-journey-of-love", "horizonx.so",
 ].map((h) => `https://${h}`);
 
 describe("the floor list", () => {
-  it("holds exactly the 47 sites of the ledger", () => {
+  it("holds exactly the 47 sites of the ledger and HorizonX", () => {
     expect(MARKETING_FLOOR_SITES.map((s) => s.url).sort())
       .toEqual([...PINNED].sort());
-    expect(PINNED).toHaveLength(47);
+    expect(PINNED).toHaveLength(48);
   });
-  it("has each site once, with a name and a floor sector", () => {
-    expect(new Set(MARKETING_FLOOR_SITES.map((s) => s.url)).size).toBe(47);
+  it("has each site once, with a name and a floor sector or none", () => {
+    expect(new Set(MARKETING_FLOOR_SITES.map((s) => s.url)).size).toBe(48);
     for (const s of MARKETING_FLOOR_SITES) {
       expect(s.name.length).toBeGreaterThan(0);
-      expect(MARKETING_FLOOR_SECTORS).toContain(s.sector);
+      if (s.sector !== null) expect(MARKETING_FLOOR_SECTORS)
+        .toContain(s.sector);
     }
     for (const sec of MARKETING_FLOOR_SECTORS) {
       expect(marketingFloorFor(sec).length).toBeGreaterThan(0);
     }
   });
-  it("returns a sector's own sites", () => {
+  it("returns a sector's own sites and the general ones", () => {
     expect(marketingFloorFor("law").map((s) => s.name))
-      .toEqual(["ALH Law", "Podhurst", "Bick Law"]);
-    expect(marketingFloorFor("software")).toHaveLength(17);
+      .toEqual(["ALH Law", "Podhurst", "Bick Law", "HorizonX"]);
+    expect(marketingFloorFor("software")).toHaveLength(18);
+  });
+  it("keeps horizonx.so as a general site in every sector's floor "
+    + "(LEDGER 4ng)", () => {
+    const hx = MARKETING_FLOOR_SITES.filter((s) => s.url
+      === "https://horizonx.so");
+    expect(hx).toHaveLength(1);
+    expect(hx[0]?.sector).toBeNull();
+    for (const sec of MARKETING_FLOOR_SECTORS) {
+      expect(marketingFloorFor(sec).map((s) => s.url))
+        .toContain("https://horizonx.so");
+    }
+    expect(marketingFloorFor("a dromedary racing club").map((s) => s.url))
+      .toContain("https://horizonx.so");
   });
   it("maps a business's own words onto a sector", () => {
     expect(marketingFloorSectorOf("A dental clinic in Dubai")).toBe("health");
@@ -56,9 +70,9 @@ describe("the floor list", () => {
       .toBe("property");
   });
   it("uses the whole set for a sector that maps to nothing, or ties", () => {
-    expect(marketingFloorFor("a dromedary racing club")).toHaveLength(47);
+    expect(marketingFloorFor("a dromedary racing club")).toHaveLength(48);
     expect(marketingFloorSectorOf("law clinic")).toBeNull();
-    expect(marketingFloorFor("law clinic")).toHaveLength(47);
+    expect(marketingFloorFor("law clinic")).toHaveLength(48);
   });
   it("tells a floor file from another by its name", () => {
     expect(marketingFloorFileOf("software-2.md")).toBe("software");

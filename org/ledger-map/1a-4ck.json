@@ -1286,17 +1286,14 @@
    "id": "4bw",
    "title": "The lead builds nothing; workers do",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "tools/lead-edit-guard.mjs",
-    "tools/rules-u05.test.mjs: 4bw",
-    "tools/rules-u05.test.mjs: 4bw",
-    "tools/rules-u05.test.mjs: 4bw"
+     "tools/lead-edit-guard.mjs",
+     "tools/rules-u05.test.mjs: 4bw settings.json wires the hook",
+     "tools/rules-u05.test.mjs: 4bw in-session subagent may edit",
+     "tools/rules-u05.test.mjs: 4bw the hook exits 2 or 0"
    ],
-   "fix": [
-    "Guard built and tested; not wired as a hook yet: in-session",
-    "subagents share the lead's branch and would be refused."
-   ]
+   "fix": "None needed"
   },
   {
    "id": "4bx",

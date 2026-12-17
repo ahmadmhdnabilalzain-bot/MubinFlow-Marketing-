@@ -9,17 +9,24 @@ import {
   marketingMessageLines,
 } from "@payroll/marketing-arabic-gate/messages";
 import {
-  ARABIC_RECORDS, GATED_ARABIC, gatedArabic,
+  ARABIC_PENDING, ARABIC_RECORDS, GATED_ARABIC, gatedArabic,
 } from "../src/i18n/arabic-gate";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 
 describe("the Arabic of the checkout and the job page", () => {
-  it.each(GATED_ARABIC)("%s: its record passes for the text now", (p) => {
+  const filed = GATED_ARABIC.filter((p) => !ARABIC_PENDING.includes(p));
+  it.each(filed)("%s: its record passes for the text now", (p) => {
     expect(marketingArabicRecordProblems(ARABIC_RECORDS[p],
       marketingMessageLines(ar, en, p))).toEqual([]);
+  });
+  it("holds a part with no record in English until one is filed", () => {
     const g = gatedArabic(ar, en) as typeof ar;
-    expect(JSON.stringify(g)).toBe(JSON.stringify(ar));
+    for (const p of ARABIC_PENDING) {
+      expect(ARABIC_RECORDS[p]).toBeUndefined();
+    }
+    expect(g.signup.terms).toEqual(en.signup.terms);
+    expect(g.signup.checkout).toEqual(ar.signup.checkout);
   });
   it("shows English where a record is missing or the text was edited",
     () => {

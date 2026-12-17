@@ -266,16 +266,12 @@ describe("service order: moves, change orders, revision, refund", () => {
       expect(await rev(ok)).toMatchObject({ ok: true,
         verdict: "no-round" });
     });
-  it("a refund is the operator's; the order is refunded at the full sum",
+  it("a paid order has no refund and no credit (LEDGER 4no, 4ea)",
     async () => {
       const s = await paidOrder();
-      const o = await s.order();
-      const r1: any = await s.billing.refund({ session: s.r.operator,
-        client: s.r.client, charge: o.charge,
-        amount: o.estimate.price, reason: "Operator decision",
-        creditNote: "CN-2026-0002" });
-      expect(r1.ok).toBe(true);
-      expect((await s.order()).state).toBe("refunded");
+      expect((s.billing as any).refund).toBeUndefined();
+      expect(["paid", "working", "delivered", "closed"])
+        .toContain((await s.order()).state);
     });
   const send = (r: any, ev: any) => {
     const { type, ...rest } = ev;

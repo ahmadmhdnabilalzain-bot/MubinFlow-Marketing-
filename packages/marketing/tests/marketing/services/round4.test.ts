@@ -24,30 +24,17 @@ async function paid() {
 describe("every form a pasted card number can take", () => {
   it.each(FORMS.map((f) => [JSON.stringify(f), f]))("refuses %s",
     async (_n, bad) => {
-      const { r, charge } = await paid();
-      const refund = await r.billing.refund({ session: r.operator,
-        client: r.client, charge: charge.id, amount: "10.00",
-        reason: bad as string, creditNote: "CN-1" });
-      expect(refund).toMatchObject({ ok: false,
-        code: "card-number-refused" });
-      const note = await r.billing.refund({ session: r.operator,
-        client: r.client, charge: charge.id, amount: "10.00",
-        reason: "fine", creditNote: bad as string });
-      expect(note).toMatchObject({ ok: false,
-        code: "card-number-refused" });
+      const { r, cardRef } = await paid();
+      const top = await r.billing.topUp({ session: r.owner,
+        client: r.client, id: uid(6), period: "2026-12", cardRef,
+        reason: bad as string,
+        pieces: [{ id: uid(3), item: "extra-card-name" }] });
+      expect(top).toMatchObject({ ok: false, code: "card-number-refused" });
       const dump = JSON.stringify([
         await r.host.ports.audit.list(r.client),
         await r.host.ports.store.list(r.client, "charge")]);
       expect(dump).not.toMatch(/4111|٤١١١|𝟒/);
     });
-  it("lets an ordinary note through", async () => {
-    const { r, charge } = await paid();
-    const a: any = await r.billing.refund({ session: r.operator,
-      client: r.client, charge: charge.id, amount: "10.00",
-      reason: "Order 123456789012 on 2026-12-06, phone +971 4 123 4567",
-      creditNote: "CN-2026-0001" });
-    expect(a.ok).toBe(true);
-  });
 });
 
 describe("two kinds of string", () => {

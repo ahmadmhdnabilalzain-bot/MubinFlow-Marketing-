@@ -12,8 +12,9 @@ const REF = text(1, 120).refine(
   (v) => !/(?:\d[ -]?){13,19}/.test(v),
   { message: "a provider reference, never a card number" });
 
-/** What the provider reports about one charge. Key: the provider
- * reference. */
+/** What the provider reports about one charge. A refund or a
+ * chargeback here is a fact the provider reports; we never issue one
+ * (LEDGER 4no). Key: the provider reference. */
 export const MarketingProviderCharge = z.strictObject({
   providerRef: REF,
   client: MarketingClientId,

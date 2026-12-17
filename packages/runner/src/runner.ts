@@ -2,7 +2,9 @@
 // only its own prompt, packs and tools, and records the run.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { MarketingAgentRun, MarketingTask } from "@payroll/contract";
+import {
+  MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
+} from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -20,6 +22,15 @@ import { makeDispatch, nativeTools, sessionTools } from "./tools";
 import type {
   ModelSession, RunEvent, RunLimits, RunSink, SessionEnd,
 } from "./types";
+
+/** A step marked not live whose run is one request, with no tool to
+ * answer (LEDGER 4ma): it may wait, so it may go through the batch. */
+export function marketingBatchable(artifact: string, tools: number,
+  native: number): boolean {
+  const row = (MARKETING_LIFECYCLE as Record<string,
+    { notLive?: true }>)[artifact];
+  return row?.notLive === true && tools === 0 && native === 0;
+}
 
 /** What the caller gives the runner. */
 export type RunnerConfig = {
@@ -157,6 +168,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       role: t.agent, root: cfg.jobsRoot }, () => session.run({
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
+      ...(marketingBatchable(t.artifact, tools.length, native.length)
+        ? { batch: true as const } : {}),
       emit: (e) => {
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
@@ -194,6 +207,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     reason: reason ?? "finished", turns: end.turns, usage: end.usage,
     costMicros: end.costMicros, cacheReadTokens: end.usage.cachedTokens,
     cacheWriteTokens: end.cacheWriteTokens ?? 0,
+    ...(end.batch ? { batch: true as const } : {}),
     packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
     seconds: secs });
   await chain;

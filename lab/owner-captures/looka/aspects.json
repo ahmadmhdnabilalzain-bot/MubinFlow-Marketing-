@@ -1,0 +1,159 @@
+{
+ "id": "looka",
+ "url": "https://looka.com",
+ "captured": "2026-12-17",
+ "source": "owner",
+ "aspects": {
+  "copy": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp",
+    "pricing-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Headline is one plain promise: design your own beautiful brand.",
+    "Three numbered steps tell the story: logo, brand, marketing.",
+    "Same short call to action, Get started, repeats down the page."
+   ]
+  },
+  "imagery": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "work-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Flat-lay mock-ups of one invented brand on soft coloured backdrops.",
+    "Customer brands shown on real products: bag, hoodie, cap, box.",
+    "Each picture shows the result, so the product sells itself."
+   ]
+  },
+  "type": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "One geometric sans family, bold large headlines, light grey body.",
+    "Generous line spacing keeps long feature lists easy to scan."
+   ]
+  },
+  "colour": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "A single violet accent for buttons and links on white.",
+    "Near-black text and pale grey bands give calm, clear contrast.",
+    "Mock-up backdrops use pastels that change per slide."
+   ]
+  },
+  "layout": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "home-phone-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Centred hero, then alternating text and visual rows.",
+    "Wide whitespace between sections lets each idea breathe.",
+    "Brand examples sit in a clean staggered two-column grid."
+   ]
+  },
+  "motion": {
+   "pictures": [
+    "home-desktop-first.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Hero mock-up slides change on a carousel with small dot markers.",
+    "Sections reveal as the page scrolls; the sticky bar stays still."
+   ]
+  },
+  "icons": {
+   "pictures": [
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Six pastel circle icons, one per benefit, in a matching soft style.",
+    "Icons are small and quiet, so the headings carry the weight."
+   ]
+  },
+  "texture": {
+   "absent": "Flat colour and clean photography; no grain or pattern."
+  },
+  "templates": {
+   "pictures": [
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Business cards, website and social posts shown as ready templates.",
+    "Examples use one brand throughout, so the set feels coherent."
+   ]
+  },
+  "menus": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-phone-first.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Slim sticky bar: five links, Log in, and a filled Sign up button.",
+    "On phone it folds to a single hamburger; the logo stays left."
+   ]
+  },
+  "interaction": {
+   "pictures": [
+    "home-desktop-full.webp",
+    "work-desktop-full.webp",
+    "pricing-desktop-full.webp"
+   ],
+   "video": "home-motion.mp4",
+   "notes": [
+    "Step one has a colour swatch and slider demo of the logo editor.",
+    "Logo ideas page has an industry search box above a tile grid.",
+    "Pricing questions open as tidy accordion rows."
+   ]
+  },
+  "forms": {
+   "pictures": [
+    "home-desktop-first.webp",
+    "home-desktop-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "One field, the company name, beside a Get started button.",
+    "The same short form repeats at several points down the page."
+   ]
+  },
+  "arabic": {
+   "absent": "English only; no language switcher or Arabic page seen."
+  },
+  "speed": {
+   "pictures": [],
+   "video": "",
+   "notes": [
+    "In the pane the home page was ready in about 0.7 seconds.",
+    "Fully loaded in about 1 second; images load as you scroll."
+   ]
+  },
+  "phone": {
+   "pictures": [
+    "home-phone-first.webp",
+    "home-phone-full.webp",
+    "pricing-phone-full.webp"
+   ],
+   "video": "",
+   "notes": [
+    "Single column with a large headline and full-width button.",
+    "Same sections and order as desktop, so nothing feels cut down."
+   ]
+  }
+ }
+}
