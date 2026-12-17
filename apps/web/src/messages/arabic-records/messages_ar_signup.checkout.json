@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.checkout",
  "textHash": [
-  "34f7edb1303bab820fc8098ef6cefc3946033c9d37ca20409822",
-  "c3056aa08938"
+  "fc6a65897ef87f5905671794df328b2ec31c8dca3fa98f9276f5",
+  "be2b182e5856"
  ],
  "lines": [
   {
@@ -82,6 +82,11 @@
    "id": "signup.checkout.tier.ambitious",
    "ar": "طموحة",
    "en": "Ambitious"
+  },
+  {
+   "id": "signup.checkout.tier.change",
+   "ar": "أمر تغيير",
+   "en": "Change order"
   },
   {
    "id": "signup.checkout.line.content",
@@ -273,14 +278,14 @@
    "en": "Choose a tier"
   }
  ],
- "date": "2026-12-17T02:50:05.405Z",
+ "date": "2026-12-17T03:07:42.562Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "df768d77be8d5e3b0a81f5c61410ed87aa7ed4e01e24367b5c96",
-    "a256cd7d7cd1"
+    "fc6a65897ef87f5905671794df328b2ec31c8dca3fa98f9276f5",
+    "be2b182e5856"
    ],
    "engineFaults": [],
    "tools": [
@@ -328,142 +333,23 @@
       {
        "ref": "F1",
        "because": [
-        "The sentence begins with the verb «تُدخل» (you ",
-        "enter), with «بطاقتك» as its object, so it does not ",
-        "begin with an indefinite noun. The checker's rule ",
-        "does not apply, and the reordering it suggests ",
-        "would only change the style."
+        "a verb-first sentence («تُدخل بطاقتك…») is correct ",
+        "Arabic. The rule about not starting with an ",
+        "indefinite noun does not apply, because the ",
+        "sentence starts with a verb and «بطاقتك» is its ",
+        "object."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "«باقاتك» is the correct spelling of the plural of ",
-        "«باقة». The suggested «بأقاتك» is not an Arabic ",
-        "word, so the lexicon entry is the error."
+        "«باقاتك» is the correct standard spelling (باقة, ",
+        "plural باقات). The suggested «بأقاتك» is a lexicon ",
+        "error and would be wrong."
        ]
       }
      ],
-     "at": "2026-12-17T02:48:54.967Z"
-    },
-    {
-     "role": "second",
-     "seat": "arabic-second",
-     "model": "claude-opus-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "signup.checkout.progress.of",
-       "fault": [
-        "the counted noun is fixed in the singular after a ",
-        "placeholder number. It reads wrongly for 2 and for ",
-        "3 to 10, for example «اكتملت 3 من 9 خطوة», where ",
-        "Arabic needs «خطوتين» or «خطوات». A reader will ",
-        "notice this."
-       ],
-       "fix": "اكتملت الخطوات: {done} من {all}"
-      }
-     ],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "«تُدخل بطاقتك» is a verbal sentence (passive verb, ",
-        "then its subject). It is not a nominal sentence ",
-        "that opens with an indefinite subject. «بطاقتك» is ",
-        "also definite through the suffix. The rule does not ",
-        "apply, and the suggested «بطاقتك تُدخل» would be ",
-        "worse."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "«باقاتك» is the correct plural of «باقة» with the ",
-        "suffix. The root is ب و ق and there is no hamza. ",
-        "«بأقاتك» is not a word, so the lexicon's suggestion ",
-        "is wrong."
-       ]
-      }
-     ],
-     "at": "2026-12-17T02:49:12.212Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "34f7edb1303bab820fc8098ef6cefc3946033c9d37ca20409822",
-    "c3056aa08938"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "signup.checkout.provider.stripe",
-       "excerpt": "تُدخل بطاقتك",
-       "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
-       ],
-       "fix": "بطاقتك تُدخل",
-       "ref": "F1"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "signup.checkout.noTiers",
-       "excerpt": "باقاتك",
-       "message": "spelling: the lexicon writes this word as بأقاتك",
-       "fix": "بأقاتك",
-       "ref": "F2"
-      }
-     ]
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "model": "claude-sonnet-5-5",
-     "verdict": "pass",
-     "faults": [],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "The sentence is verbal, with the verb «تُدخل» first ",
-        "and «بطاقتك» as its object. The rule about an ",
-        "indefinite noun starting a sentence does not apply, ",
-        "and the suggested «بطاقتك تُدخل» would be worse. ",
-        "This is a false positive."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "«باقاتك» is the correct standard spelling, with a ",
-        "plain alif and no hamza, since the word is «باقة». ",
-        "The form «بأقاتك» that the lexicon suggests would ",
-        "be a misspelling, so this is a false positive."
-       ]
-      }
-     ],
-     "at": "2026-12-17T02:49:38.046Z"
+     "at": "2026-12-17T03:07:28.575Z"
     },
     {
      "role": "second",
@@ -475,24 +361,21 @@
       {
        "ref": "F1",
        "because": [
-        "\"تُدخل بطاقتك\" is a verbal sentence, a passive verb ",
-        "followed by its subject. The rule against opening ",
-        "with an indefinite noun does not apply: the ",
-        "sentence opens with a verb, and \"بطاقتك\" is ",
-        "definite through the possessive. The suggested ",
-        "\"بطاقتك تُدخل\" is no correction."
+        "\"تُدخل بطاقتك\" is a verbal sentence (passive verb, ",
+        "then its subject); no indefinite subject starts it, ",
+        "so the rule does not apply. The suggested \"بطاقتك ",
+        "تُدخل\" is no better."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"باقاتك\" is the regular plural of \"باقة\" (tier), ",
-        "which has no hamza. \"بأقاتك\" is not a word, so the ",
-        "checker's lexicon is wrong here."
+        "\"باقاتك\" is the correct spelling (plural of باقة, ",
+        "with no hamza). \"بأقاتك\" is not a word."
        ]
       }
      ],
-     "at": "2026-12-17T02:50:05.405Z"
+     "at": "2026-12-17T03:07:42.562Z"
     }
    ]
   }

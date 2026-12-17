@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:me.job",
  "textHash": [
-  "aec03ad8c8891f187e83759774c9d7b115a5c5d32f55dd5a74aa",
-  "0d07bf328992"
+  "213270d561002532f703cba76069d4ecccfd773ecf4ed6a8be9c",
+  "97959a15087b"
  ],
  "lines": [
   {
@@ -257,130 +257,84 @@
     "Your site is connected. You can delete the token ",
     "now."
    ]
+  },
+  {
+   "id": "me.job.adjust.title",
+   "ar": "طلب تعديل",
+   "en": "Ask for a change"
+  },
+  {
+   "id": "me.job.adjust.say",
+   "ar": "أخبرنا بما تريد تغييره",
+   "en": "Tell us what you would like changed"
+  },
+  {
+   "id": "me.job.adjust.send",
+   "ar": "إرسال",
+   "en": "Send"
+  },
+  {
+   "id": "me.job.adjust.you",
+   "ar": "أنت",
+   "en": "You"
+  },
+  {
+   "id": "me.job.adjust.agent",
+   "ar": "مدير الحساب",
+   "en": "Account manager"
+  },
+  {
+   "id": "me.job.change.title",
+   "ar": "أمر التغيير {n}",
+   "en": "Change order {n}"
+  },
+  {
+   "id": "me.job.change.awaiting-quote",
+   "ar": "ننتظر تحديد سعر هذا التغيير وسنعرضه هنا.",
+   "en": "Waiting for the price of this change."
+  },
+  {
+   "id": "me.job.change.quoted",
+   "ar": "السعر {price} درهم. ادفعه ثم يبدأ التغيير.",
+   "en": [
+    "The price is AED {price}. Pay it and your change ",
+    "starts."
+   ]
+  },
+  {
+   "id": "me.job.change.paid",
+   "ar": "تم الدفع. ابدأ تغييرك أدناه.",
+   "en": "Paid. Start your change below."
+  },
+  {
+   "id": "me.job.change.used",
+   "ar": "تغييرك قيد التنفيذ.",
+   "en": "Your change is in progress."
+  },
+  {
+   "id": "me.job.change.askPrice",
+   "ar": "تحقق من السعر",
+   "en": "Check the price"
+  },
+  {
+   "id": "me.job.change.pay",
+   "ar": "ادفع مقابل هذا التغيير",
+   "en": "Pay for this change"
+  },
+  {
+   "id": "me.job.change.start",
+   "ar": "لقد دفعت: ابدأ التغيير",
+   "en": "I have paid: start my change"
   }
  ],
- "date": "2026-12-17T02:52:05.791Z",
- "verdict": "held",
- "heldBecause": [
-  "the arabic-second seat did not answer: seat exited ",
-  "1: usage refused: job INT-w-arabic-opus: this call ",
-  "is about USD 0.4000, USD 1.7730 is spent and the ",
-  "cap is USD 2.0000\nusage refused: job ",
-  "INT-w-arabic-opus: this call is about USD 0.4000, ",
-  "USD 1.7730 is spent and the cap is USD 2.0000\n"
- ],
+ "date": "2026-12-17T03:07:09.058Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "84890360877f621d62e30d79f4d5ce76d58ce6a4b466e1c0df79",
-    "9846b82d2620"
-   ],
-   "engineFaults": [
-    {
-     "source": "engine",
-     "line": "me.job.token.h24",
-     "excerpt": "٢٤",
-     "message": [
-      "numerals-general: the general figure ٢٤ is in ",
-      "Arabic-Indic digits; the brand sheet asks for ",
-      "Western digits"
-     ],
-     "fix": "24",
-     "ref": "F1"
-    }
-   ],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "me.job.steps.pick-registrar",
-       "excerpt": "مسجّلاً",
-       "message": [
-        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
-        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
-        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
-        "يجتمع ساكنان\n: \"مسجلًا\"\n      "
-       ],
-       "fix": "مسجلًا",
-       "ref": "F2"
-      },
-      {
-       "source": "languagetool",
-       "line": "me.job.live.passed",
-       "excerpt": "مباشرة",
-       "message": [
-        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
-        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
-        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
-        "تهاونًا بها"
-       ],
-       "fix": "قاصدًا",
-       "ref": "F3"
-      },
-      {
-       "source": "languagetool",
-       "line": "me.job.live.failed",
-       "excerpt": "مباشرة",
-       "message": [
-        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
-        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
-        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
-        "تهاونًا بها"
-       ],
-       "fix": "قاصدًا",
-       "ref": "F4"
-      },
-      {
-       "source": "languagetool",
-       "line": "me.job.token.hours",
-       "excerpt": "كم من الوقت",
-       "message": [
-        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
-        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من الوقت كم\"\n\n      "
-       ],
-       "fix": "من الوقت كم",
-       "ref": "F5"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "me.job.connect.guideNeeded",
-       "excerpt": "بـ",
-       "message": "spelling: the lexicon writes this word as ب",
-       "fix": "ب",
-       "ref": "F6"
-      },
-      {
-       "source": "camel",
-       "line": "me.job.connect.link",
-       "excerpt": "الرابط",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F7"
-      }
-     ]
-    }
-   ],
-   "reviews": [],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "aec03ad8c8891f187e83759774c9d7b115a5c5d32f55dd5a74aa",
-    "0d07bf328992"
+    "213270d561002532f703cba76069d4ecccfd773ecf4ed6a8be9c",
+    "97959a15087b"
    ],
    "engineFaults": [],
    "tools": [
@@ -438,6 +392,19 @@
        ],
        "fix": "من الوقت كم",
        "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.change.askPrice",
+       "excerpt": "تحقق من السعر",
+       "message": [
+        "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  في ",
+        "البيت\" تصبح \"في البيت كتاب\"\n\n: \"من السعر تحقق\"\n\n    ",
+        "  "
+       ],
+       "fix": "من السعر تحقق",
+       "ref": "F5"
       }
      ]
     },
@@ -451,14 +418,14 @@
        "excerpt": "بـ",
        "message": "spelling: the lexicon writes this word as ب",
        "fix": "ب",
-       "ref": "F5"
+       "ref": "F6"
       },
       {
        "source": "camel",
        "line": "me.job.connect.link",
        "excerpt": "الرابط",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F6"
+       "ref": "F7"
       }
      ]
     }
@@ -474,52 +441,119 @@
       {
        "ref": "F1",
        "because": [
-        "«مسجّلاً» carries a shadda, and placing the tanwin ",
-        "on the lam before the alif is an accepted way to ",
-        "write it. The checker's suggestion is a style ",
-        "preference, not a spelling fault."
+        "the fathatan sits on the lam before the alif, as ",
+        "the checker itself asks, so «مسجّلاً» is correct."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "«مباشرة» is correct here as an adverb meaning ",
-        "\"live\" or \"directly\". The checker's rule concerns ",
-        "\"المباشرة\" in the sense of \"intention\", which this ",
-        "line does not use."
+        "«مباشرة» is correct MSA for \"live\". It does not ",
+        "mean \"intentionally\" here, so the suggested ",
+        "«قاصدًا» would be wrong."
        ]
       },
       {
        "ref": "F3",
-       "because": "same as F2, and the meaning matches \"checked live\"."
+       "because": "same as F2, «مباشرة» is correct for \"live\"."
       },
       {
        "ref": "F4",
        "because": [
-        "«كم من الوقت» is a standard question form in MSA. ",
-        "The interrogative «كم» takes the first position, so ",
-        "the checker's rule on beginning with an indefinite ",
-        "noun does not apply."
+        "«كم من الوقت» is a normal interrogative, so the ",
+        "\"indefinite subject\" rule does not apply."
        ]
       },
       {
        "ref": "F5",
        "because": [
-        "«بـ» with a tatweel before the Latin placeholder ",
-        "{provider} is a conventional way to show a prefix ",
-        "attached to a non-Arabic word. It is not a spelling ",
-        "error a reader would notice."
+        "«تحقق من السعر» is an imperative verb phrase, not ",
+        "an indefinite subject, so the rule does not apply."
        ]
       },
       {
        "ref": "F6",
        "because": [
-        "«الرابط» is a correct, common MSA word for \"link\". ",
-        "The lexicon simply lacks it."
+        "«بـ» before a Latin placeholder is a common ",
+        "typographic convention. It is not a spelling error ",
+        "a reader would be misled by."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "«الرابط» is standard MSA for \"link\", just missing ",
+        "from the lexicon."
        ]
       }
      ],
-     "at": "2026-12-17T02:51:53.659Z"
+     "at": "2026-12-17T03:06:36.215Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"مسجّلاً\" writes the tanwin on the alif, which is ",
+        "the established convention in Modern Standard ",
+        "Arabic print and screens. Writing it on the letter ",
+        "before is an alternative, not a correction."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "here \"مباشرة\" is an adverb meaning directly or ",
+        "live, as in \"بث مباشر\". The rule targets \"المباشرة\" ",
+        "used to mean intent, which is a different word use."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "same as F2; \"مباشرة\" is the adverb meaning live or ",
+        "directly, not \"المباشرة\" meaning intent."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"كم\" is a question word and normally comes first in ",
+        "its sentence. The rule against starting a sentence ",
+        "with an indefinite noun does not apply, and the ",
+        "suggested word order would be ungrammatical."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"تحقق\" is an imperative verb, not an indefinite ",
+        "noun starting a sentence. The line is correct, and ",
+        "the suggested word order is not Arabic."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "writing \"بـ\" with a tatweel before a placeholder or ",
+        "a Latin word is the standard convention. It keeps ",
+        "the preposition visibly separate from {provider}."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"الرابط\" (link) is standard Modern Standard Arabic. ",
+        "The gap is in the lexicon, not in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-17T03:07:09.057Z"
     }
    ]
   }

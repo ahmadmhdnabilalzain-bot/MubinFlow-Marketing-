@@ -38,3 +38,6 @@ messages:ar:me.job: HELD, 2 round(s), 1 line(s) changed by the writer; record ap
 usage refused: job INT-w-arabic-opus: this call is about USD 0.4000, USD 1.7730 is spent and the cap is USD 2.0000
 
   applied me.job.token.h24 in ar.json
+messages:ar:signup.hosted: APPROVED, 1 round(s), 0 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.hosted.json
+messages:ar:me.job: APPROVED, 1 round(s), 0 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_me.job.json
+messages:ar:signup.checkout: APPROVED, 1 round(s), 0 line(s) changed by the writer; record apps/web/src/messages/arabic-records/messages_ar_signup.checkout.json
