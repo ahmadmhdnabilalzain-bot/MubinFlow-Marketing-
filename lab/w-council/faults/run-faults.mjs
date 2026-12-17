@@ -41,8 +41,10 @@ const faults = [
   { id: "F13-core-hash-not-required", file: `${S}/council-run.ts`,
     from: "if (note.core !== coreId(i)) {", to: "if (false) {" },
   { id: "F14-pack-read-not-required", file: `${S}/council-run.ts`,
-    from: "if (m.readsPacks === true && !files.some((f) =>",
-    to: "if (false && !files.some((f) =>" },
+    from: "if (!files.some((f) => f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {",
+    to: "if (false) {" },
+  { id: "F32-part-read-of-the-core-allowed", file: `${S}/council-run.ts`,
+    from: "if (lacks.length > 0) {", to: "if (false) {" },
   { id: "F15-record-accepts-seat-without-core", file: C,
     from: "if (s.core?.hash !== r.coreHash) {", to: "if (false) {" },
   { id: "F16-record-accepts-no-guide-read", file: C,
@@ -80,16 +82,30 @@ const faults = [
     from: "'project-manager', 'quality-reviewer', 'seo-specialist'];",
     to: "'project-manager', 'quality-reviewer'];", flow:
       "tools/website-guide-roles.test.mjs" },
+  { id: "F28-refused-council-filed-on-the-host", file: `${S}/council-step.ts`,
+    from: 'if (run.status !== "accepted") {', to: "if (false) {",
+    vt: "tests/marketing/council-step.test.ts" },
+  { id: "F29-council-may-run-twice-on-the-host", file: `${S}/council-step.ts`,
+    from: "if (had.records.length > 0) {", to: "if (false) {",
+    vt: "tests/marketing/council-step.test.ts" },
+  { id: "F30-input-of-another-job-accepted", file: `${S}/council-step.ts`,
+    from: "if (i.input.job !== i.jobNumber) {", to: "if (false) {",
+    vt: "tests/marketing/council-step.test.ts" },
+  { id: "F31-a-cheap-seat-in-the-product-list",
+    file: "packages/runner/src/council-members.ts",
+    from: 'model: "claude-sonnet-5-5"', to: 'model: "claude-haiku-5-5"',
+    vt: "tests/council-members.test.ts", cwd: "packages/runner" },
 ];
 
-const test = (flow = false) => {
+const test = (flow = false, vt = "tests/marketing/council.test.ts",
+  cwd = "packages/marketing") => {
   try {
     const o = flow ? execFileSync("node", ["--test",
       flow === true ? "tools/council-flow.test.mjs" : flow], { encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"] })
       : execFileSync("npx", ["vitest", "run",
-        "tests/marketing/council.test.ts", "--testTimeout=2500"],
-      { cwd: "packages/marketing", encoding: "utf8",
+        vt, "--testTimeout=2500"],
+      { cwd, encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"] });
     return { pass: true, out: o };
   } catch (e) { return { pass: false, out: `${e.stdout}${e.stderr}` }; }
@@ -103,11 +119,11 @@ for (const f of faults) {
   if (!src.includes(f.from)) { out.push(`${f.id}: PLANT FAILED (text gone)`);
     continue; }
   fs.writeFileSync(f.file, src.replace(f.from, f.to));
-  const broken = test(f.flow);
+  const broken = test(f.flow, f.vt, f.cwd);
   fs.writeFileSync(f.file, src);
-  let fixed = test(f.flow);
+  let fixed = test(f.flow, f.vt, f.cwd);
   // a file restored in the same second can be read stale: look again
-  if (!fixed.pass) fixed = test(f.flow);
+  if (!fixed.pass) fixed = test(f.flow, f.vt, f.cwd);
   out.push(`## ${f.id}\nfile: ${f.file}\nplanted: ${f.from.slice(0, 70)}`
     + ` -> ${f.to.slice(0, 40)}\nwith the fault: ${broken.pass
       ? "TESTS PASSED (no test catches it)" : "TESTS FAIL"}\n`

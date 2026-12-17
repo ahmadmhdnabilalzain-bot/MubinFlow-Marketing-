@@ -33,3 +33,19 @@ export {
   marketingConnectNext, marketingGuideFor, marketingHostingNext,
 } from "./hosting-next";
 export type { HostingDeps, HostingNext, SetupGuide } from "./hosting-next";
+export {
+  marketingNewSigningKey, marketingPublicKeyTxt, marketingSignLink,
+  marketingVerifyLink, MARKETING_KEY_LABEL,
+} from "./sign";
+export {
+  marketingGuideByNameServers, marketingProviderId, marketingScreensManifest,
+  marketingSetupGuide, MARKETING_GUIDES,
+} from "./guide";
+export type { GuideOptions, GuideResult } from "./guide";
+export type { Guide, GuideRecord, GuideStep, Lang } from "./guide-types";
+export { marketingOffer } from "./offer";
+export type { MarketingOffer, Offer } from "./offer";
+export { marketingPlainProblems } from "./plain";
+export {
+  marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
+} from "./guide-draft";

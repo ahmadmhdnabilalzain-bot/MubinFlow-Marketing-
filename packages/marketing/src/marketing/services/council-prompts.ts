@@ -31,11 +31,23 @@ const data = (name: string, text: string) =>
 /** The id a member says back to show it was given the core. */
 export const coreId = (i: MarketingCouncilInput) => i.core.hash.slice(0, 16);
 
-/** The intake and the website knowledge core, as the members see it. */
-export function packet(i: MarketingCouncilInput,
-  kept: MarketingBrandKept): string {
-  return [data(`website knowledge core, id ${coreId(i)}: the owner's `
-    + "do's and don'ts; item ids are cited", i.core.text),
+/** The core for a member that reads packs: where to read it, not the
+ * text (it is the same text, in the pack; the council checks the read). */
+function coreManifest(i: MarketingCouncilInput): string {
+  return [`Core id ${coreId(i)}. Read these files of your pack with`,
+    "`read`, whole, before you answer:", ...i.core.files.map((f) =>
+      `- ${f}`), "and these sections:", ...i.core.sections.map((x) =>
+      `- ${x.file}: ${x.heading}`), "Cite item ids from them."]
+    .join("\n");
+}
+
+/** The intake and the website knowledge core, as the members see it.
+ * `reads`: the member reads the core from its pack, not from here. */
+export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
+  reads = false): string {
+  return [reads ? data("website knowledge core: where to read it",
+    coreManifest(i)) : data(`website knowledge core, id ${coreId(i)}: `
+    + "the owner's do's and don'ts; item ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
     kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
   data("signed client brief", i.brief),
@@ -54,9 +66,10 @@ function brandRest(i: MarketingCouncilInput): string {
 
 /** Round 1: sector, what makes the site attractive, extra value. */
 export const brainstormPrompt = (i: MarketingCouncilInput,
-  kept: MarketingBrandKept) => [
-  packet(i, kept), "", "Round 1, brainstorm. Answer as JSON with four keys;",
-  "three are paragraphs of at most 400 characters:",
+  kept: MarketingBrandKept, reads = false) => [
+  packet(i, kept, reads), "",
+  "Round 1, brainstorm. Answer as JSON with four keys;",
+  "three are paragraphs of at most 300 characters (a hard limit):",
   '{"sector": what this client\'s sector and',
   'its buyers want from a website, "attractive": what would make',
   'this client\'s site attractive, "extraValue": what extra value we',
@@ -65,16 +78,16 @@ export const brainstormPrompt = (i: MarketingCouncilInput,
 
 /** Round 2: whole-page concepts, after reading every note. */
 export function draftPrompt(i: MarketingCouncilInput,
-  kept: MarketingBrandKept, notes: Note[]): string {
+  kept: MarketingBrandKept, notes: Note[], reads = false): string {
   const ids = i.statements.map((s) => `${s.id}: ${s.text}`).join("\n");
   const screens = i.screens.length === 0 ? "none given"
     : i.screens.join(", ");
-  return [packet(i, kept), "", data("round 1 notes of every member",
+  return [packet(i, kept, reads), "", data("round 1 notes of every member",
     JSON.stringify(notes, null, 1)), "",
   data("strategy statements a concept may carry", ids), "",
   `Real product screens or outputs that may be shown: ${screens}.`, "",
-  `Round 2. Draft ${MARKETING_COUNCIL_DRAFTS_MIN} to`,
-  `${MARKETING_COUNCIL_DRAFTS_MAX} whole-page concepts: each a complete`,
+  `Round 2. Draft exactly ${MARKETING_COUNCIL_DRAFTS_MAX} whole-page`,
+  "concepts: each a complete",
   "design of the landing page, differing from the others as whole",
   "designs. Other members draft too and the council keeps five: so",
   "write headlines and messages only you would write, and spread",
@@ -84,7 +97,8 @@ export function draftPrompt(i: MarketingCouncilInput,
   '"headline", "message" (its own, one line), "leadBelief", "centralIdea",',
   '"layout" (the sections in order, 3 to 20 short names), "palette" (2 to',
   '8 colours as six capital hex digits, no #), "lookAndFeel", "type"',
-  '({"families", "scale"}), "heroTreatment", "suite" ({"live": at least',
+  '({"families": one line of names, not a list, "scale": one line}),',
+  '"heroTreatment", "suite" ({"live": at least',
   '2 live product names, "coming": coming names, "how": how the suite',
   'is shown}), "productAndWork" (how the product and our work are shown),',
   '"logo" (exactly the recorded logo file; every brand colour is in',
@@ -94,21 +108,24 @@ export function draftPrompt(i: MarketingCouncilInput,
   'meets or avoids, such as L2 or G18), "statement" (one id above),',
   '"shows" ("product", "output" or "none"), "screenIds" (the screens or',
   'outputs it shows, from the list), "sampleLabelled" (true when any',
-  "sample data is marked as an example). Lines are at most 200",
+  "sample data is marked as an example). Lines are at most 160",
   "characters; lookAndFeel, heroTreatment, productAndWork, motion and",
-  "how 400; centralIdea 300; count them, longer is refused."]
+  "how 320; centralIdea 240; count them, longer is refused."]
     .join("\n");
 }
 
 /** A draft as the reviewers see it: a neutral label, no drafter. */
 export function reviewPrompt(i: MarketingCouncilInput, shown: { label: string;
-  draft: MarketingCouncilDraft }[], backs: number): string {
+  draft: MarketingCouncilDraft }[], backs: number, reads = false): string {
   const rows = shown.map(({ label, draft: { id: _i, drafter: _d, ...c } }) =>
     ({ label, ...c }));
   const cited = [...new Set(shown.flatMap((x) => x.draft.cites))];
-  return [data(`website knowledge core, id ${coreId(i)}: the never list `
-    + "whole, then the items the drafts cite", [coreNeverText(i.core),
-    coreItemsText(i.core, cited)].join("\n")), "",
+  const core = reads ? data("website knowledge core: where to read it",
+    `${coreManifest(i)}\nThe drafts cite: ${cited.join(", ")}.`)
+    : data(`website knowledge core, id ${coreId(i)}: the never list `
+      + "whole, then the items the drafts cite", [coreNeverText(i.core),
+      coreItemsText(i.core, cited)].join("\n"));
+  return [core, "",
     data("drafts, drafter hidden", JSON.stringify(rows, null, 1)),
     "", `Round 3, cross-review. Back the best ${backs} drafts, best`,
     `first. The council keeps ${MARKETING_COUNCIL_PICKS} of the backed`,

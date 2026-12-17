@@ -1,0 +1,74 @@
+{
+ "artifact": "client-brief",
+ "service": "website",
+ "scenario": "upgrade",
+ "client": "palm-courtyard",
+ "order": "o-1",
+ "version": 2,
+ "signedBy": "client-onboarding",
+ "signedAt": "2026-12-16T09:00:00.000Z",
+ "clientConfirmedAt": "2026-12-16T09:00:00.000Z",
+ "floor": {
+  "contact": {
+   "value": "Mariam",
+   "at": "2026-12-16T09:00:00.000Z"
+  },
+  "language": {
+   "value": "en",
+   "at": "2026-12-16T09:00:00.000Z"
+  },
+  "site": {
+   "value": "none",
+   "at": "2026-12-16T09:00:00.000Z"
+  }
+ },
+ "brief": {
+  "The business": "Palm Courtyard Physiotherapy (an invented example), Dubai: two clinics (Jumeirah and Dubai Hills), 14 therapists, English and Arabic speaking.",
+  "What is sold": "Assessment visits, sports injury recovery, back and neck care and a paid monthly mobility membership.",
+  "Who buys": "Residents who sit all day, runners and gym-goers, and families with an older parent.",
+  "The goal": "More booked first assessments and more membership sign-ups.",
+  "What the owner wants": "A site that feels calm, expert and modern, in English and Arabic. Keeps the clinic photography; wants new words. Standard legal pages under UAE rules."
+ },
+ "uploads": [],
+ "brandSource": {
+  "kind": "existing",
+  "logo": {
+   "file": "palm-courtyard-logo.svg",
+   "from": "client-upload"
+  },
+  "colours": [
+   {
+    "hex": "1F6F5C",
+    "from": "client-upload"
+   },
+   {
+    "hex": "F4EFE6",
+    "from": "client-upload"
+   }
+  ],
+  "fonts": [],
+  "tone": [
+   {
+    "note": "Calm, expert, warm",
+    "from": "client-upload"
+   }
+  ],
+  "confirmedByClient": true
+ },
+ "websiteStudy": {
+  "logoFound": "yes",
+  "summary": "One long page: a stock photo of a smiling therapist, a list of twelve services with no prices or outcomes, a contact form to one inbox and a gallery of the clinic rooms. Booking is by phone or WhatsApp. No Arabic version. The membership is mentioned in one sentence at the bottom. About six seconds to load on a phone."
+ },
+ "review": {
+  "enough": true,
+  "gaps": [],
+  "by": "account-manager",
+  "briefVersion": 1,
+  "scenario": "upgrade",
+  "at": "2026-12-16T09:00:00.000Z"
+ },
+ "transcript": {
+  "turns": 6,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ }
+}

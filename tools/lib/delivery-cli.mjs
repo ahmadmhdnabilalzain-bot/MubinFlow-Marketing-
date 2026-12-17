@@ -88,7 +88,7 @@ export async function deliveryCommand(cmd, file, arg, opts) {
 
 /** Records the hosting answer and says what to do next to connect it
  * (the provider's guide, the route); without --ip and --cname the
- * provider is not looked up, and the guide is said to be needed. */
+ * provider is not looked up and no guide can be filled. */
 async function hosting(w, h, o) {
   const dc = await import(pkg('domain-connect/src/index.ts'));
   const looked = o.ip && o.cname && h.domain && h.host !== 'none-yet';
@@ -96,7 +96,8 @@ async function hosting(w, h, o) {
     lookup: dc.dohLookup(dc.marketingLiveHttp), now: new Date(),
     records: { ip: o.ip, cname: o.cname },
     inviteTo: o.invite ?? 'operations@example.invalid',
-    redirectUri: o.redirect ?? 'https://app.mubinflow.ae/domain' } : null;
+    redirectUri: o.redirect ?? 'https://app.mubinflow.ae/domain',
+    lang: o.lang === 'ar' ? 'ar' : 'en' } : null;
   const r = deps ? await dc.marketingHostingNext(w.env, w.client, w.job,
     own, h, deps) : await w.m.marketingHostingAnswered(w.env, w.client,
     w.job, own, h);
@@ -104,11 +105,14 @@ async function hosting(w, h, o) {
   for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
   const n = r.next;
   if (n?.kind === 'connect') {
-    console.log(`NEXT ${n.guide.text}`);
+    if (n.guide.ready) {
+      for (const g of n.guide.steps) console.log(`GUIDE ${g.n}. ${g.text}`);
+    } else console.log(`NEXT ${n.guide.text}`);
     if (n.route?.url) console.log(`LINK ${n.route.url}`);
     for (const s of n.route?.steps ?? []) console.log(`STEP ${s}`);
   } else if (r.ok && !n && h.domain && h.host !== 'none-yet') {
-    console.log(`NEXT ${dc.marketingGuideFor(h.registrar || h.host).text}`);
+    console.log('NEXT no guide yet: give --ip and --cname (the site '
+      + "host's records) to fill the provider's guide");
   }
 }
 

@@ -12,6 +12,8 @@ export type MarketingTemplate = {
   recordTypes: readonly string[];
   /** The only domain a return address may be on. */
   redirectDomain: string;
+  /** Where our public key is published; links must be signed. */
+  pubKeyDomain: string;
 };
 
 export const MARKETING_TEMPLATE: MarketingTemplate = {
@@ -20,6 +22,7 @@ export const MARKETING_TEMPLATE: MarketingTemplate = {
   variables: ["ip", "cname"],
   recordTypes: ["A", "CNAME"],
   redirectDomain: "mubinflow.ae",
+  pubKeyDomain: "mubinflow.ae",
 };
 
 export const MARKETING_TEMPLATE_FILE =

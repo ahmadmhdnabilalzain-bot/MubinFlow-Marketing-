@@ -14,8 +14,9 @@ import {
   withTimeout,
 } from "@payroll/marketing-site-deploy";
 import {
-  marketingConnectNext, marketingSiteCheck, marketingGuideFor, type HostingDeps,
-  type HostingNext, dohLookup, marketingLiveHttp,
+  marketingConnectNext, marketingPlainProblems, marketingSiteCheck,
+  type HostingDeps, type HostingNext, type Lang, dohLookup,
+  marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
 import type { HostKit } from "./kit";
 import type { Seat } from "./seat";
@@ -32,7 +33,8 @@ const buildsRoot = () => process.env["MARKETING_BUILDS_DIR"]
 
 /** What connecting a domain needs from the host: the site host's
  * records and our operations address; null when they are not set. */
-export function hostingDeps(job: string): HostingDeps | null {
+export function hostingDeps(job: string, lang: Lang):
+HostingDeps | null {
   const ip = process.env["MARKETING_SITE_HOST_IP"];
   const cname = process.env["MARKETING_SITE_HOST_CNAME"];
   const inviteTo = process.env["MARKETING_OPERATIONS_EMAIL"];
@@ -40,24 +42,26 @@ export function hostingDeps(job: string): HostingDeps | null {
   const origin = process.env["APP_ORIGIN"] ?? "http://localhost:3000";
   return { http: marketingLiveHttp, lookup: dohLookup(
     marketingLiveHttp), now: new Date(), records: { ip, cname }, inviteTo,
-  redirectUri: `${origin}/client/job/${job}` };
+  redirectUri: `${origin}/client/job/${job}`, lang };
 }
 
 async function nextOf(h: { host: string; domain?: string | undefined;
   registrar: string } | null, job: string,
-deps: HostingDeps | null | undefined): Promise<HostingNext | null> {
+deps: HostingDeps | null | undefined, lang: Lang):
+Promise<HostingNext | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;
   const provider = h.registrar || h.host;
-  const d = deps === undefined ? hostingDeps(job) : deps;
+  const d = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
   return d ? marketingConnectNext(h.domain, provider, d)
-    : { kind: "connect", provider, route: null,
-      guide: marketingGuideFor(provider),
-      note: "the site host's records are not set" };
+    : { kind: "connect", provider, route: null, guide: { ready: false,
+      text: "the site host's records are not set" },
+    note: "the site host's records are not set" };
 }
 
 /** What the job page shows, read in one place. */
 export async function jobView(k: HostKit, client: string, job: string,
-  deps?: HostingDeps | null) {
+  deps?: HostingDeps | null, lang: Lang = "en") {
   const s = k.ports.store;
   const j = await s.get(client, "job", job);
   if (!j.ok) return null;
@@ -79,7 +83,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   approval: ap.ok ? ap.records.map((r) => r.record).at(-1) ?? null : null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
   steps: MARKETING_BUY_STEPS.map((x) => x.id),
-  next: await nextOf(h.ok ? h.record : null, job, deps) };
+  next: await nextOf(h.ok ? h.record : null, job, deps, lang) };
 }
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -147,9 +151,10 @@ export { MARKETING_HOST_CHOICES };
 /** The client says the records are made: the live site is read, and
  * what is still wrong is told. Nothing is filed by this check. */
 export async function checkConnected(k: HostKit, client: string,
-  job: string, deps?: HostingDeps | null) {
+  job: string, lang: Lang, deps?: HostingDeps | null) {
   const h = await k.ports.store.get(client, "job-hosting", job);
-  const d = deps === undefined ? hostingDeps(job) : deps;
+  const d = deps === undefined ? hostingDeps(job, lang)
+    : deps && { ...deps, lang };
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "name the domain first" };
   if (!d) return { ok: false as const, code: "no-records",
@@ -160,10 +165,11 @@ export async function checkConnected(k: HostKit, client: string,
       name: buildName(job) });
     if (built.length > 0) pages = built;
   } catch { /* no build folder yet: ask only that "/" answers */ }
-  const r = await marketingSiteCheck({ domain: h.record.domain,
-    pointsAt: { type: "A", content: d.records.ip }, pages }, d.http,
-  d.lookup, d.now);
+  const e = { domain: h.record.domain,
+    pointsAt: { type: "A" as const, content: d.records.ip }, pages };
+  const r = await marketingSiteCheck(e, d.http, d.lookup, d.now);
+  // what is still wrong, in plain words, in the client's language
   return r.passed ? { ok: true as const }
-    : { ok: false as const, code: "not-ready",
-      message: r.problems.slice(0, 3).join("; ") };
+    : { ok: false as const, code: "not-ready", message:
+      marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
 }

@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { Refusal } from "../../../../components/refusal";
 import { Button } from "../../../../components/ui/button";
@@ -24,7 +24,8 @@ export default async function JobPage({ params, searchParams }: {
   const q = await searchParams;
   const seat = await requireClientPerson();
   const t = await getTranslations("me.job");
-  const r = await jobOf(seat, seat.client, job);
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const r = await jobOf(seat, seat.client, job, undefined, lang);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   const v = r.value;
   const hidden = <input type="hidden" name="job" value={job} />;
@@ -57,8 +58,13 @@ export default async function JobPage({ params, searchParams }: {
         className="mt-3 text-sm">
         <p className="font-medium">{t("connect.title",
           { provider: v.next.provider })}</p>
-        <p data-testid="guide">{v.next.guide.ready ? v.next.guide.text
-          : t("connect.guideNeeded", { provider: v.next.provider })}</p>
+        {v.next.guide.ready ? <ol data-testid="guide" dir="auto"
+          className="mt-1 list-decimal ps-5">{v.next.guide.steps.map((x) =>
+            <li key={x.n}>{x.text}<span data-testid="picture-slot"
+              data-screen={x.screen} className="block text-xs text-ink-3">
+              {t("connect.picture")}</span></li>)}</ol>
+          : <p data-testid="guide">{t("connect.guideNeeded",
+            { provider: v.next.provider })}</p>}
         {v.next.route?.url ? <a href={v.next.route.url} dir="ltr"
           data-testid="grant-link" className={
             "flex min-h-11 items-center font-medium text-accent"}>
@@ -67,6 +73,7 @@ export default async function JobPage({ params, searchParams }: {
           {(v.next.route?.steps ?? []).map((x) => <li key={x}>{x}</li>)}
         </ol>
         <form action={checkConnected} className="mt-2">{hidden}
+          <input type="hidden" name="lang" value={lang} />
           <Button>{t("connect.done")}</Button></form>
       </div> : null}
       <form action={saveHosting} className="mt-3 grid gap-3">

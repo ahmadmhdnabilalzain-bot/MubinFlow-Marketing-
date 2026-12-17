@@ -42,7 +42,7 @@ type Work = { notes: MarketingCouncilNote[];
   bench?: MarketingCouncilBench };
 
 /** Models that are a cheap seat: not allowed on a client job (LEDGER 4db). */
-const CHEAP = /haiku|flash|lite|mini|nano/i;
+const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
 const CLIENT_JOB = /^C-\d{4}-J\d{3}$/;
 
 class Refused extends Error {}
@@ -89,9 +89,16 @@ function carried(r: CouncilRun, i: MarketingCouncilInput,
     throw new Error("the answer does not carry the website knowledge core");
   }
   const files = [...(r.read.get(m.id) ?? [])];
-  if (m.readsPacks === true && !files.some((f) =>
-    f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
-    throw new Error(`read no file of the ${MARKETING_COUNCIL_PACK} pack`);
+  if (m.readsPacks === true) {
+    if (!files.some((f) => f.startsWith(`${MARKETING_COUNCIL_PACK}/`))) {
+      throw new Error(`read no file of the ${MARKETING_COUNCIL_PACK} pack`);
+    }
+    const bare = (f: string) => f.replace(/^skills\//, "");
+    const lacks = i.core.files.filter((f) => !files.includes(bare(f)));
+    if (lacks.length > 0) {
+      throw new Error(`did not read the core's whole files: ${lacks
+        .join(", ")}`);
+    }
   }
   r.acked.set(m.id, i.core.hash);
   return note;
@@ -100,7 +107,8 @@ function carried(r: CouncilRun, i: MarketingCouncilInput,
 async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "brainstorm", COUNCIL_SYSTEM,
-    () => brainstormPrompt(i, kept), (m, a) => carried(r, i, m, a));
+    (m) => brainstormPrompt(i, kept, m.readsPacks === true),
+    (m, a) => carried(r, i, m, a));
   w.notes = got.map(({ member, value: { core: _c, ...n } }) =>
     ({ member: member.id, ...n }));
   quorum(r, "round 1");
@@ -109,7 +117,8 @@ async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
 async function draft(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, w: Work) {
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    () => draftPrompt(i, kept, w.notes), (_m, a) => readConcepts(a.text));
+    (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true),
+    (_m, a) => readConcepts(a.text));
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
@@ -139,7 +148,8 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   const labels = new Map(shown.map((s) => [s.label, s.draft.id]));
   const count = Math.min(MARKETING_COUNCIL_BACKS, shown.length);
   const got = await each(r, "review", COUNCIL_SYSTEM,
-    () => reviewPrompt(i, shown, count), (_m, a) => {
+    (m) => reviewPrompt(i, shown, count, m.readsPacks === true),
+    (_m, a) => {
       const b = readBacks(a.text);
       if (b.backs.some((l) => !labels.has(l))
         || new Set(b.backs).size !== count || b.backs.length !== count) {

@@ -111,23 +111,54 @@ describe("connecting the domain (LEDGER 4mb)", () => {
     lookup: { ns: async () => [], txt: async () => [], cname: async () => [],
       a: async () => [ip] }, now: NOW,
     records: { ip: "192.0.2.10", cname: "site.host.test" },
-    inviteTo: "ops@agency.test", redirectUri: "https://x.test/" });
-  it("shows the provider's route and the guide needed", async () => {
-    const f = fixture("godaddy");
-    await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-      host: "godaddy", registrar: "GoDaddy", domain: f.domain }));
-    const r = await jobOf(w.owner, CLIENT, w.job, { ...site("0.0.0.0"),
-      http: scripted(f), lookup: lookupOf(f) });
-    if (!r.ok) throw new Error(r.message);
-    expect(r.value.next).toMatchObject({ kind: "connect",
-      guide: { ready: false } });
-    expect(r.value.next?.kind === "connect" && r.value.next.route?.method)
-      .toBe("delegate-invite");
-  });
-  it("tells the client what is still wrong, then passes", async () => {
+    inviteTo: "ops@agency.test", redirectUri: "https://x.test/",
+    lang: "en" });
+  it("a GoDaddy domain gets the GoDaddy guide, in its language",
+    async () => {
+      const f = fixture("godaddy");
+      await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
+        host: "godaddy", registrar: "GoDaddy", domain: f.domain }));
+      const deps = { ...site("0.0.0.0"), http: scripted(f),
+        lookup: lookupOf(f) };
+      const r = await jobOf(w.owner, CLIENT, w.job, deps);
+      if (!r.ok) throw new Error(r.message);
+      const n = r.value.next;
+      expect(n?.kind === "connect" && n.guide).toMatchObject({
+        ready: true, id: "godaddy", lang: "en" });
+      expect(n?.kind === "connect" && n.route?.method)
+        .toBe("delegate-invite");
+      const ar = await jobOf(w.owner, CLIENT, w.job, deps, "ar");
+      const m = ar.ok ? ar.value.next : null;
+      expect(m?.kind === "connect" && m.guide).toMatchObject({
+        ready: true, lang: "ar" });
+    });
+  it("an unknown provider gets 'guide needed', not a generic guide",
+    async () => {
+      await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
+        host: "other", registrar: "Zed Hosting", domain: "zed.example" }));
+      const off = { ...site("0.0.0.0"), http: async () => {
+        throw new Error("offline"); } };
+      const r = await jobOf(w.owner, CLIENT, w.job, off);
+      const n = r.ok ? r.value.next : null;
+      expect(n?.kind === "connect" && n.guide).toEqual({ ready: false,
+        text: "guide needed for Zed Hosting" });
+    });
+  it("a missing record gets the plain sentence, in the language",
+    async () => {
+      const none = { ...site("0.0.0.0"), lookup: { ...site("").lookup,
+        a: async () => [] as string[] } };
+      const en = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
+        form({}), none);
+      expect(en.message).toContain("has no A record yet");
+      const ar = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
+        form({ lang: "ar" }), none);
+      expect(ar.message).toMatch(/لا يوجد سجل A/);
+    });
+  it("a wrong record is told plainly, then the site passes", async () => {
     const bad = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
       form({}), site("203.0.113.9"));
     expect(bad).toMatchObject({ ok: false, code: "not-ready" });
+    expect(bad.message).toContain("still points to 203.0.113.9");
     expect(bad.message).toContain("192.0.2.10");
     const good = await jobAct(w.owner, CLIENT, w.job, "checkConnected",
       form({}), site("192.0.2.10"));

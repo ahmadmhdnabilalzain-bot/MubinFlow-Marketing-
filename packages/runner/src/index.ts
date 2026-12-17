@@ -22,3 +22,6 @@ export {
   runnerIntakeReviewer,
   type IntakeAgentsConfig, type IntakeAgentStats,
 } from "./intake-agents";
+export {
+  marketingCouncilMembers, type MarketingCouncilSeatsConfig,
+} from "./council-members";

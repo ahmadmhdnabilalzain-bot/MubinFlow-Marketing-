@@ -28,6 +28,21 @@ describe("discovery from recorded answers", () => {
     expect(d.nameServers.every((n) => n.endsWith("ns.cloudflare.com")))
       .toBe(true);
   });
+  it("says what the chat offers now, and after our template", async () => {
+    const g = await run("godaddy");
+    expect(g.offer.now.map((o) => o.method))
+      .toEqual(["delegate-invite", "guide"]);
+    expect(g.offer.now[1]?.guide).toBe("godaddy");
+    expect(g.offer.afterTemplate).toMatch(/Domain Connect: one link/);
+    const c = await run("cloudflare");
+    expect(c.offer.now.map((o) => o.method))
+      .toEqual(["scoped-token", "guide"]);
+    expect(c.offer.now[1]?.guide).toBe("cloudflare");
+    const n = await run("neither");
+    expect(n.offer.now).toHaveLength(1);
+    expect(n.offer.now[0]?.guide).toMatch(/^guide needed for /);
+    expect(n.offer.afterTemplate).toMatch(/no Domain Connect/);
+  });
   it("a provider with neither says so, and is 'other'", async () => {
     const d = await run("neither");
     expect(d.provider.id).toBe("other");

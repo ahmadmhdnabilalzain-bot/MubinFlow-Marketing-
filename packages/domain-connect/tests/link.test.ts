@@ -3,12 +3,15 @@ import {
   marketingCheckReturn, marketingGrantLink, type LinkContext,
 } from "../src/link";
 import { MARKETING_TEMPLATE as T } from "../src/template";
+import { marketingNewSigningKey, marketingVerifyLink } from "../src/sign";
 import { NOW } from "./kit";
+
+const KEY = marketingNewSigningKey();
 
 const ctx = (o: Partial<LinkContext> = {}): LinkContext => ({
   settings: { urlSyncUX: "https://dcc.example.test/" },
   redirectUri: "https://app.mubinflow.ae/domain/back", now: NOW,
-  validForMinutes: 60, ...o });
+  validForMinutes: 60, signing: { privatePem: KEY.privatePem }, ...o });
 const P = { ip: "192.0.2.10", cname: "site.host.example" };
 const make = (o: Partial<LinkContext> = {}) =>
   marketingGrantLink("client-site.ae", T, P, ctx(o));
@@ -20,9 +23,24 @@ describe("the apply link", () => {
     const u = new URL(url);
     expect(u.origin + u.pathname).toBe("https://dcc.example.test/v2/"
       + "domainTemplates/providers/mubinflow.ae/services/site-host/apply");
-    expect(Object.fromEntries(u.searchParams)).toEqual({
+    const q = Object.fromEntries(u.searchParams);
+    expect(q.key).toBe("_dcpubkeyv1");
+    delete q.sig;
+    delete q.key;
+    expect(q).toEqual({
       domain: "client-site.ae", host: "shop", state: pending.state,
       redirect_uri: "https://app.mubinflow.ae/domain/back", ...P });
+  });
+  it("is signed, and the signature breaks if the link is changed", () => {
+    const { url } = make();
+    expect(marketingVerifyLink(url, KEY.publicPem)).toBe(true);
+    expect(marketingVerifyLink(url.replace("192.0.2.10", "192.0.2.99"),
+      KEY.publicPem)).toBe(false);
+    expect(marketingVerifyLink(url, marketingNewSigningKey().publicPem))
+      .toBe(false);
+  });
+  it("refuses to build a link that is not signed", () => {
+    expect(() => make({ signing: undefined as never })).toThrow(/signed/);
   });
   it("always carries a state, fresh each time", () => {
     const a = make();

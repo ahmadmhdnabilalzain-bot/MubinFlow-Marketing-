@@ -7,11 +7,13 @@ import { marketingSiteCheck } from "./check";
 import { dohLookup } from "./doh";
 import { marketingDiscover } from "./discover";
 import { marketingRoute } from "./route";
+import { guideCommand } from "./cli-guide";
 
 const USAGE = "usage: domain-connect.mjs discover <domain> | link "
   + "<domain> --ip x --cname y [--redirect url] [--host sub] "
   + "[--minutes n] [--invite addr] | check <domain> --a ip | --cname n "
-  + "[--path /]";
+  + "[--path /] | guide <provider> <domain> --ip x --cname y [--lang "
+  + "en|ar] [--ns a,b] | screens | guide-build <id> <name> <url>...";
 
 function flags(a: string[]): Map<string, string> {
   const m = new Map<string, string>();
@@ -58,7 +60,17 @@ async function check(domain: string, f: Map<string, string>) {
 export async function main(argv: string[]): Promise<number> {
   const [cmd, domain, ...rest] = argv;
   try {
-    if (!domain || !cmd) throw new Error(USAGE);
+    if (!cmd) throw new Error(USAGE);
+    if (cmd === "screens" || cmd === "guide" || cmd === "guide-build") {
+      const pos = rest.filter((x, i) => !x.startsWith("--")
+        && !(rest[i - 1] ?? "").startsWith("--"));
+      const fl = flags(rest.filter((x, i) => x.startsWith("--")
+        || (rest[i - 1] ?? "").startsWith("--")));
+      console.log(guideCommand(cmd, cmd === "guide-build"
+        ? [domain ?? "", ...rest] : [domain ?? "", ...pos], fl));
+      return 0;
+    }
+    if (!domain) throw new Error(USAGE);
     const f = flags(rest);
     const out = cmd === "discover"
       ? await marketingDiscover(domain, fetchHttp, dohLookup(fetchHttp))

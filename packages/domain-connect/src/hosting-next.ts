@@ -11,6 +11,12 @@ import {
 } from "@payroll/marketing/marketing";
 import type { Http } from "@payroll/marketing-site-deploy";
 import { marketingDiscover } from "./discover";
+import {
+  MARKETING_GUIDES, marketingGuideByNameServers, marketingProviderId,
+  marketingSetupGuide,
+} from "./guide";
+import type { Lang } from "./guide-types";
+import type { RenderedStep } from "./guide-render";
 import type { Lookup } from "./doh";
 import { marketingRoute, type Route } from "./route";
 
@@ -20,36 +26,61 @@ export type HostingDeps = {
   records: { ip: string; cname: string }; inviteTo: string;
   /** Where the provider sends the client back to. */
   redirectUri: string;
+  /** The client's language: the guide and the problems are written in it. */
+  lang: Lang;
 };
-export type SetupGuide = { ready: boolean; text: string };
+/** The provider's set-up guide for this client, or why there is none. */
+export type SetupGuide =
+  | { ready: true; id: string; lang: Lang; steps: RenderedStep[];
+    screens: string[] }
+  | { ready: false; text: string };
 export type HostingNext =
   | { kind: "buy" }
   | { kind: "connect"; provider: string; route: Route | null;
     guide: SetupGuide; note: string };
 
-/** The provider's set-up guide. One function, so the guide made for a
- * provider (English and Arabic, with pictures) is swapped in here. */
-export function marketingGuideFor(provider: string): SetupGuide {
-  return { ready: false, text: `guide needed for ${provider}` };
+const TTL = 3600;
+
+/** The provider's set-up guide, filled with the job's records, in the
+ * client's language. Every refusal ("guide needed for <provider>")
+ * comes from `marketingSetupGuide` itself; the name servers pick the
+ * provider's guide when the name alone does not. */
+export function marketingGuideFor(
+  provider: string, domain: string, records: { ip: string; cname: string },
+  lang: Lang, nameServers: readonly string[] = [],
+): SetupGuide {
+  const byNs = marketingGuideByNameServers(nameServers);
+  const r = marketingSetupGuide(
+    MARKETING_GUIDES.some((g) => g.id === marketingProviderId(provider))
+      ? provider : byNs?.provider.en ?? provider, domain,
+    [{ type: "A", name: "@", value: records.ip, ttl: TTL },
+      { type: "CNAME", name: "www", value: records.cname, ttl: TTL }],
+    lang, { nameServers });
+  return r.ok ? { ready: true, id: r.guide.id, lang, steps: r.steps,
+    screens: r.screens } : { ready: false, text: r.refusal };
 }
 
 /** What the client does next to connect `domain` at `provider`. */
 export async function marketingConnectNext(
   domain: string, provider: string, d: HostingDeps,
 ): Promise<HostingNext> {
-  const guide = marketingGuideFor(provider);
+  const guideOf = (name: string, ns: readonly string[] = []) =>
+    marketingGuideFor(name, domain, d.records, d.lang, ns);
   try {
     const discovery = await marketingDiscover(domain, d.http, d.lookup);
     const ds = discovery.domainConnect.settings;
     const route = marketingRoute({ discovery, records: d.records,
       inviteTo: d.inviteTo, link: { settings: ds ?? {},
         redirectUri: d.redirectUri, now: d.now, validForMinutes: 60 } });
-    const name = discovery.provider.name;
+    // the client's own word for the provider, unless discovery knows it
+    const known = discovery.provider.id !== "other";
+    const name = known ? discovery.provider.name : provider;
     return { kind: "connect", provider: name, route,
-      guide: marketingGuideFor(name), note: route.note };
+      guide: guideOf(name, discovery.nameServers), note: route.note };
   } catch (e) {
     // never a dead end: the guide, and why the route could not be read
-    return { kind: "connect", provider, route: null, guide,
+    return { kind: "connect", provider, route: null,
+      guide: guideOf(provider),
       note: `the provider could not be read: ${(e as Error).message}` };
   }
 }

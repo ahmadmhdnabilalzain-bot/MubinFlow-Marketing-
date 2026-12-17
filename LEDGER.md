@@ -6566,3 +6566,11 @@ The owner's words are in
   domain's name servers); a provider with no guide yet gets one made
   for it from that provider's own help pages, checked before it is
   sent, and kept for the next client. No generic guide is sent.
+
+### 4mc. Two more dollars for the council's own-site run (owner, 16 Dec)
+
+- **Owner**: approved USD 2.00 more for the council to run our own
+  site again, after the first run gave two concepts with one idea.
+- **Decided by the lead**: the unit's live cap becomes 4.50 (2.17
+  spent). The rerun waits for the distinctness gate to land in code;
+  the invented client's rerun uses what is left.

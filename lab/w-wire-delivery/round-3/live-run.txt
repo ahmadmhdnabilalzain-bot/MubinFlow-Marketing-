@@ -1,0 +1,145 @@
+
+## 1 the pick opened the job, named by the order
+{
+  "job": "C-0012-J001",
+  "order": "kestrel-bakery-2026-12"
+}
+
+## 2 hosting named: the provider read, route and guide shown
+{
+  "hosted": {
+    "ok": true
+  },
+  "next": {
+    "kind": "connect",
+    "provider": "Cloudflare",
+    "route": {
+      "method": "scoped-token",
+      "provider": "Cloudflare",
+      "url": "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22dns%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=*&zoneId=all&name=Website+hosting+%28expires%29",
+      "steps": [
+        "Press the link: Cloudflare opens a token form already filled in with DNS edit only.",
+        "In the form, pick only whatson.ae as the zone.",
+        "Set an end date (24 hours is enough), then create the token.",
+        "Paste the token into our secure form, never into the chat."
+      ],
+      "guide": "cloudflare",
+      "note": "OAuth is not built; the token is the simplest grant now"
+    },
+    "guide": {
+      "ready": true,
+      "id": "cloudflare",
+      "lang": "en",
+      "steps": [
+        {
+          "n": 1,
+          "id": "sign-in",
+          "screen": "cloudflare.sign-in",
+          "text": "Sign in to your Cloudflare account at dash.cloudflare.com.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        },
+        {
+          "n": 2,
+          "id": "open-dns",
+          "screen": "cloudflare.open-dns",
+          "text": "Choose whatson.ae, then open the DNS Records page.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        },
+        {
+          "n": 3,
+          "id": "add-record",
+          "screen": "cloudflare.add-record",
+          "text": "Select Add record. Type: A. Name: @. Value: 23.193.200.77. Proxy status: DNS only (grey cloud). Leave TTL as it is. Select Save.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        },
+        {
+          "n": 4,
+          "id": "add-record",
+          "screen": "cloudflare.add-record",
+          "text": "Select Add record. Type: CNAME. Name: www. Value: site.host.invalid. Proxy status: DNS only (grey cloud). Leave TTL as it is. Select Save.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        },
+        {
+          "n": 5,
+          "id": "check-list",
+          "screen": "cloudflare.check-list",
+          "text": "Check that the new records appear in the list. If a record with the same name was already there, do not change it: tell us first.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        },
+        {
+          "n": 6,
+          "id": "tell-us",
+          "screen": "cloudflare.tell-us",
+          "text": "Tell us in the chat that you have saved. We then check that the site answers.",
+          "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+        }
+      ],
+      "screens": [
+        "cloudflare.sign-in",
+        "cloudflare.open-dns",
+        "cloudflare.add-record",
+        "cloudflare.check-list",
+        "cloudflare.tell-us"
+      ]
+    },
+    "note": "OAuth is not built; the token is the simplest grant now"
+  }
+}
+
+## 2b the same guide in Arabic (first two steps)
+[
+  {
+    "n": 1,
+    "id": "sign-in",
+    "screen": "cloudflare.sign-in",
+    "text": "سجّل الدخول إلى حسابك في كلاود فلير عبر dash.cloudflare.com.",
+    "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+  },
+  {
+    "n": 2,
+    "id": "open-dns",
+    "screen": "cloudflare.open-dns",
+    "text": "اختر whatson.ae ثم افتح صفحة سجلات DNS (DNS Records).",
+    "source": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/"
+  }
+]
+
+## 3 the client says done before anything is connected (en, ar)
+[
+  {
+    "ok": false,
+    "code": "not-ready",
+    "message": "The A record for whatson.ae still points to 104.26.1.230, 172.67.71.243, 104.26.0.230. It must point to 23.193.200.77. Open that record, change the value, and save."
+  },
+  {
+    "ok": false,
+    "code": "not-ready",
+    "message": "سجل A للنطاق whatson.ae ما زال يشير إلى 104.26.1.230, 104.26.0.230, 172.67.71.243، والمطلوب أن يشير إلى 23.193.200.77. افتح هذا السجل وغيّر القيمة ثم احفظ."
+  }
+]
+
+## 4 the deploy step ran and wrote the build folder
+{
+  "ok": true,
+  "folder": "c-0012-j001"
+}
+
+## 5 the client says done: what is still wrong, or ready
+{
+  "ok": false,
+  "code": "not-ready",
+  "message": "The A record for whatson.ae still points to 104.26.0.230, 104.26.1.230, 172.67.71.243. It must point to 23.193.200.77. Open that record, change the value, and save."
+}
+
+## 6 live check read the folder the deploy wrote
+{
+  "ok": true,
+  "passed": true,
+  "problems": []
+}
+
+## 7 launch problems
+[
+  "the client has not approved the final version",
+  "the live site is version 1, the approved one is 0"
+]

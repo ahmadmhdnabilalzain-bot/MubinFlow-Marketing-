@@ -6,7 +6,7 @@ import {
 
 const file = JSON.parse(readFileSync(new URL(`../${MARKETING_TEMPLATE_FILE}`,
   import.meta.url), "utf8")) as { providerId: string; serviceId: string;
-  syncRedirectDomain: string; syncBlock?: boolean;
+  syncRedirectDomain: string; syncPubKeyDomain: string; syncBlock?: boolean;
   records: { type: string; host: string; pointsTo: string }[] };
 
 describe("the template file we would give a provider", () => {
@@ -14,6 +14,7 @@ describe("the template file we would give a provider", () => {
     expect(file.providerId).toBe(T.providerId);
     expect(file.serviceId).toBe(T.serviceId);
     expect(file.syncRedirectDomain).toBe(T.redirectDomain);
+    expect(file.syncPubKeyDomain).toBe(T.pubKeyDomain);
     expect(file.syncBlock).not.toBe(true);
   });
   it("writes only A and CNAME, so mail cannot be touched", () => {

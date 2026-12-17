@@ -28,7 +28,7 @@ const deps = (name: string, extra = {}): HostingDeps => {
   return { http: scripted(f, extra), lookup: lookupOf(f, extra), now: NOW,
     records: { ip: "192.0.2.10", cname: "site.host.test" },
     inviteTo: "ops@agency.test",
-    redirectUri: "https://app.mubinflow.ae/client/job" };
+    redirectUri: "https://app.mubinflow.ae/client/job", lang: "en" };
 };
 
 describe("after the client names the provider", () => {
@@ -41,8 +41,7 @@ describe("after the client names the provider", () => {
     if (!r.ok) throw new Error(r.message);
     expect(r.next).toMatchObject({ kind: "connect" });
     if (r.next.kind !== "connect") return;
-    expect(r.next.guide).toEqual({ ready: false,
-      text: expect.stringContaining("guide needed for") });
+    expect(r.next.guide).toMatchObject({ ready: true, id: "godaddy" });
     expect(r.next.route?.method).toBe("delegate-invite");
     const h = await w.store.get(C, "job-hosting", w.job);
     expect(h.ok && h.record.host).toBe("godaddy");
@@ -54,6 +53,7 @@ describe("after the client names the provider", () => {
       { host: "cloudflare", registrar: "Cloudflare", domain: f.domain,
         dnsHolder: "cloudflare" }, deps("cloudflare"));
     if (!r.ok || r.next.kind !== "connect") throw new Error("no next");
+    expect(r.next.guide).toMatchObject({ ready: true, id: "cloudflare" });
     expect(r.next.route?.method).toBe("scoped-token");
     expect(r.next.route?.url).toContain("dash.cloudflare.com");
   });
@@ -73,7 +73,31 @@ describe("after the client names the provider", () => {
         dnsHolder: "unknown" }, bad);
     if (!r.ok || r.next.kind !== "connect") throw new Error("no next");
     expect(r.next.route).toBeNull();
-    expect(r.next.guide.text).toBe("guide needed for Tasjeel");
+    expect(r.next.guide).toMatchObject({ ready: true, id: "tasjeel" });
+  });
+  it("an unknown provider gets \"guide needed\", never a generic one",
+    async () => {
+      const w = await world();
+      const bad = { ...deps("neither"), http: async () => {
+        throw new Error("offline"); } };
+      const r = await marketingHostingNext(w.env, C, w.job, client,
+        { host: "other", registrar: "Zed Hosting", domain: "bakery.example",
+          dnsHolder: "unknown" }, bad);
+      if (!r.ok || r.next.kind !== "connect") throw new Error("no next");
+      expect(r.next.guide).toEqual({ ready: false,
+        text: "guide needed for Zed Hosting" });
+    });
+  it("the guide is in the client's language", async () => {
+    const w = await world();
+    const f = fixture("godaddy");
+    const r = await marketingHostingNext(w.env, C, w.job, client,
+      { host: "godaddy", registrar: "GoDaddy", domain: f.domain,
+        dnsHolder: "godaddy" }, { ...deps("godaddy"), lang: "ar" });
+    if (!r.ok || r.next.kind !== "connect" || !r.next.guide.ready) {
+      throw new Error("no guide");
+    }
+    expect(r.next.guide.lang).toBe("ar");
+    expect(r.next.guide.steps[0]?.text).toMatch(/[\u0600-\u06FF]/);
   });
   it("a refused answer gives no next step", async () => {
     const w = await world();

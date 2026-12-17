@@ -6,6 +6,7 @@ import { no, seatFor, yes, type Result } from "./common";
 
 type HostingDeps = import("@payroll/marketing-domain-connect")
   .HostingDeps;
+type Lang = "en" | "ar";
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
 export type JobView = NonNullable<Awaited<ReturnType<
@@ -13,10 +14,12 @@ export type JobView = NonNullable<Awaited<ReturnType<
 
 /** The job's state for its page. */
 export async function jobOf(seat: Seat, client: string, job: string,
-  deps?: HostingDeps | null): Promise<Result<JobView>> {
+  deps?: HostingDeps | null, lang: Lang = "en"):
+Promise<Result<JobView>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
-  const v = await (await delivery()).jobView(s.value, client, job, deps);
+  const v = await (await delivery()).jobView(s.value, client, job, deps,
+    lang);
   return v ? yes(v) : no("no-job", "there is no such job");
 }
 
@@ -33,7 +36,8 @@ export async function jobAct(seat: Seat, client: string, job: string,
   const r = act === "approveFinal"
     ? await d.approveFinal(s.value, seat, client, job)
     : act === "checkConnected"
-      ? await d.checkConnected(s.value, client, job, deps)
+      ? await d.checkConnected(s.value, client, job,
+        String(f.get("lang")) === "ar" ? "ar" : "en", deps)
       : await d[act](s.value, seat, client, job, f);
   return r.ok ? { ok: true } : r;
 }

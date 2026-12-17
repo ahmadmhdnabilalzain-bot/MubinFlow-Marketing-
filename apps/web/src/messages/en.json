@@ -686,7 +686,8 @@
         "title": "Connect {provider}",
         "guideNeeded": "Your set-up guide for {provider} is being made.",
         "link": "Open the link to grant access",
-        "done": "I have done this: check my site"
+        "done": "I have done this: check my site",
+        "picture": "Picture of this screen"
       }
     }
   },
