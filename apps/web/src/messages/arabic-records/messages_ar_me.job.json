@@ -1,0 +1,612 @@
+{
+ "version": 1,
+ "subject": "messages:ar:me.job",
+ "textHash": [
+  "0e4811ed0382067141b16c67d7a83d1ef61ee5331e1fa0d61b5b",
+  "abbec43afa5f"
+ ],
+ "lines": [
+  {
+   "id": "me.job.saved",
+   "ar": "تم الحفظ.",
+   "en": "Saved."
+  },
+  {
+   "id": "me.job.pay.title",
+   "ar": "الدفع",
+   "en": "Payment"
+  },
+  {
+   "id": "me.job.pay.ask",
+   "ar": "يُبنى موقعك بعد دفع هذا الطلب.",
+   "en": "Your website is built once this order is paid."
+  },
+  {
+   "id": "me.job.pay.noOrder",
+   "ar": "لا يوجد طلب لهذه المهمة بعد؛ سنضيفه.",
+   "en": "This job has no order yet; we will add one."
+  },
+  {
+   "id": "me.job.pay.link",
+   "ar": "ادفع هذا الطلب",
+   "en": "Pay this order"
+  },
+  {
+   "id": "me.job.pay.paid",
+   "ar": "تم دفع هذا الطلب.",
+   "en": "This order is paid."
+  },
+  {
+   "id": "me.job.build.ready",
+   "ar": "يمكن بدء البناء.",
+   "en": "The build can start."
+  },
+  {
+   "id": "me.job.build.unpaid",
+   "ar": "يبدأ البناء عند دفع هذا الطلب.",
+   "en": "The build starts when this order is paid."
+  },
+  {
+   "id": "me.job.build.waiting",
+   "ar": "ينتظر البناء الخطوات السابقة.",
+   "en": "The build waits for earlier steps."
+  },
+  {
+   "id": "me.job.hosting.title",
+   "ar": "أين يُستضاف الموقع؟",
+   "en": "Where is the site hosted?"
+  },
+  {
+   "id": "me.job.hosting.host",
+   "ar": "الاستضافة",
+   "en": "Host"
+  },
+  {
+   "id": "me.job.hosting.registrar",
+   "ar": "المسجّل",
+   "en": "Registrar"
+  },
+  {
+   "id": "me.job.hosting.domain",
+   "ar": "النطاق",
+   "en": "Domain"
+  },
+  {
+   "id": "me.job.hosting.save",
+   "ar": "حفظ",
+   "en": "Save"
+  },
+  {
+   "id": "me.job.hosting.done",
+   "ar": "سُجّل: {host}.",
+   "en": "Recorded: {host}."
+  },
+  {
+   "id": "me.job.host.cloudflare",
+   "ar": "Cloudflare",
+   "en": "Cloudflare"
+  },
+  {
+   "id": "me.job.host.uae-registrar",
+   "ar": "مسجّل إماراتي",
+   "en": "A UAE registrar"
+  },
+  {
+   "id": "me.job.host.godaddy",
+   "ar": "GoDaddy",
+   "en": "GoDaddy"
+  },
+  {
+   "id": "me.job.host.other",
+   "ar": "أخرى",
+   "en": "Other"
+  },
+  {
+   "id": "me.job.host.none-yet",
+   "ar": "لا يوجد بعد",
+   "en": "None yet"
+  },
+  {
+   "id": "me.job.steps.pick-registrar",
+   "ar": "اختر مسجّلاً: المسجّل الإماراتي يناسب .ae.",
+   "en": "Pick a registrar: a UAE one suits .ae."
+  },
+  {
+   "id": "me.job.steps.buy-domain",
+   "ar": "اشترِ النطاق باسم نشاطك واحتفظ ببيانات الدخول.",
+   "en": [
+    "Buy the domain in your business's name; keep the ",
+    "login."
+   ]
+  },
+  {
+   "id": "me.job.steps.pick-host",
+   "ar": "اختر الاستضافة: Cloudflare أو مسجّلك أو غيرهما.",
+   "en": [
+    "Pick the host: Cloudflare, your registrar's, or ",
+    "another."
+   ]
+  },
+  {
+   "id": "me.job.steps.send-details",
+   "ar": "أخبرنا بالنطاق والاستضافة وجهة DNS؛ نربط الموقع.",
+   "en": "Tell us domain, host and DNS; we connect it."
+  },
+  {
+   "id": "me.job.changes.title",
+   "ar": "التعديلات",
+   "en": "Changes"
+  },
+  {
+   "id": "me.job.changes.round",
+   "ar": "التعديل {n}",
+   "en": "Change {n}"
+  },
+  {
+   "id": "me.job.changes.done",
+   "ar": "تم",
+   "en": "done"
+  },
+  {
+   "id": "me.job.changes.open",
+   "ar": "قيد التنفيذ",
+   "en": "in progress"
+  },
+  {
+   "id": "me.job.changes.ask",
+   "ar": "ما الذي يجب تغييره؟",
+   "en": "What should change?"
+  },
+  {
+   "id": "me.job.changes.send",
+   "ar": "اطلب هذا التعديل",
+   "en": "Ask for this change"
+  },
+  {
+   "id": "me.job.approve.title",
+   "ar": "الموافقة النهائية",
+   "en": "Final approval"
+  },
+  {
+   "id": "me.job.approve.button",
+   "ar": "أوافق على هذه النسخة",
+   "en": "Approve this version"
+  },
+  {
+   "id": "me.job.approve.done",
+   "ar": "وافقتَ على النسخة {v}.",
+   "en": "You approved version {v}."
+  },
+  {
+   "id": "me.job.live.none",
+   "ar": "لم يُفحص الموقع المنشور بعد.",
+   "en": "The live site has not been checked yet."
+  },
+  {
+   "id": "me.job.live.passed",
+   "ar": "فُحص {domain} مباشرة ونجح.",
+   "en": "{domain} was checked live and passed."
+  },
+  {
+   "id": "me.job.live.failed",
+   "ar": "فُحص {domain} مباشرة ولم ينجح.",
+   "en": "{domain} was checked live and did not pass."
+  },
+  {
+   "id": "me.job.connect.title",
+   "ar": "ربط {provider}",
+   "en": "Connect {provider}"
+  },
+  {
+   "id": "me.job.connect.guideNeeded",
+   "ar": "يجري إعداد دليل الإعداد الخاص بـ {provider}.",
+   "en": "Your set-up guide for {provider} is being made."
+  },
+  {
+   "id": "me.job.connect.link",
+   "ar": "افتح الرابط لمنح الوصول",
+   "en": "Open the link to grant access"
+  },
+  {
+   "id": "me.job.connect.done",
+   "ar": "أنجزت ذلك: افحصوا موقعي",
+   "en": "I have done this: check my site"
+  },
+  {
+   "id": "me.job.connect.picture",
+   "ar": "صورة هذه الشاشة",
+   "en": "Picture of this screen"
+  }
+ ],
+ "date": "2026-12-17T01:23:11.629Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "accf5d31626e7f5595121d51f310c14d3d9039552c62b877bfbf",
+    "788730421821"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "me.job.steps.pick-registrar",
+       "excerpt": "مسجّلاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"مسجلًا\"\n      "
+       ],
+       "fix": "مسجلًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.live.passed",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.live.failed",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "me.job.connect.guideNeeded",
+       "excerpt": "بـ",
+       "message": "spelling: the lexicon writes this word as ب",
+       "fix": "ب",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "me.job.connect.link",
+       "excerpt": "الرابط",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "placing the tanwin fath on the alif (مسجّلاً) is ",
+        "standard, accepted spelling. The checker's ",
+        "preferred position is a style choice, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«مباشرة» here means \"live\" or \"directly\", which is ",
+        "correct and common MSA usage. The checker's ",
+        "suggestion «قاصدًا» (\"intentionally\") would change ",
+        "the meaning."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "same as F2; «مباشرة» correctly renders \"live\"."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«بـ» is the preposition ب written with a tatweel ",
+        "before the placeholder. It reads correctly and is ",
+        "only a typographic variant, so it is not a fault."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«الرابط» (\"the link\") is a normal MSA word and the ",
+        "usual term in web interfaces. The lexicon simply ",
+        "lacks it."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:22:15.141Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "me.job.hosting.done",
+       "fault": [
+        "\"تم التسجيل\" means registration was done, which ",
+        "misleads the reader next to \"المسجّل\" (registrar); ",
+        "English says \"Recorded\"."
+       ],
+       "fix": "سُجّل: {host}."
+      },
+      {
+       "line": "me.job.approve.done",
+       "fault": [
+        "\"وافقت\" without vocalisation reads identically to ",
+        "third-person feminine \"she approved\"; \"وافقتَ\" or ",
+        "\"لقد وافقت\" is needed, or better still, mark the ",
+        "second person clearly so it matches \"You approved\". ",
+        "Wait — let us fix cleanly with vocalisation on the ",
+        "ta."
+       ],
+       "fix": "وافقتَ على النسخة {v}."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "placing tanwin al-fath over the alif (\"مسجّلاً\") vs ",
+        "before it (\"مسجّلًا\") is an accepted orthographic ",
+        "convention in Modern Standard Arabic, not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"مباشرة\" here renders \"live\" (directly / on the ",
+        "live network), not \"intentionally\", so the ",
+        "checker's rule does not apply."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"مباشرة\" here renders \"live\" (directly / on the ",
+        "live network), not \"intentionally\", so the ",
+        "checker's rule does not apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"بـ\" with tatweel and a space before the ",
+        "placeholder \"{provider}\" is standard Arabic ",
+        "practice when attaching an inseparable preposition ",
+        "to a non-Arabic token."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"الرابط\" is the universally established Modern ",
+        "Standard Arabic term for a web link."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:22:23.159Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "0e4811ed0382067141b16c67d7a83d1ef61ee5331e1fa0d61b5b",
+    "abbec43afa5f"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "me.job.steps.pick-registrar",
+       "excerpt": "مسجّلاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"مسجلًا\"\n      "
+       ],
+       "fix": "مسجلًا",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.live.passed",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "me.job.live.failed",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "me.job.connect.guideNeeded",
+       "excerpt": "بـ",
+       "message": "spelling: the lexicon writes this word as ب",
+       "fix": "ب",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "me.job.connect.link",
+       "excerpt": "الرابط",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«مسجّلاً» with the fathatan on the alif is accepted ",
+        "standard orthography. Placing it on the preceding ",
+        "letter is a different convention, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«مباشرةً» in the sense of \"live\" is accepted Modern ",
+        "Standard Arabic usage, and it matches the English ",
+        "\"live\". The checker's objection is a purist ",
+        "preference."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "same as F2. «مباشرة» is correct for \"live\"."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "the tatweel in «بـ» before the Latin placeholder ",
+        "{provider} is a normal way to attach the prefix to ",
+        "a Latin word. The line is correct and the ",
+        "placeholder is untouched."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«الرابط» is a standard, common Modern Standard ",
+        "Arabic word for \"link\". The lexicon gap is not a ",
+        "fault."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:23:03.406Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "Placing tanwin al-fath on the alif (مسجّلاً) or on ",
+        "the preceding letter (مسجّلًا) are both accepted ",
+        "orthographic conventions in Modern Standard Arabic; ",
+        "this is a style choice, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "مباشرة here accurately translates \"live\" (in real ",
+        "time / on the live site), not \"intentionally\"; the ",
+        "checker's rule and suggestion (قاصدًا) misread the ",
+        "context."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "As in F2, مباشرة means \"live\" (on the live site), ",
+        "not \"intentionally\", so the checker's rule does not ",
+        "apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "Writing the inseparable preposition بـ with a ",
+        "tatweel and space before a Latin or bracketed ",
+        "placeholder ({provider}) is standard Arabic ",
+        "typesetting so the letter displays its initial form ",
+        "cleanly without breaking the placeholder token."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "الرابط is the established, universally understood ",
+        "Modern Standard Arabic term for a web \"link\"; its ",
+        "absence from a classical lexicon is a dictionary ",
+        "gap, not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:23:11.629Z"
+    }
+   ]
+  }
+ ]
+}

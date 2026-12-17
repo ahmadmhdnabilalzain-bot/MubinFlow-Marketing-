@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "subject": "messages:ar:signup.hosted",
+ "textHash": [
+  "160de3105c5d1cae6df1e8a1260a16a460ebe49f3c343af8f6ff",
+  "f4d6520a6d22"
+ ],
+ "lines": [
+  {
+   "id": "signup.hosted.title",
+   "ar": "صفحة الدفع",
+   "en": "Payment page"
+  },
+  {
+   "id": "signup.hosted.lead",
+   "ar": "مزوّد تجريبي: لا تُؤخذ بطاقة هنا.",
+   "en": "Scripted provider: no card is taken here."
+  },
+  {
+   "id": "signup.hosted.amount",
+   "ar": "المبلغ",
+   "en": "Amount"
+  },
+  {
+   "id": "signup.hosted.pay",
+   "ar": "ادفع",
+   "en": "Pay"
+  },
+  {
+   "id": "signup.hosted.fail",
+   "ar": "أفشل الدفع",
+   "en": "Fail the payment"
+  }
+ ],
+ "date": "2026-12-17T01:12:32.636Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "160de3105c5d1cae6df1e8a1260a16a460ebe49f3c343af8f6ff",
+    "f4d6520a6d22"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T01:12:27.500Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T01:12:32.636Z"
+    }
+   ]
+  }
+ ]
+}

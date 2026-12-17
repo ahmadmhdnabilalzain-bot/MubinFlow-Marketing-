@@ -1,0 +1,577 @@
+{
+ "version": 1,
+ "subject": "messages:ar:signup.checkout",
+ "textHash": [
+  "df768d77be8d5e3b0a81f5c61410ed87aa7ed4e01e24367b5c96",
+  "a256cd7d7cd1"
+ ],
+ "lines": [
+  {
+   "id": "signup.checkout.title",
+   "ar": "اختر باقة، {business}",
+   "en": "Choose a tier, {business}"
+  },
+  {
+   "id": "signup.checkout.lead",
+   "ar": "يُدفع مقابل عمل كل شهر في صفحة دفع ليست صفحتنا.",
+   "en": [
+    "Each month's work is paid on a payment page that is ",
+    "not ours."
+   ]
+  },
+  {
+   "id": "signup.checkout.provider.stripe",
+   "ar": [
+    "الدفع عبر Stripe. تُدخل بطاقتك في صفحته لا في ",
+    "صفحتنا."
+   ],
+   "en": [
+    "Paid through Stripe. Your card goes on its page, ",
+    "not ours."
+   ]
+  },
+  {
+   "id": "signup.checkout.pay",
+   "ar": "ادفع في صفحة الدفع",
+   "en": "Pay on the payment page"
+  },
+  {
+   "id": "signup.checkout.paid",
+   "ar": "تم الدفع. بدأ عملك.",
+   "en": "Paid. Your work has opened."
+  },
+  {
+   "id": "signup.checkout.invoices",
+   "ar": "الفواتير",
+   "en": "Invoices"
+  },
+  {
+   "id": "signup.checkout.total",
+   "ar": "الإجمالي (درهم)",
+   "en": "Total (AED)"
+  },
+  {
+   "id": "signup.checkout.vat",
+   "ar": "ضريبة القيمة المضافة {rate}٪",
+   "en": "VAT {rate}%"
+  },
+  {
+   "id": "signup.checkout.net",
+   "ar": "الصافي (درهم)",
+   "en": "Net (AED)"
+  },
+  {
+   "id": "signup.checkout.held",
+   "ar": "تتوقف الأعمال التي تنفق مبالغ حتى يُدفع هذا الشهر.",
+   "en": [
+    "Work that spends is on hold until this month is ",
+    "paid."
+   ]
+  },
+  {
+   "id": "signup.checkout.tier.lean",
+   "ar": "أساسية",
+   "en": "Lean"
+  },
+  {
+   "id": "signup.checkout.tier.standard",
+   "ar": "قياسية",
+   "en": "Standard"
+  },
+  {
+   "id": "signup.checkout.tier.ambitious",
+   "ar": "طموحة",
+   "en": "Ambitious"
+  },
+  {
+   "id": "signup.checkout.line.content",
+   "ar": "محتوى",
+   "en": "Content"
+  },
+  {
+   "id": "signup.checkout.line.boosting",
+   "ar": "ترويج",
+   "en": "Boosting"
+  },
+  {
+   "id": "signup.checkout.line.service",
+   "ar": "خدمة",
+   "en": "Service"
+  },
+  {
+   "id": "signup.checkout.service.website",
+   "ar": [
+    "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة ",
+    "عنه"
+   ],
+   "en": [
+    "I want a website: after the tier, we open a chat ",
+    "about it"
+   ]
+  },
+  {
+   "id": "signup.checkout.service.coming.search-optimisation",
+   "ar": "الظهور في البحث: قريبًا",
+   "en": "Search visibility: coming soon"
+  },
+  {
+   "id": "signup.checkout.service.coming.email-and-messaging",
+   "ar": "البريد والرسائل: قريبًا",
+   "en": "Email and messaging: coming soon"
+  },
+  {
+   "id": "signup.checkout.service.coming.conversion",
+   "ar": "التحويل: قريبًا",
+   "en": "Conversion: coming soon"
+  },
+  {
+   "id": "signup.checkout.service.coming.logo-identity",
+   "ar": "الشعار والهوية: قريبًا",
+   "en": "Logo and identity: coming soon"
+  },
+  {
+   "id": "signup.checkout.noTiers",
+   "ar": "باقاتك قيد الإعداد. ستظهر هنا عند جاهزيتها.",
+   "en": [
+    "Your tiers are being prepared. They appear here ",
+    "when ready."
+   ]
+  },
+  {
+   "id": "signup.checkout.study.title",
+   "ar": "دراسة نشاطك",
+   "en": "Study of your business"
+  },
+  {
+   "id": "signup.checkout.study.fee",
+   "ar": "تبدأ الدراسة عند دفع رسومها ({fee}).",
+   "en": "The study starts when its fee ({fee}) is paid."
+  },
+  {
+   "id": "signup.checkout.study.started",
+   "ar": "بدأت الدراسة.",
+   "en": "The study has started."
+  },
+  {
+   "id": "signup.checkout.study.paid",
+   "ar": "دُفعت رسوم الدراسة.",
+   "en": "Study fee paid."
+  },
+  {
+   "id": "signup.checkout.study.credit",
+   "ar": "تُحتسب الرسوم من طلبك الأول.",
+   "en": "The fee is credited to your first order."
+  },
+  {
+   "id": "signup.checkout.progress.title",
+   "ar": "أين وصلت الدراسة",
+   "en": "Where the study stands"
+  },
+  {
+   "id": "signup.checkout.progress.of",
+   "ar": "اكتملت {done} من {all} خطوة",
+   "en": "{done} of {all} steps done"
+  },
+  {
+   "id": "signup.checkout.progress.brief",
+   "ar": "الملخص",
+   "en": "Brief"
+  },
+  {
+   "id": "signup.checkout.progress.recommendation",
+   "ar": "التوصية",
+   "en": "Recommendation"
+  },
+  {
+   "id": "signup.checkout.progress.state.waiting",
+   "ar": "بالانتظار",
+   "en": "Waiting"
+  },
+  {
+   "id": "signup.checkout.progress.state.in-progress",
+   "ar": "قيد التنفيذ",
+   "en": "In progress"
+  },
+  {
+   "id": "signup.checkout.progress.state.done",
+   "ar": "مكتملة",
+   "en": "Done"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.social",
+   "ar": "وسائل التواصل",
+   "en": "Social media"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.copy",
+   "ar": "كتابة المحتوى",
+   "en": "Copywriting"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.design",
+   "ar": "التصميم",
+   "en": "Design"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.arabic",
+   "ar": "اللغة العربية",
+   "en": "Arabic language"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.search",
+   "ar": "البحث",
+   "en": "Search"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.paid",
+   "ar": "الإعلانات المدفوعة",
+   "en": "Paid media"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.conversion",
+   "ar": "التحويل",
+   "en": "Conversion"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.lifecycle",
+   "ar": "البريد والمراسلة",
+   "en": "Email and messaging"
+  },
+  {
+   "id": "signup.checkout.progress.discipline.website",
+   "ar": "الموقع",
+   "en": "Website"
+  },
+  {
+   "id": "signup.checkout.questions.title",
+   "ar": "بانتظارك",
+   "en": "Waiting for you"
+  },
+  {
+   "id": "signup.checkout.questions.none",
+   "ar": "لا شيء بانتظارك الآن.",
+   "en": "Nothing waits for you now."
+  },
+  {
+   "id": "signup.checkout.questions.document",
+   "ar": "‏{name}، النسخة {n}",
+   "en": "{name}, version {n}"
+  },
+  {
+   "id": "signup.checkout.questions.approval",
+   "ar": "اعتماد ينتظرك",
+   "en": "An approval waits for you"
+  },
+  {
+   "id": "signup.checkout.questions.work",
+   "ar": "عمل ينتظر ردك",
+   "en": "Work is waiting on your answer"
+  },
+  {
+   "id": "signup.checkout.titleNoName",
+   "ar": "اختر باقة",
+   "en": "Choose a tier"
+  }
+ ],
+ "date": "2026-12-17T01:21:42.458Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d3fa0eb97499c231ae9d8aa68696f80bcbc179c4445d229e81ca",
+    "a841874283a5"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "signup.checkout.questions.document",
+     "excerpt": "{name}",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{name}",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.provider.stripe",
+       "excerpt": "تُدخل بطاقتك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
+       ],
+       "fix": "بطاقتك تُدخل",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.service.coming.search-optimisation",
+       "excerpt": "قريباً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"قريبًا\"\n      "
+       ],
+       "fix": "قريبًا",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.service.coming.email-and-messaging",
+       "excerpt": "قريباً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"قريبًا\"\n      "
+       ],
+       "fix": "قريبًا",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.service.coming.conversion",
+       "excerpt": "قريباً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"قريبًا\"\n      "
+       ],
+       "fix": "قريبًا",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.service.coming.logo-identity",
+       "excerpt": "قريباً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"قريبًا\"\n      "
+       ],
+       "fix": "قريبًا",
+       "ref": "F6"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "signup.checkout.noTiers",
+       "excerpt": "باقاتك",
+       "message": "spelling: the lexicon writes this word as بأقاتك",
+       "fix": "بأقاتك",
+       "ref": "F7"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "5b1cb285e983e44a5034ebe266eebdb6fd38dbc5b6fc10d45680",
+    "48e4e6faeb6d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.provider.stripe",
+       "excerpt": "تُدخل بطاقتك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
+       ],
+       "fix": "بطاقتك تُدخل",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "signup.checkout.noTiers",
+       "excerpt": "باقاتك",
+       "message": "spelling: the lexicon writes this word as بأقاتك",
+       "fix": "بأقاتك",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "signup.checkout.held",
+       "fault": "تتوقف الأعمال التي تنفق مبالغ حتى يُدفع هذا الشهر."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the rule applies to a sentence that starts with an ",
+        "indefinite noun. Here the sentence starts with the ",
+        "verb \"تُدخل\", with the object \"بطاقتك\" after it, so ",
+        "the word order is correct and the suggested change ",
+        "is not needed."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"باقة\" is correctly spelled with alif and no hamza. ",
+        "\"بأقاتك\" is the checker's mistake, and the written ",
+        "form \"باقاتك\" is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:21:08.464Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "family": "claude",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "df768d77be8d5e3b0a81f5c61410ed87aa7ed4e01e24367b5c96",
+    "a256cd7d7cd1"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "signup.checkout.provider.stripe",
+       "excerpt": "تُدخل بطاقتك",
+       "message": [
+        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
+        "تصبح \"بالبيت كتاب\"\n\n: \"بطاقتك تُدخل\"\n\n      "
+       ],
+       "fix": "بطاقتك تُدخل",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "signup.checkout.noTiers",
+       "excerpt": "باقاتك",
+       "message": "spelling: the lexicon writes this word as بأقاتك",
+       "fix": "بأقاتك",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "family": "claude",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the rule about starting with an indefinite noun ",
+        "does not apply. \"تُدخل\" is the verb and \"بطاقتك\" is ",
+        "its subject or object, a definite noun with a ",
+        "pronoun suffix, so the order is correct Arabic and ",
+        "there is nothing to fix."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"باقاتك\" is the correct standard spelling. \"بأقاتك\" ",
+        "has a hamza that the word does not take, so the ",
+        "lexicon suggestion is wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:21:36.573Z"
+    },
+    {
+     "role": "second",
+     "seat": "second-reviewer",
+     "family": "gemini",
+     "model": "gemini-4-carbon",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«تُدخل بطاقتك» is a valid verbal clause starting ",
+        "with the present verb «تُدخِلُ» (or passive ",
+        "«تُدخَلُ»); LanguageTool misparsed the verb as an ",
+        "indefinite noun subject."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«باقاتك» (plural of «باقة» with possessive suffix, ",
+        "\"your tiers\") is spelled accurately without hamza; ",
+        "the tool misread it as «بِأَوقاتِكَ»."
+       ]
+      }
+     ],
+     "at": "2026-12-17T01:21:42.458Z"
+    }
+   ]
+  }
+ ]
+}

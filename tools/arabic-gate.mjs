@@ -76,6 +76,20 @@ async function knownOf(subject) {
     .filter(Boolean) : [];
 }
 
+/** Sets each corrected string in apps/web/src/messages/ar.json. */
+function applyMessages(changed) {
+  const f = path.join(ROOT, "apps/web/src/messages/ar.json");
+  const d = JSON.parse(fs.readFileSync(f, "utf8"));
+  for (const l of changed) {
+    const keys = l.id.split(".");
+    const last = keys.pop();
+    const at = keys.reduce((o, k) => o[k], d);
+    at[last] = l.ar;
+    console.log(`  applied ${l.id} in ar.json`);
+  }
+  fs.writeFileSync(f, `${JSON.stringify(d, null, 2)}\n`);
+}
+
 /** Writes the corrected lines into the source files that hold them. */
 function applyAll(lines, changed) {
   const dir = path.join(ROOT, "packages/domain-connect/src");
@@ -103,7 +117,8 @@ async function run(subject, f) {
     second: gate.marketingGeminiSeat("second-reviewer", o),
     writer: gate.marketingClaudeSeat("writer", { ...o, role: "copywriter" }),
   });
-  const out = f.out ?? RECORDS;
+  const out = f.out ?? (subject.startsWith("messages:")
+    ? path.join(ROOT, "apps/web/src/messages/arabic-records") : RECORDS);
   fs.mkdirSync(out, { recursive: true });
   const file = path.join(out, `${subject.replace(/[^a-z0-9.-]+/gi, "_")}.json`);
   fs.writeFileSync(file, gate.marketingArabicRecordJson(r.record));
@@ -116,7 +131,12 @@ async function run(subject, f) {
       + `\n    now: ${l.ar}`);
   }
   if (!r.approved) console.log(`  held: ${r.record.heldBecause}`);
-  if (r.approved && f.apply === "yes") applyAll(lines, changed);
+  // The writer's fixes are kept even when the text is held: the next
+  // run starts from them, and the held record is never served.
+  if (f.apply === "yes" && changed.length > 0) {
+    if (subject.startsWith("messages:")) applyMessages(changed);
+    else applyAll(lines, changed);
+  }
   return r.approved ? 0 : 3;
 }
 

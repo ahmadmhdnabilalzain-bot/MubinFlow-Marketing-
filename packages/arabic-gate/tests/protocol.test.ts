@@ -74,6 +74,13 @@ describe("the bilingual check", () => {
   });
 });
 
+describe("a code written out in Arabic", () => {
+  it("accepts VAT and UAE as their Arabic names", () => {
+    expect(marketingBilingualFaults({ id: "a", en: "UAE VAT and AED 5",
+      ar: "ضريبة القيمة المضافة في الإمارات و5 درهم" })).toEqual([]);
+  });
+});
+
 describe("the hunspell reader", () => {
   it("reads misses with and without suggestions", () => {
     expect(hunspellMisses("*\n& اضف 2 0: أضف, أضاف\n# xyz 4")).toEqual([

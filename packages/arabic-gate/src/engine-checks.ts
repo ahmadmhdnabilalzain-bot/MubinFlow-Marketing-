@@ -33,8 +33,10 @@ const WORDS: Record<string, RegExp> = {
   "3": /ثلاث/u, "4": /[أا]ربع/u, "5": /خمس/u, "6": /ست/u, "7": /سبع/u,
   "8": /ثمان/u, "9": /تسع/u, "10": /عشر/u };
 
-/** A currency code of the English is its name in the Arabic. */
-const NAMES: Record<string, RegExp> = { AED: /درهم|د\.إ/u, USD: /دولار/u };
+/** A code of the English (a currency, VAT, UAE) may be its name in the
+ * Arabic. */
+const NAMES: Record<string, RegExp> = { AED: /درهم|د\.إ/u, USD: /دولار/u,
+  VAT: /القيمة المضافة/u, UAE: /الإمارات|إماراتي/u };
 
 /** Terms of the English that the Arabic lacks. */
 export function marketingBilingualFaults(
@@ -89,6 +91,8 @@ export function marketingRewriteDrift(
   // Placeholders and Latin labels are checked above; the comparison is
   // for the Arabic words, so they are taken out of both sides.
   const plain = (t: string) => t.replace(/\{[a-z]+\}|[A-Za-z]+/g, " ");
+  // On a line of a few words any rewrite differs in most of them.
+  if (plain(before.ar).trim().split(/\s+/).length < 5) return [];
   const r = marketingCompareTranscript({ script: plain(before.ar),
     transcript: plain(after.ar), protectedTerms: [], failAt: 1 });
   return "result" in r && r.result === "failed"
