@@ -32,7 +32,7 @@
   "orderId": "palm-courtyard-site",
   "payments": [],
   "job": "client",
-  "scenario": "upgrade",
+  "scenario": "new",
   "ownSite": false,
   "orderVersion": 1,
   "businessRead": {
@@ -46,6 +46,24 @@
     "kind": "chat",
     "file": "lab/w-gemini-cache/stand-in/invented-intake.json"
   },
-  "records": [],
+  "records": [
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "gemini-4-neon, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-17T06:39:09.744+04:00",
+      "finished": "2026-12-17T06:40:28.753+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 0.7800894,
+      "orderFileVersion": 1
+    }
+  ],
   "sent": []
 }

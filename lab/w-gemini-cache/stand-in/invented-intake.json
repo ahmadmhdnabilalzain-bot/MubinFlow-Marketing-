@@ -1,7 +1,7 @@
 {
  "artifact": "client-brief",
  "service": "website",
- "scenario": "upgrade",
+ "scenario": "new",
  "client": "palm-courtyard",
  "order": "o-1",
  "version": 2,
@@ -66,7 +66,7 @@
   "gaps": [],
   "by": "account-manager",
   "briefVersion": 1,
-  "scenario": "upgrade",
+  "scenario": "new",
   "at": "2026-12-16T09:00:00.000Z"
  },
  "transcript": {
