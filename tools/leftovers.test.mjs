@@ -47,7 +47,7 @@ test('3g: the pack check reports untagged facts over the baseline',
     assert.ok(run({ 'seo-specialist': 0 }).length >= 1);
   });
 
-test('claude CLI runs in a clean directory, not where CLAUDE.md is', async () => {
+test('claude CLI runs in a clean dir, not where CLAUDE.md is', async () => {
   const { claudeCwd, spawnClaude } = await import('./lib/claude-spawn.mjs');
   const os = await import('node:os');
   const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'caller-'));
