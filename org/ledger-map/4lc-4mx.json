@@ -662,7 +662,9 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/lessons-export.test.mjs"
+      "tools/lessons-export.test.mjs",
+      "tools/option-keep.test.mjs",
+      "packages/marketing/tests/marketing/services/shown-options.test.ts"
     ]
   },
   {
