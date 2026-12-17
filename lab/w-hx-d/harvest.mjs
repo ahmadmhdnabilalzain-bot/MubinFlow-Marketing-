@@ -33,8 +33,8 @@ async function load(page, url) {
 }
 
 async function desktop(browser, url, dir) {
-  const ctx = await browser.newContext({ viewport: { width: 1280,
-    height: 800 }, recordVideo: { dir, size: { width: 960, height: 600 } } });
+  const ctx = await browser.newContext({ viewport: { width: 1100,
+    height: 700 }, recordVideo: { dir, size: { width: 640, height: 400 } } });
   const page = await ctx.newPage();
   const status = await load(page, url);
   if (status !== 200) { await ctx.close(); return { status }; }
@@ -54,7 +54,7 @@ async function desktop(browser, url, dir) {
 
 async function phone(browser, url, dir) {
   const ctx = await browser.newContext({ viewport: { width: 390,
-    height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const page = await ctx.newPage();
   const status = await load(page, url);
   if (status === 200) {
