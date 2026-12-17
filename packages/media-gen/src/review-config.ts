@@ -51,13 +51,28 @@ export function sharedPrefixTokens(system: string, parts: Part[],
   return n + Math.ceil(system.length / 4) * (n > 0 ? 1 : 0);
 }
 
+/** The creative director's own creative work never gets a thinking
+ * limit; only checking calls follow the price rule. A phase in neither
+ * list of org/gemini-limits.json is refused, never guessed. */
+export function phaseKind(phase: string): "creative" | "checking" {
+  if (limits.creativePhases.includes(phase)) return "creative";
+  if (limits.checkingPhases.includes(phase)) return "checking";
+  throw new Error(`gemini call phase "${phase}" is in neither list of `
+    + "org/gemini-limits.json (creativePhases, checkingPhases)");
+}
+
 /** The generation config of a call, and why: the cache wins when the
  * start of this call, at least the model's minimum, was sent within
  * the window and reading it saves more than the thinking limit. */
-export function reviewConfig(model: string, system: string, parts: Part[],
-  recent: SentRequest[], now: number):
+export function reviewConfig(model: string, phase: string, system: string,
+  parts: Part[], recent: SentRequest[], now: number):
   { config: Record<string, unknown>; prefixTokens: number;
-    cacheSavingMicros: number; why: "cache" | "thinking-limit" } {
+    cacheSavingMicros: number;
+    why: "creative" | "cache" | "thinking-limit" } {
+  if (phaseKind(phase) === "creative") {
+    return { config: { ...OUT }, prefixTokens: 0, cacheSavingMicros: 0,
+      why: "creative" };
+  }
   const window = limits.cacheWindowMinutes * 60_000;
   const prefixTokens = Math.max(0, ...recent.filter((r) => r.model === model
     && now - r.at <= window).map((r) => sharedPrefixTokens(system, parts,
