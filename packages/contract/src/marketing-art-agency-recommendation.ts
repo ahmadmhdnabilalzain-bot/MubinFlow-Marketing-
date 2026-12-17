@@ -94,18 +94,18 @@ const Piece = z.strictObject({
   reason: marketingProse(200),
 });
 
-// A service sold apart from content, with its own monthly price.
+// A service sold apart from content, with its own price for the period.
 const Service = z.strictObject({
   service: MarketingWorkService,
   workId: text(1, 40),
   name: text(1, 80),
-  priceMonthly: Money,
+  priceForPeriod: Money,
 });
 
 const Tier = z.strictObject({
   tier: z.enum(["lean", "standard", "ambitious"]),
-  monthlyContent: Money,
-  monthlyBoosting: Money,
+  contentForPeriod: Money,
+  boostingForPeriod: Money,
   // The publishing plan; empty when the tier holds no publishing action.
   plan: marketingTable(Piece),
   // One line: what is left of the client's sums where the tier is under.
@@ -250,7 +250,7 @@ export const MarketingAgencyRecommendationBody =
     bad(["tiers"], "the tiers are lean, standard and ambitious, in order");
   }
   const sum = (t: (typeof b.tiers)[number]) =>
-    fils(t.monthlyContent) + fils(t.monthlyBoosting);
+    fils(t.contentForPeriod) + fils(t.boostingForPeriod);
   b.tiers.forEach((t, i) => {
     const prev = b.tiers[i - 1];
     if (prev && sum(t) < sum(prev)) {

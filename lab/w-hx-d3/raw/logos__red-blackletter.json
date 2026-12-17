@@ -1,0 +1,59 @@
+{
+ "url": "https://horizonx.so/logos/red-blackletter",
+ "family": "logos",
+ "slug": "red-blackletter",
+ "status": 200,
+ "data": {
+  "title": "Red Blackletter | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Red Blackletter"
+  ],
+  "description": "The name set in tall red blackletter, dramatic and traditional.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#cc2009"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Red Blackletter",
+  "tierSnippets": [
+   "mark tall Colours #cc2009 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.684,
+  "hover": 7.343,
+  "click": 0.47,
+  "drag": 33.276,
+  "scroll": 0.616
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:58.690Z"
+}

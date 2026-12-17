@@ -1,0 +1,309 @@
+{
+ "url": "https://horizonx.so/tools/image-dissolve",
+ "family": "tools",
+ "slug": "image-dissolve",
+ "status": 200,
+ "data": {
+  "title": "Image Dissolve: Interactive Pointer Effect | HorizonX",
+  "h1": [
+   "Image Dissolve"
+  ],
+  "description": "Image Dissolve: A hover effect for a photograph, drawn in real time with WebGL 2. At rest the picture is as sharp as the file. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Grain",
+    "min": 1.5,
+    "max": 6,
+    "step": "0.1",
+    "value": "2",
+    "group": "Particles"
+   },
+   {
+    "label": "Dust size",
+    "min": 0.5,
+    "max": 2,
+    "step": "0.05",
+    "value": "1.4",
+    "group": "Particles"
+   },
+   {
+    "label": "Dust left",
+    "min": 0,
+    "max": 0.8,
+    "step": "0.01",
+    "value": "0.45",
+    "group": "Particles"
+   },
+   {
+    "label": "Depth blur",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.7",
+    "group": "Particles"
+   },
+   {
+    "label": "Loop every",
+    "min": 5,
+    "max": 20,
+    "step": "0.5",
+    "value": "10",
+    "group": "Dissolve"
+   },
+   {
+    "label": "Amount",
+    "min": 0.3,
+    "max": 1,
+    "step": "0.01",
+    "value": "1",
+    "group": "Dissolve"
+   },
+   {
+    "label": "Dissolve time",
+    "min": 0.4,
+    "max": 4,
+    "step": "0.1",
+    "value": "2.6",
+    "group": "Dissolve"
+   },
+   {
+    "label": "Return time",
+    "min": 0.4,
+    "max": 5,
+    "step": "0.1",
+    "value": "3",
+    "group": "Dissolve"
+   },
+   {
+    "label": "Scatter",
+    "min": 0.3,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Wind"
+   },
+   {
+    "label": "Direction",
+    "min": 0,
+    "max": 360,
+    "step": "5",
+    "value": "35",
+    "group": "Wind"
+   },
+   {
+    "label": "Wind",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Wind"
+   },
+   {
+    "label": "Turbulence",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Wind"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "image-dissolve"
+   }
+  ],
+  "radios": {
+   "editor-target": [
+    "subject",
+    "picture"
+   ],
+   "editor-autoplay": [
+    "on",
+    "off"
+   ],
+   "editor-hover": [
+    "on",
+    "off"
+   ],
+   "editor-stage": [
+    "full",
+    "custom"
+   ],
+   "editor-fit": [
+    "cover",
+    "contain"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · 11 retrato rizos with a local file",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Alt text",
+    "value": "Monochrome portrait of a woman with curl"
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · Slot 1 with a local file",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Picture",
+   "Image",
+   "Solid",
+   "Image",
+   "Solid",
+   "Particles",
+   "Dissolve",
+   "Wind",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 45,
+  "audios": 0,
+  "svgs": 36,
+  "headings": [],
+  "intro": "Image Dissolve",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0.024,
+  "click": 13.239,
+  "drag": 45.227,
+  "scroll": 26.453
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:37:13.294Z"
+}

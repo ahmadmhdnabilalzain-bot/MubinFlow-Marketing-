@@ -1,0 +1,298 @@
+{
+ "url": "https://horizonx.so/textures/letterpress",
+ "family": "textures",
+ "slug": "letterpress",
+ "status": 200,
+ "data": {
+  "title": "Letterpress | HorizonX Textures",
+  "h1": [
+   "Letterpress"
+  ],
+  "description": "Print an image from two flat inks on soft paper. Edit Letterpress live.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Ink level",
+    "min": 0.15,
+    "max": 0.85,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Shadow ink level",
+    "min": 0.15,
+    "max": 0.95,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Shape smoothing",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Ink speckle",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.75",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Deboss depth",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.4",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Misregister",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Letterpress"
+   },
+   {
+    "label": "Paper grain",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.45",
+    "group": "Paper"
+   },
+   {
+    "label": "Contrast",
+    "min": 0.6,
+    "max": 1.8,
+    "step": "0.01",
+    "value": "1.1",
+    "group": "Tone"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "letterpress"
+   }
+  ],
+  "radios": {
+   "editor-mode": [
+    "Pop Dots",
+    "Letterpress"
+   ],
+   "editor-inks": [
+    "1",
+    "2"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · letterpress source with a local file",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Ink",
+    "value": "#5a9bd4"
+   },
+   {
+    "type": "color",
+    "label": "Shadow ink",
+    "value": "#a52a1c"
+   },
+   {
+    "type": "color",
+    "label": "Paper colour",
+    "value": "#eeeae1"
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Print",
+   "Letterpress",
+   "Paper",
+   "Tone",
+   "More tone controls 1"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 52,
+  "headings": [],
+  "intro": "Letterpress",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 1080"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:27:04.084Z"
+}

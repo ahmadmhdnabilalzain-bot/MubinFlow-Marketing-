@@ -121,10 +121,10 @@ describe("agency-recommendation", () => {
     expect(at("body.tiers.1.pricesToFollow", true)).toBe("body.tiers.1");
     expect(at("body.tiers.1.plan.0.priceEach", undefined))
       .toBe("body.tiers.1.plan.0.priceEach");
-    expect(at("body.tiers.2.services.0.priceMonthly", undefined))
-      .toBe("body.tiers.2.services.0.priceMonthly");
-    expect(at("body.tiers.1.monthlyContent", undefined))
-      .toBe("body.tiers.1.monthlyContent");
+    expect(at("body.tiers.2.services.0.priceForPeriod", undefined))
+      .toBe("body.tiers.2.services.0.priceForPeriod");
+    expect(at("body.tiers.1.contentForPeriod", undefined))
+      .toBe("body.tiers.1.contentForPeriod");
   });
   it("wants the price screen named for work that makes no piece", () => {
     expect(at("body.tiers.2.otherWork", "Priced later."))
@@ -145,8 +145,8 @@ describe("agency-recommendation", () => {
   });
   it("needs three tiers in order, none cheaper", () => {
     const t = structuredClone(rec.body.tiers);
-    t[1].monthlyContent = "0.00";
-    t[1].monthlyBoosting = "100.00";
+    t[1].contentForPeriod = "0.00";
+    t[1].boostingForPeriod = "100.00";
     expect(at("body.tiers", t)).toBe("body.tiers.1");
   });
   it("names a connection exactly when the product waits", () => {

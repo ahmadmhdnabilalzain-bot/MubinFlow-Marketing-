@@ -14,6 +14,7 @@ import {
   marketingOk, type MarketingClock, type MarketingStoreOps,
 } from "../ports";
 import { marketingMajorOf } from "./queue-docs";
+import { marketingPeriodAt } from "./period-at";
 import { marketingBriefUnknownOf } from "./orchestrator-facts";
 import {
   marketingAssumedFactsOf, marketingProvisionalOf,
@@ -52,9 +53,10 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
 
 async function documentEntries(r: Reads, client: string, today: string,
   seat: Seat): Promise<MarketingQueueEntry[]> {
+  const period = await marketingPeriodAt(r, client, today) ?? "";
   const [docs, sw, sc, st, pr, book] = await Promise.all([
     r.list(client, "document"), r.get(client, "switch", client),
-    r.get(client, "scope", today.slice(0, 7)),
+    r.get(client, "scope", period),
     r.list(client, "standing-release"), r.get(client, "profile", client),
     r.list(client, "signup-order")]);
   if (!docs.ok || !sw.ok || !sc.ok || !st.ok) return [];
@@ -66,7 +68,7 @@ async function documentEntries(r: Reads, client: string, today: string,
       pr.ok ? (pr.record as { cameBy?: string }).cameBy : undefined) });
   if (!lvl.ok || !held.ok) return [];
   const steps = marketingNextSteps(docs.records.map((d) =>
-    haveOf(d.record)), { client, period: today.slice(0, 7), today,
+    haveOf(d.record)), { client, period, today,
     level: lvl.level, scope: sc.record.inScope, conditions: held.held,
     major: marketingMajorOf(docs.records.map((x) => x.record)),
     standing: st.records.map((x) => x.record),

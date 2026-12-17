@@ -53,16 +53,16 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
     expect(before.entries.filter((e: any) => e.kind === "document").length)
       .toBeGreaterThan(0);
     const a: any = await r.plan.approve({ session: r.owner,
-      client: r.client, id: uid(1), period: "2026-12",
+      client: r.client, id: uid(1), period: "2026-12-01-31d",
       cardRef: await r.card(), documents: PLAN_DOCS.map((artifact) =>
         ({ artifact, version: 1 })) });
     expect(a).toMatchObject({ ok: true, charged: true });
     const f: any = await r.billing.planInForce({ client: r.client,
-      period: "2026-12" });
+      period: "2026-12-01-31d" });
     expect(marketingPlanInForce({ approved: true, nothingToCharge: false,
       chargeState: (await list(r, "charge"))[0].state })).toBe(true);
     expect(f.inForce).toBe(true);
-    expect(await r.plan.settle({ client: r.client, period: "2026-12" }))
+    expect(await r.plan.settle({ client: r.client, period: "2026-12-01-31d" }))
       .toMatchObject({ ok: true });
     const docs = await list(r, "document");
     expect(docs.every((d: any) => d.envelope.status === "released"))

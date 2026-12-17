@@ -31,7 +31,7 @@ type Slot = ReturnType<typeof slot>;
 
 const calendar = (slots: readonly Slot[], over: object = {}) => ({
   artifact: "content-calendar", version: 1, status: "released",
-  period: "2026-12", ...over,
+  period: "2026-12-01-31d", ...over,
   body: { postSlots: slots.map((s) => ({ id: s.id })),
     postContent: slots.map((s) => ({ id: s.id, contentType: s.type })),
     postMessage: slots.map((s) => ({ id: s.id, language: s.language })) } });
@@ -120,7 +120,8 @@ describe("a released calendar starts what each slot's content needs", () => {
 
 describe("a slot that does not read starts nothing", () => {
   const body = (over: Record<string, unknown>) => ({ artifact:
-    "content-calendar", version: 1, status: "released", period: "2026-12",
+    "content-calendar", version: 1, status: "released",
+      period: "2026-12-01-31d",
   body: { ...calendar([slot(1, "static", "en")]).body, ...over } });
   const one = (over: Record<string, unknown>) =>
     marketingPlanSlots([body(over)]);
@@ -165,7 +166,7 @@ describe("a slot that does not read starts nothing", () => {
   });
   it("has an id whose month is not the calendar's, or one in two slots",
     () => {
-      const r = marketingPlanSlots([{ ...body({}), period: "2027-01" }]);
+      const r = marketingPlanSlots([{ ...body({}), period: "2027-01-01-31d" }]);
       expect(r.triggers).toEqual([]);
       expect(r.blocked[0]?.why).toMatch(/month/);
       const twice = one({ postSlots: [{ id }, { id }] });
@@ -243,10 +244,10 @@ describe("for any calendar", () => {
 describe("a piece's documents share a key, the direction does not", () => {
   const have = (artifact: string, key?: string) => ({ artifact,
     version: 1, status: "signed-off" as const, clientApproved: true,
-    period: "2026-12", ...(key ? { key } : {}) });
+    period: "2026-12-01-31d", ...(key ? { key } : {}) });
   const ask = (artifact: string, docs: ReturnType<typeof have>[],
     key: string) => marketingCanStart(artifact as never, docs as never, {
-    scope: FULL_SCOPE, period: "2026-12", key,
+    scope: FULL_SCOPE, period: "2026-12-01-31d", key,
     conditions: ["piece-is-video", "asset-carries-copy"] });
   const base = ["marketing-strategy", "content-pillars", "research-dossier",
     "agency-recommendation", "brand-guidelines", "content-calendar"]
@@ -298,7 +299,7 @@ describe("a piece's documents share a key, the direction does not", () => {
 describe("a piece's design waits for its copy when the asset carries it",
   () => {
     const have = (artifact: string, status = "signed-off") => ({ artifact,
-      version: 1, status, clientApproved: true, period: "2026-12",
+      version: 1, status, clientApproved: true, period: "2026-12-01-31d",
       key: "a" });
     const docs = [...["marketing-strategy", "content-pillars",
       "research-dossier", "agency-recommendation", "brand-guidelines",
@@ -307,7 +308,7 @@ describe("a piece's design waits for its copy when the asset carries it",
     have("creative-brief", "draft")];
     const go = (conditions: string[]) => marketingCanStart(
       "design-deliverable", docs as never, { scope: FULL_SCOPE,
-        period: "2026-12", key: "a", conditions });
+        period: "2026-12-01-31d", key: "a", conditions });
     it("waits for the copy draft when the slot says it has copy", () => {
       const r = go(["asset-carries-copy"]);
       expect(r.ok).toBe(false);
@@ -328,14 +329,14 @@ describe("a piece's design waits for its copy when the asset carries it",
 describe("a brief asked for by a client's request waits for the request",
   () => {
     const done = (artifact: string, status = "signed-off") => ({ artifact,
-      version: 1, status, clientApproved: true, period: "2026-12" });
+      version: 1, status, clientApproved: true, period: "2026-12-01-31d" });
     const base = ["marketing-strategy", "content-pillars",
       "research-dossier", "brand-guidelines"].map((a) => done(a));
     const run = (have: object[], from: object) => marketingNextSteps(
-      have as never, { client: "c-1" as never, period: "2026-12",
+      have as never, { client: "c-1" as never, period: "2026-12-01-31d",
         today: "2026-12-05", level: 1, scope: FULL_SCOPE, major: false,
         conditions: [], triggers: [{ artifact: "creative-brief", key: "r1",
-          period: "2026-12", from }] }) as { ok: true; steps:
+          period: "2026-12-01-31d", from }] }) as { ok: true; steps:
       { artifact: string }[]; blocked: { why: string }[] };
     const event = { event: "client-request" };
     it("waits for a request when the work is asked for by one", () => {
@@ -374,7 +375,7 @@ describe("the kind of a slot, read from a calendar", () => {
 describe("a piece needs the creative direction of its period, signed",
   () => {
     const have = (artifact: string, status: string, key: string | undefined,
-      period = "2026-12") => ({ artifact, version: 1, status,
+      period = "2026-12-01-31d") => ({ artifact, version: 1, status,
       clientApproved: true, period, ...(key ? { key } : {}) });
     const base = [...["marketing-strategy", "content-pillars",
       "research-dossier", "brand-guidelines", "content-calendar"]
@@ -382,14 +383,15 @@ describe("a piece needs the creative direction of its period, signed",
     have("creative-brief", "draft", "a")];
     const copy = (docs: object[]) => marketingCanStart(
       "copy-deliverable" as never, [...base, ...docs] as never, {
-        scope: FULL_SCOPE, period: "2026-12", key: "a", conditions: [] });
+        scope: FULL_SCOPE, period: "2026-12-01-31d", key: "a",
+          conditions: [] });
     it("starts on a signed direction of this period", () => {
       expect(copy([have("creative-direction", "signed-off", "x")]).ok)
         .toBe(true);
     });
     it("does not count a direction of an old period", () => {
       const r = copy([have("creative-direction", "signed-off", "x",
-        "2026-11")]);
+        "2026-11-01-31d")]);
       expect(r.ok).toBe(false);
       expect(r.missing.map((m) => m.artifact))
         .toEqual(["creative-direction"]);
@@ -410,11 +412,11 @@ describe("a keyed judgement of a start", () => {
     "creative-direction", "content-calendar", "marketing-strategy"),
   version: fc.integer({ min: 1, max: 2 }),
   status: fc.constantFrom("draft", "signed-off", "released"),
-  clientApproved: fc.constant(true), period: fc.constant("2026-12"),
+  clientApproved: fc.constant(true), period: fc.constant("2026-12-01-31d"),
   key: fc.constantFrom("k1", "k2") });
   const haveArb = fc.uniqueArray(docArb, { maxLength: 14, selector: (d) =>
     `${d.artifact}/${d.version}/${d.key}` });
-  const o = (key?: string) => ({ scope: FULL_SCOPE, period: "2026-12",
+  const o = (key?: string) => ({ scope: FULL_SCOPE, period: "2026-12-01-31d",
     conditions: ["piece-is-video", "asset-carries-copy"],
     ...(key ? { key } : {}) });
   const ok = (a: string, have: object[], key?: string) => marketingCanStart(
@@ -445,9 +447,9 @@ describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
         "research-dossier", "brand-guidelines", "content-calendar"]
         .map((a) => ({ artifact: a,
         version: 1, status: a === "content-calendar" ? "released"
-          : "signed-off", clientApproved: true, period: "2026-12" }));
+          : "signed-off", clientApproved: true, period: "2026-12-01-31d" }));
       const r = marketingNextSteps(have as never, { client: "c-1" as never,
-        period: "2026-12", today: "2026-12-05", level: 1,
+        period: "2026-12-01-31d", today: "2026-12-05", level: 1,
         scope: FULL_SCOPE, major: false, conditions: [], triggers: t });
       expect(r.ok && r.steps.some((s) => s.artifact === "creative-brief"))
         .toBe(true);
@@ -456,12 +458,12 @@ describe("the ruling that a calendar's slot is the request (LEDGER 4al)",
 
 describe("a client with no identity: the guidelines come first", () => {
   const done = (artifact: string, status = "signed-off") => ({ artifact,
-    version: 1, status, clientApproved: true, period: "2026-12" });
+    version: 1, status, clientApproved: true, period: "2026-12-01-31d" });
   const ground = ["marketing-strategy", "content-pillars",
     "research-dossier"].map((a) => done(a));
   const ask = (artifact: string, docs: object[]) => marketingCanStart(
     artifact as never, docs as never, { scope: FULL_SCOPE,
-      period: "2026-12", key: "a", conditions: [] });
+      period: "2026-12-01-31d", key: "a", conditions: [] });
   it("starts the guidelines from the strategy and the research", () => {
     expect(ask("brand-guidelines", ground).ok).toBe(true);
   });
@@ -480,7 +482,7 @@ describe("a client with no identity: the guidelines come first", () => {
 
 describe("a slot says in the calendar how its piece is made", () => {
   const cal = (made: string) => ({ artifact: "content-calendar",
-    version: 1, status: "released", period: "2026-12",
+    version: 1, status: "released", period: "2026-12-01-31d",
     body: { postSlots: [{ id: "rim_202612_001" }],
       postContent: [{ id: "rim_202612_001", contentType: "static", made }],
       postMessage: [{ id: "rim_202612_001", language: "en" }] } });

@@ -9,6 +9,10 @@ import type { Guard } from "./guard";
 
 const MAX_BYTES = 60 * 1024 * 1024;
 
+/** Defaults hold unless a caller says otherwise: a capture may raise
+ * the weight limit, or leave video and audio unloaded. */
+export type WatchOptions = { maxBytes?: number; skipMedia?: boolean };
+
 /** What was seen on the wire and the console. */
 export type Net = {
   requests: number; bytes: number; sizes: Map<string, number>;
@@ -43,10 +47,12 @@ type Paused = { requestId: string; frameId?: string; resourceType?: string;
 /** Decides one paused request, including each hop of a redirect:
  * Playwright's own routes never see a hop, the protocol's does. */
 async function decide(net: Net, guard: Guard, cdp: CDPSession,
-  main: string, e: Paused) {
+  main: string, e: Paused, skipMedia: boolean) {
   const page = e.resourceType === "Document" && e.frameId === main;
   let why: string | null = null;
-  if (!["GET", "HEAD"].includes(e.request.method)) {
+  if (skipMedia && e.resourceType === "Media") {
+    why = "video and audio left unloaded";
+  } else if (!["GET", "HEAD"].includes(e.request.method)) {
     why = `${e.request.method} not sent`;
   } else {
     why = await guard.request(e.request.url, page);
@@ -62,7 +68,8 @@ async function decide(net: Net, guard: Guard, cdp: CDPSession,
 
 /** Starts watching a context and its page. */
 export async function watch(context: BrowserContext, page: Page,
-  guard: Guard): Promise<Net> {
+  guard: Guard, opts: WatchOptions = {}): Promise<Net> {
+  const maxBytes = opts.maxBytes ?? MAX_BYTES;
   const net: Net = { requests: 0, bytes: 0, sizes: new Map(),
     console: [], blocked: [], refused: new Map(), stop: null,
     onStop: undefined };
@@ -70,7 +77,7 @@ export async function watch(context: BrowserContext, page: Page,
   const cdp = await context.newCDPSession(page);
   const tree = await cdp.send("Page.getFrameTree");
   cdp.on("Fetch.requestPaused", (e) => { void decide(net, guard, cdp,
-    tree.frameTree.frame.id, e as Paused); });
+    tree.frameTree.frame.id, e as Paused, opts.skipMedia === true); });
   await cdp.send("Fetch.enable", { patterns: [{ urlPattern: "*" }] });
   await context.routeWebSocket(/.*/, (ws) => { void ws.close(); });
   context.on("request", () => { net.requests += 1; });
@@ -78,7 +85,7 @@ export async function watch(context: BrowserContext, page: Page,
     const n = s.responseBodySize + s.responseHeadersSize;
     net.bytes += n;
     net.sizes.set(req.url(), s.responseBodySize);
-    if (net.bytes > MAX_BYTES) end(net, "the page is heavier than a "
+    if (net.bytes > maxBytes) end(net, "the page is heavier than a "
       + "look may load");
   }).catch(() => undefined); });
   page.on("console", (m) => {

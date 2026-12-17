@@ -3,7 +3,7 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingCount,
   MarketingMeasure,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingOptionalSection,
   marketingOrNotApplicable,
   marketingProse,
@@ -70,7 +70,8 @@ const Test = z.strictObject({
 
 /** The body of the monthly lifecycle report, one key per section. */
 export const MarketingLifecycleReportBody = z.strictObject({
-  period: marketingSection({ month: MarketingPeriod, dataCutOff: IsoDate }),
+  period: marketingSection({ month: MarketingCalendarMonth,
+    dataCutOff: IsoDate }),
   headline: marketingTable(marketingProse(500), { min: 3, max: 3 }),
   listHealth: marketingSection({
     sendableList: marketingSection({

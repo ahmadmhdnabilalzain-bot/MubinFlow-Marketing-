@@ -612,7 +612,7 @@
     "plan": {
       "title": "Your plan",
       "lead": "What each tier buys, line by line, and what you have chosen.",
-      "chosen": "Chosen for {month}",
+      "chosen": "Chosen for {period}",
       "notChosen": "You have not chosen a tier yet.",
       "choose": "Choose on the waiting page",
       "offered": "The tiers on offer",
@@ -838,6 +838,8 @@
       "vat": "VAT {rate}%",
       "net": "Net (AED)",
       "held": "Work that spends is on hold until this package is paid.",
+      "start": "The day your plan starts",
+      "days": "How many days it runs",
       "tier": {
         "lean": "Lean",
         "standard": "Standard",
@@ -912,7 +914,7 @@
     },
     "operator": {
       "title": "New clients' orders",
-      "lead": "Orders from sign-up, by month.",
+      "lead": "Orders from sign-up, newest period first.",
       "none": "No orders yet.",
       "markPaid": "Mark paid",
       "state": {

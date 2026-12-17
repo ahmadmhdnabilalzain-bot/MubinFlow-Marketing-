@@ -1,0 +1,212 @@
+{
+ "url": "https://horizonx.so/tools/face-warp",
+ "family": "tools",
+ "slug": "face-warp",
+ "status": 200,
+ "data": {
+  "title": "Face Warp: Interactive Effect for WebGL | HorizonX",
+  "h1": [
+   "Face Warp"
+  ],
+  "description": "Face Warp: A cartoon head drawn on a WebGL spring mesh. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Brush size 45",
+    "min": 10,
+    "max": 100,
+    "step": "1",
+    "value": "45",
+    "group": ""
+   },
+   {
+    "label": "Face size",
+    "min": 0.4,
+    "max": 0.9,
+    "step": "0.01",
+    "value": "0.74",
+    "group": "Face"
+   },
+   {
+    "label": "Brush size",
+    "min": 10,
+    "max": 100,
+    "step": "1",
+    "value": "45",
+    "group": "Face"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "face-warp"
+   },
+   {
+    "label": "Pose Pick a pose Balloon Cheek Stretch Squash Cube Twist Melt Grin",
+    "options": [
+     "Pick a pose",
+     "Balloon",
+     "Cheek",
+     "Stretch",
+     "Squash",
+     "Cube",
+     "Twist",
+     "Melt",
+     "Grin"
+    ],
+    "value": ""
+   }
+  ],
+  "radios": {
+   "editor-theme": [
+    "dark",
+    "light"
+   ]
+  },
+  "others": [],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Dark mode",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Face",
+   "Behaviour",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 2,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 32,
+  "headings": [],
+  "intro": "Face Warp",
+  "tierSnippets": [
+   "pointer, made of springy skin that resists, slips free and wobbles back. About this tool Face Face size "
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 13.11,
+  "hover": 13.867,
+  "click": 10.425,
+  "drag": 7.086,
+  "scroll": 1.599
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:32:00.930Z"
+}

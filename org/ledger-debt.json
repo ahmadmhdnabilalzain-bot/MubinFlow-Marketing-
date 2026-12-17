@@ -762,13 +762,16 @@
   "unit": "w-pay-hold-monthly",
   "plan": [
    "Done: price rows per package, pages and terms, the order gate with no",
-   "monthly fallback, a test on the offer surfaces. Left: the sign-up",
-   "order keyed by month, the orchestrator's month gate and plan sizing,",
-   "costing and sales pack text (4nr)."
+   "monthly fallback, the sign-up order, plan, budget and price rows keyed",
+   "by period, the gate and plan sizing, a scan test, the sales and costing",
+   "packs listed in tools/period-model.test.mjs. Left: the other packs",
+   "(examples with a monthly retainer or a monthly plan of ours) and the",
+   "content-calendar slot ids that embed a calendar month (4nr)."
   ],
   "files": [
-   "packages/signup/src/flow.ts",
-   "packages/marketing/src/marketing/services/pay-month.ts"
+   "tools/period-model.test.mjs",
+   "skills/account-manager/examples",
+   "skills/managing-director/examples"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -824,6 +827,22 @@
   "files": [
    "apps/web/src/app/globals.css",
    "lab/w-app-design/direction.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4od",
+  "grade": "partial",
+  "unit": "w-social-templates",
+  "plan": [
+   "Now: org/refused-references.json lists each refused picture",
+   "with date and reason; tools/floor-social.mjs leaves out only those",
+   "and names them; tools/refused.test.mjs fails if a record lacks a",
+   "reason or an unlisted missing picture is let through."
+  ],
+  "files": [
+   "docs/briefs/w-social-templates.md"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

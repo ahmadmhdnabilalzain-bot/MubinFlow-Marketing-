@@ -35,7 +35,8 @@ async function main() {
   const orch = marketingOrchestrator({ ...r.ports, runner },
     { run: r.host.capabilities.run, tools: r.tools, meter: r.meter },
     { maxRuns: want });
-  const w = await orch.runClient({ client: r.client, period: "2026-12" });
+  const w = await orch.runClient({ client: r.client,
+    period: "2026-12-01-31d" });
   console.log(JSON.stringify(w, null, 1));
   const runs = await r.ports.store.list(r.client, "agent-run");
   console.log(JSON.stringify(runs.ok ? runs.records.map((x) => x.record)

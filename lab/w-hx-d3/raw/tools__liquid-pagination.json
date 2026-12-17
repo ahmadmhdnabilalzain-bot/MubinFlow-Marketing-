@@ -1,0 +1,296 @@
+{
+ "url": "https://horizonx.so/tools/liquid-pagination",
+ "family": "tools",
+ "slug": "liquid-pagination",
+ "status": 200,
+ "data": {
+  "title": "Liquid Pagination: Animated Pagination Indicator | HorizonX",
+  "h1": [
+   "Liquid Pagination"
+  ],
+  "description": "Liquid Pagination is an animated pagination indicator: a liquid drop stretches to the page you pick, overshoots and settles. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 30,
+    "max": 120,
+    "step": "1",
+    "value": "82",
+    "group": "Layout"
+   },
+   {
+    "label": "Button size",
+    "min": 44,
+    "max": 60,
+    "step": "1",
+    "value": "46",
+    "group": "Layout"
+   },
+   {
+    "label": "Button gap",
+    "min": 0,
+    "max": 12,
+    "step": "1",
+    "value": "4",
+    "group": "Layout"
+   },
+   {
+    "label": "Track padding",
+    "min": 4,
+    "max": 14,
+    "step": "1",
+    "value": "6",
+    "group": "Layout"
+   },
+   {
+    "label": "Pages",
+    "min": 1,
+    "max": 99,
+    "step": "1",
+    "value": "12",
+    "group": "Pages"
+   },
+   {
+    "label": "Current page",
+    "min": 1,
+    "max": 12,
+    "step": "1",
+    "value": "5",
+    "group": "Pages"
+   },
+   {
+    "label": "Liquid tail",
+    "min": 0,
+    "max": 10,
+    "step": "0.5",
+    "value": "5",
+    "group": "Liquid"
+   },
+   {
+    "label": "Autoplay step",
+    "min": 700,
+    "max": 2000,
+    "step": "50",
+    "value": "1100",
+    "group": "Preview"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "liquid-pagination"
+   }
+  ],
+  "radios": {
+   "editor-slots": [
+    "5",
+    "7",
+    "9"
+   ],
+   "editor-demo": [
+    "off",
+    "loop"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Track",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Track border",
+    "value": "#e2e2e2"
+   },
+   {
+    "type": "color",
+    "label": "Numbers",
+    "value": "#4a4a4a"
+   },
+   {
+    "type": "color",
+    "label": "Hover",
+    "value": "#f2f2f2"
+   },
+   {
+    "type": "color",
+    "label": "Drop",
+    "value": "#2b2b2b"
+   },
+   {
+    "type": "color",
+    "label": "Drop shade",
+    "value": "#0c0c0c"
+   },
+   {
+    "type": "color",
+    "label": "Number on the drop",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "1",
+   "…",
+   "4",
+   "5",
+   "6",
+   "…",
+   "12",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Layout",
+   "Pages",
+   "Liquid",
+   "Palette",
+   "Preview",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 49,
+  "headings": [],
+  "intro": "Liquid Pagination",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 8.6
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:38:52.512Z"
+}

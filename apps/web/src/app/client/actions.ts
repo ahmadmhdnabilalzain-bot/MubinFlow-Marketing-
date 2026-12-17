@@ -127,7 +127,7 @@ export async function saveContent(f: FormData) {
 const money = (v: string) => /^\d+$/.test(v) ? `${v}.00`
   : /^\d+\.\d$/.test(v) ? `${v}0` : v;
 
-/** Step 5: the two monthly sums; each may be left empty. */
+/** Step 5: the two sums for the plan's period; each may be left empty. */
 export async function saveBudgets(f: FormData) {
   const { s, base } = await seatOf();
   const c = money(text(f, "content")), b = money(text(f, "boost"));
@@ -215,7 +215,7 @@ export async function askRevision(f: FormData) {
   const k = await kit();
   const r = await marketingRequestRevision({ store: k.ports.store,
     changes: (await services()).changes }, { client: seat.client,
-    month: text(f, "month"),
+    period: text(f, "period"),
     piece: text(f, "post"), action: text(f, "action"), id: randomUUID(),
     session: base.session, words: words.slice(0, 1900),
     ...(kind === "minor" || kind === "full" ? { chosen: kind } : {}) });

@@ -55,12 +55,28 @@ col=mix(col,mix(col,vec3(1.),.88),disc*near*.9*fm);
 col=mix(col,pal(1.)*.85,tri*near*fm*.9);
 col+=(h(gl_FragCoord.xy+floor(u_time*24.))-.5)*.05;
 return vec4(col,body);}
+vec3 reel(vec2 p){
+float xn=p.x/max(u_res.x/u_res.y,1.);
+float g=1.+.34*xn*xn;
+vec2 w=vec2(p.x*g*.9,p.y*g);
+vec4 a=strip(w,.54,.17,.0);vec4 b=strip(w,-.54,-.12,1.);
+vec3 col=mix(u_c[0]*.9,u_c[0]*.5,smoothstep(.0,1.6,length(p)));
+col=mix(col,a.rgb,a.a);col=mix(col,b.rgb,b.a);
+return col;}
 void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/u_res.y;
 float ang=-.1;p=mat2(cos(ang),sin(ang),-sin(ang),cos(ang))*p;
 vec3 g=mix(u_c[0],u_c[0]*.8,smoothstep(.0,1.6,length(p)));
-g+=u_c[1]*.16*exp(-length(p*vec2(.45,1.1))*1.5);
-g+=u_c[3]*.1*exp(-length((p-vec2(.9,-.7))*vec2(.6,1.))*2.);
-vec4 a=strip(p,.52,.17,.0);vec4 b=strip(p,-.52,-.12,1.);
-vec3 col=g;col=mix(col,a.rgb,a.a);col=mix(col,b.rgb,b.a);
+g+=u_c[1]*.2*exp(-length(p*vec2(.45,1.1))*1.5);
+g+=u_c[3]*.12*exp(-length((p-vec2(.9,-.7))*vec2(.6,1.))*2.);
+g+=u_c[2]*.08*exp(-length((p+vec2(.9,.6))*vec2(.6,1.))*2.);
+float e=smoothstep(.35,1.,abs(p.x)/max(u_res.x/u_res.y,1.));
+vec3 col=reel(p);
+if(e>.04){col=(col+reel(p+vec2(.05*e,0.))+reel(p-vec2(.05*e,0.)))/3.;}
+col=mix(col,g,.0);
+col+=g*.5*(1.-smoothstep(.0,.35,lum(col)));
+float sw=pow(max(1.-abs(p.x*.8+p.y*.4-(fract(u_time*.11)*4.-2.)),0.),5.);
+col+=mix(pal(1.),vec3(1.),.5)*sw*.07*lum(col+.2);
+col*=1.-.3*smoothstep(.9,2.1,length(p));
+col+=(h(gl_FragCoord.xy+floor(u_time*24.))-.5)*.02;
 gl_FragColor=vec4(col,1.);}`;

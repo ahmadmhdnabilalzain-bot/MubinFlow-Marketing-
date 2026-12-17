@@ -99,7 +99,7 @@ describe("7. standing releases and a switch", () => {
     ? ["content-calendar", "lifecycle-map", "community-rules",
       "budget-allocation", "paid-media-plan"].map((artifact) =>
       ({ artifact, version: 1 })) : [];
-  const approval = { id: uid(1), client: CLIENT, period: "2026-12",
+  const approval = { id: uid(1), client: CLIENT, period: "2026-12-01-31d",
     approvedBy: { userId: "u", name: "Faisal", role: "client-owner" },
     approvedAt: "2026-12-03T08:00:00Z", budgets: { contentCreating:
       "3000.00", boostingAndOthers: "1500.00" },
@@ -150,7 +150,8 @@ describe("7. standing releases and a switch", () => {
   });
   it("usage is matched on record, client and period", () => {
     const old = made(2);
-    for (const over of [{ client: "other-client" }, { period: "2026-11" },
+    for (const over of [{ client: "other-client" },
+      { period: "2026-11-01-30d" },
       { record: "another" }]) {
       expect(sw(spent(old, over))).toMatchObject({ ok: false,
         code: "usage-missing" });

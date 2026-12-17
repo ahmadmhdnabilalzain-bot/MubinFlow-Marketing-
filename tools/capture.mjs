@@ -4,21 +4,21 @@
 // folder), never into the repository. It loads TypeScript itself, so
 // it runs with plain node after `pnpm install --frozen-lockfile`:
 //   node tools/capture.mjs <url> [--out dir] [--phone-only] [--video]
-//     [--assets] [--lang ar|en] [--local] [--demo-signin person]
+//     [--assets] [--lang ar|en] [--seconds n] [--local] [--demo-signin person]
 //     [--scroll-set [--scroll-cap n]]   (the phone as a person scrolls it)
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const USAGE = 'usage: capture.mjs <url> [--out dir] [--phone-only] '
-  + '[--video] [--assets] [--lang ar|en] [--local] [--demo-signin person] '
-  + '[--scroll-set] [--scroll-cap n]';
+  + '[--video] [--assets] [--lang ar|en] [--seconds n] [--local] '
+  + '[--demo-signin person] [--scroll-set] [--scroll-cap n]';
 const a = process.argv.slice(2);
 if (a.includes('--help') || a.includes('-h')) {
   console.log(USAGE);
   process.exit(0);
 }
 const url = a.find((x) => !x.startsWith('--')
-  && !['--out', '--lang', '--demo-signin', '--scroll-cap']
+  && !['--out', '--lang', '--seconds', '--demo-signin', '--scroll-cap']
     .includes(a[a.indexOf(x) - 1]));
 const at = a.indexOf('--out');
 const out = at >= 0 ? a[at + 1] : undefined;
@@ -28,14 +28,20 @@ if (lang !== undefined && lang !== 'ar' && lang !== 'en') {
   console.error('--lang takes ar or en');
   process.exit(2);
 }
+const sc = a.indexOf('--seconds');
+const seconds = sc >= 0 ? Number(a[sc + 1]) : undefined;
+if (seconds !== undefined && !(seconds >= 30 && seconds <= 600)) {
+  console.error('--seconds takes 30 to 600');
+  process.exit(2);
+}
 if (!url) {
   console.error(USAGE);
   process.exit(2);
 }
 const dm = a.indexOf('--demo-signin');
 const demo = dm >= 0 ? a[dm + 1] : undefined;
-const sc = a.indexOf('--scroll-cap');
-const cap = sc >= 0 ? Number(a[sc + 1]) : undefined;
+const sk = a.indexOf('--scroll-cap');
+const cap = sk >= 0 ? Number(a[sk + 1]) : undefined;
 if (cap !== undefined && !(cap >= 3 && cap <= 60)) {
   console.error('--scroll-cap takes a number from 3 to 60');
   process.exit(2);
@@ -46,7 +52,7 @@ const { capture } = await import(pathToFileURL(path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   '../packages/web-capture/src/index.ts')).href);
 const r = await capture(url, { ...(out ? { out } : {}),
-  ...(lang ? { lang } : {}),
+  ...(lang ? { lang } : {}), ...(seconds ? { seconds } : {}),
   phoneOnly: a.includes('--phone-only'), video: a.includes('--video'),
   assets: a.includes('--assets'),
   ...(a.includes('--local') ? { allowLocal: true } : {}),

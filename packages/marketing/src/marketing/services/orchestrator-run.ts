@@ -3,7 +3,7 @@ import type { MarketingAgentRun, MarketingTask } from "@payroll/contract";
 import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingKeyedId } from "./common";
-import { marketingResumePaid } from "./pay-month";
+import { marketingResumePaid } from "./pay-period";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {

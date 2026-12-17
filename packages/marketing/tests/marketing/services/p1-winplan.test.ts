@@ -79,7 +79,7 @@ describe("the win plan", () => {
       const s = submission("agency-recommendation", 1, "draft");
       const boost = ["200.00", "400.00", "800.00"];
       (s.document.body as any).tiers.forEach((t: any, i: number) => {
-        t.monthlyBoosting = boost[i]!;
+        t.boostingForPeriod = boost[i]!;
       });
       (s.document.body as any).summary = "Unlike Leader 1, we will do "
         + "the roast day.";

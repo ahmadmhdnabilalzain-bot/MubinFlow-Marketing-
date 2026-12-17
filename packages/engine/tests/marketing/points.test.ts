@@ -83,7 +83,7 @@ describe("a reviewer answers for its own earlier points", () => {
 describe("the signer, the count of returns and the carry-over", () => {
   it("gives the step to the signer after two returns", () => {
     const f = { major: false, conditions: [], client: "walk-client",
-      period: "2026-12", today: "2026-12-20", level: 1 as const,
+      period: "2026-12-01-31d", today: "2026-12-20", level: 1 as const,
       scope: MarketingServiceId.options.filter((x) => x !== "agency-only") };
     const steps = (returns: number) => {
       const r = marketingNextSteps([{ artifact: e.id, version: 3,

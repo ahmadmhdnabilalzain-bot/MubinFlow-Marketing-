@@ -7,7 +7,7 @@ import {
 import { MarketingTrigger } from "../../src/marketing/triggers";
 
 const calendar = (over: object = {}) => ({ artifact: "content-calendar",
-  version: 1, status: "released", period: "2026-12",
+  version: 1, status: "released", period: "2026-12-01-31d",
   body: { postSlots: [{ id: "rim_202612_001" }, { id: "rim_202612_002" }],
     postContent: [{ id: "rim_202612_001", contentType: "static" },
       { id: "rim_202612_002", contentType: "carousel" }],
@@ -15,7 +15,7 @@ const calendar = (over: object = {}) => ({ artifact: "content-calendar",
       { id: "rim_202612_002", language: "both" }] },
   ...over });
 const plan = (over: object = {}) => ({ artifact: "paid-media-plan",
-  version: 2, status: "released", period: "2026-12",
+  version: 2, status: "released", period: "2026-12-01-31d",
   body: { structure: { campaigns: [{ name: "Winter Sale!" }] } }, ...over });
 
 describe("plan triggers", () => {

@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/red-ribbon-tile",
+ "family": "logos",
+ "slug": "red-ribbon-tile",
+ "status": 200,
+ "data": {
+  "title": "Red Ribbon Tile | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Red Ribbon Tile"
+  ],
+  "description": "A red tile with two white ribbons beside a tall stacked name, loud and editorial.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#ff0000"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Red Ribbon Tile",
+  "tierSnippets": [
+   "d Colours #000000 #ff0000 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 12.976,
+  "hover": 7.343,
+  "click": 0.348,
+  "drag": 33.301,
+  "scroll": 0.653
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:50:13.184Z"
+}

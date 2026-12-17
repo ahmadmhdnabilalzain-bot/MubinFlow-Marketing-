@@ -42,7 +42,7 @@ export default async function Orders() {
         <div className="flex flex-wrap items-center gap-2">
           <span className="display text-2xl">{name(o.tier)}</span>
           <span className="text-sm text-ink-2" dir="ltr">
-            {day(locale, `${o.month}-01`)}</span>
+            {day(locale, o.period.start)} → {day(locale, o.period.end)}</span>
           <Badge tone={o.state === "paid" ? "accent" : "warn"}>
             {s(o.state as never)}</Badge></div>
         <details className="mt-2"><summary className={

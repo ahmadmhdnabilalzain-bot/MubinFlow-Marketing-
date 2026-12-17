@@ -23,7 +23,7 @@ describe("the queue shows what was prepared", () => {
     const r = await peopleRig();
     const task = { id: uid(70), client: r.client, agent: "copywriter",
       artifact: "copy-deliverable", step: "write", version: 1,
-      todo: "Write the post", builtFrom: [], period: "2026-12",
+      todo: "Write the post", builtFrom: [], period: "2026-12-01-31d",
       state: "blocked", blockedReason: "no-progress",
       blockedAt: "2026-12-06T09:30:00Z", createdAt: "2026-12-06T09:00:00Z" };
     const made = await r.host.ports.store.create(r.client, "task", task);
@@ -164,7 +164,7 @@ describe("two approvals in one period", () => {
     await setSwitch(r, { planApproved: false });
     await storePlanDocs(r);
     const go = async (n: number) => r.plan.approve({ session: r.owner,
-      client: r.client, id: uid(n), period: "2026-12",
+      client: r.client, id: uid(n), period: "2026-12-01-31d",
       cardRef: await r.card(), documents: PLAN_DOCS.map((artifact) =>
         ({ artifact, version: 1 })) });
     expect((await go(1) as any).ok).toBe(true);

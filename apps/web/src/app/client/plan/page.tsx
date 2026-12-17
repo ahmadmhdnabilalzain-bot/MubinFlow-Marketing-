@@ -31,9 +31,10 @@ export default async function Plan() {
     offeredTiers(seat, seat.client), moneyOf(seat, seat.client)]);
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
-  const month = new Date().toISOString().slice(0, 7);
-  const order = money.value.orders.find((o) => o.month === month
-    && o.tier !== "study");
+  const today = new Date().toISOString().slice(0, 10);
+  const mine = money.value.orders.filter((o) => o.tier !== "study");
+  const order = mine.find((o) => today >= o.period.start
+    && today <= o.period.end) ?? mine[0];
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
     <ScreenHero art="ledger" title={t("title")} lead={t("lead")}>
@@ -48,7 +49,8 @@ export default async function Plan() {
         md:items-start">
         <div className="min-w-0">
           <p className="text-deep-mute">
-            {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
+            {t("chosen", { period: `${day(locale, order.period.start)} → `
+              + day(locale, order.period.end) })}</p>
           <div className="mt-2 text-deep-ink">
             <Money l={locale} amount={(order.grossFils
               - (order.creditFils ?? 0)) / 100} size="xxl" />

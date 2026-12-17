@@ -1,0 +1,252 @@
+{
+ "url": "https://horizonx.so/tools/light-rays-aurora",
+ "family": "tools",
+ "slug": "light-rays-aurora",
+ "status": 200,
+ "data": {
+  "title": "Aurora Light Rays: Interactive Effect for WebGL | HorizonX",
+  "h1": [
+   "Aurora Light Rays"
+  ],
+  "description": "Aurora Light Rays: Aurora is a set of folded light curtains rippling across the night sky, green fading into violet. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Intensity",
+    "min": 0.2,
+    "max": 2,
+    "step": "0.01",
+    "value": "1.1",
+    "group": "Light"
+   },
+   {
+    "label": "Curtain height",
+    "min": 0.1,
+    "max": 0.8,
+    "step": "0.01",
+    "value": "0.45",
+    "group": "Light"
+   },
+   {
+    "label": "Haze",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Air"
+   },
+   {
+    "label": "Stars",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Air"
+   },
+   {
+    "label": "Animation speed",
+    "min": 0.2,
+    "max": 3,
+    "step": "0.05",
+    "value": "1.6",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "light-rays-aurora"
+   }
+  ],
+  "radios": {
+   "editor-showCopy": [
+    "true",
+    "false"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Headline",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Subline",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Text colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Lower colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Upper colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Light",
+   "Air",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Aurora Light Rays",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 29.779,
+  "hover": 1.166,
+  "click": 2.155,
+  "drag": 3.735,
+  "scroll": 10.559
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:37:44.875Z"
+}

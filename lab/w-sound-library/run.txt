@@ -1,0 +1,11 @@
+run 2026-12-17 node tools/sound-library.mjs build
+ui: 54 sounds, -24 LUFS
+whoosh: 22 sounds, -20 LUFS
+notification: 14 sounds, -20 LUFS
+status: 20 sounds, -20 LUFS
+ambience: 10 sounds, -28 LUFS
+riser: 10 sounds, -20 LUFS
+impact: 12 sounds, -18 LUFS
+sting: 12 sounds, -20 LUFS
+total 154
+154 sounds, 0 failing, out lab/w-sound-library/audio

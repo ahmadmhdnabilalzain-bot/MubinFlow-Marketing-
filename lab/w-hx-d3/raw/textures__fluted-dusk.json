@@ -1,0 +1,409 @@
+{
+ "url": "https://horizonx.so/textures/fluted-dusk",
+ "family": "textures",
+ "slug": "fluted-dusk",
+ "status": 200,
+ "data": {
+  "title": "Fluted Dusk: Glass Block Photo Effect | HorizonX",
+  "h1": [
+   "Fluted Dusk"
+  ],
+  "description": "Fluted Dusk: online glass block photo effect. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Bevel",
+    "min": 0.02,
+    "max": 0.5,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Light"
+   },
+   {
+    "label": "Depth shadow",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.22",
+    "group": "Light"
+   },
+   {
+    "label": "Rim light",
+    "min": 0,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.04",
+    "group": "Light"
+   },
+   {
+    "label": "Light angle",
+    "min": 0,
+    "max": 360,
+    "step": "1",
+    "value": "30",
+    "group": "Light"
+   },
+   {
+    "label": "Grout width",
+    "min": 0,
+    "max": 0.2,
+    "step": "0.005",
+    "value": "0",
+    "group": "Grout"
+   },
+   {
+    "label": "Grout tone",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.05",
+    "group": "Grout"
+   },
+   {
+    "label": "Grain",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.32",
+    "group": "Grain"
+   },
+   {
+    "label": "Grain size",
+    "min": 1,
+    "max": 4,
+    "step": "0.5",
+    "value": "1.5",
+    "group": "Grain"
+   },
+   {
+    "label": "Columns",
+    "min": 8,
+    "max": 160,
+    "step": "1",
+    "value": "64",
+    "group": "Glass"
+   },
+   {
+    "label": "Magnify",
+    "min": -3,
+    "max": 2,
+    "step": "0.05",
+    "value": "2",
+    "group": "Glass"
+   },
+   {
+    "label": "Edge bend",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.6",
+    "group": "Glass"
+   },
+   {
+    "label": "Frost",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "1.8",
+    "group": "Glass"
+   },
+   {
+    "label": "Reed spread",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Glass"
+   },
+   {
+    "label": "Stretch",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.15",
+    "group": "Glass"
+   },
+   {
+    "label": "Source colour",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Ink"
+   },
+   {
+    "label": "Band strength",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.8",
+    "group": "Ink"
+   },
+   {
+    "label": "Band tone",
+    "min": 0.05,
+    "max": 0.95,
+    "step": "0.01",
+    "value": "0.24",
+    "group": "Ink"
+   },
+   {
+    "label": "Band width",
+    "min": 0.02,
+    "max": 0.4,
+    "step": "0.01",
+    "value": "0.12",
+    "group": "Ink"
+   },
+   {
+    "label": "Contrast",
+    "min": -0.8,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.2",
+    "group": "Tone"
+   },
+   {
+    "label": "Brightness",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "-0.06",
+    "group": "Tone"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "fluted-dusk"
+   }
+  ],
+  "radios": {
+   "editor-shape": [
+    "Blocks",
+    "Flutes",
+    "Pane"
+   ],
+   "editor-animate": [
+    "off",
+    "on"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · fluted dusk source with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · fluted dusk source with a local video",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · fluted dusk source with a local image",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Shadow",
+    "value": "#1b0a30"
+   },
+   {
+    "type": "color",
+    "label": "Light",
+    "value": "#d6b2c6"
+   },
+   {
+    "type": "color",
+    "label": "Band ink",
+    "value": "#e65a52"
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Video",
+   "Light",
+   "Grout",
+   "Grain",
+   "Glass",
+   "Ink",
+   "Tone",
+   "More tone controls 2",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 55,
+  "headings": [],
+  "intro": "Fluted Dusk",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 1080"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:26:46.910Z"
+}

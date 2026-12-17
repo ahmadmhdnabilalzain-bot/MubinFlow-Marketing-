@@ -7,7 +7,7 @@ and accepts (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 24
-pieces, AED 5,000 and 8,000 a month, no VAT charged), taken from the one
+pieces, AED 5,000 and 8,000 a period, no VAT charged), taken from the one
 planned calendar. Read
 by the client: plain words. No result is guaranteed.
 
@@ -60,10 +60,11 @@ by the client: plain words. No result is guaranteed.
 
 ## Tiers
 - Ad spend (LEDGER 4hn), a line apart from the fees and from every
-  tier's total: AED <figure the client gave at intake> a month, paid
+  tier's total: AED <figure the client gave at intake> for the period, paid
   by the client to the platform. One line: keep that amount available
   on your card; after you Connect, we spend up to it, never above.
-- Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
+- Lean: content AED <sum> for the period; boosting AED <sum> for the period.
+  Holds
   actions: <which>. Leaves out: <what>.
   - Plan: <n> <picture posts | carousels | reels | short films |
     stories | creator-style films> a week, each made once and
@@ -78,11 +79,11 @@ by the client: plain words. No result is guaranteed.
     line that prices follow.
   - Services apart from content (SEO and GEO, website,
     conversion, email, messaging): one line each with its plain name
-    and its own monthly price in AED, never inside the content sum.
+    and its own period price in AED, never inside the content sum.
     Fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT: SEO (search
     engine optimisation) and GEO (generative engine optimisation,
-    being named and cited in AI answers) 1,500 a month; scheduling
-    800; paid ads management 3,000 a month with daily replies to
+    being named and cited in AI answers) 1,500 a period; scheduling
+    800; paid ads management 3,000 a period with daily replies to
     comments and direct messages on the client's yes (4hr), ad spend
     apart; logo package 1,500 once: the logo, three
     business card drafts (the client picks one) and the company stamp
@@ -108,7 +109,7 @@ by the client: plain words. No result is guaranteed.
   is missing. A target is aimed at and stated as a target; no result is
   guaranteed.
 - The client's sums are ceilings, not prices. A tier's content total is
-  the sum of its priced lines for a month (the product refuses another
+  the sum of its priced lines for a period (the product refuses another
   figure); its boosting stays at or under the sum entered. Where a tier
   is under a sum entered, one line says what is left unspent. The
   client's choice writes the tier's own totals as the period's

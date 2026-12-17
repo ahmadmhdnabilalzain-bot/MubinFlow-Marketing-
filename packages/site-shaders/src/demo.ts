@@ -26,8 +26,10 @@ export const marketingAtlasFile = (s: MarketingDemoSpec): string =>
 
 const COOL = ["#070a1c", "#1e3bff", "#7b3cff", "#ff4fa3", "#ffe3b0"];
 const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
-const NIGHT = ["#06050d", "#3b5bff", "#8a4bff", "#ff5ab4", "#ffe3f2"];
 const SOFT = ["#f4f2ee", "#2b3fff", "#7a3cff", "#ff4fa3", "#ffd9a0"];
+/** Client zero's own palette: ink, a lit gold, steel, paper. */
+const INK = ["#10151c", "#232b36", "#f7c948", "#aeb7c4", "#f4f6f8"];
+const PAPER = ["#f4f6f8", "#10151c", "#f7c948", "#aeb7c4", "#232b36"];
 
 export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
   { name: "orb", hexes: ["#04060f", "#0a3cff", "#18d4ff", "#7a5cff",
@@ -56,11 +58,26 @@ export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
     layout: "band", atlas: true,
     label: "Chromatic edge", title: "Sharp in the middle.",
     lead: "Cards blur and split into colour toward the edges." },
-  { name: "film", hexes: NIGHT, art: "iris", dark: true,
+  { name: "film", hexes: INK, art: "iris", dark: true,
     layout: "band", atlas: true,
     label: "Film cards",
   title: "Every frame, a thumbnail.",
   lead: "Film strips of stills; the frame you touch lifts and plays." },
+  { name: "helix", hexes: PAPER, art: "cobalt", dark: false,
+    layout: "side", atlas: true, label: "Helix gallery",
+    title: "Work that climbs.",
+    lead: "Cards wind up a spiral in 3D; the near ones lead." },
+  { name: "sculpt", hexes: ["#10151c", "#e9a10f", "#f7c948", "#9fb4d6",
+    "#f4f6f8"], dark: true, layout: "side", label: "Satin sculpture",
+  title: "Form, in your gold.",
+  lead: "A banded satin sculpture lit in your brand colours." },
+  { name: "glow", hexes: ["#10151c", "#aeb7c4", "#f7c948", "#9fb4d6",
+    "#f4f6f8"], dark: true, layout: "side", label: "Glass panes",
+  title: "Light finds the glass.",
+  lead: "Four panes catch a wandering light, edge and bloom." },
+  { name: "star", hexes: INK, dark: true, layout: "side",
+    label: "Star portal", title: "Open on something live.",
+    lead: "A star cut from a frame of moving light." },
   { name: "tilt", hexes: SOFT, dark: false, layout: "side", atlas: true,
     label: "3D tilt card", title: "Lean in.",
     lead: "A card that tilts toward your pointer, with a moving glare." },

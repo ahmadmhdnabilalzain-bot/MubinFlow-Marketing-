@@ -108,11 +108,11 @@ describe("event effect", () => {
 
 describe("next period and renewal", () => {
   it("steps a period, over the year end", () => {
-    expect(marketingNextPeriod("2026-11")).toEqual(
-      { ok: true, period: "2026-12" });
-    expect(marketingNextPeriod("2026-12")).toEqual(
-      { ok: true, period: "2027-01" });
-    expect(marketingNextPeriod("2026-13")).toMatchObject(
+    expect(marketingNextPeriod("2026-11-01-30d")).toEqual(
+      { ok: true, period: "2026-12-01-30d" });
+    expect(marketingNextPeriod("2026-12-20-45d")).toEqual(
+      { ok: true, period: "2027-02-03-45d" });
+    expect(marketingNextPeriod("2026-12")).toMatchObject(
       { ok: false, code: "bad-period" });
   });
   it("is due once the days have come", () => {

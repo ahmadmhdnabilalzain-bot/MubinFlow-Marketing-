@@ -3,6 +3,7 @@
 import {
   Id, MarketingArtifactId, MarketingClientId, marketingData,
   marketingLooksLikeCardNumber,
+  MarketingPeriod,
 } from "@payroll/contract";
 import { z } from "zod";
 import { MARKETING_CARD_ISSUE } from "./input";
@@ -16,7 +17,7 @@ export const MarketingChangesIn = z.strictObject({
     z.strictObject({ type: z.literal("piece"), action: Id }),
     z.strictObject({ type: z.literal("document"),
       artifact: MarketingArtifactId, version: z.number().int().min(1),
-      period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/).optional(),
+      period: MarketingPeriod.optional(),
       key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional() }),
   ]),
   /** The kind of a piece's change; a document's has none. */

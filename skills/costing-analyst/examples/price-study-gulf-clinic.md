@@ -1,14 +1,14 @@
 # Example: a price study for a clinic content package (fictional)
 
 Context: the managing director asks whether the clinic content package
-for Rawdah Dental (fictional), a monthly programme of 12 posts and 2
+for Rawdah Dental (fictional), a programme of 12 posts and 2
 films, sits inside a fair range. Sheet (dated 13 December 2026): AED
-2,800; quoted by the owner at AED 14,000 a month, no VAT charged. The
+2,800; quoted by the owner at AED 14,000 for the period, no VAT charged. The
 package has been quoted 14 times, won 5.
 
 ## Step 1 and 2: the question and the method
 
-Question: "Is AED 14,000 a month, no VAT charged, inside the fair-price
+Question: "Is AED 14,000 for the period, no VAT charged, inside the fair-price
 range for 12 posts and 2 films, and which variant would sit inside it?"
 Method: Van Westendorp on the 12 clinic managers who answered the
 agency's own enquiry form, plus the win and loss log. Why not
@@ -20,7 +20,7 @@ the programme.
 
 Win and loss log: 14 quotes. Won at AED 10,000 to 14,000: 5 of 8; won
 at AED 15,000 to 22,000: 0 of 6. Survey file: 12 rows, no illogical
-rows dropped, units AED thousand a month, no VAT (the form said
+rows dropped, units AED thousand a period, no VAT (the form said
 so). The sample is far below 100: exploratory.
 
 ## Step 5: the script
@@ -47,15 +47,15 @@ AED 14,000 for clinics that want it.
 
 ## Step 7: the discount audit
 
-The managing director passes on a clinic's ask: "three months at 10%
+The managing director passes on a clinic's ask: "three periods at 10%
 off, paid net 60". Equivalents: 10% off is a 10% discount; net 60 adds
 about 1.5% (60 days at 9% a year); together 11.5%. Break-even lift for
 a 10% discount at an 80% margin: 14.3% more volume ([discounts and
 ladders](../frameworks/discount-ladder.md)). Answer: no discount; offer
-Variant B in a three-month term whose sheet spreads the one-off set-up
+Variant B in a three-period term whose sheet spreads the one-off set-up
 (AED 600): sheet 600 + 3 x 1,400 = 4,800 for the term, set against the
 owner's price for Variant B; the cause is the set-up spread, not a
-discount; payment in monthly advances.
+discount; payment in advances, period by period.
 
 ## Step 8: the hand-in
 

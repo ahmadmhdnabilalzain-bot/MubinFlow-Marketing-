@@ -1,5 +1,6 @@
 // The client's approval and release of a document, through the status
 // machine. The engine judges every move; this applies its answer.
+import { marketingPeriodAt } from "./period-at";
 import type {
   MarketingSigner, MarketingStandingRelease, MarketingVisualEvidence,
 } from "@payroll/contract";
@@ -118,8 +119,8 @@ export async function marketingReleaseDocument(
   return applied(s, a, (d) => [releaseMove(a, d.level, d.records, true)]);
 }
 
-type Tier = { tier: string; monthlyContent: string;
-  monthlyBoosting: string };
+type Tier = { tier: string; contentForPeriod: string;
+  boostingForPeriod: string };
 
 /** The client chooses what to buy: the choice is the approval and the
  * release in one move, and the proof says which tier was chosen. A tier
@@ -156,10 +157,12 @@ export async function marketingChooseDocument(
 
 async function writeBudget(s: MarketingStoreOps, a: MarketingDocumentArgs,
   t: Tier): Promise<MarketingActAnswer<{ note?: { note: string } }>> {
-  const period = a.today.slice(0, 7);
+  const period = await marketingPeriodAt(s, a.client, a.today);
+  if (period === null) return marketingActRefuse("facts-missing",
+    "the client has no period: choose its start and days first");
   const held = await s.get(a.client, "period-budget", period);
-  const budgets = { contentCreating: t.monthlyContent,
-    boostingAndOthers: t.monthlyBoosting };
+  const budgets = { contentCreating: t.contentForPeriod,
+    boostingAndOthers: t.boostingForPeriod };
   if (held.ok && held.record.budgets.contentCreating
     === budgets.contentCreating && held.record.budgets.boostingAndOthers
     === budgets.boostingAndOthers) {

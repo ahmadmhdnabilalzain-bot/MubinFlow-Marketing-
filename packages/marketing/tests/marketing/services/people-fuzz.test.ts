@@ -69,7 +69,7 @@ describe("no method throws, whatever it is given", () => {
           ...walk(marketingSwitches(ports))];
         for (const [name, f] of all) {
           const a = await f({ session: r.owner, client: r.client,
-            period: "2026-12" });
+            period: "2026-12-01-31d" });
           expect(typeof a.ok, `${port} ${name}`).toBe("boolean");
         }
       }

@@ -87,7 +87,8 @@ export const aud = (over: object = {}) => ({ id: AUD, client: CLIENT,
     ageMin: 21, ageMax: 55 }, settings: {}, ...over });
 
 export const spec = (settings: object = {}, common: object = {}): any => ({
-  id: SPEC, client: CLIENT, period: "2026-12", statusAtCreation: "paused",
+  id: SPEC, client: CLIENT, period: "2026-12-01-31d",
+    statusAtCreation: "paused",
   common: { objective: "traffic", budget: { amount: "50.00", per: "day" },
     total: "300.00", schedule: { start: "2026-12-10T08:00:00.000Z",
       end: "2026-12-17T08:00:00.000Z" }, audiences: [AUD],

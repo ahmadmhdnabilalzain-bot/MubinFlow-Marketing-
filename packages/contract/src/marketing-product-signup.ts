@@ -4,6 +4,7 @@
 import { z } from "zod";
 import { Timestamp, text } from "./primitives";
 import { MarketingOrderId } from "./marketing-order-id";
+import { MarketingPlanPeriod } from "./marketing-period";
 import { MarketingClientId } from "./marketing-product-ids";
 import { MarketingSignupService } from "./marketing-intake-chat";
 
@@ -28,11 +29,12 @@ export type MarketingSignupLine = z.infer<typeof MarketingSignupLine>;
 const Vat = z.strictObject({
   rateBp: z.number().int().min(0).max(10_000), amountFils: Fils });
 
-/** The order of one client for one month. Key: its id. */
+/** The order of one client for one period (4nr): the start, the end
+ * and the days the client chose. Key: its id. */
 export const MarketingSignupOrder = z.strictObject({
   id: MarketingOrderId,
   client: MarketingClientId,
-  month: z.string().regex(/^\d{4}-\d{2}$/),
+  period: MarketingPlanPeriod,
   tier: text(1, 40),
   /** The service the client picked at sign-up (LEDGER 4lm step 1). */
   service: MarketingSignupService.optional(),

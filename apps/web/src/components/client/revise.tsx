@@ -11,12 +11,12 @@ import { Area } from "./form";
 const QUICK = ["femaleVoice", "maleVoice", "music", "colour", "words",
   "cut"] as const;
 
-export async function Unpaid({ month }: { month: string }) {
+export async function Unpaid({ period }: { period: string }) {
   const t = await getTranslations("me.revise");
   return <p className={
     "mt-3 flex items-start gap-2 rounded-xl bg-sunk p-4 text-sm"
   }><LockKeyhole size={16} aria-hidden className="mt-0.5" />
-    {t("unpaid", { month })}</p>;
+    {t("unpaid", { period })}</p>;
 }
 
 export async function Revise({ view, post, action, to }: {
@@ -27,7 +27,7 @@ export async function Revise({ view, post, action, to }: {
   const hidden = <>
     <input type="hidden" name="post" value={post} />
     <input type="hidden" name="action" value={action} />
-    <input type="hidden" name="month" value={view.month} />
+    <input type="hidden" name="period" value={view.period} />
     <input type="hidden" name="to" value={to} />
   </>;
   return <div className="mt-4 grid gap-3">

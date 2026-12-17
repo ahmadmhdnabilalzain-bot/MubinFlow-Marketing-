@@ -10,6 +10,7 @@ import {
   MarketingFileRef, MarketingMediaKind, MarketingMediaStep,
   MarketingStandingReleaseRecordId, MarketingStepId, MarketingUsdMicros,
   marketingLooksLikeCardNumber,
+  MarketingPeriod,
 } from "@payroll/contract";
 import { z } from "zod";
 
@@ -24,7 +25,7 @@ const free = (max: number) => z.string().min(1).max(max)
 // Shapes. Ids: the contract's UUID. Slugs, references, tokens: ASCII.
 const id = z.uuid();
 const client = MarketingClientId;
-const period = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+const period = MarketingPeriod;
 const money = z.string().regex(/^\d{1,9}\.\d{2}$/);
 const slug = z.string().regex(/^[a-z][a-z0-9-]{0,59}$/);
 const token = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,119}$/);

@@ -24,7 +24,7 @@ const rowArb = (artifact: MarketingArtifactId) => fc.record({
   version: fc.integer({ min: 1, max: 3 }),
   status: fc.constantFrom(...MarketingStatus.options),
   clientApproved: fc.boolean(),
-  period: fc.constantFrom("2026-10", "2026-11", "2026-12"),
+  period: fc.constantFrom("2026-10-01-31d", "2026-11-01-31d", "2026-12-01-31d"),
 }) as fc.Arbitrary<MarketingHave>;
 
 /** Rows for some artifacts, some twice, in any order. */
@@ -42,7 +42,7 @@ describe("marketingNextSteps never proposes a start the gate refuses", () => {
     fc.assert(fc.property(haveArb, fc.subarray(WHENS), fc.boolean(),
       (have, conditions, major) => {
         const facts = { major, conditions, client: "walk-client",
-          period: "2026-12", today: "2026-12-20", level: 1 as const,
+          period: "2026-12-01-31d", today: "2026-12-20", level: 1 as const,
           scope: MarketingServiceId.options.filter((x) =>
             x !== "agency-only") };
         const answer = marketingNextSteps(have, facts);
@@ -51,14 +51,15 @@ describe("marketingNextSteps never proposes a start the gate refuses", () => {
         for (const s of steps.filter((x) => x.kind === "start")) {
           const live = marketingCurrent(have);
           const cur = live.find((h) => h.artifact === s.artifact
-            && (!marketingIsPeriodic(s.artifact) || (h.period === "2026-12"
+            && (!marketingIsPeriodic(s.artifact)
+              || (h.period === "2026-12-01-31d"
               && (s.key === undefined || h.key === s.key))));
           expect(s.version === 2 ? cur?.version === 1 : cur === undefined)
             .toBe(true);
           const version = s.version === 2 ? 2 : 1;
           expect(marketingCanStart(s.artifact, have,
             { conditions, version, scope: facts.scope,
-              period: "2026-12", week: "2026-W51" }).ok).toBe(true);
+              period: "2026-12-01-31d", week: "2026-W51" }).ok).toBe(true);
         }
         expect(marketingNextSteps(have, facts)).toEqual(answer);
       }), { numRuns: 2000 });

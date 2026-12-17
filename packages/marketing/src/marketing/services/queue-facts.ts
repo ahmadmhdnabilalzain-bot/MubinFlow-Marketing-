@@ -17,6 +17,7 @@ import {
   marketingActRefuse, type MarketingActAnswer,
 } from "./queue-types";
 import { marketingAttentionHoldOf } from "./toolhost-review";
+import { marketingPeriodAt } from "./period-at";
 
 type Reads = Pick<MarketingStoreOps, "get" | "list">;
 type Judged = MarketingCarryInput["facts"];
@@ -112,7 +113,7 @@ async function readBase(r: Reads, clock: Pick<MarketingClock, "localDate">,
     return marketingActRefuse("facts-missing",
       "the date or the switch cannot be read");
   }
-  const period = day.date.slice(0, 7);
+  const period = await marketingPeriodAt(r, client, day.date) ?? "";
   const [rec, use, hold] = await Promise.all([
     r.list(client, "standing-release"), r.list(client, "standing-usage",
       (u) => u.period === period), holds(r, client)]);

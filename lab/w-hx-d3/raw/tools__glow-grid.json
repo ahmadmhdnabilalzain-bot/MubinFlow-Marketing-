@@ -1,0 +1,276 @@
+{
+ "url": "https://horizonx.so/tools/glow-grid",
+ "family": "tools",
+ "slug": "glow-grid",
+ "status": 200,
+ "data": {
+  "title": "Glow Grid: Glowing Tile Hero Background | HorizonX",
+  "h1": [
+   "Glow Grid"
+  ],
+  "description": "Glow Grid is a glowing tile hero: coloured light escapes through the seams of a dark grid around your logo. Export it as HTML, React or Svelte.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Logo size",
+    "min": 20,
+    "max": 72,
+    "step": "1",
+    "value": "48",
+    "group": "Solid"
+   },
+   {
+    "label": "Intensity",
+    "min": 0.3,
+    "max": 1.8,
+    "step": "0.05",
+    "value": "1",
+    "group": "Light"
+   },
+   {
+    "label": "Tile size",
+    "min": 0.7,
+    "max": 1.25,
+    "step": "0.01",
+    "value": "1",
+    "group": "Grid"
+   },
+   {
+    "label": "Seam width",
+    "min": 0.02,
+    "max": 0.16,
+    "step": "0.002",
+    "value": "0.058",
+    "group": "Grid"
+   },
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 0.3,
+    "step": "0.005",
+    "value": "0.115",
+    "group": "Grid"
+   },
+   {
+    "label": "Tilt",
+    "min": 0,
+    "max": 1.6,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   },
+   {
+    "label": "Stage width",
+    "min": 320,
+    "max": 1920,
+    "step": "10",
+    "value": "1200",
+    "group": "Stage"
+   },
+   {
+    "label": "Stage height",
+    "min": 320,
+    "max": 1080,
+    "step": "10",
+    "value": "760",
+    "group": "Stage"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "glow-grid"
+   }
+  ],
+  "radios": {
+   "editor-copy": [
+    "shown",
+    "hidden"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · logo with a local file",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Top left",
+    "value": "Platform: HorizonX"
+   },
+   {
+    "type": "text",
+    "label": "Top centre",
+    "value": "Library: UI kits + code"
+   },
+   {
+    "type": "text",
+    "label": "Top right",
+    "value": "Built for: Vibecoding"
+   },
+   {
+    "type": "text",
+    "label": "Tagline",
+    "value": "The premium UI and code library for the "
+   },
+   {
+    "type": "color",
+    "label": "Glow colour",
+    "value": "#6626e6"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Logo",
+   "Image",
+   "Solid",
+   "Copy",
+   "Light",
+   "Grid",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Glow Grid",
+  "tierSnippets": [
+   "Library: UI KITS + CODE Built for: VIBECODING The premium UI and code library for the vibecoding era. Copy "
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0.165,
+  "hover": 17.81,
+  "click": 9.906,
+  "drag": 9.485,
+  "scroll": 0.031
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:34:25.774Z"
+}

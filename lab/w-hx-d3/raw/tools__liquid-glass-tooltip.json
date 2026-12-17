@@ -1,0 +1,300 @@
+{
+ "url": "https://horizonx.so/tools/liquid-glass-tooltip",
+ "family": "tools",
+ "slug": "liquid-glass-tooltip",
+ "status": 200,
+ "data": {
+  "title": "Liquid Glass Tooltip: Interactive Tooltips | HorizonX",
+  "h1": [
+   "Liquid Glass Tooltip"
+  ],
+  "description": "Liquid Glass Tooltip: An icon toolbar with Copy link, Download and Add to favorites buttons in a minimal dark style: matte charcoal circles a little…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 20,
+    "max": 70,
+    "step": "1",
+    "value": "42",
+    "group": "Layout"
+   },
+   {
+    "label": "Button size",
+    "min": 44,
+    "max": 96,
+    "step": "1",
+    "value": "64",
+    "group": "Layout"
+   },
+   {
+    "label": "Button gap",
+    "min": 8,
+    "max": 32,
+    "step": "1",
+    "value": "14",
+    "group": "Layout"
+   },
+   {
+    "label": "Corner radius",
+    "min": 20,
+    "max": 50,
+    "step": "1",
+    "value": "50",
+    "group": "Layout"
+   },
+   {
+    "label": "Rim strength",
+    "min": 0,
+    "max": 1,
+    "step": "0.05",
+    "value": "0.9",
+    "group": "Glass"
+   },
+   {
+    "label": "Liquid neck",
+    "min": 6,
+    "max": 14,
+    "step": "0.5",
+    "value": "10",
+    "group": "Motion"
+   },
+   {
+    "label": "Speed",
+    "min": 0.5,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "liquid-glass-tooltip"
+   }
+  ],
+  "radios": {
+   "editor-demo": [
+    "loop",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Link",
+    "value": "Copy link"
+   },
+   {
+    "type": "text",
+    "label": "Download",
+    "value": "Download"
+   },
+   {
+    "type": "text",
+    "label": "Favorite",
+    "value": "Add to favorites"
+   },
+   {
+    "type": "text",
+    "label": "After copy",
+    "value": "Link copied"
+   },
+   {
+    "type": "text",
+    "label": "After save",
+    "value": "Saved to favorites"
+   },
+   {
+    "type": "color",
+    "label": "Glass top",
+    "value": "#363638"
+   },
+   {
+    "type": "color",
+    "label": "Glass bottom",
+    "value": "#262628"
+   },
+   {
+    "type": "color",
+    "label": "Rim light",
+    "value": "#3a3a3d"
+   },
+   {
+    "type": "color",
+    "label": "Icon",
+    "value": "#8e8e93"
+   },
+   {
+    "type": "color",
+    "label": "Active icon",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#0c0c0e"
+   },
+   {
+    "type": "color",
+    "label": "Stage light",
+    "value": "#1f1f22"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy link",
+   "Download",
+   "Add to favorites",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Labels",
+   "Layout",
+   "Glass",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy link",
+   "Download",
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 50,
+  "headings": [],
+  "intro": "Liquid Glass Tooltip",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0.989,
+  "hover": 0.684,
+  "click": 0,
+  "drag": 0.989,
+  "scroll": 8.691
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:38:53.166Z"
+}

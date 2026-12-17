@@ -35,7 +35,7 @@ function calendar(body: any) {
   const cut = (k: string, f: (r: any, i: number) => any) =>
     [0, 1].map((i) => f({ ...body[k][i], id: SLOTS[i] }, i));
   return { ...body,
-    calendarHeader: { ...body.calendarHeader, month: PERIOD },
+    calendarHeader: { ...body.calendarHeader, month: "2026-12" },
     postSlots: cut("postSlots", (r, i) => ({ ...r, platform: "instagram",
       slot: `2026-12-11 ${i === 0 ? "12:30" : "14:30"}` })),
     postContent: cut("postContent", (r, i) => ({ ...r,

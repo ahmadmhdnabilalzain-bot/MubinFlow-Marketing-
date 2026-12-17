@@ -1,0 +1,244 @@
+{
+ "url": "https://horizonx.so/tools/bounce-tooltip",
+ "family": "tools",
+ "slug": "bounce-tooltip",
+ "status": 200,
+ "data": {
+  "title": "Bounce Tooltip: Interactive Tooltips | HorizonX",
+  "h1": [
+   "Bounce Tooltip"
+  ],
+  "description": "Bounce Tooltip: A borderless HorizonX tooltip interaction with a compact 112×44 text trigger and a neutral speech bubble that rises above the control with…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Size",
+    "min": 30,
+    "max": 100,
+    "step": "1",
+    "value": "30",
+    "group": "Layout"
+   },
+   {
+    "label": "Width",
+    "min": 96,
+    "max": 220,
+    "step": "1",
+    "value": "112",
+    "group": "Layout"
+   },
+   {
+    "label": "Height",
+    "min": 44,
+    "max": 100,
+    "step": "1",
+    "value": "44",
+    "group": "Layout"
+   },
+   {
+    "label": "Transition",
+    "min": 100,
+    "max": 900,
+    "step": "25",
+    "value": "250",
+    "group": "Motion"
+   },
+   {
+    "label": "Shake",
+    "min": 0,
+    "max": 1000,
+    "step": "25",
+    "value": "400",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "bounce-tooltip"
+   }
+  ],
+  "radios": {
+   "editor-interaction": [
+    "auto",
+    "open"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Trigger",
+    "value": "Tooltip"
+   },
+   {
+    "type": "text",
+    "label": "Tooltip",
+    "value": "Lorem"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#f3f3f3"
+   },
+   {
+    "type": "color",
+    "label": "Foreground",
+    "value": "#f3f3f3"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Tooltip",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Layout",
+   "More layout controls 3",
+   "Color",
+   "Motion",
+   "Preview"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 46,
+  "headings": [],
+  "intro": "Bounce Tooltip",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 4.803
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "HorizonX",
+   "Ready. Slide to send",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:28:31.104Z"
+}

@@ -4,7 +4,7 @@ import {
   MarketingCount,
   MarketingEvidence,
   MarketingOwner,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingOrNotApplicable,
   marketingProse,
   marketingTable,
@@ -50,13 +50,13 @@ const Next = z.strictObject({
 
 const Withdrawn = z.strictObject({
   learning: marketingProse(300),
-  learnedIn: MarketingPeriod,
+  learnedIn: MarketingCalendarMonth,
   why: marketingProse(400),
 });
 
 /** The body of a learning log, one key per template section. */
 export const MarketingLearningLogBody = z.strictObject({
-  period: MarketingPeriod,
+  period: MarketingCalendarMonth,
   tests: marketingOrNotApplicable(marketingTable(Test, { min: 1 })),
   findings: marketingTable(Finding, { min: 1 }),
   recurringCorrections: marketingOrNotApplicable(

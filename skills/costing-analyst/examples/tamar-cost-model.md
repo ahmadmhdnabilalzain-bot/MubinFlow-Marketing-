@@ -10,7 +10,7 @@
 
 ## The package
 
-Twelve posts a month for three months: eight pictures and four short
+Twelve posts a period for three periods: eight pictures and four short
 films, English and Arabic, two platforms, one monthly report. No
 client revision rounds are sold. Change the mix here only.
 
@@ -27,13 +27,13 @@ client revision rounds are sold. Change the mix here only.
 
 ## Priced items
 
-- `social-package-1`: 1 a month at the owner's fixed price, AED 5,000.00.
+- `social-package-1`: 1 for the period at the owner's fixed price, AED 5,000.00.
   Our cost: AED 198.40. Cost above half the price: no.
 
 ## Total and price
 
-- Cost total: AED 198.40 a month.
-- Price: AED 5,000.00 a month, the owner's fixed price, no VAT charged.
+- Cost total: AED 198.40 for the period.
+- Price: AED 5,000.00 for the period, the owner's fixed price, no VAT charged.
 - Margin: AED 4,801.60 (price less cost).
 
 ## Listed apart

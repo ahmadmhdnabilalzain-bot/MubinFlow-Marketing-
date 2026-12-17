@@ -6,11 +6,11 @@
 
 export type RevisionKind = "minor" | "full";
 
-/** One revision already used, as the month counts it. */
+/** One revision already used, as the period counts it. */
 export type RevisionUsed = { piece: string; kind: RevisionKind };
 
 export type RevisionState = {
-  /** The pieces in the month's package. */
+  /** The pieces in the period's package. */
   pieces: number;
   used: readonly RevisionUsed[];
 };
@@ -22,14 +22,14 @@ export function reworkAllowance(pieces: number): number {
 
 /** What is left, for the client's buttons. */
 export function revisionsLeft(s: RevisionState, piece: string):
-  { minor: number; full: number; fullForMonth: number } {
+  { minor: number; full: number; fullForPeriod: number } {
   const mine = s.used.filter((u) => u.piece === piece);
   const minor = mine.some((u) => u.kind === "minor") ? 0 : 1;
   const fullUsed = s.used.filter((u) => u.kind === "full");
-  const fullForMonth = Math.max(0,
+  const fullForPeriod = Math.max(0,
     reworkAllowance(s.pieces) - fullUsed.length);
-  const full = mine.some((u) => u.kind === "full") ? 0 : fullForMonth;
-  return { minor, full, fullForMonth };
+  const full = mine.some((u) => u.kind === "full") ? 0 : fullForPeriod;
+  return { minor, full, fullForPeriod };
 }
 
 export type RuleAnswer = RevisionKind | "unclear";
@@ -93,9 +93,9 @@ export function decideRevision(s: RevisionState, piece: string,
       message: "this piece has had its full rework; a further one "
         + "needs a change order" };
   }
-  return left.fullForMonth > 0 ? { ok: true, kind }
+  return left.fullForPeriod > 0 ? { ok: true, kind }
     : { ok: false, reason: "rework-quota", changeOrder: true,
-      message: `full reworks are used up for the month (${
+      message: `full reworks are used up for the period (${
         reworkAllowance(s.pieces)} of ${s.pieces} pieces); a further `
         + "one needs a change order" };
 }

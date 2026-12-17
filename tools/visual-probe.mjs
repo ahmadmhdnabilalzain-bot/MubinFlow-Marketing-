@@ -5,6 +5,7 @@
 // browser as tools/capture.mjs: robots.txt first, one request a second,
 // no sign-in, no bot check passed. Files go to --out.
 //   node --import tsx tools/visual-probe.mjs <url> --out dir [--local]
+//     [--lite]   (a heavy page: video, audio and 3D drawing left out)
 // --local lets it open a page served on this machine (our own pages).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,11 +32,12 @@ const hosts = [host, host.replace(/^www\./, ''),
   `www.${host.replace(/^www\./, '')}`];
 const dm = a.indexOf('--demo-signin');
 const o = { ...(a.includes('--local') ? { allowLocal: true } : {}),
+  ...(a.includes('--lite') ? { lite: true } : {}),
   ...(dm >= 0 ? { demoSignIn: a[dm + 1] } : {}) };
 const gate = gateM.makeGate();
 
 async function openAt(l, size) {
-  const sc = await scene.openScene(l, o, url, size, hosts, gate, 30000);
+  const sc = await scene.openScene(l, o, url, size, hosts, gate, 60000);
   await sc.page.waitForTimeout(2500);
   await sc.page.evaluate(dismissConsent);
   await sc.page.waitForTimeout(500);

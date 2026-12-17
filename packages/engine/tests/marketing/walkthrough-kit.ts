@@ -72,7 +72,7 @@ export const FULL_SCOPE = MarketingServiceId.options.filter((id) =>
   id !== "agency-only");
 
 /** The period every walk is made in. */
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-31d";
 
 /** The items in the order of work, then the second versions. */
 export function orderedItems(): Item[] {

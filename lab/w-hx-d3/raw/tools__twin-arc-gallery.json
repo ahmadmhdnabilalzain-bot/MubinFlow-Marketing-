@@ -1,0 +1,302 @@
+{
+ "url": "https://horizonx.so/tools/twin-arc-gallery",
+ "family": "tools",
+ "slug": "twin-arc-gallery",
+ "status": 200,
+ "data": {
+  "title": "Twin Arc Gallery: Interactive Gallery | HorizonX",
+  "h1": [
+   "Twin Arc Gallery"
+  ],
+  "description": "Twin Arc Gallery: A scroll-driven project gallery that is only the animation, with no intro or closing screen. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Picture width",
+    "min": 20,
+    "max": 60,
+    "step": "1",
+    "value": "35",
+    "group": "10"
+   },
+   {
+    "label": "Other pictures",
+    "min": 0,
+    "max": 1,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "10"
+   },
+   {
+    "label": "Window parallax",
+    "min": 0,
+    "max": 0.4,
+    "step": "0.01",
+    "value": "0.22",
+    "group": "10"
+   },
+   {
+    "label": "Sideways drift",
+    "min": 0,
+    "max": 0.2,
+    "step": "0.01",
+    "value": "0.08",
+    "group": "10"
+   },
+   {
+    "label": "Arc radius",
+    "min": 0.4,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.62",
+    "group": "Arcs"
+   },
+   {
+    "label": "Label spacing",
+    "min": 6,
+    "max": 18,
+    "step": "0.5",
+    "value": "11",
+    "group": "Arcs"
+   },
+   {
+    "label": "Text size",
+    "min": 0.7,
+    "max": 1.4,
+    "step": "0.05",
+    "value": "1",
+    "group": "Arcs"
+   },
+   {
+    "label": "Scroll length",
+    "min": 2,
+    "max": 10,
+    "step": "0.5",
+    "value": "5",
+    "group": "Motion"
+   },
+   {
+    "label": "Smoothing",
+    "min": 0,
+    "max": 1,
+    "step": "0.025",
+    "value": "0.3",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "twin-arc-gallery"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "text",
+    "label": "Name 1",
+    "value": "Amber Portrait"
+   },
+   {
+    "type": "text",
+    "label": "Name 2",
+    "value": "Dot Orbit"
+   },
+   {
+    "type": "text",
+    "label": "Name 3",
+    "value": "Cobalt Visor"
+   },
+   {
+    "type": "text",
+    "label": "Name 4",
+    "value": "Red Fold"
+   },
+   {
+    "type": "text",
+    "label": "Name 5",
+    "value": "Aluminium Edge"
+   },
+   {
+    "type": "text",
+    "label": "Name 6",
+    "value": "Concentric Blue"
+   },
+   {
+    "type": "file",
+    "label": "Add several images to Pictures. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Lit label",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Other labels",
+    "value": "#4a4a4a"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#050506"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Names",
+   "More names controls 4",
+   "Pictures",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "Arcs",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 28,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "Twin Arc Gallery",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 19.543,
+  "hover": 17.865,
+  "click": 15.796,
+  "drag": 0,
+  "scroll": 10.339
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:46:30.013Z"
+}
