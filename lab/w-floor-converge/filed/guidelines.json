@@ -1,0 +1,2646 @@
+{
+ "version": 1,
+ "studyHash": "6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801",
+ "date": "2026-12-17",
+ "writer": {
+  "vendor": "anthropic",
+  "model": "claude-sonnet-5-5"
+ },
+ "checker": {
+  "vendor": "anthropic",
+  "model": "claude-opus-5-5"
+ },
+ "rounds": 4,
+ "sites": [
+  {
+   "id": "rivian.com",
+   "sector": "automotive"
+  },
+  {
+   "id": "lucidmotors.com",
+   "sector": "automotive"
+  },
+  {
+   "id": "turo.com",
+   "sector": "automotive"
+  },
+  {
+   "id": "blindbarber.com",
+   "sector": "beauty-salons"
+  },
+  {
+   "id": "pallmallbarbers.com",
+   "sector": "beauty-salons"
+  },
+  {
+   "id": "ayasalon.com",
+   "sector": "beauty-salons"
+  },
+  {
+   "id": "arup.com",
+   "sector": "construction"
+  },
+  {
+   "id": "alec.ae",
+   "sector": "construction"
+  },
+  {
+   "id": "laingorourke.com",
+   "sector": "construction"
+  },
+  {
+   "id": "kearney.com",
+   "sector": "consultancy"
+  },
+  {
+   "id": "ideo.com",
+   "sector": "consultancy"
+  },
+  {
+   "id": "bcg.com",
+   "sector": "consultancy"
+  },
+  {
+   "id": "aardvarkbookclub.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "meritbeauty.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "daydream.ing",
+   "sector": "consumer"
+  },
+  {
+   "id": "und-ny.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "ouraring.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "eng.polene-paris.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "arcteryx.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "unimaticwatches.com",
+   "sector": "consumer"
+  },
+  {
+   "id": "nyuad.nyu.edu",
+   "sector": "education"
+  },
+  {
+   "id": "hyperisland.com",
+   "sector": "education"
+  },
+  {
+   "id": "lewagon.com",
+   "sector": "education"
+  },
+  {
+   "id": "c2montreal.com",
+   "sector": "events"
+  },
+  {
+   "id": "offforum.com",
+   "sector": "events"
+  },
+  {
+   "id": "wedding.jongjeonglee.com",
+   "sector": "events"
+  },
+  {
+   "id": "mejuri.com",
+   "sector": "fashion-jewellery"
+  },
+  {
+   "id": "ounass.ae",
+   "sector": "fashion-jewellery"
+  },
+  {
+   "id": "tiffany.com",
+   "sector": "fashion-jewellery"
+  },
+  {
+   "id": "stripe.com",
+   "sector": "finance"
+  },
+  {
+   "id": "wise.com",
+   "sector": "finance"
+  },
+  {
+   "id": "ziina.com",
+   "sector": "finance"
+  },
+  {
+   "id": "equinox.com",
+   "sector": "fitness-wellness"
+  },
+  {
+   "id": "remedyplace.com",
+   "sector": "fitness-wellness"
+  },
+  {
+   "id": "thirdspace.london",
+   "sector": "fitness-wellness"
+  },
+  {
+   "id": "deltacafes.com",
+   "sector": "food-drink"
+  },
+  {
+   "id": "casamalka.com",
+   "sector": "food-drink"
+  },
+  {
+   "id": "thunderbuns.nl",
+   "sector": "food-drink"
+  },
+  {
+   "id": "finedinemenu.com/en",
+   "sector": "food-drink"
+  },
+  {
+   "id": "nothing.tech",
+   "sector": "hardware"
+  },
+  {
+   "id": "daylightcomputer.com",
+   "sector": "hardware"
+  },
+  {
+   "id": "shift5.io",
+   "sector": "hardware"
+  },
+  {
+   "id": "seasats.com",
+   "sector": "hardware"
+  },
+  {
+   "id": "onemedical.com",
+   "sector": "health"
+  },
+  {
+   "id": "asktia.com",
+   "sector": "health"
+  },
+  {
+   "id": "parsleyhealth.com",
+   "sector": "health"
+  },
+  {
+   "id": "mavenclinic.com",
+   "sector": "health"
+  },
+  {
+   "id": "nm.org",
+   "sector": "health"
+  },
+  {
+   "id": "orkin.com",
+   "sector": "home-services"
+  },
+  {
+   "id": "fantasticservices.com",
+   "sector": "home-services"
+  },
+  {
+   "id": "bellhop.com",
+   "sector": "home-services"
+  },
+  {
+   "id": "jumeirah.com",
+   "sector": "hotels-hospitality"
+  },
+  {
+   "id": "editionhotels.com",
+   "sector": "hotels-hospitality"
+  },
+  {
+   "id": "1hotels.com",
+   "sector": "hotels-hospitality"
+  },
+  {
+   "id": "mcmaster.com",
+   "sector": "industrial"
+  },
+  {
+   "id": "ega.ae",
+   "sector": "industrial"
+  },
+  {
+   "id": "hilti.com",
+   "sector": "industrial"
+  },
+  {
+   "id": "big.dk",
+   "sector": "interiors-architecture"
+  },
+  {
+   "id": "hba.com",
+   "sector": "interiors-architecture"
+  },
+  {
+   "id": "gensler.com",
+   "sector": "interiors-architecture"
+  },
+  {
+   "id": "alhlaw.com",
+   "sector": "law"
+  },
+  {
+   "id": "podhurst.com",
+   "sector": "law"
+  },
+  {
+   "id": "bicklawllp.com",
+   "sector": "law"
+  },
+  {
+   "id": "flexport.com",
+   "sector": "logistics"
+  },
+  {
+   "id": "dpworld.com",
+   "sector": "logistics"
+  },
+  {
+   "id": "project44.com",
+   "sector": "logistics"
+  },
+  {
+   "id": "compass.com",
+   "sector": "property"
+  },
+  {
+   "id": "agentfrank.ae",
+   "sector": "property"
+  },
+  {
+   "id": "bbf.com",
+   "sector": "property"
+  },
+  {
+   "id": "harvey.ai",
+   "sector": "software"
+  },
+  {
+   "id": "glean.com",
+   "sector": "software"
+  },
+  {
+   "id": "clay.com",
+   "sector": "software"
+  },
+  {
+   "id": "linear.app",
+   "sector": "software"
+  },
+  {
+   "id": "decagon.ai",
+   "sector": "software"
+  },
+  {
+   "id": "sierra.ai",
+   "sector": "software"
+  },
+  {
+   "id": "lindy.ai",
+   "sector": "software"
+  },
+  {
+   "id": "relevanceai.com",
+   "sector": "software"
+  },
+  {
+   "id": "dust.tt",
+   "sector": "software"
+  },
+  {
+   "id": "langchain.com",
+   "sector": "software"
+  },
+  {
+   "id": "raycast.com",
+   "sector": "software"
+  },
+  {
+   "id": "gorgias.com",
+   "sector": "software"
+  },
+  {
+   "id": "attio.com",
+   "sector": "software"
+  },
+  {
+   "id": "cal.com",
+   "sector": "software"
+  },
+  {
+   "id": "granola.ai",
+   "sector": "software"
+  },
+  {
+   "id": "baseten.co",
+   "sector": "software"
+  },
+  {
+   "id": "voiceflow.com",
+   "sector": "software"
+  },
+  {
+   "id": "abercrombiekent.com",
+   "sector": "travel-tourism"
+  },
+  {
+   "id": "intrepidtravel.com",
+   "sector": "travel-tourism"
+  },
+  {
+   "id": "visitdubai.com",
+   "sector": "travel-tourism"
+  }
+ ],
+ "general": [
+  {
+   "id": "type-body-size",
+   "point": "type",
+   "sentence": "Body text is at least 14 px on desktop and 16 px on the phone; no readable text on any page is set below 12 px.",
+   "sites": [
+    "ouraring.com",
+    "pallmallbarbers.com",
+    "meritbeauty.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "type-pair-job",
+   "point": "type",
+   "sentence": "Use one display face for headlines and one plain face for facts, with three to five sizes in use across the page.",
+   "sites": [
+    "lucidmotors.com",
+    "ouraring.com",
+    "arcteryx.com",
+    "pallmallbarbers.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "type-size-jump",
+   "point": "type",
+   "sentence": "The main headline is at least four times the body text size, so the first screen has one clear top line.",
+   "sites": [
+    "visitdubai.com",
+    "hyperisland.com",
+    "baseten.co"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "colour-one-action",
+   "point": "colour",
+   "sentence": "One accent colour marks the primary action on every page; the second action is black, white or outlined, and the accent is not used for decoration.",
+   "sites": [
+    "turo.com",
+    "rivian.com",
+    "intrepidtravel.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "colour-text-contrast",
+   "point": "colour",
+   "sentence": "Body text reaches a contrast of 4.5:1 against its ground, and button text reaches 4.5:1 against the button.",
+   "sites": [
+    "ouraring.com",
+    "meritbeauty.com",
+    "und-ny.com"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "colour-pictures-carry",
+   "point": "colour",
+   "sentence": "Interface colour stays quiet on a white, cream or black ground, and the photographs or products carry the rest of the colour.",
+   "sites": [
+    "blindbarber.com",
+    "meritbeauty.com",
+    "turo.com",
+    "visitdubai.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "layout-first-screen",
+   "point": "layout",
+   "sentence": "The first screen holds one picture or product, one short line and one main button, with no slider of several messages.",
+   "sites": [
+    "visitdubai.com",
+    "ouraring.com",
+    "arcteryx.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "layout-container-width",
+   "point": "layout",
+   "sentence": "Page content sits in a container between 1100 and 1420 px wide on desktop, with generous margins and no text line running edge to edge.",
+   "sites": [
+    "rivian.com",
+    "turo.com",
+    "lucidmotors.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "layout-one-idea-section",
+   "point": "layout",
+   "sentence": "Each section makes one point with one heading, one picture and no more than two sentences, so the page reads as a clear sequence.",
+   "sites": [
+    "linear.app",
+    "clay.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "layout-card-facts",
+   "point": "layout",
+   "sentence": "Product, trip or service cards show the same facts in the same order, including a price or a \"from\" price, in one picture ratio.",
+   "sites": [
+    "turo.com",
+    "lucidmotors.com",
+    "intrepidtravel.com",
+    "abercrombiekent.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "nav-phone-menu",
+   "point": "navigation",
+   "sentence": "The phone menu opens in one tap, leads with the main action, and shows a visible close mark.",
+   "sites": [
+    "ouraring.com",
+    "pallmallbarbers.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "nav-main-action-header",
+   "point": "navigation",
+   "sentence": "The main action (book, buy, enquire or search) stays in the header or as one fixed button on every page and every screen size.",
+   "sites": [
+    "pallmallbarbers.com",
+    "abercrombiekent.com",
+    "lucidmotors.com",
+    "blindbarber.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "nav-short-menu",
+   "point": "navigation",
+   "sentence": "The main menu lists no more than seven entries, on desktop and on the phone, so a visitor can scan it at a glance and find the main action.",
+   "sites": [
+    "rivian.com",
+    "kearney.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "nav-skip-link",
+   "point": "navigation",
+   "sentence": "A skip-to-content link is the first thing a keyboard reaches and it jumps past the header.",
+   "sites": [
+    "ouraring.com",
+    "meritbeauty.com",
+    "eng.polene-paris.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "img-own-art",
+   "point": "imagery",
+   "sentence": "Pictures are the client's own product, place or people, not stock or unedited generated images, and real people are shown only with the client's approval.",
+   "sites": [
+    "blindbarber.com",
+    "und-ny.com",
+    "eng.polene-paris.com",
+    "rivian.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "img-one-style",
+   "point": "imagery",
+   "sentence": "Product pictures share one tinted or flat ground and one studio style, so the range reads as one set.",
+   "sites": [
+    "blindbarber.com",
+    "und-ny.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "img-product-visible",
+   "point": "imagery",
+   "sentence": "The first picture shows the thing sold or its real use, so a stranger can tell what the business offers.",
+   "sites": [
+    "rivian.com",
+    "meritbeauty.com",
+    "ouraring.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "motion-reduced",
+   "point": "motion",
+   "sentence": "Under the reduced-motion setting every film, loop, carousel and scroll effect stops or shows a still picture.",
+   "sites": [
+    "intrepidtravel.com",
+    "eng.polene-paris.com",
+    "und-ny.com"
+   ],
+   "check": "film"
+  },
+  {
+   "id": "motion-pause-control",
+   "point": "motion",
+   "sentence": "Any film or carousel that moves for more than five seconds has a visible pause control.",
+   "sites": [
+    "eng.polene-paris.com",
+    "arcteryx.com",
+    "rivian.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "motion-loops-muted",
+   "point": "motion",
+   "sentence": "Every looping clip or hero film stops and shows a still picture when the visitor has chosen reduced motion.",
+   "sites": [
+    "und-ny.com",
+    "arcteryx.com",
+    "eng.polene-paris.com"
+   ],
+   "check": "film"
+  },
+  {
+   "id": "interact-focus-ring",
+   "point": "interaction",
+   "sentence": "Every button, link and field shows a clear focus ring at least 2 px wide when reached by keyboard.",
+   "sites": [
+    "rivian.com",
+    "meritbeauty.com",
+    "ouraring.com",
+    "visitdubai.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "interact-labelled-fields",
+   "point": "interaction",
+   "sentence": "Every form field has a visible label, not only placeholder text, and buttons look the same on every page.",
+   "sites": [
+    "und-ny.com",
+    "ouraring.com",
+    "eng.polene-paris.com",
+    "daydream.ing"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "interact-state-change",
+   "point": "interaction",
+   "sentence": "Buttons change on hover and show a visible focus ring of at least 2 px, so every control looks alive and can be found by keyboard.",
+   "sites": [
+    "orkin.com",
+    "hyperisland.com",
+    "agentfrank.ae"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "interact-consent-panel",
+   "point": "interaction",
+   "sentence": "A consent panel offers accept and refuse as equal buttons and sits low and small, so it never covers the headline or the first action on the phone.",
+   "sites": [
+    "sierra.ai",
+    "remedyplace.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "content-five-seconds",
+   "point": "content",
+   "sentence": "A stranger can say what is sold, and to whom, from the headline, subline or picture within five seconds.",
+   "sites": [
+    "turo.com",
+    "ouraring.com",
+    "aardvarkbookclub.com",
+    "arcteryx.com"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "content-proof-near-offer",
+   "point": "content",
+   "sentence": "Proof sits in the first screen near the first button: a review score with its count, or a row of press names, with the source named.",
+   "sites": [
+    "fantasticservices.com",
+    "agentfrank.ae"
+   ],
+   "check": "picture"
+  },
+  {
+   "id": "content-price-terms",
+   "point": "content",
+   "sentence": "Prices, delivery or booking terms and any offer end date are shown before the visitor commits, not hidden behind a click.",
+   "sites": [
+    "lucidmotors.com",
+    "turo.com",
+    "eng.polene-paris.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "speed-lcp",
+   "point": "speed",
+   "sentence": "Largest paint is 1 s or less on desktop and on the phone size, measured on an unthrottled test link.",
+   "sites": [
+    "rivian.com",
+    "turo.com",
+    "visitdubai.com",
+    "intrepidtravel.com"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "speed-layout-shift",
+   "point": "speed",
+   "sentence": "Layout shift stays at 0.1 or less at load and through a scroll of the whole page.",
+   "sites": [
+    "visitdubai.com",
+    "lucidmotors.com",
+    "turo.com",
+    "rivian.com"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "speed-page-weight",
+   "point": "speed",
+   "sentence": "The first page weighs under 2 MB on the phone size, measured on the same unthrottled test link.",
+   "sites": [
+    "remedyplace.com",
+    "bellhop.com"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "phone-no-sideways",
+   "point": "phone",
+   "sentence": "The phone page never scrolls sideways, and the headline and main button both appear in the first screen.",
+   "sites": [
+    "rivian.com",
+    "turo.com",
+    "lucidmotors.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "phone-touch-targets",
+   "point": "phone",
+   "sentence": "On the phone, no more than one in five of the controls on the first screen is smaller than 44 px.",
+   "sites": [
+    "asktia.com",
+    "agentfrank.ae"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "phone-own-design",
+   "point": "phone",
+   "sentence": "The phone layout is designed on its own, with the search or main field above the fold and carousels that swipe.",
+   "sites": [
+    "turo.com",
+    "intrepidtravel.com"
+   ],
+   "check": "page-capture"
+  },
+  {
+   "id": "phone-brand-and-cart",
+   "point": "phone",
+   "sentence": "The phone header holds the brand mark and no more than three controls, and the first screen still shows the product or the search.",
+   "sites": [
+    "und-ny.com",
+    "turo.com"
+   ],
+   "check": "measure"
+  },
+  {
+   "id": "motion-hero-film-paused",
+   "point": "motion",
+   "sentence": "Under the reduced-motion setting nothing animates: every film is paused, and sliders, scroll effects and reveals stand still.",
+   "sites": [
+    "equinox.com",
+    "ayasalon.com"
+   ],
+   "check": "film"
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "automotive",
+   "guidelines": [
+    {
+     "id": "auto-one-vehicle-block",
+     "point": "content",
+     "sentence": "Each vehicle or offer is one block showing its name, its price or daily rate, and its range or year, in the same order on every block, with a clear action.",
+     "sites": [
+      "rivian.com",
+      "turo.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "auto-search-first",
+     "point": "layout",
+     "sentence": "On rental and used-stock sites the first screen is a search for where, from and until, with one button, and the page shows nothing above it but the header.",
+     "sites": [
+      "turo.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "auto-card-year-rating-total",
+     "point": "content",
+     "sentence": "Each rental or used-stock card shows the year, the rating, the daily price and the total price, in the same order on every card.",
+     "sites": [
+      "turo.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "auto-offer-strip-end-date",
+     "point": "content",
+     "sentence": "An offer strip sits above the header and states the end date of the offer. A site with no live offer shows no strip.",
+     "sites": [
+      "lucidmotors.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "auto-from-price-monthly",
+     "point": "layout",
+     "sentence": "Every vehicle card shows its price beside a monthly lease or daily figure, never a price alone.",
+     "sites": [
+      "lucidmotors.com",
+      "rivian.com",
+      "turo.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "auto-action-colour-pair",
+     "point": "colour",
+     "sentence": "One colour is used for the primary action across the whole site, and the second action is black or outlined.",
+     "sites": [
+      "rivian.com",
+      "turo.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "auto-constant-two-actions",
+     "point": "interaction",
+     "sentence": "Two actions stay constant on every vehicle screen, such as view stock and book a test drive, and they keep the same names and the same look.",
+     "sites": [
+      "lucidmotors.com",
+      "rivian.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "auto-scroll-scene-stable",
+     "point": "motion",
+     "sentence": "Scroll scenes and reveals keep layout shift at 0.01 or less through a scripted scroll on desktop.",
+     "sites": [
+      "rivian.com",
+      "lucidmotors.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "auto-intent-chips",
+     "point": "navigation",
+     "sentence": "Chips filter stock or rentals by intent, such as airport, monthly or delivered, and a compact search stays in the header while the page scrolls.",
+     "sites": [
+      "turo.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "beauty-salons",
+   "guidelines": [
+    {
+     "id": "salon-hero-person-or-still",
+     "point": "imagery",
+     "sentence": "The first screen is led by one art-directed picture of a person or of a product still life, with a booking control in the same screen.",
+     "sites": [
+      "blindbarber.com",
+      "pallmallbarbers.com",
+      "ayasalon.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "salon-booking-every-viewport",
+     "point": "navigation",
+     "sentence": "A booking control is visible in every viewport: in the header on desktop and as a fixed button on the phone, and it is repeated under the first line.",
+     "sites": [
+      "pallmallbarbers.com",
+      "ayasalon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "salon-faces-and-names",
+     "point": "content",
+     "sentence": "Each barber or stylist appears with a name and a photograph of their own, so a visitor can pick a person before booking.",
+     "sites": [
+      "pallmallbarbers.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "salon-one-accent-booking",
+     "point": "colour",
+     "sentence": "At most one accent colour is used, only for booking and for bands; the rest of the interface is black, white or neutral and the photographs carry colour.",
+     "sites": [
+      "ayasalon.com",
+      "blindbarber.com",
+      "pallmallbarbers.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "salon-phone-menu-full-screen",
+     "point": "phone",
+     "sentence": "The phone menu opens in one tap and includes a booking entry.",
+     "sites": [
+      "pallmallbarbers.com",
+      "ayasalon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "salon-film-still-reduced",
+     "point": "motion",
+     "sentence": "Any film on a salon page is held still under the reduced-motion setting.",
+     "sites": [
+      "blindbarber.com",
+      "ayasalon.com"
+     ],
+     "check": "film"
+    },
+    {
+     "id": "salon-real-rooms",
+     "point": "imagery",
+     "sentence": "The shop section shows the real rooms in one picture style, with a find-a-shop or locations button beside them.",
+     "sites": [
+      "blindbarber.com",
+      "pallmallbarbers.com"
+     ],
+     "check": "picture"
+    }
+   ]
+  },
+  {
+   "sector": "construction",
+   "guidelines": [
+    {
+     "id": "con-first-screen-project",
+     "point": "imagery",
+     "sentence": "The first screen shows a real project of the firm, such as a site, a structure or people at work, full width, with no stock sky or generic skyline.",
+     "sites": [
+      "arup.com",
+      "laingorourke.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "con-say-the-trade",
+     "point": "content",
+     "sentence": "The first screen or the menu names the trade (engineering, construction or fit-out) in plain words, so a stranger does not have to guess it from a purpose line alone.",
+     "sites": [
+      "arup.com",
+      "alec.ae"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "con-proof-named-projects",
+     "point": "content",
+     "sentence": "Proof appears as named projects with a place, or as news with dates, and never as a slogan alone.",
+     "sites": [
+      "alec.ae",
+      "laingorourke.com",
+      "arup.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "con-menu-core-entries",
+     "point": "navigation",
+     "sentence": "Markets or Services, Projects, About, Careers and Contact are each reachable from the menu in one step, on phone and on desktop.",
+     "sites": [
+      "arup.com",
+      "laingorourke.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "con-phone-panel-menu",
+     "point": "phone",
+     "sentence": "The phone menu opens a full-screen panel with large entries that are easy to hit.",
+     "sites": [
+      "arup.com",
+      "laingorourke.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "con-hero-film-visible-start",
+     "point": "motion",
+     "sentence": "The first frame already shows the message and a picture before any typing, slide or scroll effect runs. Lower sections are never blank until scrolled into view in a page capture.",
+     "sites": [
+      "alec.ae",
+      "arup.com",
+      "laingorourke.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "con-heading-scale",
+     "point": "type",
+     "sentence": "The main heading on desktop is between 36 and 68 px, in one family or a serif and sans pair.",
+     "sites": [
+      "arup.com",
+      "alec.ae"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "con-speed-two-seconds",
+     "point": "speed",
+     "sentence": "Largest paint is 2 seconds or less on desktop and on the phone size, with layout shift at 0.1 or less, even with a hero film or a photograph carousel.",
+     "sites": [
+      "arup.com",
+      "alec.ae",
+      "laingorourke.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "consultancy",
+   "guidelines": [
+    {
+     "id": "cons-idea-line-people",
+     "point": "content",
+     "sentence": "The first screen leads with one confident idea in a large line, not a list of services.",
+     "sites": [
+      "kearney.com",
+      "ideo.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "cons-display-type-brand",
+     "point": "type",
+     "sentence": "One display face is set large, at 64 px or more on desktop, for the main line, with a quiet body face, so the type carries the brand without decoration.",
+     "sites": [
+      "kearney.com",
+      "ideo.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "cons-figures-with-story",
+     "point": "content",
+     "sentence": "Proof is shown as large figures, each tied to a named client story or industry, so the results can be scanned in one scroll.",
+     "sites": [
+      "kearney.com",
+      "bcg.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "cons-people-proof",
+     "point": "content",
+     "sentence": "Portraits of people, such as leaders or practitioners, appear on the home page, so the expertise has faces.",
+     "sites": [
+      "ideo.com",
+      "kearney.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "cons-thinking-entry",
+     "point": "layout",
+     "sentence": "The home page offers a short set of reads or stories, each a clear card or row, so a visitor can enter the firm's ideas in one step.",
+     "sites": [
+      "kearney.com",
+      "bcg.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "cons-menu-by-buyer",
+     "point": "navigation",
+     "sentence": "The phone menu lists industry or need as an entry, as a top item or a sub-entry, and not only the firm's own structure.",
+     "sites": [
+      "kearney.com",
+      "bcg.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "cons-phone-menu-list",
+     "point": "phone",
+     "sentence": "The phone menu opens as a clean list with sub-lists, and its search and Contact entry are reachable without scrolling.",
+     "sites": [
+      "kearney.com",
+      "ideo.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "cons-speed-phone",
+     "point": "speed",
+     "sentence": "Largest paint is 1 s or less on desktop and on the phone size, with layout shift at 0.1 or less.",
+     "sites": [
+      "ideo.com",
+      "bcg.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "consumer",
+   "guidelines": [
+    {
+     "id": "layout-hero-product-card",
+     "point": "layout",
+     "sentence": "The first screen is one large picture of the product with one small card on it that names the product and carries at most two buttons.",
+     "sites": [
+      "meritbeauty.com",
+      "unimaticwatches.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "nav-shop-tools-header",
+     "point": "navigation",
+     "sentence": "A search field, an account link and a cart control with an item count stay in the header on every screen, so buying is never more than two taps away.",
+     "sites": [
+      "eng.polene-paris.com",
+      "arcteryx.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "nav-family-helper",
+     "point": "navigation",
+     "sentence": "The top menu lists no more than seven product families, with search and a cart control always visible.",
+     "sites": [
+      "arcteryx.com",
+      "unimaticwatches.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "content-cost-shipping-faq",
+     "point": "content",
+     "sentence": "Price and delivery terms, or the order-by date, are stated in a visible strip, block or FAQ before the visitor reaches checkout.",
+     "sites": [
+      "aardvarkbookclub.com",
+      "ouraring.com",
+      "eng.polene-paris.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "content-edition-stock",
+     "point": "content",
+     "sentence": "Every product card shows its price and one scarcity or option fact, such as edition size, stock or a customisable tag, in the same place on each card.",
+     "sites": [
+      "unimaticwatches.com",
+      "meritbeauty.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "img-packshot-studio",
+     "point": "imagery",
+     "sentence": "Product packshots are made in one studio style on a plain or flat-colour ground, with the same crop and light, so a whole row of products reads as one set.",
+     "sites": [
+      "und-ny.com",
+      "eng.polene-paris.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "motion-product-film",
+     "point": "motion",
+     "sentence": "A hero or product film has a visible pause control and stops on a still picture when reduced motion is set.",
+     "sites": [
+      "eng.polene-paris.com",
+      "arcteryx.com"
+     ],
+     "check": "film"
+    },
+    {
+     "id": "content-footer-region-payment",
+     "point": "content",
+     "sentence": "The footer groups links into columns and carries a country or language picker, payment marks and a sign-up field.",
+     "sites": [
+      "eng.polene-paris.com",
+      "ouraring.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "education",
+   "guidelines": [
+    {
+     "id": "edu-content-next-step",
+     "point": "content",
+     "sentence": "The first screen answers \"what do I do next\" with a top-resources panel (apply, fees, programmes) and a programme search, or with two audience buttons.",
+     "sites": [
+      "nyuad.nyu.edu",
+      "hyperisland.com",
+      "lewagon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-content-proof-sequence",
+     "point": "content",
+     "sentence": "Proof follows the first screen as figures, a logo wall or a ranking.",
+     "sites": [
+      "hyperisland.com",
+      "lewagon.com",
+      "nyuad.nyu.edu"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-type-display-size",
+     "point": "type",
+     "sentence": "The main headline is at least 60 px on desktop and set in a single display face.",
+     "sites": [
+      "hyperisland.com",
+      "lewagon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-interact-heavy-focus",
+     "point": "interaction",
+     "sentence": "Every control, including tabs, toggles and cards that link, shows a solid focus outline 3 px wide when reached by keyboard.",
+     "sites": [
+      "nyuad.nyu.edu",
+      "hyperisland.com",
+      "lewagon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-navigation-full-menu",
+     "point": "navigation",
+     "sentence": "The full-screen menu has four to six groups and keeps the main action button inside it on the phone.",
+     "sites": [
+      "hyperisland.com",
+      "lewagon.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-content-fees-route",
+     "point": "content",
+     "sentence": "A fees or financing route sits in the first screen beside the apply button, not only inside a menu.",
+     "sites": [
+      "lewagon.com",
+      "nyuad.nyu.edu"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "edu-imagery-real-learners",
+     "point": "imagery",
+     "sentence": "Photographs show the institution's own students, staff and rooms, shot for the page, and never stock; real people appear only with their approval.",
+     "sites": [
+      "nyuad.nyu.edu",
+      "lewagon.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "edu-layout-programme-cards",
+     "point": "layout",
+     "sentence": "Each programme is a card that links to its own page.",
+     "sites": [
+      "hyperisland.com",
+      "lewagon.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "events",
+   "guidelines": [
+    {
+     "id": "evt-content-date-place-action",
+     "point": "content",
+     "sentence": "The first screen shows what the event is, its dates and its venue, and one ticket, RSVP or register button, with no scroll or film needed to read them.",
+     "sites": [
+      "offforum.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "evt-imagery-face-of-event",
+     "point": "imagery",
+     "sentence": "The first picture or film shows the event itself (a crowd, a stage, a venue or the hosts), shot by or for the organiser, and never stock.",
+     "sites": [
+      "offforum.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "evt-type-name-as-mark",
+     "point": "type",
+     "sentence": "The event name is set as a large logo-grade word that acts as the page's picture, with one display face and one text face only.",
+     "sites": [
+      "offforum.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "evt-content-practical-facts",
+     "point": "content",
+     "sentence": "The date or status, the place where it applies and a contact route sit in readable page text, not only in pictures or films.",
+     "sites": [
+      "offforum.com",
+      "c2montreal.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "evt-navigation-language-toggle",
+     "point": "navigation",
+     "sentence": "Where the audience is bilingual, a language toggle sits in the header corner and switches the whole page, not only the menu.",
+     "sites": [
+      "c2montreal.com",
+      "offforum.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "evt-content-holding-page",
+     "point": "content",
+     "sentence": "When the event is over or paused, the page says what is paused, when to look again and a plain mail contact, and never shows a countdown at zero.",
+     "sites": [
+      "c2montreal.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "evt-interact-signup-order",
+     "point": "interaction",
+     "sentence": "A newsletter sign-up is optional and sits in the footer, and where there are several events it lets people choose which one to follow.",
+     "sites": [
+      "offforum.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "evt-motion-sound-still",
+     "point": "motion",
+     "sentence": "Sound is off by default with a visible toggle, and any animated mark, film or 3D scene shows a still picture under reduced motion.",
+     "sites": [
+      "wedding.jongjeonglee.com",
+      "c2montreal.com"
+     ],
+     "check": "film"
+    },
+    {
+     "id": "evt-colour-accent-not-text",
+     "point": "colour",
+     "sentence": "Text is white on a near-black or deep navy ground at 17:1 or better; an accent colour is used for the mark only and never for text.",
+     "sites": [
+      "c2montreal.com",
+      "offforum.com",
+      "wedding.jongjeonglee.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "fashion-jewellery",
+   "guidelines": [
+    {
+     "id": "type-signature-face",
+     "point": "type",
+     "sentence": "Headlines use a signature face, either one huge capital display word or a fine serif, with a plain sans for menu and body. A default system font is never used for display.",
+     "sites": [
+      "mejuri.com",
+      "tiffany.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "colour-brand-sparing",
+     "point": "colour",
+     "sentence": "One brand colour is used sparingly, for a bar or picture grounds only. The rest of the page stays white or neutral, and the product and skin tones carry the colour.",
+     "sites": [
+      "tiffany.com",
+      "ounass.ae"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "layout-calm-product-cards",
+     "point": "layout",
+     "sentence": "Products sit in an even grid or a tidy row, with the same card layout every time, so the page stays calm.",
+     "sites": [
+      "mejuri.com",
+      "tiffany.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "nav-bag-wishlist-reach",
+     "point": "navigation",
+     "sentence": "Search and bag stay in the header on desktop and on the phone, with a wishlist beside them.",
+     "sites": [
+      "mejuri.com",
+      "ounass.ae"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "imagery-worn-or-held",
+     "point": "imagery",
+     "sentence": "The first picture shows the piece worn or held, large and well lit. Close-ups of stone, metal or fabric follow lower down, in the same light.",
+     "sites": [
+      "mejuri.com",
+      "tiffany.com",
+      "ounass.ae"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "content-delivery-line",
+     "point": "content",
+     "sentence": "Delivery time or an order-by date, with any gift service, is said in one line near the top of the first screen.",
+     "sites": [
+      "ounass.ae",
+      "mejuri.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "speed-lcp-two",
+     "point": "speed",
+     "sentence": "Largest paint is 2 seconds or less on desktop and on the phone size. Layout shift is 0.02 or less when the banner and product cards load.",
+     "sites": [
+      "mejuri.com",
+      "ounass.ae",
+      "tiffany.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "phone-shop-buttons",
+     "point": "phone",
+     "sentence": "The phone header shows a menu mark, search and bag with the logo. Large full-width shop buttons and a delivery bar sit in the first screens.",
+     "sites": [
+      "ounass.ae",
+      "mejuri.com",
+      "tiffany.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "finance",
+   "guidelines": [
+    {
+     "id": "type-figure-scale",
+     "point": "type",
+     "sentence": "The headline is set at 80 px or more in a heavy display weight, at least four times the body size.",
+     "sites": [
+      "wise.com",
+      "ziina.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "colour-brand-clean-ground",
+     "point": "colour",
+     "sentence": "One strong brand colour sits on a clean white, dark or single-colour ground. No gradient or busy art sits behind small text.",
+     "sites": [
+      "stripe.com",
+      "wise.com",
+      "ziina.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "nav-phone-pinned-action",
+     "point": "navigation",
+     "sentence": "The phone menu opens as a clear list with the sign-up or start action pinned at its foot, and the sign-in link is in the same list.",
+     "sites": [
+      "stripe.com",
+      "wise.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "imagery-working-product",
+     "point": "imagery",
+     "sentence": "The product is shown on the page as a calculator, card, form or interface drawing, real enough to understand without reading.",
+     "sites": [
+      "wise.com",
+      "stripe.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "content-money-job-line",
+     "point": "content",
+     "sentence": "The first screen states the money job in one line (send, accept, save or insure) with one primary action beside a quieter second action.",
+     "sites": [
+      "wise.com",
+      "stripe.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "content-licence-and-fees",
+     "point": "content",
+     "sentence": "A licence or regulator note, quoted as the client's own statement, sits under the main button, and fees are shown with a worked example before sign-up.",
+     "sites": [
+      "ziina.com",
+      "wise.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "speed-lcp-two-finance",
+     "point": "speed",
+     "sentence": "Largest paint is 2 seconds or less on desktop and the phone size, and nothing jumps when fonts, rates or prices load.",
+     "sites": [
+      "stripe.com",
+      "wise.com",
+      "ziina.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "fitness-wellness",
+   "guidelines": [
+    {
+     "id": "type-tracked-caps-labels",
+     "point": "type",
+     "sentence": "Headlines are 60 px or more, tight in line height, against small labels in tracked-out capitals of 11 to 13 px. One headline family is used at one weight.",
+     "sites": [
+      "equinox.com",
+      "remedyplace.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "colour-black-photo-only",
+     "point": "colour",
+     "sentence": "The ground is black or warm black, with at most one neutral or metal accent. Photography is the only saturated colour on the page.",
+     "sites": [
+      "equinox.com",
+      "remedyplace.com",
+      "thirdspace.london"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "layout-booking-strip",
+     "point": "layout",
+     "sentence": "A booking or find-a-club control sits in the first two screens, as a strip under the first picture or as a button beside it, and stays visible while that screen shows.",
+     "sites": [
+      "remedyplace.com",
+      "equinox.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "nav-fixed-phone-action",
+     "point": "navigation",
+     "sentence": "The visit, join or book action stays in the header on desktop and on the phone, never hidden behind the menu.",
+     "sites": [
+      "remedyplace.com",
+      "thirdspace.london"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "nav-club-finder-map",
+     "point": "navigation",
+     "sentence": "A club or location finder, as a search or a find-a-club button, is reachable from the first screen.",
+     "sites": [
+      "equinox.com",
+      "remedyplace.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "imagery-people-in-rooms",
+     "point": "imagery",
+     "sentence": "Pictures show real people in the club's own rooms, art-directed in one dark style, and never stock.",
+     "sites": [
+      "equinox.com",
+      "remedyplace.com"
+     ],
+     "check": "picture"
+    }
+   ]
+  },
+  {
+   "sector": "food-drink",
+   "guidelines": [
+    {
+     "id": "fd-imagery-food-first",
+     "point": "imagery",
+     "sentence": "The first picture or film shows what is sold or how it is made, large and real, before any text.",
+     "sites": [
+      "thunderbuns.nl",
+      "deltacafes.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "fd-content-where-when",
+     "point": "content",
+     "sentence": "Places or where to buy, and the menu or shop, are on the home page or one tap away.",
+     "sites": [
+      "thunderbuns.nl",
+      "casamalka.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-content-place-finder",
+     "point": "content",
+     "sentence": "A place finder or map, with a count of places and a find-my-nearest box, appears for any business with more than one outlet or delivery area.",
+     "sites": [
+      "thunderbuns.nl"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-content-trust-line",
+     "point": "content",
+     "sentence": "Each trust line, such as an award, years in trade, or a halal, allergen, ingredient or sourcing note, is stated once, plainly, and only where the client can back it.",
+     "sites": [
+      "thunderbuns.nl",
+      "deltacafes.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-interact-age-gate",
+     "point": "interaction",
+     "sentence": "Any age gate for age-limited goods has two equal buttons and a responsible-use line, and nothing else on the page needs to load behind it.",
+     "sites": [
+      "casamalka.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-content-product-facts",
+     "point": "content",
+     "sentence": "Size, strength where it applies, and tasting or ingredient notes are visible before the add-to-cart button, and add to cart is reachable in two taps from the home page.",
+     "sites": [
+      "casamalka.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-content-serve-idea",
+     "point": "content",
+     "sentence": "A recipe or serve idea with ingredients and steps shows the product in use and leads back to the shop or order button.",
+     "sites": [
+      "casamalka.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "fd-speed-hero-weight",
+     "point": "speed",
+     "sentence": "Largest paint on the home page is under 2 s on desktop, even when films or many pictures are loaded.",
+     "sites": [
+      "deltacafes.com",
+      "thunderbuns.nl",
+      "finedinemenu.com/en"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "hardware",
+   "guidelines": [
+    {
+     "id": "hw-type-signature-voice",
+     "point": "type",
+     "sentence": "Set headlines in one display face at 60 px or more and labels, buttons and data in a mono face, so the brand is recognisable with the logo covered.",
+     "sites": [
+      "nothing.tech",
+      "shift5.io",
+      "seasats.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "hw-colour-signal-base",
+     "point": "colour",
+     "sentence": "Use a near-monochrome base with one signal colour, and set any text on a picture over a dark or softened area so it stays readable.",
+     "sites": [
+      "nothing.tech",
+      "daylightcomputer.com",
+      "shift5.io"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "hw-layout-belief-then-spec",
+     "point": "layout",
+     "sentence": "Order the page as the product first, then a belief or mission line, then a plain scannable specification or product-family band.",
+     "sites": [
+      "daylightcomputer.com",
+      "seasats.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hw-nav-bar-and-label",
+     "point": "navigation",
+     "sentence": "A consumer page has a fixed bar of at most six items with cart and account icons. A business page may drop the bar only if it shows a large MENU label.",
+     "sites": [
+      "nothing.tech",
+      "shift5.io"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hw-imagery-product-edge",
+     "point": "imagery",
+     "sentence": "The product, as a studio render or a photograph in a real setting, fills the first screen edge to edge. A business page may use a bold type block if the product appears directly below.",
+     "sites": [
+      "nothing.tech",
+      "daylightcomputer.com",
+      "seasats.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "hw-motion-chapter-stills",
+     "point": "motion",
+     "sentence": "Each long story chapter, film or 3D scene has a still picture for the phone and for the reduced-motion setting, and no video or animation runs when that setting is on.",
+     "sites": [
+      "seasats.com",
+      "nothing.tech"
+     ],
+     "check": "film"
+    },
+    {
+     "id": "hw-content-b2b-proof",
+     "point": "content",
+     "sentence": "A page selling to organisations shows dated news items with named partners and a case grid that visitors can filter by customer type.",
+     "sites": [
+      "shift5.io",
+      "seasats.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hw-speed-heavy-media",
+     "point": "speed",
+     "sentence": "Largest paint is 2 s or less on desktop even when the page moves 3 to 6 MB.",
+     "sites": [
+      "daylightcomputer.com",
+      "seasats.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "hw-phone-order-bar",
+     "point": "phone",
+     "sentence": "On the phone, body text is 16 px or more, the order or contact action is full width and at least 44 px tall, and no overlay covers the first screen.",
+     "sites": [
+      "daylightcomputer.com",
+      "nothing.tech"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "health",
+   "guidelines": [
+    {
+     "id": "health-first-screen-start",
+     "point": "content",
+     "sentence": "The first screen of a health page names who it is for and what it treats, with three to five tick lines, one booking button and one second path such as find a clinic or check cover.",
+     "sites": [
+      "asktia.com",
+      "parsleyhealth.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-cost-cover-by-button",
+     "point": "content",
+     "sentence": "An insurance or price statement sits in or directly under the first screen in plain words, with a check-coverage or verify-insurance button.",
+     "sites": [
+      "asktia.com",
+      "parsleyhealth.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-source-for-figures",
+     "point": "content",
+     "sentence": "Every outcome figure or statistic on a health page carries its source, a qualifier such as \"up to\" where it applies, and a footnote, and the page makes no claim of approval.",
+     "sites": [
+      "mavenclinic.com",
+      "nm.org"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-real-clinicians",
+     "point": "imagery",
+     "sentence": "Pictures show real people, such as care-team portraits, clinicians or families, never stock handshakes.",
+     "sites": [
+      "asktia.com",
+      "mavenclinic.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "health-trust-badge-row",
+     "point": "layout",
+     "sentence": "A single row of three to six trust facts sits right under the first screen. Any ranking or award in it states its source and year.",
+     "sites": [
+      "parsleyhealth.com",
+      "nm.org"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "health-audience-entries",
+     "point": "navigation",
+     "sentence": "Each audience (patient, employer, insurer) has its own entry in the menu or on the first screen. On a hospital page, find a doctor, find a location and appointments stay in the top bar.",
+     "sites": [
+      "mavenclinic.com",
+      "nm.org"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-phone-menu-actions",
+     "point": "phone",
+     "sentence": "The phone menu panel opens with the care actions first (book, check cover, find a clinic) and a phone number stays visible on the page.",
+     "sites": [
+      "asktia.com",
+      "parsleyhealth.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-popup-delayed-closable",
+     "point": "interaction",
+     "sentence": "Any strip, pop-up or panel on the page has a visible close or decline mark.",
+     "sites": [
+      "mavenclinic.com",
+      "nm.org"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "health-calm-ground",
+     "point": "colour",
+     "sentence": "A health page uses a soft cream or white ground with one deep brand colour and one action colour, and its main text reaches a contrast of 9:1 against the ground.",
+     "sites": [
+      "asktia.com",
+      "parsleyhealth.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "health-nothing-essential-moves",
+     "point": "motion",
+     "sentence": "Nothing essential on a health page depends on movement. It has no film on the first screen, and every fact stays readable with motion switched off.",
+     "sites": [
+      "asktia.com",
+      "parsleyhealth.com",
+      "nm.org"
+     ],
+     "check": "film"
+    }
+   ]
+  },
+  {
+   "sector": "home-services",
+   "guidelines": [
+    {
+     "id": "home-call-and-quote-bar",
+     "point": "navigation",
+     "sentence": "A phone number or call button stays in the header on every screen, and on the phone a quote or book button stays in a fixed bar or at the foot of the menu.",
+     "sites": [
+      "orkin.com",
+      "bellhop.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "home-zip-first-control",
+     "point": "interaction",
+     "sentence": "A ZIP, area or price-check control sits in the first screen, so the visitor can start without opening a menu.",
+     "sites": [
+      "orkin.com",
+      "fantasticservices.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "home-service-tiles",
+     "point": "layout",
+     "sentence": "The services appear under the first screen as tiles or columns that each link to their service.",
+     "sites": [
+      "fantasticservices.com",
+      "orkin.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "home-estimate-line",
+     "point": "content",
+     "sentence": "The main button or a line beside it states the cost route: an estimate and any deposit, or a price check, so cost is known before the visitor starts.",
+     "sites": [
+      "bellhop.com",
+      "fantasticservices.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "home-real-staff-photos",
+     "point": "imagery",
+     "sentence": "Pictures show the client's own staff, in uniform and on real jobs, with their vehicles where relevant, not stock people or unedited generated images.",
+     "sites": [
+      "orkin.com",
+      "fantasticservices.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "home-menu-ends-book",
+     "point": "phone",
+     "sentence": "A quote or book action stays reachable on the phone, either as a full-width button ending the menu or as a bar fixed at the foot.",
+     "sites": [
+      "bellhop.com",
+      "orkin.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "hotels-hospitality",
+   "guidelines": [
+    {
+     "id": "hotel-reserve-bar-phone",
+     "point": "navigation",
+     "sentence": "Reserve or Check availability is a visible button in the header on every screen, and on the phone it is also one fixed bar at the foot of the screen.",
+     "sites": [
+      "editionhotels.com",
+      "1hotels.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hotel-owned-hero",
+     "point": "imagery",
+     "sentence": "The hero is one owned scene, a shot film or a rendered object, shown over a poster picture, and it is never stock footage.",
+     "sites": [
+      "editionhotels.com",
+      "jumeirah.com",
+      "1hotels.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hotel-serif-display",
+     "point": "type",
+     "sentence": "Headlines are set in a serif display face with small capital eyebrows, and the body is a small sans face on a generous line height.",
+     "sites": [
+      "jumeirah.com",
+      "editionhotels.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "hotel-no-accent",
+     "point": "colour",
+     "sentence": "The interface is ivory and charcoal, or black and white, with no accent colour; the photography and film supply all other colour.",
+     "sites": [
+      "jumeirah.com",
+      "editionhotels.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "hotel-text-column",
+     "point": "layout",
+     "sentence": "Text sits in a centred column of about 720 to 800 px, with pictures in three- or four-up rows or a mosaic around it.",
+     "sites": [
+      "jumeirah.com",
+      "editionhotels.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hotel-full-menu",
+     "point": "navigation",
+     "sentence": "The phone menu is a full-screen list that shows every section (stay, dining, wellbeing, offers, events), a close mark and a language selector.",
+     "sites": [
+      "jumeirah.com",
+      "1hotels.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hotel-proof-band",
+     "point": "content",
+     "sentence": "One proof band carries a loyalty programme, a band of numbers or a press quote.",
+     "sites": [
+      "1hotels.com",
+      "editionhotels.com",
+      "jumeirah.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "hotel-language-arabic",
+     "point": "interaction",
+     "sentence": "A language selector sits in the header and phone menu, and the Arabic page is built and checked right to left before launch.",
+     "sites": [
+      "jumeirah.com",
+      "1hotels.com"
+     ],
+     "check": "page-capture"
+    }
+   ]
+  },
+  {
+   "sector": "industrial",
+   "guidelines": [
+    {
+     "id": "ind-first-screen-real",
+     "point": "content",
+     "sentence": "The first screen shows real product, work or plant, with no stock handshake.",
+     "sites": [
+      "ega.ae",
+      "hilti.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "ind-two-step-find",
+     "point": "navigation",
+     "sentence": "A buyer reaches a product through categories or search, or reaches a person through a contact or quote route, in two steps from any page.",
+     "sites": [
+      "mcmaster.com",
+      "hilti.com",
+      "ega.ae"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "ind-search-first",
+     "point": "interaction",
+     "sentence": "A large search field, or a product selector, is on the first screen, and it also works with a part or item number.",
+     "sites": [
+      "mcmaster.com",
+      "hilti.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "ind-product-ground",
+     "point": "imagery",
+     "sentence": "Pictures show real people, plant or tools at work, and never stock handshakes.",
+     "sites": [
+      "ega.ae",
+      "hilti.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "ind-facts-shown",
+     "point": "content",
+     "sentence": "The first screen names what is made or sold in plain words, and a product or category is reachable in one or two steps.",
+     "sites": [
+      "ega.ae",
+      "mcmaster.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "ind-phone-sublists",
+     "point": "phone",
+     "sentence": "The phone menu is a short list or accordion with a search field reachable in one tap.",
+     "sites": [
+      "ega.ae",
+      "mcmaster.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "ind-lcp-two",
+     "point": "speed",
+     "sentence": "Largest paint is 2.0 s or less on both desktop and the phone size, and a hero film never blocks that first paint.",
+     "sites": [
+      "mcmaster.com",
+      "ega.ae",
+      "hilti.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "ind-grid-stable",
+     "point": "speed",
+     "sentence": "Layout shift stays at 0.05 or less while a catalogue grid or card list fills, because each picture and tile has its size reserved.",
+     "sites": [
+      "mcmaster.com",
+      "hilti.com",
+      "ega.ae"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "interiors-architecture",
+   "guidelines": [
+    {
+     "id": "arch-work-fills",
+     "point": "imagery",
+     "sentence": "Large project photographs or renders fill the width of the screen, and words around them are few.",
+     "sites": [
+      "big.dk",
+      "hba.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "arch-neutral-ground",
+     "point": "colour",
+     "sentence": "The ground is white, stone or near-black with no accent colour competing with the pictures, and any text over a picture stays readable.",
+     "sites": [
+      "big.dk",
+      "hba.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "arch-one-family",
+     "point": "type",
+     "sentence": "Type comes from one calm family or superfamily, kept light and small, so the pictures carry the scale of the page.",
+     "sites": [
+      "big.dk",
+      "hba.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "arch-short-menu",
+     "point": "navigation",
+     "sentence": "The top menu is short, with no more than six entries besides search.",
+     "sites": [
+      "big.dk",
+      "hba.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "arch-phone-panel",
+     "point": "phone",
+     "sentence": "The phone menu opens from one icon or word and lists the main entries.",
+     "sites": [
+      "hba.com",
+      "gensler.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "arch-lcp-two",
+     "point": "speed",
+     "sentence": "Largest paint is 2.0 s or less on desktop and on the phone size, and heavy film is allowed only if the first paint does not wait for it.",
+     "sites": [
+      "big.dk",
+      "hba.com",
+      "gensler.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "arch-lazy-pictures",
+     "point": "speed",
+     "sentence": "Pictures below the first screen load as the visitor scrolls, and each is sized for the phone, so a long project feed stays light.",
+     "sites": [
+      "big.dk",
+      "hba.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "law",
+   "guidelines": [
+    {
+     "id": "law-first-screen-identity",
+     "point": "content",
+     "sentence": "The first screen states the firm's name, the kind of law and the place, with a phone number or contact button usable without scrolling.",
+     "sites": [
+      "alhlaw.com",
+      "podhurst.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-real-lawyers",
+     "point": "imagery",
+     "sentence": "Lawyers appear in their own portraits with a name and role, and a founder or partner note carries a face; stock handshake pictures are not used.",
+     "sites": [
+      "alhlaw.com",
+      "bicklawllp.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "law-serif-calm-type",
+     "point": "type",
+     "sentence": "Headings use one serif face and text uses one plain sans face.",
+     "sites": [
+      "alhlaw.com",
+      "podhurst.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-deep-colour-contrast",
+     "point": "colour",
+     "sentence": "A navy, grey or other deep colour on a white or pale ground carries the page, with text at 7:1 or better and white button text at 6.9:1 or better.",
+     "sites": [
+      "alhlaw.com",
+      "podhurst.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "law-proof-with-number",
+     "point": "content",
+     "sentence": "Each proof item carries a number a reader can weigh, such as years in practice, a case type with a figure or a review count, and names its source.",
+     "sites": [
+      "podhurst.com",
+      "bicklawllp.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-practice-areas-set",
+     "point": "layout",
+     "sentence": "Practice areas appear as a scannable set of six cards or fewer, each with a one-line answer and a link to its page.",
+     "sites": [
+      "podhurst.com",
+      "bicklawllp.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-call-in-header",
+     "point": "navigation",
+     "sentence": "A phone number or call button sits in the desktop header, so the firm can be called without scrolling.",
+     "sites": [
+      "podhurst.com",
+      "alhlaw.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-decline-popup",
+     "point": "interaction",
+     "sentence": "Any intake pop-up or video widget has a visible close and a plain no-thanks link, and it never covers the headline on the phone.",
+     "sites": [
+      "alhlaw.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "law-slider-pause-reduced",
+     "point": "motion",
+     "sentence": "Every slider or founder video has a pause control and stops under the reduced-motion setting; the page shows a still picture instead.",
+     "sites": [
+      "alhlaw.com",
+      "bicklawllp.com"
+     ],
+     "check": "film"
+    },
+    {
+     "id": "law-intake-phone-targets",
+     "point": "phone",
+     "sentence": "The phone intake form has labelled fields and buttons of at least 44 px, so a visitor can reach the firm by call or form in one step.",
+     "sites": [
+      "alhlaw.com",
+      "podhurst.com",
+      "bicklawllp.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "logistics",
+   "guidelines": [
+    {
+     "id": "logi-service-plain-words",
+     "point": "content",
+     "sentence": "The first screen shows the product, port or network and offers one main button.",
+     "sites": [
+      "flexport.com",
+      "dpworld.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "logi-proof-numbers-top",
+     "point": "content",
+     "sentence": "Scale proof sits near the top: volume, countries, on-time rate or named customer logos, each with a figure and its source.",
+     "sites": [
+      "dpworld.com",
+      "project44.com",
+      "flexport.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "logi-big-figure-band",
+     "point": "layout",
+     "sentence": "A solid-colour band shows three or four large figures with short labels, set apart from the sections around it.",
+     "sites": [
+      "dpworld.com",
+      "project44.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "logi-one-brand-colour",
+     "point": "colour",
+     "sentence": "A plain ground carries one strong brand colour for actions and solid section blocks; no second bright colour is added.",
+     "sites": [
+      "flexport.com",
+      "dpworld.com",
+      "project44.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "logi-map-section",
+     "point": "layout",
+     "sentence": "A map or network section shows where the business operates, with the number of locations or countries stated beside it.",
+     "sites": [
+      "flexport.com",
+      "dpworld.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "logi-track-quote-route",
+     "point": "navigation",
+     "sentence": "A tracking or quote route is reachable from the main menu in one click, and the header keeps one demo, quote or contact button on every screen.",
+     "sites": [
+      "flexport.com",
+      "project44.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "logi-phone-menu-pinned-action",
+     "point": "phone",
+     "sentence": "On the phone the main action, such as a demo button, stays visible in the first screen or pinned below the open menu.",
+     "sites": [
+      "project44.com",
+      "dpworld.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "logi-service-cards",
+     "point": "layout",
+     "sentence": "Services appear as six photo cards or fewer in one grid, each with a one-line description and a link.",
+     "sites": [
+      "dpworld.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "logi-lcp-both-sizes",
+     "point": "speed",
+     "sentence": "Largest paint is 2 s or less on desktop and on the phone size, with layout shift under 0.1, even when the page holds heavy photographs or maps.",
+     "sites": [
+      "flexport.com",
+      "dpworld.com",
+      "project44.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "logi-film-map-controls",
+     "point": "motion",
+     "sentence": "A map film or autoplay film has a visible play or pause control.",
+     "sites": [
+      "flexport.com",
+      "dpworld.com"
+     ],
+     "check": "film"
+    }
+   ]
+  },
+  {
+   "sector": "property",
+   "guidelines": [
+    {
+     "id": "property-search-first-screen",
+     "point": "content",
+     "sentence": "The first screen has a search box with buy, rent and sell choices, or an enquiry button and a phone number, that work without scrolling.",
+     "sites": [
+      "compass.com",
+      "agentfrank.ae"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "property-real-home-hero",
+     "point": "imagery",
+     "sentence": "The first picture is a large daylight photograph or film of a real property or its setting, not a stock skyline and not a collage.",
+     "sites": [
+      "compass.com",
+      "agentfrank.ae",
+      "bbf.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "property-area-browse",
+     "point": "navigation",
+     "sentence": "Communities and developments appear as a list or cards, each linking to its own page, and the footer lists popular areas and searches.",
+     "sites": [
+      "agentfrank.ae",
+      "compass.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "property-sell-path",
+     "point": "navigation",
+     "sentence": "A valuation or list-with-us link is as visible as the buying path, in the header or the first screens.",
+     "sites": [
+      "agentfrank.ae",
+      "compass.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "property-calm-type-colour",
+     "point": "type",
+     "sentence": "Headings use a serif or light sans on an ivory or white ground with one dark band, small caps labels and generous space, so nothing is busier than the pictures.",
+     "sites": [
+      "agentfrank.ae",
+      "compass.com",
+      "bbf.com"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "property-contact-pinned-phone",
+     "point": "phone",
+     "sentence": "On the phone a contact action, such as call, WhatsApp or a contact button, stays pinned on screen.",
+     "sites": [
+      "agentfrank.ae",
+      "bbf.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "property-film-weight",
+     "point": "speed",
+     "sentence": "A property film loads after the first picture appears, and the first paint stays under 1.5 s with no jump of the first picture.",
+     "sites": [
+      "bbf.com",
+      "compass.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "software",
+   "guidelines": [
+    {
+     "id": "software-product-in-first-screen",
+     "point": "imagery",
+     "sentence": "The first screen shows the real product with believable sample content, cropped so it still reads on a phone, or a drawn mechanism with figures on it.",
+     "sites": [
+      "granola.ai",
+      "baseten.co",
+      "linear.app"
+     ],
+     "check": "picture"
+    },
+    {
+     "id": "software-working-action",
+     "point": "interaction",
+     "sentence": "The first action does some work: a labelled field, a prompt box with example chips, or the sign-in the buyer already uses, not only a bare button.",
+     "sites": [
+      "voiceflow.com",
+      "lindy.ai",
+      "decagon.ai",
+      "cal.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-logo-proof-two-screens",
+     "point": "content",
+     "sentence": "Within two screens the page shows twelve or more named customer logos, or a customer count beside a named quote.",
+     "sites": [
+      "granola.ai",
+      "baseten.co",
+      "dust.tt",
+      "voiceflow.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-named-quotes",
+     "point": "content",
+     "sentence": "Each customer quote carries the person's name, role and company.",
+     "sites": [
+      "decagon.ai",
+      "dust.tt"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-face-jobs",
+     "point": "type",
+     "sentence": "At most three faces appear, each with one job: display for headlines, a plain face for text, and a mono face only for labels, commands or quotes.",
+     "sites": [
+      "dust.tt",
+      "baseten.co",
+      "langchain.com",
+      "gorgias.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-accent-not-text",
+     "point": "colour",
+     "sentence": "A bright accent that fails 4.5:1 on its ground fills shapes and art but never sets small text; text on any accent fill and grey text on white also reach 4.5:1.",
+     "sites": [
+      "baseten.co",
+      "linear.app"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "software-closing-band",
+     "point": "layout",
+     "sentence": "A closing band before the footer repeats the hero's action, and both actions where the hero has two.",
+     "sites": [
+      "glean.com",
+      "baseten.co"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-menu-panel-columns",
+     "point": "navigation",
+     "sentence": "A product menu opens a panel in columns, each entry a name and one line, with a picture tile or promo card only where it earns its place.",
+     "sites": [
+      "voiceflow.com",
+      "sierra.ai",
+      "attio.com",
+      "langchain.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "software-first-screen-no-wait",
+     "point": "speed",
+     "sentence": "Largest paint is 1 s or less on desktop, with layout shift at 0.1 or less.",
+     "sites": [
+      "relevanceai.com",
+      "baseten.co",
+      "cal.com",
+      "voiceflow.com"
+     ],
+     "check": "measure"
+    },
+    {
+     "id": "software-phone-action-thumb",
+     "point": "phone",
+     "sentence": "On the phone the main action is a button at least 44 px tall, full width or kept in the bar, and labelled for the visitor's device where it is a download.",
+     "sites": [
+      "granola.ai",
+      "lindy.ai",
+      "relevanceai.com",
+      "cal.com"
+     ],
+     "check": "measure"
+    }
+   ]
+  },
+  {
+   "sector": "travel-tourism",
+   "guidelines": [
+    {
+     "id": "type-one-custom-sans-jump",
+     "point": "type",
+     "sentence": "Where one sans family is used, it carries every level, and the main heads are at least four times the body size.",
+     "sites": [
+      "intrepidtravel.com",
+      "visitdubai.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "layout-portrait-destination-cards",
+     "point": "layout",
+     "sentence": "Destination or trip cards sit in a rail or grid of equal cards, with arrows or a swipe to move along the rail.",
+     "sites": [
+      "abercrombiekent.com",
+      "intrepidtravel.com"
+     ],
+     "check": "page-capture"
+    },
+    {
+     "id": "layout-rounded-cards-pale-ground",
+     "point": "layout",
+     "sentence": "The hero picture is set with rounded corners on a pale ground, so the photographs carry the colour.",
+     "sites": [
+      "visitdubai.com",
+      "intrepidtravel.com"
+     ],
+     "check": "picture"
+    }
+   ]
+  }
+ ]
+}
