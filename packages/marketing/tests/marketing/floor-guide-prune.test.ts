@@ -165,6 +165,44 @@ describe("a draft that fails a gate is not a round back", () => {
   });
 });
 
+describe("a guideline still refused after the last round back", () => {
+  const spare = (root: string) => {
+    const d = goodDraft(studyOf(root).sites);
+    d.general.push({ ...d.general.find((g) => g.id === "general-speed")!,
+      id: "general-speed-spare" });
+    return d;
+  };
+  it("is dropped when every point and sector stays covered", async () => {
+    const root = floorRoot();
+    const w = writerOn(() => JSON.stringify(spare(root)));
+    const c = checkerOn((_, k) => verdicts(k.prompt, {
+      "general-speed-spare": "asks for less than the study shows" }));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: c, now: NOW });
+    expect(out.status).toBe("accepted");
+    if (out.status !== "accepted") return;
+    expect(out.guidelines.rounds).toBe(4);
+    expect(out.guidelines.general.some((g) =>
+      g.id === "general-speed-spare")).toBe(false);
+    expect(out.guidelines.general).toHaveLength(10);
+    expect(out.rounds.at(-1)!.droppedAtEnd).toEqual([{
+      guideline: "general-speed-spare",
+      why: expect.stringContaining("asks for less") }]);
+  });
+  it("holds the run when the drop would uncover a point", async () => {
+    const root = floorRoot();
+    const d = goodDraft(studyOf(root).sites);
+    const out = await marketingFloorGuidelines({ root, now: NOW,
+      writer: writerOn(() => JSON.stringify(d)),
+      checker: checkerOn((_, k) => verdicts(k.prompt,
+        { "general-motion": "asks for less than the study shows" })) });
+    expect(out.status).toBe("held");
+    if (out.status === "held") {
+      expect(out.why).toMatch(/leaves: point motion: no general/);
+    }
+  });
+});
+
 describe("the minimum after pruning", () => {
   const draft = (sectorSites: string[]): MarketingFloorDraft => ({
     general: [], sectors: [{ sector: "s", guidelines: [{ id: "s-one",

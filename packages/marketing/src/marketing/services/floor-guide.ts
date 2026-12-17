@@ -68,6 +68,9 @@ export type MarketingFloorRound = {
   costUsd: number; checked: boolean;
   /** The sites pruned from guidelines this round, with the reason. */
   dropped: FloorDropped[];
+  /** Guidelines still refused after the last round back, dropped from
+   * the set (each with the checker's reason). */
+  droppedAtEnd: { guideline: string; why: string }[];
 };
 export type MarketingFloorGuidelinesRun =
   | { status: "accepted"; guidelines: MarketingFloorGuidelines;
@@ -238,7 +241,8 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   let slips = 0;
   for (let n = 0; ; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
-      costUsd: 0, checked: false, dropped: [] };
+      costUsd: 0, checked: false, dropped: [],
+      droppedAtEnd: [] };
     rounds.push(r);
     const s = await oneRound(i, study, r, back, signal, budget,
       known);
@@ -251,7 +255,9 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     // A draft that fails a gate was never judged: it is fixed, but it is
     // not a round back (run 11 spent one of four on a made-up site).
     if (r.checked) sent += 1; else slips += 1;
-    if (sent > MARKETING_FLOOR_ROUNDS_BACK_MAX) break;
+    if (sent > MARKETING_FLOOR_ROUNDS_BACK_MAX) {
+      return dropAtEnd(i, study, rounds, s.back, cost());
+    }
     if (slips > MARKETING_FLOOR_GATE_FIXES_MAX) {
       return { status: "held", rounds, costUsd: cost(),
         why: `after ${MARKETING_FLOOR_GATE_FIXES_MAX} fixes the draft still `
@@ -259,9 +265,35 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     }
     back = s.back;
   }
-  return { status: "held", rounds, costUsd: cost(),
-    why: `after ${MARKETING_FLOOR_ROUNDS_BACK_MAX} rounds back the `
-      + "guidelines are still refused: held for the operator" };
+}
+
+const heldStill = (rounds: MarketingFloorRound[], costUsd: number,
+  more = ""): MarketingFloorGuidelinesRun => ({ status: "held", rounds,
+  costUsd, why: `after ${MARKETING_FLOOR_ROUNDS_BACK_MAX} rounds back the `
+    + `guidelines are still refused: held for the operator${more}` });
+
+/** After the last round back, a guideline still refused is dropped from
+ * the set, in code, only if every point and sector stays covered at its
+ * minimum (the gates say so); else the run stays held. */
+function dropAtEnd(i: MarketingFloorGuidelinesIn, study: MarketingFloorStudy,
+  rounds: MarketingFloorRound[], back: FloorBack, cost: number):
+  MarketingFloorGuidelinesRun {
+  const last = rounds.at(-1) as MarketingFloorRound;
+  const gone = new Set(last.refused.map((v) => v.id));
+  const base = back.base as MarketingFloorDraft;
+  const draft = { general: base.general.filter((g) => !gone.has(g.id)),
+    sectors: base.sectors.map((s) => ({ sector: s.sector,
+      guidelines: s.guidelines.filter((g) => !gone.has(g.id)) }))
+      .filter((s) => s.guidelines.length > 0) };
+  const left = marketingFloorGuidelineProblems(draft, study.sites);
+  if (left.length > 0) {
+    return heldStill(rounds, cost, ` (dropping ${[...gone].join(", ")} `
+      + `leaves: ${left.slice(0, 3).join("; ")})`);
+  }
+  last.droppedAtEnd = last.refused.map((v) => ({ guideline: v.id,
+    why: v.why }));
+  return accept(i, study, draft, rounds,
+    MARKETING_FLOOR_ROUNDS_BACK_MAX, cost);
 }
 
 function accept(i: MarketingFloorGuidelinesIn, study: MarketingFloorStudy,
