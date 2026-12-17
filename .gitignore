@@ -63,3 +63,7 @@ lab/w-hx-d/raw-copy/
 # 4nx); sha256 list: lab/w-capture-fixes/shots.sha256.
 lab/w-capture-fixes/s/
 lab/w-capture-fixes/v/
+# HorizonX full study, part b: rival pictures, recordings and sounds go
+# to the private references repository (LEDGER 4mg, 4nx); only the
+# sha256 list is committed.
+lab/w-hx-b/shots/
