@@ -90,3 +90,23 @@ and the usual checks.
 Do not edit the index or any code: the lead and w-floor-gate link the
 files. Budget: no paid model calls; capture only. Branch:
 claude/w-floor-b.
+
+## Owner addition (LEDGER 4mi): the floor is the whole site
+
+The floor sites are a reference for the whole site, not only the
+pictures. Study, write the floor for, and judge on all of these:
+
+1. type (families, scale, rhythm);
+2. colour: the palette and how the colours are combined (ground,
+   text, accent, contrast);
+3. layout and grid, section order and spacing;
+4. navigation and menus: the desktop menu, the phone menu (how it
+   opens, what it holds), the footer, how a visitor gets to the
+   action;
+5. imagery and art;
+6. motion and animation: page load, scroll, hover, transitions, and
+   what still works with motion reduced;
+7. interaction: buttons, links, forms and their states;
+8. content clarity;
+9. speed (measured);
+10. the phone experience as a whole.

@@ -9,7 +9,8 @@
 import {
   marketingBrandKept, marketingBrandSourceProblems, MarketingCouncilRun,
   MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_PACK,
-  MARKETING_COUNCIL_MEMBERS_MIN, MARKETING_COUNCIL_PICKS,
+  MARKETING_COUNCIL_DRAFTS_MAX, MARKETING_COUNCIL_MEMBERS_MIN,
+  MARKETING_COUNCIL_PICKS,
   MARKETING_COUNCIL_TARGET_MS, MARKETING_COUNCIL_VENDORS_MIN,
   type MarketingBrandKept, type MarketingCouncilBench,
   type MarketingCouncilDistinct,
@@ -26,6 +27,7 @@ import { coreHolds } from "./council-core";
 import {
   DISTINCT_SYSTEM, distinctPrompt, judgeOf, readPairs,
 } from "./council-distinct";
+import { assignStatements } from "./council-assign";
 import { choose, draftProblems, tally } from "./council-gates";
 import {
   brainstormPrompt, COUNCIL_SYSTEM, coreId, draftPrompt, readBacks,
@@ -123,13 +125,25 @@ async function brainstorm(r: CouncilRun, i: MarketingCouncilInput,
 
 async function draft(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, w: Work) {
+  const sitting = r.members.filter((m) => r.seats.get(m.id)?.failures
+    .length === 0).map((m) => m.id);
+  let dealt: Map<string, string[]>;
+  try {
+    dealt = assignStatements(i, sitting, MARKETING_COUNCIL_DRAFTS_MAX,
+      r.rng);
+  } catch (e) {
+    return stop(e instanceof Error ? e.message : "no statements dealt");
+  }
   const got = await each(r, "draft", COUNCIL_SYSTEM,
-    (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true),
+    (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true,
+      dealt.get(m.id) ?? []),
     (_m, a) => readConcepts(a.text));
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
-      const why = draftProblems(c, i, kept);
+      const given = dealt.get(member.id)?.[n];
+      const why = [...draftProblems(c, i, kept), ...(c.statement === given
+        ? [] : [`${c.statement} is not the statement given (${given})`])];
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
         why: why.join("; ").slice(0, 600) });
       else w.drafts.push({ ...c, id, drafter: member.id });

@@ -91,3 +91,31 @@ The study files themselves (w-floor-a, w-floor-b), the council's
 statement assignment (w-council), the chart, Stripe, domain-connect.
 
 Budget: no cap (LEDGER 4md), metered. Branch: claude/w-floor-gate.
+
+## Owner addition (LEDGER 4mi): the floor is the whole site
+
+The floor sites are a reference for the whole site, not only the
+pictures. Study, write the floor for, and judge on all of these:
+
+1. type (families, scale, rhythm);
+2. colour: the palette and how the colours are combined (ground,
+   text, accent, contrast);
+3. layout and grid, section order and spacing;
+4. navigation and menus: the desktop menu, the phone menu (how it
+   opens, what it holds), the footer, how a visitor gets to the
+   action;
+5. imagery and art;
+6. motion and animation: page load, scroll, hover, transitions, and
+   what still works with motion reduced;
+7. interaction: buttons, links, forms and their states;
+8. content clarity;
+9. speed (measured);
+10. the phone experience as a whole.
+
+For the gate this means: the judge scores all ten points. Concept
+pictures are scored on the points a picture shows (1, 2, 3, 5, 8,
+and 4 where the menu is drawn); built pages on all ten, from live
+captures with a short film for 6 and 7 and the phone capture for 4
+and 10. The council's packet also passes the floor sites' notes on
+all ten points to the makers (concept, design and build steps), so
+the floor shapes the work before the judge sees it, not only after.
