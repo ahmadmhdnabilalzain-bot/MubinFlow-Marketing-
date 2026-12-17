@@ -814,20 +814,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
- },
- {
-  "id": "4nx",
-  "grade": "partial",
-  "unit": "w-references-repo",
-  "plan": [
-   "Held: 263 rival pictures in the private references repository.",
-   "Left: a pull and push tool that checks every file against its",
-   "hash, the gate and judge pulling from it, and a test (4nx)."
-  ],
-  "files": [
-   "tools/rival-pictures.test.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-17"
  }
 ]

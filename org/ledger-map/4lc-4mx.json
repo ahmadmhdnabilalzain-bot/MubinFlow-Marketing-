@@ -601,8 +601,11 @@
   {
     "id": "4nx",
     "class": "rule",
-    "grade": "partial",
-    "evidence": ["tools/rival-pictures.test.mjs"],
-    "fix": "w-references-repo: pull and push tool with hash checks"
+    "grade": "enforced",
+    "evidence": [
+      "tools/references.test.mjs",
+      "tools/rival-pictures.test.mjs",
+      "tools/media-proofs.test.mjs"
+    ]
   }
 ]

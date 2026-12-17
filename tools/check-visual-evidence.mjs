@@ -2,6 +2,7 @@
 // LEDGER 4ns: runs the visual evidence gate on the real repository.
 import fs from 'node:fs';
 import { checkVisual, unflaggedLooks } from './lib/visual-evidence.mjs';
+import { offDisk } from './lib/references.mjs';
 
 const load = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 /** Reference ids named by the direction papers (HorizonX, 4nl). */
@@ -60,5 +61,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     + `seen, ${a.ev.entries.length - seen} notSeen`);
   for (const p of problems) console.error(`  ${p}`);
   if (problems.length) process.exit(1);
-  console.log('visual evidence: ok');
+  const lists = [...new Set(offDisk('.').map((o) => o.list))];
+  if (lists.length) console.log('visual evidence: held pictures are off '
+    + `disk; to study them run: node tools/references.mjs pull ${
+      lists.join(' ')}`);
 }
