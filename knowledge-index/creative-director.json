@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"26a425975f",
+   "hash":"0257efca7b",
    "tags":[
    "frameworks","reads","playbooks","briefs","client","creative","review",
    "signing"
@@ -2404,7 +2404,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"0bcd8e18b7",
+   "hash":"3709849df9",
    "tags":[
    "notes","sign","changes","fail","files","brief","decline","order"
   ],"sections":[
@@ -2416,7 +2416,7 @@
    [104,2,"Who decides"],
    [116,2,"Choosing"],
    [128,2,"Quality gate"],
-   [134,2,"Pictures, films and sound: Gemini 4 Carbon judges"],
+   [134,2,"Pictures, films and sound: Gemini 4 Neon judges"],
    [155,2,"Output"],
    [159,2,"Failure modes"],
    [172,2,"Effort"]
@@ -2461,7 +2461,7 @@
   ]},
   {"file":
    "website-concept-pictures.md",
-   "hash":"3b95e54a02",
+   "hash":"b838e55276",
    "tags":[
    "concept","five","picture","client","never","approved","loop","chosen"
   ],"sections":[

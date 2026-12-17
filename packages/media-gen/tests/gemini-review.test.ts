@@ -1,5 +1,7 @@
-// The Gemini 4 Carbon review call against a scripted stand-in. No
+// The Gemini 4 Neon review call against a scripted stand-in. No
 // live call, no real key.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   GEMINI_REVIEW_MODEL, geminiReview, reviewMime,
@@ -14,7 +16,7 @@ const answer = (text: string, usage: object = { promptTokenCount: 1000,
   usageMetadata: usage });
 const body = (r: { body?: string }) => JSON.parse(r.body ?? "{}");
 
-describe("a review from Gemini 4 Carbon", () => {
+describe("a review from Gemini 4 Neon", () => {
   it("sends system, task and files through the relay with a User-Agent",
     async () => {
       const s = scripted(() => answer("Ranked: r2."));
@@ -37,13 +39,18 @@ describe("a review from Gemini 4 Carbon", () => {
       expect(r).toMatchObject({ ok: true, text: "Ranked: r2.",
         inputTokens: 1000, outputTokens: 200, thoughtTokens: 300 });
     });
-  it("prices input at 4 and output with thinking at 20 a million",
+  it("prices input at 3 and output with thinking at 15 a million",
     async () => {
       const s = scripted(() => answer("ok"));
       const r: any = await geminiReview({ http: s.http, key: "" },
         { system: "s", task: "t" });
-      expect(r.costUsd).toBeCloseTo(1000 * 4e-6 + 500 * 20e-6, 9);
+      expect(r.costUsd).toBeCloseTo(1000 * 3e-6 + 500 * 15e-6, 9);
     });
+  it("uses the model of org/runtime.json (4mk)", () => {
+    const j = JSON.parse(readFileSync(path.join(__dirname, "..", "..",
+      "..", "org", "runtime.json"), "utf8"));
+    expect(GEMINI_REVIEW_MODEL).toBe(j.models["creative-director"]);
+  });
   it("sends the key in one header when there is no relay", async () => {
     const s = scripted(() => answer("ok"));
     await geminiReview({ http: s.http, key: "K-1" },

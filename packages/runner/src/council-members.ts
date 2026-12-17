@@ -1,5 +1,5 @@
 // The council's seats (LEDGER 4ly, 4db): the creative director's seat
-// is Gemini 4 Carbon through the owner's relay, and two seats are
+// is Gemini 4 Neon through the owner's relay, and two seats are
 // Claude Sonnet on agents that read their packs. No cheap model sits;
 // `marketingCheckCouncilSeats` refuses a list that has one. Every
 // question and answer can be filed under `dir`.
