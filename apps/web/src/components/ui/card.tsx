@@ -25,7 +25,8 @@ export function PageHead({ eyebrow, title, lead, aside }: {
     <div className="min-w-0">
       {eyebrow ? <p className={"mb-2 flex items-center gap-1.5 text-sm "
         + "font-medium text-accent"}>{eyebrow}</p> : null}
-      <h1 className="display text-[2.25rem] sm:text-6xl">{title}</h1>
+      <h1 className="display text-[2.75rem] sm:text-6xl">{title}</h1>
+      <span aria-hidden className="ledge-ink mt-4 block" />
       {lead ? <p className="mt-2 max-w-xl text-ink-2 sm:text-lg">{lead}
       </p> : null}
     </div>

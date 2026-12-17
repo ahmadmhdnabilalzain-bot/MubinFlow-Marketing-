@@ -4,9 +4,7 @@ import { BarChart3, ListChecks, Receipt, Tags, Sparkles, ArrowRight,
 import Link from "next/link";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/ui/badge";
-import { Tile } from "../../components/client/tile";
 import { Backdrop } from "../../components/ui/art";
-import { Ring } from "../../components/client/ring";
 import { pieceUrl } from "../../components/client/piece-frame";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { asksOf } from "../../server/data/mine-ask";
@@ -39,79 +37,94 @@ export default async function ClientHome() {
   const cover = next && next.type === "piece" ? next.post.media
     .find((m) => !/\.(mp4|webm)$/i.test(m)) : undefined;
   return <div className="stagger grid gap-4 sm:gap-5">
-    <section className={"surface-deep grid items-center gap-8 p-6 "
-      + "sm:p-14 md:grid-cols-[1.2fr_1fr]"}>
+    <section className={"surface-deep grid gap-6 px-6 pt-8 sm:px-14 "
+      + "sm:pt-14 md:grid-cols-[1.1fr_1fr] md:items-end"}>
       <Backdrop />
-      <div>
+      <span aria-hidden className={"absolute inset-0 bg-gradient-to-t "
+        + "from-deep via-deep/60 to-deep/20"} />
+      <div className="pb-2 md:pb-14">
         <p className={"flex items-center gap-1.5 text-sm font-medium "
           + "text-deep-glow"}>
           <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-        <h1 className="display mt-3 text-[2.75rem] sm:text-7xl">
+        <h1 className="display mt-3 text-[3.75rem] sm:text-8xl">
           {t("title")}</h1>
-        <p className="mt-3 max-w-md text-deep-mute sm:text-xl">
-          {waiting + open === 0 ? t("clear") : t("lead")}</p>
-        <dl className="mt-7 flex flex-wrap gap-3">
-          <Link href="/client/waiting" data-testid="tile-waiting" className={
-            "press rounded-3xl bg-deep-ink/10 px-5 py-4 ring-1 "
-            + "ring-deep-ink/15 hover:bg-deep-ink/15"}>
-            <dd className="display text-5xl figure">{n(waiting)}</dd>
-            <dt className="text-sm text-deep-mute">{t("waiting")}</dt></Link>
-          <Link href="/client/questions" data-testid="tile-questions"
-            className={"press rounded-3xl bg-deep-ink/10 px-5 py-4 ring-1 "
-              + "ring-deep-ink/15 hover:bg-deep-ink/15"}>
-            <dd data-testid="questions-count"
-              className="display text-5xl figure">{n(open)}</dd>
-            <dt className="text-sm text-deep-mute">{t("questions")}</dt></Link>
-        </dl>
+        <Link href="/client/waiting" data-testid="tile-waiting"
+          className="mt-6 flex items-baseline gap-3">
+          <span className="display figure text-7xl text-deep-glow">
+            {n(waiting)}</span>
+          <span className="text-lg text-deep-mute">{t("waiting")}</span>
+        </Link>
         {waiting > 0 ? <Link href="/client/waiting" className={
-          "press mt-6 inline-flex min-h-11 items-center gap-2 rounded-2xl "
-          + "bg-deep-glow px-5 text-sm font-semibold text-deep "
-          + "shadow-lg shadow-deep/40"}>{t("reviewNow")}
-        <ArrowRight size={16} aria-hidden className="rtl:rotate-180" />
-        </Link> : null}
+          "press mt-6 flex min-h-14 items-center justify-center gap-2 "
+          + "rounded-2xl bg-deep-glow px-6 text-base font-semibold "
+          + "text-deep shadow-lg shadow-deep/40 sm:inline-flex"}>
+          {t("reviewNow")}
+          <ArrowRight size={18} aria-hidden className="rtl:rotate-180" />
+        </Link> : <p className="mt-6 max-w-md text-deep-mute">
+          {t("clear")}</p>}
+        <Link href="/client/questions" data-testid="tile-questions"
+          className={"mt-3 flex min-h-11 items-center gap-2 text-sm "
+            + "text-deep-mute underline decoration-deep-glow "
+            + "underline-offset-4"}>
+          <span data-testid="questions-count" className="figure font-semibold
+            text-deep-ink">{n(open)}</span>{t("questions")}</Link>
       </div>
-      {cover && next && next.type === "piece" ? <Link
-        href="/client/waiting" aria-label={t("nextUp")}
-        className={"group relative mx-auto block w-full "
-          + "max-w-[13rem] sm:max-w-[20rem]"}>
-        <span aria-hidden className={
-          "absolute inset-0 rotate-6 rounded-3xl bg-deep-ink/10 ring-1 "
-          + "ring-deep-ink/15"} />
-        <figure className={
-          "relative -rotate-3 overflow-hidden rounded-3xl bg-card "
-          + "text-ink shadow-2xl shadow-deep/40 transition duration-500 "
-          + "group-hover:-rotate-1 group-hover:scale-[1.02]"}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={pieceUrl(seat.client, cover)} alt=""
-            className="aspect-square w-full object-cover" />
-          <figcaption className="px-4 py-3 text-xs font-semibold">
-            {t("nextUp")}</figcaption>
-        </figure></Link> : null}
+      {/* The signature of the app: the client's next piece stands on a
+          ledge of Mark light. */}
+      <div className="relative mx-auto h-72 w-full max-w-sm sm:h-96">
+        <span aria-hidden className="ledge" />
+        {cover && next && next.type === "piece" ? <Link
+          href="/client/waiting" aria-label={t("nextUp")}
+          className={"group absolute inset-x-0 bottom-[3px] mx-auto "
+            + "block w-52 sm:w-64"}>
+          <figure className={
+            "-rotate-2 overflow-hidden rounded-3xl bg-card text-ink "
+            + "shadow-2xl shadow-deep transition duration-500 "
+            + "group-hover:-rotate-1 group-hover:-translate-y-1"}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={pieceUrl(seat.client, cover)} alt=""
+              className="aspect-[4/5] w-full object-cover" />
+            <figcaption className="px-4 py-3 text-xs font-semibold">
+              {t("nextUp")}</figcaption>
+          </figure></Link> : null}
+      </div>
     </section>
-    <div className="grid gap-4 sm:gap-5 md:grid-cols-6">
-      <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        className="md:col-span-2" badge={<Ring value={done} max={6}>
-          <span dir="ltr" className="figure">{n(done)}</span></Ring>}>
-        <p className="mt-3 text-sm text-ink-2">{n(done)} {t("ofSix")}</p>
-      </Tile>
-      <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}
-        className="md:col-span-4">
-        {fig.ok && fig.value.targets.length > 0
-          ? <ul className="mt-4 grid gap-2.5 text-sm">
+    {/* The ledger: the four doors as one dark strip of rows. */}
+    <nav aria-label={t("title")} className="surface-deep p-2 sm:p-3">
+      <ul className="divide-y divide-deep-ink/10">
+        {[{ href: "/client/setup", Icon: ListChecks, title: t("setup"),
+          below: null,
+          end: <span dir="ltr" className="display figure text-3xl
+            text-deep-glow">{n(done)}<span className="text-lg
+            text-deep-mute"> / {n(6)}</span></span> },
+        { href: "/client/figures", Icon: BarChart3, title: t("figures"),
+          end: null,
+          below: fig.ok ? <span className="flex flex-wrap gap-1.5">
             {fig.value.targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
-              return <li key={c.key}
-                className="flex items-center justify-between gap-2">
-                <span className="text-ink-2">{m && f.has(`measure.${m}`)
-                  ? f(`measure.${m}`) : c.measure}</span>
-                <Badge tone={TONE[c.standing]}>
-                  {f(`standing.${c.standing}`)}</Badge></li>;
-            })}</ul> : null}
-      </Tile>
-      <Tile href="/client/plan" Icon={Tags} title={t("plan")}
-        className="md:col-span-3" />
-      <Tile href="/client/orders" Icon={Receipt} title={t("orders")}
-        className="md:col-span-3" />
-    </div>
+              return <Badge key={c.key} tone={TONE[c.standing]}>
+                {m && f.has(`measure.${m}`) ? f(`measure.${m}`) : c.measure}
+                {" · "}{f(`standing.${c.standing}`)}</Badge>;
+            })}</span> : null },
+        { href: "/client/plan", Icon: Tags, title: t("plan"), end: null,
+          below: null },
+        { href: "/client/orders", Icon: Receipt, title: t("orders"),
+          end: null, below: null }].map((r) => <li key={r.href}>
+          <Link href={r.href} data-testid={`tile-${r.href.split("/").pop()}`}
+            className={"press flex min-h-16 items-center gap-4 rounded-2xl "
+              + "px-3 py-3 hover:bg-deep-ink/5 sm:px-4"}>
+            <span aria-hidden className={"grid size-11 shrink-0 "
+              + "place-items-center rounded-2xl bg-deep-ink/10 "
+              + "text-deep-glow"}><r.Icon size={20} strokeWidth={1.6} />
+            </span>
+            <span className="display flex-1 text-xl">{r.title}</span>
+            {r.end}
+            <ArrowRight aria-hidden size={18} className={"shrink-0 "
+              + "text-deep-mute rtl:rotate-180"} />
+          </Link>
+          {r.below ? <div className="-mt-1 px-3 pb-3 ps-[4.75rem] sm:px-4
+            sm:ps-[5rem]">{r.below}</div> : null}</li>)}
+      </ul>
+    </nav>
   </div>;
 }

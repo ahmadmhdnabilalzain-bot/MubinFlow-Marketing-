@@ -45,3 +45,22 @@ Judging total about USD 13.8 of 15; plan 390 NOT re-judged (a run costs
 about 2.7). Planted faults for the two new tests (app-brand.test.ts):
 teal literal in a client component, teal accent token in globals.css,
 header without the paper wordmark: each failed, removed, passed.
+
+## Round 3 (lead: aim at originality, aesthetics, usability; home 390)
+Signature idea: the client's next piece stands on a ledge of Mark light
+(hero), with a short Mark rule under every page title; the four doors
+became one dark ledger strip (fewer, larger elements); hero title 60 px
+on a phone, one 56 px primary action, the waiting count 72 px.
+Floor, home 390, same 9 references: iteration 1 (hero + ledge) 6.00;
+iteration 2 (ledger strip, seed 11) 5.83; before 5.67 (teal build 6.17).
+Verdicts: floor/home-en-light-phone.json (latest), v2-home-iter1.json.
+Still under 7 after two honest iterations: stopped as told. Originality
+stays 4 against 8 to 9, aesthetics 5.75 to 6 against 8.5 to 9.5, whatever
+the layout. Judging total about USD 19.3 of 25.
+What blocks: (a) the judge compares one tall phone screenshot of a
+signed-in app screen with the references' marketing pages (big hero
+pictures, product renders); an honest app screen has smaller type and
+less imagery by nature; (b) 31 live gaps (motion, interaction, speed,
+phone) are unfilled: tools/capture.mjs and visual-probe cannot sign in,
+so ours has no recording or probe; I did not invent figures; (c) scores
+move +-0.3 between seeds, so single runs cannot show small gains.

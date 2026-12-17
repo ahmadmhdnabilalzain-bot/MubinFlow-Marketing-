@@ -105,6 +105,18 @@ p { text-wrap: pretty; }
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-warn) 25%,
     transparent), inset 0 1px 0 var(--edge-top);
 }
+/* The ledge: a line of Mark light a piece (or a page title) stands on. */
+.ledge {
+  position: absolute; inset-inline: -2rem; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-deep-glow)
+    18%, var(--color-deep-glow) 82%, transparent);
+  box-shadow: 0 0 28px 6px color-mix(in oklab, var(--color-deep-glow) 45%,
+    transparent);
+}
+.ledge-ink {
+  height: 3px; width: 4.5rem; border-radius: 3px;
+  background: var(--color-deep-glow);
+}
 .edge-mark { position: relative; overflow: hidden; }
 .edge-mark::before {
   content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px;
