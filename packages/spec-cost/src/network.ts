@@ -12,6 +12,10 @@ export interface Output {
  * note on prices-fal.ts). No Higgsfield row states a 4K rate. */
 export const FOUR_K_MICROS_PER_S = 1_840_000;
 
+/** A story is always made at the story size, whatever network the
+ * month is set to (LEDGER 4nm). */
+export const STORY_NETWORK = "instagram.story-image";
+
 const UHD = { w: 3840, h: 2160 };
 
 /** The output for a delivery profile id such as `instagram.reel`. */

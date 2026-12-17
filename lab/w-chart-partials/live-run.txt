@@ -1,0 +1,64 @@
+[
+  {
+    "domain": "dubaiguide.com",
+    "receivedBy": "account-manager",
+    "next": "connect",
+    "provider": "GoDaddy",
+    "note": "GoDaddy gives an agent no way in that is limited to one domain: the guide is the route",
+    "route": {
+      "method": "manual-steps",
+      "agentActs": false,
+      "preparedBy": "web-developer"
+    },
+    "guide": {
+      "id": "godaddy",
+      "steps": 7,
+      "servedBy": "web-developer"
+    },
+    "preparedBy": "web-developer",
+    "path": {
+      "hostType": "cpanel",
+      "dns": {
+        "kind": "api",
+        "provider": "godaddy"
+      },
+      "asks": [
+        "an API token with an expiry; no owner login (cPanel) [secure-form]",
+        "a GoDaddy API key and secret for this domain's DNS [secure-form]"
+      ],
+      "notes": [
+        "GoDaddy may not offer the DNS API on this account; if it refuses, the DNS records are given to the client instead"
+      ]
+    }
+  },
+  {
+    "domain": "discord.com",
+    "receivedBy": "account-manager",
+    "next": "connect",
+    "provider": "Cloudflare",
+    "note": "OAuth is not built; the token is the simplest grant now",
+    "route": {
+      "method": "scoped-token",
+      "agentActs": true,
+      "url": "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%",
+      "preparedBy": "web-developer"
+    },
+    "guide": {
+      "id": "cloudflare",
+      "steps": 6,
+      "servedBy": "web-developer"
+    },
+    "preparedBy": "web-developer",
+    "path": {
+      "hostType": "cloudflare",
+      "dns": {
+        "kind": "api",
+        "provider": "cloudflare"
+      },
+      "asks": [
+        "an API token limited to the one zone (DNS edit) and the one Pages project, with an expiry (Cloudflare) [secure-form]"
+      ],
+      "notes": []
+    }
+  }
+]

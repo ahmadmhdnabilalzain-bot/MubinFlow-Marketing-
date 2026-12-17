@@ -21,34 +21,98 @@ export const GUIDE_TASJEEL: Guide = {
   root: { en: "(leave the box empty)", ar: "(اترك الخانة فارغة)" },
   nameServers: ["ns3.tasjeel.ae", "ns4.tasjeel.ae"],
   steps: [
-    { id: "sign-in", source: 0, screen: "Client area sign-in at "
-      + "my.tasjeel.ae",
-    text: { en: "Log in to your client area at my.tasjeel.ae.",
-      ar: "سجّل الدخول إلى منطقة العميل على my.tasjeel.ae." } },
-    { id: "pick-domain", source: 0, screen: "Domains > My Domains with "
-      + "the domain and its Manage button",
-    text: { en: "Click Domains, then My Domains, then click {domain}.",
-      ar: "اضغط «Domains» ثم «My Domains» ثم اضغط على {domain}." } },
-    { id: "open-dns", source: 0, screen: "The domain page with DNS "
-      + "Management in the left menu",
-    text: { en: "Click DNS Management in the menu on the left.",
-      ar: "اضغط «DNS Management» في القائمة اليسرى." } },
-    { id: "zone", source: 0, screen: "The 'Create DNS zone?' question "
-      + "with the Yes, Create button",
-    text: { en: "If it asks whether to create DNS for the domain, click "
-      + "Yes, Create. Until you do, no record can work.",
-    ar: "إذا سألك النظام عن إنشاء DNS للنطاق فاضغط «Yes, Create». "
-      + "ولا يعمل أي سجل قبل ذلك." } },
-    { id: "add-record", each: true, source: 0, screen: "DNS Management "
-      + "with the empty row at the bottom filled in",
-    text: { en: "In the empty row at the bottom: Name: {name}. Type: "
-      + "{type}. Value: {value}.",
-    ar: "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: {type}. "
-      + "«Value»: {value}." } },
-    { id: "save", source: 0, screen: "DNS Management with the Save "
-      + "Changes button",
-    text: { en: "Click Save Changes.", ar: "اضغط «Save Changes»." } },
-    tell,
+    { id: "intro", source: 0,
+      screen: "None needed (text only)",
+      text: { en: "You will add records to your domain. Each record is one "
+                + "line in your domain's address list. The pictures show "
+                + "example values. Yours will differ.",
+        ar: "ستضيف سجلات إلى نطاقك. كل سجل يعني سطرًا واحدًا في قائمة "
+            + "عناوين نطاقك. تعرض الصور قيمًا للمثال فقط. قد تختلف قيمك "
+            + "عنها." } },
+    { id: "sign-in", source: 0,
+      pic: { screen: "tasjeel.sign-in", mark: "title" },
+      screen: "The client login page",
+      text: { en: "Open the page my.tasjeel.ae. You will see \"Secure "
+                + "Client Login\".",
+        ar: "افتح الصفحة my.tasjeel.ae. سترى «Secure Client Login»." } },
+    { id: "log-in", source: 0,
+      pic: { screen: "tasjeel.sign-in", mark: "login" },
+      screen: "The Login button",
+      text: { en: "Log in to your Tasjeel account. You will see your "
+                + "client dashboard.",
+        ar: "سجّل الدخول إلى حسابك في تسجيل. سترى لوحة حسابك." } },
+    { id: "domains-menu", source: 0,
+      screen: "None needed (text only)",
+      text: { en: "In the menu, click \"Domains\". A short list opens.",
+        ar: "في القائمة، اضغط «Domains». ستظهر قائمة قصيرة." } },
+    { id: "my-domains", source: 0,
+      screen: "None needed (text only)",
+      text: { en: "Click \"My Domains\". You will see your domain in a list.",
+        ar: "اضغط «My Domains». سترى نطاقك في قائمة." } },
+    { id: "pick-domain", source: 0,
+      pic: { screen: "tasjeel.pick-domain", mark: "manage" },
+      screen: "One row of My Domains with its Manage button",
+      text: { en: "Find {domain} in the list. Click the \"Manage\" button on "
+                + "its row.",
+        ar: "ابحث عن {domain} في القائمة. اضغط الزر «Manage» في صفه." } },
+    { id: "open-dns", source: 0,
+      pic: { screen: "tasjeel.open-dns", mark: "dns-mgmt" },
+      screen: "The left menu with DNS Management",
+      text: { en: "In the menu on the left, click \"DNS Management\". You "
+                + "will see a page called \"DNS Manager\".",
+        ar: "في القائمة اليسرى، اضغط «DNS Management». سترى صفحة باسم "
+            + "«DNS Manager»." } },
+    { id: "zone", source: 0,
+      screen: "None needed (text only)",
+      text: { en: "Does it ask \"Create DNS zone?\" If yes, click \"Yes, "
+                + "Create\". Without it, no record can work.",
+        ar: "هل تسأل الصفحة «Create DNS zone?»؟ إن كان كذلك فاضغط «Yes, "
+            + "Create». وبدونه لا يعمل أي سجل." } },
+    { id: "add-more", source: 0, each: true, after: true,
+      screen: "None needed (text only)",
+      text: { en: "Click \"+ Add More\". A new empty row appears at the "
+                + "bottom.",
+        ar: "اضغط «+ Add More». سيظهر صف فارغ جديد في الأسفل." } },
+    { id: "host", source: 0, each: true,
+      pic: { screen: "tasjeel.add-record", mark: "host" },
+      screen: "The Host Name box",
+      text: { en: "In the box \"Host Name\", type {name}. You will see it "
+                + "before the domain name.",
+        ar: "في الخانة «Host Name»، اكتب {name}. سترى الاسم قبل اسم "
+            + "النطاق." },
+      rootText: { en: "Leave the box \"Host Name\" empty. Your domain name "
+                    + "shows right after the box.",
+        ar: "اترك الخانة «Host Name» فارغة. يظهر اسم نطاقك بعد الخانة "
+            + "مباشرة." } },
+    { id: "type", source: 0, each: true,
+      pic: { screen: "tasjeel.add-record", mark: "type" },
+      screen: "The Type box",
+      text: { en: "In the box \"Type\", choose {type}. You will see {type} "
+                + "in that box. The picture is only an example.",
+        ar: "في الخانة «Type»، اختر {type}. سترى {type} في هذه الخانة. "
+            + "الصورة مثال فقط." } },
+    { id: "value", source: 0, each: true,
+      pic: { screen: "tasjeel.add-record", mark: "value" },
+      screen: "The Address/Value box",
+      text: { en: "In the box \"Address/Value:\", type {value}. You will see "
+                + "it in that box. The picture is only an example.",
+        ar: "في الخانة «Address/Value:»، اكتب {value}. سترى القيمة في "
+            + "هذه الخانة. الصورة مثال فقط." } },
+    { id: "save", source: 0,
+      pic: { screen: "tasjeel.save", mark: "save" },
+      screen: "The Save Changes button under the new rows",
+      text: { en: "Click \"Save Changes\" under your new rows. Do not use "
+                + "\"Reset DNS Zone!\" or \"Delete DNS Zone!\". Your new "
+                + "records appear in the list.",
+        ar: "اضغط «Save Changes» تحت صفوفك الجديدة. لا تستخدم «Reset DNS "
+            + "Zone!» ولا «Delete DNS Zone!». ستظهر سجلاتك الجديدة في "
+            + "القائمة." } },
+    { id: "tell-us", source: 0,
+      screen: "None needed (text only)",
+      text: { en: "In the chat where you opened this guide, tell us you "
+                + "have saved. We will then check your site.",
+        ar: "أخبرنا في المحادثة التي فتحت منها هذا الدليل أنك حفظت "
+            + "السجلات. سنتحقق بعدها من موقعك." } },
   ],
 };
 

@@ -3,8 +3,10 @@ import { describe, expect, it } from "vitest";
 import { getProfile } from "@payroll/marketing-delivery-profiles";
 import { localOcr, makePiece, ocrReady } from "../src";
 import { probe } from "../src/ff";
+import { recordedRefs } from "../src/recorded-gate";
 import { readBand } from "../src/readback";
-import { CAROUSEL, PICTURE, refs, seams, sheetOf, work } from "./kit";
+import { CAROUSEL, PICTURE, refs, seams, sheetOf, STORY, work }
+  from "./kit";
 
 const NET = "instagram.carousel-item";
 
@@ -48,4 +50,24 @@ describe("carousel and picture", () => {
       expect(got.join(" ").toLowerCase()).toContain("shop");
     }
   });
+});
+
+describe("a story (4nm)", () => {
+  it("is made as three 9:16 frames and gated on the pictures' bar",
+    async () => {
+      const dir = work("story");
+      const net = "instagram.story-image";
+      const s = { ...seams(STORY), ...(ocrReady()
+        ? { ocr: localOcr } : {}) };
+      const r = await makePiece(STORY, sheetOf(STORY, net),
+        refs(STORY, dir, { network: net,
+          comparison: recordedRefs("picture", 1080, 1920) }, 1080, 1920), s);
+      if (!r.ok) throw new Error(`${r.stage}: ${r.reason} ${r.fixes}`);
+      expect(r.files).toHaveLength(3);
+      for (const f of r.files) {
+        const p = await probe(f);
+        expect([p.width, p.height]).toEqual([1080, 1920]);
+      }
+      expect(r.gate.kind).toBe("story");
+    });
 });

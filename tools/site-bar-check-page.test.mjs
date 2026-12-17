@@ -194,3 +194,23 @@ it('4jg: cursor none and a follower dot are found', async () => {
   const c = await scanned(scanCursor);
   assert.deepEqual([c.hidden, c.followers], [0, 1]);
 });
+
+// 4el, 4iq: the gate reads what a real run returns, so a run must hold
+// every required check; a plain page that breaks the bar is stopped.
+it('a real run holds every required check and a bad page is stopped',
+  async () => {
+    const { runBar, REQUIRED_CHECKS, siteCheckProblems, buildGateProblems }
+      = await import('../packages/site-check/src/bar/index.mjs');
+    const html = '<body style="margin:0;background:#000;color:#fff">'
+      + '<h1>Hello</h1><p style="font-size:8px">tiny</p></body>';
+    const url = `data:text/html,${encodeURIComponent(html)}`;
+    const { results } = await runBar(browser, { url, widths: [1440, 375] });
+    const ids = new Set(results.map((r) => r.id));
+    for (const id of REQUIRED_CHECKS) assert.ok(ids.has(id), id);
+    const problems = siteCheckProblems(results);
+    assert.ok(problems.length > 0, 'a black page with 8px text is stopped');
+    assert.ok(problems.some((p) => /fails "font sizes"|fails "pure/.test(p)),
+      problems.join(' | '));
+    assert.ok(buildGateProblems({ results, cold: undefined }).length
+      > problems.length, 'the build gate adds the cold review problems');
+  });

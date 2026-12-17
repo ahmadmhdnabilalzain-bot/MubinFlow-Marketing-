@@ -1,0 +1,617 @@
+{
+ "note": [
+  "One row per capability any of the nine rivals offers or",
+  "shows (LEDGER 4nk). A row with a rival and no pack or",
+  "code must carry a gap entry."
+ ],
+ "ledger": "4nk",
+ "rows": [
+  {
+   "id": "logo-vector-files",
+   "capability": "Logo as SVG, EPS and PDF vector files",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/file-matrix.ts",
+    "packages/brand-kit/src/eps.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "logo-raster-files",
+   "capability": "Logo as PNG, JPG and WebP, transparent too",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/file-matrix.ts",
+    "packages/brand-kit/src/raster.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "logo-variants",
+   "capability": "Colour, one-colour, reversed and black versions",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/types.ts",
+    "packages/brand-kit/src/lockups.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "logo-options",
+   "visual": true,
+   "capability": "Several logo options from a name and sector",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [
+    "skills/logo-designer"
+   ],
+   "code": [
+    "packages/vector-kit/src/wordmark.ts"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "logo-hand-crafted",
+   "visual": true,
+   "capability": "Hand-crafted original concepts",
+   "rivals": [
+    "brandmark.io",
+    "skyne.com",
+    "marrow.red",
+    "vowels.ae",
+    "aimstyle.com"
+   ],
+   "packs": [
+    "skills/logo-designer"
+   ],
+   "code": [
+    "packages/vector-kit/src/index.ts"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "logo-live-editor",
+   "visual": true,
+   "capability": [
+    "Self-serve editor: change colour, font, layout and see",
+    "it at once"
+   ],
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [],
+   "gap": {
+    "reason": [
+     "No browser editor exists in this repo; the logo is",
+     "changed by changing the signed identity and rebuilding."
+    ],
+    "unit": [
+     "platform logo-editor screen (MubinFlow platform module,",
+     "not a marketing pack)"
+    ]
+   }
+  },
+  {
+   "id": "logo-revisions",
+   "capability": "Unlimited changes after purchase",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/kit.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "brand-guide",
+   "capability": "Brand guideline with logo rules, colours, type",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "vowels.ae",
+    "skyne.com",
+    "marrow.red"
+   ],
+   "packs": [
+    "skills/graphic-designer",
+    "skills/logo-designer"
+   ],
+   "code": [
+    "packages/brand-kit/src/guide.ts",
+    "packages/brand-kit/src/design-md.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "colour-type-files",
+   "capability": "Colour and type specification files",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/tokens.ts",
+    "packages/brand-kit/src/colour.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "business-card-print",
+   "visual": true,
+   "capability": "Print business card, front and back",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com",
+    "vowels.ae"
+   ],
+   "packs": [
+    "skills/business-kit-designer"
+   ],
+   "code": [
+    "packages/business-kit/src/takumi-cards.ts",
+    "packages/business-kit/src/print.ts"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "stationery",
+   "capability": "Letterhead, invoice and forms",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "vowels.ae"
+   ],
+   "packs": [
+    "skills/business-kit-designer"
+   ],
+   "code": [
+    "packages/business-kit/src/forms.ts",
+    "packages/business-kit/src/docx-out.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "company-profile",
+   "capability": "Company profile or presentation",
+   "rivals": [
+    "brandmark.io",
+    "vowels.ae",
+    "marrow.red"
+   ],
+   "packs": [
+    "skills/business-kit-designer"
+   ],
+   "code": [
+    "packages/business-kit/src/profile-pdf.ts",
+    "packages/business-kit/src/pptx-out.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "social-avatars",
+   "capability": "Profile pictures for social networks",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/social.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "social-covers",
+   "capability": "Cover and header banners, sized per network",
+   "rivals": [
+    "looka.com",
+    "brandcrowd.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/covers.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "social-post-templates",
+   "visual": true,
+   "capability": "Branded social post templates",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com"
+   ],
+   "packs": [
+    "skills/graphic-designer",
+    "skills/social-media-manager"
+   ],
+   "code": [
+    "packages/piece-make/src/index.ts"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "email-signature",
+   "capability": "Branded email signature",
+   "rivals": [
+    "looka.com",
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/business-kit/src/signature.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "mockups",
+   "visual": true,
+   "capability": "Mock-up scenes: logo on card, sign, shirt, bag",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "brandcrowd.com",
+    "skyne.com",
+    "marrow.red",
+    "vowels.ae",
+    "aimstyle.com"
+   ],
+   "packs": [
+    "skills/logo-designer"
+   ],
+   "code": [],
+   "gap": {
+    "reason": [
+     "Our pack teaches how to stage a mock-up and the kit",
+     "writes real print files, but no code renders a scene.",
+     "Scenes need a 3D or photo-composite step."
+    ],
+    "unit": [
+     "w-mockups (renders through lab/cap-blender; scene count",
+     "within the job's image cap)"
+    ]
+   }
+  },
+  {
+   "id": "website-page",
+   "visual": true,
+   "capability": "One-page website with the brand applied",
+   "rivals": [
+    "looka.com",
+    "brandmark.io",
+    "vowels.ae"
+   ],
+   "packs": [
+    "skills/web-developer"
+   ],
+   "code": [
+    "packages/site-workspace/src"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "packaging",
+   "visual": true,
+   "capability": "Packaging and label design",
+   "rivals": [
+    "vowels.ae",
+    "marrow.red",
+    "skyne.com"
+   ],
+   "packs": [
+    "skills/business-kit-designer",
+    "skills/graphic-designer"
+   ],
+   "code": [],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "brand-strategy-naming",
+   "capability": "Strategy, positioning, naming, rebrand",
+   "rivals": [
+    "skyne.com",
+    "marrow.red",
+    "vowels.ae",
+    "aimstyle.com"
+   ],
+   "packs": [
+    "skills/marketing-strategist",
+    "skills/creative-director",
+    "skills/logo-designer"
+   ],
+   "code": [],
+   "gap": null
+  },
+  {
+   "id": "digital-card-page",
+   "visual": true,
+   "capability": "Shareable digital business card page",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [
+    "skills/business-kit-designer"
+   ],
+   "code": [
+    "packages/business-kit/src/card-page.ts"
+   ],
+   "gap": {
+    "reason": [
+     "No side-by-side picture of ours against the rivals' has been",
+     "reviewed by the lead yet (LEDGER 4ns)."
+    ],
+    "unit": [
+     "lead: pair ours with the pictures in org/visual-evidence.json,",
+     "then set visualEvidence on this row and remove this gap"
+    ]
+   }
+  },
+  {
+   "id": "qr-share",
+   "capability": "Share the card by QR code",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/business-kit/src/qr.ts",
+    "packages/business-kit/src/card-page.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "contact-share-vcard",
+   "capability": "Save to phone as a contact (vCard)",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/business-kit/src/vcard.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "nfc-tap",
+   "capability": "Share by NFC tap",
+   "rivals": [
+    "hihello.com",
+    "blinq.me"
+   ],
+   "packs": [],
+   "code": [
+    "packages/business-kit/src/card-page.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "virtual-background",
+   "capability": "Branded video-call background",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/covers.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "team-brand-control",
+   "capability": [
+    "One brand, every person's card and signature rebuilt",
+    "from one source"
+   ],
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/business-kit/src/kit.ts",
+    "packages/business-kit/src/gate.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "crm-sync",
+   "capability": "Send contacts and leads to the client's CRM",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [
+    "packages/connect-crm/src/lead.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "wallet-pass",
+   "capability": "Apple and Google Wallet pass",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [],
+   "gap": {
+    "reason": [
+     "A pass must be signed with the client's Apple Pass Type",
+     "ID certificate and a Google Wallet issuer account. We",
+     "hold neither and may not open accounts or spend."
+    ],
+    "unit": "w-wallet-pass, after the owner approves the accounts"
+   }
+  },
+  {
+   "id": "card-scan-capture",
+   "capability": "Scan a paper card or badge into a contact",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [],
+   "gap": {
+    "reason": [
+     "Needs a vision step on a photo of a real person's card,",
+     "and a basis to hold their data."
+    ],
+    "unit": [
+     "w-card-scan (vision package plus the lead-basis rule in",
+     "connect-crm)"
+    ]
+   }
+  },
+  {
+   "id": "card-analytics",
+   "capability": "Views, taps and leads per card",
+   "rivals": [
+    "blinq.me",
+    "hihello.com"
+   ],
+   "packs": [],
+   "code": [],
+   "gap": {
+    "reason": [
+     "The pages we write carry no tracker by design; counts",
+     "need a hosted service and a stated basis."
+    ],
+    "unit": "hosted card service (platform module)"
+   }
+  },
+  {
+   "id": "contact-enrichment",
+   "capability": "Fill a contact from live data sources",
+   "rivals": [
+    "blinq.me"
+   ],
+   "packs": [],
+   "code": [],
+   "gap": {
+    "reason": [
+     "Pays data providers and looks up named people; the owner",
+     "decides spend and contact."
+    ],
+    "unit": "owner decision, then w-enrich"
+   }
+  },
+  {
+   "id": "arabic-bilingual-identity",
+   "capability": [
+    "Arabic and English identity built natively, right to",
+    "left, joined"
+   ],
+   "rivals": [],
+   "packs": [
+    "skills/logo-designer",
+    "skills/business-kit-designer"
+   ],
+   "code": [
+    "packages/brand-kit/src/arcs.ts",
+    "packages/business-kit/src/kashida.ts"
+   ],
+   "gap": null
+  },
+  {
+   "id": "print-ready-files",
+   "capability": "CMYK, bleed, trim marks, spot colour",
+   "rivals": [],
+   "packs": [],
+   "code": [
+    "packages/brand-kit/src/print-vector.ts",
+    "packages/business-kit/src/takumi-print.ts"
+   ],
+   "gap": null
+  }
+ ]
+}

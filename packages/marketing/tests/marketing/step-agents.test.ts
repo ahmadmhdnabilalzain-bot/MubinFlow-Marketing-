@@ -14,7 +14,8 @@ const roster = (JSON.parse(readFileSync(new URL(
 const WANT: Record<MarketingStepAgentId, string> = {
   "sign-up": "account-manager", payment: "account-manager",
   "hosting-answer": "account-manager", connection: "web-developer",
-  guide: "web-developer", "dns-change": "web-developer" };
+  guide: "web-developer", "dns-change": "web-developer",
+  "grant-close": "web-developer" };
 
 describe("which agent is on each client step", () => {
   it.each(Object.entries(WANT))("%s is the %s", (step, agent) => {

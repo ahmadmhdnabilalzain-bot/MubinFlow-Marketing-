@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "tasjeel",
  "textHash": [
-  "6e0cfe2f57bb5c12e9919c62309e6d369c0b7713a74ec57ab824",
-  "e990e795d66b"
+  "b3cbeb3371ce0c0d03ffd2dc14e01356acce9af2b58454ae881b",
+  "af7010893959"
  ],
  "lines": [
   {
@@ -17,68 +17,158 @@
    "en": "(leave the box empty)"
   },
   {
+   "id": "tasjeel.intro",
+   "ar": [
+    "ستضيف سجلات إلى نطاقك. كل سجل يعني سطرًا واحدًا في ",
+    "قائمة عناوين نطاقك. تعرض الصور قيمًا للمثال فقط. قد ",
+    "تختلف قيمك عنها."
+   ],
+   "en": [
+    "You will add records to your domain. Each record is ",
+    "one line in your domain's address list. The ",
+    "pictures show example values. Yours will differ."
+   ]
+  },
+  {
    "id": "tasjeel.sign-in",
-   "ar": "سجّل الدخول إلى منطقة العميل على my.tasjeel.ae.",
-   "en": "Log in to your client area at my.tasjeel.ae."
+   "ar": [
+    "افتح الصفحة my.tasjeel.ae. سترى «Secure Client ",
+    "Login»."
+   ],
+   "en": [
+    "Open the page my.tasjeel.ae. You will see \"Secure ",
+    "Client Login\"."
+   ]
+  },
+  {
+   "id": "tasjeel.log-in",
+   "ar": "سجّل الدخول إلى حسابك في تسجيل. سترى لوحة حسابك.",
+   "en": [
+    "Log in to your Tasjeel account. You will see your ",
+    "client dashboard."
+   ]
+  },
+  {
+   "id": "tasjeel.domains-menu",
+   "ar": "في القائمة، اضغط «Domains». ستظهر قائمة قصيرة.",
+   "en": "In the menu, click \"Domains\". A short list opens."
+  },
+  {
+   "id": "tasjeel.my-domains",
+   "ar": "اضغط «My Domains». سترى نطاقك في قائمة.",
+   "en": [
+    "Click \"My Domains\". You will see your domain in a ",
+    "list."
+   ]
   },
   {
    "id": "tasjeel.pick-domain",
-   "ar": "اضغط «Domains» ثم «My Domains» ثم اضغط على {domain}.",
-   "en": "Click Domains, then My Domains, then click {domain}."
+   "ar": [
+    "ابحث عن {domain} في القائمة. اضغط الزر «Manage» في ",
+    "صفه."
+   ],
+   "en": [
+    "Find {domain} in the list. Click the \"Manage\" ",
+    "button on its row."
+   ]
   },
   {
    "id": "tasjeel.open-dns",
-   "ar": "اضغط «DNS Management» في القائمة اليسرى.",
-   "en": "Click DNS Management in the menu on the left."
+   "ar": [
+    "في القائمة اليسرى، اضغط «DNS Management». سترى صفحة ",
+    "باسم «DNS Manager»."
+   ],
+   "en": [
+    "In the menu on the left, click \"DNS Management\". ",
+    "You will see a page called \"DNS Manager\"."
+   ]
   },
   {
    "id": "tasjeel.zone",
    "ar": [
-    "إذا سألك النظام عن إنشاء DNS للنطاق فاضغط «Yes, ",
-    "Create». ولا يعمل أي سجل قبل ذلك."
+    "هل تسأل الصفحة «Create DNS zone?»؟ إن كان كذلك ",
+    "فاضغط «Yes, Create». وبدونه لا يعمل أي سجل."
    ],
    "en": [
-    "If it asks whether to create DNS for the domain, ",
-    "click Yes, Create. Until you do, no record can work."
+    "Does it ask \"Create DNS zone?\" If yes, click \"Yes, ",
+    "Create\". Without it, no record can work."
    ]
   },
   {
-   "id": "tasjeel.add-record",
+   "id": "tasjeel.add-more",
+   "ar": "اضغط «+ Add More». سيظهر صف فارغ جديد في الأسفل.",
+   "en": [
+    "Click \"+ Add More\". A new empty row appears at the ",
+    "bottom."
+   ]
+  },
+  {
+   "id": "tasjeel.host",
    "ar": [
-    "في الصف الفارغ أسفل الصفحة: «Name»: {name}. «Type»: ",
-    "{type}. «Value»: {value}."
+    "في الخانة «Host Name»، اكتب {name}. سترى الاسم قبل ",
+    "اسم النطاق."
    ],
    "en": [
-    "In the empty row at the bottom: Name: {name}. Type: ",
-    "{type}. Value: {value}."
+    "In the box \"Host Name\", type {name}. You will see ",
+    "it before the domain name."
+   ]
+  },
+  {
+   "id": "tasjeel.type",
+   "ar": [
+    "في الخانة «Type»، اختر {type}. سترى {type} في هذه ",
+    "الخانة. الصورة مثال فقط."
+   ],
+   "en": [
+    "In the box \"Type\", choose {type}. You will see ",
+    "{type} in that box. The picture is only an example."
+   ]
+  },
+  {
+   "id": "tasjeel.value",
+   "ar": [
+    "في الخانة «Address/Value:»، اكتب {value}. سترى ",
+    "القيمة في هذه الخانة. الصورة مثال فقط."
+   ],
+   "en": [
+    "In the box \"Address/Value:\", type {value}. You will ",
+    "see it in that box. The picture is only an example."
    ]
   },
   {
    "id": "tasjeel.save",
-   "ar": "اضغط «Save Changes».",
-   "en": "Click Save Changes."
+   "ar": [
+    "اضغط «Save Changes» تحت صفوفك الجديدة. لا تستخدم ",
+    "«Reset DNS Zone!» ولا «Delete DNS Zone!». ستظهر ",
+    "سجلاتك الجديدة في القائمة."
+   ],
+   "en": [
+    "Click \"Save Changes\" under your new rows. Do not ",
+    "use \"Reset DNS Zone!\" or \"Delete DNS Zone!\". Your ",
+    "new records appear in the list."
+   ]
   },
   {
    "id": "tasjeel.tell-us",
    "ar": [
-    "تعمل التغييرات عادةً خلال ساعتين تقريبًا. أخبرنا في ",
-    "المحادثة عند حفظ السجلات."
+    "أخبرنا في المحادثة التي فتحت منها هذا الدليل أنك ",
+    "حفظت السجلات. سنتحقق بعدها من موقعك."
    ],
    "en": [
-    "Changes usually work within a couple of hours. Tell ",
-    "us in the chat when you have saved."
+    "In the chat where you opened this guide, tell us ",
+    "you have saved. We will then check your site."
    ]
   }
  ],
  "known": "تسجيل",
- "date": "2026-12-17T02:46:25.375Z",
+ "date": "2026-12-17T13:20:50.340Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "6e0cfe2f57bb5c12e9919c62309e6d369c0b7713a74ec57ab824",
-    "e990e795d66b"
+    "b3cbeb3371ce0c0d03ffd2dc14e01356acce9af2b58454ae881b",
+    "af7010893959"
    ],
    "engineFaults": [],
    "tools": [
@@ -101,7 +191,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T02:46:18.405Z"
+     "at": "2026-12-17T13:20:28.967Z"
     },
     {
      "role": "second",
@@ -110,7 +200,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T02:46:25.375Z"
+     "at": "2026-12-17T13:20:50.340Z"
     }
    ]
   }

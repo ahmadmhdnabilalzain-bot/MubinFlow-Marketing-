@@ -1,0 +1,19 @@
+run: node tools/site-bar-check.mjs http://127.0.0.1:8765/ --json (2026-12-17)
+voids: FAIL
+font sizes: PASS
+type ratio: INFO
+overflow: PASS
+states: PASS
+covered controls: PASS
+placeholders: PASS
+first frame: PASS
+timing: INFO
+canvas: FAIL
+static fallback: PASS
+pure black or white: PASS
+preloader: PASS
+cursor: PASS
+siteCheckProblems: [
+ "site_check fails \"voids\": largest empty 92.2% at 375px, scroll y=0 (limit 33.3%)",
+ "site_check fails \"canvas\": 0 large canvas(es), 0 WebGL; a brand page needs a WebGL scene (4in)"
+]

@@ -1,0 +1,224 @@
+[
+ {
+  "file": "cloudflare.add-record--name.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00027155000000000007,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.add-record--proxy.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00025357000000000005,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.add-record--save.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00028305,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.add-record--type.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00026755,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.add-record--value.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00028355000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.add-record.png",
+  "answer": "DOMAINS: yourdomain.ae (a placeholder in the text \"yourdomain.ae points to your value.\")\nDATES: none",
+  "costUsd": 0.00029603,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.check-list--columns.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.0009642,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.check-list--list.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00031404,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.check-list.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00030502000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.open-dns--add.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.000281,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.open-dns--title.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.000335,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "cloudflare.open-dns.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00028348,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.add-record--name.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00028528000000000006,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.add-record--save.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00034178,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.add-record--type.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00035978000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.add-record--value.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00026828,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.add-record.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00025826,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.open-dns--dns-tab.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00029023000000000005,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.open-dns--subtab.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00027321,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.open-dns.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00029767000000000004,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.pick-domain--title.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00027250000000000006,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.pick-domain.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00027548000000000004,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.sign-in--title.png",
+  "answer": "DOMAINS: none.\nDATES: none.",
+  "costUsd": 0.00028609,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "godaddy.sign-in.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00029307000000000004,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.add-record--host.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00031625,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.add-record--type.png",
+  "answer": "DOMAINS: yourdomain.ae (shown as a placeholder suffix, \".yourdomain.ae.\")\nDATES: none",
+  "costUsd": 0.00033625,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.add-record--value.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00031575000000000006,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.add-record.png",
+  "answer": "DOMAINS: yourdomain.ae (shown as a placeholder suffix after the Host Name field)\nDATES: none",
+  "costUsd": 0.00036023,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.open-dns--dns-mgmt.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00029384,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.open-dns.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00029926000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.pick-domain--manage.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00031826,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.pick-domain.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00028973000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.save--save.png",
+  "answer": "DOMAINS: yourdomain.ae\nDATES: none",
+  "costUsd": 0.00031579000000000004,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.save.png",
+  "answer": "DOMAINS: yourdomain.ae (shown as a placeholder, as .yourdomain.ae.)\nDATES: none",
+  "costUsd": 0.00036027000000000005,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.sign-in--login.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00026262000000000003,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.sign-in--title.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.00029762000000000007,
+  "model": "claude-haiku-5-5"
+ },
+ {
+  "file": "tasjeel.sign-in.png",
+  "answer": "DOMAINS: none\nDATES: none",
+  "costUsd": 0.0002461,
+  "model": "claude-haiku-5-5"
+ }
+]

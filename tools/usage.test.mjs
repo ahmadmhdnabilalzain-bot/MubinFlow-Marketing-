@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
-  gatedFetch, readUsage, spentUsd, UsageRefusal, withUsage, writeCap,
+  gatedFetch, readUsage, readUsageRaw, spentUsd, UsageRefusal, withUsage,
+  writeCap,
 } from "./lib/usage.mjs";
 
 const URL_G = "https://mf-gemini-relay.mubinflow.workers.dev/"
@@ -148,3 +149,50 @@ test("cached prompt tokens are priced at the cached row (4ly)", async () => {
   // 400 x 4 + 600 x 0.2 + 100 x 20 micros, rounded up
   assert.equal(l.costUsd, 0.003720);
 });
+
+// LEDGER 4md, 4mm: every paid call is metered, and logged before it
+// is sent. No cap is set by this code; the lead writes the job's cap.
+test("4md: a paid call is on file, as pending, before it is sent",
+  async () => {
+    let seen;
+    globalThis.fetch = async () => {
+      seen = readUsageRaw(dir);
+      return new Response("{}", { status: 200 });
+    };
+    await as(call);
+    assert.equal(seen.length, 1);
+    assert.equal(seen[0].outcome, "pending");
+    assert.equal(typeof seen[0].estimateUsd, "number");
+    assert.equal(readUsageRaw(dir).length, 2);
+  });
+
+test("4md: every paid call that is sent leaves a line, whatever its "
+  + "answer", async () => {
+  for (const status of [200, 404, 500]) {
+    globalThis.fetch = async () => new Response("{}", { status });
+    await as(call);
+  }
+  globalThis.fetch = async () => { throw new Error("socket timed out"); };
+  await assert.rejects(as(call), /timed out/);
+  const lines = readUsage(dir);
+  assert.equal(lines.length, 4);
+  assert.ok(lines.every((l) => l.provider === "google" && l.callId));
+  assert.equal(lines[3].outcome, "timeout");
+});
+
+// LEDGER 4li: the five pictures of our own site: a 3 USD cap, and a
+// call that would take the job past it is refused and not sent.
+test("4li: a job capped at 3 USD refuses the call that passes it",
+  async () => {
+    writeCap(dir, 3);
+    const line = (usd) => JSON.stringify({ job: "INT-test", provider:
+      "google", model: "gemini-4-carbon", outcome: "ok", costUsd: usd,
+      callId: `c-${usd}` });
+    fs.writeFileSync(path.join(dir, "usage.jsonl"),
+      `${line(2.98)}\n`);
+    assert.equal(spentUsd(readUsage(dir)), 2.98);
+    await assert.rejects(as(call), /the cap is USD 3.0000/);
+    assert.equal(sent, 0);
+    fs.writeFileSync(path.join(dir, "usage.jsonl"), `${line(0.5)}\n`);
+    assert.equal((await as(call)).status, 200);
+  });

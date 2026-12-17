@@ -15,6 +15,7 @@ export function applies(kind: PieceKind, ours: PieceMeasures)
     }
     case "carousel":
     case "picture":
+    case "story":
       return BASE;
   }
 }

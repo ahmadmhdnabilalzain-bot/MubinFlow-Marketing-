@@ -25,5 +25,5 @@ RecordedSound {
     musicCost: line(sheet, "music"),
     effectCost: Math.floor(line(sheet, "sfx") / cuts),
     pictureCost: Math.floor(line(sheet, "pictures")
-      / (spec.kind === "carousel" ? pics : 1)) };
+      / (spec.kind === "carousel" || spec.kind === "story" ? pics : 1)) };
 }

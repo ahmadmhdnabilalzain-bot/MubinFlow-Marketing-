@@ -25,6 +25,8 @@ describe("the check after the grant", () => {
     expect(c.check).toMatchObject({ passed: true, mode: "answers-only",
       https: true, dnsPointsAtHost: true });
     expect(c.grant.revokedAt).toBe(hours(2).toISOString());
+    expect(c.closedBy).toMatchObject({ id: "web-developer",
+      step: "grant-close", verb: "closes" });
     expect(c.clientAdvice[0]).toMatch(/Delete the API token/);
   });
   it("fails on wrong DNS and leaves the grant to expire", async () => {

@@ -17,6 +17,9 @@ const bothFact = z.object({ en: text, ar: text.optional(), status })
 const person = z.object({
   name: both, title: both,
   phone: text.optional(), email: z.string().email().optional(),
+  /** Optional portrait for the digital card, as a small data URI. */
+  photo: z.string().max(80_000).regex(
+    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/).optional(),
   status,
 }).strict();
 

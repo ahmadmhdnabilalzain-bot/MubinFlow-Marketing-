@@ -1,0 +1,317 @@
+{
+ "measuredOn": "2026-12-17",
+ "how": "static fetch + site-look/ai-visibility checks; Chromium phone profile, unthrottled, median of 3",
+ "rows": [
+  {
+   "host": "seosherpa.com",
+   "homeStatus": 200,
+   "homeUrl": "https://seosherpa.com/",
+   "htmlBytes": 640826,
+   "jsonld": {
+    "types": [
+     "WebPage",
+     "ImageObject",
+     "BreadcrumbList",
+     "WebSite",
+     "Organization"
+    ],
+    "issues": 0
+   },
+   "hreflang": [
+    "en=https://seosherpa.com",
+    "ar=https://seosherpa.com/ar/",
+    "en-ae=https://seosherpa.com/ae-en/",
+    "en-us=https://seosherpa.com/us-en/",
+    "en-gb=https://seosherpa.com/uk-en/",
+    "en-sa=https://seosherpa.com/sa-en/",
+    "x-default=https://seosherpa.com"
+   ],
+   "arabic": {
+    "url": "https://seosherpa.com/ar/",
+    "dir": "rtl",
+    "lang": "ar"
+   },
+   "robotsStatus": 200,
+   "sitemapsInRobots": 1,
+   "sitemap": {
+    "kind": "index",
+    "urls": 5
+   },
+   "llmsTxt": {
+    "title": "SEO SHERPA™",
+    "sections": 4,
+    "problems": 716
+   },
+   "llmsFull": false,
+   "readinessScore": 100,
+   "aiFindings": [],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 1476,
+    "fcpMs": 2196,
+    "lcpMs": 2196,
+    "cls": 0,
+    "bands": {
+     "lcp": "good",
+     "cls": "good",
+     "ttfb": "needs work"
+    },
+    "loadMs": 3186,
+    "requests": 266,
+    "transferKb": 6745
+   }
+  },
+  {
+   "host": "ayrank.com",
+   "homeStatus": 200,
+   "homeUrl": "https://www.ayrank.com/",
+   "htmlBytes": 1003589,
+   "jsonld": {
+    "types": [
+     "Organization",
+     "WebSite",
+     "Service",
+     "FAQPage",
+     "ItemList"
+    ],
+    "issues": 0
+   },
+   "hreflang": [],
+   "arabic": {
+    "url": "https://www.ayrank.com/ar_AR",
+    "dir": "rtl",
+    "lang": "ar"
+   },
+   "robotsStatus": 200,
+   "sitemapsInRobots": 1,
+   "sitemap": {
+    "kind": "urlset",
+    "urls": 849
+   },
+   "llmsTxt": {
+    "title": "AY Rank",
+    "sections": 13,
+    "problems": 223
+   },
+   "llmsFull": false,
+   "readinessScore": 99,
+   "aiFindings": [
+    "ai-no-date"
+   ],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 636,
+    "fcpMs": 1076,
+    "lcpMs": 1184,
+    "cls": 0,
+    "bands": {
+     "lcp": "good",
+     "cls": "good",
+     "ttfb": "good"
+    },
+    "loadMs": 1216,
+    "requests": 163,
+    "transferKb": 1242
+   }
+  },
+  {
+   "host": "digitalgravity.ae",
+   "homeStatus": 200,
+   "homeUrl": "https://www.digitalgravity.ae/",
+   "htmlBytes": 311975,
+   "jsonld": {
+    "types": [
+     "FAQPage",
+     "Organization",
+     "ProfessionalService",
+     "WebSite"
+    ],
+    "issues": 0
+   },
+   "hreflang": [],
+   "arabic": null,
+   "robotsStatus": 200,
+   "sitemapsInRobots": 2,
+   "sitemap": {
+    "kind": "urlset",
+    "urls": 260
+   },
+   "llmsTxt": {
+    "title": "Digital Gravity",
+    "sections": 11,
+    "problems": 14
+   },
+   "llmsFull": false,
+   "readinessScore": 99,
+   "aiFindings": [
+    "ai-no-date"
+   ],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 1434,
+    "fcpMs": 1604,
+    "lcpMs": 1704,
+    "cls": 0.001,
+    "bands": {
+     "lcp": "good",
+     "cls": "good",
+     "ttfb": "needs work"
+    },
+    "loadMs": 3758,
+    "requests": 76,
+    "transferKb": 5177
+   }
+  },
+  {
+   "host": "seotechexperts.ae",
+   "homeStatus": 200,
+   "homeUrl": "https://www.seotechexperts.ae/",
+   "htmlBytes": 178816,
+   "jsonld": {
+    "types": [
+     "Website",
+     "LocalBusiness",
+     "FAQPage"
+    ],
+    "issues": 0
+   },
+   "hreflang": [],
+   "arabic": null,
+   "robotsStatus": 200,
+   "sitemapsInRobots": 3,
+   "sitemap": {
+    "kind": "urlset",
+    "urls": 106
+   },
+   "llmsTxt": {
+    "title": "www.seotechexperts.ae llms.txt",
+    "sections": 0,
+    "problems": 1
+   },
+   "llmsFull": true,
+   "readinessScore": 100,
+   "aiFindings": [],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 2990,
+    "fcpMs": 3372,
+    "lcpMs": 3372,
+    "cls": 0,
+    "bands": {
+     "lcp": "needs work",
+     "cls": "good",
+     "ttfb": "poor"
+    },
+    "loadMs": 4160,
+    "requests": 39,
+    "transferKb": 1033
+   }
+  },
+  {
+   "host": "mutant.ae",
+   "homeStatus": 200,
+   "homeUrl": "https://www.mutant.ae/",
+   "htmlBytes": 312851,
+   "jsonld": {
+    "types": [
+     "Organization",
+     "LocalBusiness",
+     "WebSite",
+     "Person",
+     "FAQPage"
+    ],
+    "issues": 0
+   },
+   "hreflang": [],
+   "arabic": {
+    "url": "https://www.mutant.ae/ar",
+    "dir": "rtl",
+    "lang": "ar"
+   },
+   "robotsStatus": 200,
+   "sitemapsInRobots": 1,
+   "sitemap": {
+    "kind": "urlset",
+    "urls": 180
+   },
+   "llmsTxt": {
+    "title": "Mutant Media",
+    "sections": 5,
+    "problems": 10
+   },
+   "llmsFull": false,
+   "readinessScore": 100,
+   "aiFindings": [],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 849,
+    "fcpMs": 1148,
+    "lcpMs": 1148,
+    "cls": 0,
+    "bands": {
+     "lcp": "good",
+     "cls": "good",
+     "ttfb": "needs work"
+    },
+    "loadMs": 1185,
+    "requests": 55,
+    "transferKb": 931
+   }
+  },
+  {
+   "host": "mubinflow.ae",
+   "homeStatus": 200,
+   "homeUrl": "https://mubinflow.ae/",
+   "htmlBytes": 105812,
+   "jsonld": {
+    "types": [
+     "FAQPage"
+    ],
+    "issues": 0
+   },
+   "hreflang": [
+    "en=https://mubinflow.ae/",
+    "ar=https://mubinflow.ae/ar/",
+    "x-default=https://mubinflow.ae/"
+   ],
+   "arabic": {
+    "url": "https://mubinflow.ae/ar/",
+    "dir": "rtl",
+    "lang": "ar"
+   },
+   "robotsStatus": 200,
+   "sitemapsInRobots": 1,
+   "sitemap": {
+    "kind": "urlset",
+    "urls": 6
+   },
+   "llmsTxt": null,
+   "llmsFull": false,
+   "readinessScore": 99,
+   "aiFindings": [
+    "ai-no-date"
+   ],
+   "aiCrawlerBlocks": [],
+   "speed": {
+    "visits": 3,
+    "ttfbMs": 441,
+    "fcpMs": 605,
+    "lcpMs": 605,
+    "cls": 0,
+    "bands": {
+     "lcp": "good",
+     "cls": "good",
+     "ttfb": "good"
+    },
+    "loadMs": 661,
+    "requests": 11,
+    "transferKb": 85
+   }
+  }
+ ]
+}

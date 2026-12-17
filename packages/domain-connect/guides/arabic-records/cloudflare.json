@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "cloudflare",
  "textHash": [
-  "7ddd687d6ce3aedddd27eb9fbdd470bdb2364457447cdfa5c20f",
-  "d09507a21fa0"
+  "63199f82c999193430761fe604283dcb58b9dcfa1c42fce25a30",
+  "8db4d257911a"
  ],
  "lines": [
   {
@@ -17,145 +17,184 @@
    "en": "@"
   },
   {
-   "id": "cloudflare.sign-in",
+   "id": "cloudflare.intro",
    "ar": [
-    "سجّل الدخول إلى حسابك في كلاود فلير عبر ",
-    "dash.cloudflare.com."
+    "ستضيف سجلات إلى نطاقك. كل سجل يعني سطرًا واحدًا في ",
+    "قائمة عناوين نطاقك. تعرض الصور قيمًا للمثال فقط. ",
+    "ستختلف قيمك عنها."
    ],
    "en": [
-    "Sign in to your Cloudflare account at ",
-    "dash.cloudflare.com."
+    "You will add records to your domain. Each record is ",
+    "one line in your domain's address list. The ",
+    "pictures show example values. Yours will differ."
+   ]
+  },
+  {
+   "id": "cloudflare.sign-in",
+   "ar": [
+    "افتح الصفحة dash.cloudflare.com. سترى صفحة تسجيل ",
+    "الدخول إلى كلاود فلير."
+   ],
+   "en": [
+    "Open the page dash.cloudflare.com. You will see the ",
+    "Cloudflare login page."
+   ]
+  },
+  {
+   "id": "cloudflare.log-in",
+   "ar": [
+    "سجّل الدخول إلى حسابك في كلاود فلير. سترى قائمة ",
+    "مواقعك."
+   ],
+   "en": [
+    "Log in to your Cloudflare account. You will see ",
+    "your list of websites."
+   ]
+  },
+  {
+   "id": "cloudflare.pick-domain",
+   "ar": [
+    "اضغط على {domain} في القائمة. سترى صفحة خاصة بهذا ",
+    "الموقع."
+   ],
+   "en": [
+    "Click {domain} in the list. You will see a page for ",
+    "that website."
+   ]
+  },
+  {
+   "id": "cloudflare.menu-dns",
+   "ar": [
+    "في القائمة اليسرى، اضغط «DNS». ستظهر قائمة قصيرة ",
+    "تحته."
+   ],
+   "en": [
+    "In the menu on the left, click \"DNS\". A short list ",
+    "opens below it."
    ]
   },
   {
    "id": "cloudflare.open-dns",
-   "ar": "اختر {domain} ثم افتح صفحة «DNS Records».",
-   "en": "Choose {domain}, then open the DNS Records page."
-  },
-  {
-   "id": "cloudflare.add-record",
    "ar": [
-    "اختر «Add record». «Type»: {type}. «Name»: {name}. ",
-    "«Value»: {value}. «Proxy status»: «DNS only» ",
-    "(السحابة الرمادية). اترك «TTL» كما هو. ثم اختر ",
-    "«Save»."
+    "اضغط «Records». يبدأ عنوان الصفحة بعبارة «DNS ",
+    "records for»."
    ],
    "en": [
-    "Select Add record. Type: {type}. Name: {name}. ",
-    "Value: {value}. Proxy status: DNS only (grey ",
-    "cloud). Leave TTL as it is. Select Save."
+    "Click \"Records\". The page title starts with \"DNS ",
+    "records for\"."
+   ]
+  },
+  {
+   "id": "cloudflare.same-name",
+   "ar": [
+    "انظر إلى العمودين «Name» و«Type». هل يوجد سجل ",
+    "{type} باسم {name}.{domain}؟ إن كان كذلك فلا تتابع. ",
+    "أخبرنا في المحادثة التي فتحت منها هذا الدليل."
+   ],
+   "en": [
+    "Look at the \"Name\" and \"Type\" columns. Is there ",
+    "already a {type} record named {name}.{domain}? If ",
+    "yes, do not go on. In the chat where you opened ",
+    "this guide, tell us."
+   ]
+  },
+  {
+   "id": "cloudflare.add-open",
+   "ar": [
+    "اضغط الزر الأزرق «+ Add record». سيُفتح مربع باسم ",
+    "«Add record»."
+   ],
+   "en": [
+    "Click the blue button \"+ Add record\". A box called ",
+    "\"Add record\" opens."
+   ]
+  },
+  {
+   "id": "cloudflare.add-type",
+   "ar": [
+    "في الخانة «Type»، اختر {type}. سترى {type} في هذه ",
+    "الخانة. الصورة مثال فقط."
+   ],
+   "en": [
+    "In the box \"Type\", choose {type}. You will see ",
+    "{type} in that box. The picture is only an example."
+   ]
+  },
+  {
+   "id": "cloudflare.add-name",
+   "ar": [
+    "في الخانة «Name»، اكتب {name}. يجب أن تعرض الخانة ",
+    "{name} فقط. الصورة مثال فقط."
+   ],
+   "en": [
+    "In the box \"Name\", type {name}. The box must show ",
+    "only {name}. The picture is only an example."
+   ]
+  },
+  {
+   "id": "cloudflare.add-value",
+   "ar": [
+    "في الخانة «{field}»، اكتب {value}. سترى القيمة في ",
+    "هذه الخانة. الصورة مثال فقط. يعتمد اسم هذه الخانة ",
+    "على النوع."
+   ],
+   "en": [
+    "In the box \"{field}\", type {value}. You will see it ",
+    "in that box. The picture is only an example. The ",
+    "name of this box depends on the type."
+   ]
+  },
+  {
+   "id": "cloudflare.add-proxy",
+   "ar": [
+    "تحت «Proxy status» يجب أن ترى «DNS only» وسحابة ",
+    "رمادية. إذا رأيت «Proxied» فاضغط المفتاح."
+   ],
+   "en": [
+    "Under \"Proxy status\" you must see \"DNS only\" and a ",
+    "grey cloud. If you see \"Proxied\", click the switch."
+   ]
+  },
+  {
+   "id": "cloudflare.add-save",
+   "ar": "اضغط «Save». سيُغلق المربع ويظهر سجلك في القائمة.",
+   "en": [
+    "Click \"Save\". The box closes and your record joins ",
+    "the list."
    ]
   },
   {
    "id": "cloudflare.check-list",
    "ar": [
-    "تحقق من ظهور السجلات الجديدة في القائمة. وإذا كان ",
-    "هناك سجل بالاسم نفسه من قبل فلا تغيّره، بل أخبرنا ",
-    "أولًا."
+    "انظر إلى قائمة السجلات. سترى سطرًا جديدًا لكل سجل ",
+    "أضفته."
    ],
    "en": [
-    "Check that the new records appear in the list. If a ",
-    "record with the same name was already there, do not ",
-    "change it: tell us first."
+    "Look at the list of records. You will see one new ",
+    "line for each record you added."
    ]
   },
   {
    "id": "cloudflare.tell-us",
    "ar": [
-    "أخبرنا في المحادثة أنك حفظت السجلات، وسنتحقق بعدها ",
-    "من أن الموقع يعمل."
+    "أخبرنا في المحادثة التي فتحت منها هذا الدليل أنك ",
+    "حفظت السجلات. سنتحقق بعدها من موقعك."
    ],
    "en": [
-    "Tell us in the chat that you have saved. We then ",
-    "check that the site answers."
+    "In the chat where you opened this guide, tell us ",
+    "you have saved. We will then check your site."
    ]
   }
  ],
  "known": "كلاود|فلير",
- "date": "2026-12-17T02:44:59.655Z",
+ "date": "2026-12-17T13:30:43.413Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "364c8b8598da9084ba37393b3b6ec1802db841cd46e6d2a948bc",
-    "5422dc4ea191"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "cloudflare.check-list",
-       "excerpt": "تأكد",
-       "message": [
-        "verb_0090_takkada_min: يفضل أن يقال:\n        ",
-        "\"تحقق\"\n        \"تيقن\"\n      "
-       ],
-       "fix": "تحقق",
-       "ref": "F1"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": []
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "model": "claude-sonnet-5-5",
-     "verdict": "pass",
-     "faults": [],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "«تأكد من ظهور…» is correct, standard Modern ",
-        "Standard Arabic. «تأكد من» is common and accepted ",
-        "in formal writing. The checker's «تحقق» is only a ",
-        "preference, so this is not a fault."
-       ]
-      }
-     ],
-     "at": "2026-12-17T02:44:21.495Z"
-    },
-    {
-     "role": "second",
-     "seat": "arabic-second",
-     "model": "claude-opus-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "cloudflare.check-list",
-       "fault": [
-        "F1 was neither cleared nor put right: ",
-        "verb_0090_takkada_min: يفضل أن يقال:\n        ",
-        "\"تحقق\"\n        \"تيقن\"\n      "
-       ],
-       "fix": "تحقق"
-      }
-     ],
-     "clears": [],
-     "at": "2026-12-17T02:44:36.946Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "7ddd687d6ce3aedddd27eb9fbdd470bdb2364457447cdfa5c20f",
-    "d09507a21fa0"
+    "63199f82c999193430761fe604283dcb58b9dcfa1c42fce25a30",
+    "8db4d257911a"
    ],
    "engineFaults": [],
    "tools": [
@@ -178,7 +217,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T02:44:52.575Z"
+     "at": "2026-12-17T13:30:32.507Z"
     },
     {
      "role": "second",
@@ -187,7 +226,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T02:44:59.655Z"
+     "at": "2026-12-17T13:30:43.412Z"
     }
    ]
   }

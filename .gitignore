@@ -14,6 +14,7 @@ __pycache__/
 .cache/
 .pytest_cache/
 .pytest_cache/
+lab/w-visual-audit/audit.md
 
 # Pictures of rival sites studied for the beat check are never committed
 # (LEDGER 4mg, 4mt); ours are.

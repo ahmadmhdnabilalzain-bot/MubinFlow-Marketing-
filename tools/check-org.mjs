@@ -34,6 +34,20 @@ Cross-checks org/, skills/, agents/ and the contract package.
 const readJson = (root, name) =>
   JSON.parse(fs.readFileSync(path.join(root, 'org', name), 'utf8'));
 
+// LEDGER 3j: every role pack says what its agent may do alone.
+export function checkActingAlone(root, packs) {
+  const out = [];
+  for (const [id, cfg] of Object.entries(packs)) {
+    if (cfg.kind !== 'role') continue;
+    const file = path.join(root, 'skills', id, 'SKILL.md');
+    const text = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
+    if (text !== null && !/^## Acting alone\b/m.test(text)) {
+      out.push(`skills/${id}/SKILL.md: no "## Acting alone" section`);
+    }
+  }
+  return out;
+}
+
 export function problems(root, opts = {}) {
   const org = readJson(root, 'org.json');
   const arts = readJson(root, 'artifacts.json').artifacts;
@@ -71,6 +85,7 @@ export function problems(root, opts = {}) {
     ...checkAgentFiles(root, org.agents, runtime, packs),
     ...checkHandedOver(root, arts, packs),
     ...checkReservedNames(root),
+    ...checkActingAlone(root, packs),
     ...(opts.allowPatches ? [] : checkPatches(root)),
   ];
 }

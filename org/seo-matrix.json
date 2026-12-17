@@ -1,0 +1,740 @@
+{
+ "note": [
+  "Capability matrix of LEDGER 4nj: one row per capability any",
+  "of the five rivals offers or shows. A row we hold lists",
+  "where; a row we lack has an open or declined gap with a",
+  "reason and the unit that would close it. tools/seo-",
+  "rivals.test.mjs enforces it."
+ ],
+ "measured": {
+  "file": "lab/w-seo-beat/measured.json",
+  "maxAgeDays": 30
+ },
+ "rows": [
+  {
+   "id": "technical-audit",
+   "capability": "Technical SEO audit",
+   "heldBy": [
+    "seosherpa",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/seo-audit-run.md",
+     "needle": "audit"
+    },
+    {
+     "kind": "code",
+     "path": "packages/site-look/src/audit-run.ts",
+     "needle": "auditSite"
+    }
+   ]
+  },
+  {
+   "id": "core-web-vitals",
+   "capability": "Page speed and Core Web Vitals",
+   "heldBy": [
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/core-web-vitals.md",
+     "needle": "marketingReadVitals"
+    },
+    {
+     "kind": "code",
+     "path": "packages/site-look/src/vitals.ts",
+     "needle": "marketingVitalsBands"
+    }
+   ]
+  },
+  {
+   "id": "structured-data",
+   "capability": "Schema and structured data",
+   "heldBy": [
+    "ayrank",
+    "seotechexperts",
+    "digitalgravity",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/structured-data.md",
+     "needle": "JSON-LD"
+    },
+    {
+     "kind": "code",
+     "path": "packages/site-look/src/audit-jsonld.ts",
+     "needle": "checkJsonLd"
+    }
+   ]
+  },
+  {
+   "id": "llms-txt",
+   "capability": "llms.txt",
+   "heldBy": [
+    "seosherpa",
+    "ayrank",
+    "digitalgravity",
+    "seotechexperts",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/signposts.md",
+     "needle": "llms.txt"
+    },
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/llms-txt.ts",
+     "needle": "buildLlmsTxt"
+    },
+    {
+     "kind": "code",
+     "path": "packages/site-look/src/audit-llms.ts",
+     "needle": "parseLlms"
+    }
+   ]
+  },
+  {
+   "id": "llms-full",
+   "capability": "llms-full.txt (pages in one file)",
+   "heldBy": [
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/llms-full.ts",
+     "needle": "marketingLlmsFull"
+    }
+   ]
+  },
+  {
+   "id": "ai-crawler-access",
+   "capability": "AI-crawler access rules",
+   "heldBy": [
+    "ayrank",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/crawlers-and-access.md",
+     "needle": "OAI-SearchBot"
+    },
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/readiness.ts",
+     "needle": "crawlerFindings"
+    }
+   ]
+  },
+  {
+   "id": "local-maps",
+   "capability": "Local SEO, Google Maps and business profile",
+   "heldBy": [
+    "seotechexperts",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/local-seo.md",
+     "needle": "Business Profile"
+    },
+    {
+     "kind": "code",
+     "path": "packages/connect-gbp/package.json",
+     "needle": "gbp"
+    }
+   ]
+  },
+  {
+   "id": "reviews",
+   "capability": "Review collection (link or QR code)",
+   "heldBy": [
+    "seotechexperts",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/local-seo.md",
+     "needle": "review"
+    }
+   ]
+  },
+  {
+   "id": "arabic-seo",
+   "capability": "Arabic keyword and content work, written natively",
+   "heldBy": [
+    "seotechexperts",
+    "mutant",
+    "seosherpa",
+    "ayrank"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/arabic-english-search-craft.md",
+     "needle": "Arabic"
+    },
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/prompts.ts",
+     "needle": "msa"
+    }
+   ]
+  },
+  {
+   "id": "hreflang-pairs",
+   "capability": "Language versions of one page (hreflang)",
+   "heldBy": [
+    "seosherpa"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/hreflang-pairs.md",
+     "needle": "hreflang"
+    },
+    {
+     "kind": "code",
+     "path": "packages/site-look/src/audit-hreflang.ts",
+     "needle": "checkHreflang"
+    }
+   ]
+  },
+  {
+   "id": "keyword-themes",
+   "capability": "Keyword research in themes",
+   "heldBy": [
+    "seosherpa",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/keyword-research.md",
+     "needle": "cluster"
+    }
+   ]
+  },
+  {
+   "id": "content",
+   "capability": "Content planning and briefs",
+   "heldBy": [
+    "seosherpa",
+    "seotechexperts",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/content-gap-brief.md",
+     "needle": "brief"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/content-refresh-decay.md",
+     "needle": "refresh"
+    }
+   ]
+  },
+  {
+   "id": "links-pr",
+   "capability": "Link building and digital PR",
+   "heldBy": [
+    "seosherpa",
+    "ayrank",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/link-building.md",
+     "needle": "link"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/digital-pr-data-studies.md",
+     "needle": "PR"
+    }
+   ]
+  },
+  {
+   "id": "placements",
+   "capability": "Placements in roundups, comparisons and directories",
+   "heldBy": [
+    "ayrank",
+    "mutant"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/third-party-citations.md",
+     "needle": "roundups and comparison posts"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/entity-and-brand-signals.md",
+     "needle": "entity"
+    }
+   ]
+  },
+  {
+   "id": "geo-visibility",
+   "capability": "GEO: being named in AI answers",
+   "heldBy": [
+    "ayrank",
+    "seotechexperts",
+    "mutant",
+    "seosherpa"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/geo-aeo-strategy.md",
+     "needle": "GEO"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/content-that-gets-cited.md",
+     "needle": "cited"
+    },
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/share.ts",
+     "needle": "shareOfVoice"
+    }
+   ]
+  },
+  {
+   "id": "aeo-snippets",
+   "capability": "AEO: featured snippets, related questions, voice",
+   "heldBy": [
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/answer-engine-optimisation.md",
+     "needle": "voice"
+    },
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/readiness.ts",
+     "needle": "ai-answer-first"
+    }
+   ]
+  },
+  {
+   "id": "ai-audit-sheet",
+   "capability": "AI-visibility audit sheet (questions by engines)",
+   "heldBy": [
+    "ayrank"
+   ],
+   "ours": [
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/audit-sheet.ts",
+     "needle": "marketingAuditSheet"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/measurement.md",
+     "needle": "audit sheet"
+    }
+   ]
+  },
+  {
+   "id": "monthly-rerun",
+   "capability": "Monthly re-run with a change report",
+   "heldBy": [
+    "ayrank",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/track.ts",
+     "needle": "compare"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/ai-search/measurement.md",
+     "needle": "Report format"
+    }
+   ]
+  },
+  {
+   "id": "readiness-score",
+   "capability": "Citation readiness score",
+   "heldBy": [
+    "ayrank"
+   ],
+   "ours": [
+    {
+     "kind": "code",
+     "path": "packages/ai-visibility/src/readiness-score.ts",
+     "needle": "marketingReadinessScore"
+    }
+   ]
+  },
+  {
+   "id": "entity-fixes",
+   "capability": "Entity and Organization markup fixes with a change log",
+   "heldBy": [
+    "ayrank"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/structured-data-entity-graph.md",
+     "needle": "entity"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/on-page-change-set.md",
+     "needle": "change"
+    }
+   ]
+  },
+  {
+   "id": "reporting",
+   "capability": "Weekly updates and monthly performance reports",
+   "heldBy": [
+    "seosherpa",
+    "ayrank"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/monitoring-report.md",
+     "needle": "weekly"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/revenue-attribution-forecast.md",
+     "needle": "revenue"
+    }
+   ]
+  },
+  {
+   "id": "cro",
+   "capability": "Conversion rate optimisation",
+   "heldBy": [
+    "seosherpa"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/cro-specialist/SKILL.md",
+     "needle": "conversion"
+    }
+   ]
+  },
+  {
+   "id": "other-search",
+   "capability": "Search beyond Google (video, social, forums, Bing)",
+   "heldBy": [
+    "seosherpa"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/youtube-and-video-seo.md",
+     "needle": "YouTube"
+    },
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/frameworks/other-engines.md",
+     "needle": "Bing"
+    }
+   ]
+  },
+  {
+   "id": "free-audit",
+   "capability": "Free first audit offered to prospects",
+   "heldBy": [
+    "ayrank",
+    "seotechexperts",
+    "seosherpa"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/assess-from-outside.md",
+     "needle": "outside"
+    }
+   ]
+  },
+  {
+   "id": "ecommerce-seo",
+   "capability": "E-commerce and store SEO",
+   "heldBy": [
+    "digitalgravity",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/seo-specialist/playbooks/store-seo.md",
+     "needle": "store"
+    }
+   ]
+  },
+  {
+   "id": "web-build",
+   "visual": true,
+   "capability": "Website design and build",
+   "heldBy": [
+    "digitalgravity",
+    "mutant",
+    "seotechexperts"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/web-developer/SKILL.md",
+     "needle": "website"
+    }
+   ]
+  },
+  {
+   "id": "ux-landing",
+   "visual": true,
+   "capability": "UX audit and landing page design",
+   "heldBy": [
+    "digitalgravity"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/cro-specialist/SKILL.md",
+     "needle": "landing"
+    }
+   ]
+  },
+  {
+   "id": "paid-ads",
+   "capability": "Paid search and social advertising",
+   "heldBy": [
+    "mutant",
+    "seotechexperts",
+    "digitalgravity"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/ppc-specialist/SKILL.md",
+     "needle": "search"
+    }
+   ]
+  },
+  {
+   "id": "social-brand",
+   "capability": "Social media, branding and production",
+   "heldBy": [
+    "mutant",
+    "digitalgravity"
+   ],
+   "ours": [
+    {
+     "kind": "pack",
+     "path": "skills/social-media-manager/SKILL.md",
+     "needle": "social"
+    }
+   ]
+  },
+  {
+   "id": "proof-case-studies",
+   "capability": "Published case studies with results",
+   "heldBy": [
+    "seosherpa",
+    "seotechexperts",
+    "ayrank",
+    "digitalgravity",
+    "mutant"
+   ],
+   "ours": [],
+   "note": "No live client results are published yet."
+  },
+  {
+   "id": "proof-reviews-awards",
+   "capability": "Third-party reviews, awards and press",
+   "heldBy": [
+    "seosherpa",
+    "seotechexperts",
+    "digitalgravity"
+   ],
+   "ours": [],
+   "note": "None earned yet."
+  },
+  {
+   "id": "ai-engines-live",
+   "capability": "Live asks of ChatGPT, Gemini and Perplexity on a schedule",
+   "heldBy": [
+    "ayrank"
+   ],
+   "ours": [],
+   "note": [
+    "Gemini is closed to paid calls; no ChatGPT or Perplexity",
+    "seat."
+   ]
+  },
+  {
+   "id": "multi-country",
+   "capability": "Multi-country and multi-language SEO",
+   "heldBy": [
+    "seosherpa",
+    "ayrank"
+   ],
+   "ours": [],
+   "note": "UAE only (LEDGER 4fq)."
+  },
+  {
+   "id": "app-build",
+   "capability": "Mobile app development",
+   "heldBy": [
+    "digitalgravity"
+   ],
+   "ours": [],
+   "note": "Software building, not marketing."
+  },
+  {
+   "id": "it-erp",
+   "capability": "ERP, CRM build and IT resourcing",
+   "heldBy": [
+    "digitalgravity"
+   ],
+   "ours": [],
+   "note": "Software and staffing, not marketing."
+  },
+  {
+   "id": "own-site-health",
+   "capability": [
+    "Own site shows the search basics (llms.txt, Organization",
+    "markup, a full sitemap)"
+   ],
+   "heldBy": [
+    "seosherpa",
+    "ayrank",
+    "digitalgravity",
+    "seotechexperts",
+    "mutant"
+   ],
+   "ours": [],
+   "note": "Measured on 2026-12-17; see lab/w-seo-beat/measured.json."
+  }
+ ],
+ "gaps": [
+  {
+   "id": "g-case-studies",
+   "row": "proof-case-studies",
+   "status": "open",
+   "reason": [
+    "We have no live client with published results; the repo is",
+    "public, so none may be named without consent."
+   ],
+   "unit": "first live client and a consented, dated case page"
+  },
+  {
+   "id": "g-reviews-awards",
+   "row": "proof-reviews-awards",
+   "status": "open",
+   "reason": [
+    "Reviews and awards are earned from clients over time; they",
+    "cannot be built in code."
+   ],
+   "unit": "client reviews after the first delivered work"
+  },
+  {
+   "id": "g-engines-live",
+   "row": "ai-engines-live",
+   "status": "open",
+   "reason": [
+    "Paid Gemini calls answered 423 (closed by the lead) on",
+    "2026-12-17; Arabic never goes to Gemini (LEDGER 4mn);",
+    "ChatGPT and Perplexity have no seat or key. Claude was asked",
+    "without web search."
+   ],
+   "unit": [
+    "lead opens paid calls; owner buys engine access for ChatGPT",
+    "and Perplexity"
+   ]
+  },
+  {
+   "id": "g-multi-country",
+   "row": "multi-country",
+   "status": "declined",
+   "reason": [
+    "LEDGER 4fq: UAE only; no other country's market or dialect",
+    "in any pack."
+   ],
+   "unit": "none"
+  },
+  {
+   "id": "g-app-build",
+   "row": "app-build",
+   "status": "declined",
+   "reason": [
+    "Building apps is software work; our module is marketing. App",
+    "promotion is held by skills/app-marketing."
+   ],
+   "unit": "none"
+  },
+  {
+   "id": "g-it-erp",
+   "row": "it-erp",
+   "status": "declined",
+   "reason": [
+    "ERP, CRM builds and IT staffing are outside the Marketing",
+    "module."
+   ],
+   "unit": "none"
+  },
+  {
+   "id": "g-own-site",
+   "row": "own-site-health",
+   "status": "open",
+   "reason": [
+    "Measured 2026-12-17: mubinflow.ae has no llms.txt, only",
+    "FAQPage markup (no Organization or WebSite) and a 6-URL",
+    "sitemap. The brief bars changing the site in this unit."
+   ],
+   "unit": "site change unit for mubinflow.ae (lead)"
+  },
+  {
+   "id": "g-visual-web-build",
+   "row": "web-build",
+   "status": "open",
+   "reason": [
+    "No side-by-side picture of ours against the rivals' has been",
+    "reviewed by the lead yet (LEDGER 4ns)."
+   ],
+   "unit": [
+    "lead: pair ours with the pictures in org/visual-evidence.json,",
+    "then set visualEvidence on this row and remove this gap"
+   ]
+  },
+  {
+   "id": "g-visual-ux-landing",
+   "row": "ux-landing",
+   "status": "open",
+   "reason": [
+    "No side-by-side picture of ours against the rivals' has been",
+    "reviewed by the lead yet (LEDGER 4ns)."
+   ],
+   "unit": [
+    "lead: pair ours with the pictures in org/visual-evidence.json,",
+    "then set visualEvidence on this row and remove this gap"
+   ]
+  }
+ ]
+}

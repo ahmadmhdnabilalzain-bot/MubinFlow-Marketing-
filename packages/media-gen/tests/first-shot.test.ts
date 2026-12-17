@@ -9,6 +9,7 @@ import {
   createFirstShot, elevenTools, emptyContinuity, planFilm,
 } from "../src";
 import { addDraft } from "../src/lock-registry";
+import { gateIsOpen } from "../src/route-guard";
 import {
   CLIENT, imageAnswer, request, rig, scripted, sheet,
 } from "./kit";
@@ -175,6 +176,28 @@ describe("the paid-generation gate is closed (4fj)", () => {
       expect(readFileSync(join(src, f), "utf8"), f)
         .not.toMatch(/gateOpen:\s*\(\)\s*=>\s*true/);
     }
+  });
+});
+
+describe("no paid test run before the build is confirmed (4eu)", () => {
+  it("refuses every cleared provider and every kind while the real "
+    + "gate file is closed, and sends nothing", async () => {
+    for (const provider of ["google", "higgsfield"]) {
+      for (const kind of ["picture", "film-from-words", "voice"]) {
+        const g = createFirstShot({ brief: GO.brief,
+          clearance: ALL_CLEARED });
+        const a: any = await g.admit(CLIENT, spec({ provider, kind }));
+        expect(a.ok, `${provider} ${kind}`).toBe(false);
+        expect(said(a), `${provider} ${kind}`).toMatch(/gate is closed/);
+        expect(g.open()).toBe(0);
+      }
+    }
+  });
+  it("counts anything but the exact word open as closed", () => {
+    for (const v of ["Open", "opened", "", "true", "yes"]) {
+      expect(gateIsOpen({ paidGeneration: v }), v).toBe(false);
+    }
+    expect(gateIsOpen({ paidGeneration: "open" })).toBe(true);
   });
 });
 
