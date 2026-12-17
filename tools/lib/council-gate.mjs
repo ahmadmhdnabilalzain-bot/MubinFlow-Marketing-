@@ -100,16 +100,6 @@ export function floorProblem(input) {
     + 'first (LEDGER 4mj: the makers work from them)';
 }
 
-/** (f) LEDGER 4mv: the council's Google worst case against what is
- * left of the shared Google budget. `g` is { worstUsd, left } (left
- * null: no budget set). Why it does not fit, or null. */
-export function budgetCouncilProblem(g) {
-  if (!g || g.left === null || g.worstUsd <= g.left + 1e-9) return null;
-  return `the Google worst case of the run is USD ${g.worstUsd.toFixed(2)}`
-    + ` and only USD ${g.left.toFixed(2)} is left of the shared Google `
-    + 'budget (LEDGER 4mv)';
-}
-
 /** Everything that stops a paid council from starting; [] when none.
  * `check` carries the facts: input, members, preflight (the run's own
  * input checks), worst (the worst case), cap, held, now. */
@@ -123,7 +113,5 @@ export function liveProblems(c) {
   out.push(...c.preflight.map((p) => `input check: ${p}`));
   out.push(...capProblem(c.worst, c.cap, c.held));
   out.push(...safetyProblems(c.opts));
-  const g = budgetCouncilProblem(c.google);
-  if (g) out.push(g);
   return out;
 }

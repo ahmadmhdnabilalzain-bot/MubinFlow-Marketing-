@@ -20,7 +20,6 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
-import { budgetProblem } from "./provider-budget.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import {
   capMicros, estimateCall, isPaid, PRICE_FILE, readAnswer, readRequest,
@@ -168,14 +167,7 @@ export function recordCap(dir) {
   return rows.find((o) => typeof o.capUsd === "number")?.capUsd ?? null;
 }
 
-function checkBudget(c, dir, e, provider) {
-  const why = budgetProblem(provider, usd(capMicros(e, provider)), dir,
-    c.root);
-  if (why) fail(`job ${c.job}: ${why}`);
-}
-
 function checkCap(c, dir, e, provider) {
-  checkBudget(c, dir, e, provider);
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) fail(`job ${c.job}: the order record `

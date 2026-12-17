@@ -12,7 +12,6 @@ import {
   floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
-import { budgetLeft } from './provider-budget.mjs';
 import { jobDir, readCap, readUsage, spentUsd } from './usage.mjs';
 
 register();
@@ -162,23 +161,12 @@ async function seatsFor(job, opts) {
 
 /** The 4mq gate (council-gate.mjs) with its facts gathered: the
  * run's own input checks, the worst case, the cap of the job. */
-function googleOf(worst, members) {
-  const mine = new Set(members.filter((m) => m.vendor === 'google')
-    .map((m) => m.id));
-  const seats = worst.seats.filter((x) => mine.has(x.id));
-  const own = seats.reduce((a, x) => a + x.usd, 0);
-  const left = budgetLeft('google');
-  return { worstUsd: seats.length ? own + worst.slips.usd : 0,
-    left: left ? left.left : null };
-}
-
 function liveProblemsOf(input, members, opts, council) {
   const root = process.env.MF_JOBS_ROOT;
   const dir = root && input.job ? jobDir(root, input.job) : null;
-  const worst = council.marketingCouncilWorstCase(input, members);
-  return liveProblems({ input, opts, now: Date.now(), worst,
+  return liveProblems({ input, opts, now: Date.now(),
     preflight: council.marketingCouncilPreflight(input, members),
-    google: googleOf(worst, members),
+    worst: council.marketingCouncilWorstCase(input, members),
     cap: dir ? readCap(dir) : null,
     held: dir ? spentUsd(readUsage(dir)) : 0 });
 }
