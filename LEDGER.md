@@ -6927,3 +6927,18 @@ The owner's words are in
   must match or beat every row (4nh), a test fails on a row we lack.
   Global rivals are studied for what they offer, not for their
   markets: our packs stay UAE only (4fq).
+
+- **4nn** (2026-12-17) Owner handed over "Autonomous AI Company -
+  Master Build Plan", filed as `docs/direction/master-build-plan.md`:
+  "this would help you to understand what i have in mind". The lead's
+  reading: it is the target picture, read with the rules already here,
+  not a replacement for them. It fits our release model: the client's
+  one-time settings are the standing release (no person releases each
+  piece, no internal staff in delivery), and the system fails closed
+  and tells the client when it cannot act. Where it adds to the
+  ledger (one client business record shared by every service, a
+  policy gate before every outside action, green/amber/red risk
+  states, a client autonomy panel, the four studios, the first
+  release bundle) it is built by units in order, each with tests.
+  Its other markets stay out (4fq). Phase 0 first: a gap map of the
+  repository against the plan and a ranked backlog.

@@ -917,5 +917,20 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4nn",
+  "grade": "missing",
+  "unit": "w-plan-gap",
+  "plan": [
+   "Gap map of the repository against the master build plan, a",
+   "ranked backlog, and a test that every plan section has a row (4nn)."
+  ],
+  "files": [
+   "docs/plan/master-plan-gap.md",
+   "org/master-plan-map.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
