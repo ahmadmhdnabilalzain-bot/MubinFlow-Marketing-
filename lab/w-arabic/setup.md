@@ -70,10 +70,10 @@ node --import tsx tools/arabic-gate.mjs verify
 node --import tsx tools/arabic-gate.mjs index
 ```
 
-The Claude seat runs `claude -p --model sonnet` (the Claude Code CLI
-must be on the PATH). The Gemini seat is `tools/gemini-review.mjs`
-through the metered gateway: the job folder needs its
-`order-file/cap.json`.
+Every seat is one call of Claude through `tools/claude-seat.mjs`
+(the Claude Code CLI must be on the PATH), metered by `tools/lib/usage.mjs`:
+the job folder needs its `order-file/cap.json`. The models come from
+`org/runtime.json` (the arabic-editor row, and `seats.arabic-second`).
 
 To run the real checkers in the test suite, set `ARABIC_TOOLS_LIVE=1`
 with the two variables above and run `npx vitest run
