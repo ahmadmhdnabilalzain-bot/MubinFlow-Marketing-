@@ -6852,3 +6852,13 @@ The owner's words are in
   plain sentences, no unexplained term, the exact button or field named
   as the screen shows it, and a picture of that screen where we have
   one. A plain reader must be able to finish it without guessing.
+
+- **4ng** (2026-12-17) Owner: "how can we match this company in
+  websites design. i seriously like their stuff: https://horizonx.so/".
+  The lead's reading: horizonx.so joins the floor reference sites as a
+  design-level reference for every client (no sector), studied like
+  the others, so our sites must meet or exceed its craft (4mw): large
+  tight headlines, generous white space, a curved 3D card gallery,
+  live shader objects and film thumbnails, soft pill controls. Its
+  effects are built by us, never copied or re-skinned (4mt), and no
+  kit of theirs is bought without the owner.

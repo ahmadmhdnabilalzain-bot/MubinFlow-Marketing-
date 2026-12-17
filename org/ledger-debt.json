@@ -1742,5 +1742,19 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
+ },
+ {
+  "id": "4ng",
+  "grade": "missing",
+  "unit": "w-floor-horizonx",
+  "plan": [
+   "horizonx.so is in MARKETING_FLOOR_SITES with no sector, has a",
+   "study, and a test fails if it is dropped (4ng)."
+  ],
+  "files": [
+   "packages/contract/src/marketing-floor.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
  }
 ]
