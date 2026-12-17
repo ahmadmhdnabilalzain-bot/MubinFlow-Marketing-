@@ -126,7 +126,7 @@ Playbooks:
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
 - [Review](playbooks/review-decision.md): read to approve or decline;
   two notes that disagree -> conflict log; "word limit"; several pieces
-  at once; pictures, films, sound: Gemini 4 Carbon judges (its section).
+  at once; pictures, films, sound: Gemini 4 Neon judges (its section).
 - [Consistency](playbooks/consistency-governance.md): read to audit assets.
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
   five pictures, the premium bar, edits not redraws, motion after.

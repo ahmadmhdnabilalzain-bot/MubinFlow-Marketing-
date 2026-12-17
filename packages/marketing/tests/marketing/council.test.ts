@@ -117,10 +117,10 @@ describe("who sits", () => {
     expect(r.refusedWhy).toMatch(/no cheap seat.*beta on claude-haiku/);
     expect(m[1]!.calls).toHaveLength(0);
   });
-  it("does not take gemini-4-carbon for a cheap seat", async () => {
+  it("does not take gemini-4-neon for a cheap seat", async () => {
     const m = three();
     m[1] = { ...member("beta", { vendor: "google" }),
-      model: "gemini-4-carbon" };
+      model: "gemini-4-neon" };
     expect((await marketingRunCouncil(client, m)).status).toBe("accepted");
   });
   it("lets an internal job sit a cheap model, and a client job a "
