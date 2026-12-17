@@ -1,8 +1,8 @@
 // The floor gate (LEDGER 4mg, 4mw): our picture or page beside live
-// captures of three floor sites of its sector, judged blind by the creative
-// director's seat (Claude Opus, the model of org/runtime.json; LEDGER
-// 4na, 4nb), which reads the captures as images (a film as six stills),
-// metered through the usage gateway.
+// captures of three floor sites of its sector, judged blind by the
+// creative director's seat (Claude Opus, the model of org/runtime.json;
+// LEDGER 4na, 4nb), which reads the captures as images (a film as six
+// stills), metered through the usage gateway.
 // The verdict is written for `visual-flow.mjs floor`; the captures live
 // in a temporary folder that is removed, never committed.
 //   node --import tsx tools/floor-gate.mjs --kind pictures --job INT-x
