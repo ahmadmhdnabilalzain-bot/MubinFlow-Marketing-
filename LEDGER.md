@@ -7141,3 +7141,7 @@ The owner's words are in
   does it, or carried as a named gap with its unit until closed. The
   lead confirms to the owner only from that list, with the proof for
   each row; complexity is never a reason to leave a row out.
+- **4ob** (2026-12-17) Owner approved USD 15 more model spend for
+  judging round 5 of the app-screen redesign (w-app-design): phone
+  home screen first, plan and figures only if it clearly rises. A
+  one-off spend approval, not a standing rule.
