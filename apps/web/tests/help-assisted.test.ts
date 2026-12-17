@@ -134,12 +134,15 @@ describe("the one-time form keeps the login out of every record", () => {
     });
 });
 
-describe("the Arabic of the new parts waits for its record (LEDGER 4me)",
+describe("the Arabic of the new parts needs its record (LEDGER 4me)",
   () => {
-    it("shows English until a passing record is filed", () => {
+    it("shows Arabic with a passing record, English without", () => {
       const g = servedArabic(ar, en) as typeof ar;
-      expect(g.me.help).toEqual(en.me.help);
-      expect(g.me.assisted).toEqual(en.me.assisted);
+      expect(g.me.help).toEqual(ar.me.help);
+      expect(g.me.assisted).toEqual(ar.me.assisted);
       expect(ar.me.help.stuck).not.toBe(en.me.help.stuck);
+      const none = servedArabic(ar, en, {}) as typeof ar;
+      expect(none.me.help).toEqual(en.me.help);
+      expect(none.me.assisted).toEqual(en.me.assisted);
     });
   });
