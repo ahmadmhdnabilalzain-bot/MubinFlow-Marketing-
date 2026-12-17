@@ -1,0 +1,28 @@
+# Planted faults, 2026-12-17
+
+Each fault was put in the real tree, the named test run (it must
+fail), the fault removed, and the test run again (it must pass).
+
+1a: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+1b: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+3f: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+3j: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+3m: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4e: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4ah: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4aw: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4bx: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4gh: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4gi: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4gm: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4hf: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4je: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4ke: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4ky: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4ld: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4lj: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4lk: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4lp: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4ll: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4gj-4gk: with fault exit=1 (FAILED-as-wanted); after removal exit=0 (pass)
+4gh (vitest): intake-licence.ts judge() returned prohibited -> 'never turns a client away ... (4gh)' failed; reverted -> 14 passed.

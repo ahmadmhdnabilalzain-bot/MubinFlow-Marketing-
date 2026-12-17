@@ -12,12 +12,10 @@
   {
     "id": "4ld",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "packages/contract/tests/marketing-art-website-concept.test.ts",
-      "packages/marketing/tests/marketing/services/lesson-concept.test.ts"
-    ],
-    "fix": "test the owner-go gate for our site and the director-final gate"
+      "tools/website-flow.test.mjs: 4ld the go is the owner's alone"
+    ]
   },
   {
     "id": "4le",
@@ -55,32 +53,26 @@
   {
     "id": "4lj",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/concept-breadth.test.mjs",
-      "packages/contract/tests/marketing-art-website-concept.test.ts"
-    ],
-    "fix": "test a concept is a whole-page design, not a hero scene"
+      "tools/concept-breadth.test.mjs: 4lj hero scene is not a design"
+    ]
   },
   {
     "id": "4lk",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/concept-bench.test.mjs",
-      "tools/concept-breadth.test.mjs"
-    ],
-    "fix": "bench test that concepts beat a plain chat draft"
+      "tools/concept-bench.test.mjs: 4lk benchmark holds owner five"
+    ]
   },
   {
     "id": "4ll",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/website-flow.test.mjs",
-      "tools/concept-breadth.test.mjs"
-    ],
-    "fix": "test the order: concepts before creative direction is signed"
+      "tools/website-flow.test.mjs: 4ll concept before direction"
+    ]
   },
   {
     "id": "4lm",
@@ -106,12 +98,10 @@
   {
     "id": "4lp",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/website-guide-roles.test.mjs",
-      "tools/build-agents.test.mjs"
-    ],
-    "fix": "assert every council member lists the shared website pack"
+      "tools/website-guide-roles.test.mjs: 4lp council seats"
+    ]
   },
   {
     "id": "4lq",

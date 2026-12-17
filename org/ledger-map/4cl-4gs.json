@@ -993,22 +993,19 @@
   {
     "id": "4gh",
     "class": "rule",
-    "grade": "text only",
+    "grade": "enforced",
     "evidence": [
-      "tools/build-agents.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-licence.test.ts"
-    ],
-    "fix": "test no licence refusal"
+      "tools/rules-u01.test.mjs: 4gh no refusal over the licence",
+      "packages/marketing/tests/marketing/services/intake-licence.test.ts: 4gh"
+    ]
   },
   {
     "id": "4gi",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/build-agents.test.mjs",
-      "tools/landed-quality-reviewer.test.mjs"
-    ],
-    "fix": "stale-phrase test on skills"
+      "tools/rules-u01.test.mjs: 4gi no escalation to the owner"
+    ]
   },
   {
     "id": "4gj",
@@ -1043,12 +1040,10 @@
   {
     "id": "4gm",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "apps/web/tests/connect.test.ts",
-      "tools/build-agents.test.mjs"
-    ],
-    "fix": "pin one-click in packs"
+      "tools/rules-u01.test.mjs: 4gm one-click Connect pinned"
+    ]
   },
   {
     "id": "4gn",

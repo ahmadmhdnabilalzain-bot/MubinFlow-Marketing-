@@ -1,0 +1,16 @@
+# Live run: pack and org rules, 2026-12-17
+
+## validate-pack --all --strict (3f, 3j, 4e)
+ALL: 58 validated, 0 absent, 0 failed
+exit 0
+
+## check-org (3j acting alone, 1b org)
+org ok
+
+## absent pack, strict vs not (3f), fixture root
+ABSENT ghost
+ALL: 0 validated, 1 absent, 0 failed
+exit without --strict: 0
+ABSENT ghost
+ALL: 0 validated, 1 absent, 0 failed
+exit with --strict: 1

@@ -119,12 +119,10 @@
   {
     "id": "4hf",
     "class": "rule",
-    "grade": "conflict",
+    "grade": "enforced",
     "evidence": [
-      "org/lifecycle/production.json",
-      "packages/engine/src/marketing/points.ts"
-    ],
-    "fix": "Owner to confirm whether 4hf still stands; record it"
+      "tools/rules-u01.test.mjs: 4hf no timer in flow data (settled by 4le)"
+    ]
   },
   {
     "id": "4hg",
@@ -628,12 +626,10 @@
   {
     "id": "4je",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/build-agents.test.mjs",
-      "packages/runner/tests/runner.test.ts"
-    ],
-    "fix": "check-org: tools named in packs must exist in agent tools"
+      "tools/rules-u01.test.mjs: 4je packs name only tools the role may call"
+    ]
   },
   {
     "id": "4jf",
@@ -883,13 +879,10 @@
   {
     "id": "4ke",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/website-flow.test.mjs",
-      "org/step-record.json",
-      "org/services.json"
-    ],
-    "fix": "The lead flow tool refuses a website job with no job folder"
+      "tools/website-flow.test.mjs: 4ke no job folder is refused"
+    ]
   },
   {
     "id": "4kf",
@@ -1073,12 +1066,10 @@
   {
     "id": "4ky",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "org/lifecycle/production.json",
-      "tools/website-flow.test.mjs"
-    ],
-    "fix": "Build client zero and refuse concepts without a job"
+      "tools/website-flow.test.mjs: 4ky no concept without chain"
+    ]
   },
   {
     "id": "4kz",
