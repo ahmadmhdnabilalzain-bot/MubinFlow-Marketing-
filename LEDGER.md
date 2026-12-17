@@ -7159,3 +7159,6 @@ The owner's words are in
 - **4oe** (2026-12-17) Owner: "10 usd recharged". The Google prepaid
   credit for pictures (Nano Banana, via the relay) was topped up by
   USD 10 after it ran out mid-round. A fact, not a rule.
+- **4of** (2026-12-17) Owner: "no cap for judging since you are using
+  claude models here". Restates 4nd for judging: Claude judging runs
+  with no money cap; it is metered and reported.
