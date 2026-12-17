@@ -1,5 +1,5 @@
-// Part a of the HorizonX study: every URL in its half of the sorted
-// /explore list has a row; every row holds a real file of ours or a gap.
+// Part a of the HorizonX study: every URL in sitemap-products-sounds
+// has a row; every row holds a real file of ours or a gap.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,6 +22,9 @@ export function problems(rs, urls, exists = fs.existsSync) {
         out.push(`missing file ${f}`);
       }
     }
+    if (!r.capture?.notSeen && !r.heard?.seconds && !r.heard?.unreadable) {
+      out.push(`not measured: ${r.url}`);
+    }
     if (!r.capture?.notSeen && !r.capture?.audio) {
       out.push(`no capture or reason: ${r.url}`);
     }
@@ -29,9 +32,9 @@ export function problems(rs, urls, exists = fs.existsSync) {
   return out;
 }
 
-test('the half has 2371 URLs, sorted, all with rows', () => {
+test('the sounds sitemap has 4853 URLs, all with rows', () => {
   const urls = listed();
-  assert.equal(urls.length, 2371);
+  assert.equal(urls.length, 4853);
   assert.deepEqual(problems(rows(), urls), []);
 });
 
@@ -42,8 +45,15 @@ test('a missing row, bad holder or empty capture is found', () => {
   assert.equal(problems([bare], [bare.url]).length, 1);
   assert.equal(problems([{ ...rs[0], ours: ['nope/x.ts'] }],
     [rs[0].url]).length, 1);
-  assert.equal(problems([{ ...rs[0], capture: {} }], [rs[0].url])
-    .length, 1);
+  const none = { ...rs[0], capture: {} };
+  assert.equal(problems([none], [none.url]).length, 1);
+});
+
+test('an unmeasured row is found, an unreadable preview is kept', () => {
+  const r = rows().find((x) => x.heard?.unreadable);
+  assert.ok(r, 'unreadable previews are recorded');
+  assert.deepEqual(problems([r], [r.url]), []);
+  assert.equal(problems([{ ...r, heard: null }], [r.url]).length, 1);
 });
 
 test('kinds follow the slug', () => {

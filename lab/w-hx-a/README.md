@@ -1,38 +1,41 @@
-# w-hx-a: HorizonX /explore, first half
+# w-hx-a: HorizonX sounds (all of sitemap-products-sounds.xml)
 
-Rows: `org/horizonx-catalogue/a.json` (2371). List: `explore-a.txt`
-(the first 2371 of the 4741 sorted English /explore URLs in
-`explore-sorted.txt`; part b starts at `low-wind-ambience-loop`).
+Rows: `org/horizonx-catalogue/a.json` (4853). List:
+`sitemap-sounds.txt` (same as `explore-a.txt`).
 
 ## Findings the lead needs
-- The brief's "748 /explore items" is the default map's cap of 1000
-  URLs. With `--limit 5000` the map returns 4741 /explore items and
-  still stops at the cap, so more exist. The sitemap snapshot for part
-  c should be taken with a higher limit, or by crawl, and may be bigger.
-- Every item in part a is a sound: 100 percent, "Assets / Sounds".
-  Row `url` is the site path (`/explore/<slug>`), not the full address,
+- Scope re-cut by the lead: all of `sitemap-products-sounds.xml`, 4853
+  URLs (`sitemap-sounds.txt`, also `explore-a.txt`). All are sounds.
+- Row `url` is the site path (`/explore/<slug>`), not the full address,
   so JSON lines stay under 80 characters. Part c's test should match
   on path.
-- Captures: a full page capture is about 8 MB, so 2371 are not sensible
-  and add nothing, since every sound page is one template. Four full
-  captures (one per sub-kind) plus every preview mp3 and cover are
-  held; all 2371 pages were read. Paths are derived, not stored:
-  `shots/items/<slug>/preview-v1.mp3` and `cover-v1.webp`; page
-  captures in `shots/capture/<slug>/`.
+- Captures: a full page capture is about 8 MB and every sound page is
+  one template, so four are held (effect, jingle, voice, ambience) in
+  `shots/capture/<slug>/`. All 4853 pages were read; all 4853 previews
+  (mp3) and covers (webp) are held in `shots/items/<slug>/` (the file
+  version in the name varies: preview-v1, -v3).
+- Each row's `heard` is measured by `measure.mjs` with ffmpeg: length,
+  integrated loudness (LUFS, only for clips of 0.4 s or more), peak,
+  rms and a plain character (dark, mid, bright by energy above 4 kHz).
+  4 previews are not decodable audio (1.7 KB files, 0.05 s): recorded
+  `heard.unreadable`, with the page's own length.
 
 ## Counts
 | kind | rows |
 |---|---|
-| effect (sfx, game, combat, monster, magic, inventory, shop) | 1330 |
-| voice (character lines) | 570 |
-| ui (clicks, UI sounds, switches) | 390 |
-| ambience loops | 48 |
-| music (jingles) | 33 |
+| effect (sfx, game, combat, monster, magic, inventory, shop) | 2905 |
+| voice (character lines) | 911 |
+| ui (clicks, UI sounds, switches) | 838 |
+| ambience loops | 100 |
+| music (jingles) | 99 |
 
-Licence: 516 CC0 1.0, 1855 commercial licence with membership. Price:
-all 2371 paid (membership), 1861 marked premium download. Format:
-2357 WAV + MP3, 14 WAV only. Length 0.007 s to 20 s, median 1.3 s.
-Held: 2371 (generation only, see below); gap rows: 0.
+Licence: 1346 CC0 1.0, 3507 commercial licence with membership. Price:
+all 4853 paid (membership), 3517 marked premium download. Format:
+4829 WAV + MP3, 24 WAV only. Length 0.05 s to 20 s, median 1.36 s.
+Loudness (4210 clips long enough): -36.4 to -3.4 LUFS, median -22.1,
+so the set is not normalised; 42 peak at or above -0.1 dB.
+Character: 2740 bright, 1824 mid, 285 dark. Held: 4853 (generation
+only, see below); gap rows: 0.
 
 ## What the page does
 Static page with a waveform stage, specs table, licence box, tags,

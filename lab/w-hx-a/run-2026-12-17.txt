@@ -1,15 +1,14 @@
 Live run, 2026-12-17 (real tool, real site, public pages only).
-list: explore-a.txt, 2371 URLs (first half of the sorted English
-/explore list from `node tools/web.mjs map https://horizonx.so
---limit 5000`, 4741 items; the default map stops at 1000).
-reader: study.mjs, 6 at once; 2371 read, 0 not seen, 0 refused,
-no sign-in, no bot check met.
-saved: 2371 previews (mp3) and 2371 covers (webp), listed in
+list: sitemap-sounds.txt, 4853 URLs (all of sitemap-products-sounds.xml,
+fetched 17 Dec). reader: study.mjs, 6 at once; 4853 read, 0 not seen,
+0 refused, no sign-in, no bot check met. measure.mjs: ffmpeg length,
+LUFS, peak, character on every preview (4 not decodable).
+saved: 4853 previews (mp3) and 4853 covers (webp), listed in
 shots.sha256 with 4 full page captures (desktop, phone, video) of
 8-bit-alien-death-01-sound-effect, 8-bit-jingle-01,
 low-dwarf-laugh-01-voice, birds-ambience-loop.
-private push: 4867 files as 22789a8 in MubinFlow-References; pull of
-the list back gave 4866 files, 0 missing, 0 refused.
+private push: 9831 files as 92161f5 (first push 22789a8) in MubinFlow-References; pull of
+the list back gave 9830 files, 0 missing, 0 refused.
 probe.cjs on /explore/8-bit-jingle-01 (desktop 1440):
  load:  no <audio> element, nothing playing
  hover: aria-pressed false (no change)

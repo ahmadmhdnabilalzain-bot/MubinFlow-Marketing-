@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns study.mjs rows into org/horizonx-catalogue/a.json (indent 1,
 // lines under 80 characters) and writes shots.sha256.
-//   node lab/w-hx-a/build-catalogue.mjs rows.json
+//   node lab/w-hx-a/build-catalogue.mjs rows.json [measure.json]
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -31,7 +31,15 @@ export function kindOf(slug) {
   return 'effect';
 }
 
-export function rowFor(r) {
+// A preview ffmpeg cannot decode is recorded as such, with the page's
+// own length, never skipped.
+export function heardOf(m, r) {
+  if (m?.seconds != null) return m;
+  const s = parseFloat((r.duration ?? '').replace(/[^\d.]/g, ''));
+  return { unreadable: true, seconds: s || null };
+}
+
+export function rowFor(r, meas = {}) {
   const slug = r.url.split('/').pop();
   const kind = kindOf(slug);
   if (r.notSeen) return { url: pathOf(r.url), family: 'sound', kind,
@@ -41,6 +49,7 @@ export function rowFor(r) {
   return { url: pathOf(r.url), family: 'sound', kind,
     what: cut(r.name), seconds: parseFloat(
       (r.duration ?? '').replace(/[^\d.]/g, '')) || null,
+    heard: heardOf(meas[slug], r),
     onLoad: 'static page, waveform stage, no autoplay',
     onScroll: 'nothing moves', onHover: 'no change seen',
     onClick: 'click or Space plays the preview, again stops it',
@@ -74,10 +83,12 @@ export function listFor(rows) {
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const rows = JSON.parse(fs.readFileSync(process.argv[2]));
+  const meas = process.argv[3]
+    ? JSON.parse(fs.readFileSync(process.argv[3])) : {};
   const out = path.join(ROOT, 'org/horizonx-catalogue');
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'a.json'),
-    `${JSON.stringify(rows.map(rowFor), null, 1)}\n`);
+    `${JSON.stringify(rows.map((r) => rowFor(r, meas)), null, 1)}\n`);
   fs.writeFileSync(path.join(ROOT, 'lab/w-hx-a/shots.sha256'),
     `${listFor(rows).join('\n')}\n`);
 }
