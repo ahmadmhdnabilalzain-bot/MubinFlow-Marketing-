@@ -19,7 +19,7 @@ import { refusals as flowRefusals } from './visual-flow.mjs';
 const GATED = { orderVersion: 1, businessRead: { file: 'b.md', version: 1,
   writtenBy: 'strategist', signedBy: 'creative-director' } };
 const refusals = (order, rec, ...rest) => flowRefusals({ ...GATED, ...order },
-  { orderFileVersion: 1, reviewFile: 'lab/gaps/U03/review.md', ...rec },
+  { orderFileVersion: 1, reviewFile: 'lab/lead-neon/review.md', ...rec },
   ...rest);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

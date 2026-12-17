@@ -43,7 +43,7 @@ function req(over: Partial<SessionRequest> = {}) {
   const events: unknown[] = [];
   const dispatched: { name: string; input: unknown }[] = [];
   const r: SessionRequest = { system: "SYS", first: "do it",
-    model: "gemini-4-carbon", tools: [tool], native: [],
+    model: "gemini-4-neon", tools: [tool], native: [],
     limits: { maxTurns: 5, maxSeconds: 30, maxCostMicros: 5_000_000 },
     signal: new AbortController().signal,
     dispatch: async (name, input) => {
@@ -91,7 +91,7 @@ describe("the Gemini session", () => {
     expect(end).toMatchObject({ reason: "finished", turns: 2 });
     expect(dispatched).toEqual([{ name: "look", input: { a: "x" } }]);
     expect(g.seen[0]!.url).toBe(`${RELAY}/generativelanguage.googleapis.com`
-      + "/v1beta/models/gemini-4-carbon:generateContent");
+      + "/v1beta/models/gemini-4-neon:generateContent");
     expect(g.seen[0]!.headers["x-goog-api-key"]).toBeUndefined();
     expect(g.seen[0]!.body.system_instruction.parts[0].text).toBe("SYS");
     expect(g.seen[0]!.body.tools[0].function_declarations[0].name)
@@ -125,8 +125,8 @@ describe("the Gemini session", () => {
   it("prices a call from the table and records cached tokens", () => {
     const u = geminiUsage({ promptTokenCount: 1000,
       candidatesTokenCount: 100, thoughtsTokenCount: 50,
-      cachedContentTokenCount: 600 }, "gemini-4-carbon");
-    expect(u.micros).toBe(400 * 4 + 600 * 0.2 + 150 * 20);
+      cachedContentTokenCount: 600 }, "gemini-4-neon");
+    expect(u.micros).toBe(400 * 3 + 600 * 0.15 + 150 * 15);
     expect(u.usage).toEqual({ inputTokens: 400, outputTokens: 150,
       cachedTokens: 600 });
   });
@@ -196,7 +196,7 @@ describe("routing by the role's model", () => {
   const cfg = { root: ROOT, session: claude, gemini: gem } as never;
   it("claude-* to Claude, gemini-* to Gemini, else refused", () => {
     expect(sessionFor("claude-sonnet-5-5", cfg)).toBe(claude);
-    expect(sessionFor("gemini-4-carbon", cfg)).toBe(gem);
+    expect(sessionFor("gemini-4-neon", cfg)).toBe(gem);
     expect(() => sessionFor("gpt-9", cfg)).toThrow(/no model session/);
   });
   it("runs the creative director on the Gemini session", async () => {
@@ -211,7 +211,7 @@ describe("routing by the role's model", () => {
       artifact: "client-brief" as const };
     await run.run(task.client, { task, tools: fakeHost().host });
     expect([c.seen.length, g.seen.length]).toEqual([0, 1]);
-    expect(g.seen[0]!.model).toBe("gemini-4-carbon");
+    expect(g.seen[0]!.model).toBe("gemini-4-neon");
   });
 });
 
@@ -273,8 +273,8 @@ describe("a Gemini call is metered under the job", () => {
     expect(r.ok && r.run.state).toBe("done");
     const [l] = readUsage(dir);
     expect(l).toMatchObject({ job: JOB, role: "creative-director",
-      provider: "google", model: "gemini-4-carbon", outcome: "ok",
-      costUsd: 0.006 });
+      provider: "google", model: "gemini-4-neon", outcome: "ok",
+      costUsd: 0.0045 });
   });
   it("refuses a relay the gateway does not meter", async () => {
     const end = await marketingGeminiSession({ relay: RELAY }).run(req().r);
@@ -294,12 +294,12 @@ describe("the council's seats on client work", () => {
   const seat = (id: string, model: string) => ({ id, model });
   it("accepts Gemini 4 Carbon and Sonnet seats", () => {
     expect(() => marketingCheckCouncilSeats([
-      seat("g", "gemini-4-carbon"), seat("s", "claude-sonnet-5-5"),
+      seat("g", "gemini-4-neon"), seat("s", "claude-sonnet-5-5"),
       seat("o", "claude-opus-5-5")])).not.toThrow();
   });
   it("refuses a list with a Haiku seat", () => {
     expect(() => marketingCheckCouncilSeats([
-      seat("g", "gemini-4-carbon"), seat("h", "claude-haiku-5-5")]))
+      seat("g", "gemini-4-neon"), seat("h", "claude-haiku-5-5")]))
       .toThrow(/no cheap model.*h on claude-haiku-5-5/);
   });
   it("refuses a cheap Gemini seat too", () => {

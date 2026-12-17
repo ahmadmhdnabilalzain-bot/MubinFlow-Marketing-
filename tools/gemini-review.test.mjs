@@ -100,8 +100,8 @@ test("wrapLong breaks at spaces and loses no word", () => {
 
 test("reviewFile ends with model, tokens and cost", () => {
   const f = reviewFile({ text: "Answer.\n", inputTokens: 5,
-    outputTokens: 2, thoughtTokens: 1 }, "gemini-4-carbon", "0.0001");
-  assert.match(f, /^Answer\.\n\n---\n\nModel: gemini-4-carbon\n/);
+    outputTokens: 2, thoughtTokens: 1 }, "gemini-4-neon", "0.0001");
+  assert.match(f, /^Answer\.\n\n---\n\nModel: gemini-4-neon\n/);
   assert.match(f, /Tokens: 5 in, 2 out, 1 thinking\nCost: USD 0\.0001\n$/);
   const g = reviewFile({ text: "A.\n", inputTokens: 1, outputTokens: 1,
     thoughtTokens: 0 }, "m", "0", ["skills/a.md", "skills/b.md"]);

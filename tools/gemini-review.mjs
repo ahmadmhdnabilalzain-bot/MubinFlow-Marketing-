@@ -1,4 +1,4 @@
-// A judgement from Gemini 4 Carbon, for a role of the agency.
+// A judgement from the creative director's Gemini, for a role.
 //   node --import tsx tools/gemini-review.mjs --role creative-director
 //     --job C-0001-J001 --step <artifact> --task task.md
 //     [--kit route|picture|render|film|sound|web]
@@ -26,6 +26,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
+import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_RELAY = "https://mf-gemini-relay.mubinflow.workers.dev";
@@ -215,8 +216,8 @@ export function reviewFile(r, model, usd, sent = []) {
 const JUDGED = ["creative-director"];
 
 /** 4kc: a creative judgement needs a gemini-review file in its step
- * record, made by Gemini 4 Carbon with its cost. `read(path)` gives
- * the file's text or null. [] when it holds. */
+ * record, made by the creative director's model, with its cost.
+ * `read(path)` gives the file's text or null. [] when it holds. */
 export function judgementProblems(rec, read) {
   const judged = rec?.judgement ||
     (JUDGED.includes(rec?.role) && rec?.kind !== "make");
@@ -225,9 +226,10 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no gemini-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  return /^Model: gemini-4-carbon\s*$/m.test(text) && /^Cost: USD /m
-    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a Gemini 4 `
-    + "Carbon review with its cost"];
+  const model = new RegExp(`^Model: ${REVIEW_MODEL}\\s*$`, 'm');
+  return model.test(text) && /^Cost: USD /m
+    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
+    + `${REVIEW_MODEL} review with its cost`];
 }
 
 async function main() {
