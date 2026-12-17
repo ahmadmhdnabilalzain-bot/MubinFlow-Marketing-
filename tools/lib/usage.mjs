@@ -289,7 +289,7 @@ export async function gatedCommand(spec, run) {
   const order = readOrderId(dir);
   let a;
   try { a = await run(); } catch (err) {
-    append(dir, toLine(c, r, e, { ...failed(err), order }));
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order }));
     throw err;
   }
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),

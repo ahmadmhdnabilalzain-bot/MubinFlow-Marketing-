@@ -46,12 +46,14 @@ test("a call that would pass the cap is not run", async () => {
   assert.equal(ran, false);
 });
 
-test("a failed call is recorded at cost unknown, and the error stays",
+test("a failed call is held at its full likely cost; the error stays",
   async () => {
     await assert.rejects(as(() => gatedCommand(spec, async () => {
       throw new Error("claude exited 1");
     })), /claude exited 1/);
-    assert.equal(readUsage(dir)[0].costUsd, "unknown");
+    const [l] = readUsage(dir);
+    assert.equal(l.basis, "likely-full");
+    assert.equal(l.costUsd, l.estimateUsd);
   });
 
 test("a call with no job is refused", async () => {
