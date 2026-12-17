@@ -32,19 +32,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "3c",
-  "grade": "text only",
-  "unit": "U02",
-  "plan": [
-   "tools/check-public.mjs in check:a: scan tracked files for key",
-   "patterns and a hashed list of client names."
-  ],
-  "files": [
-   "tools/rules-u02.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "3f",
   "grade": "partial",
   "unit": "U01",
@@ -57,22 +44,6 @@
    "org/packs.json",
    "tools/validate-pack.mjs",
    "tools/check-org.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "3g",
-  "grade": "partial",
-  "unit": "U02",
-  "plan": [
-   "Checked: source records are complete and every [S#] resolves. Not",
-   "checked: that a limit, price or law statement has a citation or a",
-   "[judgment] tag. Add a lint for numbers with no tag."
-  ],
-  "files": [
-   "tools/lib/sources.mjs",
-   "tools/lib/citations.mjs",
-   "tools/validate-pack.test.mjs"
   ],
   "due": "2026-12-20"
  },
