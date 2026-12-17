@@ -6,7 +6,8 @@ import { viewOf } from "../src/gate";
 import { readZip } from "../src/zip";
 import { deckPptx } from "../src/pptx-out";
 import { pageHtml } from "../src/takumi-profile";
-import { devicePng } from "../src/look";
+import { deviceItems, devicePng } from "../src/look";
+import { lockupItems } from "../src/page";
 import * as print from "../src/print";
 import { cardQr } from "../src/kit-print";
 import { pageOps } from "../src/page";
@@ -113,5 +114,21 @@ describe("print pieces", () => {
     const pc = letterhead(identity, en);
     expect(pc.page.items.length).toBeGreaterThan(4);   // bands are not art
     expect(pc.art.length).toBeLessThan(80);
+  });
+});
+
+describe("reversed lockup keeps its mark", () => {
+  it("never knocks the whole mark out to one flat colour", () => {
+    const k = print.cardFace(identity, en, 0, { face: "front" });
+    const lk = lockupItems(identity, "en", 0, 0, 100, "#F6F2E9");
+    const marks = new Set(lk.items.slice(0, 2).map((i) => i.hex));
+    expect(marks.size).toBe(2);          // square in light, disc in accent
+    expect(k.art.length).toBeGreaterThan(5);
+  });
+  it("the card device shows when the mark's big shape is the ground", () => {
+    const t = tokensOf(identity);
+    const items = deviceItems(identity, "crop", 0, 0, 200, 100, t.primary,
+      0.2);
+    expect(new Set(items.map((i) => i.hex)).size).toBe(2);
   });
 });

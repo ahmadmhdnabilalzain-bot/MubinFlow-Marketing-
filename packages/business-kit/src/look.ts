@@ -16,20 +16,20 @@ export const dataUri = (mime: string, b: Buffer | Uint8Array): string =>
   `data:${mime};base64,${Buffer.from(b).toString("base64")}`;
 
 import { type Lang } from "./types";
-import { lockupFor } from "./design";
+import { lockupItems } from "./page";
 
 /** The lockup in one colour as a PNG with a clear ground, `h` px high. */
 export function lockupPng(id: Identity, lang: Lang, h: number,
   hex: string): { bytes: Buffer; w: number; h: number } {
-  const lk = lockupFor(id, lang), k = h / lk.height;
-  const w = Math.ceil(lk.width * k);
-  const layers = lk.items.map((i) => ({ cmds: place(i.cmds, k, 0, 0), hex }));
+  const k = lockupItems(id, lang, 0, 0, h, hex), w = Math.ceil(k.width);
+  const layers = k.items.map((i) => ({ cmds: i.cmds, hex: i.hex }));
   return { bytes: encodePng(renderLayers(layers, w, h, w, h)), w, h };
 }
 
 /** The device as filled outlines on a page, from (x, y), in points. */
 export function deviceItems(id: Identity, kind: DeviceKind, x: number,
-  y: number, w: number, h: number, ground: string, strength = 0.16): Item[] {
-  return deviceShapes(id, kind, w, h, ground, strength).map((s) => ({
+  y: number, w: number, h: number, ground: string, strength = 0.16,
+  crop = 2.3): Item[] {
+  return deviceShapes(id, kind, w, h, ground, strength, crop).map((s) => ({
     cmds: place(s.cmds, 1, x, y), hex: s.hex }));
 }

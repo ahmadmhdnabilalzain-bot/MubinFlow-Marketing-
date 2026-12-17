@@ -3,7 +3,8 @@
 import { contrast, hexToRgb, naiveCmyk, normHex, ratioText } from "./colour";
 import { deviceSvg } from "./device";
 import { toD } from "./geometry";
-import { type Ctx, at, esc, groundOf, lk, lockupOf, page } from "./guide-parts";
+import { type Ctx, at, esc, groundOf, lk, lockupOf, nameOf, page }
+  from "./guide-parts";
 import { shapeToCmds } from "./shapes";
 import { hexOf } from "./svg";
 
@@ -18,10 +19,10 @@ export function cover(c: Ctx): string {
       .replace("<svg ", `<svg class="dev" `) +
     `<div ${at(5, 5)}>${lk(c, wide, "reversed", 4.6)}</div>` +
     `<div ${at(5, 29)}><p class="kick">Brand guidelines</p>` +
-    `<h1 style="margin-top:1.6cqw">${esc(id.name)}</h1></div>` +
+    `<h1 style="margin-top:1.6cqw">${esc(nameOf(c))}</h1></div>` +
     `<p class="lead" ${at(5, 52, 38)}>${esc(id.story?.line ??
       "The mark, the colour, the type and the rules for using them.")}</p>` +
-    `<div class="foot"><span>Edition 1</span><span>01 / ` +
+    `<div class="foot"><span>Edition 1</span><span dir="ltr">01 / ` +
     `${String(c.total).padStart(2, "0")}</span></div></section>`;
 }
 

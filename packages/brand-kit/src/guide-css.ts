@@ -34,14 +34,17 @@ export function faces(id: Identity): Faces {
   return { head, body, headAr, bodyAr, css: rules.join("") };
 }
 
-export function guideCss(id: Identity, f: Faces): string {
+export function guideCss(id: Identity, f: Faces,
+  lang: "en" | "ar" = "en"): string {
   const c = (k: string) => hexOf(id, k);
   const primary = (id.palette.find((p) => p.role === "primary") ??
     id.palette[0]!).hex.toUpperCase();
   const accent = (id.palette.find((p) => p.role === "accent") ??
     id.palette[1] ?? id.palette[0]!).hex.toUpperCase();
   return f.css + `:root{--paper:${c(id.paper)};--ink:${c(id.ink)};` +
-    `--primary:${primary};--accent:${accent};--h:${f.head};--b:${f.body};` +
+    `--primary:${primary};--accent:${accent};` +
+    `--h:${lang === "ar" ? f.headAr : f.head};` +
+    `--b:${lang === "ar" ? f.bodyAr : f.body};` +
     `--h-ar:${f.headAr}}` + RULES;
 }
 
@@ -71,7 +74,8 @@ const RULES = [
   ".body{max-width:34cqw;opacity:.86}",
   ".stage{display:grid;place-items:center;border-radius:.8cqw}",
   ".tile{display:grid;place-items:center;border-radius:.6cqw}",
-  ".cap{position:absolute;left:1cqw;bottom:.7cqw;font-size:.85cqw;",
+  ".cap{position:absolute;inset-inline-start:1cqw;bottom:.7cqw;",
+  "font-size:.85cqw;",
   "letter-spacing:.06em;opacity:.7}",
   ".sw{border:.08cqw solid #0002;border-radius:.7cqw;padding:1.3cqw;",
   "display:flex;flex-direction:",

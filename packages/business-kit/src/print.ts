@@ -66,8 +66,13 @@ export function cardFace(id: Identity, v: View, i: number,
   const art: Item[] = [], plate: Item[] = [];
   art.push(...lockupItems(id, v.lang, x, m, mm(9), dark ? light : undefined,
     rtl).items);
-  art.push(...setLine(t.heading, p.name, 11, nameC, x, mm(26), a, v.dir));
+  const big = dark ? 13 : 11;
+  art.push(...setLine(t.heading, p.name, big, nameC, x, mm(25), a, v.dir));
   art.push(...setLine(t.body, p.title, 7.5, titleC, x, mm(30.5), a, v.dir));
+  if (dark) {
+    const rx = rtl ? W - m - mm(10) : m;
+    art.push(rect(rx, mm(34), mm(10), 0.9, t.accent));
+  }
   const room = mm(tw) - 2 * m - (o.qr ? mm(o.qrSideMm ?? 20) + mm(3) : 0);
   art.push(...contactLines(t, v, i, x, room, fg));
   if (o.qr) {
@@ -78,8 +83,9 @@ export function cardFace(id: Identity, v: View, i: number,
     art.push(qrItem(o.qr, qx, qy, side));
   }
   const ground = dark ? t.primary : t.paper, b = mm(BLEED);
-  const deco = dark ? deviceItems(id, "orbit", -b, -b, mm(tw) + 2 * b,
-    mm(th) + 2 * b, ground, 0.22) : deviceItems(id, "crop", rtl ? W / 2 : -b,
+  const deco = dark ? deviceItems(id, "crop", rtl ? -b : W * 0.45, -b,
+    W * 0.55 + b, mm(th) + 2 * b, ground, 0.17, 1.3) :
+    deviceItems(id, "crop", rtl ? W / 2 : -b,
     -b, W / 2 + b, mm(th) + 2 * b, ground, 0.1);
   const band = dark ? rect(-b, mm(th - 1.2), mm(tw) + 2 * b, mm(1.2) + b,
     t.accent) : rect(-b, mm(th - 2), mm(tw + 2 * BLEED), mm(2 + BLEED),

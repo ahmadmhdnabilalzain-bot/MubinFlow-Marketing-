@@ -26,3 +26,16 @@ Arabic and both-language forms rendered through renderForm.
 Pictures for lead review: side-by-side/*.jpg (before | after | a
 reference). Nothing here claims to match or beat a reference.
 Left unchanged: app icon, avatars, logo files (not redrawn).
+
+Second pass (lead review): the 4 unmetered pictures cost about USD 0.15
+(lead's figure; the gateway now meters the Interactions route). Print
+card: the reversed mark keeps its accent shape (it was a blank square),
+the device is the mark itself cropped at a set scale, text rendered at
+200 dpi for the review pictures. Guide: full-size pages, English and
+Arabic, in guide-pages/ (13 each, own pictures). The Arabic guide is
+right to left with the Arabic lockup, type and words; the brand's own
+story is shown as the designer signed it. Side-by-sides: rebuilt
+untracked, side-by-side.sha256 lists them, build-side-by-side.sh fetches
+the owner's rival captures. References are the owner's captured pages
+only (looka, skyne); a rival brand-guide or printed-card page was not
+captured in this pass.

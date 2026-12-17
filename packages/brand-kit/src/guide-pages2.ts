@@ -8,6 +8,7 @@ import { NO_TYPE } from "./data";
 import { hexOf } from "./svg";
 import { isDrawn } from "./types";
 
+const S = "inset-inline-start";
 const primaryHex = (c: Ctx) => (c.id.palette.find((p) => p.role ===
   "primary") ?? c.id.palette[0]!).hex.toUpperCase();
 
@@ -63,7 +64,8 @@ export function imagery(c: Ctx): string {
     `08 Imagery</p><h2 style="margin-top:1cqw">How pictures look</h2></div>` +
     `${frames}<ul class="body" ${at(5, 53, 90)} style="max-width:none;` +
     `margin:0;` +
-    `padding-left:1.6cqw;columns:3;column-gap:3cqw;list-style:square">` +
+    `padding-inline-start:1.6cqw;columns:3;column-gap:3cqw;` +
+    `list-style:square">` +
     `${li}</ul>`);
 }
 
@@ -88,7 +90,8 @@ export function device(c: Ctx): string {
 /** An absolutely placed box, in cqw, with extra style and content. */
 const box = (x: number, y: number, w: number, h: number, style: string,
   inner: string): string =>
-  `<div style="left:${x}cqw;top:${y}cqw;width:${w}cqw;height:${h}cqw;` +
+  `<div style="${S}:${x}cqw;top:${y}cqw;width:${w}cqw;` +
+  `height:${h}cqw;` +
   `${style}">${inner}</div>`;
 const fill = "position:absolute;inset:0;width:100%;height:100%";
 const lift = "box-shadow:0 .6cqw 1.6cqw #0003";
@@ -102,11 +105,11 @@ export function applications(c: Ctx): string {
     `<div style="position:absolute;${x}">${inner}</div>`;
   const card = box(5, 18, 28, 16, `background:${prim};border-radius:.5cqw;` +
     `overflow:hidden;${lift}`, dev("crop", 28, 16) +
-    corner("left:2cqw;bottom:2cqw", lk(c, main, "reversed", 2.6)));
+    corner(`${S}:2cqw;bottom:2cqw`, lk(c, main, "reversed", 2.6)));
   const back = box(35, 18, 28, 16, `background:${paper};border-radius:.5cqw;` +
     `border:.1cqw solid #0002;${lift}`,
-  corner("left:2cqw;top:2cqw", lk(c, mark, "colour", 3)) +
-    corner("left:2cqw;bottom:2cqw;font-size:.85cqw;line-height:1.6",
+  corner("inset-inline-start:2cqw;top:2cqw", lk(c, mark, "colour", 3)) +
+    corner(`${S}:2cqw;bottom:2cqw;font-size:.85cqw;line-height:1.6`,
       "<b>Name Surname</b><br>Title<br>+971 4 000 0000"));
   const centred = "display:grid;place-items:center";
   const av = box(66, 18, 12, 12, `background:${prim};border-radius:50%;` +
@@ -114,14 +117,15 @@ export function applications(c: Ctx): string {
   const icon = box(81, 18, 12, 12, `background:${prim};border-radius:22%;` +
     `${centred};${lift}`, lk(c, mark, "reversed", 7));
   const banner = box(5, 38, 58, 17, `background:${prim};overflow:hidden;` +
-    "border-radius:.5cqw", dev("orbit", 58, 17) + corner("left:3cqw;top:50%;" +
+    "border-radius:.5cqw", dev("orbit", 58, 17) + corner(`${S}:3cqw;top:50%;` +
     "transform:translateY(-50%)", lk(c, main, "reversed", 4)));
   const sheet = box(66, 34, 27, 21, `background:#fff;${lift};` +
-    "border-radius:.3cqw", corner("left:1.8cqw;top:1.8cqw",
-    lk(c, main, "colour", 2.2)) + corner(`left:1.8cqw;right:1.8cqw;top:7cqw;` +
-    `height:.1cqw;background:${prim}`, ""));
+    "border-radius:.3cqw", corner(`${S}:1.8cqw;top:1.8cqw`,
+    lk(c, main, "colour", 2.2)) + corner(`${S}:1.8cqw;` +
+    `inset-inline-end:1.8cqw;top:7cqw;height:.1cqw;background:${prim}`, ""));
   const cap = (x: number, y: number, t: string) => `<p class="body" ` +
-    `style="left:${x}cqw;top:${y}cqw;font-size:.9cqw;opacity:.6">${t}</p>`;
+    `style="${S}:${x}cqw;top:${y}cqw;font-size:.9cqw;opacity:.6">` +
+    `${t}</p>`;
   return page(c, 11, "In use", "", `<div ${at(5, 8.5)}><p class="kick">10 In ` +
     `use</p><h2 style="margin-top:1cqw">The system at work</h2></div>` +
     `${card}${back}${av}${icon}${banner}${sheet}` +
@@ -148,12 +152,13 @@ export function closing(c: Ctx): string {
   return `<section class="page ink" id="p13" aria-label="Checklist">` +
     `<div ${at(5, 9)}><p class="kick">Before it goes out</p>` +
     `<h2 style="margin-top:1cqw">Five checks</h2></div>` +
-    `<ol class="lead" ${at(5, 22, 50)} style="padding-left:2cqw;` +
+    `<ol class="lead" ${at(5, 22, 50)} style="padding-inline-start:2cqw;` +
     `margin:0">${items.map((i) => `<li style="margin-bottom:1cqw">` +
       `${i}</li>`).join("")}</ol><div ${at(5, 58)}>${lk(c, main, "reversed",
       3.4)}</div><p class="body" ${at(55, 58, 40)} style="font-size:.95cqw">` +
     `Trade mark registrability is for the client to check with a ` +
-    `professional.</p><div class="foot"><span>Brand guidelines</span><span>` +
+    `professional.</p><div class="foot"><span>Brand guidelines</span>` +
+    `<span dir="ltr">` +
     `${String(c.total).padStart(2, "0")} / ` +
     `${String(c.total).padStart(2, "0")}` +
     `</span></div></section>`;

@@ -7,6 +7,6 @@ Rebuild them (needs the rival captures in `lab/w-visual-evidence/shots/`,
 made with `node --import tsx tools/capture.mjs <url> --out <dir>`, and
 the rendered files of the live run in `/tmp/ev2`, see live-run.txt):
 
-    python3 lab/claude/w-kit-visual/compose.py
+    sh lab/claude/w-kit-visual/build-side-by-side.sh
 
 Live run: `live-run.txt`. Planted faults: `faults.txt`.

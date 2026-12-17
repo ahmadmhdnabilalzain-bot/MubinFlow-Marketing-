@@ -1,11 +1,12 @@
 # Side-by-side pictures: before | after | best reference, for lead review.
-import sys
+import sys, os
 from PIL import Image, ImageDraw
 R = '/home/user/MubinFlow-Marketing-/lab/'
 SH = R + 'w-visual-audit/shots/'
 EV = R + 'w-visual-evidence/shots/'
 OUT = R + 'claude/w-kit-visual/side-by-side/'
-E = '/tmp/ev2/'
+E = '/tmp/ev3/'
+OC = '/tmp/oc/lab/owner-captures/'
 H = 620
 
 def load(p):
@@ -15,7 +16,7 @@ def load(p):
 def panel(name, before, afters, ref, note=''):
     cols = [('BEFORE', [load(before)])] if before else []
     cols.append(('AFTER', [load(a) for a in afters]))
-    if ref:
+    if ref and os.path.exists(ref[1]):
         cols.append(('REFERENCE ' + ref[0], [load(ref[1])]))
     gap, top = 14, 34
     w = sum(sum(i.width for i in c[1]) + gap * len(c[1]) for c in cols) + gap
@@ -30,10 +31,12 @@ def panel(name, before, afters, ref, note=''):
     s.thumbnail((3200, 3200)); s.save(OUT + name + '.jpg', quality=72, optimize=True)
     print(name, s.size)
 
-BC = ('brandcrowd.com', EV + 'brandcrowd.com/work-desktop-first.webp')
-BQ = ('blinq.me', EV + 'blinq.me/work-desktop-first.webp')
-HH = ('hihello.com', EV + 'hihello.com/home-desktop-first.webp')
-BM = ('brandmark.io', EV + 'brandmark.io/home-desktop-first.webp')
+SK = ('skyne.com work', OC + 'skyne/work-desktop-first.webp')
+LK = ('looka.com work', OC + 'looka/work-desktop-first.webp')
+BC = LK  # rival pictures are fetched, never committed
+BQ = LK  # rival pictures are fetched, never committed
+HH = LK  # rival pictures are fetched, never committed
+BM = LK  # rival pictures are fetched, never committed
 # guide: a contact sheet of the 13 pages
 def sheet(prefix, cols, scale, out):
     import glob
@@ -45,10 +48,10 @@ def sheet(prefix, cols, scale, out):
     for i, im in enumerate(ims):
         s.paste(im.resize((tw, th)), ((i % cols) * tw, (i // cols) * th))
     s.save(out, quality=80); return out
-sheet(E + 'guide-d', 3, 0.42, E + 'guide-d-sheet.png')
-sheet(E + 'guide-p', 7, 1.0, E + 'guide-p-sheet.png')
-panel('brand-guide-desktop', SH + 'brand-guide-desktop.jpg', [E + 'guide-d-sheet.png'], BC, 'brand guide, 13 pages')
-panel('brand-guide-phone', SH + 'brand-guide-phone.jpg', [E + 'guide-p-sheet.png'], BC, 'brand guide on a phone, same pages scaled')
+sheet(E + 'en', 3, 0.42, E + 'guide-d-sheet.png')
+sheet(E + 'p', 7, 1.0, E + 'guide-p-sheet.png')
+panel('brand-guide-desktop', SH + 'brand-guide-desktop.jpg', [E + 'guide-d-sheet.png'], SK, 'brand guide, 13 pages')
+panel('brand-guide-phone', SH + 'brand-guide-phone.jpg', [E + 'guide-p-sheet.png'], SK, 'brand guide on a phone, same pages scaled')
 panel('brand-letterforms', SH + 'brand-logo-colour.jpg', ['/tmp/live-brand/letterform-options.png'], BM, 'six drawn wordmark options per name')
 K = '/tmp/live-brand/kit/social/'
 panel('brand-social-linkedin', SH + 'brand-social-linkedin-cover.jpg', [K + 'sidra-linkedin-cover-1584x396-light.png', K + 'sidra-linkedin-cover-1584x396-photo.jpg'], BC, 'linkedin cover: device, then picture')
@@ -66,3 +69,10 @@ for l in ['en', 'ar']:
     panel('form-letterhead-' + l, SH + 'form-letterhead-%s.jpg' % l, [E + 'forms-letterhead-%s.png' % l], BC, 'letter form ' + l)
 panel('email-signature-desktop', SH + 'email-signature-desktop.jpg', [E + 'sig-desktop.png'], BQ, 'email signature')
 panel('email-signature-phone', SH + 'email-signature-phone.jpg', [E + 'sig-phone.png'], BQ, 'email signature on a phone')
+
+# sha256 of every side-by-side (4mg): the pictures stay untracked.
+import hashlib, glob, os
+with open(R + 'claude/w-kit-visual/side-by-side.sha256', 'w') as f:
+    for p in sorted(glob.glob(OUT + '*.jpg')):
+        f.write('%s  lab/claude/w-kit-visual/side-by-side/%s\n' % (
+            hashlib.sha256(open(p, 'rb').read()).hexdigest(), os.path.basename(p)))

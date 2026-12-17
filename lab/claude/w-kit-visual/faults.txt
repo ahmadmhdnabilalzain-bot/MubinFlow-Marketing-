@@ -5,3 +5,4 @@ fault4 (forms band): band draw removed -> quotation/invoice/letterhead en+ar ban
 fault5 (deck rail side): rail always on right -> 'mirrors the Arabic deck' FAILED; restored -> 7 of 7 pass
 fault6 (print device clip): clip operator 'W' dropped -> 'clips the device to the bleed box' FAILED; restored -> 11 of 11 pass
 fault7 (arabic check): old code refused زعفران and ذهب (2 of 11 new tests failed); fix (ends of the line stand in for glyphs with no character) -> 11 of 11 pass
+fault8 (reversed mark): accent for the second mark shape removed -> 'never knocks the whole mark out' FAILED; restored -> 13 of 13 pass

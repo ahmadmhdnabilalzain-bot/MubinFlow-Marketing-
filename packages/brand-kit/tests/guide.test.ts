@@ -67,3 +67,22 @@ describe("brand guide", () => {
     expect(html).not.toContain("Tea, slowly made.");
   });
 });
+
+describe("Arabic edition of the guide", () => {
+  const ar = guideHtml(sidra, lockups(sidra), [], "ar");
+  it("is right to left, with the Arabic type and lockup", () => {
+    expect(ar).toContain('lang="ar" dir="rtl"');
+    expect(ar).toContain("--h:\"noto-sans-arabic-bold\"");
+    expect(ar).toContain("سدرة");
+    expect(ar).toContain("inset-inline-start");
+  });
+  it("leaves no page text in English", async () => {
+    const { leftovers } = await import("../src/guide-ar");
+    const names = [sidra.name, ...sidra.palette.map((c) => c.name),
+      ...sidra.palette.map((c) => c.id)];
+    expect(leftovers(ar, names)).toEqual([]);
+  });
+  it("keeps the English guide in English", () => {
+    expect(guideHtml(sidra, lockups(sidra))).not.toContain("دليل الهوية");
+  });
+});

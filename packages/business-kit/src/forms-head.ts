@@ -1,8 +1,9 @@
 // The part every form shares: the lockup, the sender's lines from the
 // gated data sheet, and a footer of licence and tax registration
 // numbers under their field labels.
-import { type Identity, deviceSvg, lockupSvg }
-  from "@payroll/marketing-brand-kit";
+import { type Identity, deviceSvg } from "@payroll/marketing-brand-kit";
+import { lockupItems } from "./page";
+import { svgOf } from "./takumi";
 import { lockupFor } from "./design";
 import { type Doc, H, M, W } from "./forms-doc";
 import { FORM_LABELS } from "./forms-labels";
@@ -35,7 +36,9 @@ export function header(d: Doc, id: Identity, views: View[],
   d.logo(deviceSvg(id, "orbit", W, BAND, d.t.primary, 0.2), 0, 0, W, BAND);
   const lk = lockupFor(id, lang === "ar" ? "ar" : "en");
   const w = 46, h = Math.min(18, (w * lk.height) / lk.width);
-  d.logo(lockupSvg(id, lk, "reversed"), M, (BAND - h) / 2, w, h);
+  const rev = lockupItems(id, lang === "ar" ? "ar" : "en", 0, 0, 100,
+    d.onFill(d.t.primary));
+  d.logo(svgOf(rev.items, rev.width, 100), M, (BAND - h) / 2, w, h);
   const ink = d.onFill(d.t.primary);
   if (views.length === 1) block(d, views[0]!, W - M - 70, 70, true, ink);
   else {

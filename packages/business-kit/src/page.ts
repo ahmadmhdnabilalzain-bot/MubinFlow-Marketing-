@@ -23,16 +23,30 @@ export function rect(x: number, y: number, w: number, h: number,
 }
 
 /** The identity's own lockup, scaled to a height; never redrawn.
- * `reversed` sets it all in one light colour for a dark ground. */
+ * `reversed` is the light colour for a dark ground: the wordmark and
+ * the largest mark shape take it, and any other mark shape keeps the
+ * brand's accent, so a mark never goes blank (a square with a round
+ * hole knocked out of it). */
 export function lockupItems(id: Identity, lang: Lang, x: number, y: number,
   height: number, reversed?: string, rightEdge = false):
   { items: Item[]; width: number } {
   const lk = lockupFor(id, lang);
   const k = height / lk.height;
   const at = rightEdge ? x - lk.width * k : x;
+  const marks = lk.items.filter((i) => i.part === "mark");
+  const area = (i: typeof marks[number]) => {
+    const b = bbox_(i.cmds)!;
+    return (b.x1 - b.x0) * (b.y1 - b.y0);
+  };
+  const big = marks.reduce<typeof marks[number] | undefined>(
+    (m, i) => !m || area(i) > area(m) ? i : m, undefined);
+  const accent = id.palette.find((c) => c.role === "accent") ??
+    id.palette.find((c) => c.role === "secondary");
   const items = lk.items.map((i) => ({
     cmds: place(i.cmds, k, at, y),
-    hex: reversed ?? colourOf(id, i.colour) }));
+    hex: reversed === undefined ? colourOf(id, i.colour) :
+      i.part === "mark" && i !== big && accent ? accent.hex.toUpperCase() :
+        reversed }));
   return { items, width: lk.width * k };
 }
 

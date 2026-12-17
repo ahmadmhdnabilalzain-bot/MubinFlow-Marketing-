@@ -52,8 +52,8 @@ export function cardHtml(id: Identity, v: View, i: number, qr?: CardQr,
       `style="font-size:9px;line-height:1.5;text-align:${side};` +
       `color:${fg}">${esc(r)}</div>`).join("");
   const ground = dark ? t.primary : t.paper;
-  const dev = dataUri("image/png", devicePng(id, dark ? "orbit" : "crop",
-    Math.round(w * 3), Math.round(h * 3), ground, dark ? 0.22 : 0.1));
+  const dev = dataUri("image/png", devicePng(id, "crop",
+    Math.round(w * 3), Math.round(h * 3), ground, dark ? 0.17 : 0.1));
   const nameC = dark ? light : t.primary;
   const titleC = dark && contrast(t.accent, t.primary) >= 3 ? t.accent : fg;
   const band = dark ? `${t.accent}` : `${t.primary}`;

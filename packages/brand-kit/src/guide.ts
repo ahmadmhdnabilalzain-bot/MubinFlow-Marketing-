@@ -10,6 +10,7 @@ import { colour, cover, family, idea, logo, pairs, space }
   from "./guide-pages";
 import { applications, closing, device, imagery, misuse, type }
   from "./guide-pages2";
+import { arabize } from "./guide-ar";
 import type { Lockup } from "./lockups";
 import type { Identity } from "./types";
 
@@ -21,15 +22,17 @@ const merged = (pages: string[]): string =>
 
 /** `images` are data addresses of pictures for the imagery page. */
 export function guideHtml(id: Identity, lockups: Lockup[],
-  images: string[] = []): string {
+  images: string[] = [], lang: "en" | "ar" = "en"): string {
   const f = faces(id);
-  const c: Ctx = { id, lockups, total: TOTAL, images,
+  const c: Ctx = { id, lockups, total: TOTAL, images, lang,
     face: { head: f.head } };
   const pages = [cover, idea, logo, space, family, colour, pairs, type,
     imagery, device, applications, misuse, closing].map((p) => p(c));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+  const html = `<!doctype html><html lang="${lang}" dir="${lang === "ar" ?
+    "rtl" : "ltr"}"><head><meta charset="utf-8">` +
     `<meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<title>${esc(id.name)}: brand guide</title>` +
-    `<style>${guideCss(id, f)}</style></head><body>${merged(pages)}` +
-    `</body></html>\n`;
+    `<style>${guideCss(id, f, lang)}</style></head><body>` +
+    `${merged(pages)}</body></html>\n`;
+  return lang === "ar" ? arabize(html) : html;
 }
