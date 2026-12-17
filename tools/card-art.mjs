@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { ensureReferences } from './lib/ensure-references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -61,7 +62,8 @@ async function make(i, withUsage, gatedFetch, nb3Body, nb3Images) {
   fs.rmSync(raw);
 }
 
-async function main(argv) {
+export async function main(argv) {
+  await ensureReferences({ pack: ['media-generation'] });
   process.env.MF_JOBS_ROOT ??= path.join(root, 'lab/w-effects-beat/jobs');
   fs.mkdirSync(OUT, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',

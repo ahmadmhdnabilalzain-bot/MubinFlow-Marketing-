@@ -7119,3 +7119,15 @@ The owner's words are in
   acts, and refuses to act when one is missing; it never runs on a
   partial set. Rival media is fetched from the private references
   repository (4nx) by hash, automatically.
+- **4nz** (2026-12-17) Owner: the learning library "is definitely
+  important" but "it's still early to build it now. We have to finish
+  the build fully and make sure that we are done with these categories,
+  and then this thing can be built." Meaning: after the four categories
+  (website, SEO, brand, social) are certified, build the learning
+  library: every piece that passes the bar, every lesson from a
+  rejection, and every client choice kept with the options the client
+  did not pick, so the agents learn why a client chose one over the
+  others ("reverse engineer his decision") and start from the agency's
+  own proven work, as a doctor stops opening the textbook for every
+  answer. The final check against the reference list stays (4nt).
+  Until then, no option shown to a client is ever deleted.

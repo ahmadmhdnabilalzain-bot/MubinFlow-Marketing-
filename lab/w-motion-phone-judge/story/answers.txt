@@ -1,0 +1,2 @@
+--- claude-opus-5-5, USD 0.0352316
+{"A": {"motion": 3}, "B": {"motion": 7}}

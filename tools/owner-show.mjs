@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ensureReferences } from './lib/ensure-references.mjs';
 import {
   evidenceNow, pictureVersion, visualShownProblems,
 } from './lib/visual-floor.mjs';
@@ -39,6 +40,7 @@ export async function ownerShowProblems(file, verdictFile,
 
 export async function ownerShow(argv) {
   const [file, ...rest] = argv;
+  await ensureReferences({ evidence: true });
   const opt = (k) => rest[rest.indexOf(k) + 1];
   const bad = await ownerShowProblems(file, opt('--verdict'));
   if (bad.length > 0) {

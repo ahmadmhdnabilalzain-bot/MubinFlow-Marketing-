@@ -16,11 +16,13 @@ import {
 } from "../ports/common";
 import type { MarketingStore, MarketingStoreOps } from "../ports/store";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
+import { marketingEnsureReferences } from "./references";
 
 /** Files one verdict of the floor gate on a job, in order. */
 export function marketingFileFloorVerdict(env: MarketingJobEnv,
   by: MarketingJobBy, v: MarketingFloorFiled):
   Promise<MarketingAnswer<object, string>> {
+  marketingEnsureReferences({ evidence: true });
   const ok = MarketingFloorFiled.safeParse(v);
   if (!ok.success) {
     return Promise.resolve(marketingRefuse("bad-verdict",
@@ -91,6 +93,7 @@ export async function marketingVisualDocProblems(s: Ops, client: string,
  * without as not seen: a verdict that leaves one out is refused. */
 export function marketingFileVisualVerdict(env: MarketingJobEnv,
   v: MarketingVisualFiled): Promise<MarketingAnswer<object, string>> {
+  marketingEnsureReferences({ evidence: true });
   const ok = MarketingVisualFiled.safeParse(v);
   if (!ok.success) {
     return Promise.resolve(marketingRefuse("bad-verdict",

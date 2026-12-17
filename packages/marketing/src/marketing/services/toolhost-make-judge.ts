@@ -4,6 +4,7 @@
 import type { MarketingMediaMakeInput } from "@payroll/contract";
 import { marketingAuditMove } from "./toolhost-moves";
 import { settleShot } from "./first-shot-make";
+import { marketingEnsureReferences } from "./references";
 import { madeAnswer, makeKit } from "./toolhost-make-view";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -12,6 +13,7 @@ import {
 /** `media_make`, act judge. */
 export async function marketingToolJudge(env: MarketingToolEnv,
   i: MarketingMediaMakeInput): Promise<MarketingToolAnswer> {
+  marketingEnsureReferences({ pack: ["quality-reviewer"] });
   const { attempts } = makeKit(env);
   const rows = await attempts.list(env.run.client, i.piece);
   const a = rows.find((x) => x.asset === i.asset

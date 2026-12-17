@@ -1,0 +1,57 @@
+{
+ "url": "http://127.0.0.1:8765/index.html",
+ "readOn": "2026-12-17",
+ "desktop": {
+  "svg": 15,
+  "smallImages": 0,
+  "iconFont": 0,
+  "images": 0,
+  "videos": 0,
+  "canvas": 0,
+  "forms": [],
+  "lang": "en-GB",
+  "dir": "ltr",
+  "hreflang": [],
+  "repeatedBlock": 73,
+  "shadows": 0,
+  "blurs": 0,
+  "gradients": 0,
+  "grain": 0,
+  "transitions": 0,
+  "nav": [],
+  "dropdowns": 0
+ },
+ "focus": {
+  "visible": true,
+  "ring": true,
+  "shadow": false,
+  "bg": "rgba(0, 0, 0, 0)",
+  "color": "rgb(29, 29, 27)",
+  "tag": "SUMMARY"
+ },
+ "hover": null,
+ "desktopDropdown": false,
+ "phoneMenu": false,
+ "phoneWidths": [
+  {
+   "width": 390,
+   "overflow": false,
+   "targets": 74,
+   "smallTargets": 31,
+   "minFontPx": 10.9333,
+   "bodyFontPx": 15,
+   "headline": true,
+   "action": false
+  },
+  {
+   "width": 360,
+   "overflow": false,
+   "targets": 74,
+   "smallTargets": 18,
+   "minFontPx": 10.9333,
+   "bodyFontPx": 15,
+   "headline": true,
+   "action": false
+  }
+ ]
+}

@@ -22,6 +22,7 @@ import {
   captureFiles, checkedSeat, seatModel, shuffler, stillFiles,
 } from './lib/floor-run.mjs';
 import { layoutGate } from './lib/floor-layout-gate.mjs';
+import { ensureReferences } from './lib/ensure-references.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -87,8 +88,10 @@ function finish(a, v) {
   if (v.outcome !== 'pass') process.exitCode = 3;
 }
 
-async function main(argv) {
+export async function main(argv) {
   const a = parseArgs(argv);
+  await ensureReferences({ pack: ['creative-director'],
+    guidelines: true });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
