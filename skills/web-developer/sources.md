@@ -9890,3 +9890,192 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: X
 - supports: floor site (LEDGER 4mh), studied live: Strict red-and-black
   system, LCP 0.8 s; promotion-led opening.
+
+## S47351
+- title: blindbarber.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.blindbarber.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47352
+- title: pallmallbarbers.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.pallmallbarbers.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47353
+- title: ayasalon.com home page, studied for the floor
+- publisher: the site itself (beauty-salons)
+- url: https://www.ayasalon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/beauty-salons.md
+
+## S47354
+- title: equinox.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.equinox.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47355
+- title: remedyplace.com home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.remedyplace.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47356
+- title: thirdspace.london home page, studied for the floor
+- publisher: the site itself (fitness-wellness)
+- url: https://www.thirdspace.london
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/fitness-wellness.md
+
+## S47357
+- title: jumeirah.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.jumeirah.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47358
+- title: editionhotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.editionhotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47359
+- title: 1hotels.com home page, studied for the floor
+- publisher: the site itself (hotels-hospitality)
+- url: https://www.1hotels.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/hotels-hospitality.md
+
+## S47360
+- title: abercrombiekent.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.abercrombiekent.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47361
+- title: intrepidtravel.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.intrepidtravel.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47362
+- title: visitdubai.com home page, studied for the floor
+- publisher: the site itself (travel-tourism)
+- url: https://www.visitdubai.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/travel-tourism.md
+
+## S47363
+- title: nyuad.nyu.edu home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://nyuad.nyu.edu
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47364
+- title: hyperisland.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.hyperisland.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47365
+- title: lewagon.com home page, studied for the floor
+- publisher: the site itself (education)
+- url: https://www.lewagon.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/education.md
+
+## S47366
+- title: rivian.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.rivian.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47367
+- title: lucidmotors.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.lucidmotors.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47368
+- title: turo.com home page, studied for the floor
+- publisher: the site itself (automotive)
+- url: https://www.turo.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/automotive.md
+
+## S47369
+- title: orkin.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.orkin.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47370
+- title: fantasticservices.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.fantasticservices.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md
+
+## S47371
+- title: bellhop.com home page, studied for the floor
+- publisher: the site itself (home-services)
+- url: https://www.bellhop.com
+- published: n.d.
+- retrieved: 2026-12-17
+- tier: P
+- supports: the study in library/floor/home-services.md

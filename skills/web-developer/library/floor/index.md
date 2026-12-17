@@ -25,4 +25,9 @@ code, text or picture of these sites is ever copied.
   [logistics](logistics.md), [finance](finance.md),
   [consultancy](consultancy.md),
   [fashion and jewellery](fashion-jewellery.md),
-  [industrial](industrial.md).
+  [industrial](industrial.md),
+  [beauty salons](beauty-salons.md),
+  [fitness and wellness](fitness-wellness.md),
+  [hotels and hospitality](hotels-hospitality.md),
+  [travel and tourism](travel-tourism.md), [education](education.md),
+  [automotive](automotive.md), [home services](home-services.md).

@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"93f018c47d",
+   "hash":"ac25f3cd15",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1170,7 +1170,28 @@
    [9853,2,"S47347"],
    [9863,2,"S47348"],
    [9874,2,"S47349"],
-   [9884,2,"S47350"]
+   [9884,2,"S47350"],
+   [9894,2,"S47351"],
+   [9903,2,"S47352"],
+   [9912,2,"S47353"],
+   [9921,2,"S47354"],
+   [9930,2,"S47355"],
+   [9939,2,"S47356"],
+   [9948,2,"S47357"],
+   [9957,2,"S47358"],
+   [9966,2,"S47359"],
+   [9975,2,"S47360"],
+   [9984,2,"S47361"],
+   [9993,2,"S47362"],
+   [10002,2,"S47363"],
+   [10011,2,"S47364"],
+   [10020,2,"S47365"],
+   [10029,2,"S47366"],
+   [10038,2,"S47367"],
+   [10047,2,"S47368"],
+   [10056,2,"S47369"],
+   [10065,2,"S47370"],
+   [10074,2,"S47371"]
   ]},
   {"file":
    "tools.md",
@@ -3765,6 +3786,34 @@
  ]},
  {"dir":"library/floor","files":[
   {"file":
+   "automotive.md",
+   "hash":"2ac6839d58",
+   "tags":[
+   "phone","offer","cards","buttons","menu","model","scroll","search"
+  ],"sections":[
+   [3,1,"Floor additions: Automotive"],
+   [16,2,"The floor for automotive"],
+   [35,2,"The three sites"],
+   [37,3,"Rivian (rivian.com) [S47366]"],
+   [81,3,"Lucid (lucidmotors.com) [S47367]"],
+   [123,3,"Turo (turo.com) [S47368]"],
+   [165,2,"What we did not check"]
+  ]},
+  {"file":
+   "beauty-salons.md",
+   "hash":"4d97c331a2",
+   "tags":[
+   "booking","phone","product","shops","menu","button","first","links"
+  ],"sections":[
+   [3,1,"Floor additions: Beauty salons"],
+   [17,2,"The floor for beauty salons"],
+   [38,2,"The three sites"],
+   [40,3,"Blind Barber (blindbarber.com) [S47351]"],
+   [91,3,"Pall Mall Barbers (pallmallbarbers.com) [S47352]"],
+   [138,3,"Aya Salon (ayasalon.com) [S47353]"],
+   [184,2,"What we did not check"]
+  ]},
+  {"file":
    "construction.md",
    "hash":"4950b484c2",
    "tags":[
@@ -3818,6 +3867,20 @@
    [199,2,"Unimatic (https://unimaticwatches.com) [S47304]"]
   ]},
   {"file":
+   "education.md",
+   "hash":"1014d1d2d3",
+   "tags":[
+   "buttons","links","menu","card","phone","film","first","load"
+  ],"sections":[
+   [3,1,"Floor additions: Education"],
+   [17,2,"The floor for education"],
+   [34,2,"The three sites"],
+   [36,3,"NYU Abu Dhabi (nyuad.nyu.edu) [S47363]"],
+   [84,3,"Hyper Island (hyperisland.com) [S47364]"],
+   [129,3,"Le Wagon (lewagon.com) [S47365]"],
+   [180,2,"What we did not check"]
+  ]},
+  {"file":
    "events.md",
    "hash":"5e3b287e27",
    "tags":[
@@ -3857,6 +3920,20 @@
    [62,2,"wise.com (international money transfer) [S47340]"],
    [94,2,"ziina.com (UAE payments app) [S47341]"],
    [128,2,"Dropped candidates"]
+  ]},
+  {"file":
+   "fitness-wellness.md",
+   "hash":"bf6eeff301",
+   "tags":[
+   "club","phone","button","menu","motion","type","book","films"
+  ],"sections":[
+   [3,1,"Floor additions: Fitness and wellness"],
+   [17,2,"The floor for fitness and wellness"],
+   [35,2,"The three sites"],
+   [37,3,"Equinox (equinox.com) [S47354]"],
+   [86,3,"Remedy Place (remedyplace.com) [S47355]"],
+   [135,3,"Third Space (thirdspace.london) [S47356]"],
+   [182,2,"What we did not check"]
   ]},
   {"file":
    "food-drink.md",
@@ -3904,11 +3981,39 @@
    [269,2,"Sources"]
   ]},
   {"file":
-   "index.md",
-   "hash":"873132dfc7",
+   "home-services.md",
+   "hash":"86a561b271",
    "tags":[
-   "industrial","owner's","sector","sites","software","concept",
-   "construction","consultancy"
+   "button","phone","menu","review","book","service","first","cards"
+  ],"sections":[
+   [3,1,"Floor additions: Home services"],
+   [17,2,"The floor for home services"],
+   [35,2,"The three sites"],
+   [37,3,"Orkin (orkin.com) [S47369]"],
+   [84,3,"Fantastic Services (fantasticservices.com) [S47370]"],
+   [130,3,"Bellhop (bellhop.com) [S47371]"],
+   [173,2,"What we did not check"]
+  ]},
+  {"file":
+   "hotels-hospitality.md",
+   "hash":"d91d55975c",
+   "tags":[
+   "film","phone","menu","reserve","button","paints","checked","colour"
+  ],"sections":[
+   [3,1,"Floor additions: Hotels and hospitality"],
+   [16,2,"The floor for hotels and hospitality"],
+   [35,2,"The three sites"],
+   [37,3,"Jumeirah (jumeirah.com) [S47357]"],
+   [81,3,"Edition Hotels (editionhotels.com) [S47358]"],
+   [124,3,"1 Hotels (1hotels.com) [S47359]"],
+   [170,2,"What we did not check"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"a66ae29f68",
+   "tags":[
+   "industrial","owner's","sector","sites","software","automotive",
+   "concept","construction"
   ],"sections":[
    [1,1,"Floor sites: the least a page may be"]
   ]},
@@ -4032,6 +4137,20 @@
    [79,3,"Granola (https://granola.ai)"],
    [139,3,"Baseten (https://baseten.co)"],
    [188,3,"Voiceflow (https://voiceflow.com)"]
+  ]},
+  {"file":
+   "travel-tourism.md",
+   "hash":"40360b2b9a",
+   "tags":[
+   "card","phone","trip","search","hero","layout","load","menu"
+  ],"sections":[
+   [3,1,"Floor additions: Travel and tourism"],
+   [17,2,"The floor for travel and tourism"],
+   [36,2,"The three sites"],
+   [38,3,"Abercrombie & Kent (abercrombiekent.com) [S47360]"],
+   [87,3,"Intrepid Travel (intrepidtravel.com) [S47361]"],
+   [131,3,"Visit Dubai (visitdubai.com) [S47362]"],
+   [176,2,"What we did not check"]
   ]}
  ]},
  {"dir":"library/j10","files":[
