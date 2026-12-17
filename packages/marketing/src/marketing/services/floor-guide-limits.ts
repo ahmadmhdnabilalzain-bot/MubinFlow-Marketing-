@@ -31,6 +31,9 @@ export const MARKETING_FLOOR_LIMITS = {
   /** The least a checker call is held at. */
   checkerCallMinUsd: 0.1,
 } as const;
+/** A draft that fails the gates (a made-up site, a count over its
+ * limit) is fixed this many times, apart from the rounds back. */
+export const MARKETING_FLOOR_GATE_FIXES_MAX = 2;
 const L = MARKETING_FLOOR_LIMITS;
 
 /** The limit on any answer: what ends in time at the measured rate. */

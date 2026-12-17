@@ -10,7 +10,7 @@ import type { MarketingFloorDraft } from "@payroll/contract";
 import { marketingFloorGuidelines } from "../../src/marketing";
 import { floorPrune } from "../../src/marketing/services/floor-guide-prune";
 import {
-  checkerOn, floorRoot, goodDraft, studyOf, writerOn,
+  checkerOn, floorRoot, goodDraft, studyOf, verdicts, writerOn,
 } from "./floor-guide-kit";
 
 /** Verdicts item by item: `bad` maps `guideline@site` to the reason. */
@@ -128,6 +128,41 @@ describe("a site that does not back a guideline is pruned", () => {
       expect(again.status === "accepted" && again.rounds[0]!.dropped)
         .toEqual(first.status === "accepted" && first.rounds[0]!.dropped);
     });
+});
+
+describe("a draft that fails a gate is not a round back", () => {
+  const stray = (root: string) => {
+    const d = goodDraft(studyOf(root).sites);
+    d.general.find((g) => g.id === "general-speed")!.sites.push("no.example");
+    return d;
+  };
+  it("fixes a made-up site without using one of the four rounds",
+    async () => {
+      const root = floorRoot();
+      const full = goodDraft(studyOf(root).sites);
+      const w = writerOn((n) => n === 0 ? JSON.stringify(stray(root))
+        : JSON.stringify({ general: [full.general.find((g) =>
+          g.id === "general-speed")!] }));
+      const c = checkerOn((_, k) => verdicts(k.prompt,
+        { "general-motion": "asks for less than the study shows" }));
+      const out = await marketingFloorGuidelines({ root, writer: w,
+        checker: c, now: NOW });
+      expect(out.status).toBe("held");
+      expect(out.rounds[0]!.checked).toBe(false);
+      expect(w.calls).toHaveLength(6);
+      expect(out.rounds.filter((r) => r.checked)).toHaveLength(5);
+    });
+  it("holds a writer whose drafts keep failing the gates", async () => {
+    const root = floorRoot();
+    const w = writerOn(() => JSON.stringify(stray(root)));
+    const out = await marketingFloorGuidelines({ root, writer: w,
+      checker: checkerOn(() => "{}") });
+    expect(out.status).toBe("held");
+    expect(w.calls).toHaveLength(3);
+    if (out.status === "held") {
+      expect(out.why).toMatch(/after 2 fixes the draft still fails/);
+    }
+  });
 });
 
 describe("the minimum after pruning", () => {

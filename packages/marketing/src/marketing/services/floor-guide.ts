@@ -42,6 +42,7 @@ import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
   marketingFloorCheckerCallUsd,
 } from "./floor-guide-limits";
+import { MARKETING_FLOOR_GATE_FIXES_MAX } from "./floor-guide-limits";
 import { marketingUncapped } from "./claude-uncapped";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 
@@ -233,7 +234,9 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   const known = new Map<string, string>();
   let back: FloorBack | undefined;
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
-  for (let n = 0; n <= MARKETING_FLOOR_ROUNDS_BACK_MAX; n += 1) {
+  let sent = 0;
+  let slips = 0;
+  for (let n = 0; ; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
       costUsd: 0, checked: false, dropped: [] };
     rounds.push(r);
@@ -243,7 +246,16 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
       return { status: "held", why: s.why, rounds, costUsd: cost() };
     }
     if (s.next === "accepted") {
-      return accept(i, study, s.draft, rounds, cost());
+      return accept(i, study, s.draft, rounds, sent, cost());
+    }
+    // A draft that fails a gate was never judged: it is fixed, but it is
+    // not a round back (run 11 spent one of four on a made-up site).
+    if (r.checked) sent += 1; else slips += 1;
+    if (sent > MARKETING_FLOOR_ROUNDS_BACK_MAX) break;
+    if (slips > MARKETING_FLOOR_GATE_FIXES_MAX) {
+      return { status: "held", rounds, costUsd: cost(),
+        why: `after ${MARKETING_FLOOR_GATE_FIXES_MAX} fixes the draft still `
+          + `fails the gates: ${r.problems.slice(0, 3).join("; ")}` };
     }
     back = s.back;
   }
@@ -253,14 +265,15 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
 }
 
 function accept(i: MarketingFloorGuidelinesIn, study: MarketingFloorStudy,
-  draft: MarketingFloorDraft, rounds: MarketingFloorRound[], cost: number):
+  draft: MarketingFloorDraft, rounds: MarketingFloorRound[], sent: number,
+  cost: number):
   MarketingFloorGuidelinesRun {
   const date = marketingGulfDate((i.now ?? (() => new Date().toISOString()))());
   const guidelines = MarketingFloorGuidelines.parse({ version: 1,
     studyHash: study.hash, date,
     writer: { vendor: i.writer.vendor, model: i.writer.model },
     checker: { vendor: i.checker.vendor, model: i.checker.model },
-    rounds: rounds.length - 1,
+    rounds: sent,
     sites: study.sites.map((s) => ({ id: s.id, sector: s.sector })),
     general: draft.general, sectors: draft.sectors });
   const files = marketingWriteFloorGuidelines(i.root, guidelines,

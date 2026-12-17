@@ -7,7 +7,12 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MARKETING_FLOOR_ROUNDS_BACK_MAX as BACK } from "@payroll/contract";
+import { MARKETING_FLOOR_ROUNDS_BACK_MAX } from "@payroll/contract";
+import {
+  MARKETING_FLOOR_GATE_FIXES_MAX,
+} from "../../src/marketing/services/floor-guide-limits";
+
+const BACK = MARKETING_FLOOR_ROUNDS_BACK_MAX + MARKETING_FLOOR_GATE_FIXES_MAX;
 import {
   marketingFloorCheckerCallUsd, marketingFloorCheckerCeilings,
   marketingFloorMaxOut,
