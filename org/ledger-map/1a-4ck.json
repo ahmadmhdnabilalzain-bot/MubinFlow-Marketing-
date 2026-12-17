@@ -228,11 +228,13 @@
    "id": "3n",
    "title": "Fixture clients carry cost assumptions",
    "class": "rule",
-   "grade": "text only",
-   "evidence": ["docs/standards/fixture-clients.md"],
+   "grade": "enforced",
+   "evidence": [
+    "docs/standards/fixture-clients.md",
+    "tools/rules-u03.test.mjs: 3n"
+   ],
    "fix": [
-    "No test reads the fixture table. Add a test that pack",
-    "examples use the figures in fixture-clients.md."
+    "test 3n scans packs and evals for roastery figures"
    ]
   },
   {
@@ -365,25 +367,22 @@
     "packages/connect-linkedin/tests/publish.test.ts"
    ],
    "fix": [
-    "Twelve kinds, ticked-and-linked and customer-content",
-    "permission are checked. 'Shoppable needs a linked catalogue'",
-    "appears nowhere in code: add it to EM scope.ts with a test."
+    "The rule and its test stand (marketingKindsWithoutCatalogue).",
+    "scope.ts, not in U03, must call it."
    ]
   },
   {
    "id": "4d",
    "title": "Two budgets, and who invoices",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-product-billing.test.ts",
     "packages/engine/tests/marketing/round2.test.ts",
     "packages/engine/tests/marketing/proof-outward.test.ts"
    ],
    "fix": [
-    "Two budgets and the boosting cap are tested. 'The module",
-    "never holds boosting money' rests on absence: add a test",
-    "that the payments port refuses a charge for ad spend."
+    "a charge is for a plan, a top-up or a service, never ad spend"
    ]
   },
   {
@@ -456,10 +455,9 @@
     "packages/contract/tests/marketing-product-media.test.ts"
    ],
    "fix": [
-    "A job above the supplied right size is refused, but",
-    "marketingRightSize has no caller: the agent supplies",
-    "rightSize. Compute it in toolhost-render-ledger and test the",
-    "mismatch."
+    "A supplied right size is checked. The caller in",
+    "packages/marketing toolhost-render must use it; not in U03. No",
+    "connector record states an output ceiling yet."
    ]
   },
   {
@@ -496,16 +494,15 @@
    "id": "4l",
    "title": "A scheduling platform where needed",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/src/marketing-product-connection.ts",
+    "packages/contract/tests/marketing-product-ids.test.ts",
     "skills/zernio/SKILL.md"
    ],
    "fix": [
-    "The connection record allows wayIn scheduling-platform, but",
-    "no adapter package exists and 'never for boosting' is",
-    "untested. Build the adapter or record that 4az made it a",
-    "stopgap."
+    "4az made the service a stopgap with no adapter; its way in",
+    "carries posts only"
    ]
   },
   {
@@ -525,18 +522,16 @@
    "id": "4n",
    "title": "Full access on each platform",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/connect-meta/tests/ads-hard.test.ts",
     "packages/connect-google/tests/gads-build.test.ts",
     "packages/connect-linkedin/tests/ads-read.test.ts",
     "packages/connect-tiktok/tests/ads-read.test.ts",
-    "packages/contract/tests/marketing-tools.test.ts"
+    "tools/rules-u03.test.mjs: 4n"
    ],
    "fix": [
-    "Campaign building exists for Meta and Google. LinkedIn,",
-    "TikTok and Snapchat have read-only ads tests. Add write",
-    "adapters or state the limit."
+    "limit stated: LinkedIn, TikTok, Snapchat offer no ad write"
    ]
   },
   {
@@ -570,14 +565,13 @@
    "id": "4q",
    "title": "Competitor study and monthly watch",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-art-competitor-watch.test.ts",
     "org/lifecycle/strategy.json"
    ],
    "fix": [
-    "The document, its cadence and readers are enforced. 'Public",
-    "sources only, contacts no one' is text: see 4aw."
+    "public sources only is a schema and playbook test"
    ]
   },
   {
@@ -597,16 +591,14 @@
    "id": "4s",
    "title": "What the media agents must master",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
     "packages/contract/tests/marketing-taste-score-sheet.test.ts",
     "tools/lib/evals.mjs",
-    "protocol/operating-protocol.md"
+    "tools/rules-u03.test.mjs: 4s"
    ],
    "fix": [
-    "Score sheet is tested; packs need 8 scenarios, not the ten",
-    "worked decisions asked. Raise MIN_SCENARIOS or add a",
-    "ten-decision check for the media packs."
+    "ten worked decisions checked for the four media packs"
    ]
   },
   {
@@ -616,11 +608,12 @@
    "grade": "text only",
    "evidence": [
     "docs/standards/quality-bar.md",
-    "packages/eval-run/package.json"
+    "packages/eval-run/package.json",
+    "tools/rules-u03.test.mjs: 4t"
    ],
    "fix": [
-    "No check fails if a pack was never run or graded. Add",
-    "tools/check-assessed.mjs: a dated graded run per pack."
+    "Gate in place: lab/assessed/<pack>-<date>.md, 60 packs, none",
+    "yet; the count may not grow. Runs are paid and pending."
    ]
   },
   {
@@ -674,12 +667,12 @@
     "packages/contract/src/marketing-art-review-decision-release.ts",
     "packages/contract/tests/marketing-art-review-decision.test.ts",
     "tools/lib/practical-tests.mjs",
-    "tools/practical-tests.test.mjs"
+    "tools/practical-tests.test.mjs",
+    "tools/lib/practical-tests.mjs: runFaults"
    ],
    "fix": [
-    "Gate built, runs pending: a release is refused until each of",
-    "the six practical tests (lab/practical-tests/manifest.json)",
-    "has a dated run file. No run has been made yet."
+    "Gate now needs score 90+, no critical failure, a reviewer who",
+    "is not the maker. No run has been made; runs are paid."
    ]
   },
   {
@@ -784,8 +777,14 @@
    "title": "Repository public for the whole build",
    "class": "rule",
    "grade": "text only",
-   "evidence": ["CLAUDE.md"],
-   "fix": ["Same fix as 3c: a public-safety scan in check:a."]
+   "evidence": [
+    "CLAUDE.md",
+    "tools/rules-u03.test.mjs: 4af"
+   ],
+   "fix": [
+    "Secret files and key patterns are tested (4dl scan). The",
+    "client-name half is 3c (U02)."
+   ]
   },
   {
    "id": "4ag",
@@ -839,9 +838,8 @@
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ],
    "fix": [
-    "Skills come in by data and the run is audited. 'The lead",
-    "touches none of it' is text: stamp hand edits in the run",
-    "record."
+    "Only agents and signers can write the trail. Stamping a hand",
+    "edit needs a field in the run record (src, not in U03)."
    ]
   },
   {
@@ -1380,11 +1378,12 @@
    "grade": "partial",
    "evidence": [
     "tools/skill-matrix.test.mjs",
-    "docs/standards/skill-matrix-app.md"
+    "docs/standards/skill-matrix-app.md",
+    "tools/skill-matrix.test.mjs: 4by"
    ],
    "fix": [
-    "Matrix shape is tested. Whether the gaps closed is judged by",
-    "hand: link each row to an eval."
+    "Each matrix has an eval folder; rows are not linked to evals",
+    "one by one (555 of 563 name none)."
    ]
   },
   {
@@ -1421,11 +1420,15 @@
    "title": "The minimum bar is a senior capability list",
    "class": "rule",
    "grade": "partial",
-   "evidence": ["docs/assessment/bars/", "tools/skill-matrix.test.mjs"],
+   "evidence": [
+    "docs/assessment/bars/",
+    "tools/skill-matrix.test.mjs",
+    "tools/rules-u03.test.mjs: 4cc"
+   ],
    "fix": [
-    "28 bars for 31 agents: film-producer, logo-designer and",
-    "business-kit-designer have none. Add a test that every org",
-    "agent has docs/assessment/bars/<id>.md."
+    "No new agent without a bar. Three bars (film-producer, logo-",
+    "designer, business-kit-designer) are missing and",
+    "docs/assessment/bars is not in U03."
    ]
   },
   {

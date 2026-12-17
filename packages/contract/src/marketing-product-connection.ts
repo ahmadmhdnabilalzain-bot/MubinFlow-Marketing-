@@ -8,6 +8,7 @@ import {
   MarketingContentKind,
   MarketingPlatformId,
   MarketingSecretRef,
+  MarketingWayIn,
   marketingData,
 } from "./marketing-product-ids";
 import { MarketingOutputProfile }
@@ -74,6 +75,21 @@ export const MarketingOperation = z.enum([
   "listConversations", "reply", "moderate",
 ]);
 export type MarketingOperation = z.infer<typeof MarketingOperation>;
+
+/** What a scheduling platform may carry (4l, 4az): posts and what
+ * comes back, never spend. Boosting and campaigns go through each
+ * platform's own interface, where the three guards on spend hold. */
+export const MARKETING_SCHEDULER_OPERATIONS: readonly MarketingOperation[] = [
+  "publish", "removePost", "read", "readResults", "listConversations",
+  "reply", "moderate",
+];
+
+/** Whether a way in may carry an operation. */
+export function marketingWayInCarries(
+  wayIn: MarketingWayIn, operation: MarketingOperation): boolean {
+  return wayIn !== "scheduling-platform"
+    || MARKETING_SCHEDULER_OPERATIONS.includes(operation);
+}
 
 const Quota = z.strictObject({
   amount: z.number().int().min(1),

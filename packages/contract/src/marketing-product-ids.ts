@@ -13,6 +13,20 @@ export const MarketingContentKind = z.enum([
 ]);
 export type MarketingContentKind = z.infer<typeof MarketingContentKind>;
 
+/** What must be linked before a kind may be planned (4c): a shoppable
+ * piece points at the client's own catalogue, so without a linked one
+ * the kind is left out and the plan says why. */
+export const MARKETING_KIND_NEEDS: Partial<
+  Record<MarketingContentKind, "catalogue">> = { shoppable: "catalogue" };
+
+/** The ticked kinds that a plan cannot use for want of a catalogue. */
+export function marketingKindsWithoutCatalogue(
+  kinds: readonly MarketingContentKind[], catalogueLinked: boolean,
+): MarketingContentKind[] {
+  return catalogueLinked ? []
+    : kinds.filter((k) => MARKETING_KIND_NEEDS[k] === "catalogue");
+}
+
 /** A platform the module reaches through its own connector. */
 export const MarketingPlatformId = z.enum([
   "instagram", "facebook", "tiktok", "x", "youtube", "linkedin",

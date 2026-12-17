@@ -83,3 +83,82 @@ for (const [name, file] of matrixFiles()) {
     assert.ok(fs.readFileSync(file, 'utf8').includes(want), want);
   });
 }
+
+// ---- U03 (LEDGER 4by, 4en, 4eo, 4gt): gates on what a matrix may claim.
+const ALL = matrixFiles().flatMap(([name, file]) => {
+  const letter = letterOf(file);
+  return letter ? parse(file, letter).map((r) => ({ name, file, ...r }))
+    : [];
+});
+const DATED_RUN = /\blab\/[^\s,]*\d{4}-\d\d-\d\d/;
+// Built rows backed by no dated run file when the gate was set
+// (2026-12-17). The number may only fall; a new built row needs a run.
+const BUILT_WITHOUT_RUN = 99;
+
+/** Built rows whose Backed by names no dated run file under lab/. */
+export function builtWithoutRun(rows) {
+  return rows.filter((r) => r.f.State === 'built'
+    && !DATED_RUN.test(r.f['Backed by']));
+}
+
+test('4gt: built rows without a dated run file never grow', () => {
+  assert.ok(builtWithoutRun(ALL).length <= BUILT_WITHOUT_RUN,
+    'a built row is backed by no dated run file under lab/');
+});
+test('4gt: a built row with no dated run is found', () => {
+  const mk = (state, by) => ({ f: { State: state, 'Backed by': by } });
+  const rows = [mk('built', 'a.ts'), mk('built', 'lab/x/run-2026-12-17.md'),
+    mk('partly built', 'a.ts')];
+  assert.equal(builtWithoutRun(rows).length, 1);
+});
+
+/** Matrix files that claim every row built with no owner stamp. */
+export function unstampedBuilt(rows, text) {
+  const all = rows.length > 0 && rows.every((r) => r.f.State === 'built');
+  return all && !/^Owner saw the proof work: \d{4}-\d\d-\d\d$/m.test(text);
+}
+
+test('4en, 4eo: web and logo cannot be all built without the owner', () => {
+  for (const name of ['web', 'logo']) {
+    const rows = ALL.filter((r) => r.name === name);
+    assert.ok(rows.length > 0);
+    const text = fs.readFileSync(`${DIR}/skill-matrix-${name}.md`, 'utf8');
+    assert.equal(unstampedBuilt(rows, text), false, name);
+  }
+  const built = [{ f: { State: 'built' } }];
+  assert.equal(unstampedBuilt(built, 'x'), true);
+  assert.equal(unstampedBuilt(built,
+    'Owner saw the proof work: 2027-01-05'), false);
+  assert.equal(unstampedBuilt([{ f: { State: 'not built' } }], 'x'), false);
+});
+
+test('4eo: the web matrix holds the Lovable, Figma and Wix rows', () => {
+  const web = ALL.filter((r) => r.name === 'web');
+  const title = (re) => web.filter((r) => re.test(r.title));
+  assert.equal(title(/Figma/).length, 1);
+  assert.equal(title(/Lovable/).length, 1);
+  for (const t of ['Hosting', 'Client editing', 'Shop', 'Bookings',
+    'Forms']) assert.equal(title(new RegExp(`^${t}$`)).length, 1, t);
+  for (const r of web.filter((x) => /Lovable/.test(x.title))) {
+    assert.match(r.f['Pass line'], /other|side/i, `${r.id} pass line`);
+  }
+});
+
+test('4eo: websites only, no row is an app or a user database', () => {
+  const web = ALL.filter((r) => r.name === 'web');
+  for (const r of web) {
+    assert.doesNotMatch(r.title, /\b(app|apps|accounts?|log-?ins?|users?)\b/i,
+      `${r.id}: ${r.title}`);
+  }
+});
+
+test('4by: every agent matrix has an eval folder to link rows to', () => {
+  const dir = { web: 'web-developer', logo: 'logo-designer' };
+  const names = [...new Set(ALL.map((r) => r.name))]
+    .filter((n) => n !== 'app');
+  for (const n of names) {
+    const e = `evals/${dir[n] ?? n}`;
+    assert.ok(fs.existsSync(e) && fs.readdirSync(e).length > 0,
+      `${n} matrix: ${e} is missing or empty`);
+  }
+});

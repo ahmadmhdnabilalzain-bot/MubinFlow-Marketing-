@@ -7,13 +7,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { problems, rehash } from './lib/external-skills.mjs';
+import {
+  DENY_FILE, EXT_DIR, filesUnder, problems, rehash,
+} from './lib/external-skills.mjs';
 
 const HELP = `Usage: node tools/check-external-skills.mjs [--root DIR]
        node tools/check-external-skills.mjs --rehash NAME [--root DIR]`;
 
 const agentIds = (root) => JSON.parse(fs.readFileSync(
   path.join(root, 'org/org.json'), 'utf8')).agents.map((a) => a.id);
+
+// LEDGER 4gw: no pack line depends on a skill or plugin of a session.
+// The rule and its allowed files are data in org/external-deny.json.
+export function sessionSkillHits(root) {
+  const cfg = JSON.parse(fs.readFileSync(path.join(root, DENY_FILE),
+    'utf8')).sessionSkills;
+  if (!cfg) return [];
+  const re = new RegExp(cfg.re.join('|'), cfg.flags ?? '');
+  const allowed = new Set(cfg.allow.map((a) => a.file));
+  const dir = path.join(root, 'skills');
+  const hits = [];
+  for (const rel of filesUnder(dir)) {
+    const file = `skills/${rel}`;
+    if (!rel.endsWith('.md') || allowed.has(file)
+      || file.startsWith(`${EXT_DIR}/`)) continue;
+    fs.readFileSync(path.join(root, file), 'utf8').split('\n')
+      .forEach((l, i) => {
+        if (re.test(l)) hits.push(`${file}:${i + 1}: ${cfg.why}`);
+      });
+  }
+  return hits;
+}
 
 export function main(argv) {
   if (argv.includes('--help')) {
@@ -33,7 +57,8 @@ export function main(argv) {
       return 2;
     }
   }
-  const found = problems(root, agentIds(root));
+  const found = [...problems(root, agentIds(root)),
+    ...sessionSkillHits(root)];
   found.forEach((p) => console.error(p));
   console.log(found.length ? `${found.length} problems`
     : 'external skills ok');

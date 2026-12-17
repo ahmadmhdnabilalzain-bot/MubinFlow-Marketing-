@@ -4,7 +4,7 @@ import type {
   MarketingCapability, MarketingOutputProfile,
 } from "@payroll/contract";
 import {
-  marketingFitsProfile, marketingRightSize,
+  marketingCheckSuppliedRightSize, marketingFitsProfile, marketingRightSize,
 } from "../../src/marketing/right-size";
 
 const cap = (platform: string, placement: string,
@@ -132,5 +132,31 @@ describe("marketingFitsProfile", () => {
         const r = marketingFitsProfile(asked, right);
         expect(r.ok).toBe(false);
       }));
+  });
+});
+
+describe("a supplied right size is checked against the destinations", () => {
+  const d = [dest("instagram", "reel"), dest("x", "clip")];
+  it("accepts the one the engine works out", () => {
+    const rightSize = sized(d).rightSize;
+    expect(marketingCheckSuppliedRightSize({ destinations: d,
+      capabilities: caps, supplied: rightSize })).toMatchObject({ ok: true });
+  });
+  it("refuses a larger one an agent made up", () => {
+    const rightSize = { ...sized(d).rightSize, width: 4000, height: 7000 };
+    expect(marketingCheckSuppliedRightSize({ destinations: d,
+      capabilities: caps, supplied: rightSize }))
+      .toMatchObject({ ok: false, code: "right-size-mismatch" });
+  });
+  it("refuses a smaller one as well", () => {
+    const rightSize = { ...sized(d).rightSize, frameRate: 24 };
+    expect(marketingCheckSuppliedRightSize({ destinations: d,
+      capabilities: caps, supplied: rightSize }))
+      .toMatchObject({ ok: false, code: "right-size-mismatch" });
+  });
+  it("passes on the refusal of the destinations themselves", () => {
+    expect(marketingCheckSuppliedRightSize({ destinations: [],
+      capabilities: caps, supplied: HD }))
+      .toMatchObject({ ok: false, code: "no-destinations" });
   });
 });

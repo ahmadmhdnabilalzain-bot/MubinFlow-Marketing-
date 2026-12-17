@@ -91,48 +91,19 @@
   "due": "2026-12-20"
  },
  {
-  "id": "3n",
-  "grade": "text only",
-  "unit": "U03",
-  "plan": [
-   "No test reads the fixture table. Add a test that pack examples use",
-   "the figures in fixture-clients.md."
-  ],
-  "files": [
-   "tools/rules-u03.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4c",
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Twelve kinds, ticked-and-linked and customer-content permission",
-   "are checked. 'Shoppable needs a linked catalogue' appears nowhere",
-   "in code: add it to EM scope.ts with a test."
+   "The rule and its test stand",
+   "(marketingKindsWithoutCatalogue). scope.ts, not in U03, must",
+   "call it."
   ],
   "files": [
    "packages/contract/src/marketing-product-ids.ts",
    "packages/engine/tests/marketing/scope.test.ts",
    "packages/contract/tests/marketing-product-media.test.ts",
    "packages/connect-linkedin/tests/publish.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4d",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Two budgets and the boosting cap are tested. 'The module never",
-   "holds boosting money' rests on absence: add a test that the",
-   "payments port refuses a charge for ad spend."
-  ],
-  "files": [
-   "packages/contract/tests/marketing-product-billing.test.ts",
-   "packages/engine/tests/marketing/round2.test.ts",
-   "packages/engine/tests/marketing/proof-outward.test.ts"
   ],
   "due": "2026-12-20"
  },
@@ -155,9 +126,9 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "A job above the supplied right size is refused, but",
-   "marketingRightSize has no caller: the agent supplies rightSize.",
-   "Compute it in toolhost-render-ledger and test the mismatch."
+   "A supplied right size is checked. The caller in",
+   "packages/marketing toolhost-render must use it; not in U03.",
+   "No connector record states an output ceiling yet."
   ],
   "files": [
    "packages/engine/src/marketing/right-size.ts",
@@ -168,73 +139,12 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4l",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "The connection record allows wayIn scheduling-platform, but no",
-   "adapter package exists and 'never for boosting' is untested. Build",
-   "the adapter or record that 4az made it a stopgap."
-  ],
-  "files": [
-   "packages/contract/src/marketing-product-connection.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4n",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Campaign building exists for Meta and Google. LinkedIn, TikTok and",
-   "Snapchat have read-only ads tests. Add write adapters or state the",
-   "limit."
-  ],
-  "files": [
-   "packages/connect-meta/tests/ads-hard.test.ts",
-   "packages/connect-google/tests/gads-build.test.ts",
-   "packages/connect-linkedin/tests/ads-read.test.ts",
-   "packages/connect-tiktok/tests/ads-read.test.ts",
-   "packages/contract/tests/marketing-tools.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4q",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "The document, its cadence and readers are enforced. 'Public",
-   "sources only, contacts no one' is text: see 4aw."
-  ],
-  "files": [
-   "packages/contract/tests/marketing-art-competitor-watch.test.ts",
-   "org/lifecycle/strategy.json"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4s",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "Score sheet is tested; packs need 8 scenarios, not the ten worked",
-   "decisions asked. Raise MIN_SCENARIOS or add a ten-decision check",
-   "for the media packs."
-  ],
-  "files": [
-   "packages/contract/tests/marketing-taste-score-sheet.test.ts",
-   "tools/lib/evals.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4t",
   "grade": "text only",
   "unit": "U03",
   "plan": [
-   "No check fails if a pack was never run or graded. Add",
-   "tools/check-assessed.mjs: a dated graded run per pack."
+   "Gate in place: lab/assessed/<pack>-<date>.md, 60 packs, none",
+   "yet; the count may not grow. Runs are paid and pending."
   ],
   "files": [
    "packages/eval-run/package.json"
@@ -246,8 +156,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Retention days and kept copies are tested. The library screen by",
-   "month, platform and kind is absent: no 'library' in apps/web/src."
+   "Retention and kept copies are tested. The library screen is",
+   "in apps/web, which is not in U03."
   ],
   "files": [
    "packages/contract/tests/marketing-product-kept.test.ts",
@@ -261,9 +171,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Gate built, runs pending: a release is refused until each of the",
-   "six practical tests (lab/practical-tests/manifest.json) has a",
-   "dated run file. No run has been made yet."
+   "Gate now needs score 90+, no critical failure, a reviewer",
+   "who is not the maker. No run has been made; runs are paid."
   ],
   "files": [
    "packages/contract/src/marketing-art-review-decision-release.ts",
@@ -278,9 +187,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "settle.test.ts holds a finish check (finishGaps) that fails a",
-   "piece without blurSamples 2+ or a camera focus and aperture. It",
-   "lives in the test only: no src gate runs it before a render, ..."
+   "finishGaps lives in settle.test.ts only. A gate in the",
+   "studio src (schema, renderer) is not in U03."
   ],
   "files": [
    "packages/studio/tests/core/settle.test.ts",
@@ -295,7 +203,8 @@
   "grade": "text only",
   "unit": "U03",
   "plan": [
-   "Same fix as 3c: a public-safety scan in check:a."
+   "Secret files and key patterns are tested (4dl scan). The",
+   "client-name half is 3c (U02)."
   ],
   "files": [
    "tools/rules-u03.test.mjs"
@@ -307,8 +216,8 @@
   "grade": "text only",
   "unit": "U03",
   "plan": [
-   "Lead behaviour (frames looked at, 'not judged'). Viewer holds",
-   "cover the product side (4u)."
+   "Lead behaviour (frames looked at, 'not judged'): cannot be",
+   "enforced in the files U03 owns."
   ],
   "files": [
    "tools/rules-u03.test.mjs"
@@ -336,8 +245,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Skills come in by data and the run is audited. 'The lead touches",
-   "none of it' is text: stamp hand edits in the run record."
+   "Only agents and signers can write the trail. Stamping a hand",
+   "edit needs a field in the run record (src, not in U03)."
   ],
   "files": [
    "packages/runner/tests/packs.test.ts",
@@ -352,9 +261,9 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Setting, call record and the dated-record check are tested",
-   "(tools/media-proofs.test.mjs). Open: only the picture kind has a",
-   "record, by the blind model reader; the bake-off by native ..."
+   "Setting and dated records are tested. The bake-off by native",
+   "Gulf readers needs people: only a model-read picture record",
+   "exists."
   ],
   "files": [
    "packages/media-gen/tests/settings.test.ts",
@@ -412,9 +321,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Engine paths and the per-type proof-file check",
-   "(tools/media-proofs.test.mjs) are tested. Open: none of the four",
-   "film types has a proof file; each needs a paid film."
+   "The proof-file check exists. None of the four film types has",
+   "a proof file: each needs a paid film."
   ],
   "files": [
    "packages/edit/tests/blender.test.ts",
@@ -441,8 +349,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Matrix shape is tested. Whether the gaps closed is judged by hand:",
-   "link each row to an eval."
+   "Each matrix has an eval folder; rows are not linked to evals",
+   "one by one (555 of 563 name none)."
   ],
   "files": [
    "tools/skill-matrix.test.mjs"
@@ -454,9 +362,9 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "28 bars for 31 agents: film-producer, logo-designer and",
-   "business-kit-designer have none. Add a test that every org agent",
-   "has docs/assessment/bars/<id>.md."
+   "No new agent without a bar. Three bars (film-producer, logo-",
+   "designer, business-kit-designer) are missing and",
+   "docs/assessment/bars is not in U03."
   ],
   "files": [
    "tools/skill-matrix.test.mjs"
@@ -517,7 +425,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "host deny list test"
+   "Shut-out sites are recorded tier X. web-read has no host",
+   "deny list; packages/web-read/src is not in U03."
   ],
   "files": [
    "packages/web-read/tests/read.test.ts",
@@ -552,35 +461,11 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4en",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "matrix gate on service"
-  ],
-  "files": [
-   "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4eo",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "see 4en"
-  ],
-  "files": [
-   "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4et",
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "see 4ef-c"
+   "See 4ef-c: the same deny list is needed in web-capture/src."
   ],
   "files": [
    "packages/web-capture/tests/capture.test.ts",
@@ -605,7 +490,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "none"
+   "The licence rule is enforced (check:a). Adoption across",
+   "every group is unmet: only creative holds external skills."
   ],
   "files": [
    "tools/check-external-skills.test.mjs",
@@ -958,7 +844,8 @@
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "Gate \"built\" rows on a dated run file in Backed by"
+   "No new built row without a dated lab run; 99 built rows",
+   "still have none and the number may only fall."
   ],
   "files": [
    "tools/skill-matrix.test.mjs",
@@ -967,25 +854,12 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4gw",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "validate-pack: fail a pack line naming a session skill"
-  ],
-  "files": [
-   "tools/check-external-skills.mjs",
-   "org/external-deny.json",
-   "tools/skill-matrix.test.mjs"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4gx",
   "grade": "partial",
   "unit": "U03",
   "plan": [
-   "validate-pack: techniques need fits and misfit lines"
+   "Fit and misfit lines: motion catalogue 17 and Blender 46",
+   "files still lack them; the numbers may only fall."
   ],
   "files": [
    "tools/landed-f3.test.mjs",

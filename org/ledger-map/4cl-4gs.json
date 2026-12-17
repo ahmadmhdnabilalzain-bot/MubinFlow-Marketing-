@@ -459,10 +459,14 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "packages/web-read/tests/read.test.ts",
-      "org/external-deny.json"
+     "packages/web-read/tests/read.test.ts",
+     "org/external-deny.json",
+     "tools/rules-u03.test.mjs: 4ef-c"
     ],
-    "fix": "host deny list test"
+    "fix": [
+     "Shut-out sites are recorded tier X. web-read has no host deny",
+     "list; packages/web-read/src is not in U03."
+    ]
   },
   {
     "id": "4eg",
@@ -531,22 +535,22 @@
   {
     "id": "4en",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/skill-matrix.test.mjs",
-      "docs/standards/skill-matrix-web.md"
+     "tools/skill-matrix.test.mjs: 4en",
+     "docs/standards/skill-matrix-web.md"
     ],
-    "fix": "matrix gate on service"
+    "fix": "a matrix cannot be all built without the owner stamp"
   },
   {
     "id": "4eo",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "docs/standards/skill-matrix-web.md",
-      "tools/skill-matrix.test.mjs"
+     "docs/standards/skill-matrix-web.md",
+     "tools/skill-matrix.test.mjs: 4eo"
     ],
-    "fix": "see 4en"
+    "fix": "Lovable, Figma and Wix rows exist; no app rows"
   },
   {
     "id": "4ep",
@@ -593,11 +597,12 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "packages/web-capture/tests/capture.test.ts",
-      "packages/web-read/tests/read.test.ts",
-      "skills/taste/SKILL.md"
+     "packages/web-capture/tests/capture.test.ts",
+     "packages/web-read/tests/read.test.ts",
+     "skills/taste/SKILL.md",
+     "tools/rules-u03.test.mjs: 4ef-c"
     ],
-    "fix": "see 4ef-c"
+    "fix": "See 4ef-c: the same deny list is needed in web-capture/src."
   },
   {
     "id": "4eu",
