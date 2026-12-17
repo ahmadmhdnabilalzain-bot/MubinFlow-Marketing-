@@ -37,6 +37,10 @@ export function writeProject(
   for (const f of t.fonts.files) {
     copyFileSync(f.file, join(work, "fonts", f.file.split("/").pop()!));
   }
+  mkdirSync(join(work, "assets"), { recursive: true });
+  for (const a of piece.assets ?? []) {
+    copyFileSync(a, join(work, "assets", a.split("/").pop()!));
+  }
   writeFileSync(join(work, "index.html"), clip.html);
   writeFileSync(
     join(work, "hyperframes.json"),

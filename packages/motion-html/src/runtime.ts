@@ -8,9 +8,12 @@ export type Props = {
   scale?: number;
   rotate?: number;
   wipe?: number;
+  /** Blur in pixels. */
+  blur?: number;
 };
 
-export type Ease = "linear" | "out" | "inOut" | "back";
+export type Ease = "linear" | "out" | "inOut" | "back" | "expo"
+  | "inOutExpo" | "spring" | "smooth";
 
 export type Anim = {
   sel: string;
@@ -46,9 +49,16 @@ const EASE = {
   linear: (p) => p,
   out: (p) => 1 - Math.pow(1 - p, 4),
   inOut: (p) => (p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2),
+  expo: (p) => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
+  inOutExpo: (p) => p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5
+    ? Math.pow(2, 20 * p - 10) / 2 : (2 - Math.pow(2, -20 * p + 10)) / 2,
+  spring: (p) => (p >= 1 ? 1 : 1 - Math.exp(-6.5 * p) * Math.cos(11 * p)),
+  smooth: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
   back: (p) => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2),
 };
-const DEFAULTS = { opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, wipe: 1 };
+const DEFAULTS = {
+  opacity: 1, x: 0, y: 0, scale: 1, rotate: 0, wipe: 1, blur: 0,
+};
 const els = new Map();
 function nodes(sel) {
   if (!els.has(sel)) els.set(sel, Array.from(document.querySelectorAll(sel)));
@@ -77,6 +87,7 @@ function renderAt(t) {
     const s = st.v;
     const rtl = getComputedStyle(el).direction === "rtl";
     el.style.opacity = s.opacity;
+    el.style.filter = s.blur > 0.05 ? "blur(" + s.blur + "px)" : "none";
     el.style.transform =
       "translate(" + s.x + "px," + s.y + "px) scale(" + s.scale +
       ") rotate(" + s.rotate + "deg)";

@@ -61,7 +61,8 @@ function darkSet(primary: string, accent: string, paper: string): Dark {
   const button = legibleOn(accent, canvas, 4.5);
   return {
     backdrop: mix(primary, BLACK, 0.9), canvas, panel, ink,
-    muted: mix(ink, canvas, 0.32), head: legibleOn(mix(paper, WHITE, 0.2), canvas, 7),
+    muted: mix(ink, canvas, 0.32),
+    head: legibleOn(mix(paper, WHITE, 0.2), canvas, 7),
     button, onButton: readableOn(button),
     accent: legibleOn(accent, panel, 4.5), rule: mix(canvas, WHITE, 0.16),
   };
