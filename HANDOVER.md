@@ -1,6 +1,30 @@
 # Handover
 
-## Latest state (17 December 2026, 16:55 UTC)
+## Latest state (17 December 2026, 22:30 UTC)
+
+- PR 56 (keen-hawking to main) holds the 17 Dec wave. Merged into
+  keen-hawking: effects-frameworks, library-mcp, site-editor,
+  option-keep, sound-library, period-model (4nr), 3d-assets,
+  texture-pack, shader-library (prism-beam replaced), capture-fixes,
+  component-library (ui-library; monthly toggle removed, 4nr), hx-a,
+  hx-b, hx-d, hx-d2, hx-d3 (squashed). Libraries are internal: none is
+  at the reference floor yet (4nt), so none reaches a client.
+- Evidence: prior.sha256 holds only wearesocial home-ar-d1/df,
+  refused at source (Cloudflare block, 403). w-social-templates is
+  told to record them as refused in code and judge on the rest.
+- Private repo main holds ours/w-3d-assets and ours/shader-library
+  loops. After `git pull`, re-fetch a branch before merging it
+  (pull replaces FETCH_HEAD).
+- Held: claude/w-judge-scroll (phone sets for the judge). It carries
+  unmerged w-app-design history (4ei fails by design); the next
+  app-design round builds on it. Owner asked: USD 15 for round 6.
+- Running: w-effects-lift, w-hx-a (capture lists), w-hx-c (all-parts
+  test; a and b differ in row shape, normalise to slug),
+  w-social-templates (arch and mirror judging).
+- Lesson: run `node --test tools/*.test.mjs` after every merge, not
+  only the package's own tests (the 4nr monthly toggle slipped by).
+
+## Earlier state (17 December 2026, 16:55 UTC)
 
 - Rival media lives in the private repository
   `ahmadmhdnabilalzain-bot/MubinFlow-References` (4nx), same paths as
