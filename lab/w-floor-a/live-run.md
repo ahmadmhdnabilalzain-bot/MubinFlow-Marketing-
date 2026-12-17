@@ -45,3 +45,20 @@ items may show as 0, so MB is a floor. Dust moved 18 MB (4 videos).
 ## Cost
 
 No paid model calls. Capture and a local browser only.
+
+## Second pass (LEDGER 4mi): navigation, colour pairs, interaction, phone
+
+Real browser probes on all 21 sites, same day, numbers and structure only:
+
+- desktop: top-bar items, bar position after scroll, hover and click on
+  menu items to open panels, button hover change, first four keyboard
+  focus stops, footer link and group counts, labelled fields, skip link;
+- phone (390 by 844, touch): burger tap to open the menu, body size,
+  action button size, count of targets under 40 px, sideways scroll;
+- colour pairs: contrast computed from the page's own computed styles.
+
+Result: phone menus seen on 17 of 21 sites; the rest were blocked by a
+consent box or not found (Decagon, Raycast, Nothing; Glean's burger tap
+was intercepted) and are marked "not seen" in the files. Desktop panels
+opened on 12 sites. No site scrolled sideways on the phone.
+Cost: none. Pictures were viewed and deleted.

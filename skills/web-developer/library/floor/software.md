@@ -2,9 +2,11 @@
 
 Verified: 2026-12-17
 
-The floor for software and AI pages, from 17 reference sites given by the owner.
-Part 1 covers Granola, Baseten, Voiceflow, Harvey and Glean; part 2 and part 3
-cover the rest. The merged floor is below; each site then lists its own floor.
+Part 1 covers Granola, Baseten, Voiceflow. The floor for software and AI pages,
+from 17 reference sites given by the owner, is below; each site then lists its
+own floor. Every site is studied on the ten points of LEDGER 4mi: type, colour
+pairs, layout, navigation and menus, imagery, motion, interaction, clarity,
+speed and the phone.
 
 Each site was captured on 2026-12-17 with our own tools (desktop 1440 by 900 and
 phone 390 by 844, plus a text read). We looked at the pictures and deleted them;
@@ -50,6 +52,27 @@ criteria (LEDGER 4mg).
 11. Speed on the same test: largest paint 3.0 s or less, load 4.5 s or less,
    layout shift 0.1 or less. Of 17 sites the median load was 1.8 s and the
    slowest paint 2.9 s; two loaded in over 4 s [judgment from measured set].
+12. Colour pairs: headline and body text at 4.5 to 1 or better on their ground
+   (the set ran 4.3 to 21 to 1; Attio and Dust sit just under on grey text or a
+   light-blue button); a bright accent colour that fails 4.5 on the ground is
+   used for fills and art, never for small text (Baseten, Linear).
+13. Desktop menu: at most seven top items, one solid action and one quiet action
+   at the right. Product items open a panel in columns, each entry a name and
+   one line, with a picture tile or promo only where it earns it (Voiceflow,
+   Sierra, Attio, LangChain).
+14. Phone menu: opens from the burger as a full-height or full-screen panel with
+   arrowed accordion rows, the action buttons at the foot or kept in the bar,
+   and the close mark where the burger was (Harvey, Baseten, Relevance AI,
+   Linear).
+15. Footer: 25 to 90 links in four to nine titled groups, social links, and a
+   labelled email field where a list is kept; the closing band repeats the
+   action above it.
+16. Interaction: every button has a hover change and a visible focus ring of 2
+   px or more; fields have labels and the right type; a skip link exists
+   (Voiceflow, Linear, Sierra, Shift5 have one).
+17. Phone as a whole: body 16 px or more, the action button at least 44 px tall
+   and full width, no sideways scroll (none of 18 measured sites scrolled
+   sideways), the main action reachable in the bar, consent small and low.
 
 ## Sites
 
@@ -70,8 +93,17 @@ criteria (LEDGER 4mg).
   display sizes, so the scale is wide and clear.
 - Colour: white ground, charcoal text, one lime band and one charcoal band,
   cream panels, an olive button. Four colours do all the work.
+- Colour pairs: charcoal on white 14.5 to 1; grey body 4.8; near-white on the
+  olive button 5.5; charcoal on the lime band 9.8. Four colours, every pair
+  above 4.5.
 - Layout: two columns in the first screen, then single centred columns with
   large gaps; pill buttons; 4 px spacing base.
+- Navigation, menus, footer: Desktop: a floating fixed pill bar with five items,
+  a quiet "talk to sales" and a filled "download". The features item opens a
+  panel of rows (icon, name, one line) seen on the phone; desktop drop-down not
+  seen. Phone: a full-height panel opens from the burger with those rows first,
+  then plain links; the download pill stays in the bar. Footer: 34 links, 3
+  social, light.
 - Imagery and cost: the real product window with believable sample text;
   halftone and paper collage art; people in call tiles. Costs an art director, a
   small photo shoot and several real product states.
@@ -79,11 +111,16 @@ criteria (LEDGER 4mg).
   swap panels; six canvas elements counted. Scroll behaviour not checked. With
   motion reduced the browser still ran 59 animations, 0 autoplaying video; the
   page has 7 reduced-motion style rules [S46122].
+- Interaction: The consent box takes the first Tab stops; its buttons show a 2
+  px ring. Page buttons: hover change not seen in our test.
 - Clarity and proof: one headline tells a stranger what and for whom. Proof: a
   wall of 12 named firms, faces, and a free plan. No numbers in the first
   screen.
 - Speed: load 1.0 s, largest paint 1.2 s, layout shift 0, 1.91 MB in 165
   requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46122]
+- Phone experience: Body 16 px, headline 48 px, the hero button is 48 px tall
+  and labelled for the device ("download for iOS") with the desktop app as a
+  second button; no sideways scroll; the bar is fixed.
 - The floor:
   1. The headline names the product class and the user's situation in about ten
      words, with one sentence below it.
@@ -93,6 +130,8 @@ criteria (LEDGER 4mg).
   4. A logo wall of named customers within two screens.
   5. One honest differentiating line (what it does not do).
   6. FAQ and a free-plan or pricing close before the footer.
+  7. The phone button is labelled for the device and sits above the fold; the
+     desktop app is a second, quieter button.
 - Never take: its name, its serif-and-lime look, the paper collage art, its "no
   bot" line, its logos and faces.
 - Source: [S46122] home page read with our capture tool, 2026-12-17.
@@ -111,18 +150,30 @@ criteria (LEDGER 4mg).
   104 px, body 16 to 20 px, mono 12 px.
 - Colour: white, black, one signal green, pastel tiles in blue, pink, lilac and
   peach. Corners are square throughout.
+- Colour pairs: black on white 21 to 1; grey text 6.8; the signal green is 1.7
+  on white so it fills shapes and never sets text; pastel tiles carry black
+  text.
 - Layout: a dotted frame around the page; a strict tile grid; the text block
   overlaps the picture block by design.
+- Navigation, menus, footer: Desktop: a bar that scrolls away, seven items,
+  "docs" text, a grey "log in" and a black "get started". Products opens a card
+  panel of five tiles, each with an isometric icon and one line. Phone: a
+  full-screen list with arrows, two buttons and docs under it. Footer: 26 links
+  in four labelled groups, black, 3 social.
 - Imagery and cost: a drawn isometric system with numbers on it; one illustrator
   and a dev to wire the tabs. Cheap to hold, hard to draw well. No photos.
 - Motion: tabs change the drawing; libraries and scroll behaviour not checked.
   With motion reduced the browser still ran 0 animations, 0 autoplaying video;
   the page has 57 reduced-motion style rules [S46123].
+- Interaction: Black buttons lighten a little on hover; a 2 px ring shows on
+  keyboard focus. The hero button is 36 px tall.
 - Clarity and proof: the category (inference platform) is plain in the headline
   area and the nav; proof is 28 customer tiles in the first two screens; no
   figures claimed about customers.
 - Speed: load 1.2 s, largest paint 0.5 s, layout shift 0.05, 1.73 MB in 173
   requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46123]
+- Phone experience: Body 16 px, headline 56 px; no sideways scroll; the hero
+  buttons are 36 px tall, under the 44 px we would want.
 - The floor:
   1. A headline of one claim, 5 to 10 words, at 80 px or more.
   2. Two actions: one solid, one outline, both visible without scroll.
@@ -130,6 +181,7 @@ criteria (LEDGER 4mg).
   4. Customer tiles in the first two screens, square grid, same size.
   5. A mono face for labels so the page reads as technical.
   6. A closing band that repeats both actions.
+  7. A menu panel that shows the products as picture tiles, not a text list.
 - Never take: its isometric green block system, its tile grid, its name.
 - Source: [S46123] home page read with our capture tool, 2026-12-17.
 
@@ -147,19 +199,31 @@ criteria (LEDGER 4mg).
   weights 400 to 590. Tight and quiet.
 - Colour: near white with faint grid lines, charcoal text, one blue action
   colour, dark product window for contrast.
+- Colour pairs: charcoal on off-white 20.6 to 1; grey sub text 4.8; one blue for
+  the action button and the input arrow (not measured).
 - Layout: a centred 1,200 px column; round pill buttons; cards with 16 px
   corners.
+- Navigation, menus, footer: Desktop: sticky bar, docs, platform, resources,
+  customers, pricing, a quiet "login" and a black "get started". Platform opens
+  a wide panel in three columns (products, capabilities, solutions), each item a
+  name plus one line, with an overview link at the foot. Skip link present.
+  Phone: burger opens a plain stacked list with a black and an outline button.
+  Footer: 33 links in four groups, 3 social.
 - Imagery and cost: product UI only, plus one customer video still and avatars.
   Cost is real product screens at high quality.
 - Motion: tabs, an input that starts the product, a floating card that animates
   in. Libraries and scroll motion not checked. With motion reduced the browser
   still ran 4 animations, 0 autoplaying video; the page has 29 reduced-motion
   style rules [S46124].
+- Interaction: The hero field is labelled and a ring is drawn with a shadow on
+  focus; the quiet "login" shows no hover change in our test.
 - Clarity and proof: what is sold (agents) and for what (customer support, voice
   and chat) is clear by the second sentence. Proof: review-site ratings, a wall
   of 30 logos, a named customer story.
 - Speed: load 1.8 s, largest paint 0.8 s, layout shift 0, 0.84 MB in 100
   requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46124]
+- Phone experience: Body 18 px, headline 40 px; sticky bar; the tab-and-field
+  block keeps its width; the start tab is 34 px tall.
 - The floor:
   1. The first action does work: a field that starts the product, not only a
      button.
@@ -167,85 +231,10 @@ criteria (LEDGER 4mg).
   3. Ratings from a named third-party site beside the logo wall.
   4. A trust or security band with a link, before the closing action.
   5. Product window shown large, dark on light, with real labels.
+  6. A skip link and a visible focus ring.
+  7. A wide panel menu in columns, every item with a one-line description.
 - Never take: its name, input-box hero, the customer videos, its blue.
 - Source: [S46124] home page read with our capture tool, 2026-12-17.
 
-### Harvey (https://harvey.ai)
-- Sector: software and AI (legal AI platform; sector as given). The full-page
-  capture was refused as too heavy, so only the first screen and the text order
-  were read; other pictures not checked.
-- First screen: A serif headline of about 64 px on warm off-white says to build
-  a leading legal organisation. At its right a sentence names the buyers (law
-  firms and in-house teams) and one black demo button. Below, the dashboard of
-  the product on a grainy dark-teal painted backdrop, cropped at the fold. On
-  the phone everything stacks.
-- Order: hero, a count of organisations and logos, one platform for two
-  audiences, a product launch band, product innovation, real client results with
-  cases.
-- Type: a serif for headings and for numbers inside the product, a sans for
-  text; 36 px largest in the product; page headline 64 px. Serif and sans are
-  both house fonts.
-- Colour: warm off-white, near black, teal grey grain; no bright accent. The
-  calm is the message for a conservative buyer.
-- Layout: left headline, right sentence and action; full-width picture band;
-  square corners and thin rules.
-- Imagery and cost: product dashboard on a painted texture; photographic or
-  painted texture needs one artist. Cost medium.
-- Motion: not checked beyond load; one running animation with motion reduced.
-  With motion reduced the browser still ran 1 animations, 0 autoplaying video;
-  the page has 2 reduced-motion style rules [S46125].
-- Clarity and proof: what and for whom in the first sentence; proof is a count
-  of organisations and a logo band [S46125]. Figures are theirs and must not be
-  repeated.
-- Speed: load 1.2 s, largest paint 0.7 s, layout shift 0, 2.86 MB in 302
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46125]
-- The floor:
-  1. Colour restraint that fits a cautious buyer: one neutral ground, no loud
-     accent.
-  2. A serif headline that sounds like a firm, not a start-up.
-  3. The buyer types named in the first sentence.
-  4. Dashboard shown with sample data over a textured backdrop.
-  5. A single demo action, never competing buttons.
-- Never take: its name, claims, dashboard design, teal grain art.
-- Source: [S46125] first screen shot in our own browser and text read,
-  2026-12-17; full capture refused as too heavy.
-
-### Glean (https://glean.com)
-- Sector: software and AI (enterprise search and agents). As given.
-- First screen: A dark announcement strip, then a nav, then a small mono
-  eyebrow, a centred 66 px headline about complete context for work AI, one blue
-  "get a demo" pill and a play link. A glassy blue and pink ribbon image sits
-  behind a search-box mock with app chips. A consent panel covers the lower left
-  on desktop and the lower half on the phone and has no refuse button.
-- Order: strip, hero, logo line, events, cost story, platform security,
-  usability, industries, departments, customers, platform, institute, community,
-  blog, closing demo. 16 bands, 12,274 px desktop, 17,328 px on phone.
-- Type: a geometric grotesk in neutral, slim and mono cuts. 66 px heads, 14 to
-  24 px text, weights 300 and 400 only: light and airy.
-- Colour: white with cream bands, black text, one electric blue for actions,
-  pink as an art colour only.
-- Layout: centred hero, then wide alternating bands; 8 px and 64 px radii; many
-  logo rows.
-- Imagery and cost: 3D-looking glass ribbon art and UI mocks; 12 videos counted.
-  Cost: a 3D artist and a motion designer.
-- Motion: the search box in the hero animates; videos on cards; animation
-  library not checked. With motion reduced the browser still ran 4 animations, 0
-  autoplaying video; the page has 8 reduced-motion style rules [S46126].
-- Clarity and proof: the claim is abstract (context at enterprise scale); the
-  eyebrow and the search mock explain it. Proof: logo line, a named customer
-  headline, an events strip.
-- Speed: load 3.3 s, largest paint 1.5 s, layout shift 0, 0.28 MB in 180
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46126]
-- The floor:
-  1. A one-line eyebrow above the headline that names the category in plain
-     words.
-  2. A product mock beside real app chips that name the tools it connects to.
-  3. Customer proof by headline: one named customer, one result.
-  4. Consent that offers refuse and accept with equal weight and does not cover
-     the headline or the action.
-  5. A closing demo band that repeats the first action.
-- Never take: its name, ribbon art, blue-pink gradient, customer lines.
-- Source: [S46126] home page read with our capture tool, 2026-12-17.
-
-See also: [software 2](software-2.md), [software 3](software-3.md),
-[hardware](hardware.md), [study set](../craft/study-set.md).
+See also: [software 2](software-2.md), [software 3](software-3.md), [software
+4](software-4.md), [hardware](hardware.md), [study set](../craft/study-set.md).

@@ -2,8 +2,8 @@
 
 Verified: 2026-12-17
 
-Dust, LangChain, Raycast, Gorgias, Attio and Cal.com. The merged floor is in
-[software](software.md).
+Part 3 covers Sierra, Lindy, Relevance AI, Dust, LangChain. The merged floor is
+in [software](software.md).
 
 Each site was captured on 2026-12-17 with our own tools (desktop 1440 by 900 and
 phone 390 by 844, plus a text read). We looked at the pictures and deleted them;
@@ -14,6 +14,146 @@ sites are our minimum: a page of ours must not judge below them on the named
 criteria (LEDGER 4mg).
 
 ## Sites
+
+### Sierra (https://sierra.ai)
+- Sector: software and AI (customer-service agents). As given.
+- First screen: A blue announcement bar, then a full-bleed film frame of a
+  sleeping baby on a shoulder, warm and close. A thin white 65 px headline pairs
+  "better outcomes" with the brand. One white pill. A glass card shows an agent
+  line from a call. A cookie card with refuse is bottom left.
+- Order: hero, standout experience, results, meet the product (build, optimise,
+  explorer, monitors, experiments, observability), turn conversations into
+  outcomes, trust and reliability, closing action. Only 3 bands could be
+  measured: scroll-pinned, 8,572 px.
+- Type: a humanist grotesk, light weight, 65 px at most; 12 to 24 px text.
+- Colour: white and warm photographic tones, one deep green for logo and button;
+  a blue strip only for news.
+- Colour pairs: white button on photo with dark text 15.4 to 1; grey text 5.0;
+  white on the green 6.9; a blue strip is the only loud colour.
+- Layout: the picture fills the screen; text left, glass card right; very few
+  elements.
+- Navigation, menus, footer: Desktop: sticky bar, four items, "sign in" and a
+  green "learn more". Product opens a large white panel of four columns (build,
+  orchestrate, optimise, scale), each a name and one line, plus a button. A skip
+  link is present. Phone: a full-height panel with large rows and arrows, a
+  close mark in the bar. Footer: 37 links in four groups, a language select, 3
+  social.
+- Imagery and cost: human film and photography, not product. Cost: a shoot with
+  a director, talent and an edit. The highest human cost here.
+- Motion: the hero is a film and the glass card changes its line; the page is
+  probably scroll-pinned (3 bands in 8,572 px). Not checked further. With motion
+  reduced the browser still ran 1 animations, 0 autoplaying video; the page has
+  2 reduced-motion style rules [S46130].
+- Interaction: The white pill shifts tone slightly on hover; a 1 px ring shows
+  on focus; the cookie card offers reject beside accept.
+- Clarity and proof: the first screen does not say what is sold; the claim is
+  emotional. The page text and nav do the explaining. Proof arrives later as a
+  results section.
+- Speed: load 0.9 s, largest paint 2.7 s, layout shift 0.013, 1.81 MB in 175
+  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46130]
+- Phone experience: Headline 32 px, body 14 px; the pill is 44 px tall; the bar
+  is sticky; the cookie card sits low and small.
+- The floor:
+  1. One real film or photograph with human warmth carries the first screen, and
+     it is licensed or shot for the page.
+  2. A glass card with a real sample reply ties the picture to the product.
+  3. Consent with a refuse button, small and low on the screen.
+  4. Each later band names one capability in plain words.
+  5. A skip link; reject next to accept.
+- Never take: its film, wording, the baby image idea, name.
+- Source: [S46130] home page read with our capture tool, 2026-12-17.
+
+### Lindy (https://lindy.ai)
+- Sector: software and AI (AI assistant for tasks). As given.
+- First screen: Warm cream ground, a centred serif headline of 84 px with its
+  second line in gold, a sentence, then one large prompt box on a gold card. The
+  box shows a typed example task, ten example chips, and a dark "try for free"
+  pill. Under it: free credits, setup time and a review-site rating. On the
+  phone only three chips show, plus a "more jobs" chip.
+- Order: hero, reference logo strip ("check my references"), four scenario
+  panels as chat mock-ups, three steps, who it is for, roles to hire, what it
+  brings, dark brand band, rates, FAQ, closing action. 15 bands, 11,387 px.
+- Type: a bookish serif for headlines (84 px) over a clean sans for text; copy
+  in first person ("hire me", "my rates") so the page is one voice.
+- Colour: cream, deep navy, gold and a brown band; the gold is also the action
+  colour on art.
+- Colour pairs: navy on cream 16.2 to 1; grey body 6.1; the gold is for the
+  second headline line and the card (contrast not measured).
+- Layout: centred single column; a gold rounded card; chips as pills.
+- Navigation, menus, footer: Desktop: a fixed bar, five items (two with arrows),
+  "log in" and a dark "try for free". Phone: the burger opens a card under the
+  bar with the same items; the "try for free" pill stays in the bar. Footer: 34
+  links, no group titles found, 3 social.
+- Imagery and cost: chat and app mock-ups for each scenario, a few photos; cost
+  low: the mock-ups are designed, not shot.
+- Motion: an example task fills the prompt box; the logo strip runs past the
+  screen edge; chips look like shortcuts. Not checked further. With motion
+  reduced the browser still ran 1 animations, 0 autoplaying video; the page has
+  4 reduced-motion style rules [S46131].
+- Interaction: The dark button lightens and gains a shadow on hover; a 2 px ring
+  shows on focus; the prompt box is a labelled text area with a select for the
+  job.
+- Clarity and proof: sold in the headline and the sub line; the example tasks
+  make it concrete. Proof: a named rating, logo strip, scenario mock-ups.
+- Speed: load 2.9 s, largest paint 1.7 s, layout shift 0, 0.23 MB in 81 requests
+  (one run, desktop 1440 px, cloud browser, 3 s after load) [S46131]
+- Phone experience: Body 17 px, headline 42 px; the hero action is a full-width
+  button 48 px tall; chips collapse to three; the bar is fixed.
+- The floor:
+  1. A prompt or task box is the first action.
+  2. Example chips make the product concrete in the first screen.
+  3. Free credit and setup time are stated near the button.
+  4. One voice through the page, in first person if chosen.
+  5. Scenario panels show an outcome, not a feature list.
+  6. A labelled prompt box; a full-width action under it on the phone.
+- Never take: its first-person copy, gold gradient look, name, scenarios.
+- Source: [S46131] home page read with our capture tool, 2026-12-17.
+
+### Relevance AI (https://relevanceai.com)
+- Sector: software and AI (sales and revenue agents). As given.
+- First screen: A purple-to-indigo field with layered wave hills and a small
+  soft mascot. A centred white 72 px headline about growing revenue with agent
+  "factories", two sentences, a white "read announcement" pill and a ghost
+  "explore" pill. A bordered logo grid of six columns begins under the hills. On
+  the phone the buttons are full width.
+- Order: hero, factories in production (logos), agents and outcomes, cost
+  challenge, how factories work, a starting product, platform summary, dark
+  builder band, production cases, control centre, maturity levels, closing. 12
+  bands, 11,485 px.
+- Type: a grotesk, 72 px heads, 13 to 30 px text, weights 500 and 600.
+- Colour: indigo and violet with white; a dark violet band for the builder; the
+  art carries the brand.
+- Colour pairs: white on an indigo gradient (not measured); indigo on white 6.4
+  to 1; a dark violet band for contrast.
+- Layout: centred hero; a 6-column bordered logo grid; 8 to 11 px corners.
+- Navigation, menus, footer: Desktop: a bar that scrolls away, six items (four
+  with arrows), "sign in" and a white "book a demo". Product opens a panel:
+  three cards with pictures, a list of twelve icon items and a promo strip.
+  Phone: a full-screen white list of arrows, "sign in" outline and a violet
+  "book a demo" at the foot. Footer: 90 links in seven groups, 4 social.
+- Imagery and cost: a flat illustrated landscape with a small character. Cost
+  low: one illustrator and a few poses.
+- Motion: the mascot and sparkles probably animate (not checked). With motion
+  reduced the browser still ran 0 animations, 0 autoplaying video; the page has
+  26 reduced-motion style rules [S46132].
+- Interaction: The ghost pill has no hover change in our test; a 2 px ring shows
+  on focus.
+- Clarity and proof: a stranger gets agents, revenue and teams quickly; the term
+  "factory" needs a second read. Proof: a bordered logo grid, case links, a
+  maturity ladder.
+- Speed: load 1.5 s, largest paint 0.4 s, layout shift 0, 0.46 MB in 109
+  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46132]
+- Phone experience: Body 20 px, headline 48 px; both hero buttons are full width
+  and 48 px tall; the bar is not fixed; one small target.
+- The floor:
+  1. A mascot or character gives the brand a face at low cost.
+  2. A logo grid with borders sits right under the hero.
+  3. A maturity or stage ladder explains where the buyer is.
+  4. Full-width buttons on the phone.
+  5. Reduced motion honoured with real style rules.
+  6. Full-width stacked buttons, 48 px tall, on the phone.
+- Never take: its mascot, landscape art, the "factory" concept, name.
+- Source: [S46132] home page read with our capture tool, 2026-12-17.
 
 ### Dust (https://dust.tt)
 - Sector: software and AI (shared AI agents for teams). As given.
@@ -29,18 +169,29 @@ criteria (LEDGER 4mg).
   labels. Three faces, each with one job.
 - Colour: white, charcoal, one sky blue; the drawing uses yellow, pink and blue;
   the closing band is deep navy.
+- Colour pairs: near black on white; grey 7.6 to 1; white on the sky-blue button
+  only 3.2 to 1, below the 4.5 we would want.
 - Layout: left text, right picture hero; centred sections below; small pill
   buttons.
+- Navigation, menus, footer: Desktop: a small bar with four items, "sign in", a
+  grey "try for free" and a blue "contact sales". Phone: the burger sits at the
+  left; the panel lists product pages and by-team pages (sales, support,
+  marketing, engineering, data). Footer not measured by the test; a cookie
+  settings button sits in it.
 - Imagery and cost: an isometric illustration with many tiny people; one
   illustrator. Cost low to medium. Four videos are loaded as well.
 - Motion: a quote carousel with previous and next; the drawing may animate (not
   checked). With motion reduced the browser still ran 0 animations, 0
   autoplaying video; the page has 9 reduced-motion style rules [S46133].
+- Interaction: A browser-default 1 px ring shows on focus; the blue pill showed
+  no hover change in our test.
 - Clarity and proof: what (multiplayer AI for teams) is clear in the headline;
   proof is a count of organisations and 24 logos [S46133], then a named quote
   from a customer head of team.
 - Speed: load 2.7 s, largest paint 1.4 s, layout shift 0.051, 18.13 MB in 237
   requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46133]
+- Phone experience: Body 18 px, headline 40 px; the "try for free" button is 32
+  px tall; the blue bar is dismissible.
 - The floor:
   1. A drawing of the mechanism, not a screenshot, when the idea is
      collaboration.
@@ -48,6 +199,7 @@ criteria (LEDGER 4mg).
   3. A count of customers beside a logo row.
   4. One face for quotes, one for labels, one for headings.
   5. A dark closing band that reframes the claim in one line.
+  6. Use the menu to list the buyer types (by team), not only product pages.
 - Never take: its isometric floor drawing, quotes, counts, name.
 - Source: [S46133] home page read with our capture tool, 2026-12-17.
 
@@ -64,162 +216,36 @@ criteria (LEDGER 4mg).
 - Type: a light grotesk (weights 200 to 300) for heads; a mono for buttons and
   nav; 6 px corners.
 - Colour: near black, white, ice blue band, a single bright blue.
+- Colour pairs: white on near black 19.1 to 1; blue sub line 11.1; a light blue
+  band for relief; one bright blue.
 - Layout: left aligned heads; full-width logo rows; framed nav.
+- Navigation, menus, footer: Desktop: a sticky framed bar, five items, a light
+  "try LangSmith" and an outline "get a demo", all in mono. Products opens a
+  three-column panel with icons, names and one line each. Phone: the burger
+  becomes a close mark; the panel is a dark list with arrows and three buttons.
+  Footer: 35 links in four groups plus an email subscribe form, 3 social.
 - Imagery and cost: a generated point-cloud art piece (a canvas element is in
   the page). Cost: a creative coder for the piece.
 - Motion: the dot-cloud moves (not checked); with motion reduced the page ran no
   animation. With motion reduced the browser still ran 0 animations, 0
   autoplaying video; the page has 3 reduced-motion style rules [S46134].
+- Interaction: Hover gives a shadow; a 2 px ring shows on focus; the privacy
+  card has a close mark.
 - Clarity and proof: the headline is abstract; the sub line and tabs name the
   product. Proof: 20 logos in the first screen, customer stories later.
 - Speed: load 1.3 s, largest paint 0.8 s, layout shift 0.017, 0.39 MB in 141
   requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46134]
+- Phone experience: Headline 44 px, body 18 px; buttons 48 px tall; the bar is
+  sticky; the dot-cloud moves above the headline.
 - The floor:
   1. Two logo rows inside the first screen when the audience is engineers.
   2. A mono face gives the page its tooling feel.
   3. A single generated art piece, calm and slow, behind the headline.
   4. Tabs by lifecycle stage explain the product.
   5. Light weight type only when contrast stays above the body rule.
+  6. An email subscribe form in the footer with a label.
 - Never take: its dot-cloud piece, wording, name, logo set.
 - Source: [S46134] home page read with our capture tool, 2026-12-17.
 
-### Raycast (https://raycast.com)
-- Sector: software and AI (desktop launcher). As given. Also in the ceiling set
-  of LEDGER 4dw. Capture timed out twice; only first screens (own browser) and
-  the heading order were read.
-- First screen: Pure black. A floating nav pill and huge diagonal red slabs with
-  grainy dithered edges. A white 56 px headline on the slabs ("your shortcut to
-  everything"), a two-line sub, one white "download for Mac" button, a
-  requirements line and a package-manager install command in mono. On the phone
-  an "introducing" pill for a new feature replaces the button.
-- Order: hero, "not about saving time", extensions, assistant (chat, quick,
-  extensions), for professionals, "don't repeat yourself", "take the short way".
-  Page height not measured.
-- Type: one grotesk, centred; mono for the install line.
-- Colour: black and one strong red; white text; nothing else.
-- Layout: centred; the nav is a floating rounded bar.
-- Imagery and cost: a single generated grain-and-gradient art; very cheap to
-  host, a designer for taste. Cost low.
-- Motion: the art may shift (not checked); with motion reduced 38 animations
-  still ran. With motion reduced the browser still ran 38 animations, 0
-  autoplaying video; the page has 18 reduced-motion style rules [S46135].
-- Clarity and proof: the headline is a promise; the sub line says it is a
-  launcher. Proof: not checked above the fold.
-- Speed: load 3.1 s, largest paint 1.0 s, layout shift 0, 2.75 MB in 155
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46135]
-- The floor:
-  1. One art form and one colour carry the whole first screen.
-  2. The install path is visible: a button and a command.
-  3. The requirement line is honest (what system it needs).
-  4. The nav is a floating bar, and does not touch the headline.
-- Never take: its red slab art, its name, wording, extension names.
-- Source: [S46135] first screens in our own browser, heading read with our read
-  tool, 2026-12-17.
-
-### Gorgias (https://gorgias.com)
-- Sector: software and AI (customer service for online shops). As given.
-- First screen: A full-bleed photograph of a blurred street and a shopper with a
-  phone. Over it float chat bubbles and product cards that show an AI agent
-  selling shoes. A 64 px serif-like headline in white, a sentence that names the
-  platform (the support platform for Shopify brands), a dark "pricing" pill and
-  a white "demo" pill. A cookie panel covers the left of the hero on desktop and
-  half of the first phone screen.
-- Order: announcement, hero, logo band, get to know it, AI agent and helpdesk,
-  customer stories, a programme band, investors, footer. 8 bands, 8,878 px,
-  10,809 px on phone.
-- Type: a display serif-like face at 64 px, an Inter-style sans and a mono for
-  labels.
-- Colour: cream and white with dark footer; photo colours lead.
-- Layout: photo fills the screen, white nav on top, content on the left, chat
-  cards at the right.
-- Imagery and cost: photograph plus designed chat cards. Cost: a shoot or a
-  licence, and designed UI cards.
-- Motion: chat cards animate in sequence (not checked in detail). With motion
-  reduced the browser still ran 1 animations, 0 autoplaying video; the page has
-  1 reduced-motion style rules [S46136].
-- Clarity and proof: clear: who (online shops) and what (support that sells).
-  Proof: a customer count in the page description and stories [S46136].
-- Speed: load 4.5 s, largest paint 1.0 s, layout shift 0.07, 0.32 MB in 250
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46136]
-- The floor:
-  1. The photo shows the customer's world, not the tool.
-  2. Chat cards over the photo show the product working in a scene.
-  3. The platform the buyer uses is named in the first sentence.
-  4. A consent panel must not cover the headline or button, on desktop or phone.
-  5. Customer stories with names after the product section.
-- Never take: its street photo, chat cards, wording, name, counts.
-- Source: [S46136] home page read with our capture tool, 2026-12-17.
-
-### Attio (https://attio.com)
-- Sector: software and AI (customer relationship tool). As given.
-- First screen: A black dismissible strip, a nav, then a lilac glow. A centred
-  64 px headline ("welcome to agentic revenue"), one sentence, an outline "talk
-  to sales" and a black "start for free". A product window with an agent asking
-  itself a question and a thinking state rises under it. On the phone it is
-  cropped to the greeting.
-- Order: strip, hero, statement, team, speed to lead, motions, for owners of the
-  number, keep and grow, live from day one, dark universal context with
-  integration logos, dark build tools band, scale, customer count and stories,
-  changelog, dark closing, footer. 20 bands, 17,627 px.
-- Type: a variable grotesk with a display cut up to 96 px, weight 500; mono for
-  tiny labels; grey body text.
-- Colour: white, near white, black bands, one grey for text; colour is nearly
-  absent.
-- Layout: centred; alternating light and dark bands; 8 to 12 px corners.
-- Imagery and cost: product windows only. Cost: product states designed to be
-  read at once.
-- Motion: the product window shows a thinking state; scroll behaviour not
-  checked. With motion reduced the browser still ran 4 animations, 0 autoplaying
-  video; the page has 5 reduced-motion style rules [S46137].
-- Clarity and proof: the product class is clear; the claim "agentic" asks for a
-  second read. Proof: a count of customers in a band near the end [S46137],
-  about 30 integration images, a changelog.
-- Speed: load 1.2 s, largest paint 2.3 s, layout shift 0, 3.21 MB in 224
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46137]
-- The floor:
-  1. A dark band inside a light page marks the one deep idea.
-  2. A changelog or "what shipped" band shows the product moves.
-  3. Integration logos in one dark band.
-  4. The first screen holds only the headline, sentence, two buttons and the
-     product.
-  5. The closing band repeats the first action.
-- Never take: its wording, product window, name, counts.
-- Source: [S46137] home page read with our capture tool, 2026-12-17.
-
-### Cal.com (https://cal.com)
-- Sector: software and AI (scheduling). As given.
-- First screen: A floating nav pill, a "new" chip, then a 80 px rounded headline
-  with a photo chip, a clock widget and a booking chip inside the line ("where
-  people find the time to meet"). Two sign-in buttons (Google, Microsoft) are
-  the action, a line says no card is needed, and a line points agents to a text
-  file. A browser mock with a booking page begins at the fold. On the phone the
-  headline wraps into four rows.
-- Order: hero, a demo booking page, the week of emails versus one link, an
-  assistant, booking pages, integrations on a dark band, agent access, a
-  customer case, a wall of reviews, events, company use, FAQ, mission, footer.
-  21 bands, 18,359 px, 22,897 px on phone (the phone load was not complete in
-  capture).
-- Type: a rounded display face at 80 px for heads and body, weights 400 to 700;
-  tiny widgets inside the type line.
-- Colour: white, charcoal, one sand tone, a dark blue band.
-- Layout: centred; floating pill nav; wide product mocks.
-- Imagery and cost: tiny UI widgets and one photo chip in the headline; a demo
-  booking page as the proof. Cost low, craft high.
-- Motion: 16 canvas elements and a clock that moves (not checked in detail).
-  With motion reduced the browser still ran 0 animations, 0 autoplaying video;
-  the page has 21 reduced-motion style rules [S46138].
-- Clarity and proof: what and why in six words; proof is a review wall, a named
-  case and a mission line [S46138].
-- Speed: load 2.4 s, largest paint 0.5 s, layout shift 0, 1.48 MB in 134
-  requests (one run, desktop 1440 px, cloud browser, 3 s after load) [S46138]
-- The floor:
-  1. The action buttons are the sign-in methods the buyer already uses.
-  2. A line states what is not needed to start (card, setup).
-  3. A live-looking demo of the thing sold, not a picture of it.
-  4. A review wall of short real quotes with names.
-  5. A mission line near the footer.
-- Never take: its inline widgets idea, wording, demo page, name.
-- Source: [S46138] home page read with our capture tool, 2026-12-17.
-
-See also: [software 2](software-2.md), [software 3](software-3.md),
-[hardware](hardware.md), [study set](../craft/study-set.md).
+See also: [software 2](software-2.md), [software 3](software-3.md), [software
+4](software-4.md), [hardware](hardware.md), [study set](../craft/study-set.md).
