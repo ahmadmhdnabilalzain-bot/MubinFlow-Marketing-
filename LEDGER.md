@@ -6650,3 +6650,20 @@ The owner's words are in
   find ours at least equal on named criteria (type, layout,
   imagery, motion, content clarity, speed), or the work goes back.
   A sector with no floor site uses the whole set.
+
+- **4mh** (2026-12-17) The owner noted that the 47 floor sites (4mg)
+  do not cover every sector. Lead's call: workers w-floor-c and
+  w-floor-d find three sites per missing sector at the level of the
+  owner's set, studied the same way, kept under floor/added/. Each
+  added site must pass the floor gate against the owner's set (at
+  least their median) or is dropped. Added sites only raise the bar
+  and never replace the owner's 47. Until a sector has its own, the
+  whole owner set is its floor.
+
+- **4mi** (2026-12-17) Owner: "the references are not just for the
+  pictures. its about the layout, colors combination, menus,
+  animation,,etc". The floor (4mg, 4mh) covers the whole site: type,
+  colour combination, layout, navigation and menus, imagery, motion
+  and animation, interaction, content clarity, speed and the phone
+  experience. Studies, the makers' inputs and the floor gate all use
+  these ten points; built pages are judged on all ten.
