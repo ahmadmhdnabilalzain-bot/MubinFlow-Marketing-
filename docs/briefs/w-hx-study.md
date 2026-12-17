@@ -51,8 +51,10 @@ designs are. Leave nothing out because it is hard.
 
 ## Parts (final ownership, set by the lead on 17 Dec, 20:24)
 Master list: https://horizonx.so/llms-catalog.txt (13,390 URLs).
-- part a: the first 3156 of the sorted /explore URLs (6313 in all).
-- part b: the rest of /explore, from .../explore/low-dwarf-upset-04-voice.
+- part a: every sound URL (4853, done 17 Dec) plus the non-sound
+  /explore items before .../explore/low-dwarf-upset-04-voice in the
+  sorted list of 6313.
+- part b: the non-sound /explore items from that URL on.
 - part d: the URLs in sitemap-editors.xml and sitemap-tools.xml that
   are not /explore URLs.
 - part c: every other catalogue URL, including the shader and cursor
