@@ -40,8 +40,8 @@ leather (2), tile (4), organic (1). `--list` prints them.
   cover and loop; seam scores. The maps and zips are not in git.
 - `run-log.txt`: the live run of 17 Dec 2026 (38 materials, 4 workers,
   4 min 6 s, 14 min 48 s of CPU): seam, sizes per material.
-- `loops/*.mp4` 12 second loops (10 MB in all, 512 by 256, 15 fps) are
-  kept out of git with the maps; their sha256 is in the manifest.
+- `loops/*.mp4` 12 second loops (10 MB in all, 512 by 256, 15 fps);
+  their sha256 is in the manifest.
 
 ## Re-making it
 
