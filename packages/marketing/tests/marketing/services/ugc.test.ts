@@ -166,7 +166,7 @@ describe("a creator who accepts and goes quiet", () => {
         { ok: true, request: { state: "accepted" } });
       expect(x.pay.effects()).toBe(1);
     });
-  it("is banned the second time, on any request", async () => {
+  it("is banned the second time", async () => {
     const x = await taken();
     x.at("2026-12-17T10:00:00.000Z");
     await x.quiet();
@@ -176,8 +176,15 @@ describe("a creator who accepts and goes quiet", () => {
       kind: "warning", at: "2026-12-01T10:00:00.000Z" });
     x.at("2026-12-22T10:00:00.000Z");
     expect(await x.quiet()).toMatchObject({ ok: true, strike: "ban" });
-    expect(await x.accept("creator-sara")).toMatchObject(
+  });
+  it("a banned creator cannot take any request", async () => {
+    const x = await posted();
+    await x.r.host.ports.store.create(x.r.client, "ugc-strike", {
+      creator: "creator-lamia", request: uid(98), client: x.r.client,
+      kind: "ban", at: "2026-12-01T10:00:00.000Z" });
+    expect(await x.accept("creator-lamia")).toMatchObject(
       { ok: false, code: "creator-banned" });
+    expect(x.pay.effects()).toBe(0);
   });
   it("a taken payment is never let go: a lapse goes to the operator",
     async () => {
