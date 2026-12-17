@@ -6624,3 +6624,29 @@ The owner's words are in
   while 4j stands. The account's public profile describes only the
   quotes marketplace today; widening it to the MubinFlow services is
   the owner's call (asked 17 Dec).
+
+### 4mg. A floor of 47 reference sites (owner, 17 Dec)
+
+- **Owner**: gave 47 sites (Granola, Baseten, Voiceflow, Harvey,
+  Glean, Clay, Linear, Decagon, Sierra, Lindy, Relevance AI, Dust,
+  LangChain, Raycast, Oura, Polène, Arc'teryx, Unimatic, Aardvark
+  Book Club, Merit Beauty, Gorgias, Daydream, Delta Cafés, Casa
+  Malka, UND NY, Thunderbuns, FineDine, Nothing, Daylight, Shift5,
+  Seasats, Attio, Cal.com, ALH Law, Podhurst, Bick Law, One Medical,
+  Tia, Parsley Health, Maven Clinic, Northwestern Medicine, Compass,
+  Agent Frank, C2 Montréal, and three Awwwards sites: BBF, OFFF Forum,
+  Susie Jay) as "our minimum standard... a reference which we can
+  never go below".
+- **Meaning**: the 4dw set is the ceiling we reach for; this set is
+  the floor. No concept and no built site may be judged below the
+  floor sites of its sector. Studied for technique in our own words,
+  never copied; no picture of theirs is committed.
+- **Decided by the lead**: the list lives in code, grouped by sector
+  (software and AI, consumer goods, food and drink, law, health,
+  property, events and culture), so the council and the reviewers
+  load the floor sites of the client's sector. A floor gate compares,
+  blind, our concept pictures and our built pages with live captures
+  of the sector's floor sites; the judge seat on gemini-4-carbon must
+  find ours at least equal on named criteria (type, layout,
+  imagery, motion, content clarity, speed), or the work goes back.
+  A sector with no floor site uses the whole set.
