@@ -53,7 +53,7 @@ export type Script = {
   fail?: "draft" | "review"; headline?: (n: number) => string;
   costUsd?: number; hang?: boolean; tick?: () => void;
   same?: (call: number) => number[][];
-  noCore?: boolean; logo?: string; palette?: string[];
+  noCore?: boolean; logo?: string; palette?: string[]; screens?: string[];
   reads?: boolean; files?: string[]; cites?: string[];
   text?: (phase: string) => string | undefined;
 };
@@ -62,12 +62,16 @@ export type Script = {
 const given = (p: string): string[] =>
   /in this\s+order: ([S0-9, ]+)\./.exec(p)?.[1]?.split(", ") ?? [];
 
+/** The screens dealt to each of the member's concepts, from its prompt. */
+const dealtScreens = (p: string): string[][] =>
+  [...p.matchAll(/^- concept \d: (.+)$/gm)].map((m) => m[1]!.split(", "));
+
 const IDX: Record<string, number> = { alpha: 0, beta: 1, gamma: 2 };
 
 const slot = (id: string) => IDX[id] ?? id.length;
 
 const concept = (id: string, n: number, s: Script,
-  mine: string[] = []) => ({
+  mine: string[] = [], pools: string[][] = []) => ({
   headline: s.headline?.(n) ?? `Headline of ${id} ${n}`,
   message: `Message ${id}${n}a ${id}${n}b`,
   leadBelief: `Belief ${id}${n}a ${id}${n}b`,
@@ -84,7 +88,8 @@ const concept = (id: string, n: number, s: Script,
   productAndWork: "Real screens shown", motion: "Slow scroll",
   statement: mine[n - 1] ?? `S${((slot(id) * 2 + n) % 5) + 1}`,
   shows: "product" as const,
-  screenIds: [SCREENS[(slot(id) * 2 + n) % 6]], sampleLabelled: true,
+  screenIds: s.screens ?? pools[n - 1]?.slice(0, 1)
+    ?? [SCREENS[(slot(id) * 2 + n) % 6]!], sampleLabelled: true,
   pagePicturePrompt: `A whole page ${id} ${n}`,
   cites: s.cites ?? ["L1", "G1"] });
 
@@ -119,7 +124,8 @@ function answer(id: string, s: Script, a: MarketingCouncilAsk): string {
     extraValue: `value ${id}`,
     core: s.noCore ? "none" : core.hash.slice(0, 16) });
   if (a.phase === "draft") return JSON.stringify({ concepts:
-    [1, 2].map((n) => concept(id, n, s, given(a.prompt))) });
+    [1, 2].map((n) => concept(id, n, s, given(a.prompt),
+      dealtScreens(a.prompt))) });
   if (a.phase === "review") {
     const l = labelsOf(a.prompt);
     return JSON.stringify({ backs: (s.backs ?? ((x) => x.slice(0, 6)))(l),
