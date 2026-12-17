@@ -35,3 +35,13 @@ real run.
   API key are on this seat (Claude runs through its command line), so both
   run against scripted seams only (packages/connect-meta tests/phase.test.ts,
   packages/queue tests/batch.test.ts).
+
+## Item 11: the Claude command runs in a clean directory
+
+Caller cwd held a CLAUDE.md naming a planted brand (ZEBRAQUILL); the call
+went through `claudeAsk` (Haiku 5.5):
+
+    answer: NONE | cost 0.0007
+
+Plant: `claudeCwd` returning the caller's directory made
+tools/leftovers.test.mjs fail (3 pass, 1 fail); restored, 4 pass.

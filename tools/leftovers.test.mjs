@@ -46,3 +46,29 @@ test('3g: the pack check reports untagged facts over the baseline',
     assert.equal(run(undefined).length, 0);
     assert.ok(run({ 'seo-specialist': 0 }).length >= 1);
   });
+
+test('claude CLI runs in a clean directory, not where CLAUDE.md is', async () => {
+  const { claudeCwd, spawnClaude } = await import('./lib/claude-spawn.mjs');
+  const os = await import('node:os');
+  const caller = fs.mkdtempSync(path.join(os.tmpdir(), 'caller-'));
+  fs.writeFileSync(path.join(caller, 'CLAUDE.md'), 'brand: PLANTED\n');
+  const old = process.cwd();
+  process.chdir(caller);
+  try {
+    let seen;
+    const fake = (cmd, args, o) => {
+      seen = o.cwd;
+      assert.deepEqual(fs.readdirSync(seen), []);
+      return { on() {} };
+    };
+    spawnClaude(['-p'], {}, fake);
+    assert.notEqual(fs.realpathSync(seen), fs.realpathSync(caller));
+    assert.equal(fs.existsSync(path.join(seen, 'CLAUDE.md')), false);
+    assert.equal(fs.realpathSync(claudeCwd({ repo: true }).dir),
+      fs.realpathSync(caller));
+  } finally { process.chdir(old); }
+  for (const f of ['tools/lib/claude-ask.mjs', 'tools/claude-seat.mjs']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'),
+      /spawn\("claude"/, `${f} starts claude directly`);
+  }
+});
