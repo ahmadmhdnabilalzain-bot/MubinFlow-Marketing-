@@ -38,3 +38,4 @@ lab/owner-captures/**/*.mp4
 # (LEDGER 4mg, 4mt); their hashes are in lab/w-effects-beat/rivals.sha256.
 lab/w-effects-beat/rivals/
 lab/w-effects-beat/pairs*/*/rival-*.png
+owner-show/

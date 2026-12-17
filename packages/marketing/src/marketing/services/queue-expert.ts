@@ -5,7 +5,7 @@
 // gave; on no the piece waits for the client as before, and says why.
 import {
   MARKETING_VIEWER_HOLD, marketingHoldWords,
-  type MarketingStoredDocument,
+  type MarketingStoredDocument, type MarketingVisualEvidence,
 } from "@payroll/contract";
 import {
   marketingApplyMove, marketingCarriesArabic, marketingCatalogueEntry,
@@ -21,6 +21,7 @@ import { marketingRequiredReviewers } from "./orchestrator-reviewers";
 import { marketingExpertUseStep } from "./switches-expert";
 import type { MarketingExpertOps } from "./switches-expert";
 import { marketingTx } from "./queue-seat";
+import { marketingVisualDocProblems } from "./floor-gate";
 import {
   marketingActRefuse, type MarketingActAnswer, type MarketingActPorts,
 } from "./queue-types";
@@ -70,7 +71,8 @@ async function raised(s: MarketingStoreOps, client: string, since: string) {
 }
 
 async function asked(s: MarketingStoreOps, v: MarketingView,
-  step: MarketingStep, today: string):
+  step: MarketingStep, today: string,
+  evidence: MarketingVisualEvidence | undefined):
   Promise<MarketingActAnswer<{ approved: boolean }>> {
   const ops = s as unknown as MarketingExpertOps;
   const live = await ops.list(v.client, "expert-choice",
@@ -101,6 +103,10 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
       marketingReviewersNotAsked(d.envelope.artifact, d.body)),
     money, regulatedSector: v.regulated, flags, ...read }, today);
   if (!used.ok) return used;
+  const floor = await marketingVisualDocProblems(s, v.client, step,
+    evidence);
+  if (floor.length > 0) return marketingActRefuse("rule-refused",
+    floor.join("; "));
   const given = used.use.givenAs;
   const move: MarketingMove = step.kind === "release"
     ? { kind: "release", by: given.name, date: today, level: v.level,
@@ -117,7 +123,8 @@ async function asked(s: MarketingStoreOps, v: MarketingView,
 
 /** Asks the choice for each piece waiting for the client's approval. */
 export async function marketingExpertApprovals(
-  p: Pick<MarketingActPorts, "store" | "clock" | "audit">,
+  p: Pick<MarketingActPorts, "store" | "clock" | "audit"
+    | "visualEvidence">,
   v: MarketingView, waiting: readonly MarketingStep[],
 ): Promise<{ approved: number; held: MarketingExpertHeld[] }> {
   const out = { approved: 0, held: [] as MarketingExpertHeld[] };
@@ -127,7 +134,8 @@ export async function marketingExpertApprovals(
       || step.screen === "plan" || !at.ok || step.key === undefined
       || !marketingIsPieceDocument(step.artifact)) continue;
     const tx = await marketingTx(p.store, v.client, (s) =>
-      asked(s, v, step, v.today));
+      asked(s, v, step, v.today,
+      p.visualEvidence));
     const done = tx.ok && (tx as unknown as { approved: boolean }).approved;
     if (done) {
       out.approved += 1;

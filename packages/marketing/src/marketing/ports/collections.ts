@@ -57,7 +57,8 @@ import {
   MarketingFinalApproval, MarketingLiveCheck, MarketingSiteBar,
   marketingRoundKey,
   MarketingHostGrant, MarketingDnsChange,
-  MarketingFloorFiled, marketingFloorKey,
+  MarketingFloorFiled, marketingFloorKey, MarketingVisualFiled,
+  marketingVisualKey,
   MarketingAdjustChat, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobChangeOrder, marketingChangeOrderKey, MarketingHelpTicket,
 } from "@payroll/contract";
@@ -245,6 +246,9 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.grant}/${String(r.seq).padStart(4, "0")}`, true),
   // The floor gate's verdicts, round by round (LEDGER 4mg).
   "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
+  // Verdicts of the floor beside the whole reference list (LEDGER 4nt):
+  // one per piece, version and judgement; written once.
+  "job-visual-floor": def(MarketingVisualFiled, marketingVisualKey, true),
   // The adjustment chat of a built site, and the guide tasks (LEDGER
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
