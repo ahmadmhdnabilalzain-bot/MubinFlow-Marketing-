@@ -1,0 +1,130 @@
+{
+ "day": "2026-12-17",
+ "stages": [
+  {
+   "name": "site",
+   "reached": true,
+   "how": "alone",
+   "note": "the web reader read the page on 127.0.0.1 (allowLocal), English and Arabic"
+  },
+  {
+   "name": "intake",
+   "reached": true,
+   "how": "driver",
+   "note": "details and notes kept"
+  },
+  {
+   "name": "onboarding",
+   "reached": true,
+   "how": "driver",
+   "note": "onboarding pack, client brief and access checklist released"
+  },
+  {
+   "name": "strategy",
+   "reached": true,
+   "how": "driver",
+   "note": "strategy released, plan approved, tier chosen"
+  },
+  {
+   "name": "calendar",
+   "reached": true,
+   "how": "driver",
+   "note": "the calendar of two slots released"
+  },
+  {
+   "name": "post",
+   "reached": true,
+   "how": "driver",
+   "note": "copy and design of both pieces released; one piece generated"
+  },
+  {
+   "name": "post-production",
+   "reached": true,
+   "how": "host",
+   "note": "the designer's export made the pictures, one act each"
+  },
+  {
+   "name": "post-made",
+   "reached": true,
+   "how": "host",
+   "note": "the service made two posts and two held actions from the files"
+  },
+  {
+   "name": "approval",
+   "reached": true,
+   "how": "driver",
+   "note": "the client released both held posts through the queue"
+  },
+  {
+   "name": "publish",
+   "reached": true,
+   "how": "host",
+   "note": "both posts public on the demonstration Instagram within the limit its capabilities state"
+  },
+  {
+   "name": "arabic-review",
+   "reached": true,
+   "how": "alone",
+   "note": "the reader panel said passed of the post's Arabic"
+  },
+  {
+   "name": "report",
+   "reached": true,
+   "how": "driver",
+   "note": "reports made: performance-report, client-update, client-report (before the log was put in: performance-report, client-update, client-report)"
+  },
+  {
+   "name": "report-sent",
+   "reached": true,
+   "how": "host",
+   "note": "the owner's inbox holds 2 to-read items; the worker's report actions: send-client-update refused, send-client-update refused"
+  }
+ ],
+ "findings": [],
+ "findingIds": [
+  "E2E-06",
+  "E2E-07",
+  "E2E-08",
+  "E2E-09",
+  "E2E-10"
+ ],
+ "standins": {
+  "E2E-06": "platform figures of the demonstration connector",
+  "E2E-07": "report actions as the worker takes them",
+  "E2E-08": "site on a named host in place of 127.0.0.1",
+  "E2E-09": "trend watch and rival study jobs as joined today",
+  "E2E-10": "recorded answers, contract samples relabelled"
+ },
+ "posts": [
+  {
+   "state": "public",
+   "id": true
+  },
+  {
+   "state": "public",
+   "id": true
+  }
+ ],
+ "actions": [
+  {
+   "cls": "send-client-update",
+   "state": "refused",
+   "by": "alone"
+  },
+  {
+   "cls": "publish-post-made-after-calendar-release",
+   "state": "done",
+   "by": "person"
+  },
+  {
+   "cls": "send-client-update",
+   "state": "refused",
+   "by": "alone"
+  },
+  {
+   "cls": "publish-post-made-after-calendar-release",
+   "state": "done",
+   "by": "person"
+  }
+ ]
+}
