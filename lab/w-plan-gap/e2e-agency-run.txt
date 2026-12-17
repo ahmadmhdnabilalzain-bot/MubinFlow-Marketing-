@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/e2e-agency
+
+ ✓ tests/agency.test.ts > one invented client through the whole agency > runs to its furthest reachable step 78836ms
+ ✓ tests/agency.test.ts > one invented client through the whole agency > answers and resolves every approval request, none left to time out (4gd) 1ms
+ ✓ tests/agency.test.ts > one invented client through the whole agency > starts the reports from a log the host wrote, within stated limits, with the Arabic rules applied 0ms
+ ✓ tests/agency.test.ts > one invented client through the whole agency > matches the stand-in list, no more and no less 1ms
+ ✓ tests/agency.test.ts > one invented client through the whole agency > uses no live model and no outside host 1ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:42:59
+   Duration  90.08s (tests 88%, transform 9%, import 3%)
+
+exit 0
