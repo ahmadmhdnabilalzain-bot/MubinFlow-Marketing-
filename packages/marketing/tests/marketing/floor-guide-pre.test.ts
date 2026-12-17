@@ -8,7 +8,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  marketingFloorCheckerCallUsd, marketingFloorMaxOut,
+  marketingFloorCheckerCallUsd, marketingFloorCheckerCeilings,
+  marketingFloorMaxOut,
   marketingFloorPlan as floorPlan,
   marketingFloorTimeoutProblems as floorTimeoutProblems,
   marketingFloorWorstCaseUsd as floorWorstCaseUsd, marketingFloorPreflight,
@@ -153,14 +154,32 @@ describe("the worst case and the time of an answer", () => {
           Math.ceil(c.expectOut * 1.5)));
       }
     });
-  it("puts the checker's ceiling apart, one call for each round", () => {
-    const root = floorRoot();
-    const chars = studyOf(root).files.reduce((n, f) => n + f.text.length, 0);
-    const call = marketingFloorCheckerCallUsd(chars);
-    expect(call).toBeCloseTo(1.5 * 0.8553 / 161_588 * chars, 1);
-    expect(pre(root).checkerCeilingUsd).toBeCloseTo(3 * call, 8);
-    // a bigger study costs the checker more
-    expect(marketingFloorCheckerCallUsd(chars * 2)).toBeGreaterThan(call);
+  it("is one total: writer calls, checker calls and the budget on the "
+    + "dearest of either", () => {
+    const study = studyOf(floorRoot());
+    const plan = floorPlan(study);
+    const checker = marketingFloorCheckerCeilings(study);
+    const cost = (c: (typeof plan)[number]) => c.inTokens
+      * PRICES.inUsdPerToken + c.limit * PRICES.outUsdPerToken;
+    const first = plan.filter((c) => c.kind !== "revision");
+    const rev = plan.find((c) => c.kind === "revision")!;
+    const dearest = Math.max(...plan.map(cost), ...checker);
+    const want = first.reduce((t, c) => t + cost(c), 0) + 2 * cost(rev)
+      + checker.reduce((t, c) => t + c, 0) + 2 * dearest;
+    expect(floorWorstCaseUsd(plan, PRICES, new Set(), checker))
+      .toBeCloseTo(want, 8);
+    const p = pre(floorRoot());
+    expect(p.worstUsd).toBeCloseTo(want, 8);
+    expect(p.checkerCeilingUsd).toBeCloseTo(checker.reduce((t, c) => t + c,
+      0), 8);
+  });
+  it("holds a checker call to 1.5 times the measured cost of its text", () => {
+    const rate = 0.8553 / 161_588;
+    expect(marketingFloorCheckerCallUsd(200_000)).toBeCloseTo(1.5 * rate
+      * 200_000, 1);
+    expect(marketingFloorCheckerCallUsd(10)).toBe(0.1);
+    expect(marketingFloorCheckerCallUsd(400_000)).toBeGreaterThan(
+      marketingFloorCheckerCallUsd(200_000));
   });
   it("counts a kept part as costing nothing", () => {
     const plan = floorPlan(studyOf(floorRoot()));

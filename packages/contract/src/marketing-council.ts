@@ -30,6 +30,9 @@ export const MARKETING_COUNCIL_BACKS = 6;
 /** Each member drafts two. */
 export const MARKETING_COUNCIL_DRAFTS_MIN = 2;
 export const MARKETING_COUNCIL_DRAFTS_MAX = 2;
+/** Slips a run may absorb: any 5xx retry, repair turn or failed ask
+ * counts one, shared by all seats; the third holds the run (LEDGER 4mq). */
+export const MARKETING_COUNCIL_FAILURES_MAX = 2;
 /** Refill rounds a run may hold when the bans leave fewer than five. */
 export const MARKETING_COUNCIL_REFILLS_MAX = 2;
 
@@ -252,6 +255,9 @@ export const MarketingCouncilRun = z.strictObject({
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
   repairs: z.array(MarketingCouncilRepair).optional(),
+  /** Slips used against the run's budget; written when any was used. */
+  failureBudget: z.strictObject({ limit: z.number().int().min(0),
+    used: z.number().int().min(0), held: z.boolean() }).optional(),
   elapsedMs: Ms, targetMs: z.literal(MARKETING_COUNCIL_TARGET_MS),
   limitMs: z.number().int().min(1).max(MARKETING_COUNCIL_LIMIT_MS),
   withinTarget: z.boolean(),

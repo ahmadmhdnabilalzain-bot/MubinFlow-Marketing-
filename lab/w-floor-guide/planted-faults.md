@@ -254,3 +254,67 @@ Tests  1 failed | 68 passed (69)
 × counts a slip of a part against the run's failure budget
 ```
 
+
+# The checker reads the cited sites only, and is metered (lead's call, 17 Dec)
+
+
+## J2 a round back checks every guideline again
+
+```
+Tests  3 failed | 76 passed (79)
+Tests  4 passed (4)
+× does not read a guideline it has already passed
+× holds it for the operator after two rounds back, writing nothing
+× sends a refused guideline back to the writer with the reason
+```
+
+## J3 a guideline is good if any one of its items is
+
+```
+Tests  1 failed | 78 passed (79)
+Tests  4 passed (4)
+× folds the verdicts on the items into one for each guideline
+```
+
+## J4 the batch size is not held
+
+```
+Tests  1 failed | 78 passed (79)
+Tests  4 passed (4)
+× packs the sites into batches no longer than the limit
+```
+
+
+
+## J7 the checker is not metered
+
+```
+Tests  1 failed | 78 passed (79)
+Tests  2 failed | 2 passed (4)
+× adds a line with the reported cost, under the job and role
+× is held against the one cap at its ceiling before it is called
+× is one total: writer calls, checker calls and the budget on the dearest of either
+```
+
+
+## J5 the cap check leaves the checker out
+
+```
+Tests  1 failed | 79 passed (80)
+× is one total: writer calls, checker calls and the budget on the dearest of either
+```
+
+## J6 a round back may change any number of guidelines
+
+```
+Tests  1 failed | 79 passed (80)
+× refuses a patch of more than twelve changes, not an unchanged one
+```
+
+## J1 a site's section carries the whole study
+
+```
+Tests  1 failed | 80 passed (81)
+× sends the section of a site and nothing more of the study
+```
+

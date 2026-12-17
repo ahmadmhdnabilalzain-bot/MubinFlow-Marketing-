@@ -41,11 +41,8 @@ export const floorSeats = () => ({
   writer: seat('google', ${JSON.stringify(MODEL)},
     (p) => JSON.stringify(draft(p))),
   checker: seat('anthropic', 'claude-sonnet-5-5', (p) => JSON.stringify({
-    verdicts: [...JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).general]
-      .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' }))
-      .concat(JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).sectors
-        .flatMap((s) => s.guidelines).map((g) => ({ id: g.id, ok: true,
-          why: 'ok' }))) })) });
+    verdicts: JSON.parse(/GUIDELINES:\\n(.*)\\n/.exec(p)[1]).guidelines
+      .map((g) => ({ id: g.id, ok: ${refuse} !== true, why: 'no' })) })) });
 `);
   return f;
 };

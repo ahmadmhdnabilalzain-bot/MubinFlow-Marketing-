@@ -3,7 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingFloorGuidelines } from "../../src/marketing";
 import {
-  checkerOn, FLOOR, floorRoot, goodDraft, studyOf, verdicts, writerOn,
+  checkerOn, FLOOR, floorRoot, goodDraft, onceRefusing, studyOf, verdicts,
+  writerOn,
 } from "./floor-guide-kit";
 
 describe("the checker", () => {
@@ -12,16 +13,17 @@ describe("the checker", () => {
       const root = floorRoot();
       const sites = studyOf(root).sites;
       const w = writerOn(() => JSON.stringify(goodDraft(sites)));
-      const c = checkerOn((n, k) => verdicts(k.prompt, n === 0
-        ? { "general-speed": "vague: it names no number a gate can read" }
-        : {}));
+      const c = checkerOn(onceRefusing({
+        "general-speed": "vague: it names no number a gate can read" }));
       const out = await marketingFloorGuidelines({ root, writer: w,
         checker: c, now: () => "2026-12-17T08:00:00Z" });
       expect(out.status).toBe("accepted");
       expect(w.calls).toHaveLength(2);
-      expect(c.calls).toHaveLength(2);
-      expect(w.calls[1]!.prompt).toContain(
-        "general-speed: vague: it names no number a gate can read");
+      // the round back reads the one guideline that was refused, no more
+      expect(c.calls.at(-1)!.prompt).toContain("each of 2 items");
+      expect(c.calls.at(-1)!.prompt).toContain('"id":"general-speed@');
+      expect(w.calls[1]!.prompt).toMatch(
+        /general-speed: \S+: vague: it names no number a gate can read/);
       expect(out.rounds[0]!.refused.map((v) => v.id))
         .toEqual(["general-speed"]);
       if (out.status === "accepted") expect(out.guidelines.rounds).toBe(1);
@@ -37,8 +39,9 @@ describe("the checker", () => {
         checker: c });
       expect(out.status).toBe("held");
       expect(w.calls).toHaveLength(3);
-      expect(c.calls).toHaveLength(3);
-      expect(out.costUsd).toBeCloseTo(3.0);
+      expect(c.calls.slice(-2).every((k) => k.prompt.includes(
+        "each of 2 items"))).toBe(true);
+      expect(out.costUsd).toBeCloseTo((3 + c.calls.length) * 0.5);
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);
       expect(existsSync(path.join(root, FLOOR, "guidelines.md")))
@@ -54,7 +57,9 @@ describe("the checker", () => {
       const out = await marketingFloorGuidelines({ root, writer: w,
         checker: c });
       expect(out.status).toBe("held");
-      if (out.status === "held") expect(out.why).toMatch(/no verdict for/);
+      if (out.status === "held") {
+        expect(out.why).toMatch(/no verdict for|which is no guideline/);
+      }
       expect(existsSync(path.join(root, FLOOR, "guidelines.json")))
         .toBe(false);
     });
@@ -123,7 +128,8 @@ describe("the checker", () => {
     c.ask = (a) => { seen.push(a.maxOutputTokens); return cReal(a); };
     await marketingFloorGuidelines({ root, writer: w, checker: c });
     expect(asks).toEqual([12000]);
-    expect(seen).toEqual([undefined]);
+    expect(seen.length).toBeGreaterThan(0);
+    expect(seen.every((n) => n === undefined)).toBe(true);
   });
 });
 
@@ -136,8 +142,7 @@ describe("a round back asks only for what changes", () => {
       "The largest paint is under 2.5 s on a plain phone connection." };
     const w = writerOn((n) => n === 0 ? JSON.stringify(full)
       : JSON.stringify({ general: [fixed], drop: ["general-motion"] }));
-    const c = checkerOn((n, k) => verdicts(k.prompt, n === 0
-      ? { "general-speed": "vague" } : {}));
+    const c = checkerOn(onceRefusing({ "general-speed": "vague" }));
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: c });
     expect(w.calls[1]!.prompt).toContain("only the guidelines you change");
@@ -152,8 +157,7 @@ describe("a round back asks only for what changes", () => {
       "The largest paint is under 2.5 s on a plain phone connection." };
     const w = writerOn((n) => n === 0 ? JSON.stringify(full)
       : JSON.stringify({ general: [fixed] }));
-    const c = checkerOn((n, k) => verdicts(k.prompt, n === 0
-      ? { "general-speed": "vague" } : {}));
+    const c = checkerOn(onceRefusing({ "general-speed": "vague" }));
     const out = await marketingFloorGuidelines({ root, writer: w,
       checker: c });
     expect(out.status).toBe("accepted");

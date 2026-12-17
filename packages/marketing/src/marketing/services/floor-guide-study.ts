@@ -49,18 +49,47 @@ export function marketingFloorSiteId(url: string): string {
   return `${u.hostname.replace(/^www\./, "")}${p}`.toLowerCase();
 }
 
+/** The site a heading line names, or null. */
+function siteOf(line: string): { name: string; id: string } | null {
+  const m = SITE.exec(line);
+  const t = m === null ? TAGGED.exec(line) : null;
+  const hit = m !== null ? { name: m[1], at: m[2] }
+    : t !== null ? { name: t[1], at: t[1] } : null;
+  return hit === null ? null : { name: (hit.name as string).trim(),
+    id: marketingFloorSiteId(`https://${hit.at}`) };
+}
+
+/** The text of each site's own section of a study file: from its
+ * heading to the next heading of its level or a higher one. */
+export function marketingFloorSections(f: MarketingFloorFile):
+  Map<string, string> {
+  const out = new Map<string, string>();
+  let open: { id: string; level: number; lines: string[] } | null = null;
+  const close = () => {
+    if (open !== null) out.set(open.id, open.lines.join("\n"));
+    open = null;
+  };
+  for (const line of f.text.split("\n")) {
+    const level = /^(#{1,6}) /.exec(line)?.[1]?.length ?? 0;
+    const site = siteOf(line);
+    if (site !== null) { close(); open = { id: site.id, level,
+      lines: [line] }; continue; }
+    if (open !== null && level > 0 && level <= open.level) close();
+    if (open !== null) open.lines.push(line);
+  }
+  close();
+  return out;
+}
+
 /** The sites a file studies, in order. */
 export function marketingFloorSitesIn(f: MarketingFloorFile):
   MarketingFloorSiteRef[] {
   const sector = marketingFloorSectorOf(f.path);
   return f.text.split("\n").flatMap((line) => {
-    const m = SITE.exec(line);
-    const t = m === null ? TAGGED.exec(line) : null;
-    const hit = m !== null ? { name: m[1], at: m[2] }
-      : t !== null ? { name: t[1], at: t[1] } : null;
+    const hit = siteOf(line);
     if (hit === null) return [];
-    return [{ id: marketingFloorSiteId(`https://${hit.at}`), sector,
-      name: (hit.name as string).trim(), file: f.path }];
+    return [{ id: hit.id, sector,
+      name: hit.name, file: f.path }];
   });
 }
 

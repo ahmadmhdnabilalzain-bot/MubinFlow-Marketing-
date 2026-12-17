@@ -75,9 +75,8 @@ async function main() {
   const seats = o.members
     ? (await import(path.resolve(o.members))).floorSeats(job)
     : (await import('../packages/runner/src/floor-seats.ts'))
-      .marketingFloorSeats(job, { root: here, checkerCallUsd:
-        m.marketingFloorCheckerCallUsd(m.marketingReadFloorStudy(root).files
-          .reduce((n, f) => n + f.text.length, 0)) });
+      .marketingFloorSeats(job, { root: here, checkerCallUsd: Math.max(
+        ...m.marketingFloorCheckerCeilings(m.marketingReadFloorStudy(root))) });
   const pre = m.marketingFloorPreflight({ root, job, ...seats,
     prices: prices(writerModel), cap: await jobFacts(job),
     live: !o.members, relay: o.members ? 'https://trial.invalid'
@@ -85,8 +84,10 @@ async function main() {
         ?? 'https://mf-gemini-relay.mubinflow.workers.dev',
     partsDir: path.resolve(o['parts-dir']
       ?? path.join(here, 'lab/w-floor-guide/parts')) });
-  console.log(`worst case USD ${pre.worstUsd.toFixed(2)}, `
-    + `${pre.plan.length} planned calls`);
+  console.log(`worst case USD ${pre.worstUsd.toFixed(2)} in all (writer `
+    + `and checker, one cap; the checker's calls alone, at their ceilings, `
+    + `USD ${pre.checkerCeilingUsd.toFixed(2)}), ${pre.plan.length} planned `
+    + 'writer calls');
   const bad = [...pre.problems, ...(o.preflight || o.members ? []
     : m.marketingFloorReceiptProblems(receipt, pre.inputsHash, Date.now(),
       Number(o['max-age-min'] ?? 60) * 60_000))];

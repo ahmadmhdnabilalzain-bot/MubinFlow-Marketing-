@@ -1,6 +1,6 @@
 {
- "inputsHash": "045f747ed5933cf5b3971087d69224d7ec1a0bc7780a6851ed227b4804cb0428",
- "at": "2026-12-17T07:28:25.939Z",
+ "inputsHash": "e92f6ea62188257f6fd461bae7a4d9cf95fb49fc194c0f59f58390c3a491ec4e",
+ "at": "2026-12-17T07:49:15.951Z",
  "rehearsal": {
   "steps": [
    "a slip of shape is repaired and a silent call holds the run",
@@ -13,8 +13,8 @@
    "the filed set is read back for a sector"
   ],
   "writerCalls": 18,
-  "checkerCalls": 3,
+  "checkerCalls": 4,
   "repairs": 2,
-  "worstUsd": 3.550239000000001
+  "worstUsd": 8.600525000000001
  }
 }

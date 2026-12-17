@@ -10,8 +10,8 @@ export const MARKETING_FLOOR_LIMITS = {
   thinkingTokens: 3_000,
   /** One guideline as JSON, in tokens. */
   tokensPerGuideline: 110,
-  /** A revision changes at most this many guidelines. */
-  patchMax: 30,
+  /** A revision changes at most this many guidelines (more is a slip). */
+  patchMax: 12,
   /** Failures the whole run may take, then it is held: any 5xx or
    * timeout, and any repair turn, counts one (LEDGER 4mq). */
   failureBudget: 2,
@@ -21,6 +21,8 @@ export const MARKETING_FLOOR_LIMITS = {
    * draft for USD 0.68 and 0.86 in two runs (17 Dec, lab/w-floor-guide
    * /attempts): the dearer, for each character of study. */
   checkerUsdPerStudyChar: 0.8553 / 161_588,
+  /** The least a checker call is held at. */
+  checkerCallMinUsd: 0.1,
 } as const;
 const L = MARKETING_FLOOR_LIMITS;
 
@@ -37,8 +39,9 @@ export const floorAnswerLimit = (expectOut: number): number => Math.min(
 
 
 /** What one call of the checker may spend: 1.5 times what reading this
- * study cost when measured, to the cent. A call that would pass it is
- * stopped by its seat. */
-export const marketingFloorCheckerCallUsd = (studyChars: number): number =>
-  Math.ceil(L.limitFactor * L.checkerUsdPerStudyChar * studyChars * 100)
-  / 100;
+ * many characters cost when measured, to the cent, and never under a
+ * call's fixed cost (the council's Claude asks were measured at USD
+ * 0.01 to 0.15). A call that would pass it is stopped by its seat. */
+export const marketingFloorCheckerCallUsd = (chars: number): number =>
+  Math.max(L.checkerCallMinUsd, Math.ceil(L.limitFactor
+    * L.checkerUsdPerStudyChar * chars * 100) / 100);

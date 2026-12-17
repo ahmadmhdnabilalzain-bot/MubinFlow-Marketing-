@@ -3,6 +3,7 @@
 import {
   marketingFloorPlan, marketingFloorWorstCaseUsd,
   marketingReadFloorStudy, marketingFloorCheckerCeilingUsd,
+  marketingFloorCheckerCeilings,
 } from "../../packages/marketing/src/marketing/index.ts";
 import { reviewConfig } from "../../packages/media-gen/src/review-config.ts";
 import { FLOOR_WRITER_SYSTEM } from "../../packages/marketing/src/marketing/services/floor-guide-prompts.ts";
@@ -17,6 +18,10 @@ for (const c of plan) {
     `expect ${c.expectOut}`.padEnd(14), `limit ${c.limit}`.padEnd(13),
     r.why, `worst USD ${cost(c).toFixed(3)}`);
 }
-console.log("worst case of the run, USD",
-  marketingFloorWorstCaseUsd(plan, P).toFixed(2),
-  "; checker ceiling USD", marketingFloorCheckerCeilingUsd());
+const study = marketingReadFloorStudy(process.cwd());
+const ck = marketingFloorCheckerCeilings(study);
+console.log(`checker: ${ck.length} calls, ceilings USD`,
+  Math.min(...ck).toFixed(2), "to", Math.max(...ck).toFixed(2), ", total USD",
+  marketingFloorCheckerCeilingUsd(study).toFixed(2));
+console.log("worst case of the run (writer + checker + budget), USD",
+  marketingFloorWorstCaseUsd(plan, P, new Set(), ck).toFixed(2));

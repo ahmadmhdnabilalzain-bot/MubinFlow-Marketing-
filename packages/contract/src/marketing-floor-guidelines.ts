@@ -24,6 +24,9 @@ export type MarketingFloorCheck = z.infer<typeof MarketingFloorCheck>;
 
 /** A general guideline rests on at least this many sites. */
 export const MARKETING_FLOOR_GENERAL_SITES_MIN = 2;
+/** A guideline cites at most this many sites, so the checker reads a
+ * bounded part of the study for each. */
+export const MARKETING_FLOOR_SITES_MAX = 4;
 /** At most this many general guidelines, and this many for a sector:
  * an answer of a known length can be timed against a relay's limit. */
 export const MARKETING_FLOOR_GENERAL_MAX = 50;
@@ -43,7 +46,7 @@ export const MarketingFloorGuideline = z.strictObject({
   point: MarketingFloorPoint,
   sentence: marketingData(260, 25).refine((s) => !/[\r\n]/.test(s),
     "a guideline is one line"),
-  sites: z.array(SiteId).min(1).max(20),
+  sites: z.array(SiteId).min(1).max(MARKETING_FLOOR_SITES_MAX),
   check: MarketingFloorCheck,
 });
 export type MarketingFloorGuideline = z.infer<typeof MarketingFloorGuideline>;

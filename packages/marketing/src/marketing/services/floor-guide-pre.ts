@@ -11,7 +11,8 @@ import {
 import path from "node:path";
 import {
   floorInputsHash, floorPlan, floorTimeoutProblems, floorWorstCaseUsd,
-  marketingFloorCheckerCeilingUsd, type FloorCall, type FloorPrices,
+  floorCheckerCeilings, marketingFloorCheckerCeilingUsd, type FloorCall,
+  type FloorPrices,
 } from "./floor-guide-guard";
 import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import { floorBatches, floorPartsDir } from "./floor-guide-parts";
@@ -110,7 +111,8 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
       problems.push(`${c.name}: the question is too long to send`);
     }
   }
-  const worstUsd = floorWorstCaseUsd(plan, i.prices, saved);
+  const worstUsd = floorWorstCaseUsd(plan, i.prices, saved,
+    floorCheckerCeilings(study));
   if (i.live) problems.push(...liveProblems(i, worstUsd));
   for (const dir of [i.partsDir, i.outDir, path.join(i.root,
     i.floorDir ?? MARKETING_FLOOR_DIR)]) {
@@ -120,8 +122,7 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
     }
   }
   return { problems, worstUsd, plan, study,
-    checkerCeilingUsd: marketingFloorCheckerCeilingUsd(
-      study.files.reduce((n, f) => n + f.text.length, 0)),
+    checkerCeilingUsd: marketingFloorCheckerCeilingUsd(study),
     inputsHash: floorInputsHash(
     study, floorPlan(study), { writer: i.writer.model,
       checker: i.checker.model }) };
@@ -135,8 +136,9 @@ function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
   else if (i.cap.spentUsd + worstUsd > i.cap.capUsd) {
     out.push(`the cap USD ${i.cap.capUsd} does not cover the worst case: `
       + `USD ${usd(i.cap.spentUsd)} spent and up to USD `
-      + `${usd(worstUsd)} more (every planned call at its answer limit, `
-      + `every round back used, and the run's failure budget of `
+      + `${usd(worstUsd)} more (the writer's and the checker's planned `
+      + `calls at their ceilings, every round back used, and the run's `
+      + `failure budget of `
       + `${MARKETING_FLOOR_LIMITS.failureBudget} spent on the dearest `
       + "call again)");
   }

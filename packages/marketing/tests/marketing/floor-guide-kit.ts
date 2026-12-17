@@ -101,12 +101,24 @@ export const checkerOn = (say: Parameters<typeof seat>[2]) =>
 export function verdicts(prompt: string, refuse: Record<string, string> = {}):
   string {
   const json = /GUIDELINES:\n(\{.*\})\n/.exec(prompt)?.[1] ?? "{}";
-  const d = JSON.parse(json) as MarketingFloorDraft;
-  const ids = [...d.general, ...d.sectors.flatMap((s) => s.guidelines)]
-    .map((g) => g.id);
-  return JSON.stringify({ verdicts: ids.map((id) => refuse[id] === undefined
+  const ids = ((JSON.parse(json) as { guidelines?: { id: string }[] })
+    .guidelines ?? []).map((g) => g.id);
+  const bad = (id: string) => refuse[id.split("@")[0] as string];
+  return JSON.stringify({ verdicts: ids.map((id) => bad(id) === undefined
     ? { id, ok: true, why: "backed" }
-    : { id, ok: false, why: refuse[id] }) });
+    : { id, ok: false, why: bad(id) }) });
+}
+
+/** A checker's answer that refuses each id of `refuse` the first time it
+ * sees it, whichever batch carries it, and passes it after. */
+export function onceRefusing(refuse: Record<string, string>) {
+  const seen = new Set<string>();
+  return (_n: number, k: { prompt: string }) => {
+    const now = Object.fromEntries(Object.entries(refuse).filter(
+      ([id]) => !seen.has(id) && k.prompt.includes(`"id":"${id}@`)));
+    Object.keys(now).forEach((id) => seen.add(id));
+    return verdicts(k.prompt, now);
+  };
 }
 
 export const edit = (root: string, rel: string, f: (t: string) => string) => {

@@ -53,12 +53,18 @@ Date: 2026-12-17. Branch claude/w-floor-guide.
 - One failure budget of 2 for the whole run, shared by every call and
   both seats: any 5xx, timeout or repair takes one; the third holds the
   run, with its answered parts kept. The Gemini member's own retry is off.
-- Worst case, computed exactly in `--preflight`: every planned call at
-  its limit, the revision once for each round back, plus 2 calls at the
-  dearest call's cost. 15 planned calls: USD 3.55 (`plan-calls.txt`).
-  The Claude checker has its own ceiling: 1.5 times its measured cost, a
-  call for the first draft and one for each round back.
-- Proofs: `planted-faults.md` H1 to H9 and I1 to I8; `plan-calls.txt`.
+- The checker reads less: each guideline is checked against the section of
+  each site it cites (an item is a guideline and one site), the sites packed
+  into batches of about 60,000 characters, each section read once; a round
+  back reads only guidelines that changed (at most 12, citing at most 4
+  sites each). It is metered through `usage.mjs` (`gatedCommand`) in the
+  same job, against the same cap, each call held at its ceiling.
+- Worst case, one total in `--preflight`: every planned writer call at its
+  limit, every planned checker call at its ceiling, the revision once for
+  each round back, plus 2 calls at the dearest call of either
+  (`plan-calls.txt`).
+
+- Proofs: `planted-faults.md` H1 to H9, I1 to I8 and J1 to J7; `plan-calls.txt`.
 
 ## Live run
 

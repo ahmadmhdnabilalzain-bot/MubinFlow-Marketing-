@@ -8,8 +8,9 @@ import { z } from "zod";
 import {
   MARKETING_FLOOR_CHECKS, MARKETING_FLOOR_POINTS,
   MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_SECTOR_MAX,
-  MarketingFloorDraft, MarketingFloorGuideline,
+  MARKETING_FLOOR_SITES_MAX, MarketingFloorDraft, MarketingFloorGuideline,
 } from "@payroll/contract";
+import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import type {
   MarketingFloorFile, MarketingFloorStudy,
 } from "./floor-guide-study";
@@ -55,7 +56,8 @@ const RULES = [
   "characters), for example: the phone menu opens in one tap and shows",
   "the main action. Use only the site ids listed. Never name a site or",
   "copy its words or brand. UAE only; no claim of compliance. English",
-  "only, no Arabic script. At most "
+  `only, no Arabic script. Each cites at most ${MARKETING_FLOOR_SITES_MAX} `
+    + "sites. At most "
     + `${MARKETING_FLOOR_GENERAL_MAX} general guidelines in all and `
     + `${MARKETING_FLOOR_SECTOR_MAX} for a sector.`,
   `Each says how the gate checks it: ${MARKETING_FLOOR_CHECKS.join(", ")}`,
@@ -118,17 +120,21 @@ general: unknown[]): string {
     + '"guidelines":[{...same shape...}]}]}';
 }
 
-/** The checker's question: the files, the guidelines, one verdict each. */
-export function floorCheckerPrompt(s: MarketingFloorStudy,
-  draft: MarketingFloorDraft): string {
-  const all = [...draft.general, ...draft.sectors.flatMap(
-    (x) => x.guidelines)];
-  return `SITE IDS:\n${idsText(s)}\n\n${filesText(s.files)}\n\n`
-    + `GUIDELINES:\n${JSON.stringify(draft)}\n`
-    + `Round 3: give one verdict for each of ${all.length} guidelines: `
+/** The checker's question: the study of the sites the guidelines cite,
+ * and one item for each guideline and each site it cites. */
+export function floorCheckBatchPrompt(b: { items: { id: string;
+  sentence: string; point: string; check: string }[]; data: string;
+  sites: { id: string; sector: string; name: string }[] }): string {
+  return `SITE IDS:\n${b.sites.map((x) =>
+    `- ${x.id} (${x.sector}): ${x.name}`).join("\n")}\n\n${b.data}\n\n`
+    + `GUIDELINES:\n${JSON.stringify({ guidelines: b.items.map((i) => ({
+      id: i.id, sentence: i.sentence, point: i.point, check: i.check })) })}`
+    + `\nRound 3: each item is a guideline and ONE site it cites (id is `
+    + "guideline@site). Say whether that site's section backs the "
+    + `sentence. Give one verdict for each of ${b.items.length} items: `
     + 'JSON only: {"verdicts":[{"id":"...","ok":true,"why":"..."}]}. '
-    + "Refuse (ok false, say why) a vague, unchecked or unbacked one, or "
-    + "one below what the files show.";
+    + "Refuse (ok false, say why) a vague or unchecked sentence, one the "
+    + "site does not back, or one below what the study shows.";
 }
 
 /** The first JSON object in a model's words, or throws. */
@@ -157,7 +163,7 @@ export type FloorVerdict = { id: string; ok: boolean; why: string };
 /** The checker's verdicts, one for each guideline: a missing or
  * unknown id is an error, and a refusal with no reason is too. */
 export function readFloorVerdicts(text: string,
-  all: readonly MarketingFloorGuideline[]): FloorVerdict[] {
+  all: readonly { id: string }[]): FloorVerdict[] {
   const j = floorJson(text) as { verdicts?: unknown };
   if (!Array.isArray(j.verdicts)) throw new Error("no verdicts list");
   const out: FloorVerdict[] = [];
@@ -186,6 +192,9 @@ const Patch = z.strictObject({
   drop: z.array(z.string()).default([]),
 });
 
+const floorAll = (d: MarketingFloorDraft) => [...d.general,
+  ...d.sectors.flatMap((x) => x.guidelines)];
+
 /** The base with the writer's changes put in: a guideline of the same
  * id is replaced, a new one is added, a dropped id is removed. */
 export function readFloorPatch(text: string, base: MarketingFloorDraft):
@@ -208,6 +217,15 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
     if (!sectors.some((s) => s.sector === x.sector)) {
       sectors.push({ sector: x.sector, guidelines: put([], x.guidelines) });
     }
+  }
+  const have = new Map(floorAll(base).map((g) => [g.id,
+    JSON.stringify(g)]));
+  const changed = p.drop.length + [...p.general, ...p.sectors.flatMap(
+    (x) => x.guidelines)].filter((g) => have.get(g.id) !== JSON.stringify(g))
+    .length;
+  if (changed > MARKETING_FLOOR_LIMITS.patchMax) {
+    throw new Error(`${changed} changes; a round back changes at most `
+      + `${MARKETING_FLOOR_LIMITS.patchMax} guidelines`);
   }
   return MarketingFloorDraft.parse({ general: put(base.general, p.general),
     sectors: sectors.filter((s) => s.guidelines.length > 0) });

@@ -1,0 +1,94 @@
+// The most a council run can cost (LEDGER 4mq), so the job's cap can be
+// shown to cover it before a paid run starts. Every planned ask is held
+// at its seat's measured ceiling for its phase; on top of that the run
+// can absorb at most two slips (a 5xx retry, a repair turn or a failed
+// ask counts one, shared by all seats; the third holds the run), so at
+// most two extra asks at the largest ceiling. No ask is doubled.
+import {
+  MARKETING_COUNCIL_FAILURES_MAX, MARKETING_COUNCIL_REFILLS_MAX,
+  type MarketingCouncilInput, type MarketingCouncilPhase,
+} from "@payroll/contract";
+import { judgeOf } from "./council-distinct";
+import { brandProblem } from "./council-preflight";
+import { packet } from "./council-prompts";
+import type { MarketingCouncilMember } from "./council-types";
+
+/** The judge's rounds (council-run's DISTINCT_ROUNDS). */
+const JUDGE_ROUNDS = 3;
+
+/** What a prompt of each phase holds beside the packet, in characters:
+ * the measured input growth of a phase over the brainstorm (16 505 less
+ * 13 816 tokens for the draft; 16 527 less 11 555 for the review, from
+ * lab/lead-family-council3 and lab/w-gemini-cache/runs/invented) times
+ * 4 characters a token times 1.5. The judge and the bench carry no
+ * packet: 1 358 and 969 tokens measured, times 4, times 1.5. */
+export const PROMPT_EXTRA = { brainstorm: 0, draft: 16_000,
+  review: 30_000 } as const;
+export const PROMPT_ALONE = { distinct: 8_200, bench: 8_200 } as const;
+
+export type MarketingCouncilWorst = { usd: number;
+  /** What each seat can be asked, at its ceilings, and the cost. */
+  seats: { id: string; asks: Record<string, number>; usd: number }[];
+  /** The two extra asks the failure budget allows, at the largest. */
+  slips: { asks: number; usd: number };
+  /** Of the total: the refill rounds, which a clean run never needs. */
+  refills: number;
+  /** Seats that say nothing of their worst case. */
+  unknown: string[] };
+
+/** How many asks of each phase a seat can be made: one each of
+ * brainstorm, draft, review and bench; a refill draft and a refill
+ * review in each refill round; the judge's rounds on the judge seat. */
+export function plannedAsks(judge: boolean): Record<string, number> {
+  const refills = MARKETING_COUNCIL_REFILLS_MAX;
+  return { brainstorm: 1, draft: 1 + refills, review: 1 + refills,
+    ...(judge ? { distinct: JUDGE_ROUNDS } : {}), bench: 1 };
+}
+
+/** The characters of the prompt of `phase` for this order. */
+function promptChars(input: MarketingCouncilInput, base: number,
+  phase: string): number {
+  if (phase in PROMPT_ALONE) {
+    return PROMPT_ALONE[phase as keyof typeof PROMPT_ALONE];
+  }
+  return base + PROMPT_EXTRA[phase as keyof typeof PROMPT_EXTRA];
+}
+
+/** The packet's length: the order's own words as a seat is sent them
+ * (the brand being unreadable, the order's size instead). */
+function packetChars(input: MarketingCouncilInput): number {
+  if (brandProblem(input) !== undefined) return JSON.stringify(input).length;
+  const j = input.logoJob;
+  const kept = { logo: j?.file ?? "logo", colours: j?.colours ?? ["000000"] };
+  return packet(input, kept as never, false).length;
+}
+
+/** The worst case of a run of `members` on `input`, in USD. */
+export function councilWorstCase(input: MarketingCouncilInput,
+  members: readonly MarketingCouncilMember[], judge?: string):
+  MarketingCouncilWorst {
+  const base = packetChars(input);
+  const who = judgeOf([...members], judge)?.id;
+  const unknown: string[] = [];
+  let largest = 0;
+  let refills = 0;
+  const seats = members.map((m) => {
+    const asks = plannedAsks(m.id === who);
+    let usd = 0;
+    for (const [phase, n] of Object.entries(asks)) {
+      const one = m.worstAskUsd?.(phase as MarketingCouncilPhase,
+        promptChars(input, base, phase));
+      if (one === undefined && !unknown.includes(m.id)) unknown.push(m.id);
+      usd += n * (one ?? 0);
+      if (phase === "draft" || phase === "review") {
+        refills += MARKETING_COUNCIL_REFILLS_MAX * (one ?? 0);
+      }
+      largest = Math.max(largest, one ?? 0);
+    }
+    return { id: m.id, asks, usd };
+  });
+  const slips = { asks: MARKETING_COUNCIL_FAILURES_MAX,
+    usd: MARKETING_COUNCIL_FAILURES_MAX * largest };
+  return { usd: seats.reduce((a, s) => a + s.usd, 0) + slips.usd, seats,
+    slips, refills, unknown };
+}

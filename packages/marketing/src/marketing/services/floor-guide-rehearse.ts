@@ -58,12 +58,8 @@ export type Rehearsal = { ok: boolean; problems: string[];
   repairs: number };
 
 /** The ids of the guidelines a checker's question carries. */
-const idsOf = (json: string): string[] => {
-  const all = JSON.parse(json) as { general?: { id: string }[];
-    sectors?: { guidelines: { id: string }[] }[] };
-  return [...(all.general ?? []), ...(all.sectors ?? []).flatMap(
-    (s) => s.guidelines)].map((g) => g.id);
-};
+const idsOf = (json: string): string[] => (JSON.parse(json) as
+  { guidelines?: { id: string }[] }).guidelines?.map((g) => g.id) ?? [];
 
 type Script = { n: number; calls: string[]; limits: (number | undefined)[] };
 const seat = (vendor: string, model: string, s: Script,
@@ -122,6 +118,8 @@ export async function marketingFloorRehearse(i: { root: string;
       "answered parts are kept", "the general and one batch were not kept");
     // run 2: resume; the checker slips, then refuses a guideline
     let ids: string[] = [];
+    let slipped = false;
+    let refused = false;
     const w2: Script = { n: 0, calls: [], limits: [] };
     const c2: Script = { n: 0, calls: [], limits: [] };
     const second = await run(seat("google", i.writerModel, w2, (_n, p) =>
@@ -131,13 +129,16 @@ export async function marketingFloorRehearse(i: { root: string;
       }) : /write only the general/.test(p) ? JSON.stringify({
         general: general(sitesOf(p)) }) : JSON.stringify({
         sectors: sectors(p) })), seat("anthropic", i.checkerModel, c2,
-    (n, p) => {
+    (_n, p) => {
       const sent = /GUIDELINES:\n(\{.*\})\n/.exec(p)?.[1];
       if (sent !== undefined) ids = idsOf(sent);
-      if (n === 0) return "Verdicts below, in words.";
+      if (!slipped) { slipped = true; return "Verdicts below, in words."; }
+      const refuse = !refused && ids.some((x) => x.startsWith("rh-type-0@"));
+      refused ||= refuse;
       return JSON.stringify({ verdicts: ids.map((id) => ({ id,
-        ok: !(n === 1 && id === "rh-type-0"), why: id === "rh-type-0"
-          && n === 1 ? "vague: no number a gate can read" : "backed" })) });
+        ok: !(refuse && id.startsWith("rh-type-0@")), why: refuse
+          && id.startsWith("rh-type-0@")
+          ? "vague: no number a gate can read" : "backed" })) });
     }));
     need([...w1.limits, ...w2.limits].every((n) => n !== undefined
       && n <= marketingFloorMaxOut()), "every writer answer is limited "

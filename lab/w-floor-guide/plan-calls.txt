@@ -1,16 +1,17 @@
-general    in 71825    expect 8500    limit 12000   thinking-limit worst USD 0.395
-batch 1    in 5475     expect 5200    limit 7800    thinking-limit worst USD 0.133
-batch 2    in 3999     expect 5200    limit 7800    thinking-limit worst USD 0.129
-batch 3    in 6512     expect 4100    limit 6150    thinking-limit worst USD 0.112
-batch 4    in 5961     expect 5200    limit 7800    thinking-limit worst USD 0.135
-batch 5    in 6463     expect 6300    limit 9450    thinking-limit worst USD 0.161
-batch 6    in 3820     expect 4100    limit 6150    thinking-limit worst USD 0.104
-batch 7    in 4249     expect 4100    limit 6150    thinking-limit worst USD 0.105
-batch 8    in 6523     expect 5200    limit 7800    thinking-limit worst USD 0.137
-batch 9    in 6372     expect 6300    limit 9450    thinking-limit worst USD 0.161
-batch 10   in 4967     expect 5200    limit 7800    thinking-limit worst USD 0.132
-batch 11   in 3312     expect 4100    limit 6150    thinking-limit worst USD 0.102
-batch 12   in 15109    expect 4100    limit 6150    thinking-limit worst USD 0.138
-batch 13   in 2964     expect 4100    limit 6150    thinking-limit worst USD 0.101
-revision   in 71856    expect 6300    limit 9450    thinking-limit worst USD 0.357
-worst case of the run, USD 3.55 ; checker ceiling USD 3
+general    in 71832    expect 8500    limit 12000   thinking-limit worst USD 0.395
+batch 1    in 5482     expect 5200    limit 7800    thinking-limit worst USD 0.133
+batch 2    in 4006     expect 5200    limit 7800    thinking-limit worst USD 0.129
+batch 3    in 6519     expect 4100    limit 6150    thinking-limit worst USD 0.112
+batch 4    in 5968     expect 5200    limit 7800    thinking-limit worst USD 0.135
+batch 5    in 6470     expect 6300    limit 9450    thinking-limit worst USD 0.161
+batch 6    in 3827     expect 4100    limit 6150    thinking-limit worst USD 0.104
+batch 7    in 4256     expect 4100    limit 6150    thinking-limit worst USD 0.105
+batch 8    in 6530     expect 5200    limit 7800    thinking-limit worst USD 0.137
+batch 9    in 6379     expect 6300    limit 9450    thinking-limit worst USD 0.161
+batch 10   in 4974     expect 5200    limit 7800    thinking-limit worst USD 0.132
+batch 11   in 3319     expect 4100    limit 6150    thinking-limit worst USD 0.102
+batch 12   in 15116    expect 4100    limit 6150    thinking-limit worst USD 0.138
+batch 13   in 2971     expect 4100    limit 6150    thinking-limit worst USD 0.101
+revision   in 71863    expect 4320    limit 6480    thinking-limit worst USD 0.313
+checker: 10 calls, ceilings USD 0.14 to 0.57 , total USD 4.79
+worst case of the run (writer + checker + budget), USD 8.60

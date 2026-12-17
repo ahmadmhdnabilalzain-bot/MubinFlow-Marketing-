@@ -137,7 +137,8 @@ export {
   marketingFloorWriterModel,
 } from "./floor-guide-seats";
 export {
-  MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSectorOf,
+  MARKETING_FLOOR_DIR, marketingFloorHash, marketingFloorSections,
+  marketingFloorSectorOf,
   marketingFloorSiteId, marketingReadFloorStudy,
 } from "./floor-guide-study";
 export {
@@ -154,6 +155,7 @@ export {
   floorPlan as marketingFloorPlan,
   floorTimeoutProblems as marketingFloorTimeoutProblems,
   floorWorstCaseUsd as marketingFloorWorstCaseUsd,
+  floorCheckerCeilings as marketingFloorCheckerCeilings,
   marketingFloorCheckerCeilingUsd, marketingFloorCheckerCallUsd,
   MARKETING_FLOOR_LIMITS,
   marketingFloorMaxOut,

@@ -9,7 +9,7 @@
 import { createHash } from "node:crypto";
 import {
   MARKETING_FLOOR_GENERAL_MAX, MARKETING_FLOOR_ROUNDS_BACK_MAX,
-  MARKETING_FLOOR_SECTOR_MAX,
+  MARKETING_FLOOR_SECTOR_MAX, MARKETING_FLOOR_SITES_MAX,
 } from "@payroll/contract";
 import {
   floorBatches, MARKETING_FLOOR_BATCH_CHARS,
@@ -22,7 +22,10 @@ import {
   floorAnswerLimit, floorExpectOut, MARKETING_FLOOR_LIMITS,
   marketingFloorCheckerCallUsd, marketingFloorMaxOut,
 } from "./floor-guide-limits";
-import type { MarketingFloorStudy } from "./floor-guide-study";
+import { MARKETING_FLOOR_CHECK_BATCH_CHARS } from "./floor-guide-check";
+import {
+  marketingFloorSections, type MarketingFloorStudy,
+} from "./floor-guide-study";
 
 const L = MARKETING_FLOOR_LIMITS;
 
@@ -68,28 +71,57 @@ export function floorTimeoutProblems(plan: FloorCall[]): string[] {
 export type FloorPrices = { inUsdPerToken: number;
   outUsdPerToken: number };
 
-/** What the run costs at worst on the writer's side: every planned
- * call at its answer limit (the revision once for each round back
- * allowed), and the run's failure budget spent on the dearest call
- * again. A call already kept (resumed) is not planned. The checker, on
- * Claude, has its own ceiling (`marketingFloorCheckerCeilingUsd`). */
+/** The ceilings of the checker's calls, planned as the draft will need
+ * them: the first check packs the sections of every site (all of them,
+ * the worst), and each round back re-reads what the changed guidelines
+ * cite: at most 12 guidelines of at most 4 sites each, packed the same
+ * way. A call also carries up to 12,000 characters of items. Each
+ * ceiling is 1.5 times the measured cost of that many characters. */
+export function floorCheckerCeilings(s: MarketingFloorStudy): number[] {
+  const own = 12_000;
+  const sizes = s.files.flatMap((f) => [...marketingFloorSections(f)
+    .values()].map((t) => t.length));
+  const calls = (n: number[]) => packed(n, MARKETING_FLOOR_CHECK_BATCH_CHARS)
+    .map((c) => marketingFloorCheckerCallUsd(c + own));
+  const avg = sizes.reduce((t, n) => t + n, 0) / Math.max(1, sizes.length);
+  const back = Array<number>(Math.min(sizes.length, MARKETING_FLOOR_LIMITS
+    .patchMax * MARKETING_FLOOR_SITES_MAX)).fill(Math.ceil(avg));
+  return [...calls(sizes), ...Array<number>(MARKETING_FLOOR_ROUNDS_BACK_MAX)
+    .fill(0).flatMap(() => calls(back))];
+}
+
+/** The characters of each batch when sections of these sizes are packed
+ * in order to a maximum, as the checker's batches are. */
+const packed = (sizes: number[], max: number): number[] => {
+  const out: number[] = [];
+  for (const n of sizes) {
+    if (out.length === 0 || (out.at(-1) as number) + n > max) out.push(n);
+    else out[out.length - 1] = (out.at(-1) as number) + n;
+  }
+  return out;
+};
+
+/** What the run costs at worst, in one total against one cap (LEDGER
+ * 4mm, 4mq): every planned writer call at its answer limit (the
+ * revision once for each round back allowed), every planned checker
+ * call at its ceiling, and the run's failure budget spent again on the
+ * dearest call of either. A call already kept (resumed) is not planned. */
 export function floorWorstCaseUsd(plan: FloorCall[], p: FloorPrices,
-  saved: ReadonlySet<string> = new Set()): number {
+  saved: ReadonlySet<string> = new Set(), checker: number[] = []): number {
   const cost = (c: FloorCall) => c.inTokens * p.inUsdPerToken
     + c.limit * p.outUsdPerToken;
   const first = plan.filter((c) => c.kind !== "revision"
     && !saved.has(floorPromptKey(c.prompt)));
   const back = plan.filter((c) => c.kind === "revision").flatMap((c) =>
     Array<FloorCall>(MARKETING_FLOOR_ROUNDS_BACK_MAX).fill(c));
-  const dearest = Math.max(0, ...plan.map(cost));
+  const dearest = Math.max(0, ...plan.map(cost), ...checker);
   return [...first, ...back].reduce((t, c) => t + cost(c), 0)
-    + L.failureBudget * dearest;
+    + checker.reduce((t, c) => t + c, 0) + L.failureBudget * dearest;
 }
 
-/** The checker's ceiling: a call for the first draft and each round. */
-export const marketingFloorCheckerCeilingUsd = (studyChars: number):
-  number => (1 + MARKETING_FLOOR_ROUNDS_BACK_MAX)
-  * marketingFloorCheckerCallUsd(studyChars);
+/** The checker's calls added up, apart from the writer's. */
+export const marketingFloorCheckerCeilingUsd = (s: MarketingFloorStudy):
+  number => floorCheckerCeilings(s).reduce((t, c) => t + c, 0);
 
 /** The failures a run may take (LEDGER 4mq): one budget for the whole
  * run, shared by every call; one more than it holds stops the run. */

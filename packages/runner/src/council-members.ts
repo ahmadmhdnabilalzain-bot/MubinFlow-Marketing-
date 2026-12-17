@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import type { MarketingCouncilPhase } from "@payroll/contract";
 import type { MarketingCouncilMember } from "@payroll/marketing/marketing";
 import { marketingTestClock } from "@payroll/marketing/marketing";
 import { marketingGeminiCouncilMember } from
@@ -29,6 +30,9 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
     "members.jsonl"), `${JSON.stringify(v)}\n`);
   return { id: m.id, vendor: m.vendor, model: m.model,
     ...(m.readsPacks === undefined ? {} : { readsPacks: m.readsPacks }),
+    ...(m.worstAskUsd === undefined ? {}
+      : { worstAskUsd: (p: MarketingCouncilPhase, n: number) =>
+          m.worstAskUsd!(p, n) }),
     async ask(a) {
       const t0 = Date.now();
       try {
