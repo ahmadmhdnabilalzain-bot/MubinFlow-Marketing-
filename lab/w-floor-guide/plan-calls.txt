@@ -1,0 +1,15 @@
+general                                      in~ 71735 thinking-limit prefix 0
+batch1 (2 sectors, 20271 chars)              in~ 5392 thinking-limit prefix 292
+batch2 (2 sectors, 14383 chars)              in~ 3915 thinking-limit prefix 230
+batch3 (1 sectors, 24380 chars)              in~ 6429 thinking-limit prefix 231
+batch4 (2 sectors, 22230 chars)              in~ 5877 thinking-limit prefix 230
+batch5 (3 sectors, 24027 chars)              in~ 6380 thinking-limit prefix 230
+batch6 (1 sectors, 13782 chars)              in~ 3736 thinking-limit prefix 230
+batch7 (1 sectors, 15533 chars)              in~ 4166 thinking-limit prefix 231
+batch8 (2 sectors, 24390 chars)              in~ 6439 thinking-limit prefix 230
+batch9 (3 sectors, 23603 chars)              in~ 6282 thinking-limit prefix 230
+batch10 (2 sectors, 18279 chars)             in~ 4883 thinking-limit prefix 230
+batch11 (1 sectors, 11827 chars)             in~ 3228 thinking-limit prefix 230
+batch12 (1 sectors, 58443 chars)             in~ 15025 thinking-limit prefix 230
+batch13 (1 sectors, 10361 chars)             in~ 2880 thinking-limit prefix 231
+revision                                     in~ 71767 thinking-limit prefix 230
