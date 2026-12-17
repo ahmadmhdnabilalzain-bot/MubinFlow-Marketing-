@@ -504,5 +504,12 @@
     "grade": "missing",
     "evidence": [],
     "fix": "being built by worker w-no-refunds"
+  },
+  {
+    "id": "4np",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "fix": "being built by worker w-assisted-connect"
   }
 ]

@@ -6962,3 +6962,32 @@ The owner's words are in
   "A refund can be partial" (4a-era billing) and the operator refund
   for a dropped piece give way: a dropped piece is replaced (4ea,
   "no excuse").
+
+- **4np** (2026-12-17) Owner: "the backup method for all those PDF
+  guides is that we ask the client for username and password
+  credentials, and the agent would open the browser, log in, and do
+  everything ... if someone is saying that I'm not able to do that or
+  I'm lost ... there should be a help guide, like help widget, so
+  people can raise a complaint or something." Meaning, with the
+  lead's technical calls:
+  - Order of paths at the hosting step: the provider's grant or
+    delegate invite (4lo above), then the picture guide (4ne, 4nf),
+    then, when the client says they are stuck or asks for it, the
+    assisted path: the client gives their provider login and the
+    agent signs in through a real browser and does the steps itself.
+    This amends "the client never pastes a password" for this one
+    path only.
+  - The login is never typed into the chat. It goes through a
+    one-time secure form, is stored encrypted, is readable only by
+    the hosting tool, never reaches a model prompt, a log or a
+    screenshot, and is deleted when the job is checked live or after
+    24 hours, whichever is first. A sign-in code (2FA) is asked of
+    the client live and not kept. The agent touches only the domain
+    and hosting pages it needs; every action is logged with a masked
+    screenshot, and the client is told what was done and advised to
+    change the password afterwards.
+  - A help widget on every client page: "I'm stuck" and "raise a
+    complaint", each opening a ticket on the job with the page, the
+    step and the client's words; a stuck ticket at the hosting step
+    offers the assisted path; a complaint follows the complaint rules
+    already in the ledger.
