@@ -77,11 +77,11 @@ async function sheet(h: H, piece: string) {
 
 async function designer(h: H, key: string) {
   const step: any = { kind: "start", artifact: "design-deliverable",
-    version: 1, period: "2026-12", by: "graphic-designer", key };
+    version: 1, period: "2026-12-01-31d", by: "graphic-designer", key };
   const task = { id: marketingTaskId(C, step), client: C, agent:
     "graphic-designer" as never, artifact: "design-deliverable" as never,
   step: "start", version: 1, key, todo: marketingTodoOf(step),
-  builtFrom: [], period: "2026-12", state: "running" as const,
+  builtFrom: [], period: "2026-12-01-31d", state: "running" as const,
   createdAt: "2026-12-07T09:00:00.000Z" };
   await h.ports.store.create(C, "task", task);
   return h.queue.tools.forRun({ client: C, agent: "graphic-designer" as

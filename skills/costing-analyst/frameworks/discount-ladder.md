@@ -44,46 +44,46 @@ Prices fall with scale only where the sheet falls. The cost lines that
 fall are real, and each is written onto the sheet:
 
 - **One-off set-up** (brand kit read, voice and style set, first
-  templates) spread over more months.
+  templates) spread over more periods.
 - **Batch runs** where the plan sets the same asset in several formats
   (see [resolution and resizes](resolution-and-resizes.md)).
-- **Reused assets** from earlier months, where the client's licence
+- **Reused assets** from earlier periods, where the client's licence
   allows reuse.
 
 Method for a term ladder, six steps:
 
 1. List the sheet lines; mark each one-off or monthly.
-2. For each term (1, 3, 6, 12 months) build a sheet: one-off lines
-   once, monthly lines times the months.
+2. For each term (1, 3, 6, 12 periods) build a sheet: one-off lines
+   once, monthly lines times the periods.
 3. Price each sheet alone: the owner's fixed price.
-4. Divide each price by its months and show price a month.
+4. Divide each price by its periods and show price a period.
 5. State the cause of every fall: "set-up spread", never "volume".
 6. Check coherence below; send the table to the managing director.
 
 Worked case (fictional, invented sheet): Dar Al Hadiqa Cafes needs a
-content programme. One-off set-up AED 1,200; monthly run AED 2,400.
+content programme. One-off set-up AED 1,200; run AED 2,400.
 
-- 1 month: sheet 3,600; price 18,000.
-- 3 months: sheet 8,400; price 42,000; 14,000 a month.
-- 6 months: sheet 15,600; price 78,000; 13,000 a month.
-- 12 months: sheet 30,000; price 150,000; 12,500 a month.
+- 1 period: sheet 3,600; price 18,000.
+- 3 periods: sheet 8,400; price 42,000; 14,000 a period.
+- 6 periods: sheet 15,600; price 78,000; 13,000 a period.
+- 12 periods: sheet 30,000; price 150,000; 12,500 a period.
 
-The 12-month month costs 30.6% less than the 1-month month. That is the
-set-up cost spread, not a discount: the monthly run line is the same
-AED 12,000 in every term. Each term is paid in monthly
-advances, with no cancellation (4ea), so the spread is safe.
+One period of the 12-period term costs 30.6% less than the 1-period
+one. That is the set-up cost spread, not a discount: the run line is
+the same AED 12,000 in every term. Each term is paid in advances, one
+for each period, with no cancellation (4ea), so the spread is safe.
 
 Coherence checks (all must pass):
 
-- A longer term never prices a month below the monthly-run line alone
+- A longer term never prices a period below the run line alone
   (here 12,000).
-- Price a month falls only by the set-up spread; if it falls more, a line
+- Price a period falls only by the set-up spread; if it falls more, a line
   is missing from the longer sheet.
 - A tier's price a piece may fall with scale only if its sheet a piece
   does; a rise with no addition is a decoy ([price ladder and cuts](
   price-ladder-and-cuts.md)).
 
-Volume ladder (more pieces a month): same method. Count batch lines
+Volume ladder (more pieces a period): same method. Count batch lines
 once; price the larger package on its own sheet.
 
 Bundle (two services): one sheet with the shared one-off lines once;
@@ -108,7 +108,7 @@ rule:
 - **Longer payment terms**: cost of money. 75 days at 9% a year is
   about 1.85% of the amount (`term-cost --days 75 --rate 0.09`); 90
   days about 2.2%. Payment in advance stays final, so decline and offer
-  monthly advances raised 30 days ahead.
+  an advance for each period, raised 30 days ahead.
 - **A second free revision round**: the cost of a round on the sheet; at
   a round of 20% of the sheet it is a 20% discount. One round is
   included (4ea); more is a change order.
@@ -118,7 +118,7 @@ rule:
   (model prices, permits) is a call option given free. Decline; the
   price holds for the fixed term and is re-estimated at renewal.
 - **Scope creep**: a count that drifts above the SOW; stop at the count.
-- **Free pitch or diagnostic**: a discount on the first month; refuse
+- **Free pitch or diagnostic**: a discount on the first period; refuse
   free spec work; the managing director's spec-work policy governs.
 - **Goodwill credit**: resets the price anchor at renewal; none is given.
 - **Most-favoured pricing**: promises to match the lowest the owner's fixed

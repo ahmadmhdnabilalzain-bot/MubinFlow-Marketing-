@@ -1,0 +1,90 @@
+{
+ "url": "https://horizonx.so/cursors/spring-chain",
+ "family": "cursors",
+ "slug": "spring-chain",
+ "status": 200,
+ "data": {
+  "title": "Spring Chain cursor: Cursors by HorizonX",
+  "h1": [],
+  "description": "A chain of brushed steel beads hangs from your pointer. It has weight: it swings when you move, stretches on a fling and settles under gravity.",
+  "appType": [
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [
+   {
+    "label": "Your AI agent",
+    "options": [
+     "Claude Code",
+     "Codex CLI",
+     "Cursor"
+    ],
+    "value": "claude"
+   },
+   {
+    "label": "Format for the prompt",
+    "options": [
+     "HTML",
+     "Svelte",
+     "React"
+    ],
+    "value": "html"
+   }
+  ],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Reset all",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "HTML",
+   "Svelte",
+   "React"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 12,
+  "headings": [],
+  "intro": "",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   454,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0.684,
+  "click": 0.537,
+  "drag": 0.555,
+  "scroll": 0.592
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the cursor",
+   "Get it as HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "Already have an account? Log in"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:47:13.513Z"
+}

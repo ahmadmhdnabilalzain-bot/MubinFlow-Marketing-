@@ -1,0 +1,226 @@
+{
+ "url": "https://horizonx.so/mockups/dune-card-mockup",
+ "family": "mockups",
+ "slug": "dune-card-mockup",
+ "status": 200,
+ "data": {
+  "title": "Dune Card Mockup: 3D Mockup Generator | HorizonX",
+  "h1": [
+   "Dune Card Mockup"
+  ],
+  "description": "Dune Card Mockup: 3D mockup generator. Export PNG, JPG, MP4 video or an HTML embed, no watermark. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Tilt",
+    "min": -90,
+    "max": 90,
+    "step": "1",
+    "value": "-8",
+    "group": "Object"
+   },
+   {
+    "label": "Turn",
+    "min": -180,
+    "max": 180,
+    "step": "1",
+    "value": "30",
+    "group": "Object"
+   },
+   {
+    "label": "Lean",
+    "min": -90,
+    "max": 90,
+    "step": "1",
+    "value": "-14",
+    "group": "Object"
+   },
+   {
+    "label": "Position X",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Object"
+   },
+   {
+    "label": "Position Y",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Object"
+   },
+   {
+    "label": "Zoom",
+    "min": 0.4,
+    "max": 2.5,
+    "step": "0.01",
+    "value": "0.62",
+    "group": "Camera"
+   },
+   {
+    "label": "Perspective",
+    "min": 8,
+    "max": 60,
+    "step": "1",
+    "value": "20",
+    "group": "Camera"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch mockup",
+    "options": [
+     "Phone Mockup",
+     "Phone in Hand Mockup",
+     "Phone Duo Mockup",
+     "Rock Phone Mockup",
+     "Duo Fold Mockup",
+     "Wide Fold Mockup",
+     "Tablet Mockup",
+     "Rock Tablet Mockup",
+     "Daylight Tablet Mockup",
+     "Slate Tablet Mockup",
+     "Laptop Mockup",
+     "Slim Laptop Mockup",
+     "Night Laptop Mockup",
+     "Rock Laptop Mockup",
+     "Desktop Display Mockup",
+     "Watch Mockup",
+     "Home Display Mockup",
+     "Smart Display Mockup",
+     "Mailer Box Mockup",
+     "Shipping Box Mockup",
+     "Open Box Mockup",
+     "Half-Open Box Mockup",
+     "Cube Box Mockup",
+     "Gable Box Mockup",
+     "Coffee Bean Bed Mockup",
+     "Cup Carrier Mockup",
+     "Coffee Bag Mockup",
+     "Chips Bag Mockup",
+     "Vial Mockup",
+     "Coffee Pouch Mockup",
+     "Lighter Mockup",
+     "Matchbox Mockup",
+     "Chopsticks Mockup",
+     "Credit Card Mockup",
+     "Dune Card Mockup",
+     "Business Card Mockup",
+     "Lanyard Mockup",
+     "ID Badge Mockup",
+     "Glass Tile Mockup",
+     "Cap Mockup",
+     "T-Shirt Mockup",
+     "Tote Bag Mockup",
+     "Signboard Mockup",
+     "Banner Mockup",
+     "Billboard Mockup",
+     "Conference Stage Mockup"
+    ],
+    "value": "dune-card-mockup"
+   },
+   {
+    "label": "2 s 3 s 4 s 5 s 6 s 8 s 10 s 12 s 15 s 20 s 30 s",
+    "options": [
+     "2 s",
+     "3 s",
+     "4 s",
+     "5 s",
+     "6 s",
+     "8 s",
+     "10 s",
+     "12 s",
+     "15 s",
+     "20 s",
+     "30 s"
+    ],
+    "value": "6"
+   }
+  ],
+  "radios": {
+   "editor-pose": [
+    "hero",
+    "front",
+    "low"
+   ]
+  },
+  "others": [],
+  "buttons": [
+   "Screens · 18",
+   "Packaging · 15",
+   "Brand & Print · 6",
+   "Apparel & Merch · 3",
+   "Outdoor & Events · 4",
+   "Export",
+   "Artwork",
+   "Object",
+   "Camera",
+   "Lights",
+   "Background",
+   "Card",
+   "Desert",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Export"
+  ],
+  "stacks": [],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 40,
+  "headings": [],
+  "intro": "Dune Card Mockup",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   506
+  ],
+  "onLoad": 64.764,
+  "hover": 0,
+  "click": 0,
+  "drag": 43.188,
+  "scroll": 24.725
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export mockup",
+   "The shot as you see it, as an image, a video or an embed.",
+   "Format",
+   "PNG",
+   "Image, lossless",
+   "JPG",
+   "Image, small file",
+   "MP4",
+   "Video, H.264",
+   "HTML",
+   "Interactive embed",
+   "Frame",
+   "Fill",
+   "9:16",
+   "4:5",
+   "1:1",
+   "16:9",
+   "The editor’s shape",
+   "Size",
+   "1× · 1272 × 1600",
+   "2× · 2542 × 3200",
+   "The card's scene fills the whole frame, so the image always keeps its background.",
+   "Export PNG · 2542 × 3200"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:52:04.041Z"
+}

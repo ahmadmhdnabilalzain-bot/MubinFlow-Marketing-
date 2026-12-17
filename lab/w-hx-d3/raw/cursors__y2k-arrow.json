@@ -1,0 +1,90 @@
+{
+ "url": "https://horizonx.so/cursors/y2k-arrow",
+ "family": "cursors",
+ "slug": "y2k-arrow",
+ "status": 200,
+ "data": {
+  "title": "Bubblegum cursor: Cursors by HorizonX",
+  "h1": [],
+  "description": "The set's pointing hand in lilac with a cream rim, the link cursor of the HorizonX family. Hotspot on the fingertip.",
+  "appType": [
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [
+   {
+    "label": "Your AI agent",
+    "options": [
+     "Claude Code",
+     "Codex CLI",
+     "Cursor"
+    ],
+    "value": "claude"
+   },
+   {
+    "label": "Format for the prompt",
+    "options": [
+     "HTML",
+     "Svelte",
+     "React"
+    ],
+    "value": "html"
+   }
+  ],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Reset all",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "HTML",
+   "Svelte",
+   "React"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 13,
+  "headings": [],
+  "intro": "",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0.189,
+  "hover": 0,
+  "click": 0.586,
+  "drag": 6.696,
+  "scroll": 0.586
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the cursor",
+   "Get it as HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "Already have an account? Log in"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:47:29.270Z"
+}

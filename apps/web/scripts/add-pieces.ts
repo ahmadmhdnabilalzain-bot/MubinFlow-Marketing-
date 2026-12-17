@@ -9,7 +9,7 @@ import { openPilot } from "@payroll/marketing-pilot";
 import { marketingFixture } from "@payroll/marketing/marketing";
 import { CLIENT, ROOT, scripted } from
   "../../../packages/pilot/tests/kit";
-import { payMonthOf } from "./pay-demo-month";
+import { payPeriodOf } from "./pay-demo-period";
 
 const crc = (b: Buffer) => {
   let c = ~0;
@@ -88,7 +88,7 @@ async function main(folder: string) {
     const x = await store.create(CLIENT, "action", a as never);
     if (!x.ok) throw new Error(x.message);
   }
-  await payMonthOf(store as never, DUE(1));
+  await payPeriodOf(store as never, DUE(1));
   await o.pilot.close();
 }
 

@@ -37,7 +37,7 @@ export function calendarBody(made: readonly [string, string] =
   const set = (k: string, f: (r: Row, i: number) => Row) =>
     cut(k, (r, i) => f({ ...r, id: ids[i] }, i));
   return { ...b,
-    calendarHeader: { ...b["calendarHeader"], month: PERIOD },
+    calendarHeader: { ...b["calendarHeader"], month: "2026-12" },
     postSlots: set("postSlots", (r) => r),
     postContent: set("postContent", (r, i) => ({ ...r,
       contentType: i === 0 ? "reel" : "static", made: made[i] })),

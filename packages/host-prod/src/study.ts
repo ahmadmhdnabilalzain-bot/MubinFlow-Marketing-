@@ -11,6 +11,8 @@ import { randomUUID } from "node:crypto";
 import {
   buildRecord, cityById, fixClient, leafById, offReader,
 } from "@payroll/marketing-field-library";
+import { marketingDayPeriodKey } from "@payroll/contract";
+import { marketingPeriodAt } from "@payroll/marketing/marketing";
 import type { JobPorts } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgKeyValue } from "./kv";
@@ -20,8 +22,11 @@ const not = (message: string) => ({ ok: false as const,
 const fail = (message: string) => ({ ok: false as const,
   code: "failed" as const, message });
 
-/** The Monday's month, as the task's period. */
-const periodOf = (week: string) => week.slice(0, 7);
+/** The period the Monday falls in, as the task's period; with none,
+ * the Monday alone. */
+const periodOf = async (h: ProdHost, client: string, week: string) =>
+  await marketingPeriodAt(h.ports.store, client, week)
+    ?? marketingDayPeriodKey(week);
 
 /** The study jobs over a host. `city` is the place the client's field
  * is read in until the client's profile names one. */
@@ -35,7 +40,8 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
           id: randomUUID(), client, agent: "trend-analyst",
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
-          period: periodOf(week), key: week, version: 1, state: "queued",
+          period: await periodOf(h, client, week), key: week, version: 1,
+            state: "queued",
           createdAt: h.time.iso() } } });
       return { ok: true, note: r.created ? `queued ${week}`
         : `${week} was queued` };

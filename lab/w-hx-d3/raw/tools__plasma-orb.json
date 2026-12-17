@@ -1,0 +1,244 @@
+{
+ "url": "https://horizonx.so/tools/plasma-orb",
+ "family": "tools",
+ "slug": "plasma-orb",
+ "status": 200,
+ "data": {
+  "title": "Plasma Orb: WebGL Glass Plasma Ball Animation | HorizonX",
+  "h1": [
+   "Plasma Orb"
+  ],
+  "description": "A glass orb of living plasma, ray traced in WebGL 2. It charges on hover and pulses on click. Export HTML, React or Svelte. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Energy",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.4",
+    "group": "Energy"
+   },
+   {
+    "label": "Swirl",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Energy"
+   },
+   {
+    "label": "Glow",
+    "min": 0,
+    "max": 1.2,
+    "step": "0.01",
+    "value": "0.55",
+    "group": "Energy"
+   },
+   {
+    "label": "Speed",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "plasma-orb"
+   }
+  ],
+  "radios": {
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ],
+   "editor-detail": [
+    "high",
+    "balanced"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Center",
+    "value": "#1a4fe6"
+   },
+   {
+    "type": "color",
+    "label": "Glass",
+    "value": "#4fa8ff"
+   },
+   {
+    "type": "color",
+    "label": "Rim and glow",
+    "value": "#92dcff"
+   },
+   {
+    "type": "color",
+    "label": "Plasma",
+    "value": "#6fd0ff"
+   },
+   {
+    "type": "color",
+    "label": "Sparkle accent",
+    "value": "#ff8fc8"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#000000"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "npx shadcn@latest add https://horizonx.so/r/plasma-orb.json",
+   "Energy",
+   "Colours",
+   "Motion",
+   "Stage",
+   "More stage controls 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "React",
+   "shadcn"
+  ],
+  "canvases": 1,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 34,
+  "headings": [],
+  "intro": "Plasma Orb",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba",
+   "tens when the pointer comes near. About this tool Free React component of this preset · Drops License np"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   322,
+   322
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 5.676,
+  "drag": 7.44,
+  "scroll": 0.83
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": []
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:44:07.522Z"
+}

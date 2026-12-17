@@ -200,7 +200,8 @@ export function createService(o: ServiceOptions) {
     const busy = new Set(await host.busy?.().catch(() => []) ?? []);
     for (const c of await order(all.clients)) {
       try {
-        const w = await perClient(c, periodOf(now.date), now, report, busy);
+        const period = await periodOf(host.ports, c, now.date);
+        const w = await perClient(c, period, now, report, busy);
         if (w) work.push(w);
       } catch (x) {
         log(`${c}: ${String((x as Error)?.message ?? x)}`);

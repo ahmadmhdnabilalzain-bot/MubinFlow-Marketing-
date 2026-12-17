@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, parseScores, POINTS } from './lib/floor-social.mjs';
+import { aggregate, compare, median, parseScores, POINTS }
+  from './lib/floor-social.mjs';
 import { parseArgs } from './floor-social.mjs';
 
 const all = (n) => Object.fromEntries(POINTS.map((p) => [p, n]));
@@ -33,3 +34,17 @@ test('social floor: the call needs ours, two rivals, a job and an out',
     assert.equal(parseArgs(['--job', 'j', '--subject', 's', '--out', 'o',
       '--ours', 'a.jpg', '--rivals', 'r.jpg', 'q.jpg']).rivals.length, 2);
   });
+
+test('social floor: three runs give the median of each point', () => {
+  assert.equal(median([3, 9, 5]), 5);
+  assert.equal(median([4, 6]), 5);
+  const run = (o, r) => ({ ours: all(o), rivals: [all(r)] });
+  // one lenient run (9 against 6) cannot carry a family that loses twice
+  const v = aggregate([run(9, 6), run(5, 6), run(5, 6)]);
+  assert.equal(v.outcome, 'back');
+  assert.equal(v.ours.type, 5);
+  assert.equal(v.runs, 3);
+  // one harsh run (4 against 6) cannot sink one that wins twice
+  assert.equal(aggregate([run(4, 6), run(7, 6), run(7, 6)]).outcome,
+    'pass');
+});

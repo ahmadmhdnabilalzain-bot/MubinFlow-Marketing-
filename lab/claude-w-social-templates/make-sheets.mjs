@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { CLIENTS } from "./clients.mjs";
-import { marketingFamiliesOf } from
+import { MARKETING_FAMILIES } from
   "../../packages/social-templates/src/index.ts";
 
 const [live, shots] = process.argv.slice(2);
@@ -37,7 +37,7 @@ function row(files, h, out) {
 
 const tmp = fs.mkdtempSync(path.join(shots, ".t-"));
 function families(c, lang, sector) {
-  const rows = marketingFamiliesOf(sector).map((f, k) => {
+  const rows = MARKETING_FAMILIES.filter((f) => f.sector === sector).map((f, k) => {
     const car = slides(path.join(live, f.id), "carousel", lang, 4, c.photo);
     const st = slides(path.join(live, f.id), "story", lang, 3, c.photo);
     const po = slides(path.join(live, f.id), "picture", lang, 1, c.photo);
@@ -84,7 +84,7 @@ function side(c, lang, sector, fam) {
 }
 
 for (const c of Object.values(CLIENTS)) {
-  const fams = marketingFamiliesOf(c.sector);
+  const fams = MARKETING_FAMILIES.filter((f) => f.sector === c.sector);
   for (const lang of ["en", "ar"]) {
     families(c, lang, c.sector);
     side(c, lang, c.sector, fams[0].id);

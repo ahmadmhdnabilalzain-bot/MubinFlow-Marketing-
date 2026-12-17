@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/violet-stride",
+ "family": "logos",
+ "slug": "violet-stride",
+ "status": 200,
+ "data": {
+  "title": "Violet Stride | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Violet Stride"
+  ],
+  "description": "A purple slanted letter H made of two rounded strokes, fast and friendly.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#6100b5"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Violet Stride",
+  "tierSnippets": [
+   "d Colours #000000 #6100b5 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13.3,
+  "hover": 7.391,
+  "click": 0.446,
+  "drag": 32.544,
+  "scroll": 0.677
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:51:24.009Z"
+}

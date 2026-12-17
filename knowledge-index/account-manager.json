@@ -327,9 +327,9 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"228b98c3bb",
+   "hash":"62bf676be5",
    "tags":[
-   "pages","monthly","posts","client","product","arabic","order","store"
+   "pages","period","posts","client","product","arabic","order","store"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
    [15,2,"Summary"],
@@ -338,13 +338,13 @@
    [59,2,"Diagnosis"],
    [65,2,"Programme, first 90 days"],
    [104,2,"Tiers"],
-   [153,2,"What is measured"],
-   [160,2,"What we advise against"],
-   [169,2,"What we assumed"],
-   [172,2,"Questions for you"],
-   [184,2,"The choice"],
-   [188,2,"Open items"],
-   [192,2,"Hand-off"]
+   [156,2,"What is measured"],
+   [163,2,"What we advise against"],
+   [172,2,"What we assumed"],
+   [175,2,"Questions for you"],
+   [187,2,"The choice"],
+   [191,2,"Open items"],
+   [195,2,"Hand-off"]
   ]},
   {"file":
    "change-order-tharwa.md",
@@ -1720,9 +1720,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"fc47297d52",
+   "hash":"49b99dd9d7",
    "tags":[
-   "client","line","tier","month","choice","name","reads","saying"
+   "client","line","tier","period","choice","name","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},

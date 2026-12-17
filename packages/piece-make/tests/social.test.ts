@@ -11,7 +11,8 @@ import { recordedRefs } from "../src/recorded-gate";
 import { CAROUSEL, PICTURE, refs, seams, sheetOf, STORY, work }
   from "./kit";
 
-const social: SocialRef = { sector: "hospitality", clientKey: "nursery",
+const social: SocialRef = { sector: "retail", clientKey: "nursery",
+  proof: true,
   brand: { name: "Nursery Nook", handle: "@nurserynook",
     colours: { ground: "#F4EFE6", ink: "#2B2A33", accent: "#C2570C" } },
   slides: [{ kicker: "Cot safety" }, { body: "Check every rail." },
@@ -58,6 +59,14 @@ describe("social templates in stills", () => {
     if (!s.ok) throw new Error(`${s.stage}: ${s.reason}`);
     expect(s.files).toHaveLength(3);
     expect(fs.statSync(s.files[0] as string).size).toBeGreaterThan(5000);
+  });
+
+  it("refuses a held family asked for by name", async () => {
+    const r = await make(PICTURE, "instagram.feed-image", 1080, 1350,
+      { family: "hearth", proof: false });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect(r.reason).toMatch(/is held/);
   });
 
   it("stops the piece when a slide's text cannot fit", async () => {

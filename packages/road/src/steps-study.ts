@@ -119,7 +119,8 @@ export async function chooseTier(r: Road) {
 
 export async function payOrder(r: Road) {
   const { s, w } = r;
-  const c = await s.flow.choose(r.client, "standard");
+  const c = await s.flow.choose(r.client, "standard",
+    { start: w.time.iso().slice(0, 10), days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   const o = c.order;
   const p: any = await s.flow.pay(r.client, o.id, {

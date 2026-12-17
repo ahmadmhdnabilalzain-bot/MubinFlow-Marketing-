@@ -296,7 +296,8 @@ describe("a change order opens a round only once it is paid (4ea)", () => {
   const OID = marketingChangeOrderOrderId("C-0042-J001", 1);
   const LATE = "2027-01-01T00:00:00.000Z";
   const paidOrder = (net: number, state = "paid", at = LATE,
-    id = OID) => ({ id, client: C, month: "2026-12", tier: "website",
+    id = OID) => ({ id, client: C, period: { start: "2026-12-01",
+      end: "2026-12-31", days: 31 }, tier: "website",
     lines: [{ kind: "service",
       description: "Change", quantity: 1, unitFils: net, netFils: net }],
     netFils: net, vat: { rateBp: 0, amountFils: 0 }, grossFils: net,

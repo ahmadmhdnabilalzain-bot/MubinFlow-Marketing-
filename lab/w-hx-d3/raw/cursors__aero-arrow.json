@@ -1,0 +1,90 @@
+{
+ "url": "https://horizonx.so/cursors/aero-arrow",
+ "family": "cursors",
+ "slug": "aero-arrow",
+ "status": 200,
+ "data": {
+  "title": "Glass Arrow cursor: Cursors by HorizonX",
+  "h1": [],
+  "description": "The HorizonX arrow in cream with an orange sun rising on the horizon behind it. Hotspot on the tip.",
+  "appType": [
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [
+   {
+    "label": "Your AI agent",
+    "options": [
+     "Claude Code",
+     "Codex CLI",
+     "Cursor"
+    ],
+    "value": "claude"
+   },
+   {
+    "label": "Format for the prompt",
+    "options": [
+     "HTML",
+     "Svelte",
+     "React"
+    ],
+    "value": "html"
+   }
+  ],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Reset all",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "HTML",
+   "Svelte",
+   "React"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 13,
+  "headings": [],
+  "intro": "",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 6.5,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the cursor",
+   "Get it as HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "Already have an account? Log in"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:46:33.451Z"
+}

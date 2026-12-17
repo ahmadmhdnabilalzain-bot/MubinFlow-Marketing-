@@ -1,7 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
-  marketingDaysLeft, marketingInvoiceSplit, marketingMonthPosition,
+  marketingDaysLeft, marketingInvoiceSplit, marketingPeriodPosition,
   marketingReadyToSettle, marketingSumMoney,
 } from "../../src/marketing";
 
@@ -46,23 +46,23 @@ describe("month position", () => {
   const charge = (amount: string, state: any = "succeeded") =>
     ({ amount, state });
   it("charged is the charge: nothing is given back", () => {
-    const p: any = marketingMonthPosition({
+    const p: any = marketingPeriodPosition({
       charges: [charge("1500.00")], delivered: ["19.84"],
       open: ["40.00"], dropped: ["10.00"] });
     expect(p).toMatchObject({ charged: "1500.00", spent: "19.84",
       reserved: "40.00", owed: "10.00", left: "1440.16" });
   });
   it("leaves out a pending or failed charge", () => {
-    const p: any = marketingMonthPosition({ charges: [
+    const p: any = marketingPeriodPosition({ charges: [
       charge("50.00", "pending"), charge("60.00", "failed")],
     delivered: [], open: [], dropped: [] });
     expect(p.charged).toBe("0.00");
   });
   it("refuses a bad charge or a bad price", () => {
-    expect(marketingMonthPosition({ charges: [charge("x")],
+    expect(marketingPeriodPosition({ charges: [charge("x")],
       delivered: [], open: [], dropped: [] })).toMatchObject(
       { ok: false, code: "bad-money" });
-    expect(marketingMonthPosition({ charges: [], delivered: ["x"],
+    expect(marketingPeriodPosition({ charges: [], delivered: ["x"],
       open: [], dropped: [] })).toMatchObject({ ok: false });
   });
   it("adds up: spent, reserved and left are the charged", () => {
@@ -70,7 +70,7 @@ describe("month position", () => {
     fc.assert(fc.property(fc.array(m, { maxLength: 6 }),
       fc.array(m, { maxLength: 6 }), fc.array(m, { maxLength: 6 }),
       m, (delivered, open, dropped, c) => {
-        const p: any = marketingMonthPosition({ charges: [charge(c)],
+        const p: any = marketingPeriodPosition({ charges: [charge(c)],
           delivered, open, dropped });
         const sum = (xs: string[]) => xs.reduce((a, x) => a + fils(x), 0);
         const left = p.left.startsWith("-")
@@ -84,7 +84,7 @@ describe("month position", () => {
     const m = fc.integer({ min: 0, max: 5_000_000 }).map(money);
     fc.assert(fc.property(fc.array(m, { maxLength: 6 }),
       fc.array(m, { maxLength: 6 }), m, (dropped, open, c) => {
-        const at = (d: string[]) => (marketingMonthPosition({
+        const at = (d: string[]) => (marketingPeriodPosition({
           charges: [charge(c)], delivered: [], open, dropped: d }) as any)
           .left;
         expect(at(dropped)).toBe(at([]));
@@ -159,17 +159,17 @@ describe("ready to settle", () => {
 
 describe("days left", () => {
   it("counts to the last day of the period", () => {
-    expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-12" }))
+    expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-12-01-31d" }))
       .toEqual({ ok: true, days: 25 });
-    expect(marketingDaysLeft({ date: "2026-12-31", period: "2026-12" }))
+    expect(marketingDaysLeft({ date: "2026-12-31", period: "2026-12-01-31d" }))
       .toEqual({ ok: true, days: 0 });
-    expect(marketingDaysLeft({ date: "2027-01-02", period: "2026-12" }))
+    expect(marketingDaysLeft({ date: "2027-01-02", period: "2026-12-01-31d" }))
       .toEqual({ ok: true, days: -2 });
   });
   it("refuses a bad date or period", () => {
-    expect(marketingDaysLeft({ date: "soon", period: "2026-12" }))
+    expect(marketingDaysLeft({ date: "soon", period: "2026-12-01-31d" }))
       .toMatchObject({ ok: false, code: "bad-date" });
-    expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-13" }))
+    expect(marketingDaysLeft({ date: "2026-12-06", period: "2026-12" }))
       .toMatchObject({ ok: false, code: "bad-date" });
   });
 });

@@ -6,6 +6,7 @@ export { familyOf as marketingFamilyOf,
   familiesOf as marketingFamiliesOf, FAMILIES as MARKETING_FAMILIES }
   from "./families";
 export { pickFamily as marketingPickFamily } from "./pick";
+export { HELD as MARKETING_HELD_FAMILIES } from "./families/held";
 export { slidesOf as marketingSlidesOf, renderSet as marketingRenderSet,
   STORY_FRAMES as MARKETING_STORY_FRAMES } from "./set";
 export type { SetPlan as MarketingSetPlan, SetKind as MarketingSetKind }

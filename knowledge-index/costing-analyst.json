@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"24cbefceee",
+   "hash":"ed8f3d68e0",
    "tags":[
    "read","costing","frameworks","price","sheet","package","rate","line"
   ],"sections":[
@@ -182,51 +182,51 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"84f7785052",
+   "hash":"a993778769",
    "tags":[
-   "films","month","client","counted","claude","cost","lines","none"
+   "films","client","counted","claude","cost","lines","none","period"
   ],"sections":[
-   [1,1,"Cost sheet: Package C, daily, 30 posts a month"],
+   [1,1,"Cost sheet: Package C, daily, 30 posts in the period (3…"],
    [6,2,"Assumed mix (change here only)"],
-   [14,2,"Lines (USD, one month)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [53,2,"Re-estimate when"]
+   [14,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"4db2b77089",
+   "hash":"b1f42637ed",
    "tags":[
-   "films","month","client","counted","claude","cost","lines","none"
+   "films","client","counted","claude","cost","lines","none","period"
   ],"sections":[
-   [1,1,"Cost sheet: Package B, four times a week, 17 posts a mo…"],
+   [1,1,"Cost sheet: Package B, four times a week, 17 posts in t…"],
    [6,2,"Assumed mix (change here only)"],
-   [14,2,"Lines (USD, one month)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [53,2,"Re-estimate when"]
+   [14,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"f87e547cb9",
+   "hash":"51ba1f74ce",
    "tags":[
-   "films","month","client","counted","claude","cost","lines","none"
+   "films","client","counted","claude","cost","lines","none","period"
   ],"sections":[
-   [1,1,"Cost sheet: Package A, twice a week, 9 posts a month"],
+   [1,1,"Cost sheet: Package A, twice a week, 9 posts in the per…"],
    [6,2,"Assumed mix (change here only)"],
-   [14,2,"Lines (USD, one month)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [53,2,"Re-estimate when"]
+   [14,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",
-   "hash":"711b4aeccd",
+   "hash":"0b57fdb36b",
    "tags":[
-   "variant","price","sheet","step","clinic","discount","films","monthly"
+   "variant","price","sheet","step","clinic","discount","films","period"
   ],"sections":[
    [1,1,"Example: a price study for a clinic content package (fi…"],
    [9,2,"Step 1 and 2: the question and the method"],
@@ -238,22 +238,23 @@
   ]},
   {"file":
    "scheduling-four-times-a-week.md",
-   "hash":"10946e8fee",
+   "hash":"0f741b37f5",
    "tags":[
-   "accounts","cost","month","band","claude","posts","price","scheduling"
+   "accounts","cost","band","claude","posts","period","price",
+   "scheduling"
   ],"sections":[
    [1,1,"Cost sheet: scheduling, four posts a week, five platfor…"],
    [7,2,"Assumed mix (change here only)"],
-   [15,2,"Lines (USD, one month)"],
+   [15,2,"Lines (USD, one period)"],
    [30,2,"Where the cost comes from"],
    [38,2,"Apart, at cost, not multiplied"],
    [41,2,"Unverified and assumptions"]
   ]},
   {"file":
    "tamar-cost-model.md",
-   "hash":"6bec2f93d7",
+   "hash":"be8b4930cb",
    "tags":[
-   "price","rate","card","cost","month","fictional","read",
+   "price","rate","card","cost","period","fictional","read",
    "social-package-1"
   ],"sections":[
    [1,1,"Cost model (cost-model)"],
@@ -267,17 +268,17 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"b6f3d05c9e",
+   "hash":"5fc3027b1d",
    "tags":[
-   "months","costed","films","price","client","lines","three","method"
+   "periods","costed","films","price","client","lines","three","method"
   ],"sections":[
-   [1,1,"Three months: Sadaf Fitness, a new branch"],
-   [9,2,"1. The mix by month"],
+   [1,1,"Three periods: Sadaf Fitness, a new branch"],
+   [9,2,"1. The mix by period"],
    [21,2,"2. The spec lines"],
    [30,2,"3. Per piece (USD)"],
    [39,2,"4. Sheets"],
    [48,2,"5. The package figure"],
-   [55,2,"6. How each month's cost moves (AED)"],
+   [55,2,"6. How each period's cost moves (AED)"],
    [59,2,"7. Notes for the Managing Director"]
   ]},
   {"file":
@@ -426,9 +427,9 @@
   ]},
   {"file":
    "discount-ladder.md",
-   "hash":"694d35a2f3",
+   "hash":"89756fb343",
    "tags":[
-   "price","sheet","months","discounts","cost","ladders","lines","term"
+   "price","sheet","discounts","periods","cost","ladders","term","lines"
   ],"sections":[
    [1,1,"Discounts, ladders by cost and disguised discounts"],
    [17,2,"What a discount costs"],
@@ -577,9 +578,9 @@
   ]},
   {"file":
    "price-rule.md",
-   "hash":"7cdf176414",
+   "hash":"9483668453",
    "tags":[
-   "price","cost","margin","package","month","prices","discount","engine"
+   "price","cost","margin","package","prices","discount","engine","fixed"
   ],"sections":[
    [1,1,"Price rule: the owner's fixed prices, no discount (marg…"],
    [5,2,"1. The price rule (this pack)"],
@@ -1390,12 +1391,12 @@
   ]},
   {"file":
    "cost-a-multi-month-package.md",
-   "hash":"6f51da33a3",
+   "hash":"53c1c1d56f",
    "tags":[
-   "months","price","sheet","cost","lines","frameworks","month's",
+   "periods","price","sheet","cost","lines","frameworks","period's",
    "prices"
   ],"sections":[
-   [1,1,"Playbook: cost a multi-month package"],
+   [1,1,"Playbook: cost a multi-period package"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
@@ -1443,9 +1444,9 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"30a53a1941",
+   "hash":"cf925264b1",
    "tags":[
-   "line","price","costs","done","months","client","counts","frameworks"
+   "line","price","costs","done","client","counts","frameworks","plan"
   ],"sections":[
    [1,1,"Playbook: estimate a package"],
    [3,2,"Trigger"],
@@ -1529,7 +1530,7 @@
   ]},
   {"file":
    "run-a-price-study.md",
-   "hash":"9ac757a1c0",
+   "hash":"bdf2ccc9c0",
    "tags":[
    "price","package","done","study","data","discount","read","rule"
   ],"sections":[

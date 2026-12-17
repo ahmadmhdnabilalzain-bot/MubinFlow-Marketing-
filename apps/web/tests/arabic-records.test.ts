@@ -9,27 +9,38 @@ import {
   marketingMessageLines,
 } from "@payroll/marketing-arabic-gate/messages";
 import {
-  ARABIC_PENDING, ARABIC_RECORDS, GATED_ARABIC, gatedArabic,
+  ARABIC_PENDING, ARABIC_RECORDS, GATED_ARABIC, PENDING_ARABIC,
+  gatedArabic, servedArabic,
 } from "../src/i18n/arabic-gate";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 
 describe("the Arabic of the checkout and the job page", () => {
-  const filed = GATED_ARABIC.filter((p) => !ARABIC_PENDING.includes(p));
-  it.each(filed)("%s: its record passes for the text now", (p) => {
-    expect(marketingArabicRecordProblems(ARABIC_RECORDS[p],
-      marketingMessageLines(ar, en, p))).toEqual([]);
+  it.each([...GATED_ARABIC])("%s: its record passes for the text now",
+    (p) => {
+      expect(marketingArabicRecordProblems(ARABIC_RECORDS[p],
+        marketingMessageLines(ar, en, p))).toEqual([]);
+    });
+  it("holds no part back: the pending lists are empty", () => {
+    expect(ARABIC_PENDING).toEqual([]);
+    expect(PENDING_ARABIC).toEqual([]);
   });
-  it("holds a part with no record in English until one is filed", () => {
-    const g = gatedArabic(ar, en) as typeof ar;
-    for (const p of ARABIC_PENDING) {
-      const rec = ARABIC_RECORDS[p];
-      expect(rec === undefined || marketingArabicRecordProblems(rec,
-        marketingMessageLines(ar, en, p)).length > 0).toBe(true);
+  it("never shows a gated key without a passing record", () => {
+    type Tree = Record<string, Record<string, unknown>>;
+    const tree = (m: unknown) => m as Tree;
+    const none = tree(servedArabic(ar, en, {}));
+    const edited = structuredClone(tree(ar));
+    for (const p of GATED_ARABIC) {
+      const [a, b] = p.split(".") as [string, string];
+      expect(none[a]?.[b]).toEqual(tree(en)[a]?.[b]);
+      const part = edited[a]?.[b] as Record<string, string>;
+      part["title"] += " جدا";
     }
-    expect(g.signup.terms).toEqual(en.signup.terms);
-    expect(g.signup.checkout).toEqual(en.signup.checkout);
-    expect(g.signup.hosted).toEqual(ar.signup.hosted);
+    const served = tree(servedArabic(edited as unknown as typeof ar, en));
+    for (const p of GATED_ARABIC) {
+      const [a, b] = p.split(".") as [string, string];
+      expect(served[a]?.[b]).toEqual(tree(en)[a]?.[b]);
+    }
   });
   it("shows English where a record is missing or the text was edited",
     () => {

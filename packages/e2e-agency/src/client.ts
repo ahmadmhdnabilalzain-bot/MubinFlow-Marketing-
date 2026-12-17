@@ -5,7 +5,7 @@ import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
 export const CLIENT = "nuqta-coffee";
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-31d";
 export const NAME_EN = "Nuqta Coffee Roasters";
 export const NAME_AR = "نقطة لتحميص القهوة";
 

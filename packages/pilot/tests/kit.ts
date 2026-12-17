@@ -104,7 +104,7 @@ export function scripted(seen: MarketingTask[] = [],
       // a tier with a publishing action states a plan, asked of the
       // product's own sizing as its upper bound: a tier with none names
       // no pieces. `excess` pieces more than the sizing holds is refused
-      const tiers = (doc?.body as { tiers?: { monthlyContent: string;
+      const tiers = (doc?.body as { tiers?: { contentForPeriod: string;
         holds: string[]; plan: unknown[] }[]; programme?: {
         id: string; discipline: string }[] } | undefined);
       if (t.artifact === "agency-recommendation" && tiers?.tiers) {
@@ -117,13 +117,13 @@ export function scripted(seen: MarketingTask[] = [],
           const bound = cap?.contentCreating ?? "500.00";
           x.plan = x.holds.some(social) ? await planOf(r, bound,
             opts.excess ?? 0, n + 1) : [];
-          const y = x as unknown as { monthlyContent: string;
-            monthlyBoosting: string; unspent?: string };
+          const y = x as unknown as { contentForPeriod: string;
+            boostingForPeriod: string; unspent?: string };
           // a tier's total is the sum of its lines, a month of them
           const week = (x.plan as { priceEach: string; perWeek: number }[])
             .reduce((a, q) => a + filsOf(q.priceEach) * q.perWeek, 0);
-          y.monthlyContent = money(Math.floor(week * 30 / 7));
-          if (cap) y.monthlyBoosting = money(Math.round(filsOf(
+          y.contentForPeriod = money(Math.floor(week * 30 / 7));
+          if (cap) y.boostingForPeriod = money(Math.round(filsOf(
             cap.boostingAndOthers) * [0.25, 0.5, 1][n]!));
           y.unspent = "The rest of the sums you entered stays unspent.";
           // a sum too small to hold a piece holds no publishing action
@@ -146,7 +146,7 @@ const OWNER = { userId: "u-owner-1", name: "Sam Owner",
 
 /** A made-up client's decisions: intake only, no approvals. */
 export function decisionsOf(more: Partial<Decisions> = {}): Decisions {
-  return { client: CLIENT, period: "2026-12", sample: true,
+  return { client: CLIENT, period: "2026-12-01-31d", sample: true,
     people: { owner: OWNER },
     intake: { by: "owner", at: "2026-12-06T08:00:00+04:00",
       website: "https://demo-bakery.example/",

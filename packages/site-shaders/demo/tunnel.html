@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fold tunnel - live effect</title>
-<style>:root{--bg:#f4f2ee;--fg:#111218;
+<style>:root{--bg:#efe8d8;--fg:#111218;
 --line:rgba(0,0,0,.14);
 --glass:rgba(255,255,255,.6)}
 *{box-sizing:border-box;margin:0}
@@ -55,18 +55,18 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/tunnel.jpg'),
 radial-gradient(circle at 20% 25%,
-#2b3fff 0%,
+#1f3bd6 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#7a3cff 0%,
+#e8452c 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#ff4fa3 0%,
+#1f3bd6 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#ffd9a0 0%,
+#f7f0e0 0%,
 transparent 60%),
-#f4f2ee"></div>
+#efe8d8"></div>
 <script>(function(){var C={id:"mf-fx-tunnel",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
@@ -185,30 +185,32 @@ fs:[
 "t wall=side?(rd.x>0.?0.:1.):(rd.y>0.?2.:3.);\nfloat zi=fl",
 "oor(z/P),zf=fract(z/P);\nfloat half1=step(.5,zf);\nfloat i",
 "d=zi*4.+wall;\nvec2 pu=vec2(s*.5+.5,zf);\nvec2 inner=vec2(",
-".045,.03);\nfloat mx=smoothstep(inner.x,inner.x+.012,pu.x",
-")\n*smoothstep(1.-inner.x,1.-inner.x-.012,pu.x);\nfloat mz",
-"=smoothstep(inner.y,inner.y+.012,zf)\n*smoothstep(1.-inne",
-"r.y,1.-inner.y-.012,zf);\nfloat lit=mix(1.05,.58,half1);\n",
+".045,.03);\nfloat mx=smoothstep(inner.x,inner.x+.005,pu.x",
+")\n*smoothstep(1.-inner.x,1.-inner.x-.005,pu.x);\nfloat mz",
+"=smoothstep(inner.y,inner.y+.005,zf)\n*smoothstep(1.-inne",
+"r.y,1.-inner.y-.005,zf);\nfloat lit=mix(1.04,.74,half1);\n",
 "float crease=smoothstep(.0,.2,abs(zf-.5))*.35+.65;\nvec2 ",
 "fu=side?vec2(wall<.5?1.-zf:zf,pu.x):vec2(pu.x,wall<2.5?1",
-".-zf:zf);\nvec3 fc=face(fu,id);\nfc*=lit*(.72+.28*crease);",
-"\nfc+=pal(id+1.)*.08*(1.-half1)*(wall<1.5?1.:.5);\nfloat f",
-"og=exp(-(t-1.)*.16);\nvec3 wallc=u_c[0]*mix(.96,.55,step(",
-"lum(u_c[0]),.5));\nvec3 col=mix(wallc,fc,mx*mz);\ncol=mix(",
-"u_c[0],col,clamp(fog,0.,1.));\nfloat dk=step(lum(u_c[0]),",
-".5);\nfloat core=exp(-length(p)*2.6);\ncol+=(pal(1.)*core*",
-".55+vec3(1.)*exp(-length(p)*9.)*.5)*dk;\ncol=mix(col,u_c[",
-"0],(1.-dk)*exp(-length(p)*3.)*.85);\ncol*=1.-.3*dk*smooth",
-"step(.6,1.9,length(p));\ncol+=(h(gl_FragCoord.xy)-.5)*.01",
-"5;\ngl_FragColor=vec4(col,1.);}"
+".-zf:zf);\nvec3 fc=face(fu,id);\nfc*=lit*(.8+.3*crease);\nf",
+"c*=1.-.18*smoothstep(1.,6.,t);\nfc+=pal(id+1.)*.08*(1.-ha",
+"lf1)*(wall<1.5?1.:.5);\nfloat fog=exp(-(t-1.)*.1);\nvec3 w",
+"allc=u_c[0]*mix(.96,.55,step(lum(u_c[0]),.5));\nvec3 col=",
+"mix(wallc,fc,mx*mz);\ncol=mix(u_c[0],col,clamp(fog,0.,1.)",
+");\nfloat dk=step(lum(u_c[0]),.5);\nfloat core=exp(-length",
+"(p)*2.6);\ncol+=(pal(1.)*core*.55+vec3(1.)*exp(-length(p)",
+"*9.)*.5)*dk;\ncol=mix(col,u_c[0],(1.-dk)*exp(-length(p)*3",
+".)*.85);\ncol*=1.-.3*dk*smoothstep(.6,1.9,length(p));\ncol",
+"+=(h(gl_FragCoord.xy)-.5)*.015;\ngl_FragColor=vec4(col,1.",
+");}"
 ].join(""),
 cols:[
-0.9569,0.949,0.9333,0.1686,0.2471,1,0.4784,0.2353,
-1,1,0.3098,0.6392,1,0.851,0.6275,0,
+0.9373,0.9098,0.8471,0.1216,0.2314,0.8392,0.9098,0.2706,
+0.1725,0.1216,0.2314,0.8392,0.9686,0.9412,0.8784,0,
 0,0
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
-budget:true,force:false,atlas:"atlas.jpg"},el=document.getElementById(C.id);
+budget:true,force:false,
+atlas:"atlas-cobalt-plain.jpg"},el=document.getElementById(C.id);
 if(!el)return;
 function still(why){el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");

@@ -1,1 +1,3 @@
-social floor hearth-en: pass; ours {"type":7,"colour":7,"layout":7,"imagery":7,"clarity":8,"originality":5}; best {"type":6,"colour":6,"layout":6,"imagery":7,"clarity":5,"originality":5}
+social floor hearth-en (median of 3): back; ours {"type":8,"colour":8,"layout":6,"imagery":6,"clarity":7,"originality":5}; best {"type":6,"colour":6,"layout":6,"imagery":7,"clarity":5,"originality":6}
+  falls short: imagery 6 < 7
+  falls short: originality 5 < 6

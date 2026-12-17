@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curved gallery - live effect</title>
-<style>:root{--bg:#f4f2ee;--fg:#111218;
+<style>:root{--bg:#efe8d8;--fg:#111218;
 --line:rgba(0,0,0,.14);
 --glass:rgba(255,255,255,.6)}
 *{box-sizing:border-box;margin:0}
@@ -61,18 +61,18 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/gallery.jpg'),
 radial-gradient(circle at 20% 25%,
-#2b3fff 0%,
+#1f3bd6 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#7a3cff 0%,
+#e8452c 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#ff4fa3 0%,
+#1f3bd6 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#ffd9a0 0%,
+#f7f0e0 0%,
 transparent 60%),
-#f4f2ee"></div>
+#efe8d8"></div>
 <script>(function(){var C={id:"mf-fx-gallery",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
@@ -190,30 +190,34 @@ fs:[
 "+yc)*F,1.));\nfloat a=dot(rd.xz,rd.xz),b=dot(ro.xz,rd.xz)",
 ",c=dot(ro.xz,ro.xz)-rr*rr;\nfloat disc=b*b-a*c;if(disc<0.",
 ")return vec4(0.);\nfloat t=(-b+sqrt(disc))/a;\nvec3 q=ro+r",
-"d*t;\nfloat th=atan(q.x,q.z);\nfloat cw=CW+GAP;\nfloat gs=1",
-".+.42*th*th;\nfloat u=th*rr/cw/gs+u_time*.3+u_scroll+(u_m",
-"ouse.x-.5)*1.6;\nfloat id=floor(u);float fx=fract(u);\nvec",
-"2 cuv=vec2((fx*cw-GAP*.5)/CW,(q.y-Y0*curve)/(CH*gs)+.5);",
-"\nvec2 hs=vec2(CW,CH*gs)*.5;vec2 d=abs((cuv-.5)*vec2(CW,C",
-"H*gs))-hs+.04;\nfloat sdf=length(max(d,0.))+min(max(d.x,d",
-".y),0.)-.04;\nfloat m=smoothstep(.0035,-.0035,sdf);\nvec3 ",
-"col=face(cuv,id);\nfloat gl=smoothstep(.0,1.,1.-cuv.y)*.1",
-";\ncol+=gl*smoothstep(.6,.0,abs(cuv.x-.3-.5*sin(id)))*.6;",
-"\nreturn vec4(col,m);}\nvec3 ground(vec2 p){return mix(u_c",
-"[0]*1.02,u_c[0]*.93,smoothstep(.2,1.8,\nlength(p*vec2(.6,",
-"1.))));}\nvoid main(){\nvec2 p=(gl_FragCoord.xy*2.-u_res)/",
-"max(u_res.x/1.6,u_res.y);\nvec3 g=ground(p);\nfloat sh=gal",
-"(p+vec2(.01,.075),1.).a;\ng*=1.-.2*sh;\nvec4 s=gal(p,1.);\n",
-"vec3 col=mix(g,s.rgb,s.a);\ncol+=(h(gl_FragCoord.xy)-.5)*",
-".015;\ngl_FragColor=vec4(col,1.);}"
+"d*t;\nfloat th=atan(q.x,q.z);\nfloat cw=CW+GAP;\nfloat hx=s",
+"moothstep(1.6,1.15,u_res.x/u_res.y);\nfloat wv=.035*curve",
+"*sin(th*5.+u_time*.7)+hx*.6*th*curve;\nfloat ch=CH*(1.+.8",
+"*hx);\nfloat gs=1.+.42*th*th;\nfloat u=th*rr/cw/gs+u_time*",
+".3+u_scroll+(u_mouse.x-.5)*1.6;\nfloat id=floor(u);float ",
+"fx=fract(u);\nvec2 cuv=vec2((fx*cw-GAP*.5)/CW,(q.y-Y0*cur",
+"ve-wv)/(ch*gs)+.5);\nvec2 hs=vec2(CW,ch*gs)*.5;vec2 d=abs",
+"((cuv-.5)*vec2(CW,ch*gs))-hs+.04;\nfloat sdf=length(max(d",
+",0.))+min(max(d.x,d.y),0.)-.04;\nfloat m=smoothstep(.0035",
+",-.0035,sdf);\nvec3 col=face(cuv,id);\nfloat gl=smoothstep",
+"(.0,1.,1.-cuv.y)*.1;\ncol+=gl*smoothstep(.6,.0,abs(cuv.x-",
+".3-.5*sin(id)))*.6;\nreturn vec4(col,m);}\nvec3 ground(vec",
+"2 p){return mix(u_c[0]*1.02,u_c[0]*.93,smoothstep(.2,1.8",
+",\nlength(p*vec2(.6,1.))));}\nvoid main(){\nvec2 p=(gl_Frag",
+"Coord.xy*2.-u_res)/max(u_res.x/1.6,u_res.y);\np/=1.+1.2*s",
+"moothstep(1.6,1.15,u_res.x/u_res.y);\nvec3 g=ground(p);\nf",
+"loat sh=gal(p+vec2(.01,.075),1.).a;\ng*=1.-.2*sh;\nvec4 s=",
+"gal(p,1.);\nvec3 col=mix(g,s.rgb,s.a);\ncol+=(h(gl_FragCoo",
+"rd.xy)-.5)*.015;\ngl_FragColor=vec4(col,1.);}"
 ].join(""),
 cols:[
-0.9569,0.949,0.9333,0.1686,0.2471,1,0.4784,0.2353,
-1,1,0.3098,0.6392,1,0.851,0.6275,0,
+0.9373,0.9098,0.8471,0.1216,0.2314,0.8392,0.9098,0.2706,
+0.1725,0.1216,0.2314,0.8392,0.9686,0.9412,0.8784,0,
 0,0
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
-budget:false,force:false,atlas:"atlas.jpg"},el=document.getElementById(C.id);
+budget:false,force:false,
+atlas:"atlas-cobalt.jpg"},el=document.getElementById(C.id);
 if(!el)return;
 function still(why){el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");

@@ -2,11 +2,11 @@
 // the stored records with the engine's rule. Agents that decide counts
 // read it as data (`intake_read`, part "sizing"), and a calendar that
 // holds more pieces, or runs for more days, than were asked is refused.
-import type {
-  MarketingContentKind, MarketingRate,
+import {
+  marketingPeriodOf, type MarketingContentKind, type MarketingRate,
 } from "@payroll/contract";
 import {
-  marketingPlanSizing, MARKETING_MONTH_DAYS, MARKETING_NO_PRICE_TEXT,
+  marketingPlanSizing, MARKETING_NO_PRICE_TEXT,
   type MarketingSizedPeriod,
 } from "@payroll/engine/marketing";
 import type { MarketingStoreOps } from "../ports";
@@ -24,7 +24,6 @@ export type MarketingSizing = {
   days: number;
   asked: MarketingSizedPeriod;
   perWeek: MarketingSizedPeriod;
-  perMonth: MarketingSizedPeriod;
   /** The most pieces the days asked hold. */
   askedPieces: number;
 };
@@ -64,8 +63,11 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
   if (!p.ownerPriceFils || Object.keys(p.ownerPriceFils).length === 0) {
     return { unavailable: MARKETING_NO_PRICE_TEXT };
   }
+  // the days asked, else the days the budget states, else the days of
+  // the period itself: there is no month to size for (LEDGER 4nr)
   const days = ask.days ?? (b.ok ? b.record.days : undefined)
-    ?? MARKETING_MONTH_DAYS;
+    ?? marketingPeriodOf(period)?.days;
+  if (days === undefined) return null;
   const budget = ask.budget
     ?? (b.ok ? b.record.budgets.contentCreating : undefined);
   if (budget === undefined) return null;
@@ -81,6 +83,6 @@ export async function marketingSizingFor(ops: MarketingStoreOps,
     return r.code === "cost-missing" || r.code === "cost-stale"
       || r.code === "cost-unset" ? { unavailable: r.message } : null;
   }
-  return { days, asked: r.asked, perWeek: r.perWeek, perMonth: r.perMonth,
+  return { days, asked: r.asked, perWeek: r.perWeek,
     askedPieces: r.asked.perKind.reduce((n, k) => n + k.count, 0) };
 }

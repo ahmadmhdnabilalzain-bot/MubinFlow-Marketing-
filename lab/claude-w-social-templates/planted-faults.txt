@@ -128,3 +128,27 @@ AssertionError: expected 45 to be less than 14
 # fail 0
 (floor-social: first pair is with the comparison broken, second after it is put back)
 (rival-pictures side-/vs- rule: planted by removing the rule: pass 2, fail 1; restored: pass 3)
+== a family without a passing verdict is held
+--- fault planted in packages/social-templates/src/families/held.ts
+ FAIL  tests/held.test.ts > held families (4nt) > offers a family only if it passed in both languages over 3 runs
+      Tests  1 failed | 3 skipped (4)
+--- fault removed
+      Tests  1 passed | 3 skipped (4)
+== a held family is refused by name
+--- fault planted in packages/social-templates/src/families/index.ts
+ FAIL  tests/held.test.ts > held families (4nt) > never picks a held family, and refuses one asked for by name
+      Tests  1 failed | 3 skipped (4)
+--- fault removed
+      Tests  1 passed | 3 skipped (4)
+== a held family is not picked
+--- fault planted in packages/social-templates/src/families/index.ts
+ FAIL  tests/held.test.ts > held families (4nt) > never picks a held family, and refuses one asked for by name
+      Tests  1 failed | 3 skipped (4)
+--- fault removed
+      Tests  1 passed | 3 skipped (4)
+== median of three runs (tools/lib/floor-social.mjs median broken to the highest)
+# pass 3
+# fail 1
+--- restored
+# pass 4
+# fail 0

@@ -1,0 +1,219 @@
+{
+ "url": "https://horizonx.so/tools/glass-folder-cards",
+ "family": "tools",
+ "slug": "glass-folder-cards",
+ "status": 200,
+ "data": {
+  "title": "Glass Folder Cards: Interactive 3D Scene | HorizonX",
+  "h1": [
+   "Glass Folder Cards"
+  ],
+  "description": "Glass Folder Cards: A frosted glass folder, built in real 3D, stands on a dark stage with a plain glass front pocket. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Folder size",
+    "min": 60,
+    "max": 130,
+    "step": "5",
+    "value": "100",
+    "group": "Folder"
+   },
+   {
+    "label": "Resting angle",
+    "min": -40,
+    "max": 40,
+    "step": "1",
+    "value": "-21",
+    "group": "Folder"
+   },
+   {
+    "label": "Frost",
+    "min": 0,
+    "max": 100,
+    "step": "5",
+    "value": "50",
+    "group": "Folder"
+   },
+   {
+    "label": "Glow",
+    "min": 0,
+    "max": 100,
+    "step": "5",
+    "value": "40",
+    "group": "Folder"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "glass-folder-cards"
+   }
+  ],
+  "radios": {
+   "editor-cards": [
+    "alternate",
+    "studio",
+    "everyday"
+   ],
+   "editor-autoplay": [
+    "on",
+    "off"
+   ],
+   "editor-cursor": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#0a0a0c"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Pause",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Folder",
+   "Cards",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 33,
+  "headings": [],
+  "intro": "Glass Folder Cards",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   400,
+   670
+  ],
+  "onLoad": 1.721,
+  "hover": 17.999,
+  "click": 11.688,
+  "drag": 17.389,
+  "scroll": 0.562
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:34:25.177Z"
+}

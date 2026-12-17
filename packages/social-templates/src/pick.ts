@@ -16,6 +16,9 @@ export function hashOf(s: string): number {
 export function pickFamily(sector: MarketingSector, clientKey: string,
   taken: string[] = []): FamilyDef {
   const all = familiesOf(sector);
+  if (!all.length) {
+    throw new Error(`social templates: no family is offered for ${sector}`);
+  }
   const free = all.filter((f) => !taken.includes(f.id));
   const pool = free.length ? free : all;
   return pool[hashOf(`${sector}:${clientKey}`) % pool.length] as FamilyDef;

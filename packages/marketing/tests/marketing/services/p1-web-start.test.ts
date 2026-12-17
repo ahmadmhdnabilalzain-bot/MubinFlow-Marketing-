@@ -13,22 +13,22 @@ import { ask, make, mkRig, PIECE } from "./mk-kit";
 
 const scope = MarketingServiceId.options.filter((id) => id !== "agency-only");
 const spec = { artifact: "landing-page-spec", version: 1, key: PIECE,
-  status: "signed-off", period: "2026-12",
+  status: "signed-off", period: "2026-12-01-31d",
   body: { firstScreen: { declares: ["piece-is-generated"] } } };
 const doc = (artifact: string, status: string) => ({ artifact, status,
-  version: 1, period: "2026-12", key: PIECE, clientApproved: true });
+  version: 1, period: "2026-12-01-31d", key: PIECE, clientApproved: true });
 
 describe("the landing page build to a made picture", () => {
   it("starts a generation plan task from the signed spec", () => {
     const t = marketingPlanTriggers([spec] as never);
     const gp = t.find((x) => x.artifact === "generation-plan");
-    expect(gp).toMatchObject({ key: PIECE, period: "2026-12",
+    expect(gp).toMatchObject({ key: PIECE, period: "2026-12-01-31d",
       conditions: ["piece-is-generated"] });
     expect(t.map((x) => x.artifact)).toContain("landing-page-build");
   });
   it("lets the plan start while the build is in progress", () => {
     const go = (docs: object[]) => marketingCanStart("generation-plan",
-      docs as never, { scope: scope as never, period: "2026-12",
+      docs as never, { scope: scope as never, period: "2026-12-01-31d",
         key: PIECE, conditions: ["piece-is-generated"] });
     expect(go([]).ok).toBe(false);
     expect(go([doc("landing-page-build", "draft")]).ok).toBe(true);

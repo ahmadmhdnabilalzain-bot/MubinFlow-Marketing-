@@ -19,13 +19,14 @@ const upd = (h: any, task: string, more: object) =>
 
 describe("capacity view", () => {
   it("sums two periods, counts open, flags over twice the average", () => {
-    const rows = [row("copywriter", "2026-11", 1),
-      row("copywriter", "2026-11", 2), row("copywriter", "2026-12", 3),
-      row("graphic-designer", "2026-12", 4)] as never;
+    const rows = [row("copywriter", "2026-10-31-31d", 1),
+      row("copywriter", "2026-10-31-31d", 2), row("copywriter",
+        "2026-12-01-31d", 3),
+      row("graphic-designer", "2026-12-01-31d", 4)] as never;
     const open = new Map([["copywriter", { open: 4, blocked: 1 }],
       ["graphic-designer", { open: 1, blocked: 0 }],
       ["seo-specialist", { open: 3, blocked: 0 }]]);
-    const v = marketingCapacityRows(rows, "2026-12", open);
+    const v = marketingCapacityRows(rows, "2026-12-01-31d", open);
     const c = v.find((x) => x.agent === "copywriter")!;
     expect(c).toMatchObject({ open: 4, blocked: 1, average: 1.5,
       flag: true, current: { tasks: 1, runs: 2, cost: 1000 },
@@ -35,7 +36,8 @@ describe("capacity view", () => {
     // No history: shown, not flagged.
     expect(v.find((x) => x.agent === "seo-specialist"))
       .toMatchObject({ average: 0, flag: false, open: 3 });
-    expect(marketingPeriodBefore("2026-01")).toBe("2025-12");
+    expect(marketingPeriodBefore("2026-12-01-31d")).toBe("2026-10-31-31d");
+    expect(marketingPeriodBefore("2026-12")).toBe("2026-12");
   });
   it("is read by the operations manager only", async () => {
     const r = await m2aRig();
@@ -44,7 +46,7 @@ describe("capacity view", () => {
     const a = ask(await read(ops, "capacity"));
     expect(a.ok).toBe(true);
     expect(a.output.part).toBe("capacity");
-    expect(a.output.last).toBe("2026-11");
+    expect(a.output.last).toBe("2026-10-31-31d");
     expect(a.output.rows.find((x: any) => x.agent === "copywriter").open)
       .toBe(1);
     for (const who of ["project-manager", "copywriter"]) {

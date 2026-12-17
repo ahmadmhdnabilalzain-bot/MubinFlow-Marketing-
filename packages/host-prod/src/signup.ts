@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadTexts, maySpend, mayStudy, scriptedPay, scriptedProof,
+  invoiceRows, loadTexts, maySpendOn, mayStudy, scriptedPay, scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   type Supplier,
 } from "@payroll/marketing-signup";
@@ -41,14 +41,14 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee,
     tiers: storeTiers(h.ports.store, now) });
-  const month = () => now().toISOString().slice(0, 7);
   const callback = (body: string, sig: string) => handleCallback({
     book, pay: chosen.port, supplier, now }, body, sig);
   h.useCallback(callback);
   return { flow, book, proof, texts, now, showAed, fromFils,
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call, studyFee, callback,
-    spend: (client: string) => maySpend(book, client, month()),
+    spend: (client: string) => maySpendOn(book, h.ports.store, client,
+      now().toISOString().slice(0, 10)),
     study: async (client: string) =>
       mayStudy(book, client, await studyFee()),
     progress: (client: string) => studyProgress(h.ports.store, client),

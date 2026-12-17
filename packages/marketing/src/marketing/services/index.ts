@@ -100,6 +100,7 @@ export * from "./creator-types";
 export * from "./creator-score";
 export * from "./creator-store";
 export * from "./lesson-concept";
+export * from "./shown-options";
 export * from "./lesson-store";
 export * from "./lesson-match";
 export * from "./orchestrator-lesson";
@@ -112,7 +113,11 @@ export * from "./first-shot-check";
 export * from "./first-shot-report";
 export * from "./first-shot-store";
 export * from "./first-shot-deliver";
-export * from "./pay-month";
+export * from "./pay-period";
+export * from "./period-at";
+export {
+  marketingSizingFor, type MarketingPricing, type MarketingSizing,
+} from "./plan-sizing";
 export * from "./revisions";
 export * from "./job";
 export * from "./job-folder";

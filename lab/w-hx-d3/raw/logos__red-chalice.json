@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/red-chalice",
+ "family": "logos",
+ "slug": "red-chalice",
+ "status": 200,
+ "data": {
+  "title": "Red Chalice | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Red Chalice"
+  ],
+  "description": "A slim red chalice with two tall petals and a thin crown, refined and upright.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#840000",
+   "#000000"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Red Chalice",
+  "tierSnippets": [
+   "l Colours #840000 #000000 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 6.824,
+  "hover": 7.416,
+  "click": 0.372,
+  "drag": 32.953,
+  "scroll": 0.745
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:50:11.201Z"
+}

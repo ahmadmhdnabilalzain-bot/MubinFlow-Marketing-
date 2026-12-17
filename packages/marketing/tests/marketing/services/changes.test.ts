@@ -72,7 +72,7 @@ describe("saying no to a document", () => {
   const ask = (r: R, session: string, artifact: string) =>
     r.changes.ask({ session, client: r.client, id: uid(510),
       about: { type: "document", artifact, version: 1,
-        period: "2026-12" }, wordsData: "Say it more simply." });
+        period: "2026-12-01-31d" }, wordsData: "Say it more simply." });
   it("sends it back through the status machine", async () => {
     const r = await rigged();
     const d = document("budget-allocation", r.client);

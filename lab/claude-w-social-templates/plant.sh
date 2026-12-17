@@ -56,3 +56,9 @@ plant "one digit system per Arabic slide" $ST/src/fit.ts \
   's/return lang === "ar" ? s.replace/return false ? s.replace/' $ST tests/pages.test.ts -t "Arabic-Indic"
 plant "screen of text keeps the colour (reels)" packages/piece-make/src/overlay.ts \
   's/format=gbrp\[b\]/format=yuv420p[b]/; s/format=gbrp\[t\]/format=yuv420p[t]/; s/shortest=1,format=yuv420p\[o\]/shortest=1[o]/' packages/piece-make tests/overlay.test.ts
+plant "a family without a passing verdict is held" $ST/src/families/held.ts \
+  's/^  menu: .*$//' $ST tests/held.test.ts -t "passed in both languages"
+plant "a held family is refused by name" $ST/src/families/index.ts \
+  's/if (!own \&\& HELD\[id\]) {/if (false) {/' $ST tests/held.test.ts -t "never picks"
+plant "a held family is not picked" $ST/src/families/index.ts \
+  's/f.sector === s \&\& !HELD\[f.id\]/f.sector === s/' $ST tests/held.test.ts -t "never picks"

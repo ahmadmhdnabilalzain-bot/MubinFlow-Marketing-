@@ -29,8 +29,8 @@ export default async function Orders() {
     <div className="mt-5 flex flex-col gap-3">
       {orders.length === 0 ? <p>{t("none")}</p> : null}
       {orders.map((o) => <Card key={o.id} data-testid="order">
-        <p className="font-medium" dir="ltr">{o.client} · {o.month} ·
-          {" "}{o.tier}</p>
+        <p className="font-medium" dir="ltr">{o.client} ·{" "}
+          {o.period.start} → {o.period.end} · {o.tier}</p>
         <p className="text-sm text-ink-2">{t(`state.${o.state}`)} ·{" "}
           <span dir="ltr">{w.showAed(o.grossFils)}</span>
           {o.markedBy ? ` · ${t("by")}` : ""}</p>

@@ -1,0 +1,274 @@
+{
+ "url": "https://horizonx.so/textures/infrared",
+ "family": "textures",
+ "slug": "infrared",
+ "status": 200,
+ "data": {
+  "title": "Infrared | HorizonX Textures",
+  "h1": [
+   "Infrared"
+  ],
+  "description": "Turn green foliage vivid pink while keeping blue skies cool.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Contrast",
+    "min": 0.65,
+    "max": 1.45,
+    "step": "0.01",
+    "value": "1",
+    "group": "Tone"
+   },
+   {
+    "label": "Tone smoothing",
+    "min": 0,
+    "max": 0.85,
+    "step": "0.01",
+    "value": "0",
+    "group": "Finish"
+   },
+   {
+    "label": "Grain",
+    "min": 0,
+    "max": 16,
+    "step": "0.25",
+    "value": "3",
+    "group": "Finish"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "infrared"
+   }
+  ],
+  "radios": {
+   "editor-placement": [
+    "Full",
+    "Split"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · infrared source with a local file",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Shadows",
+    "value": "#080713"
+   },
+   {
+    "type": "color",
+    "label": "Low tones",
+    "value": "#292333"
+   },
+   {
+    "type": "color",
+    "label": "Lower midtones",
+    "value": "#534c5d"
+   },
+   {
+    "type": "color",
+    "label": "Midtones",
+    "value": "#827b87"
+   },
+   {
+    "type": "color",
+    "label": "Upper midtones",
+    "value": "#b3abb0"
+   },
+   {
+    "type": "color",
+    "label": "High tones",
+    "value": "#dedbdd"
+   },
+   {
+    "type": "color",
+    "label": "Highlights",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Palette",
+   "Tone",
+   "More tone controls 6",
+   "Finish",
+   "More finish controls 2"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 52,
+  "headings": [],
+  "intro": "Infrared",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 1080"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:27:02.861Z"
+}

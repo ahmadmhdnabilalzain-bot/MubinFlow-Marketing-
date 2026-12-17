@@ -1,0 +1,44 @@
+// The period a client is in on a given day (LEDGER 4nr): there is no
+// calendar month to fall back on, so the period is found in what the
+// client chose and what was approved: the plan's own approval first,
+// then the budget entered for a period, then the sign-up order, then
+// what the walk itself kept for the period (its scope, its tasks). The
+// latest start wins when periods overlap. None found: null, and the
+// caller says so; it never invents a month.
+import {
+  marketingPeriodHas, marketingPeriodKey, type MarketingPlanPeriod,
+} from "@payroll/contract";
+import type { MarketingStoreOps } from "../ports";
+
+const latestStart = (keys: string[]): string | null =>
+  keys.sort((a, b) => b.localeCompare(a))[0] ?? null;
+
+/** The key of the period of this client that holds `day`, or null. */
+export async function marketingPeriodAt(
+  ops: Pick<MarketingStoreOps, "list">, client: string,
+    day: string): Promise<string | null> {
+  const holds = (k: string) => marketingPeriodHas(k, day);
+  const plans = await ops.list(client, "plan-approval",
+    (a) => holds(a.period));
+  if (plans.ok && plans.records.length > 0) {
+    return latestStart(plans.records.map((r) => r.record.period));
+  }
+  const budgets = await ops.list(client, "period-budget",
+    (b) => holds(b.period));
+  if (budgets.ok && budgets.records.length > 0) {
+    return latestStart(budgets.records.map((r) => r.record.period));
+  }
+  const orders = await ops.list(client, "signup-order",
+    (o) => holds(marketingPeriodKey(o.period as MarketingPlanPeriod)));
+  if (orders.ok && orders.records.length > 0) {
+    return latestStart(orders.records.map((r) =>
+      marketingPeriodKey(r.record.period)));
+  }
+  const scopes = await ops.list(client, "scope", (x) => holds(x.period));
+  if (scopes.ok && scopes.records.length > 0) {
+    return latestStart(scopes.records.map((r) => r.record.period));
+  }
+  const tasks = await ops.list(client, "task", (t) => holds(t.period));
+  return tasks.ok ? latestStart(tasks.records.map((r) => r.record.period))
+    : null;
+}

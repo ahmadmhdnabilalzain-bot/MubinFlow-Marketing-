@@ -12,8 +12,9 @@ type Money = typeof import("../money");
 const money = () => loadServer<Money>("money.ts");
 
 /** The tiers of a recommendation body, priced. */
-export async function priced(rows: unknown): Promise<PricedTier[]> {
-  return (await money()).pricedTiers(rows);
+export async function priced(rows: unknown, days?: number):
+Promise<PricedTier[]> {
+  return (await money()).pricedTiers(rows, days);
 }
 
 /** The orders and invoices of the seat's own client. */

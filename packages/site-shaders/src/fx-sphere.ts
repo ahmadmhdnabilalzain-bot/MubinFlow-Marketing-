@@ -2,7 +2,30 @@
 // sphere with chromatic refraction. Both light themselves from the
 // brand colours (a studio of bands and soft boxes built from them).
 // u_c[0] is the ground; the rest light and tint the surface.
-const MARCH = `float sd(vec3 p,float k){
+
+/** The studio picture (u_tex) as light: a mirrored panorama to reflect
+ * and a soft backdrop. Used when the page gives a picture. */
+export const ENVPIC = `vec3 pic(vec3 d){
+float az=atan(d.x,d.z)/6.28318+u_time*.015;
+float u=abs(fract(az)*2.-1.);
+vec2 uv=vec2(u*.98+.01,clamp(.5-d.y*.5,.01,.99));
+vec3 c=texture2D(u_tex,uv).rgb*.4;
+c+=texture2D(u_tex,uv+vec2(.0025,0.)).rgb*.15;
+c+=texture2D(u_tex,uv-vec2(.0025,0.)).rgb*.15;
+c+=texture2D(u_tex,uv+vec2(0.,.005)).rgb*.15;
+c+=texture2D(u_tex,uv-vec2(0.,.005)).rgb*.15;
+return pow(c,vec3(2.2))*3.;}
+vec3 backdrop(vec2 p){
+vec2 uv=vec2(.5+p.x*.2+(u_mouse.x-.5)*.04,.52-p.y*.22);
+vec3 c=vec3(0.);
+for(int i=0;i<5;i++){for(int j=0;j<5;j++){
+c+=texture2D(u_tex,uv+vec2(float(i)-2.,float(j)-2.)*vec2(.016,.02)).rgb;}}
+c=pow(c/25.,vec3(2.2))*1.3;
+return c*smoothstep(1.9,.2,length(p));}
+`;
+
+const MARCH = `${ENVPIC}
+float sd(vec3 p,float k){
 float t=u_time*.5;
 float d=length(p)-1.;
 float an=atan(p.z,p.x);
@@ -18,6 +41,7 @@ float strip(float az,float at,float w){
 float d=abs(mod(az-at+3.14159,6.28318)-3.14159);
 return smoothstep(w,w*.4,d);}
 vec3 env(vec3 d){
+if(u_hasTex>.5)return pic(d);
 float a=u_time*.4;
 float az=atan(d.x,d.z);
 float vert=smoothstep(-.35,-.1,d.y)*smoothstep(.95,.55,d.y);
@@ -44,6 +68,7 @@ rdo=rd;return qm;}
 
 export const BLOB = `${MARCH}
 vec3 studio(vec3 d){
+if(u_hasTex>.5)return pic(d);
 float y=d.y*.5+.5;
 vec3 s=mix(pal(1.)*.12,pal(1.)*.6,smoothstep(.2,.5,y));
 s=mix(s,mix(pal(2.),vec3(1.),.5),smoothstep(.62,.95,y));
@@ -54,6 +79,7 @@ void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
 float hit;vec3 v;vec3 q=ray(p,hit,v,.23);
 vec3 bg=mix(u_c[0],u_c[0]*.45,length(p)*.7);
+if(u_hasTex>.5)bg+=backdrop(p);
 vec3 n=nrm(q,.23);
 vec3 L=normalize(vec3(-.5,.7,.6));
 float nv=max(dot(-v,n),0.);
@@ -62,7 +88,7 @@ vec3 base=pal(1.);
 vec3 col=base*(.12+1.25*df*df)+mix(base,vec3(1.),.55)*pow(1.-nv,3.)*.45;
 col+=pal(2.)*smoothstep(.2,.9,dot(n,normalize(vec3(.7,.2,-.5))))*.18;
 float fres=.05+.95*pow(1.-nv,5.);
-col+=studio(reflect(v,n))*(.1+fres*1.1);
+col+=studio(reflect(v,n))*(.1+.4*step(.5,u_hasTex)+fres*1.1);
 col+=vec3(1.)*pow(max(dot(reflect(v,n),L),0.),70.)*.9;
 col=1.-exp(-col*1.5);
 float sh=exp(-length((p+vec2(.0,.95))*vec2(.8,2.))*1.4)*.3;
@@ -86,8 +112,10 @@ vec2 cp=(p+vec2(.0,1.05))*vec2(.62,2.6);
 float caus=exp(-dot(cp,cp)*1.6)*(.5+.5*sin(cp.x*14.+u_time));
 bg+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*caus*.55;
 bg*=1.-.4*exp(-dot(cp*vec2(1.,1.4),cp)*3.);
+if(u_hasTex>.5)bg+=backdrop(p);
 vec3 n=nrm(q,.03);
-vec3 c=vec3(glassAt(q,v,1.36).r,glassAt(q,v,1.5).g,glassAt(q,v,1.64).b);
+float sp=mix(.14,.045,step(.5,u_hasTex));
+vec3 c=vec3(glassAt(q,v,1.5-sp).r,glassAt(q,v,1.5).g,glassAt(q,v,1.5+sp).b);
 float nv=max(dot(-v,n),0.);
 float f=pow(1.-nv,4.);
 vec3 rf=env(reflect(v,n));
@@ -96,6 +124,6 @@ col+=vec3(1.)*smoothstep(.07,.0,abs(nv-.12))*.45;
 col+=mix(pal(3.),pal(2.),.5+.5*sin(u_time*.5))*pow(1.-nv,6.)*.5;
 col+=vec3(1.)*pow(max(dot(reflect(v,n),
 normalize(vec3(-.4,.7,.6))),0.),90.)*.9;
-col=1.-exp(-col*1.15);
+col=1.-exp(-col*(1.15+.6*step(.5,u_hasTex)));
 vec3 o=mix(bg,col,hit);
 gl_FragColor=vec4(o+(h(gl_FragCoord.xy)-.5)*.02,1.);}`;

@@ -6,12 +6,13 @@ import {
   MarketingServiceId,
 } from "@payroll/contract";
 import type { MarketingArtifactId } from "@payroll/contract";
+import { marketingPeriodShift } from "@payroll/contract";
 import {
   marketingIsoWeek,
   marketingLifecycleRow as rowOf,
   marketingPlanClosure,
   marketingServiceOf,
-  marketingWeekPeriod,
+  marketingWeekThursday,
 } from "../../src/marketing/common";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import type { MarketingHaveDoc, MarketingNextFacts }
@@ -68,10 +69,19 @@ describe("3. a weekly document is made once a week", () => {
     expect(rowOf(weekly)!.needs).toEqual([]);
   });
   it("the week is filed under the period that holds its Thursday", () => {
-    expect(marketingWeekPeriod("2026-11-30")).toBe("2026-12");
-    expect(marketingWeekPeriod("2025-12-29")).toBe("2026-01");
-    expect(marketingWeekPeriod("2027-01-03")).toBe("2026-12");
-    expect(marketingWeekPeriod("2026-12-16")).toBe("2026-12");
+    expect(marketingWeekThursday("2026-11-30")).toBe("2026-12-03");
+    expect(marketingWeekThursday("2025-12-29")).toBe("2026-01-01");
+    expect(marketingWeekThursday("2027-01-03")).toBe("2026-12-31");
+    expect(marketingWeekThursday("2026-12-16")).toBe("2026-12-17");
+  });
+  it("a week whose Thursday is outside the period is left out", () => {
+    const period = "2026-12-01-31d";
+    const mon = (today: string) => stepsOf([], { today, period,
+      scope: ["always"], level: 1 }).filter((s) => s.kind === "start"
+      && s.artifact === weekly);
+    expect(mon("2026-12-16")).toHaveLength(1);
+    expect(mon("2026-11-26")).toHaveLength(0);
+    expect(mon("2027-01-04")).toHaveLength(0);
   });
   it("one start for each artifact and week, every day of 2020 to 2030", () => {
     let have: MarketingHaveDoc[] = [];
@@ -79,7 +89,8 @@ describe("3. a weekly document is made once a week", () => {
     const start = Date.UTC(2020, 0, 1);
     for (let t = start; t < Date.UTC(2031, 0, 1); t += 86_400_000) {
       const day = new Date(t).toISOString().slice(0, 10);
-      const steps = stepsOf(have, { today: day, period: day.slice(0, 7),
+      const period = `${day.slice(0, 4)}-01-01-366d`;
+      const steps = stepsOf(have, { today: day, period,
         scope: ["always"], level: 1 }).filter((s) => s.kind === "start"
         && s.artifact === weekly);
       expect(steps.length).toBeLessThanOrEqual(1);
@@ -88,7 +99,7 @@ describe("3. a weekly document is made once a week", () => {
         expect(seen.has(id), `${day} ${id}`).toBe(false);
         seen.add(id);
         expect(s.key).toBe(marketingIsoWeek(day));
-        expect(s.period).toBe(marketingWeekPeriod(day));
+        expect(s.period).toBe(period);
         have = take(have, s);
       }
     }
@@ -154,17 +165,21 @@ describe("5. the document a trigger names", () => {
   const call = (period: string, version = 1) => run([...needsOf(periodic),
     docOf(periodic, { status: "released", period }), docOf("client-brief")],
   trig({ from: from(periodic, version) }));
-  it("a monthly document of this period or the last may call", () => {
+  const last = marketingPeriodShift(PERIOD, -1)!;
+  const older = marketingPeriodShift(PERIOD, -2)!;
+  const later = marketingPeriodShift(PERIOD, 1)!;
+  it("a periodic document of this period or the last may call", () => {
     expect(started(call(PERIOD))).toBe(true);
-    expect(started(call("2026-11"))).toBe(true);
+    expect(started(call(last))).toBe(true);
   });
   it("never a later one, nor an older one", () => {
-    expect(started(call("2027-01"))).toBe(false);
-    expect(started(call("2026-10"))).toBe(false);
-    expect(blockedOf(call("2026-10"))[0]?.why).toMatch(/not released for/);
+    expect(started(call(later))).toBe(false);
+    expect(started(call(older))).toBe(false);
+    expect(blockedOf(call(older))[0]?.why)
+      .toMatch(/not released for/);
   });
   it("a trigger for another period than the facts' is blocked", () => {
-    const r = run([brief(PERIOD)], trig({ period: "2026-11" }));
+    const r = run([brief(PERIOD)], trig({ period: "2026-11-01-30d" }));
     expect(started(r)).toBe(false);
     expect(blockedOf(r)[0]?.why).toMatch(/not for this period/);
   });

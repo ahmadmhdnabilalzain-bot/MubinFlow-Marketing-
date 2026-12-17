@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/violet-arrowhead",
+ "family": "logos",
+ "slug": "violet-arrowhead",
+ "status": 200,
+ "data": {
+  "title": "Violet Arrowhead | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Violet Arrowhead"
+  ],
+  "description": "A rounded purple triangle points down like an arrowhead, clear and bold.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#6100b5"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Violet Arrowhead",
+  "tierSnippets": [
+   "n Colours #000000 #6100b5 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 12.903,
+  "hover": 7.349,
+  "click": 0.385,
+  "drag": 33.087,
+  "scroll": 0.8
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:51:04.726Z"
+}

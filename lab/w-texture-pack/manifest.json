@@ -1,0 +1,4570 @@
+{
+ "note": "Maps and zips are held outside git; sha256 here.",
+ "sizes": [
+  1024,
+  2048
+ ],
+ "count": 38,
+ "materials": [
+  {
+   "id": "aluminium-anodised-ink",
+   "name": "Anodised Aluminium",
+   "family": "metal",
+   "seed": -1900871218,
+   "tileM": 0.5,
+   "bump": 0.003,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "aluminium-anodised-ink/aluminium-anodised-ink-2k.zip",
+      "bytes": 15660384,
+      "sha256": "091fb5f3d7c516558c0123e1f4933b4ec791bfc3f0b28c6cffceada3cd1baa4a"
+     },
+     "maps": [
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_albedo_2k.png",
+       "bytes": 2202917,
+       "sha256": "0af45a0aa514f4275c257bbc42ce55a5089ed59ba6fc7d83a96e2950b00311e9"
+      },
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_normal_2k.png",
+       "bytes": 4192450,
+       "sha256": "a8537288351fd6855d5c2dda36684f2666c2bb0b09a94b619bc0298301f5fd17"
+      },
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_roughness_2k.png",
+       "bytes": 1353494,
+       "sha256": "dc890bf4105fad87393841bb0096a9366e2d9ac8cf27c3d68072be0e7c750763"
+      },
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_metalness_2k.png",
+       "bytes": 8280,
+       "sha256": "6efbae4c94aaff9567bafe520d030c4db7e08663f1c91e697f014d3dbf5dc279"
+      },
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_ao_2k.png",
+       "bytes": 1180926,
+       "sha256": "46b73aeed0fe94f3fbcf995fc6237c0f83d23029f02f2dc652f5e44d6cc03e4b"
+      },
+      {
+       "path": "aluminium-anodised-ink/2k/aluminium-anodised-ink_height_2k.png",
+       "bytes": 6719890,
+       "sha256": "8d2cb8d1b88fc3b41440ab0144ed43f098fbaaedb7175308bc8228e01b7c723a"
+      }
+     ],
+     "seam": {
+      "albedo": 0.02,
+      "normal": 0.58,
+      "roughness": 0.03,
+      "metalness": 0,
+      "ao": 0.03,
+      "height": 0.03
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "aluminium-anodised-ink/aluminium-anodised-ink-1k.zip",
+      "bytes": 4854986,
+      "sha256": "b6db0d2f2e136a49540de1c7332314d0dd6dddc0f3917d8cfb2546725ca6d084"
+     },
+     "maps": [
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_albedo_1k.png",
+       "bytes": 785231,
+       "sha256": "d1304899e492bccb8a21bb96e3f872cad06023596683d29f98168d924be062b6"
+      },
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_normal_1k.png",
+       "bytes": 1323024,
+       "sha256": "e19ca32d6a91b2fa9e1fb5d86123ffadeebe83eff5a598c29f1c681b941be7e3"
+      },
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_roughness_1k.png",
+       "bytes": 518499,
+       "sha256": "49c2bc6ca4e86c85292356e28859a6e5fa20cfc19c37bf8471d35f9bdffe5b09"
+      },
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_metalness_1k.png",
+       "bytes": 3024,
+       "sha256": "e32c492c7b038b9a4dbd7a4149de82fbd274fff56ab5388e88061d6a59824038"
+      },
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_ao_1k.png",
+       "bytes": 436791,
+       "sha256": "698d288cc3e2e0b375ab21a99d8a5b9e8ac897dd1e29ca70dcad99f2ff8d6a43"
+      },
+      {
+       "path": "aluminium-anodised-ink/1k/aluminium-anodised-ink_height_1k.png",
+       "bytes": 1785989,
+       "sha256": "6d9a7891302bb28d63189b2cb340238de1841272a011e149f0c9c211c56b29be"
+      }
+     ],
+     "seam": {
+      "albedo": 0.14,
+      "normal": 0.92,
+      "roughness": 0.13,
+      "metalness": 0,
+      "ao": 0.13,
+      "height": 0.13
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "aluminium-anodised-ink.webp",
+     "bytes": 21522,
+     "sha256": "b7d8ec9af1476c14d701cca82a5743a689d72df64a4f08719626b9ec14e8b53e"
+    },
+    "loop": {
+     "name": "aluminium-anodised-ink.mp4",
+     "bytes": 36576,
+     "sha256": "a0e482abc636bb2632718c1c93044ae5bc4ac1cbe86d152826205ce275fb99e8"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "brass-brushed",
+   "name": "Brushed Brass",
+   "family": "metal",
+   "seed": -594891152,
+   "tileM": 0.6,
+   "bump": 0.004,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "brass-brushed/brass-brushed-2k.zip",
+      "bytes": 2266968,
+      "sha256": "0bf6f0ddc5afc8e4f0cf7f0a112075c91b5bae2575741902a9ebe800df4296ee"
+     },
+     "maps": [
+      {
+       "path": "brass-brushed/2k/brass-brushed_albedo_2k.png",
+       "bytes": 204937,
+       "sha256": "aef1a40a187973597c2e308e92b05fa00f961f25c8943661d57bbd3c19874bf2"
+      },
+      {
+       "path": "brass-brushed/2k/brass-brushed_normal_2k.png",
+       "bytes": 330301,
+       "sha256": "fcd1c84cfca7c32be2b0571586ee78fa2eb7af696953d9e5a0a808ab77ed0023"
+      },
+      {
+       "path": "brass-brushed/2k/brass-brushed_roughness_2k.png",
+       "bytes": 157856,
+       "sha256": "01f0d5cb3cde6cd59ed813eb3e5945d5b2fcfd9d36e49baebc9d8bf8c99b81cd"
+      },
+      {
+       "path": "brass-brushed/2k/brass-brushed_metalness_2k.png",
+       "bytes": 8280,
+       "sha256": "6efbae4c94aaff9567bafe520d030c4db7e08663f1c91e697f014d3dbf5dc279"
+      },
+      {
+       "path": "brass-brushed/2k/brass-brushed_ao_2k.png",
+       "bytes": 130582,
+       "sha256": "a073c6f42bf985b6b5fa0f245bab617f2149c13f104f840a3d6332536ce78ffd"
+      },
+      {
+       "path": "brass-brushed/2k/brass-brushed_height_2k.png",
+       "bytes": 1432849,
+       "sha256": "36a1259552a80b1c6e81726d3d56a023c18e92bb7e7aeb4774bb3ab3f35a1ddf"
+      }
+     ],
+     "seam": {
+      "albedo": 0.14,
+      "normal": 0.82,
+      "roughness": 0.14,
+      "metalness": 0,
+      "ao": 0.17,
+      "height": 0.14
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "brass-brushed/brass-brushed-1k.zip",
+      "bytes": 864524,
+      "sha256": "bbb0380b92678588c0ec7803ec8cd64ddad8cb698b797dff44ae4b1a6b2bedc5"
+     },
+     "maps": [
+      {
+       "path": "brass-brushed/1k/brass-brushed_albedo_1k.png",
+       "bytes": 82485,
+       "sha256": "5f2c31b8a91b3b8aae9b01a000e8f14f4b1f20716c4ae570665f92e5413a6e81"
+      },
+      {
+       "path": "brass-brushed/1k/brass-brushed_normal_1k.png",
+       "bytes": 111075,
+       "sha256": "7e82a108e83e97233cccbd1a1da7ac16ff288d836401de7c85ac2a4480436a6a"
+      },
+      {
+       "path": "brass-brushed/1k/brass-brushed_roughness_1k.png",
+       "bytes": 62250,
+       "sha256": "27c5129805738090ab0d400d0f095db8a4c8f790d4d250cba9fc72776fada654"
+      },
+      {
+       "path": "brass-brushed/1k/brass-brushed_metalness_1k.png",
+       "bytes": 3024,
+       "sha256": "e32c492c7b038b9a4dbd7a4149de82fbd274fff56ab5388e88061d6a59824038"
+      },
+      {
+       "path": "brass-brushed/1k/brass-brushed_ao_1k.png",
+       "bytes": 49855,
+       "sha256": "d45c1533f1e12f136f1d690d409b6ab56f9d03a7abfd686617bb089dd744dac2"
+      },
+      {
+       "path": "brass-brushed/1k/brass-brushed_height_1k.png",
+       "bytes": 553672,
+       "sha256": "bec1ff068d588bf3dbd5abaf1ec01b1c85088b3545243a0e330bd0738d5d65a6"
+      }
+     ],
+     "seam": {
+      "albedo": 0.62,
+      "normal": 0.37,
+      "roughness": 0.64,
+      "metalness": 0,
+      "ao": 0.67,
+      "height": 0.63
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "brass-brushed.webp",
+     "bytes": 16554,
+     "sha256": "8a128f183e5df99db0a82d3402c093e882472db670e8bf2d86d093c7128a4a92"
+    },
+    "loop": {
+     "name": "brass-brushed.mp4",
+     "bytes": 49106,
+     "sha256": "2846726dc7796a6932303a0e1902b6303777a9b794a43fe9dc54a5d4b5b500a6"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "carbon-fibre-twill",
+   "name": "Carbon Fibre Twill",
+   "family": "composite",
+   "seed": 575703931,
+   "tileM": 0.2,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "carbon-fibre-twill/carbon-fibre-twill-2k.zip",
+      "bytes": 2570181,
+      "sha256": "f53a6b9f29426a3b92637903c4810ed84cb8c60fa48c0d1048601a813df0753f"
+     },
+     "maps": [
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_albedo_2k.png",
+       "bytes": 1786856,
+       "sha256": "a41c0fed091468574c6f2b1b02eceef26d4b507cdec6847f5407c3b4a92bc378"
+      },
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_normal_2k.png",
+       "bytes": 260974,
+       "sha256": "aed11f7a69bcf64a4eb271c4cbbcd754b5b9a82952d998bb90cec5df3a66d2f9"
+      },
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_roughness_2k.png",
+       "bytes": 46508,
+       "sha256": "7f6f2ae947097e18295b94fcfefd5a5369d6139acbb9008922ec2a9d596d885e"
+      },
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_ao_2k.png",
+       "bytes": 322551,
+       "sha256": "83cc598a0b9be152a387d55824eaaa1159661f2eebf1685479158a86b9a0373e"
+      },
+      {
+       "path": "carbon-fibre-twill/2k/carbon-fibre-twill_height_2k.png",
+       "bytes": 142438,
+       "sha256": "b94f5914c5ac410456ec08d6bba16166384f97a0946e8953237321fba967fb22"
+      }
+     ],
+     "seam": {
+      "albedo": 0.17,
+      "normal": 0.33,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.12,
+      "height": 0.7
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "carbon-fibre-twill/carbon-fibre-twill-1k.zip",
+      "bytes": 1003188,
+      "sha256": "2e7ac3249debb1a9ccd54662bfa46b0794f2a350c0183fbfa68ddbd349c1fc7f"
+     },
+     "maps": [
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_albedo_1k.png",
+       "bytes": 568222,
+       "sha256": "4ab2e1360af6b8c5d01ae76e4bdad4d0cdf30db9963c377d3429f07e383a36b7"
+      },
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_normal_1k.png",
+       "bytes": 180373,
+       "sha256": "cabdd4c10f48d73556ea2e93ce15debf75137e50cf921fcb06ff961928e34160"
+      },
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_roughness_1k.png",
+       "bytes": 24059,
+       "sha256": "843626e711f0214da0466823dd3e114e6ce0f09ff36c13f1d2244d6049835a7b"
+      },
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_ao_1k.png",
+       "bytes": 148423,
+       "sha256": "b0d77798ee94e7e5447447158c6ce4d727d1318bf3924104626a83bc55a19798"
+      },
+      {
+       "path": "carbon-fibre-twill/1k/carbon-fibre-twill_height_1k.png",
+       "bytes": 76642,
+       "sha256": "98e01561737fc38a4e0301e959f5c6aa97b35d706c66b701dd8f68a7c9122ae3"
+      }
+     ],
+     "seam": {
+      "albedo": 0.43,
+      "normal": 0.67,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.24,
+      "height": 1.01
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "carbon-fibre-twill.webp",
+     "bytes": 36524,
+     "sha256": "0aeb89e529f0985ade796a2b6f039092db9883d77aee2691cdeca04483254c8a"
+    },
+    "loop": {
+     "name": "carbon-fibre-twill.mp4",
+     "bytes": 204031,
+     "sha256": "452ddade574dc1ac747a2bd35c86de9e4c31f34afdf6c7ac3bca706fbf2d6ef2"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "concrete-formwork",
+   "name": "Formwork Concrete",
+   "family": "concrete",
+   "seed": -1321784893,
+   "tileM": 2,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "concrete-formwork/concrete-formwork-2k.zip",
+      "bytes": 9888254,
+      "sha256": "b6aff0cbcab221aa581dafa7235cf24cb59291ee6ce8dccaece2fe7c34a2807e"
+     },
+     "maps": [
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_albedo_2k.png",
+       "bytes": 973493,
+       "sha256": "76047e953410928c1d7d5337f36536efff5bb5c80317bf1d7c9781f4e31b1592"
+      },
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_normal_2k.png",
+       "bytes": 2412193,
+       "sha256": "98a3ed0e0da6b1f699bef7e6aa6fc97d8bb4ca281c900ea4da95351166379458"
+      },
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_roughness_2k.png",
+       "bytes": 752297,
+       "sha256": "b3bc6aa73c2e3282b939fee0314ea23146331db427bdcba4a1859bb9c0f4eef0"
+      },
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_ao_2k.png",
+       "bytes": 447387,
+       "sha256": "6418db45fd96dd5f11826cac96283741f0dbcb945c3b3158e5f857030aa89661"
+      },
+      {
+       "path": "concrete-formwork/2k/concrete-formwork_height_2k.png",
+       "bytes": 5292058,
+       "sha256": "5e4a8f38048b102be554f1a388a3b02f13074acc634d647857d57f698ac261de"
+      }
+     ],
+     "seam": {
+      "albedo": 0.14,
+      "normal": 0.59,
+      "roughness": 0.72,
+      "metalness": 0,
+      "ao": 0.45,
+      "height": 0.47
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "concrete-formwork/concrete-formwork-1k.zip",
+      "bytes": 3194760,
+      "sha256": "0390eb76bb9f552246e99824ef64538aa4891700fd1dcac4166929a87257761a"
+     },
+     "maps": [
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_albedo_1k.png",
+       "bytes": 361518,
+       "sha256": "cf8f6ccc460c4351f796c938af66da3d44c1ebfdd515a0c31f4117769d7b9148"
+      },
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_normal_1k.png",
+       "bytes": 847353,
+       "sha256": "e4648c34ae0e32c71cf2550e31d4a30edc8c7fa9dff6e7718a91d4429d3ee7c2"
+      },
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_roughness_1k.png",
+       "bytes": 285440,
+       "sha256": "3ed698c1063b813c9bb11a3bd97d2e41676f43e9b8d5bb966fd2f4265a3d0fc0"
+      },
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_ao_1k.png",
+       "bytes": 173054,
+       "sha256": "3d3a055e1b59462f2ef24324dbb38dfbe17b445b6d5edb2647ec751854c0e8f8"
+      },
+      {
+       "path": "concrete-formwork/1k/concrete-formwork_height_1k.png",
+       "bytes": 1521954,
+       "sha256": "1487f146f324cc10ed600a354c96411190fedc790b17109339b834851b5a7209"
+      }
+     ],
+     "seam": {
+      "albedo": 0.29,
+      "normal": 1.01,
+      "roughness": 1.43,
+      "metalness": 0,
+      "ao": 0.89,
+      "height": 0.92
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "concrete-formwork.webp",
+     "bytes": 30992,
+     "sha256": "af97ae3484aab3667fcc89b4d0603f7c6ad6cbbd2605abd9c6307e69d2c50cea"
+    },
+    "loop": {
+     "name": "concrete-formwork.mp4",
+     "bytes": 138865,
+     "sha256": "d68c053830a11d2db872a07bbfb4a4d3701ce66de38410c58489a960cc2abbd7"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "copper-hammered",
+   "name": "Hammered Copper",
+   "family": "metal",
+   "seed": -824156796,
+   "tileM": 0.5,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "copper-hammered/copper-hammered-2k.zip",
+      "bytes": 8061947,
+      "sha256": "e37644b5b15b37652fe978cee850e9f808050eeee3296a7ce0e7380ac1c4c167"
+     },
+     "maps": [
+      {
+       "path": "copper-hammered/2k/copper-hammered_albedo_2k.png",
+       "bytes": 833644,
+       "sha256": "008845c1abc21cf36f3878f787e2abe3b2e827ba86ceac943f0b175cdf10696a"
+      },
+      {
+       "path": "copper-hammered/2k/copper-hammered_normal_2k.png",
+       "bytes": 1891755,
+       "sha256": "b742a10081cb2cd9c9f766ea99e19830133c052622f3deff57333fe64234aed7"
+      },
+      {
+       "path": "copper-hammered/2k/copper-hammered_roughness_2k.png",
+       "bytes": 266893,
+       "sha256": "73f088172de3b65f2e71e1dc406cf5ea88caeb266a58d91576d0ec3427213048"
+      },
+      {
+       "path": "copper-hammered/2k/copper-hammered_metalness_2k.png",
+       "bytes": 238589,
+       "sha256": "1a3e97755c49aaf0bfa1139e7cb0a4af78c596fb2f405707ee08c956ea94b56d"
+      },
+      {
+       "path": "copper-hammered/2k/copper-hammered_ao_2k.png",
+       "bytes": 420100,
+       "sha256": "b706ba48b70f01d8d9e9499d9eba4adda18fddad2bb139dfa1c108f2c5beb1a4"
+      },
+      {
+       "path": "copper-hammered/2k/copper-hammered_height_2k.png",
+       "bytes": 4408740,
+       "sha256": "2e0915739fb882ca9ad0f07eb2222a03ebe4df52b372bd602ac79770c4b100b2"
+      }
+     ],
+     "seam": {
+      "albedo": 0.1,
+      "normal": 1.67,
+      "roughness": 0.07,
+      "metalness": 0.2,
+      "ao": 0.57,
+      "height": 0.93
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "copper-hammered/copper-hammered-1k.zip",
+      "bytes": 2715712,
+      "sha256": "e71905ccebce08a1b64a729d28353946c4a77cd8b61af35dfd6f61fe93469db1"
+     },
+     "maps": [
+      {
+       "path": "copper-hammered/1k/copper-hammered_albedo_1k.png",
+       "bytes": 287570,
+       "sha256": "f6fc2f4c26be9a433b8f6198add043c8b91b4387c529b43ddb466a0e29839b11"
+      },
+      {
+       "path": "copper-hammered/1k/copper-hammered_normal_1k.png",
+       "bytes": 679491,
+       "sha256": "7d8a68e3fd36ac8fdabfe1d9ec10d344c17aceb71f126c838fd8b1451b24bbba"
+      },
+      {
+       "path": "copper-hammered/1k/copper-hammered_roughness_1k.png",
+       "bytes": 105380,
+       "sha256": "43a93a7e9f909a3b1de99b43212bc6781dc5de6f04cf926a0c7406a2135d00bb"
+      },
+      {
+       "path": "copper-hammered/1k/copper-hammered_metalness_1k.png",
+       "bytes": 92434,
+       "sha256": "828bac2e1f61582510edd92e89fbfbd4cde22ce179add1b25c84e0391f183a25"
+      },
+      {
+       "path": "copper-hammered/1k/copper-hammered_ao_1k.png",
+       "bytes": 169339,
+       "sha256": "401de045a74d86f567fbf6b0f44aa75451455a0768e013905a6805710543939c"
+      },
+      {
+       "path": "copper-hammered/1k/copper-hammered_height_1k.png",
+       "bytes": 1379273,
+       "sha256": "f8613c1ec6d2845d83519cb48780f128783227ccde53303fa282a0fae0b7ebc8"
+      }
+     ],
+     "seam": {
+      "albedo": 0.2,
+      "normal": 1.11,
+      "roughness": 0.16,
+      "metalness": 0.41,
+      "ao": 1.09,
+      "height": 1.04
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "copper-hammered.webp",
+     "bytes": 65686,
+     "sha256": "0890e6a4e5124b397d51f79228ac053f84732ee9da11d545af1d3699d0fcb815"
+    },
+    "loop": {
+     "name": "copper-hammered.mp4",
+     "bytes": 331138,
+     "sha256": "34d08e6261be7edeb66a4bf961acab9cc408f47611bad1b271301c5445194d4f"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "cork-granulated",
+   "name": "Natural Cork",
+   "family": "organic",
+   "seed": -1228006906,
+   "tileM": 0.4,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "cork-granulated/cork-granulated-2k.zip",
+      "bytes": 13952762,
+      "sha256": "ac35d853c9e3058de999ac7e02616c004415c65e69208c039492fcfe63aa7b04"
+     },
+     "maps": [
+      {
+       "path": "cork-granulated/2k/cork-granulated_albedo_2k.png",
+       "bytes": 1885887,
+       "sha256": "6c90655d539effa579fed282fc0ab262598ba80cec3881a3757eb3e4f65d1f38"
+      },
+      {
+       "path": "cork-granulated/2k/cork-granulated_normal_2k.png",
+       "bytes": 5543307,
+       "sha256": "946d3a8a841d241eadda443bf38d18c7f3c61d83b186ff708256b333ebd811a7"
+      },
+      {
+       "path": "cork-granulated/2k/cork-granulated_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "75381d230270186b243294ca38c7c9c1606b7304cf582e97531754b6b7e79a6d"
+      },
+      {
+       "path": "cork-granulated/2k/cork-granulated_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "cork-granulated/2k/cork-granulated_ao_2k.png",
+       "bytes": 760511,
+       "sha256": "eda1b4b39802ac8cb448f0062c8a89eb19c14169bd96390706e3471f6f702de0"
+      },
+      {
+       "path": "cork-granulated/2k/cork-granulated_height_2k.png",
+       "bytes": 5744012,
+       "sha256": "456723abe0bb3693a86ac45429b08f2309c2768f33c28ab8c3449095a04878c1"
+      }
+     ],
+     "seam": {
+      "albedo": 0.58,
+      "normal": 0.88,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 1.06,
+      "height": 0.85
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "cork-granulated/cork-granulated-1k.zip",
+      "bytes": 4698091,
+      "sha256": "e369cd7e5bc0aae90b4352fb85fcee4357d6e85082b218101a25d3f17d662a21"
+     },
+     "maps": [
+      {
+       "path": "cork-granulated/1k/cork-granulated_albedo_1k.png",
+       "bytes": 748499,
+       "sha256": "346fbee4ec6ed7f90b319ca3f36ec0357c0a35f2f1fa3af7f9aca4352236914c"
+      },
+      {
+       "path": "cork-granulated/1k/cork-granulated_normal_1k.png",
+       "bytes": 1995996,
+       "sha256": "fc8519810c35d01110e2874523082a53c1e8e4191306d575fa21f87510b25741"
+      },
+      {
+       "path": "cork-granulated/1k/cork-granulated_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "b84c341b9bb5cfbbe0b461a51c280469c45cf42851621364217f4646d5cb49a9"
+      },
+      {
+       "path": "cork-granulated/1k/cork-granulated_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "cork-granulated/1k/cork-granulated_ao_1k.png",
+       "bytes": 306497,
+       "sha256": "b50965062cd57901e16fa07efc011c4f5783c2eeaf07cb623247e2f4eb60d784"
+      },
+      {
+       "path": "cork-granulated/1k/cork-granulated_height_1k.png",
+       "bytes": 1638696,
+       "sha256": "3d2a2478a00ad1400585bc961fc76343f76af7d1a86c0175a92d7f0336ba0210"
+      }
+     ],
+     "seam": {
+      "albedo": 0.85,
+      "normal": 0.9,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.94,
+      "height": 0.85
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "cork-granulated.webp",
+     "bytes": 109598,
+     "sha256": "b4053a50f5185c4c0ccc5e7e8e079fe3d47c3198f8b65ace6f6d4f40a2e05a8d"
+    },
+    "loop": {
+     "name": "cork-granulated.mp4",
+     "bytes": 398026,
+     "sha256": "c7709d6a14dbb88dfa2a89b30b72c51d28bed838235b8536685b70307937d589"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "desert-sand-ripples",
+   "name": "Desert Sand Ripples",
+   "family": "sand",
+   "seed": 1472044625,
+   "tileM": 2,
+   "bump": 0.05,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "desert-sand-ripples/desert-sand-ripples-2k.zip",
+      "bytes": 16085797,
+      "sha256": "03e2afff3e04269993d160886c6703e67b8ed082b44decfec7f8fa4b074556bc"
+     },
+     "maps": [
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_albedo_2k.png",
+       "bytes": 1908984,
+       "sha256": "c35611e69d1c0f5bd449d0a3ca3b35ec0423145cd2ea81b4a915501c0c710ed7"
+      },
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_normal_2k.png",
+       "bytes": 7220209,
+       "sha256": "97ffe232905586e98e4725b1f5c8672f90fe5024953703ba5488b91e56d1fbbc"
+      },
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "8087a4774820de8e25c26f928ecc6255b7246c4635c1dfae4add7738cfb04f10"
+      },
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_ao_2k.png",
+       "bytes": 693076,
+       "sha256": "e67f689ffb5529027121779ae51f73e597aa84b82bf3d73649a874e2553d96e8"
+      },
+      {
+       "path": "desert-sand-ripples/2k/desert-sand-ripples_height_2k.png",
+       "bytes": 6244361,
+       "sha256": "418f6ea4d8c4f3bb7096873d5479346f9fea2bddbcc4e82eaf9c1df8321bbb12"
+      }
+     ],
+     "seam": {
+      "albedo": 0.65,
+      "normal": 0.67,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.98,
+      "height": 0.99
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "desert-sand-ripples/desert-sand-ripples-1k.zip",
+      "bytes": 4724003,
+      "sha256": "b28bff10b7db317e2711c818d28955728b6d8983ffa459d483ec5d2e7f61e60f"
+     },
+     "maps": [
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_albedo_1k.png",
+       "bytes": 670833,
+       "sha256": "f2a21a6610beacc6fcab0d9b1dfafe34fb611e844e7767074438accbc9364917"
+      },
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_normal_1k.png",
+       "bytes": 2105253,
+       "sha256": "b6449d02a6e41fa2fd40e765e6430155423c00ace36b81345a7544db9f535819"
+      },
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "d3761c6d24a91216d321fccd02149afc28b63fc727cc781d5354c4a72111df36"
+      },
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_ao_1k.png",
+       "bytes": 268591,
+       "sha256": "81da74c36c888009fb48787ca0f7046d2ae9272831f03776a764d34bf65ac07c"
+      },
+      {
+       "path": "desert-sand-ripples/1k/desert-sand-ripples_height_1k.png",
+       "bytes": 1670800,
+       "sha256": "ec502329e840a51b3f9ddc9642ef1bf276c5924a27cafbaa2225c74070fe2840"
+      }
+     ],
+     "seam": {
+      "albedo": 0.85,
+      "normal": 0.86,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 1.02,
+      "height": 0.99
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "desert-sand-ripples.webp",
+     "bytes": 117646,
+     "sha256": "318a3da336c1d542aaa8b9b2b439ca3ea80ba71e1d0f08028c70b805448f0c2d"
+    },
+    "loop": {
+     "name": "desert-sand-ripples.mp4",
+     "bytes": 388883,
+     "sha256": "ac3faa04b151e3423eee4717a1240b25a047f330cdcd2f213a16f0d4a6f5a68a"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "dune-crest-wind",
+   "name": "Dune Crest",
+   "family": "sand",
+   "seed": 930817159,
+   "tileM": 6,
+   "bump": 0.08,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "dune-crest-wind/dune-crest-wind-2k.zip",
+      "bytes": 12741230,
+      "sha256": "1c7cf1921deb5b21f4f0f0a2185356f08d2c2166943b2e374bff1a7eef600746"
+     },
+     "maps": [
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_albedo_2k.png",
+       "bytes": 1373888,
+       "sha256": "a265f86d8f552b0de958d4837c1eb544b4f52f7877989f2419e4b1269af9d35c"
+      },
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_normal_2k.png",
+       "bytes": 5552373,
+       "sha256": "a5ccbcd14c56d301e7402c3dd094ac2ca7d9e2f44aa11cf99a32f888c4a1f669"
+      },
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "bcf4d7145a6c16e2f3f7334fc776711a5c4ac4e5fa35693481b9b57a87f66d2b"
+      },
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_ao_2k.png",
+       "bytes": 469996,
+       "sha256": "cb263100bbed0631b61219ffe238773aa973518c1d781c5b376c2b58c8b7f01c"
+      },
+      {
+       "path": "dune-crest-wind/2k/dune-crest-wind_height_2k.png",
+       "bytes": 5325920,
+       "sha256": "437435788f3eca1702b151792532132cee7565d2ab6d7706aa6b27aacb38f3fc"
+      }
+     ],
+     "seam": {
+      "albedo": 0.13,
+      "normal": 0.57,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.17,
+      "height": 0.39
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "dune-crest-wind/dune-crest-wind-1k.zip",
+      "bytes": 3990422,
+      "sha256": "cea4fb0803a357364fc1b364e80732d4d7eb8b69a8c6f00234688dc52d31ea62"
+     },
+     "maps": [
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_albedo_1k.png",
+       "bytes": 492923,
+       "sha256": "626f7b301ccba63399b677f68859553a7cabf8e917675e131d87314d80e8b911"
+      },
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_normal_1k.png",
+       "bytes": 1796210,
+       "sha256": "dd33ae85e095b3a0fee8a75f39fc0bf77be9c16e19698b5e4b1307f7748a84c3"
+      },
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "c8468ebb024f07e270e5947ceb691d3c7c94aea07f00cf1a66cca5116e54a816"
+      },
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_ao_1k.png",
+       "bytes": 176819,
+       "sha256": "8f6d3ad8d1bf881aca33936b8b2d4c327401cde51efe7501e5661ab0151965f0"
+      },
+      {
+       "path": "dune-crest-wind/1k/dune-crest-wind_height_1k.png",
+       "bytes": 1516060,
+       "sha256": "49bc00967eeea5e1dd170dc15f0377a185c9a48b4eacb93f83bbff502d6a6dfb"
+      }
+     ],
+     "seam": {
+      "albedo": 0.2,
+      "normal": 0.84,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.33,
+      "height": 0.77
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "dune-crest-wind.webp",
+     "bytes": 74832,
+     "sha256": "a69689b8f5bbe4666cf42ca2d80d9f8e6625e7ba8215e879c78cb4574613b718"
+    },
+    "loop": {
+     "name": "dune-crest-wind.mp4",
+     "bytes": 216966,
+     "sha256": "3a4e3ffb6589f8d710b343068be4c7061d58e795093713e9ca9b146f05cb946b"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "fabric-canvas-ecru",
+   "name": "Ecru Canvas",
+   "family": "fabric",
+   "seed": -810604382,
+   "tileM": 0.3,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "fabric-canvas-ecru/fabric-canvas-ecru-2k.zip",
+      "bytes": 19923059,
+      "sha256": "c06e848919613387c453e9f12c728321603a4af4cca0ec922b2a373f2b6ed45d"
+     },
+     "maps": [
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_albedo_2k.png",
+       "bytes": 2843635,
+       "sha256": "3b6e4f5d0a67bc16c6351f3f2129afbeaf20cd42596aafbe7beb281ec6a368be"
+      },
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_normal_2k.png",
+       "bytes": 7694507,
+       "sha256": "0d7ae5bfd87ac4d8357d64e7bdb252dcd9b34d6d6de8231b495e389cef634f7a"
+      },
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_roughness_2k.png",
+       "bytes": 1095474,
+       "sha256": "c1ec4e302032d839f0b0c7cc18bd55b96afe488d17e53e6836d0a65b10ea1427"
+      },
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_ao_2k.png",
+       "bytes": 1080302,
+       "sha256": "2fd1d0f9fa4c8a48491e794258aa61a1606410d99111bc427231506128a3fecd"
+      },
+      {
+       "path": "fabric-canvas-ecru/2k/fabric-canvas-ecru_height_2k.png",
+       "bytes": 7198295,
+       "sha256": "2bd70af7639434b82c234e3d02828e6b20105378e2c996218344b9f5881fa432"
+      }
+     ],
+     "seam": {
+      "albedo": 1.08,
+      "normal": 1.07,
+      "roughness": 1.06,
+      "metalness": 0,
+      "ao": 0.79,
+      "height": 1.06
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "fabric-canvas-ecru/fabric-canvas-ecru-1k.zip",
+      "bytes": 6267903,
+      "sha256": "79a0a3ad88c8b0b30028d1a7652cc851b780580c214d25ec6c5cff52e86f20f9"
+     },
+     "maps": [
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_albedo_1k.png",
+       "bytes": 1084892,
+       "sha256": "8784318c3f2115f4af0485702fc64df71743fd10ff8a0223147aab15493a4815"
+      },
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_normal_1k.png",
+       "bytes": 2380132,
+       "sha256": "3d5d81845d9a2101004b28813e3443e27d2eda0790845ca6529e044f9284c6a6"
+      },
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_roughness_1k.png",
+       "bytes": 417986,
+       "sha256": "971367e80417de93d16020929303549165669c317bd6f3f71940d96a983ae747"
+      },
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_ao_1k.png",
+       "bytes": 466005,
+       "sha256": "8605163cc0ffe489274873a143d3af4c0b5ceece56d6321a81311443bca790a7"
+      },
+      {
+       "path": "fabric-canvas-ecru/1k/fabric-canvas-ecru_height_1k.png",
+       "bytes": 1913427,
+       "sha256": "cdc7f7dc5e59ce47f07f3d6143ef61a60184b3854d7dc3503f71742312311725"
+      }
+     ],
+     "seam": {
+      "albedo": 1.07,
+      "normal": 0.91,
+      "roughness": 1.37,
+      "metalness": 0,
+      "ao": 0.62,
+      "height": 1.11
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "fabric-canvas-ecru.webp",
+     "bytes": 182278,
+     "sha256": "59ae66648cadfe718db17efe6197ff2dd575a0931a91af818d5306e5f130242f"
+    },
+    "loop": {
+     "name": "fabric-canvas-ecru.mp4",
+     "bytes": 800331,
+     "sha256": "155faf02c702a5cda99ed616c9bd4c05d706af5ed1a6025ff8b67336ad7c71b5"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "fabric-linen-oat",
+   "name": "Oat Linen",
+   "family": "fabric",
+   "seed": 1212511893,
+   "tileM": 0.3,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "fabric-linen-oat/fabric-linen-oat-2k.zip",
+      "bytes": 19746163,
+      "sha256": "1876bd302640531e9264a17786fbac2da954d79a3b512af89b51fdc764c4ecd6"
+     },
+     "maps": [
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_albedo_2k.png",
+       "bytes": 2487539,
+       "sha256": "0881b84c68102a337a4b053397e5d1ed211d070e0bfc3947c2f5e9bf57f1673c"
+      },
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_normal_2k.png",
+       "bytes": 8184340,
+       "sha256": "082767c671d76acff56d9283ef5e57a3ae0497e6f6668277d40c394d8e3fee4f"
+      },
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_roughness_2k.png",
+       "bytes": 1086070,
+       "sha256": "931877f4ec5c5e1307dcff265cb2abead4173cb661a0ae7edb854df85238e6ae"
+      },
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_ao_2k.png",
+       "bytes": 997192,
+       "sha256": "5549e82b9592cd2afab9316eef9a222aede09cd30dd64b07f8979c586a60c437"
+      },
+      {
+       "path": "fabric-linen-oat/2k/fabric-linen-oat_height_2k.png",
+       "bytes": 6980234,
+       "sha256": "0a89ac4373511eb113159fd99c0a17afd27dfaff2460c12bad0059b2fafccf0b"
+      }
+     ],
+     "seam": {
+      "albedo": 0.55,
+      "normal": 0.84,
+      "roughness": 0.2,
+      "metalness": 0,
+      "ao": 0.84,
+      "height": 0.85
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "fabric-linen-oat/fabric-linen-oat-1k.zip",
+      "bytes": 5984618,
+      "sha256": "b01e71f6965e0bdb2bea88612a94580b8ef5aa5d7c750dd21ff0a85334ccd677"
+     },
+     "maps": [
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_albedo_1k.png",
+       "bytes": 917298,
+       "sha256": "925647049f7bd9e8c4a7d39b3d783acfd52fc8ea64f8c5fac8bb1732ea7e35a6"
+      },
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_normal_1k.png",
+       "bytes": 2350550,
+       "sha256": "f6b0c9f4fc54ed432dc2e529d045bb509bca81d50e99ee3cb4c820a1cd9df834"
+      },
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_roughness_1k.png",
+       "bytes": 415031,
+       "sha256": "c5ca7f2df349f1a1184f2a8fe615d9d4849c45f956c331e346beaa913ac9bf6a"
+      },
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_ao_1k.png",
+       "bytes": 430675,
+       "sha256": "8e294689f443360a0a1a704c5115a38a17c02b28ae6a19ba90173ad6c6be491e"
+      },
+      {
+       "path": "fabric-linen-oat/1k/fabric-linen-oat_height_1k.png",
+       "bytes": 1865661,
+       "sha256": "aadc8f46fd96b1de5459855647a4b46d6c6a82e113d97ad70ffa0c591ba7ff28"
+      }
+     ],
+     "seam": {
+      "albedo": 0.78,
+      "normal": 0.99,
+      "roughness": 0.34,
+      "metalness": 0,
+      "ao": 0.71,
+      "height": 0.89
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "fabric-linen-oat.webp",
+     "bytes": 147566,
+     "sha256": "0f7e718abc4fbb1c5372cbaa00f548159d59e4b127502f80cb581886581e7036"
+    },
+    "loop": {
+     "name": "fabric-linen-oat.mp4",
+     "bytes": 642076,
+     "sha256": "14bcf0713ddbb33a9a92e5ac2c803435504b8991fc9cc2da248da0f090b7aad7"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "fabric-twill-ink",
+   "name": "Ink Weave",
+   "family": "fabric",
+   "seed": -1832223623,
+   "tileM": 0.3,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "fabric-twill-ink/fabric-twill-ink-2k.zip",
+      "bytes": 18967145,
+      "sha256": "288bdc4796328fc336075399a6cb91295199bb137ef34d944a83566076f74c46"
+     },
+     "maps": [
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_albedo_2k.png",
+       "bytes": 1792555,
+       "sha256": "0fd6aa3111615ba84dd5d1f4a7c6620b5981529ac28f051801e3db0114f0a758"
+      },
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_normal_2k.png",
+       "bytes": 7912572,
+       "sha256": "1230225357a1c1230bf07d39b520fe0b35a85c0fe4520509acd267203507ef54"
+      },
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_roughness_2k.png",
+       "bytes": 1093967,
+       "sha256": "76c4651b8f643c0aa01a2f8eb1a6d9f1c0c23e61972c7c084ab8c04f6d1aa40b"
+      },
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_ao_2k.png",
+       "bytes": 1048805,
+       "sha256": "52bb028588b786d4c4b67806c638c03fd29ec32e1b6c68e715039974e7c348e7"
+      },
+      {
+       "path": "fabric-twill-ink/2k/fabric-twill-ink_height_2k.png",
+       "bytes": 7108453,
+       "sha256": "51da7548ef222cad357f15d226ffaad9bfb706d3096c64345eef6368cb888c68"
+      }
+     ],
+     "seam": {
+      "albedo": 0.3,
+      "normal": 1.15,
+      "roughness": 1.12,
+      "metalness": 0,
+      "ao": 0.74,
+      "height": 1.09
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "fabric-twill-ink/fabric-twill-ink-1k.zip",
+      "bytes": 5755854,
+      "sha256": "ec23e12a4cc684c48066a3ce30a0f1fe88ca0ca7ef5d7a907948908142fd54c2"
+     },
+     "maps": [
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_albedo_1k.png",
+       "bytes": 654324,
+       "sha256": "c72e1d55b9f2916d50223108366fac91f1b22bd2f217490fef03e905436d77b4"
+      },
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_normal_1k.png",
+       "bytes": 2340912,
+       "sha256": "5142ca8241e096ccb00a57c27297c609d15af43822ee59c64f1cbf9c28da9ca6"
+      },
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_roughness_1k.png",
+       "bytes": 416960,
+       "sha256": "7ac0353c5d359987079b66e7a079cb56786eb35ab59e6ef76526e136db4517a4"
+      },
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_ao_1k.png",
+       "bytes": 444680,
+       "sha256": "a727ae74d1d13bae003a31f10e82d52991104f7f58cb2282d68c38b6853bf690"
+      },
+      {
+       "path": "fabric-twill-ink/1k/fabric-twill-ink_height_1k.png",
+       "bytes": 1893568,
+       "sha256": "4f0577d0943d454e410ca64c6bb2dfb5bd23c2fe61682d7404107aafac564980"
+      }
+     ],
+     "seam": {
+      "albedo": 0.57,
+      "normal": 0.92,
+      "roughness": 1.42,
+      "metalness": 0,
+      "ao": 0.61,
+      "height": 1.12
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "fabric-twill-ink.webp",
+     "bytes": 108188,
+     "sha256": "a468058595dc4867668382d6b22f68d26d8c2a9d1e30924b32951c0d6db4245c"
+    },
+    "loop": {
+     "name": "fabric-twill-ink.mp4",
+     "bytes": 278801,
+     "sha256": "b88957057bc9a4d9db408d880ed57ce36022fbea3154299236ff8ee12ba4607c"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "fabric-velvet-ink",
+   "name": "Ink Velvet",
+   "family": "fabric",
+   "seed": 69285248,
+   "tileM": 0.4,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "fabric-velvet-ink/fabric-velvet-ink-2k.zip",
+      "bytes": 21572118,
+      "sha256": "10574f255a9201987f70e20c162f7825c7b534a7cdcb5fc095023fecbb2e93ce"
+     },
+     "maps": [
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_albedo_2k.png",
+       "bytes": 1965705,
+       "sha256": "a1b47c80c55e3a7daeeaa947874932cb95140a16d2f20066da7ee14eec9380b4"
+      },
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_normal_2k.png",
+       "bytes": 9797431,
+       "sha256": "f2b57926efb8f4c29082d5dc151f24958ca905f1bf8c96b5a12581672039e5c9"
+      },
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "318815e4cbb91976ccb29433d016a22b957bd23bd98226350f484a71b4014273"
+      },
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_ao_2k.png",
+       "bytes": 2554765,
+       "sha256": "64fce45a8834ea3ef51d313d7801cd888ed941e052ba6029b3d8588202cc3fc9"
+      },
+      {
+       "path": "fabric-velvet-ink/2k/fabric-velvet-ink_height_2k.png",
+       "bytes": 7235112,
+       "sha256": "1d57322b4715e833cac94075618a3cec13396b741411f4c06c673b5512aa94fa"
+      }
+     ],
+     "seam": {
+      "albedo": 0.02,
+      "normal": 0.77,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.05,
+      "height": 0.05
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "fabric-velvet-ink/fabric-velvet-ink-1k.zip",
+      "bytes": 5910806,
+      "sha256": "80f4add9dc8c4095018db77ff674298b5d489a48587cff0924f4e1440bec15ea"
+     },
+     "maps": [
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_albedo_1k.png",
+       "bytes": 665627,
+       "sha256": "6f5969e6bcac13b43110df162e30f92fcdbf4507813876eb97926c0b3eb016f3"
+      },
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_normal_1k.png",
+       "bytes": 2576921,
+       "sha256": "030eeb9fc52c68f168f859faaf0c1b9199db17bbec6d700937dac9c2e205f79a"
+      },
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "39164ac9d589dda728d515ae37315277578595ec53f5dee152265258c21101e6"
+      },
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_ao_1k.png",
+       "bytes": 768893,
+       "sha256": "7bad4d023e1a5ad744ea2bb1334bb0043de944496e85f5b2aa15d77c1d4d8587"
+      },
+      {
+       "path": "fabric-velvet-ink/1k/fabric-velvet-ink_height_1k.png",
+       "bytes": 1890899,
+       "sha256": "133b5e04245162f0d6b30df563118db8db59aaaed82bf2f14a17155272dac02c"
+      }
+     ],
+     "seam": {
+      "albedo": 0.15,
+      "normal": 0.9,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.25,
+      "height": 0.25
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "fabric-velvet-ink.webp",
+     "bytes": 58656,
+     "sha256": "2470de3477a16136967e5c4c0b5f55917fde614349a4a684537462d5c92464e0"
+    },
+    "loop": {
+     "name": "fabric-velvet-ink.mp4",
+     "bytes": 103208,
+     "sha256": "b1fc81e02792c20e09d95aef4a2a320fda6e057e2c8e577ebf3bc6e2e09cc414"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "glass-fluted",
+   "name": "Fluted Glass",
+   "family": "glass",
+   "seed": -1810784782,
+   "tileM": 0.5,
+   "bump": 0.05,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "glass-fluted/glass-fluted-2k.zip",
+      "bytes": 313912,
+      "sha256": "52a8e14cf1d0e255af86f2d3fc50f9e89d77b5efeba5a1b89a0764751ee923c6"
+     },
+     "maps": [
+      {
+       "path": "glass-fluted/2k/glass-fluted_albedo_2k.png",
+       "bytes": 123635,
+       "sha256": "a83e6a3253689ad24ff079c703023a27357149472fafd078b67a8a8b8e7114df"
+      },
+      {
+       "path": "glass-fluted/2k/glass-fluted_normal_2k.png",
+       "bytes": 74659,
+       "sha256": "f37b6ae919e26ebe9369114121bb682041199ad5f26dc0e7278e4c5fe0970b04"
+      },
+      {
+       "path": "glass-fluted/2k/glass-fluted_roughness_2k.png",
+       "bytes": 28120,
+       "sha256": "9954515718ca5742e0a7b99b4f1105d19d67aaa57d59662cbc64f1b8cbe91986"
+      },
+      {
+       "path": "glass-fluted/2k/glass-fluted_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "glass-fluted/2k/glass-fluted_ao_2k.png",
+       "bytes": 27619,
+       "sha256": "b7e6d19a729bbcbc286a423f7ac03512cd765970b9af1f1da29e588fcad16127"
+      },
+      {
+       "path": "glass-fluted/2k/glass-fluted_height_2k.png",
+       "bytes": 49194,
+       "sha256": "f9d72c5f889135566ba12818cd535502870c526f01385c869961dba6ec9ff39f"
+      }
+     ],
+     "seam": {
+      "albedo": 0.33,
+      "normal": 1.07,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0,
+      "height": 1
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "glass-fluted/glass-fluted-1k.zip",
+      "bytes": 77556,
+      "sha256": "a864c81aa4899f1d2e0eb27caf636a23c23cc1e3118e2cba5924617beefc74b6"
+     },
+     "maps": [
+      {
+       "path": "glass-fluted/1k/glass-fluted_albedo_1k.png",
+       "bytes": 28553,
+       "sha256": "4bc1f59518134475c05eae42a4ec91a8612e9439642b254150df316fb45e2917"
+      },
+      {
+       "path": "glass-fluted/1k/glass-fluted_normal_1k.png",
+       "bytes": 18615,
+       "sha256": "7f11ef958bf13279fb2bbb295761362b08210559002ab6acb3af4b880060dea4"
+      },
+      {
+       "path": "glass-fluted/1k/glass-fluted_roughness_1k.png",
+       "bytes": 5556,
+       "sha256": "d2c08e89ebdd7379693e896eec88ebf9365b33cb44daedcaa5951ab3fc398841"
+      },
+      {
+       "path": "glass-fluted/1k/glass-fluted_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "glass-fluted/1k/glass-fluted_ao_1k.png",
+       "bytes": 6644,
+       "sha256": "a69a5b78a1a43cd8e3368376f695df3ee3db3617507d445dc225943ea05c9624"
+      },
+      {
+       "path": "glass-fluted/1k/glass-fluted_height_1k.png",
+       "bytes": 12888,
+       "sha256": "ac787e1277eeb93db2888d5de5b96ec618bcf13db284df21fc02d781b144953c"
+      }
+     ],
+     "seam": {
+      "albedo": 0.67,
+      "normal": 1.08,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0.98
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "glass-fluted.webp",
+     "bytes": 37238,
+     "sha256": "caa3e4ed8360d5e786c9521a0f8a638113466266392e2f3b8692c54e523ba62e"
+    },
+    "loop": {
+     "name": "glass-fluted.mp4",
+     "bytes": 218911,
+     "sha256": "973ea1dcde3ca96822a2d97a4e7baf2880a9d0b223337da72ffd54575371422c"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "glass-frosted",
+   "name": "Frosted Glass",
+   "family": "glass",
+   "seed": -1542239008,
+   "tileM": 0.5,
+   "bump": 0.004,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "glass-frosted/glass-frosted-2k.zip",
+      "bytes": 18346033,
+      "sha256": "4f094af01a572eb1559536edd4ec8fb271a2edce23c677f20958b7f9108ddf39"
+     },
+     "maps": [
+      {
+       "path": "glass-frosted/2k/glass-frosted_albedo_2k.png",
+       "bytes": 1822379,
+       "sha256": "46ecf0e33002410db36feddc3cf6309c9ca566a1757fe08785968dc7088c9df9"
+      },
+      {
+       "path": "glass-frosted/2k/glass-frosted_normal_2k.png",
+       "bytes": 6323846,
+       "sha256": "d05b68c4ea501ec3407591fe07e9ab9cb811d5031677ef70729a1a454b248bab"
+      },
+      {
+       "path": "glass-frosted/2k/glass-frosted_roughness_2k.png",
+       "bytes": 1700678,
+       "sha256": "1aaefd8be93611bc957da8359c94b41b25dd547b51fc01a33f883cb86621cd62"
+      },
+      {
+       "path": "glass-frosted/2k/glass-frosted_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "glass-frosted/2k/glass-frosted_ao_2k.png",
+       "bytes": 1445167,
+       "sha256": "629c79216b7a3ed0d29a7c5398f0a42680cd252c310deefcf943202dee2d764c"
+      },
+      {
+       "path": "glass-frosted/2k/glass-frosted_height_2k.png",
+       "bytes": 7043250,
+       "sha256": "d8b58d671b2ceee2f2f0e1c3704e37b53a824123d972b688b71365fc578a8ee8"
+      }
+     ],
+     "seam": {
+      "albedo": 0.01,
+      "normal": 0.61,
+      "roughness": 0.03,
+      "metalness": 0,
+      "ao": 0.04,
+      "height": 0.03
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "glass-frosted/glass-frosted-1k.zip",
+      "bytes": 5454826,
+      "sha256": "4b3e7b2fe4f58402389881c16b08e3f3309526b20a5f5a6872a3f83f8ed74dcb"
+     },
+     "maps": [
+      {
+       "path": "glass-frosted/1k/glass-frosted_albedo_1k.png",
+       "bytes": 648940,
+       "sha256": "31df7a93add197dd99d4cc6e0ff104720e91ade4fe921f28b08ce5b147886a31"
+      },
+      {
+       "path": "glass-frosted/1k/glass-frosted_normal_1k.png",
+       "bytes": 1823884,
+       "sha256": "321df7ccda22f2a60e2bda73c5182bc6a6d2495501f8af803e819059a3c5d5ae"
+      },
+      {
+       "path": "glass-frosted/1k/glass-frosted_roughness_1k.png",
+       "bytes": 620845,
+       "sha256": "ae82067f7de74b482223dc49c052fd75a8995dbf5280057c24a999f881497584"
+      },
+      {
+       "path": "glass-frosted/1k/glass-frosted_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "glass-frosted/1k/glass-frosted_ao_1k.png",
+       "bytes": 497780,
+       "sha256": "a191559019e33d901b627fb73dfb0d7345cd6c9fbb88fc306e623d3e89f39e60"
+      },
+      {
+       "path": "glass-frosted/1k/glass-frosted_height_1k.png",
+       "bytes": 1858049,
+       "sha256": "d26077ca5055403be48a71eeeba336cebfdd6c3d469712e53793cd2c20779e6e"
+      }
+     ],
+     "seam": {
+      "albedo": 0.1,
+      "normal": 0.92,
+      "roughness": 0.15,
+      "metalness": 0,
+      "ao": 0.16,
+      "height": 0.14
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "glass-frosted.webp",
+     "bytes": 40294,
+     "sha256": "d888a0226866463eb2fd779d9ac73910edf37ac8989179ef7099cc5d17d8aa14"
+    },
+    "loop": {
+     "name": "glass-frosted.mp4",
+     "bytes": 76761,
+     "sha256": "d218458343cdf88ec3ac656120de9563f1e3cafd1da818f5204010975185fbf9"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "granite-grey",
+   "name": "Polished Grey Granite",
+   "family": "stone",
+   "seed": 1767619102,
+   "tileM": 0.8,
+   "bump": 0.004,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "granite-grey/granite-grey-2k.zip",
+      "bytes": 5056151,
+      "sha256": "b1b85d48974ca6be118717a4dbda1522cc45b76c6bce52b3a0907802138ff7b0"
+     },
+     "maps": [
+      {
+       "path": "granite-grey/2k/granite-grey_albedo_2k.png",
+       "bytes": 743517,
+       "sha256": "f11be894073f3b1d671bf39332413a47a9713e19cd3d4e3fd5e68d34fe89d10d"
+      },
+      {
+       "path": "granite-grey/2k/granite-grey_normal_2k.png",
+       "bytes": 1230395,
+       "sha256": "bd1a98511bd6513405ba56f705841a6fdfebd355366eddda22c3c011914ede5c"
+      },
+      {
+       "path": "granite-grey/2k/granite-grey_roughness_2k.png",
+       "bytes": 984372,
+       "sha256": "6e68bbbee2ab077fe0816d6f03036d8ce0dc6560d2f26fc2e10ea3d4018e35fa"
+      },
+      {
+       "path": "granite-grey/2k/granite-grey_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "granite-grey/2k/granite-grey_ao_2k.png",
+       "bytes": 401471,
+       "sha256": "03a93ecd52c9012045f11b9b8fc4cee09e0d1bb2060ea8946fc6ab6598c2d199"
+      },
+      {
+       "path": "granite-grey/2k/granite-grey_height_2k.png",
+       "bytes": 1685707,
+       "sha256": "7e18652f7d7d87b997125a8919d06462190cecc467524d3e259268cd13f40b72"
+      }
+     ],
+     "seam": {
+      "albedo": 1.12,
+      "normal": 0.87,
+      "roughness": 1.08,
+      "metalness": 0,
+      "ao": 0.29,
+      "height": 0.28
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "granite-grey/granite-grey-1k.zip",
+      "bytes": 2662587,
+      "sha256": "83f081d2372c0cafb31f3bb0ed28f7c201b328359edc8e6108e59b4aed013259"
+     },
+     "maps": [
+      {
+       "path": "granite-grey/1k/granite-grey_albedo_1k.png",
+       "bytes": 527391,
+       "sha256": "0bc70bd78bb87d75dbe3f1f005716612e1af86dda14445589890ecc7c7b008ff"
+      },
+      {
+       "path": "granite-grey/1k/granite-grey_normal_1k.png",
+       "bytes": 650643,
+       "sha256": "e0bb29e81b231c5ec5ec2adc0777dc9618ca741562d86e4c0e1430871cabc2fd"
+      },
+      {
+       "path": "granite-grey/1k/granite-grey_roughness_1k.png",
+       "bytes": 403790,
+       "sha256": "5e455b42da9b0179db38ec546f52c4d0c3b8d2170700815904ba27159bc40e47"
+      },
+      {
+       "path": "granite-grey/1k/granite-grey_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "granite-grey/1k/granite-grey_ao_1k.png",
+       "bytes": 197783,
+       "sha256": "b7205777b43c8a27f8071c05e8ac2caec12367bf6447d0bcad2f7579dc07b5a9"
+      },
+      {
+       "path": "granite-grey/1k/granite-grey_height_1k.png",
+       "bytes": 877675,
+       "sha256": "a83f990c2d81958154167d3e249d7dd5aad01dd989d36d35ff6113b531618168"
+      }
+     ],
+     "seam": {
+      "albedo": 1.47,
+      "normal": 0.68,
+      "roughness": 1.2,
+      "metalness": 0,
+      "ao": 0.53,
+      "height": 0.56
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "granite-grey.webp",
+     "bytes": 96068,
+     "sha256": "66762c540c3a7ca872d72d57cf997d229ee567f4a8c670b6801e764df781b926"
+    },
+    "loop": {
+     "name": "granite-grey.mp4",
+     "bytes": 162815,
+     "sha256": "00da39dd818604c48afe060d6d0b4e65a78dafe62310d696d17786ce836cf299"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "jebel-rock-face",
+   "name": "Jebel Rock Face",
+   "family": "stone",
+   "seed": -2006717903,
+   "tileM": 2,
+   "bump": 0.07,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "jebel-rock-face/jebel-rock-face-2k.zip",
+      "bytes": 13611739,
+      "sha256": "f960ef1fc78593fb5ed7b9382e17287678f8759e8f6d94bf36c5fb92dd11765a"
+     },
+     "maps": [
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_albedo_2k.png",
+       "bytes": 1575014,
+       "sha256": "3d37569095701af6332255893df85b5e9402454e34583e7ff6886190ebe678b5"
+      },
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_normal_2k.png",
+       "bytes": 5167405,
+       "sha256": "e904f65c569360caa5b6c75c61551b5975bf29f7efe0c9e66aaf748c152f293b"
+      },
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_roughness_2k.png",
+       "bytes": 589021,
+       "sha256": "cfcf7712e7d66f509bf3de8ec90834d8a6c09e78aa2679ed1860f074d97ec94f"
+      },
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_ao_2k.png",
+       "bytes": 538185,
+       "sha256": "605df9de90527d4e1baf2b5cd0f896a2c119424f9fd696b93e7d2f1f3dd0f831"
+      },
+      {
+       "path": "jebel-rock-face/2k/jebel-rock-face_height_2k.png",
+       "bytes": 5731341,
+       "sha256": "eb5922556800a3dc7028fa94481455a270745130cd66521452ad1fd11eda1a54"
+      }
+     ],
+     "seam": {
+      "albedo": 0.44,
+      "normal": 0.93,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 1.03,
+      "height": 0.99
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "jebel-rock-face/jebel-rock-face-1k.zip",
+      "bytes": 4426848,
+      "sha256": "9389446f4487844ca7b76b95f9cde398dadbd3a209bdfa9035d115fdc45e7f54"
+     },
+     "maps": [
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_albedo_1k.png",
+       "bytes": 578782,
+       "sha256": "c22b89e45a71e5da815e0d44af517406a8a6f76528605de970047bd5e8361610"
+      },
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_normal_1k.png",
+       "bytes": 1761569,
+       "sha256": "4b8689a09b80807ed247c8e004377522458f038c9548387cf0de730c46e1b18e"
+      },
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_roughness_1k.png",
+       "bytes": 218138,
+       "sha256": "43bf564e7587a3d0f001e34116f7c053ddf278f5cae1e8521a4802ba964f1b13"
+      },
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_ao_1k.png",
+       "bytes": 223031,
+       "sha256": "45c1aae2baadb13a2e87606187b472abc3d000d63fc2874a080fc76066a135b1"
+      },
+      {
+       "path": "jebel-rock-face/1k/jebel-rock-face_height_1k.png",
+       "bytes": 1639940,
+       "sha256": "863d305df44ba7c945c3a4054b08d1e64c7907972f99be09f34ce3c1b0ce8842"
+      }
+     ],
+     "seam": {
+      "albedo": 0.77,
+      "normal": 0.91,
+      "roughness": 0.02,
+      "metalness": 0,
+      "ao": 1.11,
+      "height": 1.03
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "jebel-rock-face.webp",
+     "bytes": 75108,
+     "sha256": "d4e4e3c74410bf54735455c9c64eb58d60561440b1635abac40b36cc7c0f68fb"
+    },
+    "loop": {
+     "name": "jebel-rock-face.mp4",
+     "bytes": 291646,
+     "sha256": "343bb8fa17f5344b60757d52fe48fcb764429d530d6cef0ea531393d62713138"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "leather-ink-grain",
+   "name": "Ink Leather",
+   "family": "leather",
+   "seed": -1636813619,
+   "tileM": 0.3,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "leather-ink-grain/leather-ink-grain-2k.zip",
+      "bytes": 13479562,
+      "sha256": "d02c155c857b4e7ae8ccb6b90e66fdee4c6428d0aeaf9031e4bf8fe07cacd30d"
+     },
+     "maps": [
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_albedo_2k.png",
+       "bytes": 1388534,
+       "sha256": "ed3778306e4c0f7106941dcd53e03e4b80bc963a54ba9238f6136655b0d8f620"
+      },
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_normal_2k.png",
+       "bytes": 4904096,
+       "sha256": "615e0fa4b989df4c70d34d057baa331dfdcbd693f8e1c8894ce303a0287b14a8"
+      },
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_roughness_2k.png",
+       "bytes": 1149990,
+       "sha256": "dbd8a7dbb8f1fdffcd258e0411dddfa90f503b1c3c524ed1633cec29f8bba064"
+      },
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_ao_2k.png",
+       "bytes": 1672428,
+       "sha256": "a53092d1c2c99aac50b445cca80969b6d7e43c7b21b741f0acf0a7cdbcfb5ec5"
+      },
+      {
+       "path": "leather-ink-grain/2k/leather-ink-grain_height_2k.png",
+       "bytes": 4353692,
+       "sha256": "de7f24d632b6ac2a5fc86b1b89477bb8f9be67749cb7f96709ca670f7d820f1a"
+      }
+     ],
+     "seam": {
+      "albedo": 0.76,
+      "normal": 1.11,
+      "roughness": 1.08,
+      "metalness": 0,
+      "ao": 1.09,
+      "height": 1.08
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "leather-ink-grain/leather-ink-grain-1k.zip",
+      "bytes": 4646143,
+      "sha256": "3c17d91e573338ae7af57affb73d22a95e9219ea7c4114b82e9e8cf3932c8554"
+     },
+     "maps": [
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_albedo_1k.png",
+       "bytes": 505725,
+       "sha256": "fb2e34f5289b603afcf54c9a812c1535c9202d7c1e60dfc4463e3084f61e054c"
+      },
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_normal_1k.png",
+       "bytes": 1786538,
+       "sha256": "0d90ed879a23a1c9f81d919bc1c263577b378e79d4627e3281d7226fbdbc8661"
+      },
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_roughness_1k.png",
+       "bytes": 423310,
+       "sha256": "d1b01f95c6f95b38719d72d65784ad1d53f2ed1d6e91dde98d1bb4776fb8fa30"
+      },
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_ao_1k.png",
+       "bytes": 537941,
+       "sha256": "09dbecb03fb8eba5d0cc5b10c651d651a71ac7be29da666ef79397a391f90cc7"
+      },
+      {
+       "path": "leather-ink-grain/1k/leather-ink-grain_height_1k.png",
+       "bytes": 1387194,
+       "sha256": "20b6631094e3dcf22f5b44cdadf80ab78d1ee801567ba7708f9928c629d2a78e"
+      }
+     ],
+     "seam": {
+      "albedo": 1.19,
+      "normal": 1.12,
+      "roughness": 1.19,
+      "metalness": 0,
+      "ao": 1.21,
+      "height": 1.19
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "leather-ink-grain.webp",
+     "bytes": 120850,
+     "sha256": "56303674662a8db47ccc5f75f69bec60b9af8ae19b048d5b345ab72ce89a0336"
+    },
+    "loop": {
+     "name": "leather-ink-grain.mp4",
+     "bytes": 418944,
+     "sha256": "32c0a339933ed13ff0d3caccc66e5ef30418650c2843e743ce402bec27cfe855"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "leather-tan-grain",
+   "name": "Tan Leather",
+   "family": "leather",
+   "seed": 465954130,
+   "tileM": 0.3,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "leather-tan-grain/leather-tan-grain-2k.zip",
+      "bytes": 13997256,
+      "sha256": "6aece49455b2cdb2fe9f765404aaa99345acd2cf3b300b876fcfab83d49d6fa6"
+     },
+     "maps": [
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_albedo_2k.png",
+       "bytes": 1887891,
+       "sha256": "2861860acb2bd6801b213b2f231b00940e8ab8dfdca1aadb8f61c64dc1f88824"
+      },
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_normal_2k.png",
+       "bytes": 4917065,
+       "sha256": "9bd149e30f6883b48b93184cc6b821eb0e2cf765d4e119db7bb56f0d0269f0ff"
+      },
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_roughness_2k.png",
+       "bytes": 1149078,
+       "sha256": "e3e13893ed0303668e5408b84f05bb7046a73da3e38a9727ecc0c56ff38782aa"
+      },
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_ao_2k.png",
+       "bytes": 1678557,
+       "sha256": "a0ff0de12c7b65bd775444aa2cf4d660a0c7d225472e725c3e59ade797fc9480"
+      },
+      {
+       "path": "leather-tan-grain/2k/leather-tan-grain_height_2k.png",
+       "bytes": 4353850,
+       "sha256": "978337f9eb9e0a87ea3c550008a48269090c78019b895b3180f1f3916231a5a0"
+      }
+     ],
+     "seam": {
+      "albedo": 1.09,
+      "normal": 1.05,
+      "roughness": 1.09,
+      "metalness": 0,
+      "ao": 1.09,
+      "height": 1.08
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "leather-tan-grain/leather-tan-grain-1k.zip",
+      "bytes": 4819463,
+      "sha256": "f7d5afda9b6f8ec09f1a9ee60cd70acbd485ada3845af67824dbd62b21f1df5a"
+     },
+     "maps": [
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_albedo_1k.png",
+       "bytes": 676869,
+       "sha256": "760398351fc50bf4360f5882658f400641efcf94f0751cdb7be5377fe37304f4"
+      },
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_normal_1k.png",
+       "bytes": 1789445,
+       "sha256": "c18cf1909650e97390c1eb63b8b10fdb0872e8d60108549876aa281fe382377c"
+      },
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_roughness_1k.png",
+       "bytes": 422702,
+       "sha256": "2273ddedc4e779db4e43bee9bb310290ee21d0b3eda629abae8528f4d3721c9b"
+      },
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_ao_1k.png",
+       "bytes": 539672,
+       "sha256": "764404bdb5c1c90bff0456374f5cbde47a87f07b6f8e050406c223a531ea30a1"
+      },
+      {
+       "path": "leather-tan-grain/1k/leather-tan-grain_height_1k.png",
+       "bytes": 1385345,
+       "sha256": "15852cc84d97e47864abfda96c8bf0ae11e165a585a82654abaf82c4ea754597"
+      }
+     ],
+     "seam": {
+      "albedo": 1.21,
+      "normal": 1.14,
+      "roughness": 1.22,
+      "metalness": 0,
+      "ao": 1.23,
+      "height": 1.22
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "leather-tan-grain.webp",
+     "bytes": 169932,
+     "sha256": "310d9cee9eece73ba9f5fcc0b12f02b3c2e717735cd2f0fe50e58ba90cccb3b8"
+    },
+    "loop": {
+     "name": "leather-tan-grain.mp4",
+     "bytes": 768332,
+     "sha256": "d675bdcdb8c019806b164484a505b3c5e20b507518ac4575bbcbd564317b80bd"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "limestone-honed",
+   "name": "Honed Limestone",
+   "family": "stone",
+   "seed": 68297951,
+   "tileM": 1.2,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "limestone-honed/limestone-honed-2k.zip",
+      "bytes": 8980867,
+      "sha256": "ee250b6709c2af1eafa77c52796676b07e3a8a8ff052d4f207374a396711e307"
+     },
+     "maps": [
+      {
+       "path": "limestone-honed/2k/limestone-honed_albedo_2k.png",
+       "bytes": 1226777,
+       "sha256": "6534347c30a9dd118ce2c3ed14d22891644aee2028d7e69d454f871f1fa7de17"
+      },
+      {
+       "path": "limestone-honed/2k/limestone-honed_normal_2k.png",
+       "bytes": 2071527,
+       "sha256": "529e94c22907d145af85269c1b431d025647c93bfa8d536153e276ae7cced869"
+      },
+      {
+       "path": "limestone-honed/2k/limestone-honed_roughness_2k.png",
+       "bytes": 230949,
+       "sha256": "e6e86ba2d30cbac71c4e827f4b222389888a5b772c4a29c4504b2903cb9ce78e"
+      },
+      {
+       "path": "limestone-honed/2k/limestone-honed_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "limestone-honed/2k/limestone-honed_ao_2k.png",
+       "bytes": 360923,
+       "sha256": "a87bd1cf9241f25110f61ebae7d8225db8f81c5902d5213be3a4e6f4110f341a"
+      },
+      {
+       "path": "limestone-honed/2k/limestone-honed_height_2k.png",
+       "bytes": 5079910,
+       "sha256": "4c361d4e7a6adfa1a905bfdbf6c28a196cf93cb21657989a6eaab83dbd7d6085"
+      }
+     ],
+     "seam": {
+      "albedo": 0.26,
+      "normal": 1.21,
+      "roughness": 0.3,
+      "metalness": 0,
+      "ao": 1.63,
+      "height": 0.9
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "limestone-honed/limestone-honed-1k.zip",
+      "bytes": 3112307,
+      "sha256": "51bafd270be2126986083e81da18e677a78bfe11d794aedce369acbf2cc11469"
+     },
+     "maps": [
+      {
+       "path": "limestone-honed/1k/limestone-honed_albedo_1k.png",
+       "bytes": 469197,
+       "sha256": "ad3e3740b6dabde8ed3718f30f5f1d95c70012d3865ed94bb3f97ef26df54a5c"
+      },
+      {
+       "path": "limestone-honed/1k/limestone-honed_normal_1k.png",
+       "bytes": 848270,
+       "sha256": "1e7ad54ba83ac312975f7347f0ddc80575801c87d43ab25c8115b35ecf40459d"
+      },
+      {
+       "path": "limestone-honed/1k/limestone-honed_roughness_1k.png",
+       "bytes": 109238,
+       "sha256": "ea652126668b746ed71afc88ccf78eaf6190937d595a155d584f48fc77447782"
+      },
+      {
+       "path": "limestone-honed/1k/limestone-honed_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "limestone-honed/1k/limestone-honed_ao_1k.png",
+       "bytes": 164706,
+       "sha256": "9b7c2ef918b76e4b746650872d8f6ac9503edcbc60196ddaa169b49f07b30438"
+      },
+      {
+       "path": "limestone-honed/1k/limestone-honed_height_1k.png",
+       "bytes": 1515500,
+       "sha256": "ee92f67eebafb82fd3ac79aa61c46099d7635e2a5b36ed36b9af9d164482fd47"
+      }
+     ],
+     "seam": {
+      "albedo": 0.44,
+      "normal": 1.03,
+      "roughness": 0.5,
+      "metalness": 0,
+      "ao": 1.29,
+      "height": 0.94
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "limestone-honed.webp",
+     "bytes": 69320,
+     "sha256": "9e309e585b2980bf7024449a7ce1c82561749aa105b14d96b37d9e2e1bc6c5b9"
+    },
+    "loop": {
+     "name": "limestone-honed.mp4",
+     "bytes": 265055,
+     "sha256": "d288638fa145fa0c1580647077c0a5058383037ad3a7d3f42c9da80193ccb394"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "marble-nero-gold",
+   "name": "Black Marble, Gold Vein",
+   "family": "marble",
+   "seed": 1165514189,
+   "tileM": 1.2,
+   "bump": 0.003,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "marble-nero-gold/marble-nero-gold-2k.zip",
+      "bytes": 3519568,
+      "sha256": "2f26ba31adf3d24af9b0f10e2f35d18e576109194a5c3b32597aff5d91ce6106"
+     },
+     "maps": [
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_albedo_2k.png",
+       "bytes": 1383581,
+       "sha256": "1094d1c0ceec2ee4378887678988bb0333f8333ba775a0cd78fbc825edb350b3"
+      },
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_normal_2k.png",
+       "bytes": 380210,
+       "sha256": "6fcbe3a31941b3ca8e489d0dcb1289b01ba2280788563ca9405a4a7f88a253e5"
+      },
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_roughness_2k.png",
+       "bytes": 227506,
+       "sha256": "003e9459dde6951edb62973cd665a4e25774623f03539f78f860289d1570832e"
+      },
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_metalness_2k.png",
+       "bytes": 196729,
+       "sha256": "48f5b96b720323ecbafe431bc5ad740d24fdb970ed2f1ac100733a2abcc39ac0"
+      },
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_ao_2k.png",
+       "bytes": 104656,
+       "sha256": "91df3b51f8f415ce89f62f620068f37219e019ca478c0594cad3fdc96bb0f104"
+      },
+      {
+       "path": "marble-nero-gold/2k/marble-nero-gold_height_2k.png",
+       "bytes": 1224619,
+       "sha256": "a908d7e7c6370fb7f8580ad02e3e114803e57eb39baace6a99254e7d9873ad99"
+      }
+     ],
+     "seam": {
+      "albedo": 0.38,
+      "normal": 0.21,
+      "roughness": 0.1,
+      "metalness": 0.45,
+      "ao": 0.02,
+      "height": 0.02
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "marble-nero-gold/marble-nero-gold-1k.zip",
+      "bytes": 1303809,
+      "sha256": "51b3c0aa240b1170cbe677f072550f268a54843ae5088288e40f3c46d2eca079"
+     },
+     "maps": [
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_albedo_1k.png",
+       "bytes": 513026,
+       "sha256": "d7b49b62d8b1db2d995c3e0f17d61f5d54dcc6541672c8f13d3359bb22c8d17d"
+      },
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_normal_1k.png",
+       "bytes": 140942,
+       "sha256": "3f0e053f6f836b2ce1d943bb5c56224765ff7d393f5886d30e638038a6007184"
+      },
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_roughness_1k.png",
+       "bytes": 92591,
+       "sha256": "c9cb50b4a645928f50ede8348c8932bbcc744423f4c00365bb401a93d11bb208"
+      },
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_metalness_1k.png",
+       "bytes": 74496,
+       "sha256": "6477a0d76667ad6df348abbfc703243adcc6590e940763e19f8c260e145cde4e"
+      },
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_ao_1k.png",
+       "bytes": 44020,
+       "sha256": "b95a08b7e5709ffe37bcfa14ae044bbd57ef710812fb1ba08632cba5a9b823b0"
+      },
+      {
+       "path": "marble-nero-gold/1k/marble-nero-gold_height_1k.png",
+       "bytes": 436466,
+       "sha256": "8121fef0ffbdd79e2d1a294a9423a0c4402056a0619f02d969a96acbbe3696a5"
+      }
+     ],
+     "seam": {
+      "albedo": 0.77,
+      "normal": 0.21,
+      "roughness": 0.21,
+      "metalness": 0.81,
+      "ao": 0.03,
+      "height": 0.03
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "marble-nero-gold.webp",
+     "bytes": 47710,
+     "sha256": "d92a7888bbb5388bb7a4a0de1a0c24c31cfe4eb2279703beb013d761b715f54b"
+    },
+    "loop": {
+     "name": "marble-nero-gold.mp4",
+     "bytes": 129581,
+     "sha256": "bbb8c80996e58622aec16b313bf475871965ef00dd3c6346eb0d283ddc90872a"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "marble-white-veined",
+   "name": "White Veined Marble",
+   "family": "marble",
+   "seed": 368744979,
+   "tileM": 1.2,
+   "bump": 0.003,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "marble-white-veined/marble-white-veined-2k.zip",
+      "bytes": 2252751,
+      "sha256": "644d202e1692d98945c519177c154b5f5e3e6c0839864fb449f6dd85a59d9646"
+     },
+     "maps": [
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_albedo_2k.png",
+       "bytes": 959663,
+       "sha256": "355b3fee4e48b757130af1ecdf41b7164ee8b6f6f0fd238ebccb1b7ed21ac1ad"
+      },
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_normal_2k.png",
+       "bytes": 179687,
+       "sha256": "0108fa04176f09f61004049a0f0979d285e4205f34211051b2052045d3f81077"
+      },
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_roughness_2k.png",
+       "bytes": 240796,
+       "sha256": "ba7fbd446c25f968c00566f7156a6e45efe92b0361db4e779a51142051d60fea"
+      },
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_ao_2k.png",
+       "bytes": 8280,
+       "sha256": "6efbae4c94aaff9567bafe520d030c4db7e08663f1c91e697f014d3dbf5dc279"
+      },
+      {
+       "path": "marble-white-veined/2k/marble-white-veined_height_2k.png",
+       "bytes": 853443,
+       "sha256": "ec6baed14413c1e272397b54e33e3fc8acb93576f047506e63020f5ad6cbdc90"
+      }
+     ],
+     "seam": {
+      "albedo": 0.1,
+      "normal": 0.24,
+      "roughness": 0.03,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "marble-white-veined/marble-white-veined-1k.zip",
+      "bytes": 811613,
+      "sha256": "0d3046077e6918d74a4f78fb55afe38f1d3d3b065f0f786835126b1750116c7a"
+     },
+     "maps": [
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_albedo_1k.png",
+       "bytes": 333217,
+       "sha256": "38f17fc42fe7a5a335db9faf5c6f15c69e01177a4dd76876ab237191f86dca1e"
+      },
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_normal_1k.png",
+       "bytes": 67646,
+       "sha256": "e0f8b30e72f944f36a506cec6836c2606f3baa61aeefa309541fcc32b77563bb"
+      },
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_roughness_1k.png",
+       "bytes": 97025,
+       "sha256": "29ee064b0c807b41ca4f872e69748b39c0af78674012fea292572f39a01f4ec9"
+      },
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_ao_1k.png",
+       "bytes": 3024,
+       "sha256": "e32c492c7b038b9a4dbd7a4149de82fbd274fff56ab5388e88061d6a59824038"
+      },
+      {
+       "path": "marble-white-veined/1k/marble-white-veined_height_1k.png",
+       "bytes": 305205,
+       "sha256": "33e34a920e87e28c96730835f9153015537499bc03fb67f0d67930b36327793d"
+      }
+     ],
+     "seam": {
+      "albedo": 0.2,
+      "normal": 0.22,
+      "roughness": 0.06,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "marble-white-veined.webp",
+     "bytes": 15150,
+     "sha256": "779245c4ae658302be6d6a1cd4a451cdb4d382f774f1cbc77f22461bfbd0c3a2"
+    },
+    "loop": {
+     "name": "marble-white-veined.mp4",
+     "bytes": 55629,
+     "sha256": "50ebd7a424b6f3298051d3ef5fa1cad9ffb42fa528f2e619a04a8e9ebf00dab7"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "mashrabiya-brass-screen",
+   "name": "Mashrabiya Screen",
+   "family": "metal",
+   "seed": 361836048,
+   "tileM": 0.8,
+   "bump": 0.05,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "mashrabiya-brass-screen/mashrabiya-brass-screen-2k.zip",
+      "bytes": 4010141,
+      "sha256": "64cf0d0e371d3deeeadc2051cdfa29fe375830c5b603cb10b58b3cf3cc4520ba"
+     },
+     "maps": [
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_albedo_2k.png",
+       "bytes": 608504,
+       "sha256": "748fa6ffb8f842f513329a1bfaba1b50f1eab2b00369d963c2ff121bf975d863"
+      },
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_normal_2k.png",
+       "bytes": 1347002,
+       "sha256": "6ee56f61a41a603e5a7e9492048e5c3ff8b3d8b78147b56cafa041ab3fda5475"
+      },
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_roughness_2k.png",
+       "bytes": 273815,
+       "sha256": "953236742688b236b2d1f4f9f87082fe1332cc237a3ee495ffc6d06544a4beb5"
+      },
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_metalness_2k.png",
+       "bytes": 61863,
+       "sha256": "1063b395cb73bb80182e4f256ed9133de65eae4426bd571d4c78b37e87248103"
+      },
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_ao_2k.png",
+       "bytes": 344886,
+       "sha256": "c35974ab41a86bda579634b4c3ea3dcae825bcfe4fbe2bf167cece6b1d1eb039"
+      },
+      {
+       "path": "mashrabiya-brass-screen/2k/mashrabiya-brass-screen_height_2k.png",
+       "bytes": 1371586,
+       "sha256": "ba17b29dcefdcfed9f28c05e05ec979f2915b05ba82b79bf39a4652f8530cf05"
+      }
+     ],
+     "seam": {
+      "albedo": 0.99,
+      "normal": 1.99,
+      "roughness": 0.87,
+      "metalness": 1.41,
+      "ao": 1.4,
+      "height": 1.28
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "mashrabiya-brass-screen/mashrabiya-brass-screen-1k.zip",
+      "bytes": 1477508,
+      "sha256": "c80a692236efe17d4df6798c318774a0481b66985993e6af701a02d87b4a3f75"
+     },
+     "maps": [
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_albedo_1k.png",
+       "bytes": 221152,
+       "sha256": "5d78b8de9fc48c69e54e1124e30ce804708bf6769ce2b85594a237897b12d6e0"
+      },
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_normal_1k.png",
+       "bytes": 489148,
+       "sha256": "dd10cefad4262dc516bcd08617d00adafe3cd4e06b2a694a12b2e6a597658bc4"
+      },
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_roughness_1k.png",
+       "bytes": 115361,
+       "sha256": "223454b0dd6f4a9314e4652a9f0521d9d025bd543df5295aa4e4286da3a081d4"
+      },
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_metalness_1k.png",
+       "bytes": 26624,
+       "sha256": "bc7ceb8b8a02011a943474aeeb041b6147b432508135f5e2ab8d5defc2eee4ac"
+      },
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_ao_1k.png",
+       "bytes": 140201,
+       "sha256": "7d4b4031a24a62cd969d19cb285a8c546edc53d3366f17c345a07962155dd4ab"
+      },
+      {
+       "path": "mashrabiya-brass-screen/1k/mashrabiya-brass-screen_height_1k.png",
+       "bytes": 482539,
+       "sha256": "1fa04c784c64e91de4bad45c2edaccdd3185783702eb4c923a48ee4d22a25d45"
+      }
+     ],
+     "seam": {
+      "albedo": 1.25,
+      "normal": 1.44,
+      "roughness": 1.61,
+      "metalness": 1.63,
+      "ao": 1.61,
+      "height": 1.63
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "mashrabiya-brass-screen.webp",
+     "bytes": 76956,
+     "sha256": "146d7f4781103512b6091e64d6bad102468181d445b38360a0715416f12b96bb"
+    },
+    "loop": {
+     "name": "mashrabiya-brass-screen.mp4",
+     "bytes": 335737,
+     "sha256": "eced99f2c9943a1c70dea9235178db62767370f32fd0f9b0daa5f02426bb6c3d"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "microcement-trowel",
+   "name": "Trowelled Microcement",
+   "family": "concrete",
+   "seed": -135856247,
+   "tileM": 2,
+   "bump": 0.006,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "microcement-trowel/microcement-trowel-2k.zip",
+      "bytes": 4411251,
+      "sha256": "dbcb39d090baa18ca76b294b518f5d903eed1d3750a276cfa4f18f6ccc946f5b"
+     },
+     "maps": [
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_albedo_2k.png",
+       "bytes": 415133,
+       "sha256": "6237d7d632b8109e7f5386817b32674cccc2ddaa44062566869c4fc2ba4bd2ca"
+      },
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_normal_2k.png",
+       "bytes": 285088,
+       "sha256": "c8ac334dba9f6bb7d350f92e1c4c5dc689c2de1f1ac51d6661276c0507e2494b"
+      },
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_roughness_2k.png",
+       "bytes": 263798,
+       "sha256": "aed701bd295f31880910753364d1b8375b3e2a8f542a88cdc60aa92ba8301c01"
+      },
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_ao_2k.png",
+       "bytes": 192506,
+       "sha256": "042ea084b7b13d5200d678bf55c62f4f7fed6317fa862c26f5e8b75b630608bb"
+      },
+      {
+       "path": "microcement-trowel/2k/microcement-trowel_height_2k.png",
+       "bytes": 3243878,
+       "sha256": "c8db39ea234bcbd1ab86fdcbfea43a2198234da3edc650168262837b2f087612"
+      }
+     ],
+     "seam": {
+      "albedo": 0.03,
+      "normal": 0.23,
+      "roughness": 0.05,
+      "metalness": 0,
+      "ao": 0.05,
+      "height": 0.02
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "microcement-trowel/microcement-trowel-1k.zip",
+      "bytes": 1704297,
+      "sha256": "3f0ff2d972f9119c514e5292f17d0cb509d53b096552ce7ff3130d9b5d88a2b6"
+     },
+     "maps": [
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_albedo_1k.png",
+       "bytes": 169665,
+       "sha256": "fe8d46d823508ce1be42d35c90b85e0156c08718c61d62ee6658f7692b1d35d2"
+      },
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_normal_1k.png",
+       "bytes": 110023,
+       "sha256": "b3aed83792362e1799fd5d6fbaa60676b3f618068d1d2fab9d99eb19e0171a65"
+      },
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_roughness_1k.png",
+       "bytes": 104928,
+       "sha256": "792f143456c8209b5b12f938f3b8e8764035b9a72d8cced4cdee57a5e988ab91"
+      },
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_ao_1k.png",
+       "bytes": 79729,
+       "sha256": "a8d0fcda42ee6092d25ba0bac4955777611e04908da2352196d1b85934f73865"
+      },
+      {
+       "path": "microcement-trowel/1k/microcement-trowel_height_1k.png",
+       "bytes": 1234489,
+       "sha256": "b9ea8b0dc66998430e99a2b4800714d1d262e0c99cd0dfdcb5ff65af1793b903"
+      }
+     ],
+     "seam": {
+      "albedo": 0.06,
+      "normal": 0.22,
+      "roughness": 0.11,
+      "metalness": 0,
+      "ao": 0.11,
+      "height": 0.04
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "microcement-trowel.webp",
+     "bytes": 5834,
+     "sha256": "73c9293fe8a26dd8e101dee10d8f01d9ebc6cf55ef228e487443407f750ece94"
+    },
+    "loop": {
+     "name": "microcement-trowel.mp4",
+     "bytes": 31003,
+     "sha256": "01a89b91574af9a13386b7f1e82d8edd153e1378be23889278f265be9be03fc0"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "plaster-lime-rough",
+   "name": "Rough Lime Plaster",
+   "family": "plaster",
+   "seed": 1637530537,
+   "tileM": 1.5,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "plaster-lime-rough/plaster-lime-rough-2k.zip",
+      "bytes": 14057163,
+      "sha256": "0dd61b0cc8766c61c6d8dc356f311afef9b4f48c2f6ee925eef9cc92373ff7cb"
+     },
+     "maps": [
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_albedo_2k.png",
+       "bytes": 1386632,
+       "sha256": "9f60f98bf7e9b5f60549686e5a2075dd5dd1e70ed7ebf9bf7140842ac10b973f"
+      },
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_normal_2k.png",
+       "bytes": 5339170,
+       "sha256": "04b76bff942f9576de7201b63853c5635ff8df7109f3895bdad2b5e554b99834"
+      },
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_roughness_2k.png",
+       "bytes": 834382,
+       "sha256": "bc5f8ba3ced1b40df6b7c653e68e0715d02317eef71a6c064bdb14183dc82976"
+      },
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_ao_2k.png",
+       "bytes": 628952,
+       "sha256": "ebf037d7ac6e0b3ffe92c3465cd50dd59fd96b1b23d5aa7d2f85c820e389c4be"
+      },
+      {
+       "path": "plaster-lime-rough/2k/plaster-lime-rough_height_2k.png",
+       "bytes": 5857168,
+       "sha256": "61a2ed49c28a8ff937bd42740badedf87a6e8fbecbf3e5a6b5546883533d0a27"
+      }
+     ],
+     "seam": {
+      "albedo": 0.11,
+      "normal": 0.57,
+      "roughness": 0.01,
+      "metalness": 0,
+      "ao": 0.26,
+      "height": 0.27
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "plaster-lime-rough/plaster-lime-rough-1k.zip",
+      "bytes": 4307486,
+      "sha256": "88f96c70884076cadc4b18a4705ecd8b5a9e9c2dbd4c317974982b3a07717b25"
+     },
+     "maps": [
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_albedo_1k.png",
+       "bytes": 476999,
+       "sha256": "2ee05126e0d39fb2dfac944df1de45f70d3786309c39068029d3f4d97bd3b956"
+      },
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_normal_1k.png",
+       "bytes": 1681632,
+       "sha256": "b09a8905c95439e47c0dc7d13c50c91f0ed725940aa42bcde8122760d5531224"
+      },
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_roughness_1k.png",
+       "bytes": 312864,
+       "sha256": "5355969ceeb7ccbbe22e4455e7bf82c2fac4e265f367d6fd81cb3b74c2e609af"
+      },
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_ao_1k.png",
+       "bytes": 241034,
+       "sha256": "e5b2d088b58d744ccfeb69a854a3199baa0907c7f7d9612ef908a2c204d951ff"
+      },
+      {
+       "path": "plaster-lime-rough/1k/plaster-lime-rough_height_1k.png",
+       "bytes": 1589483,
+       "sha256": "4053414a85a94c65fa5004a6027d5397c05e0537a3e2e061c5b7da90ea3c0fe1"
+      }
+     ],
+     "seam": {
+      "albedo": 0.23,
+      "normal": 0.8,
+      "roughness": 0.08,
+      "metalness": 0,
+      "ao": 0.54,
+      "height": 0.53
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "plaster-lime-rough.webp",
+     "bytes": 53274,
+     "sha256": "0afcc4b4fd3ea1bd0675db91c67f70a5990f61e3e23a72f4ed703f7069c50815"
+    },
+    "loop": {
+     "name": "plaster-lime-rough.mp4",
+     "bytes": 165867,
+     "sha256": "4cbf91ad01418a14bacb482b175b0ff9337b8404ce9b32138cc505b8a7fca3ba"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "plaster-tadelakt",
+   "name": "Polished Plaster",
+   "family": "plaster",
+   "seed": 1509124298,
+   "tileM": 2,
+   "bump": 0.004,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "plaster-tadelakt/plaster-tadelakt-2k.zip",
+      "bytes": 3292013,
+      "sha256": "0cea06ec96c1f831c0d3784b2d712e9da4c9dd1ea3c6391575af5f4b5743d807"
+     },
+     "maps": [
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_albedo_2k.png",
+       "bytes": 396482,
+       "sha256": "03adcc6ddaff9ac0bd2da13c4da940471edf800ee6e7e559734fc822195e9c3e"
+      },
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_normal_2k.png",
+       "bytes": 179107,
+       "sha256": "0dddb7352f5f35c9563f4e6f40229a9fb11fb9436cf02c82c12d2682100194c5"
+      },
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_roughness_2k.png",
+       "bytes": 251588,
+       "sha256": "c3d2ec7fbee6a4f35b85d12e58a81c263251a51e97d635523e9365967114579e"
+      },
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_ao_2k.png",
+       "bytes": 143676,
+       "sha256": "908b936e27c4063a36efca4555f9e66941a0b587b11c47b1090c8c4ee7af5e27"
+      },
+      {
+       "path": "plaster-tadelakt/2k/plaster-tadelakt_height_2k.png",
+       "bytes": 2310361,
+       "sha256": "56d8c72047aa8f0169601f11cefb5ac65fa5e378be6f323d59c88e4eaade1d2e"
+      }
+     ],
+     "seam": {
+      "albedo": 0.03,
+      "normal": 0.23,
+      "roughness": 0.05,
+      "metalness": 0,
+      "ao": 0.01,
+      "height": 0
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "plaster-tadelakt/plaster-tadelakt-1k.zip",
+      "bytes": 1332079,
+      "sha256": "bc34a39c2abe1c7065bd1314eab4319072d4e403441ef69f156e4d121e334b35"
+     },
+     "maps": [
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_albedo_1k.png",
+       "bytes": 164173,
+       "sha256": "263b6996139440c65b6d5e47de2fb3d484676d36d32c4ea95627d8df905cef80"
+      },
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_normal_1k.png",
+       "bytes": 63426,
+       "sha256": "a8a82e006df70d6cf07c48bfa2171a20027c7387da350b5862281e368532045e"
+      },
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_roughness_1k.png",
+       "bytes": 100078,
+       "sha256": "0d1bda9851f0ed6585bf9064a838f6e2af340d7a7bf79b1938057a78664965d3"
+      },
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_ao_1k.png",
+       "bytes": 58097,
+       "sha256": "0246ab2e8e72540f587fbd9759fd698361e147d94a6ce330c83679b5faebd9b6"
+      },
+      {
+       "path": "plaster-tadelakt/1k/plaster-tadelakt_height_1k.png",
+       "bytes": 940891,
+       "sha256": "023b292a0febb5b021bc1e58c90f765a739f51dad135a086465a7fe6605a17e7"
+      }
+     ],
+     "seam": {
+      "albedo": 0.06,
+      "normal": 0.23,
+      "roughness": 0.1,
+      "metalness": 0,
+      "ao": 0.02,
+      "height": 0
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "plaster-tadelakt.webp",
+     "bytes": 5918,
+     "sha256": "c255fd89983b6dd6507430f8e06a32130ac6e5f972946b3343030e2775b3694e"
+    },
+    "loop": {
+     "name": "plaster-tadelakt.mp4",
+     "bytes": 31428,
+     "sha256": "0fa8a79e49505e4a253e8609b112bdaa96003c3a7642cbcbcf91c727a1e69aa2"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "sandstone-strata",
+   "name": "Sandstone Strata",
+   "family": "stone",
+   "seed": 1340223543,
+   "tileM": 1.5,
+   "bump": 0.03,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "sandstone-strata/sandstone-strata-2k.zip",
+      "bytes": 14470475,
+      "sha256": "39efa36729f7aced936b71d474ddb20151025267bec8d39837737116d5090375"
+     },
+     "maps": [
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_albedo_2k.png",
+       "bytes": 1892324,
+       "sha256": "45811dc8eaf4c212702b4ad7db5347cab99e6cae35b91a0627fef87443f8932d"
+      },
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_normal_2k.png",
+       "bytes": 5951268,
+       "sha256": "50f572f94fa499bf53f199627eed6cef4f32f48ab4f057de444820dcd92433be"
+      },
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "2a7beef1e48360c5a3c3bb432b972593d2d63c14bffbec48fdd4a2a660995414"
+      },
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_ao_2k.png",
+       "bytes": 617662,
+       "sha256": "e2aa2c4539e17b2a75ebcba1353975ef8e9bc0c947bacc6b7579c9e756dc8356"
+      },
+      {
+       "path": "sandstone-strata/2k/sandstone-strata_height_2k.png",
+       "bytes": 5990145,
+       "sha256": "eef4ed9c90a065eb8e03c4b656d59de463fbb8ce7a65e42e26d55f46d368fc18"
+      }
+     ],
+     "seam": {
+      "albedo": 0.35,
+      "normal": 0.5,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.41,
+      "height": 0.58
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "sandstone-strata/sandstone-strata-1k.zip",
+      "bytes": 4407127,
+      "sha256": "88817cd0ed711bb326a7f346edef4bf90796634961764917c323851c952c73ad"
+     },
+     "maps": [
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_albedo_1k.png",
+       "bytes": 664469,
+       "sha256": "0821255fceca01f849c1428fb83c12aeda5a28d07ffe74a399b581a74cf6723f"
+      },
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_normal_1k.png",
+       "bytes": 1876295,
+       "sha256": "0aff86999ceb6fc3618c76532ce17a588f8c9ea6ecebcf747d74966f13bf8c3e"
+      },
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "4397b3b8f4d0ce2c144d57998d6620d959d64867d140d4e78677c453f7f9db87"
+      },
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_ao_1k.png",
+       "bytes": 236992,
+       "sha256": "a65f7c4972af7bc9cdc40a81955a2b2b736c215be842c193631b824260db9883"
+      },
+      {
+       "path": "sandstone-strata/1k/sandstone-strata_height_1k.png",
+       "bytes": 1620935,
+       "sha256": "add17235d2b3c9a2ad97133e115a8bccf11c49a364f619a615a5463031477c0c"
+      }
+     ],
+     "seam": {
+      "albedo": 0.62,
+      "normal": 0.77,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.77,
+      "height": 0.73
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "sandstone-strata.webp",
+     "bytes": 84342,
+     "sha256": "d6769eb55cc98ed6daba794f3c5098ceefd39e1b29efdac682959baeca4ec922"
+    },
+    "loop": {
+     "name": "sandstone-strata.mp4",
+     "bytes": 212439,
+     "sha256": "3d0cfbebbd98f4a4cc47013dd93a14bf8d9e89289f879044f00ceecab49d38ef"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "steel-brushed",
+   "name": "Brushed Steel",
+   "family": "metal",
+   "seed": 693877048,
+   "tileM": 0.6,
+   "bump": 0.004,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "steel-brushed/steel-brushed-2k.zip",
+      "bytes": 2273233,
+      "sha256": "4e6115c402e3b501089e19e7977f1021b7ef02f3b89a246b7dcd124f7f2128bc"
+     },
+     "maps": [
+      {
+       "path": "steel-brushed/2k/steel-brushed_albedo_2k.png",
+       "bytes": 205423,
+       "sha256": "e1629209de168ad4c3f2c5fb72dc31ee3b7af75c50874faa480801b5ce46ac21"
+      },
+      {
+       "path": "steel-brushed/2k/steel-brushed_normal_2k.png",
+       "bytes": 328687,
+       "sha256": "9b0ce19b54d5baa5f438a77c38ffab0462c3e5608171ca2765940eacd9f175fc"
+      },
+      {
+       "path": "steel-brushed/2k/steel-brushed_roughness_2k.png",
+       "bytes": 159351,
+       "sha256": "de0f24051955aa17fa758f84789671d8c600b03ae0eb43789b51e090536185fe"
+      },
+      {
+       "path": "steel-brushed/2k/steel-brushed_metalness_2k.png",
+       "bytes": 8280,
+       "sha256": "6efbae4c94aaff9567bafe520d030c4db7e08663f1c91e697f014d3dbf5dc279"
+      },
+      {
+       "path": "steel-brushed/2k/steel-brushed_ao_2k.png",
+       "bytes": 131264,
+       "sha256": "f8b6dece0bc75e18b4f2f9591e6a42427f22ad275da38ab8234086214bea7901"
+      },
+      {
+       "path": "steel-brushed/2k/steel-brushed_height_2k.png",
+       "bytes": 1438065,
+       "sha256": "d8b271f8c2b46aaa057110e014b5445bbc40e27b6a9dd4e136256faa9c1cdd6a"
+      }
+     ],
+     "seam": {
+      "albedo": 0.14,
+      "normal": 1.47,
+      "roughness": 0.12,
+      "metalness": 0,
+      "ao": 0.04,
+      "height": 0.12
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "steel-brushed/steel-brushed-1k.zip",
+      "bytes": 864800,
+      "sha256": "39af43bc744da834adbfff6a78984646691faae18f8548dc273b1f7dceaf7f93"
+     },
+     "maps": [
+      {
+       "path": "steel-brushed/1k/steel-brushed_albedo_1k.png",
+       "bytes": 80182,
+       "sha256": "222570997fcfef79e8a0257ff2afc0fe51278550791e9ebc2afde58c0a3d394f"
+      },
+      {
+       "path": "steel-brushed/1k/steel-brushed_normal_1k.png",
+       "bytes": 110939,
+       "sha256": "dee9106da6fd0bbe77d24744aa4929629ffbcc51977202bd64d8ae8296ddcabd"
+      },
+      {
+       "path": "steel-brushed/1k/steel-brushed_roughness_1k.png",
+       "bytes": 62654,
+       "sha256": "78b2dcb683dd6af311892b1408d0cfe8b7fbba54ce25ca47d03c7235283a9532"
+      },
+      {
+       "path": "steel-brushed/1k/steel-brushed_metalness_1k.png",
+       "bytes": 3024,
+       "sha256": "e32c492c7b038b9a4dbd7a4149de82fbd274fff56ab5388e88061d6a59824038"
+      },
+      {
+       "path": "steel-brushed/1k/steel-brushed_ao_1k.png",
+       "bytes": 50540,
+       "sha256": "bc2e47f233e3f4599e0c3e7deb79bc69b7db1780839a8d5d557cfc16174587dd"
+      },
+      {
+       "path": "steel-brushed/1k/steel-brushed_height_1k.png",
+       "bytes": 555297,
+       "sha256": "351631e1bedd4fb1db46d7bdcf721a3030b88930ca867d99075d45094fa3d693"
+      }
+     ],
+     "seam": {
+      "albedo": 0.59,
+      "normal": 1.24,
+      "roughness": 0.61,
+      "metalness": 0,
+      "ao": 0.2,
+      "height": 0.61
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "steel-brushed.webp",
+     "bytes": 14862,
+     "sha256": "f8e48aa9f44cac5db50ca397ce7accea9495dd0b364d2427ab5f68483e1696cc"
+    },
+    "loop": {
+     "name": "steel-brushed.mp4",
+     "bytes": 47216,
+     "sha256": "f8bd16f0b2819c315704a097ba2f47374bf4d881d748eb57f303ddae34b9dcdb"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "steel-tread-plate",
+   "name": "Tread Plate",
+   "family": "metal",
+   "seed": 1719860371,
+   "tileM": 0.5,
+   "bump": 0.04,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "steel-tread-plate/steel-tread-plate-2k.zip",
+      "bytes": 10199290,
+      "sha256": "02d8359c7e3759818176e39b59130e0a328b531d03b699125c5007757ac0ca1c"
+     },
+     "maps": [
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_albedo_2k.png",
+       "bytes": 582183,
+       "sha256": "c40dd0a675df036fa52c059d976d0ca91758700bdc6d72ebcb09255fb8ac8589"
+      },
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_normal_2k.png",
+       "bytes": 2989750,
+       "sha256": "09dcdfcf83e283939a8ccd5128b2117ebd6c239e552934336841322bd64793d2"
+      },
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_roughness_2k.png",
+       "bytes": 563485,
+       "sha256": "ba75cce65d97d2592b960f6c9ef4ab8eb77cd8743b0f74a2f602ff26ac7c4406"
+      },
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_metalness_2k.png",
+       "bytes": 8280,
+       "sha256": "6efbae4c94aaff9567bafe520d030c4db7e08663f1c91e697f014d3dbf5dc279"
+      },
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_ao_2k.png",
+       "bytes": 789703,
+       "sha256": "99760ac10df48ee379b33a58baf8924992708289241b7a84444951212f90bcb2"
+      },
+      {
+       "path": "steel-tread-plate/2k/steel-tread-plate_height_2k.png",
+       "bytes": 5263614,
+       "sha256": "e694c64374cdefe1e103761953de0d1a27d8c0e6254f252653f1a473a89df81a"
+      }
+     ],
+     "seam": {
+      "albedo": 1.07,
+      "normal": 1.15,
+      "roughness": 1.08,
+      "metalness": 0,
+      "ao": 1.27,
+      "height": 1.06
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "steel-tread-plate/steel-tread-plate-1k.zip",
+      "bytes": 3378061,
+      "sha256": "cbe66fe258f9557c34670ee5374303616b43707d1056b9139d84721002a9adbf"
+     },
+     "maps": [
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_albedo_1k.png",
+       "bytes": 246075,
+       "sha256": "e54b6c9055c27c393973bfbac8569c234f27f0f2b6a0dc4098d9281a16b58a7a"
+      },
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_normal_1k.png",
+       "bytes": 984871,
+       "sha256": "8baaeda8bd89f1123b9250f8abac3c13165100aec0f18b25ced4ea029d646d57"
+      },
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_roughness_1k.png",
+       "bytes": 224704,
+       "sha256": "90ed074b79e2108318682cb0a94bf845fb6b38112efa3abc8403107a513b54ed"
+      },
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_metalness_1k.png",
+       "bytes": 3024,
+       "sha256": "e32c492c7b038b9a4dbd7a4149de82fbd274fff56ab5388e88061d6a59824038"
+      },
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_ao_1k.png",
+       "bytes": 298418,
+       "sha256": "8ce240fc9eeceb7ffa83318732524a494dcd635c3823b6c90f7decde08b542b5"
+      },
+      {
+       "path": "steel-tread-plate/1k/steel-tread-plate_height_1k.png",
+       "bytes": 1618693,
+       "sha256": "0d1b06d2d904ca81adab8bda0fdd1838b44e400cd742f4b183b91fd675ba979d"
+      }
+     ],
+     "seam": {
+      "albedo": 1.22,
+      "normal": 1.02,
+      "roughness": 1.23,
+      "metalness": 0,
+      "ao": 1.16,
+      "height": 1.21
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "steel-tread-plate.webp",
+     "bytes": 58014,
+     "sha256": "e745615b9870fd5cdf911d2c978d97ad44b1b9aaf9136f1016af92f9db3c1bc4"
+    },
+    "loop": {
+     "name": "steel-tread-plate.mp4",
+     "bytes": 282284,
+     "sha256": "02190f0ab3fbfed4757774acd402ec1c8132199865f209d4d7d97489bf4c6542"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "terrazzo-ink",
+   "name": "Terrazzo, Ink Ground",
+   "family": "terrazzo",
+   "seed": -924694711,
+   "tileM": 1,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "terrazzo-ink/terrazzo-ink-2k.zip",
+      "bytes": 1354230,
+      "sha256": "a2416a982a7f154233d1bf71a0789d55ae8ab0bb3c4773f929a08104dee0818b"
+     },
+     "maps": [
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_albedo_2k.png",
+       "bytes": 248908,
+       "sha256": "2a182eefba9792cf8d8c91e149864dfe1ec1921f26614cb5d2f78eccd62e0223"
+      },
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_normal_2k.png",
+       "bytes": 340676,
+       "sha256": "46262baa130e1010ccc6783f1efbfe5da5e615ff102b2ec267b7562cfea2ab2a"
+      },
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_roughness_2k.png",
+       "bytes": 187823,
+       "sha256": "276e3917735eaebb722bd79df9030243feaa72cba34c6297262ac84791214b2e"
+      },
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_ao_2k.png",
+       "bytes": 409012,
+       "sha256": "62fcd588b3ebe4e57f69b502b196ed22d7371f96154ed2a38dbd78e2d59e5d93"
+      },
+      {
+       "path": "terrazzo-ink/2k/terrazzo-ink_height_2k.png",
+       "bytes": 157122,
+       "sha256": "a3a6dec0d1143956a8059cd2ac2325de9fdae2dca637ad64d432d3a6609bb464"
+      }
+     ],
+     "seam": {
+      "albedo": 1.05,
+      "normal": 1.36,
+      "roughness": 0.67,
+      "metalness": 0,
+      "ao": 0.36,
+      "height": 0.56
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "terrazzo-ink/terrazzo-ink-1k.zip",
+      "bytes": 945795,
+      "sha256": "8c5ff2efd00ccac39b67479745c8e50e7366510e318c27de9d777e800a172d84"
+     },
+     "maps": [
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_albedo_1k.png",
+       "bytes": 199078,
+       "sha256": "924b364dec5d8f654267521fb2c7df351cd1708b0944fc02edf775ce7bb5c278"
+      },
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_normal_1k.png",
+       "bytes": 351249,
+       "sha256": "b1e2f50839752bcc607ede3ed0958bf82c3c1abcc79d07d1ce7fbe80eada77ee"
+      },
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_roughness_1k.png",
+       "bytes": 111823,
+       "sha256": "236617597a838f091daf3206f6e3c14b9e12936269a81c1664c51ac53535c9ac"
+      },
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_ao_1k.png",
+       "bytes": 174410,
+       "sha256": "ebf147bfe05f33d83554d14f65138a82ae09b6e6ada8d89b0efa1346869eb56a"
+      },
+      {
+       "path": "terrazzo-ink/1k/terrazzo-ink_height_1k.png",
+       "bytes": 103931,
+       "sha256": "4b7c674bb378f31a38eaf845f3e9d8b2ca08f7814d0e8a30670598e16e0d12d9"
+      }
+     ],
+     "seam": {
+      "albedo": 1.35,
+      "normal": 1.16,
+      "roughness": 1.27,
+      "metalness": 0,
+      "ao": 0.8,
+      "height": 1.12
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "terrazzo-ink.webp",
+     "bytes": 126960,
+     "sha256": "fb129fb05cdadd78e8be65f13d1ddcaa3c4229985f01bab6be84ce92948f8535"
+    },
+    "loop": {
+     "name": "terrazzo-ink.mp4",
+     "bytes": 420403,
+     "sha256": "d27fbf3f5e3a41a5b01d00c29709a24dc87b256c5799337d0c82d9cd5bdd5f05"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "terrazzo-paper",
+   "name": "Terrazzo, Paper Ground",
+   "family": "terrazzo",
+   "seed": -766699986,
+   "tileM": 1,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "terrazzo-paper/terrazzo-paper-2k.zip",
+      "bytes": 1443574,
+      "sha256": "cbda42fc5f46a2dc7b61778fbe4c0f6e5dc6bea75df23284bb159312fb94cbf2"
+     },
+     "maps": [
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_albedo_2k.png",
+       "bytes": 363415,
+       "sha256": "9ae20732099d7e763fbdb2a0806893b7e98f6cd8c8006b4e76ee1cbcfc1fb394"
+      },
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_normal_2k.png",
+       "bytes": 309795,
+       "sha256": "cc2a79f3b178e5adc4fcfe1dbdc0740ffb76edaf011c4632294c0c2a5b3acd02"
+      },
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_roughness_2k.png",
+       "bytes": 206817,
+       "sha256": "4f9473c225c03e288a8df25647384dd6cdad98f92a59931c58ba7c12728c1e15"
+      },
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_ao_2k.png",
+       "bytes": 410690,
+       "sha256": "d064439befbf41f8cd793fc57339c5e76db0d62ca9e3b7bfd6173c43acfbfab2"
+      },
+      {
+       "path": "terrazzo-paper/2k/terrazzo-paper_height_2k.png",
+       "bytes": 142106,
+       "sha256": "2b94076055ad044cfe7c94d3457f2a4ad9844cb748f06f4852900b0537d9a2cd"
+      }
+     ],
+     "seam": {
+      "albedo": 1.45,
+      "normal": 1.16,
+      "roughness": 0.96,
+      "metalness": 0,
+      "ao": 0.44,
+      "height": 0.7
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "terrazzo-paper/terrazzo-paper-1k.zip",
+      "bytes": 973664,
+      "sha256": "f6df3cf01bd5afd7b7cd2281638a8a8be618761b8861d2738dffb3e03e8d1359"
+     },
+     "maps": [
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_albedo_1k.png",
+       "bytes": 257427,
+       "sha256": "b200b1945a29b42ff3780447f73470c745cacf47590180ff5fed3090d7fe7374"
+      },
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_normal_1k.png",
+       "bytes": 324612,
+       "sha256": "f885f9fd9da4143c4827e5eb6792f882a22a572a780b071054145fc3f7113f68"
+      },
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_roughness_1k.png",
+       "bytes": 121136,
+       "sha256": "9080622f5aab687a0dc6d0afef909d72edd9204be3af6fbc3533b3487e97fcc1"
+      },
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_ao_1k.png",
+       "bytes": 171252,
+       "sha256": "0677105bbec0617eb524beb58ac69e98815b2573391743335c1cd6b816d8e80c"
+      },
+      {
+       "path": "terrazzo-paper/1k/terrazzo-paper_height_1k.png",
+       "bytes": 93873,
+       "sha256": "b6788f0d454a669556bbf3a8be296708919e24588fbacf270b0cb27ac9716b09"
+      }
+     ],
+     "seam": {
+      "albedo": 1.43,
+      "normal": 1.05,
+      "roughness": 1.45,
+      "metalness": 0,
+      "ao": 1.01,
+      "height": 1.28
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "terrazzo-paper.webp",
+     "bytes": 102634,
+     "sha256": "678ec1923480dbbfc9a83347af240a658a176eabd7379444c026798700554b31"
+    },
+    "loop": {
+     "name": "terrazzo-paper.mp4",
+     "bytes": 339448,
+     "sha256": "cd63c7cde7dd49074569762bd4190e7942d37f109d64eaf4b15dbc0148640580"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "tile-ceramic-paper",
+   "name": "Ceramic Tile, Paper",
+   "family": "tile",
+   "seed": -771517702,
+   "tileM": 1.2,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "tile-ceramic-paper/tile-ceramic-paper-2k.zip",
+      "bytes": 1286762,
+      "sha256": "420d91d5a355bdfc7410a054b30f39a0982aeb959bdb26e3e931247b43af4786"
+     },
+     "maps": [
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_albedo_2k.png",
+       "bytes": 750771,
+       "sha256": "b86642a887232abd1782dc3f9f82556e86cccd50085bbd3b9c95f7549f7745c9"
+      },
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_normal_2k.png",
+       "bytes": 81021,
+       "sha256": "1f02711078574d2a3e4a84f7681794bf63e3534817afcc386512c815f7423035"
+      },
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_roughness_2k.png",
+       "bytes": 351485,
+       "sha256": "1431d8523c6dc1d5619b2eb3e9e44aefcf764249e7e557d4577a06906d377d60"
+      },
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_ao_2k.png",
+       "bytes": 38472,
+       "sha256": "5c5da680a2ea7376462d84936172ba77cf48c190111dfb43b473a9663feaafd9"
+      },
+      {
+       "path": "tile-ceramic-paper/2k/tile-ceramic-paper_height_2k.png",
+       "bytes": 54159,
+       "sha256": "7c02e5bcc00c02d212f1c3cc6883df85aeb928bd509b34eb97a677c96222b9fa"
+      }
+     ],
+     "seam": {
+      "albedo": 0.04,
+      "normal": 0,
+      "roughness": 0.1,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "tile-ceramic-paper/tile-ceramic-paper-1k.zip",
+      "bytes": 503279,
+      "sha256": "d0d87091d30f15a2815935a4836a0447a2538a9c09514f1b1d05b62c4ab3e6e0"
+     },
+     "maps": [
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_albedo_1k.png",
+       "bytes": 299750,
+       "sha256": "f68d76ebb0b9491967c4743512d448758b9077709157378d97d1161b91363c5a"
+      },
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_normal_1k.png",
+       "bytes": 27072,
+       "sha256": "60babe7c666bc4bdee99043714243e45a552497486edb26f47a9b4994d4ba354"
+      },
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_roughness_1k.png",
+       "bytes": 137740,
+       "sha256": "3f51446a98a442b96ffac7b820b42f4c67492415399076c8fba1f33c1faeebaf"
+      },
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_ao_1k.png",
+       "bytes": 12188,
+       "sha256": "31ed929596d766b034db288d4db1db65f528fc2b3bc36c5eb424e2b892bfb391"
+      },
+      {
+       "path": "tile-ceramic-paper/1k/tile-ceramic-paper_height_1k.png",
+       "bytes": 21060,
+       "sha256": "623ae4847612d34db0848d3ae624f412b2892b2c4c9b6d2fb3492fe6eff8a85b"
+      }
+     ],
+     "seam": {
+      "albedo": 0.08,
+      "normal": 0,
+      "roughness": 0.2,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "tile-ceramic-paper.webp",
+     "bytes": 19462,
+     "sha256": "ad62423889e4d5339dcae923cc319eee3c5130f51334f85ed93abb4cfafdd246"
+    },
+    "loop": {
+     "name": "tile-ceramic-paper.mp4",
+     "bytes": 145338,
+     "sha256": "4e99f9efd9e2164b8bbb96ec76ec1ef432b8912359e08a7702a64f16a54f6d4a"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "tile-hexagon-ink",
+   "name": "Hexagon Tile",
+   "family": "tile",
+   "seed": -554612523,
+   "tileM": 0.6,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "tile-hexagon-ink/tile-hexagon-ink-2k.zip",
+      "bytes": 2143847,
+      "sha256": "147c794ad69818a8130b72fc7eac27cf5d8e0c3b8e9ba4a43b2b21e1f40254db"
+     },
+     "maps": [
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_albedo_2k.png",
+       "bytes": 899764,
+       "sha256": "12ba9e761fb2a9b80bfbdb22ca99316f9572c282ac189f29402eea4fee2ca37f"
+      },
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_normal_2k.png",
+       "bytes": 272209,
+       "sha256": "328c25eb16731568d68a286fc096189aa27e527e3691d23ea3875942a35a475b"
+      },
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_roughness_2k.png",
+       "bytes": 507304,
+       "sha256": "6f3815a9a1fde0e257d723023feab19ef43904d1b25fe289ae130e6082030333"
+      },
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_ao_2k.png",
+       "bytes": 140465,
+       "sha256": "a55c9f3f6cc4daafb4b41d6429cf3a0ee65ffe22c787b10a34db42ed027cda6a"
+      },
+      {
+       "path": "tile-hexagon-ink/2k/tile-hexagon-ink_height_2k.png",
+       "bytes": 313313,
+       "sha256": "60d9a5c6a1a7fe1711ab7c00f0882602ff06b0e1e5f0020128ce5473f5ebe732"
+      }
+     ],
+     "seam": {
+      "albedo": 0.83,
+      "normal": 0.96,
+      "roughness": 1,
+      "metalness": 0,
+      "ao": 1,
+      "height": 0.99
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "tile-hexagon-ink/tile-hexagon-ink-1k.zip",
+      "bytes": 897464,
+      "sha256": "8119d1cd4b6621148bf3e373b507a4e6e9f92d9321fb802ff225ef8743b5aab3"
+     },
+     "maps": [
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_albedo_1k.png",
+       "bytes": 383287,
+       "sha256": "5f4a83b7a6aaab3684b140d4aafe3904766f75c3981bd0b09a4894ee904c68d5"
+      },
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_normal_1k.png",
+       "bytes": 116160,
+       "sha256": "dddef38adb0c3f0b5005a1c532a9e46cf6ad897f1b93ed9fa0a5836aa5c88d29"
+      },
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_roughness_1k.png",
+       "bytes": 209489,
+       "sha256": "053100062d905bbc518aab81de45d9217495dd7142d4aaa94582533e898a5dad"
+      },
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_ao_1k.png",
+       "bytes": 48173,
+       "sha256": "1d335ac20f3420bdc62989ee082da32c54af7c20da5ac5039468995a14f5b623"
+      },
+      {
+       "path": "tile-hexagon-ink/1k/tile-hexagon-ink_height_1k.png",
+       "bytes": 134949,
+       "sha256": "77f47baa3ae8d8f3f0dc661a006c9036045f6cca03dfd9658074c982ce4cdc85"
+      }
+     ],
+     "seam": {
+      "albedo": 1,
+      "normal": 0.97,
+      "roughness": 1,
+      "metalness": 0,
+      "ao": 1.01,
+      "height": 0.99
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "tile-hexagon-ink.webp",
+     "bytes": 97752,
+     "sha256": "5332da3785a524f1a476507c568dd923b0a82d128a3fd125e4538456437f8bcd"
+    },
+    "loop": {
+     "name": "tile-hexagon-ink.mp4",
+     "bytes": 480942,
+     "sha256": "7cf5689a66cb61921534416f93bea2007327514db9964df9873649a47e304a21"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "tile-mosaic-gold-ink",
+   "name": "Glass Mosaic",
+   "family": "tile",
+   "seed": -44765531,
+   "tileM": 0.4,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "tile-mosaic-gold-ink/tile-mosaic-gold-ink-2k.zip",
+      "bytes": 2485613,
+      "sha256": "55f054927a06cf7eb66adb8b7defcb6a20c98b14e06533700adb9a6774701063"
+     },
+     "maps": [
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_albedo_2k.png",
+       "bytes": 2004625,
+       "sha256": "d7ebf957c9436f82b0556e0ef815fe340a27245a239f271d420f0cf47ab3a0eb"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_normal_2k.png",
+       "bytes": 210619,
+       "sha256": "fb1e7664f0db9179da51e06d473d1414253439881083fc3f84641bee2f996f88"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_roughness_2k.png",
+       "bytes": 69070,
+       "sha256": "5a33c458d97810662fed64d7f9f29d34fec7a17c0d63bd281e44f318d3105241"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_ao_2k.png",
+       "bytes": 62632,
+       "sha256": "fd5f3fea2eb9d2c71d6448d4e75a7b15a92c2ebc288d1079c375ae19833495f1"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/2k/tile-mosaic-gold-ink_height_2k.png",
+       "bytes": 127757,
+       "sha256": "f79b456027427e95dc09caf538e249e1f439c99effb819d8335a8645b430907d"
+      }
+     ],
+     "seam": {
+      "albedo": 0.24,
+      "normal": 0.57,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0.4
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "tile-mosaic-gold-ink/tile-mosaic-gold-ink-1k.zip",
+      "bytes": 928934,
+      "sha256": "d5cb1aa399340400aea97d0d75569a43d0469cde7d5331d863cd97b9574f1311"
+     },
+     "maps": [
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_albedo_1k.png",
+       "bytes": 715901,
+       "sha256": "65a00778f93128f3c9ad870862dd014d6bb0e9080c24e6e3197a882b1b7b7160"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_normal_1k.png",
+       "bytes": 96456,
+       "sha256": "f9f4d9009eb4a9992ef0b9720a2cd41bbb0a126d9c4f7395cfcdd932220ffb17"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_roughness_1k.png",
+       "bytes": 38574,
+       "sha256": "b0d00cbcbb6a7327b761202dbeca69bd7fb30e24ed95413a9e0b659b725b1755"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_ao_1k.png",
+       "bytes": 19816,
+       "sha256": "e2073228f2b51719bc468706337017de0ecb503c6e08385f337fe560061c3b67"
+      },
+      {
+       "path": "tile-mosaic-gold-ink/1k/tile-mosaic-gold-ink_height_1k.png",
+       "bytes": 52663,
+       "sha256": "55c3da9319a5f69d31283de6dd2b5f144ece093fba8b616beacb13c047ffea36"
+      }
+     ],
+     "seam": {
+      "albedo": 0.47,
+      "normal": 1.03,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 0.03,
+      "height": 0.8
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "tile-mosaic-gold-ink.webp",
+     "bytes": 167980,
+     "sha256": "6df297a6c0e67a70449ea8c2ac05a639239af8fa5682bc89ab82c4de51f21bf1"
+    },
+    "loop": {
+     "name": "tile-mosaic-gold-ink.mp4",
+     "bytes": 735351,
+     "sha256": "bc4c6c0d4010ce97d12462dd72f631323a85c3f6645886fec52d1c7e20e04622"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "tile-zellige-blue",
+   "name": "Zellige Tile, Ink Blue",
+   "family": "tile",
+   "seed": -1238922636,
+   "tileM": 0.6,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "tile-zellige-blue/tile-zellige-blue-2k.zip",
+      "bytes": 1595629,
+      "sha256": "f3b6b23faf5bd51bdbdfabc565256c09653a077293ed4fa3c1de6874772adfbf"
+     },
+     "maps": [
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_albedo_2k.png",
+       "bytes": 975133,
+       "sha256": "6fdc4bba4afde878012c38da3bf5324d7518f483558449c77b4ca877614c8a1f"
+      },
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_normal_2k.png",
+       "bytes": 112910,
+       "sha256": "fde1ec04836be370af1ff701738e750c90be3600b9f79801f579504c404cfd3d"
+      },
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_roughness_2k.png",
+       "bytes": 347057,
+       "sha256": "ad4ca681de82cec8c0bdaeb234c4c4f69d1cfb733f022976773b9ca3d8aa7b3f"
+      },
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_ao_2k.png",
+       "bytes": 71224,
+       "sha256": "3f3eb2dc8d60ac7b16c60abb9e77b19baab8dc99f8d45729f73393e3d3c7baf3"
+      },
+      {
+       "path": "tile-zellige-blue/2k/tile-zellige-blue_height_2k.png",
+       "bytes": 78471,
+       "sha256": "5a9a5112c4417740c84745363e7e8d1624b7efa745d7d51076d7ec279d4c79f3"
+      }
+     ],
+     "seam": {
+      "albedo": 0.04,
+      "normal": 0,
+      "roughness": 0.09,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "tile-zellige-blue/tile-zellige-blue-1k.zip",
+      "bytes": 643450,
+      "sha256": "71c7733fffcc32e67906bd72405b8224a7b1ed736277e010eefe550d417fd955"
+     },
+     "maps": [
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_albedo_1k.png",
+       "bytes": 390833,
+       "sha256": "5a1184891fe20009ab014885c9f331d93ed769ffa27242dcc4a144ba10cba8ef"
+      },
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_normal_1k.png",
+       "bytes": 46815,
+       "sha256": "8cd2ab198a1ab8d00a45c98e4266100b56f7eba3a6b6e6d50baf6ec6bc958cc0"
+      },
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_roughness_1k.png",
+       "bytes": 138121,
+       "sha256": "c6cbc3ce78a7c4f0a173cb5a863e8284f10e70e38f81dc752324d79b19c666d2"
+      },
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_ao_1k.png",
+       "bytes": 25138,
+       "sha256": "2f35a5c295d668cc176baeec5f58619733e3870480194673d49a659801b823b3"
+      },
+      {
+       "path": "tile-zellige-blue/1k/tile-zellige-blue_height_1k.png",
+       "bytes": 37094,
+       "sha256": "6840110bb437fb84365b5d640f24faf9d7e47bb60c4125c31b2f89a86ece4149"
+      }
+     ],
+     "seam": {
+      "albedo": 0.08,
+      "normal": 0,
+      "roughness": 0.19,
+      "metalness": 0,
+      "ao": 0,
+      "height": 0
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "tile-zellige-blue.webp",
+     "bytes": 38052,
+     "sha256": "71f7396f43ec397afa54d5b1e447b892c535ef51fabf406541168d9cffc85bf3"
+    },
+    "loop": {
+     "name": "tile-zellige-blue.mp4",
+     "bytes": 204013,
+     "sha256": "a8b4188c22fd645e6554184dac2481401da2e40e5cc48f5f42aa4914574120a8"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "travertine-banded",
+   "name": "Banded Travertine",
+   "family": "stone",
+   "seed": -636037656,
+   "tileM": 1.2,
+   "bump": 0.02,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "travertine-banded/travertine-banded-2k.zip",
+      "bytes": 12260807,
+      "sha256": "a62d574b0bfcb59432160ab4391536f25fd718e30afa01b03a06e8ffbdd4a30f"
+     },
+     "maps": [
+      {
+       "path": "travertine-banded/2k/travertine-banded_albedo_2k.png",
+       "bytes": 1422070,
+       "sha256": "75a9647173e5417c3c6d7eff7e5b1ce3fb20440713803041e1e5134498517d01"
+      },
+      {
+       "path": "travertine-banded/2k/travertine-banded_normal_2k.png",
+       "bytes": 4037709,
+       "sha256": "8a7dfa62b05b20c16153a1b3287021bce51f30474bf955288f6ee787cfde3579"
+      },
+      {
+       "path": "travertine-banded/2k/travertine-banded_roughness_2k.png",
+       "bytes": 385308,
+       "sha256": "ccdf5300392aaca9cc8e4b8ebdbd03525177268377d826423e7d8cc7ef440760"
+      },
+      {
+       "path": "travertine-banded/2k/travertine-banded_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "travertine-banded/2k/travertine-banded_ao_2k.png",
+       "bytes": 424404,
+       "sha256": "894ceebdf94be085f93ad70638b0c5d91a3205097e0139c02386920c0f46b2bc"
+      },
+      {
+       "path": "travertine-banded/2k/travertine-banded_height_2k.png",
+       "bytes": 5980490,
+       "sha256": "21a134d1a4307d0f19037e013bdc6507912b3d9fae3f2104565b4e7638c825fc"
+      }
+     ],
+     "seam": {
+      "albedo": 0.46,
+      "normal": 0.78,
+      "roughness": 0.72,
+      "metalness": 0,
+      "ao": 0.74,
+      "height": 0.68
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "travertine-banded/travertine-banded-1k.zip",
+      "bytes": 3906249,
+      "sha256": "4b75ee761786a1f0f57618222f3e1c9f07dd000a985fbc8e54f3a1df1121b224"
+     },
+     "maps": [
+      {
+       "path": "travertine-banded/1k/travertine-banded_albedo_1k.png",
+       "bytes": 501971,
+       "sha256": "33516a8e68a455df66e36e39abc83f534f417e80b47621688029453b38c23960"
+      },
+      {
+       "path": "travertine-banded/1k/travertine-banded_normal_1k.png",
+       "bytes": 1435926,
+       "sha256": "c3f84da1100e0d61cce786c565470ec7ec029df2d2f827ff64cad34cc9a6e9b5"
+      },
+      {
+       "path": "travertine-banded/1k/travertine-banded_roughness_1k.png",
+       "bytes": 144426,
+       "sha256": "04a85e34bf71b279414eed40febd351452e3e10fd224b48d5c23ab8d7f9350aa"
+      },
+      {
+       "path": "travertine-banded/1k/travertine-banded_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "travertine-banded/1k/travertine-banded_ao_1k.png",
+       "bytes": 172525,
+       "sha256": "2e7f986e10b7928f8339d23b9dfccf93cff71f886a800169e31fabc761e778be"
+      },
+      {
+       "path": "travertine-banded/1k/travertine-banded_height_1k.png",
+       "bytes": 1645960,
+       "sha256": "0d49be52c04d42f7387b6fea5af38ab4967e261fa639b073e593f8e937ff6a03"
+      }
+     ],
+     "seam": {
+      "albedo": 0.62,
+      "normal": 0.83,
+      "roughness": 0.66,
+      "metalness": 0,
+      "ao": 0.78,
+      "height": 0.55
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "travertine-banded.webp",
+     "bytes": 87752,
+     "sha256": "9eb2b41e163f2088369eee3485a61c0799b9918080fd3fc5e70aaf12a2f8854b"
+    },
+    "loop": {
+     "name": "travertine-banded.mp4",
+     "bytes": 274087,
+     "sha256": "f19687d0251b440c03459e8974ce49ab75e454d3bf7b65d1937ffc98c0ab7b56"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "wood-date-palm-trunk",
+   "name": "Date Palm Trunk",
+   "family": "wood",
+   "seed": 1215355559,
+   "tileM": 1,
+   "bump": 0.06,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "wood-date-palm-trunk/wood-date-palm-trunk-2k.zip",
+      "bytes": 17395223,
+      "sha256": "b3ca6021d5ff2ca0bb6d96f1b152a268ab0b8f5fb7cc8bdea43ee52b6e6cb1eb"
+     },
+     "maps": [
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_albedo_2k.png",
+       "bytes": 1853429,
+       "sha256": "e19e6231644d3e48535063c57f6f0590f7b11c627d3f0bdb321584c9ebc54035"
+      },
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_normal_2k.png",
+       "bytes": 7916950,
+       "sha256": "aab4ee6b841bb35e80f042995c5eff5d096b6ee3f361022a35c8df60d3656812"
+      },
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_roughness_2k.png",
+       "bytes": 8281,
+       "sha256": "8152f7d610f1829327ab0a64a322cdff7f399dd1114078aaa6227a372d1d7b7b"
+      },
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_ao_2k.png",
+       "bytes": 899008,
+       "sha256": "fcaa638b1a6fc002ae7780ce25c0d27793079fe8993af0005c323fcbc29e74fa"
+      },
+      {
+       "path": "wood-date-palm-trunk/2k/wood-date-palm-trunk_height_2k.png",
+       "bytes": 6706640,
+       "sha256": "c9fa99b30ce2bafdd938680f7b2ba012f191659e8dbd140dc111fdae29889ec9"
+      }
+     ],
+     "seam": {
+      "albedo": 0.55,
+      "normal": 0.8,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 1.15,
+      "height": 1.27
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "wood-date-palm-trunk/wood-date-palm-trunk-1k.zip",
+      "bytes": 5128750,
+      "sha256": "b5c7b6b95af6d8774314a36fa8d3461ef82ce9d132d277546fd197c110e0942d"
+     },
+     "maps": [
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_albedo_1k.png",
+       "bytes": 614042,
+       "sha256": "a88096a14b51c8f4180074c37778b3ce6bf6bf62b5e7e09075939ef8dc00ba7d"
+      },
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_normal_1k.png",
+       "bytes": 2372454,
+       "sha256": "76784e67e7d509fe2e77ae009b44547b0b0ded9cbf73174c031ad68fb6439e64"
+      },
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_roughness_1k.png",
+       "bytes": 3025,
+       "sha256": "a593a47d3c3b804390ae6ea1dd2a817701c439691d063ced36913bfc19fb0b5a"
+      },
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_ao_1k.png",
+       "bytes": 349248,
+       "sha256": "74be58eb1a0ac7b0a2f5607e70165dad25a5020e45cbbd07c962a4af56269244"
+      },
+      {
+       "path": "wood-date-palm-trunk/1k/wood-date-palm-trunk_height_1k.png",
+       "bytes": 1784454,
+       "sha256": "a9f56f390dbdb728cfa0e71f4be13738c901d23f6b174b491e67c74dc3920005"
+      }
+     ],
+     "seam": {
+      "albedo": 1.01,
+      "normal": 1,
+      "roughness": 0,
+      "metalness": 0,
+      "ao": 1.28,
+      "height": 1.44
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "wood-date-palm-trunk.webp",
+     "bytes": 72660,
+     "sha256": "d3a5abced6f73286cd27a62be5603853487c486e7a1f5965dc4ee2e2c3dbf613"
+    },
+    "loop": {
+     "name": "wood-date-palm-trunk.mp4",
+     "bytes": 303472,
+     "sha256": "81ab68f0c36e74234e0b536b1e0d571bb761f91fecdb740e06f7c78cc4bcd382"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "wood-oak-planks",
+   "name": "Oak Planks",
+   "family": "wood",
+   "seed": -123542386,
+   "tileM": 1.2,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "wood-oak-planks/wood-oak-planks-2k.zip",
+      "bytes": 3951193,
+      "sha256": "77a9093ab071518157e65e7311df2ba1407d6e5610c0ea6272c71ce755142ca1"
+     },
+     "maps": [
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_albedo_2k.png",
+       "bytes": 922442,
+       "sha256": "f6cd6154503c554f33d6a3dddebb40911db842647c686c43145f87c2c859056d"
+      },
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_normal_2k.png",
+       "bytes": 725405,
+       "sha256": "abe9a26c55ac1972a5213d8efb91b3064ec4da96c3381f7930233c553257dd32"
+      },
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_roughness_2k.png",
+       "bytes": 164089,
+       "sha256": "68964f11e9622cab03e33a4ba04b5959c52a0327ede6040e5d6082b8c6e136c4"
+      },
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_ao_2k.png",
+       "bytes": 204485,
+       "sha256": "149c4b4013d18a4f44c5256a5e87e74209c402c40290071215517d2bd1abf905"
+      },
+      {
+       "path": "wood-oak-planks/2k/wood-oak-planks_height_2k.png",
+       "bytes": 1923999,
+       "sha256": "f7164cb76c2ff2e1a088264904c10babb78614c0bf760929d4a07e7d18ee94d1"
+      }
+     ],
+     "seam": {
+      "albedo": 0.61,
+      "normal": 1.17,
+      "roughness": 0.06,
+      "metalness": 0,
+      "ao": 0.35,
+      "height": 0.31
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "wood-oak-planks/wood-oak-planks-1k.zip",
+      "bytes": 1484017,
+      "sha256": "a7133239a9bed9b66c48662e5625e0459ac2ff7df04b6e3234fa92b28e6f0a64"
+     },
+     "maps": [
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_albedo_1k.png",
+       "bytes": 320095,
+       "sha256": "2a132ef71d94ad87830cf7537c24bf381174ab450d6284180875772a91b0e53f"
+      },
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_normal_1k.png",
+       "bytes": 270993,
+       "sha256": "091d828e8f80bf8f64b099151d2dd075a2f303ccf928f6cb116eec2f5f0d81b1"
+      },
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_roughness_1k.png",
+       "bytes": 65827,
+       "sha256": "b7cde74dc6f7e132f7c48b8a018b65a742042535758ef9d8b22ff83be205973c"
+      },
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_ao_1k.png",
+       "bytes": 79117,
+       "sha256": "b29aab1f0f3154ae7fcefa8d794038338c4d813505f846fbfa32984456162e1a"
+      },
+      {
+       "path": "wood-oak-planks/1k/wood-oak-planks_height_1k.png",
+       "bytes": 742597,
+       "sha256": "7e0f53ce1eb5cfd6682dd377066c97d6735c33d5750055b90f7d87b32176f803"
+      }
+     ],
+     "seam": {
+      "albedo": 0.77,
+      "normal": 1.55,
+      "roughness": 0.33,
+      "metalness": 0,
+      "ao": 0.36,
+      "height": 0.43
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "wood-oak-planks.webp",
+     "bytes": 31738,
+     "sha256": "2607a906902176730780d8f1ae1ae2625a7719cbbdbec958d3fd6ac6bd388caa"
+    },
+    "loop": {
+     "name": "wood-oak-planks.mp4",
+     "bytes": 125503,
+     "sha256": "719ad3a6bc3676d2e154f20bf7164469b30f3f9e6bd64c05c90b0bec1750c0e6"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  },
+  {
+   "id": "wood-walnut-planks",
+   "name": "Walnut Planks",
+   "family": "wood",
+   "seed": 1568639943,
+   "tileM": 1.2,
+   "bump": 0.012,
+   "sizes": {
+    "2k": {
+     "zip": {
+      "path": "wood-walnut-planks/wood-walnut-planks-2k.zip",
+      "bytes": 3911306,
+      "sha256": "798809973fa09d51ae7623c265751a59d19175c58ed0180ebd74d9397ef2db0d"
+     },
+     "maps": [
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_albedo_2k.png",
+       "bytes": 821958,
+       "sha256": "d2d01f507876cc1eff892ae8df5530ee7cb0444b686e07df7d8c7779e74fecc8"
+      },
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_normal_2k.png",
+       "bytes": 735940,
+       "sha256": "a7dbca5db0d24bcb236a12e3d07faee91e670bb4a01a2023b25aee97f9433c74"
+      },
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_roughness_2k.png",
+       "bytes": 165163,
+       "sha256": "3f2756e32660abc09d0e41ee9624c7a4eff50df992fdae3eef9d373234a25146"
+      },
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_metalness_2k.png",
+       "bytes": 8539,
+       "sha256": "20e147c9ce9da1a963a13a17cd289a6353bd1c78016758cd852af2d61a70cedc"
+      },
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_ao_2k.png",
+       "bytes": 205442,
+       "sha256": "8bb712c0a873d5cb2b1be6ce15fdd782b7240d2870bc2277575fc0574ae6add6"
+      },
+      {
+       "path": "wood-walnut-planks/2k/wood-walnut-planks_height_2k.png",
+       "bytes": 1971952,
+       "sha256": "c3ec535e8a2dffb1ace2b1d0b1fee1b209345463b773dfb8298583bfcb7e172e"
+      }
+     ],
+     "seam": {
+      "albedo": 0.37,
+      "normal": 1.34,
+      "roughness": 0.02,
+      "metalness": 0,
+      "ao": 0.17,
+      "height": 0.15
+     },
+     "seamOk": true
+    },
+    "1k": {
+     "zip": {
+      "path": "wood-walnut-planks/wood-walnut-planks-1k.zip",
+      "bytes": 1473551,
+      "sha256": "55be18c05112beb45f17e9b4c429a18b4c96e3720df8c0516208a83424d476e1"
+     },
+     "maps": [
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_albedo_1k.png",
+       "bytes": 288245,
+       "sha256": "5dabe2287360eb55e20995d0f4f5539fe1f8b89747c0782bcfc707193421b429"
+      },
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_normal_1k.png",
+       "bytes": 273695,
+       "sha256": "bb9069dc28cc7387d5d3b10a5ac299e3f88f3bb0e7af421e03e65753d9d9a410"
+      },
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_roughness_1k.png",
+       "bytes": 65955,
+       "sha256": "58e1041540891ceaa9ea09a29084410293aeeac7100d13a152629079c9efea25"
+      },
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_metalness_1k.png",
+       "bytes": 3154,
+       "sha256": "fa0cf57fadd10511d85895f8c5e8ab3f409e715d62768deb5c44dfd6db7e268d"
+      },
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_ao_1k.png",
+       "bytes": 80139,
+       "sha256": "8a95d16e4d5b81f9bd021c1408a03bb51156a7c364e06b16a62ea7103cca1bbc"
+      },
+      {
+       "path": "wood-walnut-planks/1k/wood-walnut-planks_height_1k.png",
+       "bytes": 760052,
+       "sha256": "8a5c0e23c0b09a2ecc8b53cd4847226d3637a3083904abdad1a0276dbd255da1"
+      }
+     ],
+     "seam": {
+      "albedo": 0.43,
+      "normal": 2.22,
+      "roughness": 0.14,
+      "metalness": 0,
+      "ao": 0.24,
+      "height": 0.24
+     },
+     "seamOk": true
+    }
+   },
+   "preview": {
+    "cover": {
+     "name": "wood-walnut-planks.webp",
+     "bytes": 25974,
+     "sha256": "de7bf6b6521d275dd15c2e167bdc4e318d47ffce2c2ab6c8a8e748fe66f7591f"
+    },
+    "loop": {
+     "name": "wood-walnut-planks.mp4",
+     "bytes": 95218,
+     "sha256": "ef6344ac334ecb0fbd10ded7e6a65eba95b58199872d07a8e8e63053ef14d04f"
+    },
+    "loopSeconds": 12,
+    "fps": 15
+   }
+  }
+ ]
+}

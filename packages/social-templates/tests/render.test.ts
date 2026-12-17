@@ -106,7 +106,7 @@ describe("families do not look like recolours of each other (4nt)", () => {
 
 describe("the guards catch real faults", () => {
   const withHtml = (role: MarketingRole, html: string): FamilyDef =>
-    ({ ...familyOf("hearth"), html: { ...familyOf("hearth").html,
+    ({ ...familyOf("hearth", true), html: { ...familyOf("hearth", true).html,
       [role]: html } });
   const run = (i: SlideInput, fam: FamilyDef) =>
     renderSlide(i, path.join(tmp("fault"), "x.png"), b, fam);

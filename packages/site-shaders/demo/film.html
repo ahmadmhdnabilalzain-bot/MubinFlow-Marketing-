@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Film cards - live effect</title>
-<style>:root{--bg:#0a0e24;--fg:#f5f6ff;
+<style>:root{--bg:#06050d;--fg:#f5f6ff;
 --line:rgba(255,255,255,.22);
 --glass:rgba(10,12,30,.4)}
 *{box-sizing:border-box;margin:0}
@@ -61,18 +61,18 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/film.jpg'),
 radial-gradient(circle at 20% 25%,
-#2b3fff 0%,
+#3b5bff 0%,
 transparent 60%),
 radial-gradient(circle at 40% 75%,
-#7a3cff 0%,
+#8a4bff 0%,
 transparent 60%),
 radial-gradient(circle at 60% 25%,
-#ff4fa3 0%,
+#ff5ab4 0%,
 transparent 60%),
 radial-gradient(circle at 80% 75%,
-#ffd9a0 0%,
+#ffe3f2 0%,
 transparent 60%),
-#0a0e24"></div>
+#06050d"></div>
 <script>(function(){var C={id:"mf-fx-film",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
@@ -194,44 +194,49 @@ fs:[
 "c=mix(hc,sky,.28*(2.-k)*smoothstep(.0,.6,uv.y));\ncol=mix",
 "(col,hc,smoothstep(.012,.0,uv.y-y));}\nreturn col;}\nvec4 ",
 "strip(vec2 p,float yc,float speed,float seed){\nfloat sh=",
-".7;vec2 q=vec2(p.x,p.y-yc);\nfloat body=smoothstep(.01,-.",
+".8;vec2 q=vec2(p.x,p.y-yc);\nfloat body=smoothstep(.01,-.",
 "01,abs(q.y)-sh*.5);\nfloat fw=.92,sp=1.02;\nfloat x=q.x+u_",
 "time*speed+u_scroll*sp+seed*3.;\nfloat id=floor(x/sp);flo",
 "at fx=fract(x/sp)*sp;\nvec2 fq=vec2(fx-sp*.5,q.y);\nvec2 h",
-"alf2=vec2(fw*.5,.255);\nvec2 mp=(u_mouse*2.-1.)*vec2(u_re",
-"s.x/u_res.y,1.);\nfloat near=smoothstep(.62,.0,length(vec",
-"2(q.x-mp.x,(yc+q.y)-mp.y)*vec2(.55,1.)));\nnear*=smoothst",
-"ep(.5,.0,abs(mp.y-yc));\nvec2 d=abs(fq)-half2*(1.+.07*nea",
-"r)+.03;\nfloat fm=smoothstep(.006,-.006,length(max(d,0.))",
-"-.03\n+min(max(d.x,d.y),0.));\nvec2 uv=(fq/(half2*2.*(1.+.",
-"07*near)))+.5;\nvec3 film=u_c[0]*.22+vec3(.01);\nvec3 col=",
-"film;\nvec3 st=(u_hasTex>.5?face(vec2(uv.x,.3+uv.y*.4),id",
-"+seed*5.)\n:still(uv,id+seed*5.))*(.82+.4*near);\ncol=mix(",
-"col,st,fm);\nfloat vig=1.-.45*length(uv-.5);col=mix(col,c",
-"ol*vig,fm);\nvec2 hq=vec2(fract(x/.17)-.5,abs(q.y)-sh*.5+",
-".065);\nfloat hole=smoothstep(.012,.0,length(max(abs(hq)-",
-"vec2(.04,.022),0.))-.012);\ncol=mix(col,u_c[0]*.9+vec3(.0",
-"4),hole*step(abs(abs(q.y)-sh*.5+.065),.04));\nvec2 pp=(fq",
-"-vec2(0.,0.))*vec2(1.,1.);\nfloat tri=0.;vec2 c0=pp*5.5;\n",
-"float disc=smoothstep(.5,.48,length(c0));\ntri=step(abs(c",
-"0.y),.2-(c0.x+.1)*.5)*step(-.1,c0.x)*step(c0.x,.25);\ncol",
-"=mix(col,mix(col,vec3(1.),.88),disc*near*.9*fm);\ncol=mix",
-"(col,pal(1.)*.85,tri*near*fm*.9);\ncol+=(h(gl_FragCoord.x",
-"y+floor(u_time*24.))-.5)*.05;\nreturn vec4(col,body);}\nvo",
-"id main(){\nvec2 p=(gl_FragCoord.xy*2.-u_res)/u_res.y;\nfl",
-"oat ang=-.1;p=mat2(cos(ang),sin(ang),-sin(ang),cos(ang))",
-"*p;\nvec3 g=mix(u_c[0],u_c[0]*.8,smoothstep(.0,1.6,length",
-"(p)));\nvec4 a=strip(p,.5,.09,.0);vec4 b=strip(p,-.5,-.06",
-",1.);\nvec3 col=g;col=mix(col,a.rgb,a.a);col=mix(col,b.rg",
-"b,b.a);\ngl_FragColor=vec4(col,1.);}"
+"alf2=vec2(fw*.5,.3);\nvec2 mp=(u_mouse*2.-1.)*vec2(u_res.",
+"x/u_res.y,1.);\nfloat near=smoothstep(.62,.0,length(vec2(",
+"q.x-mp.x,(yc+q.y)-mp.y)*vec2(.55,1.)));\nnear*=smoothstep",
+"(.5,.0,abs(mp.y-yc));\nvec2 d=abs(fq)-half2*(1.+.07*near)",
+"+.03;\nfloat sdf=length(max(d,0.))-.03+min(max(d.x,d.y),0",
+".);\nfloat fm=smoothstep(.006,-.006,sdf);\nfloat rim=exp(-",
+"abs(sdf)*110.);\nvec2 uv=(fq/(half2*2.*(1.+.07*near)))+.5",
+";\nvec3 film=u_c[0]*.5+vec3(.025);\nvec3 col=film;\nvec3 st",
+"=(u_hasTex>.5?face(vec2(uv.x,.2+uv.y*.5),id+seed*5.)\n:st",
+"ill(uv,id+seed*5.))*(1.05+.4*near);\ncol=mix(col,st,fm);\n",
+"col+=mix(pal(1.),vec3(1.),.45)*rim*(.35+.5*near);\nfloat ",
+"vig=1.-.45*length(uv-.5);col=mix(col,col*vig,fm);\nvec2 h",
+"q=vec2(fract(x/.17)-.5,abs(q.y)-sh*.5+.065);\nfloat hole=",
+"smoothstep(.012,.0,length(max(abs(hq)-vec2(.04,.022),0.)",
+")-.012);\ncol=mix(col,u_c[0]*.9+vec3(.04),hole*step(abs(a",
+"bs(q.y)-sh*.5+.065),.04));\nvec2 pp=(fq-vec2(0.,0.))*vec2",
+"(1.,1.);\nfloat tri=0.;vec2 c0=pp*5.5;\nfloat disc=smooths",
+"tep(.5,.48,length(c0));\ntri=step(abs(c0.y),.2-(c0.x+.1)*",
+".5)*step(-.1,c0.x)*step(c0.x,.25);\ncol=mix(col,mix(col,v",
+"ec3(1.),.88),disc*near*.9*fm);\ncol=mix(col,pal(1.)*.85,t",
+"ri*near*fm*.9);\ncol+=(h(gl_FragCoord.xy+floor(u_time*24.",
+"))-.5)*.05;\nreturn vec4(col,body);}\nvoid main(){\nvec2 p=",
+"(gl_FragCoord.xy*2.-u_res)/u_res.y;\nfloat ang=-.1;p=mat2",
+"(cos(ang),sin(ang),-sin(ang),cos(ang))*p;\nvec3 g=mix(u_c",
+"[0],u_c[0]*.8,smoothstep(.0,1.6,length(p)));\ng+=u_c[1]*.",
+"16*exp(-length(p*vec2(.45,1.1))*1.5);\ng+=u_c[3]*.1*exp(-",
+"length((p-vec2(.9,-.7))*vec2(.6,1.))*2.);\nvec4 a=strip(p",
+",.52,.17,.0);vec4 b=strip(p,-.52,-.12,1.);\nvec3 col=g;co",
+"l=mix(col,a.rgb,a.a);col=mix(col,b.rgb,b.a);\ngl_FragColo",
+"r=vec4(col,1.);}"
 ].join(""),
 cols:[
-0.0392,0.0549,0.1412,0.1686,0.2471,1,0.4784,0.2353,
-1,1,0.3098,0.6392,1,0.851,0.6275,0,
+0.0235,0.0196,0.051,0.2314,0.3569,1,0.5412,0.2941,
+1,1,0.3529,0.7059,1,0.8902,0.949,0,
 0,0
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
-budget:true,force:false,atlas:"atlas.jpg"},el=document.getElementById(C.id);
+budget:true,force:false,
+atlas:"atlas-iris.jpg"},el=document.getElementById(C.id);
 if(!el)return;
 function still(why){el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");

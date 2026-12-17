@@ -3,7 +3,7 @@ import {
   handleCallback, invoiceRows, maySpend, mayStudy, progressOf,
   studyProgress, type PayEvent,
 } from "../src";
-import { giveRecommendation, world } from "./kit";
+import { giveRecommendation, keyOf, PERIOD, world } from "./kit";
 
 type W = ReturnType<typeof world>;
 
@@ -43,7 +43,7 @@ describe("no study fee (the default)", () => {
     expect(await mayStudy(w.book, client, null))
       .toEqual({ ok: true, by: "no-fee" });
     await giveRecommendation(w, client);
-    const o = await w.flow.choose(client, "standard");
+    const o = await w.flow.choose(client, "standard", PERIOD);
     if (!o.ok) throw new Error();
     expect(o.order.creditFils).toBe(0);
     expect(o.order.creditFrom).toBeUndefined();
@@ -71,11 +71,11 @@ describe("a study fee of AED 250.00", () => {
       expect(await mayStudy(w.book, client, 25_000))
         .toEqual({ ok: true, by: "payment" });
       expect(await w.book.invoices(client)).toHaveLength(1);
-      // the study order is not the month's work
+      // the study order is not the period's work
       expect((await maySpend(w.book, client, "2026-12")).ok).toBe(false);
 
       await giveRecommendation(w, client);
-      const o = await w.flow.choose(client, "standard");
+      const o = await w.flow.choose(client, "standard", PERIOD);
       if (!o.ok) throw new Error(o.message);
       expect(o.order.creditFils).toBe(25_000);
       expect(o.order.creditFrom).toBe(s.order.id);
@@ -93,8 +93,8 @@ describe("a study fee of AED 250.00", () => {
       expect(rows.find((r) => r.en === "Amount due (AED)")).toMatchObject({
         value: `${Math.floor(due / 100)}.${String(due % 100)
           .padStart(2, "0")}` });
-      // choosing again in the month keeps the same credit once
-      const again = await w.flow.choose(client, "standard");
+      // choosing again in the period keeps the same credit once
+      const again = await w.flow.choose(client, "standard", PERIOD);
       expect(again).toMatchObject({ ok: false, code: "already-paid" });
       const study = (await w.book.order(client, s.order.id))!;
       expect(study.creditedTo).toBe(o.order.id);
@@ -107,11 +107,11 @@ describe("a study fee of AED 250.00", () => {
     if (!s.ok || !s.order) throw new Error();
     await settle(w, client, s.order.id, "paid");
     await giveRecommendation(w, client);
-    const o = await w.flow.choose(client, "lean");
+    const o = await w.flow.choose(client, "lean", PERIOD);
     if (!o.ok) throw new Error(o.message);
     expect(o.order.state).toBe("paid");
     expect(o.order.creditFils).toBe(o.order.grossFils);
-    expect((await maySpend(w.book, client, o.order.month)).ok).toBe(true);
+    expect((await maySpend(w.book, client, keyOf(o.order))).ok).toBe(true);
   });
 });
 

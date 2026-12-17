@@ -1,17 +1,17 @@
-# Cost sheet: Package B, four times a week, 17 posts a month
+# Cost sheet: Package B, four times a week, 17 posts in the period (30 days)
 
 Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
-- 17 posts a month: 5 pictures, 4 carousels (5 slides),
+- 17 posts in the period: 5 pictures, 4 carousels (5 slides),
   8 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
 - Pictures 2K high. Films: 4 start stills each, voice in both
   languages, one music track. No Blender, no licence, no client
   revision rounds sold. 90% of generations pass first time.
 
-## Lines (USD, one month)
+## Lines (USD, one period)
 - Claude pictures x5: 22.22 (counted runs)
 - Claude carousels x4: 17.51 (counted runs)
 - Claude films x8: 59.67 (counted runs)
@@ -30,7 +30,8 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 Total: USD 229.22. In AED: 841.81.
 Price: none. This mix is not in the owner's price table, so it has no
 price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 a month the margin is AED 4,158.19, and the
+social package 1 at AED 5,000 for the period, the margin is AED 4,158.19, and
+  the
 flag line is half that price, AED 2,500.
 
 ## How the cost moves

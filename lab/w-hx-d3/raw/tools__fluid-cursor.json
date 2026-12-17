@@ -1,0 +1,237 @@
+{
+ "url": "https://horizonx.so/tools/fluid-cursor",
+ "family": "tools",
+ "slug": "fluid-cursor",
+ "status": 200,
+ "data": {
+  "title": "Fluid Cursor: WebGL Fluid Simulation Cursor | HorizonX",
+  "h1": [
+   "Fluid Cursor"
+  ],
+  "description": "Fluid Cursor is a WebGL fluid simulation: an animated mouse cursor leaves a flowing trail. Tune it live and export as HTML, Svelte or React.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Dot size",
+    "min": 8,
+    "max": 32,
+    "step": "1",
+    "value": "20",
+    "group": "Cursor"
+   },
+   {
+    "label": "Follow",
+    "min": 0.06,
+    "max": 0.5,
+    "step": "0.01",
+    "value": "0.18",
+    "group": "Cursor"
+   },
+   {
+    "label": "Control scale",
+    "min": 1,
+    "max": 9,
+    "step": "0.5",
+    "value": "5",
+    "group": "Cursor"
+   },
+   {
+    "label": "Headline scale",
+    "min": 1,
+    "max": 18,
+    "step": "0.5",
+    "value": "15",
+    "group": "Cursor"
+   },
+   {
+    "label": "Splat size",
+    "min": 12,
+    "max": 90,
+    "step": "1",
+    "value": "42",
+    "group": "Fluid wake"
+   },
+   {
+    "label": "Dissipation",
+    "min": 0.35,
+    "max": 3,
+    "step": "0.05",
+    "value": "1.35",
+    "group": "Fluid wake"
+   },
+   {
+    "label": "Force",
+    "min": 0.2,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "1",
+    "group": "Fluid wake"
+   },
+   {
+    "label": "Curl",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "0.85",
+    "group": "Fluid wake"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "fluid-cursor"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "color",
+    "label": "Colour",
+    "value": "#b9e9b3"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Explore library ↗",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Cursor",
+   "Fluid wake",
+   "Stage 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 2,
+  "videos": 45,
+  "audios": 0,
+  "svgs": 31,
+  "headings": [
+   "Browse. Build. Make it yours."
+  ],
+  "intro": "Fluid Cursor",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   111,
+   83
+  ],
+  "onLoad": 9.216,
+  "hover": 14.349,
+  "click": 9.979,
+  "drag": 12.744,
+  "scroll": 10.162
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:31:45.442Z"
+}

@@ -22,7 +22,7 @@ your own. Models and failure modes:
 ## Steps
 
 1. **Fix the package.** Pieces by kind and count (posts, films with
-   a length, reports), languages, platforms, months. Done when the
+   a length, reports), languages, platforms, periods. Done when the
    Costing Analyst can cost it without asking.
 2. **Get the cost sheet.** Done when a dated sheet returns with its
    total in AED.
@@ -40,9 +40,9 @@ your own. Models and failure modes:
    (a new sheet), not a lower price. [judgment]
 6. **Choose the model.** Use the table in [pricing models](
    ../frameworks/pricing-models.md); default to a retainer with a
-   three-month minimum.
+   three-period minimum.
 7. **Offer the two social-media packages** at their fixed prices
-   (LEDGER 4hi, 4hj): package 1, 16 pieces a month, AED 5,000; package
+   (LEDGER 4hi, 4hj): package 1, 16 pieces in the period, AED 5,000; package
    2, 24 pieces, AED 8,000; no VAT charged. You do not work out a price
    per client for these; a discount or a change to the fixed price is
    the owner's. Done when the
@@ -95,7 +95,7 @@ Rules for both:
    No bundle discount (4ml). Done when each service line shows its own
    sheet date and margin.
 2. Campaign work (audit, build, launch, optimise, report) is paid ads
-   management at AED 3,000 a month (4hq). Content the campaigns use
+   management at AED 3,000 for the period (4hq). Content the campaigns use
    is the content package at its own fixed price.
 3. Ad spend is the client's own money on the client's own ad account
    and never on the agency's invoice. Done when the invoice shows
@@ -103,7 +103,7 @@ Rules for both:
 4. Real-world work inside a package is charged as stated (a shoot is
    the shooter's lines + 20%), not cost times a number.
 
-Worked (per month): SEO AED 1,500, website AED 2,000, scheduling AED
+Worked (per period): SEO AED 1,500, website AED 2,000, scheduling AED
 800, content (social package 1) AED 5,000 and campaigns (paid ads
 management) AED 3,000. All in one: AED 12,300, ad spend excluded. All
 in one plus full rework adds the logo and identity at AED 1,500 on
@@ -137,10 +137,10 @@ the agency cannot stand behind.
    list: the owner's fixed price. If it is three times the budget, say so and
    show it as "later", not "no".
 2. **Offer three options** from separate sheets, each with cash by
-   month: a core (one steady monthly package), a starter (a heavier
-   first month to set up), and the whole list as a later stage.
-3. **Cash by month**: fee plus media plus anything at cost, for each
-   of the first three months, against the budget. Show what remains
+   period: a core (one steady package), a starter (a heavier
+   first period to set up), and the whole list as a later stage.
+3. **Cash by period**: fee plus media plus anything at cost, for each
+   of the first three periods, against the budget. Show what remains
    for creators or extras at cost.
 4. **Round**: the owner's fixed price. Show VAT at 5% on its
    own line only if the client is registered or has asked; do not
@@ -148,18 +148,18 @@ the agency cannot stand behind.
 5. **Media**: ads run from an account in the client's name and are
    paid direct. Never the agency's card.
 6. **Start**: hold the start until a signed contract and any licence
-   the product needs are seen. First month billed in advance. Release
+   the product needs are seen. First period billed in advance. Release
    level 0 for the first 30 days; AI-use statement in the contract.
 
 Worked (fictional juice maker): the core is social package 1, AED
-5,000 a month. The starter adds scheduling: AED 5,800. The whole list
+5,000 a period. The starter adds scheduling: AED 5,800. The whole list
 is package 2 at AED 8,000, SEO 1,500, scheduling 800 and paid ads
-management 3,000: AED 13,300 a month. With a budget of AED 12,000 a
-month: core plus AED 3,000 of media is 8,000 a month, 24,000 over
-three months, AED 4,000 a month left for creators at cost; or starter
-with AED 2,000 of media in month one (7,800), then the core with AED
+management 3,000: AED 13,300 for the period. With a budget of AED 12,000 a
+period: core plus AED 3,000 of media is 8,000 a period, 24,000 over
+three periods, AED 4,000 for the period left for creators at cost; or starter
+with AED 2,000 of media in period one (7,800), then the core with AED
 3,000 (8,000). No VAT is charged (4io). Method: the owner's fixed
-price; add media; compare with the budget month by month.
+price; add media; compare with the budget period by period.
 
 ### Equity for fees
 
@@ -183,7 +183,7 @@ after 30 days of data.
 ### The reply
 
 Warm, plain, under 200 words: what can be done well in the days
-available, what the options cost by month, and "not in this budget"
+available, what the options cost by period, and "not in this budget"
 for the rest, without apology.
 
 ## Quality gate

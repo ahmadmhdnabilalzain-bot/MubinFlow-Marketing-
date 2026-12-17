@@ -1,5 +1,5 @@
 // Sample pictures for the social templates (LEDGER 4nv): made-up
-// places and objects, no people, no lettering, through the metered
+// places, objects and (professional) made-up people, no lettering, through the metered
 // gateway in an INT job folder (cap {"capUsd": 100} as a runaway guard).
 // Usage: node --import tsx make-photos.mjs <photos-dir> <jobs-root>
 import fs from "node:fs";
@@ -15,7 +15,7 @@ const URL_ = `${RELAY}/generativelanguage.googleapis.com/v1beta/models/`
   + "gemini-nano-banana-3:generateContent";
 const JOB = "INT-social-templates";
 const STYLE = "editorial photograph, natural light, rich colour, shallow "
-  + "depth of field, no people, no lettering, no logos";
+  + "depth of field, no lettering, no logos";
 const SCENES = {
   hosp: ["a brass teapot and small glasses of amber tea on a low wooden "
     + "table beside a dish of dates, soft window light",
@@ -27,13 +27,21 @@ const SCENES = {
   "an amber perfume bottle among dried rose petals and oud chips, "
     + "dramatic side light",
   "two minimal perfume bottles on a marble plinth with a curved shadow"],
-  pro: ["a bright modern dental clinic reception in white and teal, empty",
-    "a dental treatment room with a chair and soft overhead lamp, clean",
-    "a leather desk with a brass lamp and an open book at dusk, city view"],
-  prop: ["a modern villa exterior with a pool at golden hour, desert "
-    + "architecture", "a bright empty living room with large windows and "
-    + "oak floor", "a spirit level, tape measure and rolled blueprint on a "
-    + "workbench, warm light"],
+  pro: ["a hand holding a small round hand mirror that reflects a bright "
+    + "natural smile, soft window light, pale teal background, magazine "
+    + "campaign photograph, 85mm, Kodak Portra",
+  "an editorial still life of a white ceramic cup, a bamboo toothbrush and "
+    + "a sprig of eucalyptus on pale marble, soft side light, magazine "
+    + "campaign photograph",
+  "close detail of a dentist's gloved hands holding a tablet that shows a "
+    + "smile design, shallow depth of field, clean teal and white clinic, "
+    + "magazine campaign photograph"],
+  prop: ["a modern desert villa at blue hour with warm lit windows and a "
+    + "turquoise pool, wide architectural magazine photograph, 24mm",
+  "a sunlit double-height living room with oak floor, linen sofa and tall "
+    + "windows to a garden, architectural magazine photograph",
+  "detail of a hand running along a finished oak banister in a bright new "
+    + "home, shallow depth of field, magazine campaign photograph"],
 };
 const dir = jobDir(root, JOB);
 fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
@@ -67,6 +75,7 @@ async function once(file, prompt, ratio) {
 fs.mkdirSync(out, { recursive: true });
 const jobs = [];
 for (const [k, list] of Object.entries(SCENES)) {
+  if (process.env.ONLY && process.env.ONLY !== k) continue;
   list.forEach((p, i) => {
     jobs.push(() => make(path.join(out, `${k}-${i + 1}-45.jpg`), p, "4:5"));
     jobs.push(() => make(path.join(out, `${k}-${i + 1}-916.jpg`), p,

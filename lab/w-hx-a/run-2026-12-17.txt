@@ -1,0 +1,16 @@
+Live run, 2026-12-17 (real tools, real site, public pages only).
+list: explore-a.txt, 3156 URLs: /explore plus the first 3155 of the
+sorted 6312 /explore items (explore-full-sorted.txt, from part c's
+sitemap.json), ending before low-dwarf-upset-04-voice.
+reader: study.mjs, 6 at once, resumable; 3156 read, 0 not seen, 0
+refused, no sign-in, no bot check met. Saved: sound previews and
+covers, non-sound covers, gallery images, preview videos, glTF.
+measure.mjs: ffmpeg on every sound preview; ffprobe on 306 clips.
+captures: capture.mjs --video on 21 pages, 4 at once (one per family
+and sub-kind). probe.cjs (sound page) and probe2.cjs (code page).
+private push: 8560 files as ad8e18d (the remote main had been
+rewritten; my commits were cherry-picked onto it, no force). Pull of
+lab/w-hx-a/shots.sha256 back: 8559 files, 0 missing, 0 refused.
+probe on /explore/8-bit-jingle-01: click or Space plays, hover and
+drag do nothing. probe2 on /explore/funnel-chart: loop plays on
+load, pauses when scrolled out; no iframe; no live demo.

@@ -12,6 +12,7 @@ import {
   marketingChangeOrderRound, type MarketingAdjustAgent,
   type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
+import { marketingPeriodFrom } from "@payroll/contract";
 import { AGENCY_VAT_BP } from "@payroll/marketing-signup";
 import { loadServer } from "./load";
 import { signupWorld } from "./signup";
@@ -83,7 +84,8 @@ export async function quoteChange(k: HostKit, client: string, job: string,
     `${job}/${String(n).padStart(3, "0")}`);
   const w = await signupWorld();
   await w.book.saveOrder({ id: orderId(job, n), client,
-    month: env.now().slice(0, 7), tier: "change",
+    period: marketingPeriodFrom(env.now().slice(0, 10), 1)!,
+    tier: "change",
     lines: [{ kind: "service", quantity: 1, unitFils: price,
       netFils: price, description: `Change ${n}: ${co.ok
         ? co.record.request.slice(0, 200) : job}` }],

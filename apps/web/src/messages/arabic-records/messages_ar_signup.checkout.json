@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.checkout",
  "textHash": [
-  "fc6a65897ef87f5905671794df328b2ec31c8dca3fa98f9276f5",
-  "be2b182e5856"
+  "b7dc85a656e465683de2a9a01ca9a0a511dac8f096f5945d94a5",
+  "307956350bb8"
  ],
  "lines": [
   {
@@ -13,10 +13,10 @@
   },
   {
    "id": "signup.checkout.lead",
-   "ar": "يُدفع مقابل عمل كل شهر في صفحة دفع ليست صفحتنا.",
+   "ar": "يُدفع مقابل عمل كل باقة في صفحة دفع ليست صفحتنا.",
    "en": [
-    "Each month's work is paid on a payment page that is ",
-    "not ours."
+    "Each package's work is paid on a payment page that ",
+    "is not ours."
    ]
   },
   {
@@ -62,9 +62,9 @@
   },
   {
    "id": "signup.checkout.held",
-   "ar": "تتوقف الأعمال التي تنفق مبالغ حتى يُدفع هذا الشهر.",
+   "ar": "تتوقف الأعمال التي تنفق مبالغ حتى تُدفع هذه الباقة.",
    "en": [
-    "Work that spends is on hold until this month is ",
+    "Work that spends is on hold until this package is ",
     "paid."
    ]
   },
@@ -278,14 +278,14 @@
    "en": "Choose a tier"
   }
  ],
- "date": "2026-12-17T03:07:42.562Z",
+ "date": "2026-12-17T18:59:09.763Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "fc6a65897ef87f5905671794df328b2ec31c8dca3fa98f9276f5",
-    "be2b182e5856"
+    "b7dc85a656e465683de2a9a01ca9a0a511dac8f096f5945d94a5",
+    "307956350bb8"
    ],
    "engineFaults": [],
    "tools": [
@@ -333,23 +333,24 @@
       {
        "ref": "F1",
        "because": [
-        "a verb-first sentence («تُدخل بطاقتك…») is correct ",
-        "Arabic. The rule about not starting with an ",
-        "indefinite noun does not apply, because the ",
-        "sentence starts with a verb and «بطاقتك» is its ",
-        "object."
+        "the checker misreads «تُدخل» as a passive verb with ",
+        "a fronted indefinite. It is the active ",
+        "second-person verb \"you enter\", and «بطاقتك» is its ",
+        "object. A verb-first sentence is correct, so there ",
+        "is no indefinite-subject problem and nothing to ",
+        "change."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "«باقاتك» is the correct standard spelling (باقة, ",
-        "plural باقات). The suggested «بأقاتك» is a lexicon ",
-        "error and would be wrong."
+        "«باقاتك» is the standard correct spelling. The ",
+        "suggested «بأقاتك» is wrong, and the checker's ",
+        "lexicon is at fault, not the text."
        ]
       }
      ],
-     "at": "2026-12-17T03:07:28.575Z"
+     "at": "2026-12-17T18:58:55.068Z"
     },
     {
      "role": "second",
@@ -361,21 +362,23 @@
       {
        "ref": "F1",
        "because": [
-        "\"تُدخل بطاقتك\" is a verbal sentence (passive verb, ",
-        "then its subject); no indefinite subject starts it, ",
-        "so the rule does not apply. The suggested \"بطاقتك ",
-        "تُدخل\" is no better."
+        "\"تُدخل بطاقتك\" is a verbal sentence: a passive verb ",
+        "followed by its subject. It does not open with an ",
+        "indefinite subject, so the rule cited does not ",
+        "apply. \"بطاقتك\" is also definite through the ",
+        "possessive. The line is correct as written."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"باقاتك\" is the correct spelling (plural of باقة, ",
-        "with no hamza). \"بأقاتك\" is not a word."
+        "\"باقاتك\" is the correct plural of باقة with the ",
+        "possessive. The word has no hamza. The suggested ",
+        "\"بأقاتك\" is not a word."
        ]
       }
      ],
-     "at": "2026-12-17T03:07:42.562Z"
+     "at": "2026-12-17T18:59:09.763Z"
     }
    ]
   }

@@ -139,7 +139,7 @@ describe("property: no step for a paid document without a verdict", () => {
       fc.constantFrom("prohibited", "unknown", undefined),
       fc.constantFrom(0, 1, 2), (have, verdict, level) => {
         const triggers = paidDocs.map((a) => ({ artifact: a, key: "k",
-          period: "2026-12", from: { event: "client-request" } }));
+          period: "2026-12-01-31d", from: { event: "client-request" } }));
         const f: Record<string, unknown> = { ...facts({ scope: FULL, level,
           hold: "no-plan", triggers: triggers as never }) };
         if (verdict) f.paidAdvertising = verdict;

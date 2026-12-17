@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  MarketingPeriod,
+  MarketingCalendarMonth,
   marketingProse,
   marketingSection,
   marketingTable,
@@ -22,7 +22,7 @@ import {
 } from "./marketing-art-competitor-watch-rows";
 
 const Body = z.strictObject({
-  period: MarketingPeriod,
+  period: MarketingCalendarMonth,
   summary: marketingProse(1000),
   setWatched: marketingSection({
     rivals: marketingTable(MarketingWatchRival, { min: 1 }),

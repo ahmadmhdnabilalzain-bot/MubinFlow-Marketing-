@@ -30,7 +30,7 @@ describe("stored document identity", () => {
       .toBeNull();
   });
   it.each([
-    ["a period on a once document", "period", "2026-12", "period"],
+    ["a period on a once document", "period", "2026-12-01-31d", "period"],
     ["a key on a once document", "key", "slot-1", "key"],
     ["major on a document that is no strategy", "major", true, "major"],
   ])("refuses %s", (_l, path, value, at) => {
@@ -41,14 +41,14 @@ describe("stored document identity", () => {
     const d = doc("content-calendar");
     expect(issuePath(MarketingStoredDocument, d)).toBe("period");
     expect(issuePath(MarketingStoredDocument,
-      { ...d, period: "2026-12" })).toBeNull();
+      { ...d, period: "2026-12-01-31d" })).toBeNull();
     expect(issuePath(MarketingStoredDocument,
-      { ...d, period: "2026-12", key: "x" })).toBe("key");
+      { ...d, period: "2026-12-01-31d", key: "x" })).toBe("key");
     expect(issuePath(MarketingStoredDocument,
       { ...d, period: "2026-13" })).toBe("period");
   });
   it("needs the ISO week as the key of a weekly document", () => {
-    const d = doc("engagement-log", { period: "2026-12" });
+    const d = doc("engagement-log", { period: "2026-12-01-31d" });
     expect(issuePath(MarketingStoredDocument, d)).toBe("key");
     expect(issuePath(MarketingStoredDocument,
       { ...d, key: "2026-W50" })).toBeNull();
@@ -58,7 +58,7 @@ describe("stored document identity", () => {
       { ...d, key: "x".repeat(81) })).toBe("key");
   });
   it("needs a key for a triggered document", () => {
-    const d = doc("campaign-build", { period: "2026-12" });
+    const d = doc("campaign-build", { period: "2026-12-01-31d" });
     expect(issuePath(MarketingStoredDocument, d)).toBe("key");
     expect(issuePath(MarketingStoredDocument, { ...d, key: ID }))
       .toBeNull();
@@ -71,14 +71,15 @@ describe("stored document identity", () => {
       .toBeNull();
   });
   it("keeps two pieces of one calendar apart by key", () => {
-    const a = { ...doc("campaign-build"), period: "2026-12", key: "a" };
+    const a = { ...doc("campaign-build"), period: "2026-12-01-31d", key: "a" };
     const b = { ...a, key: "b" };
     expect(marketingDocumentStorageKey(a))
       .not.toBe(marketingDocumentStorageKey(b));
     expect(marketingDocumentStorageKey(a))
-      .toBe(`campaign-build/2026-12/a/v${a.envelope.version}`);
+      .toBe(`campaign-build/2026-12-01-31d/a/v${a.envelope.version}`);
     expect(marketingDocumentIdentity(a))
-      .toEqual({ artifact: "campaign-build", period: "2026-12", key: "a" });
+      .toEqual({ artifact: "campaign-build", period: "2026-12-01-31d",
+        key: "a" });
     expect(marketingDocumentStorageKey(doc("onboarding-pack")))
       .toMatch(/^onboarding-pack\/-\/-\/v\d+$/);
   });

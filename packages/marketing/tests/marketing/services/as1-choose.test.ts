@@ -10,7 +10,7 @@ const choose = (r: any, tier?: string) => r.queue.approveDocument({
   session: r.owner, client: r.client, artifact: "agency-recommendation",
   version: 1, ...(tier ? { tier } : {}) });
 const budgetOf = async (r: any) => (await r.host.ports.store.get(
-  r.client, "period-budget", "2026-12"));
+  r.client, "period-budget", "2026-12-01-31d"));
 
 describe("the client chooses a tier", () => {
   it("is refused without a tier, and a tier on another document", async () => {
@@ -28,7 +28,7 @@ describe("the client chooses a tier", () => {
       expect(b.record.budgets).toEqual({ contentCreating: "784.54",
         boostingAndOthers: "800.00" });
       const sc: any = await r.host.ports.store.get(r.client, "scope",
-        "2026-12");
+        "2026-12-01-31d");
       expect(sc.ok).toBe(true);
       const d: any = await getDoc(r, "agency-recommendation");
       expect(d.record.envelope.clientApproval.proof)
@@ -54,4 +54,26 @@ describe("the client chooses a tier", () => {
     expect(a.note).toMatch(/chose to buy nothing/);
     expect((await budgetOf(r)).version).toBe(before.version);
   });
+  it("keeps the tiers shown and the one chosen (LEDGER 4nz)", async () => {
+    const r = await ready();
+    await choose(r, "ambitious");
+    const l: any = await r.host.ports.store.list(r.client,
+      "shown-options");
+    expect(l.records.map((x: any) => x.record)).toEqual([expect
+      .objectContaining({ step: "agency-recommendation",
+        shown: ["lean", "standard", "ambitious", "none"],
+        picked: "ambitious" })]);
+  });
+  it("keeps the choice of none, and a tier it refuses is not kept",
+    async () => {
+      const r = await ready();
+      await choose(r, "gold");
+      const none: any = await r.host.ports.store.list(r.client,
+        "shown-options");
+      expect(none.records).toEqual([]);
+      await choose(r, "none");
+      const l: any = await r.host.ports.store.list(r.client,
+        "shown-options");
+      expect(l.records.map((x: any) => x.record.picked)).toEqual(["none"]);
+    });
 });

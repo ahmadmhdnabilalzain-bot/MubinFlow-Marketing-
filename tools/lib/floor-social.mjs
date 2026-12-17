@@ -41,3 +41,23 @@ export function compare(ours, rivals) {
     .map((c) => ({ criterion: c, ours: ours[c], floor: best[c] }));
   return { outcome: falls.length ? 'back' : 'pass', best, falls };
 }
+
+export function median(xs) {
+  const a = [...xs].sort((x, y) => x - y);
+  const m = a.length >> 1;
+  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+}
+
+/** Several judge runs as one verdict: for each point, the median of our
+ * scores and the median of the best rival's, so one lenient or harsh
+ * run cannot pass or fail a family. `runs` is [{ours, rivals: [...]}]. */
+export function aggregate(runs) {
+  const ours = Object.fromEntries(POINTS.map((c) =>
+    [c, median(runs.map((r) => r.ours[c]))]));
+  const best = Object.fromEntries(POINTS.map((c) => [c, median(runs.map(
+    (r) => Math.max(...r.rivals.map((x) => x[c]))))]));
+  const falls = POINTS.filter((c) => ours[c] < best[c])
+    .map((c) => ({ criterion: c, ours: ours[c], floor: best[c] }));
+  return { runs: runs.length, ours, best, falls,
+    outcome: falls.length ? 'back' : 'pass' };
+}

@@ -83,8 +83,8 @@ string {
     + `--fd:${fd};--fb:${fb}`;
 }
 
-export function pageOf(inp: SlideInput, fam: FamilyDef = familyOf(inp.family))
-  : string {
+export function pageOf(inp: SlideInput,
+  fam: FamilyDef = familyOf(inp.family, inp.proof)): string {
   checkBrand(inp.brand); checkCopy(inp.copy, inp.lang);
   const t = tokensOf(inp.brand), ar = inp.lang === "ar";
   const hs = fitPx(inp.copy.headline, fam.boxes[inp.role], inp.lang,

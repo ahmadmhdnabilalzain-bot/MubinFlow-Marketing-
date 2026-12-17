@@ -4,7 +4,7 @@ import { marketingHotList } from "../../../src/marketing/services/hot-list";
 type R = Record<string, unknown>;
 const task = (client: string, id: string, o: R = {}) => ({ id, client,
   agent: "copywriter", artifact: "content-calendar", step: "start",
-  todo: "x", builtFrom: [], period: "2026-12", version: 1,
+  todo: "x", builtFrom: [], period: "2026-12-01-31d", version: 1,
   state: "queued", createdAt: "2026-12-01T08:00:00Z", ...o });
 const report = (colour: string) => ({ key: undefined, body:
   { overall: { colour } }, envelope: { artifact: "status-report",

@@ -176,14 +176,15 @@ describe("scope and the product in the next steps", () => {
       && marketingServiceOf(id) === "always"
       && rowOf(id)!.needs.every((n) => marketingServiceOf(n.artifact)
         === "always"))[0]!.id;
-    const needs = rowOf(monthly)!.needs.flatMap((n) => [PERIOD, "2027-01"]
+    const needs = rowOf(monthly)!.needs.flatMap((n) => [PERIOD,
+      "2027-01-01-31d"]
       .map((period) => docOf(n.artifact, { status: "released", version: 9,
         clientApproved: true, period })));
     const there = [...needs, docOf(monthly, { status: "released" })];
     const again = (period: string) => stepsOf(there, { period })
       .some((s) => s.kind === "start" && s.artifact === monthly);
     expect(again(PERIOD)).toBe(false);
-    expect(again("2027-01")).toBe(true);
+    expect(again("2027-01-01-31d")).toBe(true);
   });
 });
 

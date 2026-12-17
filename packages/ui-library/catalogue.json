@@ -1,0 +1,959 @@
+{
+ "package": "@payroll/marketing-ui-library",
+ "licence": "LICENSE (CC0-style, ours)",
+ "languages": [
+  "en",
+  "ar"
+ ],
+ "modes": [
+  "light",
+  "dark"
+ ],
+ "media": "lab/w-component-library",
+ "count": 48,
+ "components": [
+  {
+   "id": "hero-centred",
+   "name": "MarketingHeroCentred",
+   "family": "hero",
+   "docs": "docs/components/hero-centred.md",
+   "props": [
+    "eyebrow",
+    "title",
+    "lede",
+    "actions",
+    "note"
+   ],
+   "parts": [
+    "Region",
+    "Title",
+    "Actions"
+   ],
+   "cover": "covers/hero-centred-1440.webp",
+   "phone": "covers/hero-centred-390.webp",
+   "loop": "loops/hero-centred.mp4"
+  },
+  {
+   "id": "hero-split",
+   "name": "MarketingHeroSplit",
+   "family": "hero",
+   "docs": "docs/components/hero-split.md",
+   "props": [
+    "eyebrow",
+    "title",
+    "lede",
+    "actions",
+    "note",
+    "media",
+    "mediaLabel",
+    "mediaFirst"
+   ],
+   "parts": [
+    "Region",
+    "Title",
+    "Picture"
+   ],
+   "cover": "covers/hero-split-1440.webp",
+   "phone": "covers/hero-split-390.webp",
+   "loop": "loops/hero-split.mp4"
+  },
+  {
+   "id": "hero-lead",
+   "name": "MarketingHeroLead",
+   "family": "hero",
+   "docs": "docs/components/hero-lead.md",
+   "props": [
+    "eyebrow",
+    "title",
+    "lede",
+    "actions",
+    "note",
+    "formLabel",
+    "fieldLabel",
+    "submitLabel",
+    "action",
+    "onSubmit"
+   ],
+   "parts": [
+    "Form",
+    "Email",
+    "Status"
+   ],
+   "cover": "covers/hero-lead-1440.webp",
+   "phone": "covers/hero-lead-390.webp",
+   "loop": "loops/hero-lead.mp4"
+  },
+  {
+   "id": "navbar",
+   "name": "MarketingNavbar",
+   "family": "nav",
+   "docs": "docs/components/navbar.md",
+   "props": [
+    "brand",
+    "links",
+    "current",
+    "cta",
+    "skipTo"
+   ],
+   "parts": [
+    "Skip link",
+    "Menu button",
+    "Links",
+    "Current page"
+   ],
+   "cover": "covers/navbar-1440.webp",
+   "phone": "covers/navbar-390.webp",
+   "loop": "loops/navbar.mp4"
+  },
+  {
+   "id": "breadcrumbs",
+   "name": "MarketingBreadcrumbs",
+   "family": "nav",
+   "docs": "docs/components/breadcrumbs.md",
+   "props": [
+    "items"
+   ],
+   "parts": [
+    "Landmark",
+    "List",
+    "Last item"
+   ],
+   "cover": "covers/breadcrumbs-1440.webp",
+   "phone": "covers/breadcrumbs-390.webp",
+   "loop": "loops/breadcrumbs.mp4"
+  },
+  {
+   "id": "tabs",
+   "name": "MarketingTabs",
+   "family": "nav",
+   "docs": "docs/components/tabs.md",
+   "props": [
+    "label",
+    "tabs"
+   ],
+   "parts": [
+    "Tab list",
+    "Tab",
+    "Panel"
+   ],
+   "cover": "covers/tabs-1440.webp",
+   "phone": "covers/tabs-390.webp",
+   "loop": "loops/tabs.mp4"
+  },
+  {
+   "id": "announcement-bar",
+   "name": "MarketingAnnouncementBar",
+   "family": "nav",
+   "docs": "docs/components/announcement-bar.md",
+   "props": [
+    "text",
+    "label",
+    "link"
+   ],
+   "parts": [
+    "Region",
+    "Dismiss"
+   ],
+   "cover": "covers/announcement-bar-1440.webp",
+   "phone": "covers/announcement-bar-390.webp",
+   "loop": "loops/announcement-bar.mp4"
+  },
+  {
+   "id": "language-switch",
+   "name": "MarketingLanguageSwitch",
+   "family": "nav",
+   "docs": "docs/components/language-switch.md",
+   "props": [
+    "options"
+   ],
+   "parts": [
+    "Landmark",
+    "Link",
+    "Current"
+   ],
+   "cover": "covers/language-switch-1440.webp",
+   "phone": "covers/language-switch-390.webp",
+   "loop": "loops/language-switch.mp4"
+  },
+  {
+   "id": "pagination",
+   "name": "MarketingPagination",
+   "family": "nav",
+   "docs": "docs/components/pagination.md",
+   "props": [
+    "page",
+    "pages",
+    "hrefFor"
+   ],
+   "parts": [
+    "Landmark",
+    "List",
+    "Current"
+   ],
+   "cover": "covers/pagination-1440.webp",
+   "phone": "covers/pagination-390.webp",
+   "loop": "loops/pagination.mp4"
+  },
+  {
+   "id": "pricing-tiers",
+   "name": "MarketingPricingTiers",
+   "family": "pricing",
+   "docs": "docs/components/pricing-tiers.md",
+   "props": [
+    "title",
+    "lede",
+    "plans",
+    "currency",
+    "periodDays"
+   ],
+   "parts": [
+    "Plan",
+    "Price",
+    "Badge"
+   ],
+   "cover": "covers/pricing-tiers-1440.webp",
+   "phone": "covers/pricing-tiers-390.webp",
+   "loop": "loops/pricing-tiers.mp4"
+  },
+  {
+   "id": "pricing-table",
+   "name": "MarketingPricingTable",
+   "family": "pricing",
+   "docs": "docs/components/pricing-table.md",
+   "props": [
+    "title",
+    "caption",
+    "columns",
+    "rows"
+   ],
+   "parts": [
+    "Region",
+    "Table",
+    "Column heads",
+    "Row heads"
+   ],
+   "cover": "covers/pricing-table-1440.webp",
+   "phone": "covers/pricing-table-390.webp",
+   "loop": "loops/pricing-table.mp4"
+  },
+  {
+   "id": "package-builder",
+   "name": "MarketingPackageBuilder",
+   "family": "pricing",
+   "docs": "docs/components/package-builder.md",
+   "props": [
+    "title",
+    "baseLabel",
+    "base",
+    "addons",
+    "cta",
+    "currency"
+   ],
+   "parts": [
+    "Group",
+    "Option",
+    "Total"
+   ],
+   "cover": "covers/package-builder-1440.webp",
+   "phone": "covers/package-builder-390.webp",
+   "loop": "loops/package-builder.mp4"
+  },
+  {
+   "id": "testimonial-grid",
+   "name": "MarketingTestimonialGrid",
+   "family": "proof",
+   "docs": "docs/components/testimonial-grid.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "Quote",
+    "Card",
+    "Caption"
+   ],
+   "cover": "covers/testimonial-grid-1440.webp",
+   "phone": "covers/testimonial-grid-390.webp",
+   "loop": "loops/testimonial-grid.mp4"
+  },
+  {
+   "id": "testimonial-quote",
+   "name": "MarketingTestimonialQuote",
+   "family": "proof",
+   "docs": "docs/components/testimonial-quote.md",
+   "props": [
+    "quote",
+    "label"
+   ],
+   "parts": [
+    "Region",
+    "Quote",
+    "Caption"
+   ],
+   "cover": "covers/testimonial-quote-1440.webp",
+   "phone": "covers/testimonial-quote-390.webp",
+   "loop": "loops/testimonial-quote.mp4"
+  },
+  {
+   "id": "testimonial-carousel",
+   "name": "MarketingTestimonialCarousel",
+   "family": "proof",
+   "docs": "docs/components/testimonial-carousel.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "Carousel",
+    "Slide",
+    "Buttons"
+   ],
+   "cover": "covers/testimonial-carousel-1440.webp",
+   "phone": "covers/testimonial-carousel-390.webp",
+   "loop": "loops/testimonial-carousel.mp4"
+  },
+  {
+   "id": "logo-wall",
+   "name": "MarketingLogoWall",
+   "family": "proof",
+   "docs": "docs/components/logo-wall.md",
+   "props": [
+    "title",
+    "names"
+   ],
+   "parts": [
+    "Region",
+    "List"
+   ],
+   "cover": "covers/logo-wall-1440.webp",
+   "phone": "covers/logo-wall-390.webp",
+   "loop": "loops/logo-wall.mp4"
+  },
+  {
+   "id": "logo-marquee",
+   "name": "MarketingLogoMarquee",
+   "family": "proof",
+   "docs": "docs/components/logo-marquee.md",
+   "props": [
+    "title",
+    "names"
+   ],
+   "parts": [
+    "Region",
+    "Track",
+    "Pause"
+   ],
+   "cover": "covers/logo-marquee-1440.webp",
+   "phone": "covers/logo-marquee-390.webp",
+   "loop": "loops/logo-marquee.mp4"
+  },
+  {
+   "id": "trust-badges",
+   "name": "MarketingTrustBadges",
+   "family": "proof",
+   "docs": "docs/components/trust-badges.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "Section",
+    "List",
+    "Icon"
+   ],
+   "cover": "covers/trust-badges-1440.webp",
+   "phone": "covers/trust-badges-390.webp",
+   "loop": "loops/trust-badges.mp4"
+  },
+  {
+   "id": "feature-grid",
+   "name": "MarketingFeatureGrid",
+   "family": "features",
+   "docs": "docs/components/feature-grid.md",
+   "props": [
+    "title",
+    "lede",
+    "eyebrow",
+    "items"
+   ],
+   "parts": [
+    "Region",
+    "List",
+    "Item title",
+    "Icon"
+   ],
+   "cover": "covers/feature-grid-1440.webp",
+   "phone": "covers/feature-grid-390.webp",
+   "loop": "loops/feature-grid.mp4"
+  },
+  {
+   "id": "feature-bento",
+   "name": "MarketingFeatureBento",
+   "family": "features",
+   "docs": "docs/components/feature-bento.md",
+   "props": [
+    "title",
+    "lede",
+    "eyebrow",
+    "items"
+   ],
+   "parts": [
+    "Region",
+    "List",
+    "Lead picture"
+   ],
+   "cover": "covers/feature-bento-1440.webp",
+   "phone": "covers/feature-bento-390.webp",
+   "loop": "loops/feature-bento.mp4"
+  },
+  {
+   "id": "feature-alternating",
+   "name": "MarketingFeatureAlternating",
+   "family": "features",
+   "docs": "docs/components/feature-alternating.md",
+   "props": [
+    "title",
+    "lede",
+    "eyebrow",
+    "items"
+   ],
+   "parts": [
+    "Region",
+    "Row",
+    "Row title"
+   ],
+   "cover": "covers/feature-alternating-1440.webp",
+   "phone": "covers/feature-alternating-390.webp",
+   "loop": "loops/feature-alternating.mp4"
+  },
+  {
+   "id": "feature-checklist",
+   "name": "MarketingFeatureChecklist",
+   "family": "features",
+   "docs": "docs/components/feature-checklist.md",
+   "props": [
+    "title",
+    "lede",
+    "eyebrow",
+    "items"
+   ],
+   "parts": [
+    "Region",
+    "List",
+    "Tick"
+   ],
+   "cover": "covers/feature-checklist-1440.webp",
+   "phone": "covers/feature-checklist-390.webp",
+   "loop": "loops/feature-checklist.mp4"
+  },
+  {
+   "id": "contact-form",
+   "name": "MarketingContactForm",
+   "family": "forms",
+   "docs": "docs/components/contact-form.md",
+   "props": [
+    "title",
+    "lede",
+    "submitLabel",
+    "action",
+    "onSubmit",
+    "labels"
+   ],
+   "parts": [
+    "Form",
+    "Name",
+    "Email",
+    "Phone",
+    "Message",
+    "Status"
+   ],
+   "cover": "covers/contact-form-1440.webp",
+   "phone": "covers/contact-form-390.webp",
+   "loop": "loops/contact-form.mp4"
+  },
+  {
+   "id": "newsletter-form",
+   "name": "MarketingNewsletterForm",
+   "family": "forms",
+   "docs": "docs/components/newsletter-form.md",
+   "props": [
+    "title",
+    "lede",
+    "submitLabel",
+    "action",
+    "onSubmit",
+    "fieldLabel",
+    "promise"
+   ],
+   "parts": [
+    "Form",
+    "Email",
+    "Promise"
+   ],
+   "cover": "covers/newsletter-form-1440.webp",
+   "phone": "covers/newsletter-form-390.webp",
+   "loop": "loops/newsletter-form.mp4"
+  },
+  {
+   "id": "quote-form",
+   "name": "MarketingQuoteForm",
+   "family": "forms",
+   "docs": "docs/components/quote-form.md",
+   "props": [
+    "title",
+    "lede",
+    "submitLabel",
+    "action",
+    "onSubmit",
+    "labels",
+    "services",
+    "budgets"
+   ],
+   "parts": [
+    "Services",
+    "Choice",
+    "Budget",
+    "Email"
+   ],
+   "cover": "covers/quote-form-1440.webp",
+   "phone": "covers/quote-form-390.webp",
+   "loop": "loops/quote-form.mp4"
+  },
+  {
+   "id": "whatsapp-card",
+   "name": "MarketingWhatsAppCard",
+   "family": "forms",
+   "docs": "docs/components/whatsapp-card.md",
+   "props": [
+    "title",
+    "body",
+    "number",
+    "display",
+    "message",
+    "cta"
+   ],
+   "parts": [
+    "Region",
+    "Number",
+    "Link"
+   ],
+   "cover": "covers/whatsapp-card-1440.webp",
+   "phone": "covers/whatsapp-card-390.webp",
+   "loop": "loops/whatsapp-card.mp4"
+  },
+  {
+   "id": "footer-columns",
+   "name": "MarketingFooterColumns",
+   "family": "footer",
+   "docs": "docs/components/footer-columns.md",
+   "props": [
+    "brand",
+    "blurb",
+    "columns",
+    "legal",
+    "legalLinks"
+   ],
+   "parts": [
+    "Landmark",
+    "Column",
+    "Heading"
+   ],
+   "cover": "covers/footer-columns-1440.webp",
+   "phone": "covers/footer-columns-390.webp",
+   "loop": "loops/footer-columns.mp4"
+  },
+  {
+   "id": "footer-minimal",
+   "name": "MarketingFooterMinimal",
+   "family": "footer",
+   "docs": "docs/components/footer-minimal.md",
+   "props": [
+    "brand",
+    "links",
+    "legal"
+   ],
+   "parts": [
+    "Landmark",
+    "Links"
+   ],
+   "cover": "covers/footer-minimal-1440.webp",
+   "phone": "covers/footer-minimal-390.webp",
+   "loop": "loops/footer-minimal.mp4"
+  },
+  {
+   "id": "cookie-notice",
+   "name": "MarketingCookieNotice",
+   "family": "footer",
+   "docs": "docs/components/cookie-notice.md",
+   "props": [
+    "label",
+    "text",
+    "policy",
+    "onChoice"
+   ],
+   "parts": [
+    "Region",
+    "Decline",
+    "Accept"
+   ],
+   "cover": "covers/cookie-notice-1440.webp",
+   "phone": "covers/cookie-notice-390.webp",
+   "loop": "loops/cookie-notice.mp4"
+  },
+  {
+   "id": "gallery-grid",
+   "name": "MarketingGalleryGrid",
+   "family": "gallery",
+   "docs": "docs/components/gallery-grid.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Thumbnail",
+    "Dialog"
+   ],
+   "cover": "covers/gallery-grid-1440.webp",
+   "phone": "covers/gallery-grid-390.webp",
+   "loop": "loops/gallery-grid.mp4"
+  },
+  {
+   "id": "before-after",
+   "name": "MarketingBeforeAfter",
+   "family": "gallery",
+   "docs": "docs/components/before-after.md",
+   "props": [
+    "title",
+    "beforeSeed",
+    "afterSeed",
+    "beforeLabel",
+    "afterLabel"
+   ],
+   "parts": [
+    "Slider",
+    "Pictures"
+   ],
+   "cover": "covers/before-after-1440.webp",
+   "phone": "covers/before-after-390.webp",
+   "loop": "loops/before-after.mp4"
+  },
+  {
+   "id": "modal",
+   "name": "MarketingModal",
+   "family": "overlay",
+   "docs": "docs/components/modal.md",
+   "props": [
+    "triggerLabel",
+    "title",
+    "children",
+    "triggerVariant"
+   ],
+   "parts": [
+    "Button",
+    "Dialog",
+    "Close"
+   ],
+   "cover": "covers/modal-1440.webp",
+   "phone": "covers/modal-390.webp",
+   "loop": "loops/modal.mp4"
+  },
+  {
+   "id": "stats-counter",
+   "name": "MarketingStatsCounter",
+   "family": "numbers",
+   "docs": "docs/components/stats-counter.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Label",
+    "Number"
+   ],
+   "cover": "covers/stats-counter-1440.webp",
+   "phone": "covers/stats-counter-390.webp",
+   "loop": "loops/stats-counter.mp4"
+  },
+  {
+   "id": "progress-bars",
+   "name": "MarketingProgressBars",
+   "family": "numbers",
+   "docs": "docs/components/progress-bars.md",
+   "props": [
+    "title",
+    "items"
+   ],
+   "parts": [
+    "Bar",
+    "Label"
+   ],
+   "cover": "covers/progress-bars-1440.webp",
+   "phone": "covers/progress-bars-390.webp",
+   "loop": "loops/progress-bars.mp4"
+  },
+  {
+   "id": "countdown",
+   "name": "MarketingCountdown",
+   "family": "numbers",
+   "docs": "docs/components/countdown.md",
+   "props": [
+    "title",
+    "endsAt",
+    "now"
+   ],
+   "parts": [
+    "Region",
+    "Timer"
+   ],
+   "cover": "covers/countdown-1440.webp",
+   "phone": "covers/countdown-390.webp",
+   "loop": "loops/countdown.mp4"
+  },
+  {
+   "id": "timeline",
+   "name": "MarketingTimeline",
+   "family": "flow",
+   "docs": "docs/components/timeline.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Item title"
+   ],
+   "cover": "covers/timeline-1440.webp",
+   "phone": "covers/timeline-390.webp",
+   "loop": "loops/timeline.mp4"
+  },
+  {
+   "id": "process-steps",
+   "name": "MarketingProcessSteps",
+   "family": "flow",
+   "docs": "docs/components/process-steps.md",
+   "props": [
+    "title",
+    "lede",
+    "steps"
+   ],
+   "parts": [
+    "List",
+    "Number"
+   ],
+   "cover": "covers/process-steps-1440.webp",
+   "phone": "covers/process-steps-390.webp",
+   "loop": "loops/process-steps.mp4"
+  },
+  {
+   "id": "accordion",
+   "name": "MarketingAccordion",
+   "family": "faq",
+   "docs": "docs/components/accordion.md",
+   "props": [
+    "items",
+    "headingLevel",
+    "single",
+    "openFirst"
+   ],
+   "parts": [
+    "Heading",
+    "Button",
+    "Answer"
+   ],
+   "cover": "covers/accordion-1440.webp",
+   "phone": "covers/accordion-390.webp",
+   "loop": "loops/accordion.mp4"
+  },
+  {
+   "id": "faq",
+   "name": "MarketingFaq",
+   "family": "faq",
+   "docs": "docs/components/faq.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "Section",
+    "Button"
+   ],
+   "cover": "covers/faq-1440.webp",
+   "phone": "covers/faq-390.webp",
+   "loop": "loops/faq.mp4"
+  },
+  {
+   "id": "cta-banner",
+   "name": "MarketingCtaBanner",
+   "family": "cta",
+   "docs": "docs/components/cta-banner.md",
+   "props": [
+    "title",
+    "lede",
+    "actions"
+   ],
+   "parts": [
+    "Region",
+    "Title",
+    "Actions"
+   ],
+   "cover": "covers/cta-banner-1440.webp",
+   "phone": "covers/cta-banner-390.webp",
+   "loop": "loops/cta-banner.mp4"
+  },
+  {
+   "id": "cta-split",
+   "name": "MarketingCtaSplit",
+   "family": "cta",
+   "docs": "docs/components/cta-split.md",
+   "props": [
+    "title",
+    "lede",
+    "actions",
+    "artLabel"
+   ],
+   "parts": [
+    "Region",
+    "Picture",
+    "Actions"
+   ],
+   "cover": "covers/cta-split-1440.webp",
+   "phone": "covers/cta-split-390.webp",
+   "loop": "loops/cta-split.mp4"
+  },
+  {
+   "id": "sticky-cta",
+   "name": "MarketingStickyCta",
+   "family": "cta",
+   "docs": "docs/components/sticky-cta.md",
+   "props": [
+    "label",
+    "text",
+    "actions"
+   ],
+   "parts": [
+    "Region",
+    "Actions"
+   ],
+   "cover": "covers/sticky-cta-1440.webp",
+   "phone": "covers/sticky-cta-390.webp",
+   "loop": "loops/sticky-cta.mp4"
+  },
+  {
+   "id": "service-cards",
+   "name": "MarketingServiceCards",
+   "family": "cards",
+   "docs": "docs/components/service-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Link"
+   ],
+   "cover": "covers/service-cards-1440.webp",
+   "phone": "covers/service-cards-390.webp",
+   "loop": "loops/service-cards.mp4"
+  },
+  {
+   "id": "team-cards",
+   "name": "MarketingTeamCards",
+   "family": "cards",
+   "docs": "docs/components/team-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Name"
+   ],
+   "cover": "covers/team-cards-1440.webp",
+   "phone": "covers/team-cards-390.webp",
+   "loop": "loops/team-cards.mp4"
+  },
+  {
+   "id": "blog-cards",
+   "name": "MarketingBlogCards",
+   "family": "cards",
+   "docs": "docs/components/blog-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Date",
+    "Link"
+   ],
+   "cover": "covers/blog-cards-1440.webp",
+   "phone": "covers/blog-cards-390.webp",
+   "loop": "loops/blog-cards.mp4"
+  },
+  {
+   "id": "product-cards",
+   "name": "MarketingProductCards",
+   "family": "cards",
+   "docs": "docs/components/product-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items",
+    "currency"
+   ],
+   "parts": [
+    "List",
+    "Price",
+    "Old price"
+   ],
+   "cover": "covers/product-cards-1440.webp",
+   "phone": "covers/product-cards-390.webp",
+   "loop": "loops/product-cards.mp4"
+  },
+  {
+   "id": "case-study-cards",
+   "name": "MarketingCaseStudyCards",
+   "family": "cards",
+   "docs": "docs/components/case-study-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Result",
+    "Link"
+   ],
+   "cover": "covers/case-study-cards-1440.webp",
+   "phone": "covers/case-study-cards-390.webp",
+   "loop": "loops/case-study-cards.mp4"
+  },
+  {
+   "id": "location-cards",
+   "name": "MarketingLocationCards",
+   "family": "cards",
+   "docs": "docs/components/location-cards.md",
+   "props": [
+    "title",
+    "lede",
+    "items"
+   ],
+   "parts": [
+    "List",
+    "Address",
+    "Phone"
+   ],
+   "cover": "covers/location-cards-1440.webp",
+   "phone": "covers/location-cards-390.webp",
+   "loop": "loops/location-cards.mp4"
+  }
+ ]
+}

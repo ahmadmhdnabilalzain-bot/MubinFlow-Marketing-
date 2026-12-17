@@ -555,10 +555,14 @@
     "grade": "partial",
     "evidence": [
       "tools/no-monthly.test.mjs",
+      "tools/period-model.test.mjs",
+      "packages/contract/tests/marketing-period-model.test.ts",
+      "packages/signup/tests/order-id.test.ts",
       "packages/engine/tests/marketing/pay-order.test.ts",
-      "lab/w-pay-hold-monthly/part2-run.txt"
+      "lab/w-pay-hold-monthly/part2-run.txt",
+      "lab/claude/w-period-model/live-run.md"
     ],
-    "fix": "Month-keyed sign-up order, orchestrator gate, sizing, packs"
+    "fix": "Pack text outside the sales and costing packs still says month"
   },
   {
     "id": "4ns",
@@ -568,7 +572,8 @@
       "tools/visual-evidence.test.mjs",
       "test: 4ns a notSeen rival can never be scored as beaten",
       "test: 4ns a looks row cannot be held without a side-by-side",
-      "test: 4ns a rival without an entry fails"
+      "test: 4ns a rival without an entry fails",
+      "packages/web-capture/tests/fixes.test.ts"
     ],
     "fix": "None needed"
   },
@@ -662,7 +667,24 @@
     "class": "rule",
     "grade": "partial",
     "evidence": [
-      "tools/lessons-export.test.mjs"
+      "tools/lessons-export.test.mjs",
+      "tools/option-keep.test.mjs",
+      "packages/marketing/tests/marketing/services/shown-options.test.ts"
     ]
+  },
+  {
+    "id": "4oa",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ]
+  },
+  {
+    "id": "4ob",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: a one-off spend approval, not a code rule (4ob)"
   }
 ]

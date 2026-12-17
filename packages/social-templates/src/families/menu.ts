@@ -24,6 +24,14 @@ const css = `
 .fam-menu .band{flex:1;width:100%;border:2px solid var(--i);padding:10px;
   min-height:0}
 .fam-menu .band .ph{width:100%;height:100%}
+.fam-menu .band{position:relative}
+.shape-1x1.fam-menu .seal{display:none}
+.fam-menu .seal{position:absolute;z-index:3;inset-inline-end:34px;
+  top:34px;width:190px;height:190px;border-radius:50%;
+  background:var(--a);color:var(--ai);display:flex;align-items:center;
+  justify-content:center;text-align:center;font:800 40px/1.1 var(--fd);
+  padding:18px;transform:rotate(-10deg);
+  box-shadow:0 0 0 8px var(--g),0 0 0 12px var(--a)}
 .fam-menu .b{font:400 33px/1.45 var(--fb);color:var(--is);max-width:800px}
 .fam-menu .leader{width:100%;display:flex;align-items:baseline;gap:14px;
   font:600 34px var(--fb)}
@@ -57,7 +65,8 @@ const css = `
 const post = `<div class="s grain"><div class="frame">{brand}
 <span class="k" data-if="kicker">{kicker}</span>
 <div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
-<div class="band"><div class="ph" style="{bg}"></div></div>
+<div class="band"><div class="ph" style="{bg}"></div><span class="seal"
+data-if="stat">{stat}</span></div>
 <p class="b" data-fit data-if="body">{body}</p>
 <div class="leader" data-if="stat">{cta}<b>{stat}</b></div></div></div>`;
 
@@ -71,7 +80,8 @@ const inner = `<div class="s grain"><div class="frame">
 <span class="num">{n}</span>
 <div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p>
-<div class="band"><div class="ph" style="{bg}"></div></div>
+<div class="band"><div class="ph" style="{bg}"></div><span class="seal"
+data-if="stat">{stat}</span></div>
 <span class="k">{pair}</span></div></div>`;
 
 const closing = `<div class="s end grain"><div class="frame">{brand}
@@ -83,7 +93,8 @@ const closing = `<div class="s end grain"><div class="frame">{brand}
 const story = `<div class="s grain story"><div class="frame">{brand}
 <span class="k" data-if="kicker">{kicker}</span>
 <div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
-<div class="band"><div class="ph" style="{bg}"></div></div>
+<div class="band"><div class="ph" style="{bg}"></div><span class="seal"
+data-if="stat">{stat}</span></div>
 <p class="b" data-fit data-if="body">{body}</p>
 <span class="cta" data-if="cta">{cta}</span></div></div>`;
 

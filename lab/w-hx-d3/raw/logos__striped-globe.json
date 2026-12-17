@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/striped-globe",
+ "family": "logos",
+ "slug": "striped-globe",
+ "status": 200,
+ "data": {
+  "title": "Striped Globe | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Striped Globe"
+  ],
+  "description": "A blue sphere cut into horizontal stripes, fast, digital and clean.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#0031ff",
+   "#000000"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Striped Globe",
+  "tierSnippets": [
+   "e Colours #0031ff #000000 Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 12.738,
+  "hover": 7.489,
+  "click": 0.385,
+  "drag": 33.234,
+  "scroll": 0.629
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:50:49.560Z"
+}

@@ -1,0 +1,32 @@
+live run 2026-12-17
+PASS react/grain fx=live frames=3 colours=1006 variance=5362.6 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/mesh fx=live frames=3 colours=1459 variance=3970.5 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/noise fx=live frames=2 colours=144 variance=4631.8 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/orb fx=live frames=2 colours=2668 variance=2946.1 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/blob fx=live frames=4 colours=604 variance=1060.4 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/glass fx=live frames=3 colours=2359 variance=643.6 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/gallery fx=live frames=2 colours=3238 variance=2487.1 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/tunnel fx=live frames=3 colours=3953 variance=4093.0 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/chroma fx=live frames=3 colours=4979 variance=2380.7 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/film fx=live frames=4 colours=4018 variance=3390.8 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/tilt fx=live frames=3 colours=405 variance=2034.9 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/beams fx=live frames=3 colours=1613 variance=967.0 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/marquee fx=live frames=3 colours=4980 variance=3968.8 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/wobble fx=live frames=2 colours=2790 variance=3606.8 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS react/carousel fx=live frames=3 colours=2068 variance=1503.4 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/grain fx=live frames=3 colours=1012 variance=5362.7 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/mesh fx=live frames=3 colours=1461 variance=3970.5 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/noise fx=live frames=3 colours=144 variance=4631.4 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/orb fx=live frames=4 colours=2690 variance=2946.6 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/blob fx=live frames=4 colours=609 variance=1061.1 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/glass fx=live frames=4 colours=2462 variance=674.3 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/gallery fx=live frames=4 colours=3223 variance=2502.7 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/tunnel fx=live frames=4 colours=3979 variance=4028.0 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/chroma fx=live frames=4 colours=4934 variance=2341.4 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/film fx=live frames=4 colours=4037 variance=3399.3 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/tilt fx=live frames=3 colours=404 variance=2034.3 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/beams fx=live frames=4 colours=1600 variance=975.6 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/marquee fx=live frames=4 colours=4997 variance=3966.6 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/wobble fx=live frames=4 colours=2865 variance=3631.3 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+PASS svelte/carousel fx=live frames=4 colours=2066 variance=1506.1 canvasesAfterUnmount=0 reduced=still/reduced-motion errors=0
+30/30 passed

@@ -6,7 +6,7 @@ import { FULL_SCOPE } from "./walkthrough-kit";
 
 const doc = (artifact: string, more: object = {}) => ({ artifact,
   version: 1, status: "signed-off", clientApproved: true,
-  period: "2026-12", ...more });
+  period: "2026-12-01-31d", ...more });
 const ALL = ["proposal", "client-brief", "access-checklist",
   "onboarding-pack"];
 
@@ -15,7 +15,7 @@ function steps(have: object[], sourceReady?: boolean) {
     declared: [], clientFacts: marketingClientFacts(["en"]) });
   if (!held.ok) throw new Error("conditions");
   const r: any = marketingNextSteps(have as never, { client: "c-1" as never,
-    period: "2026-12", today: "2026-12-05", level: 1,
+    period: "2026-12-01-31d", today: "2026-12-05", level: 1,
     scope: [...FULL_SCOPE], major: false, conditions: held.held,
     triggers: [], ...(sourceReady === undefined ? {} : { sourceReady }) });
   return r.steps.filter((s: any) => s.kind === "start"

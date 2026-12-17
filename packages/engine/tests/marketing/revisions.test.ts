@@ -46,9 +46,9 @@ describe("full reworks", () => {
     const s = state(9, [{ piece: "a", kind: "full" },
       { piece: "a", kind: "minor" }]);
     expect(revisionsLeft(s, "a")).toEqual(
-      { minor: 0, full: 0, fullForMonth: 1 });
+      { minor: 0, full: 0, fullForPeriod: 1 });
     expect(revisionsLeft(s, "b")).toEqual(
-      { minor: 1, full: 1, fullForMonth: 1 });
+      { minor: 1, full: 1, fullForPeriod: 1 });
   });
 });
 
@@ -84,11 +84,12 @@ describe("sorting a request", () => {
 });
 
 describe("the payment gate", () => {
-  const unpaid = { month: "2026-12", paid: false };
+  const unpaid = { period: "2026-12-01-31d", paid: false };
   it("holds a spending unit when the month is unpaid or unknown", () => {
     expect(maySpend(unpaid, true)).toMatchObject({ ok: false });
     expect(maySpend(null, true)).toMatchObject({ ok: false });
-    expect(maySpend({ month: "2026-12", paid: true }, true).ok).toBe(true);
+    expect(maySpend({ period: "2026-12-01-31d", paid: true },
+      true).ok).toBe(true);
   });
   it("lets a unit that spends nothing run", () => {
     expect(maySpend(unpaid, false).ok).toBe(true);
@@ -96,6 +97,6 @@ describe("the payment gate", () => {
   it("hides previews until paid", () => {
     expect(previewsShown(unpaid)).toBe(false);
     expect(previewsShown(null)).toBe(false);
-    expect(previewsShown({ month: "2026-12", paid: true })).toBe(true);
+    expect(previewsShown({ period: "2026-12-01-31d", paid: true })).toBe(true);
   });
 });

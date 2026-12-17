@@ -204,7 +204,7 @@
       ],
       "budgetCheck": {
         "dailyTotal": "450.00",
-        "monthlyTotal": "13680.00",
+        "totalForPeriod": "13680.00",
         "cap": "18000.00",
         "remaining": "4320.00",
         "note": "for the Meta contract campaign and summer flex"

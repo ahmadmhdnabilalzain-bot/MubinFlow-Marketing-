@@ -32,8 +32,8 @@ export async function Tiers({ tiers, priced, d }: { tiers: Tier[];
     }>
       <h3 className="text-base font-semibold">{t(`name.${x.tier}`)}</h3>
       <p className="mt-1 text-sm text-ink-2">{t("sums", {
-        content: aed(locale, Number(x.monthlyContent)),
-        boost: aed(locale, Number(x.monthlyBoosting)) })}</p>
+        content: aed(locale, Number(x.contentForPeriod)),
+        boost: aed(locale, Number(x.boostingForPeriod)) })}</p>
       <ul className="mt-3 list-disc ps-5 text-sm">
         {buysOf(x).map((b) => <li key={b.kind}>{t("buys", { n: b.perWeek,
           kind: k(b.kind as never) })}</li>)}

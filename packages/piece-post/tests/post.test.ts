@@ -3,11 +3,11 @@ import { describe, expect, it } from "vitest";
 import { planPackage, type Beat, type PieceSpec, type WriteRequest,
   type Writer } from "@payroll/marketing-package-plan";
 import { confirmPublished, fingerprint, liveConnector, memoryLog,
-  monthSlots, postMonth, postPiece, recordedConnector,
+  periodSlots, postPeriod, postPiece, recordedConnector,
   type Approval, type Network, type Piece, type Recorded, type Seams,
   type Slot } from "../src";
 
-const MONTH = "2027-01";
+const PERIOD = "2027-01-01-31d";
 const NOW = new Date("2026-12-20T08:00:00Z");
 const beat = (t: number, voice = "A cot for every night"): Beat =>
   ({ t, picture: "cot in a sunlit room", voice, text: "Cot" });
@@ -26,12 +26,12 @@ const bytes = (s: string) => new TextEncoder().encode(s);
 
 function pieceOf(spec: PieceSpec, network: Network): Piece {
   const film = spec.kind === "reel" || spec.kind === "motion";
-  return { client: "nook", month: MONTH, network, spec,
+  return { client: "nook", period: PERIOD, network, spec,
     file: bytes(`file:${spec.id}`), brandTags: ["NurseryNook"],
     cover: film ? bytes(`cover:${spec.id}`) : null };
 }
 const approve = (p: Piece): Approval => ({ client: p.client,
-  month: p.month, pieceId: p.spec.id, fingerprint: fingerprint(p.file),
+  period: p.period, pieceId: p.spec.id, fingerprint: fingerprint(p.file),
   ...(p.cover ? { coverFingerprint: fingerprint(p.cover) } : {}),
   by: "owner@nook", at: "2026-12-19T10:00:00Z" });
 
@@ -40,7 +40,7 @@ function rig(over: Partial<Seams> = {}) {
     recordedConnector("instagram"), tiktok: recordedConnector("tiktok"),
   youtube: recordedConnector("youtube") };
   const log = memoryLog();
-  const seams: Seams = { monthPaid: async () => true,
+  const seams: Seams = { periodPaid: async () => true,
     authorised: async (_c, u) => u === "owner@nook",
     connector: (n) => c[n], log, now: () => NOW, ...over };
   return { c, log, seams };
@@ -80,9 +80,9 @@ describe("one piece", () => {
       expect(log.rows.get("nook:" + p.spec.id)?.address).toBe(done.address);
     });
 
-  it("refuses an unpaid month", async () => {
+  it("refuses an unpaid period", async () => {
     const p = await one();
-    const { c, seams } = rig({ monthPaid: async () => false });
+    const { c, seams } = rig({ periodPaid: async () => false });
     const r = await postPiece(p, approve(p), slot, seams);
     expect(r).toMatchObject({ ok: false, code: "unpaid" });
     expect(c.instagram.sent).toHaveLength(0);
@@ -158,7 +158,7 @@ describe("one piece", () => {
   });
 });
 
-describe("a month of 9 posts from a package plan", () => {
+describe("a period of 9 posts from a package plan", () => {
   it("schedules all nine, each on its own day", async () => {
     const specs = await planPackage("twice-a-week", writer);
     expect(specs).toHaveLength(9);
@@ -167,15 +167,17 @@ describe("a month of 9 posts from a package plan", () => {
     const pieces = specs.map((s) => pieceOf(s, s.kind === "reel"
       || s.kind === "motion" ? nets[f++ % 3]! : "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
-    const slots = monthSlots(MONTH, 9);
+    const slots = periodSlots(PERIOD, 9);
     const { c, seams, log } = rig();
-    const out = await postMonth(pieces, approvals, slots, seams);
+    const out = await postPeriod(pieces, approvals, slots, seams);
     expect(out.filter((r) => r.ok)).toHaveLength(9);
     expect(new Set(slots.map((s) => s.date)).size).toBe(9);
     expect(log.rows.size).toBe(9);
     const total = Object.values(c).reduce((n, x) => n + x.sent.length, 0);
     expect(total).toBe(9);
-    for (const s of slots) expect(s.date.startsWith(MONTH)).toBe(true);
+    for (const s of slots) {
+      expect(s.date >= "2027-01-01" && s.date <= "2027-01-31").toBe(true);
+    }
   });
 
   it("one refusal leaves the other eight scheduled", async () => {
@@ -183,7 +185,7 @@ describe("a month of 9 posts from a package plan", () => {
     const pieces = specs.map((s) => pieceOf(s, "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
     pieces[3] = { ...pieces[3]!, file: bytes("tampered") };
-    const out = await postMonth(pieces, approvals, monthSlots(MONTH, 9),
+    const out = await postPeriod(pieces, approvals, periodSlots(PERIOD, 9),
       rig().seams);
     expect(out.filter((r) => r.ok)).toHaveLength(8);
     expect(out[3]).toMatchObject({ ok: false, code: "file-changed" });
@@ -246,5 +248,23 @@ describe("a story (4nm)", () => {
       const r = await postPiece(q, approve(q), slot, rig().seams);
       expect(r).toMatchObject({ ok: false, code: "wrong-network" });
     }
+  });
+});
+
+describe("slots over a period of any length (LEDGER 4nr)", () => {
+  it("spreads 9 slots over 45 days across a year end, none outside", () => {
+    const slots = periodSlots("2026-12-20-45d", 9);
+    expect(slots).toHaveLength(9);
+    expect(slots[0]!.date).toBe("2026-12-20");
+    for (const s of slots) {
+      expect(s.date >= "2026-12-20" && s.date <= "2027-02-02").toBe(true);
+    }
+    expect(new Set(slots.map((s) => s.date)).size).toBe(9);
+    expect(slots.some((s) => s.date.startsWith("2027-01"))).toBe(true);
+  });
+  it("starts no sooner than `from`, and gives none for a month", () => {
+    expect(periodSlots("2026-12-20-45d", 3, "19:30", "2027-01-10")[0]!.date)
+      .toBe("2027-01-10");
+    expect(periodSlots("2026-12", 3)).toEqual([]);
   });
 });

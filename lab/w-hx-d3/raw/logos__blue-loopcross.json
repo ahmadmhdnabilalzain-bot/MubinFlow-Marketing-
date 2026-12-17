@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/blue-loopcross",
+ "family": "logos",
+ "slug": "blue-loopcross",
+ "status": 200,
+ "data": {
+  "title": "Blue Loopcross | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Blue Loopcross"
+  ],
+  "description": "Two blue loops cross into an X, light and fluid.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#000000",
+   "#003bf7"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Blue Loopcross",
+  "tierSnippets": [
+   "w Colours #000000 #003bf7 Published Nov 20, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 12.927,
+  "hover": 0.604,
+  "click": 2.716,
+  "drag": 33.032,
+  "scroll": 0.751
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:47:47.476Z"
+}

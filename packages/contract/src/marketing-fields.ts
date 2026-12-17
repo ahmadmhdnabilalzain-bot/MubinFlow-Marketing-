@@ -74,8 +74,19 @@ export const MarketingOwner = z.union([
 ]);
 export type MarketingOwner = z.infer<typeof MarketingOwner>;
 
-/** A calendar month, YYYY-MM. */
-export const MarketingPeriod = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+/** A calendar month, YYYY-MM. Only for what is reported by calendar
+ * month (a report, a calendar page); never a plan, order or price. */
+export const MarketingCalendarMonth = z.string()
+  .regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+
+/** The period a plan covers (LEDGER 4nr): the client chooses its
+ * start and its length in days, so its key is `YYYY-MM-DD-<days>d`,
+ * "2026-12-20-45d". A calendar month is not a period. */
+export const MarketingPeriod = z.string()
+  .regex(/^\d{4}-\d{2}-\d{2}-[1-9]\d{0,2}d$/)
+  .refine((v) => IsoDate.safeParse(v.slice(0, 10)).success
+    && Number(v.slice(11, -1)) <= 366,
+  { message: "a period is a real start date and 1 to 366 days" });
 /** An ISO week, YYYY-Www. */
 export const MarketingWeek = z.string()
   .regex(/^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/);

@@ -3,7 +3,7 @@
 // client is made in the Store; its owner's session is the host's.
 import {
   MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
-  marketingMonthOrderId,
+  marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
   marketingStepAgent, type MarketingStepAgent,
@@ -13,6 +13,7 @@ import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
+import { dayPeriod, periodOfChoice, type PeriodChoice } from "./period";
 import type { PayPort } from "./pay";
 import { refuse, type R } from "./result";
 import type { Text } from "./terms";
@@ -30,7 +31,7 @@ export type FlowDeps = {
   studyFee: () => Promise<number | null>;
   /** With true, the folder of a new client is strict: every record
    * of a job names its job (LEDGER 4ki). Off by default, until the
-   * monthly work opens a job as well. */
+   * ongoing work opens a job as well. */
   strictJobs?: boolean;
 };
 
@@ -57,7 +58,7 @@ function serviceOf(s: string | undefined) {
 export type Owner = { userId: string; name: string };
 
 export function createFlow(d: FlowDeps) {
-  const month = () => d.now().toISOString().slice(0, 7);
+  const today = () => d.now().toISOString().slice(0, 10);
   const verified = new Set<string>();
   /** The operator says an order is paid by other means. */
   async function markPaid(client: string, id: string, operator: string):
@@ -137,20 +138,26 @@ export function createFlow(d: FlowDeps) {
       const had = await d.book.order(client, id);
       if (had) return { ok: true, order: had };
       const order: Order = { ...studyOrder(fee, d.vatBp), id, client,
-        month: month(), creditFils: 0, state: "awaiting-payment",
+        period: dayPeriod(today()), creditFils: 0,
+        state: "awaiting-payment",
         notices: [], createdAt: d.now().toISOString() };
       await d.book.saveOrder(order);
       return { ok: true, order };
     },
-    /** The order of a chosen tier for this month; not once it is
-     * paid. A paid study fee is credited to the first order. */
-    async choose(client: string, tier: string, service?: string):
+    /** The order of a chosen tier for the period the client chose (a
+     * start and its days); not once it is paid. A paid study fee is
+     * credited to the first order. */
+    async choose(client: string, tier: string, choice: PeriodChoice,
+      service?: string):
     Promise<R<{ order: Order; job?: string;
       watchedBy: MarketingStepAgent }>> {
       if ((MARKETING_SIGNUP_COMING as readonly string[])
         .includes(service ?? "")) {
         return refuse("service-coming", "That service is coming soon.");
       }
+      const period = periodOfChoice(choice);
+      if (!period) return refuse("bad-period",
+        "Give the day the plan starts and how many days it runs.");
       const picked = serviceOf(service);
       if (picked === "bad") return refuse("bad-service",
         "That service cannot be ordered.");
@@ -158,22 +165,23 @@ export function createFlow(d: FlowDeps) {
         return refuse("no-client", "No such client.");
       }
       const t = (await d.tiers.of(client)).find((x) => x.tier === tier);
-      const services = t && await d.tiers.prices(client, month(), t);
+      const services = t && await d.tiers.prices(client,
+        marketingPeriodKey(period), t);
       const draft = t && services
-        && buildOrder({ ...t, services }, d.vatBp);
+        && buildOrder({ ...t, services }, d.vatBp, period.days);
       if (!draft) return refuse("bad-tier",
         "That tier cannot be ordered.");
-      const id = marketingMonthOrderId(client, month());
+      const id = marketingPeriodOrderId(client, period);
       const had = await d.book.order(client, id);
       if (had?.state === "paid") {
-        return refuse("already-paid", "This month is paid.");
+        return refuse("already-paid", "This period is paid.");
       }
       const study = await d.book.order(client, `${client}-${STUDY}`);
       const free = study?.state === "paid"
         && (!study.creditedTo || study.creditedTo === id);
       const creditFils = free ? Math.min(study.grossFils,
         draft.grossFils) : 0;
-      const order: Order = { ...draft, id, client, month: month(),
+      const order: Order = { ...draft, id, client, period,
         ...(picked ? { service: picked } : {}), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
         state: "awaiting-payment", notices: [],
@@ -202,7 +210,7 @@ export function createFlow(d: FlowDeps) {
         email: a.email, idempotencyKey: `${o.id}:${due}`,
         amount: due, successUrl: urls.success,
         cancelUrl: urls.cancel, lines: o.creditFils > 0
-          ? [{ description: `${o.tier} ${o.month}, after the credit `
+          ? [{ description: `${o.tier} ${o.period.start}, after the credit `
             + "for the study fee", quantity: 1, unit: due }]
           : [...o.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils })),

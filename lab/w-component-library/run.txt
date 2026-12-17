@@ -1,0 +1,65 @@
+w-component-library live run, 2026-12-17
+no paid model, judge or image call was made (cost: 0)
+
+== vitest (packages/ui-library), real Chromium ==
+ Test Files  5 passed (5)
+      Tests  1210 passed (1210)
+   Duration  18.23s (tests 92%, import 7%, transform 1%)
+
+== capture log (covers 1440+390, 12 s loops) ==
+hero-centred           cover 16KB phone 24KB loop 89KB
+hero-split             cover 19KB phone 29KB loop 127KB
+hero-lead              cover 19KB phone 29KB loop 107KB
+navbar                 cover 3KB phone 2KB loop 30KB
+breadcrumbs            cover 1KB phone 3KB loop 16KB
+tabs                   cover 3KB phone 5KB loop 24KB
+announcement-bar       cover 2KB phone 5KB loop 16KB
+language-switch        cover 1KB phone 2KB loop 15KB
+pagination             cover 1KB phone 2KB loop 17KB
+pricing-tiers          cover 25KB phone 34KB loop 147KB
+pricing-table          cover 9KB phone 13KB loop 70KB
+package-builder        cover 10KB phone 18KB loop 78KB
+testimonial-grid       cover 15KB phone 30KB loop 80KB
+testimonial-quote      cover 8KB phone 10KB loop 48KB
+testimonial-carousel   cover 5KB phone 10KB loop 39KB
+logo-wall              cover 5KB phone 11KB loop 34KB
+logo-marquee           cover 5KB phone 3KB loop 36KB
+trust-badges           cover 10KB phone 20KB loop 56KB
+feature-grid           cover 23KB phone 31KB loop 144KB
+feature-bento          cover 22KB phone 28KB loop 154KB
+feature-alternating    cover 16KB phone 28KB loop 127KB
+feature-checklist      cover 9KB phone 17KB loop 57KB
+contact-form           cover 9KB phone 15KB loop 69KB
+newsletter-form        cover 6KB phone 9KB loop 43KB
+quote-form             cover 12KB phone 20KB loop 79KB
+whatsapp-card          cover 5KB phone 11KB loop 42KB
+footer-columns         cover 8KB phone 17KB loop 52KB
+footer-minimal         cover 3KB phone 6KB loop 27KB
+cookie-notice          cover 4KB phone 8KB loop 30KB
+gallery-grid           cover 9KB phone 15KB loop 77KB
+before-after           cover 8KB phone 8KB loop 75KB
+modal                  cover 1KB phone 2KB loop 15KB
+stats-counter          cover 8KB phone 13KB loop 61KB
+progress-bars          cover 8KB phone 15KB loop 52KB
+countdown              cover 4KB phone 8KB loop 33KB
+timeline               cover 12KB phone 23KB loop 70KB
+process-steps          cover 10KB phone 21KB loop 74KB
+accordion              cover 9KB phone 20KB loop 59KB
+faq                    cover 13KB phone 24KB loop 75KB
+cta-banner             cover 10KB phone 17KB loop 43KB
+cta-split              cover 10KB phone 17KB loop 72KB
+sticky-cta             cover 3KB phone 6KB loop 24KB
+service-cards          cover 8KB phone 15KB loop 55KB
+team-cards             cover 13KB phone 21KB loop 86KB
+blog-cards             cover 21KB phone 29KB loop 137KB
+product-cards          cover 13KB phone 20KB loop 105KB
+case-study-cards       cover 9KB phone 16KB loop 61KB
+location-cards         cover 11KB phone 22KB loop 75KB
+
+== root checks ==
+pnpm install --frozen-lockfile: ok
+pnpm -r typecheck: ok
+node tools/check-lines.mjs: ok
+check:a, gen:check: ok
+reference-consumers.test: pass 8 fail 0
+tool tests: 2704 pass, 3 fail (4nu, 4ns x2); 4nu fails on the base branch too; 4ns fails on missing lab/w-visual-evidence pictures, not ours

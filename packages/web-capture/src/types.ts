@@ -18,7 +18,7 @@ export type CaptureOptions = {
   assets?: boolean;
   /** A vision model, passed in by the caller: no key lives here. */
   describe?: (input: DescribeInput) => Promise<string>;
-  /** Seconds the whole capture may take. */
+  /** Seconds one try may take; a page may get a second, lighter try. */
   seconds?: number;
   /** Ignore robots.txt (never for a crawl). */
   ignoreRobots?: boolean;
@@ -28,6 +28,13 @@ export type CaptureOptions = {
   chromium?: string;
   /** Follow the page's own link to Arabic or English, if it has one. */
   lang?: "ar" | "en";
+  /** Seconds to wait for a page's load event (45 if unset). */
+  loadSeconds?: number;
+  /** Bytes at which a page is called too heavy; 150 MB if unset. */
+  maxBytes?: number;
+  /** Leave video, audio and 3D drawing out. Set by the capture itself,
+   * once, after a first try failed; the note says so. */
+  lite?: boolean;
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
 };
@@ -55,7 +62,18 @@ export type ViewResult = {
   pageHeightPx: number; truncated: boolean;
   pictures: { full: string; first: string };
   sections: Section[];
-  consent: { seen: boolean; dismissedWith: string | null };
+  /** `buttons` are the labels the banner offered; only a refusal or a
+   * plain close is ever pressed, never an accept. */
+  consent: { seen: boolean; dismissedWith: string | null;
+    buttons: string[] };
+  /** Moving canvases hidden because the picture could not be taken
+   * with them showing in time (a heavy page); 0 if none. */
+  canvasesHidden: number;
+  /** The full picture could not be taken at once and was joined from
+   * screen-sized pieces. */
+  stitched: boolean;
+  /** The wait for real content ran again, longer, with a scroll. */
+  retriedWait: boolean;
   fixedElementsHeld: number;
   /** Real content showed before the picture, or the wait ran out. */
   ready: boolean;

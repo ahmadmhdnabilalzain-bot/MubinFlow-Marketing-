@@ -9,7 +9,7 @@ import type { HostConfigInput } from "@payroll/marketing-host-prod";
 import { openWorld, ROAD_CONFIG, ROAD_WITH_META } from "./world";
 
 export const START = "2026-12-07T05:00:00.000Z";
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-30d";
 
 /** The 72-hour reach of each post in the order they went out: the
  * first is the approved picture, then twelve daily posts, the eighth

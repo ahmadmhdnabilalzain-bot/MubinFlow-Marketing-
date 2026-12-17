@@ -32,7 +32,7 @@ signature on a proposal is the owner's decision and stays theirs.
 0. **No work for a client before its business read**: see
    [know the business](../industry-playbooks/know-the-business.md).
 1. **Cost the exact package**: deliverables, counts, languages,
-   sizes, durations and months as offered, not a typical client.
+   sizes, durations and periods as offered, not a typical client.
 2. **Every line is dated**: provider, model, unit, unit price,
    currency, date read, source. No date, no line.
 3. **Unreadable means no price**: a page you cannot read leaves the
@@ -121,7 +121,7 @@ Open the file the words point to, and read it to its end:
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
 - "campaign", "boost", "ad spend": paid ads management is one service
-  at AED 3,000 a month, replies included (4hq); ad spend is never
+  at AED 3,000 for the period, replies included (4hq); ad spend is never
   ours ([service costs](frameworks/service-costs-2.md), section 4)
 - "schedule", "post it for us", "all in one", "full rework": [service
   route lines](frameworks/service-route-lines.md), "Scheduling", and
@@ -141,11 +141,11 @@ Playbooks:
   card line is older than 30 days, a provider changes a price, a page
   will not load or the price cannot be read, or the card's source,
   editor or expiry is asked about.
-- [Monthly variance check](playbooks/monthly-variance-check.md): read
-  each month, comparing actual spend with the sheet; also for a part
-  month or a forecast to month end.
-- [Cost a multi-month package](playbooks/cost-a-multi-month-package.md):
-  read when a plan runs over months with a changing mix.
+- [Period variance check](playbooks/monthly-variance-check.md): read
+  each period, comparing actual spend with the sheet; also for a part
+  period or a forecast to period end.
+- [Cost a multi-period package](playbooks/cost-a-multi-month-package.md):
+  read when a plan runs over periods with a changing mix.
 - [Fit a package to a budget](playbooks/fit-a-package-to-a-budget.md):
   read when the client names a budget (no VAT to back out).
 - [Cost a hybrid shoot](playbooks/cost-a-hybrid-shoot.md): read when
@@ -165,7 +165,7 @@ Frameworks:
 - [Rate card](frameworks/rate-card.md): every unit price, date, source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   a post type to agents and calls.
-- [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
+- [Scheduling period, worked](examples/scheduling-four-times-a-week.md):
   read for a scheduling sheet, the fixed price, no VAT and the margin.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
@@ -182,7 +182,7 @@ Frameworks:
 - [Price rule, no discount](frameworks/price-rule.md):
   read for the owner's fixed price, the refusal of every discount, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
-  tiers, the month, no VAT and a client's ask for one figure.
+  tiers, the period, no VAT and a client's ask for one figure.
 - [Media rates](frameworks/media-rates.md): reach from a rate;
   [UAE benchmarks](frameworks/uae-benchmarks.md): agency ranges.
 - [Coverage and film seconds](frameworks/coverage-and-film-seconds.md):
@@ -192,7 +192,7 @@ Frameworks:
 - [GPU render lines](frameworks/gpu-render-lines.md): read for a
   rendered shot: frames, seconds a frame, boot.
 - [Variance split](frameworks/variance-split.md): read to split a
-  month's gap into volume, yield, rate, usage and one-offs.
+  period's gap into volume, yield, rate, usage and one-offs.
 - [Reverse costing, no VAT](frameworks/reverse-costing-and-vat.md):
   read to turn a budget into a ceiling and fit a package.
 - [Client line in Arabic](frameworks/arabic-client-line.md): read to
@@ -218,7 +218,7 @@ Template, checklist, examples:
 - [Twice a week](examples/package-twice-a-week.md): the 9-post sheet;
   [four times a week](examples/package-four-times-a-week.md): the 17;
   [daily](examples/package-daily.md): the 30-post sheet.
-- [Three months](examples/three-months-gym.md): read for monthly
+- [Three periods](examples/three-months-gym.md): read for per-period
   sheets, a 4K ask for a network that compresses it, a client count
   that moves and a flat-price ask.
 - [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a
@@ -228,8 +228,8 @@ Template, checklist, examples:
 - [Field work](examples/field-work-restaurant-jewellery.md): read for a
   venue shoot, a voice-over and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
-  month that ran over on an old sheet, split into parts;
-  [part month](examples/variance-part-month.md): mid-month.
+  period that ran over on an old sheet, split into parts;
+  [part period](examples/variance-part-month.md): mid-period.
 Reference:
 - [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
 - [Production and licences](library/g5/index.md): shoots, usage, fees.

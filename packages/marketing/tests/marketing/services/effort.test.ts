@@ -36,7 +36,7 @@ describe("effort record", () => {
     const row = (await rows(r))[0]!;
     expect(row).toMatchObject({ client: CLIENT, task: task.id,
       agent: "copywriter", artifact: "copy-deliverable", kind: "work",
-      runs: 2, cost: 4000, period: "2026-12" });
+      runs: 2, cost: 4000, period: "2026-12-01-31d" });
     expect(row.startedAt < row.endedAt || row.startedAt === row.endedAt)
       .toBe(true);
   });
@@ -72,13 +72,13 @@ describe("effort record", () => {
         status: "done" });
     }
     const all = await rows(r);
-    const s = marketingEffortSums(all, "2026-12");
+    const s = marketingEffortSums(all, "2026-12-01-31d");
     expect(s.total).toMatchObject({ tasks: 2, runs: 4, cost: 6000 });
     for (const g of [s.byClient, s.byAgent, s.byKind]) {
       expect(g.reduce((n, x) => n + x.cost, 0)).toBe(s.total.cost);
       expect(g.reduce((n, x) => n + x.tasks, 0)).toBe(all.length);
     }
-    expect(marketingEffortSums(all, "2027-01").rows).toBe(0);
+    expect(marketingEffortSums(all, "2027-01-01-31d").rows).toBe(0);
   });
   it("is read by the operations manager, and by no maker", async () => {
     const r = await m2aRig();
@@ -88,7 +88,8 @@ describe("effort record", () => {
     const ops = await runFor(r, "operations-manager", "start",
       "ops-review");
     const a = ASK(await ops.host.call("artifact_read", { client: CLIENT,
-      artifact: "ops-review", part: { kind: "effort", period: "2026-12" } }));
+      artifact: "ops-review", part: { kind: "effort",
+        period: "2026-12-01-31d" } }));
     expect(a.ok).toBe(true);
     expect(a.output.total.tasks).toBe(1);
     const no = ASK(await w.host.call("artifact_read", { client: CLIENT,

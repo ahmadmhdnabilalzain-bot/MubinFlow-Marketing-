@@ -19,11 +19,11 @@ describe("site_look on the built host", () => {
       notesData: "", submittedAt: "2026-12-06T09:00:00Z" });
     if (!w.ok) throw new Error(w.message);
     const step: any = { kind: "start", artifact: "client-brief",
-      version: 1, period: "2026-12", by: "seo-specialist", key: "k" };
+      version: 1, period: "2026-12-01-31d", by: "seo-specialist", key: "k" };
     const task = { id: marketingTaskId(C, step), client: C, agent:
       "seo-specialist" as never, artifact: "client-brief" as never,
     step: "start", version: 1, key: "k", todo: marketingTodoOf(step),
-    builtFrom: [], period: "2026-12", state: "running" as const,
+    builtFrom: [], period: "2026-12-01-31d", state: "running" as const,
     createdAt: "2026-12-07T09:00:00.000Z" };
     await h.ports.store.create(C, "task", task);
     const tools = h.queue.tools.forRun({ client: C, agent:
