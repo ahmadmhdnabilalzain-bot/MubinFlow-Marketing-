@@ -7098,3 +7098,15 @@ The owner's words are in
   untracked (checked against `lab/owner-captures/pictures.sha256`),
   the lead deletes that branch from the public repository. A one-off
   approval; 4mg already rules that no rival picture is committed.
+
+- **4nx** (2026-12-17) Owner, on keeping rival media off the public
+  repository while still studying it: "fine do a seperate private repo
+  that the agents have access to and keep the media there". Meaning:
+  rival pictures and videos live in the private repository
+  `ahmadmhdnabilalzain-bot/MubinFlow-References`, each at the same path
+  it has here; this public repository keeps only what was learned (the
+  aspects, guidelines and gates) and the `lab/*/*.sha256` lists that
+  name every held file. Agents pull the media from there to study or
+  judge, check each file against its hash, and push new captures there,
+  never here. The owner created the repository; the lead holds 263
+  pictures there as of this entry.

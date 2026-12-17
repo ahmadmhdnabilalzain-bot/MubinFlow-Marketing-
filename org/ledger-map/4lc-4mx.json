@@ -597,5 +597,12 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: a one-off approval to delete one branch; rule is 4mg"
+  },
+  {
+    "id": "4nx",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": ["tools/rival-pictures.test.mjs"],
+    "fix": "w-references-repo: pull and push tool with hash checks"
   }
 ]
