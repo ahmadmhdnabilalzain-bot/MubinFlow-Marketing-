@@ -5,7 +5,7 @@
   "svg": 7,
   "smallImages": 0,
   "iconFont": 0,
-  "images": 2,
+  "images": 3,
   "videos": 0,
   "canvas": 0,
   "forms": [
@@ -19,10 +19,10 @@
   "lang": "en",
   "dir": "ltr",
   "hreflang": [],
-  "repeatedBlock": 12,
-  "shadows": 24,
+  "repeatedBlock": 8,
+  "shadows": 27,
   "blurs": 2,
-  "gradients": 0,
+  "gradients": 5,
   "grain": 0,
   "transitions": 12,
   "nav": [
@@ -72,20 +72,20 @@
   {
    "width": 390,
    "overflow": false,
-   "targets": 12,
+   "targets": 13,
    "smallTargets": 0,
    "minFontPx": 11,
-   "bodyFontPx": 12,
+   "bodyFontPx": 14,
    "headline": true,
    "action": true
   },
   {
    "width": 360,
    "overflow": false,
-   "targets": 12,
+   "targets": 13,
    "smallTargets": 0,
    "minFontPx": 11,
-   "bodyFontPx": 12,
+   "bodyFontPx": 14,
    "headline": true,
    "action": true
   }

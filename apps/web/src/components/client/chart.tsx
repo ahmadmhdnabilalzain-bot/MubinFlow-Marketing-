@@ -11,9 +11,14 @@ import {
 } from "recharts";
 import type { TargetDay } from "../../client/figures";
 
-export function FiguresChart({ days, low, high, actual, locale, label }: {
+export function FiguresChart({ days, low, high, actual, locale, label,
+  onDeep }: {
   days: TargetDay[]; low: string; high: string; actual: string;
-  locale: string; label: string }) {
+  locale: string; label: string; onDeep?: boolean }) {
+  // On an ink surface the path is a pale band and the actual is Mark.
+  const line = onDeep ? "var(--color-deep-glow)" : "var(--color-accent)";
+  const band = onDeep ? "var(--color-deep-ink)" : "var(--color-accent)";
+  const grid = onDeep ? "var(--color-deep-mute)" : "var(--color-line)";
   const [still, setStill] = useState(true);
   useEffect(() => {
     setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -24,7 +29,8 @@ export function FiguresChart({ days, low, high, actual, locale, label }: {
     band: d.low !== null && d.high !== null ? [d.low, d.high] : null }));
   const last = [...data].reverse().find((d) => d.actual !== null);
   const every = days.length > 40 ? 13 : 4;
-  const tick = { fontSize: 11, fill: "var(--color-ink-2)" };
+  const tick = { fontSize: 11, fill: onDeep ? "var(--color-deep-mute)"
+    : "var(--color-ink-2)" };
   return <div className="h-64 w-full" dir="ltr" role="img"
     aria-label={label}>
     <ResponsiveContainer>
@@ -32,13 +38,12 @@ export function FiguresChart({ days, low, high, actual, locale, label }: {
         bottom: 0 }}>
         <defs>
           <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--color-accent)"
-              stopOpacity={0.22} />
-            <stop offset="100%" stopColor="var(--color-accent)"
-              stopOpacity={0} />
+            <stop offset="0%" stopColor={line} stopOpacity={0.3} />
+            <stop offset="100%" stopColor={line} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid stroke="var(--color-line)" vertical={false} />
+        <CartesianGrid stroke={grid} strokeOpacity={onDeep ? 0.25 : 1}
+          vertical={false} />
         <XAxis dataKey="n" tick={tick} tickLine={false} axisLine={false}
           interval={every} tickFormatter={(v) => f.format(Number(v))} />
         <YAxis width={48} tick={tick} tickLine={false} axisLine={false}
@@ -50,19 +55,19 @@ export function FiguresChart({ days, low, high, actual, locale, label }: {
           : f.format(Number(v))}
         labelFormatter={(_, p) => String(p?.[0]?.payload?.day ?? "")} />
         <Area type="monotone" dataKey="band" name={`${low} / ${high}`}
-          stroke="none" fill="var(--color-accent)" fillOpacity={0.09}
+          stroke="none" fill={band} fillOpacity={onDeep ? 0.2 : 0.09}
           isAnimationActive={!still} animationDuration={700}
           connectNulls={false} />
         <Area type="monotone" dataKey="actual" name={actual}
           stroke="none" fill="url(#fill)" isAnimationActive={!still}
           animationDuration={900} connectNulls={false} />
         <Line type="monotone" dataKey="actual" name={actual}
-          stroke="var(--color-accent)" strokeWidth={3} dot={false}
+          stroke={line} strokeWidth={3} dot={false}
           connectNulls={false} isAnimationActive={!still}
           animationDuration={900} />
         {last ? <ReferenceDot x={last.n} y={last.actual as number} r={6}
-          fill="var(--color-deep-glow)" stroke="var(--color-accent)"
-          strokeWidth={2} /> : null}
+          fill={line} stroke={onDeep ? "var(--color-deep-ink)"
+            : "var(--color-accent)"} strokeWidth={2} /> : null}
       </ComposedChart>
     </ResponsiveContainer>
   </div>;

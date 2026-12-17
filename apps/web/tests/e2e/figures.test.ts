@@ -100,7 +100,9 @@ describe("the client's figures", () => {
       }
     }
     await p.goto(`${app.url}/client/figures`);
-    expect(await main(p)).toContain("a similar business");
+    const words = await main(p);
+    expect(words).not.toContain("Do not copy");
+    expect(words).not.toMatch(/@[a-z]/i);
     await p.goto(`${app.url}/operator/standing/other-bakery`);
     expect(p.url()).not.toContain("/operator");
     await ctx.close();

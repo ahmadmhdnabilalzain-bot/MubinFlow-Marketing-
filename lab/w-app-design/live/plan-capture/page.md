@@ -20,17 +20,33 @@ What each tier buys, line by line, and what you have chosen.
 
 Waiting for payment
 
-## Standard
+Standard
 
 Chosen for 1 Dec 2026
-
-[Go to payment](http://127.0.0.1:3101/checkout/demo-bakery)
 
 AED
 
 2,600
 
 .12
+
+[Go to payment](http://127.0.0.1:3101/checkout/demo-bakery)
+
+Where one package goes
+
+- Picture post on Instagram4%AED 96.36
+
+- Reel on Instagram, 15 seconds23%AED 603.76
+
+- Boosting of published pieces15%AED 400.00
+
+- SEO, GEO, AEO, AIO and SXO58%AED 1,500.00
+
+- Chosen
+
+- Payment
+
+- Your month1 Dec 2026
 
 - Picture post on InstagramAED 96.3612 at AED 8.03 each
 

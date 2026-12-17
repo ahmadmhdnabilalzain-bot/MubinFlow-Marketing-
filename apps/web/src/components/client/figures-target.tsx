@@ -23,33 +23,33 @@ export async function TargetView({ c, operator }:
     : c.measure;
   const platform = t.has(`platform.${c.platform}`)
     ? t(`platform.${c.platform}`) : c.platform;
-  return <Card data-testid="target" data-standing={c.standing}>
+  return <Card deep data-testid="target" data-standing={c.standing}>
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">
         <h3 className="display text-xl">{name}</h3>
-        <p className="text-xs text-ink-2">{platform}</p></div>
+        <p className="text-xs text-deep-mute">{platform}</p></div>
       <Badge tone={TONE[c.standing]}>{t(`standing.${c.standing}`)}</Badge>
     </div>
     {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
       items-baseline gap-x-2">
       <span dir="ltr" className="display figure text-7xl"
         data-testid="hero">{n(c.actual)}</span>
-      <span className="text-sm text-ink-2">{t("heroPath", {
+      <span className="text-sm text-deep-mute">{t("heroPath", {
         low: n(c.pathLow), high: n(c.pathHigh) })}</span></p>}
-    <p className="mt-2 text-sm text-ink-2">{t(`says.${c.standing}`)}
+    <p className="mt-2 text-sm text-deep-mute">{t(`says.${c.standing}`)}
       {" "}{c.standing === "not-read" ? t("neverFill") : t("pace", {
         actual: n(c.actual), low: n(c.pathLow), high: n(c.pathHigh) })}</p>
     <div className="mt-3"><FiguresChart days={c.series}
       locale={intlTag(locale)} low={t("lowLine")} high={t("highLine")}
-      actual={t("actual")}
+      actual={t("actual")} onDeep
       label={`${name}: ${t(`standing.${c.standing}`)}`} /></div>
-    {c.steps ? <p className="mt-2 text-xs text-ink-2">
+    {c.steps ? <p className="mt-2 text-xs text-deep-mute">
       {t("stepsLead", { start: n(c.baseline) })}{" "}{t("stepsPath", {
         a: n(c.steps.d30[0]), b: n(c.steps.d30[1]),
         c: n(c.steps.d60[0]), d: n(c.steps.d60[1]),
         e: n(c.steps.d90[0]), f: n(c.steps.d90[1]) })}</p>
-      : <p className="mt-2 text-xs text-ink-2">{t("noBaseline")}</p>}
-    <details className="mt-2 text-xs text-ink-2">
+      : <p className="mt-2 text-xs text-deep-mute">{t("noBaseline")}</p>}
+    <details className="mt-2 text-xs text-deep-mute">
       <summary className="min-h-11 cursor-pointer py-3">
         {t("how")}</summary>
       <p lang="en" dir="ltr">{c.reason}</p>

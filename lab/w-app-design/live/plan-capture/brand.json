@@ -3,45 +3,51 @@
   "colour": {
     "page": "#e4e7e9",
     "background": "#f4f6f8",
-    "text": "#10151c",
+    "text": "#5b6471",
     "accent": "#f7c948",
     "themeColour": "#F4F6F8",
     "palette": [
       {
         "hex": "#f4f6f8",
-        "share": 0.67,
-        "asBackground": 0.98,
-        "asText": 0.049
-      },
-      {
-        "hex": "#10151c",
-        "share": 0.153,
-        "asBackground": 0,
-        "asText": 0.46
+        "share": 0.707,
+        "asBackground": 0.967,
+        "asText": 0.188
       },
       {
         "hex": "#5b6471",
-        "share": 0.13,
+        "share": 0.117,
         "asBackground": 0,
-        "asText": 0.39
+        "asText": 0.352
       },
       {
-        "hex": "#434c59",
-        "share": 0.028,
+        "hex": "#10151c",
+        "share": 0.117,
         "asBackground": 0,
-        "asText": 0.084
-      },
-      {
-        "hex": "#f7c948",
-        "share": 0.008,
-        "asBackground": 0.012,
-        "asText": 0
+        "asText": 0.351
       },
       {
         "hex": "#aeb7c4",
-        "share": 0.003,
+        "share": 0.023,
+        "asBackground": 0.002,
+        "asText": 0.067
+      },
+      {
+        "hex": "#434c59",
+        "share": 0.012,
         "asBackground": 0,
-        "asText": 0.01
+        "asText": 0.037
+      },
+      {
+        "hex": "#f7c948",
+        "share": 0.009,
+        "asBackground": 0.014,
+        "asText": 0
+      },
+      {
+        "hex": "#f5f5f5",
+        "share": 0.006,
+        "asBackground": 0.01,
+        "asText": 0
       },
       {
         "hex": "#f6e5bb",
@@ -53,45 +59,39 @@
         "hex": "#675a37",
         "share": 0.002,
         "asBackground": 0,
-        "asText": 0.006
+        "asText": 0.005
       },
       {
         "hex": "#cfd2d5",
         "share": 0.002,
         "asBackground": 0.002,
         "asText": 0
-      },
-      {
-        "hex": "#e4e7e9",
-        "share": 0.001,
-        "asBackground": 0.001,
-        "asText": 0
       }
     ],
     "firstScreen": [
       {
         "hex": "#e4e7e8",
-        "share": 0.729
+        "share": 0.473
       },
       {
-        "hex": "#242c35",
-        "share": 0.163
+        "hex": "#11151b",
+        "share": 0.203
       },
       {
-        "hex": "#b4b8bb",
-        "share": 0.04
+        "hex": "#242c36",
+        "share": 0.152
       },
       {
-        "hex": "#656d75",
-        "share": 0.021
+        "hex": "#38424b",
+        "share": 0.057
       },
       {
-        "hex": "#94979b",
-        "share": 0.013
+        "hex": "#848c93",
+        "share": 0.03
       },
       {
-        "hex": "#cdd1d4",
-        "share": 0.011
+        "hex": "#c6c8c9",
+        "share": 0.026
       }
     ]
   },
@@ -104,8 +104,7 @@
       "sizes": [
         20,
         24,
-        36,
-        60
+        72
       ],
       "weights": [
         650
@@ -200,7 +199,7 @@
     "common": [
       {
         "px": 0,
-        "n": 93
+        "n": 104
       },
       {
         "px": 12,
@@ -216,7 +215,7 @@
       },
       {
         "px": 28,
-        "n": 1
+        "n": 2
       }
     ],
     "pill": false

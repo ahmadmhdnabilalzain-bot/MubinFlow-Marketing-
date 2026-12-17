@@ -1,7 +1,7 @@
 // Each post with its figures at each reading and its 72-hour
 // judgement; a figure the platform did not give says so.
 import { getLocale, getTranslations } from "next-intl/server";
-import type { PostCard } from "../../client/figures";
+import { leadMark, type PostCard } from "../../client/figures";
 import { isLocale } from "../../i18n/config";
 import { dateTime, num } from "../../lib/format";
 import { Badge } from "../ui/badge";
@@ -21,39 +21,48 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
     return <Empty compact Icon={Inbox} title={t("posts.none")} />;
   }
   const card = (p: PostCard) => {
-      const last = p.marks.filter((m) => m.state === "read").at(-1);
-      const j = p.judgement;
-      return <li key={p.post}><Card className="p-4" data-testid="post">
-        <p dir="auto" className="font-medium">
-          {p.title || t(`kind.${p.kind}`)}</p>
-        <p className="text-xs text-ink-2">{t(`platform.${p.platform}`)}
-          {" · "}{dateTime(locale, p.postedAt)}</p>
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
-          {SHOWN.map((k) => {
-            const v = last?.figures[k];
-            return <div key={k} className="rounded-2xl bg-sunk p-2.5">
-              <dd className="display figure text-xl">
-                {v === null || v === undefined ? <span
-                  className="text-sm font-normal text-ink-2">
-                  {t("notGiven")}</span> : num(locale, v, 0)}</dd>
-              <dt className="text-[11px] text-ink-2">
-                {t(`measure.${k}`)}</dt></div>;
-          })}
-        </dl>
-        <p className="mt-2 text-xs text-ink-2">{last
-          ? t("readAt", { mark: t(`mark.${last.mark}`) })
-          : t("notReadYet")}</p>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {j ? <Badge tone={TONE[j.verdict]}>
-            {t(`judged.${j.verdict}`)}</Badge>
-            : <Badge>{t("judged.waiting")}</Badge>}
-          {j && j.actual !== null && j.median !== null
-            ? <span className="text-xs text-ink-2">{t("judgedFigures", {
-              actual: num(locale, j.actual, 0),
-              median: num(locale, j.median, 0),
-              measure: t(`measure.${j.measure}`) })}</span> : null}
-        </div>
-      </Card></li>;
+    const j = p.judgement;
+    const last = leadMark(p.marks, j);
+    const lead = j && SHOWN.includes(j.measure as never) ? j.measure
+      : "reach";
+    const others = SHOWN.filter((k) => k !== lead);
+    const val = (k: string) => {
+      const v = last?.figures[k];
+      return v === null || v === undefined ? null : num(locale, v, 0);
+    };
+    return <li key={p.post}><Card className="p-5" data-testid="post">
+      <p dir="auto" className="font-medium">
+        {p.title || t(`kind.${p.kind}`)}</p>
+      <p className="text-xs text-ink-2">{t(`platform.${p.platform}`)}
+        {" · "}{dateTime(locale, p.postedAt)}</p>
+      <p className="mt-4 flex items-baseline gap-2">
+        <span className="display figure text-6xl" data-testid="post-lead">
+          {val(lead) ?? <span className="text-base font-normal text-ink-2">
+            {t("notGiven")}</span>}</span>
+        <span className="text-sm text-ink-2">{t(`measure.${lead}`)}</span>
+      </p>
+      <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+        {others.map((k) => <div key={k}>
+          <dd className="figure inline font-semibold">
+            {val(k) ?? <span className="font-normal text-ink-2">
+              {t("notGiven")}</span>}</dd>{" "}
+          <dt className="inline text-xs text-ink-2">
+            {t(`measure.${k}`)}</dt></div>)}
+      </dl>
+      <p className="mt-3 text-xs text-ink-2">{last
+        ? t("readAt", { mark: t(`mark.${last.mark}`) })
+        : t("notReadYet")}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        {j ? <Badge tone={TONE[j.verdict]}>
+          {t(`judged.${j.verdict}`)}</Badge>
+          : <Badge>{t("judged.waiting")}</Badge>}
+        {j && j.actual !== null && j.median !== null
+          ? <span className="text-xs text-ink-2">{t("judgedFigures", {
+            actual: num(locale, j.actual, 0),
+            median: num(locale, j.median, 0),
+            measure: t(`measure.${j.measure}`) })}</span> : null}
+      </div>
+    </Card></li>;
   };
   const first = posts.slice(0, 4);
   const rest = posts.slice(4);

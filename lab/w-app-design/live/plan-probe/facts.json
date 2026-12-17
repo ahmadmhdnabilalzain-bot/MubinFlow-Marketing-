@@ -5,7 +5,7 @@
   "svg": 8,
   "smallImages": 0,
   "iconFont": 0,
-  "images": 3,
+  "images": 4,
   "videos": 0,
   "canvas": 0,
   "forms": [
@@ -20,9 +20,9 @@
   "dir": "ltr",
   "hreflang": [],
   "repeatedBlock": 6,
-  "shadows": 8,
+  "shadows": 10,
   "blurs": 2,
-  "gradients": 1,
+  "gradients": 4,
   "grain": 0,
   "transitions": 11,
   "nav": [

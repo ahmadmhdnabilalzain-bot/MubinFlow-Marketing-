@@ -3,50 +3,56 @@
   "colour": {
     "page": "#e4e7e9",
     "background": "#f4f6f8",
-    "text": "#434c59",
+    "text": "#10151c",
     "accent": "#f7c948",
     "themeColour": "#F4F6F8",
     "palette": [
       {
         "hex": "#f4f6f8",
-        "share": 0.534,
-        "asBackground": 0.8,
-        "asText": 0.003
-      },
-      {
-        "hex": "#434c59",
-        "share": 0.185,
-        "asBackground": 0,
-        "asText": 0.555
+        "share": 0.681,
+        "asBackground": 0.97,
+        "asText": 0.104
       },
       {
         "hex": "#10151c",
-        "share": 0.139,
-        "asBackground": 0.001,
-        "asText": 0.414
+        "share": 0.133,
+        "asBackground": 0.002,
+        "asText": 0.393
       },
       {
-        "hex": "#e4e7e9",
-        "share": 0.126,
-        "asBackground": 0.189,
-        "asText": 0
+        "hex": "#434c59",
+        "share": 0.118,
+        "asBackground": 0,
+        "asText": 0.354
+      },
+      {
+        "hex": "#aeb7c4",
+        "share": 0.041,
+        "asBackground": 0,
+        "asText": 0.124
       },
       {
         "hex": "#675a37",
-        "share": 0.009,
+        "share": 0.008,
         "asBackground": 0,
-        "asText": 0.028
+        "asText": 0.024
       },
       {
         "hex": "#f6e5bb",
-        "share": 0.004,
-        "asBackground": 0.006,
+        "share": 0.007,
+        "asBackground": 0.011,
+        "asText": 0
+      },
+      {
+        "hex": "#e4e7e9",
+        "share": 0.006,
+        "asBackground": 0.01,
         "asText": 0
       },
       {
         "hex": "#cfd2d5",
-        "share": 0.002,
-        "asBackground": 0.003,
+        "share": 0.004,
+        "asBackground": 0.007,
         "asText": 0
       },
       {
@@ -54,32 +60,38 @@
         "share": 0,
         "asBackground": 0,
         "asText": 0
+      },
+      {
+        "hex": "#5b6471",
+        "share": 0,
+        "asBackground": 0,
+        "asText": 0
       }
     ],
     "firstScreen": [
       {
-        "hex": "#e4e7e8",
-        "share": 0.943
+        "hex": "#e4e7e9",
+        "share": 0.71
       },
       {
-        "hex": "#c4c8cb",
-        "share": 0.033
+        "hex": "#11161c",
+        "share": 0.156
       },
       {
-        "hex": "#aeb1b5",
-        "share": 0.009
+        "hex": "#c5c8ca",
+        "share": 0.053
       },
       {
-        "hex": "#595d62",
-        "share": 0.004
+        "hex": "#45484b",
+        "share": 0.024
       },
       {
-        "hex": "#74787d",
-        "share": 0.004
+        "hex": "#252c33",
+        "share": 0.024
       },
       {
-        "hex": "#292d34",
-        "share": 0.002
+        "hex": "#a3a7aa",
+        "share": 0.013
       }
     ]
   },
@@ -92,7 +104,7 @@
       "sizes": [
         20,
         24,
-        60
+        72
       ],
       "weights": [
         650
@@ -106,13 +118,12 @@
         "display"
       ],
       "sizes": [
-        11,
         12,
         14,
         15,
         18,
-        20,
-        60
+        60,
+        72
       ],
       "weights": [
         400,
@@ -202,26 +213,26 @@
     "common": [
       {
         "px": 0,
-        "n": 151
-      },
-      {
-        "px": 16,
-        "n": 50
+        "n": 121
       },
       {
         "px": 20,
-        "n": 19
+        "n": 14
       },
       {
         "px": 12,
         "n": 9
       },
       {
-        "px": 33554400,
-        "n": 1
+        "px": 16,
+        "n": 3
+      },
+      {
+        "px": 28,
+        "n": 3
       }
     ],
-    "pill": true
+    "pill": false
   },
   "spacing": {
     "values": [
@@ -233,11 +244,12 @@
       12,
       14,
       16,
+      20,
       24,
-      32,
-      40
+      28,
+      32
     ],
-    "base": 1
+    "base": 4
   },
   "logo": {
     "src": "http://127.0.0.1:3101/_next/static/media/mubinflow-wordmark-ink.2erdv9k_epubx.svg",

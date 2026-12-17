@@ -32,23 +32,26 @@
   - paragraph: Where a target is behind, and what we are doing.
   - list:
     - listitem:
-      - text: A week behind the path 15 Dec 2026, 18:19
+      - text: A week behind the path
+      - time: 15 Dec 2026, 20:48
       - paragraph: This week ran under the path to your target (profile visits). Your account manager is reviewing the plan.
       - paragraph:
         - strong: "What we are doing:"
-        - text: Your account manager answers by 18 Dec 2026, 02:19.
+        - text: Your account manager answers by 18 Dec 2026, 04:48.
     - listitem:
-      - text: A post did less than usual 12 Dec 2026, 22:19
+      - text: A post did less than usual
+      - time: 13 Dec 2026, 00:48
       - paragraph: A post did less than your own posts of its kind usually do (reach). Your account manager is looking at why.
       - paragraph:
         - strong: "What we are doing:"
-        - text: "Action: We moved the next reel to the evening. Do not copy @a similar business."
+        - text: "Action: We moved the next reel to the evening."
     - listitem:
-      - text: Figures not read 9 Dec 2026, 14:19
+      - text: Figures not read
+      - time: 9 Dec 2026, 16:48
       - paragraph: We could not read your figures for three days running. We are retrying and checking the link.
       - paragraph:
         - strong: "What we are doing:"
-        - text: Your account manager answers by 10 Dec 2026, 20:19.
+        - text: Your account manager answers by 10 Dec 2026, 22:48.
   - heading "Your targets" [level=2]
   - paragraph: Each target you chose, against the path to it.
   - heading "Reach" [level=3]
@@ -70,17 +73,16 @@
   - heading "Days we could not read" [level=2]
   - paragraph: 3 days have no figure. They are never counted as zero.
   - list:
-    - listitem: 17 Dec 2026 Not read Instagram
-    - listitem: 12 Dec 2026 Could not be read; we try again Instagram
-    - listitem: 30 Nov 2026 Could not be read; we try again Instagram
+    - listitem: 13 Dec 2026 Could not be read; we try again Instagram
+    - listitem: 1 Dec 2026 Could not be read; we try again Instagram
+    - listitem: 18 Nov 2026 Not read Instagram
   - heading "Each post" [level=2]
   - paragraph: Each post, its figures, and how it compares with usual.
   - list:
     - listitem:
       - paragraph: "Post 1: fresh bread at dawn"
-      - paragraph: Instagram · 15 Dec 2026, 13:00
-      - definition: "349"
-      - term: Reach
+      - paragraph: Instagram · 16 Dec 2026, 13:00
+      - paragraph: 349 Reach
       - definition: "698"
       - term: Views
       - definition: "25"
@@ -88,12 +90,11 @@
       - definition: "4"
       - term: Link taps
       - paragraph: Read 24 hours after it went public.
-      - text: "As expected 397 Reach; usual for this kind: 420."
+      - text: Judged at 3 days
     - listitem:
       - paragraph: "Post 2: fresh bread at dawn"
-      - paragraph: Instagram · 13 Dec 2026, 13:00
-      - definition: "422"
-      - term: Reach
+      - paragraph: Instagram · 14 Dec 2026, 13:00
+      - paragraph: 422 Reach
       - definition: "844"
       - term: Views
       - definition: "30"
@@ -104,9 +105,8 @@
       - text: "Behind your usual 422 Reach; usual for this kind: 420."
     - listitem:
       - paragraph: "Post 3: fresh bread at dawn"
-      - paragraph: Instagram · 11 Dec 2026, 13:00
-      - definition: "447"
-      - term: Reach
+      - paragraph: Instagram · 12 Dec 2026, 13:00
+      - paragraph: 447 Reach
       - definition: "894"
       - term: Views
       - definition: "32"
@@ -117,121 +117,17 @@
       - text: Too few posts to judge
     - listitem:
       - paragraph: "Post 4: fresh bread at dawn"
-      - paragraph: Instagram · 9 Dec 2026, 13:00
-      - definition: "568"
-      - term: Reach
-      - definition: 1,136
+      - paragraph: Instagram · 10 Dec 2026, 13:00
+      - paragraph: 472 Reach
+      - definition: "944"
       - term: Views
-      - definition: "41"
+      - definition: "34"
       - term: Interactions
       - definition: "4"
       - term: Link taps
-      - paragraph: Read 7 days after it went public.
+      - paragraph: Read 3 days after it went public.
       - text: "Ahead of your usual 472 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 5: fresh bread at dawn"
-      - paragraph: Instagram · 7 Dec 2026, 13:00
-      - definition: "593"
-      - term: Reach
-      - definition: 1,186
-      - term: Views
-      - definition: "42"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "As expected 497 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 6: fresh bread at dawn"
-      - paragraph: Instagram · 5 Dec 2026, 13:00
-      - definition: "618"
-      - term: Reach
-      - definition: 1,236
-      - term: Views
-      - definition: "44"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "Behind your usual 522 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 7: fresh bread at dawn"
-      - paragraph: Instagram · 3 Dec 2026, 13:00
-      - definition: "643"
-      - term: Reach
-      - definition: 1,286
-      - term: Views
-      - definition: "46"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: Too few posts to judge
-    - listitem:
-      - paragraph: "Post 8: fresh bread at dawn"
-      - paragraph: Instagram · 1 Dec 2026, 13:00
-      - definition: "668"
-      - term: Reach
-      - definition: 1,336
-      - term: Views
-      - definition: "48"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "Ahead of your usual 572 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 9: fresh bread at dawn"
-      - paragraph: Instagram · 29 Nov 2026, 13:00
-      - definition: "693"
-      - term: Reach
-      - definition: 1,386
-      - term: Views
-      - definition: "50"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "As expected 597 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 10: fresh bread at dawn"
-      - paragraph: Instagram · 27 Nov 2026, 13:00
-      - definition: "718"
-      - term: Reach
-      - definition: 1,436
-      - term: Views
-      - definition: "51"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "Behind your usual 622 Reach; usual for this kind: 420."
-    - listitem:
-      - paragraph: "Post 11: fresh bread at dawn"
-      - paragraph: Instagram · 25 Nov 2026, 13:00
-      - definition: "743"
-      - term: Reach
-      - definition: 1,486
-      - term: Views
-      - definition: "53"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: Too few posts to judge
-    - listitem:
-      - paragraph: "Post 12: fresh bread at dawn"
-      - paragraph: Instagram · 23 Nov 2026, 13:00
-      - definition: "768"
-      - term: Reach
-      - definition: 1,536
-      - term: Views
-      - definition: "55"
-      - term: Interactions
-      - definition: "4"
-      - term: Link taps
-      - paragraph: Read 7 days after it went public.
-      - text: "Ahead of your usual 672 Reach; usual for this kind: 420."
+  - group: Show 8 more posts
   - heading "This week's learning" [level=2]
   - paragraph: Fewer than five posts is only ever an early sign.
   - paragraph: Week 2026-W51

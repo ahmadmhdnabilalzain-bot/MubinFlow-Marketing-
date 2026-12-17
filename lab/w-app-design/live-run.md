@@ -119,3 +119,22 @@ Judged (budget USD 15; used 2.57): home 390, 3 runs, live evidence on:
 5.2 vs 8, usability 6.5 vs 8.7, originality 5 vs 8; imagery 5, layout 5,
 type 6. Rule was: only if home rises by 1.0 or more judge plan and
 figures. It did not, so plan and figures were NOT judged.
+
+## Round 5b (lead review by eye: defects and ink surfaces)
+Defects fixed, each with a test and a planted fault seen failing:
+(1) post card lead figure vs compare line: both now come from the
+reading the judgement was made on (leadMark in client/figures.ts;
+tests/figures-posts.test.ts over the demo records). The demo data made
+a judgement for a post whose 72 h reading was not yet due (post 1); it
+now has none (scripts/figures-data.ts), as real data would.
+(2) client copy: `Do not copy ...` internal notes are dropped and an
+"@" before a replaced rival name is removed (scrubForClient; client.test
+.ts, e2e figures updated to assert no "@" and no "Do not copy").
+Design: target cards on ink with the path as a pale band, the actual and
+the latest dot in Mark; the attention list is a timeline (rail, dots,
+dates), post tiles one display-size figure plus three small.
+Judged (--runs 3, live evidence, seed 61): figures 1440 median 6.22
+(5.89, 6.22, 6.22), up from 5.00 (+1.2): aesthetics 5.8 vs 8.0,
+usability 6.5 vs 8.3, originality 6 vs 8. plan 390 median 5.44
+(5.22, 5.44, 5.56), unchanged from 5.44. Home 390 5.67. All fail.
+Spend this round: USD 2.57 + 6.24 = 8.81 of 15.

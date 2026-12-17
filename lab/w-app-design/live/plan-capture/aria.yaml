@@ -22,12 +22,28 @@
 - main:
   - heading "Your plan" [level=1]
   - paragraph: What each tier buys, line by line, and what you have chosen.
-  - text: Waiting for payment
-  - heading "Standard" [level=2]
+  - text: Waiting for payment Standard
   - paragraph: Chosen for 1 Dec 2026
+  - text: AED 2,600 .12
   - link "Go to payment":
     - /url: /checkout/demo-bakery
-  - text: AED 2,600 .12
+  - paragraph: Where one package goes
+  - img "Where one package goes"
+  - list:
+    - listitem: Picture post on Instagram 4% AED 96.36
+    - listitem: Reel on Instagram, 15 seconds 23% AED 603.76
+    - listitem: Boosting of published pieces 15% AED 400.00
+    - listitem: SEO, GEO, AEO, AIO and SXO 58% AED 1,500.00
+  - list "Where your order stands":
+    - listitem:
+      - paragraph: Chosen
+      - paragraph
+    - listitem:
+      - paragraph: Payment
+      - paragraph
+    - listitem:
+      - paragraph: Your month
+      - paragraph: 1 Dec 2026
   - list:
     - listitem:
       - text: Picture post on Instagram AED 96.36

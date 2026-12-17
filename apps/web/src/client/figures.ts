@@ -81,16 +81,21 @@ export type FiguresView = {
 const MODEL_NAME = new RegExp("\\b(claude|anthropic|gpt|openai|gemini|"
   + "llama|mistral|opus|sonnet|haiku|fable|llm|language model)\\b", "i");
 
+/** A note the agency wrote for itself ("do not copy ..."): never shown
+ * to the client, whoever it names. */
+const INTERNAL_NOTE = /^\s*(do not|don't|never)\s+copy\b/i;
+
 export function scrubForClient(text: string,
   rivals: readonly string[]): string | null {
   const names = rivals.map((r) => r.trim()).filter((r) => r.length >= 3)
     .sort((a, b) => b.length - a.length);
   const sentences = text.split(/(?<=[.!?؟])\s+/)
     .filter((s) => !MODEL_NAME.test(s)
-      && marketingClientWordIn(s) === null)
+      && marketingClientWordIn(s) === null
+      && !INTERNAL_NOTE.test(s))
     .map((s) => names.reduce((acc, n) => acc.replace(
       new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
-      "a similar business"), s));
+      "a similar business"), s).replace(/@(?=a similar business)/g, ""));
   const out = sentences.join(" ").trim();
   return out === "" ? null : out;
 }
@@ -113,3 +118,15 @@ export const daysBetween = (a: string, b: string): number =>
 export const ageInDays = (raisedAt: string, nowIso: string): number =>
   Math.max(0, Math.floor((Date.parse(nowIso) - Date.parse(raisedAt))
     / 86_400_000));
+
+/** The reading a post card shows: the one the judgement was made on,
+ * so the lead figure and the compare line come from one source (a
+ * judgement is made at 72 hours); with no judgement, the latest read. */
+export function leadMark(marks: readonly MarkView[],
+  j?: { actual: number | null; measure: string }): MarkView | undefined {
+  const read = marks.filter((m) => m.state === "read");
+  const same = j ? read.find((m) => m.figures[j.measure] === j.actual
+    && j.actual !== null) : undefined;
+  return same ?? (j ? read.find((m) => m.mark === "72h") : undefined)
+    ?? read.at(-1);
+}
