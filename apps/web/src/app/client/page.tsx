@@ -41,16 +41,16 @@ export default async function ClientHome() {
       + "sm:pt-14 md:grid-cols-[1.1fr_1fr] md:items-end"}>
       <Backdrop />
       <span aria-hidden className={"absolute inset-0 bg-gradient-to-t "
-        + "from-deep via-deep/60 to-deep/20"} />
+        + "from-deep via-deep/45 to-transparent"} />
       <div className="pb-2 md:pb-14">
         <p className={"flex items-center gap-1.5 text-sm font-medium "
           + "text-deep-glow"}>
           <Sparkles size={15} aria-hidden />{t("hello", { name: first })}</p>
-        <h1 className="display mt-3 text-[3.75rem] sm:text-8xl">
+        <h1 className="display mt-3 text-[4.5rem] leading-[.95] sm:text-8xl">
           {t("title")}</h1>
         <Link href="/client/waiting" data-testid="tile-waiting"
           className="mt-6 flex items-baseline gap-3">
-          <span className="display figure text-7xl text-deep-glow">
+          <span className="display figure text-8xl text-deep-glow">
             {n(waiting)}</span>
           <span className="text-lg text-deep-mute">{t("waiting")}</span>
         </Link>

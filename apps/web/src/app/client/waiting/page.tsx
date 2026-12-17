@@ -12,7 +12,8 @@ import { Tiers } from "../../../components/client/tiers";
 import { Refusal } from "../../../components/refusal";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
-import { Card, PageHead } from "../../../components/ui/card";
+import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { priced } from "../../../server/data/mine-money";
 import { asksOf } from "../../../server/data/mine-ask";
 import type { Ask, Tier } from "../../../server/data/mine-types";
@@ -75,7 +76,9 @@ export default async function Waiting({ searchParams }: {
     </Card>;
   };
   return <div className="stagger">
-    <PageHead title={t("title")} lead={t("lead")} />
+    <ScreenHero art="glass" title={t("title")} lead={t("lead")}>
+      <p className="display figure text-6xl text-deep-glow">
+        {r.value.length}</p></ScreenHero>
     <Notice q={q} />
     {r.value.length === 0 ? <Empty Icon={PartyPopper} testId="nothing-waits"
       title={t("nothing")} lead={t("nothingLead")} /> : null}

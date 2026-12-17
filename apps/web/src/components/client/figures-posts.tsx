@@ -20,8 +20,7 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
   if (posts.length === 0) {
     return <Empty compact Icon={Inbox} title={t("posts.none")} />;
   }
-  return <ul className="grid gap-3 md:grid-cols-2">
-    {posts.map((p) => {
+  const card = (p: PostCard) => {
       const last = p.marks.filter((m) => m.state === "read").at(-1);
       const j = p.judgement;
       return <li key={p.post}><Card className="p-4" data-testid="post">
@@ -55,6 +54,16 @@ export async function PostsView({ posts }: { posts: PostCard[] }) {
               measure: t(`measure.${j.measure}`) })}</span> : null}
         </div>
       </Card></li>;
-    })}
-  </ul>;
+  };
+  const first = posts.slice(0, 4);
+  const rest = posts.slice(4);
+  return <>
+    <ul className="grid gap-3 md:grid-cols-2">{first.map(card)}</ul>
+    {rest.length > 0 ? <details className="mt-4">
+      <summary className={"press inline-flex min-h-11 cursor-pointer "
+        + "items-center rounded-2xl px-5 text-sm font-semibold surface"}>
+        {t("morePosts", { n: rest.length })}</summary>
+      <ul className="mt-3 grid gap-3 md:grid-cols-2">{rest.map(card)}</ul>
+    </details> : null}
+  </>;
 }

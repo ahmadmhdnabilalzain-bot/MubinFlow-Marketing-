@@ -32,7 +32,7 @@ export async function TargetView({ c, operator }:
     </div>
     {c.standing === "not-read" ? null : <p className="mt-3 flex flex-wrap
       items-baseline gap-x-2">
-      <span dir="ltr" className="display figure text-6xl"
+      <span dir="ltr" className="display figure text-7xl"
         data-testid="hero">{n(c.actual)}</span>
       <span className="text-sm text-ink-2">{t("heroPath", {
         low: n(c.pathLow), high: n(c.pathHigh) })}</span></p>}

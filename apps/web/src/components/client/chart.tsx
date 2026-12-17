@@ -1,47 +1,69 @@
 "use client";
-// A target's path against the actual, by day. The path is two dashed
-// lines (low and high) and the actual a solid one, so colour is never
-// the only cue. A day with no figure leaves a gap, never a zero.
+// A target's path against the actual, by day. The path is a quiet band
+// between its low and high lines, the actual a solid line over a soft
+// fill that draws itself (and does not, for reduced motion), with one
+// dot at the latest reading. A day with no figure leaves a gap, never a
+// zero. Colours are tokens, never a hex.
+import { useEffect, useState } from "react";
 import {
-  CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis,
-  YAxis,
+  Area, CartesianGrid, ComposedChart, Line, ReferenceDot,
+  ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import type { TargetDay } from "../../client/figures";
 
 export function FiguresChart({ days, low, high, actual, locale, label }: {
   days: TargetDay[]; low: string; high: string; actual: string;
   locale: string; label: string }) {
-  const f = new Intl.NumberFormat(locale,
-    { maximumFractionDigits: 0 });
-  const data = days.map((d) => ({ n: Number(d.day.slice(8)),
-    day: d.day, low: d.low, high: d.high, actual: d.actual }));
+  const [still, setStill] = useState(true);
+  useEffect(() => {
+    setStill(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  const f = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  const data = days.map((d) => ({ n: Number(d.day.slice(8)), day: d.day,
+    low: d.low, high: d.high, actual: d.actual,
+    band: d.low !== null && d.high !== null ? [d.low, d.high] : null }));
+  const last = [...data].reverse().find((d) => d.actual !== null);
   const every = days.length > 40 ? 13 : 4;
-  return <div className="h-56 w-full" dir="ltr" role="img"
+  const tick = { fontSize: 11, fill: "var(--color-ink-2)" };
+  return <div className="h-64 w-full" dir="ltr" role="img"
     aria-label={label}>
     <ResponsiveContainer>
-      <LineChart data={data} margin={{ top: 8, right: 8, left: 0,
+      <ComposedChart data={data} margin={{ top: 12, right: 12, left: 0,
         bottom: 0 }}>
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--color-accent)"
+              stopOpacity={0.22} />
+            <stop offset="100%" stopColor="var(--color-accent)"
+              stopOpacity={0} />
+          </linearGradient>
+        </defs>
         <CartesianGrid stroke="var(--color-line)" vertical={false} />
-        <XAxis dataKey="n" tick={{ fontSize: 11, fill: "var(--color-ink-2)" }}
-          tickLine={false} axisLine={false} interval={every}
+        <XAxis dataKey="n" tick={tick} tickLine={false} axisLine={false}
+          interval={every} tickFormatter={(v) => f.format(Number(v))} />
+        <YAxis width={48} tick={tick} tickLine={false} axisLine={false}
+          domain={[(m: number) => Math.floor(m * 0.9),
+            (m: number) => Math.ceil(m * 1.05)]}
           tickFormatter={(v) => f.format(Number(v))} />
-        <YAxis width={48} tick={{ fontSize: 11, fill: "var(--color-ink-2)" }}
-          tickLine={false} axisLine={false}
-          tickFormatter={(v) => f.format(Number(v))} />
-        <Tooltip formatter={(v) => f.format(Number(v))}
-          labelFormatter={(_, p) => String(p?.[0]?.payload?.day ?? "")} />
-        <Line type="monotone" dataKey="high" name={high}
-          stroke="var(--ink-4)" strokeDasharray="5 4" dot={false}
-          strokeWidth={1.5} isAnimationActive={false}
+        <Tooltip formatter={(v) => Array.isArray(v)
+          ? `${f.format(Number(v[0]))} to ${f.format(Number(v[1]))}`
+          : f.format(Number(v))}
+        labelFormatter={(_, p) => String(p?.[0]?.payload?.day ?? "")} />
+        <Area type="monotone" dataKey="band" name={`${low} / ${high}`}
+          stroke="none" fill="var(--color-accent)" fillOpacity={0.09}
+          isAnimationActive={!still} animationDuration={700}
           connectNulls={false} />
-        <Line type="monotone" dataKey="low" name={low}
-          stroke="var(--ink-4)" strokeDasharray="2 3" dot={false}
-          strokeWidth={1.5} isAnimationActive={false}
-          connectNulls={false} />
+        <Area type="monotone" dataKey="actual" name={actual}
+          stroke="none" fill="url(#fill)" isAnimationActive={!still}
+          animationDuration={900} connectNulls={false} />
         <Line type="monotone" dataKey="actual" name={actual}
-          stroke="var(--color-accent)" dot={false} strokeWidth={2.5}
-          connectNulls={false} isAnimationActive={false} />
-      </LineChart>
+          stroke="var(--color-accent)" strokeWidth={3} dot={false}
+          connectNulls={false} isAnimationActive={!still}
+          animationDuration={900} />
+        {last ? <ReferenceDot x={last.n} y={last.actual as number} r={6}
+          fill="var(--color-deep-glow)" stroke="var(--color-accent)"
+          strokeWidth={2} /> : null}
+      </ComposedChart>
     </ResponsiveContainer>
   </div>;
 }

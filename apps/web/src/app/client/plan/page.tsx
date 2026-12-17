@@ -5,7 +5,9 @@ import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
 import { Backdrop } from "../../../components/ui/art";
 import { Badge } from "../../../components/ui/badge";
-import { Card, PageHead } from "../../../components/ui/card";
+import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
+import { OrderViz } from "../../../components/client/order-viz";
 import { Money } from "../../../components/ui/money";
 import { offeredTiers, moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
@@ -33,27 +35,32 @@ export default async function Plan() {
     && o.tier !== "study");
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
-    <PageHead title={t("title")} lead={t("lead")} />
+    <ScreenHero art="ledger" title={t("title")} lead={t("lead")}>
+      {order ? <div className="flex flex-wrap items-center gap-3">
+        <Badge tone={order.state === "paid" ? "accent" : "warn"}>
+          {t(`orderState.${order.state}` as never)}</Badge>
+        <span className="display text-2xl">{name(order.tier)}</span>
+      </div> : null}
+    </ScreenHero>
     <Card deep data-testid="chosen"><Backdrop pane />
-      {order ? <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]
-        md:items-center">
-        <div>
-          <Badge tone={order.state === "paid" ? "accent" : "warn"}>
-            {t(`orderState.${order.state}` as never)}</Badge>
-          <h2 className="display mt-3 text-4xl">{name(order.tier)}</h2>
-          <p className="mt-1 text-deep-mute">
+      {order ? <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.2fr]
+        md:items-start">
+        <div className="min-w-0">
+          <p className="text-deep-mute">
             {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
-          {order.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
-            className={"press mt-5 flex min-h-14 items-center "
-              + "justify-center rounded-2xl bg-deep-glow px-6 text-base "
-              + "font-semibold text-deep sm:inline-flex"}
-            data-testid="plan-pay">{o("pay")}</Link> : null}
-          <div className="mt-5 text-deep-ink">
+          <div className="mt-2 text-deep-ink">
             <Money l={locale} amount={(order.grossFils
               - (order.creditFils ?? 0)) / 100} size="xl" />
           </div>
+          {order.state !== "paid" ? <Link href={`/checkout/${seat.client}`}
+            className={"press mt-6 flex min-h-14 items-center "
+              + "justify-center rounded-2xl bg-deep-glow px-6 text-base "
+              + "font-semibold text-deep sm:inline-flex"}
+            data-testid="plan-pay">{o("pay")}</Link> : null}
+          <div className="mt-8"><OrderViz lines={order.lines}
+            state={order.state} month={order.month} /></div>
         </div>
-        <div className="rounded-2xl bg-card p-5 text-ink shadow-xl
+        <div className="min-w-0 rounded-2xl bg-card p-5 text-ink shadow-xl
           shadow-deep/40"><PricedLines s={order} /></div>
       </div> : <p className="text-deep-mute">{t("notChosen")}{" "}
         <Link href="/client/waiting" className="font-semibold

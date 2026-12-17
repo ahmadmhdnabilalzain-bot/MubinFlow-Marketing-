@@ -6,7 +6,8 @@ import { Refusal } from "../../../components/refusal";
 import { PricedLines } from "../../../components/client/priced";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
-import { Card, PageHead } from "../../../components/ui/card";
+import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { moneyOf } from "../../../server/data/mine-money";
 import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
@@ -29,7 +30,7 @@ export default async function Orders() {
   const { orders, invoices } = r.value;
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="stagger">
-    <PageHead title={t("title")} lead={t("lead")} />
+    <ScreenHero art="ledger" title={t("title")} lead={t("lead")} />
     <h2 className="display mb-3 text-2xl">{t("orders")}</h2>
     {orders.length === 0 ? <Empty Icon={ReceiptText} testId="no-orders"
       title={t("none")} lead={t("noneLead")}>

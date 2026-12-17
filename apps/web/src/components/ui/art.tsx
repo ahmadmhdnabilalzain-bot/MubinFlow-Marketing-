@@ -9,7 +9,7 @@ export function Backdrop({ pane, className = "" }: { pane?: boolean;
   return /* eslint-disable-next-line @next/next/no-img-element */ <img
     src={(pane ? glass : ribbon).src} alt="" aria-hidden loading="lazy"
     className={`pointer-events-none absolute inset-0 size-full `
-      + `object-cover opacity-40 mix-blend-screen ${className}`} />;
+      + `object-cover opacity-70 mix-blend-screen ${className}`} />;
 }
 
 /** The calm tray of cards above an empty state. */

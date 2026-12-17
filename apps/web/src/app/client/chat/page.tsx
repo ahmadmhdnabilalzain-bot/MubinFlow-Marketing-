@@ -4,7 +4,8 @@ import { Area } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
 import { Bot, MessagesSquare, Paperclip } from "lucide-react";
 import { Empty } from "../../../components/states/empty";
-import { Card, PageHead } from "../../../components/ui/card";
+import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { pageTitle } from "../../../lib/page-title";
 import { viewChat } from "../../../server/chat";
 import { requireClientPerson } from "../../../server/seat";
@@ -24,7 +25,7 @@ export default async function Chat({ searchParams }: {
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === "website").at(-1);
   return <div className="stagger mx-auto max-w-3xl">
-    <PageHead title={t("title")} lead={t("lead")} />
+    <ScreenHero art="ribbon" title={t("title")} lead={t("lead")} />
     <Notice q={q} />
     {!view ? (website ? <Card data-testid="chat-none">
       <form action={startChat} className="grid gap-3">

@@ -97,3 +97,25 @@ home 390 5.67 (runs 6.00 5.67 5.67), plan 390 5.44, figures 1440 5.00;
 interaction 3 to 7 on all three; aesthetics 4.4 to 5.4 against 8;
 usability 5.75 to 6.25 against 8.7; originality 4 to 5 against 7.
 All FAIL. Judging total about USD 39.4 of 40: nothing left to judge with.
+
+## Round 5 (bigger design step, inside the fixed brand)
+Built: one hero visual per screen, ours and in palette (ribbon, glass,
+ledger, columns, orbit; tools/app-art.mjs --ui, 6 pictures, ~USD 0.2
+all told) in a new ScreenHero (display title 52 to 72 px, picture
+bleeding in from the end side, ledge of Mark light); plan: OrderViz, a
+bar cut by the real lines of the order with shares and a timeline of the
+order's real state (tests: shares add up, zero lines dropped, steps by
+state; planted fault seen); figures: band-and-area chart with a draw-in
+and a dot at the latest reading, a 0.9 to 1.05 axis so the path reads,
+first four posts then a fold; motion: cross-document view transition
+(280 ms fade and lift), bars and lines draw, all off for reduced motion.
+No new chart vendor (recharts, already in use; no dependency added).
+app-brand.test.ts stays green (palette lint over every client file).
+Before/after (en, light): before-r5/ (commit 348e969b) and after/ for
+home, plan-full, figures, phone and desktop; the rest of after/ is re-shot
+for the changed screens.
+Judged (budget USD 15; used 2.57): home 390, 3 runs, live evidence on:
+5.67 (runs 5.67, 5.67, 5.89), same median as round 4 (5.67): aesthetics
+5.2 vs 8, usability 6.5 vs 8.7, originality 5 vs 8; imagery 5, layout 5,
+type 6. Rule was: only if home rises by 1.0 or more judge plan and
+figures. It did not, so plan and figures were NOT judged.

@@ -3,7 +3,7 @@
   "url": "http://127.0.0.1:3101/client",
   "finalUrl": "http://127.0.0.1:3101/client",
   "status": 200,
-  "capturedAt": "2026-12-17T20:11:33.106Z",
+  "capturedAt": "2026-12-17T20:33:24.248Z",
   "out": "lab/w-app-design/live/home-capture",
   "views": [
     {
@@ -779,9 +779,9 @@
     "sections/phone-03-band.png"
   ],
   "measures": {
-    "lcpMs": 2828,
-    "loadMs": 354,
-    "transferKb": 1906,
+    "lcpMs": 344,
+    "loadMs": 349,
+    "transferKb": 1907,
     "cls": 0
   },
   "description": null,

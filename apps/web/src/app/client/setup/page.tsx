@@ -16,7 +16,8 @@ import {
 import { Refusal } from "../../../components/refusal";
 import { Tick } from "../../../components/client/form";
 import { Button } from "../../../components/ui/button";
-import { Card, PageHead } from "../../../components/ui/card";
+import { Card } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { saveChoices } from "../actions";
 import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
@@ -53,8 +54,11 @@ export default async function Setup({ searchParams }: {
     content: Content, budgets: Budgets, people: People }[step];
   const done = STEPS.filter((s) => v.steps[s]).length;
   return <div className="stagger">
-    <PageHead title={t("title")}
-      lead={t("lead", { done, all: STEPS.length })} />
+    <ScreenHero art="orbit" title={t("title")}
+      lead={t("lead", { done, all: STEPS.length })}>
+      <p className="display figure text-6xl text-deep-glow" dir="ltr">
+        {done}<span className="text-3xl text-deep-mute"> / {STEPS.length}
+        </span></p></ScreenHero>
     <div role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length}
       aria-valuenow={done} aria-label={t("steps")} className={
         "mb-5 h-1.5 overflow-hidden rounded-full bg-line"}>

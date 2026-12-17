@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { FiguresBody } from "../../../components/client/figures-body";
-import { PageHead } from "../../../components/ui/card";
+import { ScreenHero } from "../../../components/ui/hero";
 import { Refusal } from "../../../components/refusal";
 import { spanOf } from "../../../client/figures";
 import { figuresOf } from "../../../server/data/mine-figures";
@@ -17,7 +17,7 @@ export default async function Figures({ searchParams }:
   const r = await figuresOf(seat, seat.client, span);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
   return <div className="stagger">
-    <PageHead title={t("title")} lead={t("lead")} />
+    <ScreenHero art="columns" title={t("title")} lead={t("lead")} />
     <FiguresBody v={r.value} base="/client/figures" />
   </div>;
 }

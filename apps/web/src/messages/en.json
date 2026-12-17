@@ -467,6 +467,7 @@
         "notRead": "Not read",
         "none": "Every day in this period was read."
       },
+      "morePosts": "Show {n} more posts",
       "notGiven": "Not given by the platform",
       "mark": {
         "1h": "1 hour",
@@ -619,6 +620,13 @@
       "yours": "Your tier",
       "perPackage": "for one package",
       "version": "From recommendation {n}",
+      "viz": {
+        "spend": "Where one package goes",
+        "timeline": "Where your order stands",
+        "chosen": "Chosen",
+        "payment": "Payment",
+        "month": "Your month"
+      },
       "orderState": {
         "awaiting-payment": "Waiting for payment",
         "payment-failed": "Payment did not go through",

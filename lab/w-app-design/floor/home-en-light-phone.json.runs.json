@@ -1,19 +1,19 @@
 {
   "runs": [
     {
-      "oursOverall": 6,
+      "oursOverall": 5.67,
       "outcome": "fail",
-      "costUsd": 1.0225583999999999
+      "costUsd": 1.0235344000000002
     },
     {
       "oursOverall": 5.67,
       "outcome": "fail",
-      "costUsd": 0.9938538000000001
+      "costUsd": 0.5583393999999999
     },
     {
-      "oursOverall": 5.67,
+      "oursOverall": 5.89,
       "outcome": "fail",
-      "costUsd": 0.9959737999999999
+      "costUsd": 0.9883978
     }
   ],
   "medians": {
@@ -23,22 +23,22 @@
       "colour": 6,
       "layout": 5,
       "navigation": 7,
-      "imagery": 6,
+      "imagery": 5,
       "motion": 4,
       "interaction": 7,
-      "clarity": 5,
+      "clarity": 6,
       "speed": null,
       "phone": 6
     },
     "summaryOurs": {
-      "aesthetics": 5.4,
-      "usability": 6.25,
+      "aesthetics": 5.2,
+      "usability": 6.5,
       "originality": 5
     },
     "summaryBest": {
       "aesthetics": 8,
       "usability": 8.67,
-      "originality": 7
+      "originality": 8
     },
     "best": {
       "type": null,
