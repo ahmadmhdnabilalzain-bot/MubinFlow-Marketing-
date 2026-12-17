@@ -1,0 +1,288 @@
+{
+ "url": "https://horizonx.so/tools/inflatable-logo-default-look",
+ "family": "tools",
+ "slug": "inflatable-logo-default-look",
+ "status": 200,
+ "data": {
+  "title": "Inflatable Logo: Inflatable 3D Logo Effect | HorizonX",
+  "h1": [
+   "Inflatable Logo"
+  ],
+  "description": "Inflatable Logo turns a logo into a puffy stitched 3D cushion with a glossy vinyl finish. Edit it live and export as HTML, Svelte or React.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Inflation",
+    "min": 0.3,
+    "max": 1.2,
+    "step": "0.01",
+    "value": "0.75",
+    "group": "Shape"
+   },
+   {
+    "label": "Seam flange",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Shape"
+   },
+   {
+    "label": "Wrinkles",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Shape"
+   },
+   {
+    "label": "Brightness",
+    "min": 0.4,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Lighting"
+   },
+   {
+    "label": "Floor shadow",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.55",
+    "group": "Lighting"
+   },
+   {
+    "label": "Tilt",
+    "min": -30,
+    "max": 30,
+    "step": "1",
+    "value": "12",
+    "group": "View"
+   },
+   {
+    "label": "Turn",
+    "min": -45,
+    "max": 45,
+    "step": "1",
+    "value": "-16",
+    "group": "View"
+   },
+   {
+    "label": "Zoom",
+    "min": 0.6,
+    "max": 1.6,
+    "step": "0.05",
+    "value": "1",
+    "group": "View"
+   },
+   {
+    "label": "Float",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Motion"
+   },
+   {
+    "label": "Stage width",
+    "min": 240,
+    "max": 1920,
+    "step": "10",
+    "value": "1100",
+    "group": "Stage"
+   },
+   {
+    "label": "Stage height",
+    "min": 240,
+    "max": 1080,
+    "step": "10",
+    "value": "800",
+    "group": "Stage"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "inflatable-logo-default-look"
+   }
+  ],
+  "radios": {
+   "editor-artwork": [
+    "Leaf mark",
+    "Heart",
+    "Star",
+    "Cloud",
+    "Bolt"
+   ],
+   "editor-finish": [
+    "Fabric",
+    "Vinyl",
+    "Satin"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Choose an SVG logo",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Colour",
+    "value": "#0b0b0b"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Source",
+   "Upload your SVG logo Filled shapes · up to 4 MB",
+   "Shape",
+   "More shape controls 2",
+   "Material",
+   "Lighting",
+   "View",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 38,
+  "headings": [],
+  "intro": "Inflatable Logo",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 3.986,
+  "hover": 6.927,
+  "click": 6.39,
+  "drag": 10.455,
+  "scroll": 4.419
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:37:38.548Z"
+}

@@ -1,0 +1,230 @@
+{
+ "url": "https://horizonx.so/tools/ember-sun",
+ "family": "tools",
+ "slug": "ember-sun",
+ "status": 200,
+ "data": {
+  "title": "Ember Sun: Interactive Orbs for WebGL | HorizonX",
+  "h1": [
+   "Ember Sun"
+  ],
+  "description": "Ember Sun: A burning sun rendered in real time with one WebGL shader and no library. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Sun size",
+    "min": 0.16,
+    "max": 0.36,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Sun"
+   },
+   {
+    "label": "Flame height",
+    "min": 0.4,
+    "max": 1.6,
+    "step": "0.05",
+    "value": "1",
+    "group": "Sun"
+   },
+   {
+    "label": "Embers",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Sun"
+   },
+   {
+    "label": "Ripples",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Sun"
+   },
+   {
+    "label": "Speed",
+    "min": 0.2,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "ember-sun"
+   }
+  ],
+  "radios": {
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#07080a"
+   },
+   {
+    "type": "color",
+    "label": "Core under the plates",
+    "value": "#0d66ff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "npx shadcn@latest add https://horizonx.so/r/ember-sun.json",
+   "Sun",
+   "Colours",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "React",
+   "shadcn"
+  ],
+  "canvases": 1,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 32,
+  "headings": [],
+  "intro": "Ember Sun",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba",
+   "loose and float over a cold core. About this tool Free React component of this preset · Drops License np"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 13.861,
+  "hover": 17.096,
+  "click": 16.272,
+  "drag": 15.186,
+  "scroll": 11.127
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:31:58.505Z"
+}

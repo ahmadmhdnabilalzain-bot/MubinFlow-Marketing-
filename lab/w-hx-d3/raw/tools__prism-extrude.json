@@ -1,0 +1,416 @@
+{
+ "url": "https://horizonx.so/tools/prism-extrude",
+ "family": "tools",
+ "slug": "prism-extrude",
+ "status": 200,
+ "data": {
+  "title": "Prism Extrude: Interactive 3D Scene | HorizonX",
+  "h1": [
+   "Prism Extrude"
+  ],
+  "description": "Prism Extrude: An interactive 3D light study built in three.js. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Font weight",
+    "min": 300,
+    "max": 900,
+    "step": "50",
+    "value": "600",
+    "group": "Source"
+   },
+   {
+    "label": "Letter spacing",
+    "min": -0.04,
+    "max": 0.4,
+    "step": "0.01",
+    "value": "0.06",
+    "group": "Source"
+   },
+   {
+    "label": "Size",
+    "min": 0.5,
+    "max": 2.6,
+    "step": "0.05",
+    "value": "1.5",
+    "group": "Source"
+   },
+   {
+    "label": "Ribbon count",
+    "min": 8,
+    "max": 320,
+    "step": "1",
+    "value": "72",
+    "group": "Ribbons"
+   },
+   {
+    "label": "Ribbon width",
+    "min": 0.2,
+    "max": 1.4,
+    "step": "0.02",
+    "value": "0.68",
+    "group": "Ribbons"
+   },
+   {
+    "label": "Fan spread",
+    "min": 0,
+    "max": 12,
+    "step": "0.1",
+    "value": "6",
+    "group": "Ribbons"
+   },
+   {
+    "label": "Temperature",
+    "min": -1,
+    "max": 1,
+    "step": "0.05",
+    "value": "0.35",
+    "group": "Material"
+   },
+   {
+    "label": "Dispersion",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Material"
+   },
+   {
+    "label": "Spectral shift",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Material"
+   },
+   {
+    "label": "Dust",
+    "min": 0,
+    "max": 6000,
+    "step": "50",
+    "value": "1800",
+    "group": "Atmosphere"
+   },
+   {
+    "label": "Glitter",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.8",
+    "group": "Atmosphere"
+   },
+   {
+    "label": "Particle size",
+    "min": 0.3,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Atmosphere"
+   },
+   {
+    "label": "Bloom",
+    "min": 0,
+    "max": 2.5,
+    "step": "0.05",
+    "value": "0.9",
+    "group": "Finish"
+   },
+   {
+    "label": "Bloom threshold",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.05",
+    "value": "0.8",
+    "group": "Finish"
+   },
+   {
+    "label": "Bloom radius",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.05",
+    "value": "0.8",
+    "group": "Finish"
+   },
+   {
+    "label": "Auto drift",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.05",
+    "value": "0.35",
+    "group": "Camera"
+   },
+   {
+    "label": "Pointer parallax",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.5",
+    "group": "Camera"
+   },
+   {
+    "label": "Field of view",
+    "min": 20,
+    "max": 70,
+    "step": "1",
+    "value": "38",
+    "group": "Camera"
+   },
+   {
+    "label": "Flow speed",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "0.8",
+    "group": "Motion"
+   },
+   {
+    "label": "Particle drift",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "0.6",
+    "group": "Motion"
+   },
+   {
+    "label": "Loop length",
+    "min": 0,
+    "max": 20,
+    "step": "0.5",
+    "value": "0",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "prism-extrude"
+   }
+  ],
+  "radios": {
+   "editor-originMode": [
+    "bottom",
+    "edges"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Choose an SVG logo",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Word (when no logo)",
+    "value": "logo"
+   },
+   {
+    "type": "color",
+    "label": "Core colour",
+    "value": "#ffe6b0"
+   },
+   {
+    "type": "color",
+    "label": "Colour 1",
+    "value": "#ffb347"
+   },
+   {
+    "type": "color",
+    "label": "Colour 2",
+    "value": "#ff4fa3"
+   },
+   {
+    "type": "color",
+    "label": "Colour 3",
+    "value": "#7a4bff"
+   },
+   {
+    "type": "color",
+    "label": "Colour 4",
+    "value": "#27d3ff"
+   },
+   {
+    "type": "color",
+    "label": "Colour 5",
+    "value": "#7dffb0"
+   },
+   {
+    "type": "color",
+    "label": "Particle colour",
+    "value": "#ffd9a0"
+   },
+   {
+    "type": "color",
+    "label": "Glow colour",
+    "value": "#3a2410"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#050302"
+   },
+   {
+    "type": "color",
+    "label": "Accent colour",
+    "value": "#ff5a14"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Source",
+   "Upload your SVG logo Filled shapes · up to 4 MB",
+   "More source controls 3",
+   "Ribbons",
+   "More ribbons controls 6",
+   "Material",
+   "More material controls 6",
+   "Spectrum",
+   "Atmosphere",
+   "More atmosphere controls 3",
+   "Finish",
+   "More finish controls 7",
+   "Camera",
+   "More camera controls 3",
+   "Motion",
+   "Stage 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML",
+   "SVG"
+  ],
+  "canvases": 1,
+  "videos": 48,
+  "audios": 0,
+  "svgs": 44,
+  "headings": [],
+  "intro": "Prism Extrude",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 13.989,
+  "hover": 15.912,
+  "click": 15.186,
+  "drag": 20.563,
+  "scroll": 13.391
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:44:33.599Z"
+}

@@ -1,0 +1,338 @@
+{
+ "url": "https://horizonx.so/tools/paper-carousel",
+ "family": "tools",
+ "slug": "paper-carousel",
+ "status": 200,
+ "data": {
+  "title": "Paper Carousel: Interactive Carousel for WebGL | HorizonX",
+  "h1": [
+   "Paper Carousel"
+  ],
+  "description": "Paper Carousel: A card carousel drawn in WebGL with three.js. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Cards in view",
+    "min": 3,
+    "max": 9,
+    "step": "1",
+    "value": "5",
+    "group": "Cards"
+   },
+   {
+    "label": "Gap",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "15",
+    "group": "Cards"
+   },
+   {
+    "label": "Tilt",
+    "min": 0,
+    "max": 25,
+    "step": "1",
+    "value": "10",
+    "group": "Cards"
+   },
+   {
+    "label": "Card radius",
+    "min": 0,
+    "max": 20,
+    "step": "1",
+    "value": "0",
+    "group": "Cards"
+   },
+   {
+    "label": "Crumple",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.05",
+    "value": "1",
+    "group": "Paper"
+   },
+   {
+    "label": "Folds",
+    "min": 0,
+    "max": 6,
+    "step": "1",
+    "value": "3",
+    "group": "Paper"
+   },
+   {
+    "label": "Fold sharpness",
+    "min": 0,
+    "max": 1,
+    "step": "0.05",
+    "value": "0.85",
+    "group": "Paper"
+   },
+   {
+    "label": "Light angle",
+    "min": -90,
+    "max": 90,
+    "step": "1",
+    "value": "-30",
+    "group": "Light"
+   },
+   {
+    "label": "Shadow opacity",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "15",
+    "group": "Light"
+   },
+   {
+    "label": "Shadow blur",
+    "min": 0,
+    "max": 80,
+    "step": "1",
+    "value": "30",
+    "group": "Light"
+   },
+   {
+    "label": "Shadow distance",
+    "min": 0,
+    "max": 40,
+    "step": "1",
+    "value": "8",
+    "group": "Light"
+   },
+   {
+    "label": "Step time",
+    "min": 0.4,
+    "max": 4,
+    "step": "0.1",
+    "value": "1.5",
+    "group": "Motion"
+   },
+   {
+    "label": "Hold",
+    "min": 0,
+    "max": 6,
+    "step": "0.1",
+    "value": "0",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "paper-carousel"
+   }
+  ],
+  "radios": {
+   "editor-ratio": [
+    "1:1",
+    "4:5",
+    "3:4"
+   ],
+   "editor-profile": [
+    "progressive",
+    "uniform"
+   ],
+   "editor-shadow": [
+    "true",
+    "false"
+   ],
+   "editor-autoplay": [
+    "true",
+    "false"
+   ],
+   "editor-direction": [
+    "forward",
+    "backward"
+   ],
+   "editor-wheel": [
+    "horizontal",
+    "both",
+    "off"
+   ],
+   "editor-draggable": [
+    "true",
+    "false"
+   ],
+   "editor-showControls": [
+    "true",
+    "false"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Card image. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Paper back",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Assets",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "Cards",
+   "Paper",
+   "More paper controls 4",
+   "Light",
+   "Motion",
+   "Interaction",
+   "Stage",
+   "More stage controls 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 43,
+  "audios": 0,
+  "svgs": 43,
+  "headings": [],
+  "intro": "Paper Carousel",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 9.271,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "No. 07",
+   "Aluminium Macro",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:42:17.047Z"
+}

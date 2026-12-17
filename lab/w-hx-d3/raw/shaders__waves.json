@@ -1,0 +1,280 @@
+{
+ "url": "https://horizonx.so/shaders/waves",
+ "family": "shaders",
+ "slug": "waves",
+ "status": 200,
+ "data": {
+  "title": "Waves: Animated Waves Background Shader | HorizonX",
+  "h1": [
+   "Waves"
+  ],
+  "description": "Preview an animated waves background rendered with WebGL. Tune colour, warp and motion. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 0.1,
+    "max": 4,
+    "step": "0.01",
+    "value": "1.32",
+    "group": "Look"
+   },
+   {
+    "label": "Wave intensity",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.49",
+    "group": "Look"
+   },
+   {
+    "label": "Warp",
+    "min": 0,
+    "max": 1,
+    "step": "0.001",
+    "value": "0.006",
+    "group": "Look"
+   },
+   {
+    "label": "Detail",
+    "min": 0.1,
+    "max": 5,
+    "step": "0.001",
+    "value": "1.728",
+    "group": "Look"
+   },
+   {
+    "label": "Contrast",
+    "min": 0,
+    "max": 2,
+    "step": "0.001",
+    "value": "1.077",
+    "group": "Look"
+   },
+   {
+    "label": "Brightness",
+    "min": -1,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.07",
+    "group": "Look"
+   },
+   {
+    "label": "Drift",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.4",
+    "group": "Motion"
+   },
+   {
+    "label": "Speed / direction",
+    "min": -2,
+    "max": 2,
+    "step": "0.01",
+    "value": "-0.67",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch shader",
+    "options": [
+     "Dust Vortex",
+     "Pixel Beams",
+     "Melting Grains",
+     "Halftone Orbit",
+     "Radial Spectrum",
+     "Halo Drift",
+     "Iridescent Flow",
+     "Iridescent Petal",
+     "Floating Glass",
+     "Color Eclipse",
+     "Phosphor Flow",
+     "Stripe Gradient",
+     "Shader R",
+     "Gradient Dots",
+     "Abalone Nacre Shell",
+     "Chroma Phase Ribbons",
+     "Holographic Aurora Sheet",
+     "Prism Laser Foil",
+     "Rainbow Diffraction Grooves",
+     "Soap Film Interference",
+     "Spectral Caustic Weave",
+     "Alabaster Cyan Lagoon",
+     "Amethyst Slate Canopy",
+     "Bamboo Jade Canopy",
+     "Borealis Teal Dome",
+     "Burnished Bronze Silk",
+     "Cassini Sky Aquamarine",
+     "Celadon Sea Veil",
+     "Cerulean Cobalt Vermilion",
+     "Chartreuse Aqua Wave",
+     "Cinnabar Flame Silk",
+     "Citrine Gold Plume",
+     "Cobalt Solar Silk",
+     "Electric Emerald Vortex",
+     "Flamingo Coral Wave",
+     "Glacial Sapphire Silk",
+     "Hyperion Scarlet Silk",
+     "Jade Moss Silk",
+     "Kinetic Fuchsia Silk",
+     "Luminous Jade Silk",
+     "Magnetar Prussian Silk",
+     "Mirage Indigo Orchid",
+     "Opaline Violet Swell",
+     "Orion Citrine Silk",
+     "Pacific Turquoise Reef",
+     "Periwinkle Rose Cloud",
+     "Phosphor Cobalt Ribbon",
+     "Prism Pearl Canopy",
+     "Rose Sage Ribbon",
+     "Solar Cobalt Wave",
+     "Terracotta Flame Silk",
+     "Tourmaline Teal Aurora",
+     "Violet Iris Glass",
+     "Vortex Chartreuse Mist",
+     "Arctic Cerulean Aurora",
+     "Cobalt Electric Ribbon",
+     "Crimson Amaranth Vortex",
+     "Deep Cyan Lagoon",
+     "Magenta Rose Jet",
+     "Midnight Indigo Flare",
+     "Molten Gold Horizon",
+     "Porcelain Azure Swell",
+     "Prism Plum Champagne",
+     "Sakura Orchid Wave",
+     "Solstice Copper Dawn",
+     "Sunset Coral Swirl",
+     "Verdigris Mint Lagoon",
+     "Warm Amber Silk",
+     "Wisteria Mist Sunburst",
+     "Zephyr Cyan Vortex",
+     "Cobalt Magenta Prism",
+     "Deep Trench Dawn",
+     "Horizon Arc Cobalt",
+     "Horizon Sunset Arc",
+     "Indigo Floor Horizon",
+     "Magma Ridge Wave",
+     "Nordic Slate Wave",
+     "Orchid Limb Glow",
+     "Scarlet Satin Wave",
+     "Sunset Thermal Crown"
+    ],
+    "value": "waves"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "color",
+    "label": "Ink",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Graphite",
+    "value": "#2a2a2a"
+   },
+   {
+    "type": "color",
+    "label": "Silver",
+    "value": "#d9d9d9"
+   },
+   {
+    "type": "color",
+    "label": "White",
+    "value": "#ffffff"
+   }
+  ],
+  "buttons": [
+   "Particles · 5",
+   "Gradients · 89",
+   "Lines · 19",
+   "Ripples · 1",
+   "Waves · 21",
+   "Light · 29",
+   "Dither & Print · 60",
+   "Glass & Metal · 27",
+   "Copy Prompt",
+   "MCP",
+   "Export MP4",
+   "Colors",
+   "Look",
+   "More look controls 9",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export MP4"
+  ],
+  "stacks": [
+   "MP4"
+  ],
+  "canvases": 1,
+  "videos": 7,
+  "audios": 0,
+  "svgs": 32,
+  "headings": [],
+  "intro": "Waves",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 5.45,
+  "hover": 8.521,
+  "click": 2.356,
+  "drag": 5.524,
+  "scroll": 2.728
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export shader",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Video · 60 fps",
+   "HTML",
+   "Source code",
+   "Svelte",
+   "Source code",
+   "React",
+   "Source code",
+   "Video size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Frame rate",
+   "12",
+   "15",
+   "24",
+   "30",
+   "60",
+   "60 frames per second. No audio.",
+   "Duration",
+   "5 s",
+   "10 s",
+   "15 s",
+   "An opaque video of your current shader settings. No transparency.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export Video · 720 · 60 fps"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:26:14.535Z"
+}

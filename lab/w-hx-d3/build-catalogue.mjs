@@ -45,14 +45,14 @@ export function fit(head, opts, max = 72) {
   return n < opts.length ? `${s} (+${opts.length - n} more)` : s;
 }
 
-const clip = (s, max = 78) => (s.length > max ? `${s.slice(0, max - 3)}...`
+const clip = (s, max = 72) => (s.length > max ? `${s.slice(0, max - 3)}...`
   : s);
 
 export function controls(d) {
   const r = d.ranges.map((c) => clip(`${c.group || '-'}: ${c.label} `
     + `${c.min}..${c.max} step ${c.step} = ${c.value}`));
   const s = d.selects.filter((c) => !/^Switch /.test(c.label))
-    .map((c) => fit(`select ${c.label}:`, c.options));
+    .map((c) => fit(`select ${clip(c.label, 30)}:`, c.options));
   const g = Object.entries(d.radios).map(([k, v]) => fit(
     `choice ${k.replace(/^editor-/, '')}:`, v));
   const o = d.others.map((c) => clip(`${c.type} ${c.label}`.trim()));

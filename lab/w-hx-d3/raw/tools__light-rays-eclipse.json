@@ -1,0 +1,269 @@
+{
+ "url": "https://horizonx.so/tools/light-rays-eclipse",
+ "family": "tools",
+ "slug": "light-rays-eclipse",
+ "status": 200,
+ "data": {
+  "title": "Eclipse Light Rays: Interactive Effect for WebGL | HorizonX",
+  "h1": [
+   "The reveal starts here.",
+   "Eclipse Light Rays"
+  ],
+  "description": "Eclipse Light Rays: Eclipse is a total solar eclipse: a dark disc ringed by a streaming corona and a diamond ring that shifts with the pointer, with room…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Moon size",
+    "min": 0.04,
+    "max": 0.18,
+    "step": "0.005",
+    "value": "0.09",
+    "group": "Light"
+   },
+   {
+    "label": "Streamers",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.01",
+    "value": "0.8",
+    "group": "Light"
+   },
+   {
+    "label": "Corona axis",
+    "min": -1.6,
+    "max": 1.6,
+    "step": "0.01",
+    "value": "0.7",
+    "group": "Light"
+   },
+   {
+    "label": "Exposure",
+    "min": 0.5,
+    "max": 2,
+    "step": "0.01",
+    "value": "1",
+    "group": "Light"
+   },
+   {
+    "label": "Diamond ring",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.01",
+    "value": "0.5",
+    "group": "Ring"
+   },
+   {
+    "label": "Diamond ring position",
+    "min": -3.14,
+    "max": 3.14,
+    "step": "0.01",
+    "value": "-0.85",
+    "group": "Ring"
+   },
+   {
+    "label": "Animation speed",
+    "min": 0.2,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "light-rays-eclipse"
+   }
+  ],
+  "radios": {
+   "editor-showCopy": [
+    "true",
+    "false"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Headline",
+    "value": "The reveal starts here."
+   },
+   {
+    "type": "text",
+    "label": "Subline",
+    "value": "Something new arrives on the twelfth."
+   },
+   {
+    "type": "color",
+    "label": "Text colour",
+    "value": "#f2f3ff"
+   },
+   {
+    "type": "color",
+    "label": "Corona colour",
+    "value": "#e6e9ff"
+   },
+   {
+    "type": "color",
+    "label": "Rim colour",
+    "value": "#ff6f8e"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#06060a"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Light",
+   "Ring",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 35,
+  "headings": [],
+  "intro": "The reveal starts here. Something new arrives on the twelfth.",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 16.315,
+  "click": 4.138,
+  "drag": 11.182,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:38:21.647Z"
+}

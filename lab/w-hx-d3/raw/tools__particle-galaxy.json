@@ -1,0 +1,247 @@
+{
+ "url": "https://horizonx.so/tools/particle-galaxy",
+ "family": "tools",
+ "slug": "particle-galaxy",
+ "status": 200,
+ "data": {
+  "title": "Particle Galaxy: WebGL Galaxy Animation | HorizonX",
+  "h1": [
+   "Particle Galaxy"
+  ],
+  "description": "Particle Galaxy is a WebGL galaxy animation: a slow swirl of white and blue particles. Tune it live and export as HTML, Svelte or React.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Density",
+    "min": 10,
+    "max": 100,
+    "step": "1",
+    "value": "100",
+    "group": "Particles"
+   },
+   {
+    "label": "Particle size",
+    "min": 25,
+    "max": 300,
+    "step": "1",
+    "value": "100",
+    "group": "Particles"
+   },
+   {
+    "label": "Brightness",
+    "min": 10,
+    "max": 200,
+    "step": "1",
+    "value": "100",
+    "group": "Particles"
+   },
+   {
+    "label": "Galaxy size",
+    "min": 30,
+    "max": 150,
+    "step": "1",
+    "value": "100",
+    "group": "Composition"
+   },
+   {
+    "label": "Tilt",
+    "min": -90,
+    "max": 90,
+    "step": "1",
+    "value": "-23",
+    "group": "Composition"
+   },
+   {
+    "label": "Depth",
+    "min": 15,
+    "max": 100,
+    "step": "1",
+    "value": "44",
+    "group": "Composition"
+   },
+   {
+    "label": "Rotation speed",
+    "min": -200,
+    "max": 200,
+    "step": "1",
+    "value": "100",
+    "group": "Motion"
+   },
+   {
+    "label": "Turbulence",
+    "min": 0,
+    "max": 300,
+    "step": "1",
+    "value": "100",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "particle-galaxy"
+   }
+  ],
+  "radios": {
+   "editor-playback": [
+    "playing",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "color",
+    "label": "Primary colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Accent colour",
+    "value": "#4267ff"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Particles",
+   "Composition",
+   "Motion",
+   "Stage 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 32,
+  "headings": [],
+  "intro": "Particle Galaxy",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   322,
+   181
+  ],
+  "onLoad": 21.57,
+  "hover": 22.644,
+  "click": 19.836,
+  "drag": 22.144,
+  "scroll": 20.087
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:42:16.731Z"
+}
