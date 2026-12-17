@@ -1,0 +1,272 @@
+{
+ "note": [
+  "The five search rivals of LEDGER 4nj. Public pages only,",
+  "read with tools/web.mjs; no contact. Claims are the rivals'",
+  "own and are not verified."
+ ],
+ "ledger": [
+  "4nj",
+  "4nh"
+ ],
+ "readOn": "2026-12-17",
+ "rivals": [
+  {
+   "id": "seosherpa",
+   "name": "SEO Sherpa",
+   "host": "seosherpa.com",
+   "pagesRead": [
+    {
+     "url": "https://seosherpa.com/",
+     "about": "home: offer, claims, process",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seosherpa.com/services/",
+     "about": "service answers: retainer, keyword themes, reporting",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seosherpa.com/ (site map)",
+     "about": "sitemap listing: blog, case-study pages, news posts",
+     "readOn": "2026-12-17"
+    }
+   ],
+   "services": [
+    "organic SEO",
+    "content marketing",
+    "digital PR",
+    "technical SEO",
+    "CRO",
+    "link building",
+    "search beyond Google (YouTube, TikTok, Reddit, ChatGPT)"
+   ],
+   "method": [
+    "Agreed results first, then an in-depth site analysis and a",
+    "scalable plan; keyword themes of ten or more keywords; short",
+    "impact sprints; weekly activity updates and monthly ROI",
+    "reports."
+   ],
+   "caseStudies": [
+    "Claims 20+ published client wins and a revenue figure for",
+    "clients; case pages exist for named clients. Figures are the",
+    "rival's own claims, not checked."
+   ],
+   "pricing": "Monthly retainer from hours needed; no price published.",
+   "markets": [
+    "380+ clients in 25+ countries claimed; has an Arabic and a",
+    "UAE English page."
+   ],
+   "notes": [
+    "lab/w-seo-beat/rivals/seosherpa.com-home.md, seosherpa-",
+    "services.md"
+   ]
+  },
+  {
+   "id": "ayrank",
+   "name": "AY Rank",
+   "host": "ayrank.com",
+   "pagesRead": [
+    {
+     "url": "https://www.ayrank.com/",
+     "about": "home: GEO offer, four-step programme, query framework",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://www.ayrank.com/pricing",
+     "about": "404: no public pricing page",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://www.ayrank.com/ (site map)",
+     "about": "849 sitemap URLs: blog, locales incl. Arabic",
+     "readOn": "2026-12-17"
+    }
+   ],
+   "services": [
+    "GEO and AI SEO",
+    "AI-visibility audit (40 questions across 5 engines)",
+    "entity fixes (Organization and Product schema, llms.txt)",
+    "placements in roundups, comparisons and directories",
+    "monthly re-run and citation report",
+    "digital PR and link building",
+    "SEO and rank-tracking content"
+   ],
+   "method": [
+    "Week 1 audit sheet; weeks 2 to 4 entity fixes with a change",
+    "log; month 2 on placements; monthly re-run of the same 40",
+    "questions on 5 engines with a citation report beside Search",
+    "Console clicks."
+   ],
+   "caseStudies": [
+    "Rebuilt client screenshots with citation and Domain Rating",
+    "figures; the rival's own claims."
+   ],
+   "pricing": "Not public (pricing page returns 404); free audit offered.",
+   "markets": [
+    "English-led, seven locale pages including Arabic; not UAE-",
+    "specific."
+   ],
+   "notes": "lab/w-seo-beat/rivals/ayrank.com-home.md, ayrank-pricing.md"
+  },
+  {
+   "id": "digitalgravity",
+   "name": "Digital Gravity",
+   "host": "digitalgravity.ae",
+   "pagesRead": [
+    {
+     "url": "https://digitalgravity.ae/",
+     "about": "home: web design lead, claims, recognition",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://digitalgravity.ae/services/",
+     "about": [
+      "service list: development, IT, advertising, digital",
+      "marketing"
+     ],
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://digitalgravity.ae/seo",
+     "about": "404: no SEO page at that address",
+     "readOn": "2026-12-17"
+    }
+   ],
+   "services": [
+    "web design and development",
+    "mobile app development",
+    "e-commerce development",
+    "UI/UX design and UX audit",
+    "landing page design",
+    "ERP, CRM and IT resourcing",
+    "advertising and creative",
+    "digital marketing"
+   ],
+   "method": "Not stated on pages read; web-led.",
+   "caseStudies": [
+    "Case-study section exists; claims 500+ clients and 1,500+",
+    "projects, the rival's own."
+   ],
+   "pricing": "Not public on pages read.",
+   "markets": "Dubai, English only; no Arabic page found.",
+   "notes": [
+    "lab/w-seo-beat/rivals/digitalgravity.ae-home.md,",
+    "digitalgravity-services.md"
+   ]
+  },
+  {
+   "id": "seotechexperts",
+   "name": "SEO Tech Experts",
+   "host": "seotechexperts.ae",
+   "pagesRead": [
+    {
+     "url": "https://seotechexperts.ae/",
+     "about": "home: services, SEO vs AEO vs GEO table",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seotechexperts.ae/geo",
+     "about": "GEO service",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seotechexperts.ae/technical-seo",
+     "about": "technical SEO service",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seotechexperts.ae/local-seo",
+     "about": "local SEO and Maps, with results tables",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seotechexperts.ae/arabic-seo",
+     "about": "Arabic SEO service",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://seotechexperts.ae/seo-audit",
+     "about": "audit service",
+     "readOn": "2026-12-17"
+    }
+   ],
+   "services": [
+    "SEO audit",
+    "technical SEO and Core Web Vitals",
+    "local SEO and Google Business Profile",
+    "Arabic SEO",
+    "AI SEO, AEO and GEO",
+    "content marketing",
+    "link building",
+    "web design",
+    "Google Ads"
+   ],
+   "method": [
+    "Prioritised plain-English audit; fixes implemented, not only",
+    "reported; Maps work with review links and QR codes; GEO by",
+    "entity building, digital PR and AI-ready content; brand",
+    "mention rate across tracked AI prompts monthly."
+   ],
+   "caseStudies": [
+    "Local SEO result tables per business (position reached for a",
+    "target keyword); the rival's own claims."
+   ],
+   "pricing": "Not public on pages read.",
+   "markets": [
+    "Dubai and UAE; Arabic SEO page; publishes llms.txt and llms-",
+    "full.txt."
+   ],
+   "notes": "lab/w-seo-beat/rivals/seotechexperts-*.md"
+  },
+  {
+   "id": "mutant",
+   "name": "Mutant Media",
+   "host": "mutant.ae",
+   "pagesRead": [
+    {
+     "url": "https://mutant.ae/",
+     "about": "home: services, FAQ, insights",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://mutant.ae/insights/how-to-rank-in-chatgpt",
+     "about": "method guide: six steps for AI answers",
+     "readOn": "2026-12-17"
+    },
+    {
+     "url": "https://mutant.ae/seo",
+     "about": "404 at that address",
+     "readOn": "2026-12-17"
+    }
+   ],
+   "services": [
+    "branding",
+    "websites and apps",
+    "social media content and strategy",
+    "SEO",
+    "GEO",
+    "paid advertising",
+    "video and production"
+   ],
+   "method": [
+    "One team across brand, content, web, search and ads; six-",
+    "step guide: let AI crawlers read the site, rank in Google",
+    "and Bing, get mentioned on trusted sites, reviews and",
+    "listings, track progress."
+   ],
+   "caseStudies": "Work and results section; claims not checked.",
+   "pricing": [
+    "Tailored fixed fee after discovery; a public insights page",
+    "gives branding price ranges in AED."
+   ],
+   "markets": [
+    "Dubai and UAE; Arabic written natively with Arabic SEO;",
+    "Arabic page present."
+   ],
+   "notes": [
+    "lab/w-seo-beat/rivals/mutant.ae-home.md, mutant-rank-",
+    "chatgpt.md"
+   ]
+  }
+ ]
+}

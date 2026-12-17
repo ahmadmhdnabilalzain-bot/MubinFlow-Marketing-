@@ -100,6 +100,17 @@ widget is the usual input-delay source on UAE retail sites
 - Brief: "will this lift rankings". Say Google treats vitals as one
   of many signals; justify spend by conversion [S17025].
 
+## Reading vitals in one visit with our own tool
+
+`packages/site-look` holds `marketingReadVitals` (runs in the page:
+largest contentful paint, layout shift and first byte, read from the
+browser's own observers) and `marketingVitalsBands` (good, needs work
+or poor, cut at the thresholds above and 800 ms and 1,800 ms for the
+first byte). It is a lab reading of one visit on a phone-size window.
+It shows causes and lets two sites be compared on one machine in one
+hour. It is not field data, and it does not say a page passes: only
+the Search Console field status says that. [judgment]
+
 ## UAE notes
 
 Visitors are mostly on mobile and on strong networks, but the test

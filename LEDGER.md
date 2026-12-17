@@ -7006,3 +7006,88 @@ The owner's words are in
   days) is warned or banned as 4gb says, and the request reopens to
   the other matching creators under the same deadline rule. This
   replaces 4gb's "refunded in full" line.
+
+- **4nr** (2026-12-17) Owner, asked whether to answer the USD 99 a
+  month social offers with a cheap entry plan: "we dont have monthly
+  plans. its per job and our packages". Meaning: we sell per job and
+  as our packages; there is no monthly plan, subscription or
+  month-to-month contract, and no cheap entry plan. Code, prices,
+  terms, packs and pages that offer or assume a monthly plan (4lt "a
+  monthly plan is one order per month", the paid-month pay gate,
+  plan sizing per month) change to per job and package. Rival rows
+  for monthly plans are declined, not gaps.
+- **Owner, same day**: "we will decide those later once i get the
+  actual cost of each service". Meaning: package and job prices, and
+  whether any small entry package exists, wait for the measured cost
+  of each service; nothing is priced against the rivals' offers now.
+
+- **4ns** (2026-12-17) Owner, on our sample digital card page:
+  "extremely cheap design. are you checking the references i am
+  sharing?", "i seriously feel like you dont actually check", and
+  "visuals are far more important than text". Finding: the brand,
+  social and SEO rival studies read the rivals' pages as text
+  (prices, features) and captured none of their visuals, so the
+  "beat" scores said nothing about how our work looks. Meaning:
+  every rival or reference study captures the rival's actual
+  visuals (screenshots of the product pages and of the delivered
+  work they show, phone and desktop) before anything is scored;
+  visual quality is scored first and weighs most; no unit may claim
+  to match or beat a rival on design without a side-by-side picture
+  of ours against theirs, reviewed by the lead by eye. Text facts
+  (prices, features) are secondary. A rival that blocks capture is
+  marked "not seen", never scored as beaten.
+
+- **4nt** (2026-12-17) Owner: "from now on never generate or build
+  for me anything that has visuals below any of the whole reference
+  list that i shared. its totally un acceptable. and the agents
+  should also thinking like beginners". Read as: the agents think
+  like beginners now, and must not. Meaning:
+  1. The floor is the whole reference list, not three sites: every
+     rival and reference site the owner has named (website design,
+     SEO, logo and business kit, social, HorizonX), grouped by the
+     kind of work. Every visual piece we make (page, concept, logo,
+     kit file, card page, post, story, ad, report, deck, guide,
+     email) is judged beside the references of its kind and must be
+     at or above every one of them (4mg rules: every point at least
+     the best reference; aesthetics, usability and originality above
+     it by the margin).
+  2. Nothing visual is shown to the owner or a client, or delivered,
+     without a passing verdict; this holds for the lead too.
+  3. Every agent that makes or reviews visual work thinks and checks
+     as the senior practitioner the references show: it names the
+     references it is measured against before it starts, compares
+     its draft to them before hand-off, and rejects its own
+     beginner-level work (plain lists, default type, stock layouts,
+     no imagery, weak hierarchy).
+
+- **4nu** (2026-12-17) Owner: "once you finish a category i need a
+  confirmation that i has been studied fully from aspects including
+  text, visuals, motion, icons, texture, templates, menus,,,etc and
+  now its fully injected to the code in a way the agents will use it
+  as a reference that they can never go below." Meaning: a category
+  of references (website, SEO, brand and card, social, and any later
+  one) is closed only when every reference in it is studied on every
+  aspect: text and copy, visuals and imagery, type, colour, layout
+  and grid, motion, icons, texture and surface, templates and
+  repeated formats, menus and navigation (desktop, phone, footer),
+  interaction and states, forms, Arabic and right-to-left where
+  shown, speed and the phone experience. Each aspect per reference
+  has evidence (pictures, a recording for motion, notes) or is
+  marked absent from that site with a reason. Then the category is
+  injected: the floor gate and the agents' reference routine read it,
+  a test proves an agent and the gate use it, and a piece below it
+  fails. The lead then sends the owner a confirmation per category,
+  produced by code from those checks, never written by hand.
+
+- **4nv** (2026-12-17) Owner, on the USD 2 image cap for the card
+  samples and the rival captures: "no cap. i need everything
+  captured". Meaning: no spending cap on studying the references or
+  on the sample pictures our own visual work needs during the build;
+  the metered gateway still records every call, with a high ceiling
+  kept only as a guard against a runaway loop (it is not a budget),
+  and spend is reported. "Everything captured" widens 4nu: each
+  reference is captured across all of its public pages that differ
+  in kind (home, every service or product page, work, case studies,
+  pricing, about, blog article, contact, footer and menus), phone and
+  desktop, first screen and full page, with motion recorded, not one
+  home page and one sample.

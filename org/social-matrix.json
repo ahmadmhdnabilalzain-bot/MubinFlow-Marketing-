@@ -22,7 +22,7 @@
  "rows": [
   {
    "id": "monthly-post-volume",
-   "what": "A fixed count of posts a month at a set price",
+   "what": "A fixed count of posts at a set price (ours: job, 4nr)",
    "rivals": [
     "feedbird",
     "mixbloom",
@@ -138,8 +138,8 @@
     "packages/spec-cost/src/index.ts"
    ],
    "gap": {
-    "reason": "Our price follows the work's cost; entry is far above USD 99",
-    "unit": "owner decision on price; speed and depth are what we sell"
+    "reason": "Declined (LEDGER 4nr): per job and packages",
+    "unit": "none, declined"
    }
   },
   {
@@ -165,8 +165,8 @@
    ],
    "ours": [],
    "gap": {
-    "reason": "A pricing term; the owner decides it",
-    "unit": "owner decision"
+    "reason": "Declined (LEDGER 4nr): no monthly plans",
+    "unit": "none, declined"
    }
   },
   {

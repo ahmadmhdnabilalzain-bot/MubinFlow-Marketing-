@@ -832,15 +832,17 @@
  },
  {
   "id": "4nj",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-seo-beat",
   "plan": [
-   "Five search rivals and a capability matrix in code; a test",
-   "fails on any rival row we neither hold nor list as a gap (4nj)."
+   "Rivals, matrix and the 30-day test stand. Open gaps remain",
+   "in org/seo-matrix.json: case studies, reviews, live AI engines",
+   "(paid Gemini calls closed), and the own-site basics."
   ],
   "files": [
    "org/seo-rivals.json",
-   "org/seo-matrix.json"
+   "org/seo-matrix.json",
+   "tools/seo-rivals.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -899,15 +901,17 @@
  },
  {
   "id": "4nn",
-  "grade": "missing",
+  "grade": "partial",
   "unit": "w-plan-gap",
   "plan": [
-   "Gap map of the repository against the master build plan, a",
-   "ranked backlog, and a test that every plan section has a row (4nn)."
+   "The map, the gap document and the test are held. The build is the",
+   "ranked backlog U1 to U18 in docs/plan/master-plan-gap.md, built by",
+   "unit once the lead settles the conflicts C1 to C12 listed there."
   ],
   "files": [
    "docs/plan/master-plan-gap.md",
-   "org/master-plan-map.json"
+   "org/master-plan-map.json",
+   "tools/master-plan-map.test.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"
@@ -951,6 +955,76 @@
   ],
   "files": [
    "packages/engine/src/marketing/billing-rules.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nr",
+  "grade": "missing",
+  "unit": "w-no-refunds",
+  "plan": [
+   "No monthly plan anywhere: pay gate, sizing, terms, packs and",
+   "pages sell per job and package; a test fails on a monthly offer (4nr)."
+  ],
+  "files": [
+   "packages/engine/src/marketing/pay-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4ns",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every rival has captured pictures or notSeen; a visual row",
+   "cannot be held or beaten without a side-by-side and lead review."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nt",
+  "grade": "missing",
+  "unit": "w-floor-all",
+  "plan": [
+   "Every visual piece judged against the whole reference list of",
+   "its kind; nothing shown or delivered without a pass; senior packs."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/floor-gate.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nu",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Each reference studied on every aspect with evidence; a category",
+   "closes only by a code-made certificate that the gate and agents use."
+  ],
+  "files": [
+   "org/visual-evidence.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-17"
+ },
+ {
+  "id": "4nv",
+  "grade": "missing",
+  "unit": "w-visual-evidence",
+  "plan": [
+   "Every public page kind of each reference captured, phone and",
+   "desktop, with motion; a check fails on a reference with one page."
+  ],
+  "files": [
+   "org/visual-evidence.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-17"

@@ -83,6 +83,30 @@ Use only public data. For each rival and the client compare:
 - Seasonality and the calendar from Trends [S86] and `uae-market`.
 - Demand shifts: new service lines, price moves, new entrants.
 
+## Step 5b: benchmark rival agencies and their own sites
+
+Use when the owner or a client names search agencies to beat. Compare
+what each shows, not what it claims, from public pages only, with no
+contact. Verified: 2026-12-17.
+
+1. Read each rival's services, method, results and price pages with
+   `node tools/web.mjs map|read|crawl`; file notes with the date. A
+   page that returns 404 is "not public", not a guess.
+2. Build a capability matrix: one row per capability any rival shows,
+   which rivals hold it, and where we hold it (pack file, code). A row
+   with no holder is a gap with a reason and the unit that closes it; a
+   row the UAE-only rule rules out is a declined gap.
+   `tools/seo-rivals.test.mjs` fails on a row with neither holder nor
+   gap, a dropped rival, or a measured table older than 30 days.
+3. Measure on one machine in one hour: speed and vitals
+   ([vitals](../frameworks/core-web-vitals.md)), structured data,
+   robots and AI-crawler rules, llms.txt, sitemap, hreflang, the
+   Arabic page. For AI answers say which engines were asked, in which
+   language and how many runs; an engine not asked is a gap, not a zero.
+   [judgment]
+4. Report where we beat each rival, where not yet, and what closes it.
+   Never count a rival's claim as its result.
+
 ## Step 6: deliver
 
 Gap sheet columns: cluster, language, intent, rival evidence (URLs),
