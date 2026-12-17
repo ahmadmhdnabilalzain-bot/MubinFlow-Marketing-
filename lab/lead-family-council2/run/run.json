@@ -1,0 +1,93 @@
+{
+ "job": "INT-council",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 2 members are left, at least 3 are needed",
+ "coreHash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+ "seats": [
+  {
+   "id": "gemini-creative-director",
+   "vendor": "google",
+   "model": "gemini-4-neon",
+   "ms": 2285,
+   "costUsd": 0,
+   "core": {
+    "hash": "",
+    "readsPacks": false,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "a Gemini review is refused: it holds Arabic script. Gemini never touches Arabic (LEDGER 4mn): Claude writes it, Claude Opus checks it, and lettering is laid over by code"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 14579,
+   "costUsd": 0.082059,
+   "core": {
+    "hash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 14801,
+   "costUsd": 0.092261,
+   "core": {
+    "hash": "52007066d63f1bd8e4da3440c7b5da9a222900f28902fec6784e8587e66d173b",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE owners and brokers buying business software want to see the real product at once. They want plain words, fixed AED prices, one clear next step (demo or sign-up), Arabic that matches English, and a page that loads fast on a phone. They distrust slogans and invented proof.",
+   "attractive": "One lit, tactile 3D object that moves with scroll and pointer and has a still fallback for reduced motion. Real product screens, the licence line and fixed prices serve as proof. It has one bold action. Arabic is designed right to left first (bar 1, 11, 15, 19; L1, L2).",
+   "extraValue": "A plain comparison for owners weighing an agency, a freelancer or doing it themselves. A bilingual fixed-price sheet with no VAT line. A short readiness checklist before a broker demo. Terms and privacy pages in both languages. No invented figures, and coming-soon products shown by name only."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE owners and brokers buying business software want proof it works: real product screens, plain fixed prices, a short path to a demo, and Arabic and English at the same standard. They browse on phones, so the page must load fast.",
+   "attractive": "One lit 3D scene driven by scroll that shows the work the whole family shares, with large type and real product screens full-bleed (I5, D1, D4). Only 10151C and F4F6F8, one clear action, a still for reduced motion, Arabic designed right to left first.",
+   "extraValue": "A one-page map of the visitor's own sector workflow that they can keep. An Arabic spelling and brand sheet for the client to decide on. Terms and privacy pages ready for review. A phone speed note. A coming-soon door that takes interest and promises nothing."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "elapsedMs": 14831,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 14803,
+  "draft": 0,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 0.17432
+}
