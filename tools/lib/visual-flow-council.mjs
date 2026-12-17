@@ -28,8 +28,8 @@ export function statementsOf(brief) {
 
 /** The council's input from the order: its intake, brand and core. */
 export async function councilInput(order, opts) {
-  const { marketingReadCouncilCore } = await import(
-    '../../packages/runner/src/council-core.ts');
+  const { marketingReadCouncilCore, marketingReadCouncilFloor } =
+    await import('../../packages/runner/src/council-core.ts');
   const own = order.intake?.kind === 'stand-in';
   const file = path.resolve(order.intake.file);
   const signed = own ? null : json(file);
@@ -43,6 +43,7 @@ export async function councilInput(order, opts) {
     screens: opts.screens ? json(opts.screens) : [],
     core: marketingReadCouncilCore(root, { sector: sector.slice(0, 2000),
       stage: 'concept' }),
+    floor: marketingReadCouncilFloor(root, sector),
     brandSource: order.brand,
     ...(order.logoJob ? { logoJob: order.logoJob } : {}),
     benchReference: fs.readFileSync(path.join(root, BENCH), 'utf8') };

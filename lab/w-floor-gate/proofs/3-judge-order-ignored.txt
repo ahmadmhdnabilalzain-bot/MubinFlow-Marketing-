@@ -1,0 +1,12 @@
+fault planted in packages/marketing/src/marketing/services/floor-judge.ts
+  - 'const order = d.shuffle<Entry>([{ who: "ours", cap: i.ours },\n    ...caps]);'
+  + 'const order: Entry[] = [{ who: "ours", cap: i.ours }, ...caps];'
+
+with the fault: exit 1
+     × uses the injected order, and the verdict follows whoever is where 5ms
+      Tests  1 failed | 15 passed (16)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing/floor-judge.test.ts > the judge sees four, blind, in an order a caller fixes > uses the injected order, and the verdict follows whoever is where
+
+fault removed: exit 0
+      Tests  16 passed (16)

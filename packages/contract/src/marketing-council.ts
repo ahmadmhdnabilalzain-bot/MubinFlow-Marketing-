@@ -11,6 +11,7 @@ import { marketingData } from "./marketing-product-ids";
 import {
   MarketingBrandSource,
 } from "./marketing-brand-source";
+import { MarketingFloorSector } from "./marketing-floor";
 
 /** At least three members sit, on at least two vendors. */
 export const MARKETING_COUNCIL_MEMBERS_MIN = 3;
@@ -54,6 +55,25 @@ export type MarketingCouncilCore = z.infer<typeof MarketingCouncilCore>;
 /** The pack a Claude member must have read a file of. */
 export const MARKETING_COUNCIL_PACK = "website-guide";
 
+/** The floor of the client's sector (LEDGER 4mg): the reference sites
+ * no concept may be judged below, and the study files that say what a
+ * page of the sector must do to stand next to them. While a sector's
+ * files are not written the status is "pending" and no file is named;
+ * once any exist they are all named (a test holds this). */
+export const MarketingCouncilFloor = z.strictObject({
+  sector: z.union([MarketingFloorSector, z.literal("all")]),
+  sites: z.array(z.strictObject({ name: marketingData(80),
+    url: z.url() })).min(1),
+  criteria: z.strictObject({ status: z.enum(["pending", "written"]),
+    files: z.array(marketingData(200)) }),
+}).superRefine((f, ctx) => {
+  if ((f.criteria.status === "written") !== (f.criteria.files.length > 0)) {
+    ctx.addIssue({ code: "custom", path: ["criteria"],
+      message: "criteria are written exactly when files are named" });
+  }
+});
+export type MarketingCouncilFloor = z.infer<typeof MarketingCouncilFloor>;
+
 /** What the council is given (the signed intake, as data). */
 export const MarketingCouncilInput = z.strictObject({
   /** A job number (C-0001-J001) or an internal job (INT-council). */
@@ -69,6 +89,8 @@ export const MarketingCouncilInput = z.strictObject({
   /** The ids of the real product screens or outputs that may be shown. */
   screens: z.array(marketingData(80)).max(60),
   core: MarketingCouncilCore,
+  /** The floor sites and criteria of the client's sector (LEDGER 4mg). */
+  floor: MarketingCouncilFloor,
   /** The brand source of the signed intake (LEDGER 4lu), and, when the
    * client had none, what the logo job delivered. */
   brandSource: MarketingBrandSource,

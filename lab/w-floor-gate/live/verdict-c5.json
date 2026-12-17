@@ -1,0 +1,97 @@
+{
+  "jobNumber": "INT-floor-gate",
+  "kind": "pictures",
+  "subject": "c5",
+  "round": 1,
+  "sector": "software",
+  "judge": "gemini-4-carbon",
+  "costUsd": 0.123624,
+  "shown": [
+    "https://dust.tt",
+    "https://clay.com",
+    "https://cal.com",
+    "ours"
+  ],
+  "ours": {
+    "type": 0,
+    "layout": 2,
+    "imagery": 8,
+    "motion": null,
+    "clarity": 0,
+    "speed": null
+  },
+  "floor": [
+    {
+      "url": "https://clay.com",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 9,
+        "motion": 6,
+        "clarity": 8,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://dust.tt",
+      "scores": {
+        "type": 8,
+        "layout": 8,
+        "imagery": 7,
+        "motion": 7,
+        "clarity": 8,
+        "speed": 0
+      }
+    },
+    {
+      "url": "https://cal.com",
+      "scores": {
+        "type": 7,
+        "layout": 8,
+        "imagery": 7,
+        "motion": 6,
+        "clarity": 9,
+        "speed": 0
+      }
+    }
+  ],
+  "lowest": {
+    "type": 7,
+    "layout": 8,
+    "imagery": 7,
+    "motion": null,
+    "clarity": 8,
+    "speed": null
+  },
+  "median": 7.75,
+  "oursOverall": 2.5,
+  "falls": [
+    {
+      "criterion": "type",
+      "ours": 0,
+      "floor": 7
+    },
+    {
+      "criterion": "layout",
+      "ours": 2,
+      "floor": 8
+    },
+    {
+      "criterion": "clarity",
+      "ours": 0,
+      "floor": 8
+    },
+    {
+      "criterion": "overall",
+      "ours": 2.5,
+      "floor": 7.75
+    }
+  ],
+  "skipped": [
+    "motion",
+    "speed"
+  ],
+  "notes": [],
+  "outcome": "back",
+  "at": "2026-12-17T01:15:04.439Z"
+}

@@ -1,11 +1,14 @@
 // Reads the website guide pack from the repository and builds the
 // council's knowledge core from it (LEDGER 4lp). The choosing is the
 // marketing package's; this file only reads the files.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { MarketingCouncilCore } from "@payroll/contract";
+import type {
+  MarketingCouncilCore, MarketingCouncilFloor,
+} from "@payroll/contract";
 import {
-  marketingBuildCouncilCore, type MarketingCoreJob,
+  marketingBuildCouncilCore, marketingBuildCouncilFloor,
+  type MarketingCoreJob,
 } from "@payroll/marketing/marketing";
 
 /** The core for a job, from `skills/website-guide` under `root`. The
@@ -17,4 +20,15 @@ export function marketingReadCouncilCore(root: string, job: MarketingCoreJob):
     .map((f) => ({ path: `website-guide/${f}`,
       text: readFileSync(path.join(dir, f), "utf8") }));
   return marketingBuildCouncilCore(files, job);
+}
+
+/** The floor of a business sector (LEDGER 4mg): its reference sites and
+ * the study files found in `skills/web-developer/library/floor`. Where
+ * no file is written yet the criteria are pending. */
+export function marketingReadCouncilFloor(root: string, sector: string):
+  MarketingCouncilFloor {
+  const dir = path.join(root, "skills", "web-developer", "library",
+    "floor");
+  const names = existsSync(dir) ? readdirSync(dir) : [];
+  return marketingBuildCouncilFloor(sector, names);
 }

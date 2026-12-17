@@ -1,0 +1,86 @@
+// The floor of 47 reference sites (LEDGER 4mg), pinned.
+import { describe, expect, it } from "vitest";
+import {
+  MARKETING_FLOOR_SECTORS, MARKETING_FLOOR_SITES, MarketingFloorVerdict,
+  marketingFloorCompare, marketingFloorFileOf, marketingFloorFor,
+  marketingFloorSectorOf, marketingFloorSpeed,
+} from "../src";
+
+// The 47 addresses of LEDGER 4mg. Dropping or changing one fails here.
+const PINNED = [
+  "granola.ai", "baseten.co", "voiceflow.com", "harvey.ai", "glean.com",
+  "clay.com", "linear.app", "decagon.ai", "sierra.ai", "lindy.ai",
+  "relevanceai.com", "dust.tt", "langchain.com", "raycast.com",
+  "gorgias.com", "attio.com", "cal.com", "nothing.tech",
+  "daylightcomputer.com", "shift5.io", "seasats.com", "ouraring.com",
+  "eng.polene-paris.com", "arcteryx.com", "unimaticwatches.com",
+  "aardvarkbookclub.com", "meritbeauty.com", "daydream.ing", "und-ny.com",
+  "deltacafes.com", "casamalka.com", "thunderbuns.nl",
+  "finedinemenu.com/en/", "alhlaw.com", "podhurst.com", "bicklawllp.com",
+  "onemedical.com", "asktia.com", "parsleyhealth.com", "mavenclinic.com",
+  "nm.org", "compass.com", "agentfrank.ae", "c2montreal.com",
+  "awwwards.com/sites/bbf", "awwwards.com/sites/offfforum",
+  "awwwards.com/sites/susie-jay-a-journey-of-love",
+].map((h) => `https://${h}`);
+
+describe("the floor list", () => {
+  it("holds exactly the 47 sites of the ledger", () => {
+    expect(MARKETING_FLOOR_SITES.map((s) => s.url).sort())
+      .toEqual([...PINNED].sort());
+    expect(PINNED).toHaveLength(47);
+  });
+  it("has each site once, with a name and a floor sector", () => {
+    expect(new Set(MARKETING_FLOOR_SITES.map((s) => s.url)).size).toBe(47);
+    for (const s of MARKETING_FLOOR_SITES) {
+      expect(s.name.length).toBeGreaterThan(0);
+      expect(MARKETING_FLOOR_SECTORS).toContain(s.sector);
+    }
+    for (const sec of MARKETING_FLOOR_SECTORS) {
+      expect(marketingFloorFor(sec).length).toBeGreaterThan(0);
+    }
+  });
+  it("returns a sector's own sites", () => {
+    expect(marketingFloorFor("law").map((s) => s.name))
+      .toEqual(["ALH Law", "Podhurst", "Bick Law"]);
+    expect(marketingFloorFor("software")).toHaveLength(17);
+  });
+  it("maps a business's own words onto a sector", () => {
+    expect(marketingFloorSectorOf("A dental clinic in Dubai")).toBe("health");
+    expect(marketingFloorSectorOf("a restaurant and cafe")).toBe("food-drink");
+    expect(marketingFloorSectorOf("SaaS platform for payroll"))
+      .toBe("software");
+    expect(marketingFloorSectorOf("real estate broker in Abu Dhabi"))
+      .toBe("property");
+  });
+  it("uses the whole set for a sector that maps to nothing, or ties", () => {
+    expect(marketingFloorFor("a dromedary racing club")).toHaveLength(47);
+    expect(marketingFloorSectorOf("law clinic")).toBeNull();
+    expect(marketingFloorFor("law clinic")).toHaveLength(47);
+  });
+  it("tells a floor file from another by its name", () => {
+    expect(marketingFloorFileOf("software-2.md")).toBe("software");
+    expect(marketingFloorFileOf("food-drink.md")).toBe("food-drink");
+    expect(marketingFloorFileOf("README.md")).toBeNull();
+  });
+});
+
+describe("the verdict's figures", () => {
+  const row = (n: number | null) => ({ type: n, layout: n, imagery: n,
+    motion: n, clarity: n, speed: n });
+  it("compares on what ours was judged on, to the lowest and the median",
+    () => {
+      const c = marketingFloorCompare(row(5), [row(6), row(7), row(8)]);
+      expect(c.falls.map((f) => f.criterion)).toContain("overall");
+      expect(c.falls).toHaveLength(7);
+    });
+  it("scores speed from the largest paint, else the load", () => {
+    expect(marketingFloorSpeed({ lcpMs: 1000, loadMs: null })).toBe(10);
+    expect(marketingFloorSpeed({ lcpMs: 6500, loadMs: null })).toBe(0);
+    expect(marketingFloorSpeed({ lcpMs: null, loadMs: 5000 })).toBe(5);
+    expect(marketingFloorSpeed({ lcpMs: null, loadMs: null })).toBeNull();
+  });
+  it("refuses a page verdict whose subject is not a version", () => {
+    const r = MarketingFloorVerdict.safeParse({ subject: "home" });
+    expect(r.success).toBe(false);
+  });
+});

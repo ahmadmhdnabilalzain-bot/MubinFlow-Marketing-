@@ -1,0 +1,18 @@
+fault planted in packages/contract/src/marketing-floor.ts
+  - '  site("software", "Granola", "granola.ai"),\n'
+  + ''
+
+with the fault: exit 1
+     × holds exactly the 47 sites of the ledger 6ms
+     × has each site once, with a name and a floor sector 1ms
+     × returns a sector's own sites 2ms
+     × uses the whole set for a sector that maps to nothing, or ties 1ms
+      Tests  4 failed | 5 passed (9)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/marketing-floor.test.ts > the floor list > holds exactly the 47 sites of the ledger
+ FAIL  tests/marketing-floor.test.ts > the floor list > has each site once, with a name and a floor sector
+ FAIL  tests/marketing-floor.test.ts > the floor list > returns a sector's own sites
+ FAIL  tests/marketing-floor.test.ts > the floor list > uses the whole set for a sector that maps to nothing, or ties
+
+fault removed: exit 0
+      Tests  9 passed (9)

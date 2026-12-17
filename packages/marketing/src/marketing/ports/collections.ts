@@ -54,6 +54,7 @@ import {
   MarketingJobTest, MarketingOrderFile, marketingJobEventKey,
   marketingStepRecordKey, MarketingJobHosting, MarketingAdjustmentRound,
   MarketingFinalApproval, MarketingLiveCheck, marketingRoundKey,
+  MarketingFloorFiled, marketingFloorKey,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -226,6 +227,8 @@ export const MARKETING_COLLECTIONS = {
     (r) => `${r.jobNumber}/v${r.version}`, true),
   "job-live-check": def(MarketingLiveCheck,
     (r) => `${r.jobNumber}/${r.at}`, true),
+  // The floor gate's verdicts, round by round (LEDGER 4mg).
+  "job-floor": def(MarketingFloorFiled, marketingFloorKey, true),
 } as const;
 
 /** The name of a collection. */

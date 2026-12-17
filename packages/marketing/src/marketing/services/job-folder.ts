@@ -87,7 +87,8 @@ export function marketingCapMirror(
 
 const LAUNCH: [MarketingCollection, string][] = [
   ["job-hosting", "hosting"], ["job-adjustment", "adjustments"],
-  ["job-approval", "approvals"], ["job-live-check", "live-checks"]];
+  ["job-approval", "approvals"], ["job-live-check", "live-checks"],
+  ["job-floor", "floor"]];
 
 /** The hosting, adjustment, approval and live-check records of a
  * job (LEDGER 4lo), one file each and only when there are some. */

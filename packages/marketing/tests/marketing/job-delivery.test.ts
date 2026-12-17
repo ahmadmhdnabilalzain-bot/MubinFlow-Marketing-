@@ -11,6 +11,7 @@ import {
   marketingOrderFacts, marketingStartJobStep, MARKETING_BUY_STEPS,
   type MarketingJobEnv, type MarketingStore,
 } from "../../src/marketing";
+import { passFloor } from "./floor-kit";
 import { loadFixture } from "../../../contract/tests/marketing-fixture";
 
 const OP = "operator-own", C = "rimal-cafe";
@@ -146,6 +147,7 @@ describe("hosting, adjustments, approval, live check", () => {
       const a = { client: C, jobNumber: w.job, version: 1, at: w.now(),
         approvedBy: { name: "Layla", role: "founder" }, proof: "chat" };
       expect((await marketingFinalApproval(w.env, agent, a)).ok).toBe(false);
+      await passFloor(w.env, C, w.job, 1);
       expect((await marketingFinalApproval(w.env, client, a)).ok)
         .toBe(true);
     });
@@ -157,6 +159,7 @@ describe("hosting, adjustments, approval, live check", () => {
     const k = { client: C, job: w.job, artifact: "website-launch",
       kind: "sign-off" as const, role: "operations-manager", round: 1 };
     await marketingStartJobStep(w.env, k, agent, "sonnet", 1);
+    await passFloor(w.env, C, w.job, 1);
     await marketingFinalApproval(w.env, client, { client: C,
       jobNumber: w.job, version: 1, at: w.now(), approvedBy: { name:
         "Layla", role: "founder" }, proof: "chat" });

@@ -11,6 +11,9 @@ export { buildCouncilCore as marketingBuildCouncilCore } from
   "./council-core";
 export type { MarketingCoreFile, MarketingCoreJob } from
   "./council-core";
+export { buildCouncilFloor as marketingBuildCouncilFloor } from
+  "./council-floor";
+export { packet as marketingCouncilPacket } from "./council-prompts";
 export { marketingCouncilRecordBody } from "./council-record";
 export {
   marketingRunCouncilStep, type MarketingCouncilStepIn,
