@@ -45,10 +45,60 @@ return vec4(col,m);}
 vec3 ground(vec2 p){return mix(u_c[0]*1.02,u_c[0]*.93,smoothstep(.2,1.8,
 length(p*vec2(.6,1.))));}`;
 
-export const GALLERY = `${SCENE}
+// Narrow frames (a tile, a phone) get an S-curve ribbon instead of
+// the fan: pictures and flat type plates ride a wave that swells and
+// recedes, every card bending with the curve.
+const RIBBON = `
+vec3 plate(vec2 uv,float id){
+float k=mod(floor(id/3.),3.);
+vec3 c=k<.5?pal(2.):k<1.5?pal(1.):pal(4.);
+vec3 ink=k<1.5?pal(4.):pal(1.);
+vec3 col=c;
+vec2 q=uv-vec2(.5,.5);
+float dot1=length(q-vec2(.18,.26))-.1;
+col=mix(col,ink,smoothstep(.01,-.01,dot1));
+float by=abs(q.y+.12)-.035;float bx=abs(q.x+.05)-.3;
+col=mix(col,ink,smoothstep(.01,-.01,max(bx,by))*.95);
+float b2=max(abs(q.x+.15)-.2,abs(q.y+.27)-.02);
+col=mix(col,ink,smoothstep(.01,-.01,b2)*.8);
+float b3=max(abs(q.x+.2)-.12,abs(q.y+.35)-.02);
+col=mix(col,ink,smoothstep(.01,-.01,b3)*.8);
+return col*(.92+.12*uv.y);}
+vec3 ribbon(vec2 p,vec3 g){
+float ph=p.x*2.1+.5;
+float yc=.3*sin(ph),sl=.63*cos(ph),dp=cos(ph);
+float sc=1.+.24*dp;
+float ly=(p.y-yc)/sc;
+float xs=p.x+ly*(.1+.5*sl);
+float cw=.5;
+float off=u_time*.16+u_scroll+(u_mouse.x-.5)*.6;
+float u=xs/cw+off;float id=floor(u);float fx=fract(u);
+vec2 lp=vec2((fx-.5)*cw/sc,ly);
+vec2 hs=vec2(.19,.34);
+float sdf=rb(lp,hs,.04);
+float m=smoothstep(.006,-.006,sdf);
+vec2 uv=lp/(hs*2.)+.5;
+vec3 f=mod(id,3.)<1.?plate(uv,id):face(uv,id);
+f*=.78+.24*dp;
+f+=exp(-pow((xs*.8+ly*.3-(fract(u_time*.1)*3.-1.5)),2.)*14.)*.12;
+float sh=smoothstep(.04,-.03,rb(lp-vec2(.01,.03),hs,.04))*.22;
+vec3 col=g;
+col=mix(col,pal(1.),smoothstep(.008,.0,abs(p.y-yc)-.003)*.55);
+col*=1.-sh;
+return mix(col,f,m);}
+`;
+
+export const GALLERY = `${SCENE}${RIBBON}
 void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/max(u_res.x/1.6,u_res.y);
 float hx=smoothstep(1.6,1.15,u_res.x/u_res.y);
+if(u_res.x/u_res.y<1.7){
+vec2 pr=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
+vec3 gr=ground(pr*.5);
+float sr=length((pr-vec2(.0,.1))*vec2(.7,1.))-.62;
+gr=mix(gr,mix(gr,pal(2.),.55),.2*smoothstep(.02,-.02,sr));
+vec3 cr=ribbon(pr,gr)+(h(gl_FragCoord.xy)-.5)*.015;
+gl_FragColor=vec4(cr,1.);return;}
 p/=1.+1.2*hx;
 float yf=mix(-.2,-.36,hx);
 vec3 g=ground(p);

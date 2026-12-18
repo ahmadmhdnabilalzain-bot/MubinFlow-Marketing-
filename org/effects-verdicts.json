@@ -4426,6 +4426,499 @@
    "at": "2026-12-18T00:34:01.486Z"
   },
   {
+   "effect": "gallery",
+   "round": 12,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2157022,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The red, cobalt and cream palette sits well over the warm blush, and",
+     "the wave of cards is balanced with good space around it. The renders",
+     "are soft and slightly blurred, a label garbles mid-motion ('Fafd'),",
+     "and a card sliding along a curve is a familiar carousel move."
+    ],
+    "rival": [
+     "The editorial mix of portraits, kanji and numerals in red, blue and",
+     "orange is bolder and less expected. But the first still shows heavy",
+     "ghosting and double exposure, the ribbon is hard-clipped at the right",
+     "edge, and the cards crowd together with little room to breathe."
+    ],
+    "verdict": [
+     "A is better: it is cleaner, more balanced and better finished in",
+     "motion, while B has the more original content but is let down by",
+     "visible transition artefacts and a clipped, cramped composition."
+    ]
+   },
+   "at": "2026-12-18T01:07:10.510Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 13,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2185622,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tight palette of red, cobalt and cream, with a warm halo behind a",
+     "balanced wave of cards. The clay-style renders are clean and well lit,",
+     "but the card captions are tiny and soft. The motion is a smooth,",
+     "gentle drift along the curve, though the curved card carousel itself",
+     "is a familiar device."
+    ],
+    "rival": [
+     "The S-ribbon of cards with Japanese characters, numerals and portraits",
+     "is lively, and the blue and red-orange accents work. The ribbon is",
+     "hard-clipped at the right edge of its container and overlapped by the",
+     "heart button, which makes the composition feel cramped. The first",
+     "still shows translucent, double-exposed cards mid-transition, a",
+     "visible artefact; the cards only resolve into crisp photos once they",
+     "settle."
+    ],
+    "verdict": [
+     "A is better: its palette, spacing and finish hold together in every",
+     "still, while B has more interesting content but is let down by",
+     "clipping, clutter and ghosting during its transition."
+    ]
+   },
+   "at": "2026-12-18T01:07:50.083Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 14,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1769806,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tight red, cobalt and cream palette with a soft blush glow holds",
+     "together well, and the wave-shaped carousel reads clearly. The render",
+     "is soft and blurry, the card text is illegible, and between frames the",
+     "cards only drift a little along the path, so the motion feels thin."
+    ],
+    "rival": [
+     "A twisted 3D ribbon of bent editorial cards, with crisp portraits and",
+     "bold type in electric blue, red and orange, has real depth and goes",
+     "beyond a standard carousel. The cards are clipped hard at the right",
+     "edge, the ribbon crowds the frame and the first still shows crossfade",
+     "ghosting, but the motion along the curve is rich."
+    ],
+    "verdict": [
+     "B is better: its ribbon of bent cards has more depth and motion and a",
+     "sharper finish, while A is coherent but soft and fairly conventional."
+    ]
+   },
+   "at": "2026-12-18T01:13:19.260Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 15,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.17722860000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 7,
+   "oursOverall": 7.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 7.25,
+     "floor": 7.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The red, cobalt and cream palette is tight, and the pink halo adds",
+     "warmth without muddying it. The cards hang in a balanced wave and the",
+     "clay-render scenes are lit consistently, but the card text and edges",
+     "are slightly soft. The cards glide and tilt along the string smoothly.",
+     "Cards on a curved thread are a familiar carousel idea, though it is",
+     "executed with care."
+    ],
+    "rival": [
+     "Making the cards bend around a cylinder is the bolder idea, and the",
+     "editorial portraits and type tiles are strong. The cards are cut off",
+     "with hard vertical lines at both sides, the stack feels crowded, and",
+     "the grey ground flattens the red and blue. The spiral turns smoothly",
+     "and has real depth."
+    ],
+    "verdict": [
+     "A is better by a small margin: its palette, balance and finish are",
+     "more resolved, while B has the more original motion but loses points",
+     "for the hard clipping and crowding."
+    ]
+   },
+   "at": "2026-12-18T01:13:59.111Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 16,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20994279999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 7,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tight red, blue and cream palette with a soft pink glow behind the",
+     "centre. The carousel of cards on a curved line is a common pattern,",
+     "the outer cards blur and lose detail, and the motion is a gentle sway",
+     "of the same arc that shows little depth change."
+    ],
+    "rival": [
+     "A ribbon of tiles follows an S-curve. The cards are editorial: red,",
+     "cobalt and orange beside portraits, kanji and numerals, on a quiet",
+     "grey ground. The bend reads with real depth and the cards rotate",
+     "steadily along the path, though some cards crop hard at the right edge",
+     "and the tile edges look a little soft."
+    ],
+    "verdict": [
+     "A is the stronger piece: its three-dimensional ribbon gives deeper",
+     "space, its editorial mix of portraits and type is richer, and its",
+     "motion has more purpose, while B is tidy but a more familiar curved",
+     "carousel with softer rendering."
+    ]
+   },
+   "at": "2026-12-18T01:14:39.738Z"
+  },
+  {
+   "effect": "gallery",
+   "round": 17,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-spiral-flux",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.21021879999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 8,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 8,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 7,
+     "floor": 8
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 8.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 9
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The red, cobalt and cream palette with a soft pink halo is warm and",
+     "coherent, and the clay renders of the orb and arch are nicely lit. The",
+     "wavy card string barely moves across the stills, and a carousel on a",
+     "curved line is a familiar pattern; the small card labels look slightly",
+     "soft."
+    ],
+    "rival": [
+     "A ribbon of curved type-and-portrait cards spirals through space, and",
+     "the red, cobalt, grey and black palette is bold and well held",
+     "together. Motion resolves cleanly from translucent ghosted layers into",
+     "crisp cards. The tight cropping and the cut-off edges on the right",
+     "make the frame feel cramped, and the first frame's overlaps look",
+     "muddy."
+    ],
+    "verdict": [
+     "A is stronger: its spiralling 3D ribbon and the motion that resolves",
+     "from ghosted to crisp cards are more ambitious and distinctive, while",
+     "B is a polished but common curved carousel with little visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:15:16.090Z"
+  },
+  {
    "effect": "glass",
    "round": 1,
    "rival": {

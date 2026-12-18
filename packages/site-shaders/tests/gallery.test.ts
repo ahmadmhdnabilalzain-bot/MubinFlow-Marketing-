@@ -6,11 +6,12 @@ import { describe, expect, it } from "vitest";
 import { chromiumPath, renderFrame } from "../src/render";
 
 const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
-const SIZE = { w: 192, h: 108 };
+let SIZE = { w: 192, h: 108 };
 type Px = [number, number, number];
 
-async function frame(name: "gallery" | "chroma") {
-  const f = await renderFrame(name, CREAM, SIZE, 3);
+async function frame(name: "gallery" | "chroma", size = SIZE) {
+  SIZE = size;
+  const f = await renderFrame(name, CREAM, size, 3);
   if (!f) return null;
   const at = (x: number, y: number): Px => {
     const i = ((SIZE.h - 1 - y) * SIZE.w + x) * 4; // row 0 is the top
@@ -58,5 +59,24 @@ describe.skipIf(!chromiumPath())("the chroma frame", () => {
     if (!at) return;
     const edge = count(at, 0, 8, 0, SIZE.h, card);
     expect(edge).toBeGreaterThan(20);
+  }, 60000);
+});
+
+describe.skipIf(!chromiumPath())("the gallery tile frame", () => {
+  it("is an S-curve ribbon of pictures and flat type plates", async () => {
+    const at = await frame("gallery", { w: 192, h: 128 });
+    if (!at) return;
+    const plate = (p: Px): boolean => p[0] > 200 && p[1] < 110
+      && p[2] < 90;
+    expect(count(at, 0, 192, 0, 128, plate)).toBeGreaterThan(400);
+    const rows = (x0: number, x1: number): number => {
+      let sum = 0, n = 0;
+      for (let x = x0; x < x1; x++) {
+        for (let y = 0; y < 128; y++) if (card(at(x, y))) { sum += y; n++; }
+      }
+      return n ? sum / n : 0;
+    };
+    const ys = [rows(0, 64), rows(64, 128), rows(128, 192)];
+    expect(Math.max(...ys) - Math.min(...ys)).toBeGreaterThan(8);
   }, 60000);
 });
