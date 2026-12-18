@@ -23,6 +23,33 @@ test('4pa, 4pc: the allow-list is exactly the three models', () => {
   assert.match(listProblems(pic).join(), /exactly nano_banana_3/);
 });
 
+test('4pa, 4pc: each model has its provider and an endpoint per function',
+  () => {
+    const l = list();
+    for (const m of [...l.picture, ...l.video]) {
+      assert.equal(m.provider, 'fal');
+      assert.ok(m.functions.length >= 5, m.id);
+    }
+    const none = list();
+    none.video[0].provider = 'someone';
+    assert.match(listProblems(none).join(), /not on fal/);
+    const bare = list();
+    bare.video[1].functions[0].endpoint = '';
+    assert.match(listProblems(bare).join(), /no endpoint/);
+  });
+
+test('4pa, 4pc: the schemas held cover every function, and no more', () => {
+  const s = JSON.parse(fs.readFileSync(
+    'packages/media-gen/src/fal-schemas.json'));
+  const l = list();
+  const want = [...l.picture, ...l.video].flatMap((m) =>
+    m.functions.map((f) => f.endpoint)).sort();
+  const have = Object.keys(s.endpoints).filter((e) =>
+    !e.includes('/prime/')).sort();
+  assert.deepEqual(have, want);
+  assert.equal(Object.keys(s.endpoints).length, want.length + 5);
+});
+
 test('4pa, 4pc: no removed model is named in a generation path', () => {
   assert.deepEqual(offListHits('.', list().exemptions ?? []), []);
 });

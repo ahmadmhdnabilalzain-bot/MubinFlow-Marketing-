@@ -11,13 +11,13 @@ import {
 import { addDraft } from "../src/lock-registry";
 import { gateIsOpen } from "../src/route-guard";
 import {
-  CLIENT, imageAnswer, request, rig, scripted, sheet,
+  CLIENT, falQueue, request, rig, scripted, sheet,
 } from "./kit";
 
 const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
 const spec = (o: Partial<ShotSpec> = {}): ShotSpec => ({ piece: "p1",
   asset: "still-one", agent: "generation-specialist", service: "logo",
-  kind: "picture", provider: "google", model: "gemini-nano-banana-3",
+  kind: "picture", provider: "fal", model: "nano_banana_3",
   prompt: "A loaf on a wooden table, warm side light", size: "1080x1080",
   references: [], confirmed: [...ALL], ...o });
 // What a host that has the owner's go-ahead supplies. Only a test
@@ -100,7 +100,7 @@ describe("the gate: every refusal names what is missing", () => {
 
 describe("the gate: no ticket, no paid call", () => {
   const base = async (g = gate()) => {
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const r = await rig({ firstShot: g, http: s.http,
       mayLeave: async () => true });
     const ref = await sheet(r, { kind: "image",
@@ -227,9 +227,9 @@ describe("a provider not cleared is refused for a client (4cj)", () => {
         expect(said(a), p).toMatch(/not cleared for client work/);
       }
     });
-  it("passes Higgsfield (4ck) and Google (4jw, 4kr) by the real file",
+  it("passes fal (4pa, 4pc) and Google (4jw, 4kr) by the real file",
     async () => {
-      for (const p of ["higgsfield", "google"]) {
+      for (const p of ["fal", "google"]) {
         const a: any = await go(p);
         expect(a.ok, said(a)).toBe(true);
       }

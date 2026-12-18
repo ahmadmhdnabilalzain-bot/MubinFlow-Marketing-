@@ -85,7 +85,7 @@ export const HostConfigSchema = z.strictObject({
       .default("start"), name: z.string().default("claude-fable-5-2") })
       .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
     media: z.strictObject({ google: Vendor.optional(),
-      higgsfield: Vendor.optional(), elevenlabs: Vendor.optional(),
+      fal: Vendor.optional(), elevenlabs: Vendor.optional(),
       /** Our own RunPod studio worker: site films and Blender shots.
        * The endpoint id is the operator's, not the repository's. */
       runpod: Vendor.extend({

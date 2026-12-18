@@ -121,7 +121,7 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
   const slots: Partial<Record<ProviderId, { name: string; ref?: string }>>
     = {};
   for (const [name, id] of [["google", "google"],
-    ["higgsfield", "higgsfield"], ["elevenlabs", "elevenlabs"],
+    ["fal", "fal"], ["elevenlabs", "elevenlabs"],
     ["runpod", "runpod"]] as const) {
     const c = m[name];
     if (gate(d, `vendor:media:${name}`, !!c?.on, c?.keySecret)) {

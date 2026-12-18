@@ -3,41 +3,28 @@
 // A setting can only name a model on org/gen-models.json (4pa, 4pc).
 import { describe, expect, it } from "vitest";
 import {
-  CLIENT, dec, imageAnswer, json, MP4, request, rig, scripted, sheet,
+  CLIENT, dec, falQueue, request, rig, scripted, sheet,
 } from "./kit";
 
-const API = "https://api.higgsfield.ai";
-const RATES = "USD per second by resolution: 480p $0.05; 720p $0.10; "
-  + "1080p $0.20.";
 const record = async (r: any, ref: string) => JSON.parse(dec(
   (await r.files.read(CLIENT, ref)).bytes));
-const film = () => scripted(
-  (q) => q.url.startsWith(`${API}/estimate/`) ? json(200,
-    { pricing_description: RATES }) : undefined,
-  (q) => q.method === "POST" ? json(200, { status: "queued",
-    request_id: "r-1", status_url: `${API}/requests/r-1/status`,
-    cancel_url: `${API}/requests/r-1/cancel` }) : undefined,
-  (q) => q.url.endsWith("/status") ? json(200, { status: "completed",
-    request_id: "r-1", video: { url: "https://cdn.example.com/v.mp4" } })
-    : undefined,
-  (q) => q.url === "https://cdn.example.com/v.mp4" ? { status: 200,
-    headers: {}, body: MP4 } : undefined);
+const film = () => falQueue("video");
 
 describe("the model is a setting, not fixed in an adapter", () => {
   it("sends a video to the model set for its purpose, whatever the "
     + "request names", async () => {
     const s = film();
     const r = await rig({ http: s.http, models: { video: {
-      draft: { provider: "higgsfield", model: "happy_wan" } } } });
+      draft: { provider: "fal", model: "happy_wan" } } } });
     const draft = await sheet(r, { kind: "video", prompt: "a", purpose:
       "draft" });
     const g: any = await r.media.generate(CLIENT, request("video",
-      { requestSheet: draft, provider: "google",
-        model: "gemini-omni-1.2-flash" }));
+      { requestSheet: draft, provider: "fal",
+        model: "happy_wan" }));
     expect(g.ok).toBe(true);
-    expect(new URL(s.seen[1]!.url).host).toBe("api.higgsfield.ai");
+    expect(new URL(s.seen[0]!.url).host).toBe("queue.fal.run");
     expect(await record(r, g.provenance)).toMatchObject({
-      provider: "higgsfield", chosenBy: "setting", purpose: "draft" });
+      provider: "fal", chosenBy: "setting", purpose: "draft" });
   });
   it("refuses a setting that names a model off the list", async () => {
     for (const set of [
@@ -57,7 +44,7 @@ describe("the model is a setting, not fixed in an adapter", () => {
   });
   it("treats a sheet with no purpose as finished", async () => {
     const r = await rig({ models: { image: { finished: {
-      provider: "google", model: "gemini-nano-banana-3" } } } });
+      provider: "fal", model: "nano_banana_3" } } } });
     const ref = await sheet(r, { kind: "image", prompt: "ab" });
     const e: any = await r.media.estimate(CLIENT,
       request("image", { requestSheet: ref }));
@@ -65,7 +52,7 @@ describe("the model is a setting, not fixed in an adapter", () => {
   });
   it("uses the request's own choice where no setting names a model",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig({ http: s.http, models: {} });
       const ref = await sheet(r, { kind: "image", prompt: "a" });
       const g: any = await r.media.generate(CLIENT,

@@ -37,16 +37,19 @@ describe("who makes what", () => {
       return a.table?.provider;
     };
     expect(find("video", "sync", "sync-3")).toBe("sync");
-    expect(find("image", "google", "gemini-nano-banana-3")).toBe("google");
-    expect(find("video", "higgsfield", "alibaba/happy-wan/text-to-video"))
-      .toBe("higgsfield");
+    expect(find("image", "fal", "nano_banana_3")).toBe("fal");
+    expect(find("video", "fal", "alibaba/happy-wan/text-to-video"))
+      .toBe("fal");
+    expect(find("video", "fal", "muse_video_2_0")).toBe("fal");
     // No adapter exists for a removed provider (LEDGER 4pa, 4pc).
     for (const [kind, provider, model] of [
       ["image", "openai", "gpt-image-2.6-flare"],
       ["image", "byteplus", "dola-seedream-5-5-261028"],
       ["video", "byteplus", "dreamina-seedance-2-5-260628"],
       ["video", "fal", "bytedance/seedance-2.0/text-to-video"],
-      ["video", "google", "gemini-omni-1.2-flash"]] as const) {
+      ["video", "google", "gemini-omni-1.2-flash"],
+      ["image", "google", "nano_banana_3"],
+      ["video", "higgsfield", "happy_wan"]] as const) {
       expect(adapterFor(request(kind, { requestSheet: "x", provider,
         model })), model).toBe("none");
     }
@@ -104,7 +107,7 @@ describe("Nano Banana 3 through the router", () => {
     const r = await wired();
     const ref = await sheet(r, { kind: "image", prompt: "a loaf" });
     const e: any = await r.media.estimate(CLIENT, request("image", {
-      requestSheet: ref, model: "gemini-nano-banana-3" }));
+      requestSheet: ref, model: "nano_banana_3" }));
     expect(e.ok).toBe(true);
     expect(e.estimate).toBeGreaterThan(30_000);
   });

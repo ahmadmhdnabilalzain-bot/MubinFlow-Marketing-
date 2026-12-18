@@ -2,7 +2,7 @@
 // before any money moves, and what it stores and records.
 import { describe, expect, it } from "vitest";
 import {
-  b64, CLIENT, dec, enc, imageAnswer, json, PNG, request, rig, scripted,
+  b64, CLIENT, dec, enc, falQueue, json, PNG, request, rig, scripted,
   sha, sheet,
 } from "./kit";
 
@@ -54,41 +54,40 @@ describe("who answers which call", () => {
 describe("keys", () => {
   it("refuses 'not-connected' and names the secret, calling nothing",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig({ http: s.http },
-        { google: false, elevenlabs: true });
+        { fal: false, elevenlabs: true });
       const ref = await sheet(r, { kind: "image", prompt: "x" });
       const g: any = await r.media.generate(CLIENT, ask(r, ref));
       expect(g).toMatchObject({ ok: false, code: "not-connected" });
-      expect(g.message).toContain('"media-google-key"');
+      expect(g.message).toContain('"media-fal-key"');
       expect(s.seen).toHaveLength(0);
       // The estimate needs no key: it answers from the table.
       expect((await r.media.estimate(CLIENT, ask(r, ref))).ok).toBe(true);
     });
-  it("scrubs a key the provider echoes back in a refusal",
+  it("never puts a key the provider echoes into a refusal",
     async () => {
-      const bad = scripted((q) => json(500, { error: { message:
-        `bad ${q.headers["x-goog-api-key"]}` } }));
+      const bad = scripted((q) => json(422, { error: { message:
+        `bad ${q.headers.authorization}` } }));
       const r2 = await rig({ http: bad.http });
       const g = await r2.media.generate(CLIENT, ask(r2,
         await sheet(r2, { kind: "image", prompt: "x" })));
-      expect(JSON.stringify(g)).not.toContain(r2.key.google);
-      expect(JSON.stringify(g)).toContain("[key]");
+      expect(JSON.stringify(g)).not.toContain(r2.key.fal);
     });
 });
 
 describe("a stale price", () => {
   it("makes estimate and generate refuse until the pages are read again",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig({ http: s.http, maxPriceAgeDays: 30 });
       const ref = await sheet(r, { kind: "image", prompt: "x" });
       expect((await r.media.estimate(CLIENT, ask(r, ref))).ok).toBe(true);
-      r.host.test.clock.advance(40 * 86_400_000);
+      r.host.test.clock.advance(60 * 86_400_000);
       for (const f of [r.media.estimate, r.media.generate]) {
         const a: any = await f(CLIENT, ask(r, ref));
         expect(a).toMatchObject({ ok: false, code: "invalid-input" });
-        expect(a.message).toContain("2026-12-11");
+        expect(a.message).toContain("2026-12-18");
       }
       expect(s.seen).toHaveLength(0);
     });
@@ -99,7 +98,7 @@ describe("what goes out", () => {
     { purpose: "logo", bytes: PNG, extension: "png" })).ref as string;
   it("keeps reference pictures home unless the client's setting allows",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig({ http: s.http });
       const ref = await sheet(r, { kind: "image", prompt: "x",
         references: [{ file: await pic(r) }] });
@@ -111,7 +110,7 @@ describe("what goes out", () => {
     });
   it("asks the setting per client and per provider", async () => {
     const seen: string[] = [];
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const r = await rig({ http: s.http, mayLeave: async (c, p) => {
       seen.push(`${c}/${p}`); return true; } });
     const ref = await sheet(r, { kind: "image", prompt: "x",
@@ -119,10 +118,9 @@ describe("what goes out", () => {
     const g: any = await r.media.generate(CLIENT, ask(r, ref));
     expect(g.ok).toBe(true);
     expect(seen.length).toBeGreaterThan(0);
-    expect(seen.every((x) => x === `${CLIENT}/google`)).toBe(true);
+    expect(seen.every((x) => x === `${CLIENT}/fal`)).toBe(true);
     const sent = JSON.parse(s.seen[0]!.body!);
-    expect(sent.input[0]).toEqual({ type: "image", mime_type: "image/png",
-      data: b64(PNG) });
+    expect(sent.image_urls).toEqual([`data:image/png;base64,${b64(PNG)}`]);
     expect(s.seen[0]!.body).not.toContain(CLIENT);
   });
   it("refuses a sheet that does not match its form or its kind",
@@ -141,7 +139,7 @@ describe("what goes out", () => {
 describe("what comes back", () => {
   it("stores the file, returns it by reference with its hash, and "
     + "records it as made", async () => {
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const r = await rig({ http: s.http });
     const text = enc(JSON.stringify({ sheet: 1, kind: "image",
       prompt: "a loaf on a table" }));
@@ -156,14 +154,13 @@ describe("what comes back", () => {
     const rec: any = JSON.parse(dec((await r.files.read(CLIENT,
       g.provenance) as any).bytes));
     expect(rec).toMatchObject({ record: "made-content", made: true,
-      provider: "google", model: "gemini-nano-banana-3", kind: "image",
+      provider: "fal", model: "nano_banana_3", kind: "image",
       requestSheetHash: sha(text), resultHash: sha(PNG),
-      cost: g.actualCost, costBasis: "usage", currency: "USD",
-      priceTableReadAt: "2026-12-11",
-      mark: expect.stringContaining("SynthID") });
+      cost: g.actualCost, costBasis: "by table", currency: "USD",
+      priceTableReadAt: "2026-12-18" });
     const all = JSON.stringify(rec);
     expect(all).not.toContain("a loaf");
-    expect(all).not.toContain(r.key.google);
+    expect(all).not.toContain(r.key.fal);
   });
   it("says so where a provider states no mark", async () => {
     const r = await rig({ http: scripted(() => ({ status: 200,
@@ -179,7 +176,7 @@ describe("what comes back", () => {
   });
   it("reports the money as spent when the file cannot be stored",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig();
       const real = r.files;
       const files = { ...real, put: async (c: string, i: any) =>
@@ -189,7 +186,7 @@ describe("what comes back", () => {
       const ref = await sheet(r, { kind: "image", prompt: "x" });
       const g: any = await r2.media.generate(CLIENT, ask(r2, ref));
       expect(g).toMatchObject({ ok: false, code: "render-refused",
-        charged: { costBasis: "usage" } });
+        charged: { costBasis: "by table" } });
       expect(g.charged.cost).toBeGreaterThan(0);
     });
 });

@@ -47,8 +47,8 @@ export function rulesOf(s: ShotSpec): RulesRequest | undefined {
  * allow-list, not as one best row. */
 export function bestOf(s: ShotSpec):
 { provider: string; model: string } | undefined {
-  return s.kind === "picture" ? { provider: "google",
-    model: "gemini-nano-banana-3" } : undefined;
+  return s.kind === "picture" ? { provider: "fal",
+    model: "nano_banana_3" } : undefined;
 }
 
 /** The lock book: each client's registry, kept in the database and read

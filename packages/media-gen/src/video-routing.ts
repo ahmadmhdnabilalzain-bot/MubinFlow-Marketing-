@@ -1,18 +1,18 @@
 // Which of the two video models makes a clip (LEDGER 4pa, rule 5 of
 // unit w-gen-models). Happy Wan takes a job that needs a start or end
 // frame, 1080p, or more than 30 seconds: Muse Video 2.0 cannot do
-// those (connector models_get, read 2026-12-18: 4 to 30 s, 720p, no
-// frame role). Muse takes every other job because it is the cheaper
-// per second (quotes read by the lead on 2026-12-18: a 10 s 9:16 clip
-// is 10 credits on Muse; on Happy Wan 20 credits at 720p, 40 at
-// 1080p). Pictures are Nano Banana 3 only, so no choice is made.
+// those (fal's schemas, read 2026-12-18: Muse is 4 to 30 s, 720p, one
+// first picture and no end frame; Happy Wan from 2 up to 45 s, 1080p).
+// Muse takes every other job because it is the cheaper per second
+// (fal's pages, read 2026-12-18: Muse USD 0.08 a second; Happy Wan USD
+// 0.10 at 720p and 0.20 at 1080p). Pictures are Nano Banana 3 only, so
+// no choice is made.
 import { chooseForShot, type ShotNeedIn, type SwapRecord }
   from "./catalogue-switch";
-import type { HfSource } from "./hf-types";
 
-const SRC: HfSource = { kind: "page", readOn: "2026-12-18",
-  name: "Higgsfield connector models_get for muse_video_2_0 and "
-    + "happy_wan; lead's quotes of 2026-12-18" };
+type Source = { kind: "page"; readOn: string; name: string };
+const SRC: Source = { kind: "page", readOn: "2026-12-18",
+  name: "fal.ai OpenAPI and pages for muse-video-2 and happy-wan" };
 
 /** The rule, as data: each row says when it holds and why. */
 export const VIDEO_RULE = [
@@ -30,7 +30,7 @@ export type VideoNeed = {
 };
 
 export type VideoChoice = { ok: true; model: string; why: string;
-  source: HfSource } | { ok: false; message: string };
+  source: Source } | { ok: false; message: string };
 
 /** Pure: the same need always gives the same model. */
 export function chooseVideo(n: VideoNeed): VideoChoice {

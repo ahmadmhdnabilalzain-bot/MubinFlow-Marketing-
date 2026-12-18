@@ -16,7 +16,7 @@
           "micros": 400000,
           "basis": "price-table",
           "asOf": "2026-12-18",
-          "source": "Higgsfield table, Happy Wan 1080p a second, 2 attempts",
+          "source": "fal table, Happy Wan 1080p a second, 2 attempts",
           "attempts": 2
         },
         {
@@ -54,16 +54,16 @@
       "craft": "single-picture",
       "per": "piece",
       "defaultLength": 1,
-      "typicalCost": 437200,
+      "typicalCost": 449060,
       "asOf": "2026-12-06",
       "source": "Parts below, 2026-12-06",
       "parts": [
         {
           "part": "generation",
-          "micros": 67200,
+          "micros": 79060,
           "basis": "price-table",
-          "asOf": "2026-12-11",
-          "source": "Google table (Nano Banana 3), tokens x rate, 2 attempts",
+          "asOf": "2026-12-18",
+          "source": "fal table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {
@@ -101,16 +101,16 @@
       "craft": "carousel",
       "per": "slide",
       "defaultLength": 5,
-      "typicalCost": 247200,
+      "typicalCost": 259060,
       "asOf": "2026-12-06",
       "source": "Parts below, 2026-12-06",
       "parts": [
         {
           "part": "generation",
-          "micros": 67200,
+          "micros": 79060,
           "basis": "price-table",
-          "asOf": "2026-12-11",
-          "source": "Google table (Nano Banana 3), tokens x rate, 2 attempts",
+          "asOf": "2026-12-18",
+          "source": "fal table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {
@@ -148,16 +148,16 @@
       "craft": "single-picture",
       "per": "piece",
       "defaultLength": 1,
-      "typicalCost": 297200,
+      "typicalCost": 309060,
       "asOf": "2026-12-06",
       "source": "Parts below, 2026-12-06",
       "parts": [
         {
           "part": "generation",
-          "micros": 67200,
+          "micros": 79060,
           "basis": "price-table",
-          "asOf": "2026-12-11",
-          "source": "Google table (Nano Banana 3), tokens x rate, 2 attempts",
+          "asOf": "2026-12-18",
+          "source": "fal table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {

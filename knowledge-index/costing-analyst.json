@@ -591,30 +591,30 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"c5d23b0a85",
+   "hash":"cd0ff6fe0c",
    "tags":[
-   "read","rate","page","second","credits","monthly","priced","price"
+   "read","page","rate","second","monthly","priced","credits","price"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [34,2,"Seedance 2.5: BytePlus ModelArk (official route), verif…"],
    [50,2,"Costing rates: dearer allowed model of each kind (LEDGE…"],
-   [61,2,"Higgsfield film: Seedance 2.5 (API), reference"],
-   [90,2,"Higgsfield pictures: GPT Image 2.6"],
-   [110,2,"Gemini (Google AI Studio, paid tier)"],
-   [121,2,"ElevenLabs (API)"],
-   [135,2,"Search visibility data fees, read 2026-12-14"],
-   [149,2,"Rivals' films read once"],
-   [154,2,"ScrapeCreators (called directly)"],
-   [161,2,"RunPod GPU time (Blender and other renders)"],
-   [170,2,"Cloudflare relays and hosting"],
-   [178,2,"Google APIs"],
-   [189,2,"Scheduling API (posting a client's content)"],
-   [204,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [242,2,"Lines with no rate read"],
-   [252,2,"Choosing"],
-   [266,2,"Higgsfield tiers: attempts, 2026-12-14"],
-   [273,2,"Readings of 2026-12-14"]
+   [63,2,"Higgsfield film: Seedance 2.5 (API), reference"],
+   [92,2,"Higgsfield pictures: GPT Image 2.6"],
+   [112,2,"Gemini (Google AI Studio, paid tier)"],
+   [123,2,"ElevenLabs (API)"],
+   [137,2,"Search visibility data fees, read 2026-12-14"],
+   [151,2,"Rivals' films read once"],
+   [156,2,"ScrapeCreators (called directly)"],
+   [163,2,"RunPod GPU time (Blender and other renders)"],
+   [172,2,"Cloudflare relays and hosting"],
+   [180,2,"Google APIs"],
+   [191,2,"Scheduling API (posting a client's content)"],
+   [206,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [244,2,"Lines with no rate read"],
+   [254,2,"Choosing"],
+   [268,2,"Higgsfield tiers: attempts, 2026-12-14"],
+   [275,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"d4c8bbdba6",
+   "hash":"952546bdfa",
    "tags":[
    "costing","price","generation","rate","card","planned","margin","reel"
   ],"sections":[

@@ -31,7 +31,7 @@ const conf = () => ({ key: "confirmed", value: confirmedNow
 /** The plan body: still, film from it, and a voice that costs more. */
 export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "still-one", kind: "picture", attempts: 2,
-    model: "gemini-nano-banana-3", estimate: 80_000, settings: [
+    model: "nano_banana_3", estimate: 80_000, settings: [
       { key: "size", value: "1080x1920" }, { key: "seed", value: "7" },
       conf()] }),
   asset({ id: "shot-one", kind: "film-from-still", after: ["still-one"],

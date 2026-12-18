@@ -8,7 +8,7 @@ import {
   marketingMakeRoute, MARKETING_MAKE_ROUTES,
 } from "../../../src/marketing/services/make-routes";
 
-const NB3 = "gemini-nano-banana-3";
+const NB3 = "nano_banana_3";
 const route = (need: string) => marketingMakeRoute(
   MARKETING_MAKE_ROUTES, "picture", need);
 
@@ -33,7 +33,7 @@ async function rig(need: string, model: string, o: MkOptions = {}) {
 
 describe("the site picture route", () => {
   it("names Nano Banana 3 for site imagery, with no fallback", () => {
-    expect(route("site-imagery")).toMatchObject({ provider: "google",
+    expect(route("site-imagery")).toMatchObject({ provider: "fal",
       model: NB3, makes: "image", dated: "2026-12-18" });
     expect(route("site-imagery")).not.toHaveProperty("fallback");
     expect(route("site-imagery")?.reason).toContain("4pc");
@@ -42,7 +42,7 @@ describe("the site picture route", () => {
     for (const need of ["any", "people", "food", "site-imagery"]) {
       expect(JSON.stringify(route(need)))
         .not.toMatch(/gpt-image|openai|runpod|z-image/);
-      expect(route(need)).toMatchObject({ provider: "google",
+      expect(route(need)).toMatchObject({ provider: "fal",
         model: NB3 });
     }
   });
@@ -92,24 +92,24 @@ describe("media_make: a site picture plan is checked first (4jy)", () => {
 });
 
 describe("media_make: a site picture", () => {
-  it("is made by google (Nano Banana 3) when it is connected", async () => {
+  it("is made by fal (Nano Banana 3) when it is connected", async () => {
     const { go, used } = await rig("site-imagery", NB3);
     const a = await go("site-key-1");
     expect(a.ok).toBe(true);
     expect(a.output.fallback).toBeUndefined();
-    expect(used()).toEqual([`google:${NB3}`]);
+    expect(used()).toEqual([`fal:${NB3}`]);
   });
-  it("is made by google for people", async () => {
+  it("is made by fal for people", async () => {
     const { go, used } = await rig("people", NB3);
     expect((await go("site-key-2")).ok).toBe(true);
-    expect(used()).toEqual([`google:${NB3}`]);
+    expect(used()).toEqual([`fal:${NB3}`]);
   });
-  it("is not made at all when google is off: there is no fallback (4pc)",
+  it("is not made at all when fal is off: there is no fallback (4pc)",
     async () => {
       const { go, used } = await rig("site-imagery", NB3,
-        { notConnected: ["google"] });
+        { notConnected: ["fal"] });
       const a = await go("site-key-3");
-      expect(said(a)).toMatch(/^not-connected: the adapter "google"/);
+      expect(said(a)).toMatch(/^not-connected: the adapter "fal"/);
       expect(used()).toEqual([]);
     });
   it("refuses a plan that names any other picture model", async () => {
@@ -129,7 +129,7 @@ describe("media_make: a site picture", () => {
     };
     const a = await go("site-key-6");
     expect(a.ok).toBe(false);
-    expect(calls).toEqual(["google"]);
+    expect(calls).toEqual(["fal"]);
     expect(used()).toEqual([]);
   });
 });

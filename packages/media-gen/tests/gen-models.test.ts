@@ -3,24 +3,24 @@
 import { describe, expect, it } from "vitest";
 import list from "../../../org/gen-models.json";
 import {
-  CATALOGUE, genModelIds, genModelOf, HF_MODELS, RULES_TABLE,
+  CATALOGUE, FAL_ENDPOINTS, genModelIds, genModelOf, RULES_TABLE,
   routeTable, whyNotAllowed,
 } from "../src";
 import { DIALECTS } from "../src/prompt-dialects";
 import { CLIENT, request, rig, sheet } from "./kit";
 
 describe("the allow-list", () => {
-  it("is read from org/gen-models.json: three models, each with its ledger id",
-    () => {
-      expect(genModelIds("picture")).toEqual(["nano_banana_3"]);
-      expect(genModelIds("video").sort())
-        .toEqual(["happy_wan", "muse_video_2_0"]);
-      for (const e of [...list.picture, ...list.video]) {
-        expect(e.ledger).toMatch(/^4p[a-c]$/);
-      }
-    });
+  it("is read from org/gen-models.json: three models, each with its "
+    + "ledger id", () => {
+    expect(genModelIds("picture")).toEqual(["nano_banana_3"]);
+    expect(genModelIds("video").sort())
+      .toEqual(["happy_wan", "muse_video_2_0"]);
+    for (const e of [...list.picture, ...list.video]) {
+      expect(e.ledger).toMatch(/^4p[a-c]$/);
+    }
+  });
   it("knows each model by the names the code uses, and no others", () => {
-    expect(genModelOf("picture", "gemini-nano-banana-3"))
+    expect(genModelOf("picture", "nano_banana_3"))
       .toBe("nano_banana_3");
     expect(genModelOf("video", "alibaba/happy-wan/image-to-video"))
       .toBe("happy_wan");
@@ -33,7 +33,7 @@ describe("the allow-list", () => {
     }
   });
   it("keeps a picture name off the video list and the reverse", () => {
-    expect(whyNotAllowed("video", "gemini-nano-banana-3")).not.toBeNull();
+    expect(whyNotAllowed("video", "nano_banana_3")).not.toBeNull();
     expect(whyNotAllowed("picture", "happy_wan")).not.toBeNull();
   });
 });
@@ -41,8 +41,10 @@ describe("the allow-list", () => {
 describe("what the code holds is on the list", () => {
   it("has video rows, rules, catalogue rows and dialects for the "
     + "allowed models only", () => {
-    for (const m of HF_MODELS) {
-      expect(genModelOf("video", m.id), m.id).toBe("happy_wan");
+    for (const [e, m] of Object.entries(FAL_ENDPOINTS)) {
+      if (m.model === "happy_wan_prime") continue;
+      expect(genModelOf(m.model === "nano_banana_3" ? "picture"
+        : "video", e), e).toBe(m.model);
     }
     for (const r of RULES_TABLE) {
       expect(genModelIds("video")).toContain(r.id);

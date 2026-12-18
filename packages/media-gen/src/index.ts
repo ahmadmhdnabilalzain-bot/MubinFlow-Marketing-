@@ -25,14 +25,21 @@ export type {
 export type { MadeRecord } from "./provenance";
 export type { PriceTable, PriceRow } from "./prices";
 export { priceOf } from "./prices";
-export { HIGGSFIELD_PRICES } from "./prices-higgsfield";
-export { HF_MODELS, hfModel, happyWanEndpoint } from "./hf-catalogue";
-export { VIDEO_RULE, chooseShotModels, chooseVideo } from "./hf-routing";
-export type { VideoChoice, VideoNeed } from "./hf-routing";
-export type { HfJob, HfKind, HfModel, HfRouteRow } from "./hf-types";
 export { genModelIds, genModelOf, whyNotAllowed } from "./gen-models";
-export { MUSE_RATIOS, museInput, planMuse } from "./hf-muse";
-export type { MuseInput, MuseRequest, MuseResult } from "./hf-muse";
+export { VIDEO_RULE, chooseShotModels, chooseVideo } from "./video-routing";
+export type { VideoChoice, VideoNeed } from "./video-routing";
+export { FAL_PRICES, FAL_IMAGE_TOKENS } from "./prices-fal";
+export {
+  FAL_ENDPOINTS, FAL_READ_ON, falEndpoint, falFunctions, falParamCount,
+  validateFal,
+} from "./fal-ops";
+export { falCost } from "./fal-cost";
+export type { CostFacts } from "./fal-cost";
+export { falAdapter, falSpec } from "./adapter-fal";
+export { planFal } from "./fal-plan";
+export { planFalOp, runFalOp } from "./fal-run";
+export type { FalOp } from "./fal-run";
+export { pickNb3Size } from "./fal-sizes";
 export { ELEVEN_PRICES } from "./prices-eleven";
 export type { CallContext } from "./types";
 export { ELEVEN_MORE_PRICES } from "./eleven-prices";
@@ -290,20 +297,6 @@ export { syncEstimate, syncQuote } from "./sync-cost";
 export { syncCreate, syncLipsync, syncPoll } from "./sync-call";
 export { openSyncKey } from "./sync-key";
 export { SyncRequest, syncModelOf } from "./sync-request";
-export {
-  googleNanoBanana3, nb3Body, nb3Estimate, nb3Refusal, NB3_MODEL,
-  pickNb3Size,
-} from "./google-current-image";
-export type {
-  Nb3Made, Nb3Options, Thinking as Nb3Thinking,
-} from "./google-current-image";
-export { nb3Images } from "./google-current-out";
-export type { Nb3Image } from "./google-current-out";
-export { nb3Outputs } from "./google-current-rules";
-export type { Nb3Task } from "./google-current-rules";
-export {
-  GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS,
-} from "./prices-google-current";
 export {
   CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
   checkTake, wordErrorRate,

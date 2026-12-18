@@ -213,8 +213,8 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "packages/media-gen/tests/higgsfield.test.ts",
-      "packages/media-gen/src/higgsfield.ts"
+      "packages/media-gen/tests/fal.test.ts",
+      "packages/media-gen/src/adapter-fal.ts"
     ],
     "fix": "Higgsfield's tools that make pictures or film left with 4pc"
   },
@@ -281,7 +281,7 @@
     "grade": "enforced",
     "evidence": [
       "tools/media-proofs.test.mjs",
-      "packages/media-gen/src/higgsfield.ts",
+      "packages/media-gen/src/adapter-fal.ts",
       "skills/generation-specialist/library/m9/tools-outside-the-route.md"
     ]
   },

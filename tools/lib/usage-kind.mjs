@@ -15,7 +15,7 @@ export function kindOf(line) {
     case 'google':
       return VIDEO.test(model) ? 'video'
         : PICTURE.test(model) ? 'pictures' : 'models';
-    case 'higgsfield':
+    case 'fal': case 'higgsfield':
       return VIDEO.test(model) ? 'video'
         : PICTURE.test(model) ? 'pictures' : 'other';
     default: return 'other';

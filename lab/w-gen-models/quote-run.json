@@ -1,72 +1,203 @@
 {
- "day": "2026-12-18T03:57:24.325Z",
- "happyWan": {
-  "route": {
-   "ok": true,
-   "model": "muse_video_2_0",
-   "source": {
-    "kind": "page",
-    "readOn": "2026-12-18",
-    "name": "Higgsfield connector models_get for muse_video_2_0 and happy_wan; lead's quotes of 2026-12-18"
-   },
-   "why": "muse_video_2_0: the cheaper per second, and nothing here needs Happy Wan"
-  },
-  "body": {
-   "duration": 5,
-   "resolution": "720p",
-   "aspect_ratio": "9:16",
-   "prompt": "Shot 1 [0-5 s] Medium shot. A baker lifts a loaf from the oven tray and sets it on the rack.",
-   "generate_audio": true
-  },
-  "status": 200,
-  "answer": "{\"type\":\"description\",\"pricing_description\":\"USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.\"}",
-  "quoteMicros": 500000,
-  "tableCapMicros": 500000
- },
- "muse": {
-  "request": {
-   "ok": true,
-   "quoteMicros": 250000,
-   "request": {
+ "day": "2026-12-18T04:38:26.914Z",
+ "sheetRequests": {
+  "muse": {
+   "route": {
+    "ok": true,
     "model": "muse_video_2_0",
-    "prompt": "Shot 1 [0-5 s] Medium shot. A baker lifts a loaf from the oven tray and sets it on the rack.",
-    "params": {
-     "mode": "generate",
-     "duration": 5,
-     "aspect_ratio": "9:16"
+    "source": {
+     "kind": "page",
+     "readOn": "2026-12-18",
+     "name": "fal.ai OpenAPI and pages for muse-video-2 and happy-wan"
     },
-    "medias": []
+    "why": "muse_video_2_0: the cheaper per second, and nothing here needs Happy Wan"
+   },
+   "plan": {
+    "endpoint": "meta/muse-video-2/text-to-video",
+    "fn": "text-to-video",
+    "model": "muse_video_2_0",
+    "body": {
+     "prompt": "a baker lifts a loaf from the oven tray and sets it on the rack",
+     "aspect_ratio": "9:16",
+     "duration": 5,
+     "resolution": "720p"
+    },
+    "cost": 400000
    }
   },
-  "restProbe": {
-   "status": 404,
-   "text": "{\"detail\":\"model_not_found\"}"
-  }
- },
- "nanoBanana3": {
-  "body": {
-   "model": "gemini-nano-banana-3",
-   "input": [
-    {
-     "type": "text",
-     "text": "A plain loaf on a wooden table, soft window light."
-    }
-   ],
-   "response_format": {
-    "type": "image",
-    "aspect_ratio": "1:1",
-    "image_size": "1K"
+  "happyWan": {
+   "endpoint": "alibaba/happy-wan/text-to-video",
+   "fn": "text-to-video",
+   "model": "happy_wan",
+   "body": {
+    "prompt": "a baker lifts a loaf from the oven tray and sets it on the rack",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "resolution": "720p",
+    "audio": true
    },
-   "generation_config": {
+   "cost": 500000
+  },
+  "nanoBanana3": {
+   "endpoint": "google/nano-banana-3",
+   "fn": "generate",
+   "model": "nano_banana_3",
+   "body": {
+    "prompt": "A plain loaf on a wooden table, soft window light.",
+    "aspect_ratio": "1:1",
+    "resolution": "1K",
+    "num_images": 1,
+    "output_format": "png",
     "thinking_level": "minimal"
    },
-   "store": false,
-   "stream": false,
-   "background": false
-  },
-  "estimate": {
-   "ok": true,
-   "estimate": 48675
+   "cost": 57193
   }
- }
+ },
+ "operations": [
+  {
+   "model": "nano_banana_3",
+   "fn": "generate",
+   "endpoint": "google/nano-banana-3",
+   "fields": 14,
+   "ok": true,
+   "costMicros": 57174
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "edit",
+   "endpoint": "google/nano-banana-3/edit",
+   "fields": 18,
+   "ok": true,
+   "costMicros": 57172
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "upsample",
+   "endpoint": "google/nano-banana-3/upsample",
+   "fields": 5,
+   "ok": true,
+   "costMicros": 57170
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "layers",
+   "endpoint": "google/nano-banana-3/layer-decomposition",
+   "fields": 10,
+   "ok": true,
+   "costMicros": 57170
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "segment",
+   "endpoint": "google/nano-banana-3/segment",
+   "fields": 11,
+   "ok": true,
+   "costMicros": 57170
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "dense-perception",
+   "endpoint": "google/nano-banana-3/dense-perception",
+   "fields": 10,
+   "ok": true,
+   "costMicros": 57170
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "svg-layering",
+   "endpoint": "google/nano-banana-3/svg-layering",
+   "fields": 9,
+   "ok": true,
+   "costMicros": 57174
+  },
+  {
+   "model": "nano_banana_3",
+   "fn": "video-to-image",
+   "endpoint": "google/nano-banana-3/video-to-image",
+   "fields": 14,
+   "ok": true,
+   "costMicros": 57174
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "text-to-video",
+   "endpoint": "meta/muse-video-2/text-to-video",
+   "fields": 4,
+   "ok": true,
+   "costMicros": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "image-to-video",
+   "endpoint": "meta/muse-video-2/image-to-video",
+   "fields": 5,
+   "ok": true,
+   "costMicros": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "reference-to-video",
+   "endpoint": "meta/muse-video-2/reference-to-video",
+   "fields": 6,
+   "ok": true,
+   "costMicros": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "video-to-video",
+   "endpoint": "meta/muse-video-2/video-to-video",
+   "fields": 7,
+   "ok": true,
+   "costMicros": 800000
+  },
+  {
+   "model": "muse_video_2_0",
+   "fn": "continue-video",
+   "endpoint": "meta/muse-video-2/continue-video",
+   "fields": 7,
+   "ok": true,
+   "costMicros": 800000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "text-to-video",
+   "endpoint": "alibaba/happy-wan/text-to-video",
+   "fields": 6,
+   "ok": true,
+   "costMicros": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "image-to-video",
+   "endpoint": "alibaba/happy-wan/image-to-video",
+   "fields": 8,
+   "ok": true,
+   "costMicros": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "reference-to-video",
+   "endpoint": "alibaba/happy-wan/reference-to-video",
+   "fields": 9,
+   "ok": true,
+   "costMicros": 2000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "edit-video",
+   "endpoint": "alibaba/happy-wan/edit-video",
+   "fields": 8,
+   "ok": true,
+   "costMicros": 1000000
+  },
+  {
+   "model": "happy_wan",
+   "fn": "extend-video",
+   "endpoint": "alibaba/happy-wan/extend-video",
+   "fields": 7,
+   "ok": true,
+   "costMicros": 2000000
+  }
+ ],
+ "freeQueueRead": "{\"status\":\"NOT_FOUND\"} HTTP 404"
 }

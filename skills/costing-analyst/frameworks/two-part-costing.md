@@ -46,7 +46,7 @@ Add to each piece, from the pages named, never copied:
 - **Pictures**: Nano Banana 3 at 4K per [rate card](rate-card.md);
   one still is one generation.
 - **Film**: Happy Wan 1080p seconds at USD 0.20, the dearer of the
-  two allowed models (4hi, 4pa; Muse is USD 0.05 at 720p)
+  two allowed models (4hi, 4pa; Muse is USD 0.08 at 720p)
   ([rate card](rate-card.md); [coverage and film seconds](
   coverage-and-film-seconds.md)).
 - **GPU time**: Blender renders and RunPod, frames x seconds a
@@ -67,11 +67,11 @@ Costed on the dearest model of each kind, rates read 2026-12-14; USD,
 before part one and before the price is shown.
 
 Unit costs:
-- Picture, Nano Banana 3 at 4K: 0.113 [S35494]; the only picture
-  model (4pc).
+- Picture, Nano Banana 3 at 4K: 0.133 on fal, the only route (4pc);
+  Google's own list, 0.113 [S35494], is what the examples below use.
 - Footage, Happy Wan at 1080p: USD 0.20 a second, the dearer of the
-  two allowed models (4pa), read from the Higgsfield estimate
-  endpoint on 2026-12-18 ([rate card](rate-card.md)).
+  two allowed models (4pa), read from fal's page
+  on 2026-12-18 ([rate card](rate-card.md)).
 - ElevenLabs [S4]: music 0.15 a minute, effects 0.12, voice 0.08 per
   1,000 characters.
 - RunPod L40S 1.09 an hour [S6]; boot allowance 20%, no 0.9.

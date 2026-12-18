@@ -88,10 +88,10 @@ describe.each([false, true])("with the store %s", (store) => {
       });
     it("answers not connected, naming the adapter, with no key",
       async () => {
-        const r = await mkRig({ notConnected: ["google"] });
+        const r = await mkRig({ notConnected: ["fal"] });
         const a = ask(await (await maker(r)).call("media_make",
           make("still-one", "key-still-1")));
-        expect(said(a)).toMatch(/^not-connected: the adapter "google"/);
+        expect(said(a)).toMatch(/^not-connected: the adapter "fal"/);
         expect(r.media.log).toHaveLength(0);
       });
   });

@@ -3,8 +3,7 @@
 // from the ElevenLabs table, pictures from the picture table, and edit
 // hours at the operator's hourly rate. Amounts are AED micros.
 import {
-  AIM, ELEVEN_PRICES, GOOGLE_CURRENT_PRICES, lineCap, NB3_IMAGE_TOKENS,
-  priceOf,
+  AIM, ELEVEN_PRICES, FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, priceOf,
 } from "@payroll/marketing-media-gen";
 import { coverShot } from "./coverage";
 import { outputFor, type Output } from "./network";
@@ -15,7 +14,7 @@ export const USD_AED = 3.6725;
 /** Picture model for slides, stills and covers: the dearer of the two
  * picture models, at 4K (3,780 image tokens), LEDGER 4hi. */
 export const PICTURE_MODEL = "Nano Banana 3";
-export const PICTURE_ROW = "nano-banana-3:out-image";
+export const PICTURE_ROW = "google/nano-banana-3:out-image";
 /** Seconds of sound effect cut for each beat. */
 export const SFX_S_PER_BEAT = 2;
 
@@ -103,8 +102,8 @@ export function pictureCount(spec: PieceSpec): number {
 function pictureLines(spec: PieceSpec, rate: number): Line[] {
   const n = pictureCount(spec);
   return [media("pictures", `pictures (${PICTURE_MODEL} 4K)`, n,
-    "picture", priceOf(GOOGLE_CURRENT_PRICES, PICTURE_ROW,
-      n * NB3_IMAGE_TOKENS["4K"]) / rate)];
+    "picture", priceOf(FAL_PRICES, PICTURE_ROW,
+      n * FAL_IMAGE_TOKENS["4K"]!) / rate)];
 }
 
 const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5,

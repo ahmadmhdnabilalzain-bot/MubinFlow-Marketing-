@@ -13,7 +13,7 @@ export const SECOND_MODEL = 'claude-opus-5-5';
  * tests/stt.test.ts), the gateway's rule, and the visibility study,
  * which measures how answer engines reply. */
 export const SOURCE_ALLOWED = [
-  'packages/media-gen/src/google-current-image.ts',
+  'packages/media-gen/src/fal-plan.ts',
   'packages/media-gen/src/stt-gemini.ts',
   'packages/media-gen/src/stt-run.ts',
   'tools/lib/gemini-role.mjs',

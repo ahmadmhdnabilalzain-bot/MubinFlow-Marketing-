@@ -9,21 +9,17 @@ import { readSheet } from "./sheet";
 import { elevenMusic } from "./eleven-music";
 import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
-import { googleNanoBanana3 } from "./google-current-image";
 import { syncLipsyncAdapter } from "./adapter-sync";
-import { higgsfield } from "./higgsfield";
-import { chooseVideo } from "./hf-routing";
-import { happyWanEndpoint } from "./hf-rows";
+import { falAdapter } from "./adapter-fal";
+import { chooseVideo } from "./video-routing";
 import { whyNotAllowed } from "./gen-models";
-import { NB3_MODEL } from "./google-current-image";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [googleNanoBanana3, higgsfield, syncLipsyncAdapter, elevenVoice,
-    elevenMusic, elevenSound];
+  [falAdapter, syncLipsyncAdapter, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -37,27 +33,22 @@ MediaAdapter | "render" | "none" {
 
 export type ChosenBy = "setting" | "request" | "route";
 
-/** Where a model name goes (LEDGER 4pa, 4pc), in this order:
- * "auto" for a picture is Nano Banana 3; "auto" for a video on
- * Higgsfield takes the routing rule (hf-routing.ts); "happy_wan" takes
- * the workflow its references need. Any other picture or video model
- * is refused here, whoever named it: a host setting, a sheet or a
- * caller. Lip-sync (provider sync) edits supplied footage and is the
- * one exemption (org/gen-models.json). */
+/** Where a model name goes (LEDGER 4pa, 4pc): "auto" for a picture is
+ * Nano Banana 3; "auto" for a film takes the routing rule
+ * (video-routing.ts). Any other picture or film model is refused here,
+ * whoever named it: a host setting, a sheet or a caller. Both models
+ * and the picture model are made on fal. Lip-sync (provider sync)
+ * edits supplied footage and is the one exemption. */
 async function route(r: MarketingMediaRequest,
   sheet: import("./sheet").Sheet) {
   if (r.provider === "sync" || (r.kind !== "image" && r.kind !== "video"))
     return marketingOk({ request: r, routed: false });
-  const roles = (sheet.references ?? []).map((x) => x.role);
-  if (r.kind === "image") {
-    const q = r.model === "auto" ? { ...r, provider: "google",
-      model: NB3_MODEL } : r;
-    const bad = whyNotAllowed("picture", q.model);
-    return bad ? refuse(bad) : marketingOk({ request: q,
-      routed: q !== r });
-  }
+  const kind = r.kind === "image" ? "picture" : "video";
   let model = r.model, routed = false;
-  if (model === "auto") {
+  if (model === "auto" && kind === "picture") {
+    model = "nano_banana_3"; routed = true;
+  } else if (model === "auto") {
+    const roles = (sheet.references ?? []).map((x) => x.role);
     const c = chooseVideo({ roles,
       ...(r.asked.lengthSeconds ? { seconds: r.asked.lengthSeconds } : {}),
       ...(r.asked.width ? { width: r.asked.width } : {}),
@@ -65,15 +56,9 @@ async function route(r: MarketingMediaRequest,
     if (!c.ok) return refuse(c.message);
     model = c.model; routed = true;
   }
-  const bad = whyNotAllowed("video", model);
+  const bad = whyNotAllowed(kind, model);
   if (bad) return refuse(bad);
-  if (model === "happy_wan") {
-    const e = happyWanEndpoint(roles);
-    if (!e.ok) return refuse(e.message);
-    model = e.id;
-  }
-  return marketingOk({ request: { ...r, provider: "higgsfield", model },
-    routed });
+  return marketingOk({ request: { ...r, model }, routed });
 }
 
 /** Checks a paid request in full before anything is spent. The model
@@ -117,7 +102,7 @@ function maskRefusal(sheet: import("./sheet").Sheet,
   const refs = sheet.references ?? [];
   const masks = refs.filter((x) => x.role === "mask").length;
   if (masks === 0) return undefined;
-  if (adapter.provider !== "google" || sheet.kind !== "image") return "a "
+  if (adapter.provider !== "fal" || sheet.kind !== "image") return "a "
     + "mask is used only by a Nano Banana 3 picture edit";
   if (masks > 1) return "a sheet lists one mask at most";
   if (refs.length === masks) return "a mask marks where a picture may "

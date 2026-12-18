@@ -7,7 +7,7 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs" | "higgsfield" | "runpod"
+export type ProviderId = "google" | "elevenlabs" | "fal" | "runpod"
   | "sync";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
@@ -125,7 +125,7 @@ export type CallContext = {
   keepSeconds?: number;
   /** The reference pictures the sheet lists, read from Files. */
   references: { mime: string; data: string;
-    /** "mask" marks the edit mask; any other value is a picture. */
+    /** "mask", "first-frame" or "last-frame"; none is a picture. */
     role?: string }[];
 };
 

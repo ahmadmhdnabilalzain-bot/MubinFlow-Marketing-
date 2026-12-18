@@ -15,7 +15,7 @@ export const OFF_LIST = [
   /grok[-_ ]?(video|image|imagine)/i, /gemini-omni|omni-1\./i,
   /nano[-_ ]banana[-_ ]2/i, /ideogram/i, /\bluma (ai|dream|labs)/i,
   /runway[-_ ]?(gen|ml)/i,
-  /byteplus/i, /fal-ai|fal\.ai|queue\.fal/i, /\bimagen[-_ ]?\d/i,
+  /byteplus/i, /\bimagen[-_ ]?\d/i,
   /midjourney/i, /\bsora[-_ ]?\d/i, /\bltx[-_ ]?\d/i, /pixverse/i,
   /cinema[-_ ]studio/i, /dola-/i, /magi-2/i,
 ];
@@ -79,6 +79,19 @@ export function listProblems(list) {
         `${e.id} has no ledger id 4pa to 4pc`);
       if (!(e.names ?? []).includes(e.id)) out.push(
         `${e.id} does not list its own id among its names`);
+    }
+  }
+  for (const k of ['picture', 'video']) {
+    for (const e of list[k] ?? []) {
+      if (e.provider !== 'fal') out.push(`${e.id} is not on fal`);
+      if (!(e.functions ?? []).length) out.push(`${e.id} has no function`);
+      for (const f of e.functions ?? []) {
+        if (!f.fn || !/^[a-z0-9-]+(\/[a-z0-9.-]+)+$/.test(f.endpoint ?? '')) {
+          out.push(`${e.id} ${f.fn}: no endpoint`);
+        }
+        if (!(e.names ?? []).includes(f.endpoint)) out.push(
+          `${e.id} does not list the name ${f.endpoint}`);
+      }
     }
   }
   for (const x of list.exemptions ?? []) {

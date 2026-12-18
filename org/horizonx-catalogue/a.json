@@ -215185,7 +215185,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -215241,7 +215241,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -219579,7 +219579,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -220984,7 +220984,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -224055,7 +224055,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -228015,7 +228015,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -230803,7 +230803,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -235471,7 +235471,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"
@@ -244156,7 +244156,7 @@
   },
   "ours": [
    "skills/video-production/SKILL.md",
-   "packages/media-gen/src/higgsfield.ts"
+   "packages/media-gen/src/adapter-fal.ts"
   ],
   "lacks": [
    "ready item with preview loop, cover and download pack"

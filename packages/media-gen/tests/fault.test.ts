@@ -110,20 +110,20 @@ describe("the breaker", () => {
       now: () => t });
     const bad = seq(res(500));
     const o = { ...opts(), attempts: 1 };
-    await guardedRead(b, "higgsfield", bad.http, req, o);
-    expect(b.state("higgsfield")).toBe("closed");
-    await guardedRead(b, "higgsfield", bad.http, req, o);
-    expect(b.state("higgsfield")).toBe("open");
-    const held = await guardedRead(b, "higgsfield", bad.http, req, o);
+    await guardedRead(b, "fal", bad.http, req, o);
+    expect(b.state("fal")).toBe("closed");
+    await guardedRead(b, "fal", bad.http, req, o);
+    expect(b.state("fal")).toBe("open");
+    const held = await guardedRead(b, "fal", bad.http, req, o);
     expect(held).toMatchObject({ ok: false, tries: 0 });
     expect(b.allow("google")).toBe(true);
     t = 1000;
-    expect(b.state("higgsfield")).toBe("half-open");
+    expect(b.state("fal")).toBe("half-open");
     const good = seq(res(200));
-    const probe = guardedRead(b, "higgsfield", good.http, req, o);
-    expect(b.allow("higgsfield")).toBe(false);
+    const probe = guardedRead(b, "fal", good.http, req, o);
+    expect(b.allow("fal")).toBe(false);
     await probe;
-    expect(b.state("higgsfield")).toBe("closed");
+    expect(b.state("fal")).toBe("closed");
   });
   it("a failed probe re-opens it; a client fault does not count",
     async () => {

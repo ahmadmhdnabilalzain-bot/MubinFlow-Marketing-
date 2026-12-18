@@ -818,7 +818,7 @@
   { "id": "4pa", "class": "rule", "grade": "enforced", "evidence": [
     "org/gen-models.json", "tools/gen-models.test.mjs",
     "packages/media-gen/tests/gen-models.test.ts",
-    "packages/media-gen/tests/higgsfield-routing.test.ts",
+    "packages/media-gen/tests/video-routing.test.ts",
     "packages/spec-cost/tests/spec-cost.test.ts"],
     "fix": "Proved: allow-list at every picking site; routing rule 5" },
   { "id": "4pb", "class": "fact", "grade": "n/a", "evidence": [],

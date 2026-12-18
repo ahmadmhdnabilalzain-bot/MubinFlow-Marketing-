@@ -26,19 +26,19 @@ const FILM = "LEDGER 4pa: film is Muse Video 2.0 or Happy Wan";
 /** The table as set; the host may give its own in the options. Only
  * the models of org/gen-models.json: no fallback to another model. */
 export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
-  { kind: "picture", need: "any", provider: "google",
-    model: "gemini-nano-banana-3", makes: "image", dated: N,
+  { kind: "picture", need: "any", provider: "fal",
+    model: "nano_banana_3", makes: "image", dated: N,
     reason: PIC },
-  { kind: "film-from-still", need: "any", provider: "higgsfield",
+  { kind: "film-from-still", need: "any", provider: "fal",
     model: "happy_wan", makes: "video", dated: N,
     reason: `${FILM}; a still is a first frame, which only Happy Wan `
       + "takes (the rule of w-gen-models)" },
-  { kind: "film-from-words", need: "any", provider: "higgsfield",
+  { kind: "film-from-words", need: "any", provider: "fal",
     model: "muse_video_2_0", makes: "video", dated: N,
     reason: `${FILM}; Muse is the cheaper per second for a clip of `
       + "words" },
   { kind: "film-from-still", need: "character-across-shots",
-    provider: "higgsfield", model: "muse_video_2_0", makes: "video",
+    provider: "fal", model: "muse_video_2_0", makes: "video",
     dated: N, reason: `${FILM}; takes up to 20 reference pictures` },
   { kind: "voice", need: "any", provider: "elevenlabs",
     model: "eleven_v4", makes: "voice", dated: D,

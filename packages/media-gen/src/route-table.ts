@@ -5,9 +5,7 @@
 // Higgsfield "from" row is a floor, so it is marked and the verdict on
 // it says so. Client work never sees a barred row (`clientWorkGuard`).
 import type { PriceRow, PriceTable } from "./prices";
-import { GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS }
-  from "./prices-google-current";
-import { HIGGSFIELD_PRICES } from "./prices-higgsfield";
+import { FAL_IMAGE_TOKENS, FAL_PRICES } from "./prices-fal";
 import { clientWorkGuard } from "./route-guard";
 
 export type Job = "film-from-words" | "film-from-still"
@@ -17,7 +15,7 @@ export type Job = "film-from-words" | "film-from-still"
 export type RouteRow = {
   job: Job;
   model: string;
-  /** Where the money goes: `fal` or `higgsfield`. */
+  /** Where the money goes: `fal`. */
   route: string;
   row: string;
   size: string;
@@ -33,27 +31,25 @@ export type RouteRow = {
 
 type Def = { job: Job; model: string; table: PriceTable; row: string;
   size: string; micros?: number | undefined };
-const hf = (job: Job, model: string, row: string, size: string): Def =>
-  ({ job, model, table: HIGGSFIELD_PRICES, row, size });
+const fal = (job: Job, model: string, row: string, size: string): Def =>
+  ({ job, model, table: FAL_PRICES, row, size });
 const HW = "alibaba/happy-wan";
 
-// The routes held (LEDGER 4pa, 4pc): Muse Video 2.0 at 720p; Happy Wan
-// at 480p, 720p and 1080p (480p is held so the table shows it and
-// `clientWorkGuard` bars it, 4db); Nano Banana 3 at 1K, priced from
-// its image tokens.
+// The routes held (LEDGER 4pa, 4pc), all on fal: Muse Video 2.0 at
+// 720p; Happy Wan at 480p, 720p and 1080p (480p is held so the table
+// shows it and `clientWorkGuard` bars it, 4db); Nano Banana 3 at 1K,
+// priced from its image tokens.
 const W: Job = "film-from-words";
 const S: Job = "film-from-still";
 const DEFS: readonly Def[] = [
-  { job: "picture-from-words", model: "Nano Banana 3",
-    table: GOOGLE_CURRENT_PRICES, row: "nano-banana-3:out-image",
-    size: "1K", micros: 30 * NB3_IMAGE_TOKENS["1K"] },
-  hf(W, "Muse Video 2.0", "muse_video_2_0@720p", "720p"),
-  hf(W, "Happy Wan", `${HW}/text-to-video@480p`, "480p"),
-  hf(W, "Happy Wan", `${HW}/text-to-video@720p`, "720p"),
-  hf(W, "Happy Wan", `${HW}/text-to-video@1080p`, "1080p"),
-  hf(S, "Happy Wan", `${HW}/image-to-video@480p`, "480p"),
-  hf(S, "Happy Wan", `${HW}/image-to-video@720p`, "720p"),
-  hf(S, "Happy Wan", `${HW}/image-to-video@1080p`, "1080p"),
+  { job: "picture-from-words", model: "Nano Banana 3", table: FAL_PRICES,
+    row: "google/nano-banana-3:out-image", size: "1K",
+    micros: Math.ceil(35.294 * FAL_IMAGE_TOKENS["1K"]!) },
+  fal(W, "Muse Video 2.0", "muse-video-2:second", "720p"),
+  fal(S, "Muse Video 2.0", "muse-video-2:second", "720p"),
+  ...(["480p", "720p", "1080p"] as const).flatMap((t) =>
+    [fal(W, "Happy Wan", `${HW}:${t}`, t),
+      fal(S, "Happy Wan", `${HW}:${t}`, t)]),
 ];
 
 function build(d: Def): RouteRow {

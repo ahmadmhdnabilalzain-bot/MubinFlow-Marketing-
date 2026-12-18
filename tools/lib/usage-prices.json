@@ -77,6 +77,41 @@
    "unit": "minute",
    "readAt": "2026-12-11"
   },
+  "fal/alibaba/happy-wan:1080p": {
+   "micros": 200000,
+   "unit": "second of film",
+   "readAt": "2026-12-18"
+  },
+  "fal/alibaba/happy-wan:480p": {
+   "micros": 50000,
+   "unit": "second of film",
+   "readAt": "2026-12-18"
+  },
+  "fal/alibaba/happy-wan:720p": {
+   "micros": 100000,
+   "unit": "second of film",
+   "readAt": "2026-12-18"
+  },
+  "fal/google/nano-banana-3:in": {
+   "micros": 1.764,
+   "unit": "input token",
+   "readAt": "2026-12-18"
+  },
+  "fal/google/nano-banana-3:out-image": {
+   "micros": 35.294,
+   "unit": "image token",
+   "readAt": "2026-12-18"
+  },
+  "fal/google/nano-banana-3:out-text": {
+   "micros": 8.82,
+   "unit": "text or reasoning token",
+   "readAt": "2026-12-18"
+  },
+  "fal/muse-video-2:second": {
+   "micros": 80000,
+   "unit": "second of film",
+   "readAt": "2026-12-18"
+  },
   "google/gemini-3.8-flash:cached": {
    "micros": 0.15,
    "unit": "cached input token",
@@ -151,56 +186,6 @@
    "micros": 7.5,
    "unit": "text or thinking token",
    "readAt": "2026-12-16"
-  },
-  "higgsfield/alibaba/happy-wan/image-to-video@1080p": {
-   "micros": 200000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/image-to-video@480p": {
-   "micros": 50000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/image-to-video@720p": {
-   "micros": 100000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/reference-to-video@1080p": {
-   "micros": 200000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/reference-to-video@480p": {
-   "micros": 50000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/reference-to-video@720p": {
-   "micros": 100000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/text-to-video@1080p": {
-   "micros": 200000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/text-to-video@480p": {
-   "micros": 50000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/alibaba/happy-wan/text-to-video@720p": {
-   "micros": 100000,
-   "unit": "second",
-   "readAt": "2026-12-18"
-  },
-  "higgsfield/muse_video_2_0@720p": {
-   "micros": 50000,
-   "unit": "second",
-   "readAt": "2026-12-18"
   },
   "runpod/serverless:gpu-24gb-pro-second": {
    "micros": 372.22222222222223,

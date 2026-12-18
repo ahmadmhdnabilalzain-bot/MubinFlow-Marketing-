@@ -87,8 +87,8 @@ describe("the picture routes", () => {
     MARKETING_MAKE_ROUTES, "picture", need);
   it("have no fallback: every need is Nano Banana 3 (4pc)", () => {
     for (const need of ["site-imagery", "any", "people", "food"]) {
-      expect(route(need)).toMatchObject({ provider: "google",
-        model: "gemini-nano-banana-3" });
+      expect(route(need)).toMatchObject({ provider: "fal",
+        model: "nano_banana_3" });
       expect(route(need)).not.toHaveProperty("fallback");
     }
   });

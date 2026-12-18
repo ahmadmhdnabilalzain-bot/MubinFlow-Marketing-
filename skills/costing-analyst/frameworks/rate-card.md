@@ -49,13 +49,12 @@ size, never 4K without a written brief (4dc).
 
 ## Costing rates: dearer allowed model of each kind (LEDGER 4hi, 4pa)
 Sheets cost each kind on the dearer of the allowed models.
-- Happy Wan footage at 1080p: USD 0.20 a second, 2026-12-18, from
-  `POST /estimate/alibaba/happy-wan/text-to-video`: 480p 0.05, 720p
-  0.10, 1080p 0.20. Muse Video 2.0 is USD 0.05 a second (the lead's
-  quote, 10 s = 10 credits at 0.05 a credit).
-- Nano Banana 3 pictures, 4K: USD 0.113 an image, 2026-12-14 [S35494],
-  the only picture model (4pc). Also 1K 0.0336, 2K
-  0.0504, 8K 0.3402. Paid standard tier; batch is half.
+- Happy Wan, 1080p: USD 0.20 a second (fal's page, 2026-12-18; 480p
+  0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
+- Nano Banana 3, 4K: USD 0.133 an image on fal (35.294 a million
+  image tokens, 2026-12-18), the only route (4pc). Google's list is
+  0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
+  8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
 
 ## Higgsfield film: Seedance 2.5 (API), reference

@@ -315,9 +315,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 - State: not built
 - Taught in: playbooks/confirm-before-paid.md, queues-and-limits.md, tools.md,
   frameworks/higgsfield-cookbook.md
-- Backed by: packages/media-gen/tests/higgsfield.test.ts,
+- Backed by: packages/media-gen/tests/fal.test.ts,
   lab/w-gen-models/quote-run.mts,
-  packages/media-gen/src/higgsfield.ts
+  packages/media-gen/src/adapter-fal.ts
 - Gap: the live tests are skipped without a key; no run has been done.
 
 ## Rows added in round 49
@@ -359,7 +359,7 @@ references turned into ideas and a script turned into a plan.
 - Taught in: frameworks/model-facts.md, model-families.md,
   playbooks/choose-the-model.md, arabic-text-model-test.md
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
-  packages/media-gen/tests/higgsfield-routing.test.ts
+  packages/media-gen/tests/video-routing.test.ts
 - Gap: the blind bench left with the models it compared (4pa, 4pc);
   with two video models and one picture model the routing rule is the
   choice, and no judge ranks a sheet.
@@ -399,7 +399,7 @@ references turned into ideas and a script turned into a plan.
   frameworks/automation-and-release-gate.md, ai-production-chain.md
 - Backed by: packages/media-gen/src/provenance.ts,
   skills/generation-specialist/playbooks/write-the-generation-plan.md,
-  packages/media-gen/tests/higgsfield.test.ts
+  packages/media-gen/tests/fal.test.ts
 - Gap: the record is written; nothing checks that a delivered file
   carries it, and no credential is signed.
 

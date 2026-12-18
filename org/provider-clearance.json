@@ -6,11 +6,6 @@
     "name the entry in `by`."
   ],
   "providers": {
-    "higgsfield": {
-      "cleared": true,
-      "by": "4ck",
-      "why": "paid API; terms allow commercial use of outputs"
-    },
     "elevenlabs": {
       "cleared": false,
       "by": "4cj",
@@ -30,6 +25,11 @@
       "cleared": false,
       "by": "none",
       "why": "no ledger entry clears it for client work yet"
+    },
+    "fal": {
+      "cleared": true,
+      "by": "4pa, 4pc",
+      "why": "the only API of the three allowed models (4pa, 4pc)"
     }
   }
 }

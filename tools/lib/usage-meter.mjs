@@ -22,13 +22,14 @@ export const PAID_HOSTS = {
   "mf-gemini-relay.mubinflow.workers.dev": "google",
   "mf-google-relay.mubinflow.workers.dev": "google",
   "api.elevenlabs.io": "elevenlabs",
+  "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
   "api.higgsfield.ai": "higgsfield",
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
-  google: 50_000, elevenlabs: 500_000,
+  google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");
@@ -195,6 +196,27 @@ function perUnitEstimate(r, row, dflt) {
   basis: p.floor ? "floor" : "estimate" };
 }
 
+/** A fal call: the endpoint names the model; film is by the second
+ * (Happy Wan at the body's tier, 1080p if none), a picture by its 1K
+ * image tokens and the number asked. */
+function falEstimate(r, model) {
+  const j = r.json ?? {};
+  if (/^meta\/muse-video-2\//.test(model)) {
+    return perUnitEstimate(r, "fal/muse-video-2:second", 5);
+  }
+  if (/^alibaba\/happy-wan\//.test(model)) {
+    return perUnitEstimate(r, `fal/alibaba/happy-wan:${
+      j.resolution ?? "1080p"}`, 5);
+  }
+  if (/^google\/nano-banana-3/.test(model)) {
+    const row = "fal/google/nano-banana-3:out-image";
+    const n = (Number(j.num_images) || 1) * 1120;
+    return { micros: priceRow(row).micros * n, units: { images: n },
+      rows: [row], basis: "estimate" };
+  }
+  return perUnitEstimate(r, `fal/${model}`, 5);
+}
+
 function runpodEstimate(r) {
   const row = "runpod/serverless:gpu-24gb-pro-second";
   const ms = r.json?.policy?.executionTimeout;
@@ -213,9 +235,8 @@ export function estimateCall(r) {
   let e;
   if (r.provider === "google") e = googleEstimate(r, model);
   else if (r.provider === "elevenlabs") e = elevenEstimate(r, model);
-  else if (r.provider === "fal") {
-    e = perUnitEstimate(r, `fal/${model}`, 5);
-  } else if (r.provider === "higgsfield") {
+  else if (r.provider === "fal") e = falEstimate(r, model);
+  else if (r.provider === "higgsfield") {
     e = perUnitEstimate(r, `higgsfield/${model}`, 5);
   } else e = runpodEstimate(r);
   return { ...e, model };

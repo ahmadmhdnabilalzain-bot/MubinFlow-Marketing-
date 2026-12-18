@@ -3,7 +3,7 @@
 // more than 30 s; Muse Video 2.0 for the rest.
 import { describe, expect, it } from "vitest";
 import { chooseVideo, VIDEO_RULE } from "../src";
-import { CLIENT, json, request, rig, scripted, sheet } from "./kit";
+import { CLIENT, falQueue, request, rig, sheet } from "./kit";
 
 describe("the rule, as data", () => {
   it("has a reason and a dated source on each row", () => {
@@ -49,21 +49,23 @@ describe("choosing", () => {
 
 describe("through the Media form", () => {
   const auto = (ref: string, o: object = {}) => request("video", {
-    requestSheet: ref, provider: "higgsfield", model: "auto", ...o });
-  it("routes 'auto' to Muse and says the REST call cannot make it",
+    requestSheet: ref, provider: "fal", model: "auto", ...o });
+  it("routes 'auto' to Muse and prices it on fal: USD 0.08 a second",
     async () => {
-      const s = scripted();
+      const s = falQueue("video");
       const r = await rig({ http: s.http });
       const ref = await sheet(r, { kind: "video", prompt: "a baker" });
       const e: any = await r.media.estimate(CLIENT, auto(ref));
-      expect(e).toMatchObject({ ok: false, code: "invalid-input" });
-      expect(e.message).toContain("connector only");
+      expect(e).toEqual({ ok: true, estimate: 400_000 });
       expect(s.seen).toHaveLength(0);
+      const g: any = await r.media.generate(CLIENT, auto(ref));
+      expect(g.ok).toBe(true);
+      expect(s.seen[0]!.url).toBe("https://queue.fal.run/meta/"
+        + "muse-video-2/text-to-video");
     });
   it("routes 'auto' with a 1080p ask to Happy Wan and prices it",
     async () => {
-      const s = scripted();
-      const r = await rig({ http: s.http });
+      const r = await rig();
       const ref = await sheet(r, { kind: "video", prompt: "a baker" });
       const e: any = await r.media.estimate(CLIENT, auto(ref, { asked: {
         width: 1080, height: 1920, lengthSeconds: 5, format: "mp4" } }));
@@ -74,7 +76,7 @@ describe("through the Media form", () => {
     const r = await rig();
     const ref = await sheet(r, { kind: "video", prompt: "a baker" });
     for (const model of ["bytedance/seedance-2.5/text-to-video",
-      "alibaba/happy-wan-prime/text-to-video", "kling-video/v4.0"]) {
+      "alibaba/happy-wan/prime/text-to-video", "kling-video/v4.0"]) {
       const e: any = await r.media.estimate(CLIENT, auto(ref, { model }));
       expect(e.ok).toBe(false);
       expect(e.message).toContain("not an allowed video model");

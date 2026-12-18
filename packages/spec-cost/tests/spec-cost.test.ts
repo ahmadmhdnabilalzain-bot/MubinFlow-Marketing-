@@ -7,8 +7,7 @@ import {
 import { outputFor } from "../src";
 import { readFileSync } from "node:fs";
 import {
-  GOOGLE_CURRENT_PRICES, HIGGSFIELD_PRICES, lineCap, MAX_LINE_FACTOR,
-  NB3_IMAGE_TOKENS, priceOf,
+  FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, MAX_LINE_FACTOR, priceOf,
 } from "@payroll/marketing-media-gen";
 import { costAcross } from "../src/sheet";
 import { PICTURE_MODEL } from "../src/lines";
@@ -25,7 +24,7 @@ describe("shots", () => {
       lens: "lens-85", move: "push-in", seconds: 5,
       mode: "image-to-video", model: "Happy Wan" });
     expect(s[2]!.model).toBe("Happy Wan");
-    expect(s[1]!.route.route).toBe("higgsfield");
+    expect(s[1]!.route.route).toBe("fal");
   });
   it("classes pictures", () => {
     expect(classOf("a mother and baby")).toBe("people");
@@ -213,8 +212,8 @@ describe("a line carries at most one over 0.9 (4de)", () => {
     }
   });
   it("a picture line is at most its unit cost over 0.9", () => {
-    const one = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
-      NB3_IMAGE_TOKENS["4K"]);
+    const one = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
+      FAL_IMAGE_TOKENS["4K"]!);
     const l = pieceLines(CAROUSEL, { ...SET, rate: 0.5 })[0]!;
     expect(l.aedMicros).toBeLessThanOrEqual(
       Math.ceil(l.qty * one / 0.9 * 3.6725) + l.qty);
@@ -272,7 +271,7 @@ describe("the two packages are org data, costed on the dearer model "
     + "models at 1080p, never below it", () => {
     expect(COSTING_MICROS_PER_S).toBe(
       packages.costBasis.footage.usdPerSecond * 1e6);
-    const muse = priceOf(HIGGSFIELD_PRICES, "muse_video_2_0@720p", 1);
+    const muse = priceOf(FAL_PRICES, "muse-video-2:second", 1);
     expect(COSTING_MICROS_PER_S).toBeGreaterThan(muse);
     expect(packages.costBasis.footage.size).toBe("1080p");
     for (const l of pieceLines(REEL, SET)
@@ -281,10 +280,10 @@ describe("the two packages are org data, costed on the dearer model "
         toAed(Math.ceil(COSTING_MICROS_PER_S * l.qty)));
     }
   });
-  it("costs pictures on Nano Banana 3 at 4K, USD 0.113", () => {
+  it("costs pictures on Nano Banana 3 at 4K, USD 0.133", () => {
     expect(PICTURE_MODEL).toBe(packages.costBasis.picture.model);
-    const usd = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
-      NB3_IMAGE_TOKENS["4K"]) / 1e6;
+    const usd = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
+      FAL_IMAGE_TOKENS["4K"]!) / 1e6;
     expect(usd.toFixed(3)).toBe(String(packages.costBasis.picture.usd));
   });
   it("a cinematic reel is nine shots of five seconds", () => {

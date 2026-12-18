@@ -17,9 +17,9 @@ describe("routeTable", () => {
 });
 
 describe("cheapestRoute", () => {
-  it("prices Muse at USD 0.05 a second", () => {
+  it("prices Muse at USD 0.08 a second", () => {
     const c = cheapestRoute("film-from-words", "Muse Video 2.0");
-    expect(c?.best).toMatchObject({ route: "higgsfield", micros: 50_000,
+    expect(c?.best).toMatchObject({ route: "fal", micros: 80_000,
       size: "720p" });
   });
   it("never picks a 480p Happy Wan row for client work", () => {
@@ -39,10 +39,10 @@ describe("cheapestRoute", () => {
     });
   it("flags a host estimate above the dated list price", () => {
     const c = cheapestRoute("film-from-words", "Muse Video 2.0",
-      { "muse_video_2_0@720p": 90_000 });
+      { "muse-video-2:second": 120_000 });
     expect(c?.warnings.join(" ")).toContain("above the list price");
     const d = cheapestRoute("film-from-words", "Muse Video 2.0",
-      { "muse_video_2_0@720p": 50_000 });
+      { "muse-video-2:second": 80_000 });
     expect(d?.warnings).toEqual([]);
   });
   it("never chooses a barred row even when it is cheapest", () => {
@@ -60,10 +60,10 @@ describe("cheapestRoute", () => {
 });
 
 describe("the picture route", () => {
-  it("holds Nano Banana 3 at 1K: 1120 image tokens at USD 30 a million",
-    () => {
-      const c = cheapestRoute("picture-from-words", "Nano Banana 3");
-      expect(c?.best).toMatchObject({ route: "google", size: "1K",
-        micros: 33_600, readAt: "2026-12-11" });
-    });
+  it("holds Nano Banana 3 at 1K: 1120 image tokens at USD 35.294 a "
+    + "million", () => {
+    const c = cheapestRoute("picture-from-words", "Nano Banana 3");
+    expect(c?.best).toMatchObject({ route: "fal", size: "1K",
+      micros: 39_530, readAt: "2026-12-18" });
+  });
 });

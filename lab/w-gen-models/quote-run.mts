@@ -1,49 +1,59 @@
-// Live quote run (no charge): builds the requests with the real code,
-// and asks api.higgsfield.ai/estimate for Happy Wan. Muse is not on the
-// REST catalogue, so its request is built in connector shape.
+// Live run, no charge: builds the three requests the brief names and
+// every function's smallest operation with the real code, prices them
+// from fal's table, and makes one free call to fal's queue (a status
+// read of a request that does not exist) to show the key is accepted.
 import { execFileSync } from "node:child_process";
+import list from "../../org/gen-models.json" with { type: "json" };
 import {
-  chooseVideo, googleNanoBanana3, nb3Body, planMuse,
+  chooseVideo, falParamCount, planFal, planFalOp,
 } from "../../packages/media-gen/src";
-import { planHiggsfield } from "../../packages/media-gen/src/higgsfield-plan";
-import { readQuote } from "../../packages/media-gen/src/hf-quote";
 
-const prompt = "Shot 1 [0-5 s] Medium shot. A baker lifts a loaf from the "
-  + "oven tray and sets it on the rack.";
-const ask = (w: number, h: number, kind: string, extra = {}) => ({
-  kind, provider: "higgsfield", model: "x", asked: { width: w, height: h,
-    lengthSeconds: 5, format: "mp4" }, ...extra }) as never;
-const post = (url: string, body: string) => {
-  const o = execFileSync("curl", ["-s", "-m", "30", "-w", "\n%{http_code}",
-    "-X", "POST", url, "-H", "content-type: application/json",
-    "-d", body], { encoding: "utf8" }).split("\n");
-  return { status: Number(o.pop()), text: o.join("\n") };
-};
+const sheet = (o: object) => ({ prompt: "a baker lifts a loaf from the "
+  + "oven tray and sets it on the rack", ...o }) as never;
+const ask = (kind: string, model: string, w: number, h: number) => ({
+  kind, provider: "fal", model, asked: { width: w, height: h,
+    lengthSeconds: 5, format: kind === "image" ? "png" : "mp4" } }) as never;
 const out: Record<string, unknown> = { day: new Date().toISOString() };
 
-// Happy Wan, text to video, 5 s 9:16 at 720x1280.
-const hwAsk = { ...(ask(720, 1280, "video") as object),
-  model: "alibaba/happy-wan/text-to-video" } as never;
-const plan: any = planHiggsfield(hwAsk, { prompt, sound: true } as never,
-  {}, []);
-const res = post(`https://api.higgsfield.ai/estimate/${plan.model.id}`,
-  JSON.stringify(plan.body));
-const text = res.text;
-out.happyWan = { route: chooseVideo({ seconds: 5, width: 720, height: 1280,
-  roles: [] }), body: plan.body, status: res.status, answer: text,
-  quoteMicros: readQuote(text, plan), tableCapMicros: plan.cap };
+out.sheetRequests = {
+  muse: { route: chooseVideo({ seconds: 5, width: 720, height: 1280,
+    roles: [] }),
+  plan: planFal(ask("video", "muse_video_2_0", 720, 1280), sheet({}), [],
+    []) },
+  happyWan: planFal(ask("video", "happy_wan", 720, 1280),
+    sheet({ sound: true }), [], []),
+  nanoBanana3: planFal(ask("image", "nano_banana_3", 1024, 1024),
+    sheet({ prompt: "A plain loaf on a wooden table, soft window light." }),
+    [], []),
+};
 
-// Muse: connector shape; REST has no row.
-out.muse = { request: planMuse({ prompt, duration: 5, aspectRatio: "9:16" }),
-  restProbe: post("https://api.higgsfield.ai/estimate/"
-    + "meta/muse-video-2.0/text-to-video", "{}") };
+const IMG = "https://example.com/a.png", VID = "https://example.com/a.mp4";
+const MIN: Record<string, Record<string, unknown>> = {
+  "generate": { prompt: "a loaf" }, "edit": { prompt: "blue",
+    image_urls: [IMG] }, "upsample": { image_urls: [IMG] },
+  "layers": { image_url: IMG }, "segment": { image_url: IMG,
+    objects: ["tin"] }, "dense-perception": { image_url: IMG,
+    task: "metric_depth" }, "svg-layering": { image_urls: [IMG],
+    prompt: "layers" }, "video-to-image": { video_url: VID,
+    prompt: "frame" }, "text-to-video": { prompt: "a baker" },
+  "image-to-video": { prompt: "smile", image_url: IMG },
+  "reference-to-video": { prompt: "@Image1", reference_image_urls: [IMG] },
+  "video-to-video": { prompt: "night", video_urls: [VID] },
+  "continue-video": { prompt: "then", video_url: VID },
+  "edit-video": { prompt: "clay", video_url: VID },
+  "extend-video": { prompt: "on", video_url: VID },
+};
+out.operations = [...list.picture, ...list.video].flatMap((m) =>
+  m.functions.map((f) => {
+    const input = m.id === "happy_wan" && f.fn === "image-to-video"
+      ? { prompt: "smile", start_image_url: IMG } : MIN[f.fn]!;
+    const op: any = planFalOp(m.id, f.fn, input, { inputSeconds: 5 });
+    return { model: m.id, fn: f.fn, endpoint: f.endpoint,
+      fields: falParamCount(f.endpoint), ok: !!op.endpoint,
+      costMicros: op.cost ?? null, message: op.message };
+  }));
 
-// Nano Banana 3, 1:1, from the table and the body it would send.
-out.nanoBanana3 = { body: nb3Body({ prompt: "A plain loaf on a wooden "
-  + "table, soft window light.", ratio: "1:1", tier: "1K", refs: [] }),
-estimate: googleNanoBanana3.estimate({ kind: "image", model:
-  "gemini-nano-banana-3", asked: { width: 1024, height: 1024,
-    format: "png" } } as never, { prompt: "A plain loaf on a wooden "
-  + "table, soft window light." } as never, 0, { delivery: "inline",
-  ceilings: {} }) };
+out.freeQueueRead = execFileSync("curl", ["-s", "-m", "20", "-w",
+  " HTTP %{http_code}", "https://queue.fal.run/meta/muse-video-2/requests/"
+  + "00000000-0000-0000-0000-000000000000/status"], { encoding: "utf8" });
 console.log(JSON.stringify(out, null, 1));

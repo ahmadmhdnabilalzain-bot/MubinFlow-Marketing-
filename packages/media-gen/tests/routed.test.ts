@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { elevenTools, matteTools, readCeilings } from "../src";
 import { readReferences } from "../src/refs";
 import {
-  audio, b64, CLIENT, enc, json, MP3, PNG, request, rig, scripted, sheet,
+  audio, CLIENT, enc, falQueue, json, MP3, PNG, request, rig, scripted,
+  sheet,
 } from "./kit";
 
 const png = (w: number, h: number, colour = 6) => {
@@ -16,22 +17,17 @@ const png = (w: number, h: number, colour = 6) => {
   return b;
 };
 const ask = (ref: string, o: object = {}) => request("image", {
-  requestSheet: ref, provider: "google", model: "gemini-nano-banana-3",
+  requestSheet: ref, provider: "fal", model: "nano_banana_3",
   ...o });
 const CEIL = {};
-const edited = () => json(200, { id: "i1", status: "completed",
-  model: "gemini-nano-banana-3", steps: [{ type: "model_output",
-    content: [{ type: "image", mime_type: "image/png",
-      data: b64(PNG) }] }],
-  usage: { total_input_tokens: 10, total_output_tokens: 1120,
-    output_tokens_by_modality: [{ modality: "image", tokens: 1120 }] } });
+const edited = () => falQueue();
 const put = async (r: any, bytes: Uint8Array, ext = "png") =>
   (await r.files.put(CLIENT, { purpose: "logo", bytes, extension: ext }))
     .ref as string;
 
 describe("the mask role on a sheet", () => {
   it("sends the mask as the edit's mask, beside the picture", async () => {
-    const s = scripted(() => edited());
+    const s = edited();
     const r = await rig({ http: s.http, mayLeave: async () => true,
       ceilings: CEIL });
     const a = await put(r, png(64, 64)), m = await put(r, png(64, 64));
@@ -43,9 +39,8 @@ describe("the mask role on a sheet", () => {
     const g: any = await r.media.generate(CLIENT, ask(ref));
     expect(g.ok).toBe(true);
     const sent = JSON.parse(s.seen[0]!.body ?? "{}");
-    const tags = sent.input.filter((x: any) => x.annotations)
-      .map((x: any) => x.annotations[0].reference_type);
-    expect(tags).toEqual(["base_image", "mask"]);
+    expect(sent.image_urls).toHaveLength(1);
+    expect(sent.mask_url).toContain("data:image/png;base64,");
   });
   it("refuses a mask that is not a png, or twice, or alone", async () => {
     const r = await rig({ mayLeave: async () => true, ceilings: CEIL });
