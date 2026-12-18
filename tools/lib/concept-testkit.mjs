@@ -51,6 +51,14 @@ export function councilRun() {
     costUsd: 1 };
 }
 
+/** A concept as a maker corrects it: one changed field, listed in
+ * `corrections`. The store's schema must keep that list (am-14): a
+ * schema that strips it makes the flow refuse the change. */
+const corrected = (c) => ({ ...c, heroTreatment: `${c.heroTreatment} `
+  + 'Book a demo is the only action.', corrections: [{ field:
+  'heroTreatment', was: c.heroTreatment, now: 'one action only',
+  rule: 'no action the brief does not hold' }] });
+
 /** The document a maker submits: the council's concepts as `kept`, and
  * the further rejected ones; `change(body)` plants a fault. */
 export function conceptInput(order, kept, bench, change = (b) => b) {
@@ -70,7 +78,8 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
     'product-screen-inventory'].map(cite), lessonsShown: [],
   brand: { logo: 'logo.svg', files: ['logo.svg'],
     colours: ['C9A227', '10151C'] },
-  landingConcepts: [...kept, ...extra], conceptComments: [],
+  landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra],
+  conceptComments: [],
   conceptReview: { job: 'agency-only', awaitingGo: true, bench } };
   return { as: 'for-review', document: { body: change(body),
     envelope: { artifact: 'website-concept', client: order.client,

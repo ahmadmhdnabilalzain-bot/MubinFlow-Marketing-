@@ -225,6 +225,7 @@ export * from "./marketing-stage-strategy";
 export * from "./marketing-standards";
 export * from "./marketing-standing-release";
 export * from "./marketing-strands";
+export * from "./marketing-suite-display";
 export * from "./marketing-targets";
 export * from "./marketing-taste-score-sheet";
 export * from "./marketing-toolhost-report-input";

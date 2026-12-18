@@ -2,8 +2,10 @@
 // colours, the suite's product names) are set by code, not written by
 // the model; the draft question states the hard limits of every field
 // the model still writes, read from the schema.
-import { MarketingCouncilConceptBody, type MarketingCouncilInput }
-  from "@payroll/contract";
+import {
+  MARKETING_SUITE_COMING_RULE, MARKETING_SUITE_LIVE_RULE,
+  MarketingCouncilConceptBody, type MarketingCouncilInput,
+} from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_COUNCIL_PREFACE as PREFACE,
@@ -15,7 +17,7 @@ import {
 } from "../../src/marketing/services/council-facts";
 import { conceptLimits } from "../../src/marketing/services/council-limits";
 import {
-  draftPrompt, readConcepts,
+  COUNCIL_SYSTEM, draftPrompt, readConcepts,
 } from "../../src/marketing/services/council-prompts";
 import { draftOf, input } from "./council-kit";
 
@@ -163,5 +165,17 @@ describe("am-11: the draft question states the hard limits", () => {
         expect(task.length).toBeLessThanOrEqual(TASK_MAX - 20);
       }
     }
+  });
+});
+
+describe("4px: the council is told the suite display rules", () => {
+  const norm = (t: string) => t.replace(/\s+/g, " ");
+  it("4px: the system prompt carries the coming-soon rule", () => {
+    expect(norm(COUNCIL_SYSTEM)).toContain(MARKETING_SUITE_COMING_RULE);
+    expect(norm(COUNCIL_SYSTEM)).toMatch(/"Coming soon" mark only/);
+  });
+  it("4px: the system prompt carries the live rule", () => {
+    expect(norm(COUNCIL_SYSTEM)).toContain(MARKETING_SUITE_LIVE_RULE);
+    expect(norm(COUNCIL_SYSTEM)).toMatch(/"Live" mark, stated in `suite/);
   });
 });

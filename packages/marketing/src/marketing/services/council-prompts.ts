@@ -4,7 +4,7 @@
 import {
   MarketingCouncilConceptBody, MarketingCouncilNote,
   marketingData, MARKETING_COUNCIL_BACKS, MARKETING_COUNCIL_DRAFTS_MAX,
-  MARKETING_FLOOR_NO_RESKIN,
+  MARKETING_FLOOR_NO_RESKIN, MARKETING_SUITE_DISPLAY_RULES,
   MARKETING_COUNCIL_DRAFTS_MIN, MARKETING_COUNCIL_PICKS,
   type MarketingCouncilConceptBody as Body, type MarketingCouncilInput,
   type MarketingCouncilNote as Note, type MarketingCouncilDraft,
@@ -36,6 +36,7 @@ export const COUNCIL_SYSTEM = [
   "gives; UAE only (no other country's law, market or calendar); no",
   "claim of compliance, certification, results or rankings; the word",
   "AI is not in any headline or message (say smart software).",
+  MARKETING_SUITE_DISPLAY_RULES,
   "Ideas come first: be bold and different. Answer with one JSON",
   "object and nothing else.",
 ].join(" ");

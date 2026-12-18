@@ -2,7 +2,8 @@
 // director's team writes the document around the council's five; the
 // five are blind-judged against the owner's five first, then the creative
 // director reviews the document; the document is filed awaiting the
-// owner's go (our own site). Revised once, then refused. No picture.
+// owner's go (our own site). A gate fault and a review's changes each
+// get one revision, then refused. No picture.
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem, FORMAT_NOTE, reviewFile } from '../media-review.mjs';
@@ -89,9 +90,37 @@ async function startOf(w, order, base, kept, extra, bench0, version) {
       screens || 'none named') };
 }
 
-/** The maker's runs and the reviews, over the product store: a fault
- * found by the gates or a review that asks for changes sends the
- * document back once; a second is a refusal. */
+/** A refusal's whole reasons, written in full to the run folder; the
+ * short text that is printed names the file (4mq). */
+function refusalOf(base, code, fix) {
+  const file = path.join(base.runsDir, `${ART}-refusal.txt`);
+  fs.mkdirSync(base.runsDir, { recursive: true });
+  fs.writeFileSync(file, `${code}\n\n${fix.map((f, i) => `${i + 1}. ${f}`)
+    .join('\n\n')}\n`);
+  return `${code}: ${fix.join(' | ').slice(0, 900)} (every reason, in `
+    + `full: ${rel(file)})`;
+}
+
+/** The gates on the stored document, then (if they stand) the creative
+ * director's review: approved, or the kind of fault, the words to send
+ * back and every reason in full. */
+async function judge(w, order, base, deps, c) {
+  const body = c.doc.record.body;
+  const bad = [...keptProblems(body, c.kept),
+    ...docProblems(body, order, suiteRecordOf(order)),
+    ...producedFaults(w.m, order, body)];
+  if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
+  c.review = await review(order, base.job, c.doc, deps, c.reviewAbs);
+  if (c.review.verdict === 'approved') return { approved: true };
+  const say = "The creative director's review asks for changes: ";
+  return { kind: 'review', fix: [say + c.review.text.slice(0, 700)],
+    whole: [say + c.review.text] };
+}
+
+/** The maker's runs and the reviews, over the product store. A fault
+ * found by the gates and a review that asks for changes each get one
+ * revision of their own (4mq): a second of either kind is a refusal, so
+ * the maker runs three times at most. */
 async function loop(w, order, life, base, deps, c) {
   const runs = [];
   c.doc = currentOf(await docOf(w, ART), life);
@@ -99,7 +128,7 @@ async function loop(w, order, life, base, deps, c) {
   const start = await startOf(w, order, base, c.kept, c.extra, c.benchRel,
     (life.after ?? 0) + 1);
   let next = c.doc ? null : start;
-  let revised = false;
+  const spent = { gate: false, review: false };
   for (let n = 0; n < 4; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -109,21 +138,13 @@ async function loop(w, order, life, base, deps, c) {
     }
     if (!c.doc) return { runs, why: `make-no-document: ${ART} was not `
       + 'submitted to the product store' };
-    const body = c.doc.record.body;
-    const bad = [...keptProblems(body, c.kept),
-      ...docProblems(body, order, suiteRecordOf(order)),
-      ...producedFaults(w.m, order, body)];
-    let fix = bad;
-    if (bad.length === 0) {
-      c.review = await review(order, base.job, c.doc, deps, c.reviewAbs);
-      if (c.review.verdict === 'approved') return { runs, doc: c.doc };
-      fix = [`The creative director's review asks for changes: `
-        + c.review.text.slice(0, 700)];
-    }
-    if (revised) return { runs, why: `make-out-of-step: ${ART} still `
-      + `fails after one revision, so nothing is filed: ${fix.join(' | ')
-        .slice(0, 900)}` };
-    revised = true;
+    const j = await judge(w, order, base, deps, c);
+    if (j.approved) return { runs, doc: c.doc };
+    const { kind, fix, whole } = j;
+    if (spent[kind]) return { runs, why: refusalOf(base, 'make-out-of-'
+      + `step: ${ART} still fails after its ${kind} revision, so nothing `
+      + 'is filed', whole) };
+    spent[kind] = true;
     next = { agent: 'creative-director', kind: 'submit', fix,
       shared: start.shared, extra: start.extra, builtFrom: start.builtFrom,
       version: c.doc.record.envelope.version };

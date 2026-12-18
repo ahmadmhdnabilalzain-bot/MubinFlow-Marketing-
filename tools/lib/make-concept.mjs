@@ -106,6 +106,13 @@ export function docProblems(body, order, suite) {
     ...benchProblems(body?.conceptReview?.bench, readText)];
 }
 
+/** am-16: where exact product names and statuses come from. */
+export const NAMES_NOTE = 'The suite record (printed first in the order '
+  + 'context) is the only source of exact product names and statuses: '
+  + 'copy each name from it character for character. The client\'s own '
+  + 'words and the amendment text are history; never copy a name from '
+  + 'them.';
+
 const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'landing concepts of our own site; below are the council\'s concepts, '
   + 'set down as the contract wants them. Put each into `landingConcepts` '
@@ -117,7 +124,7 @@ const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'Everything else (suite wording and status lines, footer, actions, '
   + 'layout items, hero and picture treatment, names, motion, type, '
   + 'cites) you MUST correct where it breaks a rule or a signed fact: '
-  + 'product names exactly as the signed brief\'s suite record gives them; '
+  + 'product names exactly as the suite record gives them; '
   + 'an honest status on every product (S2); every product the record has '
   + 'as live shows a Live mark and no other does (as each coming one shows '
   + 'Coming soon), said in `suite.how`; no unnamed empty rows beside '
@@ -128,7 +135,8 @@ const KEEP_NOTE = 'Website concept task. The council chose the five '
   + 'another its own hero treatment, layout and pagePicture, keeping its '
   + 'idea. List every correction on the concept in `corrections`, each '
   + '{field, was, now, rule}; code returns the document if a changed '
-  + 'field is not listed or an idea is not the council\'s.';
+  + 'field is not listed or an idea is not the council\'s. '
+  + NAMES_NOTE;
 
 /** What the task's few words (at most 2000 characters) point to. */
 export const CONCEPT_TODO = ' Write the website concept of our own site '

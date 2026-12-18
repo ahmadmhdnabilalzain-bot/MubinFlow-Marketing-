@@ -300,6 +300,26 @@
    }
   },
   {
+   "id": "am-16",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The maker copied a product name from the wording of the client's ",
+    "amendment text instead of the suite record's exact name, and a gate ",
+    "slip then a review point refused the whole step on one revision."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept-budget.test.mjs",
+    "name": "am-16:"
+   }
+  },
+  {
    "id": "am-13",
    "seen": "2026-12-18",
    "order": "mubinflow-ae-site",

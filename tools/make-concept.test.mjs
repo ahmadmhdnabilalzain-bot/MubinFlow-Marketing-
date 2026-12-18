@@ -8,7 +8,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { nextStep } from './lib/brand-source.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
 import { goCommand, showCommand } from './lib/concept-show.mjs';
@@ -19,81 +18,13 @@ import {
 } from './lib/make-concept.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { overlap } from './lib/make-concept-kept.mjs';
+import { inOrder, read, write } from './lib/make-testkit.mjs';
 import {
-  assessInput, briefInput, inOrder, openOrder, read, readText, says,
-  signs, submits, workdir, write, writesRead,
-} from './lib/make-testkit.mjs';
+  good, keptOf, make, prepare, versioned,
+} from './lib/concept-flow-kit.mjs';
 import {
-  conceptInput, councilRun, makerSession, scriptedAsk,
+  councilRun, makerSession, scriptedAsk,
 } from './lib/concept-testkit.mjs';
-
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
-  '..');
-const agents = read(path.join(root, 'org', 'org.json')).agents
-  .map((a) => a.id);
-const NAME = { 'name-ar': 'مخبز الصباح' };
-const UP = { scenario: 'upgrade', websiteStudy: { url: 'https://e.com/',
-  logoFound: 'yes' }, review: { enough: true, gaps: [], by:
-  'account-manager', briefVersion: 1, scenario: 'upgrade',
-at: '2026-12-16T09:00:00Z' } };
-
-async function run(cmd, file, artifact, opts, deps = {}) {
-  const out = [];
-  const log = console.log;
-  console.log = (...a) => out.push(a.join(' '));
-  process.exitCode = 0;
-  try {
-    await makeDispatch(cmd, file, artifact, opts, { read, write, needsOf,
-      agents, root, refusals, ...deps });
-  } finally { console.log = log; }
-  const code = process.exitCode;
-  process.exitCode = 0;
-  return { out: out.join('\n'), code };
-}
-
-/** Our own site's order: read, brief and assessment made and signed,
- * the council recorded with its run (a fictional one). */
-const prepared = new Map();
-function prepare(name = 'one') {
-  if (!prepared.has(name)) prepared.set(name, (async () => {
-    const w = workdir('concept');
-    process.env.MF_JOBS_ROOT = w.jobs;
-    const file = openOrder(w.dir, UP, { job: 'agency-only' });
-    const o = { 'job-number': w.job, ...NAME };
-    await run('make', file, 'business-read', o, { session: inOrder(
-      writesRead(readText()), says('VERDICT: approved\nGrounded.')) });
-    const order = read(file);
-    await run('make', file, 'client-brief', o, { session: inOrder(
-      submits(briefInput(order)), signs('demo-bakery', 'client-brief')) });
-    await run('signoff', file, 'client-brief', { typed: 'Confirmed' });
-    await run('make', file, 'assessment-website', o, { session: inOrder(
-      submits(assessInput(order)), signs('demo-bakery',
-        'assessment-website')) });
-    const run1 = path.join(w.dir, 'council-run.json');
-    write(run1, councilRun());
-    const after = read(file);
-    after.brand.colours.push({ hex: '10151C', from: 'current-site' });
-    after.records.push({ artifact: 'council-record', role:
-      'creative-director', kind: 'make', model: 'x', round: 1, files: [],
-    findings: 0, points: [], returns: 0, decidedBy: null, done: true,
-    started: '2026-12-18T10:00:00+04:00', finished:
-      '2026-12-18T10:01:00+04:00', costUsd: 1, orderFileVersion: 1 });
-    after.councilRun = { file: path.relative(process.cwd(), run1) };
-    write(file, after);
-    return { ...w, file, o, run1 };
-  })());
-  return prepared.get(name);
-}
-
-async function keptOf() {
-  const m = await import('../packages/marketing/src/marketing/index.ts');
-  const { conceptsOf } = await import('./lib/make-concept.mjs');
-  const rule = await import('../packages/contract/src/index.ts');
-  const brand = { logo: 'logo.svg', files: ['logo.svg'],
-    colours: ['C9A227', '10151C'] };
-  const set = conceptsOf(m, councilRun(), brand, rule);
-  return [...set.five, ...set.spare];
-}
 
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
@@ -113,24 +44,6 @@ test('am-12: the five carry the kept palette and the logo by ground',
     assert.deepEqual(five[1].palette, ['10151C', 'F4F6F8']);
     assert.equal(five[1].logo, 'paper.svg');
   });
-
-/** An input that carries the next version each time it is asked. */
-const versioned = (input) => {
-  let v = 0;
-  return () => {
-    v += 1;
-    const i = input();
-    i.document.envelope.version = v;
-    return i;
-  };
-};
-
-const make = async (w, opts, session, ask) => run('make', w.file,
-  'website-concept', { ...w.o, model: 'claude-sonnet-5-5', ...opts },
-{ session, ask });
-const good = (w, kept, change) => () => conceptInput(read(w.file), kept,
-  path.relative(process.cwd(), path.join(w.dir, 'docs',
-    'website-concept-bench.json')), change);
 
 test('next walks the chain from what the order records', () => {
   const rec = (artifact) => ({ artifact });
