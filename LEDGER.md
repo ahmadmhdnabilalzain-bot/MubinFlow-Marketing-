@@ -7439,5 +7439,5 @@ The owner's words are in
   come from its live demo (fictional data).
 - **4pt** (2026-12-18) Owner: "make sure any mistake the agent makes
   get fixed in code". Every agent mistake seen goes into
-  org/agent-mistakes.json with its code fix and a test that fails on
-  the old behaviour; tools/agent-mistakes.test.mjs enforces it.
+  org/mistakes-of-agents.json with its code fix and a test that fails
+  on the old behaviour; tools/mistakes-of-agents.test.mjs enforces it.
