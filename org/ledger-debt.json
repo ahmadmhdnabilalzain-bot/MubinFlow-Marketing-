@@ -952,5 +952,18 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4ox",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "remove every frame path to Claude; test fails on frames",
+  "files": [
+   "tools/lib/claude-ask.mjs",
+   "tools/lib/floor-run.mjs",
+   "packages/viewer-av/src/frames.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

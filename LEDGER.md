@@ -7283,3 +7283,12 @@ The owner's words are in
   good for test with google and as a reference". Fact: it joins the
   Gemini test set (4or) and the video reference floor under 4ov, with
   the same note-as-evidence check; 4ov's test covers both films.
+- **4ox** (2026-12-18) Owner: "since google is used for videos study,
+  make sure sonnet or opus are not wasting tokens by splitting into
+  frames". Rule: no Claude call receives frames cut from a video;
+  Claude reads the Gemini note and the code-measured figures only.
+  One narrow exception, from 4na: a cropped still of each on-screen
+  Arabic caption, so Claude, not Gemini, reads the Arabic words.
+  Every frame path (claude-ask filmFrames, floor-run, viewer-av,
+  ig-study, beat-gate) is removed or routed to notes, and a test
+  fails if any Claude input carries video frames. Unit w-motion-notes.

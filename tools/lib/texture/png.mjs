@@ -1,10 +1,11 @@
 // Minimal PNG writer and reader (Node's zlib only, no packages).
 // Writes 8-bit grey, 8-bit RGB and 16-bit grey; reads the same back
-// (any filter) so tests can check what was really written.
+// (any filter) so tests can check what was really written. Colour
+// type 6 (RGBA, as a browser screenshot may be) reads as 4 channels.
 import zlib from 'node:zlib';
 
 const SIG = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-const TYPES = { 1: 0, 3: 2 };
+const TYPES = { 1: 0, 3: 2, 4: 6 };
 
 function chunk(type, data) {
   const out = Buffer.alloc(12 + data.length);
@@ -89,7 +90,7 @@ export function decodePng(buf) {
   const width = hdr.readUInt32BE(0);
   const height = hdr.readUInt32BE(4);
   const bits = hdr[8];
-  const channels = hdr[9] === 2 ? 3 : 1;
+  const channels = { 2: 3, 6: 4 }[hdr[9]] ?? 1;
   const bpp = channels * (bits / 8);
   const raw = zlib.inflateSync(Buffer.concat(idat));
   return { width, height, channels, bits,
