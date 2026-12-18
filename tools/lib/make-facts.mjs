@@ -35,6 +35,30 @@ export function distinctFiles(sends) {
   return [...by.values()];
 }
 
+/** The groups of the distinct files (am-25): the files sharing an
+ * extension and the files sharing a folder (the path before the last
+ * `/`), each with its label and count, in order of first sight. */
+export function fileGroups(files) {
+  const by = new Map();
+  const add = (label, name) => by.set(label,
+    [...(by.get(label) ?? []), name]);
+  for (const { name } of files) {
+    const base = name.slice(name.lastIndexOf('/') + 1);
+    const dot = base.lastIndexOf('.');
+    if (dot > 0) add(`.${base.slice(dot + 1).toLowerCase()} files`, name);
+    if (name.includes('/')) add(`files in ${name.slice(0,
+      name.lastIndexOf('/'))}/`, name);
+  }
+  return [...by].map(([label, names]) => ({ label, count: names.length }));
+}
+
+/** One line naming each group and its count (am-25), or nothing. */
+function groupsText(files) {
+  const g = fileGroups(files);
+  return g.length === 0 ? '' : 'Groups of these files, each a count you '
+    + `may state: ${g.map((x) => `${x.count} ${x.label}`).join('; ')}. `;
+}
+
 /** The facts in words, for the agents' shared material. `files`: the
  * sends as the record holds them; the agents get the distinct files. */
 export function uploadFactsText(sends) {
@@ -50,6 +74,7 @@ export function uploadFactsText(sends) {
     + `line a distinct file): ${files.length} sent, ${ok} read, `
     + `${files.length - ok} could not be read. Each: ${files.map((f) =>
       `${f.name} (${f.read ? 'read' : 'NOT read'})`).join('; ')}.${again} `
+    + groupsText(files)
     + 'State a count of uploads, screens or files, or say that one was '
     + 'unread, only as this record has it.';
 }
@@ -64,7 +89,8 @@ export function producedFaults(m, order, v) {
   const sends = uploadsOf(order);
   const files = distinctFiles(sends);
   return [...m.marketingUploadFaults(text, files, sends.length, SENT,
-    files.length), ...metaFaults(text)];
+    files.length, fileGroups(files).map((g) => g.count)),
+  ...metaFaults(text)];
 }
 
 /** The faults of a client brief's own content when it is made or

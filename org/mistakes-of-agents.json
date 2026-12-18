@@ -503,6 +503,28 @@
     "file": "tools/spend-rule.test.mjs",
     "name": "am-24:"
    }
+  },
+  {
+   "id": "am-25",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The client uploaded 14 files, eight of them screenshots. The ",
+    "document said eight supplied screenshots, which is true, but the ",
+    "gate judged any count of screens against all 14 files and refused ",
+    "it twice. A count of one kind is now judged by the group it names."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "tools/lib/make-facts.mjs",
+    "tools/lib/concept-gates.mjs",
+    "tools/concept-gates.mjs"
+   ],
+   "test": {
+    "file": "tools/concept-gates.test.mjs",
+    "name": "am-25:"
+   }
   }
  ]
 }
