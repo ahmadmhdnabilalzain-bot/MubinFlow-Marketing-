@@ -1158,5 +1158,12 @@
    "tools/live-mark.test.mjs: 4qa: a live product without",
    "tools/live-mark.test.mjs: 4qa: the family file"
   ]
+ },
+ {
+  "id": "4qb",
+  "class": "fact",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "spending instruction for this order, nothing to gate"
  }
 ]

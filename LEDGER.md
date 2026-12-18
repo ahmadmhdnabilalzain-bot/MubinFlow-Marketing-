@@ -7497,3 +7497,6 @@ The owner's words are in
   coming-soon products show "Coming soon" (4is); a product not live
   never shows it. Status follows the order's record (signed brief
   plus amendments, 4py): the signed brief has Marketing not live yet.
+- **4qb** (2026-12-18) Owner: "No cap". The proof and real runs of
+  the mubinflow.ae order have no spending cap; spend is still metered
+  and reported, and a refused step still stops without a retry.
