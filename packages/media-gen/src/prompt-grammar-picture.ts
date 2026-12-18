@@ -11,12 +11,12 @@ import {
   type PictureSpec,
 } from "./prompt-types";
 
+/** Every picture is Nano Banana 3 (LEDGER 4pc). */
 const ROUTE: Record<PictureKind, string> = {
-  "photo": "gpt-image", "product": "gpt-image", "edit": "gpt-image",
-  "background": "gpt-image", "illustration": "nano-banana",
-  "character-sheet": "seedream",
-  "logo": "Recraft (not built here)",
-  "person": "Soul 2.0 (not built here)",
+  "photo": "nano-banana", "product": "nano-banana",
+  "edit": "nano-banana", "background": "nano-banana",
+  "illustration": "nano-banana", "character-sheet": "nano-banana",
+  "logo": "nano-banana", "person": "nano-banana",
 };
 
 function checks(d: PictureDialect, s: PictureSpec, w: Issue[],

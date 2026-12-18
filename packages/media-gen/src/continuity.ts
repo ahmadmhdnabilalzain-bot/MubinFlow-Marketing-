@@ -5,9 +5,9 @@
 import { z } from "zod";
 import { MarketingFileRef } from "@payroll/contract";
 
-/** A trained identity: a Higgsfield Element or a Soul ID. */
+/** A trained identity: a Higgsfield Element. */
 const Identity = z.strictObject({
-  kind: z.enum(["element", "soul-id"]),
+  kind: z.enum(["element"]),
   id: z.string().regex(/^[A-Za-z0-9_-]{4,80}$/),
 });
 

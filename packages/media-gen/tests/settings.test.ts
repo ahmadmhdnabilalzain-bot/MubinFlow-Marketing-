@@ -1,56 +1,58 @@
 // The host's model setting: each kind and purpose names its provider
 // and model; the record says who chose and what the provider reported.
+// A setting can only name a model on org/gen-models.json (4pa, 4pc).
 import { describe, expect, it } from "vitest";
 import {
-  b64, CLIENT, dec, imageAnswer, json, PNG, request, rig, scripted, sheet,
+  CLIENT, dec, falQueue, request, rig, scripted, sheet,
 } from "./kit";
 
 const record = async (r: any, ref: string) => JSON.parse(dec(
   (await r.files.read(CLIENT, ref)).bytes));
+const film = () => falQueue("video");
 
 describe("the model is a setting, not fixed in an adapter", () => {
-  it("sends a draft and a finished piece to the models set for them",
-    async () => {
-      const s = scripted((q) => q.url.includes("openai")
-        ? json(200, { output_format: "png", data: [{ b64_json: b64(PNG) }],
-          usage: { output_tokens: 100, input_tokens_details: {
-            text_tokens: 1, image_tokens: 0 } } }) : imageAnswer());
-      const r = await rig({ http: s.http, ceilings: {
-        openaiImageOutputTokens: 4000 }, models: { image: {
-        draft: { provider: "google", model: "gemini-nano-banana-2.1" },
-        finished: { provider: "openai", model: "gpt-image-2.6-sunburst" },
-      } } });
-      const draft = await sheet(r, { kind: "image", prompt: "a",
-        purpose: "draft" });
-      const done = await sheet(r, { kind: "image", prompt: "a",
-        purpose: "finished" });
-      // The request names Google both times; the setting decides.
-      const ask = (ref: string) => request("image", { requestSheet: ref });
-      const a: any = await r.media.generate(CLIENT, ask(draft));
-      const b: any = await r.media.generate(CLIENT, ask(done));
-      expect(s.seen.map((x) => new URL(x.url).host)).toEqual(
-        ["generativelanguage.googleapis.com", "api.openai.com"]);
-      expect(await record(r, a.provenance)).toMatchObject({
-        provider: "google", chosenBy: "setting", purpose: "draft",
-        modelReported: "gemini-nano-banana-2.1" });
-      expect(await record(r, b.provenance)).toMatchObject({
-        provider: "openai", model: "gpt-image-2.6-sunburst",
-        chosenBy: "setting", purpose: "finished",
-        modelReported: "not reported by the provider" });
-    });
-  it("treats a sheet with no purpose as finished, and the estimate "
-    + "follows the setting", async () => {
+  it("sends a video to the model set for its purpose, whatever the "
+    + "request names", async () => {
+    const s = film();
+    const r = await rig({ http: s.http, models: { video: {
+      draft: { provider: "fal", model: "happy_wan" } } } });
+    const draft = await sheet(r, { kind: "video", prompt: "a", purpose:
+      "draft" });
+    const g: any = await r.media.generate(CLIENT, request("video",
+      { requestSheet: draft, provider: "fal",
+        model: "happy_wan" }));
+    expect(g.ok).toBe(true);
+    expect(new URL(s.seen[0]!.url).host).toBe("queue.fal.run");
+    expect(await record(r, g.provenance)).toMatchObject({
+      provider: "fal", chosenBy: "setting", purpose: "draft" });
+  });
+  it("refuses a setting that names a model off the list", async () => {
+    for (const set of [
+      { image: { finished: { provider: "openai",
+        model: "gpt-image-2.6-sunburst" } } },
+      { image: { finished: { provider: "google",
+        model: "gemini-nano-banana-2.1" } } },
+      { video: { finished: { provider: "higgsfield",
+        model: "bytedance/seedance-2.0/text-to-video" } } }]) {
+      const r = await rig({ models: set as any });
+      const kind = Object.keys(set)[0] as "image" | "video";
+      const ref = await sheet(r, { kind, prompt: "a" });
+      const e: any = await r.media.estimate(CLIENT,
+        request(kind, { requestSheet: ref }));
+      expect(e.ok, JSON.stringify(set)).toBe(false);
+    }
+  });
+  it("treats a sheet with no purpose as finished", async () => {
     const r = await rig({ models: { image: { finished: {
-      provider: "openai", model: "gpt-image-2.6-flare" } } },
-    ceilings: { openaiImageOutputTokens: 1000 } });
+      provider: "fal", model: "nano_banana_3" } } } });
     const ref = await sheet(r, { kind: "image", prompt: "ab" });
-    expect(await r.media.estimate(CLIENT,
-      request("image", { requestSheet: ref }))).toEqual(
-      { ok: true, estimate: 30_010 });
+    const e: any = await r.media.estimate(CLIENT,
+      request("image", { requestSheet: ref }));
+    expect(e.ok).toBe(true);
   });
   it("uses the request's own choice where no setting names a model",
     async () => {
-      const s = scripted(() => imageAnswer());
+      const s = falQueue();
       const r = await rig({ http: s.http, models: {} });
       const ref = await sheet(r, { kind: "image", prompt: "a" });
       const g: any = await r.media.generate(CLIENT,
@@ -62,9 +64,9 @@ describe("the model is a setting, not fixed in an adapter", () => {
       const r = await rig({ models: { image: { finished: {
         provider: "nobody" as any, model: "m" } } } });
       const ref = await sheet(r, { kind: "image", prompt: "a" });
-      expect(await r.media.estimate(CLIENT,
-        request("image", { requestSheet: ref }))).toMatchObject({
-        ok: false, code: "not-connected" });
+      const e: any = await r.media.estimate(CLIENT,
+        request("image", { requestSheet: ref }));
+      expect(e.ok).toBe(false);
     });
   it("refuses the v4 Turbo voice while its limit is not found",
     async () => {

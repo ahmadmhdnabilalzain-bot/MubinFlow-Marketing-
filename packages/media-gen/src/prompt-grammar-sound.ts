@@ -1,5 +1,5 @@
 // How sound is written, shared by the dialects: marks for effects and
-// music (the Seedance guide's), or plain words after a label.
+// music (a maker guide's), or plain words after a label.
 import type { FilmSpec } from "./prompt-types";
 
 /** Ambience, <effects> and (music), after "Sound:". */

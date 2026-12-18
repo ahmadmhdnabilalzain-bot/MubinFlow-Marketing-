@@ -1,7 +1,9 @@
 // The dialects: only what differs between families. Stand-in specs.
+// Only the models of org/gen-models.json have one (LEDGER 4pa, 4pc).
 import { describe, expect, it } from "vitest";
 import { buildPrompt } from "../src/prompt-build";
 import { DIALECTS } from "../src/prompt-dialects";
+import { NO_WORDS, REALISM } from "../src/prompt-dialect-sheet-b";
 import type { FilmFamily, FilmSpec, PictureSpec } from "../src/prompt-types";
 import { codes, film, pic, shot } from "./prompt-kit";
 
@@ -16,113 +18,88 @@ const two = (family: FilmFamily, o: Partial<FilmSpec> = {}) => film({
       action: "breaks the crust with both thumbs" })], ...o });
 
 describe("every family has a dialect", () => {
-  it("names all ten", () => {
-    expect(Object.keys(DIALECTS).sort()).toEqual(["cinema-studio",
-      "gpt-image", "happy-wan", "kling", "minimax", "nano-banana",
-      "seedance", "seedream", "veo", "wan"]);
+  it("names the three models and no other", () => {
+    expect(Object.keys(DIALECTS).sort()).toEqual(["happy-wan", "muse",
+      "nano-banana"]);
   });
   it("refuses a family it has no dialect for", () => {
-    const r = buildPrompt({ ...film(), family: "toString" as never });
-    expect(r.ok).toBe(false);
+    for (const f of ["toString", "seedance", "kling", "veo", "wan"]) {
+      expect(buildPrompt({ ...film(), family: f as never }).ok).toBe(false);
+    }
   });
 });
 
-describe("film dialects", () => {
+describe("film dialects write sheet B", () => {
+  it("muse writes time windows, the guardrails and no on-screen words",
+    () => {
+      const r = ok(buildPrompt(two("muse")));
+      expect(r.prompt).toContain("Shot 1 [0-4 s] Medium shot.");
+      expect(r.prompt).toContain("Shot 2 [4-10 s] Close-up shot.");
+      expect(r.prompt).toContain(REALISM);
+      expect(r.prompt).toContain(NO_WORDS);
+      expect(r.fields).toMatchObject({ mode: "generate", duration: 10,
+        aspect_ratio: "9:16" });
+    });
   it("happy wan numbers shots in capitals and states hard cuts", () => {
     const r = ok(buildPrompt(two("happy-wan")));
-    expect(r.prompt).toContain("SHOT 1. Medium shot.");
-    expect(r.prompt).toContain("SHOT 2. Close-up shot.");
-    expect(r.prompt).toContain("Hard cuts, no transitions");
-    expect(r.fields.aspect_ratio).toBe("9:16");
+    expect(r.prompt).toContain("SHOT 1 [0-4 s] Medium shot.");
+    expect(r.prompt).toContain("SHOT 2 [4-10 s] Close-up shot.");
+    expect(r.prompt).toContain("Hard cuts between shots.");
+    expect(r.fields).toEqual({ aspect_ratio: "9:16", duration: 10,
+      generate_audio: true });
   });
-  it("happy wan takes 45 seconds and refuses 46", () => {
+  it("takes 30 seconds on muse and 45 on happy wan, no more", () => {
+    const one = [shot({ half: false })];
+    expect(buildPrompt(film({ family: "muse", seconds: 30,
+      shots: one })).ok).toBe(true);
+    expect(buildPrompt(film({ family: "muse", seconds: 31 })).ok)
+      .toBe(false);
+    expect(buildPrompt(film({ family: "muse", seconds: 3 })).ok)
+      .toBe(false);
     expect(buildPrompt(film({ family: "happy-wan", seconds: 45,
-      shots: [shot({ half: false })] })).ok).toBe(true);
-    expect(buildPrompt(film({ family: "happy-wan",
-      seconds: 46 })).ok).toBe(false);
-  });
-  it("cinema studio writes windows and keeps the light in a field", () => {
-    const r = ok(buildPrompt(two("cinema-studio")));
-    expect(r.prompt).toContain("Shot 1 (0 to 4 s): Medium shot.");
-    expect(r.prompt).toContain("Shot 2 (4 to 10 s): Close-up shot.");
-    expect(r.prompt).not.toContain("Light:");
-    expect(r.fields.light).toBe("window light");
-    expect(codes(r, "warnings")).toContain("controls-unset");
-  });
-  it("cinema studio names the opening frame and its mode", () => {
-    const r = ok(buildPrompt(film({ family: "cinema-studio",
-      mode: "references", seconds: 8, refs: [
-        { tag: "@Image 1", kind: "image", role: "first-frame",
-          use: "" }] })));
-    expect(r.prompt).toContain("Opening frame: as in @Image 1.");
-    expect(r.fields.mode).toBe("omni_reference");
-  });
-  it("minimax writes one shot and a style line in the maker's form", () => {
-    const r = ok(buildPrompt(film({ family: "minimax", seconds: 8,
-      style: "cream paper, charcoal line, nothing is rendered in 3D" })));
-    expect(r.prompt).toContain("Medium shot.");
-    expect(r.prompt).toContain("Style: cream paper");
-    expect(r.prompt).toContain("The lighting stays constant.");
-    expect(codes(r, "warnings")).not.toContain("fault-material");
-  });
-  it("minimax warns of a flat look with no material rule", () => {
-    const r = ok(buildPrompt(film({ family: "minimax", seconds: 8,
-      style: "paper cut-out" })));
-    expect(codes(r, "warnings")).toContain("fault-material");
-  });
-  it("minimax takes 15 seconds and no more", () => {
-    expect(buildPrompt(film({ family: "minimax", seconds: 16 })).ok)
+      shots: one })).ok).toBe(true);
+    expect(buildPrompt(film({ family: "happy-wan", seconds: 46 })).ok)
       .toBe(false);
   });
-  it("splits time evenly and says so when shots carry no seconds", () => {
-    const r = ok(buildPrompt(film({ family: "cinema-studio",
-      seconds: 10, shots: [shot(), shot({ half: true })] })));
-    expect(r.prompt).toContain("Shot 2 (5 to 10 s)");
-    expect(codes(r, "warnings")).toContain("windows-even");
+  it("warns of dialogue faster than about 2.5 words a second", () => {
+    const r = ok(buildPrompt(film({ family: "muse", seconds: 4,
+      shots: [shot({ seconds: 4, lines: [{ speaker: "Baker",
+        text: "one two three four five six seven eight nine ten eleven"
+      }] })] })));
+    expect(codes(r, "warnings")).toContain("fault-speech-rate");
   });
-  it("seedance writes no windows and no windows warning", () => {
-    const r = ok(buildPrompt(film({ seconds: 10,
-      shots: [shot(), shot({ half: true })] })));
-    expect(codes(r, "warnings")).not.toContain("windows-even");
-    expect(r.prompt).not.toMatch(/\d to \d s/);
-  });
-  it("kling warns when a person is still while the camera moves", () => {
-    const r = ok(buildPrompt(film({ family: "kling" })));
-    expect(codes(r, "warnings")).toContain("fault-warp");
-  });
-  it("wan and happy wan warn of particles and many limbs", () => {
-    const a = ok(buildPrompt(film({ family: "wan", shots: [shot({
+  it("warns of particles and many limbs", () => {
+    const a = ok(buildPrompt(film({ family: "muse", shots: [shot({
       subject: "an octopus", action: "crosses the sand" })] })));
     expect(codes(a, "warnings")).toContain("fault-limbs");
     const h = ok(buildPrompt(film({ family: "happy-wan", shots: [shot({
       action: "pours water over the stone" })] })));
     expect(codes(h, "warnings")).toContain("fault-particles");
   });
-  it("marks the families with no maker guide as unverified", () => {
-    for (const f of ["happy-wan", "cinema-studio"] as FilmFamily[]) {
+  it("marks both as unverified: no maker guide was read", () => {
+    for (const f of ["happy-wan", "muse"] as FilmFamily[]) {
       const r = ok(buildPrompt(film({ family: f, seconds: 8 })));
       expect(codes(r, "warnings")).toContain("family-unverified");
     }
-    expect(codes(ok(buildPrompt(film())), "warnings"))
-      .not.toContain("family-unverified");
   });
 });
 
-describe("picture dialects arrange the same parts", () => {
+describe("the one picture dialect", () => {
   const build = (o: Partial<PictureSpec>) => ok(buildPrompt(pic(o)));
-  it("holds the clean zone and the kept parts in each family", () => {
+  it("holds the clean zone and the kept parts", () => {
     const g = build({}).prompt;
-    const n = build({ family: "nano-banana", kind: "illustration" })
-      .prompt;
-    const s = build({ family: "seedream", kind: "edit",
-      change: "the lid is gold" }).prompt;
     expect(g).toContain("The top third is plain warm cream");
-    expect(n).toContain("The top third is plain warm cream");
-    expect(s).toContain("Keep: the tin's shape");
+    expect(g).toContain("tin");
   });
-  it("sets a transparent background as a field on nano banana", () => {
-    const r = build({ family: "nano-banana", kind: "illustration",
-      background: "transparent" });
+  it("sets a transparent background as a field", () => {
+    const r = build({ kind: "illustration", background: "transparent" });
     expect(r.fields.background).toBe("transparent");
+  });
+  it("takes every picture kind, all on Nano Banana 3", () => {
+    for (const kind of DIALECTS["nano-banana"].kind === "picture"
+      ? DIALECTS["nano-banana"].kinds : []) {
+      expect(build({ kind, ...(kind === "edit"
+        ? { change: "the lid is gold" } : {}) }).ok).toBe(true);
+    }
   });
 });

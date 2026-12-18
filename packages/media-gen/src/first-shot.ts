@@ -12,6 +12,7 @@ import {
   briefGuard, clearanceGuard, clientWorkGuard, gateGuard, gateIsOpen,
   type ClearanceFile,
 } from "./route-guard";
+import { whyNotAllowed } from "./gen-models";
 import { lockGate } from "./lock-gate";
 import type { Registry } from "./lock-registry";
 import type { ShotIn } from "./film-plan";
@@ -64,6 +65,10 @@ string[] {
     briefGuard(d.brief?.(client, s))]) {
     if (g && !g.ok) out.push(g.message);
   }
+  const gen = s.kind === "picture" ? "picture"
+    : s.kind.startsWith("film-") ? "video" : null;
+  const off = gen ? whyNotAllowed(gen, s.model) : null;
+  if (off) out.push(off);
   if (s.kind !== "voice") {
     for (const i of lintPrompt(s.prompt).refusals) {
       out.push(`a prompt without ${i.code}: ${i.message}`);

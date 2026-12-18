@@ -8,7 +8,7 @@ function kit(): ContinuitySheet {
   const c = emptyContinuity();
   c.characters.push({ id: "noor", name: "Noor (AI character)",
     references: ["refs/noor-front.png", "refs/noor-side.png"],
-    identity: { kind: "soul-id", id: "soul_1234" } });
+    identity: { kind: "element", id: "elem_1234" } });
   c.products.push({ id: "jar", name: "Date jar",
     references: ["refs/jar-front.png"] });
   c.places.push({ id: "shop", name: "Shop", references: ["refs/shop.png"] });
@@ -44,7 +44,7 @@ describe("planning a film", () => {
     expect(s.references.map((x) => x.file)).toEqual(["refs/noor-front.png",
       "refs/noor-side.png", "refs/jar-front.png", "refs/shop.png",
       "refs/light.png"]);
-    expect(s.identities).toEqual([{ kind: "soul-id", id: "soul_1234" }]);
+    expect(s.identities).toEqual([{ kind: "element", id: "elem_1234" }]);
     expect(s.looks).toHaveLength(4);
   });
   it("refuses a character or product with no reference", () => {

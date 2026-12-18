@@ -923,9 +923,15 @@
   {
     "id": "4pa",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: video only from Muse Video 2.0 and Happy Wan (4pa)"
+    "grade": "enforced",
+    "evidence": [
+      "org/gen-models.json",
+      "tools/gen-models.test.mjs",
+      "packages/media-gen/tests/gen-models.test.ts",
+      "packages/media-gen/tests/video-routing.test.ts",
+      "packages/spec-cost/tests/spec-cost.test.ts"
+    ],
+    "fix": "Proved: allow-list at every picking site; routing rule 5"
   },
   {
     "id": "4pb",
@@ -937,9 +943,14 @@
   {
     "id": "4pc",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: pictures only by Nano Banana 3; others removed (4pc)"
+    "grade": "enforced",
+    "evidence": [
+      "org/gen-models.json",
+      "tools/gen-models.test.mjs",
+      "packages/media-gen/tests/gen-models.test.ts",
+      "packages/media-gen/tests/first-shot.test.ts"
+    ],
+    "fix": "Proved: other models removed; the scan fails on a removed id"
   },
   {
     "id": "4pd",
@@ -1030,5 +1041,14 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: mubinflow.ae run uncapped; no walkthrough films"
+  },
+  {
+    "id": "4pn",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "only an owner-lifted order in allow passes the hold"
   }
 ]

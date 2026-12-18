@@ -25,18 +25,21 @@ export type {
 export type { MadeRecord } from "./provenance";
 export type { PriceTable, PriceRow } from "./prices";
 export { priceOf } from "./prices";
-export { GOOGLE_PRICES } from "./prices-google";
-export { OPENAI_PRICES } from "./prices-openai";
-export { FAL_PRICES } from "./prices-fal";
-export { HIGGSFIELD_PRICES } from "./prices-higgsfield";
+export { genModelIds, genModelOf, whyNotAllowed } from "./gen-models";
+export { VIDEO_RULE, chooseShotModels, chooseVideo } from "./video-routing";
+export type { VideoChoice, VideoNeed } from "./video-routing";
+export { FAL_PRICES, FAL_IMAGE_TOKENS } from "./prices-fal";
 export {
-  HF_LISTED, HF_MODELS, HF_NOT_SERVED, hfModel,
-} from "./hf-catalogue";
-export { HF_ROUTES, chooseHiggsfield, chooseShotModels }
-  from "./hf-routing";
-export type {
-  HfJob, HfKind, HfListed, HfModel, HfRouteRow,
-} from "./hf-types";
+  FAL_ENDPOINTS, FAL_READ_ON, falEndpoint, falFunctions, falParamCount,
+  validateFal,
+} from "./fal-ops";
+export { falCost } from "./fal-cost";
+export type { CostFacts } from "./fal-cost";
+export { falAdapter, falSpec } from "./adapter-fal";
+export { planFal } from "./fal-plan";
+export { planFalOp, runFalOp } from "./fal-run";
+export type { FalOp } from "./fal-run";
+export { pickNb3Size } from "./fal-sizes";
 export { ELEVEN_PRICES } from "./prices-eleven";
 export type { CallContext } from "./types";
 export { ELEVEN_MORE_PRICES } from "./eleven-prices";
@@ -114,7 +117,6 @@ export { routeGuard, withinCap } from "./route-guard";
 export { elevenTools } from "./route-eleven";
 export type { DubJob, RecordingRef } from "./route-eleven";
 export { RUNPOD_STUDIO_PRICES } from "./prices-runpod-studio";
-export { runpodStudio, studioInput } from "./runpod-studio";
 export { filmSite, type FilmAsk, type FilmAnswer, type FilmDeps }
   from "./runpod-studio-film";
 export { matteTools } from "./route-matte";
@@ -184,8 +186,6 @@ async function make(o: GeneratingMediaOptions, client: string,
     ...(relay === undefined ? {} : { relay }),
     filmDelivery: o.filmDelivery ?? "inline", sleep: o.sleep ?? sleepReal,
     ceilings: o.ceilings ?? {},
-    ...(o.runpodStudioEndpoint === undefined ? {}
-      : { runpodStudioEndpoint: o.runpodStudioEndpoint }),
     ...(o.keepSeconds === undefined ? {} : { keepSeconds: o.keepSeconds }),
     references: refs.references }, r, p.sheet);
   if (!out.ok && out.code === "not-connected") {
@@ -289,61 +289,14 @@ export type {
 export { jobGuard, readStatus, settleJob, submitOnce } from "./job-join";
 export type { JobGuard, QueueJoin } from "./job-join";
 export { deliveredOf } from "./job-retain";
-export {
-  estimateHfTool, hfToolBody, runHfTool,
-} from "./hf-tool-common";
-export type { HfTool } from "./hf-tool-common";
-export {
-  GENJUTSU_MOTION, GENJUTSU_RESTYLE, GENJUTSU_SWAP, listRestylePresets,
-} from "./hf-tool-genjutsu";
-export {
-  HF_CONNECTOR_ONLY, HF_TOOLS, isConnectorOnly,
-} from "./hf-tool-index";
-export { planHappyWan, happyWanInput } from "./hf-happy-wan";
-export type { HappyWanInput, HappyWanRequest, HappyWanResult }
-  from "./hf-happy-wan";
-export { BYTEPLUS_PRICES, BYTEPLUS } from "./prices-byteplus";
-export { estimateSeedream, makeSeedream, SeedreamInput }
-  from "./byteplus-image";
-export type { SeedreamRequest } from "./byteplus-image";
-export { estimateSeedance, makeSeedance, SeedanceInput }
-  from "./byteplus-film";
-export type { SeedanceRequest } from "./byteplus-film";
-export { openByteplusKey } from "./byteplus-common";
-export type { ByteplusCall } from "./byteplus-common";
 export { SYNC_PRICES, syncPriceOf } from "./prices-sync";
 export type { SyncPriceTable } from "./prices-sync";
-export { byteplusSeedance, byteplusSeedream } from "./adapter-byteplus";
 export { syncLipsyncAdapter, SyncJob } from "./adapter-sync";
-export { openaiCurrent } from "./adapter-openai-current";
 export { defaultSlotName } from "./keys";
 export { syncEstimate, syncQuote } from "./sync-cost";
 export { syncCreate, syncLipsync, syncPoll } from "./sync-call";
 export { openSyncKey } from "./sync-key";
 export { SyncRequest, syncModelOf } from "./sync-request";
-export {
-  currentEstimate, readCurrent, runCurrent,
-} from "./openai-current-run";
-export type { CurrentEnv } from "./openai-current-run";
-export { CurrentInput, currentRefusal } from "./openai-current-spec";
-export { currentBody } from "./openai-current-body";
-export { OPENAI_GAPS } from "./openai-current-gaps";
-export {
-  googleNanoBanana3, nb3Body, nb3Estimate, nb3Refusal, NB3_MODEL,
-  pickNb3Size,
-} from "./google-current-image";
-export type {
-  Nb3Made, Nb3Options, Thinking as Nb3Thinking,
-} from "./google-current-image";
-export { nb3Images } from "./google-current-out";
-export type { Nb3Image } from "./google-current-out";
-export { nb3Outputs } from "./google-current-rules";
-export type { Nb3Task } from "./google-current-rules";
-export { VEO_FACTS, veoRefusal } from "./google-current-veo";
-export type { VeoAsk, VeoFacts, VeoId } from "./google-current-veo";
-export {
-  GOOGLE_CURRENT_PRICES, NB3_IMAGE_TOKENS,
-} from "./prices-google-current";
 export {
   CLIP_MAX_SAMPLES, LIMITS as TAKE_LIMITS, TRUE_PEAK_MAX_DBTP, WER_MAX,
   checkTake, wordErrorRate,

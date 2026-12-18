@@ -8,8 +8,8 @@ import {
   CLIENT, json, MP4, request, rig, scripted, sheet, sha,
 } from "./kit";
 
-const M = "bytedance/seedance-2.0/text-to-video";
-const Q = "https://queue.fal.run/bytedance/seedance-2.0";
+const M = "happy_wan";
+const Q = "https://queue.fal.run/requests-base";
 const FILE = "https://v3b.fal.media/files/b/x/video.mp4";
 const SECRET = "whsec_" + Buffer.from("join-secret-not-real")
   .toString("base64");

@@ -2710,20 +2710,20 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"ec92a56d1e",
+   "hash":"f18af9cbca",
    "tags":[
-   "plan","file","make","sound","model","needs","picture","page"
+   "plan","file","make","picture","sound","model","needs","page"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [11,2,"The rule"],
    [23,2,"Choose the route"],
    [46,2,"Pictures, loops and textures: mediamake"],
-   [100,2,"Modelled 3D: Blender starter and mediarender"],
-   [120,2,"Sound"],
-   [135,2,"Bring each file into the site: siteworkspace act import"],
-   [159,2,"Check list before the art counts"],
-   [170,2,"Failure it prevents"],
-   [179,2,"Phone version"]
+   [97,2,"Modelled 3D: Blender starter and mediarender"],
+   [117,2,"Sound"],
+   [132,2,"Bring each file into the site: siteworkspace act import"],
+   [156,2,"Check list before the art counts"],
+   [167,2,"Failure it prevents"],
+   [176,2,"Phone version"]
   ]},
   {"file":
    "cap-a11y.md",
@@ -3161,23 +3161,22 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"5c4f1b633d",
+   "hash":"ba92195b0d",
    "tags":[
-   "picture","plan","need","renders","shots","site","blender","make"
+   "picture","plan","renders","shots","site","blender","need","assets"
   ],"sections":[
    [1,1,"GPU studio: generated photography and Blender renders"],
-   [16,2,"Technique"],
-   [24,2,"Choose the tool"],
-   [43,2,"Generated photography with mediamake"],
-   [76,3,"Prompt rules for GPT Image 2.6 site pictures"],
-   [92,3,"Prompt rules for the fallback, Z-Image, photoreal pictu…"],
-   [118,2,"Blender with mediarender"],
-   [135,2,"Where outputs go in a build"],
-   [147,2,"Budget"],
-   [164,2,"Licence notes"],
-   [176,2,"Failure it prevents"],
-   [184,2,"Phone version"],
-   [190,2,"Sources"]
+   [15,2,"Technique"],
+   [23,2,"Choose the tool"],
+   [42,2,"Generated photography with mediamake"],
+   [68,3,"Prompt rules for Nano Banana 3 site pictures"],
+   [84,2,"Blender with mediarender"],
+   [101,2,"Where outputs go in a build"],
+   [113,2,"Budget"],
+   [130,2,"Licence notes"],
+   [141,2,"Failure it prevents"],
+   [149,2,"Phone version"],
+   [155,2,"Sources"]
   ]},
   {"file":
    "index.md",

@@ -505,20 +505,20 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"9829172c06",
+   "hash":"6ceee68de6",
    "tags":[
    "price","line","sheet","cost","package","total","rate","film"
   ],"sections":[
    [1,1,"Method and formula"],
    [10,2,"The six steps"],
    [30,2,"Two owner rules on every line (LEDGER 4db, 4dc)"],
-   [41,2,"One piece, every platform (LEDGER 4df)"],
-   [46,2,"Formula"],
-   [67,2,"What the formula never does"],
-   [78,2,"When the standard move is wrong"],
-   [90,2,"Other ways in"],
-   [99,2,"Check first when a sheet looks wrong"],
-   [107,2,"Choosing"]
+   [42,2,"One piece, every platform (LEDGER 4df)"],
+   [47,2,"Formula"],
+   [68,2,"What the formula never does"],
+   [79,2,"When the standard move is wrong"],
+   [91,2,"Other ways in"],
+   [100,2,"Check first when a sheet looks wrong"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",
@@ -591,30 +591,30 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"13bf2f5271",
+   "hash":"00f1b68a38",
    "tags":[
    "read","rate","page","second","monthly","priced","credits","price"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [34,2,"Seedance 2.5: BytePlus ModelArk (official route), verif…"],
-   [50,2,"Costing rates: dearest model of each kind (owner, LEDGE…"],
-   [61,2,"Higgsfield film: Seedance 2.5 (API), reference"],
-   [90,2,"Higgsfield pictures: GPT Image 2.6"],
-   [110,2,"Gemini (Google AI Studio, paid tier)"],
-   [121,2,"ElevenLabs (API)"],
-   [135,2,"Search visibility data fees, read 2026-12-14"],
-   [149,2,"Rivals' films read once"],
-   [154,2,"ScrapeCreators (called directly)"],
-   [161,2,"RunPod GPU time (Blender and other renders)"],
-   [170,2,"Cloudflare relays and hosting"],
-   [178,2,"Google APIs"],
-   [189,2,"Scheduling API (posting a client's content)"],
-   [204,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [242,2,"Lines with no rate read"],
-   [252,2,"Choosing"],
-   [266,2,"Higgsfield tiers: attempts, 2026-12-14"],
-   [273,2,"Readings of 2026-12-14"]
+   [50,2,"Costing rates: dearer allowed model of each kind (LEDGE…"],
+   [60,2,"Higgsfield film: Seedance 2.5 (API), reference"],
+   [89,2,"Higgsfield pictures: GPT Image 2.6"],
+   [109,2,"Gemini (Google AI Studio, paid tier)"],
+   [120,2,"ElevenLabs (API)"],
+   [134,2,"Search visibility data fees, read 2026-12-14"],
+   [148,2,"Rivals' films read once"],
+   [153,2,"ScrapeCreators (called directly)"],
+   [160,2,"RunPod GPU time (Blender and other renders)"],
+   [169,2,"Cloudflare relays and hosting"],
+   [177,2,"Google APIs"],
+   [188,2,"Scheduling API (posting a client's content)"],
+   [203,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [241,2,"Lines with no rate read"],
+   [251,2,"Choosing"],
+   [265,2,"Higgsfield tiers: attempts, 2026-12-14"],
+   [272,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"24436b9fa2",
+   "hash":"952546bdfa",
    "tags":[
    "costing","price","generation","rate","card","planned","margin","reel"
   ],"sections":[

@@ -218,7 +218,7 @@ describe("the first-shot gate carries the host's rules, locks, best route",
     const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
     const spec = (o: object = {}) => ({ piece: "p1", asset: "a1",
       agent: "generation-specialist", service: "logo", kind: "picture",
-      provider: "google", model: "gemini-nano-banana-2.1",
+      provider: "fal", model: "nano_banana_3",
       prompt: "A loaf on a wooden table, warm side light",
       size: "1080x1080", references: [] as string[],
       confirmed: [...ALL], ...o }) as never;
@@ -232,26 +232,31 @@ describe("the first-shot gate carries the host's rules, locks, best route",
     it("refuses a rule break from the rule table", async () => {
       const h = await host(await freshDb(), { shotDeps: GO });
       const a: any = await h.vendors.firstShot.admit(CLIENT, spec({
-        kind: "film-from-words", provider: "fal", model: "Seedance 2.5",
+        kind: "film-from-words", provider: "fal", model: "happy_wan",
         references: ["ref-1"], size: "720p 8s" }));
       expect(a.ok).toBe(false);
       expect(said(a)).toMatch(/rule images-count/);
       await h.close();
     });
-    it("refuses a route that is not the best for its kind (4db)",
-      async () => {
-        const h = await host(await freshDb(), { shotDeps: GO });
-        const a: any = await h.vendors.firstShot.admit(CLIENT, spec({
-          kind: "film-from-words", provider: "higgsfield",
-          model: "bytedance/seedance-2.5/text-to-video" }));
-        expect(a.ok).toBe(false);
-        expect(said(a)).toMatch(/best route for a film-from-words/);
-        const best: any = await h.vendors.firstShot.admit(CLIENT, spec({
-          kind: "film-from-words", provider: "higgsfield",
-          model: "alibaba/wan-3.0/text-to-video" }));
-        expect(best.ok).toBe(true);
-        await h.close();
-      });
+    it("refuses a model off the allow-list and a picture that is not "
+      + "the best route (4pa, 4pc, 4db)", async () => {
+      const h = await host(await freshDb(), { shotDeps: GO });
+      const film: any = await h.vendors.firstShot.admit(CLIENT, spec({
+        kind: "film-from-words", provider: "fal",
+        model: "bytedance/seedance-2.5/text-to-video" }));
+      expect(film.ok).toBe(false);
+      expect(said(film)).toMatch(/not an allowed video model/);
+      const pic: any = await h.vendors.firstShot.admit(CLIENT, spec({
+        model: "gemini-nano-banana-2.1" }));
+      expect(pic.ok).toBe(false);
+      expect(said(pic)).toMatch(/not an allowed picture model/);
+      expect(said(pic)).toMatch(/best route for a picture/);
+      const best: any = await h.vendors.firstShot.admit(CLIENT, spec({
+        kind: "film-from-words", provider: "fal",
+        model: "muse_video_2_0" }));
+      expect(best.ok).toBe(true);
+      await h.close();
+    });
     it("refuses an asset that is not locked, from the stored registry",
       async () => {
         const h = await host(await freshDb(), { shotDeps: GO });
@@ -292,8 +297,8 @@ describe("the host's gate by default (4fj, 4bt)", () => {
       const h = await host(await freshDb());
       const spec = {
         piece: "p1", asset: "a1", agent: "generation-specialist",
-        service: "logo", kind: "picture", provider: "google",
-        model: "gemini-nano-banana-2.1", prompt: "A loaf on a table",
+        service: "logo", kind: "picture", provider: "fal",
+        model: "nano_banana_3", prompt: "A loaf on a table",
         size: "1080x1080", references: [],
         confirmed: ["brief", "colours", "words", "sizes", "rights"] };
       const a: any = await h.vendors.firstShot.admit(CLIENT,

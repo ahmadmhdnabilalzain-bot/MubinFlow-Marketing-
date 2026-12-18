@@ -141,22 +141,15 @@ copy, art direction).
 
 ## Reference sites
 
-16 references are judged beside a story. Their notes: [reference
+9 references are judged beside a story. Their notes: [reference
 notes](reference-notes.md). Every one is studied, never a favourite few.
 
 - feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
 - vaynermedia
 - wearesocial
 - jellyfish
-- monks
-- whalar
 - viralnation
 - ignitesocialmedia
-- ogilvy
 - edelman
 - gpt-astra-intro
 - solace-agent-mesh

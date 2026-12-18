@@ -12,37 +12,37 @@ import {
 } from "../../marketing/src/marketing/ports/capability";
 import { createGeneratingMedia } from "../src";
 import {
-  CLIENT, imageAnswer, openGate, request, scripted, sheet, sha, dec,
+  CLIENT, falQueue, openGate, request, scripted, sheet, sha, dec,
 } from "./kit";
 
 const STEP = "shot-1-gen";
 
 async function wired(http: any) {
   const m = await meterRig();
-  const minted: any = marketingMintCapabilities({}, ["media-google"]);
+  const minted: any = marketingMintCapabilities({}, ["media-fal"]);
   const key: any = await m.host.ports.secrets.seal("operator",
-    { purpose: "media-google", value: crypto.randomUUID() });
+    { purpose: "media-fal", value: crypto.randomUUID() });
   const media = createGeneratingMedia({ firstShot: openGate(),
     inner: m.host.ports.media, files: m.host.ports.files,
     clock: m.host.ports.clock, http, sleep: async () => {},
     keys: { secrets: m.host.ports.secrets, cap: minted.capabilities.adapter,
-      holder: "operator", slots: { google: { name: "media-google-key",
+      holder: "operator", slots: { fal: { name: "media-fal-key",
         ref: key.ref }, elevenlabs: { name: "media-elevenlabs-key" } } } });
   await addPiece(m, 1, { estimate: 100_000, steps: [{ id: STEP,
-    kind: "generate", estimate: 100_000, provider: "google" }] });
+    kind: "generate", estimate: 100_000, provider: "fal" }] });
   return { m, media };
 }
 
 const jobFor = (n: number, ref: string, estimate: number) => ({
   id: uid(n), step: "generate", component: "shot-1", kind: "image",
-  provider: "google", model: "gemini-nano-banana-2.1", requestSheet: ref,
+  provider: "fal", model: "nano_banana_3", requestSheet: ref,
   asked: { width: 1024, height: 1024, format: "png" },
   rightSize: { width: 2048, height: 2048, format: "png" }, estimate,
   createdAt: "2026-12-06T09:30:00Z" });
 
 describe("an agent's paid picture, start to record", () => {
   it("runs estimate, rules, call, file, cost and record", async () => {
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const { m, media } = await wired(s.http);
     const ref = await sheet({ files: m.host.ports.files } as any,
       { kind: "image", prompt: "a loaf on a wooden table" });
@@ -50,7 +50,7 @@ describe("an agent's paid picture, start to record", () => {
       stepId: STEP });
     // 1. The estimate, from the table.
     const est: any = await media.estimate(CLIENT, ask);
-    expect(est).toEqual({ ok: true, estimate: 48_636 });
+    expect(est).toEqual({ ok: true, estimate: 57_181 });
     // 2. The engine's rules, and the job written in one go.
     const may: any = await m.meter.mayAttempt({ client: CLIENT,
       piece: uid(1), step: STEP, callEstimate: est.estimate });
@@ -62,21 +62,22 @@ describe("an agent's paid picture, start to record", () => {
     // 3. The call, once; 4. the stored file and its record.
     const gen: any = await media.generate(CLIENT, ask);
     expect(gen.ok).toBe(true);
-    expect(s.seen).toHaveLength(1);
+    // one submit; the status, the result and the file are reads.
+    expect(s.seen.filter((x) => x.method === "POST")).toHaveLength(1);
     const file: any = await m.host.ports.files.read(CLIENT, gen.result);
     expect(sha(file.bytes)).toBe(gen.hash);
     const made = JSON.parse(dec((await m.host.ports.files.read(CLIENT,
       gen.provenance) as any).bytes));
-    expect(made).toMatchObject({ made: true, provider: "google",
-      model: "gemini-nano-banana-2.1", requestSheetHash: sha(
+    expect(made).toMatchObject({ made: true, provider: "fal",
+      model: "nano_banana_3", requestSheetHash: sha(
         dec((await m.host.ports.files.read(CLIENT, ref) as any).bytes)) });
     // 5. The actual cost into the meter, once for the job.
     const cost: any = await m.meter.recordCost({ client: CLIENT,
-      source: { type: "job", id: job.id }, provider: "google",
+      source: { type: "job", id: job.id }, provider: "fal",
       cost: gen.actualCost, piece: uid(1) });
     expect(cost).toMatchObject({ ok: true, already: false });
     const again: any = await m.meter.recordCost({ client: CLIENT,
-      source: { type: "job", id: job.id }, provider: "google",
+      source: { type: "job", id: job.id }, provider: "fal",
       cost: gen.actualCost, piece: uid(1) });
     expect(again).toMatchObject({ ok: true, already: true });
     // 6. The job record, settled by the caller from what came back.
@@ -92,7 +93,7 @@ describe("an agent's paid picture, start to record", () => {
       actualCost: gen.actualCost, result: gen.result, attempt: 1 });
   });
   it("is stopped by the rules before any money moves", async () => {
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const { m, media } = await wired(s.http);
     const ref = await sheet({ files: m.host.ports.files } as any,
       { kind: "image", prompt: "a loaf" });
@@ -104,16 +105,16 @@ describe("an agent's paid picture, start to record", () => {
     // that obeys the meter never reaches `generate`.
     for (const n of [10, 11]) {
       const r: any = await m.meter.startAttempt({ client: CLIENT,
-        piece: uid(1), step: STEP, job: jobFor(n, ref, 48_636) });
+        piece: uid(1), step: STEP, job: jobFor(n, ref, 57_181) });
       expect(r.ok).toBe(true);
       const cur: any = await m.host.ports.store.get(CLIENT, "media-job",
         uid(n));
       await m.host.ports.store.replace(CLIENT, "media-job",
         { ...cur.record, state: "rejected", result: ref,
-          actualCost: 48_636 }, cur.version);
+          actualCost: 57_181 }, cur.version);
     }
     const third: any = await m.meter.mayAttempt({ client: CLIENT,
-      piece: uid(1), step: STEP, callEstimate: 48_636 });
+      piece: uid(1), step: STEP, callEstimate: 57_181 });
     expect(third).toMatchObject({ ok: false, code: "third-attempt" });
     expect(s.seen).toHaveLength(0);
   });
