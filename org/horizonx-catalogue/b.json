@@ -4102,10 +4102,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -5539,10 +5539,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -5623,10 +5623,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -6523,9 +6523,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the fireEscape builder, ",
-    "glb, fbx and blend each. modular-fire-escape judged void, ",
-    "the rival picture hides the object: ours 3.67 against 2.0; ",
-    "next: the summary scores: raise every point."
+    "glb, fbx and blend each. modular-fire-escape not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.67; next: the summary scores: raise ",
+    "every point."
    ],
    "unit": "3d-prop-library"
   }
@@ -16589,10 +16590,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -16831,9 +16832,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the tank builder, glb, ",
-    "fbx and blend each. oxygen-tank judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. oxygen-tank not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -16914,10 +16916,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the tree builder, glb, ",
-    "fbx and blend each. pachira-aquatica-01 judged void, the ",
-    "rival picture hides the object: ours 2.33 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. pachira-aquatica-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -17571,9 +17573,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -17651,9 +17654,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the sofa builder, glb, ",
-    "fbx and blend each. painted-wooden-sofa judged void, the ",
-    "rival picture hides the object: ours 4.67 against 6.0; ",
-    "next: more distinctive forms."
+    "fbx and blend each. painted-wooden-sofa not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -17816,10 +17819,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -18201,9 +18204,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the flashlight builder, ",
-    "glb, fbx and blend each. pastic-torch-6v judged void, the ",
-    "rival picture hides the object: ours 3 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. pastic-torch-6v not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -20147,9 +20151,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the spade builder, glb, ",
-    "fbx and blend each. picke-dirty-01 judged void, the rival ",
-    "picture hides the object: ours 3 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. picke-dirty-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -20230,9 +20235,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the roots builder, glb, ",
-    "fbx and blend each. pine-roots judged void, the rival ",
-    "picture hides the object: ours 3 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pine-roots not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -20313,9 +20319,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the pine builder, glb, ",
-    "fbx and blend each. pine-sapling-medium judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.0; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. pine-sapling-medium not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -20396,9 +20403,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the pine builder, glb, ",
-    "fbx and blend each. pine-sapling-medium judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.0; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. pine-sapling-medium not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -20482,9 +20490,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the pine builder, glb, ",
-    "fbx and blend each. pine-sapling-medium judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.0; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. pine-sapling-medium not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -20565,9 +20574,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the pine builder, glb, ",
-    "fbx and blend each. pine-sapling-medium judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.0; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. pine-sapling-medium not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -20710,9 +20720,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the wrench builder, glb, ",
-    "fbx and blend each. pipe-wrench judged void, the rival ",
-    "picture hides the object: ours 2.33 against 7.0; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. pipe-wrench not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -20930,9 +20941,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the planter builder, glb, ",
-    "fbx and blend each. planter-box-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. planter-box-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21013,9 +21025,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the planter builder, glb, ",
-    "fbx and blend each. planter-box-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. planter-box-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21096,9 +21109,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the planter builder, glb, ",
-    "fbx and blend each. planter-box-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. planter-box-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21345,9 +21359,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the broom builder, glb, ",
-    "fbx and blend each. plastic-broom judged void, the rival ",
-    "picture hides the object: ours 4.33 against 2.7; next: the ",
-    "summary scores: raise every point."
+    "fbx and blend each. plastic-broom not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: the summary scores: raise every point."
    ],
    "unit": "3d-prop-library"
   }
@@ -21428,10 +21442,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the crateMoulded builder, ",
-    "glb, fbx and blend each. plastic-container judged void, ",
-    "the rival picture hides the object: ours 3.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. plastic-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21512,10 +21526,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the crateMoulded builder, ",
-    "glb, fbx and blend each. plastic-container judged void, ",
-    "the rival picture hides the object: ours 3.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. plastic-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21596,10 +21610,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the crateMoulded builder, ",
-    "glb, fbx and blend each. plastic-container judged void, ",
-    "the rival picture hides the object: ours 3.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. plastic-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -21680,10 +21694,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the crateMoulded builder, ",
-    "glb, fbx and blend each. plastic-container judged void, ",
-    "the rival picture hides the object: ours 3.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. plastic-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -22090,9 +22104,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the pliers builder, glb, ",
-    "fbx and blend each. pliers judged void, the rival picture ",
-    "hides the object: ours 4 against 6.3; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pliers not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 4; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -22254,9 +22269,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the broom builder, glb, ",
-    "fbx and blend each. plastic-broom judged void, the rival ",
-    "picture hides the object: ours 4.33 against 2.7; next: the ",
-    "summary scores: raise every point."
+    "fbx and blend each. plastic-broom not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: the summary scores: raise every point."
    ],
    "unit": "3d-prop-library"
   }
@@ -22502,9 +22517,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -22669,9 +22684,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the searchlight builder, ",
-    "glb, fbx and blend each. portable-searchlight judged void, ",
-    "the rival picture hides the object: ours 2.33 against 7.3; ",
-    "next: photographic colour and material maps, not noise."
+    "glb, fbx and blend each. portable-searchlight not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 2.33; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -23004,9 +23020,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -23087,10 +23104,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the pottedPlant builder, ",
-    "glb, fbx and blend each. potted-plant-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. potted-plant-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -23171,10 +23188,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the pottedPlant builder, ",
-    "glb, fbx and blend each. potted-plant-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. potted-plant-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -23255,10 +23272,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the pottedPlant builder, ",
-    "glb, fbx and blend each. potted-plant-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. potted-plant-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -23425,9 +23442,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the cell builder, glb, ",
-    "fbx and blend each. power-cell judged void, the rival ",
-    "picture hides the object: ours 3 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. power-cell not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -24543,9 +24561,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the screen builder, glb, ",
-    "fbx and blend each. projector-screen judged void, the ",
-    "rival picture hides the object: ours 4 against 4.3; next: ",
-    "more distinctive forms."
+    "fbx and blend each. projector-screen not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -24694,9 +24712,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the tank builder, glb, ",
-    "fbx and blend each. oxygen-tank judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. oxygen-tank not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -24777,9 +24796,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the tank builder, glb, ",
-    "fbx and blend each. oxygen-tank judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. oxygen-tank not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -24861,9 +24881,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the tank builder, glb, ",
-    "fbx and blend each. oxygen-tank judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. oxygen-tank not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -25021,10 +25042,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the socket builder, glb, ",
-    "fbx and blend each. pull-chain-light-socket judged void, ",
-    "the rival picture hides the object: ours 3 against 6.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. pull-chain-light-socket not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -25800,9 +25821,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the wrench builder, glb, ",
-    "fbx and blend each. pipe-wrench judged void, the rival ",
-    "picture hides the object: ours 2.33 against 7.0; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. pipe-wrench not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -26387,9 +26409,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -26625,9 +26647,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the bone builder, glb, ",
-    "fbx and blend each. rigged-human-skeleton judged void, the ",
-    "rival picture hides the object: ours 3 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. rigged-human-skeleton not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -27449,9 +27472,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the shutter builder, glb, ",
-    "fbx and blend each. rollershutter-door judged void, the ",
-    "rival picture hides the object: ours 3 against 4.7; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. rollershutter-door not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: photographic colour and material maps, not ",
+    "noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -27532,9 +27556,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the shutter builder, glb, ",
-    "fbx and blend each. rollershutter-door judged void, the ",
-    "rival picture hides the object: ours 3 against 4.7; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. rollershutter-door not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: photographic colour and material maps, not ",
+    "noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -27616,9 +27641,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the shutter builder, glb, ",
-    "fbx and blend each. rollershutter-door judged void, the ",
-    "rival picture hides the object: ours 3 against 4.7; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. rollershutter-door not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: photographic colour and material maps, not ",
+    "noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -27700,9 +27726,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the shutter builder, glb, ",
-    "fbx and blend each. rollershutter-door judged void, the ",
-    "rival picture hides the object: ours 3 against 4.7; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. rollershutter-door not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: photographic colour and material maps, not ",
+    "noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -27784,9 +27811,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the roots builder, glb, ",
-    "fbx and blend each. pine-roots judged void, the rival ",
-    "picture hides the object: ours 3 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pine-roots not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -27868,9 +27896,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the roots builder, glb, ",
-    "fbx and blend each. pine-roots judged void, the rival ",
-    "picture hides the object: ours 3 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pine-roots not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28197,10 +28226,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the shield builder, glb, ",
-    "fbx and blend each. round-wooden-shield judged void, the ",
-    "rival picture hides the object: ours 2.67 against 6.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. round-wooden-shield not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28281,10 +28310,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28365,10 +28394,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28527,9 +28556,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the boots builder, glb, ",
-    "fbx and blend each. rubber-boots judged void, the rival ",
-    "picture hides the object: ours 1.67 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. rubber-boots not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 1.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28610,9 +28640,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the toy builder, glb, fbx ",
-    "and blend each. rubber-duck-toy judged void, the rival ",
-    "picture hides the object: ours 4.33 against 5.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "and blend each. rubber-duck-toy not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -28846,9 +28877,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the saw builder, glb, fbx ",
-    "and blend each. rusted-hacksaw judged void, the rival ",
-    "picture hides the object: ours 2 against 7.3; next: ",
-    "photographic colour and material maps, not noise."
+    "and blend each. rusted-hacksaw not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 2; ",
+    "next: photographic colour and material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -28929,9 +28960,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the spade builder, glb, ",
-    "fbx and blend each. picke-dirty-01 judged void, the rival ",
-    "picture hides the object: ours 3 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. picke-dirty-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -30306,10 +30338,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the stove builder, glb, ",
-    "fbx and blend each. scandinavian-masonry-heater judged ",
-    "void, the rival picture hides the object: ours 3.33 ",
-    "against 5.0; next: photographic colour and material maps, ",
-    "not noise."
+    "fbx and blend each. scandinavian-masonry-heater not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -30625,10 +30657,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -30711,9 +30743,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the scifi builder, glb, ",
-    "fbx and blend each. scifi-cargo-container judged void, the ",
-    "rival picture hides the object: ours 3 against 7.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. scifi-cargo-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -30797,9 +30830,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the scifi builder, glb, ",
-    "fbx and blend each. scifi-cargo-container judged void, the ",
-    "rival picture hides the object: ours 3 against 7.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. scifi-cargo-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -30882,9 +30916,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the scifi builder, glb, ",
-    "fbx and blend each. scifi-cargo-container judged void, the ",
-    "rival picture hides the object: ours 3 against 7.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. scifi-cargo-container not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31045,10 +31080,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the screwdriver builder, ",
-    "glb, fbx and blend each. screwdriver judged void, the ",
-    "rival picture hides the object: ours 4.33 against 5.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. screwdriver not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31129,10 +31164,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the screwdriver builder, ",
-    "glb, fbx and blend each. screwdriver judged void, the ",
-    "rival picture hides the object: ours 4.33 against 5.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. screwdriver not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31358,10 +31393,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the tree builder, glb, ",
-    "fbx and blend each. pachira-aquatica-01 judged void, the ",
-    "rival picture hides the object: ours 2.33 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. pachira-aquatica-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31442,10 +31477,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the tree builder, glb, ",
-    "fbx and blend each. pachira-aquatica-01 judged void, the ",
-    "rival picture hides the object: ours 2.33 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. pachira-aquatica-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31526,9 +31561,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the camera builder, glb, ",
-    "fbx and blend each. security-camera-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. security-camera-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -31609,9 +31645,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the camera builder, glb, ",
-    "fbx and blend each. security-camera-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. security-camera-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -31692,10 +31729,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the streetLamp builder, ",
-    "glb, fbx and blend each. security-light judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. security-light not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -31922,9 +31959,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the planter builder, glb, ",
-    "fbx and blend each. planter-box-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. planter-box-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32083,9 +32121,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the weapon builder, glb, ",
-    "fbx and blend each. service-pistol judged void, the rival ",
-    "picture hides the object: ours 3.67 against 4.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. service-pistol not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32384,9 +32423,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -32539,9 +32579,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the ship builder, glb, ",
-    "fbx and blend each. ship-pinnace judged void, the rival ",
-    "picture hides the object: ours 1.33 against 6.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. ship-pinnace not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 1.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32622,9 +32663,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32705,9 +32747,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32788,9 +32831,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32871,9 +32915,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -32954,9 +32999,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -33037,10 +33083,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -33121,10 +33167,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -33275,9 +33321,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the flashlight builder, ",
-    "glb, fbx and blend each. pastic-torch-6v judged void, the ",
-    "rival picture hides the object: ours 3 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. pastic-torch-6v not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -34034,9 +34081,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the roots builder, glb, ",
-    "fbx and blend each. pine-roots judged void, the rival ",
-    "picture hides the object: ours 3 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pine-roots not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -34480,9 +34528,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the tank builder, glb, ",
-    "fbx and blend each. oxygen-tank judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. oxygen-tank not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -34646,9 +34695,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the flashlight builder, ",
-    "glb, fbx and blend each. pastic-torch-6v judged void, the ",
-    "rival picture hides the object: ours 3 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. pastic-torch-6v not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -34726,10 +34776,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -35258,9 +35308,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the sofa builder, glb, ",
-    "fbx and blend each. painted-wooden-sofa judged void, the ",
-    "rival picture hides the object: ours 4.67 against 6.0; ",
-    "next: more distinctive forms."
+    "fbx and blend each. painted-wooden-sofa not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -35338,9 +35388,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the sofa builder, glb, ",
-    "fbx and blend each. painted-wooden-sofa judged void, the ",
-    "rival picture hides the object: ours 4.67 against 6.0; ",
-    "next: more distinctive forms."
+    "fbx and blend each. painted-wooden-sofa not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -35421,9 +35471,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the sofa builder, glb, ",
-    "fbx and blend each. painted-wooden-sofa judged void, the ",
-    "rival picture hides the object: ours 4.67 against 6.0; ",
-    "next: more distinctive forms."
+    "fbx and blend each. painted-wooden-sofa not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -37682,9 +37732,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -37765,9 +37816,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -37848,9 +37900,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -38009,9 +38062,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the weapon builder, glb, ",
-    "fbx and blend each. service-pistol judged void, the rival ",
-    "picture hides the object: ours 3.67 against 4.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. service-pistol not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -38337,9 +38391,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the masonry builder, glb, ",
-    "fbx and blend each. stone-fire-pit judged void, the rival ",
-    "picture hides the object: ours 4.33 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. stone-fire-pit not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -38423,9 +38478,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the masonry builder, glb, ",
-    "fbx and blend each. stone-fire-pit judged void, the rival ",
-    "picture hides the object: ours 4.33 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. stone-fire-pit not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -38641,10 +38697,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the food builder, glb, ",
-    "fbx and blend each. strawberry-chocolate-cake judged void, ",
-    "the rival picture hides the object: ours 4 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. strawberry-chocolate-cake not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -38797,10 +38853,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the streetLamp builder, ",
-    "glb, fbx and blend each. security-light judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. security-light not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -38881,10 +38937,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the streetLamp builder, ",
-    "glb, fbx and blend each. security-light judged void, the ",
-    "rival picture hides the object: ours 3.67 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. security-light not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -39980,10 +40036,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the food builder, glb, ",
-    "fbx and blend each. strawberry-chocolate-cake judged void, ",
-    "the rival picture hides the object: ours 4 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. strawberry-chocolate-cake not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -40868,9 +40924,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the utensil builder, glb, ",
-    "fbx and blend each. tea-set-01 judged void, the rival ",
-    "picture hides the object: ours 2.67 against 6.3; next: ",
-    "truer proportion and silhouette detail for this object."
+    "fbx and blend each. tea-set-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "2.67; next: truer proportion and silhouette detail for ",
+    "this object."
    ],
    "unit": "3d-prop-library"
   }
@@ -41161,9 +41218,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -41244,9 +41301,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -42012,9 +42069,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 5 props from the sofa builder, glb, ",
-    "fbx and blend each. painted-wooden-sofa judged void, the ",
-    "rival picture hides the object: ours 4.67 against 6.0; ",
-    "next: more distinctive forms."
+    "fbx and blend each. painted-wooden-sofa not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -42386,9 +42443,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the pump builder, glb, ",
-    "fbx and blend each. tire-pump judged void, the rival ",
-    "picture hides the object: ours 3.33 against 4.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. tire-pump not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -42619,9 +42677,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the pliers builder, glb, ",
-    "fbx and blend each. pliers judged void, the rival picture ",
-    "hides the object: ours 4 against 6.3; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. pliers not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 4; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -42848,9 +42907,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the cart builder, glb, ",
-    "fbx and blend each. tool-cart judged void, the rival ",
-    "picture hides the object: ours 3.33 against 7.3; next: ",
-    "photographic colour and material maps, not noise."
+    "fbx and blend each. tool-cart not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: photographic colour and material maps, not ",
+    "noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -43508,9 +43568,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the bag builder, glb, fbx ",
-    "and blend each. trashbag judged void, the rival picture ",
-    "hides the object: ours 3 against 6.3; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "and blend each. trashbag not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 3; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -43591,9 +43652,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the chest builder, glb, ",
-    "fbx and blend each. treasure-chest judged void, the rival ",
-    "picture hides the object: ours 4 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. treasure-chest not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -43674,10 +43736,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the tree builder, glb, ",
-    "fbx and blend each. pachira-aquatica-01 judged void, the ",
-    "rival picture hides the object: ours 2.33 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. pachira-aquatica-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -43760,9 +43822,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the stump builder, glb, ",
-    "fbx and blend each. tree-stump judged void, the rival ",
-    "picture hides the object: ours 4 against 6.7; next: more ",
-    "distinctive forms."
+    "fbx and blend each. tree-stump not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 4; ",
+    "next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -43843,9 +43905,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the stump builder, glb, ",
-    "fbx and blend each. tree-stump judged void, the rival ",
-    "picture hides the object: ours 4 against 6.7; next: more ",
-    "distinctive forms."
+    "fbx and blend each. tree-stump not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 4; ",
+    "next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -43926,9 +43988,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the stump builder, glb, ",
-    "fbx and blend each. tree-stump judged void, the rival ",
-    "picture hides the object: ours 4 against 6.7; next: more ",
-    "distinctive forms."
+    "fbx and blend each. tree-stump not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored 4; ",
+    "next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -44080,9 +44142,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the spade builder, glb, ",
-    "fbx and blend each. picke-dirty-01 judged void, the rival ",
-    "picture hides the object: ours 3 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. picke-dirty-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48051,10 +48114,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the crutches builder, ",
-    "glb, fbx and blend each. vintage-crutches-01 judged void, ",
-    "the rival picture hides the object: ours 3.33 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. vintage-crutches-01 not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48217,10 +48280,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the kettle builder, glb, ",
-    "fbx and blend each. vintage-electric-kettle judged void, ",
-    "the rival picture hides the object: ours 3.67 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. vintage-electric-kettle not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.67; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48301,9 +48364,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 4 props from the flashlight builder, ",
-    "glb, fbx and blend each. pastic-torch-6v judged void, the ",
-    "rival picture hides the object: ours 3 against 7.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. pastic-torch-6v not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48467,10 +48531,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the drill builder, glb, ",
-    "fbx and blend each. vintage-hand-drill judged void, the ",
-    "rival picture hides the object: ours 2.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. vintage-hand-drill not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 2.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48634,10 +48698,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the instrument builder, ",
-    "glb, fbx and blend each. vintage-microscope judged void, ",
-    "the rival picture hides the object: ours 2.33 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. vintage-microscope not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 2.33; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -48718,9 +48782,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -48801,10 +48865,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the lantern builder, glb, ",
-    "fbx and blend each. vintage-oil-lamp judged void, the ",
-    "rival picture hides the object: ours 3.67 against 5.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. vintage-oil-lamp not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -49030,9 +49094,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -49114,9 +49178,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 7 props from the appliance builder, ",
-    "glb, fbx and blend each. portable-cassette-player judged ",
-    "void, the rival picture hides the object: ours 3 against ",
-    "5.0; next: more distinctive forms."
+    "glb, fbx and blend each. portable-cassette-player not ",
+    "judged (4oj): the rival picture hid the object, the pair ",
+    "was void; ours scored 3; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -49450,9 +49514,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the camera builder, glb, ",
-    "fbx and blend each. security-camera-01 judged void, the ",
-    "rival picture hides the object: ours 3.67 against 6.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. security-camera-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -50912,9 +50977,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the wallTorch builder, ",
-    "glb, fbx and blend each. wall-torch judged void, the rival ",
-    "picture hides the object: ours 4.33 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. wall-torch not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -51154,9 +51220,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the cover builder, glb, ",
-    "fbx and blend each. water-manhole-cover judged void, the ",
-    "rival picture hides the object: ours 4.33 against 7.3; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. water-manhole-cover not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: photographic colour and material maps, ",
+    "not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -51299,10 +51366,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the kettle builder, glb, ",
-    "fbx and blend each. vintage-electric-kettle judged void, ",
-    "the rival picture hides the object: ours 3.67 against 7.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. vintage-electric-kettle not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3.67; next: scan-grade surface detail: ",
+    "2K maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -51598,9 +51665,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the sign builder, glb, ",
-    "fbx and blend each. wetfloorsign-01 judged void, the rival ",
-    "picture hides the object: ours 5 against 3.3; next: more ",
-    "distinctive forms."
+    "fbx and blend each. wetfloorsign-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 5; next: more distinctive forms."
    ],
    "unit": "3d-prop-library"
   }
@@ -51681,9 +51748,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the wheelchair builder, ",
-    "glb, fbx and blend each. wheelchair-01 judged void, the ",
-    "rival picture hides the object: ours 3 against 6.7; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "glb, fbx and blend each. wheelchair-01 not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 3; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -51837,10 +51905,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the basket builder, glb, ",
-    "fbx and blend each. wicker-basket-01 judged void, the ",
-    "rival picture hides the object: ours 4.67 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. wicker-basket-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -51922,10 +51990,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the basket builder, glb, ",
-    "fbx and blend each. wicker-basket-01 judged void, the ",
-    "rival picture hides the object: ours 4.67 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. wicker-basket-01 not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52006,9 +52074,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 6 props from the shrub builder, glb, ",
-    "fbx and blend each. shrub-01 judged void, the rival ",
-    "picture hides the object: ours 3.33 against 6.3; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. shrub-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52469,9 +52538,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the bone builder, glb, ",
-    "fbx and blend each. rigged-human-skeleton judged void, the ",
-    "rival picture hides the object: ours 3 against 6.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. rigged-human-skeleton not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52552,9 +52622,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the axe builder, glb, fbx ",
-    "and blend each. wooden-axe judged void, the rival picture ",
-    "hides the object: ours 3.67 against 7.0; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "and blend each. wooden-axe not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52635,9 +52706,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the axe builder, glb, fbx ",
-    "and blend each. wooden-axe judged void, the rival picture ",
-    "hides the object: ours 3.67 against 7.0; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "and blend each. wooden-axe not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52718,9 +52790,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the axe builder, glb, fbx ",
-    "and blend each. wooden-axe judged void, the rival picture ",
-    "hides the object: ours 3.67 against 7.0; next: scan-grade ",
-    "surface detail: 2K maps and sculpted wear."
+    "and blend each. wooden-axe not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -52881,9 +52954,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -53130,9 +53204,9 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the broom builder, glb, ",
-    "fbx and blend each. plastic-broom judged void, the rival ",
-    "picture hides the object: ours 4.33 against 2.7; next: the ",
-    "summary scores: raise every point."
+    "fbx and blend each. plastic-broom not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 4.33; next: the summary scores: raise every point."
    ],
    "unit": "3d-prop-library"
   }
@@ -53464,10 +53538,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 1 props from the candlestick builder, ",
-    "glb, fbx and blend each. wooden-candlestick judged void, ",
-    "the rival picture hides the object: ours 4 against 6.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "glb, fbx and blend each. wooden-candlestick not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -53714,9 +53788,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the utensil builder, glb, ",
-    "fbx and blend each. tea-set-01 judged void, the rival ",
-    "picture hides the object: ours 2.67 against 6.3; next: ",
-    "truer proportion and silhouette detail for this object."
+    "fbx and blend each. tea-set-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "2.67; next: truer proportion and silhouette detail for ",
+    "this object."
    ],
    "unit": "3d-prop-library"
   }
@@ -53801,9 +53876,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -54050,9 +54126,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the ladder builder, glb, ",
-    "fbx and blend each. wooden-ladder judged void, the rival ",
-    "picture hides the object: ours 5 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. wooden-ladder not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 5; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54133,9 +54210,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the ladder builder, glb, ",
-    "fbx and blend each. wooden-ladder judged void, the rival ",
-    "picture hides the object: ours 5 against 7.0; next: ",
-    "scan-grade surface detail: 2K maps and sculpted wear."
+    "fbx and blend each. wooden-ladder not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 5; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54216,10 +54294,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 2 props from the lantern builder, glb, ",
-    "fbx and blend each. vintage-oil-lamp judged void, the ",
-    "rival picture hides the object: ours 3.67 against 5.7; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. vintage-oil-lamp not judged (4oj): the ",
+    "rival picture hid the object, the pair was void; ours ",
+    "scored 3.67; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54383,10 +54461,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54467,9 +54545,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the utensil builder, glb, ",
-    "fbx and blend each. tea-set-01 judged void, the rival ",
-    "picture hides the object: ours 2.67 against 6.3; next: ",
-    "truer proportion and silhouette detail for this object."
+    "fbx and blend each. tea-set-01 not judged (4oj): the rival ",
+    "picture hid the object, the pair was void; ours scored ",
+    "2.67; next: truer proportion and silhouette detail for ",
+    "this object."
    ],
    "unit": "3d-prop-library"
   }
@@ -54714,10 +54793,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54877,10 +54956,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -54958,10 +55037,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -55042,10 +55121,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 16 props from the table builder, glb, ",
-    "fbx and blend each. metal-office-desk judged void, the ",
-    "rival picture hides the object: ours 5.33 against 4.3; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. metal-office-desk not judged (4oj): ",
+    "the rival picture hid the object, the pair was void; ours ",
+    "scored 5.33; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "3d-prop-library"
   }
@@ -55126,9 +55205,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 9 props from the shelves builder, glb, ",
-    "fbx and blend each. painted-wooden-shelves judged void, ",
-    "the rival picture hides the object: ours 4.67 against 5.7; ",
-    "next: photographic colour and material maps, not noise."
+    "fbx and blend each. painted-wooden-shelves not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4.67; next: photographic colour and ",
+    "material maps, not noise."
    ],
    "unit": "3d-prop-library"
   }
@@ -55291,10 +55371,10 @@
   "gap": {
    "reason": [
     "Ours (w-gap-props): 3 props from the food builder, glb, ",
-    "fbx and blend each. strawberry-chocolate-cake judged void, ",
-    "the rival picture hides the object: ours 4 against 7.0; ",
-    "next: scan-grade surface detail: 2K maps and sculpted ",
-    "wear."
+    "fbx and blend each. strawberry-chocolate-cake not judged ",
+    "(4oj): the rival picture hid the object, the pair was ",
+    "void; ours scored 4; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "3d-prop-library"
   }

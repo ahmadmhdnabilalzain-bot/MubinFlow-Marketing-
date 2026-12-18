@@ -61,8 +61,8 @@ export function nextChange(v) {
 export function summary(v, id) {
   const them = mean(v.rivalScores);
   if (v.outcome === 'void') {
-    return `${id} judged void, the rival picture hides the object: ours `
-      + `${v.oursOverall} against ${them.toFixed(1)}`;
+    return `${id} not judged (4oj): the rival picture hid the object, `
+      + `the pair was void; ours scored ${v.oursOverall}`;
   }
   return `${id} judged ${v.outcome}: ours ${v.oursOverall} against `
     + `${them.toFixed(1)}`;
@@ -81,7 +81,7 @@ function setRow(r, add, verdicts, extra) {
   }
   const v = verdicts[0];
   const note = v ? `${summary(v.v, v.id)}; next: ${nextChange(v.v)}.`
-    : 'not judged yet.';
+    : 'not judged (4oj).';
   r.gap = { ...r.gap, reason: chunks(`${MARK}${extra} ${note}`) };
 }
 
