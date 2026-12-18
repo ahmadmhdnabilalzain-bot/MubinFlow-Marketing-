@@ -942,22 +942,33 @@
   {
     "id": "4pg",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/reference-index.test.mjs",
+      "tools/judge-standards.test.mjs",
+      "tools/order-sector.test.mjs"
+    ],
     "why": "owner: no general sector; every reference in a named sector"
   },
   {
     "id": "4ph",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/order-sector.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
+      "packages/contract/tests/marketing-art-client-brief.test.ts"
+    ],
     "why": "owner: intake asks the sector first; order requires it"
   },
   {
     "id": "4pi",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "enforced",
+    "evidence": [
+      "tools/order-sector.test.mjs",
+      "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts"
+    ],
     "why": "owner: open sector question; new sector added, never refused"
   }
 ]

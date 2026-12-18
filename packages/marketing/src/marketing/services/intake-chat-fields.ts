@@ -59,6 +59,10 @@ string[] {
   if (marketingChatScenario(st) === "upgrade" && st.study === null) {
     out.push("an upgrade needs the survey of the client's site");
   }
+  if (st.sector === undefined || st.sectorWords === undefined) {
+    out.push("the client's business sector is not recorded (asked "
+      + "first, in the client's own words)");
+  }
   if (st.brandSource === undefined) out.push("whether the client has a "
     + "brand is not recorded");
   if (marketingChatScenario(st) === "upgrade"

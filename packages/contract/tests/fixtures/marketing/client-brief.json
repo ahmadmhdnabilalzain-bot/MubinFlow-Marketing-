@@ -96,6 +96,8 @@
     ]
   },
   "body": {
+    "sectorWords": "We run a skin clinic in Dubai: laser and facials.",
+    "sector": "health",
     "snapshot": {
       "legalName": "Sahaab Skin Clinic LLC",
       "tradeName": "Sahaab",

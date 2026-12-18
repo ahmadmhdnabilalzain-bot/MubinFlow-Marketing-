@@ -173,7 +173,7 @@ test('the flow tool refuses the build until paid, then records it', () => {
   flow(['paid', order]);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
-    'agency-only', '--stand-in', brief]);
+    'agency-only', '--stand-in', brief, '--sector', 'consultancy']);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   fs.rmSync(order);
   // our own site without a recorded stand-in does not even open (4lm)

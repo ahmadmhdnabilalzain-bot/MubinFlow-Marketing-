@@ -15,8 +15,11 @@ import { signedIntakeProblems } from './lib/intake-gate.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 import { init } from './lib/visual-flow-init.mjs';
 import { floorSignProblems } from './lib/floor-gate.mjs';
-import { referencesFor } from './lib/reference-index.mjs';
+import {
+  referencesFor, sectorReadyProblems, sectorsNow,
+} from './lib/reference-index.mjs';
 import { referencesOf } from './lib/visual-floor.mjs';
+import { refusals } from './visual-flow.mjs';
 import { ownerSector, ownerWant } from './owner-show.mjs';
 
 register();
@@ -35,6 +38,12 @@ test('a signed intake needs a known sector', () => {
   assert.match(signedIntakeProblems(none).join(), /no sector/);
   assert.match(signedIntakeProblems(signedIntake({ sector: 'dentistry' }))
     .join(), /unknown sector dentistry/);
+  assert.match(signedIntakeProblems(signedIntake({ sectorWords: ' ' }))
+    .join(), /no sectorWords/);
+  assert.deepEqual(signedIntakeProblems(signedIntake({
+    sector: 'falconry-supplies', sectorNew: true })), []);
+  assert.match(signedIntakeProblems(signedIntake({ sector: 'health',
+    sectorNew: true })).join(), /sectorNew on a sector we hold/);
   assert.match(signedIntakeProblems(signedIntake({ sector: 'general' }))
     .join(), /general is not a sector/);
 });
@@ -97,4 +106,47 @@ test('owner-show carries the sector into the floor rule', () => {
   assert.equal(ownerWant(v, pic, undefined).sector, undefined);
   assert.equal(ownerSector(undefined, { sector: 'law' }), 'law');
   assert.equal(ownerSector('health', { sector: 'law' }), 'health');
+});
+
+const add = () => {
+  const f = path.join(dir, `add-${Math.random()}.json`);
+  fs.copyFileSync(path.join(root, 'org/sector-additions.json'), f);
+  return f;
+};
+
+test('a client outside our list gets a new sector, never a refusal', () => {
+  const f = add();
+  process.env.MF_SECTOR_ADDITIONS = f;
+  try {
+    const words = 'We sell falconry supplies.';
+    const o = open({ sector: 'falconry-supplies', sectorNew: true,
+      sectorWords: words });
+    assert.equal(o.sector, 'falconry-supplies');
+    assert.equal(o.sectorNew, true);
+    assert.equal(o.sectorWords, words);
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    assert.deepEqual(j.sectors[0].needs, ['guidelines', 'references']);
+    assert.ok(sectorsNow().includes('falconry-supplies'));
+    assert.match(sectorReadyProblems(o).join(), /new;.*gathered before /);
+    j.sectors[0].needs = [];
+    fs.writeFileSync(f, JSON.stringify(j));
+    assert.deepEqual(sectorReadyProblems(o), []);
+  } finally { delete process.env.MF_SECTOR_ADDITIONS; }
+});
+
+test('an order with no sector cannot move on; one we hold can', () => {
+  assert.match(sectorReadyProblems({}).join(), /cannot move on/);
+  assert.match(sectorReadyProblems({ sector: 'general' }).join(),
+    /general is not a sector/);
+  assert.deepEqual(sectorReadyProblems({ sector: 'health' }), []);
+});
+
+test('no step starts on an order without a sector', () => {
+  const rec = { artifact: 'website-visuals', role: 'generation-specialist',
+    kind: 'make' };
+  const bare = refusals({ signed: [] }, rec, undefined, []);
+  assert.ok(bare.some((b) => /order: no sector.*cannot move on/.test(b)));
+  const held = refusals({ signed: [], sector: 'health' }, rec, undefined,
+    []);
+  assert.ok(!held.some((b) => /order: /.test(b)));
 });

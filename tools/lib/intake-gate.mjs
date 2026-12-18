@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sourceShapeProblems } from './brand-source.mjs';
-import { sectorProblem } from './reference-index.mjs';
+import { intakeSectorProblems } from './reference-index.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -38,7 +38,7 @@ export function signedIntakeProblems(s) {
   for (const f of FIELDS.floor) {
     if (!s.floor?.[f]?.value) out.push(`floor fact not given: ${f}`);
   }
-  out.push(...sectorProblem(s.sector));
+  out.push(...intakeSectorProblems(s));
   if (Object.keys(s.brief ?? {}).length === 0) out.push('the brief is empty');
   if (s.scenario === 'upgrade' && !s.websiteStudy) {
     out.push('an upgrade needs the website study');

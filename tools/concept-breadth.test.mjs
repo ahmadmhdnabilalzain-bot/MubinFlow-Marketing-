@@ -176,6 +176,7 @@ test('a new site needs no study, strategy, brand or direction', () => {
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GOOD = 'lab/w-claude-only/fixtures/review.md';
 const order = { signed: CHAIN, orderVersion: 1, job: 'client',
+  sector: 'food-drink',
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };
 const rec = (o) => ({ artifact: 'website-concept', role: 'creative-director',

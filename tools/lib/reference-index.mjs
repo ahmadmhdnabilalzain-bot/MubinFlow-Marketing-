@@ -23,13 +23,29 @@ const ADDED = 'org/sector-additions.json';
 /** The sector ids now: the 22 of the sector guideline study and any
  * sector the flow has added for an order (LEDGER 4pi; org/sector-
  * additions.json). The list is open, read each time it is asked. */
-export function sectorsNow(root0 = root) {
-  const f = path.join(root0, ADDED);
+export function sectorsNow(root0 = root, env = process.env) {
+  const f = env.MF_SECTOR_ADDITIONS ?? path.join(root0, ADDED);
   const added = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
     .sectors.map((s) => s.sector) : [];
   return [...read('org/floor-guidelines.json').sectors
     .map((s) => s.sector), ...added];
 }
+/** Adds a sector for an order whose client is outside the list (LEDGER
+ * 4pi): kept with the client's words, marked as needing guidelines and
+ * references. A sector already on the list is left as it is. */
+export function addSector({ sector, words, order }, env = process.env) {
+  if (sectorProblem(sector).length === 0) return false;
+  if (sector === NOT_A_SECTOR || !/^[a-z][a-z0-9-]{1,40}$/.test(sector)) {
+    throw new Error(`not a sector id: ${sector}`);
+  }
+  const f = env.MF_SECTOR_ADDITIONS ?? path.join(root, ADDED);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.sectors.push({ sector, words, order, needs: ['guidelines',
+    'references'] });
+  fs.writeFileSync(f, JSON.stringify(j, null, 1) + '\n');
+  return true;
+}
+
 /** The 22 study sectors alone (the added ones come from sectorsNow). */
 export const SECTORS = read('org/floor-guidelines.json').sectors
   .map((s) => s.sector);
@@ -65,6 +81,27 @@ export function sectorProblems(raw, known = sectorsNow()) {
     if (new Set(s).size !== s.length) out.push(`${e.id}: a sector twice`);
     return out;
   });
+}
+
+/** Why the sector a signed intake carries is not acceptable: it needs
+ * the client's own words, and an id on the list, or a new kebab-case id
+ * marked `sectorNew` (LEDGER 4pi); never `general`. */
+export function intakeSectorProblems(s) {
+  const out = [];
+  if (typeof s?.sectorWords !== 'string' || !s.sectorWords.trim()) {
+    out.push('no sectorWords: the client\'s own words are kept');
+  }
+  if (s?.sector === undefined) return [...out, ...sectorProblem(undefined)];
+  if (s.sector === NOT_A_SECTOR) return [...out, 'general is not a sector'];
+  const known = sectorsNow().includes(s.sector);
+  if (known && s.sectorNew === true) out.push('sectorNew on a sector we '
+    + 'hold');
+  if (!known && !(s.sectorNew === true
+    && /^[a-z][a-z0-9-]{1,40}$/.test(s.sector))) {
+    out.push(`unknown sector ${s.sector}: a new one is a kebab-case id `
+      + 'with sectorNew');
+  }
+  return out;
 }
 
 /** Why a sector given at onboarding is not one; [] when it is one of
@@ -167,4 +204,23 @@ export function blankProblems(raw, blank = blankListNow()) {
       list(v?.pictures).map((p) => [a, p]))]
     .filter(([, p]) => bad.has(p))
     .map(([a, p]) => `${e.id}: ${a} points at a blank picture ${p}`));
+}
+
+/** Why an order may not move on for want of a sector (LEDGER 4ph,
+ * 4pi): it has none, or its sector is new and its guidelines and
+ * references have not been gathered, so makers must not start. */
+export function sectorReadyProblems(order, raw = rawEvidenceNow(),
+  env = process.env) {
+  const bad = sectorProblem(order?.sector);
+  if (bad.length > 0) return [`order: ${bad[0]}; it cannot move on`];
+  if (order.sectorNew !== true) return [];
+  const f = env.MF_SECTOR_ADDITIONS ?? path.join(root, ADDED);
+  const row = JSON.parse(fs.readFileSync(f, 'utf8')).sectors.find((x) =>
+    x.sector === order.sector);
+  const refs = entriesOf(raw).some((e) => list(e.sectors)
+    .includes(order.sector));
+  if (row === undefined || row.needs.length === 0) return [];
+  return [`order: sector ${order.sector} is new;`
+    + ` its ${row.needs.join(' and ')} must be gathered before makers `
+    + `start${refs ? '' : ' (no reference carries it yet)'}`];
 }

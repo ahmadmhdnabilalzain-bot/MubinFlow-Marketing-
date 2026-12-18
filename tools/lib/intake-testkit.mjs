@@ -10,6 +10,7 @@ export function signedIntake(change = {}) {
     floor: { contact: f('Mariam'), language: f('en'), site: f('none') },
     brief: { 'The business': 'A home bakery.' }, uploads: [],
     brandSource: { kind: 'none' }, sector: 'food-drink',
+    sectorWords: 'A home bakery selling custom cakes.',
     websiteStudy: null, review: { enough: true, gaps: [],
       by: 'account-manager', briefVersion: 1, scenario: 'new', at },
     transcript: { turns: 6, sha256: 'a'.repeat(64) }, ...change };

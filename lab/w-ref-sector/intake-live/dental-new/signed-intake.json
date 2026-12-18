@@ -1,0 +1,70 @@
+{
+  "artifact": "client-brief",
+  "service": "website",
+  "scenario": "new",
+  "client": "dune-sweets",
+  "order": "o-live-1",
+  "version": 2,
+  "signedBy": "client-onboarding",
+  "signedAt": "2026-12-18T04:14:05.759Z",
+  "clientConfirmedAt": "2026-12-18T04:14:05.759Z",
+  "floor": {
+    "site": {
+      "value": "none",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    "contact": {
+      "value": "Dr Huda, clinic owner; WhatsApp (number to follow)",
+      "at": "2026-12-18T04:14:05.759Z"
+    },
+    "language": {
+      "value": "English and Arabic; clinic staff write the Arabic",
+      "at": "2026-12-18T04:14:05.759Z"
+    }
+  },
+  "brief": {
+    "Business": "Marina Family Dental Clinic, a family dental clinic in Dubai Marina. Services: general family dentistry, braces, whitening. Serves families and patients who speak English or Arabic.",
+    "Site goal": "New site (no current website). Patients now book by phone and WhatsApp. Wants an online booking request form, no online payment.",
+    "Languages": "English and Arabic. Clinic staff write the Arabic and review it; we build both languages.",
+    "Contact and approval": "Dr Huda, clinic owner, approves the pages herself. Reached by WhatsApp; she will send her number in the chat. Staff review the Arabic.",
+    "Licence display": "Client wants the clinic licence number shown on the site. Issuing authority: DHA (stated by client). Dr Huda to send the licence number and a copy on WhatsApp today (client checks, by end of today). No compliance claim made; health advertising rules to be checked per compliance/healthcare-advertising.md, including the medical director's approval of content naming the clinic.",
+    "Open items": "Exact clinic name (English and Arabic), launch date, example sites the client likes, WhatsApp number, licence number and copy, photos, legal pages confirmation.",
+    "Brand": "No logo, colours or fonts. Client asked for a clean, simple look. The logo service comes first; the site is built from the delivered logo. Brand source: none.",
+    "Photos": "Clinic photos on phones, to be sent by Dr Huda on WhatsApp today. No professional photos of dentists: plan stock or newly taken pictures (client agreed). Real-people imagery must be real photos, not generated.",
+    "Pages and features": "Home, services, team, contact, booking request form, plus a dedicated braces and whitening page (patients ask about these most).",
+    "Domain and hosting": "No domain owned. We suggest a few names containing Marina Family Dental Clinic; Dr Huda checks them with staff before confirming (date to be agreed). Domain registered in the clinic's name, client as owner; no passwords taken, use platform sharing screens. Hosting still to settle.",
+    "Legal pages": "Agency standard privacy, terms and cookies text as a starting point. Client has no lawyer; staff review it, then Dr Huda approves. Draft to be shared with the client via the account manager (client checks; date to be agreed).",
+    "Timing": "Client would like it live in the new year (2027) if possible. Exact date to be set once the logo delivery date is known. Dr Huda to confirm a go-live date with staff (date to be agreed).",
+    "Client checks (open, not gaps)": "Dr Huda with staff: Arabic clinic name, go-live date, example sites she likes (by WhatsApp), WhatsApp number, licence number and copy and photos (today).",
+    "Read-back": "Read-back given to client; awaiting any correction."
+  },
+  "uploads": [],
+  "brandSource": {
+    "kind": "none"
+  },
+  "sectorWords": "family dental clinic in Dubai Marina: general family dentistry, braces, whitening; patients speak English or Arabic",
+  "sector": "health",
+  "noLogoConfirmedAt": "2026-12-18T04:14:05.759Z",
+  "websiteStudy": null,
+  "review": {
+    "enough": true,
+    "gaps": [],
+    "later": [
+      "Arabic clinic name has an owner (Dr Huda with staff) but no date; set one before the Arabic copy and logo work.",
+      "Domain choice, legal pages review and go-live date are marked 'date to be agreed'; fix actual dates.",
+      "Hosting is still to settle and has no owner or date.",
+      "WhatsApp number, licence number and copy, and photos are due today from Dr Huda; chase if they don't arrive.",
+      "Example sites the client likes have no date.",
+      "Read-back is awaiting client correction; record the outcome.",
+      "Healthcare advertising check and the medical director's approval are still to be done per compliance/healthcare-advertising.md. No compliance claim is made."
+    ],
+    "by": "account-manager",
+    "briefVersion": 8,
+    "scenario": "new",
+    "at": "2026-12-18T04:14:05.759Z"
+  },
+  "transcript": {
+    "turns": 20,
+    "sha256": "55fb8fbdb6ef5ee9bbd2310f11e9e13c486288a1d364afecd4595be10d2ee219"
+  }
+}
