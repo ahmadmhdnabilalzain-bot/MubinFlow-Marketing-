@@ -42,12 +42,15 @@ const SCENES = {
   "close detail of a dentist's gloved hands holding a tablet that shows a "
     + "smile design, shallow depth of field, clean teal and white clinic, "
     + "magazine campaign photograph"],
-  prop: ["a modern desert villa at blue hour with warm lit windows and a "
-    + "turquoise pool, wide architectural magazine photograph, 24mm",
-  "a sunlit double-height living room with oak floor, linen sofa and tall "
-    + "windows to a garden, architectural magazine photograph",
-  "detail of a hand running along a finished oak banister in a bright new "
-    + "home, shallow depth of field, magazine campaign photograph"],
+  prop: ["a contemporary four-bedroom sandstone villa in the Dubai "
+    + "desert at golden hour, a turquoise pool in front, palm trees, warm "
+    + "lit windows, wide architectural magazine photograph, 24mm",
+  "an open-plan villa living room with floor-to-ceiling glass doors "
+    + "opening onto a pool terrace and the desert dunes beyond, warm "
+    + "evening light, architectural magazine photograph",
+  "a hand holding a brass house key in the foreground, a new villa with "
+    + "a pool softly blurred behind, golden hour, shallow depth of field, "
+    + "magazine campaign photograph"],
 };
 const dir = jobDir(root, JOB);
 fs.mkdirSync(path.join(dir, "order-file"), { recursive: true });
