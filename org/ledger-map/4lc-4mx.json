@@ -1105,8 +1105,12 @@
   {
     "id": "4pu",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "fix": "being built by an in-session worker (make names, Arabic copy check)"
+    "grade": "partial",
+    "evidence": [
+      "tools/visual-flow-make.test.mjs",
+      "packages/contract/tests/marketing-product-client.test.ts",
+      "packages/arabic-gate/tests/brand-kept.test.ts"
+    ],
+    "why": "make and the profile keep a Latin brand; live gate copy check owed"
   }
 ]

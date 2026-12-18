@@ -10,7 +10,8 @@ import { jobDir, writeOrderId } from './usage.mjs';
 import { gateProblems } from './step-gates.mjs';
 import { doneProblems } from './step-loop.mjs';
 import {
-  READ, READ_SIGNER, READ_WRITER, makeProblems, readShapeProblems,
+  READ, READ_SIGNER, READ_WRITER, arabicKept, makeProblems,
+  readShapeProblems,
   signoffProblems, verdictOf,
 } from './make-rules.mjs';
 import { makeTodo, returnedOf, sharedOf } from './make-text.mjs';
@@ -268,6 +269,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };
+  if (arabicKept(order.names)) order.names.arKept = true;
+  else delete order.names.arKept;
   deps.write(fileName, order);
   if (order.orderId) writeOrderId(folder, order.orderId);
   const d = { ...deps, file: fileName, jobsRoot, model: opts.model };

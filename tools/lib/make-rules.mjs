@@ -55,15 +55,23 @@ export function existsProblems(order, artifact) {
 }
 
 /** The names of the client's profile (en and ar): the order's own, or
- * the ones given; Arabic script is required for the Arabic one. */
+ * the ones given. The Arabic one is in Arabic script, or it is exactly
+ * the English name, the brand kept as written (LEDGER 4pu: a brand is
+ * never translated or transliterated). */
 export function nameProblems(order, opts) {
   const ar = opts['name-ar'] ?? order.names?.ar;
   const en = opts['name-en'] ?? order.names?.en ?? order.client;
-  return typeof ar === 'string' && /[\u0600-\u06FF]/.test(ar)
-    && en ? [] : ['make-no-name: the client\'s profile needs its Arabic '
-      + 'trade name (--name-ar <name in Arabic script>); it is not '
-      + 'guessed'];
+  const ok = typeof ar === 'string' && en
+    && (/[\u0600-\u06FF]/.test(ar) || ar === en);
+  return ok ? [] : ['make-no-name: the client\'s Arabic trade name is '
+    + 'needed (--name-ar): either in Arabic script, or the brand name '
+    + 'exactly as written (the same as the English name, kept in Latin '
+    + 'letters); it is not guessed and not transliterated'];
 }
+
+/** True when the Arabic name is the brand kept as written. */
+export const arabicKept = (names) => typeof names?.ar === 'string'
+  && names.ar === names.en && !/[\u0600-\u06FF]/.test(names.ar);
 
 /** Why a model named for a trial is refused: Claude only (LEDGER 4na). */
 export const modelProblems = (model) => model === undefined

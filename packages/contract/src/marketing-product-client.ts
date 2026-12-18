@@ -19,11 +19,16 @@ const ARABIC = /[؀-ۿ]/;
 const arabic = text(1, 200).refine((v) => ARABIC.test(v),
   { message: "must hold Arabic letters" });
 
-/** A name in English and in Arabic. */
+/** A name in English and in Arabic. The Arabic one is in Arabic script,
+ * or (`arKept`, LEDGER 4pu) is the brand exactly as written in Latin
+ * letters: a brand is not translated, never transliterated. */
 export const MarketingBilingualName = z.strictObject({
   en: text(1, 200),
-  ar: arabic,
-});
+  ar: text(1, 200),
+  arKept: z.literal(true).optional(),
+}).refine((n) => n.arKept === true ? n.ar === n.en : ARABIC.test(n.ar),
+  { message: "must hold Arabic letters, or be the brand as written "
+    + "(arKept)", path: ["ar"] });
 
 /** Who the client is: names, sector, regulated flag, languages. Key:
  * the client. */

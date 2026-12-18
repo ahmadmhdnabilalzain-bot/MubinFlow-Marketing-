@@ -12,8 +12,8 @@ import { jobDir, readUsage } from './lib/usage.mjs';
 import { councilCommand } from './lib/visual-flow-council.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 import {
-  artifactProblems, makeProblems, readShapeProblems, signoffProblems,
-  verdictOf,
+  arabicKept, artifactProblems, makeProblems, nameProblems,
+  readShapeProblems, signoffProblems, verdictOf,
 } from './lib/make-rules.mjs';
 import {
   assessInput, briefInput, inOrder, openOrder, read, readText, says,
@@ -349,4 +349,34 @@ test('a document returned past the run limit is not filed, and a '
   assert.match(b.out, /make-returned: account-manager returned /);
   assert.deepEqual(read(w.file).records.filter((r) =>
     r.artifact === 'client-brief'), []);
+});
+
+test('a brand is not translated (LEDGER 4pu): the Arabic name is in '
+  + 'Arabic script or exactly the English name, kept and recorded', () => {
+  const o = { client: 'demo', names: { en: 'Rasid' } };
+  assert.deepEqual(nameProblems(o, { 'name-ar': 'راصد' }), []);
+  assert.deepEqual(nameProblems(o, { 'name-ar': 'Rasid' }), []);
+  for (const bad of ['Rasid Pay', 'rasid', undefined]) {
+    assert.match(nameProblems(o, { 'name-ar': bad }).join(),
+      /make-no-name: .*Arabic script.*exactly as written/);
+  }
+  assert.equal(arabicKept({ en: 'Rasid', ar: 'Rasid' }), true);
+  assert.equal(arabicKept({ en: 'Rasid', ar: 'راصد' }), false);
+});
+
+test('a kept Latin name passes the real store and is recorded as '
+  + 'kept; any other Latin name is refused', async () => {
+  const w = workdir('kept');
+  process.env.MF_JOBS_ROOT = w.jobs;
+  const file = openOrder(w.dir);
+  const bad = await run('make', file, 'business-read', { 'name-en':
+    'Rasid', 'name-ar': 'Rasid Pay', 'job-number': w.job });
+  assert.match(bad.out, /make-no-name: /);
+  const o = { 'job-number': w.job, 'name-en': 'Rasid',
+    'name-ar': 'Rasid' };
+  const r = await run('make', file, 'business-read', o, inOrder(
+    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+  assert.equal(r.code, 0, r.out);
+  assert.deepEqual(read(file).names,
+    { en: 'Rasid', ar: 'Rasid', arKept: true });
 });
