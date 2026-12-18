@@ -97,3 +97,9 @@ The six coming-soon products get no page of their own, just their card on Home w
 
 **(reviewer):** {"enough":true,"gaps":[],"later":["The 'Still to settle' list (brand confirmation, fonts, licence/TRN, maintainer) is stale next to the 'Confirmed' status and the given licence line. Tidy it and name who checks each item and by when.","The brief has duplicate sections (Assets and copy, Taste and brand, Footer). Merge them.","The survey did not look for a logo (logoFound unknown). The uploaded SVG files do cover the logo.","The existing site copy says 'AI specialists'. Check the wording the client wants carried over.","The six coming-soon product names are not listed. Get them from the client's source copy.","The Arabic MSA copy tone and the product descriptions are due from the client with no date."]}
 
+**(reviewer):** {"enough":true,"gaps":[],"later":["The 'Still to settle' line is out of date. Brand confirmation, the licence and TRN position, and the maintainer are all answered elsewhere in the brief. Remove or update it.","Give a date for when the client supplies the two product descriptions and the real app screenshots.","The Assets and Taste/Brand sections are repeated. Merge them.","The 32-pixel PNG favicon is unreadable. The SVG covers it, so just note it.","Traffic sources were not asked (optional).","The survey did not look for a logo. This is fine because the client uploaded official files."]}
+
+**Client (the lead, verbatim):** One more site we like: https://horizonx.so : the premium product presentation and polished motion. Please study it with the other two.
+
+**(refused):** closed: the client has confirmed
+
