@@ -116,3 +116,20 @@ describe("am-2: no placeholders the client did not ask for", () => {
       expect(marketingPlaceholderFaults(list, st as never)).toHaveLength(1);
     });
 });
+
+describe("am-4: a filed document matches the record of the uploads", () => {
+  const SENT = /\b(?:upload(?:ed|s)?|sent|received)\b/i;
+  const files = Array.from({ length: 8 }, (_, i) => ({
+    name: `shot-${i + 1}.png`, read: true }));
+  it("am-4: a count of uploaded screens is judged only in a sentence "
+    + "that says they were sent", () => {
+    expect(marketingUploadFaults("Nine demo screens uploaded.", files, 8,
+      SENT)).toHaveLength(1);
+    expect(marketingUploadFaults("Eight demo screens uploaded.", files, 8,
+      SENT)).toEqual([]);
+    expect(marketingUploadFaults("Plan 3 hero images per page.", files, 8,
+      SENT)).toEqual([]);
+    expect(marketingUploadFaults("Nine screens uploaded.", [], 0, SENT))
+      .toHaveLength(1);
+  });
+});

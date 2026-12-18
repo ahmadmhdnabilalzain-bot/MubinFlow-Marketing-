@@ -47,11 +47,22 @@ export function readExistsProblems(order) {
       + 'allowed when the order has none'] : [];
 }
 
-/** Why an artifact already made for the order is not made again. */
-export function existsProblems(order, artifact) {
+/** The version an artifact was filed at on the order, or 0 when it
+ * was not filed: an unsigned one is made again after it (am-4's remake);
+ * a signed one is not (`awaiting` holds the version, else version 1). */
+export function filedVersion(order, artifact) {
+  const wait = list(order.awaiting).find((a) => a.artifact === artifact);
   const have = list(order.records).some((r) => r.artifact === artifact);
-  return have || list(order.awaiting).some((a) => a.artifact === artifact)
-    ? [`make-exists: ${artifact} is already made for this order`] : [];
+  return wait ? wait.version ?? 1 : have ? 1 : 0;
+}
+
+/** Why an artifact already made for the order is not made again: only
+ * one signed off (by the client too) stays; an unsigned one is remade,
+ * the old document and records kept in the order's superseded folder. */
+export function existsProblems(order, artifact) {
+  return list(order.signed).includes(artifact)
+    ? [`make-exists: ${artifact} is already made and signed off for this `
+      + 'order; a signed document is not made again'] : [];
 }
 
 /** The names of the client's profile (en and ar): the order's own, or

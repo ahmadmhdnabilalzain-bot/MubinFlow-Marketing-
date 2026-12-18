@@ -34,8 +34,8 @@ const WORDS: Record<string, number> = { one: 1, two: 2, three: 3,
   four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
   sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20 };
-const NOUN = "(?:files?|screenshots?|images?|photos?|pictures?|uploads?"
-  + "|documents?|pdfs?|pngs?|jpe?gs?|attachments?)";
+const NOUN = "(?:files?|screenshots?|screens?|images?|photos?|pictures?"
+  + "|uploads?|documents?|pdfs?|pngs?|jpe?gs?|attachments?)";
 const COUNT = new RegExp("\\b(all\\s+(?:the\\s+)?)?(\\d+|"
   + `${Object.keys(WORDS).join("|")})\\s+(?:[a-z]+\\s+)?${NOUN}\\b`, "gi");
 const SAY_NO = new RegExp("(?:can(?:no|')?t|could(?:n't| not)|cannot"
@@ -65,21 +65,33 @@ function names(clause: string, f: MarketingTurnFile,
     && new RegExp(`\\b${t}`).test(clause));
 }
 
+/** The sentence of `at` in `say`: from the last stop before it. */
+function sentenceAt(say: string, at: number): string {
+  const from = Math.max(...[".", "!", "?", "\n"].map((c) =>
+    say.lastIndexOf(c, at - 1)));
+  const next = say.slice(at).search(/[.!?\n]/);
+  return say.slice(from + 1, next < 0 ? undefined : at + next);
+}
+
 /** What the agent's reply gets wrong about this turn's files, against
- * the record. Empty when the reply is in step with it. */
+ * the record. Empty when the reply is in step with it. `cue`: a
+ * document, not a reply: a count is judged only in a sentence that
+ * says the files were sent (so "3 hero images" is not one), and a
+ * record with no files still judges a stated count (LEDGER 4pt, am-4). */
 export function marketingUploadFaults(say: string,
-  files: MarketingTurnFile[], total: number): string[] {
-  if (files.length === 0) return [];
+  files: MarketingTurnFile[], total: number, cue?: RegExp): string[] {
+  if (files.length === 0 && !cue) return [];
   const faults: string[] = [];
   const okN = files.filter((f) => f.read).length;
   const allowed = new Set([files.length, total, okN,
     files.length - okN]);
   for (const m of say.matchAll(COUNT)) {
+    if (cue && !cue.test(sentenceAt(say, m.index ?? 0))) continue;
     const raw = (m[2] ?? "").toLowerCase();
     const n = WORDS[raw] ?? Number(raw);
     const ok = m[1] ? n === files.length : allowed.has(n);
     if (!ok) faults.push(`you wrote "${m[0].trim()}" but the record `
-      + `has ${files.length} file(s) this turn`);
+      + `has ${files.length} file(s)${cue ? "" : " this turn"}`);
   }
   for (const c of say.toLowerCase().split(/[.!?;\n,]|\bbut\b/)) {
     for (const f of files) {

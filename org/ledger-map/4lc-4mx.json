@@ -1098,7 +1098,8 @@
     "grade": "enforced",
     "evidence": [
       "tools/mistakes-of-agents.test.mjs",
-      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts"
+      "packages/marketing/tests/marketing/services/intake-chat-facts.test.ts",
+      "tools/visual-flow-make-facts.test.mjs"
     ],
     "why": "Each entry needs a fix and a test; checks tested."
   },

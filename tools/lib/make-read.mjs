@@ -1,0 +1,81 @@
+// The business read of an order (LEDGER 4jz): written by the strategist,
+// checked against the record (am-4, am-5), signed by the account manager.
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  READ, READ_SIGNER, READ_WRITER, readShapeProblems, verdictOf,
+} from './make-rules.mjs';
+import { makeTodo, sharedOf } from './make-text.mjs';
+import { producedFaults } from './make-facts.mjs';
+import {
+  dirOf, logEvent, outOfStep, refuse, rel, runStep, specOf, sum,
+} from './make-util.mjs';
+
+/** One run of the strategist on the read; with `fix`, the faults of
+ * its last try and that try, as data, for its one revision. */
+function readRun(w, base, deps, fix, last) {
+  const again = fix ? ` Your last read said what the record does not, or `
+    + `spoke of your tools; write it again, right: ${fix.join(' | ')}\n`
+    + `Your last read (data):\n${last}` : '';
+  return runStep(w, specOf(w, base, { agent: READ_WRITER, kind: 'start',
+    artifact: 'client-brief', name: 'business-read', version: 1,
+    extra: makeTodo(READ) + again }), deps);
+}
+
+/** The strategist writes the business read as its answer (LEDGER 4jz);
+ * the draft is kept beside the order. It is checked against the record
+ * and for talk of tools (am-4, am-5): revised once, then refused.
+ * Returns the text, or refuses. */
+async function writeRead(w, fileName, base, deps) {
+  let r = await readRun(w, base, deps);
+  if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
+  let bad = producedFaults(w.m, base.order, r.text);
+  if (bad.length > 0) {
+    const first = r;
+    r = await readRun(w, base, deps, bad, r.text.trim().slice(0, 6000));
+    if (!r.ok) return refuse([`make-run-failed: ${READ_WRITER}: ${r.why}`]);
+    r.costUsd = (r.costUsd ?? 0) + (first.costUsd ?? 0);
+    bad = producedFaults(w.m, base.order, r.text);
+    if (bad.length > 0) return refuse([outOfStep(READ, bad, []).why]);
+  }
+  const text = r.text.trim();
+  bad = readShapeProblems(text, w.m.marketingStatementsOfRead(text));
+  const draft = path.join(dirOf(fileName), 'docs', 'business-read.draft.md');
+  fs.mkdirSync(path.dirname(draft), { recursive: true });
+  fs.writeFileSync(draft, `${text}\n`);
+  return bad.length > 0 ? refuse(bad) : { run: r, text, draft };
+}
+
+/** The account manager reads the read against the intake and signs it
+ * or returns it (a verdict in its first line). */
+async function reviewRead(w, order, got, base, deps) {
+  const r = await runStep(w, specOf(w, base, { agent: READ_SIGNER,
+    kind: 'start', artifact: 'client-brief', name: 'business-read-review',
+    version: 1, shared: sharedOf(order, got.text, true),
+    extra: makeTodo('read-review') }), deps);
+  if (!r.ok) return refuse([`make-run-failed: ${READ_SIGNER}: ${r.why}`]);
+  if (verdictOf(r.text) === 'approved') return r;
+  return refuse([`make-read-returned: ${READ_SIGNER} did not sign the `
+    + `read: ${r.text.trim().slice(0, 600)}`]);
+}
+
+/** The business read: written, signed, and taken by the order where
+ * `init --read` puts it. */
+export async function makeRead(w, fileName, order, base, deps) {
+  const got = await writeRead(w, fileName, base, deps);
+  if (!got) return;
+  const review = await reviewRead(w, order, got, base, deps);
+  if (!review) return;
+  const target = path.join(dirOf(fileName), 'docs', 'business-read.md');
+  fs.renameSync(got.draft, target);
+  const costUsd = sum([got.run, review]);
+  order.businessRead = { file: rel(target), version: 1,
+    writtenBy: READ_WRITER, signedBy: READ_SIGNER, costUsd };
+  await logEvent(w, { kind: 'agent', id: READ_SIGNER }, 'sign-off',
+    'business-read', 'business-read-v1', `${READ_SIGNER} signed the `
+    + `business read written by ${READ_WRITER} (USD ${costUsd.toFixed(4)})`);
+  deps.write(fileName, order);
+  console.log(`RECORDED business-read by ${READ_WRITER}, signed by `
+    + `${READ_SIGNER} (USD ${costUsd.toFixed(4)})`);
+}
+
