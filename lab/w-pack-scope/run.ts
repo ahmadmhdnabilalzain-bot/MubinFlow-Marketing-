@@ -117,9 +117,11 @@ const start = events.find((e) => e.kind === "start");
 const said = events.filter((e) => e.kind === "message"
   && e.role === "assistant").map((e) => (e as { text: string }).text);
 const closed = ["out-of-home", "platform-specs", "social-media-manager"];
+const shut = ["playbooks/social-carousel.md", "playbooks/paid-ads.md",
+  "examples/rimal-carousel.md", "frameworks/studied-social.md"];
 const touched = end?.kind === "end" ? [...end.packFilesRead,
-  ...end.knowledgeHits].filter((f) => closed.includes(f.split("/")[0]!))
-  : ["no end"];
+  ...end.knowledgeHits].filter((f) => closed.includes(f.split("/")[0]!)
+  || shut.some((x) => f.endsWith(x))) : ["no end"];
 writeFileSync(`${OUT}/events.json`, JSON.stringify(events, null, 1));
 lines.push("## One real maker step (website-only order)", "",
   `model: ${start?.kind === "start" ? start.model : "?"}`, "",

@@ -89,11 +89,12 @@ const film = (dir, name, src) => {
 test('a recording that moves has motion; a frozen one has none', async () => {
   const d = tmp();
   const live = await motionOf(film(d, 'm.mp4',
-    'mandelbrot=size=320x180:rate=25'), path.join(d, 's1'));
+    'mandelbrot=size=320x180:rate=25'));
   assert.ok(live.facts.moveShare > 0.3 && live.facts.firstMoveS !== null);
   assert.equal(live.files.length, 1);
+  assert.equal(live.files[0].name, 'm.mp4'); // the film, not a sheet
   const dead = await motionOf(film(d, 'f.mp4',
-    'color=c=blue:size=320x180:rate=25'), path.join(d, 's2'));
+    'color=c=blue:size=320x180:rate=25'));
   assert.equal(dead.facts.moveShare, 0);
   assert.equal(dead.facts.firstMoveS, null);
   assert.equal(m.marketingMotionCap(dead.facts), 2);

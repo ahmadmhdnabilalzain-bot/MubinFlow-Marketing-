@@ -719,8 +719,9 @@
   {
     "id": "4og",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "tools/picture-fit.test.mjs",
       "tools/ledger-map.test.mjs"
     ]
   },
@@ -785,16 +786,33 @@
     "evidence": [],
     "why": "owner: units skip judging, finish, merge (4om)"
   },
-  { "id": "4on", "class": "rule", "grade": "enforced",
+  {
+    "id": "4on",
+    "class": "rule",
+    "grade": "enforced",
     "evidence": [
       "packages/runner/tests/pack-scope.test.ts",
       "tools/pack-services.test.mjs"
     ],
-    "why": "owner: packs follow the job's services (4on)" },
-  { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: fix what was reported, then prove it (4oo)" },
-  { "id": "4op", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: every judging score so far is invalid (4op)" },
+    "why": "owner: packs follow the job's services (4on)"
+  },
+  {
+    "id": "4oo",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: fix what was reported, then prove it (4oo)"
+  },
+  {
+    "id": "4op",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/verdict-void.test.mjs",
+      "tools/horizonx-catalogue.test.mjs: 4op ours on an old verdict",
+      "packages/social-templates/tests/held.test.ts"
+    ]
+  },
   {
     "id": "4oq",
     "class": "rule",
@@ -806,28 +824,140 @@
     ],
     "why": "owner: references labelled by sector (4oq)"
   },
-  { "id": "4or", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: Gemini Flash describes videos for Opus (4or)" },
-  { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: motion notes have a minimum length (4os)" },
-  { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: 4or covers every video in every service (4ot)" },
-  { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: a full breakdown of every video (4ou)" },
-  { "id": "4ov", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: the Astra film is a video quality reference (4ov)" },
-  { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: the Solace film is a second video reference (4ow)" },
-  { "id": "4ox", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: no video frames sent to Claude (4ox)" },
-  { "id": "4oy", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: motion notes and video briefs use the 7-part sheet" },
-  { "id": "4oz", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: a live-action sheet beside the motion one (4oz)" },
-  { "id": "4pa", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: video only from Muse Video 2.0 and Happy Wan (4pa)" },
-  { "id": "4pb", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: code tools for UI motion; models for live action" },
-  { "id": "4pc", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: pictures only by Nano Banana 3; others removed (4pc)" }
+  {
+    "id": "4or",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4or a judge input with a film carries notes, no frames",
+      "test: 4or a video with no note is a gap, not frames",
+      "test: 4or the stored figures are ffprobe's, never the model's"
+    ],
+    "why": "owner: Gemini Flash describes videos for Opus (4or)"
+  },
+  {
+    "id": "4os",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4os a note below the floor is refused",
+      "test: 4os a 2-second-plus gap in the timeline is refused",
+      "test: 4os an empty section is refused, whichever it is"
+    ],
+    "why": "owner: motion notes have a minimum length (4os)"
+  },
+  {
+    "id": "4ot",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: 4or covers every video in every service (4ot)"
+  },
+  {
+    "id": "4ou",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: a full breakdown of every video (4ou)"
+  },
+  {
+    "id": "4ov",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: the Astra film is a video quality reference (4ov)"
+  },
+  {
+    "id": "4ow",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: the Solace film is a second video reference (4ow)"
+  },
+  {
+    "id": "4ox",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: no video frames sent to Claude (4ox)"
+  },
+  {
+    "id": "4oy",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: motion notes and video briefs use the 7-part sheet"
+  },
+  {
+    "id": "4oz",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: a live-action sheet beside the motion one (4oz)"
+  },
+  {
+    "id": "4pa",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: video only from Muse Video 2.0 and Happy Wan (4pa)"
+  },
+  {
+    "id": "4pb",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: code tools for UI motion; models for live action"
+  },
+  {
+    "id": "4pc",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: pictures only by Nano Banana 3; others removed (4pc)"
+  },
+  {
+    "id": "4pd",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: richest API per generation model (4pd)"
+  },
+  {
+    "id": "4pe",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: no test clip; paid generation waits for a job"
+  },
+  {
+    "id": "4pf",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: reference films described per order sector, not in bulk"
+  },
+  {
+    "id": "4pg",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: no general sector; every reference in a named sector"
+  },
+  {
+    "id": "4ph",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: intake asks the sector first; order requires it"
+  },
+  {
+    "id": "4pi",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: open sector question; new sector added, never refused"
+  }
 ]

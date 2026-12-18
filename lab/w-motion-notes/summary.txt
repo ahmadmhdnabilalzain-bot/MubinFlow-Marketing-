@@ -1,0 +1,35 @@
+| video | s | fps | frames | repeat | dropped | words | floor |
+|---|---|---|---|---|---|---|---|
+| brandcrowd.com/home.mp4 | 10 | 25/25 | 250 | 217 | 0 | 309 | 300 |
+| hihello.com/case.mp4 | 18.28 | 25/25 | 457 | 131 | 0 | 328 | 300 |
+| marrow.red/home.mp4 | 26.12 | 25/25 | 653 | 187 | 0 | 441 | 300 |
+| feedbird/home.mp4 | 13.84 | 25/25 | 346 | 188 | 0 | 332 | 300 |
+| 99dollarsocial/home.mp4 | 12.24 | 25/25 | 306 | 147 | 0 | 301 | 300 |
+| ogilvy/home.mp4 | 13.72 | 25/25 | 343 | 211 | 0 | 387 | 300 |
+| whalar/home.mp4 | 17.92 | 25/25 | 448 | 140 | 0 | 434 | 300 |
+| linear.app/home.mp4 | 12.12 | 25/25 | 303 | 229 | 0 | 465 | 300 |
+| clay.com/service.mp4 | 13.44 | 25/25 | 336 | 241 | 0 | 389 | 300 |
+| baseten.co/home.mp4 | 13.68 | 25/25 | 342 | 200 | 0 | 325 | 300 |
+| loops/navbar.mp4 | 12 | 25/25 | 300 | 249 | 0 | 379 | 300 |
+| loops/hero-centred.mp4 | 12 | 25/25 | 300 | 249 | 0 | 463 | 300 |
+
+calls 19, cost USD 0.3740, model gemini-3.8-flash
+
+--- judge input for brandcrowd.com/home.mp4: 2 blocks, images 0, hash 7a48eb0a20c6
+[home.mp4: a video, given as notes and figures]
+Measured by code (true): 10.0 s, 1440x900, frame rate 25 stated and 25 average, 250 frames, 217 repeating the one before, 0 dropped.
+Written by a reader that watched it and judged nothing:
+0.0-0.6 s: Blank white background remains static until the full BrandCrowd webpage UI abruptly appears without animation at 00:00.600. Direction: none. Speed: instantaneous switch. Easing: none. Not smooth.
+0.6-4.5 s: The webpage display remains completely static at the top hero section showing Logo Design header, search bar, and sample graphics. Direction: none. Speed: stationary. Easing: none. Smooth.
+4.5-8.7 s: The entire web page view scrolls continuously downward, bringing intermediate sections like 'Make a design...', 'Business Card Maker', 'Facebook Cover Maker', 'Facebook Post Maker', 'Instagram Story Maker', 'Instagram Post Maker', 'YouTube Banner Maker', 'LinkedIn Banner Maker', 'Email Signature Maker', and 'Letterhead Maker' into frame from the bottom while upper sections exit at the top. Direction: upward vertical scroll (content travels up). Speed: moderate continuous scrolling velocity. Easing: starts abruptly, scrolls with minor linear adjustments, eases to a brief stop. Smooth.
+8.7-10.0 s: The page reaches the dark footer section containing detailed link columns and copyright information, remaining stationary until the end of the recording. Direction: none. Speed: stationary. Easing: abrupt stop into rest. Smooth.
+smoothness: T
+
+--- judge input for loops/hero-centred.mp4: 2 blocks, images 0, hash 699403694e4f
+[hero-centred.mp4: a video, given as notes and figures]
+Measured by code (true): 12.0 s, 960x416, frame rate 25 stated and 25 average, 300 frames, 249 repeating the one before, 0 dropped.
+Written by a reader that watched it and judged nothing:
+0.0-2.0 s: Static display of the English hero section on a light cream dotted background. Top tag: 'Marketing for Dubai and Abu Dhabi'. Main headline: 'Customers who find you, then come back'. Subheading: 'One team for your website, search, social and ads, in Arabic and English.'. Two CTA buttons below: 'Book a call' (dark background) and 'See our work' (light bordered background). Footnote: 'Replies within one working day.' with a yellow indicator dot. Direction: none. Speed: stationary. Easing: none. Smooth.
+2.0-2.6 s: The background transitions smoothly from light cream with subtle gold grid dots to dark charcoal black with golden ambient highlights at the top. Direction: none (color fade). Speed: moderate. Easing: ease-in-out. Smooth.
+2.6-4.5 s: The dark theme hero section remains completely static in English text with inverted white and light button colors. Direction: none. Speed: stationary. Easing: none. Smooth.
+4.5-5.0 s: A simultaneous crossfade and background color shift occurs. The dark background transitions back to light cream, while the English text crossfades into Arabic text, and the dual CTA buttons invert positions/language to match right-to-left layout. Direction: none (crossfade transition). Speed: moderate. Easing: 

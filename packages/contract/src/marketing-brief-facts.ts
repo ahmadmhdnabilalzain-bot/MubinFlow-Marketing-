@@ -4,6 +4,9 @@
 // same lists. Both come from this function, so a claim the judge scores
 // as unsupported is one the maker was never given.
 import type { MarketingClientBriefBody } from "./marketing-art-client-brief";
+import {
+  marketingFloorSectorOf, type MarketingFloorSector,
+} from "./marketing-floor";
 
 /** What the judge's brief file holds. */
 export type MarketingBriefFacts = { business: string; facts: string[];
@@ -30,3 +33,11 @@ export function marketingBriefFacts(body: Partial<
       ...lines("Revenue drivers", s["revenueDrivers"])],
     results: lines("Claimed result", h["claimedResults"]) };
 }
+
+/** The floor sector the brief's business falls in, read from its facts
+ * (so that the judge and the maker are given that sector's guidelines);
+ * null where the facts name none or name two alike: the general set
+ * alone applies then. */
+export const marketingBriefSector = (f: MarketingBriefFacts):
+  MarketingFloorSector | null =>
+  marketingFloorSectorOf([f.business, ...f.facts].join(" "));

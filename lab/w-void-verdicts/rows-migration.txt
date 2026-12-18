@@ -1,0 +1,1 @@
+973 rows were put back on a void verdict {"b":350,"c":55,"d":263,"d2":153,"d3":152}

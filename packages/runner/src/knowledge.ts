@@ -51,6 +51,7 @@ export function packSections(root: string, pack: AgentPack): Section[] {
   for (const d of idx.dirs) {
     for (const f of d.files) {
       const rel = d.dir === "" ? f.file : `${d.dir}/${f.file}`;
+      if (pack.hide?.(rel)) continue;
       const lines = cut(readFileSync(path.join(pack.dir, rel), "utf8"), f,
         `${pack.id}/${rel}`);
       const heads = f.sections;

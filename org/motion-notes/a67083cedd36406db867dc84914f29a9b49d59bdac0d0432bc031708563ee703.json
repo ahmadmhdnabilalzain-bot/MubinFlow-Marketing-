@@ -1,0 +1,199 @@
+{
+  "sha256": "a67083cedd36406db867dc84914f29a9b49d59bdac0d0432bc031708563ee703",
+  "measured": {
+    "durationS": 13.68,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 342,
+    "duplicateFrames": 200,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.4,
+      "what": [
+        "Initial load from blank white screen into Baseten landing page",
+        "layout"
+      ],
+      "direction": [
+        "static appearance"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 0.4,
+      "end": 0.8,
+      "what": [
+        "Typography glyphs of hero heading 'The open frontier is built on",
+        "Baseten' assemble and correct into final state"
+      ],
+      "direction": [
+        "in-place letter transitions"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "sharp"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.8,
+      "end": 2.2,
+      "what": [
+        "Isometric grid surface in hero section starts animating",
+        "wireframe/plane patterns"
+      ],
+      "direction": [
+        "forward diagonal extrusion"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.2,
+      "end": 7.1,
+      "what": [
+        "3D green isometric servers/monolith blocks rise along grid,",
+        "displaying active live counter text (e.g. 38.4k, 182, 31.6k)",
+        "updating dynamically"
+      ],
+      "direction": [
+        "upward vertical extrusion along isometric angle"
+      ],
+      "speed": [
+        "constant looping updates"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.1,
+      "end": 9.3,
+      "what": [
+        "Page scrolls downward past partner logos into 'Built for every",
+        "AI workload' featuring an interactive 3D rotating isometric cube",
+        "matrix"
+      ],
+      "direction": [
+        "downward vertical scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.3,
+      "end": 10.7,
+      "what": [
+        "Page continues scrolling past 3D matrix into 'Keep serving when",
+        "it matters most' with customer quote testimonial cards and",
+        "latency stats"
+      ],
+      "direction": [
+        "downward vertical scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 10.7,
+      "end": 12.3,
+      "what": [
+        "Scroll continues downward over blog cards to 'Built to scale.",
+        "Ready to serve.' with 3D domino falling/tilting tiles animation",
+        "and metrics (99.99%, 20+, 16B+)"
+      ],
+      "direction": [
+        "downward vertical scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12.3,
+      "end": 13.68,
+      "what": [
+        "Scroll settles into dark footer area displaying massive white",
+        "'baseten' logotype and footer links"
+      ],
+      "direction": [
+        "downward vertical settle"
+      ],
+      "speed": [
+        "slow"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "The page scrolling and component micro-animations are completely",
+      "fluid with high framerate rendering, containing zero visual",
+      "judder, dropped frames, or jarring layout shifts."
+    ],
+    "camera": [
+      "Fixed viewport simulating browser screen scroll strictly along",
+      "the vertical Y-axis, moving from hero to footer without panning",
+      "or focal depth alteration."
+    ],
+    "transitions": [
+      "Continuous unified scroll journey without cuts or fades;",
+      "sections flow naturally into view through spatial position and",
+      "layout hierarchy."
+    ],
+    "text": [
+      "Header typography resolves into place within the first second.",
+      "Real-time counter metrics inside 3D green isometric blocks",
+      "dynamically refresh their numerical values. Section headers and",
+      "body copy scroll steadily into view."
+    ],
+    "loops": [
+      "Isometric visual elements cycle internally with continuously",
+      "fluctuating metrics and rotating visual blocks, but the overall",
+      "recorded scroll does not loop."
+    ],
+    "rhythm": [
+      "Begins with a deliberate pause on the active isometric hero",
+      "demonstration, transitions into a steady downwards scrolling",
+      "pace, and slows smoothly to a rest at the bottom footer."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:50:17.269+04:00",
+  "words": 325
+}

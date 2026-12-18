@@ -43,11 +43,20 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"3301e7041b",
+   "hash":"0b9dbfd95f",
    "tags":[
-   "arabic","page","forms","filed","https","colour","copy","icons"
+   "arabic","page","forms","pictures","filed","phone","templates","https"
   ],"sections":[
-   [1,1,"Reference notes"]
+   [1,1,"Reference notes"],
+   [8,2,"consumer"],
+   [46,2,"events"],
+   [65,2,"food-drink"],
+   [86,2,"general"],
+   [249,2,"hardware"],
+   [269,2,"health"],
+   [290,2,"law"],
+   [306,2,"property"],
+   [323,2,"software"]
   ]},
   {"file":
    "standards-ad.md",

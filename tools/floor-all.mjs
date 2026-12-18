@@ -42,8 +42,9 @@ import { misfits, pictureFit } from './lib/picture-fit.mjs';
 import rubric from '../org/cd-rubric.json' with { type: 'json' };
 
 const CD_KINDS = Object.keys(rubric.kinds);
-const FIT_KINDS = CD_KINDS.filter((k) => !['effect', 'app-screen']
-  .includes(k));
+// An effect is asked about its picture in tools/effects-beat.mjs; every
+// other kind the rubric covers, an app screen included, is asked here.
+export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',

@@ -812,62 +812,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4og",
-  "grade": "partial",
-  "unit": "w-void-verdicts",
-  "plan": "picture-fit in effects-beat and the app-screen judge",
-  "files": [
-   "docs/briefs/w-social-templates.md"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4op",
-  "grade": "missing",
-  "unit": "w-void-verdicts",
-  "plan": [
-   "org/verdict-void.json cut; verdictCounts and its twin",
-   "old rows back to gaps; gates refuse old verdicts"
-  ],
-  "files": [
-   "org/verdict-void.json",
-   "tools/lib/verdict-void.mjs"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4or",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": [
-   "tools/motion-notes.mjs: Gemini Flash notes + measured figures",
-   "judges read the notes, not frames, for motion"
-  ],
-  "files": [
-   "tools/motion-notes.mjs",
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4os",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": [
-   "length floor, 2 s timeline gaps, sections filled",
-   "short notes are redone, never used"
-  ],
-  "files": [
-   "tools/motion-notes.mjs",
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
   "id": "4ou",
   "grade": "missing",
   "unit": "w-motion-notes",
@@ -950,6 +894,67 @@
   "files": [
    "packages/media-gen/src",
    "tools/lib/usage-prices.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pd",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "compare fal, Higgsfield, maker APIs; wire the richest per model",
+  "files": [
+   "packages/media-gen/src",
+   "org/gen-models.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pf",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "describe a sector's films when an order names it",
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pg",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "relabel 36 general references; a check refuses general",
+  "files": [
+   "org/visual-evidence.json",
+   "tools/lib/reference-index.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ph",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "intake asks sector first; order sector required; flow reads it",
+  "files": [
+   "packages/contract/src",
+   "skills"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pi",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "open sector question; unknown sector added to the list",
+  "files": [
+   "packages/contract/src",
+   "skills",
+   "org/floor-guidelines.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

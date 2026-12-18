@@ -21,6 +21,25 @@ function packMap(root: string): PackMap {
     "pack-services.json"), "utf8")) as { packs: PackMap }).packs;
 }
 
+type FileRows = Record<string, { services: string[]; files: string[] }[]>;
+
+/** The files of a pack that serve only some services, by pack
+ * (`org/pack-file-services.json`). */
+export function fileRows(root: string): FileRows {
+  return (JSON.parse(readFileSync(path.join(root, "org",
+    "pack-file-services.json"), "utf8")) as { packs: FileRows }).packs;
+}
+
+/** The files of the pack closed to a job: each row's files whose
+ * services the job holds none of. */
+function hidden(rows: FileRows[string] | undefined,
+  services: readonly string[]): ((rel: string) => boolean) | undefined {
+  const shut = new Set((rows ?? []).filter((r) =>
+    !r.services.some((s) => services.includes(s)))
+    .flatMap((r) => r.files));
+  return shut.size === 0 ? undefined : (rel) => shut.has(rel);
+}
+
 /** The packs in scope: `all`-packs, the agent's own, and those that
  * serve a service of the job. Throws on no service, an unknown one, or
  * a pack with no entry in the map: nothing stands in for them. */
@@ -33,6 +52,7 @@ export function packsInScope(root: string, agentId: string,
   const bad = services.filter((s) => !known.has(s));
   if (bad.length > 0) throw new Error(`unknown services: ${bad.join(", ")}`);
   const map = packMap(root);
+  const rows = fileRows(root);
   return packs.filter((p) => {
     const row = map[p.id];
     if (row === undefined) {
@@ -40,6 +60,9 @@ export function packsInScope(root: string, agentId: string,
     }
     return p.id === agentId || row === "all"
       || row.some((s) => services.includes(s));
+  }).map((p) => {
+    const hide = hidden(rows[p.id], services);
+    return hide ? { ...p, hide } : p;
   });
 }
 

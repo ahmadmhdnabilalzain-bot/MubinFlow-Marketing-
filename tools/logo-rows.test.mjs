@@ -18,6 +18,7 @@ const verdict = (outcome, over = {}) => {
     { ...r, round: 2 }] };
 };
 const rounds = (outcome, over) => ({ kind: 'logo', round: 1, outcome,
+  at: '2026-12-18T09:00:00.000Z',
   oursOriginality: 4, rivalOriginality: 5, logo: 'finch', ours: { type: 6,
   colour: 6,
       layout: 6, imagery: 6 }, rivalScores: { type: 6, colour: 6, layout: 6,
@@ -69,6 +70,20 @@ test('4oj: on hold a row stays a gap marked not judged', () => {
     assert.match(r.gap.reason.join(''), /Not judged \(4oj\)/);
     assert.equal(r.gap.unit, 'placeholder-logo-library');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('4op: a win made before the cut leaves the row a gap', () => {
+  for (const at of ['2026-12-18T02:59:59.000Z', undefined]) {
+    const dir = tmpRoot(verdict('win', { at }));
+    try {
+      const r = applyRow(dir, 'logo', row());
+      assert.match(r.gap.reason.join(' '), /^not judged \(4op\):/);
+      assert.ok(!r.ours.some((x) => x.includes('verdicts/')));
+      const wrong = { ...r, gap: undefined };
+      wrong.ours = [...r.ours, `${VERDICT_DIRS.logo}/amber-bird.json`];
+      assert.match(standingProblems(dir, wrong).join(), /count \(4op\)/);
+    } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  }
 });
 
 test('4oa: a row with no verdict is left as it is', () => {

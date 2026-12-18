@@ -402,6 +402,11 @@
    "path": "packages/marketing/src/marketing/services/queue-judge.ts",
    "export": "marketingJudge",
    "why": "judges release actions against engine rules; no piece, no picture"
+  },
+  {
+   "path": "tools/motion-notes.mjs",
+   "export": "main",
+   "why": "describes video for judges; judges nothing, makes no piece (4or)"
   }
  ]
 }

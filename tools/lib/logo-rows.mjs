@@ -4,6 +4,7 @@
 // files of the beat checks (tools/logo-beat.mjs, tools/pack-beat.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { verdictCounts, voidReason } from './verdict-void.mjs';
 
 export const LIB = 'packages/logo-library';
 export const UNITS = { logo: 'placeholder-logo-library', pack: 'brand-pack' };
@@ -63,7 +64,8 @@ export function gapReason(v, kind) {
 /** A win stands when each of the last two rounds is a win: one lucky
  * judgement is not enough (the judge's scores move by a point). */
 export const held2 = (rec) => rec.rounds.length >= 2
-  && rec.rounds.slice(-2).every((r) => r.outcome === 'win');
+  && rec.rounds.slice(-2).every((r) => r.outcome === 'win'
+    && verdictCounts(r));
 
 export function readVerdict(root, kind, slug) {
   const f = path.join(root, VERDICT_DIRS[kind], `${slug}.json`);
@@ -84,7 +86,11 @@ export function applyRow(root, kind, row, hold = false) {
   const files = kind === 'logo' ? [markFile(root, v.rec.logo), ...SHARED.logo]
     : SHARED.pack;
   const next = { ...row, ours: [...held, ...files.filter(Boolean)] };
-  if (hold) {
+  if (!verdictCounts(v.latest)) {
+    next.gap = { reason: voidReason(v.latest, lines(`Ours ${v.rec.logo} `
+      + `(${LIB}) is built; the verdicts are in ${v.file}.`)),
+    unit: UNITS[kind] };
+  } else if (hold) {
     next.gap = { reason: lines('Not judged (4oj): the judge is on hold. '
       + `Ours ${v.rec.logo} (${LIB}) is built; earlier verdicts are in `
       + `${v.file}.`), unit: UNITS[kind] };
@@ -139,7 +145,8 @@ export function standingProblems(root, row) {
   const bad = [];
   if (rec.row !== slug) bad.push(`${slug}: the verdict is for ${rec.row}`);
   if (!held2(rec)) {
-    bad.push(`${slug}: the latest two verdicts are not both wins`);
+    bad.push(`${slug}: the latest two verdicts are not both wins that `
+      + 'count (4op)');
   }
   return bad;
 }

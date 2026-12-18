@@ -49,11 +49,10 @@ export function captureFilm(dir) {
 }
 
 const MOTION = '../../packages/video-tools/src/index.ts';
-const FILM_LIMIT = 12 * 1024 * 1024;
 
-/** A recording as measured facts and a contact sheet (the film itself,
- * sampled by the call, when it is too short for a sheet). Needs tsx. */
-export async function motionOf(file, scratch) {
+/** A recording as measured facts and the film itself: the judge is
+ * given its motion note, never frames (LEDGER 4or). Needs tsx. */
+export async function motionOf(file) {
   const vt = await import(new URL(MOTION, pathToFileURL(
     path.join(import.meta.dirname, 'x'))).href);
   const fps = vt.frameRate(file);
@@ -68,11 +67,5 @@ export async function motionOf(file, scratch) {
     stepping: n(vt.checkStepping(d, fps)),
     firstMoveS: first < 0 ? null : Math.round(first / fps * 100) / 100,
     moveShare: d.filter((v) => v > vt.MOVE_MIN).length / d.length };
-  try {
-    const s = await vt.contactSheet(file, scratch);
-    return { facts, files: [bytes(s.sheet)] };
-  } catch {
-    return fs.statSync(file).size <= FILM_LIMIT
-      ? { facts, files: [bytes(file)] } : null;
-  }
+  return { facts, files: [bytes(file)] };
 }

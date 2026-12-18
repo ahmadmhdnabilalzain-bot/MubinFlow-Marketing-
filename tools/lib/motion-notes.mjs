@@ -1,0 +1,191 @@
+// LEDGER 4or, 4os: a video is judged from words, not stills. Gemini
+// Flash watches it and writes what happens (tools/lib/motion-gemini.mjs);
+// code measures the figures (motion-measure.mjs); Opus judges from both.
+// This file holds the rules a note must meet, the store
+// (org/motion-notes/<sha256 of the video>.json) and the text a judge is
+// given in the place of frames. A video with no valid note is a gap.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const NOTES_DIR = 'org/motion-notes';
+const ROOT = new URL('../../', import.meta.url).pathname;
+export const MIN_WORDS = 300;
+export const WORDS_PER_BLOCK = 150;
+export const BLOCK_SECONDS = 10;
+export const FREE_SECONDS = 20;
+export const MAX_GAP_SECONDS = 2;
+export const SECTIONS = ['smoothness', 'camera', 'transitions', 'text',
+  'loops', 'rhythm'];
+const FIELDS = ['what', 'direction', 'speed', 'easing'];
+const ARABIC = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF'
+  + '\\uFB50-\\uFDFF\\uFE70-\\uFEFF]');
+
+/** A video's hash, the key of its note (the .sha256 lists' hash). */
+export const hashOf = (bytes) => crypto.createHash('sha256')
+  .update(bytes).digest('hex');
+
+const countWords = (t) => String(t ?? '').trim().split(/\s+/)
+  .filter(Boolean).length;
+
+/** The fewest words a note of a video this long may have (4os): 300,
+ * and 150 more for every whole 10 seconds after the first 20. */
+export function wordFloor(durationS) {
+  const extra = Math.floor(Math.max(0, durationS - FREE_SECONDS)
+    / BLOCK_SECONDS);
+  return MIN_WORDS + WORDS_PER_BLOCK * extra;
+}
+
+/** The words of a note, counted by code: every timeline field and every
+ * section (a count the model gives is never used). */
+export function wordsOf(note) {
+  const t = (note.timeline ?? []).flatMap((e) => FIELDS.map((k) => e[k]));
+  const s = SECTIONS.map((k) => note.sections?.[k]);
+  return [...t, ...s].reduce((n, x) => n + countWords(x), 0);
+}
+
+/** The longest stretch of the video the timeline leaves out: from 0 to
+ * the first entry, between entries, and from the last to the end. */
+export function longestGap(timeline, durationS) {
+  const rows = [...timeline].sort((a, b) => a.start - b.start);
+  let end = 0;
+  let gap = 0;
+  for (const r of rows) {
+    gap = Math.max(gap, r.start - end);
+    end = Math.max(end, r.end);
+  }
+  return Math.max(gap, durationS - end);
+}
+
+const num = (v) => typeof v === 'number' && Number.isFinite(v);
+
+function entryProblems(e, i, durationS) {
+  const at = `timeline[${i}]`;
+  const out = [];
+  if (!num(e?.start) || !num(e?.end) || e.start < 0 || e.end <= e.start) {
+    return [`${at}: start and end are not a stretch of time`];
+  }
+  if (e.start > durationS + 0.5) out.push(`${at}: starts after the end`);
+  for (const k of FIELDS) {
+    if (countWords(e[k]) === 0) out.push(`${at}: ${k} is empty`);
+  }
+  if (typeof e.smooth !== 'boolean') out.push(`${at}: smooth is not yes/no`);
+  return out;
+}
+
+/** What is wrong with a note (an empty list: it may be used). The
+ * figures it holds are those of `measured`, never the model's. */
+export function noteProblems(note) {
+  const d = note?.measured?.durationS;
+  if (!num(d) || d <= 0) return ['the note has no measured duration'];
+  const rows = Array.isArray(note.timeline) ? note.timeline : [];
+  if (rows.length === 0) return ['the timeline is empty'];
+  const out = rows.flatMap((e, i) => entryProblems(e, i, d));
+  for (const k of SECTIONS) {
+    if (countWords(note.sections?.[k]) === 0) {
+      out.push(`section ${k} is empty`);
+    }
+  }
+  if (out.length > 0) return out;
+  const gap = longestGap(rows, d);
+  if (gap > MAX_GAP_SECONDS) {
+    out.push(`the timeline leaves ${gap.toFixed(1)} s with no entry `
+      + `(at most ${MAX_GAP_SECONDS} s)`);
+  }
+  const words = wordsOf(note);
+  if (words < wordFloor(d)) {
+    out.push(`${words} words; a video of ${d} s needs ${wordFloor(d)}`);
+  }
+  if (ARABIC.test(JSON.stringify(note))) {
+    out.push('the note holds Arabic script (English only, 4na)');
+  }
+  return out;
+}
+
+/** A video that has no valid note: the judge may not be given it. */
+export class MotionNoteGap extends Error {
+  constructor(message) { super(`motion note gap: ${message}`); }
+}
+
+export const notePath = (hash, root = ROOT) => path.join(root, NOTES_DIR,
+  `${hash}.json`);
+
+const WIDTH = 64;
+
+/** A long text as lines of at most WIDTH characters (a JSON file keeps
+ * every line within 80); a word longer than that is cut. */
+export function wrapText(text) {
+  const lines = [];
+  let line = '';
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    for (let i = 0; i < w.length; i += WIDTH) {
+      const part = w.slice(i, i + WIDTH);
+      if (line && line.length + 1 + part.length > WIDTH) {
+        lines.push(line);
+        line = part;
+      } else line = line ? `${line} ${part}` : part;
+    }
+  }
+  return line ? [...lines, line] : lines;
+}
+
+const join = (v) => Array.isArray(v) ? v.join(' ') : v;
+const mapText = (note, f) => ({ ...note,
+  timeline: (note.timeline ?? []).map((e) => ({ ...e, ...Object.fromEntries(
+    FIELDS.map((k) => [k, f(e[k])])) })),
+  sections: Object.fromEntries(Object.entries(note.sections ?? {})
+    .map(([k, v]) => [k, f(v)])) });
+
+/** The note stored for a video's hash, or null when there is none. The
+ * file keeps each text as lines; they are joined here. */
+export function readNote(hash, root = ROOT) {
+  const f = notePath(hash, root);
+  if (!fs.existsSync(f)) return null;
+  return mapText(JSON.parse(fs.readFileSync(f, 'utf8')), join);
+}
+
+/** The valid note of a video's bytes; a gap error when there is none or
+ * it breaks the rules (frames are never the fallback). */
+export function noteFor(bytes, name = 'video', root = ROOT) {
+  const hash = hashOf(bytes);
+  const note = readNote(hash, root);
+  if (!note) {
+    throw new MotionNoteGap(`${name} has no note ${NOTES_DIR}/${hash}.json`
+      + ' (node tools/motion-notes.mjs <video>)');
+  }
+  const bad = note.sha256 === hash ? noteProblems(note)
+    : ['the note is for another video'];
+  if (bad.length > 0) {
+    throw new MotionNoteGap(`${name}: ${bad.join('; ')}`);
+  }
+  return note;
+}
+
+/** Writes a note that meets the rules, under its video's hash. */
+export function writeNote(note, root = ROOT) {
+  const bad = noteProblems(note);
+  if (bad.length > 0) throw new Error(`not stored: ${bad.join('; ')}`);
+  fs.mkdirSync(path.join(root, NOTES_DIR), { recursive: true });
+  fs.writeFileSync(notePath(note.sha256, root),
+    `${JSON.stringify(mapText(note, wrapText), null, 2)}\n`);
+}
+
+const f1 = (n) => n.toFixed(1);
+
+/** The text a judge reads in the place of the video: the figures
+ * measured by code, then what Gemini saw, in time order. */
+export function judgeText(name, note) {
+  const m = note.measured;
+  const head = `[${name}: a video, given as notes and figures]\n`
+    + `Measured by code (true): ${f1(m.durationS)} s, ${m.width}x`
+    + `${m.height}, frame rate ${m.fpsStated} stated and ${m.fpsAverage} `
+    + `average, ${m.frames} frames, ${m.duplicateFrames} repeating the `
+    + `one before, ${m.droppedFrames} dropped.\n`
+    + 'Written by a reader that watched it and judged nothing:\n';
+  const rows = [...note.timeline].sort((a, b) => a.start - b.start)
+    .map((e) => `${f1(e.start)}-${f1(e.end)} s: ${e.what} Direction: `
+      + `${e.direction}. Speed: ${e.speed}. Easing: ${e.easing}. `
+      + `${e.smooth ? 'Smooth' : 'Not smooth'}.`);
+  const parts = SECTIONS.map((k) => `${k}: ${note.sections[k]}`);
+  return `${head}${rows.join('\n')}\n${parts.join('\n')}`;
+}

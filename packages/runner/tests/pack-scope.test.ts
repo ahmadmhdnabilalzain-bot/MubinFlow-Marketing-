@@ -39,6 +39,34 @@ describe("packs follow the job's services (LEDGER 4on)", () => {
       expect(know.filesHit().filter((f) => /^(out-of-home|platform-specs)\//
         .test(f))).toEqual([]);
     });
+  it("closes the social and ads files of the agent's own pack", () => {
+    const SHUT = ["playbooks/social-carousel.md", "playbooks/paid-ads.md",
+      "examples/rimal-carousel.md"];
+    const { access, know } = scoped(WEBSITE);
+    for (const f of SHUT) {
+      expect(() => access.read(`graphic-designer/${f}`))
+        .toThrow(PackRefusal);
+      expect(access.glob(`graphic-designer/${f}`)).toEqual([]);
+    }
+    expect(access.glob("graphic-designer/playbooks/*"))
+      .not.toContain("graphic-designer/playbooks/paid-ads.md");
+    const grepped = access.grep("carousel", "graphic-designer")
+      .map((l) => l.split(":")[0]);
+    expect(grepped.filter((f) => SHUT.some((x) => f!.endsWith(x))))
+      .toEqual([]);
+    know.search("instagram carousel slide order and paid ad variants");
+    know.search("paid ads creative variants for testing");
+    expect(know.filesHit().filter((f) => SHUT.some((x) => f.endsWith(x))))
+      .toEqual([]);
+    expect(access.read("graphic-designer/playbooks/web-visuals.md"))
+      .toContain("hero");
+    // a job with those services opens them
+    const all = scoped(ALL_SERVICES);
+    for (const f of SHUT) {
+      expect(all.access.read(`graphic-designer/${f}`).length)
+        .toBeGreaterThan(0);
+    }
+  });
   it("keeps every pack the agent lists on an all-in-one order", () => {
     const { a, packs } = scoped(ALL_SERVICES);
     expect(packs.map((p) => p.id)).toEqual(a.packs.map((p) => p.id));

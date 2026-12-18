@@ -27,6 +27,10 @@ export const MarketingTask = z.strictObject({
   artifact: z.union([MarketingArtifactId, z.literal("consult")]),
   step: z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/),
   todo: marketingProse(2000),
+  /** The floor sector of the client's business, set on a task for a
+   * judged piece so that its maker is given that sector's guidelines
+   * (LEDGER 4ol). */
+  sector: z.string().regex(/^[a-z][a-z-]{1,40}$/).optional(),
   builtFrom: z.array(MarketingRef),
   period: MarketingPeriod,
   key: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/).optional(),

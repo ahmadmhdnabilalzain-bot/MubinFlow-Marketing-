@@ -85,10 +85,30 @@ describe("the judge's task carries the same block", () => {
       subject: "c1", round: 1, sector: "software", ours: files("ours") });
     expect(tasks.length).toBeGreaterThan(0);
     for (const t of tasks) {
-      expect(marketingStandardsProblems(t, "concept", undefined, true))
-        .toEqual([]);
+      expect(marketingStandardsProblems(t, "concept", undefined, true,
+        "software")).toEqual([]);
     }
   });
+  it("the floor judge's block carries the job's sector, as the maker's",
+    async () => {
+      const tasks: string[] = [];
+      const d: MarketingFloorJudgeDeps = {
+        capture: async (u) => files(u),
+        now: () => "2026-12-18T12:00:00.000Z",
+        shuffle: <T>(a: T[]) => [...a].reverse(),
+        judge: async ({ task }) => { tasks.push(task);
+          return { text: JSON.stringify(ANSWER), costUsd: 0.1,
+            model: "stub-judge" }; } };
+      await marketingFloorJudge(d, { job: "INT-judge-loop",
+        kind: "pictures", subject: "c1", round: 1, sector: "software",
+        ours: files("ours") });
+      for (const t of tasks) {
+        expect(marketingStandardsProblems(t, "concept", undefined, true,
+          "software")).toEqual([]);
+      }
+      expect(marketingStandardsFor("concept", undefined, true, "software"))
+        .not.toBe(marketingStandardsFor("concept", undefined, true));
+    });
   it("a prompt without the block, or with another text, fails", () => {
     const std = marketingStandardsFor("post");
     expect(marketingStandardsProblems("Take the start step.", "post")[0])

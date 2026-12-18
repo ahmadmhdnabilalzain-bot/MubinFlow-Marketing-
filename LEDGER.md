@@ -7351,3 +7351,38 @@ The owner's words are in
   if a model off the two lists is named in a generation path.
   Non-generating tools (vector tracing, upscale-free crops, ffmpeg,
   Blender) stay. Unit w-video-models, widened to w-gen-models.
+- **4pd** (2026-12-18) Owner: each generation model is reached
+  through the API that gives the most control and functions over
+  it. Per model the richest provider is chosen by reading the real
+  input schemas (fal.ai, Higgsfield, the maker's own API), every
+  function it offers is wired as a typed operation (edit, extend,
+  references, frames, layers, segment, SVG, upsample), and the
+  choice is recorded in `org/gen-models.json`. Unit w-gen-models.
+- **4pe** (2026-12-18) Owner: no test clip is generated now; paid
+  generation waits for a real job ("why generate a useless clip").
+  The wiring is proved by schema validation and quotes only.
+- **4pf** (2026-12-18) Owner: the reference library is not described
+  in bulk. Gemini describes reference videos on demand, only when a
+  client order arrives and only for the references of that order's
+  exact sector, once each (notes are kept by sha256). A run over the
+  whole references clone is refused by the tool. Unit w-motion-notes.
+- **4pg** (2026-12-18) Owner: there is no "general" sector. Every
+  reference carries one or more of the 22 named sectors, and the
+  36 references labelled general are relabelled by what each site
+  is. A check fails on a "general" or missing sector label, and no
+  judge or maker reads a "General" reference group. Unit
+  w-ref-sector.
+- **4ph** (2026-12-18) Owner: the agent who takes a client's order
+  asks for the business sector at the start of the conversation,
+  before anything else is gathered. The order carries that sector
+  (one of the 22) as a required field; no order moves on without
+  it, and every later step reads it from the order rather than
+  guessing it from the brief. Unit w-ref-sector.
+- **4pi** (2026-12-18) Owner, amends 4ph: the intake agent never
+  shows the client a list of the sectors we cover. It asks an open
+  question and records the client's own words. If they match one of
+  our sectors, the order takes that sector; if not, we improvise: a
+  new sector is added to the list for that order (its guidelines
+  and references are gathered then), and the order is never refused
+  for being outside our list. The sector list is open, not fixed
+  at 22.
