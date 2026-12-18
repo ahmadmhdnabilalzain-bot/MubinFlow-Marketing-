@@ -812,84 +812,121 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4og",
-  "grade": "partial",
-  "unit": "w-void-verdicts",
-  "plan": "picture-fit in effects-beat and the app-screen judge",
-  "files": [
-   "docs/briefs/w-social-templates.md"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
-  "id": "4oi",
+  "id": "4ou",
   "grade": "missing",
-  "unit": "w-judge-loop",
+  "unit": "w-motion-notes",
   "plan": [
-   "Live flow: a sent-back piece returns to its maker with the",
-   "verdict's reasons and notes, is judged again, held at the round",
-   "limit. Makers and reviewers get the judge's standards up front."
+   "every section filled or code-confirmed none",
+   "test fails on a missing section"
   ],
   "files": [
-   "docs/briefs/w-judge-loop.md"
+   "tools/lib/motion-notes.mjs"
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
  },
  {
-  "id": "4ol",
-  "grade": "partial",
-  "unit": "w-judge-loop",
-  "plan": [
-   "One function builds the judge's and makers' knowledge; a test",
-   "fails if they differ in anything but the Opus seat."
-  ],
-  "files": [
-   "docs/briefs/w-judge-loop.md"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4on",
+  "id": "4ov",
   "grade": "missing",
-  "unit": "w-pack-scope",
-  "plan": [
-   "org/pack-services.json maps packs to services",
-   "runner passes only in-scope packs to PackAccess and Knowledge",
-   "test: website-only job cannot open social packs"
-  ],
+  "unit": "w-motion-notes",
+  "plan": "Astra film in the video reference floor; its note is evidence",
   "files": [
-   "packages/runner/src/runner.ts",
-   "org/pack-services.json"
+   "org/reference-floor.json",
+   "tools/lib/motion-notes.mjs"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
  },
  {
-  "id": "4op",
+  "id": "4ox",
   "grade": "missing",
-  "unit": "w-void-verdicts",
-  "plan": [
-   "org/verdict-void.json cut; verdictCounts and its twin",
-   "old rows back to gaps; gates refuse old verdicts"
-  ],
+  "unit": "w-motion-notes",
+  "plan": "remove every frame path to Claude; test fails on frames",
   "files": [
-   "org/verdict-void.json",
-   "tools/lib/verdict-void.mjs"
+   "tools/lib/claude-ask.mjs",
+   "tools/lib/floor-run.mjs",
+   "packages/viewer-av/src/frames.ts"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
  },
  {
-  "id": "4oq",
+  "id": "4oy",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "7-part sheet in every note; makers brief video models with it",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "skills/judge-standards"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oz",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "archetype picks the sheet; makers brief with the same sheet",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "docs/standards/video-sheets.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pa",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "allow-list of two video models at every picking site",
+  "files": [
+   "org/video-models.json",
+   "packages/media-gen/src/hf-routing.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pc",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "remove every generation model but Nano Banana 3, Muse, Happy Wan",
+  "files": [
+   "packages/media-gen/src",
+   "tools/lib/usage-prices.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pd",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "compare fal, Higgsfield, maker APIs; wire the richest per model",
+  "files": [
+   "packages/media-gen/src",
+   "org/gen-models.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pf",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "describe a sector's films when an order names it",
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pg",
   "grade": "missing",
   "unit": "w-ref-sector",
-  "plan": [
-   "sectors on every evidence entry",
-   "referencesFor(kind, sector, aspect) and its twin"
-  ],
+  "plan": "relabel 36 general references; a check refuses general",
   "files": [
    "org/visual-evidence.json",
    "tools/lib/reference-index.mjs"
@@ -898,30 +935,26 @@
   "added": "2026-12-18"
  },
  {
-  "id": "4ou",
-  "grade": "partial",
-  "unit": "w-motion-notes",
-  "plan": [
-   "Sonnet (metered) transcribes Arabic voice-over: needs a speech route",
-   "the lead names (Google speech-to-text refuses Arabic, 4mn)"
-  ],
+  "id": "4ph",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "intake asks sector first; order sector required; flow reads it",
   "files": [
-   "tools/lib/motion-gemini.mjs"
+   "packages/contract/src",
+   "skills"
   ],
-  "due": "2026-12-20",
+  "due": "2026-12-19",
   "added": "2026-12-18"
  },
  {
-  "id": "4ox",
-  "grade": "partial",
-  "unit": "w-motion-notes",
-  "plan": [
-   "14 open paths in org/video-paths.json: render tool frames,",
-   "edit tools, viewer-frames, vision, scroll-kit (runner is out of scope)"
-  ],
+  "id": "4pi",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "open sector question; unknown sector added to the list",
   "files": [
-   "org/video-paths.json",
-   "packages/runner"
+   "packages/contract/src",
+   "skills",
+   "org/floor-guidelines.json"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

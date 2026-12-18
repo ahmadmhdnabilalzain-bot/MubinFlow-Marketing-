@@ -22,6 +22,8 @@ import {
 import {
   MarketingCdVerdict, marketingCdGateProblems,
 } from "./marketing-cd-verdict";
+import { marketingIdsFor } from "./marketing-reference-index";
+import { marketingVerdictCounts } from "./marketing-verdict-void";
 import floor from "../../../org/reference-floor.json";
 
 export const MARKETING_FLOOR_PIECE_KINDS = ["page", "concept", "logo", "kit",
@@ -46,9 +48,16 @@ export const MARKETING_REFERENCES: readonly MarketingReference[] =
     kinds: (r.kinds ?? g.kinds) as MarketingFloorPieceKind[],
     ...(r.note ? { note: r.note } : {}) })));
 
-/** The references a kind of piece is judged beside. */
-export const marketingReferencesOf = (kind: MarketingFloorPieceKind) =>
-  MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind));
+/** The references a kind of piece is judged beside. With a sector
+ * (LEDGER 4oq): that sector's and the general ones, read from the
+ * evidence file's entries (`raw`); an unknown sector throws. */
+export const marketingReferencesOf = (kind: MarketingFloorPieceKind,
+  sector?: string, raw?: unknown) => {
+  const own = MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind));
+  if (sector === undefined) return own;
+  const ids = marketingIdsFor(kind, sector, raw as never);
+  return own.filter((r) => ids.includes(r.id));
+};
 
 /** The visual kind of a document's artifact; null where it has none. */
 export const marketingVisualKindOf = (artifact: string):
@@ -93,8 +102,10 @@ export const MARKETING_UNREACHABLE: readonly string[] = floor.unreachable;
  * `notSeen` has none and is not marked unreachable. */
 export function marketingVisualState(kind: MarketingFloorPieceKind,
   evidence: MarketingVisualEvidence,
-  unreachable: readonly string[] = MARKETING_UNREACHABLE) {
-  const all = marketingReferencesOf(kind).map((r) => r.id);
+  unreachable: readonly string[] = MARKETING_UNREACHABLE,
+  scope?: { sector?: string | undefined; raw?: unknown }) {
+  const all = marketingReferencesOf(kind, scope?.sector, scope?.raw)
+    .map((r) => r.id);
   return { judge: all.filter((id) => (evidence[id] ?? []).length > 0),
     notSeen: all.filter((id) => (evidence[id] ?? []).length === 0
       && !unreachable.includes(id)) };
@@ -249,8 +260,9 @@ export const marketingVisualKey = (v: { kind: string; subject: string;
 export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
   | "references" | "notSeen" | "ours" | "aspects">,
 evidence: MarketingVisualEvidence,
-unreachable?: readonly string[]): string[] {
-  const now = marketingVisualState(v.kind, evidence, unreachable);
+unreachable?: readonly string[],
+scope?: { sector?: string | undefined; raw?: unknown }): string[] {
+  const now = marketingVisualState(v.kind, evidence, unreachable, scope);
   const have = v.references.map((r) => r.id);
   const out: string[] = [...marketingCategoryProblems(v.kind, now.judge,
     evidence), ...marketingAspectCoverage(v as never, evidence)];
@@ -272,18 +284,20 @@ type Row = Pick<Shape, "kind" | "subject" | "version" | "outcome"
  * for this kind, subject and version beside every reference that has
  * pictures now. `at` says what is about to happen. */
 export function marketingVisualShownProblems(verdicts: Row[],
-  want: { kind: MarketingFloorPieceKind; subject: string; version: string },
+  want: { kind: MarketingFloorPieceKind; subject: string; version: string;
+    sector?: string },
   evidence: MarketingVisualEvidence, at: string,
-  unreachable?: readonly string[]): string[] {
+  unreachable?: readonly string[], raw?: unknown): string[] {
   const name = `${want.kind} ${want.subject} ${want.version}`;
   const own = verdicts.filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.version === want.version
-    && v.outcome === "pass" && marketingCdGateProblems({ kind: v.kind,
+    && v.outcome === "pass" && marketingVerdictCounts(v)
+    && marketingCdGateProblems({ kind: v.kind,
       at: v.at ?? "", cd: v.cd }).length === 0);
   if (own.length === 0) return [`floor of the whole list: ${name} has no `
     + `passing verdict; it is not ${at}`];
   const gaps = own.map((v) => marketingVisualCoverageProblems(v, evidence,
-    unreachable));
+    unreachable, { sector: want.sector, raw }));
   if (gaps.some((g) => g.length === 0)) return [];
   return [`floor of the whole list: the passing verdict of ${name} is `
     + `out of date (${gaps[0]?.join("; ")}); it is not ${at}`];

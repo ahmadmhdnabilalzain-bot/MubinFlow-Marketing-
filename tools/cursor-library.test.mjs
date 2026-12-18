@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { latest, settle, slugOf, UNIT, wrap, VERDICT_FILE }
   from './lib/cursor-rows.mjs';
 import { filesOf, main as settleRows } from './cursors-rows.mjs';
+import { verdictCounts } from './lib/verdict-void.mjs';
 import { parseArgs, rivalUrl } from './cursors-beat.mjs';
 import { ROUTE } from './lib/cursor-shoot.mjs';
 
@@ -63,6 +64,7 @@ test('a row of the unit is ours only with a winning verdict of its pair',
           && x.round === r.verdict.round);
         assert.ok(v, `${r.url}: verdict ${rep} r${r.verdict.round} missing`);
         assert.equal(v.outcome, 'win', `${r.url}: verdict is not a win`);
+        assert.ok(verdictCounts(v), `${r.url}: verdict is void (4op)`);
         assert.deepEqual(v.falls, []);
         for (const f of r.ours) {
           assert.ok(fs.existsSync(path.join(ROOT, f)), `${f} missing`);
@@ -114,13 +116,23 @@ test('settle: no verdict yet says so', () => {
 });
 
 test('latest takes the latest win, else the highest round', () => {
-  const v = { verdicts: [{ effect: 'a', round: 1, outcome: 'lose' },
-    { effect: 'a', round: 3, outcome: 'lose' }, { effect: 'b', round: 9 },
-    { effect: 'c', round: 2, outcome: 'win' }, { effect: 'c', round: 4,
-      outcome: 'lose' }] };
+  const at = '2026-12-18T09:00:00.000Z';
+  const v = { verdicts: [{ effect: 'a', round: 1, outcome: 'lose', at },
+    { effect: 'a', round: 3, outcome: 'lose', at }, { effect: 'b', round: 9,
+      at }, { effect: 'c', round: 2, outcome: 'win', at },
+    { effect: 'c', round: 4, outcome: 'lose', at }] };
   assert.equal(latest(v, 'a').round, 3);
   assert.equal(latest(v, 'c').round, 2);
   assert.equal(latest(v, 'z'), null);
+});
+
+test('4op: latest never returns a verdict made before the cut', () => {
+  const old = { effect: 'a', round: 1, outcome: 'win',
+    at: '2026-12-18T02:59:59.000Z' };
+  const undated = { effect: 'a', round: 2, outcome: 'win' };
+  assert.equal(latest({ verdicts: [old, undated] }, 'a'), null);
+  const fresh = { ...old, round: 3, at: '2026-12-18T03:00:00.000Z' };
+  assert.equal(latest({ verdicts: [old, undated, fresh] }, 'a').round, 3);
 });
 
 test('wrap keeps lines short and loses no word', () => {

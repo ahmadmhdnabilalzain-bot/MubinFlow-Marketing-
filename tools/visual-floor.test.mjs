@@ -44,7 +44,7 @@ test('the flow\'s rule is the contract\'s rule', () => {
   const miss = { ...good, references: good.references.slice(1) };
   const low = { ...good, outcome: 'fail' };
   const other = { ...good, version: 'v0' };
-  const late = { ...good, at: '2026-12-18T09:00:00.000Z' };
+  const late = { ...good, cd: undefined, at: '2026-12-18T09:00:00.000Z' };
   const rows4oh = [[late], [{ ...late, cd: { pass: false } }],
     [{ ...late, cd: { pass: true } }], [{ ...good, cd: { pass: false } }]];
   for (const rows of [[], [good], [miss], [low], [other], [low, good],

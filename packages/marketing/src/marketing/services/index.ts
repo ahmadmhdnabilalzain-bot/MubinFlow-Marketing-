@@ -156,6 +156,16 @@ export {
   marketingFloorSiteId, marketingReadFloorStudy,
 } from "./floor-guide-study";
 export {
+  marketingBackReasons, marketingBackTodo, marketingJudgeLoop,
+  marketingVerdictPasses,
+  type MarketingFitRow, type MarketingJudged, type MarketingJudgeLoopDeps,
+  type MarketingJudgeLoopResult, type MarketingJudgeRound,
+  type MarketingLoopVerdict,
+} from "./judge-loop";
+export {
+  marketingStandardsFor, marketingStandardsProblems,
+} from "./standards";
+export {
   marketingFloorGuidelinesFor, marketingFloorPageProblems,
   marketingFloorPages, MARKETING_FLOOR_TWIN,
   marketingLoadFloorGuidelines, marketingSelectFloorGuidelines,

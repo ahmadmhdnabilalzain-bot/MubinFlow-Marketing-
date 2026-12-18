@@ -1,0 +1,5 @@
+today 2026-12-18T03:06:04.925Z; kind concept; 48 references with pictures
+pass made 2026-12-17: visual gate REFUSED (concept s1 v1 has no passing verdict; it is not shown); floor gate REFUSED (floor gate: c0 has no passing floor verdict; it is not shown); owner-show REFUSED (concept s1 sha256:626caf26752f7a3f has no passing verdict; it is not s)
+pass made 02:59 on 18 Dec: visual gate REFUSED (concept s1 v1 has no passing verdict; it is not shown); floor gate REFUSED (floor gate: c0 has no passing floor verdict; it is not shown); owner-show REFUSED (concept s1 sha256:626caf26752f7a3f has no passing verdict; it is not s)
+pass with no date: visual gate REFUSED (concept s1 v1 has no passing verdict; it is not shown); floor gate REFUSED (floor gate: c0 has no passing floor verdict; it is not shown); owner-show REFUSED (Invalid input: expected string, received undefined)
+pass made now: visual gate ACCEPTED; floor gate ACCEPTED; owner-show ACCEPTED

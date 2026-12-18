@@ -1,0 +1,241 @@
+{
+ "ledger": [
+  "4on"
+ ],
+ "note": [
+  "Each pack id in skills/ (an external pack by its folder name)",
+  "maps to the service ids it serves, or \"all\" for a shared pack.",
+  "A run opens the packs of its job's services, the shared ones and",
+  "its own role pack (LEDGER 4on). Service ids are org/services.json."
+ ],
+ "packs": {
+  "_bridge": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "account-manager": "all",
+  "ai-search": [
+   "search-optimisation",
+   "search-keywords",
+   "website"
+  ],
+  "app-marketing": [
+   "organic-social",
+   "paid",
+   "search-optimisation"
+  ],
+  "arabic-editor": "all",
+  "blender": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "business-kit-designer": [
+   "logo-identity"
+  ],
+  "client-onboarding": "all",
+  "colourist": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "community-manager": [
+   "organic-social"
+  ],
+  "compliance": "all",
+  "compositor": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "copywriter": "all",
+  "costing-analyst": "all",
+  "creative-director": "all",
+  "crm-email-specialist": [
+   "email-and-messaging"
+  ],
+  "cro-specialist": [
+   "conversion",
+   "website"
+  ],
+  "design-foundations": "all",
+  "document-shapes": "all",
+  "ecommerce": [
+   "conversion",
+   "website"
+  ],
+  "elevenlabs": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "explainer-default": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "explainer-engaging": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "explainer-high-energy": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "ffmpeg": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "film-editor": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "film-producer": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "gemini": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "generation-specialist": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "google-data": [
+   "organic-social",
+   "search-optimisation",
+   "website"
+  ],
+  "graphic-designer": "all",
+  "gulf-reader": "all",
+  "higgsfield": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "industry-playbooks": "all",
+  "judge-standards": "all",
+  "logo-designer": [
+   "logo-identity"
+  ],
+  "lottiefiles-motion-design": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "managing-director": "all",
+  "marketing-analyst": "all",
+  "marketing-strategist": "all",
+  "measurement": "all",
+  "media-generation": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "motion-design": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "operations-manager": "all",
+  "out-of-home": [
+   "paid",
+   "paid-social",
+   "paid-search"
+  ],
+  "performance-lead": [
+   "paid",
+   "paid-social",
+   "paid-search"
+  ],
+  "platform-specs": [
+   "organic-social",
+   "paid",
+   "email-and-messaging"
+  ],
+  "ppc-specialist": [
+   "paid",
+   "paid-social",
+   "paid-search",
+   "search-keywords"
+  ],
+  "product-launch-motion": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "project-manager": "all",
+  "quality-reviewer": "all",
+  "scrapecreators": [
+   "organic-social",
+   "paid"
+  ],
+  "seo-specialist": [
+   "search-optimisation",
+   "search-keywords",
+   "website"
+  ],
+  "social-listening": [
+   "organic-social"
+  ],
+  "social-media-manager": [
+   "organic-social"
+  ],
+  "sound-designer": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "sound-effects": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "studio-catalogue": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "taste": "all",
+  "trend-analyst": [
+   "organic-social"
+  ],
+  "uae-market": "all",
+  "uae-media-buying": [
+   "paid",
+   "paid-social",
+   "paid-search"
+  ],
+  "video-editing": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "video-production": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "web-developer": [
+   "website"
+  ],
+  "web-library": [
+   "website"
+  ],
+  "website-guide": [
+   "website"
+  ],
+  "zernio": [
+   "organic-social"
+  ]
+ }
+}

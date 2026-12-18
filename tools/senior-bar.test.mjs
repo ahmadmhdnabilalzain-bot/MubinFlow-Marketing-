@@ -74,8 +74,8 @@ test('4nu: every visual pack routes to the aspects and the evidence', () => {
     assert.ok(fault.some((m) => m.includes(a)), `${a} not required`);
   }
   const gone = aspectProblems(without(ROUTINE,
-    (t) => t.replaceAll('org/visual-evidence.json', 'x')));
-  assert.ok(gone.some((m) => m.includes('visual-evidence')));
+    (t) => t.replaceAll('judge-standards/reference-notes.md', 'x')));
+  assert.ok(gone.some((m) => m.includes('reference-notes')));
   for (const p of VISUAL_PACKS) {
     const f = `skills/${p}/SKILL.md`;
     const fault = aspectProblems(without(f,

@@ -1,6 +1,6 @@
 // A made-up root: one agent file, one pack, two scenarios, a rubric.
 import {
-  cpSync, mkdirSync, mkdtempSync, writeFileSync,
+  cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -80,6 +80,11 @@ export function madeUpRoot(): string {
   put("evals/copywriter/rubric.md", RUBRIC);
   cpSync(path.join(REAL, "org"), path.join(root, "org"),
     { recursive: true });
+  // the made-up pack serves every service (LEDGER 4on)
+  const map = JSON.parse(readFileSync(path.join(root,
+    "org/pack-services.json"), "utf8")) as { packs: Record<string, string> };
+  map.packs["test-pack"] = "all";
+  put("org/pack-services.json", JSON.stringify(map));
   return root;
 }
 

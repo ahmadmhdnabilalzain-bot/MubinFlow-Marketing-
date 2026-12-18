@@ -7292,3 +7292,97 @@ The owner's words are in
   Every frame path (claude-ask filmFrames, floor-run, viewer-av,
   ig-study, beat-gate) is removed or routed to notes, and a test
   fails if any Claude input carries video frames. Unit w-motion-notes.
+- **4oy** (2026-12-18) Owner, on what the Gemini note hands to Opus
+  or Sonnet: first six parts (format and style anchor, colour and
+  lighting, time-coded choreography, camera and lens, typography and
+  assets, synced sound), then "actually this way better even", a
+  seven-part sheet that replaces them: (1) visual anchors: opening
+  frame, end frame, style and texture; (2) canvas and delivery: aspect
+  ratio, safe zones (critical action in the centre 70%), duration and
+  tempo; (3) locked art direction: background, surface and one accent
+  colour as hex, material and lighting physics, environment; (4)
+  second-by-second choreography: hook 0-2 s, core action, settle and
+  lock-up in the last 2 s, with motion physics verbs; (5) virtual
+  camera: rig and move kept apart from object motion, lens and depth;
+  (6) typography: exact on-screen words in quotes, entry and exit,
+  words baked in versus overlay space left; (7) audio: impact cues
+  with timestamps, music bed tempo (BPM) and instruments. Rule: every
+  motion note is written as this sheet, on top of the 4ou sections;
+  figures (aspect, duration, cuts, loudness) stay measured by code;
+  Arabic words stay with Claude (4na). The same sheet is the brief
+  our video makers hand to a video model, so judge and makers share
+  it (4ol). Unit w-motion-notes (notes); maker brief: w-video-brief.
+- **4oz** (2026-12-18) Owner: the 4oy sheet is "for motion graphics.
+  and these could also be used for other types", giving a universal
+  pre-production sheet for live-action, UGC and cinematic video:
+  archetype; continuity anchors (start frame, talent, product,
+  location); subject, wardrobe and performance; cinematography (lens,
+  move, lighting, grade); time-coded action and dialogue (about 2.5
+  words a second at most); audio (voice, foley, room); realism
+  guardrails; a pre-flight checklist. Rule: a note names the archetype
+  and writes the matching sheet (both for a mixed film, by time
+  range); makers brief video models with the same sheet. Text in
+  docs/standards/video-sheets.md. Units w-motion-notes and
+  w-video-brief.
+- **4pa** (2026-12-18) Owner: "the only models for videos that we
+  will use from now on are: the new muse from meta, the new happy wan
+  from ali baba. these are the best in terms of cost to value." Rule:
+  video is made only by Muse Video 2.0 and Happy Wan (not Prime),
+  enforced by an allow-list in code with no fallback; footage costing
+  moves from Seedance (4hi) to the dearer of the two. Unit
+  w-video-models (docs/briefs/w-video-models.md).
+- **4pb** (2026-12-18) Owner, on 4oz and 4pa: the live-action sheet
+  and the two video models are "for ugc / cinematic / live action
+  videos / multi shot narratives"; "for vector ui motion design tools,
+  and customised work with walk throughs and such stuff i believe the
+  code have enough tools yea?" Fact: Muse Video 2.0 and Happy Wan make
+  live-action, UGC, cinematic and multi-shot work; vector and UI
+  motion, walkthroughs and custom motion are made by our code tools
+  (motion-html, mockup-studio, scene-kit, cursor-library, site
+  shaders), briefed with sheet A. Lead's check: motion-html has five
+  templates (logo reveal, kinetic type, lower third, captions, end
+  card) and no UI walkthrough or screen-flow template; that gap goes
+  to unit w-ui-motion.
+- **4pc** (2026-12-18) Owner: "and for images just nano banana 3.
+  anything else in the code remove it". Rule: pictures are made only
+  by Nano Banana 3; every other picture model, and every video model
+  but the two of 4pa, is removed from the code (adapters, routing
+  rows, prices, prompt dialects), not just blocked, and a test fails
+  if a model off the two lists is named in a generation path.
+  Non-generating tools (vector tracing, upscale-free crops, ffmpeg,
+  Blender) stay. Unit w-video-models, widened to w-gen-models.
+- **4pd** (2026-12-18) Owner: each generation model is reached
+  through the API that gives the most control and functions over
+  it. Per model the richest provider is chosen by reading the real
+  input schemas (fal.ai, Higgsfield, the maker's own API), every
+  function it offers is wired as a typed operation (edit, extend,
+  references, frames, layers, segment, SVG, upsample), and the
+  choice is recorded in `org/gen-models.json`. Unit w-gen-models.
+- **4pe** (2026-12-18) Owner: no test clip is generated now; paid
+  generation waits for a real job ("why generate a useless clip").
+  The wiring is proved by schema validation and quotes only.
+- **4pf** (2026-12-18) Owner: the reference library is not described
+  in bulk. Gemini describes reference videos on demand, only when a
+  client order arrives and only for the references of that order's
+  exact sector, once each (notes are kept by sha256). A run over the
+  whole references clone is refused by the tool. Unit w-motion-notes.
+- **4pg** (2026-12-18) Owner: there is no "general" sector. Every
+  reference carries one or more of the 22 named sectors, and the
+  36 references labelled general are relabelled by what each site
+  is. A check fails on a "general" or missing sector label, and no
+  judge or maker reads a "General" reference group. Unit
+  w-ref-sector.
+- **4ph** (2026-12-18) Owner: the agent who takes a client's order
+  asks for the business sector at the start of the conversation,
+  before anything else is gathered. The order carries that sector
+  (one of the 22) as a required field; no order moves on without
+  it, and every later step reads it from the order rather than
+  guessing it from the brief. Unit w-ref-sector.
+- **4pi** (2026-12-18) Owner, amends 4ph: the intake agent never
+  shows the client a list of the sectors we cover. It asks an open
+  question and records the client's own words. If they match one of
+  our sectors, the order takes that sector; if not, we improvise: a
+  new sector is added to the list for that order (its guidelines
+  and references are gathered then), and the order is never refused
+  for being outside our list. The sector list is open, not fixed
+  at 22.

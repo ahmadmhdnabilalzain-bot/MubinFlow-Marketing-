@@ -4,14 +4,78 @@
  ],
  "note": [
   "Pairs an effect has not yet won, each with its reason and the unit",
-  "that closes it. A pair that is now won must be taken off."
+  "that closes it. A pair that is now won must be taken off.",
+  "A pair judged before the cut (LEDGER 4op) is void: it stays",
+  "listed, its reason starting \"not judged (4op):\"."
  ],
  "gaps": [
+  {
+   "effect": "beams",
+   "rival": "aceternity",
+   "piece": "background-beams",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "blob",
+   "rival": "horizonx",
+   "piece": "tools-cobalt-sphere",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "blob",
+   "rival": "lusion",
+   "piece": "hero-objects",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "carousel",
+   "rival": "aceternity",
+   "piece": "cards-carousel",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "chroma",
+   "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "film",
+   "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
   {
    "effect": "film",
    "rival": "unicorn-studio",
    "piece": "hero-scenes",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 12 (film as a lens-swelled strip, judged six times, rounds 7 to",
     "12): colour 6 against 7, layout 6 against 7; originality 7 holds,",
     "motion 7 and imagery 7 hold. The lens version scored originality 8,",
@@ -27,8 +91,20 @@
   {
    "effect": "gallery",
    "rival": "horizonx",
+   "piece": "home-gallery",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "gallery",
+   "rival": "horizonx",
    "piece": "tools-spiral-flux",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Rounds 13 to 17 (tile form rebuilt as an S-curve ribbon of",
     "pictures and flat type plates, edge cards bending with the curve)",
     "judged short on originality alone in the best rounds: 6 against 6",
@@ -46,6 +122,8 @@
    "rival": "horizonx",
    "piece": "tools-glow",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 10 judged short on: colour 6 against 7, layout 5 against 7,",
     "imagery 6 against 7, motion 5 against 7, aesthetics 5.5 against 8,",
     "originality 5 against 7. Rebuilt as a bevelled eight-pointed glass",
@@ -57,10 +135,22 @@
    "unit": "w-effects-fix-3"
   },
   {
+   "effect": "glass",
+   "rival": "paper-shaders",
+   "piece": "image-filters",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
    "effect": "glow",
    "rival": "horizonx",
    "piece": "tools-glow",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 11 judged short on: colour 6 against 8, layout 6 against 7,",
     "imagery 5 against 8, motion 4 against 8, aesthetics 5.25 against 8.75,",
     "originality 5 against 8. Rebuilt as nested glass arches on black with a",
@@ -73,10 +163,32 @@
    "unit": "w-effects-fix-3"
   },
   {
+   "effect": "helix",
+   "rival": "horizonx",
+   "piece": "tools-spiral-flux",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
+   "effect": "marquee",
+   "rival": "aceternity",
+   "piece": "marquee-3d",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
    "effect": "orb",
    "rival": "horizonx",
    "piece": "tools-plasma-orb",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 11 (rebuilt orb) judged short on imagery 6 against 7 only;",
     "originality 6 against 4, layout 7 and colour 7 hold. Judge: the",
     "filaments are crisp now but the globe reads a little smeared at the",
@@ -92,6 +204,8 @@
    "rival": "unicorn-studio",
    "piece": "scene-star",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 11 (orb as a plasma globe with orbit rings, a dial and a",
     "timecode, five rounds 7 to 11): layout 7 against 8, originality 5",
     "against 7; colour, imagery and motion 7 hold. Judge: the gold dial",
@@ -108,6 +222,8 @@
    "rival": "horizonx",
    "piece": "tools-cobalt-sphere",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 16 judged short on: colour 5 against 6, imagery 4",
     "against 7, aesthetics 5.25 against 7.25; originality 5 against 4 is",
     "ahead. Judge: the twisted gold ribbon is the more original form but",
@@ -122,6 +238,8 @@
    "rival": "horizonx",
    "piece": "tools-plasma-orb",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 12 (unit w-effects-fix-4) judged short on aesthetics only: ours",
     "colour 7, layout 7, imagery 6, motion 5 (6.25) against 6, 5, 6, 5",
     "(5.5), 0.75 short of the 1.0 margin; originality 7 against 4 is ahead.",
@@ -136,6 +254,8 @@
    "rival": "unicorn-studio",
    "piece": "scene-star",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 12 (unit w-effects-fix-4) judged short on layout 6 against 7,",
     "aesthetics 5.75 against 6.25 and originality 5 against 6: the rival's",
     "serif headline carries its layout, and gold glass on black reads as a",
@@ -146,10 +266,22 @@
    "unit": "w-effects-fix-4"
   },
   {
+   "effect": "tilt",
+   "rival": "aceternity",
+   "piece": "3d-card",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
+  },
+  {
    "effect": "tunnel",
    "rival": "horizonx",
    "piece": "tools-tunnel-fold",
    "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only.",
     "Round 11 (unit w-effects-fix-4) judged short on imagery 6 against 7",
     "and aesthetics 7 against 8.25; colour 8, layout 7, motion 7 level with",
     "the rival, originality 7 against 6 ahead. The same build won round 8",
@@ -158,6 +290,16 @@
     "second row of cards would give more to look at than the big near ones."
    ],
    "unit": "w-effects-fix-4"
+  },
+  {
+   "effect": "wobble",
+   "rival": "aceternity",
+   "piece": "wobble",
+   "reason": [
+    "not judged (4op): the earlier judging is void;",
+    "history only. Judge again when judging is on."
+   ],
+   "unit": "judge-loop"
   }
  ]
 }

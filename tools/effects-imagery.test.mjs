@@ -46,8 +46,8 @@ test('4na: arguments are checked, a wrong set or flag throws', () => {
   assert.equal(judgeArgs(['--runs', '3']).runs, 3);
 });
 
-const run = (outcome, ours, rival) => ({ outcome,
-  ours: { colour: ours }, rivalScores: { colour: rival },
+const run = (outcome, ours, rival, at = '2026-12-18T09:00:00.000Z') => ({
+  outcome, at, ours: { colour: ours }, rivalScores: { colour: rival },
   oursOriginality: ours, rivalOriginality: rival });
 
 test('4nt: a win holds only when every run wins', () => {
@@ -55,6 +55,14 @@ test('4nt: a win holds only when every run wins', () => {
     run('win', 7, 6)]), true);
   assert.equal(holds([run('win', 7, 6), run('lose', 5, 6),
     run('win', 7, 6)]), false);
+});
+
+test('4op: a win made before the cut, or undated, does not hold', () => {
+  const old = '2026-12-18T02:59:00.000Z';
+  assert.equal(holds([run('win', 7, 6, old), run('win', 7, 6, old),
+    run('win', 7, 6, old)]), false);
+  assert.equal(holds([run('win', 7, 6), run('win', 7, 6),
+    run('win', 7, 6, null)]), false);
 });
 
 test('4nt: a win does not hold if a median falls below the rival', () => {

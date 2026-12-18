@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { MARKETING_ARTIFACTS } from "../../packages/contract/src";
 import { marketingBilling } from "../../packages/marketing/src/marketing";
 import {
-  createRunner, sdkSession,
+  createRunner, serviceIds, sdkSession,
 } from "../../packages/runner/src";
 import type { ModelSession, RunEvent } from "../../packages/runner/src/types";
 import {
@@ -94,7 +94,7 @@ async function live(r: Awaited<ReturnType<typeof m2aRig>>, agent: string,
   const task = { ...run.task, todo } as never;
   const events: RunEvent[] = [];
   const hex = (x: number) => x.toString(16).padStart(12, "0");
-  const runner = createRunner({ root: sonnetRoot(),
+  const runner = createRunner({ root: sonnetRoot(), services: serviceIds(sonnetRoot()),
     session: sonnet(sdkSession(process.env["MARKETING_RUNNER_CLAUDE"])),
     clock: r.ports.clock as never,
     limits: { maxTurns: 40, maxSeconds: 600, maxCostMicros: Math.min(RUN_CAP_MICROS, left) },

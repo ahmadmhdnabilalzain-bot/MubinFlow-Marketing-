@@ -144,8 +144,9 @@ export async function main(argv) {
   const v = { job: a.job, subject: a.subject, judge: seat, fit,
     costUsd: runs.reduce((t, r) => t + r.costUsd, 0) + cd.costUsd,
     ...floor, outcome: floor.outcome === 'pass' && cd.pass ? 'pass'
-      : 'back', cd, each: runs.map(({ ours, rivals }) => ({ ours,
-      rivals })) };
+      : 'back',
+    at: new Date().toISOString(), cd,
+    each: runs.map(({ ours, rivals }) => ({ ours, rivals })) };
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`social floor ${a.subject} (median of ${v.runs}): `
     + `${v.outcome}; ours ${JSON.stringify(v.ours)}; best `

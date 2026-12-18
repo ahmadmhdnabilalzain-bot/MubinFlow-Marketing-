@@ -1,3 +1,4 @@
+export { serviceIds, storedServices } from "./pack-scope";
 export { createRunner, sessionFor, type RunnerConfig } from "./runner";
 export { readAgentFile, type AgentFile } from "./definition";
 export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";

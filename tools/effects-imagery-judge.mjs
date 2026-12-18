@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { readHeld } from './lib/references.mjs';
+import { verdictCounts } from './lib/verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -50,7 +51,8 @@ export function ahead(verdicts) {
 /** A pair holds a win only if every run won and no median falls
  * below the rival's. */
 export function holds(verdicts) {
-  return verdicts.every((v) => v.outcome === 'win') && ahead(verdicts);
+  return verdicts.every((v) => v.outcome === 'win' && verdictCounts(v))
+    && ahead(verdicts);
 }
 
 export function parseArgs(argv) {

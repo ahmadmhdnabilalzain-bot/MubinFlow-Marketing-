@@ -19,8 +19,8 @@ import {
 import { openFileHost } from "@payroll/marketing-host-file";
 import { openPgHost, type SqlRunner } from "@payroll/marketing-host-pg";
 import {
-  createRunner, modelSorter, sdkAsk, sdkSession, type ModelSession,
-  type RunLimits,
+  createRunner, modelSorter, sdkAsk, sdkSession, storedServices,
+  type ModelSession, type RunLimits,
 } from "@payroll/marketing-runner";
 import { finishRunner } from "@payroll/marketing-finish";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
@@ -168,6 +168,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
     createRunner({ root: o.root, limits, clock, ids: host.ids,
       session: o.session ? o.session(input.task)
         : sdkSession(o.claude),
+      services: storedServices(base.store),
       sink: taskSink(o.folder, input.task.id) }).run(client, input) };
   const vh: ViewerHost = { secrets: base.secrets,
     adapter: host.capabilities.adapter };

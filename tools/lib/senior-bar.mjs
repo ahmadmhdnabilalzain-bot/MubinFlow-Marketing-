@@ -28,7 +28,7 @@ export function seniorBarProblems(read) {
       out.push(`${ROUTINE} lacks the beginner tell "${t}"`);
     }
   }
-  for (const k of ['reference-floor.json', 'rivals.json',
+  for (const k of ['judge-standards/reference-notes.md',
     'beside', 'falls short', 'never hand off']) {
     if (routine && !routine.includes(k)) {
       out.push(`${ROUTINE} lacks "${k}"`);
@@ -78,7 +78,9 @@ function evalProblems(p, read) {
 export const ASPECTS = ['copy', 'imagery', 'type', 'colour', 'layout',
   'motion', 'icons', 'texture', 'templates', 'menus', 'interaction',
   'forms', 'arabic', 'speed', 'phone'];
-export const EVIDENCE = 'org/visual-evidence.json';
+// The evidence is read by the makers through the generated pack, which
+// holds what org/visual-evidence.json files of each reference.
+export const EVIDENCE = 'judge-standards/reference-notes.md';
 
 /** LEDGER 4nu: each visual pack reaches the routine by its link, and
  * the routine reads the evidence file's `aspects` and walks every

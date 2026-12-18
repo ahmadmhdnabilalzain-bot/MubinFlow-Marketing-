@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { flat, urlOf } from './horizonx-catalogue.mjs';
 import { readHeld } from './references.mjs';
+import { verdictCounts, voidReason } from './verdict-void.mjs';
 
 export const MAX_CHARS = 24000;
 
@@ -127,6 +128,9 @@ export function verdictProblems(root, file) {
   const v = JSON.parse(fs.readFileSync(abs, 'utf8'));
   const bad = [];
   if (v.outcome !== 'ours') bad.push(`${file}: outcome ${v.outcome}`);
+  if (!verdictCounts({ at: v.date })) {
+    bad.push(`${file}: made before the cut or undated (4op)`);
+  }
   if (v.rounds?.length < 2) bad.push(`${file}: fewer than two rounds`);
   else if (overall(v.rounds) !== v.outcome) {
     bad.push(`${file}: outcome does not follow from its rounds`);
@@ -175,18 +179,29 @@ const lines = (s) => (s.length <= 62 ? s : wrap(s));
  * change written into it. `v` is the verdict file's content. */
 export function rowAfter(row, pair, v) {
   const r = structuredClone(row);
-  if (v.outcome === 'ours') {
+  const live = verdictCounts({ at: v.date });
+  if (v.outcome === 'ours' && live) {
     const keep = (r.ours ?? []).map(flat);
     r.ours = [...new Set([...keep, ...pair.files, verdictPath(pair.id)])];
     delete r.gap;
     return r;
   }
   const last = v.rounds.at(-1);
+  const day = String(v.date ?? 'undated').slice(0, 10);
   const sc = `${v.outcome}: ours ${v.rounds.map((x) => x.ours).join('/')}`
-    + ` vs ${v.rounds.map((x) => x.rival).join('/')} (${v.date.slice(0, 10)
-    })`;
+    + ` vs ${v.rounds.map((x) => x.rival).join('/')} (${day})`;
   r.gap = { ...r.gap, verdict: lines(verdictPath(pair.id)),
     scores: lines(sc), next: lines(last.oursLacks.slice(0, 3).join('; ')
       || last.reason) };
+  if (!live) {
+    const keep = (r.ours ?? []).map(flat).filter((f) => f
+      !== verdictPath(pair.id));
+    if (keep.length > 0) r.ours = keep; else delete r.ours;
+    r.gap.history = [flat(r.gap.verdict)];
+    delete r.gap.verdict;
+    r.gap.reason = voidReason({ outcome: v.outcome, at: v.date },
+      row.gap?.reason ?? []);
+    r.gap.rejudge = 'not judged (4op)';
+  }
   return r;
 }

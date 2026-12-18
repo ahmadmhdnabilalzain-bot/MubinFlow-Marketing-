@@ -291,8 +291,10 @@ export function assessedStatus(dir, packs, today) {
 // Packs with no graded run when the gate was set (2026-12-17); the number
 // may only fall. A new pack must be run and graded before it lands.
 const UNASSESSED_PACKS = 60;
+// A generated skill has no author to grade: judge-standards (LEDGER 4ok).
 const packsOnDisk = () => fs.readdirSync('skills', { withFileTypes: true })
   .filter((e) => e.isDirectory() && e.name !== 'external'
+    && e.name !== 'judge-standards'
     && fs.existsSync(`skills/${e.name}/SKILL.md`)).map((e) => e.name);
 
 test('4t: a pack with no graded run, or an old or bad one, is found', () => {
