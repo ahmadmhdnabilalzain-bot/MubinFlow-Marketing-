@@ -1142,5 +1142,12 @@
   "grade": "missing",
   "evidence": [],
   "why": "not built yet (debt 4py)"
+ },
+ {
+  "id": "4pz",
+  "class": "decision",
+  "grade": "n/a",
+  "evidence": [],
+  "why": "order of work, no check to enforce"
  }
 ]

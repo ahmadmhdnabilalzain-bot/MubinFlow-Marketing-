@@ -7481,3 +7481,10 @@ The owner's words are in
   service marked keep, change, remove or add, with names; concepts
   and builds are checked against it; (c) the onboarding transcript
   is part of the shared order context (4px).
+- **4pz** (2026-12-18) Owner: "there's no need to run another client
+  now because we want to finish this one ... all the way up to I see
+  the new website ... it seems like we would find a lot of issues
+  along the way, so there's no point of running another thing."
+  Decision: no second-client test run now; the mubinflow.ae order
+  runs to the owner seeing the finished site first. Faults it finds
+  are fixed in the shared code for every client (4px, 4py) as it goes.
