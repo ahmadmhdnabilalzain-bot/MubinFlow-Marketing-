@@ -189,6 +189,24 @@
     "file": "tools/brand-source.test.mjs",
     "name": "am-9: a draft keeps the brand with any kept logo file"
    }
+  },
+  {
+   "id": "am-10",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "Left the logo field out of its drafted concepts, so the council ",
+    "dropped the draft and refused for want of members."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/council-prompts.ts",
+    "packages/marketing/src/marketing/services/council-repair.ts"
+   ],
+   "test": {
+    "file": "packages/marketing/tests/marketing/council-logo-revise.test.ts",
+    "name": "am-10: a draft that leaves the logo out"
+   }
   }
  ]
 }
