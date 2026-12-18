@@ -22,7 +22,8 @@ const concept = (id: string, o: object = {}): MarketingWrittenConcept => ({
   message: `message ${id}`, leadBelief: `belief ${id}`, statement: "S1",
   lookAndFeel: "look", layout: ["hero", "suite", "order"],
   palette: ["112233", "AABBCC"], type: { families: "f", scale: "s" },
-  heroTreatment: "hero", suite: { live: ["A", "B"], coming: [], how: "x" },
+  heroTreatment: "hero", suite: { live: ["A", "B"], next: [],
+    coming: [], how: "x" },
   productAndWork: "shown", screenIds: [`screen ${id}`], motion: "m",
   pagePicture: { target: "full landing page", prompt: "a page" },
   status: "approved", fit: "fit", fitBy: "creative-director", ...o });

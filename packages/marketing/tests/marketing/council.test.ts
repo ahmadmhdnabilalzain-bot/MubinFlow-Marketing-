@@ -9,7 +9,7 @@ import {
   marketingCouncilConcepts, marketingCouncilRecordBody, marketingRunCouncil,
 } from "../../src/marketing";
 import {
-  choose, similar,
+  choose, draftProblems, similar,
 } from "../../src/marketing/services/council-gates";
 import {
   assignScreens, assignStatements,
@@ -416,18 +416,26 @@ describe("the brand of the signed intake (LEDGER 4lu)", () => {
       expect(c.prompt).toContain("colours: 0A0A0A");
     }
   });
-  it("drops a draft that replaces the logo or loses a brand colour",
-    async () => {
-      const m = three();
-      m[0] = member("alpha", { logo: "other.svg" });
-      m[1] = member("beta", { vendor: "google",
-        palette: ["112233", "445566"] });
-      const r = await run(m);
-      const why = r.dropped.map((d) => d.why).join(" | ");
-      expect(why).toMatch(/replaces the logo/);
-      expect(why).toMatch(/brand colour 0A0A0A is not in its palette/);
-      expect(r.drafts.every((d) => d.drafter === "gamma")).toBe(true);
-    });
+  it("sets the kept logo and brand colours on a draft that wrote "
+    + "them wrong (am-11), the gate stays a backstop", async () => {
+    const m = three();
+    m[0] = member("alpha", { logo: "other.svg" });
+    m[1] = member("beta", { vendor: "google",
+      palette: ["112233", "445566"] });
+    const r = await run(m);
+    expect(r.dropped.filter((d) => /logo|palette/.test(d.why))).toEqual([]);
+    const mine = r.drafts.filter((d) => d.drafter !== "gamma");
+    expect(mine.length).toBeGreaterThan(0);
+    for (const d of r.drafts) {
+      expect(d.logo).toBe("logo.svg");
+      expect(d.palette).toContain("0A0A0A");
+    }
+    const bad = { ...r.drafts[0]!, logo: "other.svg",
+      palette: ["112233", "445566"] };
+    const why = draftProblems(bad, input, kept).join(" | ");
+    expect(why).toMatch(/replaces the logo/);
+    expect(why).toMatch(/brand colour 0A0A0A is not in its palette/);
+  });
   it("refuses five where one drops the logo or a colour", async () => {
     const r = await run();
     expect(brandProblems(r.picks, kept)).toEqual([]);

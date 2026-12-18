@@ -144,7 +144,7 @@ test('a client job without a job number, or twice, is refused',
   });
 
 test('the brand of the intake reaches the council: a member that '
-  + 'drops the logo is refused', async () => {
+  + 'writes another logo has the kept one set by code (am-11)', async () => {
   const f = openOrder('brand');
   const ms = three();
   const orig = ms[0].ask;
@@ -158,8 +158,7 @@ test('the brand of the intake reaches the council: a member that '
   await councilCommand(f, { 'job-number': 'C-0001-J001', out: run },
     deps({ members: ms }));
   const r = read(run);
-  assert.ok(r.dropped.some((d) => /replaces the logo/.test(d.why)));
-  assert.ok(r.picks.every((p) => p.draft.drafter !== 'alpha'));
+  assert.ok(!r.dropped.some((d) => /logo/.test(d.why)));
   assert.ok(r.picks.every((p) => p.draft.logo === 'logo.svg'));
   process.exitCode = 0;
 });
@@ -190,4 +189,21 @@ test('an order the record step would refuse is refused before any '
   assert.equal(process.exitCode, 1);
   assert.deepEqual(read(f).records, []);
   process.exitCode = 0;
+});
+
+test('the suite record of the signed brief: one live, one not yet live, '
+  + 'a count of sectors coming and no invented names (am-11)', async () => {
+  const { suiteRecordOf } = await import('./lib/visual-flow-council.mjs');
+  const file = path.join(dir, 'client-brief-suite.json');
+  fs.writeFileSync(file, JSON.stringify({ body: {
+    offerAndSalesProcess: { heroStock: [
+      { product: 'MubinFlow for Insurance Brokers', inStock: true },
+      { product: 'MubinFlow Marketing', inStock: false }] },
+    snapshot: { serviceLines: ['Insurance Brokers system (live)',
+      'Six sector products (coming soon, cards only)'] } } }));
+  const r = suiteRecordOf({ records: [{ artifact: 'client-brief',
+    files: [file] }] });
+  assert.deepEqual(r, { live: ['MubinFlow for Insurance Brokers'],
+    next: ['MubinFlow Marketing'], coming: [], comingCount: 6 });
+  assert.equal(suiteRecordOf({ records: [] }), undefined);
 });

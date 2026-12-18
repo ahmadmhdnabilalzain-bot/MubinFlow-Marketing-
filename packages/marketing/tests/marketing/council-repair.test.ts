@@ -39,9 +39,13 @@ function flaky(m: M, bad: (phase: string) => string | undefined,
     return m.ask(a);
   } };
 }
-const tooManyCites = (id: string) => JSON.stringify({ concepts:
-  [1, 2].map((n) => ({ ...JSON.parse(draftOf(id, n)),
-    cites: Array.from({ length: 13 }, (_, k) => `L${k + 1}`) })) });
+/** The member's own draft answer with a layout name over 80 characters
+ * (a list that is too long: code cannot cut words, so it is asked). */
+const longLayout = (m: M) => (text: string) => {
+  const o = JSON.parse(text) as { concepts: { layout: string[] }[] };
+  o.concepts.forEach((c) => { c.layout[0] = "x".repeat(90); });
+  return JSON.stringify(o);
+};
 const slip = (p: string) => p === "draft" ? "not json at all" : undefined;
 const drafts = (a: { asks: Asked[] }) =>
   a.asks.filter((x) => x.phase === "draft");
@@ -50,15 +54,21 @@ describe("a repair turn for a shape or reading slip", () => {
   it("fixes a list that is too long", async () => {
     resetJudge();
     const m = three();
-    const a = flaky(m[0]!, (p) => p === "draft" ? tooManyCites("alpha")
-      : undefined);
+    const base = m[0]!;
+    const a = flaky(base, () => undefined);
+    const ask = a.ask;
+    a.ask = async (x) => {
+      const got = await ask(x);
+      return x.phase === "draft" && !x.prompt.includes(REPAIRED)
+        ? { ...got, text: longLayout(base)(got.text) } : got;
+    };
     m[0] = a;
     const r = await go(input, m);
     expect(r.status).toBe("accepted");
     expect(r.repairs).toHaveLength(1);
     const [f] = r.repairs!;
     expect(f).toMatchObject({ seat: "alpha", phase: "draft", fixed: true });
-    expect(f!.problem).toMatch(/cites.*12/);
+    expect(f!.problem).toMatch(/layout.*80/);
     expect(drafts(a)).toHaveLength(2);
     expect(drafts(a)[1]!.prompt).toContain(REPAIRED);
     expect(drafts(a)[1]!.prompt).toContain(f!.problem);
