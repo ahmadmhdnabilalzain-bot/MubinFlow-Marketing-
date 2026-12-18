@@ -78,3 +78,8 @@ route, in its own INT job (`writeCap`, capUsd 2), 1K, a plain made-up
 still life with no people or text. Show its usage.jsonl lines: paid,
 priced from the table, not "unknown". Then the same on
 `:generateContent`. Expected spend under 0.20 USD.
+
+## Note (lead, 18 Dec)
+Superseded: explicit google/gemini-nano-banana-3 rows now exist in the
+price table (packages/media-gen/src/prices-google-text.ts); the alias
+is no longer needed for pricing.
