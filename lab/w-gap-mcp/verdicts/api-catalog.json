@@ -1,0 +1,58 @@
+{
+ "pair": "api-catalog",
+ "rows": [
+  "https://horizonx.so/.well-known/api-catalog"
+ ],
+ "date": "2026-12-18T01:31:43.564Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "No service-meta/related link labeling for mcp.json (it is under service-desc, which is acceptable); no brand-facts or explicit MCP documentation page link",
+    "Anchor is a single linkset entry; no separate anchor describing the MCP endpoint"
+   ],
+   "rivalLacks": [
+    "MCP item has no type attribute",
+    "No link to open-source/licensing info",
+    "Registry and MCP metadata are split across a second anchor, so an agent reading only the catalogue anchor misses service-desc/service-doc",
+    "Titles are generic ('the service ...') and the llms.txt link is not a service-doc for the catalogue anchor"
+   ],
+   "reason": "A puts the MCP endpoint, registry, machine-readable description (mcp.json) and human docs (llms.txt) directly under the catalogue anchor, with typed links and clear titles, plus an open-source page. B moves MCP metadata and docs to a second anchor, omits the MCP item's type, and uses vaguer titles, though it adds brand-facts and a documentation page.",
+   "costUsd": 0.0982939,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No service-meta/related link labeling for mcp.json (it is under service-desc, which is acceptable); no brand-facts or explicit MCP documentation page link\",\"Anchor is a single linkset entry; no separate anchor describing the MCP endpoint\"],\"missingInB\":[\"MCP item has no type attribute\",\"No link to open-source/licensing info\",\"Registry and MCP metadata are split across a second anchor, so an agent reading only the catalogue anchor misses service-desc/service-doc\",\"Titles are generic ('the service ...') and the llms.txt link is not a service-doc for the catalogue anchor\"],\"reason\":\"A puts the MCP endpoint, registry, machine-readable description (mcp.json) and human docs (llms.txt) directly under the catalogue anchor, with typed links and clear titles, plus an open-source page. B moves MCP metadata and docs to a second anchor, omits the MCP item's type, and uses vaguer titles, though it adds brand-facts and a documentation page.\",\"reason_note\":\"Both are valid RFC 9264 linksets; A is more directly usable.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "a link to dedicated MCP documentation page (service-doc points only to llms.txt)",
+    "a link to brand facts",
+    "auth or sign-in guidance for the MCP endpoint",
+    "an anchor entry for the MCP endpoint itself with its own metadata link"
+   ],
+   "rivalLacks": [
+    "service-desc relation pointing at the MCP metadata (it is under a non-standard service-meta relation on a separate anchor)",
+    "type on the MCP endpoint item (application/json)",
+    "related link to the open-source/licensing page",
+    "descriptive titles saying what each file contains (e.g. every tool input, one line per item)",
+    "type on the MCP item and the brand-facts description of use",
+    "a service-doc that is a stable machine-readable doc rather than only an HTML page"
+   ],
+   "reason": "B uses the standard RFC 9727 relations (service-desc, service-doc) in a single flat linkset, types every link and gives descriptive titles that tell an agent what each file holds. A hides the metadata under a non-standard service-meta relation, leaves the MCP item untyped, and its generic titles ('the service ...') say little about what to fetch for what.</br>",
+   "costUsd": 0.07868309999999999,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"service-desc relation pointing at the MCP metadata (it is under a non-standard service-meta relation on a separate anchor)\",\"type on the MCP endpoint item (application/json)\",\"related link to the open-source/licensing page\",\"descriptive titles saying what each file contains (e.g. every tool input, one line per item)\",\"type on the MCP item and the brand-facts description of use\",\"a service-doc that is a stable machine-readable doc rather than only an HTML page\"],\"missingInB\":[\"a link to dedicated MCP documentation page (service-doc points only to llms.txt)\",\"a link to brand facts\",\"auth or sign-in guidance for the MCP endpoint\",\"an anchor entry for the MCP endpoint itself with its own metadata link\"],\"reason\":\"B uses the standard RFC 9727 relations (service-desc, service-doc) in a single flat linkset, types every link and gives descriptive titles that tell an agent what each file holds. A hides the metadata under a non-standard service-meta relation, leaves the MCP item untyped, and its generic titles ('the service ...') say little about what to fetch for what.</br>\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.176977
+}

@@ -1,0 +1,67 @@
+{
+ "pair": "tools",
+ "rows": [
+  "claim-009",
+  "claim-063",
+  "claim-064",
+  "claim-065"
+ ],
+ "date": "2026-12-18T01:20:08.019Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Input descriptions: most parameters (brand, stack, mood, text, id, identity, atlas, poster, elementId) have no explanation in the schema",
+    "Range and format of ids (e.g. 'effect/orb') beyond the sample outputs, and a way to list valid stack/mood values",
+    "Format and required fields of the signed identity object for marketing_design_md",
+    "Authentication and endpoint/transport details",
+    "Meaning of 'atlas' and 'poster' inputs and when they apply",
+    "Whether react/svelte are available now (status says only html), and how the agent finds out per item"
+   ],
+   "rivalLacks": [
+    "Output format of search/get results (fields returned) is not shown, e.g. what get_component returns for parameter ranges",
+    "Quota numbers and plan limits, and what happens when exceeded",
+    "How the premium download confirmation flow is triggered/what the server asks",
+    "Valid values for category/stack lists beyond examples (only discoverable via browse_catalogue)",
+    "Example call with sample arguments"
+   ],
+   "reason": "A documents every tool's inputs with ranges, enums, defaults, sort options, paging, auth, quota and the download-confirmation flag, so an agent can use it directly. B gives real sample outputs and a clear quota statement, but its schemas have mostly undescribed inputs and no auth or endpoint information, and the design_md identity object is opaque.",
+   "costUsd": 0.12449990000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Output format of search/get results (fields returned) is not shown, e.g. what get_component returns for parameter ranges\",\"Quota numbers and plan limits, and what happens when exceeded\",\"How the premium download confirmation flow is triggered/what the server asks\",\"Valid values for category/stack lists beyond examples (only discoverable via browse_catalogue)\",\"Example call with sample arguments\"],\"missingInB\":[\"Input descriptions: most parameters (brand, stack, mood, text, id, identity, atlas, poster, elementId) have no explanation in the schema\",\"Range and format of ids (e.g. 'effect/orb') beyond the sample outputs, and a way to list valid stack/mood values\",\"Format and required fields of the signed identity object for marketing_design_md\",\"Authentication and endpoint/transport details\",\"Meaning of 'atlas' and 'poster' inputs and when they apply\",\"Whether react/svelte are available now (status says only html), and how the agent finds out per item\"],\"reason\":\"A documents every tool's inputs with ranges, enums, defaults, sort options, paging, auth, quota and the download-confirmation flag, so an agent can use it directly. B gives real sample outputs and a clear quota statement, but its schemas have mostly undescribed inputs and no auth or endpoint information, and the design_md identity object is opaque.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Meaning and format of search inputs: brand, stack, mood and text have no descriptions or example values",
+    "Valid values or enumerations for mood and stack",
+    "Description of what id values look like in browse and search beyond example output",
+    "Input description for marketing_design_md: identity object structure, space and radius units and what 'signed' means",
+    "Description of elementId, atlas and poster semantics for export and copy_prompt (atlas is undocumented)",
+    "Pagination guidance: no nextOffset or total semantics, default limit",
+    "Authentication and connection details (endpoint, transport) in the listing; only available through setup_guide"
+   ],
+   "rivalLacks": [
+    "Example responses or output shapes for search, get and export results",
+    "Explicit statement of how a quota is exhausted or reset (details only in claim text, not tool schema)",
+    "Concrete range/type listing for exported component parameters (only deferred to get_component)",
+    "Which categories, stacks and kinds are valid values (deferred to browse_catalogue)"
+   ],
+   "reason": "A gives every tool described inputs with ranges, defaults, sort options, pagination via nextOffset, a quota tool and a premium confirmation flow, so an agent can use it directly. B has useful sample outputs and a status tool, but many inputs (brand, stack, mood, atlas, identity) are undocumented, so an agent has to guess at them.",
+   "costUsd": 0.0926076,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Example responses or output shapes for search, get and export results\",\"Explicit statement of how a quota is exhausted or reset (details only in claim text, not tool schema)\",\"Concrete range/type listing for exported component parameters (only deferred to get_component)\",\"Which categories, stacks and kinds are valid values (deferred to browse_catalogue)\"],\"missingInB\":[\"Meaning and format of search inputs: brand, stack, mood and text have no descriptions or example values\",\"Valid values or enumerations for mood and stack\",\"Description of what id values look like in browse and search beyond example output\",\"Input description for marketing_design_md: identity object structure, space and radius units and what 'signed' means\",\"Description of elementId, atlas and poster semantics for export and copy_prompt (atlas is undocumented)\",\"Pagination guidance: no nextOffset or total semantics, default limit\",\"Authentication and connection details (endpoint, transport) in the listing; only available through setup_guide\"],\"reason\":\"A gives every tool described inputs with ranges, defaults, sort options, pagination via nextOffset, a quota tool and a premium confirmation flow, so an agent can use it directly. B has useful sample outputs and a status tool, but many inputs (brand, stack, mood, atlas, identity) are undocumented, so an agent has to guess at them.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2171075
+}

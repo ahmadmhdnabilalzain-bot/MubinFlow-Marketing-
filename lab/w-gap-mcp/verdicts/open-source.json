@@ -1,0 +1,68 @@
+{
+ "pair": "open-source",
+ "rows": [
+  "https://horizonx.so/open-source",
+  "claim-036",
+  "claim-037",
+  "claim-050"
+ ],
+ "date": "2026-12-18T01:36:36.719Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 7,
+   "rival": 4,
+   "oursLacks": [
+    "Names or descriptions of the 9 MCP tools",
+    "Actual MCP server entry/config snippet (only refers to /mcp/<client>)",
+    "List of available registry component names",
+    "Plugin install command and where to get the repo",
+    "Any mention of membership/auth requirements for the plugin"
+   ],
+   "rivalLacks": [
+    "Actual install command (shadcn add URL/syntax) or registry URL",
+    "MCP server configuration/launch command and per-client setup steps",
+    "Number or names of MCP tools",
+    "Checklist content itself (the 24 points are only described)",
+    "Concrete repo links or how to install the plugin",
+    "How to authenticate with the required membership"
+   ],
+   "reason": "B gives a runnable shadcn command, the registry index URL, plugin location and the full 12-point checklist inline, so an agent can act immediately. A is mostly marketing copy that names repos and components but provides no install commands, config or checklist content.",
+   "costUsd": 0.09997020000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":7,\"missingInA\":[\"Actual install command (shadcn add URL/syntax) or registry URL\",\"MCP server configuration/launch command and per-client setup steps\",\"Number or names of MCP tools\",\"Checklist content itself (the 24 points are only described)\",\"Concrete repo links or how to install the plugin\",\"How to authenticate with the required membership\"],\"missingInB\":[\"Names or descriptions of the 9 MCP tools\",\"Actual MCP server entry/config snippet (only refers to /mcp/<client>)\",\"List of available registry component names\",\"Plugin install command and where to get the repo\",\"Any mention of membership/auth requirements for the plugin\"],\"reason\":\"B gives a runnable shadcn command, the registry index URL, plugin location and the full 12-point checklist inline, so an agent can act immediately. A is mostly marketing copy that names repos and components but provides no install commands, config or checklist content.\",\"reason_note\":\"B is directly usable; A is descriptive only.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 7,
+   "rival": 3,
+   "oursLacks": [
+    "Component names or example slugs for <name>",
+    "How to get the MCP server config or connect it (the /mcp/<client> path is only referenced)",
+    "Names or a list of the 9 MCP tools",
+    "A link to a per-client setup page that is actually shown",
+    "Whether the MCP server needs auth or a membership"
+   ],
+   "rivalLacks": [
+    "Any runnable install command (no shadcn add command or registry URL)",
+    "GitHub URLs for the repos (only owner/name text)",
+    "MCP or plugin install and config steps",
+    "The text of the 24-point checklist itself",
+    "Tool names or count for the plugin",
+    "Registry index location",
+    "Per-client setup instructions"
+   ],
+   "reason": "A gives a copyable shadcn install command, a registry index URL, a pointer to the MCP setup for each client, and the full twelve-point checklist inline, so an agent can act on it directly. B is a marketing page that names repos and resources but gives no install commands, no checklist content and no setup steps, and it says the plugin needs a membership.",
+   "costUsd": 0.10025419999999999,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":3,\"missingInA\":[\"Component names or example slugs for <name>\",\"How to get the MCP server config or connect it (the /mcp/<client> path is only referenced)\",\"Names or a list of the 9 MCP tools\",\"A link to a per-client setup page that is actually shown\",\"Whether the MCP server needs auth or a membership\"],\"missingInB\":[\"Any runnable install command (no shadcn add command or registry URL)\",\"GitHub URLs for the repos (only owner/name text)\",\"MCP or plugin install and config steps\",\"The text of the 24-point checklist itself\",\"Tool names or count for the plugin\",\"Registry index location\",\"Per-client setup instructions\"],\"reason\":\"A gives a copyable shadcn install command, a registry index URL, a pointer to the MCP setup for each client, and the full twelve-point checklist inline, so an agent can act on it directly. B is a marketing page that names repos and resources but gives no install commands, no checklist content and no setup steps, and it says the plugin needs a membership.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2002244
+}

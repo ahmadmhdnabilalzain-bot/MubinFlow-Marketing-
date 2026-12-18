@@ -1,0 +1,62 @@
+{
+ "pair": "setup-codex",
+ "rows": [
+  "https://horizonx.so/mcp/codex"
+ ],
+ "date": "2026-12-18T01:24:52.600Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Where the Codex config lives is given, but no CLI command alternative such as codex mcp add",
+    "No explanation of how to obtain the bearer token or what MARKETING_MCP_TOKEN should contain",
+    "No sign-in or auth flow description for the default (non-token) setup",
+    "No list of what tools or capabilities the server exposes beyond the status check",
+    "No troubleshooting for the server not connecting or the restart not picking up the config",
+    "No export formats or framework options stated up front"
+   ],
+   "rivalLacks": [
+    "No config.toml equivalent for manual setup",
+    "No troubleshooting beyond the browser-login fallback",
+    "Placeholder 'the service' in the commands and variable names makes the exact text not directly copy-pasteable",
+    "No verification step such as a status tool call to confirm the connection works",
+    "No explicit tool names the agent will see"
+   ],
+   "reason": "B gives a one-command setup, a sign-in flow with a fallback (codex mcp login), an API-key route with the exact export and --bearer-token-env-var syntax, and a fuller account of what Codex can do, making it more complete and directly usable. A is accurate and has a good verification step plus a config.toml entry, but it does not say how to obtain the token and says little about capabilities or auth.",
+   "costUsd": 0.10273990000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Where the Codex config lives is given, but no CLI command alternative such as codex mcp add\",\"No explanation of how to obtain the bearer token or what MARKETING_MCP_TOKEN should contain\",\"No sign-in or auth flow description for the default (non-token) setup\",\"No list of what tools or capabilities the server exposes beyond the status check\",\"No troubleshooting for the server not connecting or the restart not picking up the config\",\"No export formats or framework options stated up front\"],\"missingInB\":[\"No config.toml equivalent for manual setup\",\"No troubleshooting beyond the browser-login fallback\",\"Placeholder 'the service' in the commands and variable names makes the exact text not directly copy-pasteable\",\"No verification step such as a status tool call to confirm the connection works\",\"No explicit tool names the agent will see\"],\"reason\":\"B gives a one-command setup, a sign-in flow with a fallback (codex mcp login), an API-key route with the exact export and --bearer-token-env-var syntax, and a fuller account of what Codex can do, making it more complete and directly usable. A is accurate and has a good verification step plus a config.toml entry, but it does not say how to obtain the token and says little about capabilities or auth.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "A CLI one-liner (codex mcp add) alternative to editing the config file",
+    "Sign-in or OAuth path and where to create a key/token, and how to set MARKETING_MCP_TOKEN",
+    "Per-tool names beyond marketing_library_status, plans and limits, supported export formats",
+    "Instructions for where the server should be started in non-local deployments"
+   ],
+   "rivalLacks": [
+    "Where the Codex config lives (~/.codex/config.toml entry) and exact TOML text for manual setup",
+    "Restart/reload step so Codex re-reads the setting",
+    "A verification step or tool call to confirm the connection works (counts, export formats)",
+    "Correct bearer-token flag/field: the CLI example uses a broken service-name with spaces and the env var name is garbled",
+    "Troubleshooting if the browser sign-in does not open beyond one login command; an actual tool name to call"
+   ],
+   "reason": "B gives the exact config file path, the exact TOML for both no-auth and bearer-token setups, a restart step and a concrete verification tool call, which an agent can follow directly. A is friendlier and has an OAuth flow, but its placeholder-garbled command text (service name with spaces, mangled env var) and lack of a config location, restart or verification step make it less directly usable.",
+   "costUsd": 0.1028899,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Where the Codex config lives (~/.codex/config.toml entry) and exact TOML text for manual setup\",\"Restart/reload step so Codex re-reads the setting\",\"A verification step or tool call to confirm the connection works (counts, export formats)\",\"Correct bearer-token flag/field: the CLI example uses a broken service-name with spaces and the env var name is garbled\",\"Troubleshooting if the browser sign-in does not open beyond one login command; an actual tool name to call\"], \"missingInB\":[\"A CLI one-liner (codex mcp add) alternative to editing the config file\",\"Sign-in or OAuth path and where to create a key/token, and how to set MARKETING_MCP_TOKEN\",\"Per-tool names beyond marketing_library_status, plans and limits, supported export formats\",\"Instructions for where the server should be started in non-local deployments\"],\"reason\":\"B gives the exact config file path, the exact TOML for both no-auth and bearer-token setups, a restart step and a concrete verification tool call, which an agent can follow directly. A is friendlier and has an OAuth flow, but its placeholder-garbled command text (service name with spaces, mangled env var) and lack of a config location, restart or verification step make it less directly usable.\",\"}\":\"\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.20562980000000003
+}

@@ -1,0 +1,24 @@
+endpoint: rival; ours 6/5 vs 7/8; USD 0.240
+tools: rival; ours 6/6 vs 8/8; USD 0.217
+Unterminated string in JSON at position 1595 (line 1 column 1596)
+copy-prompt: ours; ours 9/9 vs 4/4; USD 0.201
+llms: rival; ours 6/6 vs 8/8; USD 0.252
+llms-full: ours; ours 9/9 vs 6/6; USD 0.266
+llms-catalog: rival; ours 8/5 vs 6/6; USD 0.327
+sitemap: ours; ours 7/6 vs 5/5; USD 0.302
+hub: rival; ours 6/6 vs 8/8; USD 0.231
+registry: rival; ours 4/4 vs 8/8; USD 0.306
+judge answer refused (Unterminated string in JSON at position 1013 (line 1 column 1014)); asking again
+open-source: ours; ours 6/7 vs 4/4; USD 0.630
+judge answer refused (Unterminated string in JSON at position 1066 (line 1 column 1067)); asking again
+setup-chatgpt: rival; ours 5/6 vs 7/8; USD 0.296
+judge answer refused (the judge named a winner its scores do not back); asking again
+setup-claude: rival; ours 8/6 vs 6/8; USD 0.296
+setup-claude-code: rival; ours 5/6 vs 9/8; USD 0.204
+setup-codex: rival; ours 6/8 vs 8/6; USD 0.206
+judge answer refused (the judge did not answer with JSON); asking again
+setup-cursor: rival; ours 6/6 vs 8/8; USD 0.290
+setup-gemini-cli: rival; ours 6/6 vs 8/8; USD 0.208
+setup-vs-code: rival; ours 6/8 vs 8/6; USD 0.207
+judge answer refused (the judge named a winner its scores do not back); asking again
+setup-windsurf: ours; ours 7/8 vs 6/5; USD 0.310

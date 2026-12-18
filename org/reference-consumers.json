@@ -350,6 +350,18 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/interface-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

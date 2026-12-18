@@ -1,0 +1,68 @@
+{
+ "pair": "tools",
+ "rows": [
+  "claim-009",
+  "claim-063",
+  "claim-064",
+  "claim-065"
+ ],
+ "date": "2026-12-18T01:32:43.958Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 7,
+   "rival": 8,
+   "oursLacks": [
+    "Search filters by category/sort order (newest/popular) and a facet listing; no way to filter the 320 library items by category beyond kinds",
+    "Download tool or file/links access for library items (only inspect/read), and a way to see library item details such as file lists",
+    "Clear distinction of what marketing_read_entry vs marketing_inspect returns for library or sound items",
+    "Authentication and endpoint details (only via setup guide tool)",
+    "Range/unit details for effect controls shown only in example (orb has no ranges beyond colours count); react/svelte currently unavailable"
+   ],
+   "rivalLacks": [
+    "Output shape and error format for tool results (no return fields, pagination fields like total/nextOffset described only implicitly)",
+    "What export_component's parameters keys look like (only that get_component lists them); no sample call or recommended workflow order",
+    "Exact quota numbers/plans and how get_quota output looks; what confirm_premium flow returns",
+    "Parameter ranges for exported components not shown inline",
+    "Setup snippets per client (only a list of supported clients and auth methods)"
+   ],
+   "reason": "A gives a fuller tool surface with explicit inputs, ranges (limit 1-25), sort options, paging, quota and export controls plus auth details. B has a clean, ordered workflow, live example outputs and a setup guide, but offers fewer discovery filters and no download path, with effect controls showing few real ranges.",
+   "costUsd": 0.13319820000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":7,\"missingInA\":[\"Output shape and error format for tool results (no return fields, pagination fields like total/nextOffset described only implicitly)\",\"What export_component's parameters keys look like (only that get_component lists them); no sample call or recommended workflow order\",\"Exact quota numbers/plans and how get_quota output looks; what confirm_premium flow returns\",\"Parameter ranges for exported components not shown inline\",\"Setup snippets per client (only a list of supported clients and auth methods)\"],\"missingInB\":[\"Search filters by category/sort order (newest/popular) and a facet listing; no way to filter the 320 library items by category beyond kinds\",\"Download tool or file/links access for library items (only inspect/read), and a way to see library item details such as file lists\",\"Clear distinction of what marketing_read_entry vs marketing_inspect returns for library or sound items\",\"Authentication and endpoint details (only via setup guide tool)\",\"Range/unit details for effect controls shown only in example (orb has no ranges beyond colours count); react/svelte currently unavailable\"],\"reason\":\"A gives a fuller tool surface with explicit inputs, ranges (limit 1-25), sort options, paging, quota and export controls plus auth details. B has a clean, ordered workflow, live example outputs and a setup guide, but offers fewer discovery filters and no download path, with effect controls showing few real ranges.\",\"winner_note\":\"A is more complete as an agent-facing interface; B is more directly demonstrated.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 7,
+   "rival": 8,
+   "oursLacks": [
+    "Per-effect parameter ranges: inspect shows only generic controls (colours, format, elementId, poster), no numeric min/max",
+    "Exported snippet shape and example output; no sample export call or result",
+    "Auth/connection steps in the text itself (only a separate setup tool is listed)",
+    "Sort options and filter by category",
+    "How to find design ids and what inputs the signed identity needs",
+    "Library items cannot be exported, only read as text"
+   ],
+   "rivalLacks": [
+    "Output shapes and the nextOffset/total fields are not shown",
+    "Error format and failure codes",
+    "Parameter names and ranges for each component, only referenced as listed by get_component",
+    "Search scoring and ordering rules",
+    "Vocabulary for stacks and moods; only examples are given",
+    "Example calls or sample results",
+    "Setup steps for each client"
+   ],
+   "reason": "B covers more of an agent's workflow: it has auth and OAuth endpoints, search sorting and categories, the full download path with quota limits and Premium confirmation, and tools for reading files. A is precise on search scoring, errors, moods and stacks, and shows real outputs, but it has no download or quota tool, so it covers less ground.",
+   "costUsd": 0.13223390000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Per-effect parameter ranges: inspect shows only generic controls (colours, format, elementId, poster), no numeric min/max\",\"Exported snippet shape and example output; no sample export call or result\",\"Auth/connection steps in the text itself (only a separate setup tool is listed)\",\"Sort options and filter by category\",\"How to find design ids and what inputs the signed identity needs\",\"Library items cannot be exported, only read as text\"],\"missingInB\":[\"Output shapes and the nextOffset/total fields are not shown\",\"Error format and failure codes\",\"Parameter names and ranges for each component, only referenced as listed by get_component\",\"Search scoring and ordering rules\",\"Vocabulary for stacks and moods; only examples are given\",\"Example calls or sample results\",\"Setup steps for each client\"],\"reason\":\"B covers more of an agent's workflow: it has auth and OAuth endpoints, search sorting and categories, the full download path with quota limits and Premium confirmation, and tools for reading files. A is precise on search scoring, errors, moods and stacks, and shows real outputs, but it has no download or quota tool, so it covers less ground.\",\"scoreA\":7}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.26543210000000006
+}

@@ -1,0 +1,62 @@
+{
+ "pair": "setup-claude-code",
+ "rows": [
+  "https://horizonx.so/mcp/claude-code"
+ ],
+ "date": "2026-12-18T01:37:42.772Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "No OAuth/browser sign-in path (only bearer token), though this suits its service",
+    "Port inconsistency not resolved: example URL uses 46063 while troubleshooting says default port 3917",
+    "No explicit config-file location or scope flag example (-s project/user)",
+    "Step 2 is vague (just repeats the claude mcp command rather than showing it)"
+   ],
+   "rivalLacks": [
+    "No verification step (e.g. claude mcp list or /mcp showing the server connected) after setup",
+    "No troubleshooting section for connection refused, 401 or missing tools",
+    "FAQ section is empty in the text, so limits and 'what counts' are not given",
+    "Server name 'the service' contains spaces and is unquoted in the command, so claude mcp add would misparse it",
+    "Tool names and the number of tools are not listed",
+    "Does not say how to restart the client or where the key is stored/expanded"
+   ],
+   "reason": "A gives a complete, runnable setup: the add command, a bearer-token variant, server start step, a concrete verification check, named tools, and a specific troubleshooting list. B has a nice OAuth flow and example prompts, but it has no verification, no troubleshooting, an empty FAQ, and an unquoted multi-word server name that would break the command.",
+   "costUsd": 0.1047102,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":6,\"missingInA\":[\"No OAuth/browser sign-in path (only bearer token), though this suits its service\",\"Port inconsistency not resolved: example URL uses 46063 while troubleshooting says default port 3917\",\"No explicit config-file location or scope flag example (-s project/user)\",\"Step 2 is vague (just repeats the claude mcp command rather than showing it)\"],\"missingInB\":[\"No verification step (e.g. claude mcp list or /mcp showing the server connected) after setup\",\"No troubleshooting section for connection refused, 401 or missing tools\",\"FAQ section is empty in the text, so limits and 'what counts' are not given\",\"Server name 'the service' contains spaces and is unquoted in the command, so claude mcp add would misparse it\",\"Tool names and the number of tools are not listed\",\"Does not say how to restart the client or where the key is stored/expanded\"],\"reason\":\"A gives a complete, runnable setup: the add command, a bearer-token variant, server start step, a concrete verification check, named tools, and a specific troubleshooting list. B has a nice OAuth flow and example prompts, but it has no verification, no troubleshooting, an empty FAQ, and an unquoted multi-word server name that would break the command.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "Browser sign-in (OAuth) path as an alternative to a token",
+    "Examples of project vs user scope flags",
+    "Explicit note on how to authenticate inside Claude Code via /mcp for an OAuth-protected server"
+   ],
+   "rivalLacks": [
+    "Exact tool names the agent will see in Claude Code",
+    "Verification step (claude mcp list or /mcp) to confirm connection",
+    "Troubleshooting for failed connection, auth errors or missing tools",
+    "How to set or pass the API key beyond the inline header (env var guidance)",
+    "Restart-the-client step after adding the server",
+    "Exact scope option (project vs user) for the claude mcp add command",
+    "Details on what the sign-in login command does if it fails (claude mcp login is not a standard subcommand; /mcp is the real in-client auth)"
+   ],
+   "reason": "B gives a runnable command, server start step, restart, a concrete verification check (claude mcp list, /mcp showing nine tools), token header form with env guidance, and a specific failure table keyed to symptoms. A is mostly marketing copy with a plausible command but no verification or troubleshooting, and its `claude mcp login` step is questionable.",
+   "costUsd": 0.2089621,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Exact tool names the agent will see in Claude Code\",\"Verification step (claude mcp list or /mcp) to confirm connection\",\"Troubleshooting for failed connection, auth errors or missing tools\",\"How to set or pass the API key beyond the inline header (env var guidance)\",\"Restart-the-client step after adding the server\",\"Exact scope option (project vs user) for the claude mcp add command\",\"Details on what the sign-in login command does if it fails (claude mcp login is not a standard subcommand; /mcp is the real in-client auth)\"],\"missingInB\":[\"Browser sign-in (OAuth) path as an alternative to a token\",\"Examples of project vs user scope flags\",\"Explicit note on how to authenticate inside Claude Code via /mcp for an OAuth-protected server\"],\"reason\":\"B gives a runnable command, server start step, restart, a concrete verification check (claude mcp list, /mcp showing nine tools), token header form with env guidance, and a specific failure table keyed to symptoms. A is mostly marketing copy with a plausible command but no verification or troubleshooting, and its `claude mcp login` step is questionable.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.3136723
+}

@@ -1,0 +1,57 @@
+{
+ "pair": "robots",
+ "rows": [
+  "https://horizonx.so/robots.txt"
+ ],
+ "date": "2026-12-18T01:35:10.041Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 5,
+   "rival": 8,
+   "oursLacks": [
+    "Disallow rules for sensitive/auth areas (none exist per its own claim, but no explicit exclusions)",
+    "Image sitemap",
+    "Per-bot rules duplicate nothing but give no extra signal beyond wildcard",
+    "Guidance on where the machine-readable/agent endpoints or discovery files live beyond a comment about /mcp"
+   ],
+   "rivalLacks": [
+    "Pointer to agent/MCP setup or discovery endpoints",
+    "Explanation of why /admin/ and other paths are disallowed",
+    "Note on the atlas-source-archive restriction's reasoning"
+   ],
+   "reason": "B gives crawlers and agents concrete, consistently applied disallows for auth/checkout/admin areas, a rationale for leaving /login crawlable, and two sitemaps including images, making it more actionable. A is valid and notes the /mcp setup page, but it is just allow-all with a single sitemap and little control information.",
+   "costUsd": 0.0961159,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Disallow rules for sensitive/auth areas (none exist per its own claim, but no explicit exclusions)\",\"Image sitemap\",\"Per-bot rules duplicate nothing but give no extra signal beyond wildcard\",\"Guidance on where the machine-readable/agent endpoints or discovery files live beyond a comment about /mcp\"],\"missingInB\":[\"Pointer to agent/MCP setup or discovery endpoints\",\"Explanation of why /admin/ and other paths are disallowed\",\"Note on the atlas-source-archive restriction's reasoning\"],\"reason\":\"B gives crawlers and agents concrete, consistently applied disallows for auth/checkout/admin areas, a rationale for leaving /login crawlable, and two sitemaps including images, making it more actionable. A is valid and notes the /mcp setup page, but it is just allow-all with a single sitemap and little control information.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 5,
+   "rival": 7,
+   "oursLacks": [
+    "No Disallow rules for any sensitive or non-public paths, if any exist",
+    "No sitemap-images or other sitemap detail beyond one generic file",
+    "No pointer to the MCP endpoint path or llms.txt, only a mention of /mcp in a comment",
+    "No Crawl-delay or rate guidance"
+   ],
+   "rivalLacks": [
+    "No Crawl-delay or rate guidance",
+    "No pointer to llms.txt, API, or MCP discovery files",
+    "Comment explains /login choice but not what the sitemaps contain",
+    "Per-bot blocks duplicate the wildcard rules, so they need syncing manually"
+   ],
+   "reason": "A gives a complete, accurate crawl policy: it disallows auth, checkout and admin paths, repeats those rules in each AI-bot block so they don't fall back to a weaker group, and lists two sitemaps. B is simple and consistent with its claim that nothing is private, but it gives less control and only a short hint about /mcp for an agent.",
+   "costUsd": 0.07686309999999999,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":5,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"No pointer to llms.txt, API, or MCP discovery files\",\"Comment explains /login choice but not what the sitemaps contain\",\"Per-bot blocks duplicate the wildcard rules, so they need syncing manually\"],\"missingInB\":[\"No Disallow rules for any sensitive or non-public paths, if any exist\",\"No sitemap-images or other sitemap detail beyond one generic file\",\"No pointer to the MCP endpoint path or llms.txt, only a mention of /mcp in a comment\",\"No Crawl-delay or rate guidance\"],\"reason\":\"A gives a complete, accurate crawl policy: it disallows auth, checkout and admin paths, repeats those rules in each AI-bot block so they don't fall back to a weaker group, and lists two sitemaps. B is simple and consistent with its claim that nothing is private, but it gives less control and only a short hint about /mcp for an agent.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.172979
+}

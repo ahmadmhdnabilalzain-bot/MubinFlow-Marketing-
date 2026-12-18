@@ -1,0 +1,63 @@
+{
+ "pair": "setup-chatgpt",
+ "rows": [
+  "https://horizonx.so/mcp/chatgpt"
+ ],
+ "date": "2026-12-18T01:23:41.569Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 5,
+   "rival": 7,
+   "oursLacks": [
+    "Steps for the OAuth/sign-in route",
+    "Explanation of which plans or accounts can use connectors",
+    "Explanation of what the tool can do (search, export formats, palette)",
+    "Note that developer mode requires a plan that supports it and must be enabled",
+    "Authentication guidance for a public https deployment (none is risky)",
+    "Any example of the expected response from the status check"
+   ],
+   "rivalLacks": [
+    "Verification step after connecting (e.g. a status tool call to confirm it works)",
+    "Exact connector name/field values for the custom MCP path (name field, where to paste in the UI)",
+    "Bearer-token or headless alternative",
+    "Explicit note that custom MCP requires developer mode / what plan is needed",
+    "Contents of the FAQ section (appears empty)"
+   ],
+   "reason": "A gives a complete user path (listing install, OAuth sign-in, custom MCP fallback, capabilities, plan notes, varied prompts), while B is a terse custom-server recipe with a useful verification step and bearer-token variant but unclear steps (the URL is local and unusable, no-auth) and little context. A is more complete and directly usable for most people, though B's verification step is a plus.",
+   "costUsd": 0.1025279,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":5,\"missingInA\":[\"Verification step after connecting (e.g. a status tool call to confirm it works)\",\"Exact connector name/field values for the custom MCP path (name field, where to paste in the UI)\",\"Bearer-token or headless alternative\",\"Explicit note that custom MCP requires developer mode / what plan is needed\",\"Contents of the FAQ section (appears empty)\"],\"missingInB\":[\"Steps for the OAuth/sign-in route\",\"Explanation of which plans or accounts can use connectors\",\"Explanation of what the tool can do (search, export formats, palette)\",\"Note that developer mode requires a plan that supports it and must be enabled\",\"Authentication guidance for a public https deployment (none is risky)\",\"Any example of the expected response from the status check\"],\"reason\":\"A gives a complete user path (listing install, OAuth sign-in, custom MCP fallback, capabilities, plan notes, varied prompts), while B is a terse custom-server recipe with a useful verification step and bearer-token variant but unclear steps (the URL is local and unusable, no-auth) and little context. A is more complete and directly usable for most people, though B's verification step is a plus.\",\"reason_note\":\"Scores reflect usability for an agent or person setting it up.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Bearer token variant gives no way to obtain or generate the token",
+    "Says 'developer mode' without noting plan or workspace requirements",
+    "No mention of which tools the server exposes beyond marketing_library_status",
+    "No troubleshooting or what to expect after connecting",
+    "Inconsistent: lists 'Authentication: none' as the main path although the server must be https and reachable from the internet, with no public URL given"
+   ],
+   "rivalLacks": [
+    "Exact menu path and label wording for the custom server flow is vague ('Select +')",
+    "No verification step such as a test call to confirm the connection works",
+    "Does not list the exact tool names exposed",
+    "FAQ section is empty in the provided text",
+    "Does not say what to do if connectors are unavailable on the user's plan"
+   ],
+   "reason": "B gives the agent a complete setup: a primary route (published app, OAuth sign-in), a manual custom-MCP fallback with the server address and OAuth choice, plan and limits information, the capabilities, example prompts and links to other clients. A is concise and usable, with exact field values and a verification step, but it leaves out how to get the bearer token and notes that the local URL won't work without giving a public one.",
+   "costUsd": 0.19333530000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Bearer token variant gives no way to obtain or generate the token\",\"Says 'developer mode' without noting plan or workspace requirements\",\"No mention of which tools the server exposes beyond marketing_library_status\",\"No troubleshooting or what to expect after connecting\",\"Inconsistent: lists 'Authentication: none' as the main path although the server must be https and reachable from the internet, with no public URL given\"],\"missingInB\":[\"Exact menu path and label wording for the custom server flow is vague ('Select +')\",\"No verification step such as a test call to confirm the connection works\",\"Does not list the exact tool names exposed\",\"FAQ section is empty in the provided text\",\"Does not say what to do if connectors are unavailable on the user's plan\"],\"reason\":\"B gives the agent a complete setup: a primary route (published app, OAuth sign-in), a manual custom-MCP fallback with the server address and OAuth choice, plan and limits information, the capabilities, example prompts and links to other clients. A is concise and usable, with exact field values and a verification step, but it leaves out how to get the bearer token and notes that the local URL won't work without giving a public one.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2958632
+}

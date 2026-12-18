@@ -1,0 +1,59 @@
+{
+ "pair": "hub",
+ "rows": [
+  "https://horizonx.so/mcp",
+  "claim-075"
+ ],
+ "date": "2026-12-18T01:35:57.013Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Per-tool input types, ranges and defaults inline (deferred to manifest/llms-full links)",
+    "Concrete step for passing the bearer token in client configs (auth text is contradictory: says open, then describes MARKETING_MCP_TOKEN and 'bearer form above', which isn't shown)",
+    "Per-tool-per-client verification step on the hub itself (relies on guides)"
+   ],
+   "rivalLacks": [
+    "Setup config text for any client other than Claude Code (Codex, Cursor, VS Code, Windsurf, Gemini CLI, Claude, ChatGPT only get links)",
+    "Concrete troubleshooting section (connection refused, tools not appearing, auth failures)",
+    "Tool-name consistency: intro says nine tools, categories described vaguely, and the 'claude mcp add' command has a malformed server name ('the service' with a space, unquoted), which would break as written",
+    "Page content for the FAQ (it is empty)"
+   ],
+   "reason": "A gives ready-to-paste config for all eight clients, a full tool table, worked calls with concrete arguments and a troubleshooting section, so an agent can connect and use it directly. B documents tool inputs in more detail but gives a real command only for Claude Code (and that one has a broken unquoted server name), leaves the FAQ empty and has no failure guidance.",
+   "costUsd": 0.12005190000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Per-tool input types, ranges and defaults inline (deferred to manifest/llms-full links)\",\"Concrete step for passing the bearer token in client configs (auth text is contradictory: says open, then describes MARKETING_MCP_TOKEN and 'bearer form above', which isn't shown)\",\"Per-tool-per-client verification step on the hub itself (relies on guides)\"],\"missingInB\":[\"Setup config text for any client other than Claude Code (Codex, Cursor, VS Code, Windsurf, Gemini CLI, Claude, ChatGPT only get links)\",\"Concrete troubleshooting section (connection refused, tools not appearing, auth failures)\",\"Tool-name consistency: intro says nine tools, categories described vaguely, and the 'claude mcp add' command has a malformed server name ('the service' with a space, unquoted), which would break as written\",\"Page content for the FAQ (it is empty)\"],\"reason\":\"A gives ready-to-paste config for all eight clients, a full tool table, worked calls with concrete arguments and a troubleshooting section, so an agent can connect and use it directly. B documents tool inputs in more detail but gives a real command only for Claude Code (and that one has a broken unquoted server name), leaves the FAQ empty and has no failure guidance.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Per-input types, ranges and descriptions on the hub itself (deferred to the manifest and llms-full)",
+    "Detail on what each tool returns beyond the examples",
+    "Details of the identity object that marketing_design_md needs",
+    "Full steps for ChatGPT and Claude chat beyond the server URL"
+   ],
+   "rivalLacks": [
+    "Config snippets for non-Claude-Code clients (Codex, Cursor, VS Code, Windsurf, Gemini CLI, ChatGPT, Claude chat) on the hub itself",
+    "Output shape and pagination details (nextOffset) for tool results",
+    "Troubleshooting for failed connections or sign-in",
+    "Where to get or manage a key (the page mentions 'one key per machine' but the sign-in flow says there is no key)",
+    "FAQ content missing"
+   ],
+   "reason": "B gives a copy-paste config for all eight clients, auth and token guidance, concrete example calls, and a troubleshooting section. A gives richer per-input detail for each tool and a quota column, but only one working connect command, a contradictory key tip, and an empty FAQ.",
+   "costUsd": 0.1190779,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Config snippets for non-Claude-Code clients (Codex, Cursor, VS Code, Windsurf, Gemini CLI, ChatGPT, Claude chat) on the hub itself\",\"Output shape and pagination details (nextOffset) for tool results\",\"Troubleshooting for failed connections or sign-in\",\"Where to get or manage a key (the page mentions 'one key per machine' but the sign-in flow says there is no key)\",\"FAQ content missing\"],\"missingInB\":[\"Per-input types, ranges and descriptions on the hub itself (deferred to the manifest and llms-full)\",\"Detail on what each tool returns beyond the examples\",\"Details of the identity object that marketing_design_md needs\",\"Full steps for ChatGPT and Claude chat beyond the server URL\"],\"reason\":\"B gives a copy-paste config for all eight clients, auth and token guidance, concrete example calls, and a troubleshooting section. A gives richer per-input detail for each tool and a quota column, but only one working connect command, a contradictory key tip, and an empty FAQ.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2391298
+}

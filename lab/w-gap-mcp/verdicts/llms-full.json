@@ -1,0 +1,66 @@
+{
+ "pair": "llms-full",
+ "rows": [
+  "https://horizonx.so/llms-full.txt"
+ ],
+ "date": "2026-12-18T01:34:32.234Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 5,
+   "oursLacks": [
+    "Per-tool output shapes and example responses beyond the generic {ok} envelope",
+    "Documented ranges for effect controls and search/export result fields",
+    "Concrete example of a signed brand identity object for marketing_design_md",
+    "Explicit pagination example (next offset field name)",
+    "Steps for the HTTP server start in ChatGPT/Claude chat flows beyond a note that it must be public https"
+   ],
+   "rivalLacks": [
+    "Per-tool input schemas: parameter names, types, required/optional, ranges for the nine MCP tools",
+    "Auth and setup steps per client (Claude Code, Codex, Cursor, VS Code, etc.) with exact config text",
+    "Error codes and troubleshooting guidance",
+    "Example prompts or sample tool calls showing search, export, download flow",
+    "Format/output details for export_component (what args select HTML, Svelte or React, colours, etc.)",
+    "How to authenticate the MCP server and obtain a token or sign in, beyond the vague mention of account sign-in",
+    "Pagination, limit and sort parameter details for search_components, search_library and browse_catalogue"
+   ],
+   "reason": "A gives an agent everything needed to connect and call the tools: full input schemas with types and ranges, exact per-client config, bearer-token handling, check steps and failure fixes. B is a good product and pricing overview with a quota table and licences, but it names the nine MCP tools without any parameters, setup text or error handling, so an agent can't actually use it from this text.",
+   "costUsd": 0.1690302,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":5,\"missingInA\":[\"Per-tool output shapes and example responses beyond the generic {ok} envelope\",\"Documented ranges for effect controls and search/export result fields\",\"Concrete example of a signed brand identity object for marketing_design_md\",\"Explicit pagination example (next offset field name)\",\"Steps for the HTTP server start in ChatGPT/Claude chat flows beyond a note that it must be public https\"],\"missingInB\":[\"Per-tool input schemas: parameter names, types, required/optional, ranges for the nine MCP tools\",\"Auth and setup steps per client (Claude Code, Codex, Cursor, VS Code, etc.) with exact config text\",\"Error codes and troubleshooting guidance\",\"Example prompts or sample tool calls showing search, export, download flow\",\"Format/output details for export_component (what args select HTML, Svelte or React, colours, etc.)\",\"How to authenticate the MCP server and obtain a token or sign in, beyond the vague mention of account sign-in\",\"Pagination, limit and sort parameter details for search_components, search_library and browse_catalogue\"],\"reason\":\"A gives an agent everything needed to connect and call the tools: full input schemas with types and ranges, exact per-client config, bearer-token handling, check steps and failure fixes. B is a good product and pricing overview with a quota table and licences, but it names the nine MCP tools without any parameters, setup text or error handling, so an agent can't actually use it from this text.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "Concrete example of a successful tool response shape beyond the {ok:true} envelope",
+    "Sample brand identity object for marketing_design_md (only field names listed)",
+    "Pricing, licence and usage terms for exported effects",
+    "Full list of effect ids in the file (examples only; catalogue is linked)"
+   ],
+   "rivalLacks": [
+    "Tool-by-tool input parameters (names, types, ranges, required fields) for the nine MCP tools",
+    "Example MCP connection commands or config snippets per client (Claude Code, Codex, Cursor, etc.)",
+    "Authentication details for the MCP server (OAuth flow, tokens, how to sign in)",
+    "Error codes and troubleshooting guidance",
+    "Verification steps to confirm the connection works",
+    "Example calls or prompts showing how to search, then export an item",
+    "Item id formats or how to reference an item for get_component/export_component",
+    "Export format options per item type and per-call limits"
+   ],
+   "reason": "B gives an agent everything needed to connect and operate: exact per-tool inputs with types and ranges, per-client config snippets, bearer-token auth, verification steps and an error/troubleshooting list. A is a rich product and pricing overview, but its MCP section is a prose summary with no parameter schemas, config commands, auth steps or error handling, so an agent can't directly act on it.",
+   "costUsd": 0.1687382,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Tool-by-tool input parameters (names, types, ranges, required fields) for the nine MCP tools\",\"Example MCP connection commands or config snippets per client (Claude Code, Codex, Cursor, etc.)\",\"Authentication details for the MCP server (OAuth flow, tokens, how to sign in)\",\"Error codes and troubleshooting guidance\",\"Verification steps to confirm the connection works\",\"Example calls or prompts showing how to search, then export an item\",\"Item id formats or how to reference an item for get_component/export_component\",\"Export format options per item type and per-call limits\"],\"missingInB\":[\"Concrete example of a successful tool response shape beyond the {ok:true} envelope\",\"Sample brand identity object for marketing_design_md (only field names listed)\",\"Pricing, licence and usage terms for exported effects\",\"Full list of effect ids in the file (examples only; catalogue is linked)\"],\"reason\":\"B gives an agent everything needed to connect and operate: exact per-tool inputs with types and ranges, per-client config snippets, bearer-token auth, verification steps and an error/troubleshooting list. A is a rich product and pricing overview, but its MCP section is a prose summary with no parameter schemas, config commands, auth steps or error handling, so an agent can't directly act on it.\",\"scoreA\":6,\"scoreB\":9}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.33776839999999997
+}

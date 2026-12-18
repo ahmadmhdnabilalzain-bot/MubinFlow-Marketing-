@@ -1,0 +1,62 @@
+{
+ "pair": "setup-cursor",
+ "rows": [
+  "https://horizonx.so/mcp/cursor"
+ ],
+ "date": "2026-12-18T01:38:31.752Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "One-click install / deeplink option",
+    "Link to Cursor's official MCP docs",
+    "Explicit sign-in/OAuth flow (not applicable, service uses bearer or open access)",
+    "Plan/limits information"
+   ],
+   "rivalLacks": [
+    "Verification step (how to confirm connection, e.g. green dot/tool count or a status tool call)",
+    "Restart-client step after editing mcp.json",
+    "Troubleshooting for failures (connection, 401, tools not appearing)",
+    "Explicit list of tool names the agent will get",
+    "Environment-variable expansion form for the token (${env:...}) rather than a pasted literal key",
+    "Concrete host/URL (placeholder 'service.example' with no run/deploy instructions)"
+   ],
+   "reason": "B gives exact config, server start command, restart and verification steps, a bearer-token variant with env expansion, tool names mapped to capabilities, and a concrete troubleshooting list; A has correct config and a key-based alternative but no verification, restart, or failure handling.",
+   "costUsd": 0.10464019999999999,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Verification step (how to confirm connection, e.g. green dot/tool count or a status tool call)\",\"Restart-client step after editing mcp.json\",\"Troubleshooting for failures (connection, 401, tools not appearing)\",\"Explicit list of tool names the agent will get\",\"Environment-variable expansion form for the token (${env:...}) rather than a pasted literal key\",\"Concrete host/URL (placeholder 'service.example' with no run/deploy instructions)\"],\"missingInB\":[\"One-click install / deeplink option\",\"Link to Cursor's official MCP docs\",\"Explicit sign-in/OAuth flow (not applicable, service uses bearer or open access)\",\"Plan/limits information\"],\"reason\":\"B gives exact config, server start command, restart and verification steps, a bearer-token variant with env expansion, tool names mapped to capabilities, and a concrete troubleshooting list; A has correct config and a key-based alternative but no verification, restart, or failure handling.\",\"note\":\"none\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Config path for Windows / explicit scope note beyond global vs project",
+    "How to complete or verify the token step when the client doesn't expand env vars beyond 'paste it in place' (partially covered)",
+    "Port mismatch: the config URL uses 40999 but troubleshooting says default is 3917, with no guidance on aligning them",
+    "A one-click install deeplink"
+   ],
+   "rivalLacks": [
+    "Any verification step to confirm the server connected (e.g. green dot, tool count, a first status call)",
+    "Troubleshooting for failures (connection refused, 401, tools not appearing, restart client)",
+    "List of tool names and what each does, including inputs and controls",
+    "Prerequisite or restart instruction after editing mcp.json",
+    "Server name in config is 'the service' with a space and placeholder text, unsuitable as a real key",
+    "The promised one-click add link is not actually present"
+   ],
+   "reason": "A gives the exact config, startup and restart steps, a verification check, the token variant with env handling, named tools, and a troubleshooting list, so an agent can complete and confirm setup. B has a correct OAuth config and API-key alternative but no verification, no troubleshooting, no tool names, and mentions a one-click install it never provides.",
+   "costUsd": 0.1055862,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Config path for Windows / explicit scope note beyond global vs project\",\"How to complete or verify the token step when the client doesn't expand env vars beyond 'paste it in place' (partially covered)\",\"Port mismatch: the config URL uses 40999 but troubleshooting says default is 3917, with no guidance on aligning them\",\"A one-click install deeplink\"],\"missingInB\":[\"Any verification step to confirm the server connected (e.g. green dot, tool count, a first status call)\",\"Troubleshooting for failures (connection refused, 401, tools not appearing, restart client)\",\"List of tool names and what each does, including inputs and controls\",\"Prerequisite or restart instruction after editing mcp.json\",\"Server name in config is 'the service' with a space and placeholder text, unsuitable as a real key\",\"The promised one-click add link is not actually present\"],\"reason\":\"A gives the exact config, startup and restart steps, a verification check, the token variant with env handling, named tools, and a troubleshooting list, so an agent can complete and confirm setup. B has a correct OAuth config and API-key alternative but no verification, no troubleshooting, no tool names, and mentions a one-click install it never provides.\",\"winner_note\":\"A's only notable inconsistency is the 40999 vs 3917 port mention.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.21022639999999998
+}

@@ -1,0 +1,57 @@
+{
+ "pair": "sitemap",
+ "rows": [
+  "https://horizonx.so/sitemap.xml"
+ ],
+ "date": "2026-12-18T01:35:38.360Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 7,
+   "rival": 6,
+   "oursLacks": [
+    "lastmod dates for crawl freshness",
+    "sitemap index splitting by category (single very long flat file, risks the 50,000 URL limit)",
+    "priority/changefreq hints"
+   ],
+   "rivalLacks": [
+    "no direct page or file URLs; only child sitemap pointers that must be fetched separately",
+    "the entry points (llms.txt, MCP config, registry.json, robots.txt) are not visible",
+    "lastmod missing for the locales, icon-topics and community sitemaps"
+   ],
+   "reason": "A lists every page and asset directly, including llms.txt, MCP setup pages, the registry and well-known files, so a crawler or agent can find everything in one fetch. B is a well-formed sitemap index with lastmod dates, but it shows only child sitemaps and no actual URLs or agent entry points.",
+   "costUsd": 0.24290070000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":7,\"scoreB\":6,\"missingInA\":[\"lastmod dates for crawl freshness\",\"sitemap index splitting by category (single very long flat file, risks the 50,000 URL limit)\",\"priority/changefreq hints\"],\"missingInB\":[\"no direct page or file URLs; only child sitemap pointers that must be fetched separately\",\"the entry points (llms.txt, MCP config, registry.json, robots.txt) are not visible\",\"lastmod missing for the locales, icon-topics and community sitemaps\"],\"reason\":\"A lists every page and asset directly, including llms.txt, MCP setup pages, the registry and well-known files, so a crawler or agent can find everything in one fetch. B is a well-formed sitemap index with lastmod dates, but it shows only child sitemaps and no actual URLs or agent entry points.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 7,
+   "rival": 6,
+   "oursLacks": [
+    "lastmod values for freshness",
+    "Sitemap index structure, so a single flat file with hundreds of URLs is not split and may grow past the 50,000 URL or 50MB limit",
+    "Category or collection landing pages, and blog or tool pages",
+    "Locale or alternate-language variants (hreflang)",
+    "Shows only loopback URLs, so absolute URLs must be rewritten at deploy"
+   ],
+   "rivalLacks": [
+    "Direct URLs of the actual pages and files, since it only points to child sitemaps and gives no content",
+    "Entries for agent-facing endpoints such as llms.txt, MCP configs, registry or API catalog",
+    "lastmod on the locales, icon-topics and community sitemaps",
+    "An index of per-asset detail pages; only category-level sitemaps are listed"
+   ],
+   "reason": "B is a flat urlset that lists concrete, directly crawlable URLs, including the agent-facing entry points (llms.txt, .well-known/mcp.json, api-catalog, registry.json) and every per-item registry JSON. A is a well-formed sitemap index with lastmod values, but it gives an agent only child-sitemap links and nothing to fetch immediately. Both are accurate for their own services, so B's directly usable coverage gives it a slight edge.",
+   "costUsd": 0.15182420000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":7,\"missingInA\":[\"Direct URLs of the actual pages and files, since it only points to child sitemaps and gives no content\",\"Entries for agent-facing endpoints such as llms.txt, MCP configs, registry or API catalog\",\"lastmod on the locales, icon-topics and community sitemaps\",\"An index of per-asset detail pages; only category-level sitemaps are listed\"],\"missingInB\":[\"lastmod values for freshness\",\"Sitemap index structure, so a single flat file with hundreds of URLs is not split and may grow past the 50,000 URL or 50MB limit\",\"Category or collection landing pages, and blog or tool pages\",\"Locale or alternate-language variants (hreflang)\",\"Shows only loopback URLs, so absolute URLs must be rewritten at deploy\"],\"reason\":\"B is a flat urlset that lists concrete, directly crawlable URLs, including the agent-facing entry points (llms.txt, .well-known/mcp.json, api-catalog, registry.json) and every per-item registry JSON. A is a well-formed sitemap index with lastmod values, but it gives an agent only child-sitemap links and nothing to fetch immediately. Both are accurate for their own services, so B's directly usable coverage gives it a slight edge.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.39472490000000005
+}

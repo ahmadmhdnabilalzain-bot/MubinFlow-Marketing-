@@ -7,13 +7,15 @@
     ".": "./src/index.ts"
   },
   "bin": {
-    "marketing-library-mcp": "./src/bin.ts"
+    "marketing-library-mcp": "./src/bin.ts",
+    "marketing-library-mcp-http": "./src/http-bin.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
     "serve": "tsx src/bin.ts",
-    "live": "tsx scripts/live-run.ts"
+    "live": "tsx scripts/live-run.ts",
+    "serve:http": "tsx src/http-bin.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
