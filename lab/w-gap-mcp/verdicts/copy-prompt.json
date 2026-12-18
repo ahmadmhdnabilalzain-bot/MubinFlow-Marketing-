@@ -1,0 +1,58 @@
+{
+ "pair": "copy-prompt",
+ "rows": [
+  "claim-086"
+ ],
+ "date": "2026-12-18T01:20:37.663Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 4,
+   "oursLacks": [
+    "Explanation of how to copy the prompt into an external tool beyond returning it as a string",
+    "A list of valid inputs beyond id, colours and elementId (for example, whether other settings can be passed)",
+    "A shorter prompt; the embedded code is large and truncated in the excerpt"
+   ],
+   "rivalLacks": [
+    "The exact format and a sample of the generated prompt text",
+    "Which controls or settings are included, with example values",
+    "The wording of the house rules in full, and how to paste the result into a tool",
+    "Where Copy Prompt is clicked and what the user sees after clicking (copy confirmation)",
+    "How the element id or target container is specified in the generated prompt"
+   ],
+   "reason": "B returns the actual prompt, with the piece name, description, colours, format, element id, house rules, and complete working code, so an agent can paste it into an outside tool as is. A only describes in general terms what the prompt contains and gives no concrete output or usage steps.",
+   "costUsd": 0.10975190000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":9,\"missingInA\":[\"The exact format and a sample of the generated prompt text\",\"Which controls or settings are included, with example values\",\"The wording of the house rules in full, and how to paste the result into a tool\",\"Where Copy Prompt is clicked and what the user sees after clicking (copy confirmation)\",\"How the element id or target container is specified in the generated prompt\"],\"missingInB\":[\"Explanation of how to copy the prompt into an external tool beyond returning it as a string\",\"A list of valid inputs beyond id, colours and elementId (for example, whether other settings can be passed)\",\"A shorter prompt; the embedded code is large and truncated in the excerpt\"],\"reason\":\"B returns the actual prompt, with the piece name, description, colours, format, element id, house rules, and complete working code, so an agent can paste it into an outside tool as is. A only describes in general terms what the prompt contains and gives no concrete output or usage steps.\",\"note\":\"A's page text also states the prompt has the 'house rules' (fill container, sharp on high-res, reduced motion, no placeholders) while B's prompt shows only 'keep the page readable with the effect switched off', a narrower rule set, though each is accurate to its own service.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 4,
+   "oursLacks": [
+    "Explanation of the parameter set (which inputs are accepted, e.g. the optional ones beyond id, colours, elementId)",
+    "Statement of what the 'Weight' line and 'Format' options mean or how to switch format to React/Svelte",
+    "Guidance on pasting the prompt into an outside AI tool (the prompt itself is ready, but nothing says where to paste it)"
+   ],
+   "rivalLacks": [
+    "Actual example of a generated prompt, or its exact format",
+    "Where the Copy Prompt button lives for a given piece and how to trigger it programmatically",
+    "The concrete list of settings/controls that get written in",
+    "Any input parameters for producing the prompt without the UI",
+    "The actual prompt text with the code or snippet to paste"
+   ],
+   "reason": "B returns an actual ready-to-paste prompt with the name, description, current colours, format, element id, usage instructions and complete working code, so an agent can use it immediately. A only describes in general terms what the button carries and gives no concrete output, inputs or steps.",
+   "costUsd": 0.0916362,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":4,\"scoreB\":9,\"missingInA\":[\"Actual example of a generated prompt, or its exact format\",\"Where the Copy Prompt button lives for a given piece and how to trigger it programmatically\",\"The concrete list of settings/controls that get written in\",\"Any input parameters for producing the prompt without the UI\",\"The actual prompt text with the code or snippet to paste\"],\"missingInB\":[\"Explanation of the parameter set (which inputs are accepted, e.g. the optional ones beyond id, colours, elementId)\",\"Statement of what the 'Weight' line and 'Format' options mean or how to switch format to React/Svelte\",\"Guidance on pasting the prompt into an outside AI tool (the prompt itself is ready, but nothing says where to paste it)\"],\"reason\":\"B returns an actual ready-to-paste prompt with the name, description, current colours, format, element id, usage instructions and complete working code, so an agent can use it immediately. A only describes in general terms what the button carries and gives no concrete output, inputs or steps.\",\"_note\":\"A's excerpt is a doc section about a UI button; B is a live tool call result. Each judged on what the text lets an agent do.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.20138810000000001
+}

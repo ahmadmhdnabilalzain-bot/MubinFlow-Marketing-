@@ -6,13 +6,17 @@ import type { MarketingCatalogue } from "./catalogue";
 import { MARKETING_CLIENTS, marketingClientSetup, MARKETING_SERVER_NAME,
   type MarketingSetup } from "./clients";
 import { marketingRegistryName } from "./registry";
-import { MARKETING_TOOL_DOCS } from "./tool-docs";
+import { MARKETING_TOOL_DOCS, marketingToolInputs,
+  marketingToolSignature } from "./tool-docs";
 
 export type MarketingSite = { baseUrl: string; auth: "none" | "bearer" };
 const NAME = MARKETING_SERVER_NAME;
 const ABOUT = "Search, inspect and export live WebGL effects, web "
   + "technique notes, sound notes and DESIGN.md from a brand identity. "
   + "Free, read-only, no paid model call.";
+const RESULTS = "Every tool returns one JSON text: {ok: true, ...} or, "
+  + "as an error result, {ok: false, error: {code, message, hint?}}. "
+  + "Lists take offset and limit and say the total.";
 const at = (s: MarketingSite, p: string) =>
   `${s.baseUrl.replace(/\/$/, "")}${p}`;
 
@@ -27,12 +31,16 @@ export function marketingMcpManifest(s: MarketingSite) {
     version: "0.2.0",
     transport: { type: "streamable-http", url: at(s, "/mcp") },
     stdio: { command: "pnpm", args: ["--filter",
-      "@payroll/marketing-library-mcp", "serve"] },
+      "@payroll/marketing-library-mcp", "serve"],
+    note: "Run from a checkout of the repository after pnpm install." },
     authentication: s.auth === "bearer" ? { type: "bearer",
       header: "Authorization", scheme: "Bearer", description: "A token "
       + "the owner of the server hands out; no sign-in page." }
       : { type: "none" },
-    tools: MARKETING_TOOL_DOCS,
+    capabilities: { tools: true, resources: false, prompts: false },
+    results: RESULTS,
+    tools: MARKETING_TOOL_DOCS.map((t) => ({ name: t.name,
+      description: t.description, inputs: marketingToolInputs(t) })),
     setup: Object.fromEntries(MARKETING_CLIENTS.map(
       (c) => [c, at(s, `/mcp/${c}`)])),
     registry: at(s, "/r/registry.json"), llms: at(s, "/llms.txt") };
@@ -59,11 +67,21 @@ export const marketingApiCatalog = (s: MarketingSite) => ({ linkset: [{
     { href: at(s, "/sitemap.xml"), type: "application/xml",
       title: "Sitemap" }] }] });
 
-/** How to sign in. The server is not an OAuth server: a bearer token. */
+/** How to sign in (RFC 9728 resource metadata). The server is not an
+ * OAuth server: sign-in is a bearer token the owner hands out, or none. */
 export const marketingAuthMetadata = (s: MarketingSite) => ({
   resource: at(s, "/mcp"), resource_name: "Marketing library",
+  resource_documentation: at(s, "/mcp"),
+  authentication: s.auth === "bearer" ? { type: "bearer",
+    header: "Authorization", scheme: "Bearer",
+    obtain: "The owner of the server hands out the token; there is no "
+      + "sign-up page. Set it as MARKETING_MCP_TOKEN in the client." }
+    : { type: "none", requests: "Send no Authorization header." },
   bearer_methods_supported: s.auth === "bearer" ? ["header"] : [],
-  authorization_servers: [],
+  authorization_servers: [], scopes_supported: [],
+  oauth: "not offered: /.well-known/oauth-authorization-server answers "
+    + "404 on purpose", clients: MARKETING_CLIENTS.map(
+    (c) => at(s, `/mcp/${c}`)),
   note: s.auth === "bearer"
     ? "Send Authorization: Bearer <token>; there is no browser sign-in."
     : "No sign-in: the endpoint is open." });
@@ -137,8 +155,10 @@ export function marketingLlmsFull(s: MarketingSite,
   c: MarketingCatalogue): string {
   const setups = MARKETING_CLIENTS.map((k) => marketingClientSetup(k,
     { url: at(s, "/mcp"), token: s.auth === "bearer" }));
-  return [marketingLlmsTxt(s), "## Tool inputs", ...MARKETING_TOOL_DOCS
-    .map((t) => `- ${t.name}(${t.inputs.join(", ")})`), "",
+  return [marketingLlmsTxt(s), "## Tool inputs", RESULTS, "",
+    ...MARKETING_TOOL_DOCS.flatMap((t) => [`### ${marketingToolSignature(
+      t)}`, ...marketingToolInputs(t).map((i) => `- ${i.name} (${i.type}`
+      + `${i.required ? ", required" : ""}): ${i.detail}`)]), "",
   "## Setup by client", ...setups.map(setupBlock), "## Catalogue",
   ...c.items.map((i) => `- ${i.id}: ${i.title}. ${i.summary}`), ""]
     .join("\n");
@@ -175,7 +195,8 @@ export function marketingHubMarkdown(s: MarketingSite): string {
     + "none counts against a limit.", "",
     "| Tool | What it does | Inputs |", "| --- | --- | --- |",
     ...MARKETING_TOOL_DOCS.map((t) => `| \`${t.name}\` | ${
-      t.description} | ${t.inputs.join(", ") || "none"} |`), "",
+      t.description} | ${marketingToolInputs(t).map((i) => i.name)
+      .join(", ") || "none"} |`), "",
     "## See it in action", "", ...WALKTHROUGHS.flatMap(([h, ask, calls],
       i) => [`${i + 1}. ### ${h}`, `   You ask: ${ask}`,
       `   Your agent calls: ${calls.join("; ")}`, ""])].join("\n");

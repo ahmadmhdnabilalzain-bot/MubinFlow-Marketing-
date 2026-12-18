@@ -5,6 +5,7 @@ import { MARKETING_CLIENTS, MARKETING_TOOL_DOCS, marketingApiCatalog,
   marketingAuthMetadata, marketingBuildCatalogue, marketingCreateServer,
   marketingLlmsCatalog, marketingLlmsFull, marketingLlmsTxt,
   marketingMcpManifest, marketingOpenSource, marketingRobots,
+  marketingToolInputs, marketingToolSignature,
   marketingSitemap, type MarketingSite } from "../src";
 
 const cat = marketingBuildCatalogue();
@@ -29,8 +30,15 @@ describe("discovery files", () => {
       const doc = MARKETING_TOOL_DOCS.find((d) => d.name === t.name)!;
       expect(t.description).toBe(doc.description);
       const props = Object.keys(t.inputSchema.properties ?? {});
-      expect(props.sort()).toEqual(doc.inputs.map(
-        (i) => i.replace("?", "")).sort());
+      const listed = marketingToolInputs(doc);
+      expect(props.sort()).toEqual(listed.map((i) => i.name).sort());
+      expect([...(t.inputSchema.required ?? [])].sort()).toEqual(
+        listed.filter((i) => i.required).map((i) => i.name).sort());
+      for (const i of listed) expect(i.detail.length, `${t.name}.${
+        i.name}`).toBeGreaterThan(10);
+      const m = marketingMcpManifest(open).tools.find(
+        (x) => x.name === t.name)!;
+      expect(m.inputs).toEqual(listed);
     }
   });
   it("manifest points at the endpoint and every client page", () => {
@@ -71,7 +79,7 @@ describe("discovery files", () => {
     expect(t).toContain("bearer token");
     const full = marketingLlmsFull(open, cat);
     for (const d of MARKETING_TOOL_DOCS) {
-      expect(full).toContain(`${d.name}(${d.inputs.join(", ")})`);
+      expect(full).toContain(`### ${marketingToolSignature(d)}`);
     }
     const ids = marketingLlmsCatalog(open, cat);
     for (const i of cat.items) expect(ids).toContain(`- ${i.id} (`);

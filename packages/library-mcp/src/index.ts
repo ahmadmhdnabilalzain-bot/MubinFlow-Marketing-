@@ -9,8 +9,10 @@ export { marketingStatus, marketingBrowse, marketingSearch,
 export { marketingExportAs, marketingOfferedFormats,
   MARKETING_FORMATS, type MarketingFormat } from "./export";
 export { marketingCreateServer } from "./server";
-export { MARKETING_TOOL_DOCS, MARKETING_TOOL_NAMES, marketingToolDoc,
-  type MarketingToolDoc } from "./tool-docs";
+export { MARKETING_INSTRUCTIONS, MARKETING_TOOL_DOCS,
+  MARKETING_TOOL_NAMES, marketingToolDoc, marketingToolInputs,
+  marketingToolSignature, type MarketingToolDoc,
+  type MarketingToolInput } from "./tool-docs";
 export { marketingClientSetup, marketingAllSetups, MARKETING_CLIENTS,
   MARKETING_LOCAL_URL, MARKETING_SERVER_NAME, type MarketingClient,
   type MarketingSetup, type MarketingSetupOptions } from "./clients";
@@ -27,3 +29,4 @@ export { marketingRegistryIndex, marketingRegistryItem,
   marketingRegistryFind, marketingRegistryName,
   MARKETING_REGISTRY_NAME } from "./registry";
 export { marketingOpenSource, marketingChecklist } from "./open-source";
+export { marketingConnect } from "./client";

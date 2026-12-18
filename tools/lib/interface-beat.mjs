@@ -12,8 +12,8 @@ import { readHeld } from './references.mjs';
 export const MAX_CHARS = 24000;
 
 /** Names of the rival and of ours, hidden from the judge. */
-export const mask = (t) => t.replace(/HorizonX/gi, 'the service')
-  .replace(/horizonx\.so/gi, 'service.example');
+export const mask = (t) => t.replace(/horizonx\.so/gi, 'service.example')
+  .replace(/HorizonX/gi, 'the service');
 
 /** At most `max` characters: the head, and the tail when it is cut. */
 export function clip(text, max = MAX_CHARS) {
@@ -143,6 +143,7 @@ export function normalisePair(p) {
       claims: (p.rival.claims ?? []).map(f),
       excerpts: (p.rival.excerpts ?? []).map((e) => ({ ...e,
         file: f(e.file), around: f(e.around) })) },
+    files: (p.files ?? []).map(f),
     ours: p.ours.http ? { http: p.ours.http.map(f) } : p.ours };
 }
 
@@ -152,3 +153,40 @@ export const rivalFiles = (pairs) => [...new Set(pairs.flatMap(
 
 /** The verdict file of a pair, from the repository root. */
 export const verdictPath = (id) => `lab/w-gap-mcp/verdicts/${id}.json`;
+
+/** Which side is A in each of the two rounds: one order chosen by the
+ * shuffle, the other its opposite. */
+export function orders(shuffle) {
+  const first = shuffle([true, false])[0];
+  return [first, !first];
+}
+
+const wrap = (s, w = 62) => {
+  const out = [];
+  for (let t = s; ; t = t.slice(w)) {
+    if (t.length <= w) return [...out, t];
+    out.push(t.slice(0, w));
+  }
+};
+const lines = (s) => (s.length <= 62 ? s : wrap(s));
+
+/** One row after its pair's verdict: ours (gap dropped, the code files
+ * and the verdict named) or still a gap with the scores and the next
+ * change written into it. `v` is the verdict file's content. */
+export function rowAfter(row, pair, v) {
+  const r = structuredClone(row);
+  if (v.outcome === 'ours') {
+    const keep = (r.ours ?? []).map(flat);
+    r.ours = [...new Set([...keep, ...pair.files, verdictPath(pair.id)])];
+    delete r.gap;
+    return r;
+  }
+  const last = v.rounds.at(-1);
+  const sc = `${v.outcome}: ours ${v.rounds.map((x) => x.ours).join('/')}`
+    + ` vs ${v.rounds.map((x) => x.rival).join('/')} (${v.date.slice(0, 10)
+    })`;
+  r.gap = { ...r.gap, verdict: lines(verdictPath(pair.id)),
+    scores: lines(sc), next: lines(last.oursLacks.slice(0, 3).join('; ')
+      || last.reason) };
+  return r;
+}

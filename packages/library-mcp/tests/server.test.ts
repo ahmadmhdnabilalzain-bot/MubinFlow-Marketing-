@@ -20,6 +20,15 @@ describe("server over the MCP protocol", () => {
     const names = (await c.listTools()).tools.map((t) => t.name).sort();
     expect(names).toEqual([...MARKETING_TOOL_NAMES].sort());
   });
+  it("tells the agent how to work when it connects", async () => {
+    const c = await connect();
+    const t = c.getInstructions() ?? "";
+    for (const n of ["marketing_search", "marketing_inspect",
+      "marketing_export_effect", "marketing_copy_prompt"]) {
+      expect(t).toContain(n);
+    }
+    expect(t).toContain("nextOffset");
+  });
   it("answers a search then an export for the top hit", async () => {
     const c = await connect();
     const s = json(await c.callTool({ name: "marketing_search",

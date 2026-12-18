@@ -1,11 +1,8 @@
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport }
-  from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { marketingBuildCatalogue, marketingListen, MARKETING_CLIENTS,
-  MARKETING_TOOL_NAMES } from "../src";
+import { marketingBuildCatalogue, marketingConnect, marketingListen,
+  MARKETING_CLIENTS, MARKETING_TOOL_NAMES } from "../src";
 
 const catalogue = marketingBuildCatalogue();
 let open: Server, locked: Server, O: string, L: string;
@@ -27,9 +24,7 @@ const get = (base: string, p: string, h: Record<string, string> = {}) =>
 
 describe("HTTP face", () => {
   it("serves the MCP endpoint to a real client", async () => {
-    const c = new Client({ name: "t", version: "0" });
-    await c.connect(new StreamableHTTPClientTransport(new URL(
-      `${O}/mcp`)));
+    const c = await marketingConnect(`${O}/mcp`);
     const names = (await c.listTools()).tools.map((t) => t.name).sort();
     expect(names).toEqual([...MARKETING_TOOL_NAMES].sort());
     const r = await c.callTool({ name: "marketing_library_status",
@@ -89,10 +84,7 @@ describe("HTTP face", () => {
     expect((await get(L, "/llms.txt")).status).toBe(200);
   });
   it("lets a client in with the right token", async () => {
-    const c = new Client({ name: "t", version: "0" });
-    await c.connect(new StreamableHTTPClientTransport(new URL(
-      `${L}/mcp`), { requestInit: { headers: {
-      authorization: `Bearer ${TOKEN}` } } }));
+    const c = await marketingConnect(`${L}/mcp`, TOKEN);
     expect((await c.listTools()).tools.length).toBe(
       MARKETING_TOOL_NAMES.length);
     await c.close();

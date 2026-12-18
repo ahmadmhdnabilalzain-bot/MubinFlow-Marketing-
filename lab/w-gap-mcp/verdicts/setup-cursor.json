@@ -1,0 +1,62 @@
+{
+ "pair": "setup-cursor",
+ "rows": [
+  "https://horizonx.so/mcp/cursor"
+ ],
+ "date": "2026-12-18T01:25:21.641Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "sign-in/OAuth flow for a browser-capable machine (only a token path, with no way to obtain the token)",
+    "where to get MARKETING_MCP_TOKEN and how to set it as an environment variable",
+    "what the server exposes beyond one status tool (capabilities, plans, limits)",
+    "a one-click install option or Cursor docs link",
+    "explanation of what the example prompts do or what to expect from them"
+   ],
+   "rivalLacks": [
+    "a verification step after setup (a tool call or check to confirm the connection works)",
+    "a restart/reload step for Cursor after editing mcp.json",
+    "the exact file location for creating the key beyond a settings path (no check that the key works)",
+    "no explicit statement of which tools the server exposes"
+   ],
+   "reason": "A gives a fuller setup path for a person: a default sign-in route, an API-key alternative with exact JSON, the per-project file option, plans and limits, capabilities and example prompts. B is compact and has a real verification step (restart, then call marketing_library_status), but it never says how to obtain or set the bearer token, and it leaves out the sign-in route and the list of capabilities.",
+   "costUsd": 0.1032299,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"a verification step after setup (a tool call or check to confirm the connection works)\",\"a restart/reload step for Cursor after editing mcp.json\",\"the exact file location for creating the key beyond a settings path (no check that the key works)\",\"no explicit statement of which tools the server exposes\"],\"missingInB\":[\"sign-in/OAuth flow for a browser-capable machine (only a token path, with no way to obtain the token)\",\"where to get MARKETING_MCP_TOKEN and how to set it as an environment variable\",\"what the server exposes beyond one status tool (capabilities, plans, limits)\",\"a one-click install option or Cursor docs link\",\"explanation of what the example prompts do or what to expect from them\"],\"reason\":\"A gives a fuller setup path for a person: a default sign-in route, an API-key alternative with exact JSON, the per-project file option, plans and limits, capabilities and example prompts. B is compact and has a real verification step (restart, then call marketing_library_status), but it never says how to obtain or set the bearer token, and it leaves out the sign-in route and the list of capabilities.\",\"note\":\"Both versions show the correct mcpServers JSON with a url field for Cursor.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Sign-in/OAuth flow explanation or note that no auth is needed locally",
+    "One-click install option or Cursor docs link",
+    "How to confirm the tools loaded (e.g. checking Cursor's MCP settings panel)",
+    "Explanation of what the tools do and what the export formats are",
+    "How to get a token and where MARKETING_MCP_TOKEN must be set (env var guidance)",
+    "Troubleshooting for restart or connection failures"
+   ],
+   "rivalLacks": [
+    "A verification step to confirm the connection works, such as calling a status tool",
+    "Where to set the environment or key beyond pasting the YOUR_API_KEY placeholder",
+    "Troubleshooting for failed sign-in or connection",
+    "Exact name or list of the tools exposed",
+    "FAQ content is empty in the captured page"
+   ],
+   "reason": "B is a fuller setup guide: it gives the config and a sign-in-based flow, an API-key alternative with a per-project file note, example prompts, a capability overview and links to Cursor's docs. A is accurate and concise and includes a useful verification step (marketing_library_status) and a start-server command, but it says little about auth and what the tools do, and it never says where to get or set the token.",
+   "costUsd": 0.186783,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Sign-in/OAuth flow explanation or note that no auth is needed locally\",\"One-click install option or Cursor docs link\",\"How to confirm the tools loaded (e.g. checking Cursor's MCP settings panel)\",\"Explanation of what the tools do and what the export formats are\",\"How to get a token and where MARKETING_MCP_TOKEN must be set (env var guidance)\",\"Troubleshooting for restart or connection failures\"],\"missingInB\":[\"A verification step to confirm the connection works, such as calling a status tool\",\"Where to set the environment or key beyond pasting the YOUR_API_KEY placeholder\",\"Troubleshooting for failed sign-in or connection\",\"Exact name or list of the tools exposed\",\"FAQ content is empty in the captured page\"],\"reason\":\"B is a fuller setup guide: it gives the config and a sign-in-based flow, an API-key alternative with a per-project file note, example prompts, a capability overview and links to Cursor's docs. A is accurate and concise and includes a useful verification step (marketing_library_status) and a start-server command, but it says little about auth and what the tools do, and it never says where to get or set the token.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2900129
+}

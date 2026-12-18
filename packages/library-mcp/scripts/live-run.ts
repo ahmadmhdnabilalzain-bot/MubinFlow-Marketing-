@@ -4,6 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport }
   from "@modelcontextprotocol/sdk/client/stdio.js";
 import { sidra } from "../../brand-kit/tests/brands";
+import { marketingConnect, marketingListen } from "../src";
 
 const t = new StdioClientTransport({ command: "pnpm",
   args: ["--filter", "@payroll/marketing-library-mcp", "serve"],
@@ -42,8 +43,46 @@ await call("marketing_export_effect", { id: "effect/mesh", format:
   "svelte", colours: ["#1F4D3A", "#B07A1E"] });
 await call("marketing_read_entry", { id: "design/design-md-guide" }, 500);
 await call("marketing_design_md", { identity: sidra }, 900);
+await call("marketing_copy_prompt", { id: "effect/orb", colours:
+  ["#101820", "#2d6bff", "#ffee2d"], elementId: "hero-fx" }, 700);
+await call("marketing_setup_guide", { client: "claude-code",
+  url: "https://agents.example.test/mcp", token: true }, 900);
 await call("marketing_inspect", { id: "effect/orbb" });
 await call("marketing_read_entry", { id: "effect/orb" });
 await call("marketing_export_effect", { id: "effect/orb",
   colours: ["red", "#000000"] });
 await c.close();
+
+// The same server over HTTP, with and without a bearer token.
+const base = "http://127.0.0.1:3917";
+const open = await marketingListen({ baseUrl: base }, 3917);
+const tok = "live-run-token-0123456789";
+const locked = await marketingListen({ baseUrl: "http://127.0.0.1:3918",
+  token: tok }, 3918);
+console.log("\n## HTTP, open, " + base);
+for (const p of ["/.well-known/mcp.json", "/.well-known/api-catalog",
+  "/.well-known/oauth-protected-resource",
+  "/.well-known/oauth-authorization-server", "/llms.txt", "/robots.txt",
+  "/sitemap.xml", "/r/registry.json", "/r/effect-orb.json",
+  "/open-source", "/mcp", "/mcp/cursor", "/nothing"]) {
+  const r = await fetch(base + p);
+  const t = await r.text();
+  console.log(`\n### GET ${p} -> ${r.status} ${r.headers.get(
+    "content-type")} (${t.length} chars)\n${t.slice(0, 500)}`
+    + (t.length > 500 ? "\n…[cut]" : ""));
+}
+const h = await marketingConnect(`${base}/mcp`);
+console.log("\n### MCP over HTTP: tools",
+  (await h.listTools()).tools.map((x) => x.name).join(", "));
+await h.close();
+console.log("\n## HTTP, bearer token");
+const no = await fetch("http://127.0.0.1:3918/mcp", { method: "POST",
+  body: "{}", headers: { "content-type": "application/json",
+    accept: "application/json, text/event-stream" } });
+console.log(`POST /mcp without token -> ${no.status} `
+  + no.headers.get("www-authenticate"));
+const yes = await marketingConnect("http://127.0.0.1:3918/mcp", tok);
+console.log("with token -> tools:",
+  (await yes.listTools()).tools.length);
+await yes.close();
+open.close(); locked.close();

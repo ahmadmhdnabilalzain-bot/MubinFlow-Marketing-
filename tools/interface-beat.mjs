@@ -11,8 +11,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { flat } from './lib/horizonx-catalogue.mjs';
-import { clip, judgePrompt, normalisePair, overall, parseJudgement,
-  rivalFiles, rivalText, unmask, verdictPath } from './lib/interface-beat.mjs';
+import {
+  clip, judgePrompt, normalisePair, orders, overall, parseJudgement,
+  rivalFiles, rivalText, unmask, verdictPath,
+} from './lib/interface-beat.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -50,12 +52,9 @@ async function oursText(spec, base) {
     }
     return clip(out.join('\n\n'));
   }
-  const { Client } = await import(
-    '@modelcontextprotocol/sdk/client/index.js');
-  const { StreamableHTTPClientTransport } = await import(
-    '@modelcontextprotocol/sdk/client/streamableHttp.js');
-  const c = new Client({ name: 'interface-beat', version: '0' });
-  await c.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
+  const { marketingConnect } = await import(
+    '../packages/library-mcp/src/index.ts');
+  const c = await marketingConnect(`${base}/mcp`);
   const out = [];
   if (spec.mcp.list) {
     out.push(`=== tools/list ===\n${JSON.stringify((await c.listTools())
@@ -70,20 +69,35 @@ async function oursText(spec, base) {
   return clip(out.join('\n\n'));
 }
 
-async function round(d, p, rival, ours, n) {
-  const oursIsA = d.shuffle([true, false])[0] === (n === 1);
+/** The judge's answer, asked again once when it is not valid JSON. */
+async function answer(d, task) {
+  let cost = 0;
+  for (let i = 0; ; i++) {
+    const r = await d.judge({ task });
+    cost += r.costUsd;
+    try {
+      return { j: parseJudgement(r.text), cost, model: r.model,
+        text: r.text };
+    } catch (e) {
+      if (i === 1) throw e;
+      console.error(`judge answer refused (${e.message}); asking again`);
+    }
+  }
+}
+
+async function round(d, p, rival, ours, n, oursIsA) {
   const [a, b] = oursIsA ? [ours, rival] : [rival, ours];
-  const r = await d.judge({ task: judgePrompt({ what: p.what, a, b }) });
-  const j = unmask(parseJudgement(r.text), oursIsA);
-  return { round: n, oursIsA, ...j, costUsd: r.costUsd, model: r.model,
-    answer: r.text };
+  const r = await answer(d, judgePrompt({ what: p.what, a, b }));
+  return { round: n, oursIsA, ...unmask(r.j, oursIsA), costUsd: r.cost,
+    model: r.model, answer: r.text };
 }
 
 async function judgePair(d, p, claims, base) {
   const rival = rivalText(root, p.rival, claims);
   const ours = await oursText(p.ours, base);
-  const rounds = [await round(d, p, rival, ours, 1),
-    await round(d, p, rival, ours, 2)];
+  const [first, second] = orders(d.shuffle);
+  const rounds = [await round(d, p, rival, ours, 1, first),
+    await round(d, p, rival, ours, 2, second)];
   const v = { pair: p.id, rows: p.rows, date: d.now(), rounds,
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };

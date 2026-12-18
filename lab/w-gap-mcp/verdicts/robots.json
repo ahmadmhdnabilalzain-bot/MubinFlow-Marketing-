@@ -1,0 +1,61 @@
+{
+ "pair": "robots",
+ "rows": [
+  "https://horizonx.so/robots.txt"
+ ],
+ "date": "2026-12-18T01:13:41.971Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 3,
+   "rival": 8,
+   "oursLacks": [
+    "No disallows for auth, checkout, admin or settings paths",
+    "Sitemap points to a localhost URL, so it is unusable by a crawler",
+    "No explanation of why paths are or are not blocked",
+    "Disallow /mcp$ is the only restriction, with no comment on why",
+    "No image sitemap"
+   ],
+   "rivalLacks": [
+    "No Crawl-delay or rate guidance",
+    "Bot-specific blocks may duplicate rules without explaining why each agent is named",
+    "Sitemap URL contains a space ('the service.so') so it is malformed",
+    "No pointer to an llms.txt or API/MCP endpoint for agents"
+   ],
+   "reason": "A gives a complete, commented rule set with sensitive paths blocked, parallel rules for AI agents and two sitemaps, with only a malformed sitemap host that is a placeholder. B is minimal: it blocks only /mcp$ and points its sitemap at a local address, so an agent can act on little of it.",
+   "costUsd": 1.2113440000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":3,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"Bot-specific blocks may duplicate rules without explaining why each agent is named\",\"Sitemap URL contains a space ('the service.so') so it is malformed\",\"No pointer to an llms.txt or API/MCP endpoint for agents\"],\"missingInB\":[\"No disallows for auth, checkout, admin or settings paths\",\"Sitemap points to a localhost URL, so it is unusable by a crawler\",\"No explanation of why paths are or are not blocked\",\"Disallow /mcp$ is the only restriction, with no comment on why\",\"No image sitemap\"],\"reason\":\"A gives a complete, commented rule set with sensitive paths blocked, parallel rules for AI agents and two sitemaps, with only a malformed sitemap host that is a placeholder. B is minimal: it blocks only /mcp$ and points its sitemap at a local address, so an agent can act on little of it.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 3,
+   "rival": 8,
+   "oursLacks": [
+    "No disallow for auth and sensitive paths such as /admin, /checkout, /settings, /login or /register",
+    "No explanation of the crawl policy or the noindex rationale",
+    "Only a single Disallow (/mcp$), so almost no crawl control",
+    "Sitemap points to a loopback address with a port, which is unusable by a real crawler",
+    "No image sitemap",
+    "No guidance on which areas are meant for agents"
+   ],
+   "rivalLacks": [
+    "No Crawl-delay or rate guidance",
+    "Sitemap host is a placeholder-style value ('the service.so') with a space, which is not a valid URL",
+    "No explicit mention of the /mcp or API endpoints for agents",
+    "Block repetition is manual and must be kept in sync"
+   ],
+   "reason": "A gives a full, commented crawl policy. It disallows the sensitive auth, checkout and settings paths, repeats those rules for each named AI agent, and lists two sitemaps. B only blocks /mcp$ and its sitemap URL is a loopback address, so it gives an agent or operator far less to act on.",
+   "costUsd": 0.42665000000000003,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":3,\"missingInA\":[\"No Crawl-delay or rate guidance\",\"Sitemap host is a placeholder-style value ('the service.so') with a space, which is not a valid URL\",\"No explicit mention of the /mcp or API endpoints for agents\",\"Block repetition is manual and must be kept in sync\"],\"missingInB\":[\"No disallow for auth and sensitive paths such as /admin, /checkout, /settings, /login or /register\",\"No explanation of the crawl policy or the noindex rationale\",\"Only a single Disallow (/mcp$), so almost no crawl control\",\"Sitemap points to a loopback address with a port, which is unusable by a real crawler\",\"No image sitemap\",\"No guidance on which areas are meant for agents\"],\"reason\":\"A gives a full, commented crawl policy. It disallows the sensitive auth, checkout and settings paths, repeats those rules for each named AI agent, and lists two sitemaps. B only blocks /mcp$ and its sitemap URL is a loopback address, so it gives an agent or operator far less to act on.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 1.6379940000000002
+}

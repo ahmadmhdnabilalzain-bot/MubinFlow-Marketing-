@@ -29,6 +29,10 @@
    "rows": [
     "https://horizonx.so/.well-known/mcp.json",
     "claim-129"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/tool-docs.ts"
    ]
   },
   {
@@ -49,6 +53,10 @@
    },
    "rows": [
     "https://horizonx.so/.well-known/api-catalog"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
    ]
   },
   {
@@ -74,6 +82,10 @@
    "rows": [
     "https://horizonx.so/.well-known/oauth-authorization-server",
     "claim-130"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
    ]
   },
   {
@@ -105,6 +117,11 @@
    "rows": [
     "https://horizonx.so/api/mcp",
     "claim-123"
+   ],
+   "files": [
+    "packages/library-mcp/src/http.ts",
+    "packages/library-mcp/src/server.ts",
+    "packages/library-mcp/src/http-bin.ts"
    ]
   },
   {
@@ -162,6 +179,11 @@
     "claim-063",
     "claim-064",
     "claim-065"
+   ],
+   "files": [
+    "packages/library-mcp/src/server.ts",
+    "packages/library-mcp/src/tool-docs.ts",
+    "packages/library-mcp/src/handlers.ts"
    ]
   },
   {
@@ -214,6 +236,11 @@
    },
    "rows": [
     "claim-097"
+   ],
+   "files": [
+    "packages/library-mcp/src/handlers.ts",
+    "packages/library-mcp/src/export.ts",
+    "packages/library-mcp/src/server.ts"
    ]
   },
   {
@@ -254,6 +281,9 @@
    },
    "rows": [
     "claim-086"
+   ],
+   "files": [
+    "packages/library-mcp/src/prompt.ts"
    ]
   },
   {
@@ -274,6 +304,9 @@
    },
    "rows": [
     "https://horizonx.so/llms.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -294,6 +327,9 @@
    },
    "rows": [
     "https://horizonx.so/llms-full.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -311,6 +347,9 @@
    },
    "rows": [
     "https://horizonx.so/llms-catalog.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -328,6 +367,9 @@
    },
    "rows": [
     "https://horizonx.so/robots.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -345,6 +387,9 @@
    },
    "rows": [
     "https://horizonx.so/sitemap.xml"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -369,6 +414,10 @@
    "rows": [
     "https://horizonx.so/mcp",
     "claim-075"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
    ]
   },
   {
@@ -396,6 +445,9 @@
     "https://horizonx.so/r",
     "https://horizonx.so/r/registry.json",
     "claim-121"
+   ],
+   "files": [
+    "packages/library-mcp/src/registry.ts"
    ]
   },
   {
@@ -424,6 +476,12 @@
     "claim-036",
     "claim-037",
     "claim-050"
+   ],
+   "files": [
+    "packages/library-mcp/src/open-source.ts",
+    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+    "packages/library-mcp/plugin/agent-brief-checklist.md"
    ]
   },
   {
@@ -444,6 +502,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/chatgpt"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -464,6 +526,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/claude"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -484,6 +550,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/claude-code"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -504,6 +574,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/codex"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -524,6 +598,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/cursor"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -544,6 +622,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/gemini-cli"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -564,6 +646,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/vs-code"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   },
   {
@@ -584,6 +670,10 @@
    },
    "rows": [
     "https://horizonx.so/mcp/windsurf"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
    ]
   }
  ]

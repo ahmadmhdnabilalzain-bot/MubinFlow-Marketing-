@@ -19,8 +19,23 @@ export const marketingPublic = (i: MarketingItem): Omit<MarketingItem,
 const MAX_TEXT = 40_000;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
+const sorted = (xs: string[]) => [...new Set(xs)].sort();
+
+/** The words search understands, read from the catalogue itself. */
+function marketingVocabulary(c: MarketingCatalogue) {
+  return { moods: sorted(c.items.flatMap((i) => i.moods)),
+    stacks: sorted(c.items.flatMap((i) => i.stacks)),
+    weights: ["light", "standard", "rich"],
+    idForm: "<kind>/<name>, for example effect/orb" };
+}
+
+/** The offset of the next page, or null when this one is the last. */
+const nextOffset = (offset: number, shown: number, total: number) =>
+  offset + shown < total ? offset + shown : null;
+
 export function marketingStatus(c: MarketingCatalogue) {
   return { ok: true as const, counts: marketingCounts(c),
+    vocabulary: marketingVocabulary(c),
     total: c.items.length, exportFormats: marketingOfferedFormats(),
     billing: "free: no quota, no paid model call in any tool",
     quota: { limited: false, exportsLeft: null, downloadsLeft: null,
@@ -38,18 +53,21 @@ export function marketingBrowse(c: MarketingCatalogue,
   }
   const all = c.items.filter((i) => i.kind === a.kind);
   const offset = a.offset ?? 0, limit = a.limit ?? 25;
+  const items = all.slice(offset, offset + limit).map(marketingPublic);
   return { ok: true as const, kind: a.kind, total: all.length, offset,
-    items: all.slice(offset, offset + limit).map(marketingPublic) };
+    nextOffset: nextOffset(offset, items.length, all.length), items };
 }
 
 export function marketingSearch(c: MarketingCatalogue,
   b: MarketingBrief & { offset?: number; limit?: number }) {
   const hits = marketingScoreItems(c.items, b);
   const offset = b.offset ?? 0, limit = b.limit ?? 10;
+  const page = hits.slice(offset, offset + limit).map((h) => ({
+    id: h.item.id, kind: h.item.kind, title: h.item.title,
+    summary: h.item.summary, score: h.score, reasons: h.reasons }));
   return { ok: true as const, total: hits.length, offset,
-    hits: hits.slice(offset, offset + limit).map((h) => ({
-      id: h.item.id, kind: h.item.kind, title: h.item.title,
-      summary: h.item.summary, score: h.score, reasons: h.reasons })) };
+    nextOffset: nextOffset(offset, page.length, hits.length),
+    hits: page };
 }
 
 /** Edit distance between two short strings. */
