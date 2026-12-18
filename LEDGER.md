@@ -7249,3 +7249,15 @@ The owner's words are in
   save tokens". Rule: every reference carries its sector, and agents
   and judges look references up by kind, sector and aspect instead of
   reading them all. Unit w-ref-sector.
+- **4or** (2026-12-18) Owner: Gemini Flash "should watch all the
+  videos and mention a detailed description of them so that opus can
+  read them", once for the reference library when it is complete, and
+  for every client video a project involves; "frames for me dont make
+  sense". Rule: motion is judged by Opus from Gemini Flash's written
+  description plus figures measured by code (frame rate, duration,
+  dropped frames); Gemini judges nothing. A narrow exception to 4na.
+  Unit w-motion-notes.
+- **4os** (2026-12-18) Owner: "you need to set a minimum length". Rule:
+  a description has at least 300 words, plus 150 for every 10 seconds
+  after the first 20; its timeline leaves no gap over 2 seconds; every
+  fixed section is filled. One that falls short is redone, not used.
