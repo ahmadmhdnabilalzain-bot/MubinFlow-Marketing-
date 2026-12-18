@@ -23,7 +23,8 @@ import {
 import { isPicture } from "./hf-catalogue";
 import { HIGGSFIELD_PRICES } from "./prices-higgsfield";
 import { hfFileType, hfUpload } from "./higgsfield-files";
-import { planHiggsfield, whyNot } from "./higgsfield-plan";
+import { readQuote } from "./hf-quote";
+import { planHiggsfield, whyNot, type HfPlan } from "./higgsfield-plan";
 import { runQueued, type QueueSpec } from "./queue-film";
 import type { CallContext, Failure, MediaAdapter } from "./types";
 
@@ -58,22 +59,23 @@ const spec = (c: CallContext, id: string, body: object,
 const firstImage = (l: unknown): string | undefined => Array.isArray(l)
   ? l.find((x) => typeof x?.url === "string")?.url : undefined;
 
-/** The provider's own quote for this body, in micros, rounded up. */
-async function quote(c: CallContext, id: string, body: object):
+/** The provider's own quote for this plan, in micros, rounded up: a
+ * `usd` figure when the answer has one, else the rate text the
+ * estimate endpoint gives for Happy Wan (see hf-quote.ts). */
+async function quote(c: CallContext, p: HfPlan):
 Promise<number | Failure> {
   let res;
   try {
-    res = await c.http({ method: "POST", url: `${API}/estimate/${id}`,
+    res = await c.http({ method: "POST",
+      url: `${API}/estimate/${p.model.id}`,
       headers: { "content-type": "application/json",
-        authorization: `Key ${c.key}` }, body: JSON.stringify(body) });
+        authorization: `Key ${c.key}` }, body: JSON.stringify(p.body) });
   } catch { return refuse("higgsfield: the quote was not answered; "
     + "nothing was sent for making"); }
   if (res.status === 401) return keyRefused("higgsfield", "");
-  let usd = NaN;
-  try { usd = res.status === 200 ? Number(JSON.parse(
-    new TextDecoder().decode(res.body)).usd) : NaN; } catch { /* not JSON */ }
-  return Number.isFinite(usd) ? Math.ceil(usd * 1_000_000 - 1e-6)
-    : providerWords(`higgsfield ${errorWords(res, c.key)}: no quote`);
+  if (res.status !== 200) return providerWords(`higgsfield ${
+    errorWords(res, c.key)}: no quote`);
+  return readQuote(new TextDecoder().decode(res.body), p);
 }
 
 export const higgsfield: MediaAdapter = {
@@ -99,7 +101,7 @@ export const higgsfield: MediaAdapter = {
     }
     const p = planHiggsfield(r, sheet, c.ceilings, urls);
     if (!("cap" in p)) return p;
-    const q = await quote(c, p.model.id, p.body);
+    const q = await quote(c, p);
     if (typeof q !== "number") return q;
     if (q > p.cap) return refuse(`higgsfield quotes ${q} millionths of `
       + `a dollar; the estimate allows ${p.cap}: nothing was made`);

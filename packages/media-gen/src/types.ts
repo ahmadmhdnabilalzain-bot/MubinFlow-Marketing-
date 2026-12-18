@@ -7,8 +7,8 @@ import type {
 } from "@payroll/marketing/marketing";
 
 /** The providers this package has an adapter for. */
-export type ProviderId = "google" | "elevenlabs" | "openai" | "fal"
-  | "higgsfield" | "runpod" | "byteplus" | "sync";
+export type ProviderId = "google" | "elevenlabs" | "higgsfield" | "runpod"
+  | "sync";
 
 /** What a piece is for: a draft is cheap, a finished one is the best. */
 export type Purpose = "draft" | "finished";
@@ -26,21 +26,9 @@ export type ModelSettings =
 
 /** Limits the pages do not give, set by the host from a measured run. */
 export type Ceilings = {
-  /** Most image output tokens one OpenAI picture may use. */
-  openaiImageOutputTokens?: number;
-  /** Most image input tokens the reference pictures of one OpenAI
-   * edit may use; the pages give none per picture. */
-  openaiImageInputTokens?: number;
   /** Seconds one film frame takes to cut out on the RunPod GPU, from
    * a measured run; without it a film cut-out is not estimated. */
   runpodMatteSecondsPerFrame?: number;
-  /** Seconds one picture takes on the RunPod studio worker, from a
-   * measured run; without it a studio picture is not estimated. */
-  runpodStudioSecondsPerImage?: number;
-  /** How many times a Higgsfield "from" rate an estimate may be: the
-   * highest ratio of a quote to the rate, from a measured run. Without
-   * it a "from" row is not estimated. */
-  higgsfieldFromMultiple?: number;
 };
 
 /** What `estimate` is told besides the request. */
@@ -107,9 +95,6 @@ export type GeneratingMediaOptions = {
    * replaces the request's own provider and model. */
   models?: ModelSettings;
   ceilings?: Ceilings;
-  /** The id of the host's RunPod studio endpoint; the adapter reads
-   * RUNPOD_STUDIO_ENDPOINT_ID if this is unset. Never in an adapter. */
-  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
@@ -135,8 +120,6 @@ export type CallContext = {
   relay?: string;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
   ceilings: Ceilings;
-  /** The host's RunPod studio endpoint id, when it set one. */
-  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;

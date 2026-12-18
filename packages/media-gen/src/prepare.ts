@@ -9,26 +9,21 @@ import { readSheet } from "./sheet";
 import { elevenMusic } from "./eleven-music";
 import { elevenSound } from "./eleven-sound";
 import { elevenVoice } from "./eleven-voice";
-import { googleFilm } from "./google-film";
-import { googleImage } from "./google-image";
 import { googleNanoBanana3 } from "./google-current-image";
-import { byteplusSeedance, byteplusSeedream } from "./adapter-byteplus";
-import { openaiCurrent } from "./adapter-openai-current";
 import { syncLipsyncAdapter } from "./adapter-sync";
-import { falFilm } from "./fal-film";
 import { higgsfield } from "./higgsfield";
-import { chooseHiggsfield } from "./hf-routing";
-import { openaiImage } from "./openai-image";
-import { runpodStudio } from "./runpod-studio";
+import { chooseVideo } from "./hf-routing";
+import { happyWanEndpoint } from "./hf-rows";
+import { whyNotAllowed } from "./gen-models";
+import { NB3_MODEL } from "./google-current-image";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
 
 /** The adapters, in the order they are asked. */
 export const ADAPTERS: readonly MediaAdapter[] =
-  [googleImage, googleNanoBanana3, openaiImage, openaiCurrent,
-    googleFilm, falFilm, higgsfield, byteplusSeedream, byteplusSeedance,
-    syncLipsyncAdapter, runpodStudio, elevenVoice, elevenMusic, elevenSound];
+  [googleNanoBanana3, higgsfield, syncLipsyncAdapter, elevenVoice,
+    elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 
@@ -42,19 +37,43 @@ MediaAdapter | "render" | "none" {
 
 export type ChosenBy = "setting" | "request" | "route";
 
-/** A Higgsfield request whose model is "auto" takes the routing
- * table's first usable model for the sheet's job. */
-async function route(o: GeneratingMediaOptions,
-  r: MarketingMediaRequest, job: Parameters<typeof chooseHiggsfield>[0]) {
-  if (r.provider !== "higgsfield" || r.model !== "auto") {
+/** Where a model name goes (LEDGER 4pa, 4pc), in this order:
+ * "auto" for a picture is Nano Banana 3; "auto" for a video on
+ * Higgsfield takes the routing rule (hf-routing.ts); "happy_wan" takes
+ * the workflow its references need. Any other picture or video model
+ * is refused here, whoever named it: a host setting, a sheet or a
+ * caller. Lip-sync (provider sync) edits supplied footage and is the
+ * one exemption (org/gen-models.json). */
+async function route(r: MarketingMediaRequest,
+  sheet: import("./sheet").Sheet) {
+  if (r.provider === "sync" || (r.kind !== "image" && r.kind !== "video"))
     return marketingOk({ request: r, routed: false });
+  const roles = (sheet.references ?? []).map((x) => x.role);
+  if (r.kind === "image") {
+    const q = r.model === "auto" ? { ...r, provider: "google",
+      model: NB3_MODEL } : r;
+    const bad = whyNotAllowed("picture", q.model);
+    return bad ? refuse(bad) : marketingOk({ request: q,
+      routed: q !== r });
   }
-  const now = await o.clock.now();
-  if (!now.ok) return refuse("the clock did not answer");
-  const c = chooseHiggsfield(job, r, { now: now.instant,
-    maxAgeDays: o.maxPriceAgeDays ?? 45 });
-  return c.ok ? marketingOk({ request: { ...r, model: c.model },
-    routed: true }) : refuse(c.message);
+  let model = r.model, routed = false;
+  if (model === "auto") {
+    const c = chooseVideo({ roles,
+      ...(r.asked.lengthSeconds ? { seconds: r.asked.lengthSeconds } : {}),
+      ...(r.asked.width ? { width: r.asked.width } : {}),
+      ...(r.asked.height ? { height: r.asked.height } : {}) });
+    if (!c.ok) return refuse(c.message);
+    model = c.model; routed = true;
+  }
+  const bad = whyNotAllowed("video", model);
+  if (bad) return refuse(bad);
+  if (model === "happy_wan") {
+    const e = happyWanEndpoint(roles);
+    if (!e.ok) return refuse(e.message);
+    model = e.id;
+  }
+  return marketingOk({ request: { ...r, provider: "higgsfield", model },
+    routed });
 }
 
 /** Checks a paid request in full before anything is spent. The model
@@ -68,7 +87,7 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   const set = o.models?.[r0.kind as Kind]?.[purpose];
   const r1 = set ? { ...r0, provider: set.provider, model: set.model }
     : r0;
-  const routed = await route(o, r1, s.sheet.job);
+  const routed = await route(r1, s.sheet);
   if (!routed.ok) return routed;
   const r = routed.request;
   const adapter = adapterFor(r);
@@ -92,15 +111,14 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     routed.routed ? "route" : set ? "setting" : "request");
 }
 
-/** Why a mask on the sheet cannot be used by this adapter, or nothing.
- * Only OpenAI's picture edit takes a mask. */
+/** Why a mask on the sheet cannot be used: Nano Banana 3 takes one. */
 function maskRefusal(sheet: import("./sheet").Sheet,
   adapter: MediaAdapter): string | undefined {
   const refs = sheet.references ?? [];
   const masks = refs.filter((x) => x.role === "mask").length;
   if (masks === 0) return undefined;
-  if (adapter.provider !== "openai" || sheet.kind !== "image") return "a "
-    + "mask is used only by an OpenAI picture edit";
+  if (adapter.provider !== "google" || sheet.kind !== "image") return "a "
+    + "mask is used only by a Nano Banana 3 picture edit";
   if (masks > 1) return "a sheet lists one mask at most";
   if (refs.length === masks) return "a mask marks where a picture may "
     + "change: the sheet lists the picture too";

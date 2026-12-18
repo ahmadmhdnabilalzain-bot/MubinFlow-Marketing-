@@ -1,10 +1,9 @@
 // What each model family takes: length of prompt, clip length, ratios.
 // Clip lengths and ratios are the host catalogue's (model-facts.md,
 // 2026-12-10). Prompt lengths are marked by `basis`: "maker" where the
-// maker's own API page states the cap (MiniMax 7,000; Kling 4.0
-// 26,000 English, 11,000 other languages; read 2026-12-11), "ours"
-// where no figure was found and the cap is set low enough that
-// detail is not lost. A host that learns a maker's real limit
+// maker's own API page states the cap, "ours" where no figure was
+// found (none for the three models of org/gen-models.json, read
+// 2026-12-18) and the cap is set low enough that detail is not lost. A host that learns a maker's real limit
 // changes the row here and nowhere else.
 import type { Family } from "./prompt-types";
 
@@ -32,40 +31,20 @@ export type Limit = {
 };
 
 export const LIMITS: Record<Family, Limit> = {
-  "seedance": { softWords: 300, hardChars: 4000, basis: "ours",
-    seconds: { min: 4, max: 30 },
-    refs: { image: 30, video: 10, audio: 10, all: 50 } },
-  "kling": { softWords: 200, hardChars: 26000, otherChars: 11000,
-    basis: "maker",
-    seconds: { min: 3, max: 30 },
-    refs: { image: 10, video: 1, audio: 0, all: 11 } },
-  "veo": { softWords: 150, hardChars: 1500, basis: "ours",
-    seconds: { only: [4, 6, 8] }, aspects: ["16:9", "9:16"],
-    refs: { image: 1, video: 0, audio: 0, all: 1 } },
-  "wan": { softWords: 200, hardChars: 2000, basis: "ours",
-    seconds: { min: 2, max: 30 },
-    versions: { "3.0": { min: 2, max: 30 }, "2.7": { min: 2, max: 15 } },
-    refs: { image: 10, video: 0, audio: 0, all: 10 } },
+  "muse": { softWords: 300, hardChars: 4000, basis: "ours",
+    seconds: { min: 4, max: 30 }, aspects: ["16:9", "9:16", "4:3", "3:4",
+      "1:1", "21:9"],
+    refs: { image: 20, video: 5, audio: 5, all: 30 } },
   "happy-wan": { softWords: 450, hardChars: 6000, basis: "ours",
     seconds: { min: 2, max: 45 },
     refs: { image: 50, video: 10, audio: 10, all: 70 } },
-  "cinema-studio": { softWords: 250, hardChars: 4000, basis: "ours",
-    seconds: { min: 4, max: 30 } },
-  "minimax": { softWords: 250, hardChars: 7000, basis: "maker",
-    seconds: { min: 4, max: 15 },
-    refs: { image: 9, video: 3, audio: 3, all: 12 },
-    refRoles: ["reference", "first-frame", "last-frame"] },
-  "gpt-image": { softWords: 250, hardChars: 6000, basis: "ours",
-    refs: { image: 16, video: 0, audio: 0, all: 16 } },
   "nano-banana": { softWords: 200, hardChars: 4000, basis: "ours",
     refs: { image: 14, video: 0, audio: 0, all: 14 } },
-  "seedream": { softWords: 150, hardChars: 3000, basis: "ours",
-    refs: { image: 10, video: 0, audio: 0, all: 10 } },
 };
 
 // Any letter outside the Latin script counts as "other language".
 // The maker mixes by a weighted sum it does not publish, so one such
-// letter takes the lower cap: safe, not exact (Kling 4.0 page).
+// letter takes the lower cap: safe, not exact (a maker page).
 const OTHER = /[^\u0000-\u024F\s\p{P}\p{N}\p{S}]/u;
 
 /** The hard cap for this text: the other-language cap if it has one. */

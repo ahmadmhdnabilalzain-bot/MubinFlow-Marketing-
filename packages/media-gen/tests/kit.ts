@@ -54,20 +54,18 @@ export const imageAnswer = (usage: object | null = { total_input_tokens: 20,
   total_output_tokens: 1130, total_thought_tokens: 30,
   output_tokens_by_modality: [{ modality: "image", tokens: 1120 },
     { modality: "text", tokens: 10 }] }) => json(200, {
-  id: "v1_img", status: "completed", model: "gemini-nano-banana-2.1",
+  id: "v1_img", status: "completed", model: "gemini-nano-banana-3",
   steps: [{ type: "model_output", content: [{ type: "image",
     mime_type: "image/png", data: b64(PNG) }] }],
   ...(usage ? { usage } : {}) });
 
 /** A whole in-memory rig with both provider keys sealed. */
-type P = "google" | "elevenlabs" | "openai" | "fal" | "higgsfield"
-  | "runpod";
+type P = "google" | "elevenlabs" | "higgsfield" | "runpod";
 export async function rig(more: Partial<GeneratingMediaOptions> = {},
   keys: Partial<Record<P, boolean>> = { google: true, elevenlabs: true,
-    openai: true, fal: true, higgsfield: true, runpod: true }) {
+    higgsfield: true, runpod: true }) {
   const host = marketingMemoryHost();
   const key = { google: randomUUID(), elevenlabs: randomUUID(),
-    openai: randomUUID(), fal: randomUUID(),
     higgsfield: `${randomUUID()}:${randomUUID()}`,
     runpod: randomUUID() };
   const seal = async (p: P) => {
@@ -78,8 +76,8 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
   const slot = async (p: P) => ({
     name: `media-${p}-key`, ...(keys[p] ? { ref: await seal(p) } : {}) });
   const minted: any = marketingMintCapabilities({},
-    ["media-google", "media-elevenlabs", "media-openai", "media-fal",
-      "media-higgsfield", "media-runpod"]);
+    ["media-google", "media-elevenlabs", "media-higgsfield",
+      "media-runpod"]);
   const calls: string[] = [];
   const inner: MarketingMedia = {
     analyse: async () => { calls.push("analyse"); return nope(); },
@@ -95,8 +93,7 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
     clock: host.ports.clock, http: s.http, sleep: async () => {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,
       holder: "operator", slots: { google: await slot("google"),
-        elevenlabs: await slot("elevenlabs"), openai: await slot("openai"),
-        fal: await slot("fal"),
+        elevenlabs: await slot("elevenlabs"),
         higgsfield: await slot("higgsfield"),
         runpod: await slot("runpod") } }, ...more };
   const media = createGeneratingMedia(opts);
@@ -119,9 +116,9 @@ type Kind = MarketingMediaRequest["kind"];
 export function request(kind: Kind, over: Partial<MarketingMediaRequest>
   & { requestSheet: string }): MarketingMediaRequest {
   const base = {
-    image: { provider: "google", model: "gemini-nano-banana-2.1",
+    image: { provider: "google", model: "gemini-nano-banana-3",
       asked: { width: 1024, height: 1024, format: "png" } },
-    video: { provider: "google", model: "gemini-omni-1.2-flash",
+    video: { provider: "higgsfield", model: "happy_wan",
       asked: { width: 720, height: 1280, lengthSeconds: 5, format: "mp4" } },
     voice: { provider: "elevenlabs", model: "eleven_v4",
       asked: { format: "mp3" } },

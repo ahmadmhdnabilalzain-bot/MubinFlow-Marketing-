@@ -1,0 +1,47 @@
+{
+ "note": "The only models that make pictures or video (LEDGER 4pa, 4pb, 4pc). Every place that picks a generation model refuses a name that is not here; there is no fallback. tools/gen-models.test.mjs and packages/media-gen/tests/gen-models.test.ts enforce it.",
+ "readAt": "2026-12-18",
+ "picture": [
+  {
+   "id": "nano_banana_3",
+   "ledger": "4pc",
+   "maker": "Google",
+   "names": ["nano_banana_3", "gemini-nano-banana-3"],
+   "path": "Google relay (provider google, packages/media-gen/src/google-current-image.ts)",
+   "why": "one path: the adapter, its price rows and its tests exist; Higgsfield's REST catalogue does not list it (read 2026-12-18)"
+  }
+ ],
+ "video": [
+  {
+   "id": "muse_video_2_0",
+   "ledger": "4pa",
+   "maker": "Meta",
+   "names": ["muse_video_2_0"],
+   "path": "Higgsfield connector only: not in api.higgsfield.ai/models (118 rows, read 2026-12-18) and every estimate guess answers model_not_found",
+   "why": "cheaper per second; 4 to 30 s, 720p, no start or end frame"
+  },
+  {
+   "id": "happy_wan",
+   "ledger": "4pa",
+   "maker": "Falcon (Alibaba)",
+   "names": [
+    "happy_wan",
+    "alibaba/happy-wan/text-to-video",
+    "alibaba/happy-wan/image-to-video",
+    "alibaba/happy-wan/reference-to-video"
+   ],
+   "path": "Higgsfield REST (api.higgsfield.ai/alibaba/happy-wan/...)",
+   "why": "start and end frames, 1080p, 2 to 45 s"
+  }
+ ],
+ "exemptions": [
+  {
+   "area": "lipsync (sync, packages/media-gen/src/adapter-sync.ts)",
+   "reason": "moves the mouth in footage the client or Muse/Happy Wan already made; it makes no scene. Lead to confirm or remove."
+  },
+  {
+   "area": "matte and vector tools",
+   "reason": "cut-out and tracing are not generation"
+  }
+ ]
+}

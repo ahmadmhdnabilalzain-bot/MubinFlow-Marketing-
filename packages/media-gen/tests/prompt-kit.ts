@@ -11,13 +11,13 @@ export const shot = (o: Partial<Shot> = {}): Shot => ({
 });
 
 export const film = (o: Partial<FilmSpec> = {}): FilmSpec => ({
-  version: 1, family: "seedance", mode: "text", aspect: "9:16", seconds: 5,
+  version: 1, family: "muse", mode: "text", aspect: "9:16", seconds: 5,
   shots: [shot()], ending: "resolve",
   sound: { mode: "set", ambience: ["oven fan hum"] }, ...o,
 });
 
 export const pic = (o: Partial<PictureSpec> = {}): PictureSpec => ({
-  family: "gpt-image", kind: "product", aspect: "9:16",
+  family: "nano-banana", kind: "product", aspect: "9:16",
   use: "a product photograph for a vertical advertisement",
   scene: "a pale stone counter, morning window light from the left",
   subject: "the tin in @Image 1, centred in the lower half",

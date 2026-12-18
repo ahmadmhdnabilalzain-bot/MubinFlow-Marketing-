@@ -5,21 +5,20 @@
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
 import { hfModel, isPicture } from "./hf-catalogue";
-import { HF_LISTED } from "./hf-listed";
+import { genModelOf } from "./gen-models";
 import type { HfModel } from "./hf-types";
 import { priceOf } from "./prices";
 import { HIGGSFIELD_PRICES } from "./prices-higgsfield";
 import type { Ceilings, Failure } from "./types";
 import type { Sheet } from "./sheet";
 
-const FILM = ["film-words", "film-picture", "film-frames", "film-refs"];
 const RATIO = /^(\d+):(\d+)$/;
 
 /** A slot a reference picture goes to, by the sheet's role. */
 export type Slot = "first" | "last" | "pics";
 
 export type HfPlan = {
-  model: HfModel; seconds: number; cap: number;
+  model: HfModel; seconds: number; cap: number; tier: string;
   body: Record<string, unknown>;
   /** The slot of each reference, in the sheet's order. */
   slots: Slot[];
@@ -63,36 +62,33 @@ function lengthFor(m: HfModel, len: number | undefined): number | Failure {
     + `seconds; ${len ?? "none"} was asked`);
 }
 
-/** Why a row cannot be made, or null. */
+/** Why a row cannot be made, or null. Only the video models of
+ * org/gen-models.json are made here (LEDGER 4pa): any other name is
+ * refused, with no fallback. */
 export function whyNot(r: MarketingMediaRequest): string | null {
-  const m = hfModel(r.model);
-  if (!m) {
-    const l = HF_LISTED.find((x) => x.id === r.model);
-    return l ? `${l.name} is listed on the console and the pages for `
-      + "developers give no request schema for it: not found"
-      : `no page for developers lists a model "${r.model}": not found`;
-  }
+  if (r.kind !== "video") return `higgsfield makes video only; a ${
+    r.kind} is made by Nano Banana 3 (LEDGER 4pc)`;
+  const id = genModelOf("video", r.model);
+  if (!id) return `"${r.model}" is not an allowed video model: only `
+    + "muse_video_2_0 and happy_wan (LEDGER 4pa)";
+  if (id === "muse_video_2_0") return "muse_video_2_0 is served by the "
+    + "Higgsfield connector only: api.higgsfield.ai does not list it "
+    + "(read 2026-12-18), so no REST call can make it";
+  if (!hfModel(r.model)) return `${r.model}: name the workflow, or `
+    + "route the sheet (happy_wan) so its references pick one";
+  const m = hfModel(r.model)!;
   if (m.needs?.length) return `${m.id} needs ${m.needs.join(", ")}, `
     + "which a request sheet cannot carry";
-  const pic = isPicture(m);
-  if ((r.kind === "image") !== pic || (!pic && !FILM.includes(m.kind))) {
-    return `${m.id} makes ${m.kind}, not a ${r.kind} from this sheet`;
-  }
   return null;
 }
 
-/** The most one call may cost, from the table: exact, or a "from"
- * rate times the host's multiple. */
-export function capFor(m: HfModel, quantity: number, ceil: Ceilings):
-number | Failure {
-  const row = HIGGSFIELD_PRICES.rows[m.id];
-  if (!row) return refuse(`the console shows no rate for ${m.id}: `
-    + "not found");
-  if (!row.floor) return priceOf(HIGGSFIELD_PRICES, m.id, quantity);
-  const k = ceil.higgsfieldFromMultiple;
-  return k && k >= 1 ? Math.ceil(priceOf(HIGGSFIELD_PRICES, m.id, quantity)
-    * k - 1e-9) : refuse(`${m.id} has a starting rate only, not a price: `
-    + "the host sets ceilings.higgsfieldFromMultiple from a measured run");
+/** The most one call may cost, from the table at the tier asked. */
+export function capFor(m: HfModel, quantity: number, _ceil: Ceilings,
+  tier: string): number | Failure {
+  const key = `${m.id}@${tier}`;
+  if (!HIGGSFIELD_PRICES.rows[key]) return refuse(`no rate is held for `
+    + `${key}: not found`);
+  return priceOf(HIGGSFIELD_PRICES, key, quantity);
 }
 
 function slotsFor(m: HfModel, sheet: Sheet): Slot[] | Failure {
@@ -112,9 +108,11 @@ function slotsFor(m: HfModel, sheet: Sheet): Slot[] | Failure {
   const most = m.f.pics ? m.pics ?? 14 : 0;
   if (n > most) return refuse(`${m.id} takes at most ${most} `
     + "reference pictures");
-  if (m.kind === "film-picture" && !slots.includes("first")) return refuse(
-    `${m.id} makes film from a picture: the sheet lists a first frame`
-    + " or one reference picture");
+  if ((m.kind === "film-picture" || m.kind === "film-frames")
+    && !slots.includes("first") && !slots.includes("last")) return refuse(
+    `${m.id} makes film from frames: the sheet lists a first or last frame`);
+  if (m.kind === "film-refs" && n === 0) return refuse(
+    `${m.id} makes film from references: the sheet lists at least one`);
   return slots;
 }
 
@@ -152,14 +150,16 @@ export function planHiggsfield(r: MarketingMediaRequest, sheet: Sheet,
     if (typeof x !== "string") return x;
     body[f.ratio] = x;
   }
-  const cap = capFor(m, isPicture(m) ? 1 : seconds, ceil);
+  const tier = typeof body[f.res ?? ""] === "string"
+    ? String(body[f.res!]) : "720p";
+  const cap = capFor(m, isPicture(m) ? 1 : seconds, ceil, tier);
   if (typeof cap !== "number") return cap;
   if (f.prompt) body[f.prompt] = sheet.prompt;
   if (f.seed && sheet.seed !== undefined) body[f.seed] = sheet.seed;
   if (f.sound) body[f.sound] = f.sound === "sound"
     ? (sheet.sound ? "on" : "off") : sheet.sound === true;
   place(body, m, slots, urls);
-  return { model: m, seconds, cap, body, slots };
+  return { model: m, seconds, cap, tier, body, slots };
 }
 
 function place(body: Record<string, unknown>, m: HfModel, slots: Slot[],

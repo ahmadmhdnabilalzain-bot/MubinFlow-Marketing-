@@ -7,16 +7,16 @@
       "craft": "film-one-shot",
       "per": "second",
       "defaultLength": 15,
-      "typicalCost": 274008,
+      "typicalCost": 535000,
       "asOf": "2026-12-06",
       "source": "Parts below, 2026-12-06",
       "parts": [
         {
           "part": "generation",
-          "micros": 139008,
+          "micros": 400000,
           "basis": "price-table",
-          "asOf": "2026-12-06",
-          "source": "Google price table, tokens x rate, 2 attempts",
+          "asOf": "2026-12-18",
+          "source": "Higgsfield price table, Happy Wan 1080p (the dearer of the two allowed models), a second x rate, 2 attempts",
           "attempts": 2
         },
         {
@@ -62,8 +62,8 @@
           "part": "generation",
           "micros": 67200,
           "basis": "price-table",
-          "asOf": "2026-12-06",
-          "source": "Google price table, tokens x rate, 2 attempts",
+          "asOf": "2026-12-11",
+          "source": "Google price table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {
@@ -109,8 +109,8 @@
           "part": "generation",
           "micros": 67200,
           "basis": "price-table",
-          "asOf": "2026-12-06",
-          "source": "Google price table, tokens x rate, 2 attempts",
+          "asOf": "2026-12-11",
+          "source": "Google price table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {
@@ -156,8 +156,8 @@
           "part": "generation",
           "micros": 67200,
           "basis": "price-table",
-          "asOf": "2026-12-06",
-          "source": "Google price table, tokens x rate, 2 attempts",
+          "asOf": "2026-12-11",
+          "source": "Google price table (Nano Banana 3), tokens x rate, 2 attempts",
           "attempts": 2
         },
         {

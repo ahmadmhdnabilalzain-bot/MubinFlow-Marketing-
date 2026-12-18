@@ -60,7 +60,7 @@ describe("the gate: every refusal names what is missing", () => {
       expect((await ok.admit(CLIENT, spec({ size: "4K" }))).ok).toBe(true);
     });
   it("refuses a rule break from the rule table", async () => {
-    const g = gate({ rules: () => ({ model: "seedance_2_5",
+    const g = gate({ rules: () => ({ model: "happy_wan",
       mode: "t2v", media: { images: 2 } }) });
     expect(said(await g.admit(CLIENT, spec({ kind: "film-from-words" }))))
       .toMatch(/images-count/);
@@ -135,7 +135,7 @@ describe("no adapter is reached around the gate", () => {
   it("calls an adapter's generate only where a ticket is taken", () => {
     const callers = files.filter(([, t]) =>
       /\b(adapter|higgsfield)\.generate\(/.test(t)).map(([f]) => f);
-    expect(callers.sort()).toEqual(["hf-bench.ts", "index.ts"]);
+    expect(callers.sort()).toEqual(["index.ts"]);
     for (const f of callers) {
       expect(files.find(([n]) => n === f)![1]).toMatch(/firstShot\.consume/);
     }

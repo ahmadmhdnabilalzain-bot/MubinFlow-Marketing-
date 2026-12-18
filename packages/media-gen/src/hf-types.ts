@@ -36,17 +36,6 @@ export type HfModel = {
   needs?: string[];
 };
 
-/** A model the console lists and the pages for developers do not
- * document: no request schema was read, so the adapter refuses it. */
-export type HfListed = {
-  id: string; name: string; maker: string; kind: HfKind; state: string;
-  micros: number; unit: "second" | "picture"; basis: "exact" | "from";
-};
-
-/** A model the owner or a ranking named that the interface does not
- * serve, with what was looked for and where. */
-export type HfNotServed = { name: string; looked: string; said: string };
-
 /** What a routing row rests on. */
 export type HfSource =
   | { kind: "ranking"; name: string; readOn: string; note?: string }
@@ -60,7 +49,9 @@ export type HfRouteRow = {
   status: "ranking, not yet our own test" | "own test";
 };
 
-/** The kinds of job the routing table answers. */
+
+/** The kinds of job a sheet may name, for the report only: since 4pa
+ * the video model is chosen by the rule in `hf-routing.ts`, not by job. */
 export type HfJob =
   | "product-alone" | "product-in-scene" | "people" | "food"
   | "interior" | "character-across-shots" | "words-on-picture"

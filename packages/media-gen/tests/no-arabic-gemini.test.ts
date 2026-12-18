@@ -6,8 +6,6 @@ import { describe, expect, it } from "vitest";
 import {
   hasArabicScript, isArabicCode,
 } from "../src/arabic-guard";
-import { googleFilm } from "../src/google-film";
-import { googleImage } from "../src/google-image";
 import { googleNanoBanana3 } from "../src/google-current-image";
 import { geminiTranscribe } from "../src/stt-gemini";
 
@@ -31,9 +29,9 @@ describe("the Arabic guard", () => {
 });
 
 describe("Gemini refuses Arabic", () => {
-  it("a picture or film prompt with Arabic script", async () => {
+  it("a picture prompt with Arabic script", async () => {
     const sheet: any = { prompt: `a sign that says ${AR}` };
-    for (const a of [googleImage, googleNanoBanana3, googleFilm]) {
+    for (const a of [googleNanoBanana3]) {
       const e: any = await a.estimate(req, sheet, 0, {} as any);
       expect(e).toMatchObject({ ok: false, code: "invalid-input" });
       expect(e.message).toContain("Arabic");

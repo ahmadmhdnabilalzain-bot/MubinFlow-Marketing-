@@ -84,11 +84,11 @@ describe("a stale price", () => {
       const r = await rig({ http: s.http, maxPriceAgeDays: 30 });
       const ref = await sheet(r, { kind: "image", prompt: "x" });
       expect((await r.media.estimate(CLIENT, ask(r, ref))).ok).toBe(true);
-      r.host.test.clock.advance(31 * 86_400_000);
+      r.host.test.clock.advance(40 * 86_400_000);
       for (const f of [r.media.estimate, r.media.generate]) {
         const a: any = await f(CLIENT, ask(r, ref));
         expect(a).toMatchObject({ ok: false, code: "invalid-input" });
-        expect(a.message).toContain("2026-12-06");
+        expect(a.message).toContain("2026-12-11");
       }
       expect(s.seen).toHaveLength(0);
     });
@@ -121,7 +121,7 @@ describe("what goes out", () => {
     expect(seen.length).toBeGreaterThan(0);
     expect(seen.every((x) => x === `${CLIENT}/google`)).toBe(true);
     const sent = JSON.parse(s.seen[0]!.body!);
-    expect(sent.input[1]).toEqual({ type: "image", mime_type: "image/png",
+    expect(sent.input[0]).toEqual({ type: "image", mime_type: "image/png",
       data: b64(PNG) });
     expect(s.seen[0]!.body).not.toContain(CLIENT);
   });
@@ -156,10 +156,10 @@ describe("what comes back", () => {
     const rec: any = JSON.parse(dec((await r.files.read(CLIENT,
       g.provenance) as any).bytes));
     expect(rec).toMatchObject({ record: "made-content", made: true,
-      provider: "google", model: "gemini-nano-banana-2.1", kind: "image",
+      provider: "google", model: "gemini-nano-banana-3", kind: "image",
       requestSheetHash: sha(text), resultHash: sha(PNG),
       cost: g.actualCost, costBasis: "usage", currency: "USD",
-      priceTableReadAt: "2026-12-06",
+      priceTableReadAt: "2026-12-11",
       mark: expect.stringContaining("SynthID") });
     const all = JSON.stringify(rec);
     expect(all).not.toContain("a loaf");

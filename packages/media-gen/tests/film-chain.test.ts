@@ -29,7 +29,7 @@ const shot = (id: string, over: Partial<ShotIn> = {}): ShotIn =>
 
 function guard(over: Partial<FilmGuard> = {}): FilmGuard {
   return { registry: locked(),
-    request: (s) => ({ model: "seedance_2_5", mode: "t2v",
+    request: (s) => ({ model: "muse_video_2_0", mode: "generate",
       fields: { duration: s.seconds, ratio: "16:9" } }),
     need: (s) => ({ shot: s.id, needs: ["text-to-video"],
       seconds: s.seconds, ratio: "16:9" }),
@@ -40,7 +40,7 @@ describe("film checks before spend", () => {
   it("passes a clean film and keeps the chosen models", () => {
     const p = planFilm(sheet(), [shot("a")], guard());
     expect(p.ok).toBe(true);
-    if (p.ok) expect(p.checks?.models.a).toBe("seedance_2_5");
+    if (p.ok) expect(p.checks?.models.a).toBe("muse_video_2_0");
   });
   it("plans as before with no guard", () => {
     const p = planFilm(sheet(), [shot("a")]);
@@ -52,8 +52,8 @@ describe("film checks before spend", () => {
     expect(!p.ok && p.message).toContain('shot "a"');
   });
   it("refuses a rule break and names the shot", () => {
-    const g = guard({ request: () => ({ model: "seedance_2_5",
-      mode: "t2v", fields: { duration: 99 } }) });
+    const g = guard({ request: () => ({ model: "muse_video_2_0",
+      mode: "generate", fields: { duration: 99 } }) });
     const p = planFilm(sheet(), [shot("a"), shot("b")], g);
     expect(!p.ok && p.message).toMatch(/shot "a".*duration/);
   });
@@ -64,10 +64,10 @@ describe("film checks before spend", () => {
     if (p.ok) expect(p.checks!.warnings.length).toBeGreaterThan(0);
   });
   it("keeps the swap when the planned model has no rate", () => {
-    const g = guard({ estimate: (_s, m) => m === "seedance_2_5"
+    const g = guard({ estimate: (_s, m) => m === "muse_video_2_0"
       ? null : 10,
     need: (s) => ({ shot: s.id, needs: ["text-to-video"],
-      seconds: s.seconds, ratio: "16:9", planned: "seedance_2_5" }) });
+      seconds: s.seconds, ratio: "16:9", planned: "muse_video_2_0" }) });
     const p = planFilm(sheet(), [shot("a")], g);
     expect(p.ok && p.checks!.swaps[0]?.shot).toBe("a");
   });
@@ -110,8 +110,9 @@ describe("minimum take length", () => {
     expect(() => splitTakes({ ...base, seconds: 9 }, 3, lim)).toThrow();
   });
   it("reads the limits from the rule table", () => {
-    expect(takeLimits("seedance_2_5", "t2v")).toEqual({ min: 4, max: 30 });
-    expect(takeLimits("veo3_1", "default")?.only).toEqual([4, 6, 8]);
+    expect(takeLimits("muse_video_2_0", "generate"))
+      .toEqual({ min: 4, max: 30 });
+    expect(takeLimits("happy_wan", "t2v")).toEqual({ min: 2, max: 45 });
     expect(takeLimits("nope", "x")).toBeNull();
   });
   it("leaves no take below the minimum for any length", () => {

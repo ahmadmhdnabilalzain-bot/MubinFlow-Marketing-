@@ -4,10 +4,9 @@
 
 /** Film models whose prompts we build. */
 export type FilmFamily =
-  | "seedance" | "kling" | "veo" | "wan" | "happy-wan"
-  | "cinema-studio" | "minimax";
+  | "muse" | "happy-wan";
 /** Picture models whose prompts we build. */
-export type PictureFamily = "gpt-image" | "nano-banana" | "seedream";
+export type PictureFamily = "nano-banana";
 export type Family = FilmFamily | PictureFamily;
 
 /** How the clip is made: from words, a still, two stills, references,

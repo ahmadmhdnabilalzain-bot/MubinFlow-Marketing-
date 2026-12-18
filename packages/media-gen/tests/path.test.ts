@@ -35,7 +35,7 @@ async function wired(http: any) {
 
 const jobFor = (n: number, ref: string, estimate: number) => ({
   id: uid(n), step: "generate", component: "shot-1", kind: "image",
-  provider: "google", model: "gemini-nano-banana-2.1", requestSheet: ref,
+  provider: "google", model: "gemini-nano-banana-3", requestSheet: ref,
   asked: { width: 1024, height: 1024, format: "png" },
   rightSize: { width: 2048, height: 2048, format: "png" }, estimate,
   createdAt: "2026-12-06T09:30:00Z" });
@@ -68,7 +68,7 @@ describe("an agent's paid picture, start to record", () => {
     const made = JSON.parse(dec((await m.host.ports.files.read(CLIENT,
       gen.provenance) as any).bytes));
     expect(made).toMatchObject({ made: true, provider: "google",
-      model: "gemini-nano-banana-2.1", requestSheetHash: sha(
+      model: "gemini-nano-banana-3", requestSheetHash: sha(
         dec((await m.host.ports.files.read(CLIENT, ref) as any).bytes)) });
     // 5. The actual cost into the meter, once for the job.
     const cost: any = await m.meter.recordCost({ client: CLIENT,

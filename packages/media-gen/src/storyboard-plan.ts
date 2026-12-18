@@ -19,7 +19,7 @@ export type StoryOptions = {
   /** Longest single take, seconds (default 8). */
   maxTake?: number;
   /** The model and mode the takes are cut for; its length rule sets
-   * the shortest take (default seedance_2_5, t2v). */
+   * the shortest take (default muse_video_2_0, generate). */
   model?: string; mode?: string;
 };
 
@@ -70,7 +70,8 @@ export function storyboard(text: string, o: StoryOptions = {}): StoryOut {
   const shots = doc.scenes.flatMap(coverScene);
   const sheet = readContinuity(buildSheet(doc, supply, STYLES[style]!));
   if (!sheet.ok) return sheet;
-  const model = o.model ?? "seedance_2_5"; const mode = o.mode ?? "t2v";
+  const model = o.model ?? "muse_video_2_0";
+  const mode = o.mode ?? "generate";
   const limits = takeLimits(model, mode);
   if (!limits) return { ok: false, message:
     `no length rule is held for ${model} (${mode}): read its page first` };

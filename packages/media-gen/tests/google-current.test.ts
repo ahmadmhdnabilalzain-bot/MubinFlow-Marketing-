@@ -2,7 +2,7 @@
 // made to Google; the key is made up at run time.
 import { describe, expect, it } from "vitest";
 import {
-  googleNanoBanana3, nb3Body, nb3Refusal, pickNb3Size, veoRefusal,
+  googleNanoBanana3, nb3Body, nb3Refusal, pickNb3Size,
 } from "../src";
 import { b64, json, PNG, request, scripted } from "./kit";
 
@@ -101,27 +101,4 @@ describe("a picture from Nano Banana 3", () => {
       .toContain("14");
     expect(nb3Refusal({ prompt: "x", refs: one })).toBeNull();
   });
-});
-
-describe("Veo 3.1", () => {
-  const ok = { model: "veo-3.1-generate-001", seconds: 8, ratio: "16:9",
-    output: "1080p" };
-  it("says the preview models are shut down and names the successor",
-    () => {
-      const f: any = veoRefusal({ ...ok, model: "veo-3.1-generate-preview" });
-      expect(f.message).toContain("22 October 2026");
-      expect(f.message).toContain("gemini-omni-1.2-flash");
-    });
-  it("checks length, ratio, output and references before refusing",
-    () => {
-      const w = (o: object) => (veoRefusal({ ...ok, ...o }) as any).message;
-      expect(w({ seconds: 5 })).toContain("4, 6 or 8");
-      expect(w({ ratio: "1:1" })).toContain("16:9 and 9:16");
-      expect(w({ model: "veo-3.1-fast-generate-001", output: "4k" }))
-        .toContain("720p, 1080p");
-      expect(w({ model: "veo-3.1-lite-generate-001", references: 1 }))
-        .toContain("no reference");
-      expect(w({ references: 2, seconds: 6 })).toContain("8 seconds");
-      expect(w({})).toContain("cloud account");
-    });
 });
