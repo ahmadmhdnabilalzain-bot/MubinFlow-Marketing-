@@ -3,6 +3,7 @@
 // then the real voiceOf (tools/lib/motion-voice.mjs: fal Scribe v2).
 //   MF_JOBS_ROOT=/tmp/jobs NODE_USE_ENV_PROXY=1 \
 //     node lab/w-arabic-fix/run.mjs [film.mp4]   (a film: no sample made)
+//   ARFIX_SAMPLE=<sample.mp4> reuses a sample made by an earlier run.
 // Writes lab/w-arabic-fix/transcript.json: text and figures only.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -59,7 +60,8 @@ async function main() {
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
   const ctx = { job: JOB, step: 'live', role: 'motion-notes', root };
-  let film = process.argv[2];
+  const own = process.env.ARFIX_SAMPLE;
+  let film = process.argv[2] ?? own;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arfix-'));
   if (!film) {
     const mp3 = path.join(tmp, 'speech.mp3');
@@ -71,7 +73,7 @@ async function main() {
   }
   const v = await voiceOf(film, true, ctx);
   const spent = spentUsd(readUsage(dir));
-  const said = film === process.argv[2] ? null : norm(TEXT);
+  const said = process.argv[2] ? null : norm(TEXT);
   const heard = norm(v.words.map((w) => w.text).join(' '));
   const out = { date: new Date().toISOString().slice(0, 10),
     service: 'fal-ai/elevenlabs/speech-to-text/scribe-v2',

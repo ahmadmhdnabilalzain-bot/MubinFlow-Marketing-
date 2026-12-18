@@ -112,3 +112,76 @@ test('a refusal or a timeout is an error, never a quiet null', async () => {
   await assert.rejects(scribeRun(SOUND, { send: bad.send }),
     /no status or response address/);
 });
+
+const arabic = () => {
+  const j = JSON.parse(fs.readFileSync(
+    'tools/fixtures/fal-scribe-v2-arabic.json', 'utf8'));
+  delete j.note;
+  j.text = j.words.map((w) => w.text).join('');
+  return j;
+};
+
+test('the recorded Arabic answer passes and reads as Arabic', () => {
+  const j = arabic();
+  assert.doesNotThrow(() => scribeOutput(j));
+  const v = readScribe(j);
+  assert.equal(v.language, 'ara');
+  assert.equal(v.arabic, true);
+  assert.ok(v.probability > 0.9);
+  assert.equal(v.words.length, j.words.filter((w) => w.type === 'word')
+    .length);
+  assert.ok(v.words.every((w) => /[\u0600-\u06FF]/.test(w.text)));
+  assert.ok(v.words.every((w) => w.end >= w.start));
+});
+
+async function sampleFilm(dir, sound) {
+  const { execFileSync } = await import('node:child_process');
+  const f = `${dir}/film.mp4`;
+  const args = ['-y', '-v', 'error', '-f', 'lavfi', '-i',
+    'color=c=blue:s=160x120:r=10'];
+  if (sound) args.push('-f', 'lavfi', '-i', 'sine=frequency=440:duration=2');
+  args.push('-t', '2', '-pix_fmt', 'yuv420p', f);
+  execFileSync('ffmpeg', args);
+  return f;
+}
+
+test('voiceOf: no sound gives null and sends nothing; a film with '
+  + 'sound goes to fal, metered, and Arabic words are kept', async () => {
+  const os = await import('node:os');
+  const { voiceOf } = await import('./lib/motion-voice.mjs');
+  const { jobDir, readUsage, writeCap } = await import(
+    './lib/usage.mjs');
+  const dir = fs.mkdtempSync(`${os.tmpdir()}/fs-`);
+  const root = `${dir}/jobs`;
+  const job = jobDir(root, 'INT-fal-scribe-test');
+  fs.mkdirSync(job, { recursive: true });
+  writeCap(job, 1);
+  const ctx = { job: 'INT-fal-scribe-test', step: 't', role: 'motion-notes',
+    root };
+  const seen = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    seen.push(`${init.method ?? 'GET'} ${url}`);
+    const q = 'https://queue.fal.run/x';
+    const body = init.method === 'POST' ? { request_id: 'r',
+      status_url: `${q}/s`, response_url: `${q}/r` }
+      : String(url).endsWith('/s') ? { status: 'COMPLETED' } : arabic();
+    return new Response(JSON.stringify(body), { status: 200,
+      headers: { 'content-type': 'application/json' } });
+  };
+  try {
+    const silent = await sampleFilm(dir, false);
+    assert.equal(await voiceOf(silent, false, ctx), null);
+    assert.deepEqual(seen, []);
+    const loud = await sampleFilm(dir, true);
+    const v = await voiceOf(loud, true, ctx);
+    assert.equal(v.arabic, true);
+    assert.ok(v.words.length > 5);
+    assert.deepEqual(seen.map((s) => s.split(' ')[0]),
+      ['POST', 'GET', 'GET']);
+    assert.match(seen[0], /queue\.fal\.run\/fal-ai\/elevenlabs\/speech-to/);
+    assert.ok(!seen.some((s) => /api\.elevenlabs\.io/.test(s)));
+    const lines = readUsage(job);
+    assert.equal(lines.filter((l) => l.provider === 'fal').length, 1);
+  } finally { globalThis.fetch = real; }
+});
