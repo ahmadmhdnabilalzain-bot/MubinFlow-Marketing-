@@ -785,5 +785,7 @@
   { "id": "4or", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: Gemini Flash describes videos for Opus (4or)" },
   { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: motion notes have a minimum length (4os)" }
+    "why": "owner: motion notes have a minimum length (4os)" },
+  { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: 4or covers every video in every service (4ot)" }
 ]

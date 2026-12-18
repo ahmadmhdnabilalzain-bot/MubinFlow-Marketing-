@@ -85,3 +85,12 @@ the pilot's notes, figures, word counts and cost.
 ## Out of scope
 `tools/lib/visual-floor.mjs` and gate code, `packages/runner/**`,
 `skills/**`, `org/visual-evidence.json`.
+
+## Scope addition (LEDGER 4ot)
+The rule covers every video in every service, ours and references:
+social reels and stories, ads, UGC, films, website and app scroll
+recordings, effects, shaders, cursors and any motion loop. Grep
+`tools/` and `packages/` for every place a video (mp4, webm, mov) is
+made, judged or shown to a judge, list them in the report, and route
+each through the notes. A test lists those places and fails if a new
+video path reaches a judge without notes.

@@ -7261,3 +7261,7 @@ The owner's words are in
   a description has at least 300 words, plus 150 for every 10 seconds
   after the first 20; its timeline leaves no gap over 2 seconds; every
   fixed section is filled. One that falls short is redone, not used.
+- **4ot** (2026-12-18) Owner: the 4or and 4os rule "applies to anything
+  we have in videos no matter what service it is". Fact: every video in
+  every service (social, ads, UGC, film, website and app recordings,
+  effects, shaders, cursors, motion), ours and references alike.
