@@ -39,7 +39,10 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
     const f = files[`standards-${kind}.md`];
     assert.ok(f, kind);
     for (const a of c.marketingAspectsOf(kind)) assert.match(f, new RegExp(a));
-    for (const r of c.marketingReferencesOf(kind)) assert.ok(f.includes(r.id));
+    for (const r of c.marketingReferencesOf(kind, undefined,
+      JSON.parse(read('org/visual-evidence.json')))) {
+      assert.ok(f.includes(r.id));
+    }
     assert.ok(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)));
   }
   assert.match(files['standards-post.md'], /creative director's rubric/);
@@ -47,7 +50,10 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
   const twin = JSON.parse(read('org/floor-guidelines.json'));
   for (const x of [...twin.general, ...twin.sectors.flatMap(
     (s) => s.guidelines)]) assert.ok(files['guidelines.md'].includes(x.id));
-  for (const r of c.MARKETING_REFERENCES) {
+  const live = JSON.parse(read('org/visual-evidence.json')).entries
+    .filter((e) => !e.retired).map((e) => e.id);
+  for (const r of c.MARKETING_REFERENCES.filter((x) =>
+    live.includes(x.id))) {
     assert.ok(files['reference-notes.md'].includes(r.id), r.id);
   }
 });

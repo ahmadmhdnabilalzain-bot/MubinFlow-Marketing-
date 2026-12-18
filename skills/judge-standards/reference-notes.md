@@ -37,65 +37,6 @@ written as not seen. A reference not seen is never described from memory.
   page language is en-US.).
 - vowels.ae (brand): https://vowels.ae; not seen: no picture is filed, so it
   is never described or scored as beaten.
-- feedbird (social): https://feedbird.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en.).
-- mixbloom (social): https://mixbloom.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- lyfemarketing (social): https://lyfemarketing.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, menus, interaction,
-  forms, speed, phone; absent: templates (Managed service, so no template
-  library or kit was seen.); arabic (English only; no language switcher or
-  Arabic page seen.).
-- 99dollarsocial (social): https://99dollarsocial.com; pictures filed for
-  copy, imagery, type, colour, layout, motion, icons, texture, templates,
-  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
-  offered; page language is en.).
-- superside (social): https://superside.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the pages captured; contact is by
-  link.); arabic (No Arabic version offered; page language is en.).
-- vaynermedia (social): https://vaynermedia.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  forms, speed, phone; absent: interaction (No plain button on the first
-  screen to test a hover.); arabic (No Arabic version offered; page language
-  is en-US.).
-- wearesocial (social): https://wearesocial.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  forms, arabic, speed, phone; absent: interaction (No plain button on the
-  first screen to test a hover.).
-- jellyfish (social): https://jellyfish.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- monks (social): https://monks.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, forms, speed,
-  phone; absent: interaction (No plain button on the first screen to test a
-  hover.); arabic (No Arabic version offered; page language is en.).
-- whalar (social): https://whalar.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, interaction,
-  speed, phone; absent: forms (No form on the home page; see the contact page
-  picture.); arabic (No Arabic version offered; page language is en.).
-- viralnation (social): https://viralnation.com; pictures filed for copy,
-  imagery, type, colour, layout, motion, icons, texture, templates, menus,
-  interaction, speed, phone; absent: forms (No form on the home page; see the
-  contact page picture.); arabic (No Arabic version offered; page language is
-  en.).
-- ignitesocialmedia (social): https://ignitesocialmedia.com; pictures filed
-  for copy, imagery, type, colour, layout, motion, icons, texture, templates,
-  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
-  offered; page language is en-US.).
-- ogilvy (social): https://ogilvy.com; pictures filed for copy, imagery, type,
-  colour, layout, motion, icons, texture, templates, menus, forms, speed,
-  phone; absent: interaction (No plain button on the first screen to test a
-  hover.); arabic (No Arabic version offered; page language is en.).
-- edelman (social): https://edelman.com; pictures filed for copy, imagery,
-  type, colour, layout, motion, icons, texture, templates, menus, interaction,
-  forms, speed, phone; absent: arabic (No Arabic version offered; page
-  language is en.).
 
 ## consumer
 
@@ -134,6 +75,14 @@ written as not seen. A reference not seen is never described from memory.
   type, colour, layout, motion, icons, texture, templates, menus, forms,
   speed, phone; absent: interaction (No plain button on the first screen to
   test a hover.); arabic (No Arabic version offered; page language is en.).
+- jellyfish (social): https://jellyfish.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  speed, phone; absent: forms (No form on the home page; see the contact page
+  picture.); arabic (No Arabic version offered; page language is en.).
+- ignitesocialmedia (social): https://ignitesocialmedia.com; pictures filed
+  for copy, imagery, type, colour, layout, motion, icons, texture, templates,
+  menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
+  offered; page language is en-US.).
 
 ## events
 
@@ -153,6 +102,14 @@ written as not seen. A reference not seen is never described from memory.
   menus, forms, speed, phone; absent: interaction (No plain button on the
   first screen to test a hover.); arabic (No Arabic version offered; page
   language is en.).
+
+## finance
+
+- viralnation (social): https://viralnation.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  interaction, speed, phone; absent: forms (No form on the home page; see the
+  contact page picture.); arabic (No Arabic version offered; page language is
+  en.).
 
 ## food-drink
 
@@ -174,6 +131,15 @@ written as not seen. A reference not seen is never described from memory.
   for copy, imagery, type, colour, layout, motion, icons, texture, templates,
   menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
   offered; page language is en.).
+- vaynermedia (social): https://vaynermedia.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  forms, speed, phone; absent: interaction (No plain button on the first
+  screen to test a hover.); arabic (No Arabic version offered; page language
+  is en-US.).
+- edelman (social): https://edelman.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en.).
 
 ## hardware
 
@@ -215,6 +181,14 @@ written as not seen. A reference not seen is never described from memory.
   colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en-US.).
+- feedbird (social): https://feedbird.com; pictures filed for copy, imagery,
+  type, colour, layout, motion, icons, texture, templates, menus, interaction,
+  forms, speed, phone; absent: arabic (No Arabic version offered; page
+  language is en.).
+- wearesocial (social): https://wearesocial.com; pictures filed for copy,
+  imagery, type, colour, layout, motion, icons, texture, templates, menus,
+  forms, arabic, speed, phone; absent: interaction (No plain button on the
+  first screen to test a hover.).
 
 ## law
 

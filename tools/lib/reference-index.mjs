@@ -74,7 +74,7 @@ const entriesOf = (raw) => list(raw?.entries ?? raw?.references);
  * entry with no sector, a sector that is not a known id or twice. */
 export function sectorProblems(raw, known = sectorsNow()) {
   const ok = new Set(known);
-  return entriesOf(raw).flatMap((e) => {
+  return entriesOf(raw).filter((e) => !e?.retired).flatMap((e) => {
     const s = e?.sectors;
     if (!Array.isArray(s) || s.length === 0) {
       return [`${e?.id}: no sectors`];
@@ -132,10 +132,11 @@ function serves(e, sector) {
 /** The ids of a kind for one sector, only its own; the whole list of
  * the kind when the sector is not given. */
 export function idsFor(kind, sector, raw = rawEvidenceNow()) {
-  const ids = idsOfKind(kind);
+  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
+  // an entry retired for want of a sector is skipped (LEDGER 4pg)
+  const ids = idsOfKind(kind).filter((id) => !by.get(id)?.retired);
   if (sector === undefined) return ids;
   checkSector(sector);
-  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
   return ids.filter((id) => filmIds.has(id)
     || (by.has(id) && serves(by.get(id), sector)));
 }
