@@ -4,9 +4,14 @@
 // calls it before any model call. The only override is
 // MF_JUDGING_HOLD_FILE, a different file to read, for tests; nothing
 // lets a real run skip the hold. Only the owner lifts it.
+// Order lift: while held, the owner may lift it for one named order
+// through `allow` in the hold file. The order id comes from the run:
+// the order record of the job folder (order-file/order-id.json), never
+// from a flag or a variable naming an order.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { jobDir, ORDER_ID, readOrderId, usageContext } from './usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -25,16 +30,45 @@ function unproven(needs, root) {
   return needs.filter((id) => !ok.has(id));
 }
 
+function holdFile(root) {
+  return process.env.MF_JUDGING_HOLD_FILE
+    || path.join(root, 'org', 'judging-hold.json');
+}
+
 /** Ids still unproven while the file says open: [] when truly open,
  * null when held outright (held, missing, bad JSON, no `needs`). */
 function pending(root) {
-  const f = process.env.MF_JUDGING_HOLD_FILE
-    || path.join(root, 'org', 'judging-hold.json');
   try {
-    const hold = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const hold = JSON.parse(fs.readFileSync(holdFile(root), 'utf8'));
     if (hold.held !== false) return null;
     return unproven(hold.needs, root);
   } catch { return null; }
+}
+
+/** An `allow` entry that opens an order: the owner's, dated, with its
+ * ledger id. Anything less opens nothing. */
+function validEntry(e) {
+  const str = (v) => typeof v === 'string' && v.trim() !== '';
+  return !!e && e.lifted_by === 'owner' && str(e.date) && str(e.ledger)
+    && typeof e.order === 'string' && ORDER_ID.test(e.order);
+}
+
+/** True when the file is held and lifts the hold for `order`. */
+function allowed(order, root) {
+  if (typeof order !== 'string' || !order) return false;
+  try {
+    const hold = JSON.parse(fs.readFileSync(holdFile(root), 'utf8'));
+    return hold.held === true && Array.isArray(hold.allow)
+      && hold.allow.some((e) => validEntry(e) && e.order === order);
+  } catch { return false; }
+}
+
+/** The order id the running job holds (its job folder's order record),
+ * or null: no job, no folder, no record. */
+export function runOrderId() {
+  const c = usageContext();
+  const dir = c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
+  try { return dir ? readOrderId(dir) : null; } catch { return null; }
 }
 
 /** True when the hold file says held, or says open while a rule it
@@ -44,12 +78,15 @@ export function judgingHeld(root = ROOT) {
   return p === null || p.length > 0;
 }
 
-/** Throws while judging is held; `what` names the run refused. */
-export function assertJudgingOpen(what) {
+/** Throws while judging is held, unless the owner lifted the hold for
+ * the order of this run (order lift); `what` names the run refused. */
+export function assertJudgingOpen(what, order = runOrderId()) {
   if (!judgingHeld()) return;
+  if (allowed(order, ROOT)) return;
   const p = pending(ROOT);
   const more = p && p.length
     ? `; rules still unproven: ${p.join(', ')}` : '';
+  const who = order ? `order ${order} is not lifted` : 'no order named';
   throw new Error(`judging is held by the owner (4oj, 4ok): ${what} `
-    + `not run${more}`);
+    + `not run (${who}; only the owner lifts the hold)${more}`);
 }

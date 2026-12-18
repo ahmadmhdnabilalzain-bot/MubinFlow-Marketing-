@@ -11,13 +11,13 @@ import {
 import { addDraft } from "../src/lock-registry";
 import { gateIsOpen } from "../src/route-guard";
 import {
-  CLIENT, imageAnswer, request, rig, scripted, sheet,
+  CLIENT, falQueue, request, rig, scripted, sheet,
 } from "./kit";
 
 const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
 const spec = (o: Partial<ShotSpec> = {}): ShotSpec => ({ piece: "p1",
   asset: "still-one", agent: "generation-specialist", service: "logo",
-  kind: "picture", provider: "google", model: "gemini-nano-banana-2.1",
+  kind: "picture", provider: "fal", model: "nano_banana_3",
   prompt: "A loaf on a wooden table, warm side light", size: "1080x1080",
   references: [], confirmed: [...ALL], ...o });
 // What a host that has the owner's go-ahead supplies. Only a test
@@ -60,7 +60,7 @@ describe("the gate: every refusal names what is missing", () => {
       expect((await ok.admit(CLIENT, spec({ size: "4K" }))).ok).toBe(true);
     });
   it("refuses a rule break from the rule table", async () => {
-    const g = gate({ rules: () => ({ model: "seedance_2_5",
+    const g = gate({ rules: () => ({ model: "happy_wan",
       mode: "t2v", media: { images: 2 } }) });
     expect(said(await g.admit(CLIENT, spec({ kind: "film-from-words" }))))
       .toMatch(/images-count/);
@@ -76,6 +76,21 @@ describe("the gate: every refusal names what is missing", () => {
     expect(said(await none.admit(CLIENT, spec())))
       .toMatch(/not in the registry/);
   });
+  it("refuses a model off the allow-list, picture or film (4pa, 4pc)",
+    async () => {
+      const g = gate();
+      for (const o of [{ model: "gpt-image-2.6-sunburst" },
+        { model: "gemini-nano-banana-2.1" },
+        { kind: "film-from-words", provider: "higgsfield",
+          model: "bytedance/seedance-2.5/text-to-video" },
+        { kind: "film-from-still", provider: "higgsfield",
+          model: "alibaba/happy-wan-prime/image-to-video" }]) {
+        expect(said(await g.admit(CLIENT, spec(o))), JSON.stringify(o))
+          .toMatch(/not an allowed (picture|video) model/);
+      }
+      expect((await g.admit(CLIENT, spec({ kind: "film-from-words",
+        provider: "higgsfield", model: "muse_video_2_0" }))).ok).toBe(true);
+    });
   it("refuses a route that is not the best one (4db)", async () => {
     const g = gate({ best: () => ({ provider: "openai",
       model: "gpt-image-2.6-sunburst" }) });
@@ -85,7 +100,7 @@ describe("the gate: every refusal names what is missing", () => {
 
 describe("the gate: no ticket, no paid call", () => {
   const base = async (g = gate()) => {
-    const s = scripted(() => imageAnswer());
+    const s = falQueue();
     const r = await rig({ firstShot: g, http: s.http,
       mayLeave: async () => true });
     const ref = await sheet(r, { kind: "image",
@@ -135,7 +150,7 @@ describe("no adapter is reached around the gate", () => {
   it("calls an adapter's generate only where a ticket is taken", () => {
     const callers = files.filter(([, t]) =>
       /\b(adapter|higgsfield)\.generate\(/.test(t)).map(([f]) => f);
-    expect(callers.sort()).toEqual(["hf-bench.ts", "index.ts"]);
+    expect(callers.sort()).toEqual(["index.ts"]);
     for (const f of callers) {
       expect(files.find(([n]) => n === f)![1]).toMatch(/firstShot\.consume/);
     }
@@ -212,9 +227,9 @@ describe("a provider not cleared is refused for a client (4cj)", () => {
         expect(said(a), p).toMatch(/not cleared for client work/);
       }
     });
-  it("passes Higgsfield (4ck) and Google (4jw, 4kr) by the real file",
+  it("passes fal (4pa, 4pc) and Google (4jw, 4kr) by the real file",
     async () => {
-      for (const p of ["higgsfield", "google"]) {
+      for (const p of ["fal", "google"]) {
         const a: any = await go(p);
         expect(a.ok, said(a)).toBe(true);
       }

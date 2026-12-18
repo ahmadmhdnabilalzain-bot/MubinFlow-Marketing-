@@ -27,25 +27,15 @@ export const LIPSYNC_MODELS: readonly LipsyncModel[] = [
     arabicListed: true,
     evidence: "sync.so docs: follows the audio waveform, Arabic listed,"
       + " USD 0.107 to 0.133 a second; no length limit read" },
-  { id: "bytedance/seedance-2.5", name: "Seedance 2.5",
-    kind: "audio-to-video", holdsSeconds: 8, usdPerSecond: 0.34,
-    arabicListed: false,
-    evidence: "audio_references on the model list; 8 s clips in the"
-      + " G08 route; USD 2.74 per 8 s; viewed samples: teeth drift" },
-  { id: "sand/magi-2", name: "MAGI-2", kind: "audio-to-video",
-    holdsSeconds: null, usdPerSecond: null, arabicListed: false,
-    evidence: "takes audio references on the model list; no length"
-      + " or Arabic page found" },
-  { id: "xai/grok-video-1.5", name: "Grok Video 1.5",
-    kind: "audio-to-video", holdsSeconds: 15, usdPerSecond: null,
-    arabicListed: false,
-    evidence: "2 to 15 s on the model list; audio references; no"
-      + " Arabic page found" },
-  { id: "higgsfield/intone", name: "Higgsfield Intone",
-    kind: "audio-to-video", holdsSeconds: 30, usdPerSecond: null,
-    arabicListed: false,
-    evidence: "talking head, one or two characters, voices 2 to 30 s"
-      + " in all; Arabic not named" },
+  { id: "happy_wan", name: "Happy Wan", kind: "audio-to-video",
+    holdsSeconds: 45, usdPerSecond: 0.1, arabicListed: false,
+    evidence: "audio_references (up to 10 clips, 2 to 45 s each) on the"
+      + " connector, read 2026-12-18; no talking-head proof, no Arabic"
+      + " page found" },
+  { id: "muse_video_2_0", name: "Muse Video 2.0", kind: "audio-to-video",
+    holdsSeconds: 30, usdPerSecond: 0.05, arabicListed: false,
+    evidence: "audio_references (up to 5 clips) on the connector, read"
+      + " 2026-12-18; no talking-head proof, no Arabic page found" },
 ];
 
 /** A score for each candidate from what the proof showed: set only

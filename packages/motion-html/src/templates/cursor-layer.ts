@@ -16,7 +16,7 @@ width:calc(var(--u)*4.2);height:calc(var(--u)*6.9)}
 .rtl .arrow{transform:scaleX(-1);transform-origin:0 0}
 .dot{position:absolute;width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);
 left:calc(var(--u)*-2.6);top:calc(var(--u)*-2.6);border-radius:50%;
-background:color-mix(in srgb,var(--ink) 45%,transparent);
+background:var(--dot);
 border:calc(var(--u)*.45) solid var(--accent)}
 .rip{position:absolute;border-radius:50%;opacity:0;
 width:calc(var(--u)*9);height:calc(var(--u)*9);
@@ -62,7 +62,14 @@ function stopAnims(s: Stop, from: Pt, n: number): Anim[] {
   return out;
 }
 
-export function cursorLayer(p: Plan): Part {
+/** The touch dot's fill: the ink at 45%, as plain rgba (no colour-mix,
+ * so every raster of it is the same). */
+function dotFill(ink: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
+  return `rgba(${r},${g},${b},.45)`;
+}
+
+export function cursorLayer(p: Plan, ink = "#ffffff"): Part {
   const stops = stopsOf(p);
   const anims: Anim[] = [];
   let at = startPoint(p);
@@ -84,5 +91,5 @@ export function cursorLayer(p: Plan): Part {
   }
   const html = `${rips}<div class="cur" id="cur"><div class="cur-s" ` +
     `id="cur-s">${art(p)}</div></div>`;
-  return { html, css: CSS, anims };
+  return { html, css: `#root{--dot:${dotFill(ink)}}${CSS}`, anims };
 }

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const ADAPTER = new URL(
-  '../packages/media-gen/src/google-current-rules.ts', import.meta.url);
+  '../packages/media-gen/src/fal-sizes.ts', import.meta.url);
 const NEGATIVE = /\b(?:no|not|without)\b|-free\b/gi;
 const NEGATION = /\b(?:no|not|without|never)\b|-free\b/i;
 const IN_ART = new RegExp('\\b(?:people|person|persons|man|men|woman|'
@@ -133,7 +133,7 @@ export const adapterRatios = () =>
  * its model, its `size` setting and its prompt (LEDGER 4jy). */
 export function checkAsset({ model, size, prompt }, table) {
   const findings = [];
-  if (!/nano[ -]banana[ -]3/i.test(model)) {
+  if (!/nano[ _-]banana[ _-]3/i.test(model)) {
     findings.push({ line: 1, why: `model "${model}" is not Nano Banana 3; `
       + 'no size table is known for any other model' });
   } else if (!size) {

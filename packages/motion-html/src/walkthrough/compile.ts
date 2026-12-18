@@ -1,6 +1,7 @@
 // The whole check, in one place: parse, plan, then every rule of the
 // sheet. A walkthrough that gets past here can be drawn.
 import { planOf, fail, type Plan, type Size } from "./plan";
+import { refuseCopiedWalkthrough, type NoteCheck } from "./notes";
 import { parseWalkthrough, type WalkthroughSpec } from "./spec";
 import {
   checkAudio, checkSafe, checkStillness, stopsOf,
@@ -32,8 +33,9 @@ function checkArt(spec: WalkthroughSpec, brand: {
 
 export function compileWalkthrough(input: unknown,
   sizes: Map<string, Size>,
-  brand: { ground: string; accent: string }): Plan {
+  brand: { ground: string; accent: string }, notes?: NoteCheck): Plan {
   const spec = parseWalkthrough(input);
+  if (notes) refuseCopiedWalkthrough(spec, notes);
   checkArt(spec, brand);
   checkWords(spec);
   const plan = planOf(spec, sizes);

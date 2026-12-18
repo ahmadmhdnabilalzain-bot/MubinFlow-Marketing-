@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { marketingHiddenNameIn } from "@payroll/contract";
-import {
-  ELEVEN_PRICES, FAL_PRICES, GOOGLE_PRICES, OPENAI_PRICES,
-} from "../src";
+import { ELEVEN_PRICES, FAL_PRICES } from "../src";
+import { genModelIds } from "../src";
 
 // A client is never shown a model, a provider or a tool: every model
 // and provider of the price tables is in the contract's list.
-const TABLES = [ELEVEN_PRICES, FAL_PRICES, GOOGLE_PRICES, OPENAI_PRICES];
+const TABLES = [ELEVEN_PRICES, FAL_PRICES];
 
 describe("the names a client never reads", () => {
   it("holds every provider of the adapters but a platform's own name",
@@ -24,6 +23,16 @@ describe("the names a client never reads", () => {
         if (/^(image:|music$)/.test(key)) continue;
         expect(marketingHiddenNameIn(key), key).not.toBeNull();
       }
+    }
+  });
+  it("holds every allowed model, by every name the code uses", () => {
+    for (const k of ["picture", "video"] as const) {
+      for (const id of genModelIds(k)) {
+        expect(marketingHiddenNameIn(id), id).not.toBeNull();
+      }
+    }
+    for (const n of ["Muse Video 2.0", "Happy Wan", "Nano Banana 3"]) {
+      expect(marketingHiddenNameIn(n), n).not.toBeNull();
     }
   });
 });

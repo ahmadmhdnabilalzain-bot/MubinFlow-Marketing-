@@ -16,9 +16,6 @@ import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import { marketingMakeRoute, type MakeRoute } from "./make-routes";
 import {
-  bothModels, noted, swapped, type Chosen,
-} from "./make-fallback";
-import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
 import type { MakeAttempt } from "./make-attempts";
@@ -105,7 +102,7 @@ function siteCheck(asset: MarketingGenerationAsset, i: Input):
     "picture-plan-check: " + found.map((f) => f.why).join("; "));
 }
 
-type Ctx = Chosen & { env: MarketingToolEnv; i: Input;
+type Ctx = { env: MarketingToolEnv; i: Input;
   view: MarketingGenerationPlanView; asset: MarketingGenerationAsset;
   route: MakeRoute; rows: Rows };
 
@@ -114,8 +111,8 @@ function rule(c: Ctx, estimate: number): MarketingToolAnswer | null {
   const got = marketingGenerationAllows({ request: { piece: c.i.piece,
     stepId: c.asset.id, model: c.route.model }, plan: c.view, estimate,
   history: historyOf(c.rows) });
-  return got.ok ? null : bothModels(c, marketingToolNo("plan-refused",
-    `${got.code}: ${got.message}`));
+  return got.ok ? null : marketingToolNo("plan-refused",
+    `${got.code}: ${got.message}`);
 }
 
 function redoCheck(c: Ctx): { replaces?: number; why?: string }
@@ -190,8 +187,6 @@ async function ask(c: Ctx, redo: { replaces?: number; why?: string },
     provider: route.provider, model: route.model,
     requestSheet: sheet.ref, asked: marketingMakeProfile(asset, route) };
   const e = await env.ports.media.estimate(env.run.client, req);
-  const fb = e.ok ? null : swapped(c, e.code);
-  if (fb) return noted(fb, await afterRoute({ ...c, ...fb }));
   if (!e.ok) return refusedBy(c, e.code, e.message);
   const stop = early ?? rule(c, e.estimate);
   if (stop) return stop;

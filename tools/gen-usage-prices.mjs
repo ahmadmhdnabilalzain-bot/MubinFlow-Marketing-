@@ -13,15 +13,12 @@ const SRC = "../packages/media-gen/src";
 async function tables() {
   const get = async (f, n) => (await import(`${SRC}/${f}.ts`))[n];
   return [
-    await get("prices-google", "GOOGLE_PRICES"),
-    await get("prices-google-current", "GOOGLE_CURRENT_PRICES"),
     await get("prices-google-text", "GOOGLE_USAGE_PRICES"),
     await get("prices-anthropic", "ANTHROPIC_USAGE_PRICES"),
     await get("prices-eleven", "ELEVEN_PRICES"),
     await get("eleven-prices", "ELEVEN_MORE_PRICES"),
     await get("prices-stt", "SCRIBE_PRICES"),
     await get("prices-fal", "FAL_PRICES"),
-    await get("prices-higgsfield", "HIGGSFIELD_PRICES"),
     await get("matte-prices", "RUNPOD_PRICES"),
     await get("prices-runpod-studio", "RUNPOD_STUDIO_PRICES"),
   ];

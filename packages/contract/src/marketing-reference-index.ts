@@ -29,7 +29,8 @@ export const marketingSectorIsNew = (id: string,
   known: readonly string[] = MARKETING_SECTORS): boolean =>
   !known.includes(id);
 
-type Row = { id?: string; sectors?: string[]; pictures?: unknown;
+type Row = { id?: string; sectors?: string[]; retired?: string;
+  pictures?: unknown;
   aspects?: Record<string, { pictures?: unknown; absent?: unknown }>;
   notSeen?: unknown };
 type Raw = { entries?: Row[]; references?: Row[] } | null | undefined;
@@ -50,7 +51,7 @@ export const marketingIdsOfKind = (kind: string): string[] =>
 export function marketingSectorProblems(raw: Raw,
   known: readonly string[] = MARKETING_SECTORS): string[] {
   const ok = new Set(known);
-  return entriesOf(raw).flatMap((e) => {
+  return entriesOf(raw).filter((e) => !e.retired).flatMap((e) => {
     const s = e.sectors;
     if (!Array.isArray(s) || s.length === 0) return [`${e.id}: no sectors`];
     const out = s.filter((x) => !ok.has(x)).map((x) =>
@@ -72,7 +73,9 @@ function serves(e: Row, sector: string): boolean {
  * kind when no sector is given. An unknown sector throws. */
 export function marketingIdsFor(kind: string, sector: string | undefined,
   raw: Raw): string[] {
-  const ids = marketingIdsOfKind(kind);
+  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
+  // an entry retired for want of a sector is skipped (LEDGER 4pg)
+  const ids = marketingIdsOfKind(kind).filter((id) => !by.get(id)?.retired);
   if (sector === undefined) return ids;
   if (sector === MARKETING_NOT_A_SECTOR) {
     throw new Error("general is not a sector");
@@ -80,7 +83,6 @@ export function marketingIdsFor(kind: string, sector: string | undefined,
   if (!MARKETING_SECTORS.includes(sector)) {
     throw new Error(`unknown sector ${sector}`);
   }
-  const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
   // a film reference (LEDGER 4ov) serves every sector: it is a quality
   // reference for video, not a site of one sector
   const films = new Set(floor.groups.flatMap((g) => (g.references as

@@ -6,7 +6,7 @@ import {
 } from './check-picture-plan.mjs';
 
 const SRC = new URL(
-  '../packages/media-gen/src/google-current-rules.ts', import.meta.url);
+  '../packages/media-gen/src/fal-sizes.ts', import.meta.url);
 const table = readRatios(fs.readFileSync(SRC, 'utf8'));
 
 const plan = ({ size = '2048 by 1152', prompt = 'A glowing ring on a '

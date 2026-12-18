@@ -21,7 +21,8 @@ import { refParts, zone } from "./prompt-grammar-picture";
 
 export const nanoBanana: PictureDialect = {
   kind: "picture", family: "nano-banana", sep: " ",
-  kinds: ["illustration"],
+  kinds: ["photo", "product", "illustration", "character-sheet", "edit",
+    "logo", "background", "person"],
   clauses: (s) => {
     const clear = s.background === "transparent";
     const via = s.refs !== undefined && s.refs.length > 0
@@ -37,8 +38,13 @@ export const nanoBanana: PictureDialect = {
         : `The design features ${s.style}.`, 5, "style"),
       clause(clear ? "The subject is isolated on a transparent "
         + "background." : zone(s), 3, "clean zone"),
-      clause("Pure artwork made of shape, colour and light.", 3,
-        "no words", false)];
+      clause(s.kind === "edit" && s.change !== undefined
+        ? `Change only: ${s.change}. Keep everything else unchanged.` : "",
+      1, "change"),
+      clause(s.kind === "illustration"
+        ? "Pure artwork made of shape, colour and light."
+        : "Natural photographic detail on clean, unmarked "
+          + "surfaces.", 3, "no words", false)];
   },
   fields: (s) => s.background === "transparent"
     ? { aspect_ratio: s.aspect, background: "transparent" }

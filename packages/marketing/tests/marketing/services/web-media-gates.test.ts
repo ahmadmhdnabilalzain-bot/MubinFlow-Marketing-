@@ -82,16 +82,14 @@ import {
   marketingMakeRoute, MARKETING_MAKE_ROUTES,
 } from "../../../src/marketing/services/make-routes";
 
-describe("the studio picture fallback", () => {
+describe("the picture routes", () => {
   const route = (need: string) => marketingMakeRoute(
     MARKETING_MAKE_ROUTES, "picture", need);
-  it("is the fallback of site imagery, not its first route", () => {
-    expect(route("site-imagery")).toMatchObject({ provider: "google",
-      fallback: { provider: "runpod", model: "z-image-turbo" } });
-  });
-  it("leaves every other need on its own row", () => {
-    expect(route("any")).toMatchObject({ provider: "openai" });
-    expect(route("people")).toMatchObject({ provider: "google" });
-    expect(route("food")).toMatchObject({ provider: "openai" });
+  it("have no fallback: every need is Nano Banana 3 (4pc)", () => {
+    for (const need of ["site-imagery", "any", "people", "food"]) {
+      expect(route(need)).toMatchObject({ provider: "fal",
+        model: "nano_banana_3" });
+      expect(route(need)).not.toHaveProperty("fallback");
+    }
   });
 });

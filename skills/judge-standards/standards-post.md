@@ -139,21 +139,8 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a post. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
-- vaynermedia
-- wearesocial
-- jellyfish
-- monks
-- whalar
-- viralnation
-- ignitesocialmedia
-- ogilvy
-- edelman
+7 references are judged beside a post, in 4 sectors (consumer, finance,
+food-drink, health). Read only your job's sector in the [reference
+notes](reference-notes.md), and for video the owner films; every reference
+there is studied, never a favourite few.
 

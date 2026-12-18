@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { geminiRefusal } from './gemini-role.mjs';
-import { gatedFetch, withUsage } from './usage.mjs';
+import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
+import { withUsage } from './usage.mjs';
 import { measureVideo } from './motion-measure.mjs';
 import { voiceOf } from './motion-voice.mjs';
 import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
@@ -24,8 +25,7 @@ export const MOTION_JOB = 'INT-motion-notes';
 export const MOTION_ROLE = 'motion-notes';
 export const REDOS = 3;
 const FPS = 10;
-const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/models/';
+const RELAY = `${GEMINI_V1BETA}/models/`;
 const MIME = { '.mp4': 'video/mp4', '.webm': 'video/webm',
   '.mov': 'video/quicktime' };
 
@@ -149,7 +149,7 @@ async function ask(bytes, mime, prompt, usage) {
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   return withUsage(usage, async () => {
-    const res = await gatedFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
+    const res = await geminiFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
       body: bodyOf(bytes, mime, prompt) });
@@ -217,7 +217,7 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
  * refused } where note is null when a part fell short after its asks
  * (nothing is stored then). */
 export async function describeVideo(file, { usage, date, root, askFn,
-  voiceAsk, withVoice = false }) {
+  voiceAsk, withVoice = true }) {
   const measured = measureVideo(file);
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
@@ -241,8 +241,7 @@ export async function describeVideo(file, { usage, date, root, askFn,
     model: done[0].model, date });
   const problems = noteProblems(note);
   if (problems.length > 0) return { note: null, asks, problems, refused };
-  // off until the ElevenLabs key may use speech-to-text (it may not yet:
-  // 401 missing_permissions, 2026-12-18); then the default becomes on
+  // on by default: speech-to-text runs through fal (fal-scribe.mjs)
   const voice = withVoice
     ? await voiceOf(file, measured.hasAudio, usage, voiceAsk) : null;
   if (voice) {

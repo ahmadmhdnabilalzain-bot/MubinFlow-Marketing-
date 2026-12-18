@@ -46,6 +46,8 @@ export const Sheet = z.strictObject({
     "film-from-still", "film-from-words", "speaking-to-camera"])
     .optional(),
   seed: z.number().int().min(0).max(4_294_967_295).optional(),
+  /** Pictures made in one call (Nano Banana 3 takes 1 to 4). */
+  images: z.number().int().min(1).max(4).optional(),
 });
 export type Sheet = z.infer<typeof Sheet>;
 

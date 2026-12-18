@@ -15,10 +15,11 @@ records what a plan must know of each tool so a shot row is possible.
   `generation-specialist`, `frameworks/model-facts.md` (a snapshot:
   re-read before you size a plan). The API, idempotency keys, limits
   and retention are in `generation-specialist`, `tools.md`.
-- Settings that matter for a plan: a clip's length range (Seedance 2.5
-  and Kling 4.0 run 3 to 30 s; Veo 3.1 runs 4, 6 or 8 s and only 16:9
-  and 9:16), the resolution, the references allowed, and whether audio
-  is made with the picture (model-facts, 2026-12-10).
+- Settings that matter for a plan: a clip's length range (Muse Video 2.0
+  runs 4 to 30 s at 720p; Happy Wan runs 2 to 45 s up to 1080p and
+  takes a start or end frame), the resolution, the references
+  allowed, and whether audio is made with the picture (model-facts,
+  2026-12-10).
 - Limits: one clip is one take. A frame is the model's own ratio. A
   Scope 2.39:1 frame is cut from a 16:9 frame: 1920 wide gives 803
   high, 74 per cent of the pixels [judgment], so plan the safe area

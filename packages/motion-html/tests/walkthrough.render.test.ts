@@ -11,6 +11,7 @@ import { mixCues } from "../src/walkthrough/mix";
 import { brand } from "./fixtures";
 import { makeScreens, validSpec } from "./walk-fixtures";
 
+const NO_NOTES = { notes: [], sections: [] };
 const dir = mkdtempSync(join(tmpdir(), "walk-render-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 const files = makeScreens(join(dir, "in"));
@@ -18,7 +19,7 @@ const files = makeScreens(join(dir, "in"));
 async function render(name: string, format: Format): Promise<string> {
   const out = join(dir, `${name}.mp4`);
   await marketingRenderWalkthrough(brand, validSpec("en", files, format),
-    { out, silent: true, quality: "draft" });
+    { out, silent: true, quality: "draft", notes: NO_NOTES });
   return out;
 }
 

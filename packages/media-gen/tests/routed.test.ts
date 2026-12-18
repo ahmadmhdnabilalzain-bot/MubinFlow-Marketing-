@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { elevenTools, matteTools, readCeilings } from "../src";
 import { readReferences } from "../src/refs";
 import {
-  audio, b64, CLIENT, enc, json, MP3, PNG, request, rig, scripted, sheet,
+  audio, CLIENT, enc, falQueue, json, MP3, PNG, request, rig, scripted,
+  sheet,
 } from "./kit";
 
 const png = (w: number, h: number, colour = 6) => {
@@ -16,20 +17,17 @@ const png = (w: number, h: number, colour = 6) => {
   return b;
 };
 const ask = (ref: string, o: object = {}) => request("image", {
-  requestSheet: ref, provider: "openai", model: "gpt-image-2.6-sunburst",
+  requestSheet: ref, provider: "fal", model: "nano_banana_3",
   ...o });
-const CEIL = { openaiImageOutputTokens: 4000, openaiImageInputTokens: 2000 };
-const edited = () => json(200, { created: 1, output_format: "png",
-  data: [{ b64_json: b64(PNG) }], usage: { input_tokens: 10,
-    input_tokens_details: { text_tokens: 10, image_tokens: 0 },
-    output_tokens: 1000 } });
+const CEIL = {};
+const edited = () => falQueue();
 const put = async (r: any, bytes: Uint8Array, ext = "png") =>
   (await r.files.put(CLIENT, { purpose: "logo", bytes, extension: ext }))
     .ref as string;
 
 describe("the mask role on a sheet", () => {
   it("sends the mask as the edit's mask, beside the picture", async () => {
-    const s = scripted(() => edited());
+    const s = edited();
     const r = await rig({ http: s.http, mayLeave: async () => true,
       ceilings: CEIL });
     const a = await put(r, png(64, 64)), m = await put(r, png(64, 64));
@@ -41,8 +39,8 @@ describe("the mask role on a sheet", () => {
     const g: any = await r.media.generate(CLIENT, ask(ref));
     expect(g.ok).toBe(true);
     const sent = JSON.parse(s.seen[0]!.body ?? "{}");
-    expect(sent.images).toHaveLength(1);
-    expect(sent.mask.image_url).toContain("data:image/png;base64,");
+    expect(sent.image_urls).toHaveLength(1);
+    expect(sent.mask_url).toContain("data:image/png;base64,");
   });
   it("refuses a mask that is not a png, or twice, or alone", async () => {
     const r = await rig({ mayLeave: async () => true, ceilings: CEIL });
@@ -61,18 +59,19 @@ describe("the mask role on a sheet", () => {
     expect((await r.media.estimate(CLIENT, ask(alone)) as any).message)
       .toContain("lists the picture too");
   });
-  it("refuses a mask for any provider but OpenAI", async () => {
-    const s = scripted();
-    const r = await rig({ http: s.http, mayLeave: async () => true });
-    const a = await put(r, png(8, 8));
-    const ref = await sheet(r, { kind: "image", prompt: "x", references: [
-      { file: a }, { file: a, role: "mask" }] });
-    const e: any = await r.media.estimate(CLIENT, request("image",
-      { requestSheet: ref }));
-    expect(e).toMatchObject({ ok: false, code: "invalid-input" });
-    expect(e.message).toContain("only by an OpenAI picture edit");
-    expect(s.seen).toHaveLength(0);
-  });
+  it("refuses a mask for a film: only a Nano Banana 3 edit takes one",
+    async () => {
+      const s = scripted();
+      const r = await rig({ http: s.http, mayLeave: async () => true });
+      const a = await put(r, png(8, 8));
+      const ref = await sheet(r, { kind: "video", prompt: "x",
+        references: [{ file: a }, { file: a, role: "mask" }] });
+      const e: any = await r.media.estimate(CLIENT, request("video",
+        { requestSheet: ref }));
+      expect(e).toMatchObject({ ok: false, code: "invalid-input" });
+      expect(e.message).toContain("only by a Nano Banana 3 picture edit");
+      expect(s.seen).toHaveLength(0);
+    });
   it("keeps the role only for a mask when it reads the files", async () => {
     const r = await rig();
     const a = await put(r, png(8, 8));
@@ -86,12 +85,11 @@ describe("the mask role on a sheet", () => {
 
 describe("the host's ceilings", () => {
   it("takes positive numbers and refuses the rest in words", () => {
-    expect(readCeilings({ openaiImageInputTokens: 2000,
-      runpodMatteSecondsPerFrame: 1.5 })).toMatchObject({ ok: true,
-      ceilings: { openaiImageInputTokens: 2000,
-        runpodMatteSecondsPerFrame: 1.5 } });
-    for (const bad of [{ openaiImageInputTokens: 0 },
-      { runpodMatteSecondsPerFrame: -1 }, { openaiImageInputTokens: 1.5 },
+    expect(readCeilings({ runpodMatteSecondsPerFrame: 1.5 }))
+      .toMatchObject({ ok: true,
+        ceilings: { runpodMatteSecondsPerFrame: 1.5 } });
+    for (const bad of [{ runpodMatteSecondsPerFrame: 0 },
+      { runpodMatteSecondsPerFrame: -1 }, { openaiImageInputTokens: 2000 },
       { other: 1 }]) {
       expect(readCeilings(bad)).toMatchObject({ ok: false,
         code: "invalid-input" });

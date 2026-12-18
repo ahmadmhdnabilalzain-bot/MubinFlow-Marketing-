@@ -2,8 +2,8 @@
 
 Read from the repository on 2026-12-10 and 2026-12-14:
 `packages/viewer-av` (the viewer that watches and hears) and
-`packages/media-gen` (`google-film.ts`,
-`google-image.ts`, `google-common.ts`, `prices-google.ts`). Facts about
+`packages/media-gen` (`google-current-image.ts`,
+`google-common.ts`, `prices-google-current.ts`). Facts about
 Google are in the other files; this file is what the code does.
 
 ## Rules both adapters keep
@@ -63,54 +63,11 @@ easy questions; the chosen level is not yet written to the record.
 until measured, low for one-fact checks and never xhigh; raising the
 viewer's cap, and its estimate with it, is a later code unit.
 
-## Film (`google-film.ts`)
+## Film and old picture adapters: removed (LEDGER 4pa, 4pc)
 
-- Model `gemini-omni-1.2-flash` only; 16:9 or 9:16 within 2 percent;
-  3 to 15 whole seconds; MP4 only; resolution from the shorter side
-  (360p, 720p, 1080p, 4k). 4k is refused unless the request carries
-  `fourK`, set only when the client's brief asks for 4K in writing.
-- Above 720p it requires `uri` delivery with `store: true`; at 720p and
-  below it asks for inline data with `store: false`.
-- Up to 6 reference images, sent inline as images before the text.
-- Sends `response_format` with type, aspect ratio, resolution and
-  duration; `background: false`, `stream: false`.
-- Cost: uses reported usage when present (`total_input_tokens`, output
-  by modality, thought tokens), else the table (5,792 tokens a second at
-  720p, USD 12 per million); records `usage` or `by table`.
-- Polls a `uri` film up to timeout over 5 s steps, downloads it; failed
-  or empty interactions that still cost are returned as charged.
-
-### Not yet supported (film)
-
-1. Editing and extending: no `previous_interaction_id`, no film input, no
-   uploaded footage, no `task` field (`omni-edit-extend.md`) [S1].
-2. First-and-last-frame film: references are not given roles; two images
-   are references, not frames [S1].
-3. Reference videos, `seed`, stored-interaction retrieval, deletion of
-   interactions after use [S1][S17][S6].
-4. Prompt-level timing or single-shot controls (they live in the prompt).
-5. Output checks: no ffprobe of the returned file (resolution, fps,
-   audio, duration) is recorded.
-6. Rate-limit awareness: the engine does not read the tier; 8 requests a
-   minute and 40 a day at Tier 1 can refuse a batch [S7].
-
-## Picture (`google-image.ts`)
-
-- Model `gemini-nano-banana-2.1` only; picks ratio and size from its own
-  table; PNG or JPEG; `thinking_level: minimal`, `store: false`; sends a
-  dated `api-revision` header.
-- Cost from usage when reported, else table (1K 1,120 tokens, 2K 1,680,
-  4K 3,780 at USD 30 per million). The 4K size is refused without
-  `fourK`, as for film.
-
-### Not yet supported (picture)
-
-1. Nano Banana 3: alpha, layers, masks, 8K, upscaling (`nano-banana.md`)
-   [S13].
-2. Multi-turn editing with `previous_interaction_id`, thinking above
-   `minimal`, search grounding [S13].
-3. A size table checked against the documentation: the page's 16:9 1K is
-   1344x756 where the code has 1376x768 (`nano-banana.md`) [S13].
+`google-film.ts` (Omni) and `google-image.ts` (Nano Banana 2.1) are
+gone from the code, with every other film and picture model but the
+three of `org/gen-models.json`. Pictures are Nano Banana 3 only, below.
 
 ## Keeping the code and the pack honest
 
@@ -131,11 +88,6 @@ was written from and on what date:
   to 14 images, SynthID on every picture. It refuses a prompt with
   Arabic script (4mn) and records one gap: the input tokens one
   reference costs.
-- `google-current-veo.ts`: makes no call. The Veo 3.1 preview models
-  on the Gemini API were shut on 22 October 2026 and point to Omni;
-  the GA Veo models are on Google Cloud, with fixed quota and
-  English-only prompts, which this key cannot reach. A Veo request
-  gets a refusal in plain words.
 - `prices-google-current.ts`: the paid-tier prices as micros a token,
   read 2026-12-11.
 - `stt-gemini.ts`, `stt-compare.ts`, `stt-run.ts`: Gemini

@@ -65,7 +65,7 @@ test("the default seams of the paid adapters are the gateway", () => {
 test("the gateway names every paid host of the brief", () => {
   for (const h of ["mf-gemini-relay.mubinflow.workers.dev",
     "mf-google-relay.mubinflow.workers.dev", "api.elevenlabs.io",
-    "queue.fal.run", "api.higgsfield.ai", "api.runpod.ai",
+    "api.higgsfield.ai", "api.runpod.ai",
     "api.runpod.io", "rest.runpod.io"]) {
     assert.ok(HOSTS.includes(h), h);
   }

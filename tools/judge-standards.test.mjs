@@ -2,6 +2,7 @@
 // The generated skill is current, every agent of a judged piece holds
 // it, no instruction sends a maker to a file it cannot open, and every
 // visual brief links the standards.
+import { filmIds } from './lib/reference-index.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,7 +40,10 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
     const f = files[`standards-${kind}.md`];
     assert.ok(f, kind);
     for (const a of c.marketingAspectsOf(kind)) assert.match(f, new RegExp(a));
-    for (const r of c.marketingReferencesOf(kind)) assert.ok(f.includes(r.id));
+    const n = c.marketingReferencesOf(kind, undefined, JSON.parse(
+      read('org/visual-evidence.json'))).length;
+    assert.match(f, new RegExp(`${n} references are judged beside`));
+    assert.doesNotMatch(f, /^- granola\.ai$/m, 'no bulk list of ids');
     assert.ok(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)));
   }
   assert.match(files['standards-post.md'], /creative director's rubric/);
@@ -47,9 +51,15 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
   const twin = JSON.parse(read('org/floor-guidelines.json'));
   for (const x of [...twin.general, ...twin.sectors.flatMap(
     (s) => s.guidelines)]) assert.ok(files['guidelines.md'].includes(x.id));
-  for (const r of c.MARKETING_REFERENCES) {
+  const live = JSON.parse(read('org/visual-evidence.json')).entries
+    .filter((e) => !e.retired).map((e) => e.id);
+  for (const r of c.MARKETING_REFERENCES.filter((x) =>
+    live.includes(x.id) || filmIds.has(x.id))) {
     assert.ok(files['reference-notes.md'].includes(r.id), r.id);
   }
+  assert.match(files['reference-notes.md'],
+    /^## Owner films: video floor for every order$/m);
+  assert.doesNotMatch(files['reference-notes.md'], /^## General$/mi);
 });
 
 test('4ok: every maker, reviewer and signer of a judged piece holds it',

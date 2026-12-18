@@ -1,0 +1,55 @@
+fault: 8-ts-adapter-skips-door in packages/media-gen/src/google-common.ts
+command: cd packages/media-gen && npx vitest run tests/no-arabic-gemini.test.ts
+planted run exit 1 (must be non-zero)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+ ❯ tests/no-arabic-gemini.test.ts (8 tests | 1 failed) 13ms
+   ❯ the Gemini door (twin of tools/lib/gemini-door.mjs) (5)
+     × a refusal in createInteraction is thrown, not a charge 5ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  05:45:06
+   Duration  411ms (transform 75%, import 20%, tests 4%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/no-arabic-gemini.test.ts > the Gemini door (twin of tools/lib/gemini-door.mjs) > a refusal in createInteraction is thrown, not a charge
+AssertionError: promise resolved "{ ok: false, …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "chargeUnknown": true,
++   "code": "render-refused",
++   "message": "google: the call went out and no answer came; whether money was taken is not known",
++   "ok": false,
+  }
+
+ ❯ tests/no-arabic-gemini.test.ts:90:54
+     88|   it("a refusal in createInteraction is thrown, not a charge", async (…
+     89|     const c: any = { http: bad, key: "k", relay: "https://r" };
+     90|     await expect(createInteraction(c, { input: AR }))
+       |                                                      ^
+     91|       .rejects.toThrow(/gemini door/);
+     92|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+--- restored run exit 0 (must be 0)
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/media-gen
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:45:07
+   Duration  172ms (import 53%, transform 36%, tests 8%, worker 3%)
+
+

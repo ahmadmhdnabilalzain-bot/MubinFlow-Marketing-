@@ -1,0 +1,63 @@
+fault: 11-fal-answer-drifts in tools/fixtures/fal-scribe-v2-example.json
+command: node --test tools/fal-scribe.test.mjs
+planted run exit 1 (must be non-zero)
+k 6 - one submit, a poll to COMPLETED, one read
+  ---
+  duration_ms: 13.553203
+  type: 'test'
+  location: '/home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: 'fal scribe output: output.language_code is number, not string'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    scribeOutput (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:84:25)
+    scribeRun (file:///home/user/MubinFlow-Marketing-/tools/lib/fal-scribe.mjs:118:10)
+    async TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/fal-scribe.test.mjs:93:15)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a refusal or a timeout is an error, never a quiet null
+ok 7 - a refusal or a timeout is an error, never a quiet null
+  ---
+  duration_ms: 1.491432
+  type: 'test'
+  ...
+# Subtest: the recorded Arabic answer passes and reads as Arabic
+ok 8 - the recorded Arabic answer passes and reads as Arabic
+  ---
+  duration_ms: 0.438337
+  type: 'test'
+  ...
+# Subtest: voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
+ok 9 - voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
+  ---
+  duration_ms: 179.528236
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.038074
+
+--- restored run exit 0 (must be 0)
+Arabic words are kept
+ok 9 - voiceOf: no sound gives null and sends nothing; a film with sound goes to fal, metered, and Arabic words are kept
+  ---
+  duration_ms: 186.039906
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 252.363851
+

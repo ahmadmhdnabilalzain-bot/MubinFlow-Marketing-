@@ -567,15 +567,28 @@ test('4ml: speech-to-text is priced by the second of audio', async () => {
   assert.equal(Math.round(a.micros), Math.round(rate * 10));
 });
 
-test('4ou: speech-to-text is off by default (the key may not use it)',
+test('4ou: speech-to-text is on by default, through fal, off when asked',
   async () => {
-    const f = await voiceFilm('voice-off.mp4');
+    const f = await voiceFilm('voice-on.mp4');
     let called = 0;
-    const r = await describeVideo(f, { usage: {}, date: 'd',
-      root: path.join(tmp, 'store-voice-off'),
-      askFn: async () => ({ answer: soundAnswer(), model: 'm' }),
-      voiceAsk: async () => { called++; return null; } });
-    assert.ok(r.note);
-    assert.equal(called, 0);
-    assert.equal(r.note.voiceLanguage, undefined);
+    const ask = async () => {
+      called++;
+      return { words: [{ type: 'word', text: 'hello', start: 0, end: 1 }],
+        language_code: 'eng', language_probability: 0.99 };
+    };
+    const base = { usage: {}, date: 'd', askFn: async () => ({
+      answer: soundAnswer(), model: 'm' }), voiceAsk: ask };
+    const on = await describeVideo(f, { ...base,
+      root: path.join(tmp, 'store-voice-on') });
+    assert.ok(on.note);
+    assert.equal(called, 1);
+    assert.equal(on.note.voiceLanguage, 'eng');
+    const off = await describeVideo(f, { ...base, withVoice: false,
+      root: path.join(tmp, 'store-voice-off') });
+    assert.equal(called, 1);
+    assert.equal(off.note.voiceLanguage, undefined);
+    // the direct ElevenLabs call is gone: the key lacks the permission
+    const src = fs.readFileSync('tools/lib/motion-voice.mjs', 'utf8');
+    assert.doesNotMatch(src, /api\.elevenlabs\.io|xi-api-key/);
+    assert.match(src, /scribeRun/);
   });

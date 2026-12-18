@@ -17,6 +17,7 @@ import {
 import {
   isArabicCode, NO_ARABIC_TRANSCRIBER, refuseArabic,
 } from "./arabic-guard";
+import { assertDoor, geminiHttp } from "./gemini-door";
 import { GOOGLE_BASE } from "./google-common";
 import { priceOf } from "./prices";
 import {
@@ -83,17 +84,19 @@ export async function geminiTranscribe(c: SttContext, audio: SttAudio,
     "gemini takes 20 MB a request inline: the audio is too large");
   const base = `${GOOGLE_BASE}/models/${encodeURIComponent(model)}`
     + ":generateContent";
+  const req = { method: "POST" as const,
+    url: c.relay === undefined ? base : viaRelay(c.relay, base),
+    headers: { "content-type": "application/json",
+      ...(c.relay === undefined ? { "x-goog-api-key": c.key } : {}) },
+    body: JSON.stringify({ contents: [{ role: "user", parts: [
+      { text: geminiPrompt(o) },
+      { inline_data: { mime_type: audio.mime, data } }] }],
+    generationConfig: { responseMimeType: "application/json",
+      responseSchema: SCHEMA, temperature: 0 } }) };
+  assertDoor(req);
   let res;
   try {
-    res = await c.http({ method: "POST",
-      url: c.relay === undefined ? base : viaRelay(c.relay, base),
-      headers: { "content-type": "application/json",
-        ...(c.relay === undefined ? { "x-goog-api-key": c.key } : {}) },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [
-        { text: geminiPrompt(o) },
-        { inline_data: { mime_type: audio.mime, data } }] }],
-      generationConfig: { responseMimeType: "application/json",
-        responseSchema: SCHEMA, temperature: 0 } }) });
+    res = await geminiHttp(c, req);
   } catch {
     return unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");

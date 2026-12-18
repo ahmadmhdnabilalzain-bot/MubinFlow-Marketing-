@@ -1040,7 +1040,7 @@
    "evidence": [
     "tools/rules-u04.test.mjs: 4bd tests",
     "docs/plan/phases.md",
-    "packages/media-gen/tests/higgsfield.test.ts: pictures and films",
+    "packages/media-gen/tests/fal.test.ts: pictures and films",
     "packages/marketing/tests/marketing/services/mk-first-shot.test.ts"
    ],
    "fix": []

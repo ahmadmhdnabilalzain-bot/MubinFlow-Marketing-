@@ -4,7 +4,7 @@
 // (CB44, swaps kept). Nothing here calls a provider.
 import type { ShotNeedIn, SwapRecord } from "./catalogue-switch";
 import type { ShotIn } from "./film-plan";
-import { chooseShotModels } from "./hf-routing";
+import { chooseShotModels } from "./video-routing";
 import type { FilmLintOptions } from "./lint-film-rules";
 import { lintFilm } from "./lint-film";
 import { lockGate } from "./lock-gate";

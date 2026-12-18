@@ -2,10 +2,9 @@
 
 Verified: 2026-12-15
 
-Site pictures go first to GPT Image 2.6 (people on Nano Banana 3), as
-[Art ordering](art-ordering.md) says. The Z-Image model of this page
-is the fallback, used only when the first adapter is not connected
-and the plan lists it.
+Site pictures are made by Nano Banana 3 only, as
+[Art ordering](art-ordering.md) says. There is no other picture model
+and no fallback.
 
 When you need a real photograph-grade picture or a real 3D render for
 a page, read "Choose the tool", then the section of the tool you
@@ -51,10 +50,8 @@ The real path, step by step:
 2. A signed generation plan exists for your piece. Today the
    generation specialist writes and signs it, and it lists each site
    picture as an asset of kind `picture` with the setting
-   `need: site-imagery` (that setting sends it to GPT Image 2.6; with
-   people, `need: people` sends it to Nano Banana 3; the studio model
-   is only the fallback, and the plan must list its model for the
-   fallback to be allowed). You do not write the plan yourself.
+   `need: site-imagery` (that setting sends it to Nano Banana 3, and so
+   does `need: people`). You do not write the plan yourself.
 3. Inside your landing page build task, call `media_make` with
    `act: make` for an asset of that plan, for your own piece only. You
    never judge: the quality reviewer judges each attempt.
@@ -66,14 +63,9 @@ The real path, step by step:
 If the plan has no site picture you need, ask for the plan to be
 amended; do not ask the tool for something the plan does not name.
 
-Draft at 1024 px. The worker rounds sizes to multiples of 16 and
-makes pictures from 256 to 2048 px a side [S39655].
+Draft at 1024 px.
 
-The fallback model is Z-Image-Turbo (apache-2.0): bf16, 9 steps, guidance 0.
-Guidance 0 means a negative prompt does nothing, so say what you want
-and leave out what you do not [S39655].
-
-### Prompt rules for GPT Image 2.6 site pictures
+### Prompt rules for Nano Banana 3 site pictures
 
 - Write plain sentences, English: subject, material, light, lens,
   setting, colour, mood. No keyword lists, no quality tags.
@@ -88,32 +80,6 @@ and leave out what you do not [S39655].
 - Judge the result at full size against the reference you were given.
   This section sets no price and no limit: the plan's money and
   attempts are the host's.
-
-### Prompt rules for the fallback, Z-Image, photoreal pictures
-
-- Write plain sentences, English, 60 to 150 words: subject, material,
-  light, lens, setting, colour, mood, in that order.
-- Say the object's real material: brushed aluminium, matte ceramic,
-  cold-pressed glass, linen. Say what it rests on.
-- Say the light as a photographer would: one large soft window from
-  the left, a low warm rim from behind, 5600 K, a long soft shadow.
-- Say the lens and the distance: 85 mm, shallow depth of field, eye
-  level, a tight crop with room for the headline on the right.
-- Say the palette in two or three colours that already live in the
-  client's brand.
-- No quality tags ("masterpiece", "8k"): they add nothing. No words,
-  numbers, logos or signs in the picture: the model can draw letters
-  [S39655], but copy lives in HTML, where it stays live, correct and
-  translatable.
-- UAE only: nothing that places the picture in another country, no
-  other country's landmarks, signage or dress code. People, if the
-  brief needs any, are anonymous and modestly dressed. No real
-  person's likeness.
-- Reuse the seed when you refine one picture; change it for a new
-  take.
-- Judge the result at full size against the reference you were given.
-  Plastic skin, melted hands, warped edges, a floating object and a
-  grey cast are refusals, not "good enough".
 
 ## Blender with `media_render`
 
@@ -163,9 +129,8 @@ recipes say.
 
 ## Licence notes
 
-- Z-Image-Turbo output is apache-2.0 [S39655]. The provenance record
-  of each picture carries the licence and the seed. Keep both with
-  the file.
+- The provenance record of each picture carries the model and the
+  seed. Keep both with the file.
 - Blender 5.3.1 is the renderer [S39656]. Blender is GPL software;
   whether that covers images it renders is not verified here
   [unverified]. Check with the lead before a client delivery.

@@ -7,8 +7,7 @@ import {
 import { outputFor } from "../src";
 import { readFileSync } from "node:fs";
 import {
-  GOOGLE_CURRENT_PRICES, lineCap, MAX_LINE_FACTOR, NB3_IMAGE_TOKENS,
-  priceOf,
+  FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, MAX_LINE_FACTOR, priceOf,
 } from "@payroll/marketing-media-gen";
 import { costAcross } from "../src/sheet";
 import { PICTURE_MODEL } from "../src/lines";
@@ -23,9 +22,9 @@ describe("shots", () => {
       ["hero", "people", "plate", "product", "people", "hero"]);
     expect(s[0]).toMatchObject({ size: "close-up", angle: "low",
       lens: "lens-85", move: "push-in", seconds: 5,
-      mode: "image-to-video", model: "Seedance 2.5" });
-    expect(s[2]!.model).toBe("Seedance 2.5");
-    expect(s[1]!.route.route).toBe("higgsfield");
+      mode: "image-to-video", model: "Happy Wan" });
+    expect(s[2]!.model).toBe("Happy Wan");
+    expect(s[1]!.route.route).toBe("fal");
   });
   it("classes pictures", () => {
     expect(classOf("a mother and baby")).toBe("people");
@@ -106,12 +105,19 @@ describe("the sheet shows cost, never a price (4ml)", () => {
     expect(m).not.toHaveProperty("priceAed");
     expect(renderSheet(m)).not.toMatch(/price/i);
   });
-  it("shows a floor", () => {
+  it("shows no floor now every film rate is stated (4pa)", () => {
     const p = costPiece(REEL, SET);
-    expect(p.floor).toBe(true);
-    expect(costText(p.costAedMicros, p.floor)).toMatch(/^from AED /);
-    const m = costMonth([REEL, CAROUSEL], SET);
-    expect(m.floor).toBe(true);
+    expect(p.floor).toBe(false);
+    expect(costMonth([REEL, CAROUSEL], SET).floor).toBe(false);
+  });
+  it("still shows a floor when a line carries one", () => {
+    const p = costPiece(REEL, SET);
+    expect(costText(p.costAedMicros, true)).toMatch(/^from AED /);
+    const base = costMonth([REEL, CAROUSEL], SET);
+    const lines = base.pieces[0]!.lines.map((l, i) =>
+      i === 0 ? { ...l, floor: true } : l);
+    const m = { ...base, floor: true, pieces: [{ ...base.pieces[0]!,
+      lines, floor: true }, ...base.pieces.slice(1)] };
     expect(renderSheet(m)).toContain("(floor)");
     expect(renderSheet(m)).toContain("cost from AED");
   });
@@ -125,7 +131,7 @@ describe("the sheet shows cost, never a price (4ml)", () => {
 describe("network size", () => {
   const yt = { ...SET, network: "youtube.long-film" };
   const fourK = (set: typeof SET & { clientAsked4k?: boolean }) =>
-    costPiece(REEL, set).lines.some((l) => l.key.startsWith("video4k"));
+    costPiece(REEL, set).width >= 3840;
   it("costs a Reel at 1080x1920 and picks 1080-capable routes", () => {
     const p = costPiece(REEL, SET);
     expect([p.width, p.height]).toEqual([1080, 1920]);
@@ -146,10 +152,11 @@ describe("network size", () => {
       { width: 1920, height: 1080, fourK: false });
     expect(fourK(yt)).toBe(false);
   });
-  it("4K only on YouTube with the client's flag", () => {
-    expect(fourK({ ...yt, clientAsked4k: true })).toBe(true);
-    expect(costPiece(REEL, { ...yt, clientAsked4k: true }).width)
-      .toBe(3840);
+  it("4K only on YouTube with the client's flag, and no allowed model "
+    + "makes it: a reel at 4K is refused, not costed", () => {
+    expect(outputFor("youtube.long-film", true).fourK).toBe(true);
+    expect(() => costPiece(REEL, { ...yt, clientAsked4k: true }))
+      .toThrow(/4K film is not made/);
     expect(fourK({ ...SET, clientAsked4k: true })).toBe(false);
     expect(fourK({ ...SET, network: "instagram.feed-image",
       clientAsked4k: true })).toBe(false);
@@ -205,8 +212,8 @@ describe("a line carries at most one over 0.9 (4de)", () => {
     }
   });
   it("a picture line is at most its unit cost over 0.9", () => {
-    const one = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
-      NB3_IMAGE_TOKENS["4K"]);
+    const one = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
+      FAL_IMAGE_TOKENS["4K"]!);
     const l = pieceLines(CAROUSEL, { ...SET, rate: 0.5 })[0]!;
     expect(l.aedMicros).toBeLessThanOrEqual(
       Math.ceil(l.qty * one / 0.9 * 3.6725) + l.qty);
@@ -233,7 +240,8 @@ describe("one generation a piece, on every platform (4df)", () => {
   });
 });
 
-describe("the two packages are org data, costed dearest (4hi)", () => {
+describe("the two packages are org data, costed on the dearer model "
+  + "(4hi, 4pa)", () => {
   it("holds package 1 and 2 as data, four weeks a month", () => {
     const pk = (id: string) => packages.packages
       .find((p: { id: string }) => p.id === id);
@@ -259,19 +267,23 @@ describe("the two packages are org data, costed dearest (4hi)", () => {
     }
     expect(planShots(REEL).map((s) => s.cls)).toContain("plate");
   });
-  it("costs footage at USD 1 a second, never below it", () => {
+  it("costs footage at USD 0.20 a second, the dearer of the two "
+    + "models at 1080p, never below it", () => {
     expect(COSTING_MICROS_PER_S).toBe(
       packages.costBasis.footage.usdPerSecond * 1e6);
+    const muse = priceOf(FAL_PRICES, "muse-video-2:second", 1);
+    expect(COSTING_MICROS_PER_S).toBeGreaterThan(muse);
+    expect(packages.costBasis.footage.size).toBe("1080p");
     for (const l of pieceLines(REEL, SET)
       .filter((x) => x.key.startsWith("video"))) {
       expect(l.aedMicros).toBeGreaterThanOrEqual(
         toAed(Math.ceil(COSTING_MICROS_PER_S * l.qty)));
     }
   });
-  it("costs pictures on Nano Banana 3 at 4K, USD 0.113", () => {
+  it("costs pictures on Nano Banana 3 at 4K, USD 0.133", () => {
     expect(PICTURE_MODEL).toBe(packages.costBasis.picture.model);
-    const usd = priceOf(GOOGLE_CURRENT_PRICES, "nano-banana-3:out-image",
-      NB3_IMAGE_TOKENS["4K"]) / 1e6;
+    const usd = priceOf(FAL_PRICES, "google/nano-banana-3:out-image",
+      FAL_IMAGE_TOKENS["4K"]!) / 1e6;
     expect(usd.toFixed(3)).toBe(String(packages.costBasis.picture.usd));
   });
   it("a cinematic reel is nine shots of five seconds", () => {

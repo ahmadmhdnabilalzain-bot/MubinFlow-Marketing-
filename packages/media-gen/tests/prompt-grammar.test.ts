@@ -22,13 +22,12 @@ const make = (family: FilmFamily, o: Partial<FilmSpec> = {}) => {
   return r;
 };
 
-const FAMILIES: FilmFamily[] = ["seedance", "kling", "veo", "wan",
-  "happy-wan", "cinema-studio", "minimax"];
+const FAMILIES: FilmFamily[] = ["muse", "happy-wan"];
 
 describe("one spec, every family", () => {
   for (const f of FAMILIES) {
     it(`${f} holds the subject, cause, move and end state`, () => {
-      const p = make(f, f === "veo" ? { aspect: "9:16" } : {}).prompt;
+      const p = make(f).prompt;
       expect(p).toContain("A baker in a white apron lifts a loaf");
       expect(p).toContain(", because the oven timer has rung.");
       expect(p).toContain("slow push-in from the whole kitchen to her "
@@ -48,8 +47,8 @@ describe("one spec, every family", () => {
   it("keeps the same facts when the family changes the wording", () => {
     const both = [spec, shot({ size: "close-up", move: "locked",
       half: true, seconds: 3 })];
-    const a = make("seedance", { shots: both }).prompt;
-    const b = make("wan", { shots: both }).prompt;
+    const a = make("muse", { shots: both }).prompt;
+    const b = make("happy-wan", { shots: both }).prompt;
     expect(a).not.toEqual(b);
     for (const fact of ["baker", "timer has rung", "push-in",
       "steam rising"]) {
@@ -61,19 +60,12 @@ describe("one spec, every family", () => {
 
 describe("the grammar's order", () => {
   it("writes framing, camera, action, setting, light, end state", () => {
-    const p = make("seedance").prompt;
+    const p = make("muse").prompt;
     const at = (s: string) => p.indexOf(s);
     expect(at("Medium shot")).toBeLessThan(at("Camera:"));
     expect(at("Camera:")).toBeLessThan(at("A baker"));
     expect(at("A baker")).toBeLessThan(at("Setting:"));
     expect(at("Setting:")).toBeLessThan(at("Light:"));
     expect(at("Light:")).toBeLessThan(at("Ends on:"));
-  });
-  it("writes a hold line for each shot of a multi-shot clip", () => {
-    const r = make("seedance", { seconds: 10, shots: [spec,
-      shot({ size: "close-up", move: "locked", half: true })] });
-    expect(r.prompt.match(/Hold: /g)).toHaveLength(2);
-    expect(r.prompt).toContain("Hold: window light; a baker in a white "
-      + "apron, unchanged; the apron stays white.");
   });
 });

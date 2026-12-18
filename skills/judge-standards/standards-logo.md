@@ -100,14 +100,8 @@ References it is judged beside: looka.com, brandmark.io, brandcrowd.com,
 
 ## Reference sites
 
-7 references are judged beside a logo. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- looka.com
-- brandmark.io
-- brandcrowd.com
-- skyne.com
-- marrow.red
-- vowels.ae
-- aimstyle.com
+7 references are judged beside a logo, in 2 sectors (consultancy, software).
+Read only your job's sector in the [reference notes](reference-notes.md), and
+for video the owner films; every reference there is studied, never a favourite
+few.
 

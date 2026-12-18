@@ -11,7 +11,9 @@
   "Each entry is studied on 15 aspects (LEDGER 4nu).",
   "Each entry carries `sectors` (LEDGER 4oq, 4pg): one or more",
   "sector ids of org/floor-guidelines.json, never empty and never",
-  "`general`. Look up with tools/lib/reference-index.mjs."
+  "`general`. Look up with tools/lib/reference-index.mjs.",
+  "An entry marked `retired` has no sector-specific case filed;",
+  "it is skipped by every lookup (LEDGER 4pg)."
  ],
  "entries": [
   {
@@ -2369,7 +2371,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "health"
    ],
    "date": "2026-12-17",
    "url": "https://feedbird.com/",
@@ -2680,9 +2682,7 @@
    "id": "mixbloom",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.mixbloom.com/",
    "pictures": [
@@ -3002,9 +3002,7 @@
    "source": "social",
    "pictureSource": "owner",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.lyfemarketing.com",
    "pictures": [
@@ -3268,9 +3266,7 @@
    "id": "99dollarsocial",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.99dollarsocial.com/",
    "pictures": [
@@ -3584,9 +3580,7 @@
    "id": "superside",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.superside.com/",
    "pictures": [
@@ -3902,7 +3896,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "food-drink"
    ],
    "date": "2026-12-17",
    "url": "https://vaynermedia.com/",
@@ -4190,7 +4184,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "health"
    ],
    "date": "2026-12-17",
    "url": "https://wearesocial.com/us/",
@@ -4512,7 +4506,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "consumer"
    ],
    "date": "2026-12-17",
    "url": "https://www.jellyfish.com/en-gb/",
@@ -4841,9 +4835,7 @@
    "id": "monks",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.monks.com/",
    "pictures": [
@@ -5153,9 +5145,7 @@
    "id": "whalar",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.whalar.com/",
    "pictures": [
@@ -5474,7 +5464,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "finance"
    ],
    "date": "2026-12-17",
    "url": "https://www.viralnation.com/",
@@ -5816,7 +5806,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "consumer"
    ],
    "date": "2026-12-17",
    "url": "https://www.ignitesocialmedia.com/",
@@ -6127,9 +6117,7 @@
    "id": "ogilvy",
    "source": "social",
    "category": "social",
-   "sectors": [
-    "consultancy"
-   ],
+   "retired": "no sector",
    "date": "2026-12-17",
    "url": "https://www.ogilvy.com/",
    "pictures": [
@@ -6442,7 +6430,7 @@
    "source": "social",
    "category": "social",
    "sectors": [
-    "consultancy"
+    "food-drink"
    ],
    "date": "2026-12-17",
    "url": "https://www.edelman.com/",

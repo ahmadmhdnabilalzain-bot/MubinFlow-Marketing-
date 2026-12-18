@@ -10,23 +10,16 @@ import {
   type FilmSpec, type Issue, type Shot,
 } from "./prompt-types";
 
-/** Modes each family is built for (catalogue, 2026-12-10). */
+/** Modes each family is built for (connector models_get, 2026-12-18). */
 export const MODES: Record<FilmFamily, FilmMode[]> = {
-  seedance: ["text", "image", "frames", "references", "edit", "extend"],
-  kling: ["text", "image", "references", "edit"],
-  veo: ["text", "image"],
-  wan: ["text", "image", "references"],
-  "happy-wan": ["text", "image", "references", "edit", "extend"],
-  "cinema-studio": ["text", "references", "edit", "extend"],
-  "minimax": ["text", "image", "frames", "references"],
+  "muse": ["text", "references", "edit", "extend"],
+  "happy-wan": ["text", "image", "frames", "references", "edit",
+    "extend"],
 };
 
-/** Families that take several shots in one clip (maker guides and
- * the samples' shot lists). The rest take one shot per clip. Kling
- * 3.0 and Wan document it; no multi-shot form is documented for
- * MiniMax H3 (read 2026-12-11). */
-export const MULTI_SHOT = new Set<FilmFamily>(["seedance",
-  "happy-wan", "cinema-studio", "kling", "wan"]);
+/** Families that take several shots in one clip: both models of 4pa
+ * are for multi-shot narratives (LEDGER 4pb). */
+export const MULTI_SHOT = new Set<FilmFamily>(["muse", "happy-wan"]);
 
 export type Canon = {
   size: string; angle?: string | undefined; move: string;

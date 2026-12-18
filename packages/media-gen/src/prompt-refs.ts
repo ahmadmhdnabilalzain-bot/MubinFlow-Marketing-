@@ -5,9 +5,8 @@
 // characters". checkRefs refuses what a mode or a family cannot take:
 // the roles a mode allows, counts over the family's limits, an empty
 // or repeated tag, a role with no word on what to take, and, for
-// MiniMax, frames mixed with subject references (the maker file
-// makers-video-kling-minimax.md: image to video and reference to
-// video cannot be mixed in one request).
+// Happy Wan, frames mixed with references (not allowed in one
+// request).
 import { LIMITS } from "./prompt-limits";
 import {
   issue, type Family, type FilmMode, type Issue, type Ref, type RefRole,
@@ -51,12 +50,13 @@ const NEEDS: Record<FilmMode, (r: Ref[]) => string | undefined> = {
 
 const FRAMES = new Set<RefRole>(["first-frame", "last-frame"]);
 
-/** MiniMax H3 refuses frames and subject references in one request. */
+/** Happy Wan refuses frames and references in one request (the
+ * connector's description, read 2026-12-18). */
 function mixed(f: Family, refs: Ref[], r: Issue[]): void {
-  if (f !== "minimax") return;
+  if (f !== "happy-wan") return;
   const frames = refs.filter((x) => FRAMES.has(x.role)).length;
   if (frames > 0 && frames < refs.length) r.push(issue("refs-mix",
-    "minimax cannot mix a first or last frame with subject "
+    "happy-wan cannot mix a first or last frame with subject "
     + "references in one request: make a frames clip or a references "
     + "clip, not both"));
 }
