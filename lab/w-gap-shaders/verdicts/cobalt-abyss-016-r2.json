@@ -1,0 +1,101 @@
+{
+ "effect": "cobalt-abyss-016",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "astral-abyss",
+  "url": "https://horizonx.so/shaders/astral-abyss"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2236948,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 8,
+ "oursOverall": 3.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.25,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 9
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Soft vertical aurora-like streaks under a uniform layer of harsh",
+   "single-pixel white noise. The noise flattens the depth and looks like",
+   "static, not stars, and the blurred bands have no focal point or",
+   "structure. The three stills look the same, so no purposeful motion is",
+   "visible."
+  ],
+  "rival": [
+   "Fine, layered flow-field filaments form a strong V-shaped valley",
+   "around a tiny lit figure, giving real scale, depth and a clear focal",
+   "point; the monochrome palette is controlled, with good tonal range",
+   "from glowing white to deep black. Across the stills the strands shift",
+   "only slightly, so the motion reads as a slow drift that is smooth but",
+   "not very rich."
+  ],
+  "verdict": [
+   "A is clearly better: it has a deliberate composition, finely rendered",
+   "detail, depth and a memorable sense of scale, while B is a generic",
+   "streak-and-noise backdrop with a weak finish and no visible motion."
+  ]
+ },
+ "at": "2026-12-18T01:24:18.452Z",
+ "url": "https://horizonx.so/shaders/astral-abyss",
+ "look": "cobalt-abyss-016"
+}

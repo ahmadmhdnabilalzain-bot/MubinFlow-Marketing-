@@ -2,6 +2,7 @@
 // rule fails when it is broken: a missing pack, stale guidelines, no
 // evidence, a held picture the clone lacks, a picture whose hash
 // differs, an empty references folder. Never a skip.
+import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

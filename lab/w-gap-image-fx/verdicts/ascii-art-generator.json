@@ -1,0 +1,81 @@
+{
+ "slug": "ascii-art-generator",
+ "rounds": [
+  {
+   "effect": "ascii-art-generator",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ascii-art-generator",
+    "url": "https://horizonx.so/textures/ascii-art-generator"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1664572,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A complete bust in pale grey glyphs on a deep navy-black field,",
+     "sitting well in the frame with dark space around it. The horizontal",
+     "streaks on the left add depth and some texture. The two stills look",
+     "the same, so no motion shows."
+    ],
+    "rival": [
+     "A tight crop of the face in a flat grey glyph halftone. The features",
+     "read clearly, but the low contrast and murky mid-tones flatten it, and",
+     "the crop cuts the brow and chin off awkwardly. The stills look the",
+     "same, so no motion shows."
+    ],
+    "verdict": [
+     "A is better because the whole bust, the deliberate use of negative",
+     "space and the streak detail give it more depth and intent than B's",
+     "flat, cramped crop of the face, though neither shows any motion",
+     "between its stills."
+    ]
+   },
+   "at": "2026-12-18T01:38:12.278Z",
+   "source": "bust",
+   "oursSha": [
+    "1e531407b55a33a3eeaec0e6b0c255d4a08334cc2539981c42408ec9b09a8b75",
+    "1e531407b55a33a3eeaec0e6b0c255d4a08334cc2539981c42408ec9b09a8b75"
+   ],
+   "theirsSha": [
+    "c460081dedaf81cc178a98019120548e6863d7cf4d20329394926571bb8f2ecd",
+    "3a735fc3f185a286b2c17bdb1de5e8ecb3ac9da76749708c685556e5d952054e"
+   ],
+   "family": null
+  }
+ ]
+}

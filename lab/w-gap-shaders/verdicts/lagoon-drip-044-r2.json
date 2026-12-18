@@ -1,0 +1,68 @@
+{
+ "effect": "lagoon-drip-044",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "cobalt-mint-veil",
+  "url": "https://horizonx.so/shaders/cobalt-mint-veil"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2231982,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 1,
+ "oursOverall": 6.5,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "The palette runs from mint-white through cyan and cobalt into",
+   "near-black navy, and the blend is clean. Fine grain hides any banding",
+   "and the soft finish is good. The motion is a slow sideways drift of",
+   "the light shafts that stays smooth but changes little. The repeating",
+   "curtain of rays is pleasant, though it is a familiar aurora-style",
+   "gradient."
+  ],
+  "rival": [
+   "The effect never renders. All three stills show a black canvas with a",
+   "loading spinner beside a settings panel, so there is no palette,",
+   "render or motion to judge, only an unloaded editor."
+  ],
+  "verdict": [
+   "B is clearly better because it is a working, well-graded animated",
+   "gradient, while A shows only a loading spinner and never displays the",
+   "effect."
+  ]
+ },
+ "at": "2026-12-18T01:25:30.457Z",
+ "url": "https://horizonx.so/shaders/cobalt-mint-veil",
+ "look": "lagoon-drip-044"
+}

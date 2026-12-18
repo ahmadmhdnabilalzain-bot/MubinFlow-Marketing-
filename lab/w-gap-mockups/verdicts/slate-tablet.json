@@ -1,0 +1,71 @@
+{
+ "mockup": "slate-tablet",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "slate-tablet-mockup",
+  "url": "https://horizonx.so/mockups/slate-tablet-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2039262,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 3,
+ "oursOverall": 5,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 4
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A clean, believable render of a tilted slate slab: the soft contact",
+   "shadow and thin edge bevel hold up, and the grey-on-warm-stone palette",
+   "is calm but flat. The object has no surface, detail or story, so it",
+   "reads as a placeholder rather than a product."
+  ],
+  "rival": [
+   "A cool white and blue dashboard on a grey ground is coherent but",
+   "washed out. The tablet floats with no contact shadow and sits",
+   "off-balance in the upper half with a large empty lower area. The",
+   "screen is blurred and low-resolution, and the thick, uneven black",
+   "bezel makes the object look pasted on rather than rendered."
+  ],
+  "verdict": [
+   "A is better: it is a simple object but convincingly lit and grounded,",
+   "while B shows more content but fails on realism, sharpness and",
+   "composition."
+  ]
+ },
+ "at": "2026-12-18T01:30:49.600Z"
+}

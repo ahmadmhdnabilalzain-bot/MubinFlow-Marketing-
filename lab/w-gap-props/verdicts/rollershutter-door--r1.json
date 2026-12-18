@@ -1,0 +1,84 @@
+{
+ "prop": "rollershutter-door",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1621726,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 3,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 5.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 4
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole door is in frame and the frame-box-curtain shape reads as a",
+   "roller shutter. But the curtain texture is badly tiled into streaks",
+   "and blobs, the head box has smudged decals, and the flat, shadowless",
+   "shading makes it look like an early-2000s asset."
+  ],
+  "rival": [
+   "The grey concrete finish and fine slat lines are believable, and the",
+   "soft shadows help. But there are two units where one is expected, both",
+   "are cut off at the bottom, and an interface popup covers the right",
+   "edge of the frame."
+  ],
+  "verdict": [
+   "A is the better model because its material and surfaces are believable",
+   "and B's texturing is broken, but neither is presentable: A needs to be",
+   "reframed with one uncropped unit, and B needs to be retextured."
+  ]
+ },
+ "at": "2026-12-18T01:36:13.666Z"
+}

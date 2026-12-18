@@ -1,0 +1,92 @@
+{
+ "effect": "dusk-shafts-003",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "aether-sapphire-sky",
+  "url": "https://horizonx.so/shaders/aether-sapphire-sky"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22821819999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 4,
+ "oursOverall": 6.75,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "The deep indigo ground with violet-to-coral light rays has strong",
+   "contrast and a warm glow. The fan from the top gives a clear, balanced",
+   "structure, and fine grain keeps the falloff free of banding. The rays",
+   "sway and shift brightness smoothly, but light-ray shaders like this",
+   "are a familiar effect."
+  ],
+  "rival": [
+   "The blue, cyan and white fluid gradient is pleasant, but the large",
+   "blown-out white centre washes it flat and leaves no clear focal point.",
+   "The render looks soft and slightly muddy, and the motion is only a",
+   "gentle drift with one blob forming, close to a stock mesh-gradient",
+   "background."
+  ],
+  "verdict": [
+   "B is the better piece because its palette has more contrast, its rays",
+   "give the frame structure, and its render is cleaner, while A reads as",
+   "a generic washed-out gradient with weaker finish and less motion."
+  ]
+ },
+ "at": "2026-12-18T01:21:29.757Z",
+ "url": "https://horizonx.so/shaders/aether-sapphire-sky",
+ "look": "dusk-shafts-003",
+ "covers": [
+  "https://horizonx.so/shaders/aether-sapphire-sky",
+  "https://horizonx.so/shaders/azure-peach-rise",
+  "https://horizonx.so/shaders/coral-flame-rise",
+  "https://horizonx.so/shaders/crimson-velvet-aurora",
+  "https://horizonx.so/shaders/crimson-volumetric-aurora",
+  "https://horizonx.so/shaders/crimsoncorona-solar-silk",
+  "https://horizonx.so/shaders/cyan-barcode-curtain",
+  "https://horizonx.so/shaders/deep-sapphire-glow",
+  "https://horizonx.so/shaders/golden-deep-horizon",
+  "https://horizonx.so/shaders/halcyon-fjord-silk",
+  "https://horizonx.so/shaders/lagoon-nebula-tide",
+  "https://horizonx.so/shaders/molten-gold-plume",
+  "https://horizonx.so/shaders/nocturne-tanzanite-plume",
+  "https://horizonx.so/shaders/pelagic-cyan-silk",
+  "https://horizonx.so/shaders/prism-cobalt-shafts",
+  "https://horizonx.so/shaders/prismatic-violet-silk",
+  "https://horizonx.so/shaders/scallop-cyan-veil",
+  "https://horizonx.so/shaders/solar-diagonal-beam",
+  "https://horizonx.so/shaders/solaris-violet-silk",
+  "https://horizonx.so/shaders/veridian-strait-opal",
+  "https://horizonx.so/shaders/volcanic-magma-silk"
+ ]
+}

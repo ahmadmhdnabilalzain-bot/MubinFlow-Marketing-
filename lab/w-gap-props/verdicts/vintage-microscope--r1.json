@@ -1,0 +1,88 @@
+{
+ "prop": "vintage-microscope",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1908764,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully in frame, but the gold tubes are wobbly and blotchy, the base",
+   "looks like noisy plastic, and the shading is crude. Two leaning",
+   "cylinders on a ring don't read as a microscope: there is no stage,",
+   "objective, focus knobs or arm."
+  ],
+  "rival": [
+   "Believable brass, black enamel and brushed-steel stage with convincing",
+   "wear; the silhouette clearly reads as a period microscope. But the",
+   "image crops the top and base and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is far better: its materials and detail are convincing and it reads",
+   "at once as a vintage microscope, though cropping and an overlay mean",
+   "it isn't whole, while B is a crude, unrecognisable approximation."
+  ]
+ },
+ "at": "2026-12-18T01:40:21.134Z"
+}

@@ -1,0 +1,87 @@
+{
+ "prop": "power-cell",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1970188,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully framed but crude: flat blotchy yellow texture, plain black end",
+   "caps and side blocks, a pale blue circle that looks pasted on, and",
+   "visible faceting with no believable material or wear."
+  ],
+  "rival": [
+   "Believable brushed and scuffed metal, chipped yellow paint, rivets,",
+   "connectors and handles make it read as a real power cell, but the",
+   "frame crops it at the bottom and a UI popup covers the right edge."
+  ],
+  "verdict": [
+   "B is far better in material, detail and realism, though it is cropped",
+   "and partly covered, while A shows the whole object but is a rough,",
+   "flat-shaded blockout."
+  ]
+ },
+ "at": "2026-12-18T01:35:20.543Z"
+}

@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.19518039999999998
+```json
+{"A": {"type": 6, "colour": 6, "layout": 6, "imagery": 6, "originality": 5, "reason": "The angular leaf fragments are crisp and have some movement, and the single green against near-black is restrained. The stacked geometric sans is tidy but generic, and the gap between the stem and the wordmark makes the vertical lockup feel tall and a little loose."},
+ "B": {"type": 6, "colour": 5, "layout": 6, "imagery": 5, "originality": 4, "reason": "The heavy all-caps grotesque is confident and sits well beside the mark in a balanced horizontal lockup. The pixel-grid canopy looks like clip art, the rounded brown trunk doesn't match the square leaves, and three greens plus brown is a looser palette."},
+ "verdict": "A is slightly better: its mark is more consistent in craft and its palette more disciplined, but neither goes far beyond a familiar tree mark."}
+```

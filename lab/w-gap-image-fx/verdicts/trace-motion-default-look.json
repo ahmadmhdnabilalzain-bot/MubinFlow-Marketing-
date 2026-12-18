@@ -1,0 +1,87 @@
+{
+ "slug": "trace-motion-default-look",
+ "rounds": [
+  {
+   "effect": "trace-motion-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "trace-motion-default-look",
+    "url": "https://horizonx.so/textures/trace-motion-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.16132280000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The skater is well placed against the diagonal ramp, and the mint glow",
+     "against rust clouds gives a clear two-tone palette. The edge-detect",
+     "filter, though, leaves a smeary, low-detail finish with halo and",
+     "oil-paint artefacts, and the two stills differ only by a slight",
+     "wobble."
+    ],
+    "rival": [
+     "The dotted rainbow outlines of repeated hands on black are a more",
+     "unusual idea. But the hands are cropped and crowded to one side, the",
+     "dot grid looks jagged, the colour shifts are arbitrary, and the two",
+     "stills look identical, so no motion is visible."
+    ],
+    "verdict": [
+     "A is slightly better: its composition is stronger and it shows at",
+     "least some movement, while B's more unusual dot-matrix idea is let",
+     "down by a cramped layout and no visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:41:00.983Z",
+   "source": "skater",
+   "oursSha": [
+    "b3e35664ca3f9e3f6b0efe51efb1e0c276aaf525f428a36da7b6dbeb992c02f7",
+    "20be3fc2faef1e55b189dc43612978f25221f9e6ed6016a64eeeedc58f8502a6"
+   ],
+   "theirsSha": [
+    "0f8f7df24b7cd022d043cfc278a25fc3183ea132d168cfaefad5f10b9712e48b",
+    "38e0495096c39b8dc92319990d1135c8222c78b017a451ceb19816ff62b9f71c"
+   ],
+   "family": null
+  }
+ ]
+}

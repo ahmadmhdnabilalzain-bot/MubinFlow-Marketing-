@@ -1,0 +1,101 @@
+{
+ "slug": "pixel-art-converter",
+ "rounds": [
+  {
+   "effect": "pixel-art-converter",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "pixel-art-converter",
+    "url": "https://horizonx.so/textures/pixel-art-converter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19776839999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "motion",
+     "ours": 1,
+     "floor": 4
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Rich amber, black and white with strong contrast in a well-centred,",
+     "symmetrical close-up, but the image is heavily pixelated with jagged,",
+     "blocky edges and the cyan whisker artefacts. The two stills are",
+     "identical, so no motion shows."
+    ],
+    "rival": [
+     "A woven, cross-stitch texture is a more distinctive treatment, but the",
+     "palette is muted and washed out, and the grid pattern muddies detail.",
+     "The motion is a hard vertical wipe onto a flat grey field, which reads",
+     "as a plain reveal rather than rich or purposeful movement."
+    ],
+    "verdict": [
+     "B is slightly better: its textile treatment and visible reveal show",
+     "more intent and originality, while A is a static, low-resolution pixel",
+     "image with no motion, even though its colour is stronger."
+    ]
+   },
+   "at": "2026-12-18T01:40:33.778Z",
+   "source": "tiger",
+   "oursSha": [
+    "321b9e30af39c84499507c1670c5ed66648567d9a2b7299ead8dcc585749cd9f",
+    "321b9e30af39c84499507c1670c5ed66648567d9a2b7299ead8dcc585749cd9f"
+   ],
+   "theirsSha": [
+    "20d6438bb3f2f591e0f8f6f0dd3469db99af9445917c5d74e64a1654d25803c1",
+    "cda53b282f7993aea6cc18ffd13c219c75bc89b524f11a4579527c4d06a0aa5e"
+   ],
+   "family": null
+  }
+ ]
+}

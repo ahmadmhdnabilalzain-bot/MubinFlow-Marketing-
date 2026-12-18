@@ -1,0 +1,65 @@
+{
+ "pair": "registry",
+ "rows": [
+  "https://horizonx.so/r",
+  "https://horizonx.so/r/registry.json",
+  "claim-121"
+ ],
+ "date": "2026-12-18T01:36:18.829Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "No indication of how to pass a picture atlas or change colours without the separate marketing_export_effect tool (referenced but not documented in this text)",
+    "No usage snippet showing how to embed the installed html file (e.g. iframe) or the react component's props/import",
+    "Notes list is only linked, not shown; no license information",
+    "Shown registry.json is truncated in the middle, so per-item file lists for the react components are not visible"
+   ],
+   "rivalLacks": [
+    "No list of the install target paths or where files land in the project",
+    "Component props and usage not documented beyond the 'state' prop mention (no import or example)",
+    "Page text is a stub: 'Files: 3', 'Dependencies: three' and a license line are attached only to the last item, which misleads",
+    "Peer dependencies like react and WebGL support not stated; install commands are prefixed with 'Install X:' inside the code block, which would break a copy-paste",
+    "No motion-reduced or fallback behaviour described",
+    "Only 5 components and they rely on an external editor URL for customisation"
+   ],
+   "reason": "A gives a full index of 19 effects plus 346 notes, with clean copy-pasteable install commands, a target-path explanation, weight classes, picture requirements and per-item docs. B is a smaller, accurate registry but its page text puts 'Install X:' labels inside the code blocks and misattributes the file and dependency summary, so it is less directly usable.",
+   "costUsd": 0.1528439,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No indication of how to pass a picture atlas or change colours without the separate marketing_export_effect tool (referenced but not documented in this text)\",\"No usage snippet showing how to embed the installed html file (e.g. iframe) or the react component's props/import\",\"Notes list is only linked, not shown; no license information\",\"Shown registry.json is truncated in the middle, so per-item file lists for the react components are not visible\"],\"missingInB\":[\"No list of the install target paths or where files land in the project\",\"Component props and usage not documented beyond the 'state' prop mention (no import or example)\",\"Page text is a stub: 'Files: 3', 'Dependencies: three' and a license line are attached only to the last item, which misleads\",\"Peer dependencies like react and WebGL support not stated; install commands are prefixed with 'Install X:' inside the code block, which would break a copy-paste\",\"No motion-reduced or fallback behaviour described\",\"Only 5 components and they rely on an external editor URL for customisation\"],\"reason\":\"A gives a full index of 19 effects plus 346 notes, with clean copy-pasteable install commands, a target-path explanation, weight classes, picture requirements and per-item docs. B is a smaller, accurate registry but its page text puts 'Install X:' labels inside the code blocks and misattributes the file and dependency summary, so it is less directly usable.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "No import or usage snippet showing how to embed the html or the react component",
+    "Note names are only available via a separate llms-catalog.txt, not listed in the page",
+    "No explicit props or controls listed for each effect (colors are baked in, requires re-export via a tool)",
+    "Install path for the optional react component is vague ('when the shader package offers it')",
+    "Registry JSON lists only the html file target, so the react component install is unclear"
+   ],
+   "rivalLacks": [
+    "No usage or import example or props documentation for components (only plasma-orb's state values are named)",
+    "Install command is prefixed with 'Install Plasma Orb:' inside the code block so it is not a clean copyable command",
+    "Page footer lists 'Files: 3', 'Dependencies: three', 'License: MIT' as if global, which conflicts with per-item data and is confusing",
+    "No target install paths in registry files, nor an explanation of where files land",
+    "No statement that no account or key is needed",
+    "Registry items lack $schema per item and a dependencies field on non-three items; pages repeat the registry content without a distinct overview"
+   ],
+   "reason": "B gives a clean copyable install command per item, explicit install targets, weight and picture requirements, a no-account/no-key statement, and docs on sizing, reduced motion and re-export for colour changes. A is accurate and lists license, files and dependencies per item, but its install lines are polluted with a label prefix, its footer summary is misleading, and it offers no usage guidance beyond sizing the parent.",
+   "costUsd": 0.15328390000000003,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"No usage or import example or props documentation for components (only plasma-orb's state values are named)\",\"Install command is prefixed with 'Install Plasma Orb:' inside the code block so it is not a clean copyable command\",\"Page footer lists 'Files: 3', 'Dependencies: three', 'License: MIT' as if global, which conflicts with per-item data and is confusing\",\"No target install paths in registry files, nor an explanation of where files land\",\"No statement that no account or key is needed\",\"Registry items lack $schema per item and a dependencies field on non-three items; pages repeat the registry content without a distinct overview\"],\"missingInB\":[\"No import or usage snippet showing how to embed the html or the react component\",\"Note names are only available via a separate llms-catalog.txt, not listed in the page\",\"No explicit props or controls listed for each effect (colors are baked in, requires re-export via a tool)\",\"Install path for the optional react component is vague ('when the shader package offers it')\",\"Registry JSON lists only the html file target, so the react component install is unclear\"],\"reason\":\"B gives a clean copyable install command per item, explicit install targets, weight and picture requirements, a no-account/no-key statement, and docs on sizing, reduced motion and re-export for colour changes. A is accurate and lists license, files and dependencies per item, but its install lines are polluted with a label prefix, its footer summary is misleading, and it offers no usage guidance beyond sizing the parent.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.30612780000000006
+}

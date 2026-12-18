@@ -10,10 +10,10 @@
 import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_CRITERIA,
   MARKETING_FLOOR_PICTURE_POINTS, MarketingVisualVerdict,
-  marketingAspectFalls, marketingAspectsOf, marketingFloorCompare,
-  marketingVisualState,
-  type MarketingFloorPieceKind, type MarketingFloorScores,
-  type MarketingVisualEvidence,
+  marketingAspectFalls, marketingAspectsOf, marketingCdGateProblems,
+  marketingFloorCompare, marketingVisualState,
+  type MarketingCdVerdict, type MarketingFloorPieceKind,
+  type MarketingFloorScores, type MarketingVisualEvidence,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
@@ -41,6 +41,9 @@ export type MarketingVisualJudgeInput = {
   /** What motion, interaction, speed and the phone are judged from
    * (floor-live-judge.ts); without it each of them is a gap. */
   live?: MarketingLiveInput;
+  /** The creative director's rubric of this piece (LEDGER 4oh), judged
+   * by the tool beforehand; a pass of a kind it covers needs it. */
+  cd?: MarketingCdVerdict;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -182,8 +185,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   const live = await marketingLiveJudge(d, i.kind, ids, i.evidence,
     i.live ?? {});
   return finish(d, i, { ids, refs, ours, oursOr, extras,
-    cost: cost + live.costUsd, model: model || live.model, live,
-    notSeen: st.notSeen });
+    cost: cost + live.costUsd + (i.cd?.costUsd ?? 0),
+    model: model || live.model, live, notSeen: st.notSeen });
 }
 
 function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
@@ -202,14 +205,17 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
       (x) => [x.id, found.find((f) => f.id === x.id)!.extra[a]
         ?? null])) }]));
   const aspectFalls = marketingAspectFalls(aspects);
+  const at = d.now();
   const pass = c.falls.length === 0 && aspectFalls.length === 0
     && r.notSeen.length === 0 && references.length > 0
-    && r.live.gaps.length === 0;
+    && r.live.gaps.length === 0
+    && marketingCdGateProblems({ kind: i.kind, at, cd: i.cd }).length === 0;
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
     aspects, aspectFalls, liveAbsent: r.live.absent,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
+    ...(i.cd ? { cd: i.cd } : {}),
     notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
-    outcome: pass ? "pass" : "fail", at: d.now() });
+    outcome: pass ? "pass" : "fail", at });
 }

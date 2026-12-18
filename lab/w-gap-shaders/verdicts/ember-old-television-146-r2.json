@@ -1,0 +1,71 @@
+{
+ "effect": "ember-old-television-146",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "old-television",
+  "url": "https://horizonx.so/shaders/old-television"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2209382,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 1,
+ "oursOverall": 4.25,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A warm greige smoke/cloud field under heavy horizontal scanlines; the",
+   "tonal palette is coherent but muddy, and the scanline overlay causes",
+   "visible moiré and flattens depth. The clouds drift slightly across the",
+   "stills, so there is motion, but there is no focal point or",
+   "composition."
+  ],
+  "rival": [
+   "B is a near-black panel with faint soft light leaks at the left edge",
+   "and corners. It has almost no content, and the only movement across",
+   "the stills is a barely perceptible shift in the glow, so it reads as",
+   "an empty card rather than an effect."
+  ],
+  "verdict": [
+   "A is better: it at least shows a textured, moving atmosphere with a",
+   "consistent palette, while B is essentially a blank dark gradient with",
+   "negligible motion. Neither has a clear compositional idea."
+  ]
+ },
+ "at": "2026-12-18T01:30:47.660Z",
+ "url": "https://horizonx.so/shaders/old-television",
+ "look": "ember-old-television-146",
+ "covers": [
+  "https://horizonx.so/shaders/old-television"
+ ]
+}

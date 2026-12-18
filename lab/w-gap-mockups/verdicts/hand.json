@@ -1,0 +1,76 @@
+{
+ "mockup": "hand",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "hand-mockup",
+  "url": "https://horizonx.so/mockups/hand-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20227479999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 2,
+ "oursOverall": 3.33,
+ "falls": [
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A cobalt screen on a warm grey ground pairs well. But the hand is",
+   "broken: four detached cylinder fingers float off the phone, a slab of",
+   "a palm sits behind it, and the shadow doesn't match. The UI text is",
+   "clipped by the notch, which reads as unfinished."
+  ],
+  "rival": [
+   "The hand anatomy and grip are believable and the phone edges are",
+   "clean. But the hand renders almost black, as if unlit, the screen is a",
+   "blank gradient, the crop cuts off the top and bottom of the frame, and",
+   "the composition is a stock phone-in-hand pose."
+  ],
+  "verdict": [
+   "B is slightly better because its hand is a coherent, plausible grip,",
+   "while A's floating, disjointed fingers break the illusion; neither is",
+   "presentable, since B's lighting is broken and its screen is empty, and",
+   "A has a real UI but a malformed hand."
+  ]
+ },
+ "at": "2026-12-18T01:30:10.341Z"
+}

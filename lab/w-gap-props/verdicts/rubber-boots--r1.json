@@ -1,0 +1,89 @@
+{
+ "prop": "rubber-boots",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1979382,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 6,
+ "oursOverall": 1.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 1,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 1.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Primitive blocks: flat green ovals for the feet, plain cylinders for",
+   "the shafts and black slabs for the soles. It barely reads as boots,",
+   "the shafts are detached from the feet, and there is no material, wear",
+   "or detail."
+  ],
+  "rival": [
+   "Believable glossy green rubber with mud-caked treads, embossed logo",
+   "plates, lined tops and correct wellington proportions. But a UI card",
+   "covers the right edge, the right pair is partly hidden, and the pairs",
+   "sit awkwardly low in a mostly empty frame."
+  ],
+  "verdict": [
+   "B is far better: a realistic, detailed wellington model with",
+   "convincing rubber and mud wear, where A is crude primitive geometry,",
+   "though B's framing is cropped and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:36:22.959Z"
+}

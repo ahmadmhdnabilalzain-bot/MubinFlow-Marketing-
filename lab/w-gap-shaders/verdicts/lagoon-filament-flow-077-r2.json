@@ -1,0 +1,93 @@
+{
+ "effect": "lagoon-filament-flow-077",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "filament-flow",
+  "url": "https://horizonx.so/shaders/filament-flow"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2206348,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 8,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 9
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A clean, band-free glow of lines on near-black with a cool tint. It is",
+   "a familiar domain-warped noise 'plasma', and the large empty areas and",
+   "the bright pile-up in the lower left leave the frame lopsided. The",
+   "motion is smooth but slow, and the lines only wobble."
+  ],
+  "rival": [
+   "A dense monochrome field of fine strands that folds into translucent",
+   "ridges. It reads like a scanned textile and has real depth and fine",
+   "detail. Across the stills it only breathes and drifts a little, and",
+   "the dense texture is busy with no place for the eye to rest."
+  ],
+  "verdict": [
+   "A is better: its fibrous ridged render has far more craft, depth and",
+   "originality, while B is a smooth but common glow-noise effect with a",
+   "weak composition."
+  ]
+ },
+ "at": "2026-12-18T01:27:08.773Z",
+ "url": "https://horizonx.so/shaders/filament-flow",
+ "look": "lagoon-filament-flow-077"
+}

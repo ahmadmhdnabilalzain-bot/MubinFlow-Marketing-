@@ -1,0 +1,91 @@
+{
+ "slug": "riso-offset",
+ "rounds": [
+  {
+   "effect": "riso-offset",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "riso-offset",
+    "url": "https://horizonx.so/textures/riso-offset"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2047708,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The same three-ink palette carries a more ambitious scene: the heron,",
+     "its water reflection and pixel-dithered reeds form a symmetrical,",
+     "almost glyph-like composition. The dithering is blocky, the reeds",
+     "break up into noise at the edges, and the stills do not change at all."
+    ],
+    "rival": [
+     "A clean risograph-style halftone in magenta, navy and cyan with slight",
+     "misregistration. It sits well on the warm stone ground, but the bird",
+     "is pushed low and right with a lot of empty space, and the two stills",
+     "are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "B is better: it builds a scene with a reflection and dithered reeds",
+     "where A shows a single bird, though B's render is rougher, and neither",
+     "piece shows any motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:29.011Z",
+   "source": "heron",
+   "oursSha": [
+    "fb94cb046433aa1f824a67ebe33ee47e23c98d580dc0850089c5b09911883276",
+    "fb94cb046433aa1f824a67ebe33ee47e23c98d580dc0850089c5b09911883276"
+   ],
+   "theirsSha": [
+    "394666807340be2aff16b34c450981d217431ddafb630111ee96635533d7724d",
+    "ce7dfcb13fb9c6b850d3140f89efd0f9207f9d0a386b01a31bfd6c3da0f0c2ce"
+   ],
+   "family": null
+  }
+ ]
+}

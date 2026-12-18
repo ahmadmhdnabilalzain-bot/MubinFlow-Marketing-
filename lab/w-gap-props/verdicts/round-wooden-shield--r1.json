@@ -1,0 +1,90 @@
+{
+ "prop": "round-wooden-shield",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19401639999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The shield sits fully in frame. But it reads as flat blue with smudgy",
+   "noise for wear and a glossy black ball for a boss, and the plank lines",
+   "are stray geometry that runs well past the rim, which breaks the",
+   "silhouette."
+  ],
+  "rival": [
+   "The worn blue paint over pale wood, the riveted iron rim and the",
+   "hammered boss are believable PBR materials. But the frame shows four",
+   "identical copies cut off at the bottom edge, and a UI panel covers the",
+   "right side."
+  ],
+  "verdict": [
+   "A is clearly the better model, with convincing wood, paint and metal",
+   "and a real surface finish, though it is badly framed and cropped. B",
+   "shows the whole object but is crude, flat and broken by stray plank",
+   "geometry."
+  ]
+ },
+ "at": "2026-12-18T01:40:41.559Z"
+}

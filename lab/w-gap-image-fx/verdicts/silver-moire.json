@@ -1,0 +1,86 @@
+{
+ "slug": "silver-moire",
+ "rounds": [
+  {
+   "effect": "silver-moire",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "silver-moire",
+    "url": "https://horizonx.so/textures/silver-moire"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2075828,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 4,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clear subject, the Art Deco towers against a coherent blue-grey sky,",
+     "with balanced framing. The blurry checkerboard halftone overlay",
+     "muddies the architecture and reads as a stock filter, and the two",
+     "stills are identical, so no motion shows."
+    ],
+    "rival": [
+     "A near-black monochrome with crushed shadows: the foliage and the",
+     "ground merge into murk, so the scene is hard to read. The warped",
+     "crescent-dot mesh has some distinctive texture, but the two stills are",
+     "identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is slightly better because its subject and composition stay",
+     "readable, while A sinks into murk; neither shows any motion, and both",
+     "rely on overlay textures that make the image underneath worse."
+    ]
+   },
+   "at": "2026-12-18T01:39:04.762Z",
+   "source": "tower",
+   "oursSha": [
+    "1230e1e5f92facb7160db664b877d1e6c04782515d94aba02ef014952de594f7",
+    "1230e1e5f92facb7160db664b877d1e6c04782515d94aba02ef014952de594f7"
+   ],
+   "theirsSha": [
+    "71af147685f5658ebf19a64fce8e504a40f72c2fd33bcce9d286bbc9e72a65dc",
+    "9306a474d4248d4ea0fd22f5f9e1f3454890a784b797f2bdb165c54b049d63e2"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "prop": "potted-plant-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1999902,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but it reads as a primitive model: flat,",
+   "faceted leaf planes, straight cylinder stems and a plain pot with a",
+   "blotchy texture. The shadow floats away from the pot and doesn't sit",
+   "on the ground."
+  ],
+  "rival": [
+   "The terracotta, soil and leaf greens are believable, and the leaves,",
+   "branching stems and pot rim carry real surface detail. The bottom of",
+   "the pot is cut off by the frame edge, and a UI card intrudes on the",
+   "right of the shot."
+  ],
+  "verdict": [
+   "A is much better: it has a realistic material finish and a natural",
+   "plant form, while B looks like a low-effort low-poly placeholder, even",
+   "though A's frame crops the pot."
+  ]
+ },
+ "at": "2026-12-18T01:35:10.117Z"
+}

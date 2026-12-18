@@ -1,0 +1,67 @@
+{
+ "pair": "endpoint",
+ "rows": [
+  "https://horizonx.so/api/mcp",
+  "claim-123"
+ ],
+ "date": "2026-12-18T01:32:22.665Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "Authentication details (the page says nothing about whether a token is needed beyond the setup guide's optional token flag)",
+    "Output shapes for search, inspect and export (only the status call shows a response)",
+    "Sample responses for effects, such as the controls list and ranges",
+    "Explicit error codes (only the {error:{code,message,hint}} shape is mentioned)",
+    "The marketing_design_md identity schema in detail (points to an outside package)"
+   ],
+   "rivalLacks": [
+    "Live tools/list and initialize output: the /mcp response shown is only 'Method not allowed', with no actual session handshake or tool schemas from the endpoint",
+    "Input schemas with types, enums and limits (inputs are free-text descriptions only; no types or machine-readable required/optional constraints)",
+    "Output shapes, error format and pagination fields (nextOffset is mentioned but never shown)",
+    "Concrete setup steps and config snippets for specific clients (only a list of client names and a pointer to docs)",
+    "Usable auth details: no sample requests, no sample config; the sign-in and key flow is only described in prose",
+    "Any sample call or response, such as what get_quota or export_component returns"
+   ],
+   "reason": "B shows the real protocol exchange: initialize with usage instructions, a full tools/list with JSON schemas, enums and limits, and a live tool call with real data. It also has a setup-guide tool that gives per-client config. A is a descriptive manifest whose live /mcp endpoint reply was just an error and which gives no machine-readable schemas or example calls.",
+   "costUsd": 0.12822820000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Live tools/list and initialize output: the /mcp response shown is only 'Method not allowed', with no actual session handshake or tool schemas from the endpoint\",\"Input schemas with types, enums and limits (inputs are free-text descriptions only; no types or machine-readable required/optional constraints)\",\"Output shapes, error format and pagination fields (nextOffset is mentioned but never shown)\",\"Concrete setup steps and config snippets for specific clients (only a list of client names and a pointer to docs)\",\"Usable auth details: no sample requests, no sample config; the sign-in and key flow is only described in prose\",\"Any sample call or response, such as what get_quota or export_component returns\"],\"missingInB\":[\"Authentication details (the page says nothing about whether a token is needed beyond the setup guide's optional token flag)\",\"Output shapes for search, inspect and export (only the status call shows a response)\",\"Sample responses for effects, such as the controls list and ranges\",\"Explicit error codes (only the {error:{code,message,hint}} shape is mentioned)\",\"The marketing_design_md identity schema in detail (points to an outside package)\"],\"reason\":\"B shows the real protocol exchange: initialize with usage instructions, a full tools/list with JSON schemas, enums and limits, and a live tool call with real data. It also has a setup-guide tool that gives per-client config. A is a descriptive manifest whose live /mcp endpoint reply was just an error and which gives no machine-readable schemas or example calls.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "No explicit auth/bearer details (acceptable for a free server)",
+    "Export formats beyond html are conditional and only discoverable at runtime",
+    "No sample call or example output for export or inspect",
+    "marketing_design_md requires a signed brand-kit identity object whose schema is only described in prose",
+    "No details on error codes"
+   ],
+   "rivalLacks": [
+    "No live MCP session shown: no initialize result, no tools/list with JSON schemas, no sample tool call result",
+    "Input types, enums and value formats are not given (only prose details)",
+    "No setup steps or client config text for connecting to the endpoint",
+    "The endpoint's GET answers 'Method not allowed' with no hint of the required POST and headers",
+    "The claim line is empty and gives no usable information",
+    "No error format or quota numbers; get_quota output is not shown",
+    "No explicit input schema for parameters, so key names and types such as parameters objects are guessed",
+    "Parameter details for the OAuth flow are not given as ready steps"
+   ],
+   "reason": "A shows a real streamable HTTP session: initialize instructions with a clear workflow order, full JSON schemas with enums, limits and annotations, a working status call, and a built-in setup guide tool. B gives a decent manifest with tool names and prose input details, but no live session, no typed schemas, no sample output and no ready connection steps, so an agent has to guess more.",
+   "costUsd": 0.1081754,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":5,\"missingInA\":[\"No explicit auth/bearer details (acceptable for a free server)\",\"Export formats beyond html are conditional and only discoverable at runtime\",\"No sample call or example output for export or inspect\",\"marketing_design_md requires a signed brand-kit identity object whose schema is only described in prose\",\"No details on error codes\"],\"missingInB\":[\"No live MCP session shown: no initialize result, no tools/list with JSON schemas, no sample tool call result\",\"Input types, enums and value formats are not given (only prose details)\",\"No setup steps or client config text for connecting to the endpoint\",\"The endpoint's GET answers 'Method not allowed' with no hint of the required POST and headers\",\"The claim line is empty and gives no usable information\",\"No error format or quota numbers; get_quota output is not shown\",\"No explicit input schema for parameters, so key names and types such as parameters objects are guessed\",\"Parameter details for the OAuth flow are not given as ready steps\"],\"reason\":\"A shows a real streamable HTTP session: initialize instructions with a clear workflow order, full JSON schemas with enums, limits and annotations, a working status call, and a built-in setup guide tool. B gives a decent manifest with tool names and prose input details, but no live session, no typed schemas, no sample output and no ready connection steps, so an agent has to guess more.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.23640360000000002
+}

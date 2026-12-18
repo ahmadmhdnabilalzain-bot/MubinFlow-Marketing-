@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2080942
+```json
+{"A": {"colour": 7, "layout": 7, "imagery": 6, "motion": 2, "originality": 5, "reason": "The saturated orange-to-indigo thermal map is bold and works as one whole, and the over-the-shoulder pose sits well off-centre with room around it. The deliberate blur and grain make it feel soft rather than finished, and the two stills look the same, so no motion can be seen."},
+ "B": {"colour": 6, "layout": 5, "imagery": 7, "motion": 2, "originality": 4, "reason": "The natural photo is sharp and well lit, but the thermal half shows some posterised banding. The hard vertical split through the face is the standard before-and-after slider look, and it splits the composition in two. The stills show almost no change, so there is no visible motion."},
+ "verdict": "A is slightly better: its single treatment holds together as one image with more mood, while B is a cleaner render on a familiar, divided split-screen idea; neither shows any meaningful motion."}
+```

@@ -1,0 +1,87 @@
+{
+ "prop": "plastic-container",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1970902,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully framed but reads as a flat yellow block with painted-on black",
+   "slot rectangles, no lid seam or rim depth, smooth CG shading with no",
+   "believable plastic finish or wear."
+  ],
+  "rival": [
+   "Believable red polypropylene lid with scuffs, black body with worn",
+   "marker number and yellow latches, convincing material; but the box is",
+   "cut off at the bottom and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is far better: its materials, wear and moulded lid detail read as a",
+   "real plastic storage box, while B is a crude primitive, though only B",
+   "is shown whole and uncovered."
+  ]
+ },
+ "at": "2026-12-18T01:34:49.790Z"
+}

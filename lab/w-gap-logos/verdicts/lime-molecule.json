@@ -1,0 +1,417 @@
+{
+ "row": "lime-molecule",
+ "logo": "molecule",
+ "rounds": [
+  {
+   "logo": "molecule",
+   "row": "lime-molecule",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-molecule"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 2.340928,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy geometric sans in near-black sits squarely under a lime",
+     "node-and-spoke mark. The lockup is balanced, but the molecule or",
+     "network glyph is generic, and its thin connecting lines and small dots",
+     "will fill in or break up at small sizes."
+    ],
+    "rival": [
+     "The six-lobed lime mark has a smooth, consistent finish and a fluid,",
+     "more ownable shape that reads well small. The thin wide-tracked",
+     "wordmark looks weak against the heavy mark, and the large mark set",
+     "against the long, light name leaves the lockup unbalanced."
+    ],
+    "verdict": [
+     "B is slightly stronger because its mark is better crafted and more",
+     "distinctive, while A wins on type and balance but uses a cliché icon",
+     "that won't hold up at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:09:56.932Z"
+  },
+  {
+   "logo": "molecule",
+   "row": "lime-molecule",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-molecule"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19223640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric wordmark is solid, well spaced and pairs nicely",
+     "with the lime-and-dark-green palette. The mark is a stock",
+     "network/molecule icon whose thin spokes and tiny nodes will break up",
+     "when small."
+    ],
+    "rival": [
+     "The six-lobed mark is clean, bold and still reads at small sizes. The",
+     "thin, wide caps of the wordmark don't match the chunky mark's weight,",
+     "so the lockup looks a little disconnected."
+    ],
+    "verdict": [
+     "A is the better logo: its mark is more ownable and holds up when",
+     "small, while B's stronger lettering can't make up for a generic,",
+     "fragile symbol."
+    ]
+   },
+   "at": "2026-12-18T01:14:44.161Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "molecule",
+   "row": "lime-molecule",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-molecule"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15624680000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark in dark green is well spaced and matches",
+     "the mark's weight, and lime with deep green works. The hub-and-spoke",
+     "molecule mark is stock imagery, though, and its thin spokes and tiny",
+     "midpoint dots will fill in or vanish at small sizes."
+    ],
+    "rival": [
+     "The fused six-lobed mark is clean and organic, holds a strong",
+     "silhouette and will read small. The hairline uppercase wordmark is far",
+     "too light for the heavy mark, so it breaks up at small sizes and the",
+     "two halves feel mismatched."
+    ],
+    "verdict": [
+     "B is better: its mark is more crafted and more ownable than A's",
+     "generic network icon, though A's lettering sits better with its mark",
+     "and B needs a heavier wordmark to balance."
+    ]
+   },
+   "at": "2026-12-18T01:33:30.655Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "molecule",
+   "row": "lime-molecule",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-molecule"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1928838,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The node-and-spoke molecule is a common stock motif, and its thin",
+     "lines and small dots will fill in or break up at small sizes. The",
+     "heavy geometric sans clashes with the fine mark, though the lime and",
+     "dark green pairing is pleasant."
+    ],
+    "rival": [
+     "The six-lobed mark is one fluid shape with clean edges and a central",
+     "cut that still reads at small sizes. The wide, even-weight capitals",
+     "are tidy but generic, and the wordmark is much wider than the mark, so",
+     "the lockup feels a little bottom-heavy."
+    ],
+    "verdict": [
+     "A is stronger: its mark is a single robust shape that reads small and",
+     "is more its own, while B uses a familiar network icon whose thin",
+     "strokes don't hold up and don't match the weight of its name."
+    ]
+   },
+   "at": "2026-12-18T01:37:51.508Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "molecule",
+   "row": "lime-molecule",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-molecule"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875124,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy, friendly geometric sans in very dark green balances well",
+     "under the centred mark, giving a compact, well-proportioned stacked",
+     "lockup. The mark is a literal hub-and-spoke molecule icon with thin",
+     "spokes and small nodes that will clog when small, and it reads as clip",
+     "art."
+    ],
+    "rival": [
+     "A wide, light geometric sans in all caps reads as clean and modern,",
+     "but the wordmark sits far wider than the mark and the airy capitals",
+     "feel generic beside it. The lime mark is a fluid six-armed",
+     "petal-and-node form that joins neatly at a pinched centre; it is",
+     "crisper and more owned than a plain network icon, though it is a",
+     "familiar stock-logo shape."
+    ],
+    "verdict": [
+     "A is the better logo: its mark is better crafted and more distinctive,",
+     "while B's tidier lockup cannot rescue a generic network icon that",
+     "breaks down when small."
+    ]
+   },
+   "at": "2026-12-18T01:40:09.441Z"
+  }
+ ],
+ "latest": "lose"
+}

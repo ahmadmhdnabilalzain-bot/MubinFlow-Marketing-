@@ -1,0 +1,80 @@
+{
+ "slug": "holo-default-look",
+ "rounds": [
+  {
+   "effect": "holo-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "holo-default-look",
+    "url": "https://horizonx.so/textures/holo-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2042708,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 3,
+   "oursOverall": 5.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The macro eye is well lit with good iris detail, and the pink and teal",
+     "flakes give it a distinct palette. The flakes have jagged edges and",
+     "clutter the frame evenly, so the eye loses focus, and only the",
+     "particles drift while the eye stays static."
+    ],
+    "rival": [
+     "A restrained navy palette and sweeping silk folds give a calm",
+     "composition, but heavy speckled noise and dither break up the surface.",
+     "The motion between stills is only a slight shift of the folds, close",
+     "to a stock satin backdrop."
+    ],
+    "verdict": [
+     "B is better: it has a clear focal subject and a more unusual concept,",
+     "while A's noise and near-static motion make it read as a degraded",
+     "stock texture."
+    ]
+   },
+   "at": "2026-12-18T01:38:36.009Z",
+   "source": "eye",
+   "oursSha": [
+    "09096109457fd70e78697b5fbeafe5384664b3e60db6f713f31ce4ea47dba684",
+    "8553e4ee39058c21e26f6e6b40d8cce6ca961fd093919ded92ae2c8456c35031"
+   ],
+   "theirsSha": [
+    "e820e094847160a2bbc0efd41c4119b044b4b9231b7690244a3a190e48552764",
+    "5319d670f8e3b9cb2e972f47044d6d35749931a2ca1916a5d5a75436f0c66a3d"
+   ],
+   "family": null
+  }
+ ]
+}

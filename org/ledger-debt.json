@@ -829,20 +829,33 @@
   "added": "2026-12-18"
  },
  {
-  "id": "4oh",
+  "id": "4ol",
   "grade": "partial",
-  "unit": "w-cd-judge",
+  "unit": "w-judge-loop",
   "plan": [
-   "Creative-director aspects, weights and deductions in the contract",
-   "Countable faults counted by code in English and Arabic",
-   "Critique, score math and three notes in every verdict; re-judge past passes"
+   "One function builds the judge's and makers' knowledge; a test",
+   "fails if they differ in anything but the Opus seat."
   ],
   "files": [
-   "packages/contract/src/marketing-floor-aspects.ts",
-   "tools/floor-all.mjs",
-   "tools/floor-social.mjs"
+   "docs/briefs/w-judge-loop.md"
   ],
   "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4on",
+  "grade": "missing",
+  "unit": "w-pack-scope",
+  "plan": [
+   "org/pack-services.json maps packs to services",
+   "runner passes only in-scope packs to PackAccess and Knowledge",
+   "test: website-only job cannot open social packs"
+  ],
+  "files": [
+   "packages/runner/src/runner.ts",
+   "org/pack-services.json"
+  ],
+  "due": "2026-12-19",
   "added": "2026-12-18"
  }
 ]

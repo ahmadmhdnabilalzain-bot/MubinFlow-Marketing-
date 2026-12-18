@@ -4,6 +4,7 @@
 // with and answers yes or no with a reason. A "no" fails the piece, and
 // no other score can outweigh it.
 import path from 'node:path';
+import { assertJudgingOpen } from './judging-hold.mjs';
 
 /** The question for one picture. */
 export function fitTask(business, copy) {
@@ -30,6 +31,7 @@ export function parseFit(text) {
  * answer text; the gate passes its metered Claude call. Returns one
  * { file, fits, reason } per picture. */
 export async function pictureFit({ business, copy, copies, files, ask }) {
+  assertJudgingOpen('picture fit');
   const own = (i) => copies?.length === files.length ? copies[i]
     : copies?.[0] ?? copy;
   if (!business || !own(0)) throw new Error('picture fit needs the business '

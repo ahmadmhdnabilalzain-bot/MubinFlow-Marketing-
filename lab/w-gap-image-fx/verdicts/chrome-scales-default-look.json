@@ -1,0 +1,105 @@
+{
+ "slug": "chrome-scales-default-look",
+ "rounds": [
+  {
+   "effect": "chrome-scales-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "chrome-scales-default-look",
+    "url": "https://horizonx.so/textures/chrome-scales-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1979318,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The purple-magenta oval-dot screen turns the figure into murky shapes",
+     "that are hard to read. The top half is empty dark texture, and between",
+     "the stills there is only a slight, aimless drift of the shapes."
+    ],
+    "rival": [
+     "A restrained warm-monochrome halftone portrait with strong central",
+     "framing and convincing light across the face, though the dot screen",
+     "dulls the deepest shadows. The two stills are almost identical, so I",
+     "could see little or no motion."
+    ],
+    "verdict": [
+     "A is better: its halftone serves a clear, well-lit portrait, while B's",
+     "palette and dot pattern hide the subject, and neither piece shows",
+     "meaningful motion."
+    ]
+   },
+   "at": "2026-12-18T01:40:47.927Z",
+   "source": "bottle",
+   "oursSha": [
+    "dc3192b62089fb578b499d6398cc08b283ac0c7fb4bb928621c792feb9554b16",
+    "6b167221d847432bf156a16192b8d81d13ee259d3d992633d1b8d0b19f88a86b"
+   ],
+   "theirsSha": [
+    "ef7fb4801b226bd7e1975ddc1f3ade24077d996fc77cee15057dfab4d898b4d2",
+    "f7f13dc80d5aceb27e0bced35be9f30420b82f31cf2b21ad0fb7f76388483617"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "effect": "jade-float-glass-079",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "floating-glass",
+  "url": "https://horizonx.so/shaders/floating-glass"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22077020000000003,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 4.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.25,
+   "floor": 6.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Three radial glow points drift across a flat dark slate ground. The",
+   "motion is visible but aimless, the composition is loose, each glow has",
+   "a visible pinch artefact at its core, and this is a very common",
+   "gradient-blob effect."
+  ],
+  "rival": [
+   "A sculptural monochrome composition with soft, shaded curved forms and",
+   "a film grain that gives it depth and a print-like finish; the crescent",
+   "cut-outs are a strong, ownable shape. Across the stills almost nothing",
+   "changes beyond a slight grain shift, so the motion barely reads."
+  ],
+  "verdict": [
+   "A is the better piece: it has a crafted, distinctive sculptural image",
+   "with depth and finish, while B moves more but is a generic glow effect",
+   "with render artefacts and no compositional intent."
+  ]
+ },
+ "at": "2026-12-18T01:27:28.697Z",
+ "url": "https://horizonx.so/shaders/floating-glass",
+ "look": "jade-float-glass-079"
+}

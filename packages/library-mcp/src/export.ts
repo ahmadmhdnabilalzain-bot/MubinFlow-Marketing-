@@ -1,7 +1,7 @@
-// Export of one live effect as a snippet. The html form always exists;
-// react and svelte are offered only when the shader package returns
-// them (a field on the result, or a named export), so this file needs
-// no change when they land.
+// Export of one live effect as a snippet, in the format asked. The
+// shader package writes html, a React component and a Svelte component
+// from one call (`format`); a format is offered only when it returns
+// code, so a format the package drops disappears from the tools at once.
 import * as shaders from "@payroll/marketing-site-shaders";
 import type { MarketingExportOptions, PresetName }
   from "@payroll/marketing-site-shaders";
@@ -9,37 +9,25 @@ import type { MarketingExportOptions, PresetName }
 export type MarketingFormat = "html" | "react" | "svelte";
 export const MARKETING_FORMATS: readonly MarketingFormat[] = ["html",
   "react", "svelte"];
-
-type Loose = Record<string, unknown>;
 const PROBE = ["#101820", "#2d6bff", "#ffee2d"];
 
-const NAMED: Record<Exclude<MarketingFormat, "html">, string> = {
-  react: "marketingExportEffectReact",
-  svelte: "marketingExportEffectSvelte" };
+/** The tuning settings an export takes, with allowed ranges. The
+ * shader package applies them; these bounds are the server's checks. */
+export const MARKETING_TUNING = {
+  scrollRate: { min: 0, max: 4, step: 0.1, default: 0.6,
+    detail: "Page scroll to effect scroll, in cards per screen height; "
+      + "moves the scrolling pieces (tunnel, helix, carousel)." },
+  maxDpr: { min: 1, max: 3, step: 0.25, default: 1.5,
+    detail: "Widest pixel ratio drawn; lower is lighter on phones." },
+} as const;
 
-function viaName(f: Exclude<MarketingFormat, "html">, name: PresetName,
-  hexes: readonly string[], o: MarketingExportOptions): string | null {
-  const fn = (shaders as Loose)[NAMED[f]];
-  if (typeof fn !== "function") return null;
-  const r = fn(name, hexes, o) as unknown;
-  if (typeof r === "string") return r;
-  const code = (r as Loose | undefined)?.code;
-  return typeof code === "string" ? code : null;
-}
-
-function viaField(f: MarketingFormat, r: Loose): string | null {
-  const v = r[f];
-  return typeof v === "string" ? v : null;
-}
-
-/** The text in `format`, or null when the package does not offer it. */
+/** The text in `format`, or null when the package does not return it. */
 export function marketingExportAs(format: MarketingFormat,
   name: PresetName, hexes: readonly string[],
   o: MarketingExportOptions = {}): string | null {
-  const base = shaders.marketingExportEffect(name, hexes, o);
-  if (format === "html") return base.html;
-  return viaField(format, base as unknown as Loose)
-    ?? viaName(format, name, hexes, o);
+  const r = shaders.marketingExportEffect(name, hexes, { ...o, format });
+  const text = format === "html" ? r.html : r.code;
+  return r.format === format && text ? text : null;
 }
 
 /** Formats the shader package offers today (probed, not assumed). */

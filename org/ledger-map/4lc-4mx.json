@@ -727,9 +727,15 @@
   {
     "id": "4oh",
     "class": "rule",
-    "grade": "partial",
-    "evidence": [],
-    "why": "owner: the judge covers every creative-director aspect (4oh)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-cd.test.ts",
+      "packages/contract/tests/marketing-floor-all.test.ts",
+      "packages/marketing/tests/marketing/floor-all-judge.test.ts",
+      "tools/cd-judge.test.mjs",
+      "tools/visual-floor.test.mjs",
+      "tools/reference-consumers.test.mjs"
+    ]
   },
   {
     "id": "4oi",
@@ -750,5 +756,32 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: hold all paid judging until lifted (4oj)"
-  }
+  },
+  {
+    "id": "4ok",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "owner: no judging until the wiring and briefing are done (4ok)"
+  },
+  {
+    "id": "4ol",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [],
+    "why": "owner: judge and makers share one knowledge (4ol)"
+  },
+  {
+    "id": "4om",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: units skip judging, finish, merge (4om)"
+  },
+  { "id": "4on", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: packs follow the job's services (4on)" },
+  { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: fix what was reported, then prove it (4oo)" }
 ]

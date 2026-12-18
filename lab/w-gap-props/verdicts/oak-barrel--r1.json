@@ -1,0 +1,88 @@
+{
+ "prop": "oak-barrel",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1973348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A flat brown cylinder with a stretched wood texture, a visible",
+   "horizontal seam and thin plain hoops. The silhouette is faceted with",
+   "low-poly kinks at the belly and has no staves, rim or wear, so it",
+   "reads as a placeholder model."
+  ],
+  "rival": [
+   "B has believable weathered oak staves with cracks and grain, a chime",
+   "rim with a bung, and rusted riveted iron hoops. The lower half is",
+   "cropped out of the frame and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "B is much better in material, finish and detail, but only A shows the",
+   "whole barrel; B is cropped at the bottom and partly covered by an",
+   "overlay."
+  ]
+ },
+ "at": "2026-12-18T01:40:02.564Z"
+}

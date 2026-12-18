@@ -1,0 +1,84 @@
+{
+ "prop": "metal-trash-can",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19950220000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "This reads as a green two-door utility cabinet, not a metal trash can.",
+   "The 'wear' is a low-resolution blotchy texture tiled over flat-shaded",
+   "boxes, with no real surface detail, edge wear or metal response."
+  ],
+  "rival": [
+   "The galvanised metal looks believable, with real corrosion, grime and",
+   "fluting, the way a photogrammetry scan does. But the frame cuts off",
+   "the base, a second lid or can shows behind the first, and website UI",
+   "overlaps the right edge, all of which weaken the composition."
+  ],
+  "verdict": [
+   "A is clearly better: it is recognisably a trash can, with photoreal",
+   "metal and wear, while B misreads the object and is rendered at a",
+   "basic, low-fidelity level."
+  ]
+ },
+ "at": "2026-12-18T01:27:35.996Z"
+}

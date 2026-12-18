@@ -1,0 +1,79 @@
+{
+ "prop": "service-pistol",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19789020000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 3,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 5.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 4
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A complete side view that reads clearly as a pistol and sits well in",
+   "the frame. It is a crude box blockout with flat black plastic and a",
+   "basic wood grip, with no surface detail and no realism."
+  ],
+  "rival": [
+   "A detailed model with believable metal and slide parts, but an odd",
+   "blue patch on the frame looks like a texture error. Seen muzzle-on and",
+   "stacked twice, the pistol is hard to read. A second copy is cut off at",
+   "the bottom and a UI popup covers the right side."
+  ],
+  "verdict": [
+   "A has the better model, but its framing is cropped, covered and",
+   "duplicated. B is clean and whole yet primitive, so neither one is",
+   "presentable. A is the stronger base asset once it is re-rendered from",
+   "a side view."
+  ]
+ },
+ "at": "2026-12-18T01:37:45.286Z"
+}

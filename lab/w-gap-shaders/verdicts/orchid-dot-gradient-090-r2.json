@@ -1,0 +1,69 @@
+{
+ "effect": "orchid-dot-gradient-090",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "gradient-dots",
+  "url": "https://horizonx.so/shaders/gradient-dots"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2200988,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 2,
+ "oursOverall": 6,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A larger halftone dot grid where a blue-violet field moves across the",
+   "pale grey dots, so the colour shifts visibly from left to bottom-right",
+   "over the stills; the gradients are smooth and the dots crisp, but it",
+   "is still a familiar dot-matrix gradient pattern."
+  ],
+  "rival": [
+   "A fine grey dot grid on near-black with a soft vignette of light",
+   "drifting across it; clean, but almost monochrome and barely changing",
+   "between stills, so it reads as a static texture more than an effect."
+  ],
+  "verdict": [
+   "B is better: its blue field moves visibly and gives the grid colour",
+   "and life, while A is a near-monochrome texture with almost no visible",
+   "motion."
+  ]
+ },
+ "at": "2026-12-18T01:27:59.063Z",
+ "url": "https://horizonx.so/shaders/gradient-dots",
+ "look": "orchid-dot-gradient-090",
+ "covers": [
+  "https://horizonx.so/shaders/gradient-dots"
+ ]
+}

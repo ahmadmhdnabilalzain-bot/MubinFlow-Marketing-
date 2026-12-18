@@ -1,0 +1,96 @@
+{
+ "effect": "lunar-basin",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/lunar-basin"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2661302,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.5,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat, low-detail render: the ground has no texture, the planet's",
+   "clouds are blurry and pixelated, and the glass sphere shows almost no",
+   "refraction. The composition is centred with nothing to hold the eye,",
+   "and the only motion is a small planet drift, with nothing behind it."
+  ],
+  "rival": [
+   "Rich regolith detail, a convincing Earth texture and a refracting",
+   "glass orb that turns Earth upside down make a strong still. It is let",
+   "down by the squashed oval orb, the heavy lens-flare stars and slow",
+   "motion, where only the Earth and the refraction shift slightly."
+  ],
+  "verdict": [
+   "B is clearly stronger: it has real surface detail, a refraction idea",
+   "that pays off and a cinematic finish, while A reads as an unfinished",
+   "blockout with almost no motion."
+  ]
+ },
+ "at": "2026-12-18T01:25:29.803Z"
+}

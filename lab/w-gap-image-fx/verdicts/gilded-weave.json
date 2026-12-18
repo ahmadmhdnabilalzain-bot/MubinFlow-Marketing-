@@ -1,0 +1,95 @@
+{
+ "slug": "gilded-weave",
+ "rounds": [
+  {
+   "effect": "gilded-weave",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "gilded-weave",
+    "url": "https://horizonx.so/textures/gilded-weave"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20939420000000003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The basket-weave over a portrait is a clear concept and the face stays",
+     "legible. The single olive-gold palette looks muddy, the strips look",
+     "plastic and bend unevenly, and the two stills show no visible change."
+    ],
+    "rival": [
+     "The engraved-line treatment of dunes has a cohesive sepia,",
+     "banknote-like tone, and the diagonal dune gives the frame depth. The",
+     "fine lines produce visible moiré and aliasing noise across the sky,",
+     "and the two stills show no perceptible motion."
+    ],
+    "verdict": [
+     "B is slightly better because its palette is more cohesive and its",
+     "guilloche-style rendering of a landscape is more distinctive, but both",
+     "pieces fall short on render finish and show no visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:38:50.198Z",
+   "source": "portrait",
+   "oursSha": [
+    "d8eb3cfedfebd0617506d37f64ed72682a567b61d5f2ea72a5527b8769796c08",
+    "d8eb3cfedfebd0617506d37f64ed72682a567b61d5f2ea72a5527b8769796c08"
+   ],
+   "theirsSha": [
+    "18a5e5e949558f97521a55dddfc330e3a8e76217558e03c29086d016e8289d3c",
+    "759e9f429414d7be89b350102d1bb23c6e367e4f8d102db91743dac28da436d0"
+   ],
+   "family": null
+  }
+ ]
+}

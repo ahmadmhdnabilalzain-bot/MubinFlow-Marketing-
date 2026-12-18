@@ -1,0 +1,75 @@
+{
+ "effect": "dusk-wave-bands-247",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "waves",
+  "url": "https://horizonx.so/shaders/waves"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2214182,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 4,
+ "oursOverall": 5.75,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A crisp ink-and-paper monochrome of flowing bands. The render is",
+   "clean, with soft falloff and no visible banding, and the bands drift",
+   "and shear coherently across the three stills. It is still a familiar",
+   "domain-warped noise stripe pattern with a flat, even rhythm and no",
+   "focal point."
+  ],
+  "rival": [
+   "A grey smoke or fog gradient with a fine grain texture. The edge",
+   "between light and dark has some organic detail, but the frame splits",
+   "into two heavy halves with no point of interest. The finish looks",
+   "muddy, like compressed video, and the stills change only slightly, so",
+   "the motion reads as a slow shimmer rather than purposeful movement."
+  ],
+  "verdict": [
+   "A is better: its contrast is crisper, its render is cleaner, and its",
+   "flowing motion is more legible, while B's fog is murky, static and",
+   "divided into two flat halves."
+  ]
+ },
+ "at": "2026-12-18T01:35:09.623Z",
+ "url": "https://horizonx.so/shaders/waves",
+ "look": "dusk-wave-bands-247"
+}

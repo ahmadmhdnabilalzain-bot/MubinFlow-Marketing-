@@ -1,0 +1,341 @@
+{
+ "row": "blue-swirl-badge",
+ "logo": "fold-pair",
+ "rounds": [
+  {
+   "logo": "fold-pair",
+   "row": "blue-swirl-badge",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-swirl-badge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1863364,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-spaced bold sans in navy sits in balance with a compact",
+     "blue mark, and the lockup has good breathing room; the folded-ring 'S'",
+     "is crisply made and holds up small, but it is a very familiar",
+     "tech-startup shape."
+    ],
+    "rival": [
+     "A geometric sans in charcoal with a two-tone grey 'Lo' that splits the",
+     "name for no clear reason; the blue swoosh mark with a translucent",
+     "overlap looks layered but soft-edged and generic, and it will smudge",
+     "at small sizes."
+    ],
+    "verdict": [
+     "B is better: its lockup is tidier, its palette is more coherent and",
+     "its mark reads cleanly at small sizes, though neither logo is very",
+     "original."
+    ]
+   },
+   "at": "2026-12-18T01:10:35.138Z"
+  },
+  {
+   "logo": "fold-pair",
+   "row": "blue-swirl-badge",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-swirl-badge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19102439999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold navy sans is well spaced and balances the mark, the blue",
+     "palette is restrained and works together, and the lockup has good",
+     "proportion and clear space. The folded-ribbon swirl has clean edges",
+     "and holds up small, but it is a familiar tech-logo trope."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid, but splitting it into grey 'Lo'",
+     "and dark 'goipsum' breaks the name for no clear reason. The mark is a",
+     "vague stacked ribbon that sits very tight to the name, and its pale",
+     "blue gradient would muddy at small sizes."
+    ],
+    "verdict": [
+     "B is better: a cleaner, more coherent lockup with a crisper mark and",
+     "consistent type, while A's split wordmark and soft gradient mark make",
+     "it read as less resolved."
+    ]
+   },
+   "at": "2026-12-18T01:15:18.421Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-pair",
+   "row": "blue-swirl-badge",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-swirl-badge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19207239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, well-spaced navy sans wordmark sits on the same optical",
+     "centre as the folded blue ring, and the proportion between them is",
+     "sound. The mark is crisply drawn and reads at small sizes, but a",
+     "looping ring in a blue gradient is a very familiar tech pattern."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid, but splitting it into grey 'Lo'",
+     "and dark 'goipsum' looks arbitrary. The pale blue mark crowds into the",
+     "letters, and its faint, low-contrast swooshes would break down at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is better: its mark and name are cleanly separated and balanced and",
+     "its palette holds together, while B's mark collides with an",
+     "arbitrarily two-toned wordmark and its mark is too faint to hold up at",
+     "small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:34:02.204Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-pair",
+   "row": "blue-swirl-badge",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-swirl-badge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866644,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-weighted geometric sans in deep navy. It sits",
+     "comfortably beside a crisp blue ribbon mark whose two tones give clear",
+     "depth, and it reads well small, although the swirl-ring shape is a",
+     "common tech trope."
+    ],
+    "rival": [
+     "The wordmark is bold and well spaced. The two-tone grey split after",
+     "'Lo' reads as arbitrary, though, and the faint blue gradient mark is",
+     "soft-edged and translucent, so it will muddy at small sizes."
+    ],
+    "verdict": [
+     "B is better: its mark is sharper, its palette more coherent and its",
+     "lockup better balanced, while A's faded, translucent mark and",
+     "arbitrary two-tone wordmark weaken how well it reads and how polished",
+     "it looks."
+    ]
+   },
+   "at": "2026-12-18T01:38:20.130Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "fold-pair",
+   "row": "blue-swirl-badge",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-swirl-badge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.175927,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The navy sans is clean and well spaced, and it balances the mark in",
+     "size and weight. The two-tone blue palette is consistent and pairs",
+     "well with the navy. The mark is a crisp, ribbon-like swirl folded in",
+     "two blues, with clean edges, and it holds up small. It is still a",
+     "familiar tech-style loop, though."
+    ],
+    "rival": [
+     "The heavy geometric sans is set with sound weight and spacing, but",
+     "splitting the name into grey 'Lo' and black 'goipsum' looks",
+     "accidental, and the grey picks up nothing from the mark. The mark is a",
+     "loose cluster of blue and pale-blue strokes with soft, gradient-like",
+     "edges. It sits too close to the 'L' and crowds it, and it would blur",
+     "when shown small."
+    ],
+    "verdict": [
+     "B is the better logo: its lockup is balanced, its palette hangs",
+     "together and its mark is cleanly made and readable small, while A has",
+     "a muddled two-tone name, a mark that crowds the 'L' and a mark with",
+     "soft, weak edges."
+    ]
+   },
+   "at": "2026-12-18T01:40:41.828Z"
+  }
+ ],
+ "latest": "win"
+}

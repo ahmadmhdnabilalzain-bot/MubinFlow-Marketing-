@@ -1,0 +1,95 @@
+{
+ "effect": "meadow-light-warp-116",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "light-warp",
+  "url": "https://horizonx.so/shaders/light-warp"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2215542,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 6,
+ "oursOverall": 5.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.25,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The restrained gold-on-black palette is elegant and the symmetrical",
+   "vanishing-horizon layout holds together, but the dot lattice shows",
+   "moiré and interference patterns that read as aliasing rather than",
+   "texture. Across the stills it only shifts slightly sideways, so the",
+   "motion feels thin."
+  ],
+  "rival": [
+   "The chromatic-aberration light streaks with particle dust give a rich,",
+   "filmic render with real depth and a strong hourglass silhouette",
+   "against generous negative space. The stills are almost identical,",
+   "though, so its motion over the two seconds is minimal and uncertain,",
+   "and the light-tunnel look is fairly familiar."
+  ],
+  "verdict": [
+   "B is better: its rendering, depth and colour are clearly richer and",
+   "cleaner, while A suffers from moiré artefacts. Both show little",
+   "visible motion."
+  ]
+ },
+ "at": "2026-12-18T01:29:35.141Z",
+ "url": "https://horizonx.so/shaders/light-warp",
+ "look": "meadow-light-warp-116"
+}

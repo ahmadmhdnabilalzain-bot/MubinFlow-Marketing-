@@ -1,0 +1,105 @@
+{
+ "row": "orynth-spatial-audio-brand-identity",
+ "logo": "sonaris-audio",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "sonaris-audio",
+   "row": "orynth-spatial-audio-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/orynth-spatial-audio-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.31434840000000003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.25,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, complete pack with a logo suite, reversals and applications,",
+     "but the concentric-ring mark is generic, the geometric sans wordmark",
+     "and stock blue palette are common, and the flat vector mockups do not",
+     "convince as real objects."
+    ],
+    "rival": [
+     "Photoreal headphones, packaging and phone with a lavender-violet",
+     "palette on near-black give real finish, and the opposed-arch symbol",
+     "has some ownable shape. Only the first screens of the identity show,",
+     "though: no visible logo suite, colour or type specification, and most",
+     "views are page furniture."
+    ],
+    "verdict": [
+     "B is the stronger identity, with a more distinctive mark, a more",
+     "confident palette and far more convincing applications; A explains its",
+     "system more completely, but its system is generic and its mockups are",
+     "flat."
+    ]
+   },
+   "at": "2026-12-18T01:26:12.940Z"
+  }
+ ],
+ "latest": "lose"
+}

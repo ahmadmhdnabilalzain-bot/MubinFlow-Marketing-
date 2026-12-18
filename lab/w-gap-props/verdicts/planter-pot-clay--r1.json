@@ -1,0 +1,84 @@
+{
+ "prop": "planter-pot-clay",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1979108,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully in frame but reads as a smooth, uniform terracotta-brown solid",
+   "with blotchy, flat texture and no wear; the faceted, chamfered",
+   "silhouette and missing rim and opening make it look more like a",
+   "low-poly block than a clay pot."
+  ],
+  "rival": [
+   "A convincing photogrammetry-style clay pot with real salt bloom,",
+   "stains, a mossy interior and a rolled rim, but the frame crops off the",
+   "bottom of the pot and a UI pop-up card overlaps the right edge."
+  ],
+  "verdict": [
+   "B is clearly the better model, with believable weathered terracotta",
+   "and real surface detail, though its framing is cropped and obstructed,",
+   "while A shows the whole object but is a flat, faceted form that barely",
+   "reads as a pot."
+  ]
+ },
+ "at": "2026-12-18T01:40:15.238Z"
+}

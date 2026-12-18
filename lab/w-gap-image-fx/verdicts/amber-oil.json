@@ -1,0 +1,108 @@
+{
+ "slug": "amber-oil",
+ "rounds": [
+  {
+   "effect": "amber-oil",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "amber-oil",
+    "url": "https://horizonx.so/textures/amber-oil"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1598948,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The profile against red is a strong silhouette, but the filter is",
+     "crude: blown-out highlights on the face, blotchy smeared strokes,",
+     "jagged edges and muddy teal shadows break up the features. The stills",
+     "show almost no change, so the motion reads as static."
+    ],
+    "rival": [
+     "The warm red ground and orange rim light on the dark figure are well",
+     "controlled, and the brushwork follows the form, so the face reads with",
+     "depth and a finished painted look. The two stills are almost the same,",
+     "so I could see very little motion, and a painterly filter on a",
+     "portrait is a familiar idea."
+    ],
+    "verdict": [
+     "A is clearly better: it has the same red-and-dark palette but far",
+     "better finish, with lighting that models the face and brushwork that",
+     "follows the form, while B's harsh filter breaks up the face and",
+     "neither shows much motion in two seconds."
+    ]
+   },
+   "at": "2026-12-18T01:40:22.234Z",
+   "source": "redwall",
+   "oursSha": [
+    "8ff67a7a42c4bc511feec99c95bce73b2f81e29dd4bd6ac1ff8865c4d4e87d26",
+    "8ff67a7a42c4bc511feec99c95bce73b2f81e29dd4bd6ac1ff8865c4d4e87d26"
+   ],
+   "theirsSha": [
+    "11380846f14e10bd65c2df5b722d0afb4892c82342953877295a37632fc93f5e",
+    "50a89841faf6dfa4d341f06059448717acdc1a5fdff106968f6aa73fa563570e"
+   ],
+   "family": null
+  }
+ ]
+}

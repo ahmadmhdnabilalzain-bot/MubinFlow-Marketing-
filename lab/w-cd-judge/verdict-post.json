@@ -1,0 +1,134 @@
+{
+  "job": "INT-w-cd-judge",
+  "subject": "majlis-post",
+  "kind": "post",
+  "lang": "en",
+  "judge": "claude-opus-5-5",
+  "runs": 3,
+  "costUsd": 0.6930036,
+  "piece": {
+    "headline": "Fresh mint, brass pot, no rush",
+    "ctas": [],
+    "copy": [
+      "Tea of the day",
+      "AED 29",
+      "Majlis Tea House"
+    ],
+    "facts": [
+      "Majlis Tea House is a made-up tea house in Al Barsha, Dubai, used as a test business",
+      "It serves afternoon tea the slow way: brass pots and fresh mint",
+      "A pot of tea of the day is AED 29",
+      "It opens daily from 3pm to midnight",
+      "Dates come from its own farm",
+      "Guests book a table with the tea house"
+    ],
+    "results": [],
+    "focal": null
+  },
+  "critique": [
+    {
+      "aspect": "hook",
+      "score": 6,
+      "visual": "An engraved brass teapot on a worn wooden table, with three glasses of amber tea and a bowl of dates, in warm side light from a window. The photo sits in a tilted rounded card with a rust offset shadow. A dark circle in the top right of the photo reads AED 29.",
+      "copy": "A rust pill reading 'Tea of the day', the wordmark 'Majlis Tea House' and the headline 'Fresh mint, brass pot, no rush'.",
+      "critique": "In three seconds a stranger knows this is a pot of tea in a calm room for AED 29. 'No rush' is the real idea: slowness offered as a promise against a fast city, and it is the one tension in the piece. The photo undercuts the first claim, though. The tea is plain amber, and no mint leaves show in the glasses or the pot, so 'fresh mint' is said but never seen. The hook lands on mood and loses some trust on its proof."
+    },
+    {
+      "aspect": "arc",
+      "score": 3,
+      "visual": "The photo carries hook and mood alone. Nothing shows a place, a table to book, hours or a way to act.",
+      "copy": "A tag, a headline, a price and a name. There is no call to action, no hours and no line about booking.",
+      "critique": "The piece stops after the hook. 'No rush' hints at the problem (a rushed day) and the pot is the solution, but there is no proof and no action. The brief offers proof the post does not use: dates from the tea house's own farm, which would explain the dates on the table, and the 3pm to midnight hours. It also offers the action, booking a table, and the post leaves it out. The benefit does come before the feature in the headline ('no rush' frames the mint and the pot), which is the one part of the arc that works."
+    },
+    {
+      "aspect": "brand",
+      "score": 4,
+      "visual": "A cream ground, rust and dark-brown accents, a heavy grotesque headline, a plain sans wordmark, a tilted photo card with offset shadow and a tape strip, and a round price badge. The photo's palette (brass, amber, wood, ochre cloth) matches the layout's colours.",
+      "copy": "The wordmark 'Majlis Tea House' is set in the same sans as the UI, and there is no Arabic anywhere.",
+      "critique": "The colours hold together and suit tea and brass, but nothing here is ownable. Cover the wordmark and this could be any café, bakery or spice shop on Instagram. The tilted card, the tape and the price disc are borrowed graphic tics, not a system built from the majlis idea. The teapot is a Maghrebi pot, so the image reads North African rather than a Dubai majlis, and a name built on 'majlis' with no Arabic type misses the most obvious distinctive asset it has."
+    },
+    {
+      "aspect": "copy",
+      "score": 6,
+      "visual": "The headline is set large and tight over two lines, with an awkward break after 'brass'.",
+      "copy": "'Fresh mint, brass pot, no rush' / 'Tea of the day' / 'AED 29'.",
+      "critique": "The headline is short, concrete and sensory, with a three-beat rhythm that ends on a human promise. No filler, no buzzwords, and it sounds like a host rather than a menu. The line break splits 'brass / pot' and costs the rhythm; breaking after 'mint,' or after 'pot,' would hold it. There is no second line in the same voice to carry the hours or the invitation, so the voice gets one sentence and then goes quiet."
+    },
+    {
+      "aspect": "proof",
+      "score": null,
+      "visual": "not applicable",
+      "copy": "not applicable",
+      "critique": "not applicable: the brief holds no real result, so nothing here can be true and sourced; not scored, not zero"
+    },
+    {
+      "aspect": "restraint",
+      "score": 6,
+      "visual": "Two focal points compete in the first view: the black headline and the dark price disc, with the brass pot as a third. A decorative tape strip sits on the card corner, and the card tilts and carries a heavy rust shadow.",
+      "copy": "Four text items: tag, wordmark, headline and price.",
+      "critique": "The reading order is clear enough: tag, headline, image, price. The text load is light, and the cream ground gives the headline room. But the price disc is the heaviest dark mass on the canvas and pulls the eye off the pot. The tape, the tilt and the offset shadow are added for decoration, and that busyness argues against 'no rush'. A slow idea wants a still layout."
+    }
+  ],
+  "template": {
+    "yes": true,
+    "reason": "The pill tag at top left, the wordmark at top right, the bold sans headline, the tilted photo card with offset shadow and tape, and the round price badge together make a stock social-post kit. Any food or retail business could drop its photo into it. Nothing in the layout comes from the majlis or fr"
+  },
+  "counts": {
+    "headlineWords": 6,
+    "buzzwords": [],
+    "passive": [],
+    "focal": null,
+    "invented": []
+  },
+  "math": {
+    "rows": [
+      {
+        "aspect": "hook",
+        "score": 6,
+        "weight": 27.78,
+        "points": 16.67
+      },
+      {
+        "aspect": "arc",
+        "score": 3,
+        "weight": 22.22,
+        "points": 6.67
+      },
+      {
+        "aspect": "brand",
+        "score": 4,
+        "weight": 22.22,
+        "points": 8.89
+      },
+      {
+        "aspect": "copy",
+        "score": 6,
+        "weight": 16.67,
+        "points": 10
+      },
+      {
+        "aspect": "restraint",
+        "score": 6,
+        "weight": 11.11,
+        "points": 6.67
+      }
+    ],
+    "base": 48.9,
+    "deductions": [
+      {
+        "id": "template",
+        "points": 15,
+        "why": "a template look"
+      }
+    ],
+    "hardFails": [],
+    "total": 33.9,
+    "pass": false
+  },
+  "notes": {
+    "concept": "Commit to 'no rush' as the brand's idea, not this post's mood. Make time the asset: the 3pm-to-midnight window, a pot that takes as long as you do, and dates from the tea house's own farm as the proof of care. End on the act the brief names: book a table.",
+    "copy": "Keep the headline, but break it as 'Fresh mint, brass pot, / no rush.' Add one line of proof and one of action, both from the brief: 'Dates from our own farm. Daily 3pm to midnight, Al Barsha.' and 'Book your table.' Put 'AED 29 a pot' in that line rather than in a badge.",
+    "art": "Reshoot or regenerate the image so the mint is visible: leaves in the glasses, or a sprig in the pot. Consider a Gulf dallah or a pot that reads local. Drop the tilt, the tape and the offset shadow, and let the photo sit square and still. Shrink the price into the type so the pot is the single focal point. Add the name in Arabic alongside the English so the post can be recognised without the wordmark."
+  },
+  "pass": false
+}

@@ -1,0 +1,89 @@
+{
+ "prop": "vintage-crutches-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1996862,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but two plain poles with side pegs read",
+   "as stilts, not crutches. There is no underarm rest or handgrip, and",
+   "the flat, untextured wood and simple shadows look like a basic",
+   "placeholder."
+  ],
+  "rival": [
+   "Warm aged wood, metal underarm straps and turned crossbars look",
+   "believable, with good shading and grain. The top and bottom are cut",
+   "off by the frame, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is clearly better: it actually reads as vintage crutches, with",
+   "believable wood and metal, though it is cropped and partly covered,",
+   "while B is complete in the frame but simplistic and reads as the wrong",
+   "object."
+  ]
+ },
+ "at": "2026-12-18T01:39:49.575Z"
+}

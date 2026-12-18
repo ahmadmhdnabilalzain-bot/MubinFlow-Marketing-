@@ -1,0 +1,94 @@
+{
+ "effect": "dusk-ripple-bands-194",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "shader-animation",
+  "url": "https://horizonx.so/shaders/shader-animation"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2212862,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 7,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A blurred stack of concentric radial gradients in magenta, violet and",
+   "navy with a coral core. The colours are pleasant and the banding is",
+   "soft, but the composition is a centred target with nothing to anchor",
+   "it. The motion is a simple pulse where the core grows and the rings",
+   "breathe, and the radial-glow idea is very common."
+  ],
+  "rival": [
+   "A monochrome glowing ring seen through diagonal glass-like louvres,",
+   "which give real depth, refraction-style offsets and crisp edge",
+   "highlights with a premium finish. The motion is a subtle reshaping of",
+   "the ring behind the slats, and the restrained palette suits the mood",
+   "but carries less colour interest."
+  ],
+  "verdict": [
+   "B is better: the slatted, refracted ring has real depth, craft and a",
+   "less familiar idea, while A is a generic pulsing radial gradient."
+  ]
+ },
+ "at": "2026-12-18T01:32:38.695Z",
+ "url": "https://horizonx.so/shaders/shader-animation",
+ "look": "dusk-ripple-bands-194"
+}

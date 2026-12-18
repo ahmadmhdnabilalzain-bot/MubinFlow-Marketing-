@@ -1,6 +1,7 @@
 // The website order in code (LEDGER 4lm, 4lo, 4lc): intake and council
 // before the concept, a binding pick, the client's choice of motion, and
 // payment before the build. Each rule here fails when it is broken.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

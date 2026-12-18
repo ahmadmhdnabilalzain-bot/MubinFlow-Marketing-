@@ -2,6 +2,7 @@
 // copy fails the piece. Planted fault: a dental picture on a tea-house
 // post must come back "no"; with the answer flipped to "yes" the
 // misfit check below would not fire, and the test fails.
+import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {

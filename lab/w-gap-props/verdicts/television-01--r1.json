@@ -1,0 +1,90 @@
+{
+ "prop": "television-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2014708,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The wood is a flat, stretched procedural texture with a visible",
+   "horizontal seam across the side, and the screen is an unlit navy slab.",
+   "It reads as a toy-like box with knobs, the silhouette is generic, and",
+   "the shading is basic, with no material depth or wear."
+  ],
+  "rival": [
+   "The scuffed gunmetal, brushed steel plates, screws, vent grille and",
+   "dark wood side panel are believable and carefully worn, and the rear",
+   "view of a CRT with a handle and rod is a less common choice. The",
+   "bottom of the set is cut off by the frame, so the composition loses",
+   "the full form, and a UI card sits at the right edge of the image."
+  ],
+  "verdict": [
+   "B is clearly better: its materials, surface detail and realism are far",
+   "more convincing than A's flat, seamed procedural box, even though B is",
+   "cropped and A shows the whole object."
+  ]
+ },
+ "at": "2026-12-18T01:34:04.637Z"
+}

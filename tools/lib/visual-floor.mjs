@@ -13,6 +13,19 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const floor = JSON.parse(fs.readFileSync(path.join(root,
   'org/reference-floor.json'), 'utf8'));
 const list = (v) => (Array.isArray(v) ? v : []);
+const rubric = JSON.parse(fs.readFileSync(path.join(root,
+  'org/cd-rubric.json'), 'utf8'));
+
+/** Whether a verdict is short of the creative director's rubric (LEDGER
+ * 4oh): none from the day it was asked for, or one that fails. Same
+ * rule as the contract's `marketingCdGateProblems`. */
+export const rubricMissing = (v) => {
+  if (v.cd === undefined) {
+    return (rubric.kinds[v.kind] ?? []).length > 0
+      && (v.at ?? '') >= rubric.from;
+  }
+  return !v.cd.pass;
+};
 
 /** The ids of the references a kind of piece is judged beside. */
 export const referencesOf = (kind) => floor.groups.flatMap((g) =>
@@ -143,6 +156,7 @@ export function visualShownProblems(verdicts, want, evidence, at,
     .trim();
   const own = list(verdicts).filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.outcome === 'pass'
+    && !rubricMissing(v)
     && (want.version === null || v.version === want.version));
   if (own.length === 0) return [`floor of the whole list: ${name} has `
     + `no passing verdict; it is not ${at}`];

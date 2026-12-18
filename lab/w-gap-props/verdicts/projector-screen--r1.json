@@ -1,0 +1,84 @@
+{
+ "prop": "projector-screen",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2010748,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 5.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole tripod screen is in frame and reads at once as a projector",
+   "screen. It is low-poly with flat shading: plain matte black tubes, a",
+   "blank off-white sheet and no material detail. The front leg looks like",
+   "it passes through the screen."
+  ],
+  "rival": [
+   "The brushed-metal pole, end caps and clips are more convincing, and",
+   "the draped fabric tries something less common. But the dark, crumpled",
+   "sheet reads as a banner or tarp rather than a projector screen. The",
+   "pole runs off the bottom edge, and a UI card covers part of the frame."
+  ],
+  "verdict": [
+   "A is the better piece: B has richer materials, but A shows the whole",
+   "object and reads clearly as a projector screen, while B is cropped and",
+   "hard to recognise."
+  ]
+ },
+ "at": "2026-12-18T01:35:31.392Z"
+}

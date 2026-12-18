@@ -3,6 +3,7 @@
 // passing verdict, and each rule fails when it is broken (a missing
 // reference, a verdict below one reference, another version, a
 // reference not seen).
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -43,7 +44,11 @@ test('the flow\'s rule is the contract\'s rule', () => {
   const miss = { ...good, references: good.references.slice(1) };
   const low = { ...good, outcome: 'fail' };
   const other = { ...good, version: 'v0' };
-  for (const rows of [[], [good], [miss], [low], [other], [low, good]]) {
+  const late = { ...good, at: '2026-12-18T09:00:00.000Z' };
+  const rows4oh = [[late], [{ ...late, cd: { pass: false } }],
+    [{ ...late, cd: { pass: true } }], [{ ...good, cd: { pass: false } }]];
+  for (const rows of [[], [good], [miss], [low], [other], [low, good],
+    ...rows4oh]) {
     for (const e of [ev, {}, { [ids[0]]: ['x.png'] }]) {
       for (const w of [want, { ...want, version: 'v2' }]) {
         assert.deepEqual(visualShownProblems(rows, w, e, at),

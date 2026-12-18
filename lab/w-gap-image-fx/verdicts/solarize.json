@@ -1,0 +1,86 @@
+{
+ "slug": "solarize",
+ "rounds": [
+  {
+   "effect": "solarize",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "solarize",
+    "url": "https://horizonx.so/textures/solarize"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2069108,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The edge-glow solarisation on the portrait is well framed and holds",
+     "together, though the halos around the ear and jaw look a little harsh.",
+     "Both stills are identical, so no motion is visible, and the look is a",
+     "common filter treatment."
+    ],
+    "rival": [
+     "The first still is a strong solarised profile in the Man Ray",
+     "tradition, with clean tones and an elegant composition. The later",
+     "still breaks down: a stray control panel sits on white over a flat",
+     "grey field, so the effect seems to fail and the motion falls apart."
+    ],
+    "verdict": [
+     "B is better because it renders as a stable, finished image, while A",
+     "breaks into a blank, glitched frame, even though A's opening still is",
+     "the more striking one."
+    ]
+   },
+   "at": "2026-12-18T01:40:02.996Z",
+   "source": "portrait",
+   "oursSha": [
+    "663625978d6e95027a650899338951b5cc311f9fc017cd4f8c541dbb29a98b5f",
+    "663625978d6e95027a650899338951b5cc311f9fc017cd4f8c541dbb29a98b5f"
+   ],
+   "theirsSha": [
+    "cf942bac6328f2474a978b7041961eee3cf6ada142ae8dd8ea7335e3ab127cde",
+    "676465dfa648809e98d9cf3ed4e7e14ed9fc62a5137031082b070fa7f0426cb0"
+   ],
+   "family": null
+  }
+ ]
+}

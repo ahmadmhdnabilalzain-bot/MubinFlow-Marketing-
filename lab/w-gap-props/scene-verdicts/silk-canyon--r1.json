@@ -1,0 +1,99 @@
+{
+ "effect": "silk-canyon",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/silk-canyon"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2673748,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 1,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.25,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B has a warm sand palette with a blue sky slit, but the blown-out",
+   "white beam flattens it. The foreground is a large, featureless blurred",
+   "mass, and the beam has a hard, cheap cone edge and a disc where it",
+   "meets the ground. Across the four stills there is almost no visible",
+   "change, so the motion reads as static."
+  ],
+  "rival": [
+   "A rich, well-graded slot-canyon palette with a convincing god-ray and",
+   "a reflective floor that gives the frame depth. The walls are smoothly",
+   "shaded but a little soft, and the water shows stripy, low-detail",
+   "reflections. The motion is a slow, coherent forward drift, which is",
+   "pleasant but modest, and the subject is a familiar Antelope Canyon",
+   "stock look."
+  ],
+  "verdict": [
+   "A is clearly stronger: it has real depth, layered light, a reflective",
+   "finish and visible camera motion, while B reads as an unfinished",
+   "placeholder render with a hard-edged beam and almost no movement."
+  ]
+ },
+ "at": "2026-12-18T01:28:54.530Z"
+}

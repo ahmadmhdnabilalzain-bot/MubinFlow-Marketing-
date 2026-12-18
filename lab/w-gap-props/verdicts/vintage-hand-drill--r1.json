@@ -1,0 +1,89 @@
+{
+ "prop": "vintage-hand-drill",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1993108,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 6,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Flat, primitive shapes: a wooden cylinder, a dark disc and a ball",
+   "floating far above the body, with nothing joined up, so it does not",
+   "read as a hand drill. The wood texture is generic and there is no",
+   "wear, metal detail or gearing."
+  ],
+  "rival": [
+   "The rusted iron frame, the worn wooden handles and the red-oxide gear",
+   "teeth make a believable, detailed vintage drill with convincing wear.",
+   "The frame crops the top handle and the chuck, and a UI card covers the",
+   "right edge."
+  ],
+  "verdict": [
+   "B is much better: it is a convincing, finely textured vintage hand",
+   "drill, while A is a set of disconnected primitives, although only A",
+   "shows the whole object uncropped."
+  ]
+ },
+ "at": "2026-12-18T01:40:11.142Z"
+}

@@ -1,5 +1,6 @@
 // A client gets only the watermarked preview before the order is paid and
 // the picture approved (LEDGER 4kv); our own site's pictures are exempt.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

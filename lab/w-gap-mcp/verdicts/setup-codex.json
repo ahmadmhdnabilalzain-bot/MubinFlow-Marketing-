@@ -1,0 +1,63 @@
+{
+ "pair": "setup-codex",
+ "rows": [
+  "https://horizonx.so/mcp/codex"
+ ],
+ "date": "2026-12-18T01:38:11.974Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "A one-line CLI command (codex mcp add) as an alternative to editing the TOML",
+    "Browser sign-in or OAuth flow, if the service offers one",
+    "How to create or obtain the token (it only says the owner distributes it)",
+    "Platform notes for the app and IDE extension separately from the CLI",
+    "Information on limits or plans"
+   ],
+   "rivalLacks": [
+    "Where the Codex setting lives (~/.codex/config.toml entry for the manual config form)",
+    "Verification step (codex mcp list or a status tool call) to confirm the connection works",
+    "Troubleshooting for failures (connection refused, 401, tools not appearing)",
+    "Config entry to use when the CLI command is unavailable (IDE extension or app)",
+    "Tool names the agent will see, so it can confirm they loaded",
+    "A restart instruction after adding the server",
+    "A concrete command shown with a quoted server name (the command as written, 'codex mcp add the service', has an unquoted multi-word name, so it would not parse as intended)"
+   ],
+   "reason": "B gives the config file location, the exact TOML for both open and token-protected servers, a restart step, a verification check, tool names and a troubleshooting list, so an agent can finish setup and diagnose failures. A relies on a single CLI command with an unquoted multi-word name, a vague sign-in step and no verification or troubleshooting, so it is less complete and less accurate.",
+   "costUsd": 0.1053019,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":8,\"missingInA\":[\"Where the Codex setting lives (~/.codex/config.toml entry for the manual config form)\",\"Verification step (codex mcp list or a status tool call) to confirm the connection works\",\"Troubleshooting for failures (connection refused, 401, tools not appearing)\",\"Config entry to use when the CLI command is unavailable (IDE extension or app)\",\"Tool names the agent will see, so it can confirm they loaded\",\"A restart instruction after adding the server\",\"A concrete command shown with a quoted server name (the command as written, 'codex mcp add the service', has an unquoted multi-word name, so it would not parse as intended)\"],\"missingInB\":[\"A one-line CLI command (codex mcp add) as an alternative to editing the TOML\",\"Browser sign-in or OAuth flow, if the service offers one\",\"How to create or obtain the token (it only says the owner distributes it)\",\"Platform notes for the app and IDE extension separately from the CLI\",\"Information on limits or plans\"],\"reason\":\"B gives the config file location, the exact TOML for both open and token-protected servers, a restart step, a verification check, tool names and a troubleshooting list, so an agent can finish setup and diagnose failures. A relies on a single CLI command with an unquoted multi-word name, a vague sign-in step and no verification or troubleshooting, so it is less complete and less accurate.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "A one-command setup (codex mcp add) as an alternative to hand-editing config.toml",
+    "The note that the server must be deployed or reachable at a real URL for non-local use (the loopback address is only a placeholder)",
+    "Mention of sign-in or OAuth, which suits a server that needs no manual token handling"
+   ],
+   "rivalLacks": [
+    "Exact config file location and TOML text to use if the CLI command is not wanted",
+    "A verification step such as codex mcp list or running a status tool",
+    "Troubleshooting section for failures (connection refused, 401, tools not appearing)",
+    "Tool names the agent will call (search, inspect, export)",
+    "How to set the bearer token's value and where to get it for a self-hosted server (only says to create a key in Settings, and the page is a scraped dump with empty FAQ and an unresolved 'the service' placeholder that breaks the command)",
+    "Working command syntax: 'codex mcp add the service' has a space in the server name, and 'export the service_API_KEY=...' is not valid shell"
+   ],
+   "reason": "A gives the config file path, exact TOML, numbered steps, a verification check, tool names, concrete prompts and a troubleshooting list for failures. B has a one-command add and an OAuth flow, but its commands are corrupted by the placeholder ('codex mcp add the service', 'export the service_API_KEY'), its FAQ is empty, and it has no verification or error handling, so an agent could not run it as written.",
+   "costUsd": 0.19732580000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"A one-command setup (codex mcp add) as an alternative to hand-editing config.toml\",\"The note that the server must be deployed or reachable at a real URL for non-local use (the loopback address is only a placeholder)\",\"Mention of sign-in or OAuth, which suits a server that needs no manual token handling\"],\"missingInB\":[\"Exact config file location and TOML text to use if the CLI command is not wanted\",\"A verification step such as codex mcp list or running a status tool\",\"Troubleshooting section for failures (connection refused, 401, tools not appearing)\",\"Tool names the agent will call (search, inspect, export)\",\"How to set the bearer token's value and where to get it for a self-hosted server (only says to create a key in Settings, and the page is a scraped dump with empty FAQ and an unresolved 'the service' placeholder that breaks the command)\",\"Working command syntax: 'codex mcp add the service' has a space in the server name, and 'export the service_API_KEY=...' is not valid shell\"],\"reason\":\"A gives the config file path, exact TOML, numbered steps, a verification check, tool names, concrete prompts and a troubleshooting list for failures. B has a one-command add and an OAuth flow, but its commands are corrupted by the placeholder ('codex mcp add the service', 'export the service_API_KEY'), its FAQ is empty, and it has no verification or error handling, so an agent could not run it as written.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.30262770000000005
+}

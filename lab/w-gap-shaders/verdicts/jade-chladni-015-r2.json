@@ -1,0 +1,91 @@
+{
+ "effect": "jade-chladni-015",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "ascending-caustic-wave",
+  "url": "https://horizonx.so/shaders/ascending-caustic-wave"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2218502,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 5,
+ "oursOverall": 6,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 6,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A single teal hue on black, with clean glowing lines and smooth",
+   "falloff, but the palette is flat and the all-over pattern gives no",
+   "focal point or hierarchy. Its motion shows real change, as the",
+   "interference pattern reorganises into a symmetric starburst, though it",
+   "reads as a stock wave-interference or Chladni shader."
+  ],
+  "rival": [
+   "A rich warm-cool clash of amber, cobalt and black with a strong",
+   "diagonal sweep and good negative space, but the render is soft, with",
+   "slight blur and compression haze rather than a crisp finish. Across",
+   "the stills the motion is barely perceptible drift, and liquid-gradient",
+   "blobs of this kind are a very common web backdrop."
+  ],
+  "verdict": [
+   "A is slightly better because its palette and composition feel richer",
+   "and more deliberate, while B moves more visibly but is monochrome and",
+   "patterned with no focus; neither goes far beyond common shader",
+   "backgrounds."
+  ]
+ },
+ "at": "2026-12-18T01:23:56.460Z",
+ "url": "https://horizonx.so/shaders/ascending-caustic-wave",
+ "look": "jade-chladni-015"
+}

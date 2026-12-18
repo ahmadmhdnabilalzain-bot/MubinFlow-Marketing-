@@ -1,0 +1,383 @@
+{
+ "row": "green-arrows",
+ "logo": "arrow-pair",
+ "rounds": [
+  {
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19539640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, balanced lockup: the mark and name are well",
+     "proportioned, the space between them is generous, and the two greens",
+     "sit comfortably with the dark green bold geometric type. But the mark",
+     "is the stock 'swap' arrow icon, so it says little about the brand and",
+     "is hard to own."
+    ],
+    "rival": [
+     "The heavy, tightly set grey sans goes well with a bright green mark of",
+     "folded, overlapping shapes. The translucent overlap adds some depth,",
+     "but the mark sits almost on top of the 'L' and rises above the name,",
+     "so the lockup looks crowded, and the see-through layers may blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: its mark has a more distinctive idea and a",
+     "livelier palette, while B is tidier but built on a generic arrow icon,",
+     "though A needs more space between mark and name."
+    ]
+   },
+   "at": "2026-12-18T01:10:49.873Z"
+  },
+  {
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans in deep green that sits well beside the",
+     "mark, with even spacing and a sensible mark-to-name ratio. The mark is",
+     "just a stock two-way swap icon with a soft gradient, so it is neat but",
+     "generic and says little about the name."
+    ],
+    "rival": [
+     "The bold grey wordmark is sturdy, but the translucent neon-mint mark",
+     "runs into the 'L', which muddies the overlap and makes the lockup look",
+     "cramped rather than deliberate. The slanted twin shapes try harder",
+     "than A's icon, but the edges and transparency blur and would read",
+     "poorly at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: it is plainer but cleanly built and well",
+     "balanced, while B's colliding, semi-transparent mark weakens both",
+     "legibility and composition."
+    ]
+   },
+   "at": "2026-12-18T01:15:25.525Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18700440000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-balanced lockup with comfortable space between mark and",
+     "name, and the deep green wordmark ties neatly to the two-tone green",
+     "arrows. The arrows are crisp and read well small, but swap or exchange",
+     "arrows are a very common symbol."
+    ],
+    "rival": [
+     "The heavy geometric sans is set confidently, but the mark crowds the",
+     "name: the green shapes overlap the 'L', which muddies the lockup and",
+     "makes it read as two things colliding. The two-tone green slanted",
+     "shapes have some energy, but the translucent overlap and faint lighter",
+     "shape would get lost at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: it is cleaner, better spaced and more legible at",
+     "small sizes, while A has slightly more character but its overlapping",
+     "mark makes the lockup cramped and unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:34:02.265Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1863764,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean condensed caps with solid weight and even tracking. They sit",
+     "well beside a two-green swap-arrows mark. The gradients are fine, but",
+     "the arrows are a stock icon that adds little and reads as generic."
+    ],
+    "rival": [
+     "The bold geometric sans is confident, but the grey wordmark sits apart",
+     "from the mint mark. The translucent sheared shapes overlap and blur at",
+     "the edges, so they will smudge at small sizes. The mark crowds the 'L'",
+     "and reads like a template."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name are balanced and crisp, and it",
+     "reads more clearly at small sizes. B's soft, overlapping mark is",
+     "weaker in craft and harder to read."
+    ]
+   },
+   "at": "2026-12-18T01:38:26.958Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865358,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The condensed caps are clean, well spaced and sit level with a mark",
+     "that is the right size, giving a tidy lockup with clear space. The",
+     "two-tone exchange arrows read well small but are a stock swap icon,",
+     "and the gradients add little."
+    ],
+    "rival": [
+     "Heavy geometric sans is solid, but the 'L' is tucked under the mark so",
+     "the mark overlaps the name and crowds it. The translucent green",
+     "slashes are lively but the overlap muddies the edges, and the mark",
+     "would blur at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its lockup is cleaner and holds up at small",
+     "sizes, while A's overlapping mark looks a little more distinctive but",
+     "costs it clarity and balance."
+    ]
+   },
+   "at": "2026-12-18T01:40:43.964Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,83 @@
+{
+ "prop": "scandinavian-masonry-heater",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2015782,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 3,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 4
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but it reads as two stacked black boxes,",
+   "not a masonry heater. The firebox door is a flat orange rectangle with",
+   "no frame or glass, and the same smudge decal repeats across a",
+   "plastic-looking surface."
+  ],
+  "rival": [
+   "The galvanised metal, scuffs and wire handles look believable, but",
+   "this is a metal drum stove, not masonry. The bottom is cut off and a",
+   "UI card covers the right side of the frame."
+  ],
+  "verdict": [
+   "B is the better-made model, with more convincing material and wear,",
+   "but it is the wrong object and is cropped. A is complete but crude, so",
+   "neither works as a Scandinavian masonry heater."
+  ]
+ },
+ "at": "2026-12-18T01:36:53.788Z"
+}

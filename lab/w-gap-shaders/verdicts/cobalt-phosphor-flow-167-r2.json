@@ -1,0 +1,88 @@
+{
+ "effect": "cobalt-phosphor-flow-167",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "phosphor-flow",
+  "url": "https://horizonx.so/shaders/phosphor-flow"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1845212,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 7,
+ "oursOverall": 5,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 5.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Clean glowing contour lines on a soft grey noise field. It renders",
+   "without visible banding and morphs smoothly and continuously between",
+   "stills. It is a familiar noise-isoline effect, though, and the cropped",
+   "frame has no focal point or composition."
+  ],
+  "rival": [
+   "A rich, layered render: a swirling sphere of particles and streaks",
+   "with real depth and strong rim light. The grey palette is flat, and",
+   "the left edge and dark centre are muddy. All three stills are the",
+   "same, so no motion shows over two seconds."
+  ],
+  "verdict": [
+   "As a still image A is better: it has more depth, finish and ambition.",
+   "B is the only one that visibly moves, so as a live effect B wins",
+   "unless A's motion is just too slow to show in these stills."
+  ]
+ },
+ "at": "2026-12-18T01:31:32.053Z",
+ "url": "https://horizonx.so/shaders/phosphor-flow",
+ "look": "cobalt-phosphor-flow-167"
+}

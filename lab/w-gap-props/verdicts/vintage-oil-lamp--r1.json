@@ -1,0 +1,85 @@
+{
+ "prop": "vintage-oil-lamp",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1912124,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A complete, clearly framed lantern, but it reads more as a modern",
+   "candle lantern than a vintage oil lamp: a plain glass tube, straight",
+   "rods, a cone roof and a ring. The wood is a flat procedural texture",
+   "with no wear, and the geometry is simple and faceted."
+  ],
+  "rival": [
+   "The brass burner, flame and floral-painted glass font are believable",
+   "and finely detailed, and they read as a real vintage oil lamp. But the",
+   "frame crops off the font and base, the chimney runs off the top, and a",
+   "UI popup covers the right side."
+  ],
+  "verdict": [
+   "B is the better model, with more convincing materials and a truer",
+   "vintage oil-lamp character, but the picture fails as a presentation",
+   "because the lamp is cropped and covered; A is whole but crude and",
+   "generic."
+  ]
+ },
+ "at": "2026-12-18T01:40:32.978Z"
+}

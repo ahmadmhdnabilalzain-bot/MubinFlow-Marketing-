@@ -1,0 +1,86 @@
+{
+ "prop": "old-tyre",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1608372,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat matte-black torus with no tread, sidewall lettering or wear, so",
+   "nothing says 'old'. The white disc hub with floating spheres and a",
+   "crescent reads as a placeholder rather than a rim. The proportions are",
+   "too round and doughnut-like for a tyre, and the shading is smooth but",
+   "empty."
+  ],
+  "rival": [
+   "B has a convincing aged-rubber material, with dusty grey weathering,",
+   "scuffed sidewalls and a properly modelled tread pattern, and the",
+   "proportions read clearly as a used car tyre. The framing lets it down:",
+   "the tyre sits off-centre and a UI card cuts into the right edge."
+  ],
+  "verdict": [
+   "B is clearly better: it reads at once as a believable old tyre, with",
+   "real tread detail and worn material, while A is a plain black ring",
+   "with a crude placeholder hub and no sign of age."
+  ]
+ },
+ "at": "2026-12-18T01:32:03.219Z"
+}

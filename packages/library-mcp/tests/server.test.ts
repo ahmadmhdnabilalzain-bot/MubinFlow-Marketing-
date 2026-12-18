@@ -15,10 +15,19 @@ const json = (r: unknown) => JSON.parse(
   ((r as { content: { text: string }[] }).content[0]!).text);
 
 describe("server over the MCP protocol", () => {
-  it("lists exactly the seven tools", async () => {
+  it("lists exactly the nine tools", async () => {
     const c = await connect();
     const names = (await c.listTools()).tools.map((t) => t.name).sort();
     expect(names).toEqual([...MARKETING_TOOL_NAMES].sort());
+  });
+  it("tells the agent how to work when it connects", async () => {
+    const c = await connect();
+    const t = c.getInstructions() ?? "";
+    for (const n of ["marketing_search", "marketing_inspect",
+      "marketing_export_effect", "marketing_copy_prompt"]) {
+      expect(t).toContain(n);
+    }
+    expect(t).toContain("nextOffset");
   });
   it("answers a search then an export for the top hit", async () => {
     const c = await connect();

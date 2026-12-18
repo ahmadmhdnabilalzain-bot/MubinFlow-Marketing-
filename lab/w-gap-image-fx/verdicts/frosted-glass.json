@@ -1,0 +1,106 @@
+{
+ "slug": "frosted-glass",
+ "rounds": [
+  {
+   "effect": "frosted-glass",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "frosted-glass",
+    "url": "https://horizonx.so/textures/frosted-glass"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2038508,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "B is an editorial, cropped composition with a bold glitch-slice idea,",
+     "but the highlights blow out to white, the edges show heavy grain and",
+     "banding, and the slicing looks crude rather than crafted. Its stills",
+     "are also identical, so no motion shows."
+    ],
+    "rival": [
+     "A refined portrait behind reeded glass: a soft grey-blue palette with",
+     "warm skin, a clean split between blurred and sharp, and a smooth,",
+     "polished render. Both stills are identical, though, so no motion",
+     "shows, and the reeded-glass portrait is a familiar trope."
+    ],
+    "verdict": [
+     "A is better because it carries a similar idea with far cleaner light,",
+     "finish and palette; neither shows any visible motion across its",
+     "stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:19.544Z",
+   "source": "softportrait",
+   "oursSha": [
+    "a1c9144b6ad66a132d9710b15e20d5ab0682f3b57946e01224cef3b1b62a1fa5",
+    "a1c9144b6ad66a132d9710b15e20d5ab0682f3b57946e01224cef3b1b62a1fa5"
+   ],
+   "theirsSha": [
+    "8f8a1183d17c920037935ce20b3df2b289fbf6bb85a4824fe0df66177aa7a88d",
+    "ef416338e25ba80c170cbc5720778b1bca4a42b790eb60d7af2a88218638b3c3"
+   ],
+   "family": null
+  }
+ ]
+}

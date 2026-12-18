@@ -1,0 +1,85 @@
+{
+ "prop": "modular-airduct-circular-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19760280000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat dark-grey noisy texture that looks like neither galvanised",
+   "steel nor flexible duct; the form is a plain cylinder with thin rings",
+   "and a crude butt-jointed elbow, so it barely reads as modular circular",
+   "ductwork."
+  ],
+  "rival": [
+   "Believable brushed and polished metal with soft studio shadows and",
+   "convincing corrugation, but the shot is cropped at the bottom and an",
+   "unrelated UI card overlaps the right edge, so the full kit of parts",
+   "never reads cleanly."
+  ],
+  "verdict": [
+   "A is clearly better: its metal finish, corrugation detail and set of",
+   "modular parts read as real ductwork despite the poor crop, while B is",
+   "a primitive, flat-shaded tube with no believable material."
+  ]
+ },
+ "at": "2026-12-18T01:28:15.182Z"
+}

@@ -1,0 +1,84 @@
+{
+ "prop": "stick-grenade",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1946284,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 6,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame and centred, and it reads as a stick",
+   "grenade. But it is built from two plain cylinders with flat glossy",
+   "black and plain brown, and has no clip, collar, wear or wood texture,",
+   "so it looks like a placeholder rather than a finished model."
+  ],
+  "rival": [
+   "The finish is convincing: worn olive-drab paint on the head, a metal",
+   "belt clip and collar, and a wooden handle with real grain and stamped",
+   "markings. But the frame cuts off the top of the head and the end of",
+   "the handle, so the full silhouette never shows."
+  ],
+  "verdict": [
+   "A is clearly the better model because its materials, surface detail",
+   "and realism are far beyond B's untextured primitives, though its",
+   "render is cropped while B's shows the whole object."
+  ]
+ },
+ "at": "2026-12-18T01:41:01.163Z"
+}

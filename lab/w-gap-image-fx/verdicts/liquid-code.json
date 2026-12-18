@@ -1,0 +1,107 @@
+{
+ "slug": "liquid-code",
+ "rounds": [
+  {
+   "effect": "liquid-code",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "liquid-code",
+    "url": "https://horizonx.so/textures/liquid-code"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2092542,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A dense ASCII grid in a familiar purple, teal and magenta covers a dim",
+     "portrait from edge to edge, leaving no space or hierarchy, and the",
+     "face barely reads. The pixelated glyph edges look jagged, the look is",
+     "a common matrix-text treatment, and the two stills show no change."
+    ],
+    "rival": [
+     "The classical bust is wrapped in iridescent contour stripes that read",
+     "as a real material, with a good pull between black, lavender and",
+     "pastel. But the sparse yellow glyph columns clash with the palette and",
+     "clutter the face, and the right edge is a cropped stray glow. The two",
+     "stills are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "A is better: its sculptural stripe distortion has more depth and a",
+     "stronger idea than B's generic full-screen ASCII overlay, though",
+     "neither shows any motion across the stills."
+    ]
+   },
+   "at": "2026-12-18T01:38:50.961Z",
+   "source": "portrait",
+   "oursSha": [
+    "8e1406346b917ad49d096d0ca093ad30cef5ea5b7408111b72470106760179dd",
+    "c66bc1129376d69348072e4b332c8f382d01d33dd4060d29380045502d7b7c05"
+   ],
+   "theirsSha": [
+    "d4f416c0e336a746775d9cf6cd9c1dc8cd58cb3204c3618eb46cf0d3a7553f72",
+    "a0165bc0fc67b36a0a51a8214c1606a0d00299480772d846c25f34b8306ad886"
+   ],
+   "family": null
+  }
+ ]
+}

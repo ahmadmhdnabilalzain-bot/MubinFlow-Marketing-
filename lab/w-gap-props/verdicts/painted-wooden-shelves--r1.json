@@ -1,0 +1,84 @@
+{
+ "prop": "painted-wooden-shelves",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1661452,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole unit is in frame and its proportions read clearly as a",
+   "three-tier shelf. The wood texture is blurry and procedural, the back",
+   "panel covers only part of the back, which looks odd, and the shading",
+   "is flat, so it reads as basic CG."
+  ],
+  "rival": [
+   "The reddish-brown stain is believable and the grain, edge wear and",
+   "soft shading look real. The model is cropped at the bottom, a UI card",
+   "covers part of the right of the frame, and no shelves are visible, so",
+   "it does not read as a shelf unit."
+  ],
+  "verdict": [
+   "A is the better model for surface realism and material, but B is the",
+   "more usable picture because it shows the whole object cleanly, while A",
+   "is cropped, covered by a UI card and does not show itself as shelves."
+  ]
+ },
+ "at": "2026-12-18T01:33:22.643Z"
+}

@@ -1,0 +1,119 @@
+{
+ "row": "tervik-trail-running-brand-identity",
+ "logo": "wadi-trail",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "wadi-trail",
+   "row": "tervik-trail-running-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/tervik-trail-running-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.32302379999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 4,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 4.6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "clarity",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 7.5
+    },
+    {
+     "criterion": "usability",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The condensed wordmark sits clearly over the tagline, and the",
+     "terracotta, sand and cream palette is warm. The lime-green 'one",
+     "colour' panel falls outside the palette, and that tile uses a",
+     "gradient, so it is not truly one colour. The 'stacked' lockup looks",
+     "the same as the primary. The mockups are flat, generic vector props,",
+     "and the sun-over-dune mark is a very common motif. The pack shows no",
+     "colour or type pages and no Arabic, although the name is Arabic."
+    ],
+    "rival": [
+     "The pine green with saffron accents is a disciplined palette that",
+     "carries across the board. The bold wordmark and the A-mark on the shoe",
+     "and the contour tile look convincing next to the strong mountain",
+     "photography. The A-as-peak mark is still a familiar outdoor trope. The",
+     "views show the identity only in part, as cropped glimpses on a product",
+     "page rather than a full logo, colour and type system."
+    ],
+    "verdict": [
+     "B is stronger: its palette is more controlled and its applications",
+     "look far more real, while A's flat mockups, off-palette green and",
+     "duplicated lockups make it read as a draft, though neither identity",
+     "goes much beyond common outdoor-brand clichés."
+    ]
+   },
+   "at": "2026-12-18T01:26:34.223Z"
+  }
+ ],
+ "latest": "lose"
+}

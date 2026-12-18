@@ -1,0 +1,103 @@
+{
+ "effect": "slate-fluid-004",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "alabaster-cyan-lagoon",
+  "url": "https://horizonx.so/shaders/alabaster-cyan-lagoon"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2212382,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 3,
+ "oursOverall": 5.75,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A restrained steel-blue and near-black palette with real tonal depth",
+   "and soft, smoke-like volume. The finish is clean, with fine grain and",
+   "no visible banding, but the forms stay blurred and shapeless. The",
+   "motion reads as a slow, gentle drift with little sense of purpose."
+  ],
+  "rival": [
+   "A saturated cyan-to-blue gradient that looks garish and flat. The",
+   "rounded-corner frame and soft, uneven blotches make it look like a",
+   "phone photo of a screen. The stills barely change, so there is almost",
+   "no visible motion, and the effect is a common blurred-gradient look."
+  ],
+  "verdict": [
+   "A is better: its tonal palette has more depth, its render is cleaner",
+   "and its motion is subtler, while B is a flat, oversaturated gradient",
+   "that barely moves and looks low-fidelity."
+  ]
+ },
+ "at": "2026-12-18T01:21:50.264Z",
+ "url": "https://horizonx.so/shaders/alabaster-cyan-lagoon",
+ "look": "slate-fluid-004",
+ "covers": [
+  "https://horizonx.so/shaders/alabaster-cyan-lagoon",
+  "https://horizonx.so/shaders/amethyst-slate-canopy",
+  "https://horizonx.so/shaders/bamboo-jade-canopy",
+  "https://horizonx.so/shaders/borealis-teal-dome",
+  "https://horizonx.so/shaders/burnished-bronze-silk",
+  "https://horizonx.so/shaders/cassini-sky-aquamarine",
+  "https://horizonx.so/shaders/celadon-sea-veil",
+  "https://horizonx.so/shaders/cerulean-cobalt-vermilion",
+  "https://horizonx.so/shaders/chartreuse-aqua-wave",
+  "https://horizonx.so/shaders/cinnabar-flame-silk",
+  "https://horizonx.so/shaders/citrine-gold-plume",
+  "https://horizonx.so/shaders/cobalt-solar-silk",
+  "https://horizonx.so/shaders/electric-emerald-vortex",
+  "https://horizonx.so/shaders/flamingo-coral-wave",
+  "https://horizonx.so/shaders/glacial-sapphire-silk",
+  "https://horizonx.so/shaders/hyperion-scarlet-silk",
+  "https://horizonx.so/shaders/jade-moss-silk",
+  "https://horizonx.so/shaders/kinetic-fuchsia-silk",
+  "https://horizonx.so/shaders/luminous-jade-silk",
+  "https://horizonx.so/shaders/magnetar-prussian-silk",
+  "https://horizonx.so/shaders/mirage-indigo-orchid",
+  "https://horizonx.so/shaders/opaline-violet-swell",
+  "https://horizonx.so/shaders/orion-citrine-silk",
+  "https://horizonx.so/shaders/pacific-turquoise-reef",
+  "https://horizonx.so/shaders/periwinkle-rose-cloud",
+  "https://horizonx.so/shaders/phosphor-cobalt-ribbon",
+  "https://horizonx.so/shaders/prism-pearl-canopy",
+  "https://horizonx.so/shaders/rose-sage-ribbon",
+  "https://horizonx.so/shaders/solar-cobalt-wave",
+  "https://horizonx.so/shaders/terracotta-flame-silk",
+  "https://horizonx.so/shaders/tourmaline-teal-aurora",
+  "https://horizonx.so/shaders/velvet-plume-cloud",
+  "https://horizonx.so/shaders/violet-iris-glass",
+  "https://horizonx.so/shaders/vortex-chartreuse-mist"
+ ]
+}

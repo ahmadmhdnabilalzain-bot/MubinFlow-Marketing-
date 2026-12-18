@@ -1,0 +1,105 @@
+{
+ "slug": "halftone-generator",
+ "rounds": [
+  {
+   "effect": "halftone-generator",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "halftone-generator",
+    "url": "https://horizonx.so/textures/halftone-generator"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20187879999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 7,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean two-tone cream and black halftone portrait with an even dot",
+     "grid and readable shape, but the figure is flat with little tonal",
+     "range, and the two stills are identical, so no motion shows."
+    ],
+    "rival": [
+     "A soft sky-blue and skin-tone photo under a square-dot mask that thins",
+     "toward the sky. The diagonal crop of the arm and hair is lively and",
+     "the mix of photo and grid feels more refined, but no motion shows",
+     "across the stills."
+    ],
+    "verdict": [
+     "B is stronger because its photo-and-pixel-mask blend has richer",
+     "colour, depth and a more dynamic composition, while A is a competent",
+     "but flat standard halftone. Neither shows any motion in the stills."
+    ]
+   },
+   "at": "2026-12-18T01:38:10.403Z",
+   "source": "softportrait",
+   "oursSha": [
+    "a0998392a343ee49e0ab0b41a8b8338fe9ea2998895e6c02c495ba0db4eafc0c",
+    "a0998392a343ee49e0ab0b41a8b8338fe9ea2998895e6c02c495ba0db4eafc0c"
+   ],
+   "theirsSha": [
+    "965a4aad127d04b91e279b1fcc7ae02dae8cfeee5283e91b662b1c00db4274a8",
+    "0152428b8c9d4d9ca0747c3f4cbfd7cbd817263225968506f6a57dbd8a86dfbe"
+   ],
+   "family": null
+  }
+ ]
+}

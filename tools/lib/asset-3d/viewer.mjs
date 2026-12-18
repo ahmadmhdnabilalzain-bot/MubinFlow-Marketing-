@@ -21,7 +21,8 @@ function stage(root, isEnv) {
   s.environment = envMap;
   s.environmentIntensity = isEnv ? 0.35 : 0.5;
   if (!isEnv) {
-    s.background = new THREE.Color('#3b4452');
+    s.background = new THREE.Color(window.mfLook === 'light' ? '#e8e8ea'
+      : '#3b4452');
     const key = new THREE.DirectionalLight('#ffffff', 1.1);
     key.position.set(2, 4, 3);
     key.castShadow = true;
@@ -36,7 +37,9 @@ function stage(root, isEnv) {
     rim.position.set(-3, 2, -3);
     const ground = new THREE.Mesh(
       new THREE.CircleGeometry(30, 48),
-      new THREE.ShadowMaterial({ opacity: 0.35 }),
+      new THREE.ShadowMaterial({
+        opacity: window.mfLook === 'light' ? 0.22 : 0.35,
+      }),
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -47,6 +50,7 @@ function stage(root, isEnv) {
   return s;
 }
 
+window.mfLook = 'dark';
 window.mfLoad = async (url, isEnv, view) => {
   const gltf = await new GLTFLoader().loadAsync(url);
   scene = stage(gltf.scene, isEnv);
@@ -56,7 +60,12 @@ window.mfLoad = async (url, isEnv, view) => {
   const mx = Math.max(size.x, size.y, size.z);
   frame = isEnv
     ? { ...view, target: new THREE.Vector3(...(view.target ?? [0, 1.7, 0])) }
-    : { target: c, dist: mx * 2.5 + 0.1, h: c.y * 0.9 + mx * 0.3, fov: 32 };
+    : {
+        target: c,
+        dist: mx * (window.mfLook === 'light' ? 2.15 : 2.5) + 0.1,
+        h: c.y * 0.9 + mx * 0.3,
+        fov: 32,
+      };
   return { size: size.toArray(), centre: c.toArray() };
 };
 

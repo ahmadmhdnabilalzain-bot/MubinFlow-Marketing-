@@ -1,0 +1,96 @@
+{
+ "slug": "prism-strands",
+ "rounds": [
+  {
+   "effect": "prism-strands",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "prism-strands",
+    "url": "https://horizonx.so/textures/prism-strands"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20831080000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A well-lit portrait behind vertical neon wavy stripes that visibly",
+     "ripple between stills. The motion is real but simple. The flat stripes",
+     "cover the face, and the saturated rainbow hues clash rather than",
+     "combine. It reads as a standard displacement-overlay effect."
+    ],
+    "rival": [
+     "A rainbow neon-contour body glowing on black. The glow and the",
+     "chromatic halo are fairly clean, but the busy marbling turns muddy in",
+     "the torso and the 'aura figure' idea is a familiar one. The two stills",
+     "are identical, so no motion shows over the two seconds."
+    ],
+    "verdict": [
+     "B is the better piece because it actually moves and keeps a clear",
+     "photographic subject, while A shows no motion and adds little beyond a",
+     "common psychedelic glow, though neither rises above ordinary."
+    ]
+   },
+   "at": "2026-12-18T01:39:03.447Z",
+   "source": "portrait",
+   "oursSha": [
+    "664a60d3c82d21112af37e82b278b08b4bd478500e054904e73851ef8990258c",
+    "98c71205e006c7ad44a9c911962e42720efedca7f2cabd7ee1ebdc43b154a8be"
+   ],
+   "theirsSha": [
+    "38934808e3129b867a3b4b77cd97a222841eeda96d7a5dfaf470aadd4f87a312",
+    "b29aa761b46420645a024c3a6dd29a739d6ea1ee7f5a0a76a46722c1ed923a70"
+   ],
+   "family": null
+  }
+ ]
+}

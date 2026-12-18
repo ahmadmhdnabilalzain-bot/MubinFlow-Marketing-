@@ -1,0 +1,80 @@
+{
+ "slug": "marquee",
+ "rounds": [
+  {
+   "effect": "marquee",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "marquee",
+    "url": "https://horizonx.so/textures/marquee"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20621080000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 2,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 2,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 5.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A 1-bit dithered skateboarder photo whose dark areas fill with",
+     "repeating 'MARQUEE *' text that shifts between stills. The idea is",
+     "bold and confident, but the dither is crunchy and the text smears into",
+     "the figure, so the subject gets muddy."
+    ],
+    "rival": [
+     "A very dim glyph-rain field on black. In the first still half the",
+     "frame is a flat grey block that looks unloaded or broken. The second",
+     "still is barely readable, with faint, sparse columns and no clear",
+     "focal point."
+    ],
+    "verdict": [
+     "B is clearly better: it has a real subject, a clear concept and",
+     "visible purposeful motion, while A reads as a near-empty, half-broken",
+     "screen."
+    ]
+   },
+   "at": "2026-12-18T01:38:36.791Z",
+   "source": "skater",
+   "oursSha": [
+    "5f1f55e0cd1598922a3c800107cdb8602de79299d6c142ee52d1d01b7c6c18eb",
+    "167ab24977052be3bfbcb2a3e2fe5b900ea4d9b146abdc3fd5c32b833bde2254"
+   ],
+   "theirsSha": [
+    "a73a56536c620536aa01743fa3798afa4564ad18e3fd43b45cee4d1db4db3b45",
+    "0cbe3584e11b317be7fe5120dc25402f281e682cbfe1927e0b4693492b53e89a"
+   ],
+   "family": null
+  }
+ ]
+}

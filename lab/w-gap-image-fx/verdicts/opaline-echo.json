@@ -1,0 +1,91 @@
+{
+ "slug": "opaline-echo",
+ "rounds": [
+  {
+   "effect": "opaline-echo",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "opaline-echo",
+    "url": "https://horizonx.so/textures/opaline-echo"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2070508,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 3,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 3,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3,
+     "floor": 4.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The overhead swimmer and the diagonal band give it a bolder idea and a",
+     "clear axis. The full-spectrum gradient is garish, though, and the",
+     "dense contour lines and pixel noise bury the subject. Both stills are",
+     "identical, so there is no visible motion."
+    ],
+    "rival": [
+     "The muted blush-and-sage palette is gentle and the peony fills the",
+     "frame well, but the image is washed out. Coloured pixel speckle and a",
+     "fine scanline texture read as compression damage, not finish. The two",
+     "stills are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "A is the better piece: its restrained palette and legible subject hold",
+     "up, while B's rainbow overlay and noise swamp the image, even though B",
+     "is more adventurous."
+    ]
+   },
+   "at": "2026-12-18T01:39:06.002Z",
+   "source": "water",
+   "oursSha": [
+    "7217810bb5341f791028268598a84e02a9be5f0500f48194f05d875c0a8c31bd",
+    "7217810bb5341f791028268598a84e02a9be5f0500f48194f05d875c0a8c31bd"
+   ],
+   "theirsSha": [
+    "fe4278a7fd425314c60423c3fc2c9b7959e185d60e3ad31e2451475f20d54403",
+    "3bc88278ac43f3b2bf867f0bc1e35ffe320edab1369bed7c94a7e117e5653acb"
+   ],
+   "family": null
+  }
+ ]
+}

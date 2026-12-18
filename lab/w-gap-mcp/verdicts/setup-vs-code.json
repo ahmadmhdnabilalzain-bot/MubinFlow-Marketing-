@@ -1,0 +1,62 @@
+{
+ "pair": "setup-vs-code",
+ "rows": [
+  "https://horizonx.so/mcp/vs-code"
+ ],
+ "date": "2026-12-18T01:39:28.244Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Link to official VS Code MCP docs",
+    "One-click install option or deep link",
+    "Explicit statement of how the 'Restart the client' step maps to VS Code (e.g. restart the server from the MCP: List Servers menu)",
+    "How to approve or trust the server on first start in VS Code",
+    "Where the owner obtains or sets the token beyond the env var (inputs/promptString alternative)"
+   ],
+   "rivalLacks": [
+    "Verification step to confirm the server connected (e.g. MCP: List Servers, tool count)",
+    "Troubleshooting for failures such as 401, tools not appearing or connection problems",
+    "List of the tool names the agent will get",
+    "Concrete export instructions with controls and ranges or brand-colour inputs",
+    "Note on how to set YOUR_API_KEY safely (env var or input prompt rather than pasting the key into the file)",
+    "Real server URL, the placeholder 'service.example' and the server key 'the service' with a space are unclear",
+    "Prompts that name specific tools or give a more precise ask"
+   ],
+   "reason": "A gives an agent a working config, a start command, a verification check, named tools, a token form and a troubleshooting list, so it can be used end to end. B is clear on OAuth sign-in and offers a doc link, but has no verification, no troubleshooting and no tool names, and it has a placeholder key plus an awkward server key name.",
+   "costUsd": 0.1971562,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Link to official VS Code MCP docs\",\"One-click install option or deep link\",\"Explicit statement of how the 'Restart the client' step maps to VS Code (e.g. restart the server from the MCP: List Servers menu)\",\"How to approve or trust the server on first start in VS Code\",\"Where the owner obtains or sets the token beyond the env var (inputs/promptString alternative)\"],\"missingInB\":[\"Verification step to confirm the server connected (e.g. MCP: List Servers, tool count)\",\"Troubleshooting for failures such as 401, tools not appearing or connection problems\",\"List of the tool names the agent will get\",\"Concrete export instructions with controls and ranges or brand-colour inputs\",\"Note on how to set YOUR_API_KEY safely (env var or input prompt rather than pasting the key into the file)\",\"Real server URL, the placeholder 'service.example' and the server key 'the service' with a space are unclear\",\"Prompts that name specific tools or give a more precise ask\"],\"reason\":\"A gives an agent a working config, a start command, a verification check, named tools, a token form and a troubleshooting list, so it can be used end to end. B is clear on OAuth sign-in and offers a doc link, but has no verification, no troubleshooting and no tool names, and it has a placeholder key plus an awkward server key name.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "Interactive OAuth/browser sign-in flow (not applicable to this service)",
+    "Link to official VS Code MCP docs",
+    "Explicit note on where to place a user-level config as an alternative to the project file"
+   ],
+   "rivalLacks": [
+    "Verification step to confirm the server is connected (e.g. Command Palette MCP: List Servers, or a status tool call)",
+    "Troubleshooting section (connection errors, 401, tools not appearing)",
+    "Restart/reload step after editing mcp.json",
+    "List of the actual tool names the agent gets",
+    "Explanation of how to store the API key via env variable rather than pasting inline; FAQ section is empty"
+   ],
+   "reason": "B gives exact config, a start-server command, restart step, a concrete verification check, env-var token handling, named tools, and specific troubleshooting for each failure mode. A has correct config and a nice OAuth flow but is thinner on verification and failure recovery, with an empty FAQ and placeholder inline key.",
+   "costUsd": 0.1046102,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Verification step to confirm the server is connected (e.g. Command Palette MCP: List Servers, or a status tool call)\",\"Troubleshooting section (connection errors, 401, tools not appearing)\",\"Restart/reload step after editing mcp.json\",\"List of the actual tool names the agent gets\",\"Explanation of how to store the API key via env variable rather than pasting inline; FAQ section is empty\"],\"missingInB\":[\"Interactive OAuth/browser sign-in flow (not applicable to this service)\",\"Link to official VS Code MCP docs\",\"Explicit note on where to place a user-level config as an alternative to the project file\"],\"reason\":\"B gives exact config, a start-server command, restart step, a concrete verification check, env-var token handling, named tools, and specific troubleshooting for each failure mode. A has correct config and a nice OAuth flow but is thinner on verification and failure recovery, with an empty FAQ and placeholder inline key.\",\"winner_note\":\"B is more directly usable by an agent.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.3017664
+}

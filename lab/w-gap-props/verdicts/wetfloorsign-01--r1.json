@@ -1,0 +1,69 @@
+{
+ "prop": "wetfloorsign-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1909924,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 3,
+ "oursOverall": 5,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 4
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "B shows the full A-frame, clearly reads as a sign and sits well in the",
+   "frame. It is a plain yellow block with a blank black square instead of",
+   "a wet-floor pictogram or warning text, and its simple flat shading and",
+   "soft texture look low in detail."
+  ],
+  "rival": [
+   "A shows only thin yellow edge strips cut off at the frame, with a site",
+   "popup over part of it. It reads as a screenshot of a web page, not as",
+   "a render of a wet-floor sign. The mottled yellow plastic looks",
+   "plausible, but too little of the model is visible to judge its shape."
+  ],
+  "verdict": [
+   "B is better because it shows the whole object and reads as a sign,",
+   "while A is cropped, covered by a popup and too partial to read as a",
+   "wet-floor sign."
+  ]
+ },
+ "at": "2026-12-18T01:41:06.018Z"
+}

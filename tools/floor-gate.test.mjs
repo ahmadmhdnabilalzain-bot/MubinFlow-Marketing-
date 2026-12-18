@@ -1,6 +1,7 @@
 // The floor gate in the coded flow (LEDGER 4mg, 4lc): nothing is shown
 // to the client or the owner before it passed, and each rule fails when
 // it is broken.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

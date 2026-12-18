@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2125228
+```json
+{"A": {"colour": 6, "layout": 3, "imagery": 5, "motion": 2, "originality": 6, "reason": "The saturated red knit displacement makes a bold, readable portrait, but it sits letterboxed in a tall frame with heavy black bars. The face is muddied by displacement noise and crushed blacks, and the two stills look identical, so no motion is visible."}, "B": {"colour": 5, "layout": 6, "imagery": 4, "motion": 2, "originality": 5, "reason": "The full-bleed composition places the offset silhouette well, and the cool grey-blue palette is calm. However, the figure is a soft blur under a flat, regular stitch tile, so the render has little depth or detail, and the stills show no visible motion."}, "verdict": "Both pieces are close and neither shows any motion; A edges ahead because its striking red image is more distinctive and better crafted, even though its letterboxed layout is weaker than B's full-frame composition."}
+```

@@ -108,13 +108,11 @@
    "manifest": "lab/w-hx-c/shots/.well-known/api-catalog/manifest.json",
    "text": "lab/w-hx-c/shots/.well-known/api-catalog/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts",
+   "lab/w-gap-mcp/verdicts/api-catalog.json"
+  ]
  },
  {
   "url": "https://horizonx.so/.well-known/mcp.json",
@@ -143,7 +141,18 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/manifest.json",
+   "scores": "rival: ours 9/7 vs 7/8 (2026-12-18)",
+   "next": [
+    "Authentication is declared 'none' with no mention of sign-in o",
+    "r a token, though the setup tool has a token flag, so how to a",
+    "uthenticate if the endpoint requires it is unclear; Premium or",
+    " confirmation flow for downloads and any link to docs/plan lim",
+    "its; Actual setup text is behind per-client URLs not included,",
+    " so an agent cannot configure the client from this file alone"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -179,7 +188,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/signin.json",
+   "scores": "rival: ours 6/6 vs 8/8 (2026-12-18)",
+   "next": [
+    "no sign-in information, since none is needed, so nothing for a",
+    "n agent that expects OAuth; protected-resource fields (authori",
+    "zation_servers, scopes_supported, bearer_methods_supported) ar",
+    "e empty; no detail on whether the open endpoint has rate limit",
+    "s or restrictions"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -243,13 +262,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -354,12 +377,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -501,13 +529,12 @@
     "reason": "MCP endpoint: needs sign-in, not called"
    }
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/http.ts",
+   "packages/library-mcp/src/server.ts",
+   "packages/library-mcp/src/http-bin.ts",
+   "lab/w-gap-mcp/verdicts/endpoint.json"
+  ]
  },
  {
   "url": "https://horizonx.so/blog",
@@ -5953,13 +5980,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -6054,13 +6085,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -7005,12 +7040,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -8128,12 +8168,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -8765,12 +8810,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -9631,12 +9681,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -10617,12 +10672,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11389,12 +11449,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11804,12 +11869,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11992,12 +12062,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12096,12 +12171,17 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12458,13 +12538,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -15696,13 +15780,10 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/llms-catalog.txt"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/llms-catalog.json"
+  ]
  },
  {
   "url": "https://horizonx.so/llms-full.txt",
@@ -15726,13 +15807,10 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/llms-full.txt"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/llms-full.json"
+  ]
  },
  {
   "url": "https://horizonx.so/llms.txt",
@@ -15761,7 +15839,16 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/llms.json",
+   "scores": "rival: ours 8/6 vs 6/8 (2026-12-18)",
+   "next": [
+    "Detailed tool inputs and ranges (deferred to the manifest and ",
+    "llms-full); Licence terms for the content, such as commercial ",
+    "use or the licence for exports; Exact MCP config text; it is o",
+    "nly linked to per-client pages"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -15960,13 +16047,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts",
+   "lab/w-gap-mcp/verdicts/hub.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/chatgpt",
@@ -16000,13 +16085,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/chatgpt/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/chatgpt/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-chatgpt.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/claude",
@@ -16040,13 +16123,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/claude/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/claude/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-claude.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/claude-code",
@@ -16080,13 +16161,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/claude-code/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/claude-code/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-claude-code.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/codex",
@@ -16120,13 +16199,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/codex/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/codex/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-codex.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/cursor",
@@ -16160,13 +16237,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/cursor/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/cursor/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-cursor.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/gemini-cli",
@@ -16200,13 +16275,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/gemini-cli/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/gemini-cli/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-gemini-cli.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/vs-code",
@@ -16240,13 +16313,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/vs-code/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/vs-code/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-vs-code.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mcp/windsurf",
@@ -16280,13 +16351,11 @@
    "manifest": "lab/w-hx-c/shots/mcp/windsurf/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/windsurf/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/setup-windsurf.json"
+  ]
  },
  {
   "url": "https://horizonx.so/mockups",
@@ -16717,10 +16786,13 @@
    "manifest": "lab/w-hx-c/shots/open-source/manifest.json",
    "text": "lab/w-hx-c/shots/open-source/page.md"
   },
-  "gap": {
-   "reason": "we publish no open-source drops, checklist or agent plugin",
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
+   "lab/w-gap-mcp/verdicts/open-source.json"
+  ]
  },
  {
   "url": "https://horizonx.so/orbs-studio",
@@ -17262,13 +17334,10 @@
    "manifest": "lab/w-hx-c/shots/r/manifest.json",
    "text": "lab/w-hx-c/shots/r/page.md"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/registry.ts",
+   "lab/w-gap-mcp/verdicts/registry.json"
+  ]
  },
  {
   "url": "https://horizonx.so/r/registry.json",
@@ -17292,13 +17361,10 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/r/registry.json"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/registry.ts",
+   "lab/w-gap-mcp/verdicts/registry.json"
+  ]
  },
  {
   "url": "https://horizonx.so/resources",
@@ -18165,7 +18231,16 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/robots.json",
+   "scores": "rival: ours 5/5 vs 8/7 (2026-12-18)",
+   "next": [
+    "No Disallow rules for any sensitive or non-public paths, if an",
+    "y exist; No sitemap-images or other sitemap detail beyond one ",
+    "generic file; No pointer to the MCP endpoint path or llms.txt,",
+    " only a mention of /mcp in a comment"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -18446,13 +18521,10 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/sitemap.xml"
   },
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "lab/w-gap-mcp/verdicts/sitemap.json"
+  ]
  },
  {
   "url": "https://horizonx.so/sounds",
@@ -19321,7 +19393,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/tools.json",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -19810,10 +19892,13 @@
    "WebGL components you copy into your project with the",
    "shadcn CLI and own."
   ],
-  "gap": {
-   "reason": "we publish no open-source drops, checklist or agent plugin",
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
+   "lab/w-gap-mcp/verdicts/open-source.json"
+  ]
  },
  {
   "id": "claim-037",
@@ -19821,13 +19906,13 @@
   "family": "claim",
   "kind": "capability",
   "quote": "MCP server and skill",
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
+   "lab/w-gap-mcp/verdicts/open-source.json"
+  ]
  },
  {
   "id": "claim-038",
@@ -20043,13 +20128,13 @@
    "Windsurf and Gemini CLI connect through MCP, and there is",
    "a plugin for Codex and Claude Code."
   ],
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md",
+   "lab/w-gap-mcp/verdicts/open-source.json"
+  ]
  },
  {
   "id": "claim-051",
@@ -20267,7 +20352,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/tools.json",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20288,7 +20383,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/tools.json",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20312,7 +20417,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/tools.json",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20546,13 +20661,11 @@
    "https://horizonx.so/api/mcp ... Sign in and approve",
    "access; there is no key to copy."
   ],
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts",
+   "lab/w-gap-mcp/verdicts/hub.json"
+  ]
  },
  {
   "id": "claim-076",
@@ -20778,13 +20891,10 @@
    "ready to paste into Claude, Cursor, ChatGPT or another AI",
    "tool."
   ],
-  "gap": {
-   "reason": [
-    "no Copy Prompt: nothing writes the current setup of a",
-    "piece as a ready prompt for an outside AI tool"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/prompt.ts",
+   "lab/w-gap-mcp/verdicts/copy-prompt.json"
+  ]
  },
  {
   "id": "claim-087",
@@ -20846,13 +20956,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20886,12 +21000,17 @@
   "focus": "3D models",
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20960,7 +21079,19 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/export.json",
+   "scores": "rival: ours 6/6 vs 7/8 (2026-12-18)",
+   "next": [
+    "The step that reads every setting and range is thin: controls ",
+    "list only colours with min/max, and other effects' tunable mot",
+    "ion settings (speed, density, intensity) aren't shown; No fram",
+    "ework variety: export offered as html only, so no React or Sve",
+    "lte for a page; Export applies only brand colours, so a moving",
+    " piece can't be tuned with the kind of settings the task asks ",
+    "for beyond colours and an element id"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -21143,13 +21274,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21165,12 +21300,17 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21344,12 +21484,18 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. we hold 310 props of the 520 it ",
+    "claims. models-index judged lose: ours 4 against 7.0; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21409,13 +21555,17 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. we hold 20 scenes of the 33 it claims. ",
+    "scenes-index judged lose: ours 4.67 against 7.7; next: ",
+    "truer proportion and silhouette detail for this object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21430,13 +21580,10 @@
    "installable via `npx shadcn@latest add",
    "https://horizonx.so/r/<name>.json`"
   ],
-  "gap": {
-   "reason": [
-    "no shadcn-compatible registry of free components that an",
-    "outside project installs with one command"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/registry.ts",
+   "lab/w-gap-mcp/verdicts/registry.json"
+  ]
  },
  {
   "id": "claim-122",
@@ -21463,13 +21610,12 @@
    "Streamable HTTP endpoint at https://horizonx.so/api/mcp;",
    "agent discovery manifest at [mcp.json]"
   ],
-  "gap": {
-   "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
-   ],
-   "unit": "w-hx-mcp-server"
-  }
+  "ours": [
+   "packages/library-mcp/src/http.ts",
+   "packages/library-mcp/src/server.ts",
+   "packages/library-mcp/src/http-bin.ts",
+   "lab/w-gap-mcp/verdicts/endpoint.json"
+  ]
  },
  {
   "id": "claim-124",
@@ -21571,7 +21717,18 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/manifest.json",
+   "scores": "rival: ours 9/7 vs 7/8 (2026-12-18)",
+   "next": [
+    "Authentication is declared 'none' with no mention of sign-in o",
+    "r a token, though the setup tool has a token flag, so how to a",
+    "uthenticate if the endpoint requires it is unclear; Premium or",
+    " confirmation flow for downloads and any link to docs/plan lim",
+    "its; Actual setup text is behind per-client URLs not included,",
+    " so an agent cannot configure the client from this file alone"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -21590,7 +21747,17 @@
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "verdict": "lab/w-gap-mcp/verdicts/signin.json",
+   "scores": "rival: ours 6/6 vs 8/8 (2026-12-18)",
+   "next": [
+    "no sign-in information, since none is needed, so nothing for a",
+    "n agent that expects OAuth; protected-resource fields (authori",
+    "zation_servers, scopes_supported, bearer_methods_supported) ar",
+    "e empty; no detail on whether the open endpoint has rate limit",
+    "s or restrictions"
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {

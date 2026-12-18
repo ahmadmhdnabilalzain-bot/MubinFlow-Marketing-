@@ -1,0 +1,87 @@
+{
+ "prop": "wooden-candlestick",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1957924,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole candlestick sits centred in the frame and its silhouette",
+   "reads clearly, but the proportions are angular and odd. It is a",
+   "low-poly model with visible facets, flat, untextured wax and a ball",
+   "for a flame, so the wood looks like a smeared brown fill rather than",
+   "grain."
+  ],
+  "rival": [
+   "This looks like a photogrammetry scan: the turned wood has real grain,",
+   "the wax is worn and drippy and the wick is charred, so the material is",
+   "believable. But the base is cut off at the bottom edge and a UI card",
+   "sits in the frame, so the object is not fully shown and the",
+   "composition is weak."
+  ],
+  "verdict": [
+   "B is the better model: its realistic wood and worn-wax surface are far",
+   "ahead of A's faceted, flat-shaded geometry, though A is the only one",
+   "shown whole, while B is cropped and needs a clean, full-object",
+   "reframe."
+  ]
+ },
+ "at": "2026-12-18T01:41:37.472Z"
+}

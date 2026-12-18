@@ -1,0 +1,99 @@
+{
+ "effect": "sublevel-seven",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/sublevel-seven"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2668102,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A simple warm spotlight cone in a dark corridor with a strong central",
+   "axis. The render is primitive: visible stepped banding in the cone and",
+   "falloff, flat untextured geometry and crushed blacks with no detail.",
+   "The stills barely change, so it reads as a near-static gradient",
+   "effect."
+  ],
+  "rival": [
+   "A detailed, believable industrial vault hall. It has volumetric god",
+   "rays, dust, catwalks and a symmetrical vanishing point on the 07",
+   "sublevel door, though the floor texture is noisy and the palette is",
+   "mostly flat greige. Across the stills there is only a small camera",
+   "drift and faint dust, so the motion is atmospheric but thin, and the",
+   "scene sits close to a familiar game-environment look."
+  ],
+  "verdict": [
+   "A is clearly better: its render has real depth, texture and",
+   "atmosphere, while B is a banded, near-static spotlight gradient with",
+   "little craft or motion."
+  ]
+ },
+ "at": "2026-12-18T01:29:38.704Z"
+}

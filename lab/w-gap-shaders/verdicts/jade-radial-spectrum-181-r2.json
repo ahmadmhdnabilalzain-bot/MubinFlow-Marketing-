@@ -1,0 +1,84 @@
+{
+ "effect": "jade-radial-spectrum-181",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "radial-spectrum",
+  "url": "https://horizonx.so/shaders/radial-spectrum"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22131479999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 7,
+ "oursOverall": 5.75,
+ "falls": [
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.75,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B is a smooth, well-blended rainbow of glowing tendrils on black, and",
+   "its glow and softness are clean. The grey haze around the core is",
+   "muddy, the starburst-from-a-centre composition is a common screensaver",
+   "motif, and across the stills only the tendrils wiggle slightly."
+  ],
+  "rival": [
+   "A monochrome, sonar-like radial scan with a real sense of texture and",
+   "depth. It reads as data or scientific imagery, but there is a visible",
+   "seam at 12 o'clock, ring artefacts and a noisy finish, and the motion",
+   "is a subtle shifting of blotches."
+  ],
+  "verdict": [
+   "A is slightly the stronger piece for its distinctive, textured scan",
+   "aesthetic, though B is the more polished and pleasant render; neither",
+   "is better on every count, since A needs its seam and artefacts fixed",
+   "and B needs a less generic idea."
+  ]
+ },
+ "at": "2026-12-18T01:32:24.057Z",
+ "url": "https://horizonx.so/shaders/radial-spectrum",
+ "look": "jade-radial-spectrum-181"
+}

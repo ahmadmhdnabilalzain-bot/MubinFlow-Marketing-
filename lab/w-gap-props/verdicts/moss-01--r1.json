@@ -1,0 +1,81 @@
+{
+ "prop": "moss-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1975148,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 6.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Flat two-tone green low-poly blades on a grey ground; reads as a",
+   "generic grass tuft or agave rather than moss, with hard faceting and",
+   "no surface texture. The two clumps sit low and small in the frame with",
+   "a lot of empty space."
+  ],
+  "rival": [
+   "Fronds with believable texture and natural greens; reads more like a",
+   "fern or moss sporophyte stalk than a moss mat. The frame is cropped at",
+   "the bottom, a UI card cuts in at the right, and stretched streaked",
+   "shadows break the illusion."
+  ],
+  "verdict": [
+   "B is better: its texture and realism far exceed A's flat, faceted",
+   "low-poly blades, but its presentation is poor: a cropped frame, an",
+   "intruding UI card and smeared shadows, and neither picture clearly",
+   "reads as moss."
+  ]
+ },
+ "at": "2026-12-18T01:30:24.113Z"
+}

@@ -1,0 +1,75 @@
+{
+ "effect": "rose-beam-014",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "arctic-ice-beam",
+  "url": "https://horizonx.so/shaders/arctic-ice-beam"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22143020000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 3,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 5.75
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A hot white core inside a magenta-crimson glow on near-black is punchy",
+   "and cleanly graded, with no visible banding. The plain diagonal sits",
+   "off-centre with a lot of empty dark space, and across the stills the",
+   "streak only wobbles slightly along its length, so it reads as a",
+   "familiar neon light-saber line."
+  ],
+  "rival": [
+   "The blue-cyan-white diagonal gradient is pleasant and soft, but it",
+   "looks like a generic iridescent card wallpaper. The finish is slightly",
+   "soft and muddy, with a visible rounded-corner frame and edge",
+   "artefacts. Across the stills it barely moves beyond a faint shift of",
+   "the highlight."
+  ],
+  "verdict": [
+   "A is better: its emissive core and glow give it more depth and visible",
+   "life in motion, while B is a nearly static stock-style gradient with a",
+   "softer, less clean finish."
+  ]
+ },
+ "at": "2026-12-18T01:23:35.812Z",
+ "url": "https://horizonx.so/shaders/arctic-ice-beam",
+ "look": "rose-beam-014"
+}

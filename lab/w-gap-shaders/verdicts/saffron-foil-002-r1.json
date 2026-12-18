@@ -1,0 +1,75 @@
+{
+ "effect": "saffron-foil-002",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "abalone-nacre-shell",
+  "url": "https://horizonx.so/shaders/abalone-nacre-shell"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22143819999999997,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 6,
+ "rivalOriginality": 4,
+ "oursOverall": 6.5,
+ "falls": [
+  {
+   "criterion": "aesthetics",
+   "ours": 6.5,
+   "floor": 6.75
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B uses a strong, restrained palette of molten amber, cream and deep",
+   "umber, with glowing orange rims where the tones meet that read like",
+   "lit liquid metal. The fine grain and crisp contour bands give it a",
+   "richer finish. The drift is smooth but small, and the crop feels a",
+   "little dense."
+  ],
+  "rival": [
+   "A pleasant iridescent pastel palette of violet, lilac, teal and grey",
+   "on white, but it is the familiar holographic-gradient look. The render",
+   "is soft and somewhat muddy, with visible compression and a blurry,",
+   "low-definition finish. The motion is a gentle, smooth drift that",
+   "offers little drama."
+  ],
+  "verdict": [
+   "B is the better piece: its warm molten-gold palette and luminous rim",
+   "edges give it more depth, finish and character than A's soft, generic",
+   "pastel holographic swirl, though neither shows much motion."
+  ]
+ },
+ "at": "2026-12-18T01:20:01.592Z",
+ "url": "https://horizonx.so/shaders/abalone-nacre-shell",
+ "look": "saffron-foil-002"
+}

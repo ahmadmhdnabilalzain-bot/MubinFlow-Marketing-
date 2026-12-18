@@ -1,0 +1,345 @@
+{
+ "row": "orange-splat",
+ "logo": "asterisk-hand",
+ "rounds": [
+  {
+   "logo": "asterisk-hand",
+   "row": "orange-splat",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-splat"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2009668,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The dark brown serif sits calmly beside the orange mark, with even",
+     "spacing and a well-judged size ratio between mark and name. The",
+     "rounded five-armed asterisk is cleanly drawn and reads well small. It",
+     "is a very familiar mark shape, though."
+    ],
+    "rival": [
+     "The heavy black serif wordmark is solid. The two-tone burst mark, an",
+     "orange set of strokes over a peach copy, looks busy and sits so close",
+     "to the 'L' that the lockup feels crowded. The overlapping layer will",
+     "turn into a smudge at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its single, cleanly drawn mark and well-spaced",
+     "lockup read clearly at any size, while A's layered burst feels busy",
+     "and crowds the wordmark, and neither mark goes far beyond the common",
+     "asterisk or burst."
+    ]
+   },
+   "at": "2026-12-18T01:09:16.557Z"
+  },
+  {
+   "logo": "asterisk-hand",
+   "row": "orange-splat",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-splat"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1925998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The dark-brown serif is well spaced and weighted, and it sits calmly",
+     "next to the mark. The orange with a lighter centre dot is warm and",
+     "works well. The asterisk/flower mark is cleanly drawn and reads at",
+     "small sizes, but its shape is common."
+    ],
+    "rival": [
+     "The heavy black serif is solid but generic. The single orange burst",
+     "gives less colour interest than A. The thin, uneven rays look sketchy",
+     "and will break down at small sizes, and the mark crowds the first",
+     "letter, which weakens the lockup."
+    ],
+    "verdict": [
+     "A is the better logo: its mark is cleaner and more balanced, its",
+     "palette is warmer and better resolved, and its lockup is more composed",
+     "than B's busy, thin-rayed burst."
+    ]
+   },
+   "at": "2026-12-18T01:14:09.157Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "asterisk-hand",
+   "row": "orange-splat",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-splat"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19649239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A well-weighted dark-brown serif sits evenly beside a warm orange",
+     "mark, with good spacing and a balanced lockup. The rounded five-arm",
+     "mark is clean and holds up at small sizes, but an asterisk or starfish",
+     "shape is a familiar choice."
+    ],
+    "rival": [
+     "The heavy black serif is strong but blunt. The spiky burst nearly",
+     "touches the L and looks oversized next to the name, so the lockup",
+     "feels crowded. The thin, uneven strokes would also break up at small",
+     "sizes; part of the mark is behind the cookie panel, so this is judged",
+     "on what shows."
+    ],
+    "verdict": [
+     "A is better: the mark is cleaner, the space between mark and name is",
+     "calmer, and the colours work as a pair, while B crowds the mark",
+     "against the name and its strokes are rougher."
+    ]
+   },
+   "at": "2026-12-18T01:32:57.877Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "asterisk-hand",
+   "row": "orange-splat",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-splat"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18110700000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A refined serif wordmark in warm dark brown is evenly spaced and",
+     "matches the weight of the rounded orange mark. The asterisk-flower is",
+     "clean and holds up small, but the starburst idea is common."
+    ],
+    "rival": [
+     "The heavy black serif is confident but blunt, and it sits too close to",
+     "an oversized mark that crowds the name. The splash burst has uneven,",
+     "rough-ended strokes, and its harsh orange-on-black pairing reads as",
+     "stock placeholder art."
+    ],
+    "verdict": [
+     "A is better: its lockup is balanced, its palette is warmer and more",
+     "coherent, and its mark is cleaner, while B's mark is crowded and",
+     "roughly drawn."
+    ]
+   },
+   "at": "2026-12-18T01:37:16.885Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "asterisk-hand",
+   "row": "orange-splat",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-splat"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1905244,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The dark brown serif is well spaced and its weight matches the",
+     "rounded-arm star, with a clear gap and a good balance between mark and",
+     "name. The orange with its amber centre dot is warm and works well with",
+     "the brown, and the simple shape will hold up small, though a soft star",
+     "is a common mark."
+    ],
+    "rival": [
+     "The heavy serif name is solid on its own, but the mark crowds into it",
+     "and the 'L' turns grey where they overlap, so the lockup reads as a",
+     "collision rather than a design. The two-tone burst has thin, uneven",
+     "spokes that will blur at small sizes, and the orange-peach pairing",
+     "looks washed out next to the black type."
+    ],
+    "verdict": [
+     "B is better because it is a clean, balanced lockup where the mark and",
+     "name sit together and stay legible, while A's overlap and its faded,",
+     "spiky mark undo an otherwise strong wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:39:35.351Z"
+  }
+ ],
+ "latest": "lose"
+}

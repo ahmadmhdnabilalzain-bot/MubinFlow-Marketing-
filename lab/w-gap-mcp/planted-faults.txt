@@ -1,0 +1,8 @@
+row names missing file | planted: # fail 4  | restored: # fail 0 
+verdict says rival | planted: # fail 1  | restored: # fail 0 
+ensureReferences call removed | planted: # fail 1  | restored: # fail 0 
+tool description drifts | planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | restored:       Tests  10 passed (10)
+registry name one slash | planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | restored:       Tests  6 passed (6)
+auth check skipped | planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | restored:       Tests  7 passed (7)
+sitemap line dropped | planted: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | restored:       Tests  10 passed (10)
+format not checked | planted: Tests 1 failed (after test fix) | restored: Tests 1 passed

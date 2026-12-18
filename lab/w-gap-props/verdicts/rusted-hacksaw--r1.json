@@ -1,0 +1,90 @@
+{
+ "prop": "rusted-hacksaw",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2009742,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 6,
+ "oursOverall": 2,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Three loose primitives (a wood-textured block, a flat dark slab and a",
+   "floating rod) with no frame, teeth or joinery, so it does not read as",
+   "a hacksaw. Textures are low-resolution and lighting is flat. It is",
+   "uncropped, but the object sits small and off-centre in empty space."
+  ],
+  "rival": [
+   "The rusted bow frame is convincing, with pitted orange-brown",
+   "corrosion, chipped blue paint on the blade, slotted adjustment holes,",
+   "wing nut and rivets, and the soft grounding shadow suits it. The",
+   "handle end is cut off at the bottom right and a UI card covers the",
+   "right edge, so the object is not whole in frame."
+  ],
+  "verdict": [
+   "B is far better: it reads at once as a worn hacksaw with believable",
+   "rust and detail, while A is an unfinished set of primitives, though",
+   "B's framing is cropped and covered by a UI card."
+  ]
+ },
+ "at": "2026-12-18T01:36:43.530Z"
+}

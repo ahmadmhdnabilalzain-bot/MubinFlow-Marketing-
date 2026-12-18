@@ -1,0 +1,61 @@
+{
+ "pair": "manifest",
+ "rows": [
+  "https://horizonx.so/.well-known/mcp.json",
+  "claim-129"
+ ],
+ "date": "2026-12-18T01:31:25.714Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 7,
+   "oursLacks": [
+    "No stated auth-free scoping beyond type none, which is fine; but no explicit protocol version or schema_version field",
+    "Pagination fields in results (next offset name) only described in prose, not shown by an example response",
+    "No link to human docs beyond llms.txt and registry"
+   ],
+   "rivalLacks": [
+    "Per-client setup text or a setup tool for connecting from each client; only a client list and a plugin link are given",
+    "Allowed values and types for inputs (types absent; kind, framework, category enumerations only in prose)",
+    "Result and error shape (no description of the response envelope or error codes)",
+    "No stdio or local-run option",
+    "No export colour or brand input, and no stated way to learn current download quota except calling get_quota; the OAuth token endpoint is not listed"
+   ],
+   "reason": "A gives typed inputs with allowed enums, the response and error envelope, per-client setup URLs, a setup tool, and a stdio fallback, so an agent can connect and call every tool correctly. B has a fuller sign-in description (OAuth and bearer with metadata URLs) and a useful quota tool, but lacks input types, result and error formats, and per-client connection text.",
+   "costUsd": 0.1015314,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":7,\"missingInA\":[\"No stated auth-free scoping beyond type none, which is fine; but no explicit protocol version or schema_version field\",\"Pagination fields in results (next offset name) only described in prose, not shown by an example response\",\"No link to human docs beyond llms.txt and registry\"],\"missingInB\":[\"Per-client setup text or a setup tool for connecting from each client; only a client list and a plugin link are given\",\"Allowed values and types for inputs (types absent; kind, framework, category enumerations only in prose)\",\"Result and error shape (no description of the response envelope or error codes)\",\"No stdio or local-run option\",\"No export colour or brand input, and no stated way to learn current download quota except calling get_quota; the OAuth token endpoint is not listed\"],\"reason\":\"A gives typed inputs with allowed enums, the response and error envelope, per-client setup URLs, a setup tool, and a stdio fallback, so an agent can connect and call every tool correctly. B has a fuller sign-in description (OAuth and bearer with metadata URLs) and a useful quota tool, but lacks input types, result and error formats, and per-client connection text.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 7,
+   "rival": 8,
+   "oursLacks": [
+    "Authentication is declared 'none' with no mention of sign-in or a token, though the setup tool has a token flag, so how to authenticate if the endpoint requires it is unclear",
+    "Premium or confirmation flow for downloads and any link to docs/plan limits",
+    "Actual setup text is behind per-client URLs not included, so an agent cannot configure the client from this file alone",
+    "No search by category, sort or stack filter on listing; ranking only by brief",
+    "The id format is only hinted by one example (effect/orb) with no list of valid ids"
+   ],
+   "rivalLacks": [
+    "Result/error envelope format and pagination details (total count, nextOffset shape)",
+    "Per-input types and enumerated allowed values in machine-readable form",
+    "Concrete per-client setup steps or config snippets (only a plugin link and docs URL)",
+    "Rate limits and plan quota numbers (only get_quota mentioned)",
+    "Resources/prompts absent, and no sample call or example slug"
+   ],
+   "reason": "A gives a complete OAuth and bearer sign-in path, a clear tool set with documented inputs and sorting, quota checking, and docs and plugin links, so an agent can connect and use it directly. B is well specified on tool types, allowed values and result envelope, but its loopback endpoint, no-auth stance and setup instructions that live behind separate URLs leave a little less for an agent to act on from the file alone.</br>",
+   "costUsd": 0.1023554,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":7,\"missingInA\":[\"Result/error envelope format and pagination details (total count, nextOffset shape)\",\"Per-input types and enumerated allowed values in machine-readable form\",\"Concrete per-client setup steps or config snippets (only a plugin link and docs URL)\",\"Rate limits and plan quota numbers (only get_quota mentioned)\",\"Resources/prompts absent, and no sample call or example slug\"],\"missingInB\":[\"Authentication is declared 'none' with no mention of sign-in or a token, though the setup tool has a token flag, so how to authenticate if the endpoint requires it is unclear\",\"Premium or confirmation flow for downloads and any link to docs/plan limits\",\"Actual setup text is behind per-client URLs not included, so an agent cannot configure the client from this file alone\",\"No search by category, sort or stack filter on listing; ranking only by brief\",\"The id format is only hinted by one example (effect/orb) with no list of valid ids\"],\"reason\":\"A gives a complete OAuth and bearer sign-in path, a clear tool set with documented inputs and sorting, quota checking, and docs and plugin links, so an agent can connect and use it directly. B is well specified on tool types, allowed values and result envelope, but its loopback endpoint, no-auth stance and setup instructions that live behind separate URLs leave a little less for an agent to act on from the file alone.</br>\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.20388679999999998
+}

@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.179479
+```json
+{"A": {"type": 5, "colour": 6, "layout": 5, "imagery": 6, "originality": 5, "reason": "The mark is a soft, curved triangle with a gradient that fades toward the bottom, which gives it more character than a plain shape, but that fade will go muddy at small sizes. The grey-to-black gradient on 'Lo' fights the purple, and the mark sits cramped against the large, tightly set wordmark."},
+ "B": {"type": 6, "colour": 6, "layout": 7, "imagery": 5, "originality": 3, "reason": "The lockup is clean and well balanced: a bold sans in dark navy with even spacing and a sensible ratio of mark to name. The rounded triangle is crisp and reads well small, but it is a stock shape with a stock violet gradient and nothing you could own."},
+ "verdict": "B is the better lockup because it is cleaner, more legible and better proportioned, though A's mark has more personality; neither is more than template-grade work."}
+```

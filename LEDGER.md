@@ -7211,3 +7211,33 @@ The owner's words are in
   hold. Building and fixture tests go on; work that needs a judged
   round stops at "ready to judge". A standing instruction until
   lifted.
+- **4ok** (2026-12-18) Owner: "i dont want judging anymore until i
+  am confident the wiring is done correctly and the other agents are
+  briefed based on the judge parameters and benchmark". Rule: the
+  judging hold (4oj) is enforced in code and lifts only on the
+  owner's word, after (a) the judge-to-maker loop is wired in the
+  live flow (4oi) and (b) every maker, reviewer and worker brief is
+  built from the judge's parameters and benchmark (aspects, rubric,
+  deductions, picture fit, the references). The lead shows the owner
+  the wiring and the briefing before asking.
+- **4ol** (2026-12-18) Owner: "knowledge is shared, the only
+  difference is that the judge is on opus which makes him a bit
+  sharper in notes and reviews". Rule: the judge and the agents who
+  make and review a piece draw on the same knowledge (the same packs,
+  standards, references and benchmark); the judge differs only in
+  running on the Opus seat. No judge has knowledge a maker lacks.
+- **4om** (2026-12-18) Owner: "once all currents builds are passed,
+  green and merged update me again. no more judging till i say so"
+  and "current builds wont hold their job for judging. instead the
+  skip that part". Current units skip their judging steps, finish
+  the build with its tests and an unjudged live run, and report done;
+  rows that needed a verdict stay gaps marked "not judged (4oj)". The
+  lead merges every unit once green and then reports to the owner.
+- **4on** (2026-12-18) Owner: knowledge for one service (social media,
+  say) "doesnt need to be triggered if a client is doing a website".
+  Rule: an agent opens only the packs of the job's services plus the
+  shared ones; no fallback to all packs. Unit w-pack-scope.
+- **4oo** (2026-12-18) Owner: "whatever you told you will fix now do it
+  then prove it". Fact: the fixes reported on 18 Dec (shared judge and
+  maker knowledge, the judge loop, service-scoped packs, the rival
+  picture check) each end in a test and a live run shown to the owner.

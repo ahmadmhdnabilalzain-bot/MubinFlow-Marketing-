@@ -1,0 +1,90 @@
+{
+ "prop": "pull-chain-light-socket",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20299419999999999,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A cream faceted shape sits on a smeared brass cylinder with a ball",
+   "stuck to it. It reads more as a lamp or egg than a pull-chain socket.",
+   "The model is low-poly with visible facets and blotchy metal texturing."
+  ],
+  "rival": [
+   "A glossy white porcelain canopy with a brass bead chain looks",
+   "believable and reads clearly as a ceiling pull-chain socket, with",
+   "smooth surfaces and soft shading. The chain runs off the bottom of the",
+   "frame and a UI card covers the right edge, so the object is not shown",
+   "whole."
+  ],
+  "verdict": [
+   "A is clearly better: it reads as the right object with believable",
+   "porcelain and brass and a clean finish, while B is faceted, crude and",
+   "does not read as a pull-chain socket. A's cropping and overlay are its",
+   "only real fault."
+  ]
+ },
+ "at": "2026-12-18T01:35:43.283Z"
+}

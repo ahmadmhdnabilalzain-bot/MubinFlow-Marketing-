@@ -1,0 +1,78 @@
+{
+ "prop": "round-wooden-table-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1571948,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 5,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A clean, fully framed three-leg table with a believable wood grain,",
+   "but the top and legs are flat and uniform, with no edge wear or",
+   "joinery, and the plain dowel legs look like a basic primitive build."
+  ],
+  "rival": [
+   "The turned pedestal, moulded edge and splayed feet are modelled with",
+   "more care, but the tabletop renders as a grey-white gradient instead",
+   "of wood. The feet are cut off at the bottom and a UI card covers the",
+   "right edge of the frame."
+  ],
+  "verdict": [
+   "B is the better model because its pedestal and edge detail are richer,",
+   "but as an image to review A wins: it shows the whole table, while B is",
+   "cropped, partly covered and has a tabletop that doesn't read as wood."
+  ]
+ },
+ "at": "2026-12-18T01:40:37.035Z"
+}

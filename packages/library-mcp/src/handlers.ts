@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { designMd, parseIdentity } from "@payroll/marketing-brand-kit";
 import { marketingCounts, type MarketingCatalogue } from "./catalogue";
-import { marketingExportAs, marketingOfferedFormats,
+import { MARKETING_TUNING, marketingExportAs, marketingOfferedFormats,
   type MarketingFormat } from "./export";
 import { marketingScoreItems } from "./score";
 import { MARKETING_KINDS, marketingFault, type MarketingBrief,
@@ -19,10 +19,28 @@ export const marketingPublic = (i: MarketingItem): Omit<MarketingItem,
 const MAX_TEXT = 40_000;
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
+const sorted = (xs: string[]) => [...new Set(xs)].sort();
+
+/** The words search understands, read from the catalogue itself. */
+function marketingVocabulary(c: MarketingCatalogue) {
+  return { moods: sorted(c.items.flatMap((i) => i.moods)),
+    stacks: sorted(c.items.flatMap((i) => i.stacks)),
+    weights: ["light", "standard", "rich"],
+    idForm: "<kind>/<name>, for example effect/orb" };
+}
+
+/** The offset of the next page, or null when this one is the last. */
+const nextOffset = (offset: number, shown: number, total: number) =>
+  offset + shown < total ? offset + shown : null;
+
 export function marketingStatus(c: MarketingCatalogue) {
   return { ok: true as const, counts: marketingCounts(c),
+    vocabulary: marketingVocabulary(c),
     total: c.items.length, exportFormats: marketingOfferedFormats(),
     billing: "free: no quota, no paid model call in any tool",
+    quota: { limited: false, exportsLeft: null, downloadsLeft: null,
+      note: "nothing counts against a limit: search, inspect and "
+        + "export are all free" },
     kinds: MARKETING_KINDS };
 }
 
@@ -35,18 +53,21 @@ export function marketingBrowse(c: MarketingCatalogue,
   }
   const all = c.items.filter((i) => i.kind === a.kind);
   const offset = a.offset ?? 0, limit = a.limit ?? 25;
+  const items = all.slice(offset, offset + limit).map(marketingPublic);
   return { ok: true as const, kind: a.kind, total: all.length, offset,
-    items: all.slice(offset, offset + limit).map(marketingPublic) };
+    nextOffset: nextOffset(offset, items.length, all.length), items };
 }
 
 export function marketingSearch(c: MarketingCatalogue,
   b: MarketingBrief & { offset?: number; limit?: number }) {
   const hits = marketingScoreItems(c.items, b);
   const offset = b.offset ?? 0, limit = b.limit ?? 10;
+  const page = hits.slice(offset, offset + limit).map((h) => ({
+    id: h.item.id, kind: h.item.kind, title: h.item.title,
+    summary: h.item.summary, score: h.score, reasons: h.reasons }));
   return { ok: true as const, total: hits.length, offset,
-    hits: hits.slice(offset, offset + limit).map((h) => ({
-      id: h.item.id, kind: h.item.kind, title: h.item.title,
-      summary: h.item.summary, score: h.score, reasons: h.reasons })) };
+    nextOffset: nextOffset(offset, page.length, hits.length),
+    hits: page };
 }
 
 /** Edit distance between two short strings. */
@@ -74,21 +95,40 @@ function unknown(c: MarketingCatalogue, id: string) {
       + "marketing_search or marketing_browse to find an id");
 }
 
+/** The settings an effect export takes, with their allowed ranges. */
+function marketingControls(it: MarketingItem) {
+  return [{ name: "colours", required: true, min: 2, max: 6,
+    detail: "#rrggbb brand colours in order: ground first, then the "
+      + "body and light colours" },
+  { name: "format", required: false, values: marketingOfferedFormats(),
+    detail: "html by default" },
+  { name: "elementId", required: false, detail: "id of the element "
+    + "the effect fills" },
+  ...(it.needsPictures ? [{ name: "atlas", required: false, detail:
+    "picture atlas for the card faces; drawn plates when absent" }] : []),
+  { name: "poster", required: false, detail: "still shown while the "
+    + "effect loads or when motion is reduced" },
+  ...Object.entries(MARKETING_TUNING).map(([name, t]) => ({ name,
+    required: false, type: "number", ...t }))];
+}
+
 export function marketingInspect(c: MarketingCatalogue, id: string):
   MarketingResult<{ item: Omit<MarketingItem, "text">;
-    exportFormats?: MarketingFormat[]; next: string }> {
+    exportFormats?: MarketingFormat[]; controls?: unknown[];
+    next: string }> {
   const it = c.byId.get(id);
   if (!it) return unknown(c, id);
   const base = { ok: true as const, item: marketingPublic(it) };
   return it.kind === "effect" ? { ...base,
     exportFormats: marketingOfferedFormats(),
+    controls: marketingControls(it),
     next: "marketing_export_effect with brand colours" }
     : { ...base, next: "marketing_read_entry for the full text" };
 }
 
 export type MarketingExportArgs = { id: string; colours: string[];
   format?: MarketingFormat; elementId?: string; atlas?: string;
-  poster?: string };
+  poster?: string; scrollRate?: number; maxDpr?: number };
 
 export function marketingExport(c: MarketingCatalogue,
   a: MarketingExportArgs):
@@ -105,7 +145,9 @@ export function marketingExport(c: MarketingCatalogue,
   const format = a.format ?? "html";
   const opts = { ...(a.elementId ? { id: a.elementId } : {}),
     ...(a.atlas ? { atlas: a.atlas } : {}),
-    ...(a.poster ? { poster: a.poster } : {}) };
+    ...(a.poster ? { poster: a.poster } : {}),
+    ...(a.scrollRate !== undefined ? { scrollRate: a.scrollRate } : {}),
+    ...(a.maxDpr !== undefined ? { maxDpr: a.maxDpr } : {}) };
   const text = marketingExportAs(format,
     a.id.slice("effect/".length) as PresetName, a.colours, opts);
   const offered = marketingOfferedFormats();

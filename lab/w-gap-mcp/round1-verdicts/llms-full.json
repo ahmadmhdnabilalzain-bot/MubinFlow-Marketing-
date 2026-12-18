@@ -1,0 +1,64 @@
+{
+ "pair": "llms-full",
+ "rows": [
+  "https://horizonx.so/llms-full.txt"
+ ],
+ "date": "2026-12-18T01:21:22.659Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "Explicit error code list and what each code means",
+    "Description of what the quota/limits behave like beyond 'none' (minor)",
+    "Visible example of a full marketing_export_effect output or a sample id list for the sound/design kinds in the shown portion",
+    "Note on how to obtain the signed brand identity object required by marketing_design_md beyond naming packages/brand-kit"
+   ],
+   "rivalLacks": [
+    "Per-tool input parameters, types, ranges and required fields for the nine MCP tools (search_components, get_component, export_component, search_library, etc.)",
+    "Concrete MCP connection steps and config snippets per client (claude mcp add, Codex config.toml, Cursor/VS Code/Windsurf JSON)",
+    "Authentication details for the MCP endpoint (OAuth, API key or bearer token header) and how to get credentials",
+    "Response/error format and pagination (offset/limit) conventions",
+    "Example item ids or sample calls showing how ids map to get_component/export_component",
+    "How to retrieve an item's controls or ranges, and what export formats are available per item",
+    "Machine-readable install path (e.g. shadcn registry command) for the Drops registry"
+   ],
+   "reason": "B gives an agent everything needed to act: each tool's inputs, types, ranges and required flags, the response envelope, per-client config snippets with token variants, start commands, test calls and example prompts, plus a catalogue with ids. A is a rich storefront and pricing/licence overview but its MCP section is a prose paragraph with no parameters, auth steps or config, so an agent cannot set up or call it without outside docs.",
+   "costUsd": 0.1717579,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Per-tool input parameters, types, ranges and required fields for the nine MCP tools (search_components, get_component, export_component, search_library, etc.)\",\"Concrete MCP connection steps and config snippets per client (claude mcp add, Codex config.toml, Cursor/VS Code/Windsurf JSON)\",\"Authentication details for the MCP endpoint (OAuth, API key or bearer token header) and how to get credentials\",\"Response/error format and pagination (offset/limit) conventions\",\"Example item ids or sample calls showing how ids map to get_component/export_component\",\"How to retrieve an item's controls or ranges, and what export formats are available per item\",\"Machine-readable install path (e.g. shadcn registry command) for the Drops registry\"],\"missingInB\":[\"Explicit error code list and what each code means\",\"Description of what the quota/limits behave like beyond 'none' (minor)\",\"Visible example of a full marketing_export_effect output or a sample id list for the sound/design kinds in the shown portion\",\"Note on how to obtain the signed brand identity object required by marketing_design_md beyond naming packages/brand-kit\"],\"reason\":\"B gives an agent everything needed to act: each tool's inputs, types, ranges and required flags, the response envelope, per-client config snippets with token variants, start commands, test calls and example prompts, plus a catalogue with ids. A is a rich storefront and pricing/licence overview but its MCP section is a prose paragraph with no parameters, auth steps or config, so an agent cannot set up or call it without outside docs.\",\"missingInA_note\":\"A's pricing, license and quota tables are strong for a human or agent deciding what to use, but not for calling tools.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 6,
+   "oursLacks": [
+    "Pricing, plan limits and licence terms for catalogue items",
+    "Item previews/descriptions for the effects beyond one-line summaries",
+    "Authentication details beyond 'none' or bearer token (e.g. how to obtain the token)",
+    "Return-shape examples for the tools"
+   ],
+   "rivalLacks": [
+    "Per-tool input schemas (parameter names, types, required flags, limits) for the nine MCP tools",
+    "How to authenticate to the MCP server (OAuth vs token) and step-by-step per-client config snippets",
+    "Example item IDs and the ID format that get_component/export_component expect",
+    "Error response format and pagination (offset/limit) details",
+    "Concrete usage workflow (e.g. call get_quota first, then search, then export)",
+    "Controls and ranges for editors (shaders, cursors, textures)",
+    "Explicit export format options per item type, and exactly how the HTML/React/Svelte output is returned"
+   ],
+   "reason": "B gives an agent everything needed to connect and call the tools: per-client config snippets, a verification step, and full parameter schemas with types, required flags and an error format. A is a rich storefront and pricing overview but never specifies tool inputs or setup steps, so an agent can't call its MCP tools reliably from it.",
+   "costUsd": 0.0937982,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":9,\"missingInA\":[\"Per-tool input schemas (parameter names, types, required flags, limits) for the nine MCP tools\",\"How to authenticate to the MCP server (OAuth vs token) and step-by-step per-client config snippets\",\"Example item IDs and the ID format that get_component/export_component expect\",\"Error response format and pagination (offset/limit) details\",\"Concrete usage workflow (e.g. call get_quota first, then search, then export)\",\"Controls and ranges for editors (shaders, cursors, textures)\",\"Explicit export format options per item type, and exactly how the HTML/React/Svelte output is returned\"],\"missingInB\":[\"Pricing, plan limits and licence terms for catalogue items\",\"Item previews/descriptions for the effects beyond one-line summaries\",\"Authentication details beyond 'none' or bearer token (e.g. how to obtain the token)\",\"Return-shape examples for the tools\"],\"reason\":\"B gives an agent everything needed to connect and call the tools: per-client config snippets, a verification step, and full parameter schemas with types, required flags and an error format. A is a rich storefront and pricing overview but never specifies tool inputs or setup steps, so an agent can't call its MCP tools reliably from it.\",\"scoreA\":6,\"scoreB\":9}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.26555609999999996
+}

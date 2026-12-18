@@ -1,0 +1,81 @@
+{
+ "slug": "ivory-melt",
+ "rounds": [
+  {
+   "effect": "ivory-melt",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "ivory-melt",
+    "url": "https://horizonx.so/textures/ivory-melt"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1962918,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A cool desaturated portrait with a prismatic red-yellow fringe and a",
+     "violet-blue spectral wash makes a restrained, editorial palette, and",
+     "the off-axis figure leaves good negative space. The displacement band",
+     "shifts between stills and moves the doubled features in a deliberate",
+     "way, though it is subtle and the cut edges look slightly smeared."
+    ],
+    "rival": [
+     "B uses a stock glitch look: horizontal wave slices with RGB-split",
+     "pastels that hide the whole face, with visible moiré and aliasing in",
+     "the stripes and a flat, centred crop. The two stills are almost",
+     "identical, so the motion shows barely any change or purpose."
+    ],
+    "verdict": [
+     "A is better: its refraction effect keeps the subject readable and",
+     "shows visible change over time, while B's static wave distortion",
+     "buries the face in a generic, noisy pattern."
+    ]
+   },
+   "at": "2026-12-18T01:40:46.574Z",
+   "source": "softportrait",
+   "oursSha": [
+    "96416449a6a35c820109e999912021d2001935a7f64e3f7cb90f714a0504af02",
+    "cd6ee1358e6abceca5e23879e18b317234bc67c8f922359faeecddae72801f90"
+   ],
+   "theirsSha": [
+    "f4d3e203b011031112ad19f17e645d6af609e2fcb73271fa23d97e70b3a63e1b",
+    "ab35efe2e529bbad61e295edb71cd4670106850da30ab1838c8cf0c95975068e"
+   ],
+   "family": null
+  }
+ ]
+}

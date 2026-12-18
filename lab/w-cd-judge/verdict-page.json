@@ -1,0 +1,156 @@
+{
+  "job": "INT-w-cd-judge",
+  "subject": "mubinflow-home-en",
+  "kind": "page",
+  "lang": "en",
+  "judge": "claude-opus-5-5",
+  "runs": 3,
+  "costUsd": 0.7877896,
+  "piece": {
+    "headline": "One name. Every sector.",
+    "ctas": [],
+    "copy": [
+      "One name. Every sector.",
+      "One name. Every sector. A family of systems, one for each UAE sector, made in Dubai. Two are live today. Scroll to tour the family",
+      "Marketing, approved by you",
+      "Marketing Marketing, approved by you Smart agents make your social posts, ads, logos and websites, and run your search work. SEO: ranking in Google search results. GEO: being named in the answers that chat assistants give. AEO: your answer shown directly when people ask a question. AIO: appearing in the summary Google shows above its results. SXO: the page people land on answers them and leads them to get in touch. You approve every piece before it is used.",
+      "Brokers, in one system",
+      "Insurance Brokers Brokers, in one system Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "Six more are coming",
+      "Coming soon Six more are coming Each one is built for a single sector. No dates yet.",
+      "The family",
+      "The family Two are live. Six are coming. Marketing Live Insurance Brokers Live Projects Management Coming soon Legal Coming soon F&B Coming soon Event Management Coming soon Facilities Management Coming soon Factories Coming soon",
+      "Who stands behind it",
+      "Who stands behind it QuotesDone Technologies Dubai, United Arab Emirates One company MubinFlow is made by QuotesDone Technologies in Dubai. Its trade licence is printed at the foot of this page. One name Each product is called MubinFlow and its sector, as in MubinFlow - Marketing, so two products never get mixed up. Built for the UAE The products are made for UAE businesses, one sector at a time, starting with insurance brokers and marketing.",
+      "Questions",
+      "Questions What is MubinFlow? Which products can I use today? How does a demo work? Do the smart agents publish my marketing without me?",
+      "See it running",
+      "See it running Tell us your sector. We reply by e-mail to arrange a demo.",
+      "Products",
+      "A family of systems, one for each UAE sector. Products Marketing Insurance Brokers The family Company About the company Instagram LinkedIn TikTok YouTube Facebook MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates. DET Dubai Trader Licence No. 1633275. © 2026 QuotesDone Technologies"
+    ],
+    "facts": [
+      "MubinFlow is a family of systems, one for each UAE sector, made in Dubai",
+      "It is made by QuotesDone Technologies, Dubai, United Arab Emirates",
+      "Two systems are live: Marketing and Insurance Brokers; six more are coming, with no dates",
+      "Marketing: AI specialists make social posts, ads, logos, websites and SEO and GEO content; the client approves every piece before it is used",
+      "Insurance Brokers: client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers",
+      "DET Dubai Trader Licence No. 1633275",
+      "© 2026 QuotesDone Technologies",
+      "The site gives no prices and makes no claim of results"
+    ],
+    "results": [],
+    "focal": {
+      "count": 1,
+      "headline": 1,
+      "pictures": 0,
+      "action": 0
+    }
+  },
+  "critique": [
+    {
+      "aspect": "hook",
+      "score": 5,
+      "visual": "Dark navy hero. A heavy geometric sans headline set very large on the left. A small tablet showing the 'Your work' screen floats at top right with a warm glow, plus two tiny floating cards ('Legal', 'Projects Management'). Below the headline sits a small underlined text link. There is no button.",
+      "copy": "'One name. Every sector.' then 'A family of systems, one for each UAE sector, made in Dubai. Two are live today.' then 'Scroll to tour the family'.",
+      "critique": "The headline is a naming policy, not a promise. It tells a stranger how the products are named, not what they get or why to care. A visitor has to read the subline to learn these are business systems, and even then 'systems' stays abstract. The best tension on the page is the family structure itself: one product per sector, made for the UAE. The hero states that structure but does not turn it into a reason. The floating tablet is too small and too dim to show what the product does in three seconds. 'Two are live today' is a good honest hook, but it is buried in small grey text."
+    },
+    {
+      "aspect": "arc",
+      "score": 4,
+      "visual": "The page runs hero, Marketing (screenshot), Insurance Brokers (screenshot), Six coming (text only), The family (typographic list on a light band), Who stands behind it (dark), Questions (accordion), and a closing block with a giant wordmark over 'See it running'. No form, field or button appears in the close.",
+      "copy": "'Marketing, approved by you' / 'Brokers, in one system' / 'Six more are coming' / 'The family' / 'Who stands behind it' / 'Questions' / 'See it running. Tell us your sector. We reply by e-mail to arrange a demo.'",
+      "critique": "There is no problem anywhere. The page never names the pain of a broker juggling insurers in spreadsheets, or of a business owner losing control of AI content, so each solution arrives unasked. Both product sections lead with features: a list of records, and a list of search acronyms. Only 'approved by you' puts a customer benefit first. Proof is honestly absent, because the brief holds no results. 'Who stands behind it' with the trade licence does real trust work, but it arrives after the products instead of supporting them. The action is the worst failure. The close asks the reader to tell you their sector and gives them nowhere to do it. With no call to action counted on the page, the arc has no end. 'Six more are coming' and 'The family' also tell the same story twice."
+    },
+    {
+      "aspect": "brand",
+      "score": 5,
+      "visual": "Navy and near-black fields alternate with one pale grey band. Headlines use a heavy extended sans. The family list sets live sectors in heavy type with a yellow underline and coming-soon sectors in hairline weight with small superscript tags. The closing wordmark splits 'Mubin' bold from 'Flow' light. A 'العربية' toggle sits in the header. The product screenshots are flat UI on white.",
+      "copy": "The naming rule ('MubinFlow - Marketing'), 'made in Dubai', 'Built for the UAE', and the DET licence number.",
+      "critique": "Two assets could become this brand: the bold/light weight split of the wordmark, and the heavy-versus-hairline family list where weight means 'live' and lightness means 'coming'. That list is the one ownable idea on the page and the strongest piece of art direction. Everything around it wears a generic dark-SaaS outfit: a navy gradient, a floating device glow, white screenshots in boxes, an accordion FAQ. Cover the logo and the hero could belong to any software start-up. Yellow appears only on the underlines; it is not yet a system colour. Nothing in the type, imagery or layout says UAE, apart from the language toggle. The screenshots break the dark world instead of being staged inside it."
+    },
+    {
+      "aspect": "copy",
+      "score": 5,
+      "visual": "The section openers are large and short. The Marketing body is a long grey paragraph of acronym definitions at small size. The Brokers body is one comma list.",
+      "copy": "'Smart agents make your social posts, ads, logos and websites, and run your search work. SEO: ranking in Google search results. GEO: … AEO: … AIO: … SXO: … You approve every piece before it is used.' Also 'Each one is built for a single sector. No dates yet.' and 'so two products never get mixed up.'",
+      "critique": "The short lines are good and in one plain, honest voice. 'No dates yet.' and 'You approve every piece before it is used' sound like a real person keeping a promise. The Marketing paragraph breaks that voice into a glossary. Five acronyms with definitions are filler to a buyer and buzzwords by another name. They also go beyond the brief: the brief holds SEO and GEO content, not AEO, AIO or SXO work. It speaks of AI specialists, where the page says 'smart agents'. 'Run your search work' claims more than 'make SEO and GEO content'. Those claims score nothing and should come out. 'so two products never get mixed up' explains internal naming logic the customer did not ask about. 'Who stands behind it' is a strong, human line."
+    },
+    {
+      "aspect": "proof",
+      "score": null,
+      "visual": "not applicable",
+      "copy": "not applicable",
+      "critique": "not applicable: the brief holds no real result, so nothing here can be true and sourced; not scored, not zero"
+    },
+    {
+      "aspect": "restraint",
+      "score": 6,
+      "visual": "Generous space. Mostly one headline per viewport. The hero device is pushed small to the corner. The Brokers screenshot is shrunk until it cannot be read. The close stacks a giant wordmark directly over an equally heavy 'See it running', and the footer follows straight after. On phone, the family list wraps its tags onto separate lines.",
+      "copy": "'Six more are coming' repeated by 'Two are live. Six are coming.' in the next section.",
+      "critique": "The page has a clear reading order and has the courage to leave space. The hero holds one focal point. Restraint fails in three places. The close fights itself, with two giant type blocks competing and neither leading to an action. The 'Six more are coming' section is a full viewport of decoration that the family list already covers. The screenshots are kept for show at a size where they prove nothing. On mobile, the coming-soon tags break away from their names, which muddies the family list's hierarchy."
+    }
+  ],
+  "template": {
+    "yes": true,
+    "reason": "Apart from the typographic family list and the wordmark weight split, the page is a stock dark-SaaS layout. It has a navy gradient hero with a floating glowing device, product sections that alternate a heading with a boxed screenshot, a trust block, an accordion FAQ, and a big-wordmark footer. Any s"
+  },
+  "counts": {
+    "headlineWords": 4,
+    "buzzwords": [],
+    "passive": [],
+    "focal": 1,
+    "invented": []
+  },
+  "math": {
+    "rows": [
+      {
+        "aspect": "hook",
+        "score": 5,
+        "weight": 27.78,
+        "points": 13.89
+      },
+      {
+        "aspect": "arc",
+        "score": 4,
+        "weight": 22.22,
+        "points": 8.89
+      },
+      {
+        "aspect": "brand",
+        "score": 5,
+        "weight": 22.22,
+        "points": 11.11
+      },
+      {
+        "aspect": "copy",
+        "score": 5,
+        "weight": 16.67,
+        "points": 8.34
+      },
+      {
+        "aspect": "restraint",
+        "score": 6,
+        "weight": 11.11,
+        "points": 6.67
+      }
+    ],
+    "base": 48.9,
+    "deductions": [
+      {
+        "id": "template",
+        "points": 15,
+        "why": "a template look"
+      }
+    ],
+    "hardFails": [],
+    "total": 33.9,
+    "pass": false
+  },
+  "notes": {
+    "concept": "Build the whole page on the family list, because it is the only idea you own. Open with it: eight sector names in the hero, the two live ones in heavy type and the six coming ones in hairline. Let the promise be 'one system made for your sector, not a generic tool bent to fit', and let each live product open by naming the problem its sector has before showing the system. Merge 'Six more are coming' into the family list, and end with a real action: a sector picker and an e-mail field.",
+    "copy": "Cut the acronym glossary. Say it in the buyer's words and only what the brief holds, for example: 'AI specialists make your posts, ads, logos, websites and search content. Nothing goes out until you approve it.' Replace 'smart agents' with the brief's 'AI specialists'. Lead the Brokers section with the pain, for example 'Every insurer's quote, renewal and commission in one place', then the list. Give the close a working call to action, for example 'Book a demo for your sector'. Drop the naming-rule explanation, or reduce it to one line.",
+    "art": "Make the type system the identity: heavy means live, hairline means coming, and yellow means available, used on the underline, the live tags and the one call to action. Stage the screenshots inside the dark world, large and cropped to the one screen that shows the benefit (the renewals timeline, the approval queue), not shrunk into white boxes. Give the close a single focal point: either the wordmark or 'See it running', with the form, not both at the same weight. On phone, keep each coming-soon tag on the same line as its name."
+  },
+  "pass": false
+}
