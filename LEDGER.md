@@ -7351,3 +7351,13 @@ The owner's words are in
   if a model off the two lists is named in a generation path.
   Non-generating tools (vector tracing, upscale-free crops, ffmpeg,
   Blender) stay. Unit w-video-models, widened to w-gen-models.
+- **4pd** (2026-12-18) Owner: each generation model is reached
+  through the API that gives the most control and functions over
+  it. Per model the richest provider is chosen by reading the real
+  input schemas (fal.ai, Higgsfield, the maker's own API), every
+  function it offers is wired as a typed operation (edit, extend,
+  references, frames, layers, segment, SVG, upsample), and the
+  choice is recorded in `org/gen-models.json`. Unit w-gen-models.
+- **4pe** (2026-12-18) Owner: no test clip is generated now; paid
+  generation waits for a real job ("why generate a useless clip").
+  The wiring is proved by schema validation and quotes only.

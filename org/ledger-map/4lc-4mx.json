@@ -915,5 +915,19 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: pictures only by Nano Banana 3; others removed (4pc)"
+  },
+  {
+    "id": "4pd",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: richest API per generation model (4pd)"
+  },
+  {
+    "id": "4pe",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: no test clip; paid generation waits for a job"
   }
 ]

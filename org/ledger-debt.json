@@ -908,5 +908,17 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4pd",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "compare fal, Higgsfield, maker APIs; wire the richest per model",
+  "files": [
+   "packages/media-gen/src",
+   "org/gen-models.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]
