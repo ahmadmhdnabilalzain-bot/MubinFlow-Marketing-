@@ -273,6 +273,17 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/mockup-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

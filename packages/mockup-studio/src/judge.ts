@@ -1,0 +1,129 @@
+// A mockup beside a rival's mockup (LEDGER 4nt, 4oa): the floor
+// judge's own scale and comparison (marketingFloorCompare, the margin
+// of org/floor-margin.json) applied to a pair of stills. They are
+// shown blind and in a random order. Ours wins only when code, not
+// the judge, finds no point and no summary short of the rival's. The
+// judge itself is a port: nothing here pays for a call.
+import { MARKETING_FLOOR_CRITERIA, marketingFloorCompare,
+  type MarketingFloorScores } from "@payroll/contract";
+
+export const MARKETING_MOCKUP_POINTS = ["colour", "layout", "imagery"] as
+  const;
+type Point = typeof MARKETING_MOCKUP_POINTS[number];
+type File = { name: string; bytes: Uint8Array };
+
+export type MarketingMockupDeps = {
+  judge: (i: { task: string; files: File[] }) =>
+    Promise<{ text: string; costUsd: number; model: string }>;
+  shuffle: <T>(items: T[]) => T[];
+  now: () => string;
+};
+export type MarketingMockupInput = {
+  mockup: string; round: number;
+  rival: { id: string; page: string; url: string };
+  ours: File[]; theirs: File[];
+};
+export type MarketingMockupVerdict = {
+  mockup: string; round: number; rival: MarketingMockupInput["rival"];
+  judge: string; costUsd: number; shown: ["ours" | "rival", "ours" | "rival"];
+  ours: MarketingFloorScores; rivalScores: MarketingFloorScores;
+  oursOriginality: number; rivalOriginality: number; oursOverall: number;
+  falls: { criterion: string; ours: number; floor: number }[];
+  outcome: "win" | "lose"; reasons: Record<"ours" | "rival" | "verdict",
+    string[]>; at: string;
+};
+
+type Side = Record<Point | "originality", number> & { reason: string };
+type Answer = { A: Side; B: Side; verdict: string };
+
+export function marketingMockupTask(files: Record<"A" | "B", string[]>) {
+  const form = [...MARKETING_MOCKUP_POINTS, "originality"].map(
+    (p) => `"${p}": n`).join(", ");
+  return ["Two product mockups, unlabelled; you are not told whose "
+    + `either is. Files: A: ${files.A.join(", ")}. B: ${files.B.join(", ")}.`,
+  "Score each from 0 to 10 on: colour (palette and how it combines), "
+    + "layout (composition, framing, balance, space), imagery (realism "
+    + "of the object: materials, lighting, shadow, edges, finish, depth),"
+    + " and originality (how far it goes beyond what is common). Judge "
+    + "only what you see; use the whole scale: a good piece is 7, an "
+    + "award-winning one 9. Reply with one JSON object only: "
+    + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
+    + '"verdict": "one sentence on which is better and why"}.'].join("\n");
+}
+
+export function marketingMockupParse(text: string): Answer {
+  const m = /\{[\s\S]*\}/.exec(text);
+  if (!m) throw new Error("mockup judge: the answer had no scores");
+  const j = JSON.parse(m[0]) as Answer;
+  for (const l of ["A", "B"] as const) {
+    for (const p of [...MARKETING_MOCKUP_POINTS, "originality"] as const) {
+      const v = j[l]?.[p];
+      if (!(typeof v === "number" && v >= 0 && v <= 10)) {
+        throw new Error(`mockup judge: ${l}.${p} is missing or not 0 to 10`);
+      }
+    }
+    if (typeof j[l].reason !== "string" || !j[l].reason.trim()) {
+      throw new Error(`mockup judge: ${l} has no reason`);
+    }
+  }
+  if (typeof j.verdict !== "string" || !j.verdict.trim()) {
+    throw new Error("mockup judge: no verdict sentence");
+  }
+  return j;
+}
+
+/** Words as lines of at most `n` characters. */
+export function marketingMockupWrap(text: string, n = 70): string[] {
+  const out: string[] = [];
+  let line = "";
+  for (const w of text.trim().split(/\s+/)) {
+    const word = w.slice(0, n);
+    if (line && line.length + 1 + word.length > n) {
+      out.push(line); line = word;
+    } else line = line ? `${line} ${word}` : word;
+  }
+  return line ? [...out, line] : out;
+}
+
+const scoresOf = (a: Side): MarketingFloorScores => Object.fromEntries(
+  MARKETING_FLOOR_CRITERIA.map((c) => [c, (MARKETING_MOCKUP_POINTS as
+    readonly string[]).includes(c) ? a[c as Point] : null])) as
+  MarketingFloorScores;
+
+const blind = (l: string, i: number, f: File): File => ({ bytes: f.bytes,
+  name: `${l}-view${i + 1}.${f.name.split(".").pop()}` });
+
+async function ask(d: MarketingMockupDeps, task: string, files: File[]) {
+  const r = await d.judge({ task, files });
+  try { return { a: marketingMockupParse(r.text), r }; } catch (e) {
+    const again = await d.judge({ files, task: `${task}\n\nYour last answer`
+      + ` broke the shape asked for: ${(e as Error).message.slice(0, 300)}`
+      + "\nAnswer again with the whole corrected JSON." });
+    return { a: marketingMockupParse(again.text),
+      r: { ...again, costUsd: r.costUsd + again.costUsd } };
+  }
+}
+
+export async function marketingMockupJudge(d: MarketingMockupDeps,
+  i: MarketingMockupInput): Promise<MarketingMockupVerdict> {
+  const order = d.shuffle<"ours" | "rival">(["ours", "rival"]);
+  const by = { ours: i.ours, rival: i.theirs };
+  const files = { A: by[order[0]!].map((f, n) => blind("A", n, f)),
+    B: by[order[1]!].map((f, n) => blind("B", n, f)) };
+  const { a, r } = await ask(d, marketingMockupTask({
+    A: files.A.map((f) => f.name), B: files.B.map((f) => f.name) }),
+  [...files.A, ...files.B]);
+  const at = (who: "ours" | "rival") => a[order[0] === who ? "A" : "B"];
+  const o = scoresOf(at("ours")), t = scoresOf(at("rival"));
+  const c = marketingFloorCompare(o, [t], { ours: at("ours").originality,
+    floor: [at("rival").originality] });
+  return { mockup: i.mockup, round: i.round, rival: i.rival,
+    judge: r.model, costUsd: r.costUsd, shown: [order[0]!, order[1]!],
+    ours: o, rivalScores: t, oursOriginality: at("ours").originality,
+    rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
+    falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
+    reasons: { ours: marketingMockupWrap(at("ours").reason.slice(0, 700)),
+      rival: marketingMockupWrap(at("rival").reason.slice(0, 700)),
+      verdict: marketingMockupWrap(a.verdict.slice(0, 700)) },
+    at: d.now() };
+}

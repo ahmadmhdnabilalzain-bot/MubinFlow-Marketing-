@@ -34,17 +34,18 @@ function lidded(id: string, name: string, about: string, openDeg: number,
 
 function gable(): MarketingModel {
   const w = 9, h = 8, d = 6, slope = 38;
-  const roof = (s: 1 | -1) => inGroup(s === 1 ? "rr" : "rl", [
-    box("roof", w, 0.3, d, 0.1, [0, 0.15, 0], card)]);
+  const len = (d / 2) / Math.cos(slope * Math.PI / 180);
+  const roof = (g: string, z: number): MarketingPart[] => inGroup(g, [
+    box("roof", w + 0.4, 0.3, len, 0.1, [0, 0.15, z * len / 2], card)]);
   const parts = [box("body", w, h, d, 0.2, [0, 0, 0], card),
     face("front", w - 0.1, h - 0.1, [0, 0, d / 2 + 0.008], { material: card,
-      empty: "#e0dacd" }), ...roof(1), ...roof(-1),
-    box("handle", 3, 0.5, 0.5, 0.2, [0, h / 2 + 3.3, 0], card)];
+      empty: "#e0dacd" }), ...roof("rf", -1), ...roof("rb", 1),
+    box("handle", 3, 0.5, 0.5, 0.2, [0, h / 2 + 2.9, 0], card)];
   return model("gable-box", "box", "Gable Box Mockup", "A gift box "
     + "with a pitched, carry-handle roof.", parts, { poses: ["hero",
     "front", "high", "side", "back"], aspect: w / h, floor: true,
-  groups: { rr: { at: [0, h / 2, d / 4], rot: [slope, 0, 0] },
-    rl: { at: [0, h / 2, -d / 4], rot: [-slope, 0, 0] } } });
+  groups: { rf: { at: [0, h / 2, d / 2], rot: [slope, 0, 0] },
+    rb: { at: [0, h / 2, -d / 2], rot: [-slope, 0, 0] } } });
 }
 
 function match(): MarketingModel {

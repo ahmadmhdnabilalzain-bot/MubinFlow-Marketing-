@@ -2434,8 +2434,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2510,8 +2511,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2586,8 +2588,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2662,11 +2665,13 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "judged lose, round 1 (lab/w-gap-mockups/verdicts/credit-card.json):",
+    "ours 4; next: lighting, materials, real",
+    "backdrop and model detail"
    ],
    "unit": "mockup-studio"
-  }
+  },
+  "verdict": "lab/w-gap-mockups/verdicts/credit-card.json"
  },
  {
   "url": "https://horizonx.so/mockups/desktop-mockup",
@@ -2735,8 +2740,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2808,8 +2814,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2883,11 +2890,13 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "judged lose, round 1 (lab/w-gap-mockups/verdicts/hand.json):",
+    "ours 3.33; next: lighting, materials, real",
+    "backdrop and model detail"
    ],
    "unit": "mockup-studio"
-  }
+  },
+  "verdict": "lab/w-gap-mockups/verdicts/hand.json"
  },
  {
   "url": "https://horizonx.so/mockups/lanyard-mockup",
@@ -2958,8 +2967,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3034,8 +3044,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3110,8 +3121,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3182,8 +3194,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3260,8 +3273,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3333,8 +3347,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3407,8 +3422,8 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture rendered; not yet judged (same family",
+    "as a judged row); ours exists in packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3481,8 +3496,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }

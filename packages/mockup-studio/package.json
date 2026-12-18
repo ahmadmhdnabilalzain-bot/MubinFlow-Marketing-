@@ -12,6 +12,7 @@
     "live": "tsx live/run.ts"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "three": "0.187.0"
   },
   "devDependencies": {

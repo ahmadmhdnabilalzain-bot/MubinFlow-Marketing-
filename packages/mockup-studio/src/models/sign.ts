@@ -55,7 +55,7 @@ function stage(): MarketingModel {
     mat("#1d1f26", 0.5, 0.2)),
   box("wall", 66, 38, 1.8, 0.4, [0, 0, -6], mat("#14161c", 0.5, 0.3)),
   face("art", 63, 35, [0, 0, -5.08], { screen: true, empty: "#1c2433" }),
-  box("podium", 6, 11, 5, 0.5, [-20, -12.6, 8], mat("#2a2d36", 0.5, 0.3)),
+  box("podium", 6, 11, 5, 0.5, [-27, -12.6, 6], mat("#2a2d36", 0.5, 0.3)),
   beam(-26, 0), beam(26, 1)];
   return model("stage", "sign", "Conference Stage Mockup", "A "
     + "conference stage with a wide LED wall behind the podium.", parts,
