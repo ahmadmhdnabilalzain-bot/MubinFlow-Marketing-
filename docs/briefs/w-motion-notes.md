@@ -85,3 +85,31 @@ the pilot's notes, figures, word counts and cost.
 ## Out of scope
 `tools/lib/visual-floor.mjs` and gate code, `packages/runner/**`,
 `skills/**`, `org/visual-evidence.json`.
+
+## Scope addition (LEDGER 4ot)
+The rule covers every video in every service, ours and references:
+social reels and stories, ads, UGC, films, website and app scroll
+recordings, effects, shaders, cursors and any motion loop. Grep
+`tools/` and `packages/` for every place a video (mp4, webm, mov) is
+made, judged or shown to a judge, list them in the report, and route
+each through the notes. A test lists those places and fails if a new
+video path reaches a judge without notes.
+
+## Full breakdown (LEDGER 4ou) — replaces the sections in decision 3
+Measured by code: length, frame rate, resolution, aspect ratio, cut
+count and cut times (ffmpeg scene detection), audio present, loudness
+(ebur128), sample rate, dropped or duplicated frames.
+Written by Gemini, each a required section: hook (first 3 s and why it
+stops the scroll); shots (each: start, end, framing, camera move,
+subject, action); captions and on-screen text (words, timing,
+position, size, style, entry and exit); transitions (each: type,
+time, duration); effects and VFX; SFX (each, timed, on a cut or an
+action); music (style, tempo, energy curve, cuts on the beat or not);
+voice-over (words, timing, tone, pace); colour and grade; typography;
+pacing (cuts per second, where it speeds or slows); branding (logo,
+product, name, when); call to action (words, timing); ending and loop.
+A section may be "none" only when code confirms it (no audio track: no
+SFX, music or voice-over). Arabic (4na): Gemini gives timing and
+placement only; code cuts a still at each Arabic caption for Opus to
+read, and Claude (Sonnet, metered) transcribes Arabic voice-over.
+Tests: a missing section, an unconfirmed "none", Gemini Arabic text.

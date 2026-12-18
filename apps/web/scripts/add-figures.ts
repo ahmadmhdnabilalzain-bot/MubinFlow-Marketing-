@@ -23,7 +23,7 @@ async function main(folder: string) {
   const startsOn = new Date(Date.parse(`${t}T00:00:00Z`) - 29 * 86_400_000)
     .toISOString().slice(0, 10);
   const rows = chosenRows();
-  await put("targets", { client: CLIENT, period: t.slice(0, 7),
+  await put("targets", { client: CLIENT, period: `${startsOn}-30d`,
     version: 1, startsOn, chosen: "standard", computedAt: `${t}T05:00:00Z`,
     tiers: [{ tier: "standard", rows, noBasisYet: [] }] });
   const days = dayRecords(t);

@@ -797,5 +797,15 @@
       "test: 4os a 2-second-plus gap in the timeline is refused",
       "test: 4os an empty section is refused, whichever it is"
     ],
-    "why": "owner: motion notes have a minimum length (4os)" }
+    "why": "owner: motion notes have a minimum length (4os)" },
+  { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: 4or covers every video in every service (4ot)" },
+  { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a full breakdown of every video (4ou)" },
+  { "id": "4ov", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: the Astra film is a video quality reference (4ov)" },
+  { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: the Solace film is a second video reference (4ow)" },
+  { "id": "4ox", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: no video frames sent to Claude (4ox)" }
 ]
