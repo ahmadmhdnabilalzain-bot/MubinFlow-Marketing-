@@ -142,7 +142,8 @@ describe("the council checks scope", () => {
     expect(r.seats[0]!.failures.at(-1)?.phase).toBe("distinct");
   });
   it("drops a draft whose suite leaves out a live product", () => {
-    const d = { suite: { live: ["Marketing"], coming: [], how: "x" } };
+    const d = { suite: { live: ["Marketing"], next: [], coming: [],
+      how: "x" } };
     expect(familyDraftProblems(d, fam())).toEqual([
       "its suite leaves out live product Insurance Brokers"]);
   });

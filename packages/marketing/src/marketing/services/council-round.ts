@@ -31,6 +31,9 @@ export type CouncilRun = {
   /** Slips used: a 5xx retry, a repair turn or a failed ask counts one. */
   slips: number;
   seats: Map<string, Seat>;
+  /** The seat and phase pairs whose one free repair is spent: the
+   * first repair of a seat in a phase costs the run no slip. */
+  repaired: Set<string>;
   /** Each repair turn: the seat, the round, the problem, whether it held. */
   repairs: MarketingCouncilRepair[];
   /** The core hash each member has said back, and the pack files each
@@ -49,7 +52,7 @@ export function startRun(members: MarketingCouncilMember[],
     rng: o.rng ?? Math.random, limitMs,
     start: now(), ctl: new AbortController(), arabic: false,
     repair: o.repair !== false, slips: 0,
-    repairs: [],
+    repairs: [], repaired: new Set(),
     phaseMs: { brainstorm: 0, draft: 0, review: 0, distinct: 0, bench: 0 },
     seats: new Map(members.map((m) => [m.id, { id: m.id, vendor: m.vendor,
       model: m.model, ms: 0, costUsd: 0, failures: [] }])) };
@@ -139,7 +142,11 @@ async function repaired<T>(r: CouncilRun, member: MarketingCouncilMember,
   again: (problem: string) => Promise<MarketingCouncilAnswer>,
   read: Reader<T>): Promise<T> {
   if (r.ctl.signal.aborted || !r.repair) throw first;
-  if (!take(r)) throw held(r);
+  const free = !r.repaired.has(`${member.id}|${phase}`);
+  r.repaired.add(`${member.id}|${phase}`);
+  // a seat's first repair in a phase costs the run no slip (LEDGER 4mq:
+  // a fault costs one call, never the run); a later one is a slip
+  if (!free && !take(r)) throw held(r);
   const problem = first instanceof Error ? first.message : "no answer";
   const note = { seat: member.id, phase, problem: problem.slice(0, 600) };
   let value: T;

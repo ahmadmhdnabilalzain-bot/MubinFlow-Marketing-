@@ -43,10 +43,14 @@ export type MarketingLandingConcept = z.infer<typeof MarketingLandingConcept>;
 /** How the suite is shown (LEDGER 4lk): the live products and the coming
  * ones, by name. A concept that covers one product is refused. */
 const Suite = z.strictObject({
-  live: z.array(text(1, 60)).min(2).max(8),
+  live: z.array(text(1, 60)).min(1).max(8),
+  next: z.array(text(1, 60)).max(4).default([]),
   coming: z.array(text(1, 60)).max(12),
+  comingCount: z.number().int().min(1).max(20).optional(),
   how: text(1, 400),
-});
+}).refine((s) => s.live.length + s.next.length >= 2, {
+  path: ["live"], message: "a concept that covers one product is "
+    + "refused: the suite is shown, live or next" });
 
 /** A concept as written, reviewed and judged for fit. On our own site a
  * concept the owner drops after seeing the five is `dropped` and is

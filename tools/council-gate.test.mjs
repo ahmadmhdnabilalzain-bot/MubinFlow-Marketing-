@@ -300,9 +300,9 @@ export async function councilMembers() {
     async ask(a) {
       globalThis.__asks.push(m.id + ':' + a.phase);
       const slips = globalThis.__slip ?? [];
-      if (a.phase === 'draft' && slips.includes(m.id)
-        && !a.prompt.includes('REPAIR')) {
-        return { text: 'not json at all', costUsd: 0.01 };
+      if (a.phase === 'draft' && slips.includes(m.id)) {
+        // a failed ask is a slip (a seat's first repair is free: am-11)
+        throw new Error('scripted: HTTP 524');
       }
       if (globalThis.__fail === m.id + ':' + a.phase) {
         throw new Error('scripted: no answer');
@@ -499,7 +499,7 @@ test('a run held at the third slip keeps its answers, and a run again '
   assert.equal(process.exitCode ?? 0, 0);
   const again = globalThis.__asks;
   assert.equal(again.filter((x) => x.endsWith(':brainstorm')).length, 0);
-  assert.equal(again.filter((x) => x.endsWith(':draft')).length, 1);
+  assert.equal(again.filter((x) => x.endsWith(':draft')).length, 3);
   assert.ok(read(f).records.some((x) => x.artifact === 'council-record'));
   process.exitCode = 0;
 });

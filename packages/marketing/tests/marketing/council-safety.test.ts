@@ -46,9 +46,10 @@ describe("the worst case of a run", () => {
       bench: 1 });
     expect(w.seats[1]!.asks).toEqual({ brainstorm: 1, draft: 3, review: 3,
       distinct: 3, bench: 1 });
-    // brainstorm 1 + draft 3x2 + review 3x3 + bench 5 = 21 units
-    expect(w.seats[0]!.usd).toBeCloseTo(0.21, 9);
-    expect(w.seats[1]!.usd).toBeCloseTo(0.21 + 3 * 0.04, 9);
+    // brainstorm 1 + draft 3x2 + review 3x3 + bench 5 = 21 units, and
+    // one repair of each phase (am-11): 1 + 2 + 3 + 5 = 11 units more
+    expect(w.seats[0]!.usd).toBeCloseTo(0.21 + 0.11, 9);
+    expect(w.seats[1]!.usd).toBeCloseTo(0.32 + 4 * 0.04, 9);
   });
   it("adds two slips at the largest ceiling, no more", () => {
     const w = councilWorstCase(input, [priced("a", 0.01),

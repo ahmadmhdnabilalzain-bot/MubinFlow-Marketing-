@@ -34,6 +34,7 @@ import { hasArabic } from "./council-arabic";
 import { assignScreens, assignStatements } from "./council-assign";
 import { slotProblems, tally } from "./council-gates";
 import { refilled } from "./council-refill";
+import { fillFacts } from "./council-facts";
 import {
   brainstormPrompt, COUNCIL_SYSTEM, coreId, draftPrompt, readBacks,
   readConcepts, readNote, reviewPrompt,
@@ -136,7 +137,7 @@ async function draft(r: CouncilRun, i: MarketingCouncilInput,
   const got = await each(r, "draft", COUNCIL_SYSTEM,
     (m) => draftPrompt(i, kept, w.notes, m.readsPacks === true,
       dealt.get(m.id) ?? [], rooms.get(m.id) ?? []),
-    (_m, a) => readConcepts(a.text));
+    (_m, a) => readConcepts(a.text, (c) => fillFacts(c, i, kept)));
   for (const { member, value } of got) {
     value.forEach((c, n) => {
       const id = `${member.id}-${n + 1}`;
