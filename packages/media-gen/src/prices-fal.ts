@@ -28,6 +28,10 @@ export const FAL_PRICES: PriceTable = {
     "alibaba/happy-wan:1080p": { micros: 200_000, unit: "second of film",
       source: `${P}alibaba/happy-wan/text-to-video`,
       note: "USD 0.20 a second at 1080p; half off to 2027-01-14, not used" },
+    "fal-ai/elevenlabs/speech-to-text/scribe-v2": { micros: 134,
+      unit: "second", source: `${P}fal-ai/elevenlabs/speech-to-text/scribe-v2`,
+      note: "USD 0.008 a minute of audio, rounded up to a second's share; "
+        + "keyterms add 30%, read 2026-12-18" },
     "google/nano-banana-3:in": { micros: 1.764, unit: "input token",
       source: `${P}google/nano-banana-3`, note: "USD 1.764 a million" },
     "google/nano-banana-3:out-text": { micros: 8.82,

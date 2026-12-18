@@ -1,0 +1,13 @@
+order demo-order-a: {
+ "ensureReferences": "ALLOWED",
+ "pictureFit": "ALLOWED"
+}
+order demo-order-b: {
+ "ensureReferences": "REFUSED: judging is held by the owner (4oj, 4ok): ensureReferences not run (order demo-order-b is not lifted; only the owner lifts the hold)",
+ "pictureFit": "REFUSED: judging is held by the owner (4oj, 4ok): picture fit not run (order demo-order-b is not lifted; only the owner lifts the hold)"
+}
+order null: {
+ "ensureReferences": "REFUSED: judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)",
+ "pictureFit": "REFUSED: judging is held by the owner (4oj, 4ok): picture fit not run (no order named; only the owner lifts the hold)"
+}
+stub ask calls (no model): 1; cost USD 0

@@ -55,6 +55,13 @@ const faults = [
     file: 'src/walkthrough/geometry.ts', test: FAST,
     from: 'return a < base * 0.95 ? base : Math.min(a, base * 1.1);',
     to: 'return base;' },
+  { rule: '4pk: a spec that copies a reference note is refused',
+    file: 'src/walkthrough/compile.ts', test: 'tests/walkthrough.notes.test.ts',
+    from: 'if (notes) refuseCopiedWalkthrough(spec, notes);',
+    to: 'void refuseCopiedWalkthrough;' },
+  { rule: '4pk: the client\'s own film is exempt',
+    file: 'src/walkthrough/notes.ts', test: 'tests/walkthrough.notes.test.ts',
+    from: 'c.own ?? []);', to: '[]);' },
   { rule: 'centre 70% safe zone',
     file: 'src/walkthrough/geometry.ts', test: FAST,
     from: 'return Math.abs(p.x - l.w / 2) <= 0.35 * l.w\n    && Math.abs('

@@ -7416,3 +7416,9 @@ The owner's words are in
   site has no walkthrough films; screenshots of the products' apps
   are allowed. Its motion and pictures come from the design itself,
   real app screenshots and Nano Banana 3.
+- **4pn** (2026-12-18) Owner: judging opens for the mubinflow.ae
+  order only. While the hold stands, a judge run passes only when
+  its job's order is in `allow` of `org/judging-hold.json`, entered
+  for the owner; every other order and a run naming none is
+  refused. Shipped with `allow` empty; the lead adds the order
+  when the owner lifts it.

@@ -1,0 +1,266 @@
+{
+ "note": "fal scribe-v2 answer for our own Arabic TTS sample, 2026-12-18",
+ "language_code": "ara",
+ "language_probability": 0.9842521548271179,
+ "words": [
+  {
+   "text": "مرحبًا",
+   "start": 0.08,
+   "end": 0.5,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 0.5,
+   "end": 0.54,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "بكم",
+   "start": 0.54,
+   "end": 0.8,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 0.8,
+   "end": 0.86,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "في",
+   "start": 0.86,
+   "end": 0.98,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 0.98,
+   "end": 1.02,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "مخبز",
+   "start": 1.02,
+   "end": 1.34,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 1.34,
+   "end": 1.38,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "الصباح.",
+   "start": 1.38,
+   "end": 1.86,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 1.86,
+   "end": 2.6,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "نخبز",
+   "start": 2.6,
+   "end": 2.96,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 2.96,
+   "end": 3.1,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "كل",
+   "start": 3.1,
+   "end": 3.28,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 3.28,
+   "end": 3.32,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "يوم",
+   "start": 3.32,
+   "end": 3.52,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 3.52,
+   "end": 3.58,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "خبزًا",
+   "start": 3.58,
+   "end": 3.94,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 3.94,
+   "end": 4,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "طازجًا",
+   "start": 4,
+   "end": 4.42,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 4.42,
+   "end": 4.48,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "في",
+   "start": 4.48,
+   "end": 4.58,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 4.58,
+   "end": 4.62,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "دبي،",
+   "start": 4.62,
+   "end": 4.9,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 4.9,
+   "end": 5.48,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "ونفتح",
+   "start": 5.48,
+   "end": 5.96,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 5.96,
+   "end": 6,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "من",
+   "start": 6,
+   "end": 6.1,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 6.1,
+   "end": 6.14,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "السابعة",
+   "start": 6.14,
+   "end": 6.6,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 6.6,
+   "end": 6.68,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "صباحًا",
+   "start": 6.68,
+   "end": 7.2,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 7.2,
+   "end": 7.28,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "حتى",
+   "start": 7.28,
+   "end": 7.52,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 7.52,
+   "end": 7.54,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "العاشرة",
+   "start": 7.54,
+   "end": 8.039,
+   "type": "word",
+   "speaker_id": null
+  },
+  {
+   "text": " ",
+   "start": 8.039,
+   "end": 8.08,
+   "type": "spacing",
+   "speaker_id": null
+  },
+  {
+   "text": "مساءً.",
+   "start": 8.08,
+   "end": 8.58,
+   "type": "word",
+   "speaker_id": null
+  }
+ ]
+}

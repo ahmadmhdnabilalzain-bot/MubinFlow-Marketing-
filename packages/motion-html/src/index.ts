@@ -27,3 +27,8 @@ export { renderWalkthrough as marketingRenderWalkthrough }
   from "./walkthrough/render";
 export { placeCues as marketingPlaceCues, mixArgs as marketingMixArgs }
   from "./walkthrough/mix";
+export {
+  refuseCopiedWalkthrough as marketingRefuseCopiedWalkthrough,
+  walkthroughText as marketingWalkthroughText,
+  type NoteCheck as MarketingNoteCheck,
+} from "./walkthrough/notes";

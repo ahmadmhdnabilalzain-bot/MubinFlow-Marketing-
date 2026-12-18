@@ -1,34 +1,14 @@
 // LEDGER 4mn: Gemini never touches Arabic. Three scans, used by
 // tools/no-gemini-arabic.test.mjs: the seats in org/runtime.json, the
-// source files, and the pack and agent text.
+// source files (every one that reaches a Gemini address goes through
+// the door, tools/lib/gemini-door.mjs, which refuses Arabic when the
+// call is made), and the pack and agent text.
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SKIP = new Set(['node_modules', '.cache', 'dist', '.git']);
 export const SECOND_SEAT = 'arabic-second';
 export const SECOND_MODEL = 'claude-opus-5-5';
-/** The only source files that may name Gemini and handle Arabic: the
- * picture, film and speech-to-text routes, which refuse Arabic (each
- * is tested in packages/media-gen/tests/no-arabic-gemini.test.ts and
- * tests/stt.test.ts), the gateway's rule, and the visibility study,
- * which measures how answer engines reply. */
-export const SOURCE_ALLOWED = [
-  'packages/media-gen/src/fal-plan.ts',
-  'packages/media-gen/src/stt-gemini.ts',
-  'packages/media-gen/src/stt-run.ts',
-  'tools/lib/gemini-role.mjs',
-  // LEDGER 4or: Gemini Flash describes videos, in English only
-  'tools/lib/motion-gemini.mjs',
-];
-export const SOURCE_ALLOWED_DIRS = ['packages/ai-visibility/'];
-
-const GEMINI_SRC = new RegExp([
-  'gemini-[a-z0-9]', 'mf-gemini-relay', 'mf-google-relay', 'geminiRelay',
-  'generativelanguage'].join('|'), 'i');
-const ARABIC_SRC = new RegExp([
-  '[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]',
-  '["\']ar["\']', '\\bar-[A-Z]{2}\\b', 'arabic'].join('|'), 'i');
-
 /** A seat of the Arabic work: named for Arabic, or for the readers. */
 const ARABIC_SEAT = /arabic|gulf-reader/i;
 const SECOND = /^arabic-second/;
@@ -57,11 +37,6 @@ export function seatProblems(runtime, gateExists = false) {
   return out;
 }
 
-/** True when a source text names Gemini and handles Arabic. */
-export function sourceBreaks(text) {
-  return GEMINI_SRC.test(text) && ARABIC_SRC.test(text);
-}
-
 export function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -73,8 +48,59 @@ export function walk(dir, out = []) {
   return out;
 }
 
-/** Source files that break the rule and are not on the list. */
-export function sourceProblems(root = '.', allowed = SOURCE_ALLOWED) {
+/** What reaches a Gemini or Google relay address: a host, or the base
+ * address or address helper. Model names do not. */
+const ENDPOINT = new RegExp(['generativelanguage', 'mf-gemini-relay',
+  'mf-google-relay', '\\bGEMINI_V1BETA\\b', '\\bGOOGLE_BASE\\b',
+  '\\bgoogleUrl\\('].join('|'));
+/** A request sent without the door: a bare fetch, or the HTTP seam. */
+const BARE = /(^|[^\w.])fetch\(|\bgatedFetch\(|\.http\(|\bgatedHttp\(/;
+const DOOR_IMPORT = /from\s+['"][^'"]*gemini-door(\.m?js)?['"]/;
+const DOOR_FILE = /(^|\/)gemini-door\.(mjs|ts)$|^tools\/lib\/no-gemini/;
+
+/** The code of a source text with its comments blanked, line by line
+ * (the line numbers stay). Comments and docs never count. */
+export function codeLines(text) {
+  const out = [];
+  let inBlock = false;
+  for (const raw of text.split('\n')) {
+    let line = '';
+    for (let i = 0; i < raw.length; i++) {
+      if (inBlock) {
+        if (raw.startsWith('*/', i)) { inBlock = false; i++; }
+      } else if (raw.startsWith('/*', i)) { inBlock = true; i++; }
+      else if (raw.startsWith('//', i) && !/:$/.test(line)) break;
+      else line += raw[i];
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+/** The lines of one source text that break the door rule: a file
+ * that reaches a Gemini address (LEDGER 4mn) must import the door and
+ * send nothing but through it. `where` names the file. */
+export function doorProblemsOf(text, where) {
+  if (DOOR_FILE.test(where)) return [];
+  const lines = codeLines(text);
+  if (!lines.some((l) => ENDPOINT.test(l))) return [];
+  const out = [];
+  if (!DOOR_IMPORT.test(lines.join('\n'))) {
+    const at = lines.findIndex((l) => ENDPOINT.test(l));
+    out.push(`${where}:${at + 1}: reaches a Gemini address without `
+      + 'the door (gemini-door)');
+  }
+  lines.forEach((l, i) => {
+    if (BARE.test(l)) out.push(`${where}:${i + 1}: sends a request in a `
+      + `file that reaches a Gemini address: use the door: ${l.trim()}`);
+  });
+  return out;
+}
+
+/** Source files that reach a Gemini address and do not go through
+ * the door, named by file and line. No list: a moved file is the same
+ * file. */
+export function doorProblems(root = '.') {
   const dirs = ['tools', 'apps/web/src'];
   for (const p of fs.readdirSync(path.join(root, 'packages'))) {
     dirs.push(path.join('packages', p, 'src'));
@@ -83,17 +109,8 @@ export function sourceProblems(root = '.', allowed = SOURCE_ALLOWED) {
     .map((f) => path.relative(root, f))
     .filter((f) => /\.(ts|tsx|mjs)$/.test(f))
     .filter((f) => !/\.test\.(mjs|ts)$/.test(f))
-    .filter((f) => !/^tools\/(lib\/)?no-gemini-arabic/.test(f))
-    .filter((f) => !allowed.includes(f)
-      && !SOURCE_ALLOWED_DIRS.some((d) => f.startsWith(d)))
-    .filter((f) => sourceBreaks(fs.readFileSync(path.join(root, f),
-      'utf8')));
-}
-
-/** The allowed files must still refuse: each one names the guard. */
-export function allowedProblems(root = '.', allowed = SOURCE_ALLOWED) {
-  return allowed.filter((f) => !/refuseArabic|isArabicCode|geminiRefusal/.test(
-    fs.readFileSync(path.join(root, f), 'utf8')));
+    .flatMap((f) => doorProblemsOf(
+      fs.readFileSync(path.join(root, f), 'utf8'), f));
 }
 
 const ARABIC_PACK = new RegExp([
@@ -183,7 +200,8 @@ export function callSiteProblems(root = '.',
   return dirs.flatMap((d) => walk(path.join(root, d)))
     .map((f) => path.relative(root, f))
     .filter((f) => /\.(ts|tsx|mjs)$/.test(f))
-    .filter((f) => !/\.test\.(mjs|ts)$/.test(f) && !allowed.includes(f))
+    .filter((f) => !/\.test\.(mjs|ts)$/.test(f) && !allowed.includes(f)
+      && !DOOR_FILE.test(f))
     .filter((f) => CALL.test(fs.readFileSync(path.join(root, f), 'utf8')));
 }
 

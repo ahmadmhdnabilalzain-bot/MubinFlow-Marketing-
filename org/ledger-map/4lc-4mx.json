@@ -1048,5 +1048,14 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: mubinflow.ae run uncapped; no walkthrough films"
+  },
+  {
+    "id": "4pn",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "only an owner-lifted order in allow passes the hold"
   }
 ]

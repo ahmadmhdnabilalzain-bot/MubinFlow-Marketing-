@@ -115,55 +115,8 @@ References it is judged beside: granola.ai, baseten.co, voiceflow.com,
 
 ## Reference sites
 
-48 references are judged beside a concept. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- granola.ai
-- baseten.co
-- voiceflow.com
-- harvey.ai
-- glean.com
-- clay.com
-- linear.app
-- decagon.ai
-- sierra.ai
-- lindy.ai
-- relevanceai.com
-- dust.tt
-- langchain.com
-- raycast.com
-- gorgias.com
-- attio.com
-- cal.com
-- nothing.tech
-- daylightcomputer.com
-- shift5.io
-- seasats.com
-- ouraring.com
-- eng.polene-paris.com
-- arcteryx.com
-- unimaticwatches.com
-- aardvarkbookclub.com
-- meritbeauty.com
-- daydream.ing
-- und-ny.com
-- deltacafes.com
-- casamalka.com
-- thunderbuns.nl
-- finedinemenu.com/en
-- alhlaw.com
-- podhurst.com
-- bicklawllp.com
-- onemedical.com
-- asktia.com
-- parsleyhealth.com
-- mavenclinic.com
-- nm.org
-- compass.com
-- agentfrank.ae
-- c2montreal.com
-- awwwards.com/sites/bbf
-- awwwards.com/sites/offfforum
-- awwwards.com/sites/susie-jay-a-journey-of-love
-- horizonx
+48 references are judged beside a concept, in 8 sectors (consumer, events,
+food-drink, hardware, health, law, property, software). Read only your job's
+sector in the [reference notes](reference-notes.md), and for video the owner
+films; every reference there is studied, never a favourite few.
 

@@ -97,6 +97,11 @@
    "unit": "second of film",
    "readAt": "2026-12-18"
   },
+  "fal/fal-ai/elevenlabs/speech-to-text/scribe-v2": {
+   "micros": 134,
+   "unit": "second",
+   "readAt": "2026-12-18"
+  },
   "fal/google/nano-banana-3:in": {
    "micros": 1.764,
    "unit": "input token",

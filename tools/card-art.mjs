@@ -8,12 +8,12 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { GEMINI_V1BETA, geminiFetch } from './lib/gemini-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 const OUT = path.join(root, 'packages/site-shaders/demo/art');
-const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/interactions';
+const RELAY = `${GEMINI_V1BETA}/interactions`;
 const TAIL = ' Editorial photograph or finished 3D render, portrait 2:3, '
   + 'no text, no letters, no logos, no people, no watermark.';
 export const SUBJECTS = [
@@ -43,11 +43,11 @@ export const SUBJECTS = [
   + 'cool turquoise water, aerial photograph.',
 ];
 
-async function make(i, withUsage, gatedFetch, nb3Body, nb3Images) {
+async function make(i, withUsage, nb3Body, nb3Images) {
   const body = nb3Body({ prompt: SUBJECTS[i] + TAIL, refs: [],
     ratio: '2:3', tier: '1K', thinking: 'minimal' });
   const r = await withUsage({ job: 'INT-card-art', step: 'card-art',
-    role: 'media-generation' }, () => gatedFetch(RELAY, { method: 'POST',
+    role: 'media-generation' }, () => geminiFetch(RELAY, { method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`card ${i + 1}: ${r.status} `
@@ -68,7 +68,7 @@ export async function main(argv) {
   fs.mkdirSync(OUT, { recursive: true });
   const dir = path.join(process.env.MF_JOBS_ROOT, 'internal',
     'INT-card-art');
-  const { writeCap, withUsage, gatedFetch } = await import(
+  const { writeCap, withUsage } = await import(
     './lib/usage.mjs');
   writeCap(dir, 100);
   const { nb3Body } = await import(
@@ -81,7 +81,7 @@ export async function main(argv) {
     if (only !== null && i !== only) continue;
     const f = path.join(OUT, `${String(i + 1).padStart(2, '0')}.jpg`);
     if (fs.existsSync(f) && !argv.includes('--redo')) continue;
-    await make(i, withUsage, gatedFetch, nb3Body, nb3Images);
+    await make(i, withUsage, nb3Body, nb3Images);
     console.log(`card ${i + 1} written`);
   }
 }

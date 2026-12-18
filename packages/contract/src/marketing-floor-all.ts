@@ -54,7 +54,7 @@ export const MARKETING_REFERENCES: readonly MarketingReference[] =
 export const marketingReferencesOf = (kind: MarketingFloorPieceKind,
   sector?: string, raw?: unknown) => {
   const own = MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind));
-  if (sector === undefined) return own;
+  if (sector === undefined && raw === undefined) return own;
   const ids = marketingIdsFor(kind, sector, raw as never);
   return own.filter((r) => ids.includes(r.id));
 };

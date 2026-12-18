@@ -98,7 +98,7 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "gatedFetch"
+    "nb3Body"
    ]
   },
   {
@@ -109,7 +109,7 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "gatedFetch"
+    "nb3Body"
    ]
   },
   {
@@ -271,7 +271,7 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "gatedFetch"
+    "nb3Body"
    ]
   },
   {

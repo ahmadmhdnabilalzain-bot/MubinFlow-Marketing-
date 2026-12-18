@@ -9,20 +9,20 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { GEMINI_V1BETA, geminiFetch } from './lib/gemini-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
 export const OUT = path.join(root, 'packages/page-templates/art');
 export const LIST = path.join(root, 'org/template-art.json');
-const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/interactions';
+const RELAY = `${GEMINI_V1BETA}/interactions`;
 
 async function make(p, tail, io) {
   const prompt = `${p.subject.join(' ')} ${tail.join(' ')}`;
   const body = io.nb3Body({ prompt, refs: [],
     ratio: '4:3', tier: '1K', thinking: 'minimal' });
   const r = await io.withUsage({ job: 'INT-template-art',
-    step: 'template-art', role: 'media-generation' }, () => io.gatedFetch(
+    step: 'template-art', role: 'media-generation' }, () => geminiFetch(
     RELAY, { method: 'POST', headers: { 'content-type':
       'application/json' }, body: JSON.stringify(body) }));
   if (!r.ok) throw new Error(`art ${p.id}: ${r.status} `
@@ -49,8 +49,7 @@ export async function main(argv) {
     '../packages/media-gen/src/google-current-image.ts');
   const { nb3Images } = await import(
     '../packages/media-gen/src/google-current-out.ts');
-  const io = { nb3Body, nb3Images, withUsage: u.withUsage,
-    gatedFetch: u.gatedFetch };
+  const io = { nb3Body, nb3Images, withUsage: u.withUsage };
   const list = JSON.parse(fs.readFileSync(LIST, 'utf8'));
   const only = argv.includes('--id') ? argv[argv.indexOf('--id') + 1]
     : null;

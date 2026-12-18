@@ -1,0 +1,79 @@
+fault: 3-door-passes-arabic-letters in tools/lib/gemini-door.mjs
+command: node --test tools/no-gemini-arabic.test.mjs
+planted run exit 1 (must be non-zero)
+fuses before any request leaves (planted)
+ok 11 - geminiFetch refuses before any request leaves (planted)
+  ---
+  duration_ms: 0.231371
+  type: 'test'
+  ...
+# Subtest: no pack or agent says Gemini reads Arabic
+ok 12 - no pack or agent says Gemini reads Arabic
+  ---
+  duration_ms: 78.391591
+  type: 'test'
+  ...
+# Subtest: a pack line that gives Arabic to Gemini fails (planted)
+ok 13 - a pack line that gives Arabic to Gemini fails (planted)
+  ---
+  duration_ms: 0.308034
+  type: 'test'
+  ...
+# Subtest: every Google call site is a picture, film or speech route
+ok 14 - every Google call site is a picture, film or speech route
+  ---
+  duration_ms: 37.574454
+  type: 'test'
+  ...
+# Subtest: a new Gemini call site fails until it is listed (planted)
+ok 15 - a new Gemini call site fails until it is listed (planted)
+  ---
+  duration_ms: 0.453177
+  type: 'test'
+  ...
+# Subtest: no seat runs Gemini, whoever asks (4na, 4nb)
+ok 16 - no seat runs Gemini, whoever asks (4na, 4nb)
+  ---
+  duration_ms: 0.376435
+  type: 'test'
+  ...
+# Subtest: no pack tells a role to call Gemini for text (4na)
+ok 17 - no pack tells a role to call Gemini for text (4na)
+  ---
+  duration_ms: 115.661727
+  type: 'test'
+  ...
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 18 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.190735
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 17
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 518.349799
+
+--- restored run exit 0 (must be 0)
+
+# Subtest: a pack line that tells a role to call Gemini fails (planted)
+ok 18 - a pack line that tells a role to call Gemini fails (planted)
+  ---
+  duration_ms: 0.192169
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 532.959976
+

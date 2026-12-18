@@ -13,7 +13,7 @@ import path from 'node:path';
 import { runtimeProblems } from './lib/claude-only.mjs';
 import { geminiRefusal } from './lib/gemini-role.mjs';
 import {
-  callSiteProblems, GOOGLE_ROUTES, sourceProblems,
+  callSiteProblems, doorProblems, GOOGLE_ROUTES,
 } from './lib/no-gemini-arabic.mjs';
 import { gatedFetch, UsageRefusal, withUsage, writeCap } from
   './lib/usage.mjs';
@@ -43,7 +43,7 @@ test('a model that is not Claude fails, in any seat (planted)', () => {
 
 test('no source calls a Gemini text route outside the allowed list', () => {
   assert.deepEqual(callSiteProblems(), []);
-  assert.deepEqual(sourceProblems(), []);
+  assert.deepEqual(doorProblems(), []);
   for (const f of GOOGLE_ROUTES) {
     assert.doesNotMatch(f, /council|floor|review|judge|viewer-av|ig-study/,
       `${f} is a seat, not a route`);
