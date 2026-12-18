@@ -921,5 +921,29 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4pj",
+  "grade": "missing",
+  "unit": "w-intake-stages",
+  "plan": "question sets per service; gates; guardrails; live chats",
+  "files": [
+   "org/intake",
+   "packages/contract/src/marketing-intake-chat.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pk",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "overlap check against reference notes; wired into specs",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "packages/contract/src"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

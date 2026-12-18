@@ -7386,3 +7386,21 @@ The owner's words are in
   and references are gathered then), and the order is never refused
   for being outside our list. The sector list is open, not fixed
   at 22.
+- **4pj** (2026-12-18) Owner: the order conversation of each service
+  asks set questions in stages. Website: business and conversion
+  goal; brand vibe and taste (two or three sites they love become
+  the order's client benchmarks); scope and tools to connect;
+  technical and launch logistics; local details (trade licence, TRN,
+  sector permit numbers shown as given, never a compliance claim).
+  Guardrails: three style directions when they name no sites; an
+  assets-missing flag that leads to placeholder copy and Nano Banana
+  3 pictures; and a deliverable list the client must answer
+  "Confirmed" before building starts. Every other service follows
+  the same pattern. Unit w-intake-stages.
+- **4pk** (2026-12-18) Owner: Google's video reports are references
+  for how our agents think about motion, never templates. A maker
+  never copies a reference's timeline, captions or wording into a
+  client's piece; each client is treated on its own. A check refuses
+  a video spec, script or prompt that repeats a reference note's
+  wording beyond a small overlap. Units w-motion-notes (the check),
+  w-ui-motion and w-gen-models (wired where specs are accepted).
