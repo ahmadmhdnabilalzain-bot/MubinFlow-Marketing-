@@ -1,0 +1,108 @@
+{
+ "slug": "cross-stitch",
+ "rounds": [
+  {
+   "effect": "cross-stitch",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "cross-stitch",
+    "url": "https://horizonx.so/textures/cross-stitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2046828,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 3.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "motion",
+     "ours": 1,
+     "floor": 2
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.25,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glyph-mosaic of a flower arrangement with a pleasant peach, pink and",
+     "sage palette. The dense character grid breaks into streaky vertical",
+     "banding and muddy blocks, so the flowers read poorly, the composition",
+     "is cropped and top-heavy, and the two stills look identical, so no",
+     "motion is visible."
+    ],
+    "rival": [
+     "A monochrome glyph or halftone portrait with good tonal range: the",
+     "face, eyes and jaw read clearly and the frame is centred and balanced.",
+     "Faint horizontal scan banding shows in the background, and between the",
+     "stills only a slight shift in the glyph texture is visible, which is",
+     "barely any motion."
+    ],
+    "verdict": [
+     "B is better: its character-grid render keeps a legible, well-modelled",
+     "subject, while A dissolves into banded noise, and neither piece shows",
+     "meaningful motion over the two seconds."
+    ]
+   },
+   "at": "2026-12-18T01:38:25.158Z",
+   "source": "tulips",
+   "oursSha": [
+    "ad32b00174bc822d5b7a56d72a17bd7eedb81c6c44c001f4068783f2151d17c9",
+    "ad32b00174bc822d5b7a56d72a17bd7eedb81c6c44c001f4068783f2151d17c9"
+   ],
+   "theirsSha": [
+    "fe9211cfb810d1b0b70f9b7f2467bf30489a0dc399181af339104cd546806346",
+    "56b0f5979b0f1591627e2e836a121873ac4bd67fa1826f93b189f59b5861beb9"
+   ],
+   "family": null
+  }
+ ]
+}

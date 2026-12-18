@@ -1,0 +1,102 @@
+{
+ "slug": "newsprint-type",
+ "rounds": [
+  {
+   "effect": "newsprint-type",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "newsprint-type",
+    "url": "https://horizonx.so/textures/newsprint-type"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1700572,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 3.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "motion",
+     "ours": 1,
+     "floor": 4
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.75,
+     "floor": 5.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A coarse halftone portrait sits inside a wall of repeated 'THE DAILY",
+     "NEWS' type, a neat newsprint idea in ink on newsprint tones. The",
+     "figure is hard to read against the busy text field, the dots are",
+     "blocky, and the two stills are identical, so no motion is visible."
+    ],
+    "rival": [
+     "A fine-line dithered eagle head on warm cream has real graphic",
+     "presence, and the second still leaves generous negative space around",
+     "the beak. The first still shows half the frame as a flat grey void,",
+     "which looks like a broken load or crop, and the dither edges are noisy",
+     "and ragged."
+    ],
+    "verdict": [
+     "A is better: its line render is more refined and it visibly moves,",
+     "while B is static and its subject gets lost in the text texture,",
+     "though A's grey void in the first still holds it back from good."
+    ]
+   },
+   "at": "2026-12-18T01:38:39.461Z",
+   "source": "portrait",
+   "oursSha": [
+    "eb95272c3ed10670f209ade2085ca626e40bcc21519da32c24ec7ceb719ecacb",
+    "eb95272c3ed10670f209ade2085ca626e40bcc21519da32c24ec7ceb719ecacb"
+   ],
+   "theirsSha": [
+    "4ee75df3a9b03b7117fbe9ff09b0016b45f6cff15be7e8dcf2ca4b4ec7858f67",
+    "bd6653653ecdc80ea84bf2f9902bbc3364eac6a321a9497747bf63135c54ff04"
+   ],
+   "family": null
+  }
+ ]
+}

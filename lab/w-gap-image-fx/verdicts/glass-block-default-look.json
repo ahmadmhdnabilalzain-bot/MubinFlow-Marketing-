@@ -1,0 +1,86 @@
+{
+ "slug": "glass-block-default-look",
+ "rounds": [
+  {
+   "effect": "glass-block-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "glass-block-default-look",
+    "url": "https://horizonx.so/textures/glass-block-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2054708,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 2,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A strong monochrome chiaroscuro portrait with a good off-centre",
+     "placement, and the grid overlay gives it texture without crushing the",
+     "face, though fine moiré shows in the dark areas. The two stills are",
+     "identical, so no motion shows."
+    ],
+    "rival": [
+     "A coarse, soft grid mosaic: the cells blur the face and make the grey",
+     "flat and muddy. The later still shows motion, but it is a hard",
+     "vertical wipe to a flat grey field that cuts the portrait in half and",
+     "reads as a crude transition."
+    ],
+    "verdict": [
+     "A is better: its lighting, tonal depth and composition are far",
+     "stronger, while B is low-resolution and its only visible motion is a",
+     "blunt wipe to empty grey."
+    ]
+   },
+   "at": "2026-12-18T01:39:17.675Z",
+   "source": "portrait",
+   "oursSha": [
+    "5909c808bab964a09c4b3d17932f667c6832960c0730048277e54fa6d0608c3c",
+    "5909c808bab964a09c4b3d17932f667c6832960c0730048277e54fa6d0608c3c"
+   ],
+   "theirsSha": [
+    "26085fd1a7ca9224a4a388e2c5e97c1d2325ef09b2dde76a3e6b2e2242cff735",
+    "c64421d0670cc4822a5c58b918c92223b63582aff9be8af15f92b48f725ce3d8"
+   ],
+   "family": null
+  }
+ ]
+}

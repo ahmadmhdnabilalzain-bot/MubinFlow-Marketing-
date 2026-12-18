@@ -1,0 +1,107 @@
+{
+ "slug": "prismatic-veil",
+ "rounds": [
+  {
+   "effect": "prismatic-veil",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "prismatic-veil",
+    "url": "https://horizonx.so/textures/prismatic-veil"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2025422,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 7,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A saturated rainbow plasma sits over a monochrome portrait. It is loud",
+     "and muddy, and the hues clash with the face instead of building a",
+     "palette. The pixel mosaic looks coarse and blocky, and the overlay",
+     "flattens the subject's depth. Between the stills the field shifts",
+     "noticeably, so there is real fluid motion, but it is generic."
+    ],
+    "rival": [
+     "The portrait is built from soft iridescent particles on a dark ground.",
+     "The streaks read like light prisms, and the face keeps its sculpted",
+     "form and depth with good restraint. The two stills are almost",
+     "identical, so little or no visible motion comes through in this",
+     "window."
+    ],
+    "verdict": [
+     "B is better: its particle portrait is more refined, more cohesive in",
+     "colour and more original, even though A shows more movement."
+    ]
+   },
+   "at": "2026-12-18T01:38:50.020Z",
+   "source": "softportrait",
+   "oursSha": [
+    "b470a25587beed13c8132b594e1e366ecdbc928ddb5712acd7b279371832f0fd",
+    "ad495bb5480b1fbcbcd900a0cf50e0671323f7ce39004d0859441e3765bb7326"
+   ],
+   "theirsSha": [
+    "9f3fdd456490d7f341e8cbc322440e5c6aad0318510384433c28032dca0c36bd",
+    "e1b5828f6ab844a8938f4af7d8bd823b6e32b64c1c1d07c70f3f537e6d15bc84"
+   ],
+   "family": null
+  }
+ ]
+}

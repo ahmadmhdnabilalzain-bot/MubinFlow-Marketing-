@@ -1,0 +1,97 @@
+{
+ "slug": "fluted-glass",
+ "rounds": [
+  {
+   "effect": "fluted-glass",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "fluted-glass",
+    "url": "https://horizonx.so/textures/fluted-glass"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2054628,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean cyan and black duotone with a strong off-centre portrait and",
+     "good negative space. The subject's edges are stair-stepped and",
+     "pixelated, though, and the thin vertical rules feel like an overlay",
+     "rather than part of the image. The two stills are identical, so no",
+     "motion is visible."
+    ],
+    "rival": [
+     "Muted grey and skin tones with filmic grain give it a softer, more",
+     "photographic finish. The slit-strip displacement breaks up the figure",
+     "in a more organic and expressive way, though the busy strips crowd the",
+     "face. The stills are identical, so no motion is visible here either."
+    ],
+    "verdict": [
+     "B edges ahead: its displaced strips and grainy finish feel more",
+     "crafted and less common than A's pixelated duotone. A has the stronger",
+     "composition, and neither shows visible motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T01:39:16.934Z",
+   "source": "softportrait",
+   "oursSha": [
+    "ae6b5b1fb5ecde93007e58337acd45c33b43164dd0ab99dc3a83d5be92d7f1be",
+    "ae6b5b1fb5ecde93007e58337acd45c33b43164dd0ab99dc3a83d5be92d7f1be"
+   ],
+   "theirsSha": [
+    "353130e3e719c20e79566d132148f74853eaf29afcdcd9f204941caf66ba9320",
+    "8c0ece43c6142cd0c735df7df546b966cb4bf17921f025b6b2c0fb1b5b667679"
+   ],
+   "family": null
+  }
+ ]
+}

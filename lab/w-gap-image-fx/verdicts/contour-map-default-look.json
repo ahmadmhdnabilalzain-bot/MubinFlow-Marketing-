@@ -1,0 +1,81 @@
+{
+ "slug": "contour-map-default-look",
+ "rounds": [
+  {
+   "effect": "contour-map-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "contour-map-default-look",
+    "url": "https://horizonx.so/textures/contour-map-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1643548,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 4.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A near-black, grey and red palette gives a moody 3D contour landscape",
+     "with a clear horizon and depth, plus glowing ribbons in the sky. The",
+     "render has moiré and aliasing near the horizon, the red squares look",
+     "scattered at random like debug markers, and the two stills are",
+     "identical, so no motion is visible."
+    ],
+    "rival": [
+     "The flat topographic field is crowded with white glow blocks, red",
+     "specks and mirrored, unreadable number labels, with no focal point and",
+     "little depth. It reads as a common data-map look, and the two stills",
+     "are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "A is better because its perspective terrain and clear horizon give it",
+     "depth and a composition, while B is a flat, cluttered map with",
+     "mirrored labels; neither showed any motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T01:40:34.724Z",
+   "source": "dunes",
+   "oursSha": [
+    "00a0e16922ec3824c1efcc82fea0ee64702f4afdbe9b27ab9292a8bd3b7a73b4",
+    "00a0e16922ec3824c1efcc82fea0ee64702f4afdbe9b27ab9292a8bd3b7a73b4"
+   ],
+   "theirsSha": [
+    "6dc29620911501c84edf268e476bf9d4b5d2eb6e830bcb98e7ef95adb3ce45a3",
+    "0d91e257147ded13150043d15aeef98be523ec5281bfac7272e276f11633e8ad"
+   ],
+   "family": null
+  }
+ ]
+}

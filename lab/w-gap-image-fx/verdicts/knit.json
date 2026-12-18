@@ -1,0 +1,102 @@
+{
+ "slug": "knit",
+ "rounds": [
+  {
+   "effect": "knit",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "knit",
+    "url": "https://horizonx.so/textures/knit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2125228,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The full-bleed composition places the offset silhouette well, and the",
+     "cool grey-blue palette is calm. However, the figure is a soft blur",
+     "under a flat, regular stitch tile, so the render has little depth or",
+     "detail, and the stills show no visible motion."
+    ],
+    "rival": [
+     "The saturated red knit displacement makes a bold, readable portrait,",
+     "but it sits letterboxed in a tall frame with heavy black bars. The",
+     "face is muddied by displacement noise and crushed blacks, and the two",
+     "stills look identical, so no motion is visible."
+    ],
+    "verdict": [
+     "Both pieces are close and neither shows any motion; A edges ahead",
+     "because its striking red image is more distinctive and better crafted,",
+     "even though its letterboxed layout is weaker than B's full-frame",
+     "composition."
+    ]
+   },
+   "at": "2026-12-18T01:40:22.957Z",
+   "source": "softportrait",
+   "oursSha": [
+    "482ad43618684d5e7933296763baaee5290cbaa90fe1e5a5e35f7b20f9da5f43",
+    "482ad43618684d5e7933296763baaee5290cbaa90fe1e5a5e35f7b20f9da5f43"
+   ],
+   "theirsSha": [
+    "84d04367a3e6086c706d638971180d24e72b225b614695adb1cd34ef4ed29e94",
+    "7269d424404127a8f393d64c57fda0a6462fa30d4590e87ea3ddde6828253f3c"
+   ],
+   "family": null
+  }
+ ]
+}

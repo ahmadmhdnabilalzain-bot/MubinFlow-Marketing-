@@ -1,0 +1,98 @@
+{
+ "slug": "stained-glass",
+ "rounds": [
+  {
+   "effect": "stained-glass",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "stained-glass",
+    "url": "https://horizonx.so/textures/stained-glass"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2019084,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The muted grey field with a red, pink and olive cluster reads like a",
+     "stained-glass flower, which is more interesting as an idea. The render",
+     "is weaker: the cells carry heavy noise and dithering, and there are",
+     "black slivers and jagged gaps between them. The two stills are",
+     "identical, so no motion shows."
+    ],
+    "rival": [
+     "The warm red-to-amber palette holds together well, and the diagonal",
+     "split gives the frame a clear direction. The cells are cleanly",
+     "finished, with subtle leaf textures and crisp gold seams. The two",
+     "stills are identical, so no motion shows, and a coloured Voronoi",
+     "mosaic is a common effect."
+    ],
+    "verdict": [
+     "A is the better piece: its palette is more coherent and its finish is",
+     "cleaner, while B's slightly more original image-sampled idea is",
+     "undercut by a grainy, uneven render, and neither shows any motion."
+    ]
+   },
+   "at": "2026-12-18T01:40:21.417Z",
+   "source": "tulips",
+   "oursSha": [
+    "07d94756a4c10d54d02e1b3155c5ca89ae1e95c317299d3a1042e3b21e39c8f3",
+    "07d94756a4c10d54d02e1b3155c5ca89ae1e95c317299d3a1042e3b21e39c8f3"
+   ],
+   "theirsSha": [
+    "d6fad5cadb5a5d9e7d28fec6aa64b92ee0223720c53e664d492c15727df001c8",
+    "58e548398c5dc3acd855b2c86b07f750771265d44b995b9573b69df67891b08d"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.20831080000000002
+```json
+{"A": {"colour": 6, "layout": 6, "imagery": 6, "motion": 1, "originality": 4, "reason": "A rainbow neon-contour body glowing on black. The glow and the chromatic halo are fairly clean, but the busy marbling turns muddy in the torso and the 'aura figure' idea is a familiar one. The two stills are identical, so no motion shows over the two seconds."}, "B": {"colour": 5, "layout": 6, "imagery": 6, "motion": 5, "originality": 4, "reason": "A well-lit portrait behind vertical neon wavy stripes that visibly ripple between stills. The motion is real but simple. The flat stripes cover the face, and the saturated rainbow hues clash rather than combine. It reads as a standard displacement-overlay effect."}, "verdict": "B is the better piece because it actually moves and keeps a clear photographic subject, while A shows no motion and adds little beyond a common psychedelic glow, though neither rises above ordinary."}
+```

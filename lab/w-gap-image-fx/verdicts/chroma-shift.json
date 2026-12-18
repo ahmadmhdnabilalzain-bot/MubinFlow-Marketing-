@@ -1,0 +1,88 @@
+{
+ "slug": "chroma-shift",
+ "rounds": [
+  {
+   "effect": "chroma-shift",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "chroma-shift",
+    "url": "https://horizonx.so/textures/chroma-shift"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20571879999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The cool grey ground, black knit and cyan-red-yellow edge offsets make",
+     "a cleaner, more graphic palette. The three-quarter turn and",
+     "over-shoulder gaze give the frame direction and negative space, and",
+     "the face stays readable. The two stills are identical here too, and an",
+     "RGB-split glitch with scanlines is a well-worn effect."
+    ],
+    "rival": [
+     "A moody dark portrait whose warm skin and RGB fringing sit well",
+     "against the black. The split is spread evenly over the face and smears",
+     "the eyes and mouth, the frame cuts off at the shoulders with no clear",
+     "focal pull, and the two stills are identical, so no motion shows."
+    ],
+    "verdict": [
+     "B is better: its palette is cleaner, its pose and composition are more",
+     "deliberate, and its edge glitch frames the subject instead of blurring",
+     "the face. Neither piece shows any motion across its stills, and both",
+     "rely on a common chromatic-aberration effect."
+    ]
+   },
+   "at": "2026-12-18T01:39:42.343Z",
+   "source": "softportrait",
+   "oursSha": [
+    "698746f341395405ea842842dcf525694abae9356bb9be61ae75f06f55153d52",
+    "62eb9932b4bffb8ba2d11b7cae9531d391edf489ef0e382fbb160293bf4ed614"
+   ],
+   "theirsSha": [
+    "74c9e3f2494a8b7d0229c9f763e4d13755cbe35b701179287667999c5bef0b19",
+    "e90fbac5cf7eda655c16ff25ea9f7abfc809ca55278e71ad06e21ca2c4267c3f"
+   ],
+   "family": null
+  }
+ ]
+}

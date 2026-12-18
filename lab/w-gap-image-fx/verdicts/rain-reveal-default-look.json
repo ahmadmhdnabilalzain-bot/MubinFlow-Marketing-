@@ -1,0 +1,80 @@
+{
+ "slug": "rain-reveal-default-look",
+ "rounds": [
+  {
+   "effect": "rain-reveal-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "rain-reveal-default-look",
+    "url": "https://horizonx.so/textures/rain-reveal-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1951484,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 2,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 2,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A restrained cream, slate-blue and ink palette carries a centred",
+     "stippled portrait with dripping vertical streaks that has clear",
+     "presence; the dissolve between stills is purposeful but looks stepped,",
+     "and the pixel noise is coarse rather than finished."
+    ],
+    "rival": [
+     "A near-black field with faint grey speckle is too underexposed to",
+     "read: a vague palm or leaf form shows only as noise, the frame has no",
+     "clear focal point, and the two stills are almost identical, so there",
+     "is little or no visible motion."
+    ],
+    "verdict": [
+     "B is clearly better: it has a readable subject, a deliberate palette",
+     "and visible purposeful motion, while A barely reads as an image and",
+     "hardly moves."
+    ]
+   },
+   "at": "2026-12-18T01:40:58.303Z",
+   "source": "softportrait",
+   "oursSha": [
+    "b3313d3b912a0108eb762aa6f8395c935119fcd55fa3e7e1e32e3722a1b8d661",
+    "faca16f008699f994043e79b6f125d859b0342bcf04195f2e479ad6b5617a08d"
+   ],
+   "theirsSha": [
+    "251fc4d0d11a3aae1e3003488fd85ea6826fdd593918909af8dc5f4700ed88cc",
+    "87d202f0be69dbb7d2be2917b7e554a70c568adda9a35307186159d87342b193"
+   ],
+   "family": null
+  }
+ ]
+}

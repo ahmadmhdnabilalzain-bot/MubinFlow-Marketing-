@@ -1,0 +1,94 @@
+{
+ "slug": "pixel-sort",
+ "rounds": [
+  {
+   "effect": "pixel-sort",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "pixel-sort",
+    "url": "https://horizonx.so/textures/pixel-sort"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2086862,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 2,
+     "floor": 4
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The teal and burnt-orange grade is strong and cohesive, and the",
+     "low-angle skater over the diagonal ramp makes a well-balanced frame.",
+     "However, both stills are identical, so no motion shows over the two",
+     "seconds. The pixel-sort streaks in the sky look like smeared artefacts",
+     "as much as a deliberate effect."
+    ],
+    "rival": [
+     "The storm-grey and fire-orange palette is coherent. But the first",
+     "still has a flat grey block covering about 60% of the frame, which",
+     "reads as a broken or unloaded reveal rather than a designed wipe. Once",
+     "revealed, the house is placed well, but the heavy smearing breaks up",
+     "the roof and smoke, and the only motion is one hard wipe with no",
+     "easing."
+    ],
+    "verdict": [
+     "A is better: its colour, composition and finish are more polished. B's",
+     "motion comes from an abrupt grey-block reveal that looks like a",
+     "loading fault, while A shows no visible motion at all."
+    ]
+   },
+   "at": "2026-12-18T01:39:51.814Z",
+   "source": "skater",
+   "oursSha": [
+    "aad01c31ccdcc28086c811321f35c6f61b312d5e3a7ca627c5d18e71cd4e41d9",
+    "aad01c31ccdcc28086c811321f35c6f61b312d5e3a7ca627c5d18e71cd4e41d9"
+   ],
+   "theirsSha": [
+    "e7ae77908f89d37dae7a47e574ad7367e2a981920449ce6aad27c9721d819175",
+    "5ac1a338fb39872f11b3a55c0aa3ab1445a18e964d4c5d463f5edebd4ccb7111"
+   ],
+   "family": null
+  }
+ ]
+}

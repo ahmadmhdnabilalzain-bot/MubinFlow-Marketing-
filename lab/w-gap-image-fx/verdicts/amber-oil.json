@@ -11,18 +11,18 @@
     "url": "https://horizonx.so/textures/amber-oil"
    },
    "judge": "claude-opus-5-5",
-   "costUsd": 0.20388219999999999,
+   "costUsd": 0.1598948,
    "shown": [
-    "ours",
-    "rival"
+    "rival",
+    "ours"
    ],
    "ours": {
     "type": null,
     "colour": 5,
-    "layout": 5,
+    "layout": 6,
     "navigation": null,
     "imagery": 3,
-    "motion": 1,
+    "motion": 3,
     "interaction": null,
     "clarity": null,
     "speed": null,
@@ -33,16 +33,16 @@
     "colour": 8,
     "layout": 7,
     "navigation": null,
-    "imagery": 7,
-    "motion": 1,
+    "imagery": 8,
+    "motion": 3,
     "interaction": null,
     "clarity": null,
     "speed": null,
     "phone": null
    },
-   "oursOriginality": 3,
+   "oursOriginality": 4,
    "rivalOriginality": 5,
-   "oursOverall": 3.5,
+   "oursOverall": 4.25,
    "falls": [
     {
      "criterion": "colour",
@@ -51,49 +51,52 @@
     },
     {
      "criterion": "layout",
-     "ours": 5,
+     "ours": 6,
      "floor": 7
     },
     {
      "criterion": "imagery",
      "ours": 3,
-     "floor": 7
+     "floor": 8
     },
     {
      "criterion": "aesthetics",
-     "ours": 3.5,
-     "floor": 6.75
+     "ours": 4.25,
+     "floor": 7.5
     },
     {
      "criterion": "originality",
-     "ours": 3,
+     "ours": 4,
      "floor": 6
     }
    ],
    "outcome": "lose",
    "reasons": {
     "ours": [
-     "It is a generic oil-paint filter over a stock portrait, with noisy,",
-     "smeared brush marks, jagged halos around the sweater and muddy skin",
-     "tones. The two stills are identical, so no motion shows."
+     "The profile against red is a strong silhouette, but the filter is",
+     "crude: blown-out highlights on the face, blotchy smeared strokes,",
+     "jagged edges and muddy teal shadows break up the features. The stills",
+     "show almost no change, so the motion reads as static."
     ],
     "rival": [
-     "The saturated red field against black clothing and a warm rim light",
-     "makes a strong, controlled palette. The off-centre profile leaves good",
-     "negative space, and the brushwork stays clean with no banding. Both",
-     "stills are identical, so no motion shows."
+     "The warm red ground and orange rim light on the dark figure are well",
+     "controlled, and the brushwork follows the form, so the face reads with",
+     "depth and a finished painted look. The two stills are almost the same,",
+     "so I could see very little motion, and a painterly filter on a",
+     "portrait is a familiar idea."
     ],
     "verdict": [
-     "B is clearly better: it has a deliberate palette, clean painterly",
-     "rendering and a confident composition, while A reads as a crude",
-     "default filter with artifacts. Neither shows any visible motion."
+     "A is clearly better: it has the same red-and-dark palette but far",
+     "better finish, with lighting that models the face and brushwork that",
+     "follows the form, while B's harsh filter breaks up the face and",
+     "neither shows much motion in two seconds."
     ]
    },
-   "at": "2026-12-18T01:27:52.005Z",
-   "source": "portrait",
+   "at": "2026-12-18T01:40:22.234Z",
+   "source": "redwall",
    "oursSha": [
-    "22e607341a8bdbae249b3f1e7a5a26aceb3d800eb0244b298f212bab215cd786",
-    "22e607341a8bdbae249b3f1e7a5a26aceb3d800eb0244b298f212bab215cd786"
+    "8ff67a7a42c4bc511feec99c95bce73b2f81e29dd4bd6ac1ff8865c4d4e87d26",
+    "8ff67a7a42c4bc511feec99c95bce73b2f81e29dd4bd6ac1ff8865c4d4e87d26"
    ],
    "theirsSha": [
     "11380846f14e10bd65c2df5b722d0afb4892c82342953877295a37632fc93f5e",

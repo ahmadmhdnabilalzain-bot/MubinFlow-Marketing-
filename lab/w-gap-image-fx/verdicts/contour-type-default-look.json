@@ -1,0 +1,91 @@
+{
+ "slug": "contour-type-default-look",
+ "rounds": [
+  {
+   "effect": "contour-type-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "contour-type-default-look",
+    "url": "https://horizonx.so/textures/contour-type-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19980040000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 3,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 5
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The ASCII-rendered classical bust reads clearly, with good tonal",
+     "shading in the hair and beard. The palette is only off-white on",
+     "near-black, and the two stills look identical, so no motion is",
+     "visible. ASCII portraits are a common trend."
+    ],
+    "rival": [
+     "The oversized, cropped 'a' drawn in offset contour lines over a fine",
+     "grid makes a confident, tense crop. The grey-on-black is so low in",
+     "contrast that the lines and grid nearly disappear, and the stills show",
+     "no visible movement."
+    ],
+    "verdict": [
+     "A is slightly better, because its render has more tonal depth and a",
+     "clear subject, while B's low-contrast contours barely read; neither",
+     "shows any visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:40:35.711Z",
+   "source": "bust",
+   "oursSha": [
+    "a649864d000d87b11e147b854ca558acdbfe5409198750885a70b13ab09ecd12",
+    "a649864d000d87b11e147b854ca558acdbfe5409198750885a70b13ab09ecd12"
+   ],
+   "theirsSha": [
+    "005352df0734459aa99477f197ce11bfa688559d63ac338c06f017134fe16fb8",
+    "489699fcfecf28a5704450561fb8e2eb5f37a528087c69e7e79852cd4da12849"
+   ],
+   "family": null
+  }
+ ]
+}

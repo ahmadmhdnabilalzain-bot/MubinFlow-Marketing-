@@ -1,0 +1,96 @@
+{
+ "slug": "mezzotint",
+ "rounds": [
+  {
+   "effect": "mezzotint",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "mezzotint",
+    "url": "https://horizonx.so/textures/mezzotint"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2068748,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The warm cream-and-umber duotone has character, and the classical bust",
+     "breaking into particles is the more conceptual idea. The coarse dither",
+     "leaves the face blotchy and hard to read, the composition is cramped,",
+     "and the stills show no visible motion."
+    ],
+    "rival": [
+     "A fine stochastic dither over a tight, well-cropped close-up of a face",
+     "gives soft tonal range and a convincing skin finish. The grey-olive",
+     "palette is flat and muddy, and the two stills are identical, so no",
+     "motion shows."
+    ],
+    "verdict": [
+     "A is the better piece because its finer render and clearer subject",
+     "outweigh B's stronger palette and concept. Neither showed any motion",
+     "across the stills."
+    ]
+   },
+   "at": "2026-12-18T01:38:22.570Z",
+   "source": "bust",
+   "oursSha": [
+    "cfef6eaed4d995a498d00da752f6ef4bca8565be6606e2ec693af39f284e3de1",
+    "cfef6eaed4d995a498d00da752f6ef4bca8565be6606e2ec693af39f284e3de1"
+   ],
+   "theirsSha": [
+    "510778a0af9f035e89b4b0faa2d6269fb39b234ee0951562ee429db52579c99d",
+    "743a27455020979b0e1c57c0101aa99cc0d686713c794244c030a8552f845752"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.20815080000000002
+```json
+{"A": {"colour": 5, "layout": 6, "imagery": 4, "motion": 3, "originality": 5, "reason": "A perfume bottle on silk in pink, teal and navy under a heavy pixel-grid filter. The palette is loud and the grid hides the render: the bottle's edges are jagged, the cap reads as a flat black block, and almost nothing moves between the stills except a faint shift in tint and haze."},
+ "B": {"colour": 7, "layout": 7, "imagery": 6, "motion": 3, "originality": 6, "reason": "A restrained cream and dark-brown halftone with the feel of a risograph print. The bold crop of an abstract form leaves strong negative space and the dot texture looks deliberate. Motion is barely there, just a slight shift in tone, so it reads as a still print more than a live effect."},
+ "verdict": "B is better: its two-tone halftone is controlled and its composition is confident, while A's grid filter muddies a weak, jagged render in a garish palette. Neither has meaningful motion."}
+```
