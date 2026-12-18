@@ -43,17 +43,18 @@
       "start": 0,
       "end": 1.63,
       "what": [
-        "Automated robotic arms assembling electronics on conveyor line,",
-        "slow push-in shot; text displays sequentially"
+        "Camera tracks slowly forward down an automated factory conveyor",
+        "corridor lined with dual rows of articulated robotic arms moving",
+        "in rhythm."
       ],
       "direction": [
-        "Forward camera movement, mechanical articulating motions"
+        "forward"
       ],
       "speed": [
-        "Moderate"
+        "slow"
       ],
       "easing": [
-        "Ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
@@ -61,54 +62,55 @@
       "start": 1.63,
       "end": 2.97,
       "what": [
-        "Extreme close-up macro tracking across circuit board under",
-        "automated manufacturing head; text overlay appears"
+        "Camera tracks inward toward a circuit board resting on a surface",
+        "while pick-and-place robotic nozzles descend vertically from",
+        "above."
       ],
       "direction": [
-        "Forward tracking and downward component placement"
+        "forward and down"
       ],
       "speed": [
-        "Moderate"
+        "medium"
       ],
       "easing": [
-        "Linear"
+        "soft start and stop"
       ],
       "smooth": true
     },
     {
       "start": 2.97,
-      "end": 4.67,
+      "end": 4.6,
       "what": [
-        "Pedestrians and corporate business personnel walking outside",
-        "contemporary office building; pedestrian walks past camera",
-        "obstructing view"
+        "Camera tracks sideways left along an urban glass office exterior",
+        "as crowds of businesspeople in tailored suits descend concrete",
+        "stairs."
       ],
       "direction": [
-        "Leftward and rightward lateral human walking motion"
+        "leftward"
       ],
       "speed": [
-        "Moderate"
+        "medium"
       ],
       "easing": [
-        "Linear"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 4.67,
+      "start": 4.6,
       "end": 7.13,
       "what": [
-        "Curved green abstract graphic background wipe; centered text",
-        "animates with yellow underscore highlight"
+        "A deep forest green graphic canvas wipes in from the left behind",
+        "passing pedestrians, displaying clean white kinetic text."
       ],
       "direction": [
-        "Horizontal flow from left to right, static text entry"
+        "left to right wipe"
       ],
       "speed": [
-        "Moderate"
+        "fast"
       ],
       "easing": [
-        "Ease-out"
+        "ease-out"
       ],
       "smooth": true
     },
@@ -116,18 +118,18 @@
       "start": 7.13,
       "end": 7.9,
       "what": [
-        "Split screen featuring dual robotic arms handling battery module",
-        "on left, two data center technicians analyzing glowing",
-        "holographic UI charts on right"
+        "Split-screen presentation with automated battery manufacturing",
+        "on the left and two engineers consulting a laptop with glowing",
+        "holographic UI on the right."
       ],
       "direction": [
-        "Vertical mechanical movement, glowing UI float"
+        "static framed"
       ],
       "speed": [
-        "Moderate"
+        "medium"
       ],
       "easing": [
-        "Ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
@@ -135,17 +137,18 @@
       "start": 7.9,
       "end": 10.77,
       "what": [
-        "Software UI screen displaying database prompt input, spinner",
-        "loader activating, and delivery time tabular metrics populating"
+        "Screen capture UI showing dynamic typing into an AI database",
+        "prompt field, followed by a loading spinner and rendered tabular",
+        "query data."
       ],
       "direction": [
-        "Cursor text input downward, linear spinner rotation"
+        "upward scroll and cursor movement"
       ],
       "speed": [
-        "Fast"
+        "medium"
       ],
       "easing": [
-        "Linear"
+        "linear"
       ],
       "smooth": true
     },
@@ -153,55 +156,55 @@
       "start": 10.77,
       "end": 14.73,
       "what": [
-        "Dark teal background with swirling orange and white",
-        "micro-particles condensing into a circular vortex, transitioning",
-        "to white background with green wave"
+        "Stylized particles drift across a deep teal void, coalescing and",
+        "undulating around bold central typography, followed by a white",
+        "curved shape expanding from the left."
       ],
       "direction": [
-        "Curvilinear clockwise flow, rightward wipe"
+        "rightward drift then left-to-right wipe"
       ],
       "speed": [
-        "Moderate to fast"
+        "medium"
       ],
       "easing": [
-        "Ease-in-out"
+        "ease-in-out"
       ],
       "smooth": true
     },
     {
       "start": 14.73,
-      "end": 16.73,
+      "end": 16.7,
       "what": [
-        "Symmetrical perspective shot moving forward down an endless",
-        "server farm aisle with flickering blue LED server racks"
+        "Virtual camera dollys down an infinite perspective corridor of",
+        "dark server racks with pulsating vertical blue LED arrays."
       ],
       "direction": [
-        "Forward tracking through center axis"
+        "forward dolly"
       ],
       "speed": [
-        "Constant moderate"
+        "medium"
       ],
       "easing": [
-        "Linear"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 16.73,
+      "start": 16.7,
       "end": 23.93,
       "what": [
-        "Dark green branded background with contoured organic shapes;",
-        "typography transitions sequentially displaying value",
-        "propositions"
+        "Wavy organic green layers animate across the screen while text",
+        "reveals, followed by animated vector graphic slides highlighting",
+        "database capabilities."
       ],
       "direction": [
-        "Stationary framing with subtle background undulation"
+        "layered vertical undulation"
       ],
       "speed": [
-        "Moderate"
+        "medium"
       ],
       "easing": [
-        "Ease-out"
+        "ease-out"
       ],
       "smooth": true
     },
@@ -209,18 +212,18 @@
       "start": 23.93,
       "end": 25.23,
       "what": [
-        "Microchip processor macro visual with etched AI logo,",
-        "illuminated circuit traces pulsating across black motherboard",
-        "substrate"
+        "Macro camera glides over a matte black circuit substrate with",
+        "glowing electric blue PCB traces leading toward a metallic",
+        "square AI processor chip."
       ],
       "direction": [
-        "Slow tilt and camera drift"
+        "diagonal top-right to bottom-left"
       ],
       "speed": [
-        "Slow"
+        "slow"
       ],
       "easing": [
-        "Ease-in-out"
+        "soft start and stop"
       ],
       "smooth": true
     },
@@ -228,17 +231,18 @@
       "start": 25.23,
       "end": 26,
       "what": [
-        "Extreme close-up profile shot of engineer wearing clear glasses",
-        "reflecting blue glowing digital code display"
+        "Macro close-up shot panning past the profile of a professional",
+        "wearing clear modern glasses that reflect scrolling lines of",
+        "glowing monitor text."
       ],
       "direction": [
-        "Subtle camera drift, static eye gaze"
+        "pan right"
       ],
       "speed": [
-        "Slow"
+        "slow"
       ],
       "easing": [
-        "Linear"
+        "ease-out"
       ],
       "smooth": true
     },
@@ -246,394 +250,407 @@
       "start": 26,
       "end": 27.43,
       "what": [
-        "Over-the-shoulder angle of hands typing code in modern IDE",
-        "development environment on laptop computer"
+        "Over-the-shoulder perspective of software developer hands typing",
+        "code rapidly on a backlit laptop keyboard against a dark blurred",
+        "room."
       ],
       "direction": [
-        "Rapid horizontal and vertical typing movement"
+        "slight push forward"
       ],
       "speed": [
-        "Fast"
+        "slow"
       ],
       "easing": [
-        "Abrupt"
+        "linear"
       ],
       "smooth": true
     },
     {
       "start": 27.43,
-      "end": 29.47,
+      "end": 31.5,
       "what": [
-        "Motion graphic showing green database cylinder storage with",
-        "magnifying glass scanning relational, text, image, and vector",
-        "formats"
+        "Motion graphic 2D database icon zooms into an SQL code editor UI",
+        "where custom vector queries are highlighted and modified."
       ],
       "direction": [
-        "Upward icon scroll inside lens, zooming into code terminal"
+        "zoom-in center"
       ],
       "speed": [
-        "Moderate"
+        "fast then static"
       ],
       "easing": [
-        "Ease-in-out"
+        "snappy ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 29.47,
-      "end": 31.53,
-      "what": [
-        "Screen recording of APEX Code Editor highlighting SQL query",
-        "vector embedding functions"
-      ],
-      "direction": [
-        "Cursor drag selecting code lines"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 31.53,
+      "start": 31.5,
       "end": 33.97,
       "what": [
-        "Chatbot AI assistant interface receiving natural language prompt",
-        "and outputting generated SQL query block"
+        "Screen demonstration of an AI assistant chat interface parsing",
+        "natural language medical prompts into syntax-highlighted SQL",
+        "blocks."
       ],
       "direction": [
-        "Downward chat flow, typewriter code generation"
+        "vertical layout feed"
       ],
       "speed": [
-        "Fast"
+        "medium"
       ],
       "easing": [
-        "Ease-out"
+        "linear"
       ],
       "smooth": true
     },
     {
       "start": 33.97,
-      "end": 35.53,
+      "end": 35.5,
       "what": [
-        "Orbital satellite view of Earth with global digital cloud",
-        "interconnectivity lines radiating across continents and cities"
+        "High-altitude satellite view of the nighttime globe with",
+        "illuminated network traffic arcs radiating outwards across",
+        "continents."
       ],
       "direction": [
-        "Slow counterclockwise planetary rotation and forward push"
+        "slow orbit clockwise"
       ],
       "speed": [
-        "Slow"
+        "slow"
       ],
       "easing": [
-        "Linear"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 35.53,
+      "start": 35.5,
       "end": 41.27,
       "what": [
-        "Dark forest green animated graphic canvas displaying modular",
-        "text statements highlighting developer productivity and business",
-        "value"
+        "Layered forest green vector backdrop frames sequential animated",
+        "statement headlines with yellow accent rule highlights."
       ],
       "direction": [
-        "Wipe transitions with subtle animated yellow accents"
+        "subtle floating undulation"
       ],
       "speed": [
-        "Moderate"
+        "slow"
       ],
       "easing": [
-        "Ease-out"
+        "ease-in-out"
       ],
       "smooth": true
     },
     {
       "start": 41.27,
-      "end": 41.8,
-      "what": [
-        "Hand launching quadcopter drone into clear open sky in front of",
-        "mountain range background"
-      ],
-      "direction": [
-        "Upward drone launch and propeller rotation"
-      ],
-      "speed": [
-        "Fast"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 41.8,
-      "end": 42.3,
-      "what": [
-        "Courier in uniform handing cardboard delivery box parcel with QR",
-        "shipping label directly to customer"
-      ],
-      "direction": [
-        "Forward lateral handoff"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 42.3,
-      "end": 42.8,
-      "what": [
-        "Healthcare worker in surgical scrub cap, mask, and blue uniform",
-        "consulting electronic medical tablet beside patient monitoring",
-        "equipment"
-      ],
-      "direction": [
-        "Static shot with slight hand motion"
-      ],
-      "speed": [
-        "Slow"
-      ],
-      "easing": [
-        "Linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 42.8,
       "end": 43.33,
       "what": [
-        "Customer tapping smartphone against POS checkout terminal screen",
-        "to complete contactless mobile digital payment"
+        "Rapid montage: drone hand-launch against mountains, courier hand",
+        "delivery, hospital ICU monitoring, and contactless mobile card",
+        "payment at retail counter."
       ],
       "direction": [
-        "Forward hand tap movement"
+        "rapid sequential cuts"
       ],
       "speed": [
-        "Fast"
+        "fast"
       ],
       "easing": [
-        "Ease-in-out"
+        "abrupt cuts"
       ],
       "smooth": true
     },
     {
       "start": 43.33,
-      "end": 44.37,
-      "what": [
-        "Medium wide shot of two business colleagues shaking hands in",
-        "contemporary sunlit boardroom window"
-      ],
-      "direction": [
-        "Static frame with handshake movement"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 44.37,
-      "end": 45.4,
-      "what": [
-        "Two colleagues reviewing workflow analytics together on digital",
-        "tablet screen seated at office desk"
-      ],
-      "direction": [
-        "Hand gesture pointing towards tablet screen"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 45.4,
-      "end": 46.47,
-      "what": [
-        "Dashboard screen inside autonomous vehicle visualizing lane",
-        "tracking, surrounding traffic cars, and navigation"
-      ],
-      "direction": [
-        "Dynamic 3D model movement simulating road trajectory"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 46.47,
-      "end": 47.5,
-      "what": [
-        "Solar engineer wearing safety hardhat and work jacket operating",
-        "laptop computer in front of large solar panel array"
-      ],
-      "direction": [
-        "Static framing with fingers typing"
-      ],
-      "speed": [
-        "Slow"
-      ],
-      "easing": [
-        "Linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 47.5,
       "end": 48.53,
       "what": [
-        "City skyline at twilight showing high-rise commercial",
-        "construction cranes moving above lighted skyscrapers"
+        "Diverse montage: corporate executives shaking hands, colleagues",
+        "collaborating over a tablet, Tesla interior autopilot view,",
+        "solar technician typing, and cranes over a city at dusk."
       ],
       "direction": [
-        "Slow crane jib articulation across skyline"
+        "continuous forward momentum"
       ],
       "speed": [
-        "Slow"
+        "medium"
       ],
       "easing": [
-        "Linear"
+        "linear cuts"
       ],
       "smooth": true
     },
     {
       "start": 48.53,
-      "end": 50.17,
+      "end": 50.2,
       "what": [
-        "Low angle shot of commercial airliner jet ascending directly",
-        "overhead against cloudy sky, fading into white logo animation"
+        "Low-angle shot tracking a passenger airliner flying overhead",
+        "through clouds, dissolving into a glowing white oval logo icon",
+        "in center frame."
       ],
       "direction": [
-        "Upward diagonal forward flight across frame"
+        "upward flight directly overhead"
       ],
       "speed": [
-        "Fast"
+        "fast"
       ],
       "easing": [
-        "Linear"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 50.17,
+      "start": 50.2,
       "end": 55.11,
       "what": [
-        "Minimalist black end card featuring Oracle brand mark and logo",
-        "badge resolution"
+        "The white pill insignia settles on a dark slate background,",
+        "morphing and resolving horizontally into the complete Oracle",
+        "corporate logo lockup."
       ],
       "direction": [
-        "Center lock animation morphing into final wordmark"
+        "horizontal expansion"
       ],
       "speed": [
-        "Moderate"
+        "medium"
       ],
       "easing": [
-        "Ease-out"
+        "ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
     "hook": [
-      "Opens with automated precision robotics and industrial circuit",
-      "assembly alongside high-contrast clean typography to establish",
-      "technological credibility."
+      "[0.0-55.1 s] The video opens with a cinematic shot of high-tech",
+      "robotic arms in an automated factory, immediately juxtaposing",
+      "modern AI hype against real-world execution to capture B2B tech",
+      "decision-makers."
     ],
     "shots": [
-      "High-tech factory automation, corporate environments, server",
-      "corridors, database application software demos, and rapid",
-      "real-world industry vignettes covering logistics, aerospace,",
-      "healthcare, retail, and renewable energy."
+      "[0.0-55.1 s] High-production commercial B-roll blends with",
+      "high-fidelity vector motion design: 0:00 factory robotic",
+      "assembly; 0:01 macro electronic assembly; 0:03 busy city",
+      "business exterior; 0:04 green vector graphics; 0:07 split screen",
+      "of battery robotics and server room IT workers; 0:08 database",
+      "web app prompt; 0:10 particle graphics; 0:14 3D server farm",
+      "hallway; 0:16 green graphic brand cards; 0:23 microchip PCB;",
+      "0:25 programmer face reflection; 0:26 code editor hands; 0:27",
+      "vector data animation; 0:29 SQL editor UI; 0:31 conversational",
+      "AI SQL builder; 0:34 orbital Earth networks; 0:35 green graphic",
+      "core messages; 0:41 drone launch; 0:41 package handoff; 0:42",
+      "clinical healthcare monitor; 0:42 point-of-sale tap; 0:43 board",
+      "room handshake; 0:44 tablet business review; 0:45 in-car",
+      "telemetry; 0:46 solar field engineer; 0:47 skyscraper",
+      "construction sunset; 0:48 commercial jet underbelly; 0:50 logo",
+      "resolve."
     ],
     "captions": [
-      "Central dynamic text overlays: 'You’ve heard promises', 'of AI",
-      "transformation.', 'But what about real solutions', 'that can",
-      "help improve your business', 'right now?', 'To unlock the",
-      "potential', 'of generative AI,', 'you need AI to meet your",
-      "data', 'where it already lives', 'Oracle AI Database', 'does",
-      "just that.', 'It’s more than a database...', 'It’s an",
-      "AI-optimized converged data engine', 'that simplifies app",
-      "development', 'and puts AI to practical use.', 'Whether handling",
-      "different types of data,', 'from relational, to JSON, to",
-      "vectors', 'or scaling across clouds,', 'with Oracle AI",
-      "Database,', 'developers can be more productive', 'and businesses",
-      "can deliver more value.', 'transforms how you use data for",
-      "endless new possibilities.'"
+      "[0.0-55.1 s] 0:00-0:01 'You've heard promises' overlay centered;",
+      "0:01-0:02 'of AI transformation.' overlay centered; 0:02-0:04",
+      "'But what about real solutions' overlay center-left; 0:04-0:06",
+      "'that can help improve your business' overlay center; 0:06-0:07",
+      "'right now?' overlay center with yellow underline; 0:10-0:11 'To",
+      "unlock the potential' overlay center; 0:12-0:13 'of generative",
+      "AI,' overlay center; 0:13-0:14 'you need AI to meet your data'",
+      "overlay center; 0:14-0:16 'where it already lives.' overlay",
+      "center; 0:16-0:18 'ORACLE AI Database' overlay centered;",
+      "0:18-0:19 'does just that.' overlay center; 0:19-0:20 'It's more",
+      "than a database...' overlay center-left; 0:20-0:22 'It's an",
+      "AI-optimized converged data engine' overlay center-left;",
+      "0:22-0:23 'that simplifies app development' overlay center-left;",
+      "0:23-0:25 'and puts AI to practical use.' overlay center-left",
+      "with yellow underline; 0:25-0:27 'Whether handling different",
+      "types of data,' overlay center-left; 0:27-0:29 'from relational,",
+      "to JSON, to vectors' overlay center-left; 0:33-0:35 'or scaling",
+      "across clouds,' overlay center-left; 0:35-0:37 'with Oracle AI",
+      "Database,' overlay center-left; 0:37-0:39 'developers can be",
+      "more productive' overlay center-left; 0:39-0:41 'and businesses",
+      "can deliver more value.' overlay center-left with yellow",
+      "underline; 0:43-0:44 'Oracle AI Database' overlay center;",
+      "0:44-0:45 'transforms how' overlay center; 0:45-0:46 'you use",
+      "data' overlay center; 0:46-0:47 'for endless' overlay center;",
+      "0:47-0:48 'new possibilities.' overlay center; 0:50-0:55",
+      "'ORACLE' baked corporate brand lockup."
     ],
     "transitions": [
-      "Clean cuts, graphic shape wipes, and seamless camera-match zooms",
-      "moving between abstract motion graphics and realistic enterprise",
-      "footage."
+      "[0.0-55.1 s] Clean straight cuts connect the industrial",
+      "live-action shots; horizontal graphic wipes and organic wave",
+      "morphs transition between live action, UI demos, and graphic",
+      "message slates."
     ],
     "effects": [
-      "Floating neon analytics HUD graphics, particle swarm physics",
-      "simulations, glowing trace animations on semiconductor chips,",
-      "and UI screen magnifications."
+      "[0.0-55.1 s] Floating data HUDs, glowing UI vector diagrams,",
+      "particle trails forming words, dynamic SQL highlighting,",
+      "illuminated PCB light circuits, and stylized globe telemetry",
+      "vectors."
     ],
     "sfx": [
-      "Subtle UI digital chimes, ambient industrial hum, swooshes",
-      "during graphic wipes, and subdued notification tones on",
-      "interface elements."
+      "[0.0-55.1 s] Muted industrial robotic whirrs, subtle electronic",
+      "UI clicks, typing clicks during text entry, ambient",
+      "low-frequency swooshes on transitions, and synthetic sparkle",
+      "chimes accenting tech reveals."
     ],
     "music": [
-      "Modern, driving electronic corporate soundtrack driven by crisp",
-      "synth pulses, rising percussion build-ups, and an inspiring",
-      "forward cadence."
+      "[0.0-55.1 s] Modern, upbeat corporate electronic underscore",
+      "featuring pulsing synthesizers, driving electro-pop percussion,",
+      "and uplifting melodic chords; estimated tempo 118 BPM."
     ],
     "voiceover": [
-      "Confident, measured corporate narration delivering value",
-      "propositions with crisp pronunciation and natural pauses",
-      "synchronized to title transitions."
+      "[0.0-55.1 s] A professional, articulate corporate narrator",
+      "delivering an authoritative, reassuring, and forward-looking",
+      "product overview with measured pacing matching visual text",
+      "transitions."
     ],
     "colour": [
-      "Teal and deep forest green corporate color palette contrasted",
-      "with cool silver tones, glowing cyan data highlights, and amber",
-      "yellow accent bars."
+      "[0.0-55.1 s] Deep enterprise forest greens (#1B3B2B, #264D3B)",
+      "accented by warm sunshine yellow rules (#FFB800), clean white",
+      "text, tech blues, and realistic industrial daylight palettes."
     ],
     "typography": [
-      "Sans-serif corporate geometric typeface displayed in bold and",
-      "regular weights, featuring yellow emphasis underlines."
+      "[0.0-55.1 s] Clean humanist sans-serif (Oracle Sans) set in bold",
+      "and regular weights. All headline texts are positioned as clean",
+      "graphic overlays except the final logo animation which is baked",
+      "into the canvas."
     ],
     "pacing": [
-      "Starts moderately paced, accelerates through mid-video technical",
-      "product highlights, and finishes with rapid quarter-second",
-      "industry montage cuts."
+      "[0.0-55.1 s] Starts with moderate 1.5-second cinematic shots,",
+      "speeds up through mid-video live-action montage at sub-second",
+      "cuts (0:41-0:43), then settles smoothly into the final logo",
+      "lockup."
     ],
     "branding": [
-      "Oracle AI Database branding featured prominently throughout",
-      "middle sections, concluding with the standard minimalist Oracle",
-      "logomark animation on a solid black screen."
+      "[0.0-55.1 s] Oracle AI Database branding featured prominently at",
+      "0:17 and 0:35 in stylized typographic layouts, resolving with",
+      "the global Oracle logo lockup from 0:50 to 0:55."
     ],
     "cta": [
-      "No direct imperative text; concludes with brand reinforcement",
-      "via the Oracle master logo."
+      "[0.0-55.1 s] No explicit URL; brand-awareness finish emphasizing",
+      "Oracle AI Database as the complete solution for enterprise AI",
+      "transformation."
     ],
     "endingLoop": [
-      "Ends on a static black screen displaying the Oracle brand mark",
-      "and copyright notice; does not form a continuous visual loop."
+      "[0.0-55.1 s] Fades to solid black after the animated Oracle logo",
+      "resolves with the copyright notice, creating a deliberate",
+      "commercial ending rather than a seamless loop."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "commercial",
+      "from": 0,
+      "to": 4.6
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 4.6,
+      "to": 7.13
+    },
+    {
+      "kind": "commercial",
+      "from": 7.13,
+      "to": 7.9
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 7.9,
+      "to": 10.77
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 10.77,
+      "to": 14.73
+    },
+    {
+      "kind": "commercial",
+      "from": 14.73,
+      "to": 16.7
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 16.7,
+      "to": 23.93
+    },
+    {
+      "kind": "commercial",
+      "from": 23.93,
+      "to": 27.43
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 27.43,
+      "to": 33.97
+    },
+    {
+      "kind": "commercial",
+      "from": 33.97,
+      "to": 35.5
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 35.5,
+      "to": 41.27
+    },
+    {
+      "kind": "commercial",
+      "from": 41.27,
+      "to": 48.53
+    },
+    {
+      "kind": "commercial",
+      "from": 48.53,
+      "to": 50.2
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 50.2,
+      "to": 55.11
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-55.1 s] Opens with automated industrial plant; settles on",
+      "clean matte black end card featuring the white Oracle brand mark",
+      "and copyright text."
+    ],
+    "canvas": [
+      "[0.0-55.1 s] 16:9 widescreen layout with core visual typography",
+      "and critical graphic elements kept inside the central 70% safe",
+      "region."
+    ],
+    "artDirection": [
+      "[0.0-55.1 s] Corporate enterprise tones: forest green (#1A3A2A),",
+      "warm amber yellow (#E89B27), neutral tech gray (#1E2229), and",
+      "pure white (#FFFFFF)."
+    ],
+    "choreography": [
+      "[0.0-55.1 s] Fluid graphic transitions: kinetic text snaps in,",
+      "underlines expand linearly, vector graphic layers slide with",
+      "smooth ease-out curves."
+    ],
+    "camera": [
+      "[0.0-55.1 s] Dynamic digital camera setups: smooth forward",
+      "dollys down server aisles and smooth macro pans across",
+      "computational circuitry."
+    ],
+    "continuity": [
+      "[0.0-55.1 s] Consistent high-tech enterprise thematic across",
+      "robotics, medical care, business operations, and automated",
+      "logistics."
+    ],
+    "performance": [
+      "[0.0-55.1 s] Corporate actors and engineers demonstrate",
+      "authentic professional activities: coding, consulting telemetry,",
+      "reviewing blueprints, handling deliveries."
+    ],
+    "cinematography": [
+      "[0.0-55.1 s] Crisp digital cinematography with balanced depth of",
+      "field, cool blue cinematic color grading for tech sequences, and",
+      "warm sunlight for exterior human beats."
+    ],
+    "realism": [
+      "[0.0-55.1 s] None seen; photorealistic live action and pristine",
+      "digital animations throughout."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:12:19.728+04:00",
-  "words": 1006
+  "date": "2026-12-18T07:59:59.195+04:00",
+  "words": 1324
 }

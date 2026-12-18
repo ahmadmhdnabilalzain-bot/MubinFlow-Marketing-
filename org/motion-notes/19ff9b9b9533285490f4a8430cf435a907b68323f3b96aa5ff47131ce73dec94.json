@@ -21,277 +21,34 @@
   "timeline": [
     {
       "start": 0,
-      "end": 2.5,
+      "end": 2,
       "what": [
-        "Deep space background fades in with distant stars and nebula",
-        "dust; planet Earth slowly enters frame from bottom."
+        "Deep space field reveals glowing stars and celestial clouds",
+        "before Earth's glowing horizon emerges from bottom"
       ],
       "direction": [
-        "Upward tilt and forward dolly"
+        "upward tilt"
       ],
       "speed": [
-        "Slow"
+        "slow"
       ],
       "easing": [
-        "Ease-in"
+        "smooth ease-in"
       ],
       "smooth": true
     },
     {
-      "start": 2.5,
-      "end": 5.2,
+      "start": 2,
+      "end": 5,
       "what": [
-        "Earth curves into full view revealing illuminated night city",
-        "lights; title text 'Introducing GPT-6.3 Astra' fades in",
-        "centrally."
+        "Earth rotates smoothly into view against space backdrop while",
+        "introductory title fades in at centre"
       ],
       "direction": [
-        "Forward slow orbit"
+        "upward tilt and slow counter-clockwise roll"
       ],
       "speed": [
-        "Slow"
-      ],
-      "easing": [
-        "Linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 5.2,
-      "end": 9.5,
-      "what": [
-        "Sun rises over the orbital rim, creating a bright atmospheric",
-        "lens flare across Earth's upper curve."
-      ],
-      "direction": [
-        "Rightward sun glint"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 9.5,
-      "end": 14.5,
-      "what": [
-        "Digital wireframe geodesic mesh overlay sweeps across the globe,",
-        "encasing the planet in a white triangular network grid."
-      ],
-      "direction": [
-        "Spherical expansion wrapping surface"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 14.5,
-      "end": 21.5,
-      "what": [
-        "Camera orbits the rotating wireframe Earth while secondary text",
-        "'Everything you are seeing was created by GPT-6.3 Astra' centers",
-        "over the globe."
-      ],
-      "direction": [
-        "Counter-clockwise orbit"
-      ],
-      "speed": [
-        "Steady"
-      ],
-      "easing": [
-        "Linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 21.5,
-      "end": 24.5,
-      "what": [
-        "Rapid continuous zoom plunges from planetary orbit down through",
-        "procedural cloud layers into the atmosphere."
-      ],
-      "direction": [
-        "Downward rapid push-in"
-      ],
-      "speed": [
-        "Fast"
-      ],
-      "easing": [
-        "Exponential acceleration"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 24.5,
-      "end": 27,
-      "what": [
-        "Camera breaks through clouds to reveal an expansive coastal",
-        "container shipping terminal illuminated by sunset."
-      ],
-      "direction": [
-        "Downward swooping pan"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 27,
-      "end": 28.5,
-      "what": [
-        "Harbor scene transforms into glowing blue holographic wireframe",
-        "overlay; UI search pill bar drops down from top center."
-      ],
-      "direction": [
-        "Forward glide with top-down UI reveal"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 28.5,
-      "end": 31.5,
-      "what": [
-        "UI types out query about supplier contracts; dual holographic",
-        "floating contract documents emerge showing highlighted matching",
-        "terms connected by arcs."
-      ],
-      "direction": [
-        "Forward dolly between floating holographic documents"
-      ],
-      "speed": [
-        "Steady"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 31.5,
-      "end": 35.5,
-      "what": [
-        "Camera sweeps low over ocean channel as UI queries margin",
-        "impacts; glowing wave line chart and boat trajectory tracking",
-        "paths draw dynamically across sea surface."
-      ],
-      "direction": [
-        "Rightward tracking drift"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 35.5,
-      "end": 39,
-      "what": [
-        "UI updates with shipping delay prediction query; complex",
-        "illuminated vector routes and hurricane weather swirl form",
-        "across the water plane with distribution curves."
-      ],
-      "direction": [
-        "High-angle backward crane pull"
-      ],
-      "speed": [
-        "Moderate"
-      ],
-      "easing": [
-        "Ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 39,
-      "end": 42.5,
-      "what": [
-        "Camera ascends into high-altitude perspective of entire port",
-        "facility connecting hundreds of logistical nodes via animated",
-        "neural line network."
-      ],
-      "direction": [
-        "Upward pullback"
-      ],
-      "speed": [
-        "Moderate accelerating"
-      ],
-      "easing": [
-        "Ease-in"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 42.5,
-      "end": 43.16,
-      "what": [
-        "Entire scene violently compresses inward via radial implosion",
-        "into a central point, exploding into a bright white wash",
-        "background."
-      ],
-      "direction": [
-        "Inward suction implosion"
-      ],
-      "speed": [
-        "Very fast"
-      ],
-      "easing": [
-        "Exponential acceleration"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 43.158,
-      "end": 43.958,
-      "what": [
-        "A subtle blue focus dot pulses at center white screen, expanding",
-        "into a minimal rounded prompt search bar with an animated text",
-        "cursor blinking."
-      ],
-      "direction": [
-        "center outwards"
-      ],
-      "speed": [
-        "moderate"
-      ],
-      "easing": [
-        "ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 43.958,
-      "end": 46.058,
-      "what": [
-        "Text 'Rebuild our platform. Give us a completely new look.'",
-        "rapidly types letter-by-letter into the prompt container",
-        "alongside a black submission circular arrow button."
-      ],
-      "direction": [
-        "left to right"
-      ],
-      "speed": [
-        "fast typing cadence"
+        "medium"
       ],
       "easing": [
         "linear"
@@ -299,19 +56,35 @@
       "smooth": true
     },
     {
-      "start": 46.058,
-      "end": 47.658,
+      "start": 5,
+      "end": 9.5,
       "what": [
-        "The prompt bar collapses to center and violently explodes into",
-        "thousands of floating colorful 3D typographic characters,",
-        "programming glyphs, brackets, and syntax symbols bursting into",
-        "the camera."
+        "Sun rises over Earth limb generating lens flare; title text",
+        "fades out smoothly"
       ],
       "direction": [
-        "center forward towards camera"
+        "upward continuous crawl"
       ],
       "speed": [
-        "very fast to decelerating drift"
+        "medium"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.5,
+      "end": 14.5,
+      "what": [
+        "Digital wireframe geodesic mesh overlays continents and lines of",
+        "latitude/longitude across the globe"
+      ],
+      "direction": [
+        "spherical expansion and rotation"
+      ],
+      "speed": [
+        "medium-fast"
       ],
       "easing": [
         "ease-out"
@@ -319,56 +92,53 @@
       "smooth": true
     },
     {
-      "start": 47.658,
-      "end": 48.958,
+      "start": 14.5,
+      "end": 21.5,
       "what": [
-        "Floating code characters settle and arrange into structured",
-        "lines of JavaScript/React frontend source code with syntax",
-        "highlighting (import, const, render tags)."
+        "Secondary explanatory caption fades in over wireframe Earth",
+        "model before camera dives inward"
       ],
       "direction": [
-        "inward forming planes"
+        "inward camera push"
       ],
       "speed": [
-        "moderate"
+        "slow acceleration"
       ],
       "easing": [
-        "ease-in-out"
+        "ease-in"
       ],
       "smooth": true
     },
     {
-      "start": 48.958,
-      "end": 50.158,
+      "start": 21.5,
+      "end": 24.5,
       "what": [
-        "The code plane morphs into a dark UI dashboard mock-up titled",
-        "'Meridian Fleet overview' on a desktop display, accompanied by a",
-        "mobile device UI screen floating alongside it."
+        "Rapid camera descent through dynamic cloud formations down",
+        "toward sea level"
       ],
       "direction": [
-        "camera tracks right while screens tilt in 3D perspective"
+        "straight down / forward plunge"
       ],
       "speed": [
-        "steady"
+        "high speed"
       ],
       "easing": [
-        "ease-in-out"
+        "exponential acceleration"
       ],
       "smooth": true
     },
     {
-      "start": 50.158,
-      "end": 51.558,
+      "start": 24.5,
+      "end": 27,
       "what": [
-        "Camera pans across to an alternate dark web landing page titled",
-        "'Freight in motion.' featuring glowing 3D particle terrain waves",
-        "and an interactive tracking bar."
+        "Camera breaks through cloud cover into golden-hour cinematic",
+        "view of massive container port terminal"
       ],
       "direction": [
-        "pan right across 3D canvas"
+        "forward dolly and descending boom"
       ],
       "speed": [
-        "moderate"
+        "decelerating"
       ],
       "easing": [
         "ease-out"
@@ -376,136 +146,35 @@
       "smooth": true
     },
     {
-      "start": 51.558,
-      "end": 54.158,
+      "start": 27,
+      "end": 29.5,
       "what": [
-        "The landing page dissolves as camera dives straight into the",
-        "undulating landscape composed of glowing lines of white",
-        "programming code forming sea waves, which transform into",
-        "realistic ocean water under an evening sun."
+        "Port environment transforms into blue wireframe digital twin; UI",
+        "search input box appears at top centre typing query"
       ],
       "direction": [
-        "push forward and tilt down over waves"
+        "forward track over gantry cranes"
       ],
       "speed": [
-        "fast acceleration to smooth continuous sweep"
+        "medium"
       ],
       "easing": [
-        "ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 54.158,
-      "end": 55.458,
+      "start": 29.5,
+      "end": 31.5,
       "what": [
-        "On the realistic open ocean surface, flying fish skim and jump",
-        "across cresting blue waves under a golden hour sky."
+        "Floating holographic contract panels materialize, highlighting",
+        "conflicting terms with connecting arcs"
       ],
       "direction": [
-        "left to right across frame"
+        "camera tracks sideways and backward"
       ],
       "speed": [
-        "swift leaping"
-      ],
-      "easing": [
-        "natural physics"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 55.458,
-      "end": 58.758,
-      "what": [
-        "A colossal humpback whale breaches out of the water, launching",
-        "into midair with spray and foam backlit by sunlight, rotating",
-        "and crashing back into the sea with a massive splash."
-      ],
-      "direction": [
-        "upwards emergence, arc rotation, downward slam into camera water",
-        "level"
-      ],
-      "speed": [
-        "powerful explosive leap, hanging crest, rapid descent"
-      ],
-      "easing": [
-        "ease-out rising, ease-in falling"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 58.758,
-      "end": 61.158,
-      "what": [
-        "The camera recovers amidst churning frothy foam, catching the",
-        "whale's back surfacing to expel a towering vapor blowhole spout",
-        "before plunging beneath the waterline."
-      ],
-      "direction": [
-        "forward dolly tracking whale surfacing"
-      ],
-      "speed": [
-        "flowing moderate"
-      ],
-      "easing": [
-        "smooth ocean motion"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 61.158,
-      "end": 67.958,
-      "what": [
-        "Camera plunges underwater into deep sapphire blue illuminated by",
-        "crepuscular rays; a mother humpback whale and calf swim",
-        "gracefully across frame while scientific UI HUD telemetry tracks",
-        "speed (3.48 m/s) and sound frequency spectrogram."
-      ],
-      "direction": [
-        "camera tracks alongside whales drifting left to right"
-      ],
-      "speed": [
-        "slow majestic glide"
-      ],
-      "easing": [
-        "linear smooth"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 67.958,
-      "end": 71.058,
-      "what": [
-        "Underwater scene transitions via luminous bubbling flare into a",
-        "delicate, hand-painted watercolor art style depicting an",
-        "underwater nursery with coral, anemones, a smiling cartoon",
-        "clownfish, and a swimming sea turtle."
-      ],
-      "direction": [
-        "zoom-in dissolve revealing pastel watercolor world"
-      ],
-      "speed": [
-        "gentle"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 71.058,
-      "end": 74.458,
-      "what": [
-        "A floating AI prompt input field appears above the watercolor",
-        "clownfish, quickly typing: '+ make this claymation', followed by",
-        "an interactive morph transition beginning across the character."
-      ],
-      "direction": [
-        "downward settle of search bar; characters swim gently left and",
-        "right"
-      ],
-      "speed": [
-        "moderate"
+        "medium"
       ],
       "easing": [
         "smooth"
@@ -513,38 +182,161 @@
       "smooth": true
     },
     {
-      "start": 74.458,
-      "end": 76.358,
+      "start": 31.5,
+      "end": 35,
       "what": [
-        "A dynamic wipe sweeps across the canvas, transforming the 2D",
-        "watercolor scenery into tactile 3D claymation stop-motion",
-        "figures with clay textures, plasticine corals, and handmade",
-        "seahorse models."
+        "Second prompt types into UI bar; animated glowing financial",
+        "graphs overlay shipping terminal waters"
       ],
       "direction": [
-        "left-to-right material wipe"
+        "slow low-angle drift"
       ],
       "speed": [
-        "fast sweep"
+        "medium"
       ],
       "easing": [
-        "ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 76.358,
-      "end": 79.958,
+      "start": 35,
+      "end": 39,
       "what": [
-        "The prompt bar updates above the clay clownfish, typing: '+ make",
-        "this a video game' while the clay character floats and looks",
-        "around in vibrant plasticine reef setting."
+        "Third prompt enters search bar; maritime route trajectories and",
+        "predictive curve charts project over bay"
       ],
       "direction": [
-        "steady frame with gentle character idle movements"
+        "overhead ascending crane tilt"
       ],
       "speed": [
-        "typing cadence"
+        "medium"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 39,
+      "end": 42.5,
+      "what": [
+        "Port layout pulls out into full interconnected network graph of",
+        "glowing nodes and active pulses"
+      ],
+      "direction": [
+        "high-altitude pull-back"
+      ],
+      "speed": [
+        "accelerating pull"
+      ],
+      "easing": [
+        "ease-in"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 42.5,
+      "end": 43.16,
+      "what": [
+        "Radial digital warp and burst collapses entire scene into",
+        "brilliant white void with central particle bloom"
+      ],
+      "direction": [
+        "radial explosion outward / inward implosion"
+      ],
+      "speed": [
+        "instant snap"
+      ],
+      "easing": [
+        "abrupt explosion"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 43.158,
+      "end": 43.958,
+      "what": [
+        "Pulsing dark circle expands horizontally into text input prompt",
+        "pill"
+      ],
+      "direction": [
+        "center outwards horizontally"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "elastic ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 43.958,
+      "end": 45.858,
+      "what": [
+        "Text 'Rebuild our platform. Give us a completely new look.'",
+        "types into prompt bar"
+      ],
+      "direction": [
+        "left to right"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "linear step"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 45.858,
+      "end": 46.258,
+      "what": [
+        "Input submit arrow button triggered, text box collapses into",
+        "center point burst"
+      ],
+      "direction": [
+        "inward collapse to center"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "accelerating ease-in"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 46.258,
+      "end": 47.458,
+      "what": [
+        "Explosive radial burst of colourful alphanumeric symbols,",
+        "brackets, operators"
+      ],
+      "direction": [
+        "radial expansion outwards toward camera"
+      ],
+      "speed": [
+        "very fast"
+      ],
+      "easing": [
+        "exponential blast then drift"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 47.458,
+      "end": 48.758,
+      "what": [
+        "Floating code characters assemble into 3D planes of",
+        "JavaScript/React source code"
+      ],
+      "direction": [
+        "converging inward into walls of code"
+      ],
+      "speed": [
+        "medium"
       ],
       "easing": [
         "ease-out"
@@ -552,38 +344,251 @@
       "smooth": true
     },
     {
-      "start": 79.958,
-      "end": 85.058,
+      "start": 48.758,
+      "end": 49.958,
       "what": [
-        "A pixelated digital transition converts the scene into an active",
-        "16-bit retro arcade side-scroller game; the clownfish becomes a",
-        "pixel-art avatar collecting floating gold coins through sunken",
-        "ruins with touch HUD controls and health hearts."
+        "Code planes materialize into dark glassmorphic web and mobile UI",
+        "dashboard interfaces"
       ],
       "direction": [
-        "horizontal side-scroller scrolling rightward"
+        "receding into space and settling"
       ],
       "speed": [
-        "fast rhythmic game movement"
+        "medium"
       ],
       "easing": [
-        "linear constant run"
+        "ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 85.058,
-      "end": 86.318,
+      "start": 49.958,
+      "end": 51.558,
       "what": [
-        "The pixel fish bounds through an expanding pixel distortion mask",
-        "that opens up to reveal a fully photorealistic cinematic",
-        "underwater clownfish swimming along a genuine coral reef."
+        "Camera tracks across dark mode landing page 'Freight in motion.'",
+        "with glowing topological particle terrain"
       ],
       "direction": [
-        "center expanding mask revealing realistic environment"
+        "pan left to right, slight dolly forward"
       ],
       "speed": [
-        "fast burst settling to fluid realism"
+        "smooth glide"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 51.558,
+      "end": 54.158,
+      "what": [
+        "Particle terrain waves evolve into full 3D typographic ocean",
+        "swells rolling toward camera"
+      ],
+      "direction": [
+        "forward dolly through digital wave crests"
+      ],
+      "speed": [
+        "accelerating forward"
+      ],
+      "easing": [
+        "ease-in"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 54.158,
+      "end": 55.358,
+      "what": [
+        "Digital text ocean seamlessly transforms into photorealistic",
+        "sunlit ocean surface with flying fish leaping"
+      ],
+      "direction": [
+        "forward skimming over water surface"
+      ],
+      "speed": [
+        "fast glide"
+      ],
+      "easing": [
+        "continuous dynamic"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 55.358,
+      "end": 59.158,
+      "what": [
+        "Giant humpback whale breaches explosively from ocean surface,",
+        "rotating and crashing down with heavy spray"
+      ],
+      "direction": [
+        "upward breach, vertical arc, splashing down"
+      ],
+      "speed": [
+        "rapid launch decelerating at apex then heavy fall"
+      ],
+      "easing": [
+        "natural gravitational arc"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 59.158,
+      "end": 61.158,
+      "what": [
+        "Humpback whale surfaces, blows a tall spout of mist against",
+        "sunset sky, ocean swells roll"
+      ],
+      "direction": [
+        "horizontal drift right to left"
+      ],
+      "speed": [
+        "slow and heavy"
+      ],
+      "easing": [
+        "gentle ocean drift"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 61.158,
+      "end": 66.658,
+      "what": [
+        "Camera dives underwater following whale pod; HUD overlay tracks",
+        "velocity (3.48 m/s) and sound frequency"
+      ],
+      "direction": [
+        "downward tilt and forward track following whale"
+      ],
+      "speed": [
+        "steady smooth tracking"
+      ],
+      "easing": [
+        "fluid glide"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 66.658,
+      "end": 68.658,
+      "what": [
+        "Whale descends; sunbeam rays illuminate transition upward into",
+        "glowing watercolor wash"
+      ],
+      "direction": [
+        "upward camera tilt into light"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 68.658,
+      "end": 71.158,
+      "what": [
+        "Delicate pastel watercolor ocean scene forms with painted",
+        "clownfish, turtle, and jellyfish"
+      ],
+      "direction": [
+        "gentle drift left to right"
+      ],
+      "speed": [
+        "slow drifting"
+      ],
+      "easing": [
+        "gentle fluid sway"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 71.158,
+      "end": 74.358,
+      "what": [
+        "Prompt input pill appears overhead, typing 'make this",
+        "claymation' with submit trigger"
+      ],
+      "direction": [
+        "static UI overlay, text typing left to right"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 74.358,
+      "end": 76.158,
+      "what": [
+        "Style wipe shifts watercolor characters into tactile 3D",
+        "claymation models with stop-motion jitter"
+      ],
+      "direction": [
+        "screen-wipe diagonal transition"
+      ],
+      "speed": [
+        "fast snap"
+      ],
+      "easing": [
+        "linear pop"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 76.158,
+      "end": 79.958,
+      "what": [
+        "Stop-motion clay fish talks and swims as new prompt types: 'make",
+        "this a video game'"
+      ],
+      "direction": [
+        "swimming center frame, subtle up-down bob"
+      ],
+      "speed": [
+        "choppy stop-motion cadence"
+      ],
+      "easing": [
+        "stepped frame-by-frame"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 79.958,
+      "end": 85.158,
+      "what": [
+        "Pixelation wipe transforms world into vibrant 16-bit underwater",
+        "platformer game, fish collects coins"
+      ],
+      "direction": [
+        "horizontal sidescroller track left to right"
+      ],
+      "speed": [
+        "continuous brisk run"
+      ],
+      "easing": [
+        "linear game scroll"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 85.158,
+      "end": 86.318,
+      "what": [
+        "Pixel fish jumps and dissolves through pixel disintegration into",
+        "a photorealistic real clownfish"
+      ],
+      "direction": [
+        "circular pixel-dissolve outward from center"
+      ],
+      "speed": [
+        "fast snap transition"
       ],
       "easing": [
         "ease-out"
@@ -594,88 +599,89 @@
       "start": 86.316,
       "end": 88.016,
       "what": [
-        "Orange clownfish hovers and turns in underwater reef setting."
+        "Orange clownfish swims slowly horizontally across an underwater",
+        "reef"
       ],
       "direction": [
-        "slight rightward drift"
+        "rightward"
       ],
       "speed": [
-        "slow"
+        "moderate"
       ],
       "easing": [
-        "natural linear drift"
+        "smooth linear drift"
       ],
       "smooth": true
     },
     {
       "start": 88.016,
-      "end": 90.816,
+      "end": 90.416,
       "what": [
-        "A giant manta ray glides forward overhead beneath the sunlit",
-        "surface as the camera tilts upward."
+        "Camera tilts up toward ocean surface as a large spotted eagle",
+        "ray glides overhead"
       ],
       "direction": [
-        "top down to center forward"
+        "forward and upward"
       ],
       "speed": [
-        "moderate"
+        "accelerating forward"
       ],
       "easing": [
-        "gentle ease"
+        "gentle ease-in"
       ],
       "smooth": true
     },
     {
-      "start": 90.816,
-      "end": 92.216,
+      "start": 90.416,
+      "end": 91.816,
       "what": [
-        "Water surface ripples dissolve into a futuristic skyline",
-        "composed of towering geometric architectures at night."
+        "Water surface ripples and blurs transitioning into a futuristic",
+        "cityscape backdrop with golden architectural towers"
       ],
       "direction": [
-        "upward reveal"
+        "dissolve upward"
       ],
       "speed": [
-        "moderate"
+        "rapid"
       ],
       "easing": [
-        "smooth dissolve"
+        "fluid morph dissolve"
       ],
       "smooth": true
     },
     {
-      "start": 92.216,
-      "end": 93.716,
+      "start": 91.816,
+      "end": 93.416,
       "what": [
-        "Two wingsuit flyers run across an elevated platform toward the",
-        "ledge and launch into open air."
+        "Two wingsuit flyers run along an elevated bridge platform toward",
+        "the edge"
       ],
       "direction": [
-        "forward toward camera vanishing point"
+        "forward"
       ],
       "speed": [
-        "fast acceleration"
+        "fast run"
       ],
       "easing": [
-        "abrupt start into continuous glide"
+        "linear acceleration"
       ],
       "smooth": true
     },
     {
-      "start": 93.716,
+      "start": 93.416,
       "end": 97.216,
       "what": [
-        "Flyers descend through a hyper-dense sci-fi cityscape alongside",
-        "luminous towering spires and suspended traffic lanes."
+        "Wingsuiters leap off platform and dive between vertical",
+        "skyscraper canyons in high-speed gliding"
       ],
       "direction": [
-        "steep downward and forward glide"
+        "downward dive forward"
       ],
       "speed": [
-        "high speed"
+        "very fast"
       ],
       "easing": [
-        "dynamic continuous flow"
+        "dynamic gravity curve"
       ],
       "smooth": true
     },
@@ -683,430 +689,605 @@
       "start": 97.216,
       "end": 101.916,
       "what": [
-        "Camera tracks closely behind white wingsuit flyer while",
-        "holographic HUD overlays, telemetry vectors, and a Lift",
-        "Coefficient graph animate over the suit."
+        "White wingsuiter tracked closely from above with animated cyan",
+        "technical telemetry, angles, and lift coefficient graph"
       ],
       "direction": [
-        "forward tracking with rotation"
+        "forward tracking glide"
       ],
       "speed": [
-        "fast stabilized tracking"
+        "steady high velocity"
       ],
       "easing": [
-        "steady linear tracking"
+        "linear smooth glide"
       ],
       "smooth": true
     },
     {
       "start": 101.916,
-      "end": 105.116,
+      "end": 104.316,
       "what": [
-        "Both flyers swoop low around buildings, pass under red",
-        "structural bridges, and bank through an arched gateway over the",
-        "city harbor."
+        "Wide angle overhead follow cam of both wingsuit flyers entering",
+        "an arched red suspended bridge structure"
       ],
       "direction": [
-        "forward curved descent"
+        "banking downward through archway"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "fluid directional banking"
+        "sweeping ease-in-out"
       ],
       "smooth": true
     },
     {
-      "start": 105.116,
+      "start": 104.316,
       "end": 107.316,
       "what": [
-        "Wide overhead view tracks the flyers soaring across illuminated",
-        "coastal city roads and marinas at night."
+        "Flyers soar out over a glittering night bay filled with yachts",
+        "and skyscrapers"
       ],
       "direction": [
-        "forward downward sweep"
+        "forward glide descending"
       ],
       "speed": [
-        "high speed"
+        "fast"
       ],
       "easing": [
-        "continuous sweeping movement"
+        "gentle deceleration glide"
       ],
       "smooth": true
     },
     {
       "start": 107.316,
-      "end": 110.416,
+      "end": 110.316,
       "what": [
-        "Camera dives rapidly from high altitude along the harbor roadway",
-        "toward a wet formula race track below."
+        "Camera tracks rapid aerial descent along a seaside curve toward",
+        "a wet illuminated race track below"
       ],
       "direction": [
-        "rapid vertical descent"
+        "steep downward plunge forward"
       ],
       "speed": [
-        "very fast dive"
+        "rapid acceleration"
       ],
       "easing": [
-        "accelerating plunge"
+        "exponential speed-up"
       ],
       "smooth": true
     },
     {
-      "start": 110.416,
-      "end": 112.416,
+      "start": 110.316,
+      "end": 112.816,
       "what": [
-        "Race cars blast through heavy rain and road spray along the wet",
-        "night circuit under floodlights."
+        "FPV flyover following Formula racing cars speeding down the",
+        "rain-slicked city track throwing up tire spray"
       ],
       "direction": [
-        "forward straight sprint"
+        "low forward tracking"
       ],
       "speed": [
-        "extreme racing speed"
+        "extremely fast"
       ],
       "easing": [
-        "abrupt forward push"
+        "linear sustained speed"
       ],
       "smooth": true
     },
     {
-      "start": 112.416,
-      "end": 114.816,
+      "start": 112.816,
+      "end": 114.316,
       "what": [
-        "Camera locks tightly behind an orange Astra formula car kicking",
-        "up spray, tracking tire traction and rear wing."
+        "Close trailing chase perspective directly behind orange Astra F1",
+        "racecar accelerating into turn"
       ],
       "direction": [
-        "forward chase"
+        "forward dynamic chase"
       ],
       "speed": [
-        "high racing speed"
+        "extremely fast"
       ],
       "easing": [
-        "dynamic reactive chase"
+        "aggressive camera drift"
       ],
       "smooth": true
     },
     {
-      "start": 114.816,
-      "end": 117.316,
+      "start": 114.316,
+      "end": 116.816,
       "what": [
-        "Side-rear 3/4 tracking view follows the orange race car drifting",
-        "through a curving wet chicane."
+        "Close-up wheel spray mist burst cutting to low three-quarter",
+        "track tracking shot through chicane hairpin"
       ],
       "direction": [
-        "leftward sweeping curve"
+        "panning curve leftward"
       ],
       "speed": [
-        "fast controlled drift"
+        "high speed drift"
       ],
       "easing": [
-        "smooth deceleration into apex"
+        "sharp directional curve"
       ],
       "smooth": true
     },
     {
-      "start": 117.316,
+      "start": 116.816,
       "end": 120.316,
       "what": [
-        "Direct low-angle rear tracking on the Astra car surging down a",
-        "tunnel-like straightaway lined with illuminated gantries."
+        "Low rear chase camera following Astra car roaring onto the main",
+        "illuminated straightaway"
       ],
       "direction": [
-        "dead-center forward track"
+        "forward straight"
       ],
       "speed": [
-        "fast steady acceleration"
+        "accelerating forward"
       ],
       "easing": [
-        "continuous linear drive"
+        "steady linear blast"
       ],
       "smooth": true
     },
     {
       "start": 120.316,
-      "end": 123.316,
+      "end": 123.416,
       "what": [
-        "Race car crosses the finish line in front of massive stadium",
-        "grandstands filled with cheering spectators waving orange flags."
+        "Car races past cheering grandstands at finish line with water",
+        "rooster tails trailing"
       ],
       "direction": [
-        "forward straight across finish line"
+        "forward straight"
       ],
       "speed": [
-        "very high sprint speed"
+        "peak velocity"
       ],
       "easing": [
-        "steady sprint into tracking pan"
+        "linear cruise"
       ],
       "smooth": true
     },
     {
-      "start": 123.316,
-      "end": 125.116,
+      "start": 123.416,
+      "end": 125.126,
       "what": [
-        "A celebratory firework rocket launches vertically from the",
-        "grandstand crowd into the night sky."
+        "Camera pans up from roaring cheering grandstand crowd into the",
+        "night sky tracking a rising rocket firework"
       ],
       "direction": [
-        "straight vertical ascent"
+        "vertical upward"
       ],
       "speed": [
-        "fast upward climb"
+        "fast ascent"
       ],
       "easing": [
-        "constant propulsion"
+        "linear ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 125.116,
+      "start": 125.126,
       "end": 126.016,
       "what": [
-        "Firework explodes overhead in a radiant burst of gold and orange",
-        "sparks filling the entire frame."
+        "Firework detonates into a radiant golden explosion radiating",
+        "sparks outward"
       ],
       "direction": [
-        "radial expansion"
+        "radial burst"
       ],
       "speed": [
-        "explosive sudden burst"
+        "explosive burst decelerating"
       ],
       "easing": [
-        "fast burst decaying outwards"
+        "explosive ease-out"
       ],
       "smooth": true
     },
     {
       "start": 126.016,
-      "end": 127.516,
+      "end": 127.616,
       "what": [
-        "Black screen appears; white letters morph into 'OpenAI' and then",
-        "collapse away."
+        "Sparks dissolve to black; white letters 'OpenAI' animate in",
+        "center frame then partially collapse"
       ],
       "direction": [
-        "center static display"
+        "center screen scale and character reveal"
       ],
       "speed": [
-        "moderate text reveal"
+        "moderate"
       ],
       "easing": [
-        "snap into view and collapse"
+        "snappy ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 127.516,
+      "start": 127.616,
       "end": 129.476,
       "what": [
-        "Minimalist white OpenAI spiral logo resolves at center on solid",
-        "black."
+        "OpenAI minimalist rosette vector logo morphs and holds clean",
+        "white against black void"
       ],
       "direction": [
-        "static center emblem"
+        "center static holding"
       ],
       "speed": [
-        "moderate animated draw"
+        "gentle rotational snap"
       ],
       "easing": [
-        "smooth inward spin"
+        "smooth elastic settle"
       ],
       "smooth": true
     }
   ],
   "sections": {
     "hook": [
-      "[0.0-43.2 s] The video opens with a cinematic planetary zoom",
-      "from space into Earth, establishing immediate high-budget",
-      "production scale and suspense before plunging down through",
-      "volumetric clouds. [43.2-86.3 s] The video opens with a clean,",
-      "dynamic typing prompt bursting into a vortex of code symbols,",
-      "immediately signaling generative AI transformation. [86.3-129.5",
-      "s] Opens with underwater tranquility that abruptly explodes into",
-      "a giant ray passing above, arresting attention before leaping",
-      "into futuristic speed."
+      "[0.0-43.2 s] Deep space field smoothly transitions into a",
+      "dramatic sunrise over Earth's atmosphere, instantly engaging",
+      "visual curiosity before diving through atmospheric layers into",
+      "industrial data visualization. [43.2-86.3 s] The video instantly",
+      "grabs attention with a minimal prompt expanding into an",
+      "explosive cloud of source code that rapidly constructs sleek",
+      "software UIs. [86.3-129.5 s] The opening moments transition",
+      "seamlessly from a serene aquatic reef with a clownfish and",
+      "gliding eagle ray into a breathtaking aerial drop of wingsuit",
+      "daredevils over a futuristic sci-fi metropolis, arresting viewer",
+      "retention instantly through unexpected scale escalation."
     ],
     "shots": [
-      "[0.0-43.2 s] Single continuous seamless shot without hard cuts.",
-      "Begins in orbital space tracking Earth, zooms downward through",
-      "dense clouds into a photorealistic container terminal port,",
-      "transforms into a blueprint wireframe cyber view, drifts along",
-      "sea shipping lanes with holographic UI overlays, pulls back into",
-      "macro logistical network views, and implodes into pure white.",
-      "[43.2-86.3 s] Continuous seamlessly morphing single-shot",
-      "aesthetic passing from UI screen mockups through oceanic",
-      "simulation, scientific telemetry, watercolor storybook",
-      "illustration, stop-motion claymation, 16-bit retro game, to",
-      "photorealistic wildlife footage. [86.3-129.5 s] Shot 1",
-      "(0.00-38.81s): Continuous fluid virtual tracking shot morphing",
-      "seamlessly from underwater reef, upward past a stingray,",
-      "transitioning through water surface to a sci-fi metropolis,",
-      "tailing two wingsuit gliders diving between skyscrapers,",
-      "plunging directly into a wet nighttime Formula 1 race, following",
-      "an orange car to victory, and tilting up to a soaring firework.",
-      "Shot 2 (38.81-43.16s): High-speed firework blast cutting to",
-      "solid black screen with animated typography resolving into the",
-      "brand logo."
+      "[0.0-43.2 s] Single seamless continuous virtual camera take",
+      "traversing space, stratosphere, clouds, a realistic shipping",
+      "terminal, digital twin wireframes, and abstracted network nodes",
+      "collapsing into whiteout. [43.2-86.3 s] Single continuous",
+      "seamless morphing shot transitioning through seven distinct",
+      "visual aesthetics: AI prompt UI, 3D code explosion, dark UI",
+      "mockups, typographic particle ocean, photorealistic cinematic",
+      "ocean with breaching whale, telemetry HUD underwater tracking,",
+      "watercolor animation, stop-motion claymation, 16-bit retro",
+      "platformer gameplay, and final photorealistic marine macro",
+      "footage. [86.3-129.5 s] Shot 1 (0:00-0:04.5): Medium underwater",
+      "shot of clownfish, tilting up to reveal eagle ray in blue sunlit",
+      "water. Shot 2 (0:04.5-0:10.9): Dissolve to rooftop launchpad;",
+      "two wingsuiters sprint and dive off into vertical skyscraper",
+      "corridors. Shot 3 (0:10.9-0:15.6): Overhead isometric chase on",
+      "white wingsuiter with overlaid technical aerodynamic line HUD.",
+      "Shot 4 (0:15.6-0:21.0): Dynamic wide plunge through red bridge",
+      "arch over coastal night skyline. Shot 5 (0:21.0-0:24.0): Extreme",
+      "high-angle aerial dive toward coastal circuit. Shot 6",
+      "(0:24.0-0:27.8): Ground-level tracking shot behind roaring wet",
+      "Formula 1 cars. Shot 7 (0:27.8-0:37.0): Close chase view behind",
+      "orange Astra car powersliding wet corners and flying down the",
+      "straight past cheering fans. Shot 8 (0:37.0-0:38.81): Tilt-up",
+      "past stadium stands following firework launch. Shot 9",
+      "(0:38.81-0:39.7): Detonating golden firework radial burst. Shot",
+      "10 (0:39.7-43.16): Clean black end screen showing OpenAI text",
+      "and animated brand flower mark."
     ],
     "captions": [
-      "[0.0-43.2 s] 00:02.7 - 00:05.8: 'Introducing GPT-6.3 Astra'",
-      "centered, clean sans-serif white text. 00:14.8 - 00:21.5:",
-      "'Everything you are seeing was created by GPT-6.3 Astra'",
-      "centered clean white text. 00:27.8 - 00:31.4: Search bar input",
-      "'Find conflicting terms across all 3,000 supplier contracts.'",
-      "00:31.7 - 00:35.3: 'How would a 5% increase in fuel prices",
-      "affect our margins?' 00:35.5 - 00:39.0: 'Predict shipping delays",
-      "using 10 years of historical data.' Floating UI badges display",
-      "contract excerpts and statistical metric tags ('Base case",
-      "18.6%', '+5% fuel 17.4%', 'P90 +23 h'). [43.2-86.3 s]",
-      "Interactive prompt texts: 'Rebuild our platform. Give us a",
-      "completely new look.', '+ make this claymation', and '+ make",
-      "this a video game'. UI elements show 'Meridian Fleet overview',",
-      "'Freight in motion', and on-screen gaming meters (hearts, score,",
-      "virtual d-pad). [86.3-129.5 s] Aerodynamic telemetry graphics",
-      "display on wingsuit (11.50-15.50s) showing technical angles,",
-      "white grid lines, and an animated Cartesian plot titled 'Lift",
-      "coefficient' with axes '0.0 to 1.5' vs 'Angle of attack 0 to 20",
-      "deg' peaking at '0.82'. 'Astra' brand text sits prominently on",
-      "the rear wing of the orange race car (26.30-35.90s)."
+      "[0.0-43.2 s] At 02.7s-09.2s 'Introducing GPT-6.3 Astra' centered",
+      "overlay in clean sans-serif; at 14.8s-21.6s 'Everything you are",
+      "seeing was created by GPT-6.3 Astra' centered floating overlay;",
+      "UI text prompts type directly into search bar overlay from 27.8s",
+      "to 37.0s. [43.2-86.3 s] No non-diegetic marketing captions; text",
+      "occurs as prompt box entries, interface copy ('Meridian', 'Fleet",
+      "overview.', 'Freight in motion.'), and video game HUD elements",
+      "('002', '003', '010', heart icons). [86.3-129.5 s] Aerodynamic",
+      "technical telemetry HUD at 0:11.5-0:15.5 showing 'Lift",
+      "coefficient' ranging from 0.0 to 1.5, 'Angle of attack (°)' from",
+      "0 to 20, peaking at '0.82', along with coordinate degree arcs",
+      "and wingspan dimension calipers."
     ],
     "transitions": [
-      "[0.0-43.2 s] Continuous fluid digital camera motion acts as",
-      "transition throughout; scene ends on a rapid spherical vortex",
-      "implosion transition wiping to white. [43.2-86.3 s] Particle",
-      "burst transitions, dimensional camera fly-throughs, lateral wipe",
-      "transitions between animation styles, and a pixelation dissolve",
-      "revealing photorealism. [86.3-129.5 s] Seamless match dissolve /",
-      "camera pull-through at 04.50s from water surface into city",
-      "skyline; direct hard cut at 38.81s from firework detonation to",
-      "black screen."
+      "[0.0-43.2 s] Seamless match cuts and continuous fly-through",
+      "zooms linking space, cloud entry, realistic port, wireframe",
+      "digital overlay, and radial burst transition at the finale.",
+      "[43.2-86.3 s] Continuously fluid morphs without hard cuts: UI",
+      "collapses into particle explosion (03.0s), code wraps into dark",
+      "mode dashboard (05.6s), dashboard dissolves into digital wave",
+      "landscape (08.4s), typographic waves fade into photorealistic",
+      "sea (11.0s), camera plunges below water (18.0s), underwater",
+      "light wash dissolves to watercolor (25.0s), diagonal wipe",
+      "transforms to claymation (31.4s), pixel disintegration reveals",
+      "16-bit platformer (36.9s), radial pixel-bloom resolves to",
+      "photorealistic live-action fish (42.2s). [86.3-129.5 s] Fluid",
+      "water-to-air dissolve ripple at 0:04.5; smooth high-velocity",
+      "continuous camera tracking wipes across city canyon at 0:21.0;",
+      "cut on tire spray splash blur at 0:28.0; straight hard cut at",
+      "0:38.81 from rocket trail to bursting explosion; cut to black",
+      "background typography at 0:39.7."
     ],
     "effects": [
-      "[0.0-43.2 s] Geodesic wireframe planetary cage, volumetric",
-      "procedural atmospheric clouds, dynamic wireframe holographic",
-      "conversion, luminous data paths, dynamic 3D spline charts,",
-      "particle storm weather vortex, connected graph networks, radial",
-      "motion blur implosion. [43.2-86.3 s] Volumetric particle fields,",
-      "syntax code shader networks, fluid dynamics simulation, HUD",
-      "tracking graphics with audio spectrograms, stop-motion texture",
-      "mapping, and pixel art shaders. [86.3-129.5 s] Photorealistic 3D",
-      "environment rendering, fluid dynamics water simulation, digital",
-      "HUD vector lines, rain splatter, volumetric lighting, motion",
-      "blur, and particle firework simulation."
+      "[0.0-43.2 s] Atmospheric scattering, 3D digital wireframe",
+      "overlay, holographic floating glass HUD cards, dynamic particle",
+      "networks, animated spline graphs, and lens flare blooms.",
+      "[43.2-86.3 s] Procedural particle simulation, text rendering on",
+      "3D ocean surfaces, realistic fluid spray and foam dynamics,",
+      "underwater caustic lighting with sun shafts, sci-fi tracking HUD",
+      "with frequency spectrogram and velocity graphs, watercolor bleed",
+      "simulation, stop-motion texture displacement, 2D pixel-art",
+      "conversion, and seamless multi-style blending shaders.",
+      "[86.3-129.5 s] Complex volumetric water lighting, dynamic",
+      "caustics, aerodynamic blue line HUD telemetry projections,",
+      "particle rain mist, tire water spray simulations, wet road",
+      "reflections, lens flare, explosive pyrotechnic particle burst."
     ],
     "sfx": [
-      "[0.0-43.2 s] Low sub-bass space rumble, orbital sunrise shimmer",
-      "tone, descending wind rush through cloud layers, metallic crane",
-      "ambiances, digital UI typing clicks and chime activations, data",
-      "routing whooshes, energetic suction vortex boom. [43.2-86.3 s]",
-      "Soft keyboard typing clicks, rushing whoosh particle burst,",
-      "thunderous ocean splash and spray, underwater low-end drone with",
-      "whale vocalization clicks, paper rustles, squishy clay movement,",
-      "retro 8-bit coin pickup chimes, and underwater ambient bubbles.",
-      "[86.3-129.5 s] Muffled underwater bubbles, whooshing air",
-      "currents, jet-stream wind roar, mechanical aerodynamic telemetry",
-      "hums, high-revving F1 V6 turbo engine screams, wet tire spray",
-      "sizzle, stadium crowd cheer, and booming firework launch and",
-      "blast."
+      "[0.0-43.2 s] Low sub-bass drone during space descent, rising",
+      "atmospheric wind whoosh cutting through clouds, mechanical",
+      "gantry ambience, digital keystrokes/data processing chimes, and",
+      "an explosive sub-drop warp out. [43.2-86.3 s] Crisp keyboard",
+      "clicks, digital whooshes, deep sub-bass explosion impact, typing",
+      "clicks, powerful whale splash with roaring wave crash, blowhole",
+      "aerosol hiss, muted underwater ambient rumble and whale songs,",
+      "clay squeaks, retro 8-bit coin pickup chimes, and gentle",
+      "underwater bubbling. [86.3-129.5 s] Underwater sub-bass",
+      "bubbling, sudden air whoosh swoosh on wingsuit launch, wind",
+      "buffeting roar, electronic HUD chirp, twin turbocharged V6",
+      "Formula 1 engine whine, wet tire pavement hiss, grandstand roar,",
+      "firework launch whistle and explosive boom."
     ],
     "music": [
-      "[0.0-43.2 s] Ambient technological synth pad builds gradually",
-      "into dramatic cinematic electronic orchestration with subtle",
-      "rhythmic pulses driving spatial momentum. [43.2-86.3 s]",
-      "Uplifting, high-tech electronic ambient composition with bright",
-      "synth arpeggios, driving modern percussion, and cinematic",
-      "swelling brass underscoring stylistic shifts. [86.3-129.5 s]",
-      "High-octane electronic hybrid orchestral score featuring",
-      "pulsating synth arpeggios, driving sub-bass, and triumphant",
-      "brass swells peaking at the finish line."
+      "[0.0-43.2 s] Cinematic ambient electronic score building tension",
+      "with low synth pads, pulsing rhythm, and sweeping strings",
+      "crescendoing toward 42.5s; estimated tempo 95 BPM. [43.2-86.3 s]",
+      "Cinematic ambient electronic track building from minimal",
+      "atmospheric synth pads into a driving, uplifting technological",
+      "underscore with pulsing sub-bass, estimated 115 BPM. [86.3-129.5",
+      "s] High-octane electronic hybrid orchestral score featuring",
+      "pulsating synth arpeggios, driving cinematic sub-bass,",
+      "accelerating percussion beats building to an anthemic climax,",
+      "approximately 135 BPM (estimated)."
     ],
     "voiceover": [
-      "[0.0-43.2 s] Deep, confident male narrator announcing: 'Today,",
-      "we're launching GPT-6.3 Astra. Built for your hardest projects",
-      "across professional work and coding. It's our best visual model",
-      "ever. In fact, everything you'll see was created by GPT-6.3",
-      "Astra using code and animation software. GPT-6.3 Astra excels at",
-      "solving complex problems for businesses, from law to finance to",
-      "data science. It's better at keeping track of important details",
-      "over long projects, and connecting information across different",
-      "sources. It's also our best coding model ever.' [43.2-86.3 s]",
-      "Narrated in a confident, articulate male presenter voice",
-      "discussing code migration, front-end generation, multimodal",
-      "perception, and creative transformations. [86.3-129.5 s]",
-      "Confident, authoritative male voiceover delivering: '...clearly",
-      "uses your context effectively and gets what you need. It's also",
-      "stronger at engineering, turning ideas into detailed designs so",
-      "you can continue to iterate. You see, GPT-4o Astra expands what",
-      "people can accomplish with AI. For the things you know, the",
-      "things you've always wanted to build... just bring your ideas.'"
+      "[0.0-43.2 s] Authoritative corporate narration explaining the",
+      "multi-modal problem solving, reasoning, and synthetic media",
+      "generation capabilities of the newly introduced model.",
+      "[43.2-86.3 s] Confident, clear male narrator explaining",
+      "capabilities: '...especially for code migration... from",
+      "front-end development, creating websites and apps that are as",
+      "stylistically creative as they are functional. And for the first",
+      "time ever, the model is able to perceive motion and sounds",
+      "natively, simultaneously, capturing what words alone cannot",
+      "express. Its multimodal capabilities combined with advances in",
+      "coding and computing used... mean it can bring your ideas to",
+      "life more accurately and vividly than ever before. GPT 6.3 Astra",
+      "is also a better collaborator. It communicates clearly...'",
+      "[86.3-129.5 s] Deep, confident male narrator speaking evenly:",
+      "'...clearly uses your context effectively and gets what you",
+      "need. It's also stronger at engineering, turning ideas into",
+      "detailed designs so you can continue to repair, build, the",
+      "things you know, the things you've always wanted to build. Just",
+      "bring your ideas.'"
     ],
     "colour": [
-      "[0.0-43.2 s] Starts in deep space blacks and orbital midnight",
-      "blues, shifts to warm sunset orange and golden haze over coastal",
-      "waters, converts to deep corporate navy blue with cyan and amber",
-      "data overlays, ending in clean whiteout. [43.2-86.3 s] Starts",
-      "crisp white, moving to deep navy dark-mode UIs, golden sunset",
-      "ocean tones, ethereal aquatic blues, soft pastel watercolors,",
-      "saturated clay tones, vibrant neon green 16-bit game palette,",
-      "ending on naturalistic reef blues and orange. [86.3-129.5 s]",
-      "Begins with deep cerulean and tropical reef tones, shifting to",
-      "dark cyan night hues with warm amber architectural neon, cold",
-      "wet asphalt specular reflections, vivid safety orange, and stark",
-      "black-and-white branding."
+      "[0.0-43.2 s] Space sequence graded in deep navy #020611 and",
+      "starry black #000000; port scene bathed in sunset orange #F97316",
+      "and oceanic blue #0F172A; holographic UI glowing in electric",
+      "cyan #38BDF8 and bright gold #F59E0B. [43.2-86.3 s] Starts with",
+      "clean stark white (#FFFFFF) contrasted against black UI",
+      "(#0F0F12) and vivid multi-hued code particles (#4A90E2, #F5A623,",
+      "#D0021B); shifts to dark charcoal dashboard palette with warm",
+      "gold and neon violet accents (#1A1A24, #FFA500, #A855F7);",
+      "transitions to golden hour sunlight (#FDB813) over deep royal",
+      "blue sea (#0B3C5D); soft pastel sage and blush pinks (#D8E2DC,",
+      "#FFE5D9) in watercolor; saturated clay tones (#E05A1F, #60A5FA);",
+      "vivid 16-bit emerald and teal (#10B981, #064E3B); concluding in",
+      "deep natural aquamarine ocean (#034078). [86.3-129.5 s] Initial",
+      "vibrant cerulean ocean blue shifts to warm golden ambient",
+      "futuristic neon and cool dark slate night skies; race sequence",
+      "showcases wet charcoal tarmac with high-contrast amber",
+      "headlights, red brake LEDs, and brilliant orange vehicle livery,",
+      "resolving to pure stark monochrome black and white."
     ],
     "typography": [
       "[0.0-43.2 s] Modern clean geometric sans-serif typeface in",
-      "regular and medium weights; search bar prompt styling replicates",
-      "conversational AI input interfaces. [43.2-86.3 s] Clean",
-      "sans-serif fonts in UI interfaces, monospace font in code",
-      "snippets, playful rounded typography for prompt boxes, and retro",
-      "arcade bitmap font in the video game sequence. [86.3-129.5 s]",
-      "Clean white technical sans-serif text for HUD graph labels and",
-      "modern geometric sans-serif for 'OpenAI' and 'Astra'."
+      "regular and medium weights, crisp white with slight drop shadow,",
+      "floating as an interface overlay across screen space. [43.2-86.3",
+      "s] Clean modern sans-serif fonts throughout: UI search inputs",
+      "feature geometric sans (Inter/SF Pro style) regular weight;",
+      "dashboard headings in heavy bold weight; source code rendered in",
+      "clean monospaced font (JetBrains Mono style); platformer text in",
+      "blocky pixelated bitmap font. All typography is baked directly",
+      "into the visual world or displayed in embedded UI overlays.",
+      "[86.3-129.5 s] Clean geometric neo-grotesque sans-serif typeface",
+      "used for HUD telemetry overlays and crisp white 'OpenAI'",
+      "wordmark centered on black backdrop."
     ],
     "pacing": [
-      "[0.0-43.2 s] Starts slow and grand in space, accelerates",
-      "dramatically during atmospheric re-entry dive, stabilizes into",
-      "steady tracking pace for UI capability demos, then abruptly",
-      "snaps shut in final second. [43.2-86.3 s] Fast-paced and fluid,",
-      "synchronizing visual style switches every 3 to 6 seconds without",
-      "hard cuts to emphasize continuous generative capability.",
-      "[86.3-129.5 s] Starts slow and meditative underwater, ramps",
-      "rapidly into high-velocity kinetic gliding and racing action,",
-      "concluding with an expansive firework pop and clean typographic",
-      "rest."
+      "[0.0-43.2 s] Deliberate and majestic in space, violently fast",
+      "plunge through clouds, smooth gliding camera across industrial",
+      "visualizations, snapping into a hyper-speed zoom out at",
+      "conclusion. [43.2-86.3 s] Rapid-fire visual transformation",
+      "maintaining momentum across 43 seconds while the voiceover",
+      "maintains a composed, authoritative cadence. Visual style",
+      "metamorphoses every 4 to 6 seconds. [86.3-129.5 s] Starts serene",
+      "for 3 seconds, rapidly accelerates upon skyscraper wingsuit",
+      "dive, sustains exhilarating tempo through racing laps, before a",
+      "brief pause at firework burst and elegant lock-up."
     ],
     "branding": [
-      "[0.0-43.2 s] OpenAI GPT-6.3 Astra naming featured prominently",
-      "across title text and persistent UI voice/search pill.",
-      "[43.2-86.3 s] Meridian corporate branding simulated on UI",
-      "mockups; conceptual AI showcase format representing Google",
-      "DeepMind / modern generative platform branding motifs.",
-      "[86.3-129.5 s] 'Astra' prominently displayed on the racing",
-      "vehicle; 'OpenAI' text logo and iconic spiral emblem conclude",
-      "the spot."
+      "[0.0-43.2 s] Minimal tech corporate branding centered on the",
+      "on-screen model moniker 'GPT-6.3 Astra' integrated into UI",
+      "headers and floating presentation text. [43.2-86.3 s] Meridian",
+      "enterprise shipping branding visible on product mockups (05.8s -",
+      "08.0s); model name 'GPT 6.3 Astra' spoken prominently by",
+      "voiceover at 38.0s. [86.3-129.5 s] 'Astra' boldly branded on the",
+      "rear wing, halo, and nose cone of the orange Formula racing car;",
+      "'OpenAI' typographic logotype and spiraling rosette emblem",
+      "appear from 0:39.7 to 0:43.16."
     ],
     "cta": [
-      "[0.0-43.2 s] No direct call to action presented in this",
-      "introductory clip segment. [43.2-86.3 s] No direct call to",
-      "action displayed in this section. [86.3-129.5 s] Audio",
-      "invitation: 'just bring your ideas' aligned with visual display",
-      "of the OpenAI emblem."
+      "[0.0-43.2 s] No direct sales CTA; functions as an awe-inspiring",
+      "technical demonstration and brand announcement teaser.",
+      "[43.2-86.3 s] No explicit call to action text; presentation",
+      "operates as a high-level technological demonstration.",
+      "[86.3-129.5 s] No direct verbal call to action; branding lock-up",
+      "serves as an inspirational invitation to build with OpenAI",
+      "tools."
     ],
     "endingLoop": [
-      "[0.0-43.2 s] Ends on a sudden inward contraction to pure white",
-      "screen; does not loop seamlessly into start. [43.2-86.3 s] Ends",
-      "with a realistic clownfish swimming gently in a coral reef",
-      "setting, transitioning seamlessly into the subsequent demo",
-      "segment. [86.3-129.5 s] Ends on a crisp static logo over pure",
-      "black, creating a clean full-stop conclusion rather than a",
-      "looping sequence."
+      "[0.0-43.2 s] Abrupt whiteout particle burst concluding the shot",
+      "on high visual energy, transitioning directly into part 2",
+      "without a circular loop. [43.2-86.3 s] The final frame ends",
+      "smoothly tracking a photorealistic orange clownfish hovering in",
+      "front of a coral reef; does not seamlessly loop back to the",
+      "opening blank canvas. [86.3-129.5 s] Ends on a crisp white",
+      "OpenAI vector logo centered on pure static black; does not loop",
+      "seamlessly."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 43.16
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 43.158,
+      "to": 54.158
+    },
+    {
+      "kind": "commercial",
+      "from": 54.158,
+      "to": 68.158
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 68.158,
+      "to": 85.158
+    },
+    {
+      "kind": "commercial",
+      "from": 85.158,
+      "to": 86.318
+    },
+    {
+      "kind": "commercial",
+      "from": 86.316,
+      "to": 126.016
+    },
+    {
+      "kind": "motion-graphics",
+      "from": 126.016,
+      "to": 129.476
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-43.2 s] Opens on pitch-black starfield resolving into",
+      "cosmic dust; closes on brilliant pure white frame with centered",
+      "deep navy particle vortex; styled with photoreal 3D rendering",
+      "blended into glowing holographic wireframes. [43.2-86.3 s]",
+      "Opening: centered minimal black cursor inside a stark pure white",
+      "(#FFFFFF) background. Ending: macro photorealistic shot of an",
+      "orange clownfish swimming beside a detailed reef in open ocean",
+      "water (#034078). Material styles progress from flat vector,",
+      "glassmorphism, 3D typography, volumetric sea, pastel paper",
+      "watercolor, matte clay, pixel art, to raw photorealism.",
+      "[86.3-129.5 s] Opening frame features clownfish underwater at",
+      "center with lush corals; end frame features pure black void with",
+      "centered white minimalist OpenAI brand emblem; sharp contrast,",
+      "vector-perfect finish."
+    ],
+    "canvas": [
+      "[0.0-43.2 s] 16:9 widescreen presentation; critical action",
+      "centered in inner 75% frame; floating UI prompts and graphics",
+      "maintain strict title-safe positioning; pacing alternates",
+      "between sweeping grandeur and rapid fly-throughs. [43.2-86.3 s]",
+      "16:9 widescreen presentation. All core interactions, prompt",
+      "bars, whale action, and UI components remain within the central",
+      "70% safe viewing zone. Tempo is swift, punchy, and rhythmically",
+      "synced with the narrative voiceover. [86.3-129.5 s] 16:9",
+      "widescreen canvas; critical focal elements strictly maintained",
+      "within central 65% safe zone; logo and HUD overlays perfectly",
+      "balanced along center and lower third."
+    ],
+    "artDirection": [
+      "[0.0-43.2 s] Hex palette anchored by space void #010409,",
+      "atmospheric edge #1E40AF, container sunset tones #EA580C, data",
+      "grid lines #E2E8F0, and UI accent blues #38BDF8; features rim",
+      "lighting, volumetric cloud scattering, and glowing digital glass",
+      "shaders. [43.2-86.3 s] Background surfaces: pure white",
+      "(#FFFFFF), dark void (#0F0F12), deep navy (#0B3C5D), and",
+      "underwater turquoise (#034078). Accent colors: sunset orange",
+      "(#FF6B35), electric violet (#A855F7), and warm gold (#FFA500).",
+      "Lighting transitions dynamically from shadowless graphic studio",
+      "to dramatic sunset rim-lighting and dappled underwater",
+      "volumetric caustics. [86.3-129.5 s] Black void background",
+      "(#000000), crisp white typography and icon (#FFFFFF), cyan",
+      "technical graphics (#38BDF8), burnt orange livery accents",
+      "(#F97316)."
+    ],
+    "choreography": [
+      "[0.0-43.2 s] 0-2s slow celestial reveal, 2-10s linear planetary",
+      "rotation with sunrise flare, 10-21s snappy wireframe grid",
+      "lock-up over sphere, 21-24s exponential downward plunge through",
+      "cloud layers, 25-42s smooth steadycam dolly through gantry",
+      "cranes with spring-loaded holographic cards, 42-43.16s explosive",
+      "radial zoom snap. [43.2-86.3 s] 0-2s: Snappy expansion of search",
+      "input and rapid text entry; 2-3s: Elastic collapse and explosive",
+      "outward blast of 3D code elements; 3-6s: Kinetic convergence",
+      "into UI planes; 6-11s: Smooth camera dolly through rolling",
+      "typographic terrain; 25-31s: Soft fluid watercolor drift;",
+      "31-36s: Stepped stop-motion jitter; 36-42s: Brisk horizontal",
+      "game scrolling; 42-43s: Rapid pixel dissolve to photorealism.",
+      "[86.3-129.5 s] 0:39.7-0:40.9 typed center reveal; 0:40.9-0:41.3",
+      "letter backspace/collapse; 0:41.3-0:43.16 smooth rotational",
+      "flower morph settling into static lockup."
+    ],
+    "camera": [
+      "[0.0-43.2 s] Continuous virtual 3D camera rig transitioning from",
+      "wide orbital telephoto focal length (approx 85mm equivalent)",
+      "into wide-angle high-speed dive (approx 24mm equivalent) with",
+      "realistic atmospheric depth of field. [43.2-86.3 s] Smooth",
+      "virtual camera rig with continuous forward push and track,",
+      "transitioning effortlessly into wide cinematic ocean lenses,",
+      "underwater tracking dolly, and 2D side-scrolling orthographic",
+      "projection. [86.3-129.5 s] Locked-off centered virtual camera",
+      "for final logo sequence; dynamic multi-axis FPV and tracking",
+      "virtual rigs during commercial segment."
+    ],
+    "continuity": [
+      "[43.2-86.3 s] Continuity flows via subject morphs: prompt turns",
+      "to code, code turns to waves, waves turn to ocean, breaching",
+      "whale leads underwater, underwater leads to fish which",
+      "transforms across watercolor, clay, 16-bit sprite, and living",
+      "organism. [86.3-129.5 s] Consistent wet night lighting palette",
+      "across wingsuit city dive and Formula 1 night race; orange",
+      "wingsuit directly mirrors orange Astra racecar."
+    ],
+    "performance": [
+      "[43.2-86.3 s] Humpback whale breaches with immense physical",
+      "weight and natural arc; underwater swimming shows realistic",
+      "fluke stroke and body roll; claymation clownfish moves with",
+      "charming stepped-frame stop-motion cadence. [86.3-129.5 s] Two",
+      "athletic wingsuit pilots executing precision synchronized",
+      "proximity flight; professional racecar driver steering",
+      "aggressively through wet chicanes."
+    ],
+    "cinematography": [
+      "[43.2-86.3 s] Wide 24mm equivalent perspective for majestic open",
+      "ocean whale breach under low golden hour sun; high shutter speed",
+      "capturing water droplets and mist; underwater shots feature soft",
+      "anamorphic-style oval bokeh and light rays. [86.3-129.5 s]",
+      "Simulated anamorphic lenses with wide focal length (approx",
+      "24mm), shallow depth on vehicles, rapid kinetic drone tracking,",
+      "wet urban rim lighting, cinema grade tone mapping."
+    ],
+    "realism": [
+      "[43.2-86.3 s] None seen; fluid simulations, water interaction,",
+      "lighting caustics, and stylised artistic transitions are",
+      "executed with seamless physical consistency and polish.",
+      "[86.3-129.5 s] Minor floatiness in wingsuit aerodynamic drift",
+      "around tight skyscraper corridors; synthetic water spray",
+      "rendering behind rear diffuser slightly hyper-real; overall",
+      "highly polished photorealistic CGI with no clipping artifacts or",
+      "unnatural anatomical deformities observed."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:20:26.882+04:00",
-  "words": 2712
+  "date": "2026-12-18T08:01:19.184+04:00",
+  "words": 3330
 }

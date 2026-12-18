@@ -34,7 +34,10 @@ export function videoEvidence(org: string): MarketingVisualEvidence {
   const rf = path.join(org, "motion-note-rules.json");
   const out: Record<string, MarketingVisualEvidence[string]> = {};
   if (!existsSync(rf)) return out;
-  const rules = JSON.parse(readFileSync(rf, "utf8")) as MarketingNoteRules;
+  const sf = path.join(org, "video-sheet.json");
+  const rules = { ...JSON.parse(readFileSync(rf, "utf8")),
+    ...(existsSync(sf) ? { sheet: JSON.parse(readFileSync(sf, "utf8")) }
+      : {}) } as MarketingNoteRules;
   for (const r of MARKETING_REFERENCES) {
     const f = r.note ? path.join(org, "motion-notes", `${r.note}.json`)
       : null;

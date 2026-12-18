@@ -19,127 +19,96 @@
   "timeline": [
     {
       "start": 0,
-      "end": 1.1,
+      "end": 2,
       "what": [
-        "Glowing arrow cursor enters from screen left following dotted",
-        "trail; prompt text appears word by word."
+        "Pointer icon glides across dotted grid while text 'Are your",
+        "agents making decisions' animates in along with 'Order more",
+        "stock?' prompt bubble"
       ],
       "direction": [
-        "left to center"
+        "left to right"
       ],
       "speed": [
         "medium"
       ],
       "easing": [
-        "linear to ease-out"
+        "smooth ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 1.1,
-      "end": 2.6,
+      "start": 2,
+      "end": 4.2,
       "what": [
-        "Cursor approaches fork node; decision bubble 'Order more stock?'",
-        "appears alongside YES and NO paths."
+        "Dotted track branches into YES/NO; pointer turns towards NO",
+        "branch, triggering 'on yesterday's data?' headline and warning",
+        "alert 'NO STOCK'"
       ],
       "direction": [
-        "forward horizontally"
-      ],
-      "speed": [
-        "steady"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 2.6,
-      "end": 4.1,
-      "what": [
-        "Cursor takes NO branch downwards, text transitions to 'on",
-        "yesterday's data?'."
-      ],
-      "direction": [
-        "downward curve then right"
+        "downward curve then forward"
       ],
       "speed": [
         "medium"
       ],
       "easing": [
-        "cubic-bezier"
+        "fluid cubic bezier"
       ],
       "smooth": true
     },
     {
-      "start": 4.1,
-      "end": 5,
-      "what": [
-        "Warning indicator 'NO STOCK' pops up as cursor turns grey and",
-        "halts temporarily."
-      ],
-      "direction": [
-        "stationary forward"
-      ],
-      "speed": [
-        "decelerating"
-      ],
-      "easing": [
-        "ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 5,
+      "start": 4.2,
       "end": 6.8,
       "what": [
-        "Green glow charges arrow; zooms forward with streak lines",
-        "introducing 'Agent Mesh'."
+        "Pointer glows brightly, text reveals 'That's where Agent Mesh",
+        "comes in.', pointer morphs into a glowing green rocket/arrow",
+        "diving downward"
       ],
       "direction": [
-        "straight right then down-left tilt"
+        "right then downward dive"
       ],
       "speed": [
-        "fast acceleration"
+        "accelerating fast"
       ],
       "easing": [
-        "ease-in"
+        "anticipation into fast snap"
       ],
       "smooth": true
     },
     {
-      "start": 6.9,
+      "start": 6.8,
       "end": 9.5,
       "what": [
-        "Arrow swoops down into software interface of Solace Agent Mesh",
-        "dashboard; prompt input zooms to focus."
+        "Arrow lands into Solace UI window displaying 'New Build' builder",
+        "view, with headline 'The agent development & runtime platform.'",
+        "appearing above"
       ],
       "direction": [
-        "downward plunge into central UI"
+        "downward settle into camera zoom-in"
       ],
       "speed": [
-        "rapid zoom"
+        "rapid deceleration into zoom"
       ],
       "easing": [
-        "ease-out"
+        "cushioned settle"
       ],
       "smooth": true
     },
     {
-      "start": 9.6,
+      "start": 9.5,
       "end": 12.8,
       "what": [
-        "Chat input bar centers; typed text 'Build an agent to triage and",
-        "process support tickets.' enters sequentially."
+        "Prompt input field scales forward prominently with 'Build.'",
+        "title, text auto-types 'Build an agent to triage and process",
+        "support tickets.'"
       ],
       "direction": [
-        "center static, text typing left-to-right"
+        "forward scale and static type"
       ],
       "speed": [
-        "moderate typing speed"
+        "steady typing cadence"
       ],
       "easing": [
-        "stepped"
+        "linear typewriter effect"
       ],
       "smooth": true
     },
@@ -147,178 +116,204 @@
       "start": 12.8,
       "end": 15.9,
       "what": [
-        "Transition to 'Test' stage; progress bar animates 0% to 88%",
-        "while ticket evaluation cards slide in from right."
+        "Transition to 'Test.' stage showing percentage evaluation meter",
+        "progressing to 88% alongside automated test cards running checks"
       ],
       "direction": [
-        "cards slide right to left"
+        "horizontal card cascade from top to bottom"
       ],
       "speed": [
-        "fast cascading"
+        "fast successive pop-ins"
       ],
       "easing": [
-        "ease-out spring"
+        "staggered snap"
       ],
       "smooth": true
     },
     {
       "start": 15.9,
-      "end": 18.2,
+      "end": 19.5,
       "what": [
-        "Pill button 'Deploy' appears; mouse cursor clicks button,",
-        "triggering expanding particle burst surrounded by tags."
+        "Central 'Deploy' pill button appears; cursor clicks it",
+        "triggering particle burst with tags ('GitOps', 'Kubernetes',",
+        "'Fully-managed', 'Self-hosted'); arrow shoots out from button"
       ],
       "direction": [
-        "radial burst from center"
+        "burst outward then horizontal flight to right"
       ],
       "speed": [
-        "instant pop then drift"
+        "explosive burst into steady cruise"
       ],
       "easing": [
-        "exponential decay"
+        "elastic pop into linear glide"
       ],
       "smooth": true
     },
     {
-      "start": 18.2,
-      "end": 20.1,
+      "start": 19.5,
+      "end": 22.3,
       "what": [
-        "Arrow cursor emerges from Deploy button, flying along an",
-        "ascending trajectory past deployment labels."
+        "Arrow traces an ascending trajectory with 'Observe.' text;",
+        "cursor clicks a timeline node revealing an 'Agent Log' execution",
+        "dropdown"
       ],
       "direction": [
-        "left to upper right"
+        "upward right curve then static overlay pop"
       ],
       "speed": [
-        "accelerating"
+        "medium"
       ],
       "easing": [
-        "ease-in"
+        "gentle curve ease"
       ],
       "smooth": true
     },
     {
-      "start": 20.1,
-      "end": 22.2,
-      "what": [
-        "'Observe' phase begins; mouse clicks white node on path,",
-        "expanding an 'AGENT LOG' window showing status milestones."
-      ],
-      "direction": [
-        "pop-up upward"
-      ],
-      "speed": [
-        "snappy"
-      ],
-      "easing": [
-        "back-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 22.2,
+      "start": 22.3,
       "end": 26.2,
       "what": [
-        "'Improve' phase activates; curve sweeps upward exponentially as",
-        "green pointer speeds off upper right corner."
+        "Camera tracks along a glowing green performance curve climbing",
+        "sharply upwards under 'Improve.' headline"
       ],
       "direction": [
-        "exponential curve up and right"
+        "curving steeply upward and forward"
       ],
       "speed": [
-        "fast ramp"
+        "exponential acceleration"
       ],
       "easing": [
-        "ease-in"
+        "exponential ramp up"
       ],
       "smooth": true
     },
     {
-      "start": 26.3,
-      "end": 28.491,
+      "start": 26.2,
+      "end": 28.49,
       "what": [
-        "Final brand lockup: 'solace. Agent Mesh' reveals with glowing",
-        "green 'Try it free' CTA button."
+        "Curve exits frame revealing centered final lockup 'solace. Agent",
+        "Mesh' with 'Try it free' interactive button"
       ],
       "direction": [
-        "center static subtle settle"
+        "static center fade/scale"
       ],
       "speed": [
         "gentle ease"
       ],
       "easing": [
-        "ease-out"
+        "soft ease-out settle"
       ],
       "smooth": true
     }
   ],
   "sections": {
     "hook": [
-      "Opens with an animated cursor navigating a decision pathway",
-      "questioning agent logic, instantly engaging technical audiences",
-      "facing AI workflow failure points."
+      "[0.0-28.5 s] The first 3 seconds hook the viewer with an",
+      "interactive UI simulation questioning agent decision-making",
+      "latency on a dark tech grid."
     ],
     "shots": [
-      "Single continuous continuous dynamic motion graphics sequence",
-      "with zero hard cuts, seamlessly zooming into UI cards and",
-      "pulling out to network trajectories."
+      "[0.0-28.5 s] Single continuous programmatic camera shot gliding",
+      "across a dark vector UI canvas, zooming into modular builder",
+      "interfaces and trailing glowing vector data paths."
     ],
     "captions": [
-      "Minimal on-screen typography tracking key workflow stages: 'Are",
-      "your agents making decisions on yesterday's data?', 'Build.',",
-      "'Test.', 'Deploy.', 'Observe.', and 'Improve.'"
+      "[0.0-28.5 s] Overlay kinetic typography displaying 'Are your",
+      "agents making decisions on yesterday's data?', 'That's where",
+      "Agent Mesh comes in.', 'The agent development & runtime",
+      "platform.', 'Build.', 'Test.', 'Observe.', and 'Improve.' timed",
+      "sequentially to product workflow stages."
     ],
     "transitions": [
-      "Continuous kinetic camera transitions via zoom, pans along",
-      "dotted paths, and UI component scale morphs."
+      "[0.0-28.5 s] Seamless seamless coordinate-space camera",
+      "transitions panning and scaling directly into UI elements",
+      "without hard cuts."
     ],
     "effects": [
-      "Subtle dot-grid background, neon green glow drops, particle",
-      "scatter explosion on deploy, streak motion lines, and glowing",
-      "neon trail curves."
+      "[0.0-28.5 s] Neon green luminescent particle trails, glowing",
+      "node halos, particle dispersion burst upon deploy click, subtle",
+      "background grid matrix."
     ],
     "sfx": [
-      "Digital interface clicks, soft swooshes on camera transitions,",
-      "typewriter sound fx on prompt entry, and subtle confirmation",
-      "chimes."
+      "[0.0-28.5 s] Crisp interface clicks, swooshing data sweeps,",
+      "mechanical typing clicks, tonal affirmative chimes on test",
+      "completion, and energetic whooshes on speed ramps."
     ],
     "music": [
-      "Modern ambient electronic synth soundtrack with upbeat rhythm",
-      "pulses driving momentum throughout."
+      "[0.0-28.5 s] Driving electronic synth bed featuring modular bass",
+      "pulses and futuristic tech pads, estimated at 120 BPM."
     ],
     "voiceover": [
-      "No voiceover present; communication is entirely visual and",
-      "typographic."
+      "[0.0-28.5 s] No spoken voiceover; narrative is delivered",
+      "entirely through synchronization of on-screen kinetic titles and",
+      "UI microcopy."
     ],
     "colour": [
-      "Deep midnight blue background (#0B1C2D) contrasted with bright",
-      "neon turquoise/mint green accents (#00FFA6) and clean white",
-      "text."
+      "[0.0-28.5 s] Deep midnight navy (#021B2D) canvas paired with",
+      "electric mint green (#00F090) accents, glowing cyan (#2CE8BD),",
+      "and crisp white text overlays."
     ],
     "typography": [
-      "Modern clean geometric sans-serif for interface and headings,",
-      "paired with high-contrast serif for the primary brand wordmark."
+      "[0.0-28.5 s] Clean geometric neo-grotesk sans-serif with bold",
+      "titles and mono-spaced UI data elements; all sitting on clean",
+      "canvas space as an overlay."
     ],
     "pacing": [
-      "Deliberate and rhythmic in the first half, speeding up",
-      "significantly during deploy and improve sequences before",
-      "resolving to an elegant end card."
+      "[0.0-28.5 s] Progressively builds momentum from an analytical,",
+      "questioning start into an accelerating, high-velocity crescendo",
+      "culminating in an exponential upward curve."
     ],
     "branding": [
-      "Solace wordmark featured prominently in the UI dashboard and",
-      "closing scene alongside 'Agent Mesh' product branding."
+      "[0.0-28.5 s] Solace brand logo presented in lower-case geometric",
+      "lettering, introducing the product sub-brand 'Agent Mesh'."
     ],
     "cta": [
-      "'Try it free' button displayed prominently in neon mint green at",
-      "the center bottom of the final screen."
+      "[0.0-28.5 s] 'Try it free' pill button displayed centrally",
+      "beneath the Solace Agent Mesh brand lockup in the final frame."
     ],
     "endingLoop": [
-      "Ends on a centered static lockup with glowing call to action",
-      "against dark dotted canvas; does not seamlessly loop."
+      "[0.0-28.5 s] The final brand lockup settles on an infinite dark",
+      "background, fading cleanly to a static hold without a seamless",
+      "looping back to the start."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 28.49
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-28.5 s] Starts on a minimal dark dotted grid with a",
+      "wandering green vector cursor; ends on the crisp Solace Agent",
+      "Mesh logo with CTA button; flat vector UI with neon glow",
+      "accents."
+    ],
+    "canvas": [
+      "[0.0-28.5 s] 16:9 widescreen format, primary visual focal points",
+      "strictly constrained within the central 60% safe boundary."
+    ],
+    "artDirection": [
+      "[0.0-28.5 s] Dark blue infinite grid canvas (#04192B), luminous",
+      "mint green (#00FF9D) and teal (#18D7A6) primary vector",
+      "indicators, glassmorphic dark container elements (#0B2942)."
+    ],
+    "choreography": [
+      "[0.0-28.5 s] 0-4s analytical path split, 4-12s swift drop and",
+      "morph into modular builder UI, 12-16s rapid vertical card",
+      "populating, 16-22s energetic particle pop and path trajectory,",
+      "22-26s exponential climbing stroke, 26-28.49s soft snap to logo",
+      "lockup."
+    ],
+    "camera": [
+      "[0.0-28.5 s] Infinite 2.5D virtual orthographic camera tracking",
+      "the glowing pointer across a seamless unified canvas with smooth",
+      "zoom ins and tracking pans."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:11:51.760+04:00",
-  "words": 531
+  "date": "2026-12-18T07:59:07.229+04:00",
+  "words": 737
 }

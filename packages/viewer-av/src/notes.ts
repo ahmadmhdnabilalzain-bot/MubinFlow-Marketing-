@@ -30,9 +30,12 @@ export function notesRoot(env: Record<string, string | undefined> =
   throw new Error("no org/motion-note-rules.json found");
 }
 
-const rulesOf = (root: string): MarketingNoteRules => JSON.parse(
-  readFileSync(path.join(root, "org", "motion-note-rules.json"),
-    "utf8"));
+const rulesOf = (root: string): MarketingNoteRules => {
+  const read = (f: string) => JSON.parse(readFileSync(path.join(root,
+    "org", f), "utf8"));
+  return { ...read("motion-note-rules.json"),
+    sheet: read("video-sheet.json") };
+};
 const f1 = (n: number) => n.toFixed(1);
 
 /** A crop of one caption's region at its time, as a jpeg. */

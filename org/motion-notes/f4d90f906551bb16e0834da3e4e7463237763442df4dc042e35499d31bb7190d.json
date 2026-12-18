@@ -44,34 +44,50 @@
       "start": 0,
       "end": 0.5,
       "what": [
-        "Initial white screen fade into website hero view"
+        "Static blank canvas"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "fast"
+        "none"
       ],
       "easing": [
-        "linear"
+        "none"
       ],
       "smooth": true
     },
     {
       "start": 0.5,
-      "end": 4.12,
+      "end": 0.9,
       "what": [
-        "Hero section displays dynamic social media content tiles and",
-        "subtle floating card elements"
+        "Feedbird landing hero page elements fade and stagger into view"
       ],
       "direction": [
-        "vertical upward drift"
+        "upwards drift"
       ],
       "speed": [
-        "slow"
+        "fast"
       ],
       "easing": [
-        "ease-in-out"
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.9,
+      "end": 4.12,
+      "what": [
+        "Static display of landing hero section with embedded video card"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
       ],
       "smooth": true
     },
@@ -79,8 +95,8 @@
       "start": 4.12,
       "end": 5.36,
       "what": [
-        "Rapid scroll transition downward past review badges to workflow",
-        "steps section"
+        "Rapid continuous downward scroll past trust metrics to 'Receive",
+        "full deliverables in about a week' section"
       ],
       "direction": [
         "downward"
@@ -89,7 +105,7 @@
         "fast"
       ],
       "easing": [
-        "ease-out"
+        "linear"
       ],
       "smooth": true
     },
@@ -97,8 +113,8 @@
       "start": 5.36,
       "end": 6.2,
       "what": [
-        "Scroll continues past visual portfolio showcase grid of social",
-        "graphics"
+        "Scroll down across 'Truly great content, not AI slop' portfolio",
+        "gallery grid"
       ],
       "direction": [
         "downward"
@@ -107,7 +123,7 @@
         "medium"
       ],
       "easing": [
-        "ease-in"
+        "linear"
       ],
       "smooth": true
     },
@@ -115,8 +131,44 @@
       "start": 6.2,
       "end": 7.24,
       "what": [
-        "Scrolls and pauses on interactive pricing calculator and dynamic",
-        "service builder"
+        "Scroll pauses on the interactive pricing builder calculator",
+        "interface"
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.24,
+      "end": 8.12,
+      "what": [
+        "Scroll down past 'Not the right fit? Get your first month",
+        "refunded' banner to comparison table"
+      ],
+      "direction": [
+        "downward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 8.12,
+      "end": 9.16,
+      "what": [
+        "Scroll down past 'Every other way costs more' to case studies",
+        "grid"
       ],
       "direction": [
         "downward"
@@ -125,16 +177,16 @@
         "medium"
       ],
       "easing": [
-        "ease-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 7.24,
-      "end": 8.12,
+      "start": 9.16,
+      "end": 10.2,
       "what": [
-        "Moves across guarantee banner and competitive comparison cost",
-        "table"
+        "Scroll down into video testimonials and written user review card",
+        "masonry grid"
       ],
       "direction": [
         "downward"
@@ -148,51 +200,16 @@
       "smooth": true
     },
     {
-      "start": 8.12,
-      "end": 9.16,
-      "what": [
-        "Scroll glides into client case studies featuring metric",
-        "highlights"
-      ],
-      "direction": [
-        "downward"
-      ],
-      "speed": [
-        "medium"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 9.16,
-      "end": 10,
-      "what": [
-        "Passes video testimonials and grid of written customer reviews"
-      ],
-      "direction": [
-        "downward"
-      ],
-      "speed": [
-        "medium"
-      ],
-      "easing": [
-        "linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 10,
+      "start": 10.2,
       "end": 11.52,
       "what": [
-        "Smoothly travels past accordion FAQ block questions"
+        "Scroll down into 'Questions, answered' FAQ accordion section"
       ],
       "direction": [
         "downward"
       ],
       "speed": [
-        "slow"
+        "medium"
       ],
       "easing": [
         "linear"
@@ -203,87 +220,128 @@
       "start": 11.52,
       "end": 13.84,
       "what": [
-        "Final descent into dark blue CTA banner and full website sitemap",
-        "footer, resting static"
+        "Scroll down into blue bottom CTA banner and site footer",
+        "directory"
       ],
       "direction": [
         "downward"
       ],
       "speed": [
-        "slow settling to rest"
+        "fast then abrupt stop"
       ],
       "easing": [
-        "ease-out"
+        "soft ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
     "hook": [
-      "[0.0-13.8 s] The video opens with a clean, high-conversion",
-      "landing page layout featuring animated content tiles and direct",
-      "value proposition pricing from $99/mo to immediately engage",
-      "agency and business visitors."
+      "[0.0-13.8 s] The video opens with a clean, high-conversion SaaS",
+      "landing page hero introducing 'Social media management from",
+      "$99/mo.' alongside authentic social media creative assets to",
+      "capture brand owners' attention."
     ],
     "shots": [
-      "[0.0-13.8 s] Single continuous UI walkthrough recording of a",
-      "full webpage scroll from hero section down to footer, navigating",
-      "through pricing, case studies, client reviews, and interactive",
-      "features."
+      "[0.0-13.8 s] Shot 1 (0.00-4.12s): Centered desktop viewport",
+      "showing hero headline, value proposition, and asset gallery.",
+      "Shot 2 (4.12-6.20s): Vertical scroll sequence revealing",
+      "step-by-step process and creative portfolio. Shot 3",
+      "(6.20-8.12s): Interactive pricing calculator and satisfaction",
+      "guarantee. Shot 4 (8.12-10.20s): Comparison matrix, client case",
+      "studies, and user video reviews. Shot 5 (10.20-13.84s): FAQ list",
+      "descending to blue footer CTA block and full site directory."
     ],
     "captions": [
-      "[0.0-13.8 s] On-screen website UI copy functions as primary",
-      "text, including headlines like 'Social media management from",
-      "$99/mo', 'Receive full deliverables in about a week', and 'Ready",
-      "to get social media off your plate?' throughout."
+      "[0.0-13.8 s] Headline 'Social media management from $99/mo.'",
+      "appears baked into UI at 0.50s in top-left hero area. Floating",
+      "pill banner 'Curious how it all works? Book a demo' stays fixed",
+      "as a bottom UI overlay from 04.80s to 13.84s."
     ],
     "transitions": [
-      "[0.0-13.8 s] Continuous fluid downward page scrolling punctuated",
-      "by subtle velocity shifts at key content sections."
+      "[0.0-13.8 s] Jump cuts between scroll milestones with instant",
+      "frame updates at code-identified cut timestamps."
     ],
     "effects": [
-      "[0.0-13.8 s] Subtle UI micro-animations including floating",
-      "mockup cards, hover states, and smooth scrolling acceleration."
+      "[0.0-13.8 s] Subtle soft shadows beneath card elements, crisp",
+      "screen capture render without lens distortion."
     ],
     "sfx": [
-      "[0.0-13.8 s] None present in the original capture."
+      "[0.0-13.8 s] None present in the original capture; visual",
+      "interface elements animate silently."
     ],
     "music": [
       "[0.0-13.8 s] None present; silent recording."
     ],
     "voiceover": [
-      "[0.0-13.8 s] None present in the capture."
+      "[0.0-13.8 s] None present; silent recording."
     ],
     "colour": [
-      "[0.0-13.8 s] Minimalist modern tech palette dominated by crisp",
-      "white, subtle neutral grays, royal cobalt blue accents, and",
-      "vibrant multi-colored media thumbnail cards."
+      "[0.0-13.8 s] Predominantly clean white (#FFFFFF) background with",
+      "vibrant royal blue (#2458FF) accents, slate gray body text",
+      "(#666666), and dark gray headers (#111111)."
     ],
     "typography": [
-      "[0.0-13.8 s] Clean, contemporary geometric sans-serif displayed",
-      "across various weights from bold editorial headers to structured",
-      "light body copy."
+      "[0.0-13.8 s] Modern clean sans-serif typeface in Bold and",
+      "Semi-Bold for headers, Regular for subtext; baked directly into",
+      "the webpage interface layout rather than applied as an external",
+      "video subtitle overlay."
     ],
     "pacing": [
-      "[0.0-13.8 s] Rapid downward momentum with brief slow-downs on",
-      "prominent pricing modules and social proof blocks."
+      "[0.0-13.8 s] Rapid sequential scroll rhythm scanning the",
+      "complete page structure from top to bottom across approximately",
+      "14 seconds."
     ],
     "branding": [
-      "[0.0-13.8 s] Feedbird wordmark and logo consistently visible in",
-      "top navigation header and persistent floating action bars."
+      "[0.0-13.8 s] Feedbird branding logo visible in top navigation",
+      "header (0.70s) and bottom footer column (11.72s)."
     ],
     "cta": [
-      "[0.0-13.8 s] Prominent 'Book a demo' and 'Start at $99/mo'",
-      "buttons pinned in the top navigation and repeated in the final",
-      "royal blue CTA module."
+      "[0.0-13.8 s] Multiple calls-to-action: 'Book a demo' in top",
+      "navigation and hero, sticky bottom banner 'Book a demo', and",
+      "final footer CTA 'Start at $99/mo'."
     ],
     "endingLoop": [
-      "[0.0-13.8 s] Settles statically on the dark blue final banner",
-      "and footer menu directory without looping back to the top."
+      "[0.0-13.8 s] Ends statically at the footer directory without",
+      "looping back to the opening blank canvas."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 13.84
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-13.8 s] Opening frame is a pure white canvas transitioning",
+      "into Feedbird's landing hero with a split layout (left copy,",
+      "right social cards); ending frame settles on comprehensive",
+      "website footer columns."
+    ],
+    "canvas": [
+      "[0.0-13.8 s] 8:5 aspect ratio desktop screencast format; core",
+      "content sits neatly within central 75% horizontal safe area;",
+      "dynamic scrolling tempo."
+    ],
+    "artDirection": [
+      "[0.0-13.8 s] Hex values: #FFFFFF (base), #2458FF (primary blue),",
+      "#111111 (primary type), #F4F5F7 (card containers); soft box",
+      "shadows, flat vector aesthetic."
+    ],
+    "choreography": [
+      "[0.0-13.8 s] 0.0-0.9s snappy fade-in of UI elements; 4.12-11.52s",
+      "rhythmic downward scroll stops across key product features;",
+      "11.52-13.84s settle on blue conversion footer banner."
+    ],
+    "camera": [
+      "[0.0-13.8 s] Fixed screen-capture viewport simulating smooth",
+      "vertical page navigation without perspective angling or zoom."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:24:46.921+04:00",
-  "words": 401
+  "date": "2026-12-18T08:07:44.202+04:00",
+  "words": 590
 }

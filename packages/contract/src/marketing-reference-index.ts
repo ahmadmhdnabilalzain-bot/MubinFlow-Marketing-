@@ -61,9 +61,14 @@ export function marketingIdsFor(kind: string, sector: string | undefined,
     throw new Error(`unknown sector ${sector}`);
   }
   const by = new Map(entriesOf(raw).map((e) => [e.id, e]));
+  // a film reference (LEDGER 4ov) serves every sector: it is a quality
+  // reference for video, not a site of one sector
+  const films = new Set(floor.groups.flatMap((g) => (g.references as
+    { id: string; note?: string }[]).filter((r) => r.note)
+    .map((r) => r.id)));
   return ids.filter((id) => {
     const e = by.get(id);
-    return e !== undefined && serves(e, sector);
+    return films.has(id) || (e !== undefined && serves(e, sector));
   });
 }
 

@@ -21,14 +21,13 @@
       "start": 0,
       "end": 4.3,
       "what": [
-        "A blank white screen displays without visual interface elements,",
-        "maintaining static opacity before the webpage interface loads."
+        "Blank white screen with no elements visible"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "stationary"
+        "static"
       ],
       "easing": [
         "none"
@@ -39,58 +38,50 @@
       "start": 4.3,
       "end": 4.5,
       "what": [
-        "The Clay.com webpage pops into full view instantly with top",
-        "navigation bar, header search input, four-column grid of",
-        "informative cards, and a cookie consent dialog popup centered at",
-        "the bottom."
+        "Clay.com webpage with grid cards and navigation suddenly snaps",
+        "into view"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "instant"
+        "instant jump"
       ],
       "easing": [
-        "abrupt"
+        "abrupt start and stop"
       ],
       "smooth": false
     },
     {
       "start": 4.5,
-      "end": 12.1,
+      "end": 12,
       "what": [
-        "The entire webpage body scrolls continuously downwards while the",
-        "sticky navigation header bar remains fixed at the top edge. Rows",
-        "of informational cards titled 'How to generate...', 'How to",
-        "find...' move upward in continuous succession. Simultaneously, a",
-        "bottom center cookie disclaimer banner overlays the cards, and a",
-        "bottom right circular support widget remains anchored."
+        "Page content scrolls upward steadily revealing rows of",
+        "informational use-case cards"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
         "medium continuous scroll"
       ],
       "easing": [
-        "linear"
+        "linear constant"
       ],
       "smooth": true
     },
     {
-      "start": 12.1,
+      "start": 12,
       "end": 13.44,
       "what": [
-        "The scrolling motion ceases, leaving the final visible set of",
-        "cards ('How to find print-on-demand companies', 'How to find",
-        "SaaS prospects', etc.) completely stationary until the end of",
-        "the clip."
+        "Page scrolling ceases, remaining static on the final visible",
+        "rows of cards"
       ],
       "direction": [
         "none"
       ],
       "speed": [
-        "stationary"
+        "static"
       ],
       "easing": [
         "abrupt stop"
@@ -100,95 +91,106 @@
   ],
   "sections": {
     "hook": [
-      "[0.0-13.4 s] The first 3 seconds consist solely of a completely",
-      "blank white screen. It functions as an abrupt latency buffer",
-      "before suddenly snapping into the full-page directory layout of",
-      "Clay's product feature cards at 4.4 seconds."
+      "[0.0-13.4 s] Begins with pure blank white canvas until 4.4",
+      "seconds where a grid of B2B prospecting playbooks appears,",
+      "offering minimal immediate visual hook."
     ],
     "shots": [
-      "[0.0-13.4 s] Single continuous screencast recording (0.00s to",
-      "13.44s) at a fixed viewport width and height. Subject is the",
-      "desktop web UI of clay.com displaying an extensive programmatic",
-      "SEO directory list of lead generation use cases organized in a",
-      "responsive four-column grid that scrolls downwards."
+      "[0.0-13.4 s] Single continuous screen capture shot from 0.0 to",
+      "13.44 seconds; blank white until 4.4 seconds, followed by locked",
+      "desktop browser view scrolling downward through the directory",
+      "page."
     ],
     "captions": [
-      "[0.0-13.4 s] No superimposed post-production text captions",
-      "appear. The native webpage UI text includes navigation links",
-      "('Product', 'Solutions', 'Resources', 'Company', 'Pricing', 'Log",
-      "in', 'Get a demo', 'Start free trial'), search bar ('Search",
-      "directory'), and dozens of modular grid cards with headlines",
-      "such as 'How to find company market share', 'How to generate",
-      "retail estate wholesale leads', 'How to find company EIN', and",
-      "'How to generate leads without cold calling'."
+      "[0.0-13.4 s] No distinct superimposed lower-third or motion",
+      "captions appear; all textual elements are baked directly into",
+      "the webpage UI layout."
     ],
     "transitions": [
-      "[0.0-13.4 s] One instant cut/appearance at approximately",
-      "00:04.400 where the screen transitions instantaneously from",
-      "solid white to the complete rendered web application page; no",
-      "cross-dissolve, wipe, or motion blur is applied."
+      "[0.0-13.4 s] Instant hard cut/pop at 04.400 from pure blank",
+      "white into the loaded website screen."
     ],
     "effects": [
-      "[0.0-13.4 s] No visual effects, 3D animations, motion graphics",
-      "overlays, or simulated camera shakes are applied. The screencast",
-      "captures standard browser DOM scrolling and fixed overlay",
-      "positioning."
+      "[0.0-13.4 s] Clean digital screen recording with no added VFX,",
+      "blurs, or synthetic lighting effects."
     ],
     "sfx": [
-      "[0.0-13.4 s] No sound effects or audio elements are present",
-      "throughout the entire 13.44-second runtime."
+      "[0.0-13.4 s] None present in the media file."
     ],
     "music": [
-      "[0.0-13.4 s] No background music track or audio score is",
-      "present."
+      "[0.0-13.4 s] None present in the media file."
     ],
     "voiceover": [
-      "[0.0-13.4 s] No voiceover commentary, narration, or spoken words",
-      "are present in the audio track."
+      "[0.0-13.4 s] None present in the media file."
     ],
     "colour": [
-      "[0.0-13.4 s] Predominantly clean minimalist web palette: stark",
-      "white background (#FFFFFF), light gray card borders and",
-      "backgrounds (#F8F9FA), dark charcoal/black typography (#111111),",
-      "muted gray body text, and a prominent solid black high-contrast",
-      "CTA button ('Start free trial') in the top right corner."
+      "[0.0-13.4 s] Dominantly crisp white (#FFFFFF) background with",
+      "charcoal black typography (#1A1A1A), subtle grey card borders",
+      "(#E5E7EB), and a small black pill button in the top right."
     ],
     "typography": [
-      "[0.0-13.4 s] Modern clean geometric sans-serif UI typography",
-      "(Inter or equivalent system sans-serif). Bold weights for card",
-      "titles ('How to generate...', 'How to find...') and",
-      "medium/regular weights for descriptive body copy within each",
-      "tile."
+      "[0.0-13.4 s] Modern clean sans-serif typeface baked into the",
+      "webpage HTML interface across titles like 'How to find company",
+      "market share', 'How to find companies with Nav', body",
+      "descriptions in regular weight, and navigation headers."
     ],
     "pacing": [
-      "[0.0-13.4 s] Static for the first 4.3 seconds, followed by an",
-      "immediate appearance and a steady linear downward page scroll",
-      "lasting approximately 7.6 seconds, settling into a 1.3-second",
-      "static freeze frame at the end."
+      "[0.0-13.4 s] Delayed start with 4.4 seconds of static white,",
+      "switching to continuous linear vertical scrolling before pausing",
+      "at 12.0 seconds."
     ],
     "branding": [
-      "[0.0-13.4 s] Clay branding is clearly visible at top left with",
-      "the signature lowercase wordmark 'clay' accompanied by an",
-      "orange/yellow geometric icon. The word 'Sculptor' and 'Clay's AI",
-      "copilot' are repeatedly featured across card summaries."
+      "[0.0-13.4 s] 'clay' corporate logo in black lower-case",
+      "sans-serif locked in the top-left navigation bar from 04.400",
+      "onwards."
     ],
     "cta": [
-      "[0.0-13.4 s] Top-right navigation bar features a primary",
-      "conversion button in solid black reading 'Start free trial',",
-      "alongside secondary actions 'Get a demo' and 'Log in'. Card",
-      "descriptions also conclude with the text CTA 'Try Sculptor",
-      "today.'"
+      "[0.0-13.4 s] Black rounded button reading 'Start free trial' in",
+      "white sans-serif text in the top-right header, alongside 'Try",
+      "Sculptor today' calls to action baked into every card",
+      "description."
     ],
     "endingLoop": [
-      "[0.0-13.4 s] The recording halts on the card selection showing",
-      "'How to find SaaS prospects' and 'How to find franchise DMs'",
-      "with the cookie popup modal still present. Because the video",
-      "began with a solid white screen, it does not loop seamlessly",
-      "back to the beginning."
+      "[0.0-13.4 s] Ends statically on lower rows of cards with cookie",
+      "banner overlay; does not seamlessly loop back to the opening",
+      "blank screen."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 13.44
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-13.4 s] Starts on completely blank white screen; resolves",
+      "on dense 4-column directory layout of Clay SEO playbooks with a",
+      "bottom cookie popup."
+    ],
+    "canvas": [
+      "[0.0-13.4 s] 8:5 desktop browser canvas format; critical grid",
+      "content centered horizontally within standard website container",
+      "width; navigation fixed at top."
+    ],
+    "artDirection": [
+      "[0.0-13.4 s] Minimalist modern SaaS interface aesthetic; #FFFFFF",
+      "primary background, subtle border strokes, flat lighting physics",
+      "with no drop shadows."
+    ],
+    "choreography": [
+      "[0.0-13.4 s] 0.0-4.3s static blank hold; 4.4s sudden reveal;",
+      "4.5-12.0s uniform upward scroll translation; 12.0-13.44s static",
+      "hold."
+    ],
+    "camera": [
+      "[0.0-13.4 s] Fixed virtual screen capture viewpoint without",
+      "camera panning, rotation, or focal depth alterations."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:27:26.382+04:00",
-  "words": 624
+  "date": "2026-12-18T08:11:17.017+04:00",
+  "words": 439
 }

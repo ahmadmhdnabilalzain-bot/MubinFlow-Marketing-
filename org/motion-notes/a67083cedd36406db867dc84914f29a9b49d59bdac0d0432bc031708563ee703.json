@@ -33,52 +33,52 @@
   "timeline": [
     {
       "start": 0,
-      "end": 0.7,
+      "end": 0.8,
       "what": [
-        "Initial load of Baseten homepage header, headline 'The open",
-        "frontier is built on Baseten', and placeholder blocks."
+        "Webpage elements load onto the white canvas as headline text",
+        "fades in and primary interface layout initializes"
       ],
       "direction": [
-        "static"
+        "upwards subtle drift"
       ],
       "speed": [
-        "stationary"
+        "medium"
       ],
       "easing": [
-        "none"
+        "ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 0.7,
-      "end": 2.2,
+      "start": 0.8,
+      "end": 2.3,
       "what": [
-        "Client logos fade in while an isometric 3D grid diagram begins",
-        "populating on the hero section."
+        "Isometric grid plane with 3D server block visualization animates",
+        "onto the right side of the hero section"
       ],
       "direction": [
-        "fade in"
+        "upward pop"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "cubic-bezier ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 2.2,
-      "end": 7.2,
+      "start": 2.3,
+      "end": 7.24,
       "what": [
-        "3D isometric server blocks rise up with live updating throughput",
-        "metric counters counting dynamic numbers."
+        "Interactive metrics, numbers, and data charts update smoothly",
+        "within the isometric graphic blocks"
       ],
       "direction": [
-        "upwards"
+        "internal numerical count and pulse"
       ],
       "speed": [
-        "continuous"
+        "steady"
       ],
       "easing": [
         "linear"
@@ -86,35 +86,35 @@
       "smooth": true
     },
     {
-      "start": 7.2,
-      "end": 8.5,
+      "start": 7.24,
+      "end": 8.52,
       "what": [
-        "Fast downward page scroll past partner logo grid to value",
-        "proposition text."
+        "Page scrolls downward revealing client company logos including",
+        "Coinbase, Cursor, Datadog, Duolingo, Ramp, and Vercel"
       ],
       "direction": [
-        "downward"
+        "upward scroll"
       ],
       "speed": [
-        "fast"
+        "fast brisk scroll"
       ],
       "easing": [
-        "ease-out"
+        "ease-in-out"
       ],
       "smooth": true
     },
     {
-      "start": 8.5,
-      "end": 9.7,
+      "start": 8.52,
+      "end": 10.4,
       "what": [
         "Scroll continues into 'Built for every AI workload' section",
-        "featuring 3D isometric cube illustrations."
+        "featuring 3D isometric cubes and customer testimonial"
       ],
       "direction": [
-        "downward"
+        "upward scroll"
       ],
       "speed": [
-        "medium"
+        "steady scroll"
       ],
       "easing": [
         "ease-in-out"
@@ -122,17 +122,17 @@
       "smooth": true
     },
     {
-      "start": 9.7,
-      "end": 11.4,
+      "start": 10.4,
+      "end": 11.92,
       "what": [
-        "Scroll past 'Keep serving when it matters most' customer proof",
-        "card and blog preview cards."
+        "Scroll moves past 'Keep serving when it matters most'",
+        "OpenEvidence case study and blog post section"
       ],
       "direction": [
-        "downward"
+        "upward scroll"
       ],
       "speed": [
-        "fast"
+        "moderate scroll"
       ],
       "easing": [
         "ease-in-out"
@@ -140,35 +140,17 @@
       "smooth": true
     },
     {
-      "start": 11.4,
-      "end": 12.4,
-      "what": [
-        "Scroll to 'Built to scale. Ready to serve.' with 3D domino",
-        "architecture rendering and key statistics."
-      ],
-      "direction": [
-        "downward"
-      ],
-      "speed": [
-        "medium"
-      ],
-      "easing": [
-        "ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 12.4,
+      "start": 11.92,
       "end": 13.68,
       "what": [
-        "Final scroll stops at dark footer dominated by oversized white",
-        "'baseten' typography logo."
+        "Scroll descends through 'Built to scale. Ready to serve.' metric",
+        "callouts into the full dark footer with massive Baseten wordmark"
       ],
       "direction": [
-        "downward to static"
+        "upward scroll to rest"
       ],
       "speed": [
-        "slow"
+        "decelerating scroll"
       ],
       "easing": [
         "ease-out"
@@ -178,73 +160,120 @@
   ],
   "sections": {
     "hook": [
-      "[0.0-13.7 s] The video opens with a clean minimalist tech",
-      "interface that animates into complex 3D isometric infrastructure",
-      "blocks with real-time updating data metrics, immediately",
-      "establishing high-tech credibility."
+      "[0.0-13.7 s] The video opens immediately on an interactive",
+      "technical landing page displaying modern isometric 3D animations",
+      "and live data counters, instantly establishing a high-end",
+      "enterprise developer tool aesthetic."
     ],
     "shots": [
-      "[0.0-13.7 s] Single continuous UI screen capture scrolling",
-      "downwards across multiple landing page sections from hero to",
-      "dark footer, punctuated by rapid scrolling intervals."
+      "[0.0-13.7 s] Single continuous screen-recording style",
+      "presentation of a webpage being scrolled from top hero fold to",
+      "bottom footer lockup, interrupted only by subtle scroll pauses",
+      "at key product feature intervals."
     ],
     "captions": [
-      "[0.0-13.7 s] Hero headline 'The open frontier is built on",
-      "Baseten' visible 00:00-07:20, section titles 'Built for every AI",
-      "workload' at 08:50, customer case study text at 09:70, and",
-      "metrics '99.99%', '20+', '16B+' at 11:60."
+      "[0.0-13.7 s] No separate overlaid editorial captions are",
+      "present; all typography shown consists of natively rendered",
+      "website text elements displayed on clean white or solid black",
+      "backgrounds."
     ],
     "transitions": [
       "[0.0-13.7 s] Continuous webpage scrolling motion punctuated by",
-      "stepped speed ramps between landing page sections."
+      "instantaneous browser scroll jumps without video editing",
+      "dissolves or wipe transitions."
     ],
     "effects": [
-      "[0.0-13.7 s] Dynamic isometric 3D rendering, live digital",
-      "counter animations, and subtle grid lighting effects across hero",
-      "graphics."
+      "[0.0-13.7 s] Dynamic WebGL/SVG isometric 3D rendering of",
+      "computing architecture, animated numerical data feeds, and",
+      "interactive module hover states."
     ],
     "sfx": [
-      "[0.0-13.7 s] None present in the original video capture."
+      "[0.0-13.7 s] None present in the provided silent video."
     ],
     "music": [
-      "[0.0-13.7 s] None present in the silent screen recording."
+      "[0.0-13.7 s] None present in the provided video track."
     ],
     "voiceover": [
-      "[0.0-13.7 s] None present in this visual interface walkthrough."
+      "[0.0-13.7 s] None present in the video."
     ],
     "colour": [
-      "[0.0-13.7 s] Monochrome clean white base accented with vivid",
-      "neon green, pale mint, soft lavender, and deep black",
-      "architectural elements."
+      "[0.0-13.7 s] Predominantly clean crisp white background",
+      "(#FFFFFF) accented with emerald and lime greens (#22C55E,",
+      "#4ADE80), soft pastel mints (#D1FAE5), lilac highlights, and",
+      "deep black (#000000) footer grounding."
     ],
     "typography": [
-      "[0.0-13.7 s] Modern clean geometric sans-serif typeface across",
-      "varying hierarchy weights from heavy bold headings to light",
-      "monospace subtext."
+      "[0.0-13.7 s] Modern clean geometric sans-serif typeface in",
+      "multiple weights, prominently featuring titles like 'The open",
+      "frontier is built on Baseten' and 'Built for every AI workload'",
+      "rendered as crisp digital typography sitting on clean space as",
+      "an overlay rather than baked into camera footage."
     ],
     "pacing": [
-      "[0.0-13.7 s] Deliberate initial dwell on animated hero section",
-      "followed by brisk scroll-through of product capabilities,",
-      "concluding on a stable footer view."
+      "[0.0-13.7 s] Deliberate and technical; lingers on the hero",
+      "visualization for over 7 seconds before performing rapid",
+      "vertical scroll cycles across secondary feature modules and",
+      "resolving at the footer."
     ],
     "branding": [
-      "[0.0-13.7 s] Prominent Baseten wordmark top-left, partner brand",
-      "logos across hero section, and an oversized lower-case 'baseten'",
-      "logotype in the footer."
+      "[0.0-13.7 s] Prominent 'baseten' logomark at the top left header",
+      "in black lowercase, accompanied by a gigantic bold white",
+      "lowercase 'baseten' lockup across the bottom dark footer banner."
     ],
     "cta": [
-      "[0.0-13.7 s] Multiple black pill buttons reading 'Start",
-      "building', 'Talk to an engineer', and 'Start deploying'",
-      "distributed down the page."
+      "[0.0-13.7 s] Prominent black pill CTA buttons reading 'Start",
+      "building' in the hero header section and 'Start deploying' in",
+      "the lower conversion section alongside secondary 'Talk to an",
+      "engineer' text links."
     ],
     "endingLoop": [
-      "[0.0-13.7 s] Ends statically on the dark background footer with",
-      "full website navigation links and large brand logo; does not",
-      "form a seamless loop."
+      "[0.0-13.7 s] The sequence concludes resting static on the dark",
+      "website footer displaying enterprise links and legal info,",
+      "remaining stationary without looping back to the hero section."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 13.68
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-13.7 s] The opening frame presents a minimalist desktop",
+      "browser hero fold with top navigation, clear typography, and a",
+      "green isometric 3D server grid. The ending frame terminates on a",
+      "high-contrast black footer with massive white branding and",
+      "sitemap links, adhering to a contemporary technical software",
+      "design language."
+    ],
+    "canvas": [
+      "[0.0-13.7 s] 8:5 desktop display aspect ratio with critical UI",
+      "content securely centered within standard web container widths;",
+      "top navigation and bottom footer span full bleed."
+    ],
+    "artDirection": [
+      "[0.0-13.7 s] Pure white background (#FFFFFF) with tech green",
+      "(#10B981, #22C55E), charcoal gray text (#111827), and pure black",
+      "footer (#000000). Isometric geometry renders with sharp edges",
+      "and flat vector shading simulating modern cloud hardware",
+      "architecture."
+    ],
+    "choreography": [
+      "[0.0-13.7 s] 0-2s initial hero block reveal with gentle ease-out",
+      "settling; 2-7s live dynamic isometric graphic counter animation;",
+      "7-12s downward linear scrolling sweeps past client proofs and",
+      "product cards; 12-13.68s decel into bottom footer anchor."
+    ],
+    "camera": [
+      "[0.0-13.7 s] Fixed virtual screen capture perspective with",
+      "smooth vertical scroll translation along the Y-axis, completely",
+      "orthogonal with zero camera tilt or barrel distortion."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:27:39.329+04:00",
-  "words": 418
+  "date": "2026-12-18T08:12:46.755+04:00",
+  "words": 660
 }

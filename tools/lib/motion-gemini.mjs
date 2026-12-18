@@ -12,9 +12,11 @@ import path from 'node:path';
 import { geminiRefusal } from './gemini-role.mjs';
 import { gatedFetch, withUsage } from './usage.mjs';
 import { measureVideo } from './motion-measure.mjs';
+import { voiceOf } from './motion-voice.mjs';
 import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
 import {
-  hashOf, noteProblems, SECTIONS, wordFloor, wordsOf, writeNote,
+  hashOf, noteProblems, readNote, SECTIONS, SHEET, wordFloor, wordsOf,
+  writeNote,
 } from './motion-notes.mjs';
 
 export const MOTION_MODEL = 'gemini-3.8-flash';
@@ -44,6 +46,17 @@ const COVER = {
   endingLoop: 'how it ends, and whether it loops',
 };
 
+/** The sheets, as the prompt gives them: each part with what to write
+ * (the shared template, org/video-sheet.json). */
+export function sheetPrompt() {
+  const one = (k) => `Sheet ${k} (${SHEET.sheets[k].title}):\n`
+    + SHEET.sheets[k].parts.map((p) => `${p.n}. ${p.title}: `
+      + `${p.ask.join(' ')}${p.key ? ` [field sheet.${p.key}]`
+        : ` [no field: already in ${(p.maps ?? []).join(' and ')}]`}`)
+      .join('\n');
+  return `${one('A')}\n${one('B')}`;
+}
+
 /** What Gemini is asked: the full breakdown (4ou), the floor of this
  * video spelled out, and the facts code has already measured. */
 export function promptFor(m, problems = [], part = null) {
@@ -69,8 +82,20 @@ export function promptFor(m, problems = [], part = null) {
     + 'seconds,"what":"...","direction":"...","speed":"...","easing":'
     + '"...","smooth":true|false}],"sections":{'
     + `${SECTIONS.map((k) => `"${k}":"..."`).join(',')}},`
+    + '"archetypes":[{"kind":"...","from":seconds,"to":seconds}],'
+    + '"sheet":{"<field>":"..."},'
     + '"arabicCaptions":[{"at":seconds,"box":{"x":0-1,"y":0-1,"w":0-1,'
-    + '"h":0-1}}]}.\nThe sections: '
+    + '"h":0-1}}]}.\nFirst name the archetype of each stretch of the '
+    + `film (${Object.keys(SHEET.archetypes).join(', ')}; motion-graphics `
+    + 'is sheet A, all others sheet B; a mixed film gets both, split by '
+    + 'time range, the stretches covering the whole film). Then write '
+    + 'the sheet for each archetype named, in the "sheet" object, using '
+    + 'only the fields listed; parts without a field are written in the '
+    + `sections, not repeated.\n${sheetPrompt()}\nThe typography `
+    + 'section must say "baked" or "overlay" (or "no on-screen text"); '
+    + 'where the film has sound the music section must give the tempo '
+    + 'and say "measured" or "estimated"; the artDirection field must '
+    + 'give hex colours.\nThe sections: '
     + `${SECTIONS.map((k) => `${k} (${COVER[k]})`).join('; ')}. Every `
     + 'section is filled; never write only "none": say what you see or '
     + 'hear, or that nothing of the kind appears and what is there '
@@ -148,6 +173,7 @@ export function assemble({ answer, measured, sha256, model, date }) {
     speed: e.speed, easing: e.easing, smooth: e.smooth })),
   sections: Object.fromEntries(SECTIONS.map((k) => [k,
     answer.sections[k]])), arabicCaptions: answer.arabicCaptions ?? [],
+  archetypes: answer.archetypes ?? [], sheet: answer.sheet ?? {},
   model, date };
   return { ...note, words: wordsOf(note) };
 }
@@ -190,7 +216,8 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
  * in parts (motion-segments.mjs). Returns { note, asks, problems,
  * refused } where note is null when a part fell short after its asks
  * (nothing is stored then). */
-export async function describeVideo(file, { usage, date, root, askFn }) {
+export async function describeVideo(file, { usage, date, root, askFn,
+  voiceAsk, withVoice = false }) {
   const measured = measureVideo(file);
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
@@ -214,6 +241,28 @@ export async function describeVideo(file, { usage, date, root, askFn }) {
     model: done[0].model, date });
   const problems = noteProblems(note);
   if (problems.length > 0) return { note: null, asks, problems, refused };
+  // off until the ElevenLabs key may use speech-to-text (it may not yet:
+  // 401 missing_permissions, 2026-12-18); then the default becomes on
+  const voice = withVoice
+    ? await voiceOf(file, measured.hasAudio, usage, voiceAsk) : null;
+  if (voice) {
+    note.voiceLanguage = voice.language;
+    if (voice.arabic) note.arabicVoice = voice.words;
+  }
   writeNote(note, root);
   return { note, asks, problems: [], refused };
+}
+
+/** Adds the speech-to-text part (voice language, and Arabic words) to a
+ * film's stored note, for a note written before that step existed.
+ * Returns the note, or null when the film has no sound or no note. */
+export async function addVoice(file, { usage, root, voiceAsk }) {
+  const note = readNote(hashOf(new Uint8Array(fs.readFileSync(file))), root);
+  if (!note || !note.measured.hasAudio) return null;
+  const voice = await voiceOf(file, true, usage, voiceAsk);
+  note.voiceLanguage = voice.language;
+  if (voice.arabic) note.arabicVoice = voice.words;
+  else delete note.arabicVoice;
+  writeNote(note, root);
+  return note;
 }

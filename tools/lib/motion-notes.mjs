@@ -12,6 +12,9 @@ export const NOTES_DIR = 'org/motion-notes';
 const ROOT = new URL('../../', import.meta.url).pathname;
 const RULES = JSON.parse(fs.readFileSync(path.join(ROOT,
   'org/motion-note-rules.json'), 'utf8'));
+/** The shared video sheet (LEDGER 4oy, 4oz): org/video-sheet.json. */
+export const SHEET = JSON.parse(fs.readFileSync(path.join(ROOT,
+  'org/video-sheet.json'), 'utf8'));
 export const MIN_WORDS = RULES.minWords;
 export const WORDS_PER_BLOCK = RULES.wordsPerBlock;
 export const BLOCK_SECONDS = RULES.blockSeconds;
@@ -47,7 +50,46 @@ export function wordFloor(durationS) {
 export function wordsOf(note) {
   const t = (note.timeline ?? []).flatMap((e) => FIELDS.map((k) => e[k]));
   const s = SECTIONS.map((k) => note.sections?.[k]);
-  return [...t, ...s].reduce((n, x) => n + countWords(x), 0);
+  const sh = Object.values(note.sheet ?? {});
+  return [...t, ...s, ...sh].reduce((n, x) => n + countWords(x), 0);
+}
+
+/** The sheet parts a note must write: those of every sheet an
+ * archetype it names points to. */
+export function sheetParts(archetypes) {
+  const sheets = new Set((archetypes ?? []).map((a) =>
+    SHEET.archetypes[a?.kind]).filter(Boolean));
+  return [...sheets].sort().flatMap((k) => SHEET.sheets[k].parts
+    .map((p) => ({ ...p, sheet: k })));
+}
+
+const textOf = (note, name) => String(note.sections?.[name] ?? '');
+
+/** What is wrong with the sheet part of a note (4oy, 4oz): the
+ * archetype of every stretch, each part written, each check met. */
+export function sheetProblems(note) {
+  const d = note.measured.durationS;
+  const rows = Array.isArray(note.archetypes) ? note.archetypes : [];
+  if (rows.length === 0) return ['no archetype named'];
+  const bad = rows.filter((a) => !SHEET.archetypes[a?.kind]
+    || !num(a.from) || !num(a.to) || a.to <= a.from);
+  if (bad.length > 0) return ['an archetype is unknown or has no time'];
+  const out = [];
+  const gap = longestGap(rows.map((a) => ({ start: a.from, end: a.to })), d);
+  if (gap > MAX_GAP_SECONDS) out.push(`archetypes leave ${gap.toFixed(1)} s`);
+  for (const p of sheetParts(rows)) {
+    const v = p.key ? String(note.sheet?.[p.key] ?? '') : null;
+    if (p.key && countWords(v) === 0) out.push(`sheet part ${p.key} empty`);
+    if (p.key && NONE.test(v) && !p.noneOk) out.push(`sheet ${p.key} none`);
+    for (const r of p.requires ?? []) {
+      const on = r.when ? note.measured[r.when] !== false : true;
+      const text = r.section ? textOf(note, r.section) : v;
+      if (on && !new RegExp(r.pattern, 'i').test(text)) {
+        out.push(`${p.key ?? r.section}: needs ${r.why}`);
+      }
+    }
+  }
+  return out;
 }
 
 /** The longest stretch of the video the timeline leaves out: from 0 to
@@ -119,7 +161,8 @@ export function noteProblems(note) {
       out.push(`section ${k} is empty`);
     }
   }
-  out.push(...noneProblems(note), ...arabicBoxProblems(note));
+  out.push(...noneProblems(note), ...arabicBoxProblems(note),
+    ...sheetProblems(note));
   if (out.length > 0) return out;
   const gap = longestGap(rows, d);
   if (gap > MAX_GAP_SECONDS) {
@@ -130,7 +173,8 @@ export function noteProblems(note) {
   if (words < wordFloor(d)) {
     out.push(`${words} words; a video of ${d} s needs ${wordFloor(d)}`);
   }
-  if (ARABIC.test(JSON.stringify(note))) {
+  const { arabicVoice: _speech, ...gemini } = note; // code's, not Gemini's
+  if (ARABIC.test(JSON.stringify(gemini))) {
     out.push('the note holds Arabic script (English only, 4na)');
   }
   return out;
@@ -165,6 +209,8 @@ export function wrapText(text) {
 
 const join = (v) => Array.isArray(v) ? v.join(' ') : v;
 const mapText = (note, f) => ({ ...note,
+  sheet: Object.fromEntries(Object.entries(note.sheet ?? {})
+    .map(([k, v]) => [k, f(v)])),
   timeline: (note.timeline ?? []).map((e) => ({ ...e, ...Object.fromEntries(
     FIELDS.map((k) => [k, f(e[k])])) })),
   sections: Object.fromEntries(Object.entries(note.sections ?? {})
@@ -228,5 +274,14 @@ export function judgeText(name, note) {
       + `${e.direction}. Speed: ${e.speed}. Easing: ${e.easing}. `
       + `${e.smooth ? 'Smooth' : 'Not smooth'}.`);
   const parts = SECTIONS.map((k) => `${NAMES[k] ?? k}: ${note.sections[k]}`);
-  return `${head}${rows.join('\n')}\n${parts.join('\n')}`;
+  const kinds = note.archetypes.map((a) => `${a.kind} ${f1(a.from)}-`
+    + `${f1(a.to)} s`).join(', ');
+  const sheet = sheetParts(note.archetypes).filter((p) => p.key)
+    .map((p) => `${p.title} (sheet ${p.sheet}): ${note.sheet[p.key]}`);
+  const voice = note.arabicVoice ? `Arabic voice-over, read by speech-to-`
+    + `text (not by Gemini): ${note.arabicVoice.map((w) => w.text)
+      .join(' ')} (${f1(note.arabicVoice[0]?.start ?? 0)}-`
+    + `${f1(note.arabicVoice.at(-1)?.end ?? 0)} s)\n` : '';
+  return `${head}Archetype: ${kinds}.\n${voice}${sheet.join('\n')}\n`
+    + `${rows.join('\n')}\n${parts.join('\n')}`;
 }

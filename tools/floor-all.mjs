@@ -139,7 +139,9 @@ export async function main(argv) {
   const ev = evidenceNow();
   await ensureReferences({ pack: ['creative-director'],
     guidelines: true, evidence: true, pictures: splitRefused(
-      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach });
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
+    ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
+      : {}) });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');

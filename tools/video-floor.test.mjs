@@ -30,7 +30,11 @@ function note(sha256, d) {
     start: i * 2, end: Math.min(d, i * 2 + 2), what: words(per),
     direction: words(per), speed: words(per), easing: words(per),
     smooth: true })), sections: Object.fromEntries(SECTIONS.map((k) => [k,
-    words(per)])), arabicCaptions: [], model: 'm', date: 'd' };
+    k === 'music' ? `${words(per)} estimated` : words(per)])),
+  archetypes: [{ kind: 'commercial', from: 0, to: d }],
+  sheet: Object.fromEntries(['continuity', 'performance',
+    'cinematography', 'realism'].map((k) => [k, words(per)])),
+  arabicCaptions: [], model: 'm', date: 'd' };
   return { ...n, words: wordsOf(n) };
 }
 const rootWith = (make) => {

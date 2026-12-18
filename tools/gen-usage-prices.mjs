@@ -19,6 +19,7 @@ async function tables() {
     await get("prices-anthropic", "ANTHROPIC_USAGE_PRICES"),
     await get("prices-eleven", "ELEVEN_PRICES"),
     await get("eleven-prices", "ELEVEN_MORE_PRICES"),
+    await get("prices-stt", "SCRIBE_PRICES"),
     await get("prices-fal", "FAL_PRICES"),
     await get("prices-higgsfield", "HIGGSFIELD_PRICES"),
     await get("matte-prices", "RUNPOD_PRICES"),

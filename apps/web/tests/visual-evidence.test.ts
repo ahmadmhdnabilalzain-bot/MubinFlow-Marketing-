@@ -52,11 +52,17 @@ describe("visual evidence at the edge", () => {
       timeline: Array.from({ length: 15 }, (_, i) => ({ start: i * 2,
         end: i * 2 + 2, what: w(per), direction: w(per), speed: w(per),
         easing: w(per), smooth: true })),
-      sections: Object.fromEntries(SECTIONS.map((k) => [k, w(per)])) });
+      sections: Object.fromEntries(SECTIONS.map((k) => [k, k === "music"
+        ? `${w(per)} estimated` : w(per)])),
+      archetypes: [{ kind: "commercial", from: 0, to: 30 }],
+      sheet: Object.fromEntries(["continuity", "performance",
+        "cinematography", "realism"].map((k) => [k, w(per)])) });
     function org(per: number | null) {
       const d = mkdtempSync(path.join(tmpdir(), "ve-"));
-      copyFileSync(path.resolve(__dirname, "../../../org",
-        "motion-note-rules.json"), path.join(d, "motion-note-rules.json"));
+      for (const x of ["motion-note-rules.json", "video-sheet.json"]) {
+        copyFileSync(path.resolve(__dirname, "../../../org", x),
+          path.join(d, x));
+      }
       mkdirSync(path.join(d, "motion-notes"));
       for (const f of films) {
         if (per !== null) writeFileSync(path.join(d, "motion-notes",
