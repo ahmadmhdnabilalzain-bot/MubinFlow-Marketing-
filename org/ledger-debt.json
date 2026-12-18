@@ -920,5 +920,17 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4pf",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "describe a sector's films when an order names it",
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

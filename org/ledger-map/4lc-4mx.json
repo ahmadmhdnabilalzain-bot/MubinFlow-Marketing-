@@ -929,5 +929,12 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: no test clip; paid generation waits for a job"
+  },
+  {
+    "id": "4pf",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: reference films described per order sector, not in bulk"
   }
 ]

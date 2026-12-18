@@ -7361,3 +7361,8 @@ The owner's words are in
 - **4pe** (2026-12-18) Owner: no test clip is generated now; paid
   generation waits for a real job ("why generate a useless clip").
   The wiring is proved by schema validation and quotes only.
+- **4pf** (2026-12-18) Owner: the reference library is not described
+  in bulk. Gemini describes reference videos on demand, only when a
+  client order arrives and only for the references of that order's
+  exact sector, once each (notes are kept by sha256). A run over the
+  whole references clone is refused by the tool. Unit w-motion-notes.
