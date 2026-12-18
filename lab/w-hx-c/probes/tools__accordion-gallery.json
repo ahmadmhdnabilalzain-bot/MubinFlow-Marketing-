@@ -1,0 +1,267 @@
+{
+ "url": "https://horizonx.so/tools/accordion-gallery",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Accordion Gallery",
+ "metaTitle": "Accordion Gallery: Expanding Cards Image Gallery | HorizonX",
+ "metaDesc": "Accordion Gallery is an expanding cards gallery: the image under the cursor opens wide as its neighbours tilt away. Export it as HTML, Svelte or React.",
+ "blurb": "An image row where the panel under the cursor opens to a set share of the width and its neighbours tilt away.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Layout",
+  "Surface",
+  "Motion",
+  "Fewer motion controls",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Panels. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "text",
+   "label": "Caption 1",
+   "value": "Northlight"
+  },
+  {
+   "kind": "text",
+   "label": "Caption 2",
+   "value": "Long Exposure"
+  },
+  {
+   "kind": "text",
+   "label": "Caption 3",
+   "value": "Quiet Field"
+  },
+  {
+   "kind": "text",
+   "label": "Caption 4",
+   "value": "Drift"
+  },
+  {
+   "kind": "text",
+   "label": "Caption 5",
+   "value": "Afterglow"
+  },
+  {
+   "kind": "text",
+   "label": "Caption 6",
+   "value": "Signal"
+  },
+  {
+   "kind": "range",
+   "label": "Open share",
+   "min": "0.2",
+   "max": "0.9",
+   "step": "0.01",
+   "value": "0.52"
+  },
+  {
+   "kind": "range",
+   "label": "Panel gap",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Open panel",
+   "min": "1",
+   "max": "6",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "radio",
+   "label": "Orientation:horizontal",
+   "value": "horizontal",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Orientation:vertical",
+   "value": "vertical",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Closed dim",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.35"
+  },
+  {
+   "kind": "radio",
+   "label": "Desaturate closed:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Desaturate closed:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Captions:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Caption colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:linear",
+   "value": "linear",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:ease",
+   "value": "ease",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:glide",
+   "value": "glide",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:swift",
+   "value": "swift",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Easing:spring",
+   "value": "spring",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Trigger:click",
+   "value": "click",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "30",
+   "step": "0.5",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Parallax",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Caption stagger",
+   "min": "0",
+   "max": "0.6",
+   "step": "0.01",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "1040"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 47,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0036,
+  "hover": 0.0535,
+  "click": 0.0216,
+  "drag": 0.0121,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

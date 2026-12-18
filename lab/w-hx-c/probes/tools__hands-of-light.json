@@ -1,0 +1,418 @@
+{
+ "url": "https://horizonx.so/tools/hands-of-light",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Hands of Light",
+ "metaTitle": "Hands of Light: Interactive 3D Scene | HorizonX",
+ "metaDesc": "Hands of Light: An interactive 3D scene built in three.js. Try it free in your browser.",
+ "blurb": "Two giant hands made of light particles reach toward a glowing core that floats over dark, rippling water. Swap the core for your own logo and the hands, the glow and the water follow.",
+ "groups": [
+  "Core",
+  "Fewer core controls",
+  "Top hand",
+  "More top hand controls 10",
+  "Bottom hand",
+  "Fewer bottom hand controls",
+  "Particles",
+  "More particles controls 7",
+  "Post",
+  "Fewer post controls",
+  "Colour",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Choose an SVG logo",
+   "value": ""
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:sailboat",
+   "value": "sailboat",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:star",
+   "value": "star",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:mark",
+   "value": "mark",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Shape:heart",
+   "value": "heart",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Look:neon",
+   "value": "neon",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Look:extrude",
+   "value": "extrude",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Look:particles",
+   "value": "particles",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Size",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.01",
+   "value": "1.13"
+  },
+  {
+   "kind": "range",
+   "label": "Rotation",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Extrude depth",
+   "min": "0.01",
+   "max": "0.4",
+   "step": "0.005",
+   "value": "0.175"
+  },
+  {
+   "kind": "range",
+   "label": "Particle count",
+   "min": "500",
+   "max": "30000",
+   "step": "100",
+   "value": "17900"
+  },
+  {
+   "kind": "range",
+   "label": "Glow",
+   "min": "0",
+   "max": "8",
+   "step": "0.05",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Light rays",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ripples",
+   "min": "0",
+   "max": "2",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Left / right",
+   "min": "-10",
+   "max": "10",
+   "step": "0.05",
+   "value": "-5.65"
+  },
+  {
+   "kind": "range",
+   "label": "Up / down",
+   "min": "-6",
+   "max": "6",
+   "step": "0.05",
+   "value": "2"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "-10",
+   "max": "4",
+   "step": "0.05",
+   "value": "-4.6"
+  },
+  {
+   "kind": "range",
+   "label": "Left / right",
+   "min": "-10",
+   "max": "10",
+   "step": "0.05",
+   "value": "7.8"
+  },
+  {
+   "kind": "range",
+   "label": "Up / down",
+   "min": "-6",
+   "max": "6",
+   "step": "0.05",
+   "value": "-2.85"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "-10",
+   "max": "4",
+   "step": "0.05",
+   "value": "-6.8"
+  },
+  {
+   "kind": "range",
+   "label": "Pitch",
+   "min": "-360",
+   "max": "360",
+   "step": "1",
+   "value": "-21"
+  },
+  {
+   "kind": "range",
+   "label": "Yaw",
+   "min": "-360",
+   "max": "360",
+   "step": "1",
+   "value": "-54"
+  },
+  {
+   "kind": "range",
+   "label": "Roll",
+   "min": "-360",
+   "max": "360",
+   "step": "1",
+   "value": "77"
+  },
+  {
+   "kind": "range",
+   "label": "Bottom hand size",
+   "min": "0.5",
+   "max": "4",
+   "step": "0.01",
+   "value": "2.64"
+  },
+  {
+   "kind": "range",
+   "label": "Thumb curl",
+   "min": "-0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Index curl",
+   "min": "-0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.05"
+  },
+  {
+   "kind": "range",
+   "label": "Middle curl",
+   "min": "-0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.49"
+  },
+  {
+   "kind": "range",
+   "label": "Ring curl",
+   "min": "-0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.55"
+  },
+  {
+   "kind": "range",
+   "label": "Pinky curl",
+   "min": "-0.3",
+   "max": "1.2",
+   "step": "0.01",
+   "value": "0.47"
+  },
+  {
+   "kind": "range",
+   "label": "Finger spread",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.94"
+  },
+  {
+   "kind": "range",
+   "label": "Dot size",
+   "min": "0.1",
+   "max": "1.5",
+   "step": "0.01",
+   "value": "0.4"
+  },
+  {
+   "kind": "range",
+   "label": "Screen grid",
+   "min": "0",
+   "max": "200",
+   "step": "5",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom",
+   "min": "0",
+   "max": "3",
+   "step": "0.01",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom threshold",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Chromatic aberration",
+   "min": "0",
+   "max": "0.02",
+   "step": "0.0001",
+   "value": "0.0037"
+  },
+  {
+   "kind": "range",
+   "label": "Film grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.25"
+  },
+  {
+   "kind": "range",
+   "label": "Vignette",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.81"
+  },
+  {
+   "kind": "range",
+   "label": "Camera parallax",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.17"
+  },
+  {
+   "kind": "color",
+   "label": "Light",
+   "value": "#9fe8ff"
+  },
+  {
+   "kind": "color",
+   "label": "Shadow",
+   "value": "#b02ad6"
+  },
+  {
+   "kind": "color",
+   "label": "Core",
+   "value": "#ffb347"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Levitation speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.01",
+   "value": "0.59"
+  },
+  {
+   "kind": "range",
+   "label": "Levitation height",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.005",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Idle drift",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "2"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050508"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Upload or drop an SVG logo, up to 4 MB"
+ ],
+ "canvases": 2,
+ "svgs": 55,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0509,
+  "hover": 0.0506,
+  "click": 0.0323,
+  "drag": 0.0531,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

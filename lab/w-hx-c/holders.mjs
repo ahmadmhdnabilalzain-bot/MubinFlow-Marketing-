@@ -100,7 +100,7 @@ export const P = {
   content: o('skills/seo-specialist/SKILL.md',
     'skills/copywriter/SKILL.md', 'agents/seo-specialist/agent.md'),
   legal: o('skills/compliance/licence-record.md',
-    'packages/asset-pipe/src/licences.ts'),
+    'packages/asset-pipe/src/licences.ts', 'packages/signup/src/terms-plain.ts'),
   pricing: o('org/prices.json', 'packages/pay-stripe/src/index.ts'),
   a11y: o(`${SS}/export.ts`, `${SS}/fallback.ts`, `${SS}/budget.ts`),
   i18n: g('HorizonX shows eight non-UAE language versions; LEDGER 4fq '

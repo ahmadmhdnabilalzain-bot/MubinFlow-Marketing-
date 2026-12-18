@@ -20,6 +20,7 @@ export function classify(p) {
   if (a === 'cursors' && b) return one('cursor', 'editor');
   if (MACHINE.test(p)) return one('agent-interface', 'machine-file');
   if (p === '/api/mcp') return one('agent-interface', 'mcp-endpoint');
+  if (p === '/r') return one('agent-interface', 'registry-page');
   if (p === '/affiliate/apply') return one('other', 'affiliate');
   if (a === 'mcp') return one('agent-interface', b ? 'mcp-setup' : 'mcp');
   if (a === 'blog') return one('other', b ? 'article' : 'blog-index');
@@ -89,7 +90,13 @@ export function chunk(text, width = 52) {
 
 export const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}~` : s);
 
+const plain = (t) => t.replace(/[^\u0000-\u024f\u2010-\u2027]/g, '?');
+
 export function controlLine(c) {
+  return plain(controlLine1(c));
+}
+
+function controlLine1(c) {
   const l = clip((c.label || c.kind).replace(/\s+/g, ' '), 30);
   if (c.kind === 'range' || c.kind === 'number') {
     return `${l}: ${c.kind} ${c.min}..${c.max} step ${c.step || 1} =${c.value}`;

@@ -1,0 +1,93 @@
+{
+ "url": "https://horizonx.so/shaders/wave-1",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Wave",
+ "metaTitle": "Wave: Animated Dither Shader Background | HorizonX",
+ "metaDesc": "Wave: animated WebGL dither shader background. Rolling waves dissolve into a crisp pixel grid on a transparent background. Try it free in your browser.",
+ "blurb": "Rolling waves dissolve into a crisp pixel grid on a transparent background.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Wave colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Wave height",
+   "min": "0",
+   "max": "0.4",
+   "step": "0.01",
+   "value": "0.1"
+  },
+  {
+   "kind": "range",
+   "label": "Wave frequency",
+   "min": "0.25",
+   "max": "5",
+   "step": "0.05",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Fill level",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.45"
+  },
+  {
+   "kind": "range",
+   "label": "Dither spread",
+   "min": "0.02",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Pixel size",
+   "min": "1",
+   "max": "12",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.6"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 31,
+ "iframes": 0,
+ "videos": 23,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0662,
+  "hover": 0.0301,
+  "click": 0.0213,
+  "drag": 0.0244,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

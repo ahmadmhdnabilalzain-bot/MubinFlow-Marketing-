@@ -1,0 +1,65 @@
+{
+ "url": "https://horizonx.so/tools/halo-drift-button-gravity",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Gravity Halo Drift Button",
+ "metaTitle": "Gravity Halo Drift Button: Interactive Buttons | HorizonX",
+ "metaDesc": "Gravity Halo Drift Button: A black pill button lit by a light that travels its border. Try it free in your browser.",
+ "blurb": "A glowing pill button that drops ASCII glyphs onto itself, rolls them off its caps and piles them on the floor.",
+ "groups": [
+  "Button",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Label",
+   "value": "Get Started"
+  },
+  {
+   "kind": "range",
+   "label": "Button width",
+   "min": "200",
+   "max": "480",
+   "step": "4",
+   "value": "324"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 3,
+ "svgs": 43,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.016,
+  "hover": 0.0209,
+  "click": 0.0263,
+  "drag": 0.0214,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

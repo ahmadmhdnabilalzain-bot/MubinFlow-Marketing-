@@ -1,0 +1,216 @@
+{
+ "url": "https://horizonx.so/tools/skewed-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Skewed Carousel",
+ "metaTitle": "Skewed Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Skewed Carousel: Configure Skewed Carousel in the live HorizonX editor, swap the assets and edit the copy, then export production-ready HTML, Svelte or…",
+ "blurb": "A horizontal carousel that skews its slides with scroll velocity.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Geometry",
+  "Fewer geometry controls",
+  "Display",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Image. They fill the sample slots firs",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Initial slide",
+   "min": "0",
+   "max": "9",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "140",
+   "max": "280",
+   "step": "1",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Rotation",
+   "min": "0",
+   "max": "85",
+   "step": "1",
+   "value": "60"
+  },
+  {
+   "kind": "range",
+   "label": "Inactive scale",
+   "min": "0.6",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.85"
+  },
+  {
+   "kind": "range",
+   "label": "Perspective",
+   "min": "300",
+   "max": "1600",
+   "step": "20",
+   "value": "800"
+  },
+  {
+   "kind": "range",
+   "label": "Border radius",
+   "min": "0",
+   "max": "36",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Title blur",
+   "min": "0",
+   "max": "10",
+   "step": "0.5",
+   "value": "2"
+  },
+  {
+   "kind": "radio",
+   "label": "Titles:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Titles:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Controls:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Controls:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dots:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dots:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:false",
+   "value": "false",
+   "checked": true
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.5",
+   "max": "2",
+   "step": "0.1",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Loop:true",
+   "value": "true",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Loop:false",
+   "value": "false",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Keyboard:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Keyboard:false",
+   "value": "false",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Display"
+ ],
+ "canvases": 0,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 199,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0672,
+  "hover": 0.0978,
+  "click": 0.095,
+  "drag": 0.0671,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

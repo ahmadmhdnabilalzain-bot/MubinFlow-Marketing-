@@ -1,0 +1,229 @@
+{
+ "url": "https://horizonx.so/tools/neon-glass-card",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Neon Glass Card",
+ "metaTitle": "Neon Glass Card: Glassmorphism Card Effect | HorizonX",
+ "metaDesc": "Neon Glass Card is a glassmorphism card effect: two neon lights bloom behind a frosted pane and a ring of light runs the edge. Export one HTML file.",
+ "blurb": "A frosted card lit from behind by a travelling neon source, with editable copy, glyph and palette.",
+ "groups": [
+  "Copy",
+  "Card",
+  "Fewer card controls",
+  "Neon",
+  "Icon",
+  "Palette",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Eyebrow",
+   "value": "Signal 07"
+  },
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "Halcyon Drift"
+  },
+  {
+   "kind": "text",
+   "label": "Description",
+   "value": "Nine minutes of tide, recorded off a pie"
+  },
+  {
+   "kind": "text",
+   "label": "Meta",
+   "value": "Ambient · 9:41"
+  },
+  {
+   "kind": "text",
+   "label": "Action",
+   "value": "Listen"
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "180",
+   "max": "560",
+   "step": "2",
+   "value": "336"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "200",
+   "max": "720",
+   "step": "2",
+   "value": "452"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Frost",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "17"
+  },
+  {
+   "kind": "range",
+   "label": "Glass tint",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "11"
+  },
+  {
+   "kind": "range",
+   "label": "Hover lift",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Activation:always",
+   "value": "always",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Bloom intensity",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "72"
+  },
+  {
+   "kind": "range",
+   "label": "Bloom spread",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "58"
+  },
+  {
+   "kind": "range",
+   "label": "Sweep cycle",
+   "min": "800",
+   "max": "12000",
+   "step": "100",
+   "value": "4600"
+  },
+  {
+   "kind": "radio",
+   "label": "Glyph:spark",
+   "value": "spark",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Glyph:orbit",
+   "value": "orbit",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glyph:wave",
+   "value": "wave",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glyph:bolt",
+   "value": "bolt",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Glyph:prism",
+   "value": "prism",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Neon",
+   "value": "#6366f1"
+  },
+  {
+   "kind": "color",
+   "label": "Neon (second)",
+   "value": "#0ea5e9"
+  },
+  {
+   "kind": "color",
+   "label": "Ink",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Surface",
+   "value": "#171717"
+  },
+  {
+   "kind": "range",
+   "label": "Transition",
+   "min": "0",
+   "max": "1600",
+   "step": "10",
+   "value": "400"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Show copy"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0363,
+  "hover": 0.0289,
+  "click": 0.0093,
+  "drag": 0.0277,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

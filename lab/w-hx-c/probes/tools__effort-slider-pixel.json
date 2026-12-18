@@ -1,0 +1,159 @@
+{
+ "url": "https://horizonx.so/tools/effort-slider-pixel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Pixel Effort Slider",
+ "metaTitle": "Pixel Effort Slider: Interactive Range Sliders | HorizonX",
+ "metaDesc": "Pixel Effort Slider: A six-stop effort slider in an 8-bit style: a row of stepped blocks that light up as the knob passes, a sprite brain for a knob and…",
+ "blurb": "An 8-bit effort slider with stepped blocks, a sprite knob and typed labels that throws a LEVEL UP burst at the top.",
+ "groups": [
+  "Copy",
+  "Stops",
+  "Effects",
+  "Sound",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title",
+   "value": "EFFORT"
+  },
+  {
+   "kind": "text",
+   "label": "Left caption",
+   "value": "FASTER"
+  },
+  {
+   "kind": "text",
+   "label": "Right caption",
+   "value": "SMARTER"
+  },
+  {
+   "kind": "text",
+   "label": "Recommended badge",
+   "value": "RECOMMENDED"
+  },
+  {
+   "kind": "text",
+   "label": "Stop names (six, comma separated)",
+   "value": "LOW, MED, HIGH, EXTRA, MAX, GALAXY"
+  },
+  {
+   "kind": "range",
+   "label": "Recommended stop",
+   "min": "1",
+   "max": "6",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Starting stop",
+   "min": "1",
+   "max": "6",
+   "step": "1",
+   "value": "2"
+  },
+  {
+   "kind": "radio",
+   "label": "Burst at the top:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Burst at the top:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Shake:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Shake:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Sound:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Sound:false",
+   "value": "false",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Volume",
+   "min": "0",
+   "max": "100",
+   "step": "5",
+   "value": "70"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1600",
+   "step": "10",
+   "value": "800"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy"
+ ],
+ "canvases": 2,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0062,
+  "hover": 0.0025,
+  "click": 0.0018,
+  "drag": 0.0053,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

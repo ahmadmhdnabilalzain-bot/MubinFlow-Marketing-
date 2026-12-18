@@ -9,12 +9,26 @@ const require = createRequire(`${process.cwd()}/packages/asset-pipe/`);
 const sharp = require('sharp');
 sharp.concurrency(1);
 const root = 'lab/w-hx-c/shots';
-const done = new Set(fs.readFileSync('lab/w-hx-c/capture-log.jsonl', 'utf8')
-  .split('\n').filter(Boolean).map((l) => JSON.parse(l))
-  .filter((r) => r.ok).map((r) => r.dir));
+// Every folder that holds a capture, finished or refused part way.
+const done = new Set();
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (!e.isDirectory() || e.name === 'sections' || e.name === 'assets') {
+      continue;
+    }
+    const p = path.join(d, e.name);
+    if (fs.readdirSync(p).some((f) => f === 'sections' || f.endsWith('.png'))) {
+      done.add(p);
+    }
+    walk(p);
+  }
+}(root));
 let n = 0;
 for (const dir of done) {
   if (!fs.existsSync(dir)) continue;
+  for (const x of fs.readdirSync(dir).filter((f) => /^page@.*\.webm$/.test(f))) {
+    fs.rmSync(path.join(dir, x));
+  }
   for (const d of ['sections', 'assets']) {
     fs.rmSync(path.join(dir, d), { recursive: true, force: true });
   }

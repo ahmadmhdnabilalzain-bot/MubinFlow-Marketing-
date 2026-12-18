@@ -8,7 +8,7 @@ own (llms.txt, llms-catalog.txt and the pages).
    download, DESIGN.md, quota), OAuth sign-in, a discovery file and
    eight client setup pages. Unit: build an MCP server for our own
    catalogue and agents (`w-hx-mcp-server`).
-2. **Shaders, 253 live editors.** Palette, speed, scale, grain and
+2. **Shaders, 251 live editors.** Palette, speed, scale, grain and
    direction controls, answer to the pointer, export as HTML, Svelte,
    React or an MP4 frame. We hold 12 effects with HTML export only.
    Unit: framework export plus a larger effect set

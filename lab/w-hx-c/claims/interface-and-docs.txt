@@ -1,4 +1,4 @@
-# Claims on faqs, mcp, docs, pricing, figma-plugin, download, tools.
+# Claims on faqs, mcp, docs, pricing, the Figma plugin and the apps.
 @ /faqs | catalogue | terms
 Every plan includes the entire library. You can browse the full
 catalog with no limits.

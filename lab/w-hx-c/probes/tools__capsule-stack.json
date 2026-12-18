@@ -1,0 +1,161 @@
+{
+ "url": "https://horizonx.so/tools/capsule-stack",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Capsule Stack",
+ "metaTitle": "Capsule Stack: Interactive Gallery | HorizonX",
+ "metaDesc": "Capsule Stack: A scroll-driven stack of picture cards, with nothing around the animation. Try it free in your browser.",
+ "blurb": "Full screen picture cards that stack as the page scrolls: the first grows from a small rounded card, the next ones slide over it.",
+ "groups": [
+  "Pictures",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Captions 8",
+  "Cards",
+  "Fewer cards controls",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "First card start size",
+   "min": "20",
+   "max": "100",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "16"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius on entry",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Margin",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Dark layer",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Covered card size",
+   "min": "50",
+   "max": "100",
+   "step": "1",
+   "value": "75"
+  },
+  {
+   "kind": "range",
+   "label": "First card growth",
+   "min": "100",
+   "max": "900",
+   "step": "10",
+   "value": "300"
+  },
+  {
+   "kind": "range",
+   "label": "Landing softness",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Text start scale",
+   "min": "100",
+   "max": "150",
+   "step": "1",
+   "value": "110"
+  },
+  {
+   "kind": "range",
+   "label": "Text blur",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Text in",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.75"
+  },
+  {
+   "kind": "range",
+   "label": "Text out",
+   "min": "0.1",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ffffff"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.3178,
+  "hover": 0.0846,
+  "click": 0.0097,
+  "drag": 0.0162,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

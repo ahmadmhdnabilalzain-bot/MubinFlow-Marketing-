@@ -1,0 +1,160 @@
+{
+ "url": "https://horizonx.so/tools/parallax-minimap",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Parallax Minimap",
+ "metaTitle": "Parallax Minimap: Interactive Gallery | HorizonX",
+ "metaDesc": "Parallax Minimap: A one screen scroll animation: a stack of full screen pictures scrolls past with a parallax drift. Try it free in your browser.",
+ "blurb": "Full screen pictures scroll past with parallax while a glass band in the middle shows a small copy of the current one, with its title and caption.",
+ "groups": [
+  "Pictures",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "Captions 12",
+  "Band",
+  "Exit",
+  "Fewer exit controls",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Band height",
+   "min": "160",
+   "max": "360",
+   "step": "2",
+   "value": "250"
+  },
+  {
+   "kind": "range",
+   "label": "Centre picture width",
+   "min": "20",
+   "max": "60",
+   "step": "1",
+   "value": "35"
+  },
+  {
+   "kind": "range",
+   "label": "Glass tint",
+   "min": "0",
+   "max": "0.3",
+   "step": "0.01",
+   "value": "0.06"
+  },
+  {
+   "kind": "range",
+   "label": "Glass blur",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "color",
+   "label": "Text colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom as a picture leaves",
+   "min": "1",
+   "max": "1.3",
+   "step": "0.01",
+   "value": "1.08"
+  },
+  {
+   "kind": "range",
+   "label": "Opacity as it leaves",
+   "min": "0.1",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Turn as it leaves",
+   "min": "0",
+   "max": "6",
+   "step": "0.5",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Centre picture zoom as it leaves",
+   "min": "1",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.4"
+  },
+  {
+   "kind": "range",
+   "label": "Diagonal edge",
+   "min": "0",
+   "max": "8",
+   "step": "0.5",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Parallax",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Follow speed",
+   "min": "0.03",
+   "max": "0.3",
+   "step": "0.01",
+   "value": "0.08"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.3808,
+  "hover": 0.0396,
+  "click": 0.0103,
+  "drag": 0.0164,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "url": "https://horizonx.so/tools/card-stair",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Card Stair",
+ "metaTitle": "Card Stair: Interactive Gallery | HorizonX",
+ "metaDesc": "Card Stair: A scroll-driven picture gallery that is only the animation, with no intro or closing screen. Try it free in your browser.",
+ "blurb": "Picture cards that come in from alternating sides in a staircase, turning in 3D and landing flat as the page scrolls.",
+ "groups": [
+  "Captions",
+  "Fewer captions controls",
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "text",
+   "label": "Title 1",
+   "value": "Cobalt Visor"
+  },
+  {
+   "kind": "text",
+   "label": "Line 1",
+   "value": "Braided profile behind a light visor on "
+  },
+  {
+   "kind": "text",
+   "label": "Title 2",
+   "value": "Field Notes"
+  },
+  {
+   "kind": "text",
+   "label": "Line 2",
+   "value": "An ivory type plate with two cobalt dots"
+  },
+  {
+   "kind": "text",
+   "label": "Title 3",
+   "value": "Veil"
+  },
+  {
+   "kind": "text",
+   "label": "Line 3",
+   "value": "Black bands drawn across a calm portrait"
+  },
+  {
+   "kind": "text",
+   "label": "Title 4",
+   "value": "Nine Points"
+  },
+  {
+   "kind": "text",
+   "label": "Line 4",
+   "value": "A quiet ring of nine dots on an ivory ti"
+  },
+  {
+   "kind": "text",
+   "label": "Title 5",
+   "value": "Graphite"
+  },
+  {
+   "kind": "text",
+   "label": "Line 5",
+   "value": "A graphite controller in close-up, cool "
+  },
+  {
+   "kind": "text",
+   "label": "Title 6",
+   "value": "Module"
+  },
+  {
+   "kind": "text",
+   "label": "Line 6",
+   "value": "Dots and pills set on a strict monochrom"
+  },
+  {
+   "kind": "text",
+   "label": "Title 7",
+   "value": "Still Water"
+  },
+  {
+   "kind": "text",
+   "label": "Line 7",
+   "value": "Quiet frames for a slower kind of story."
+  },
+  {
+   "kind": "text",
+   "label": "Title 8",
+   "value": "Night Swim"
+  },
+  {
+   "kind": "text",
+   "label": "Line 8",
+   "value": "After dark, the colours do the talking."
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "20",
+   "max": "40",
+   "step": "1",
+   "value": "32"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "18"
+  },
+  {
+   "kind": "range",
+   "label": "Bottom shade",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.9"
+  },
+  {
+   "kind": "range",
+   "label": "Stair step",
+   "min": "50",
+   "max": "110",
+   "step": "1",
+   "value": "60"
+  },
+  {
+   "kind": "range",
+   "label": "Entry distance",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "55"
+  },
+  {
+   "kind": "range",
+   "label": "3D turn",
+   "min": "0",
+   "max": "80",
+   "step": "1",
+   "value": "48"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "600",
+   "step": "10",
+   "value": "260"
+  },
+  {
+   "kind": "range",
+   "label": "Settle line",
+   "min": "30",
+   "max": "70",
+   "step": "1",
+   "value": "50"
+  },
+  {
+   "kind": "range",
+   "label": "Smoothing",
+   "min": "0",
+   "max": "1",
+   "step": "0.05",
+   "value": "0.2"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#050506"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.2251,
+  "hover": 0.2338,
+  "click": 0.0136,
+  "drag": 0.0137,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "url": "https://horizonx.so/tools/tumble-ring",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Tumble Ring",
+ "metaTitle": "Tumble Ring: Interactive Gallery for WebGL | HorizonX",
+ "metaDesc": "Tumble Ring: A 3D carousel of curved photo cards arranged on a ring about 84% of the stage wide and seen almost side on, a little from above.",
+ "blurb": "A ring of curved photo cards that turns slowly on its own; drag spins it sideways and tumbles it end over end, and a fling eases back into the idle turn.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Ring",
+  "Fewer ring controls",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Card photo. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Ring size",
+   "min": "40",
+   "max": "95",
+   "step": "1",
+   "value": "84"
+  },
+  {
+   "kind": "range",
+   "label": "View from above",
+   "min": "0",
+   "max": "30",
+   "step": "0.1",
+   "value": "8.9"
+  },
+  {
+   "kind": "range",
+   "label": "Card height",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "66"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "4",
+   "step": "0.1",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Card corners",
+   "min": "0",
+   "max": "60",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Fold lines",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.24"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Turn speed",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor dot:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Cursor dot:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1600",
+   "step": "10",
+   "value": "720"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Pause turning",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1116,
+  "hover": 0.1122,
+  "click": 0.0902,
+  "drag": 0.1572,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

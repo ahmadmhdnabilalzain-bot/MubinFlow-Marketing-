@@ -1,0 +1,184 @@
+{
+ "url": "https://horizonx.so/tools/liquid-pagination",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Liquid Pagination",
+ "metaTitle": "Liquid Pagination: Animated Pagination Indicator | HorizonX",
+ "metaDesc": "Liquid Pagination is an animated pagination indicator: a liquid drop stretches to the page you pick, overshoots and settles. Try it free in your browser.",
+ "blurb": "A numbered pagination whose current page is a drop of ink: it stretches to the page you pick, thins as it travels and lands with a liquid tail.",
+ "groups": [
+  "Layout",
+  "Pages",
+  "Liquid",
+  "Palette",
+  "Preview",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "30",
+   "max": "120",
+   "step": "1",
+   "value": "82"
+  },
+  {
+   "kind": "range",
+   "label": "Button size",
+   "min": "44",
+   "max": "60",
+   "step": "1",
+   "value": "46"
+  },
+  {
+   "kind": "range",
+   "label": "Button gap",
+   "min": "0",
+   "max": "12",
+   "step": "1",
+   "value": "4"
+  },
+  {
+   "kind": "range",
+   "label": "Track padding",
+   "min": "4",
+   "max": "14",
+   "step": "1",
+   "value": "6"
+  },
+  {
+   "kind": "range",
+   "label": "Pages",
+   "min": "1",
+   "max": "99",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Current page",
+   "min": "1",
+   "max": "12",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "radio",
+   "label": "Visible slots:5",
+   "value": "5",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Visible slots:7",
+   "value": "7",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Visible slots:9",
+   "value": "9",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Liquid tail",
+   "min": "0",
+   "max": "10",
+   "step": "0.5",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Track",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Track border",
+   "value": "#e2e2e2"
+  },
+  {
+   "kind": "color",
+   "label": "Numbers",
+   "value": "#4a4a4a"
+  },
+  {
+   "kind": "color",
+   "label": "Hover",
+   "value": "#f2f2f2"
+  },
+  {
+   "kind": "color",
+   "label": "Drop",
+   "value": "#2b2b2b"
+  },
+  {
+   "kind": "color",
+   "label": "Drop shade",
+   "value": "#0c0c0c"
+  },
+  {
+   "kind": "color",
+   "label": "Number on the drop",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:loop",
+   "value": "loop",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Autoplay step",
+   "min": "700",
+   "max": "2000",
+   "step": "50",
+   "value": "1100"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 49,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0041,
+  "hover": 0.0028,
+  "click": 0.0043,
+  "drag": 0.003,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

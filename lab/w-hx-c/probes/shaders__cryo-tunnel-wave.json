@@ -1,0 +1,375 @@
+{
+ "url": "https://horizonx.so/shaders/cryo-tunnel-wave",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Cryo Tunnel Wave",
+ "metaTitle": "Cryo Tunnel Wave: WebGL Shader Background | HorizonX",
+ "metaDesc": "Cryo Tunnel Wave: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Smooth 3D shader gradient blending obsidian and soft opal tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief 4",
+  "Transform",
+  "Grade 8",
+  "Camera",
+  "Warp 6",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#040a16"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#124080"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#2e76c2"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#74b2ea"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#e8f4fe"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Cosmos Void Backdrop",
+   "value": "#040a16"
+  },
+  {
+   "kind": "range",
+   "label": "Louver / Pinwheel Frequency",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.2"
+  },
+  {
+   "kind": "range",
+   "label": "Spiral Arm Curvature",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Anamorphic Sub-Spikes",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Blade Crease Focus",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Radial Pulse Modulation",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.57"
+  },
+  {
+   "kind": "range",
+   "label": "Pinwheel Vortex Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Starburst Falloff Span",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Supernova Cross-Flare Mode",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.74"
+  },
+  {
+   "kind": "range",
+   "label": "Peripheral Ray Radiance",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Prismatic Louver Split",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Razor Blade Contours:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Razor Blade Contours:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Frame / seed (Phase Seed)",
+   "min": "0",
+   "max": "2516",
+   "step": "1",
+   "value": "2516"
+  },
+  {
+   "kind": "range",
+   "label": "Overall Zoom Level",
+   "min": "0.25",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.95"
+  },
+  {
+   "kind": "range",
+   "label": "Canvas Rotation °",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Flow Incidence Angle °",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "-18"
+  },
+  {
+   "kind": "range",
+   "label": "Horizontal Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Vertical Center Shift",
+   "min": "-1",
+   "max": "1",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Horizon / Focal Bias Y",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Focal Center Bias X",
+   "min": "-0.8",
+   "max": "0.8",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Anamorphic Stretch X/Y",
+   "min": "0.4",
+   "max": "2.2",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Time Velocity Multiplier",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Phase Scrub Offset",
+   "min": "0",
+   "max": "60",
+   "step": "0.25",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Lens Zoom",
+   "min": "0.35",
+   "max": "3",
+   "step": "0.02",
+   "value": "1.01"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Canvas Rotation (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Prism RGB Aberration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tactile Halftone Matrix",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Halftone Cell Pitch (px)",
+   "min": "2",
+   "max": "10",
+   "step": "0.25",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · CRT Phosphor Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · 35mm Silver Film Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Optical Lens Vignette",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 5,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.4478,
+  "hover": 0.4518,
+  "click": 0.447,
+  "drag": 0.4783,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

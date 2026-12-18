@@ -1,0 +1,212 @@
+{
+ "url": "https://horizonx.so/tools/interior-glitch-gallery",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Interior Glitch Gallery",
+ "metaTitle": "Interior Glitch Gallery: Interactive Gallery | HorizonX",
+ "metaDesc": "Interior Glitch Gallery: A horizontal gallery of rounded photo cards on a light grey stage. Try it free in your browser.",
+ "blurb": "A looping track of rounded photo cards on a gentle concave curve; hovering a card stops the drift and plays a TV signal failure over the picture while a wave runs through its edges.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "Cards",
+  "Glitch",
+  "Motion",
+  "Stage",
+  "More stage controls 3"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 01 · curls portrait with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 01 · curls portrait with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Card photo. They fill the sample slots",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "25",
+   "max": "80",
+   "step": "1",
+   "value": "47"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "20",
+   "step": "0.5",
+   "value": "7"
+  },
+  {
+   "kind": "radio",
+   "label": "Card shape:4:3",
+   "value": "4:3",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Card shape:3:2",
+   "value": "3:2",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Card shape:1:1",
+   "value": "1:1",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Card shape:3:4",
+   "value": "3:4",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Card corners",
+   "min": "0",
+   "max": "15",
+   "step": "0.5",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Curve",
+   "min": "0",
+   "max": "0.4",
+   "step": "0.01",
+   "value": "0.12"
+  },
+  {
+   "kind": "radio",
+   "label": "Glitch on:hover",
+   "value": "hover",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Glitch on:always",
+   "value": "always",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Burst strength",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Bad signal",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Edge wave",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Drift speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Wheel:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "radio",
+   "label": "Centre shade:true",
+   "value": "true",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Centre shade:false",
+   "value": "false",
+   "checked": false
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Pause drift",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 54,
+ "iframes": 0,
+ "videos": 182,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [],
+ "probe": {
+  "onLoadMotion": 0.1048,
+  "hover": 0.1111,
+  "click": 0.0331,
+  "drag": 0.1393,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

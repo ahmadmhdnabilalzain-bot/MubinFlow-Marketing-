@@ -1,0 +1,158 @@
+{
+ "url": "https://horizonx.so/tools/particle-galaxy",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Particle Galaxy",
+ "metaTitle": "Particle Galaxy: WebGL Galaxy Animation | HorizonX",
+ "metaDesc": "Particle Galaxy is a WebGL galaxy animation: a slow swirl of white and blue particles. Tune it live and export as HTML, Svelte or React.",
+ "blurb": "A slow, swirling galaxy of white and blue particles with adjustable turbulence and a fixed frame.",
+ "groups": [
+  "Particles",
+  "Composition",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Density",
+   "min": "10",
+   "max": "100",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Particle size",
+   "min": "25",
+   "max": "300",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "10",
+   "max": "200",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Primary colour",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Accent colour",
+   "value": "#4267ff"
+  },
+  {
+   "kind": "range",
+   "label": "Galaxy size",
+   "min": "30",
+   "max": "150",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "-90",
+   "max": "90",
+   "step": "1",
+   "value": "-23"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "15",
+   "max": "100",
+   "step": "1",
+   "value": "44"
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Rotation speed",
+   "min": "-200",
+   "max": "200",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Turbulence",
+   "min": "0",
+   "max": "300",
+   "step": "1",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "960"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1080",
+   "step": "10",
+   "value": "540"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "64",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0249,
+  "hover": 0.0187,
+  "click": 0.0184,
+  "drag": 0.0254,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

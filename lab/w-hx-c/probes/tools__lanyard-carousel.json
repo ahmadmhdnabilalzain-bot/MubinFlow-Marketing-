@@ -1,0 +1,122 @@
+{
+ "url": "https://horizonx.so/tools/lanyard-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Lanyard Carousel",
+ "metaTitle": "Lanyard Carousel: Interactive Carousel | HorizonX",
+ "metaDesc": "Lanyard Carousel: Six place cards hang from a sagging string by lanyards, with the current one large in the middle and the others shrinking to the sides.",
+ "blurb": "Place cards hanging from a string by lanyards that slide one card at a time, swing from the pull and flip to a boarding pass with the details.",
+ "groups": [
+  "Cards",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "70",
+   "max": "120",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Accent",
+   "value": "#a097d9"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Time per card",
+   "min": "1500",
+   "max": "8000",
+   "step": "100",
+   "value": "2800"
+  },
+  {
+   "kind": "range",
+   "label": "Swing",
+   "min": "0",
+   "max": "200",
+   "step": "10",
+   "value": "100"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1920",
+   "step": "10",
+   "value": "1280"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "1440",
+   "step": "10",
+   "value": "960"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 71,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.1571,
+  "hover": 0.1187,
+  "click": 0.1794,
+  "drag": 0.0723,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

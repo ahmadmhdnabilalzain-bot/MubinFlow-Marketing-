@@ -1,0 +1,37 @@
+{
+ "url": "https://horizonx.so/collections/landing-page-design",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Landing Page Templates",
+ "metaTitle": "Landing Page Templates & Concepts · HorizonX",
+ "metaDesc": "A curated set of landing page templates: heroes, layouts and CTA patterns you can copy into Figma and ship. Real conversion-focused designs on HorizonX.",
+ "blurb": "",
+ "groups": [
+  "Resources",
+  "",
+  "English"
+ ],
+ "controls": [
+  {
+   "kind": "email",
+   "label": "Email address",
+   "value": ""
+  }
+ ],
+ "toolbar": [],
+ "canvases": 0,
+ "svgs": 105,
+ "iframes": 0,
+ "videos": 32,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.0723,
+  "hover": 0.0877,
+  "click": 0.0201,
+  "drag": 0.0384,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

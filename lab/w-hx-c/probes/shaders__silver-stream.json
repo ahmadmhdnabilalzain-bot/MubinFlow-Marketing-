@@ -1,0 +1,115 @@
+{
+ "url": "https://horizonx.so/shaders/silver-stream",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Silver Stream",
+ "metaTitle": "Silver Stream: Animated Line Shader Background | HorizonX",
+ "metaDesc": "Silver Stream: animated WebGL line shader background. Code-generated silver particle ribbons and fragmented trails over deep green-black.",
+ "blurb": "Code-generated silver particle ribbons and fragmented trails over deep green-black.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Motion",
+  "More motion controls 1"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#182322"
+  },
+  {
+   "kind": "color",
+   "label": "Silver particles",
+   "value": "#dce7e7"
+  },
+  {
+   "kind": "range",
+   "label": "Particle density",
+   "min": "70",
+   "max": "190",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Point size",
+   "min": "0.5",
+   "max": "5",
+   "step": "0.1",
+   "value": "2.4"
+  },
+  {
+   "kind": "range",
+   "label": "Trail length",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Curve depth",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Ribbon spread",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Brightness",
+   "min": "0.2",
+   "max": "2",
+   "step": "0.05",
+   "value": "1.1"
+  },
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "0.5",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Flow speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.35"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 17,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.042,
+  "hover": 0.0227,
+  "click": 0.0161,
+  "drag": 0.0404,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

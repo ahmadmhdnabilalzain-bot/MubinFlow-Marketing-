@@ -1,0 +1,104 @@
+{
+ "url": "https://horizonx.so/tools/loader-smooth-dot-shift",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Smooth Shift",
+ "metaTitle": "Smooth Shift: Dot Loader Animation | HorizonX",
+ "metaDesc": "Smooth Shift is a dot loader animation. Tune palette, surface, scale, speed and playback in the HorizonX editor, then export a self-contained Vanilla…",
+ "blurb": "Smooth Shift rebuilt in framework-independent HTML, CSS, SVG and Vanilla JavaScript.",
+ "groups": [
+  "Appearance",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "radio",
+   "label": "Palette:graphite",
+   "value": "graphite",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:blue",
+   "value": "blue",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Palette:emerald",
+   "value": "emerald",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Contrast:dark",
+   "value": "dark",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Contrast:light",
+   "value": "light",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:play",
+   "value": "play",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Playback:pause",
+   "value": "pause",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "0.5",
+   "max": "1.75",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 42,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0048,
+  "hover": 0.0021,
+  "click": 0.0023,
+  "drag": 0.0057,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "url": "https://horizonx.so/shaders/halo-drift",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Halo Drift",
+ "metaTitle": "Halo Drift: Animated Gradient Shader Background | HorizonX",
+ "metaDesc": "Halo Drift: animated WebGL gradient shader background. Try it free in your browser.",
+ "blurb": "A soft halo of glass light drifting across the whole canvas: white highlights, blue and amber passages sweeping through a six-second loop.",
+ "groups": [
+  "Look",
+  "More look controls 5",
+  "Motion",
+  "Fewer motion controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Zoom",
+   "min": "1",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Exposure",
+   "min": "0.4",
+   "max": "1.6",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Highlight roll-off",
+   "min": "0",
+   "max": "0.8",
+   "step": "0.05",
+   "value": "0.2"
+  },
+  {
+   "kind": "range",
+   "label": "Light speed",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Timeline offset",
+   "min": "0",
+   "max": "6",
+   "step": "0.05",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 32,
+ "iframes": 0,
+ "videos": 15,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.3346,
+  "hover": 0.2383,
+  "click": 0.2615,
+  "drag": 0.3629,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

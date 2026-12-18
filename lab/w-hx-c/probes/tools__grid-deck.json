@@ -1,0 +1,156 @@
+{
+ "url": "https://horizonx.so/tools/grid-deck",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Grid Deck",
+ "metaTitle": "Grid Deck: Interactive Gallery for React & Svelte | HorizonX",
+ "metaDesc": "Grid Deck: Configure Grid Deck in the live HorizonX editor, replace the card deck and tune the rotation and depth, then export production-ready HTML…",
+ "blurb": "A 3D grid of cards dealt as a rotating deck that dives through perspective.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Grid",
+  "Motion",
+  "Playback",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Items",
+   "min": "12",
+   "max": "96",
+   "step": "1",
+   "value": "24"
+  },
+  {
+   "kind": "range",
+   "label": "Columns",
+   "min": "2",
+   "max": "10",
+   "step": "1",
+   "value": "3"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "40",
+   "step": "1",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "range",
+   "label": "Depth",
+   "min": "0",
+   "max": "6000",
+   "step": "100",
+   "value": "500"
+  },
+  {
+   "kind": "range",
+   "label": "Tilt",
+   "min": "0",
+   "max": "70",
+   "step": "1",
+   "value": "30"
+  },
+  {
+   "kind": "range",
+   "label": "Spin",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "70"
+  },
+  {
+   "kind": "range",
+   "label": "Loop duration",
+   "min": "3",
+   "max": "24",
+   "step": "1",
+   "value": "12"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "320",
+   "max": "1440",
+   "step": "10",
+   "value": "900"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "560"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Playback"
+ ],
+ "canvases": 0,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 170,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0401,
+  "hover": 0.1352,
+  "click": 0.0616,
+  "drag": 0.0775,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

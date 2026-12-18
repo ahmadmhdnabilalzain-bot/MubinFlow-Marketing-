@@ -1,0 +1,303 @@
+{
+ "url": "https://horizonx.so/shaders/selene-cinnabar-silk",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Selene Cinnabar Silk",
+ "metaTitle": "Selene Cinnabar Silk: WebGL Shader Background | HorizonX",
+ "metaDesc": "Selene Cinnabar Silk: animated WebGL shader background. Try it free in your browser.",
+ "blurb": "Flowing 3D silk wave shader gradient blending cinnabar and apricot tones with customizable speed, colors, and grain.",
+ "groups": [
+  "Colors",
+  "Look",
+  "Shape 11",
+  "Relief 4",
+  "Transform 9",
+  "Grade 8",
+  "Camera",
+  "Warp 6",
+  "Effects",
+  "Motion"
+ ],
+ "controls": [
+  {
+   "kind": "color",
+   "label": "Color 1",
+   "value": "#1c100e"
+  },
+  {
+   "kind": "color",
+   "label": "Color 2",
+   "value": "#d0300e"
+  },
+  {
+   "kind": "color",
+   "label": "Color 3",
+   "value": "#f45212"
+  },
+  {
+   "kind": "color",
+   "label": "Color 4",
+   "value": "#fc8e48"
+  },
+  {
+   "kind": "color",
+   "label": "Color 5",
+   "value": "#fad6c4"
+  },
+  {
+   "kind": "range",
+   "label": "Active Palette Stops",
+   "min": "1",
+   "max": "7",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "color",
+   "label": "Stipple Matrix Backdrop",
+   "value": "#1c100e"
+  },
+  {
+   "kind": "range",
+   "label": "Stepped Gradient Folds",
+   "min": "0.4",
+   "max": "6",
+   "step": "0.05",
+   "value": "2.55"
+  },
+  {
+   "kind": "range",
+   "label": "Dithered Ribbon Swell",
+   "min": "0.1",
+   "max": "3",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Bayer / FM Stipple Scale",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Posterize / Threshold Crispness",
+   "min": "0.3",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stochastic Dither Drift",
+   "min": "0.05",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.63"
+  },
+  {
+   "kind": "range",
+   "label": "Vortex Dither Twist",
+   "min": "0",
+   "max": "4",
+   "step": "0.05",
+   "value": "0.5"
+  },
+  {
+   "kind": "range",
+   "label": "Transition Band Span",
+   "min": "0.2",
+   "max": "2.5",
+   "step": "0.02",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Stipple Highlight Boost",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.86"
+  },
+  {
+   "kind": "range",
+   "label": "Halftone Edge Softness",
+   "min": "0",
+   "max": "2",
+   "step": "0.02",
+   "value": "0.66"
+  },
+  {
+   "kind": "range",
+   "label": "Chromatic Dither Registration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Quantized Band Wireframe:on",
+   "value": "on",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Quantized Band Wireframe:off",
+   "value": "off",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Subtle Tactile Texture:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Grain Amount (Fine Grain Mix)",
+   "min": "0",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Time Velocity Multiplier",
+   "min": "0",
+   "max": "3",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Phase Scrub Offset",
+   "min": "0",
+   "max": "60",
+   "step": "0.25",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Lens Zoom",
+   "min": "0.35",
+   "max": "3",
+   "step": "0.02",
+   "value": "1.01"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Canvas Rotation (°)",
+   "min": "-180",
+   "max": "180",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan X",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Camera Pan Y",
+   "min": "-1",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Prism RGB Aberration",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.22"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Tactile Halftone Matrix",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Halftone Cell Pitch (px)",
+   "min": "2",
+   "max": "10",
+   "step": "0.25",
+   "value": "3.5"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · CRT Phosphor Scanlines",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · 35mm Silver Film Grain",
+   "min": "0",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.14"
+  },
+  {
+   "kind": "range",
+   "label": "Juas.dev · Optical Lens Vignette",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.02",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Animation Velocity",
+   "min": "0",
+   "max": "3",
+   "step": "0.02",
+   "value": "0.78"
+  }
+ ],
+ "toolbar": [
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export MP4",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 38,
+ "iframes": 0,
+ "videos": 5,
+ "audios": 0,
+ "probe": {
+  "onLoadMotion": 0.2628,
+  "hover": 0.393,
+  "click": 0.2205,
+  "drag": 0.4292,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

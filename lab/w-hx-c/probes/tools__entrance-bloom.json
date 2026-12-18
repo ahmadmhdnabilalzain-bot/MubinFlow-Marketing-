@@ -1,0 +1,145 @@
+{
+ "url": "https://horizonx.so/tools/entrance-bloom",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Entrance Bloom",
+ "metaTitle": "Entrance Bloom: Interactive Loader | HorizonX",
+ "metaDesc": "Entrance Bloom: Configure Entrance Bloom in the live HorizonX editor, replace the image deck, tune its geometry and motion, then export production-ready…",
+ "blurb": "A compact image stack blooms from the centre and unwinds into a slow orbital composition.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "Ring",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 05 · card 5 with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card size",
+   "min": "0.06",
+   "max": "0.2",
+   "step": "0.005",
+   "value": "0.115"
+  },
+  {
+   "kind": "range",
+   "label": "Card radius",
+   "min": "0",
+   "max": "24",
+   "step": "1",
+   "value": "5"
+  },
+  {
+   "kind": "range",
+   "label": "Ring spread",
+   "min": "0.2",
+   "max": "1",
+   "step": "0.02",
+   "value": "0.7"
+  },
+  {
+   "kind": "range",
+   "label": "Entrance",
+   "min": "200",
+   "max": "2000",
+   "step": "50",
+   "value": "1000"
+  },
+  {
+   "kind": "range",
+   "label": "Stagger",
+   "min": "0",
+   "max": "400",
+   "step": "10",
+   "value": "150"
+  },
+  {
+   "kind": "range",
+   "label": "Ring turn",
+   "min": "4000",
+   "max": "60000",
+   "step": "1000",
+   "value": "20000"
+  },
+  {
+   "kind": "range",
+   "label": "Flip every",
+   "min": "500",
+   "max": "8000",
+   "step": "100",
+   "value": "2000"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "360",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 46,
+ "iframes": 0,
+ "videos": 178,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0581,
+  "hover": 0.0654,
+  "click": 0.0653,
+  "drag": 0.0492,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

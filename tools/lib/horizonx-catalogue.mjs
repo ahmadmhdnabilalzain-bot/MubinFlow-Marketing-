@@ -94,16 +94,19 @@ function captureProblems(id, part, r, lists) {
   const c = r.capture;
   if (r.family === 'claim') return [];
   if (!c) return [`${id}: no capture and no notSeen`];
-  if (c.notSeen) {
+  if (c.notSeen && !Array.isArray(c)) {
     return text(c.notSeen.reason).trim() ? []
       : [`${id}: notSeen without a reason`];
   }
   const bad = [];
   const list = lists[part];
   if (!list) return [`${id}: no lab/w-hx-${part}/shots.sha256 list`];
-  for (const f of Object.values(c).map(flat)) {
+  const files = (Array.isArray(c) ? c.map((v) => ['file', v])
+    : typeof c === 'string' ? [['file', c]] : Object.entries(c))
+    .filter(([k]) => k !== 'note');
+  for (const f of files.map(([, v]) => flat(v))) {
     if (!list.has(f)) bad.push(`${id}: ${f} not in shots.sha256`);
   }
-  if (!Object.keys(c).length) bad.push(`${id}: empty capture`);
+  if (!files.length) bad.push(`${id}: empty capture`);
   return bad;
 }

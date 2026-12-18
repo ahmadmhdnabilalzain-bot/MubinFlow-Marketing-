@@ -1,0 +1,124 @@
+{
+ "url": "https://horizonx.so/tools/drip-fall-carousel",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Drip Fall Carousel",
+ "metaTitle": "Drip Fall Carousel: Interactive Gallery for WebGL | HorizonX",
+ "metaDesc": "Drip Fall Carousel: Drip Fall Carousel stacks round pictures in a column that falls on its own. Try it free in your browser.",
+ "blurb": "A vertical gallery of round pictures that keeps falling: each one drops in from the top as a liquid drop, rounds out in full colour in the middle and melts away at the bottom, dripping toward the floor.",
+ "groups": [
+  "Drops",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "Motion",
+  "Stage",
+  "More stage controls 2"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Replace 02 · orbit dots with a local file",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Replace 02 · orbit dots with a local image",
+   "value": ""
+  },
+  {
+   "kind": "file",
+   "label": "Add several images to Pictures. They fill the sample slots f",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Drop size",
+   "min": "70",
+   "max": "130",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "range",
+   "label": "Arc",
+   "min": "0",
+   "max": "30",
+   "step": "1",
+   "value": "14"
+  },
+  {
+   "kind": "range",
+   "label": "Two-tone sides",
+   "min": "0",
+   "max": "100",
+   "step": "5",
+   "value": "100"
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Autoplay:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Fall speed",
+   "min": "10",
+   "max": "100",
+   "step": "1",
+   "value": "42"
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 51,
+ "iframes": 0,
+ "videos": 165,
+ "audios": 0,
+ "exportFormats": [],
+ "exportPanel": [
+  "Close"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0785,
+  "hover": 0.1054,
+  "click": 0.2077,
+  "drag": 0.0181,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

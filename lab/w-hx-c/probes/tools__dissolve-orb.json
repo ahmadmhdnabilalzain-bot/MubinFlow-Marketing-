@@ -1,0 +1,244 @@
+{
+ "url": "https://horizonx.so/tools/dissolve-orb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Dissolve Orb",
+ "metaTitle": "Dissolve Orb: Interactive Orbs for WebGL | HorizonX",
+ "metaDesc": "Dissolve Orb: A particle orb drawn in real time with WebGL 2. Try it free in your browser.",
+ "blurb": "A WebGL orb of 120,000 purple and black beads with a shallow depth of field. Hover it and it disintegrates from the pointer into drifting dust, then flies back together.",
+ "groups": [
+  "Beads",
+  "Lens",
+  "Dissolve",
+  "Fewer dissolve controls",
+  "Colour",
+  "Motion",
+  "More motion controls 2",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Beads",
+   "min": "30000",
+   "max": "220000",
+   "step": "5000",
+   "value": "120000"
+  },
+  {
+   "kind": "range",
+   "label": "Bead size",
+   "min": "2",
+   "max": "7",
+   "step": "0.1",
+   "value": "3.4"
+  },
+  {
+   "kind": "range",
+   "label": "Gaps",
+   "min": "0",
+   "max": "0.7",
+   "step": "0.01",
+   "value": "0.28"
+  },
+  {
+   "kind": "range",
+   "label": "Relief",
+   "min": "0",
+   "max": "1.5",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Depth blur",
+   "min": "0",
+   "max": "2",
+   "step": "0.05",
+   "value": "0.6"
+  },
+  {
+   "kind": "range",
+   "label": "Focus depth",
+   "min": "-0.6",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.75"
+  },
+  {
+   "kind": "radio",
+   "label": "Idle loop:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Idle loop:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve on hover:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Dissolve on hover:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Loop every",
+   "min": "5",
+   "max": "20",
+   "step": "0.5",
+   "value": "10"
+  },
+  {
+   "kind": "range",
+   "label": "Amount",
+   "min": "0.3",
+   "max": "1",
+   "step": "0.01",
+   "value": "0.8"
+  },
+  {
+   "kind": "range",
+   "label": "Scatter",
+   "min": "0.3",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "range",
+   "label": "Dissolve time",
+   "min": "0.4",
+   "max": "4",
+   "step": "0.1",
+   "value": "1.5"
+  },
+  {
+   "kind": "range",
+   "label": "Return time",
+   "min": "0.4",
+   "max": "5",
+   "step": "0.1",
+   "value": "2"
+  },
+  {
+   "kind": "color",
+   "label": "Purple",
+   "value": "#6d2fe0"
+  },
+  {
+   "kind": "color",
+   "label": "Highlight",
+   "value": "#cdb6ff"
+  },
+  {
+   "kind": "color",
+   "label": "Black",
+   "value": "#0b0612"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.25",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1040",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "0.4",
+   "max": "0.92",
+   "step": "0.01",
+   "value": "0.62"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 142,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0989,
+  "hover": 0.1859,
+  "click": 0.1262,
+  "drag": 0.1357,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

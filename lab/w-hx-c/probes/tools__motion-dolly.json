@@ -1,0 +1,167 @@
+{
+ "url": "https://horizonx.so/tools/motion-dolly",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Motion Dolly",
+ "metaTitle": "Motion Dolly: Interactive Carousel | HorizonX",
+ "metaDesc": "Motion Dolly: Configure card geometry, timing and easing in a live editor, then export production-ready HTML, Svelte or React code.",
+ "blurb": "A vertical card dolly where the deck steps up one slot at a time while the camera pushes in, so each image grows as it rises into frame.",
+ "groups": [
+  "Assets",
+  "1",
+  "2",
+  "3",
+  "4",
+  "Scene",
+  "Fewer scene controls",
+  "Timing",
+  "Easing"
+ ],
+ "controls": [
+  {
+   "kind": "file",
+   "label": "Add several images to Images. They fill the sample slots fir",
+   "value": ""
+  },
+  {
+   "kind": "range",
+   "label": "Card width",
+   "min": "140",
+   "max": "420",
+   "step": "1",
+   "value": "200"
+  },
+  {
+   "kind": "range",
+   "label": "Gap",
+   "min": "0",
+   "max": "320",
+   "step": "1",
+   "value": "109"
+  },
+  {
+   "kind": "range",
+   "label": "Corner radius",
+   "min": "0",
+   "max": "48",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "radio",
+   "label": "Corner marks:On",
+   "value": "On",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Corner marks:Off",
+   "value": "Off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Viewport height",
+   "min": "280",
+   "max": "760",
+   "step": "1",
+   "value": "514"
+  },
+  {
+   "kind": "range",
+   "label": "Depth step",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.01",
+   "value": "0.26"
+  },
+  {
+   "kind": "range",
+   "label": "Cycle",
+   "min": "0.8",
+   "max": "6",
+   "step": "0.1",
+   "value": "2.1"
+  },
+  {
+   "kind": "range",
+   "label": "Step duration",
+   "min": "0.3",
+   "max": "4",
+   "step": "0.05",
+   "value": "1.45"
+  },
+  {
+   "kind": "range",
+   "label": "Slot stagger",
+   "min": "0",
+   "max": "0.5",
+   "step": "0.005",
+   "value": "0.08"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 1",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0.33"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 2",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 3",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "0"
+  },
+  {
+   "kind": "number",
+   "label": "Easing point 4",
+   "min": "",
+   "max": "",
+   "step": "0.01",
+   "value": "1"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Pause autoplay",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 1,
+ "svgs": 52,
+ "iframes": 0,
+ "videos": 187,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0603,
+  "hover": 0.0498,
+  "click": 0.0156,
+  "drag": 0.0188,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

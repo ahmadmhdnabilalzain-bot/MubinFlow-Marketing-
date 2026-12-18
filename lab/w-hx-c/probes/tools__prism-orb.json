@@ -1,0 +1,137 @@
+{
+ "url": "https://horizonx.so/tools/prism-orb",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg"
+ },
+ "title": "Prism Orb",
+ "metaTitle": "Prism Orb: Interactive Orbs for WebGL | HorizonX",
+ "metaDesc": "Prism Orb: A prism orb rendered in real time with WebGL 2 and no library. Try it free in your browser.",
+ "blurb": "An iridescent glass orb in WebGL 2: soft bands of cyan, violet, magenta and amber turn inside a glassy rim with a notch that travels around its edge, in a seamless 3.6 second loop.",
+ "groups": [
+  "Colour",
+  "Motion",
+  "Stage",
+  "Fewer stage controls"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Hue shift",
+   "min": "0",
+   "max": "360",
+   "step": "1",
+   "value": "0"
+  },
+  {
+   "kind": "range",
+   "label": "Saturation",
+   "min": "0",
+   "max": "1.6",
+   "step": "0.01",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:playing",
+   "value": "playing",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Animation:paused",
+   "value": "paused",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Speed",
+   "min": "0.1",
+   "max": "2",
+   "step": "0.05",
+   "value": "1"
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:clockwise",
+   "value": "clockwise",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Direction:counter-clockwise",
+   "value": "counter-clockwise",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Drag to rotate:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "color",
+   "label": "Background",
+   "value": "#ececec"
+  },
+  {
+   "kind": "range",
+   "label": "Stage width",
+   "min": "240",
+   "max": "1040",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Stage height",
+   "min": "240",
+   "max": "860",
+   "step": "10",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Orb size",
+   "min": "0.3",
+   "max": "0.75",
+   "step": "0.01",
+   "value": "0.5"
+  }
+ ],
+ "toolbar": [
+  "Choose files to upload",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen"
+ ],
+ "canvases": 2,
+ "svgs": 44,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.044,
+  "hover": 0.0468,
+  "click": 0.0432,
+  "drag": 0.0429,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

@@ -43,7 +43,7 @@ export function holderFor(row) {
   if (f === 'agent-interface') {
     return { 'figma-plugin': P.figma, 'open-source': P.oss }[k] || P.mcp;
   }
-  const byKind = { 'machine-file': P.mcp, 'mcp-endpoint': P.mcp,
+  const byKind = { 'registry-page': P.registry, 'machine-file': P.mcp, 'mcp-endpoint': P.mcp,
     affiliate: P.creators, legal: P.legal, pricing: { ours: P.pricing.ours },
     'desktop-app': P.apps, 'creator-programme': P.creators,
     community: P.community, 'language-version': P.i18n,
@@ -89,8 +89,13 @@ function captureOf(url, dir, kind) {
   const shown = Object.values(files).some(Boolean);
   const l = log.get(url);
   if (shown) {
-    return Object.fromEntries(Object.entries(files).filter(([, v]) => v)
-      .map(([k, v]) => [k, chunk(v)]));
+    const got = Object.fromEntries(Object.entries(files)
+      .filter(([, v]) => v).map(([k, v]) => [k, chunk(v)]));
+    if (log.get(url) && !log.get(url).ok && !files.manifest) {
+      got.note = ['capture.mjs refused the page as too heavy; the first',
+        'screen is from the editor probe (no sections, no full page)'];
+    }
+    return got;
   }
   const why = l?.skipped ? l.why
     : !l ? 'not reached within the 6-hour time limit'
@@ -106,13 +111,21 @@ function rowOf(url) {
   const c = classify(p);
   const dir = dirOf(url);
   const m = jread(`${dir}/manifest.json`);
-  const slugFile = u.pathname.slice(1).replace(/\//g, '__');
+  const slugFile = u.pathname === '/' ? 'root'
+    : u.pathname.slice(1).replace(/\//g, '__');
   const pr = jread(`${HERE}/probes/${slugFile}.json`);
   const meta = m?.structure?.meta || {
     title: pr?.metaTitle, description: pr?.metaDesc || pr?.blurb };
   const row = { url: chunk(url), ...c };
   row.name = wrap(pr?.title || (meta.title || '').split(/ [|:] /)[0] || p);
   row.what = wrap(meta.description || firstLine(tread(`${dir}/page.md`)));
+  if (row.kind === 'language-version') {
+    // Their copy is not kept: this study stays UAE-only (LEDGER 4fq).
+    const [, lang, ...rest] = p.split('/');
+    row.name = `${lang} version of /${rest.join('/')}`;
+    row.what = wrap(`Translated copy of a page, language code ${lang}; `
+      + 'its words are not kept here');
+  }
   const beh = behaviour(pr);
   const v = m?.views?.[0];
   row.behaviour = {
@@ -127,6 +140,7 @@ function rowOf(url) {
   };
   row.controls = (pr?.controls || []).map(controlLine);
   row.groups = (pr?.groups || []).filter(Boolean);
+  if (row.kind === 'language-version') { row.groups = []; row.controls = []; }
   row.exports = exportsOf(pr, meta, row);
   row.licence = licenceOf(row);
   row.price = priceOf(row);

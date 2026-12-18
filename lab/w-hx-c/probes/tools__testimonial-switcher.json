@@ -1,0 +1,204 @@
+{
+ "url": "https://horizonx.so/tools/testimonial-switcher",
+ "ok": true,
+ "status": 200,
+ "shots": {
+  "desktop": "desktop-first.jpg",
+  "video": "interaction.webm",
+  "phone": "phone-first.jpg"
+ },
+ "title": "Testimonial Switcher",
+ "metaTitle": "Testimonial Switcher: Interactive Testimonials | HorizonX",
+ "metaDesc": "Testimonial Switcher: A testimonial block where picking an author is a crossfade, not a cut. Try it free in your browser.",
+ "blurb": "A quote that crossfades between authors over a rail of generated avatars, each one widening into a name pill, with an autoplay ring that fills around the active face.",
+ "groups": [
+  "Layout",
+  "Copy",
+  "Avatars",
+  "Autoplay",
+  "Palette",
+  "Motion",
+  "Stage"
+ ],
+ "controls": [
+  {
+   "kind": "range",
+   "label": "Width",
+   "min": "280",
+   "max": "720",
+   "step": "4",
+   "value": "480"
+  },
+  {
+   "kind": "range",
+   "label": "Quote to rail",
+   "min": "16",
+   "max": "72",
+   "step": "2",
+   "value": "40"
+  },
+  {
+   "kind": "range",
+   "label": "Avatar",
+   "min": "26",
+   "max": "48",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "range",
+   "label": "Rail gap",
+   "min": "2",
+   "max": "20",
+   "step": "1",
+   "value": "8"
+  },
+  {
+   "kind": "text",
+   "label": "Roster",
+   "value": "They shipped in a week what our last ven"
+  },
+  {
+   "kind": "radio",
+   "label": "Quote face:sans",
+   "value": "sans",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Quote face:serif",
+   "value": "serif",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Quote size",
+   "min": "15",
+   "max": "34",
+   "step": "1",
+   "value": "22"
+  },
+  {
+   "kind": "range",
+   "label": "Role size",
+   "min": "9",
+   "max": "14",
+   "step": "1",
+   "value": "11"
+  },
+  {
+   "kind": "range",
+   "label": "Name size",
+   "min": "11",
+   "max": "16",
+   "step": "1",
+   "value": "13"
+  },
+  {
+   "kind": "radio",
+   "label": "Face:portrait",
+   "value": "portrait",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Face:initials",
+   "value": "initials",
+   "checked": false
+  },
+  {
+   "kind": "radio",
+   "label": "Advance:on",
+   "value": "on",
+   "checked": true
+  },
+  {
+   "kind": "radio",
+   "label": "Advance:off",
+   "value": "off",
+   "checked": false
+  },
+  {
+   "kind": "range",
+   "label": "Dwell",
+   "min": "2000",
+   "max": "12000",
+   "step": "250",
+   "value": "5000"
+  },
+  {
+   "kind": "color",
+   "label": "Text",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "color",
+   "label": "Muted",
+   "value": "#8a8a8a"
+  },
+  {
+   "kind": "color",
+   "label": "Active pill",
+   "value": "#ffffff"
+  },
+  {
+   "kind": "range",
+   "label": "Swap",
+   "min": "200",
+   "max": "1200",
+   "step": "20",
+   "value": "620"
+  },
+  {
+   "kind": "range",
+   "label": "Bounce",
+   "min": "0",
+   "max": "100",
+   "step": "1",
+   "value": "34"
+  },
+  {
+   "kind": "color",
+   "label": "Stage colour",
+   "value": "#000000"
+  },
+  {
+   "kind": "range",
+   "label": "Scale",
+   "min": "50",
+   "max": "160",
+   "step": "1",
+   "value": "100"
+  }
+ ],
+ "toolbar": [
+  "Upload complete. Choose more files",
+  "Reset all",
+  "Copy to Figma",
+  "Copy Prompt",
+  "MCP",
+  "Export",
+  "Export target",
+  "Editor tour",
+  "Fullscreen",
+  "Copy",
+  "Autoplay"
+ ],
+ "canvases": 1,
+ "svgs": 53,
+ "iframes": 0,
+ "videos": 221,
+ "audios": 0,
+ "exportFormats": [
+  "HTML",
+  "Svelte",
+  "React"
+ ],
+ "probe": {
+  "onLoadMotion": 0.0236,
+  "hover": 0.0192,
+  "click": 0.0037,
+  "drag": 0.0097,
+  "note": "share of the preview that changed, 0..1 (192 px grid, a cell counts above a small colour change); idle motion is the baseline for the others"
+ }
+}

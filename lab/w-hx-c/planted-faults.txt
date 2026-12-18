@@ -1,0 +1,16 @@
+OK  planted: a page row removed (URL in the site map has no row)
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a row with neither ours nor gap
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a gap without a unit
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a held file that does not exist
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a family outside the list
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a capture not held by hash
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a claim without quoted words
+    broken: exit 1, message matched; removed: exit 0
+OK  planted: a site-map URL with no row
+    broken: exit 1; removed: exit 0
