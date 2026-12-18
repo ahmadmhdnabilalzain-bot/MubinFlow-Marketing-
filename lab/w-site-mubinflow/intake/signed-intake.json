@@ -6,12 +6,12 @@
   "order": "mubinflow-ae-site",
   "version": 2,
   "signedBy": "client-onboarding",
-  "signedAt": "2026-12-18T06:54:45.876Z",
-  "clientConfirmedAt": "2026-12-18T06:54:09.184Z",
+  "signedAt": "2026-12-18T07:34:09.226Z",
+  "clientConfirmedAt": "2026-12-18T07:33:30.160Z",
   "floor": {
     "site": {
       "value": "https://mubinflow.ae/",
-      "at": "2026-12-18T06:54:45.876Z"
+      "at": "2026-12-18T06:56:32.970Z"
     },
     "offer": {
       "value": "Sector-specific business systems (CRM and ERP) for UAE companies; eight products, two live (Marketing, Insurance Brokers), six coming soon. Buyers: owners and managers of small and mid-sized UAE businesses.",
@@ -22,8 +22,8 @@
       "at": "2026-12-18T06:35:47.515Z"
     },
     "action": {
-      "value": "Primary: Marketing card 'Start' button into the Marketing site. Secondary: 'Book a demo' for Insurance Brokers, to the contact page with Insurance Brokers preselected.",
-      "at": "2026-12-18T06:34:50.468Z"
+      "value": "Primary: Marketing card 'Start' opens Contact with Marketing preselected (links to the Marketing app once the client says it is live). Secondary: 'Book a demo' for Insurance Brokers to Contact with Insurance Brokers preselected.",
+      "at": "2026-12-18T07:30:29.351Z"
     },
     "whyUs": {
       "value": "Marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; agency service plus software, one sector at a time.",
@@ -34,8 +34,8 @@
       "at": "2026-12-18T06:35:47.515Z"
     },
     "pages": {
-      "value": "Home (eight product cards; six coming-soon products are cards only, with name and 'Coming soon'), MubinFlow for Insurance Brokers page, About, Contact (demo requests with product choice), Privacy, Terms. Marketing 'Start' links to the existing Marketing site. No separate landing pages.",
-      "at": "2026-12-18T06:35:47.515Z"
+      "value": "Home, Insurance Brokers, About, Contact, Privacy, Terms. Six coming-soon products are cards only. No landing pages.",
+      "at": "2026-12-18T07:30:29.351Z"
     },
     "tools": {
       "value": "Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.",
@@ -46,12 +46,12 @@
       "at": "2026-12-18T06:35:47.515Z"
     },
     "domain": {
-      "value": "Client owns mubinflow.ae; its team holds the login and points it after approving the preview",
-      "at": "2026-12-18T06:54:45.876Z"
+      "value": "Client owns mubinflow.ae; its team holds the login and points it after approving the final preview",
+      "at": "2026-12-18T06:56:32.970Z"
     },
     "launch": {
-      "value": "No fixed date; after client approves final preview",
-      "at": "2026-12-18T06:54:45.876Z"
+      "value": "No fixed date; after client approves the final preview",
+      "at": "2026-12-18T06:56:32.970Z"
     },
     "enquiries": {
       "value": "Form requests go to the client team's inbox; address set in the order account at build time. The team answers every request.",
@@ -59,11 +59,11 @@
     },
     "licence": {
       "value": "DET Dubai Trader Licence No. 1633275; no TRN",
-      "at": "2026-12-18T06:54:45.876Z"
+      "at": "2026-12-18T07:34:09.226Z"
     },
     "maintainer": {
       "value": "Client's own team updates text after launch; no prices",
-      "at": "2026-12-18T06:54:45.876Z"
+      "at": "2026-12-18T07:34:09.226Z"
     }
   },
   "benchmarks": [
@@ -74,6 +74,10 @@
     {
       "url": "https://obys.agency/",
       "like": "Confident type, generous space, motion that guides through the page."
+    },
+    {
+      "url": "https://horizonx.so/",
+      "like": "Premium product presentation and polished motion."
     }
   ],
   "assetsMissing": {
@@ -83,39 +87,39 @@
   },
   "deliverables": {
     "list": [
-      "Home page with eight product cards (Marketing and Insurance Brokers live; six coming-soon cards with name and \"Coming soon\"). Marketing \"Start\" links to your existing Marketing site.",
-      "MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected.",
+      "Home page with eight product cards. Insurance Brokers is live. The Marketing card's \"Start\" opens Contact with Marketing preselected, and we will link it to the Marketing app when you tell us it is live. Six cards say their name and \"Coming soon\".",
+      "MubinFlow for Insurance Brokers page, with \"Book a demo\" going to Contact with Insurance Brokers preselected. It uses your real app screenshots (demo, fictional data).",
       "About, Privacy and Terms pages. Privacy and Terms text is carried over as it is from your current site, in English and Arabic.",
       "Contact page with a demo request form and product choice, sending by email to your team's inbox (address set by you in the order account).",
       "English and Arabic (Modern Standard Arabic), full right-to-left.",
-      "Ultra-luxury, minimal design with calm modern motion, using your colours (never pure white) and your official logo files. Fonts are chosen by us.",
+      "Ultra-luxury, minimal design with calm modern motion, studied from lusion.co, obys.agency and horizonx.so. It uses your colours (never pure white) and your official logo files. Fonts are chosen by us.",
       "Footer: \"MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\", \"DET Dubai Trader Licence No. 1633275\" and \"© 2026 QuotesDone Technologies\". No TRN.",
-      "Finished page copy in English and Arabic written by our team, and finished pictures made for you, plus your two product descriptions and your real app screenshots. Nothing marked as a placeholder at launch.",
+      "Finished page copy in English and Arabic written by our team, and finished pictures made for you (including the Marketing card), plus your two product descriptions. Nothing marked as a placeholder at launch.",
       "Final preview for your approval. Your team then points mubinflow.ae at the site."
     ],
-    "sha256": "0a372db304e05ab216faa46e96f7f9316847b5494448cfd13f6b33fcc37c7044",
-    "confirmedSha256": "0a372db304e05ab216faa46e96f7f9316847b5494448cfd13f6b33fcc37c7044",
-    "confirmedAt": "2026-12-18T06:54:09.184Z"
+    "sha256": "fe4b5ca6eae0fda26127e008110e398405830c4a4579713a296979953d63ce9a",
+    "confirmedSha256": "fe4b5ca6eae0fda26127e008110e398405830c4a4579713a296979953d63ce9a",
+    "confirmedAt": "2026-12-18T07:33:30.160Z"
   },
   "brief": {
-    "Business": "MubinFlow, made by QuotesDone Technologies, Dubai. Sector-specific CRM and ERP systems for UAE companies; eight products, Marketing and Insurance Brokers live, six coming soon.",
+    "Business": "MubinFlow, made by QuotesDone Technologies, Dubai. Sector-specific CRM and ERP systems for UAE companies; eight products. Insurance Brokers live; Marketing app not live yet; six coming soon.",
     "Project type": "Upgrade of mubinflow.ae.",
     "Audience": "Owners and managers of small and mid-sized UAE businesses.",
     "Contact": "The MubinFlow team, through this order's account.",
-    "Conversion goal": "Primary: Marketing card Start to the existing Marketing site. Secondary: Book a demo for Insurance Brokers to Contact with product preselected.",
-    "Why us": "Marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost; agency service plus software, one sector at a time.",
-    "Taste": "References lusion.co and obys.agency. Ultra-luxury, minimal, calm modern motion; offer clear in seconds.",
-    "Brand": "Official logo files (wordmark ink and paper SVG, favicon SVG, app icon) from client upload, confirmed by client. Colours #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Fonts chosen by us.",
-    "Assets": "Client lacks page copy and photos; we write finished EN/AR copy and make finished pictures, no placeholders. Client supplies two product descriptions and real app screenshots. Privacy and Terms carried over as they are; we draft no legal terms.",
-    "Scope": "Home, Insurance Brokers, About, Contact, Privacy, Terms. Email form only. English and Arabic (MSA), full RTL.",
+    "Conversion goal": "Primary: Marketing card Start opens Contact with Marketing preselected; link to the Marketing app once the client says it is live. Secondary: Book a demo for Insurance Brokers to Contact with the product preselected.",
+    "Why us": "Marketing and operations in one place, built for UAE businesses, Arabic and English; client approves every piece of work and sees what was done and its cost.",
+    "Taste": "References lusion.co, obys.agency, horizonx.so (premium product presentation, polished motion). Ultra-luxury, minimal, calm modern motion; offer clear in seconds.",
+    "Brand": "Official logo files from client upload, confirmed. Colours #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Fonts chosen by us.",
+    "Assets": "Client lacks page copy and photos; we write finished EN/AR copy and make finished pictures (including the Marketing card), no placeholders. Client supplies two product descriptions and real Insurance Brokers app screenshots (demo, fictional data). No Marketing screenshots. Privacy and Terms carried over as they are; we draft no legal terms.",
+    "Scope": "Home, Insurance Brokers, About, Contact, Privacy, Terms. Email contact form only. English and Arabic (MSA), full RTL.",
     "Still to settle": "Brand confirmation and fonts (client), licence/TRN for footer, maintainer after launch, then read-back.",
-    "Launch and domain": "Client owns mubinflow.ae; its team points it after approving the final preview (client checks). No fixed date. Form inbox set by client in the order account. No password taken.",
+    "Launch and domain": "Client owns mubinflow.ae; its team holds the login and points it after approving the final preview (client checks). No fixed date. Form inbox set by client in the order account. No password taken.",
     "Footer and maintenance": "Company lines and DET Dubai Trader Licence No. 1633275 as given; no TRN. Client team updates text after launch; no prices.",
-    "Awaiting": "Client types Confirmed.",
-    "Assets and copy": "Client lacks page copy and photos; we write finished EN/AR copy and make finished pictures, no placeholders. Client supplies two product descriptions and real app screenshots. Privacy and Terms carried over as they are from the current site; we draft no legal terms.",
-    "Taste and brand": "References lusion.co and obys.agency. Ultra-luxury, minimal, calm motion. Official logo files from client upload, confirmed. Colours #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Fonts chosen by us.",
+    "Awaiting": "Client types Confirmed on the changed list (earlier Confirmed superseded by the reopened list).",
+    "Assets and copy": "Client lacks page copy and photos; we write finished EN/AR copy and make finished pictures (including the Marketing card), no placeholders. Client supplies two product descriptions and real Insurance Brokers app screenshots (demo, fictional data). No Marketing screenshots. Privacy and Terms carried over as they are from the current site; we draft no legal terms.",
+    "Taste and brand": "References lusion.co, obys.agency, horizonx.so. Ultra-luxury, minimal, calm modern motion. Official logo files from client upload, confirmed. Colours #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, accent #F7C948; never pure white. Fonts chosen by us. The 32-pixel PNG favicon did not read; the SVG favicon covers it.",
     "Footer": "Company lines and DET Dubai Trader Licence No. 1633275 as given; no TRN.",
-    "Status": "Client typed Confirmed on the final list."
+    "Status": "Client typed Confirmed on the final changed list. Nothing open."
   },
   "uploads": [
     {
@@ -285,12 +289,68 @@
       "read": true,
       "summary": "// Copied from the mubinflow.ae source (site-mubinflow-ae: // src/i18n/en.ts, ar.ts, data/social.ts). Not retyped: produced by // script. Client facts: footer company and licence line, the two // live product lines, the company plate, the social accounts. export const SOURCE = { \"en\": { \"footer\": { \"tagline\": \"A family of systems, one for each UAE sector.\", \"product\": \"Products\", \"company\": \"Company\", \"legal\": \"Legal\", \"about\": \"About the company\", \"follow\": \"QuotesDone Technologies on {n}\", \"contact\": \"Contact\", \"privacy\": \"Privacy\", \"terms\": \"Terms of use\", \"made\": [ \"MubinFlow is made by QuotesDone Technologies, Dubai,\", \" United Arab Emirates.\", ].join(\"\"), \"licence\": \"DET Dubai Trader Licence No. 1633275\", \"copyright\": \"© 2026 QuotesDone Technologies\", }, \"sectors\": { \"marketing\": { \"name\": \"Marketing\", \"line\": [ \"AI specialists make your social posts, ads, logos, w\", \"ebsites and SEO and GEO content (being found on Goog\", \"le and named in AI answers). You approve every piece\", \"",
       "at": "2026-12-18T06:44:15.610Z"
+    },
+    {
+      "name": "broker-home.webp",
+      "ref": "mubinflow-ae-site/other/f5b72ed1a82ad46cc44f6f9f.webp",
+      "read": true,
+      "summary": "MubinFlow demo: fictional data MubinFlow Ask, search or run a command | ⌘K العربية Hide amounts YH Signed in as Yousef Al Hammadi 8 renewals due in 15 days, 6 cli... + Work Home Inbox | 4 Insurance People | 33 Operations | 4 Money Pay | 7 Reports | 10 S Sahra Demo Insuran... All pages Fold the rail Tuesday, 27 October · Sahra Demo Insurance Brokers 8 renewals due in 15 days, 6 clients overdue on premium. Your book at a glance. Demo: every figure is worked out from the sample book. Book of business Policies in force 87 58 clients Annual premium in force AED 2,180,582.06 Net of VAT, all insurers Renewals due In 15 days 8 In-force policies ending within 15 days In 30 days 17 In-force policies ending within 30 days In 45 days 26 In-force policies ending within 45 days Needs your attention Overdue premiums AED 45,659.25 6 clients, 6 invoices Past the insurer follow-up target 7 2 motor, 5 medical Mismatches waiting for sign-off 4 3 statements to resolve, 3 ready to sign off Client documents",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "broker-insurance.webp",
+      "ref": "mubinflow-ae-site/other/0371b4574fe2e2020e4cc096.webp",
+      "read": true,
+      "summary": "MubinFlow demo: fictional data MubinFlow Ask, search or run a command | ⌘K العربية Hide amounts YH | Signed in as Yousef Al Hammadi Work Home Inbox | 4 Insurance People | 33 Operations | 4 Money Pay | 7 Reports | 10 S | Sahra Demo Insuran... All pages Fold the rail Premiums + Premiums Past due premiums Line cash flow Commission from insurers Insurer statements Producer commission Expected commission More Premiums Premium invoices per policy, what has been paid and what is still owed. Demo: payment links. Payment links are simulated: they lead nowhere and nothing is charged. Clients pay by card, wallet or instalments. Search All 132 Overdue 6 Owed in total 13 Paid 106 Invoice | Policy | Total | Owed | Status INV-2026-00001 Harbour Demo Logistics LLC | NJM-2025-00001H Premium, Medical | AED 425,722.50 | - | Paid INV-2026-00002 Dunes Demo Facilities Services LLC | WHT-2025-00002H Premium, Medical | AED 315,467.25 | - | Paid INV-2026-00003 Pearl Demo Interiors FZ-LLC | SDF-2025-00003H Prem",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "client-claims.webp",
+      "ref": "mubinflow-ae-site/other/a33b77419b9c4f4fd9a5673f.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Home My cover Claims Payments Documents Messages Profile Claims Start a claim and follow it here. Start a claim What happened? Motor accident Medical bill Home: water, theft, fire or damage My claims 1 Medical reimbursement Being reviewed CLM-2026-0035, Dalia Barakat Najma Demo Insurance. Filed 12 October 2026 The insurer's health administrator is looking at it. Claimed AED 3,260.00 Ask",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "client-cover.webp",
+      "ref": "mubinflow-ae-site/other/85394c04a26a541e13e45b11.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Home My cover Claims Payments Documents Messages Profile My cover What each policy covers, in plain words. Motor, comprehensive 084M Medical, family 090H Home insurance 005P Comprehensive Active Ofuq Demo Insurance OFQ-2026-00084M. 12 October 2026 to 11 October 2027 Yearly cost with VAT: AED 1,428.00 Benefits and limits Cover type | Comprehensive Agreed vehicle value | AED 31,500.00 Excess | AED 1,000.00 The excess applies only when you are at fault. Repairs | Agency repair Vehicles on this policy | 1 Add-ons Agency repair | Included Roadside help | Optional, AED 111.60 a year Ask",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "client-home.webp",
+      "ref": "mubinflow-ae-site/other/ee42c31f0eef3b2b1d64a567.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Home My cover Claims Payments Documents Messages Profile Welcome, Faisal Barakat Your cover, payments and claims in one place. Policies in force 3 Payments due 1 Open claims 1 Quick actions Start a claim Pay Get a new quote Tell us what happened, we take it from there. Card, wallet or instalments (demo). Choose motor, health or home cover and compare quotes. Find a hospital or garage Documents Ask the assistant The networks your cover uses. Your cards and certificates. Questions about your cover. Needs your attention 2 Payment due Past due AED 26,061.00 INV-2026-00090, due 8 June 2026 Open claim Being reviewed CLM-2026-0035, Dalia Barakat The insurer's health administrator is looking at it. My policies 3 Ask",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "company-fleet.webp",
+      "ref": "mubinflow-ae-site/other/b37684fb8d2654596d9ecaf7.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Overview Group medical Fleet Property Claims Invoices and payments Documents Messages Fleet Najma Demo Insurance, Fleet comprehensive. NJM-2025-00008M. Vehicles 20 Cover ends 26 December 2026 Yearly cost AED 39,806.55 Ask for a change Request to add a vehicle Request to remove a vehicle Vehicles 2025 Nissan Urvan DX I 5035 · registration ends 3 April 2027 Certificate 2019 Ford Transit DX F 1548 · registration ends 7 October 2026 Expired Certificate 2023 Hyundai H1 DX R 9483 · registration ends 1 November 2026 Renew registration Certificate 2020 Ford Transit DX Z 2453 · registration ends 9 September 2027 Certificate 2017 Hyundai H1 DX D 4813 · registration ends 19 October 2026 Expired Certificate Ask",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "company-medical.webp",
+      "ref": "mubinflow-ae-site/other/5bb1917f5140778df75c0aa4.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Overview | Group medical | Fleet | Property | Claims | Invoices and payments | Documents | Messages Group medical Najma Demo Insurance, Enhanced Care. Cover ends 11 December 2026. Members in cover 73 Employees 40 Dependants 33 Ask for a change Request a joiner Request a newborn Request a leaver Members Names, category and joining date only. Medical detail and claims stay private to each employee. Find a member Imran Younis Employee · Enhanced Care · Joined 12 December 2025 In cover E-card Hana Iyer Employee · Enhanced Care · Joined 12 December 2025 In cover E-card Omar Iyer Spouse · Enhanced Care · Joined 12 December 2025 In cover E-card Shamma Barakat Employee · Enhanced Care · Joined 12 December 2025 In cover E-card Daniel Barakat Spouse · Enhanced Care · Joined 12 December 2025 In cover E-card Ask",
+      "at": "2026-12-18T07:30:29.351Z"
+    },
+    {
+      "name": "company-overview.webp",
+      "ref": "mubinflow-ae-site/other/b0d2d0eb1e5b9a61cfc37f66.webp",
+      "read": true,
+      "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Overview | Group medical | Fleet | Property | Claims | Invoices and payments | Documents | Messages Welcome, Noura Al Ketbi Harbour Demo Logistics LLC, HR and Administration Manager Policies in force | Invoices due | Open requests | Staff medical claims 2 | 1 | 0 | 0 Quick actions Add a joiner Add a new member to the group medical policy. Add a vehicle Add a vehicle to the fleet policy. Pay Card, wallet or instalments (demo). Quote a new fleet Request a quotation for more vehicles. Quote group medical Request a quotation for staff health cover. Quote property Request a quotation for offices, shops, warehouses or factories. Your policies Ask",
+      "at": "2026-12-18T07:30:29.351Z"
     }
   ],
   "brandSource": {
     "kind": "existing",
     "logo": {
-      "file": "mubinflow-wordmark-ink.svg",
+      "file": "mubinflow-wordmark-ink.svg, mubinflow-wordmark-paper.svg, favicon.svg, app-icon-180.png",
       "from": "client-upload"
     },
     "colours": [
@@ -326,7 +386,7 @@
     "fonts": [],
     "tone": [
       {
-        "note": "Ultra-luxury and minimal, calm and premium, never loud; never pure white",
+        "note": "Ultra-luxury and minimal, calm modern motion, never loud; offer clear in seconds. Never pure white.",
         "from": "client-upload"
       }
     ],
@@ -405,20 +465,21 @@
     "enough": true,
     "gaps": [],
     "later": [
-      "The 'Still to settle' list (brand confirmation, fonts, licence/TRN, maintainer) is stale next to the 'Confirmed' status and the given licence line. Tidy it and name who checks each item and by when.",
-      "The brief has duplicate sections (Assets and copy, Taste and brand, Footer). Merge them.",
-      "The survey did not look for a logo (logoFound unknown). The uploaded SVG files do cover the logo.",
-      "The existing site copy says 'AI specialists'. Check the wording the client wants carried over.",
-      "The six coming-soon product names are not listed. Get them from the client's source copy.",
-      "The Arabic MSA copy tone and the product descriptions are due from the client with no date."
+      "The 'Still to settle' line still lists brand, fonts, licence/TRN and maintainer, while Status says nothing is open. Tidy it so it matches.",
+      "The brief is duplicated: Assets, Taste and brand, and Footer repeat earlier sections.",
+      "The 32-pixel favicon PNG is unreadable. The SVG covers it, but check it at build.",
+      "The survey did not look for a logo (logoFound unknown). The uploaded wordmark SVGs cover this.",
+      "No Marketing screenshots exist. The Marketing card relies on made pictures, which the brief states.",
+      "The source.js copy mentions 'AI specialists'. Make sure the agency's own copy says 'smart' instead.",
+      "Name the fonts direction for concepts."
     ],
     "by": "account-manager",
-    "briefVersion": 16,
+    "briefVersion": 21,
     "scenario": "upgrade",
-    "at": "2026-12-18T06:54:45.876Z"
+    "at": "2026-12-18T07:34:09.226Z"
   },
   "transcript": {
-    "turns": 32,
-    "sha256": "2c06dee58af59e53b31961cb73b6216418652cf9d6771574befb20a8f2e5b071"
+    "turns": 42,
+    "sha256": "f880888ef20962849c8497c7fb0beafa61cdb1254be5590442278543c7b4757e"
   }
 }
