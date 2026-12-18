@@ -1,0 +1,30 @@
+$ visual-flow init lab/w-flow-make/order.json --intake lab/w-flow-make/intake.json --job client --client nakhla-tea-rooms --order-id nakhla-site
+order opened: lab/w-flow-make/order.json
+
+$ visual-flow make lab/w-flow-make/order.json business-read --job-number C-0099-J001 --model claude-sonnet-5-5 --name-en Nakhla Tea Rooms --name-ar مقهى نخلة للشاي
+RECORDED business-read by marketing-strategist, signed by account-manager (USD 0.1084)
+
+$ visual-flow make lab/w-flow-make/order.json client-brief --job-number C-0099-J001 --model claude-sonnet-5-5
+RECORDED client-brief make by client-onboarding (USD 0.6434)
+RECORDED client-brief sign-off by account-manager (approved) (USD 0.1179)
+AWAITING client-brief: the client's typed confirming word signs it (signoff <order> client-brief --typed <word>)
+
+$ visual-flow signoff lab/w-flow-make/order.json client-brief --typed تم التأكيد
+SIGNED client-brief by the client (typed word)
+
+$ visual-flow make lab/w-flow-make/order.json assessment-website --job-number C-0099-J001 --model claude-sonnet-5-5
+RECORDED assessment-website make by web-developer (USD 0.3273)
+RECORDED assessment-website sign-off by operations-manager (approved) (USD 0.0884)
+SIGNED assessment-website
+
+$ visual-flow council lab/w-flow-make/order.json --preflight --job-number C-0099-J001
+judging is held by the owner (4oj, 4ok): ensureReferences not run (no order named; only the owner lifts the hold)
+
+
+real	5m36.833s
+user	0m38.404s
+sys	0m4.694s
+
+# second pass, same day: `next` on the finished order
+$ visual-flow next lab/w-flow-make/order.json
+{"step":"council-record","why":"the brand is settled"}
