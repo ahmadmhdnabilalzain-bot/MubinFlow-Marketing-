@@ -1,0 +1,53 @@
+--- claude-opus-5-5, USD 1.450432
+```json
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 7, "navigation": 8, "copy": 8, "icons": 8, "texture": 8, "templates": 9, "forms": 6, "arabic": 0, "originality": 7}, "B": {"type": 8, "colour": 8, "layout": 9, "imagery": 8, "clarity": 9, "navigation": 8, "copy": 8, "icons": 8, "texture": 7, "templates": 9, "forms": 9, "arabic": 0, "originality": 6}, "C": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 5, "navigation": 7, "copy": 4, "icons": 6, "texture": 6, "templates": 5, "forms": 5, "arabic": 1, "originality": 5}, "D": {"type": 8, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 8, "copy": 8, "icons": 8, "texture": 8, "templates": 8, "forms": 6, "arabic": 0, "originality": 8}}
+```
+--- claude-opus-5-5, USD 0.7752446
+```json
+{
+  "A": {"type": 8, "colour": 7, "layout": 8, "imagery": 6, "clarity": 8, "navigation": 8, "copy": 7, "icons": 8, "texture": 6, "templates": 8, "forms": 7, "arabic": null, "originality": 5},
+  "B": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 9, "navigation": 8, "copy": 8, "icons": 7, "texture": 7, "templates": 8, "forms": 8, "arabic": null, "originality": 7},
+  "C": {"type": 5, "colour": 6, "layout": 5, "imagery": 4, "clarity": 5, "navigation": 7, "copy": 5, "icons": 6, "texture": 6, "templates": 5, "forms": 5, "arabic": 2, "originality": 5},
+  "D": {"type": 9, "colour": 9, "layout": 9, "imagery": 8, "clarity": 8, "navigation": 8, "copy": 8, "icons": 8, "texture": 9, "templates": 8, "forms": 7, "arabic": null, "originality": 8}
+}
+```
+--- claude-opus-5-5, USD 2.417996
+{"A": {"motion": 4}}
+--- claude-opus-5-5, USD 0.3472862
+{"A": {"phone": 8}, "B": {"phone": 6}, "C": {"phone": 8}, "D": {"phone": 8}}
+--- claude-opus-5-5, USD 0.3390822
+{"A": {"phone": 7}, "B": {"phone": 7}, "C": {"phone": 5}, "D": {"phone": 6}}
+--- claude-opus-5-5, USD 0.7964702
+```json
+{"A":{"type":6,"colour":6,"layout":5,"imagery":4,"clarity":6,"navigation":7,"copy":4,"icons":6,"texture":6,"templates":5,"forms":5,"arabic":1,"originality":5},"B":{"type":9,"colour":8,"layout":9,"imagery":8,"clarity":7,"navigation":8,"copy":8,"icons":9,"texture":9,"templates":9,"forms":6,"arabic":null,"originality":8},"C":{"type":9,"colour":9,"layout":9,"imagery":8,"clarity":9,"navigation":8,"copy":8,"icons":8,"texture":7,"templates":9,"forms":8,"arabic":null,"originality":7},"D":{"type":8,"colour":8,"layout":8,"imagery":8,"clarity":8,"navigation":8,"copy":8,"icons":8,"texture":8,"templates":8,"forms":7,"arabic":null,"originality":8}}
+```
+--- claude-opus-5-5, USD 0.8160782
+```json
+{"A":{"type":7,"colour":7,"layout":8,"imagery":7,"clarity":9,"navigation":8,"copy":8,"icons":7,"texture":6,"templates":8,"forms":7,"arabic":null,"originality":6},"B":{"type":6,"colour":6,"layout":5,"imagery":4,"clarity":4,"navigation":7,"copy":3,"icons":6,"texture":6,"templates":5,"forms":5,"arabic":2,"originality":5},"C":{"type":7,"colour":7,"layout":7,"imagery":6,"clarity":7,"navigation":7,"copy":7,"icons":7,"texture":5,"templates":8,"forms":7,"arabic":null,"originality":4},"D":{"type":9,"colour":8,"layout":8,"imagery":8,"clarity":8,"navigation":7,"copy":8,"icons":8,"texture":9,"templates":8,"forms":6,"arabic":null,"originality":8}}
+```
+--- claude-opus-5-5, USD 0.1746412
+{"A": {"motion": 3}}
+--- claude-opus-5-5, USD 0.3406182
+{"A": {"phone": 8}, "B": {"phone": 6}, "C": {"phone": 8}, "D": {"phone": 8}}
+--- claude-opus-5-5, USD 0.3413142
+{"A": {"phone": 7}, "B": {"phone": 8}, "C": {"phone": 7}, "D": {"phone": 7}}
+--- claude-opus-5-5, USD 0.7928862
+```json
+{"A": {"type": 8, "colour": 8, "layout": 8, "imagery": 7, "clarity": 8, "navigation": 7, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 6, "arabic": null, "originality": 7},
+ "B": {"type": 9, "colour": 8, "layout": 9, "imagery": 8, "clarity": 8, "navigation": 8, "copy": 8, "icons": 9, "texture": 8, "templates": 9, "forms": 7, "arabic": null, "originality": 7},
+ "C": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 6, "navigation": 7, "copy": 5, "icons": 6, "texture": 5, "templates": 5, "forms": 5, "arabic": 2, "originality": 5},
+ "D": {"type": 8, "colour": 8, "layout": 9, "imagery": 7, "clarity": 9, "navigation": 8, "copy": 8, "icons": 8, "texture": 7, "templates": 9, "forms": 8, "arabic": null, "originality": 6}}
+```
+--- claude-opus-5-5, USD 0.8164662
+```json
+{"A": {"type": 7, "colour": 7, "layout": 7, "imagery": 6, "clarity": 7, "navigation": 7, "copy": 7, "icons": 7, "texture": 6, "templates": 8, "forms": 7, "arabic": null, "originality": 5},
+ "B": {"type": 6, "colour": 6, "layout": 5, "imagery": 4, "clarity": 5, "navigation": 7, "copy": 4, "icons": 6, "texture": 6, "templates": 5, "forms": 4, "arabic": 2, "originality": 5},
+ "C": {"type": 8, "colour": 7, "layout": 8, "imagery": 7, "clarity": 9, "navigation": 8, "copy": 8, "icons": 8, "texture": 7, "templates": 8, "forms": 8, "arabic": null, "originality": 7},
+ "D": {"type": 9, "colour": 8, "layout": 8, "imagery": 8, "clarity": 8, "navigation": 7, "copy": 8, "icons": 8, "texture": 9, "templates": 8, "forms": 7, "arabic": null, "originality": 8}}
+```
+--- claude-opus-5-5, USD 0.17606519999999998
+{"A": {"motion": 3}}
+--- claude-opus-5-5, USD 0.3456862
+{"A": {"phone": 8}, "B": {"phone": 8}, "C": {"phone": 7}, "D": {"phone": 5}}
+--- claude-opus-5-5, USD 0.34201420000000005
+{"A": {"phone": 7}, "B": {"phone": 8}, "C": {"phone": 6}, "D": {"phone": 7}}
