@@ -7378,3 +7378,11 @@ The owner's words are in
   (one of the 22) as a required field; no order moves on without
   it, and every later step reads it from the order rather than
   guessing it from the brief. Unit w-ref-sector.
+- **4pi** (2026-12-18) Owner, amends 4ph: the intake agent never
+  shows the client a list of the sectors we cover. It asks an open
+  question and records the client's own words. If they match one of
+  our sectors, the order takes that sector; if not, we improvise: a
+  new sector is added to the list for that order (its guidelines
+  and references are gathered then), and the order is never refused
+  for being outside our list. The sector list is open, not fixed
+  at 22.

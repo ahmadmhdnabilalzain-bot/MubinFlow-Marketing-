@@ -951,5 +951,12 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: intake asks the sector first; order requires it"
+  },
+  {
+    "id": "4pi",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: open sector question; new sector added, never refused"
   }
 ]
