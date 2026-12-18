@@ -7,10 +7,10 @@
 set -u
 cd "$(dirname "$0")/../.."
 export MF_JOBS_ROOT="${1:?jobs root}"
-J=C-0099-J001
+J=C-9999-J001
 O=lab/w-flow-make/order.json
 M="--job-number $J --model claude-sonnet-5-5"
-mkdir -p "$MF_JOBS_ROOT/clients/C-0099/jobs/$J-website"
+mkdir -p "$MF_JOBS_ROOT/clients/C-9999/jobs/$J-website"
 vf() { echo "\$ visual-flow $*"; node tools/visual-flow.mjs "$@"; echo; }
 vf init $O --intake lab/w-flow-make/intake.json --job client \
   --client nakhla-tea-rooms --order-id nakhla-site
@@ -20,7 +20,7 @@ vf make $O client-brief $M
 vf signoff $O client-brief --typed "تم التأكيد"
 vf make $O assessment-website $M
 vf council $O --preflight --job-number $J
-cp "$MF_JOBS_ROOT/clients/C-0099/jobs/$J-website/usage.jsonl" \
+cp "$MF_JOBS_ROOT/clients/C-9999/jobs/$J-website/usage.jsonl" \
   lab/w-flow-make/usage.jsonl
 
 # what the order needs next, now the chain is signed (main allows `next`

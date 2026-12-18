@@ -23,7 +23,7 @@ placeholder.
 | `next` | the flow tool | `council-record`: the chain a council needs is signed |
 
 **Cost.** Six metered Claude calls, USD 1.2854 in all, in `usage.jsonl`:
-each line carries the job `C-0099-J001`, the order `nakhla-site`, the
+each line carries the job `C-9999-J001`, the order `nakhla-site`, the
 step, the role, `anthropic` and the model. The jobs folder is outside
 the repository; `usage.jsonl` is copied from it. Earlier runs of the
 same day, made while the code was built, are not filed (about USD 3).
@@ -60,3 +60,7 @@ those reasons is left. The live `next` above shows the same chain.
 lifecycle: its writer and its signer are fixed in
 `tools/lib/make-rules.mjs` (strategist, account manager). The assessment
 of a site that does not exist is as thin as the site.
+
+Note (lead, 2026-12-18): the run used job number C-0099-J001;
+after the run every file here was renamed to C-9999-J001, the
+number kept for fictional clients (LEDGER 4cg). Nothing else changed.
