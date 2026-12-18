@@ -37,7 +37,7 @@ describe("the agent of a service", () => {
       newStats());
       await agent({ state: st("organic-social", { contact: { value: "x",
         at } }), floorMissing: ["offer"], open: ["x"], sectors: [],
-        siteFacts: [] });
+        siteFacts: [], turnFiles: [] });
       const r = seen[0]!;
       const reply = r.tools.find((t) => t.name === "reply")!;
       const props = reply.inputSchema["properties"] as Record<string,
@@ -63,7 +63,8 @@ describe("a handle in the reply", () => {
           benchmarks: [{ handle: "@a.b", platform: "instagram",
             like: "calm" }] }) }, newStats());
       const t = await agent({ state: st("organic-social"),
-        floorMissing: [], open: [], siteFacts: [], sectors: [] });
+        floorMissing: [], open: [], siteFacts: [], turnFiles: [],
+        sectors: [] });
       expect(t.benchmarks).toEqual([{ handle: "@a.b",
         platform: "instagram", like: "calm" }]);
     });

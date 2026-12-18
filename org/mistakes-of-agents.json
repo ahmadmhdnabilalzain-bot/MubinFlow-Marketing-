@@ -1,0 +1,77 @@
+{
+ "ledger": [
+  "4pt"
+ ],
+ "note": [
+  "Every mistake an agent makes is fixed in code, so it cannot",
+  "happen again, and the fix is proven by a test that fails on the",
+  "old behaviour (LEDGER 4pt). One entry per mistake: id, seen",
+  "(date), order (the work it was seen on), agent, what (one line,",
+  "no client names), fix (the code files that stop it), test (the",
+  "test file and the test name, on one line in that file, which",
+  "also mentions the id). An entry of kind client-correction is a",
+  "note only: the client's own correction, no agent fault, no fix;",
+  "it carries a `why`. A text longer than a line is a list of",
+  "pieces joined with nothing. tools/mistakes-of-agents.test.mjs holds it."
+ ],
+ "mistakes": [
+  {
+   "id": "am-1",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "Said a file did not read when the record had it read, and 'all ",
+    "seven' screenshots when eight were sent and read."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat.ts",
+    "packages/runner/src/intake-agents.ts"
+   ],
+   "test": {
+    "file": [
+     "packages/marketing/tests/marketing/servi",
+     "ces/intake-chat-facts.test.ts"
+    ],
+    "name": "am-1: a second wrong reply is a coded refusal, never kept"
+   }
+  },
+  {
+   "id": "am-2",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "what": [
+    "Wrote 'placeholder copy and pictures' into the deliverable ",
+    "list when the client only said they lack copy and photos."
+   ],
+   "fix": [
+    "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+    "packages/marketing/src/marketing/services/intake-chat-scope.ts"
+   ],
+   "test": {
+    "file": [
+     "packages/marketing/tests/marketing/servi",
+     "ces/intake-chat-facts.test.ts"
+    ],
+    "name": "am-2: a list that promises placeholders is refused"
+   }
+  },
+  {
+   "id": "am-3",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding",
+   "kind": "client-correction",
+   "what": [
+    "Kept a link from the Marketing Start page to the client's ",
+    "existing Marketing site because the client said so."
+   ],
+   "why": [
+    "The client's own word on its own site; an agent takes it as ",
+    "said. No agent fault, so no fix and no test."
+   ]
+  }
+ ]
+}
