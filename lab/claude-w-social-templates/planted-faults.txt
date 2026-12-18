@@ -153,3 +153,4 @@ AssertionError: expected 45 to be less than 14
 # pass 4
 # fail 0
 round 4: new family mirror; its inner/post sameness was caught by pages.test (own layout), fixed
+round 4: mirror removed from HELD -> held.test failed (its median is back); restored -> passes
