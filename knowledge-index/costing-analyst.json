@@ -591,30 +591,30 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"cd0ff6fe0c",
+   "hash":"00f1b68a38",
    "tags":[
-   "read","page","rate","second","monthly","priced","credits","price"
+   "read","rate","page","second","monthly","priced","credits","price"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [34,2,"Seedance 2.5: BytePlus ModelArk (official route), verif…"],
    [50,2,"Costing rates: dearer allowed model of each kind (LEDGE…"],
-   [63,2,"Higgsfield film: Seedance 2.5 (API), reference"],
-   [92,2,"Higgsfield pictures: GPT Image 2.6"],
-   [112,2,"Gemini (Google AI Studio, paid tier)"],
-   [123,2,"ElevenLabs (API)"],
-   [137,2,"Search visibility data fees, read 2026-12-14"],
-   [151,2,"Rivals' films read once"],
-   [156,2,"ScrapeCreators (called directly)"],
-   [163,2,"RunPod GPU time (Blender and other renders)"],
-   [172,2,"Cloudflare relays and hosting"],
-   [180,2,"Google APIs"],
-   [191,2,"Scheduling API (posting a client's content)"],
-   [206,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [244,2,"Lines with no rate read"],
-   [254,2,"Choosing"],
-   [268,2,"Higgsfield tiers: attempts, 2026-12-14"],
-   [275,2,"Readings of 2026-12-14"]
+   [60,2,"Higgsfield film: Seedance 2.5 (API), reference"],
+   [89,2,"Higgsfield pictures: GPT Image 2.6"],
+   [109,2,"Gemini (Google AI Studio, paid tier)"],
+   [120,2,"ElevenLabs (API)"],
+   [134,2,"Search visibility data fees, read 2026-12-14"],
+   [148,2,"Rivals' films read once"],
+   [153,2,"ScrapeCreators (called directly)"],
+   [160,2,"RunPod GPU time (Blender and other renders)"],
+   [169,2,"Cloudflare relays and hosting"],
+   [177,2,"Google APIs"],
+   [188,2,"Scheduling API (posting a client's content)"],
+   [203,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [241,2,"Lines with no rate read"],
+   [251,2,"Choosing"],
+   [265,2,"Higgsfield tiers: attempts, 2026-12-14"],
+   [272,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
