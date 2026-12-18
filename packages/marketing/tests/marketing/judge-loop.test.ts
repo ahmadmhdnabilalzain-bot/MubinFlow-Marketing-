@@ -119,3 +119,24 @@ describe("the round number", () => {
       "asked round 1, the verdict is of round 2");
   });
 });
+
+describe("the creative director's verdict", () => {
+  const CD = { pass: false, notes: { concept: "one idea only",
+    copy: "cut the buzzwords", art: "one focal point" },
+  critique: [{ aspect: "hook", score: 4, critique: "no promise in 3 s" },
+    { aspect: "arc", score: 9, critique: "fine" }],
+  math: { deductions: [{ id: "buzzword", points: 10, why: "Elevate" }],
+    hardFails: ["headline is 11 words, over 8"] } };
+  it("hands back hard fails, deductions, weak aspects and the notes",
+    () => {
+      const r = marketingBackReasons(CD).join("\n");
+      for (const must of ["headline is 11 words", "deduction buzzword -10",
+        "hook 4/10: no promise", "creative director: one idea only",
+        "creative director: one focal point"]) expect(r).toContain(must);
+      expect(r).not.toContain("arc 9/10");
+    });
+  it("passes on pass: true, with no outcome", async () => {
+    const s = stub([{ verdict: { pass: true } }]);
+    expect((await marketingJudgeLoop(s.deps)).status).toBe("pass");
+  });
+});

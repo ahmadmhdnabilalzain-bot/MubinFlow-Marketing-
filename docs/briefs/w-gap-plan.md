@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Standards: docs/standards/judge-standards.md
+
 # Brief: reconcile the audit and plan the gap fixes
 
 Report to the lead: session_013JoX2eddMELLGbc2YcgGe7 (send_message).

@@ -7,6 +7,7 @@ import {
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingStore,
 } from "../ports";
+import { marketingBriefLine } from "./orchestrator-brief";
 import { marketingFigureTodo } from "./orchestrator-figures";
 import type { MarketingView } from "./orchestrator-facts";
 import {
@@ -99,7 +100,7 @@ export async function marketingEnsureTask(store: MarketingStore,
       step: s.kind, version: s.version,
       ...(s.key === undefined ? {} : { key: s.key }),
       todo: figures ?? marketingTodoOf(s, openItems(s, v),
-        returned(s, v), lessons?.() ?? ""),
+        returned(s, v), (lessons?.() ?? "") + marketingBriefLine(s, v)),
       builtFrom: builtFrom(s, v), period: s.period ?? v.period,
       state: "queued", createdAt: now };
     const w = await tx.create(client, "task", task);

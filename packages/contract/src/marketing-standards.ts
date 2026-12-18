@@ -45,6 +45,21 @@ export const MARKETING_PICTURE_FIT_RULE = "Every picture shows the "
   + "of something the copy does not speak of, fails the piece whatever "
   + "its other scores.";
 
+const WIDTH = 78;
+
+/** A line broken at spaces to the width; each further line is indented
+ * two spaces, so the block reads the same in a prompt and in a file. */
+function wrapLine(line: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  for (const w of line.split(" ")) {
+    if (cur !== "" && cur.length + 1 + w.length > WIDTH) {
+      out.push(cur); cur = `  ${w}`;
+    } else cur = cur === "" ? w : `${cur} ${w}`;
+  }
+  return [...out, cur];
+}
+
 export type MarketingStandardsIn = {
   kind: MarketingFloorPieceKind;
   /** The floor guidelines the piece is marked on, met or not met. */
@@ -70,5 +85,5 @@ export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   `Picture fit: ${MARKETING_PICTURE_FIT_RULE}`,
   ...(i.blind === true ? []
     : [`References it is judged beside: ${refs.join(", ")}.`])]
-    .join("\n");
+    .flatMap(wrapLine).join("\n");
 }

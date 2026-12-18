@@ -4,7 +4,7 @@
 // Makers, reviewers and the judges' tasks all take the block from here,
 // so a drift between them is a failing test, never a habit.
 import {
-  marketingStandardsBlock, type MarketingFloorPieceKind,
+  marketingKnowledgeOf, type MarketingFloorPieceKind,
 } from "@payroll/contract";
 import { marketingLoadFloorGuidelines } from "./floor-guide-write";
 import { repoRoot } from "../memory/repo-root";
@@ -14,8 +14,9 @@ import { repoRoot } from "../memory/repo-root";
 export function marketingStandardsFor(kind: MarketingFloorPieceKind,
   root: string = repoRoot(), blind = false): string {
   const g = marketingLoadFloorGuidelines(root);
-  return marketingStandardsBlock({ kind, guidelines: g.general.map((x) =>
-    ({ id: x.id, sentence: x.sentence })), blind });
+  return marketingKnowledgeOf(kind, blind ? "judge" : "maker", { blind,
+    guidelines: g.general.map((x) => ({ id: x.id,
+      sentence: x.sentence })) }).standards;
 }
 
 /** Why a prompt does not carry the standards of its kind: [] when the

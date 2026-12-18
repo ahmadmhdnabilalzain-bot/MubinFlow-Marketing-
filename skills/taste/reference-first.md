@@ -9,19 +9,21 @@ is good, and does not hand off until the draft stands beside it.
 ## 1. Before making: name the references
 
 1. Name the kind of piece (the kinds above).
-2. Open the reference list for that kind. First choice:
-   `org/reference-floor.json`, the references grouped by kind. If
-   the file is absent, read the rival files instead:
-   - logo, kit and card page: `org/brand-rivals.json`
-   - social post, story, ad: `org/social-rivals.json`
-   - page, report, guide: `org/seo-rivals.json` and the website
-     studies in [websites](library/websites/index.md)
-   - the category's accounts: `org/category-rivals.json`
-3. Read each reference's notes in `org/visual-evidence.json`, key
-   `aspects` (when the file is present). Walk every aspect, never
-   a favourite few: copy, imagery, type, colour, layout, motion,
-   icons, texture, templates, menus, interaction, forms, arabic,
-   speed, phone. An aspect marked absent keeps its reason.
+2. Open the reference list for that kind: the
+   [judge standards](../judge-standards/SKILL.md) hold one file per
+   kind (`judge-standards/standards-<kind>.md`) naming every
+   reference of it, and `judge-standards/reference-notes.md` holds
+   each reference's link and what is filed of it. These are the same
+   references the judge scores beside; read them with `read`. For
+   the category's own accounts see
+   [websites](library/websites/index.md).
+3. Read each reference's line in `judge-standards/reference-notes.md`
+   and walk every aspect, never a favourite few: copy, imagery,
+   type, colour, layout, motion, icons, texture, templates, menus,
+   interaction, forms, arabic, speed, phone. An aspect marked absent
+   keeps its reason. Read the floor guidelines in
+   `judge-standards/guidelines.md` and the rubric in your kind's
+   standards file before the first layout.
 4. Write the reference note, before any layout or idea:
    - the references of this kind, by id, every one on the list
      (never a favourite three);

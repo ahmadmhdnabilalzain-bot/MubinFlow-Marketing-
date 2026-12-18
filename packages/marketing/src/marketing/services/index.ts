@@ -157,6 +157,7 @@ export {
 } from "./floor-guide-study";
 export {
   marketingBackReasons, marketingBackTodo, marketingJudgeLoop,
+  marketingVerdictPasses,
   type MarketingFitRow, type MarketingJudged, type MarketingJudgeLoopDeps,
   type MarketingJudgeLoopResult, type MarketingJudgeRound,
   type MarketingLoopVerdict,

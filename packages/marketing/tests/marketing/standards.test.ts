@@ -28,6 +28,9 @@ D: { type: 8, colour: 8, layout: 7, navigation: null, imagery: 9,
     + "still", interaction: "a still" } },
 reskin: { A: no, B: no, C: no } };
 
+/** The block's wrapped lines, joined again. */
+const flat = (t: string) => t.replace(/\n {2}/g, " ");
+
 describe("the block", () => {
   it("holds every aspect of every kind, its definition, the fit rule "
     + "and the references' names", () => {
@@ -39,7 +42,7 @@ describe("the block", () => {
       for (const r of marketingReferencesOf(kind)) {
         expect(b, `${kind} ${r.id}`).toContain(r.id);
       }
-      expect(b).toContain(MARKETING_PICTURE_FIT_RULE);
+      expect(flat(b)).toContain(MARKETING_PICTURE_FIT_RULE);
     }
   });
   it("carries the floor guidelines it is given", () => {
@@ -54,9 +57,10 @@ describe("the judge's task carries the same block", () => {
     () => {
       const maker = marketingStandardsFor("post");
       const judge = marketingStandardsFor("post", undefined, true);
-      const refs = maker.split("\n").at(-1) as string;
-      expect(refs).toContain("References it is judged beside");
-      expect(judge).toBe(maker.slice(0, maker.length - refs.length - 1));
+      const at = maker.indexOf("References it is judged beside");
+      expect(at).toBeGreaterThan(0);
+      expect(judge).toBe(maker.slice(0, at - 1));
+      expect(judge).not.toContain("References it is judged beside");
     });
   it("the visual judge's task", () => {
     const std = marketingStandardsFor("post", undefined, true);
