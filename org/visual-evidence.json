@@ -2016,8 +2016,9 @@
    "url": "",
    "notSeen": {
     "reason": [
-     "Behind a bot check: the page only showed \"Please wait while",
-     "your request is being verified\". Not got round."
+     "Behind a bot check: the page shows only \"One moment,",
+     "please...\" and the capture tool, on a second and longer",
+     "wait, was given nothing else. Not got round."
     ]
    },
    "pages": []
@@ -9143,14 +9144,255 @@
    "id": "harvey.ai",
    "source": "floor",
    "category": "website",
-   "url": "",
-   "notSeen": {
-    "reason": [
-     "The capture tool refused the home page as heavier than a look",
-     "may load; no other way was tried."
-    ]
+   "date": "2026-12-17",
+   "url": "https://www.harvey.ai/",
+   "pictures": [
+    "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/home-df.webp",
+    "lab/w-capture-fixes/s/harvey.ai/home-p1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/home-pf.webp",
+    "lab/w-capture-fixes/s/harvey.ai/article-d1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/article-df.webp",
+    "lab/w-capture-fixes/s/harvey.ai/article-p1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/article-pf.webp",
+    "lab/w-capture-fixes/s/harvey.ai/service-d1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/service-df.webp",
+    "lab/w-capture-fixes/s/harvey.ai/service-p1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/service-pf.webp",
+    "lab/w-capture-fixes/s/harvey.ai/about-d1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/about-df.webp",
+    "lab/w-capture-fixes/s/harvey.ai/about-p1.webp",
+    "lab/w-capture-fixes/s/harvey.ai/about-pf.webp"
+   ],
+   "mapKinds": {
+    "home": 1,
+    "article": 813,
+    "service": 82,
+    "about": 5
    },
-   "pages": []
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://www.harvey.ai/",
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-p1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-pf.webp"
+     ]
+    },
+    {
+     "label": "article",
+     "kind": "article",
+     "url": "https://www.harvey.ai/blog",
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/article-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/article-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/article-p1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/article-pf.webp"
+     ]
+    },
+    {
+     "label": "service",
+     "kind": "service",
+     "url": "https://www.harvey.ai/year-in-review/2025",
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/service-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-p1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-pf.webp"
+     ]
+    },
+    {
+     "label": "about",
+     "kind": "about",
+     "url": "https://www.harvey.ai/careers",
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/about-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/about-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/about-p1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/about-pf.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-d1.webp"
+     ],
+     "notes": [
+      "Home headline: \"Build a Frontier Legal Organization\".",
+      "First button reads \"Request a Demo\".",
+      [
+       "Next section headings: \"Platform\"; \"3,500+ Legal Organizations",
+       "Build on :Harvey:\"; \"One Legal AI Platform for Law Firms and",
+       "In-House\"."
+      ]
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-df.webp"
+     ],
+     "notes": [
+      "Home carries 112 images, 0 videos and 1 canvas elements.",
+      [
+       "The first block holds 1 image(s); first-screen colours #fbfafa,",
+       "#4a5556, #cad4d5."
+      ]
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "Fonts in use: HarveySansFont, HarveySerifFont; heading sizes up to",
+       "48 px."
+      ],
+      [
+       "Heading weights 400, 500; body weights 400, 500; body sizes 10,",
+       "12, 14, 16 px."
+      ]
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-p1.webp"
+     ],
+     "notes": [
+      "Page background #fafaf9, text #0f0e0d, accent none found.",
+      [
+       "Largest colours on the page: #fafaf9, #0f0e0d, #000000, #ffffff,",
+       "#0f0d0d."
+      ]
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-df.webp"
+     ],
+     "notes": [
+      "Desktop home is 9838 px tall in 11 sections.",
+      "Section roles: header, hero, band, band, band, band, band, band."
+     ]
+    },
+    "motion": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "0 video, 1 canvas and 156 animated links and buttons on the home",
+       "page."
+      ],
+      "Scroll recorded on the home page; the file is kept."
+     ],
+     "video": "lab/w-capture-fixes/v/harvey.ai/home.mp4"
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-df.webp"
+     ],
+     "notes": [
+      "Home holds 30 inline vector graphics and 17 small images.",
+      "0 elements use an icon font."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-d1.webp"
+     ],
+     "notes": [
+      [
+       "Home uses 2 elements with shadows, 12 with background blur and 1",
+       "with gradients."
+      ],
+      "Grain or texture layers found: 0. Button corners: 0px, 4px."
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/article-df.webp",
+      "lab/w-capture-fixes/s/harvey.ai/service-df.webp"
+     ],
+     "notes": [
+      [
+       "Page kinds captured with their own pictures: home, article,",
+       "service, about."
+      ],
+      "Home repeats a block of 43 sibling items."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/pb-menuClosed.webp",
+      "lab/w-capture-fixes/s/harvey.ai/pb-footerD.webp",
+      "lab/w-capture-fixes/s/harvey.ai/pb-footerP.webp"
+     ],
+     "notes": [
+      [
+       "Header links include: :Harvey:, For In-House Teams→, For Law",
+       "Firms→, For Mid-Size Firms→, Healthcare & Life Sciences→, Energy &",
+       "Utilities→, Technology→, Public Sector→."
+      ],
+      "Desktop dropdown opened: yes; phone menu button found.",
+      "Footer pictures kept for desktop and phone."
+     ]
+    },
+    "interaction": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/pb-hover.webp"
+     ],
+     "notes": [
+      "Hover on \"Request a Demo\": no visible change.",
+      [
+       "156 links and buttons carry a transition. Focus ring on first Tab",
+       "stop: yes."
+      ]
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp"
+     ],
+     "notes": [
+      "1 form(s) on the home page: 43 fields (id, ev, dl).",
+      "Forms were read, never filled or sent."
+     ]
+    },
+    "arabic": {
+     "absent": "No Arabic version offered; page language is en-US."
+    },
+    "speed": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-d1.webp"
+     ],
+     "notes": [
+      "Home loaded in 981 ms, largest paint at 27244 ms, 4527 KB moved.",
+      "Layout shift 0; read on this machine, so a guide only."
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-capture-fixes/s/harvey.ai/home-p1.webp",
+      "lab/w-capture-fixes/s/harvey.ai/home-pf.webp",
+      "lab/w-capture-fixes/s/harvey.ai/pb-phoneMenu.webp"
+     ],
+     "notes": [
+      "Phone home is 15022 px tall in 26 sections.",
+      "Phone menu: a menu button opens a panel."
+     ]
+    }
+   }
   },
   {
    "id": "glean.com",
@@ -9997,14 +10239,258 @@
    "id": "decagon.ai",
    "source": "floor",
    "category": "website",
-   "url": "",
-   "notSeen": {
-    "reason": [
-     "The capture tool timed out on this page on three tries (more",
-     "than 120 seconds); nothing was tried to speed it up."
-    ]
+   "date": "2026-12-17",
+   "url": "https://decagon.ai/",
+   "pictures": [
+    "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/home-df.webp",
+    "lab/w-capture-fixes/s/decagon.ai/home-p1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/home-pf.webp",
+    "lab/w-capture-fixes/s/decagon.ai/service-d1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/service-df.webp",
+    "lab/w-capture-fixes/s/decagon.ai/service-p1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/service-pf.webp",
+    "lab/w-capture-fixes/s/decagon.ai/article-d1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/article-df.webp",
+    "lab/w-capture-fixes/s/decagon.ai/article-p1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/article-pf.webp",
+    "lab/w-capture-fixes/s/decagon.ai/about-d1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/about-df.webp",
+    "lab/w-capture-fixes/s/decagon.ai/about-p1.webp",
+    "lab/w-capture-fixes/s/decagon.ai/about-pf.webp"
+   ],
+   "mapKinds": {
+    "home": 1,
+    "service": 368,
+    "article": 220,
+    "about": 2
    },
-   "pages": []
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://decagon.ai/",
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-p1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-pf.webp"
+     ]
+    },
+    {
+     "label": "service",
+     "kind": "service",
+     "url": "https://decagon.ai/product/aop",
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/service-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-p1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-pf.webp"
+     ]
+    },
+    {
+     "label": "article",
+     "kind": "article",
+     "url": "https://decagon.ai/case-studies",
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/article-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/article-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/article-p1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/article-pf.webp"
+     ]
+    },
+    {
+     "label": "about",
+     "kind": "about",
+     "url": "https://decagon.ai/careers",
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/about-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/about-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/about-p1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/about-pf.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-d1.webp"
+     ],
+     "notes": [
+      "Home headline: \"The AI concierge for every customer\".",
+      "First button reads \"Get a demo\".",
+      [
+       "Next section headings: \"Powering concierge experiences for the",
+       "world’s l\"; \"Build your agent\"; \"Build once.Deploy everywhere.\"."
+      ]
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-df.webp"
+     ],
+     "notes": [
+      "Home carries 69 images, 2 videos and 0 canvas elements.",
+      [
+       "The first block holds 0 image(s); first-screen colours #f5f4f5,",
+       "#d7d7d8, #777777."
+      ]
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "Fonts in use: Circularxx Book, Circularxx; heading sizes up to 72",
+       "px."
+      ],
+      [
+       "Heading weights 400, 450, 500; body weights 400, 450, 500; body",
+       "sizes 14, 16, 20, 24 px."
+      ]
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-p1.webp"
+     ],
+     "notes": [
+      "Page background #f4f4f5, text #0a0a0b, accent #5754ff.",
+      [
+       "Largest colours on the page: #f4f4f5, #0a0a0b, #ffffff, #131313,",
+       "#bfbfc5."
+      ]
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-df.webp"
+     ],
+     "notes": [
+      "Desktop home is 8341 px tall in 12 sections.",
+      "Section roles: hero, band, band, band, band, band, band, band."
+     ]
+    },
+    "motion": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "2 video, 0 canvas and 98 animated links and buttons on the home",
+       "page."
+      ],
+      "Scroll recorded on the home page; the file is kept.",
+      [
+       "Facts, menus and hover were read with video, audio and 3D",
+       "drawing left out (heavy page), so canvas counts may read low."
+      ]
+     ],
+     "video": "lab/w-capture-fixes/v/decagon.ai/home.mp4"
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-df.webp"
+     ],
+     "notes": [
+      "Home holds 171 inline vector graphics and 15 small images.",
+      "0 elements use an icon font."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-d1.webp"
+     ],
+     "notes": [
+      [
+       "Home uses 7 elements with shadows, 5 with background blur and 5",
+       "with gradients."
+      ],
+      "Grain or texture layers found: 0. Button corners: 0px."
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/service-df.webp",
+      "lab/w-capture-fixes/s/decagon.ai/article-df.webp"
+     ],
+     "notes": [
+      [
+       "Page kinds captured with their own pictures: home, service,",
+       "article, about."
+      ],
+      "Home repeats a block of 106 sibling items."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/pb-menuClosed.webp",
+      "lab/w-capture-fixes/s/decagon.ai/pb-footerD.webp",
+      "lab/w-capture-fixes/s/decagon.ai/pb-footerP.webp"
+     ],
+     "notes": [
+      [
+       "Header links include: Watchtower Always on QA, Customers, Glossary",
+       "AI and CX terms, About Our mission and team, Careers Open roles,",
+       "LinkedIn, X."
+      ],
+      "Desktop dropdown opened: yes; phone menu button found.",
+      "Footer pictures kept for desktop and phone."
+     ]
+    },
+    "interaction": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp"
+     ],
+     "notes": [
+      "No plain button found to hover.",
+      [
+       "98 links and buttons carry a transition. Focus ring on first Tab",
+       "stop: yes."
+      ]
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp"
+     ],
+     "notes": [
+      "1 form(s) on the home page: 2 fields (Work email, submit).",
+      "Forms were read, never filled or sent."
+     ]
+    },
+    "arabic": {
+     "absent": "No Arabic version offered; page language is en."
+    },
+    "speed": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-d1.webp"
+     ],
+     "notes": [
+      "Home loaded in 2701 ms, largest paint at 13508 ms, 648 KB moved.",
+      "Layout shift 0; read on this machine, so a guide only."
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-capture-fixes/s/decagon.ai/home-p1.webp",
+      "lab/w-capture-fixes/s/decagon.ai/home-pf.webp",
+      "lab/w-capture-fixes/s/decagon.ai/pb-phoneMenu.webp"
+     ],
+     "notes": [
+      "Phone home is 9370 px tall in 17 sections.",
+      "Phone menu: a menu button opens a panel."
+     ]
+    }
+   }
   },
   {
    "id": "sierra.ai",
@@ -11332,14 +11818,269 @@
    "id": "raycast.com",
    "source": "floor",
    "category": "website",
-   "url": "",
-   "notSeen": {
-    "reason": [
-     "The capture tool timed out on this page on three tries",
-     "(screenshot or 120 s limit); nothing was tried to speed it up."
-    ]
+   "date": "2026-12-17",
+   "url": "https://www.raycast.com/",
+   "pictures": [
+    "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+    "lab/w-capture-fixes/s/raycast.com/home-df.webp",
+    "lab/w-capture-fixes/s/raycast.com/home-p1.webp",
+    "lab/w-capture-fixes/s/raycast.com/home-pf.webp",
+    "lab/w-capture-fixes/s/raycast.com/service-d1.webp",
+    "lab/w-capture-fixes/s/raycast.com/service-df.webp",
+    "lab/w-capture-fixes/s/raycast.com/service-p1.webp",
+    "lab/w-capture-fixes/s/raycast.com/service-pf.webp",
+    "lab/w-capture-fixes/s/raycast.com/pricing-d1.webp",
+    "lab/w-capture-fixes/s/raycast.com/pricing-df.webp",
+    "lab/w-capture-fixes/s/raycast.com/pricing-p1.webp",
+    "lab/w-capture-fixes/s/raycast.com/pricing-pf.webp",
+    "lab/w-capture-fixes/s/raycast.com/article-d1.webp",
+    "lab/w-capture-fixes/s/raycast.com/article-df.webp",
+    "lab/w-capture-fixes/s/raycast.com/article-p1.webp",
+    "lab/w-capture-fixes/s/raycast.com/article-pf.webp",
+    "lab/w-capture-fixes/s/raycast.com/about-d1.webp",
+    "lab/w-capture-fixes/s/raycast.com/about-df.webp",
+    "lab/w-capture-fixes/s/raycast.com/about-p1.webp",
+    "lab/w-capture-fixes/s/raycast.com/about-pf.webp"
+   ],
+   "mapKinds": {
+    "home": 1,
+    "service": 637,
+    "pricing": 1,
+    "article": 359,
+    "about": 1
    },
-   "pages": []
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://www.raycast.com/",
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-pf.webp"
+     ]
+    },
+    {
+     "label": "service",
+     "kind": "service",
+     "url": "https://www.raycast.com/store",
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/service-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-pf.webp"
+     ]
+    },
+    {
+     "label": "pricing",
+     "kind": "pricing",
+     "url": "https://www.raycast.com/pricing",
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/pricing-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/pricing-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/pricing-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/pricing-pf.webp"
+     ]
+    },
+    {
+     "label": "article",
+     "kind": "article",
+     "url": "https://www.raycast.com/blog",
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/article-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/article-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/article-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/article-pf.webp"
+     ]
+    },
+    {
+     "label": "about",
+     "kind": "about",
+     "url": "https://www.raycast.com/careers",
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/about-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/about-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/about-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/about-pf.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-d1.webp"
+     ],
+     "notes": [
+      "Home headline: \"Your shortcut to everything.\".",
+      "First button reads \"Download for Windows\".",
+      [
+       "Next section headings: \"Take shortcuts, not detours.\"; \"It’s not",
+       "about saving time.\"; \"There’s an extension for that.\"."
+      ]
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-df.webp"
+     ],
+     "notes": [
+      "Home carries 125 images, 0 videos and 1 canvas elements.",
+      [
+       "The first block holds 1 image(s); first-screen colours #07080a,",
+       "#262728, #474749."
+      ]
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp"
+     ],
+     "notes": [
+      "Fonts in use: Inter, Segoe UI Variable; heading sizes up to 64 px.",
+      [
+       "Heading weights 400, 500, 600; body weights 400, 500, 600; body",
+       "sizes 11, 12, 13, 14 px."
+      ]
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-p1.webp"
+     ],
+     "notes": [
+      "Page background #07080a, text #ffffff, accent #ff6363.",
+      [
+       "Largest colours on the page: #07080a, #ffffff, #6a6b6c, #9c9c9d,",
+       "#434345."
+      ]
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-df.webp"
+     ],
+     "notes": [
+      "Desktop home is 15872 px tall in 12 sections.",
+      "Section roles: hero, band, band, band, band, band, band, band."
+     ]
+    },
+    "motion": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "0 video, 1 canvas and 52 animated links and buttons on the home",
+       "page."
+      ],
+      "Scroll recorded on the home page; the file is kept."
+     ],
+     "video": "lab/w-capture-fixes/v/raycast.com/home.mp4"
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-df.webp"
+     ],
+     "notes": [
+      "Home holds 179 inline vector graphics and 80 small images.",
+      "57 elements use an icon font."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-d1.webp"
+     ],
+     "notes": [
+      [
+       "Home uses 275 elements with shadows, 10 with background blur and",
+       "158 with gradients."
+      ],
+      "Grain or texture layers found: 0. Button corners: 0px, 4px, 8px."
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/service-df.webp",
+      "lab/w-capture-fixes/s/raycast.com/pricing-df.webp"
+     ],
+     "notes": [
+      [
+       "Page kinds captured with their own pictures: home, service,",
+       "pricing, article, about."
+      ],
+      "Home repeats a block of 75 sibling items."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/pb-menuClosed.webp",
+      "lab/w-capture-fixes/s/raycast.com/pb-footerD.webp",
+      "lab/w-capture-fixes/s/raycast.com/pb-footerP.webp"
+     ],
+     "notes": [
+      [
+       "Header links include: Store, Pro, AgentsNew, iOS, Teams,",
+       "Enterprise, Blog, Pricing."
+      ],
+      [
+       "Desktop dropdown opened: no dropdown found; phone menu button",
+       "found."
+      ],
+      "Footer pictures kept for desktop and phone."
+     ]
+    },
+    "interaction": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/pb-hover.webp"
+     ],
+     "notes": [
+      "Hover on \"Download\": no visible change.",
+      [
+       "52 links and buttons carry a transition. Focus ring on first Tab",
+       "stop: yes."
+      ]
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp"
+     ],
+     "notes": [
+      "1 form(s) on the home page: 2 fields (brian@bell.labs, submit).",
+      "Forms were read, never filled or sent."
+     ]
+    },
+    "arabic": {
+     "absent": "No Arabic version offered; page language is en."
+    },
+    "speed": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-d1.webp"
+     ],
+     "notes": [
+      "Home loaded in 803 ms, largest paint at 12828 ms, 3906 KB moved.",
+      "Layout shift 0; read on this machine, so a guide only."
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-capture-fixes/s/raycast.com/home-p1.webp",
+      "lab/w-capture-fixes/s/raycast.com/home-pf.webp",
+      "lab/w-capture-fixes/s/raycast.com/pb-phoneMenu.webp"
+     ],
+     "notes": [
+      "Phone home is 16065 px tall in 17 sections.",
+      "Phone menu: a menu button opens a panel."
+     ]
+    }
+   }
   },
   {
    "id": "gorgias.com",
@@ -15074,14 +15815,221 @@
    "id": "deltacafes.com",
    "source": "floor",
    "category": "website",
-   "url": "",
-   "notSeen": {
-    "reason": [
-     "The capture tool timed out on this page on three tries",
-     "(screenshot limit); nothing was tried to speed it up."
-    ]
+   "date": "2026-12-17",
+   "url": "https://deltacafes.com/",
+   "pictures": [
+    "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/home-df.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/home-p1.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/home-pf.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/service-d1.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/service-df.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/service-p1.webp",
+    "lab/w-capture-fixes/s/deltacafes.com/service-pf.webp"
+   ],
+   "mapKinds": {
+    "home": 1,
+    "service": 215
    },
-   "pages": []
+   "pages": [
+    {
+     "label": "home",
+     "kind": "home",
+     "url": "https://deltacafes.com/",
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-df.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-p1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-pf.webp"
+     ]
+    },
+    {
+     "label": "service",
+     "kind": "service",
+     "url": "https://deltacafes.com/academia-barista",
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/service-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-df.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-p1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-pf.webp"
+     ]
+    }
+   ],
+   "aspects": {
+    "copy": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-d1.webp"
+     ],
+     "notes": [
+      "Home headline: \"Desde 1961,café que despertahistórias\".",
+      "First button reads \"História da Delta\".",
+      [
+       "Next section headings: \"Delta, café com coração.\"; \"O ciclo do",
+       "café\"; \"D de Delta\"."
+      ]
+     ]
+    },
+    "imagery": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-df.webp"
+     ],
+     "notes": [
+      "Home carries 161 images, 11 videos and 5 canvas elements.",
+      [
+       "The first block holds 0 image(s); first-screen colours #0a0a0b,",
+       "#372519, #473b35."
+      ]
+     ]
+    },
+    "type": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "Fonts in use: delta-season, trade-gothic; heading sizes up to 77",
+       "px."
+      ],
+      [
+       "Heading weights 300, 420, 550, 580, 700; body weights 420, 510,",
+       "550, 580, 650, 700; body sizes 12, 14, 16, 19 px."
+      ]
+     ]
+    },
+    "colour": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-p1.webp"
+     ],
+     "notes": [
+      "Page background #2b1b14, text #edd1bd, accent #edd1bd.",
+      [
+       "Largest colours on the page: #2b1b14, #35221a, #edd1bd, #142115,",
+       "#f8eae0."
+      ]
+     ]
+    },
+    "layout": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-df.webp"
+     ],
+     "notes": [
+      "Desktop home is 11213 px tall in 13 sections.",
+      "Section roles: header, hero, band, band, band, band, band, band."
+     ]
+    },
+    "motion": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp"
+     ],
+     "notes": [
+      [
+       "11 video, 5 canvas and 88 animated links and buttons on the home",
+       "page."
+      ],
+      "Scroll recorded on the home page; the file is kept."
+     ],
+     "video": "lab/w-capture-fixes/v/deltacafes.com/home.mp4"
+    },
+    "icons": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-df.webp"
+     ],
+     "notes": [
+      "Home holds 125 inline vector graphics and 9 small images.",
+      "69 elements use an icon font."
+     ]
+    },
+    "texture": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-d1.webp"
+     ],
+     "notes": [
+      [
+       "Home uses 3 elements with shadows, 23 with background blur and 10",
+       "with gradients."
+      ],
+      "Grain or texture layers found: 0. Button corners: 0px."
+     ]
+    },
+    "templates": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-df.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/service-df.webp"
+     ],
+     "notes": [
+      "Page kinds captured with their own pictures: home, service.",
+      "Home repeats a block of 25 sibling items."
+     ]
+    },
+    "menus": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/pb-menuClosed.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/pb-footerD.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/pb-footerP.webp"
+     ],
+     "notes": [
+      [
+       "Header links include: Sobre a Delta, O Café dos Açores, Produtos,",
+       "O Ciclo do café, Sustentabilidade Delta, O café dos Açores, Lote",
+       "Chávena, Angola."
+      ],
+      [
+       "Desktop dropdown opened: no dropdown found; phone menu button",
+       "found."
+      ],
+      "Footer pictures kept for desktop and phone."
+     ]
+    },
+    "interaction": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp"
+     ],
+     "notes": [
+      "No plain button found to hover.",
+      [
+       "88 links and buttons carry a transition. Focus ring on first Tab",
+       "stop: not seen."
+      ]
+     ]
+    },
+    "forms": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp"
+     ],
+     "notes": [
+      "0 form(s) on the home page: none.",
+      "Forms were read, never filled or sent."
+     ]
+    },
+    "arabic": {
+     "absent": "No Arabic version offered; page language is pt."
+    },
+    "speed": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-d1.webp"
+     ],
+     "notes": [
+      "Home loaded in 841 ms, largest paint at 11608 ms, 4115 KB moved.",
+      "Layout shift 0; read on this machine, so a guide only."
+     ]
+    },
+    "phone": {
+     "pictures": [
+      "lab/w-capture-fixes/s/deltacafes.com/home-p1.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/home-pf.webp",
+      "lab/w-capture-fixes/s/deltacafes.com/pb-phoneMenu.webp"
+     ],
+     "notes": [
+      "Phone home is 10680 px tall in 13 sections.",
+      "Phone menu: a menu button opens a panel."
+     ]
+    }
+   }
   },
   {
    "id": "casamalka.com",
@@ -16523,8 +17471,8 @@
    "url": "",
    "notSeen": {
     "reason": [
-     "The site answered 403 to a plain visit (bot check). Not got",
-     "round."
+     "The site answers 403 to a plain visit (bot check); tried",
+     "again on 2026-12-17 with the same answer. Not got round."
     ]
    },
    "pages": []

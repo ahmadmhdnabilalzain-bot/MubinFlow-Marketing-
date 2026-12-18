@@ -1,0 +1,374 @@
+{
+ "url": "https://horizonx.so/textures/halftone-generator",
+ "family": "textures",
+ "slug": "halftone-generator",
+ "status": 200,
+ "data": {
+  "title": "Halftone Generator for Images Online | HorizonX",
+  "h1": [
+   "Halftone Generator for Images"
+  ],
+  "description": "Turn a picture into a halftone dot print: set the screen size, contrast and ink colour, preview it live, then export. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Columns",
+    "min": 30,
+    "max": 240,
+    "step": "1",
+    "value": "68",
+    "group": "Grid"
+   },
+   {
+    "label": "Cell tiles",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Field"
+   },
+   {
+    "label": "Dark lattice",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Field"
+   },
+   {
+    "label": "Bloom",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Field"
+   },
+   {
+    "label": "Glyphs on tiles",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "1",
+    "group": "Field"
+   },
+   {
+    "label": "Cloth grid",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Shape"
+   },
+   {
+    "label": "Size jitter",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Shape"
+   },
+   {
+    "label": "Brightness",
+    "min": -60,
+    "max": 60,
+    "step": "1",
+    "value": "0",
+    "group": "Tone"
+   },
+   {
+    "label": "Contrast",
+    "min": -60,
+    "max": 100,
+    "step": "1",
+    "value": "0",
+    "group": "Tone"
+   },
+   {
+    "label": "Glow",
+    "min": 0,
+    "max": 24,
+    "step": "1",
+    "value": "0",
+    "group": "Finish"
+   },
+   {
+    "label": "Scanlines",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Finish"
+   },
+   {
+    "label": "Paper grain",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0",
+    "group": "Finish"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch texture",
+    "options": [
+     "Vignette Bloom",
+     "Arena Glyph",
+     "Braille Gradient",
+     "Code Mist",
+     "Cross Stitch",
+     "Glyph Study",
+     "Grid Signal",
+     "Halftone Field",
+     "Lantern Grid",
+     "Nectar Scan",
+     "Tulip Study",
+     "Winged Reverie",
+     "Zero Bloom",
+     "Bit Plate",
+     "Cyanotype Grain",
+     "Ember Stipple",
+     "Flare Stipple",
+     "Grain Gradient",
+     "Graphite Plate",
+     "Marble Signal",
+     "Marquee",
+     "Mezzotint",
+     "Newsprint Type",
+     "Numeral Field",
+     "Press Screen",
+     "Silt Grain",
+     "Silver Hound",
+     "Sky Lattice",
+     "Stardust Rim",
+     "Xerox",
+     "Engraving",
+     "Linocut",
+     "Wave Lines",
+     "Solarize",
+     "Infrared",
+     "Thermal",
+     "Blueprint",
+     "Ink Crosshatch",
+     "Pixel Sort",
+     "Slit Scan",
+     "VHS Tracking",
+     "Anaglyph 3D",
+     "Chroma Shift",
+     "Light Leak",
+     "Knit",
+     "Stained Glass",
+     "Emboss",
+     "Letterpress",
+     "True Mosaic",
+     "Signal Atlas",
+     "Ghost Script",
+     "Ivory Rain",
+     "Phosphor Bloom",
+     "Echo Blur",
+     "Fading Blur",
+     "Riso Offset",
+     "Satin Dots",
+     "Screen Print",
+     "Warm Press",
+     "Chromatic Echo",
+     "Astral Dust",
+     "Black Ice",
+     "Gilded Weave",
+     "Liquid Code",
+     "Luminous Surge",
+     "Opaline Echo",
+     "Prism Dust",
+     "Prism Strands",
+     "Prismatic Veil",
+     "Silver Moiré",
+     "Jumbotron",
+     "Midnight Terminal",
+     "Ink Current",
+     "Fluted Dusk",
+     "Fluted Glass",
+     "Frosted Glass",
+     "Liquid Glass Strips",
+     "Pressed Glass",
+     "Shallow End",
+     "Veil Signal"
+    ],
+    "value": "halftone-field"
+   }
+  ],
+  "radios": {
+   "editor-invert": [
+    "off",
+    "on"
+   ],
+   "editor-fieldFill": [
+    "off",
+    "on"
+   ],
+   "editor-lightFrom": [
+    "luminance",
+    "subject"
+   ],
+   "editor-cellShape": [
+    "glyph",
+    "dot",
+    "cross"
+   ],
+   "editor-colorMode": [
+    "mono",
+    "duotone",
+    "original"
+   ],
+   "editor-scanMode": [
+    "off",
+    "monochrome"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Replace 01 · halftone field source with a local file",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · halftone field source with a local video",
+    "value": ""
+   },
+   {
+    "type": "file",
+    "label": "Replace 01 · halftone field source with a local image",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Character ramp (dark to light)",
+    "value": "■▪·  "
+   },
+   {
+    "type": "color",
+    "label": "Field colour",
+    "value": "#000000"
+   },
+   {
+    "type": "color",
+    "label": "Ink",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Accent",
+    "value": "#4f8cff"
+   }
+  ],
+  "buttons": [
+   "Vignette Bloom · 1",
+   "ASCII · 12",
+   "Dither Text · 17",
+   "Line Screen · 3",
+   "Darkroom FX · 1",
+   "Gradient Map · 2",
+   "Ink Sketch · 2",
+   "Signal Glitch · 3",
+   "Lens FX · 3",
+   "Stitch · 1",
+   "Cells · 1",
+   "Relief · 1",
+   "Press Print · 1",
+   "Pixel Poster · 1",
+   "Contour Map · 1",
+   "Contour Type · 1",
+   "Rain Reveal · 1",
+   "CRT Screen · 1",
+   "Riso Glow · 6",
+   "Trace Motion · 1",
+   "Holo · 10",
+   "Retro Matrix · 2",
+   "Drift Lines · 1",
+   "Glass Block · 5",
+   "Pool Light · 1",
+   "Spectral Split · 1",
+   "Glass Drift · 1",
+   "Chrome Scales · 1",
+   "Wave Smear · 1",
+   "Oil Paint · 1",
+   "Reset all",
+   "Export PNG",
+   "Assets",
+   "Image",
+   "Video",
+   "Grid",
+   "More grid controls 3",
+   "Field",
+   "Shape",
+   "Ink",
+   "More ink controls 3",
+   "Tone",
+   "More tone controls 3",
+   "Scan",
+   "More scan controls 3",
+   "Finish"
+  ],
+  "exportButtons": [
+   "Export PNG"
+  ],
+  "stacks": [
+   "PNG"
+  ],
+  "canvases": 1,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 58,
+  "headings": [],
+  "intro": "Halftone Generator for Images Preset: Halftone Field",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export texture",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Lossless image",
+   "JPEG",
+   "Smaller file",
+   "WEB PACK",
+   "ZIP for sites",
+   "SVG",
+   "Editable glyphs",
+   "TXT",
+   "Plain ASCII",
+   "Image size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export PNG · 1080"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:26:54.620Z"
+}

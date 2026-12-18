@@ -76,7 +76,7 @@ export function billingJobsContract(make0: () => Promise<MarketingStore>) {
       const s = await make0();
       await s.create(C, "content-choice", fx("content-choice", C));
       await s.create(C, "period-budget", fx("period-budget", C));
-      const scope = async () => (await marketingScopeOf(s, C, "2026-12",
+      const scope = async () => (await marketingScopeOf(s, C, "2026-12-01-31d",
         "unknown") as any).inScope as string[];
       expect(await scope()).not.toContain("website");
       for (const [n, route, state] of [[5, "website", "estimated"],

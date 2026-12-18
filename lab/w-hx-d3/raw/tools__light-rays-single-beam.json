@@ -1,0 +1,266 @@
+{
+ "url": "https://horizonx.so/tools/light-rays-single-beam",
+ "family": "tools",
+ "slug": "light-rays-single-beam",
+ "status": 200,
+ "data": {
+  "title": "Single Beam Light Rays: Interactive Effect | HorizonX",
+  "h1": [
+   "Made slowly. Shown once.",
+   "Single Beam Light Rays"
+  ],
+  "description": "Single Beam Light Rays: Single Beam is one narrow beam from above, with a filmic core and a soft penumbra that widens as it falls.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Intensity",
+    "min": 0.2,
+    "max": 3,
+    "step": "0.01",
+    "value": "1.1",
+    "group": "Light"
+   },
+   {
+    "label": "Aim angle",
+    "min": -40,
+    "max": 40,
+    "step": "0.5",
+    "value": "-4",
+    "group": "Light"
+   },
+   {
+    "label": "Beam width",
+    "min": 0.01,
+    "max": 0.15,
+    "step": "0.005",
+    "value": "0.035",
+    "group": "Light"
+   },
+   {
+    "label": "Softness",
+    "min": 0,
+    "max": 1.5,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Air"
+   },
+   {
+    "label": "Scatter",
+    "min": 0,
+    "max": 0.5,
+    "step": "0.01",
+    "value": "0.07",
+    "group": "Air"
+   },
+   {
+    "label": "Source glow",
+    "min": 0,
+    "max": 2,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Air"
+   },
+   {
+    "label": "Animation speed",
+    "min": 0.2,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "light-rays-single-beam"
+   }
+  ],
+  "radios": {
+   "editor-showCopy": [
+    "true",
+    "false"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-interaction": [
+    "on",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Headline",
+    "value": "Made slowly. Shown once."
+   },
+   {
+    "type": "text",
+    "label": "Subline",
+    "value": "The autumn collection, in one room for o"
+   },
+   {
+    "type": "color",
+    "label": "Text colour",
+    "value": "#f2f4f7"
+   },
+   {
+    "type": "color",
+    "label": "Light colour",
+    "value": "#e6ecf7"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#08090c"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Light",
+   "More light controls 2",
+   "Air",
+   "More air controls 3",
+   "Motion",
+   "Stage",
+   "More stage controls 2"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 34,
+  "audios": 0,
+  "svgs": 37,
+  "headings": [],
+  "intro": "Made slowly. Shown once. The autumn collection, in one room for one week.",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:38:47.999Z"
+}

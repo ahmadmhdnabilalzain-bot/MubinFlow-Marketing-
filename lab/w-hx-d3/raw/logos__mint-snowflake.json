@@ -1,0 +1,60 @@
+{
+ "url": "https://horizonx.so/logos/mint-snowflake",
+ "family": "logos",
+ "slug": "mint-snowflake",
+ "status": 200,
+ "data": {
+  "title": "Mint Snowflake | Free Placeholder Logo | HorizonX",
+  "h1": [
+   "Mint Snowflake"
+  ],
+  "description": "A pale mint flake with six thin arms, light and calm.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "CreativeWork",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Copy SVG",
+   "#1a1e1b",
+   "#95c19d"
+  ],
+  "exportButtons": [
+   "Copy SVG"
+  ],
+  "stacks": [
+   "SVG"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 7,
+  "headings": [],
+  "intro": "Mint Snowflake",
+  "tierSnippets": [
+   "t Colours #1a1e1b #95c19d Published Nov 17, 2026. Free to use as a placeholder. No attribution or permis"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   1100,
+   939
+  ],
+  "onLoad": 13,
+  "hover": 7.263,
+  "click": 0.513,
+  "drag": 33.209,
+  "scroll": 0.812
+ },
+ "exp": {
+  "export": "none"
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:49:19.405Z"
+}

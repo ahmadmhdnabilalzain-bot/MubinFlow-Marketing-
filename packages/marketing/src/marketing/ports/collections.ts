@@ -64,6 +64,9 @@ import {
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
+import {
+  MarketingShownOptions, marketingShownOptionsKey,
+} from "../services/shown-options";
 
 function def<S extends z.ZodType>(
   schema: S, key: (r: z.infer<S>) => string, createOnly = false,
@@ -259,6 +262,9 @@ export const MARKETING_COLLECTIONS = {
   "provider-guide": def(MarketingGuideDraft, (r) => r.id),
   // The help widget's tickets (LEDGER 4np), written once.
   "help-ticket": def(MarketingHelpTicket, (r) => r.id, true),
+  // The options a step showed and the pick (LEDGER 4nz): only added to.
+  "shown-options": def(MarketingShownOptions, marketingShownOptionsKey,
+    true),
 } as const;
 
 /** The name of a collection. */

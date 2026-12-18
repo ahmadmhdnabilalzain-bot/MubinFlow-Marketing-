@@ -1,0 +1,284 @@
+{
+ "url": "https://horizonx.so/tools/tide-orb",
+ "family": "tools",
+ "slug": "tide-orb",
+ "status": 200,
+ "data": {
+  "title": "Tide Orb: CSS Loading Animation | HorizonX",
+  "h1": [
+   "Tide Orb"
+  ],
+  "description": "Tide Orb is a CSS loading animation: a light glass sphere with two soft tides turning inside. Tune it live and export as HTML, Svelte or React.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Orb size",
+    "min": 48,
+    "max": 320,
+    "step": "1",
+    "value": "150",
+    "group": "Sphere"
+   },
+   {
+    "label": "Rim shading",
+    "min": 0,
+    "max": 100,
+    "step": "1",
+    "value": "22",
+    "group": "Sphere"
+   },
+   {
+    "label": "Ground shadow",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "15",
+    "group": "Sphere"
+   },
+   {
+    "label": "Front roundness",
+    "min": 0,
+    "max": 50,
+    "step": "1",
+    "value": "45",
+    "group": "Tide"
+   },
+   {
+    "label": "Back tide opacity",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.4",
+    "group": "Tide"
+   },
+   {
+    "label": "Back roundness",
+    "min": 0,
+    "max": 50,
+    "step": "1",
+    "value": "30",
+    "group": "Tide"
+   },
+   {
+    "label": "Tide lift",
+    "min": 0,
+    "max": 70,
+    "step": "1",
+    "value": "40",
+    "group": "Tide"
+   },
+   {
+    "label": "Turn duration",
+    "min": 1000,
+    "max": 12000,
+    "step": "100",
+    "value": "5000",
+    "group": "Motion"
+   },
+   {
+    "label": "Back tide speed",
+    "min": 0.4,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "tide-orb"
+   }
+  ],
+  "radios": {
+   "editor-motion": [
+    "running",
+    "paused"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Screen-reader label",
+    "value": "Loading"
+   },
+   {
+    "type": "color",
+    "label": "Basin colour",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Depth colour",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Front tide",
+    "value": "#d9d9d9"
+   },
+   {
+    "type": "color",
+    "label": "Back tide",
+    "value": "#9d9d9d"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#000000"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Sphere",
+   "Tide",
+   "Motion",
+   "Preview",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 46,
+  "headings": [],
+  "intro": "Tide Orb",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0.012,
+  "hover": 0.018,
+  "click": 0.043,
+  "drag": 0,
+  "scroll": 8.35
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:46:07.957Z"
+}

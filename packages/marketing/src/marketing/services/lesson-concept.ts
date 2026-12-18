@@ -15,6 +15,7 @@ import { marketingKeyedId } from "./common";
 import { marketingTemplateRule } from "./lesson-match";
 import { marketingLessonKey, type MarketingLessonStore }
   from "./lesson-store";
+import { marketingShownByDocument } from "./shown-options";
 
 const ART = "website-concept";
 const WRITER = "creative-director";
@@ -45,18 +46,23 @@ export const marketingLessonConcepts = (
 /** The owner drops concepts after seeing the five (LEDGER 4ld, 4lb):
  * each named concept stays in the record as `dropped`, with the owner's
  * reason, and the owner's comment is recorded so the lesson carries it.
- * Nothing is deleted. A concept that is not in the list is an error. */
+ * `shown` is every concept the owner was shown, to be kept as a showing
+ * (LEDGER 4nz). Nothing is deleted. A concept that is not in the list is
+ * an error. */
 export function marketingOwnerDrop(
   list: readonly MarketingWrittenConcept[],
   comments: readonly MarketingConceptComment[],
-  ids: readonly string[], reason: string) {
+  ids: readonly string[], reason: string, order: string) {
   const missing = ids.filter((id) => !list.some((c) => c.id === id));
   if (missing.length > 0) {
     throw new Error(`not concepts of this job: ${missing.join(", ")}`);
   }
   if (reason.trim() === "") throw new Error("the owner's reason is needed");
   const why = reason.slice(0, 300);
+  const before = marketingShownByDocument("website-concept",
+    { landingConcepts: list }, order);
   return {
+    shown: before,
     list: list.map((c) => ids.includes(c.id)
       ? { ...c, status: "dropped" as const, rejectedWhy: why } : c),
     comments: [...comments, ...ids.map((id) => ({ concept: id,

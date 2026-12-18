@@ -46,7 +46,8 @@ describe("the approver returns a major, signed-off document", () => {
   it("next steps propose the author's submit", () => {
     const answer = marketingNextSteps([{ artifact: e.id, version: 1,
       status: "changes-requested", clientApproved: false }],
-    { major: true, conditions: [], client: "walk-client", period: "2026-12",
+    { major: true, conditions: [], client: "walk-client",
+      period: "2026-12-01-31d",
       today: "2026-12-20", level: 1, scope: MarketingServiceId.options
         .filter((x) => x !== "agency-only") });
     const steps = (answer.ok ? answer.steps : [])

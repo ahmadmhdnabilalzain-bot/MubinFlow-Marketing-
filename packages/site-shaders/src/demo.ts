@@ -10,10 +10,26 @@ export type MarketingDemoSpec = {
    * "full": behind them. */
   layout: "band" | "side" | "full"; title: string; lead: string; label: string;
   /** The card pictures (demo/atlas.jpg) the effect shows. */
-  atlas?: boolean };
+  atlas?: boolean;
+  /** A curated picture set (demo/atlas-<art>.jpg, one palette) in
+   * place of the mixed atlas. */
+  art?: MarketingArtSet;
+  /** The set's pictures with no words on them (a tunnel crops words). */
+  plain?: boolean;
+  /** One studio-light picture (demo/env-<env>.jpg) the render reflects. */
+  env?: string };
+
+export type MarketingArtSet = "cobalt" | "iris";
+export const marketingAtlasFile = (s: MarketingDemoSpec): string =>
+  s.env ? `env-${s.env}.jpg` : s.art
+    ? `atlas-${s.art}${s.plain ? "-plain" : ""}.jpg` : "atlas.jpg";
 
 const COOL = ["#070a1c", "#1e3bff", "#7b3cff", "#ff4fa3", "#ffe3b0"];
+const CREAM = ["#efe8d8", "#1f3bd6", "#e8452c", "#1f3bd6", "#f7f0e0"];
 const SOFT = ["#f4f2ee", "#2b3fff", "#7a3cff", "#ff4fa3", "#ffd9a0"];
+/** Client zero's own palette: ink, a lit gold, steel, paper. */
+const INK = ["#10151c", "#232b36", "#f7c948", "#aeb7c4", "#f4f6f8"];
+const PAPER = ["#f4f6f8", "#10151c", "#f7c948", "#aeb7c4", "#232b36"];
 
 export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
   { name: "orb", hexes: ["#04060f", "#0a3cff", "#18d4ff", "#7a5cff",
@@ -21,27 +37,47 @@ export const MARKETING_DEMOS: readonly MarketingDemoSpec[] = [
     title: "Energy you can feel.", label: "Plasma orb",
     lead: "A live orb in your brand colours. It follows the pointer." },
   { name: "blob", hexes: ["#0b0b12", "#1c25ff", "#8a6bff", "#ff8a5b",
-    "#fff0d6"], dark: true, layout: "side", label: "Soft metal blob",
+    "#fff0d6"], env: "indigo", dark: true, layout: "side",
+    label: "Soft metal blob",
   title: "Soft, heavy, alive.",
   lead: "A 3D blob in brushed metal, lit by your palette." },
   { name: "glass", hexes: ["#050914", "#1b6bff", "#00d1c1", "#ff6ad5",
     "#fff6e0"], dark: true, layout: "side", label: "Glass sphere",
   title: "Clear as glass.",
   lead: "A refracting sphere with colour fringes at its edge." },
-  { name: "gallery", hexes: SOFT, dark: false, layout: "band", atlas: true,
+  { name: "gallery", hexes: CREAM, art: "cobalt", dark: false,
+    layout: "band", atlas: true,
     label: "Curved gallery", title: "Work that bends toward you.",
     lead: "A 3D card gallery that curves at the edges." },
-  { name: "tunnel", hexes: SOFT, dark: false, layout: "full", atlas: true,
+  { name: "tunnel", hexes: CREAM, art: "cobalt", plain: true,
+    dark: false,
+    layout: "full", atlas: true,
     label: "Fold tunnel", title: "Step inside the story.",
     lead: "A tunnel of folded panels that moves as you scroll." },
-  { name: "chroma", hexes: SOFT, dark: false, layout: "band", atlas: true,
+  { name: "chroma", hexes: CREAM, art: "cobalt", dark: false,
+    layout: "band", atlas: true,
     label: "Chromatic edge", title: "Sharp in the middle.",
     lead: "Cards blur and split into colour toward the edges." },
-  { name: "film", hexes: ["#0a0e24", "#2b3fff", "#7a3cff", "#ff4fa3",
-    "#ffd9a0"], dark: true, layout: "band", atlas: true,
+  { name: "film", hexes: INK, art: "iris", dark: true,
+    layout: "band", atlas: true,
     label: "Film cards",
   title: "Every frame, a thumbnail.",
   lead: "Film strips of stills; the frame you touch lifts and plays." },
+  { name: "helix", hexes: PAPER, art: "cobalt", dark: false,
+    layout: "side", atlas: true, label: "Helix gallery",
+    title: "Work that climbs.",
+    lead: "Cards wind up a spiral in 3D; the near ones lead." },
+  { name: "sculpt", hexes: ["#10151c", "#e9a10f", "#f7c948", "#9fb4d6",
+    "#f4f6f8"], dark: true, layout: "side", label: "Satin sculpture",
+  title: "Form, in your gold.",
+  lead: "A banded satin sculpture lit in your brand colours." },
+  { name: "glow", hexes: ["#10151c", "#aeb7c4", "#f7c948", "#9fb4d6",
+    "#f4f6f8"], dark: true, layout: "side", label: "Glass panes",
+  title: "Light finds the glass.",
+  lead: "Four panes catch a wandering light, edge and bloom." },
+  { name: "star", hexes: INK, dark: true, layout: "side",
+    label: "Star portal", title: "Open on something live.",
+    lead: "A star cut from a frame of moving light." },
   { name: "tilt", hexes: SOFT, dark: false, layout: "side", atlas: true,
     label: "3D tilt card", title: "Lean in.",
     lead: "A card that tilts toward your pointer, with a moving glare." },
@@ -114,7 +150,8 @@ const VARS = (dark: boolean, bg: string) => dark
 export function marketingDemoPage(s: MarketingDemoSpec, poster: string,
   o: { budget?: boolean } = {}): string {
   const fx = marketingExportEffect(s.name, s.hexes, { poster,
-    budget: o.budget !== false, ...(s.atlas ? { atlas: "atlas.jpg" } : {}) });
+    budget: o.budget !== false,
+    ...(s.atlas || s.env ? { atlas: marketingAtlasFile(s) } : {}) });
   const copy = `<div class="copy">\n<h1>${s.title}</h1>\n<p>${s.lead}</p>\n`
     + '<div class="btns"><a href="#">Start a project</a>\n'
     + '<a href="#">See the work</a></div>\n</div>\n';

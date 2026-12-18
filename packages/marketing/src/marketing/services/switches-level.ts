@@ -2,7 +2,7 @@
 // which are issued again; this applies the answer, in the caller's
 // transaction.
 import {
-  MarketingStandingUsage, type MarketingPlanApproval,
+  MarketingStandingUsage, marketingPeriodHas, type MarketingPlanApproval,
 } from "@payroll/contract";
 import { marketingOnSwitch } from "@payroll/engine/marketing";
 import { marketingOk, type MarketingStoreOps } from "../ports";
@@ -14,12 +14,13 @@ import {
 } from "./queue-types";
 
 async function latestPlan(s: MarketingStoreOps, client: string,
-  period: string): Promise<MarketingPlanApproval | null> {
+  today: string): Promise<MarketingPlanApproval | null> {
   const l = await s.list(client, "plan-approval");
   if (!l.ok) return null;
   const all = l.records.map((x) => x.record)
     .sort((a, b) => a.period.localeCompare(b.period));
-  return all.filter((p) => p.period === period)[0] ?? all.pop() ?? null;
+  return all.filter((p) => marketingPeriodHas(p.period, today))
+    .pop() ?? all.pop() ?? null;
 }
 
 /** Ends and issues standing releases for a move from one level to
@@ -30,7 +31,7 @@ export async function marketingLevelChange(
   o: MarketingPlanOptions = {},
 ): Promise<MarketingActAnswer<{ ended: string[]; issued: string[] }>> {
   if (!a.planApproved) return marketingOk({ ended: [], issued: [] });
-  const plan = await latestPlan(s, a.client, a.today.slice(0, 7));
+  const plan = await latestPlan(s, a.client, a.today);
   const recs = await s.list(a.client, "standing-release");
   const set = await s.get(a.client, "settings", a.client);
   if (!plan || !recs.ok) {

@@ -19,11 +19,14 @@ float t=(-b+sqrt(disc))/a;
 vec3 q=ro+rd*t;
 float th=atan(q.x,q.z);
 float cw=CW+GAP;
+float hx=smoothstep(1.6,1.15,u_res.x/u_res.y);
+float wv=.035*curve*sin(th*5.+u_time*.7)+hx*.6*th*curve;
+float ch=CH*(1.+.8*hx);
 float gs=1.+.42*th*th;
 float u=th*rr/cw/gs+u_time*.3+u_scroll+(u_mouse.x-.5)*1.6;
 float id=floor(u);float fx=fract(u);
-vec2 cuv=vec2((fx*cw-GAP*.5)/CW,(q.y-Y0*curve)/(CH*gs)+.5);
-vec2 hs=vec2(CW,CH*gs)*.5;vec2 d=abs((cuv-.5)*vec2(CW,CH*gs))-hs+.04;
+vec2 cuv=vec2((fx*cw-GAP*.5)/CW,(q.y-Y0*curve-wv)/(ch*gs)+.5);
+vec2 hs=vec2(CW,ch*gs)*.5;vec2 d=abs((cuv-.5)*vec2(CW,ch*gs))-hs+.04;
 float sdf=length(max(d,0.))+min(max(d.x,d.y),0.)-.04;
 float m=smoothstep(.0035,-.0035,sdf);
 vec3 col=face(cuv,id);
@@ -36,6 +39,7 @@ length(p*vec2(.6,1.))));}`;
 export const GALLERY = `${SCENE}
 void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/max(u_res.x/1.6,u_res.y);
+p/=1.+1.2*smoothstep(1.6,1.15,u_res.x/u_res.y);
 vec3 g=ground(p);
 float sh=gal(p+vec2(.01,.075),1.).a;
 g*=1.-.2*sh;
@@ -47,6 +51,7 @@ gl_FragColor=vec4(col,1.);}`;
 export const CHROMA = `${SCENE}
 void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/max(u_res.x/1.6,u_res.y);
+p/=1.+1.2*smoothstep(1.6,1.15,u_res.x/u_res.y);
 float w=smoothstep(.28,1.,abs(gl_FragCoord.x*2./u_res.x-1.));w=w*w;
 float blur=w*.2,ca=w*.045+.003;
 vec3 g=ground(p);vec3 acc=vec3(0.);

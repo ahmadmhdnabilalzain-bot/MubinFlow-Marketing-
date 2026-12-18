@@ -88,7 +88,7 @@ tools:
       marketing-analyst,generation-specialist,film-producer,film-editor,
       colourist,sound-designer,compositor,logo-designer,business-kit-designer,
       quality-reviewer,trend-analyst,community-manager]},period:{type: string,
-      pattern: "^\\d{4}-(0[1-9]|1[0-2])$"}},required:[kind],
+      pattern: "^\\d{4}-\\d{2}-\\d{2}-[1-9]\\d{0,2}d$"}},required:[kind],
       additionalProperties: false},cursor:{type: integer,minimum: 1,maximum:
       10000}},required:[client,artifact],additionalProperties: false}
   - type: custom

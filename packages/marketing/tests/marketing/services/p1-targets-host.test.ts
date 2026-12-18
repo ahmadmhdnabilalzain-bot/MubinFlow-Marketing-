@@ -37,7 +37,7 @@ const rec = (edit?: (b: any) => void) => {
   const s = submission("agency-recommendation", 1, "draft");
   for (const t of (s.document.body as any).tiers) {
     // the client's sums are ceilings; the fixture's totals are its lines
-    t.monthlyBoosting = t.tier === "lean" ? "200.00"
+    t.boostingForPeriod = t.tier === "lean" ? "200.00"
       : t.tier === "standard" ? "400.00" : "800.00";
   }
   edit?.(s.document.body);

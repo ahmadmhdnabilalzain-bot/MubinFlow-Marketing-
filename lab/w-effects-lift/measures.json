@@ -1,0 +1,63 @@
+{
+ "measuredAt": "2026-12-17T21:28:09.269Z",
+ "viewport": "390x844 at pixel ratio 3, drawn at most 1.5",
+ "renderer": "software WebGL (SwiftShader) in a container: a floor for a phone chip, not a phone rate",
+ "seconds": 6,
+ "rows": [
+  {
+   "effect": "film",
+   "fps": 18.8,
+   "live": true,
+   "canvas": "585x705",
+   "snippetKb": 13.7,
+   "pageGzipKb": 7,
+   "stillKb": 46.5,
+   "atlasKb": 516.5,
+   "firstLoadKb": 570
+  },
+  {
+   "effect": "helix",
+   "fps": 13.3,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 12.6,
+   "pageGzipKb": 6.7,
+   "stillKb": 45.7,
+   "atlasKb": 374.8,
+   "firstLoadKb": 427.1
+  },
+  {
+   "effect": "sculpt",
+   "fps": 11.8,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 7.8,
+   "pageGzipKb": 5,
+   "stillKb": 14.8,
+   "atlasKb": 0,
+   "firstLoadKb": 19.7
+  },
+  {
+   "effect": "glow",
+   "fps": 45.7,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 6.9,
+   "pageGzipKb": 4.6,
+   "stillKb": 12.1,
+   "atlasKb": 0,
+   "firstLoadKb": 16.7
+  },
+  {
+   "effect": "star",
+   "fps": 14.8,
+   "live": true,
+   "canvas": "585x659",
+   "snippetKb": 7.4,
+   "pageGzipKb": 4.7,
+   "stillKb": 27.9,
+   "atlasKb": 0,
+   "firstLoadKb": 32.6
+  }
+ ]
+}

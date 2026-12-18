@@ -9,6 +9,7 @@ import {
   MarketingStandingUsage,
   Money,
   Timestamp,
+  marketingPeriodHas,
 } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import { marketingIsReplying } from "./release";
@@ -192,7 +193,9 @@ function recordBlock(it: Item, today: string, run: Running):
   const count = (u?.actionsPerDay ?? []).filter((d) => d.day === today)
     .reduce((n, d) => n + d.count, 0);
   const noUsage = !u || u.record !== rec.id || u.client !== rec.client;
-  if (u && u.period !== today.slice(0, 7)) return "usage-wrong-period";
+  if (u && !marketingPeriodHas(u.period, today)) {
+    return "usage-wrong-period";
+  }
   const over = (cap?: string, n = fils) => cap !== undefined
     && n > marketingFilsOf(cap);
   const bad = (rec.budgetCap !== undefined || rec.perDay !== undefined)

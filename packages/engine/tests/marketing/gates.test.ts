@@ -10,7 +10,7 @@ import type { MarketingNeed } from "../../src/marketing/common";
 const SCOPE = MarketingServiceId.options.filter((x) => x !== "agency-only");
 const marketingCanStart = (id: MarketingArtifactId,
   have: readonly MarketingHave[], o: Partial<MarketingStartOptions> = {}) =>
-  start(id, have, { scope: SCOPE, period: "2026-12", conditions: [],
+  start(id, have, { scope: SCOPE, period: "2026-12-01-31d", conditions: [],
     order: "acme-job-1",
     orders: [{ id: "acme-job-1", paid: true }], ...o });
 
@@ -24,7 +24,7 @@ const hasNeed = (pred: (n: MarketingNeed) => boolean) =>
 /** What exists when every need is met (signed off, approved, v9). */
 const meeting = (needs: readonly MarketingNeed[]): MarketingHave[] =>
   needs.map((n) => ({ artifact: n.artifact, version: 9,
-    status: "signed-off", clientApproved: true, period: "2026-12" }));
+    status: "signed-off", clientApproved: true, period: "2026-12-01-31d" }));
 const change = (have: MarketingHave[], a: string,
   patch: Partial<MarketingHave>) =>
   have.map((h) => (h.artifact === a ? { ...h, ...patch } : h));
@@ -165,7 +165,7 @@ describe("marketingCanStart: the latest live version", () => {
   const ok = meeting(row(id).needs);
   const mine = (over: Partial<MarketingHave>): MarketingHave =>
     ({ artifact: need.artifact, version: 1, status: "signed-off",
-      clientApproved: true, period: "2026-12", ...over });
+      clientApproved: true, period: "2026-12-01-31d", ...over });
   const others = ok.filter((h) => h.artifact !== need.artifact);
   it("takes the highest version whatever the order", () => {
     const a = mine({ version: 1 });

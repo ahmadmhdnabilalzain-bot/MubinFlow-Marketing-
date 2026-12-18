@@ -5,6 +5,7 @@ import path from "node:path";
 import { z } from "zod";
 import {
   MarketingCostTable, MarketingPublishedFigures,
+  MarketingPeriod,
 } from "@payroll/contract";
 
 const Role = z.enum(["client-owner", "client-member", "operator"]);
@@ -109,7 +110,7 @@ export type Sources = z.infer<typeof Sources>;
  * records of the same name, and the store checks the result. */
 export const Decisions = z.strictObject({
   client: z.string().regex(/^[a-z0-9][a-z0-9-]{1,62}$/),
-  period: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),
+  period: MarketingPeriod,
   people: z.record(z.string().min(1).max(60), Person),
   platforms: z.array(z.string().min(1).max(60)).optional(),
   /** Platforms linked for real (the client's own token), by the name

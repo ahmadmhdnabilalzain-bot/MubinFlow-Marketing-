@@ -61,7 +61,8 @@ const piece = { id: "P-1", platform: "instagram", kind: "image",
 const line = (description: string, kind = "content") => ({ kind,
   description, quantity: 12, unitFils: 4_000, netFils: 48_000,
   taxNote: false });
-const order = { id: "o-1", month: "2026-12", tier: "standard",
+const order = { id: "o-1", tier: "standard",
+  period: { start: "2026-12-20", end: "2027-02-02", days: 45 },
   state: "paid", lines: [line("picture post on instagram")],
   netFils: 48_000, vatFils: 0, grossFils: 48_000, creditFils: 0 };
 const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
@@ -83,8 +84,8 @@ vi.mock("../src/server/data/mine-ask", () => ({
     { type: "document", id: "d-1", artifact: "agency-recommendation",
       name: "Recommendation", version: 1, move: "approve", tier: true,
       date: "2026-12-10", why: "", body: { summary: "Three options.",
-        tiers: [{ tier: "standard", monthlyContent: "960.00",
-          monthlyBoosting: "0.00", plan: [], leavesOut: [] }] } },
+        tiers: [{ tier: "standard", contentForPeriod: "960.00",
+          boostingForPeriod: "0.00", plan: [], leavesOut: [] }] } },
   ]),
   pieceShown: async () => ok({ post: piece, paid: true }),
 }));
@@ -97,7 +98,7 @@ vi.mock("../src/server/data/mine-figures", () => ({
   figuresOf: async () => ok({ targets: [] }),
 }));
 vi.mock("../src/server/data/mine-setup", () => ({
-  setupOf: async () => ok({ period: "2026-12",
+  setupOf: async () => ok({ period: "2026-12-01-31d",
     steps: { business: true, files: true, platforms: true, content: true,
       budgets: true, people: true },
     business: { en: "Bakes", ar: "مخابز", sector: "food",

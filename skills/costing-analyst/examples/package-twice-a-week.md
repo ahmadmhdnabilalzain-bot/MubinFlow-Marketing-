@@ -1,17 +1,17 @@
-# Cost sheet: Package A, twice a week, 9 posts a month
+# Cost sheet: Package A, twice a week, 9 posts in the period (30 days)
 
 Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
-- 9 posts a month: 3 pictures, 2 carousels (5 slides),
+- 9 posts in the period: 3 pictures, 2 carousels (5 slides),
   4 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
 - Pictures 2K high. Films: 4 start stills each, voice in both
   languages, one music track. No Blender, no licence, no client
   revision rounds sold. 90% of generations pass first time.
 
-## Lines (USD, one month)
+## Lines (USD, one period)
 - Claude pictures x3: 13.33 (counted runs)
 - Claude carousels x2: 8.76 (counted runs)
 - Claude films x4: 29.83 (counted runs)
@@ -30,7 +30,8 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 Total: USD 119.78. In AED: 439.89.
 Price: none. This mix is not in the owner's price table, so it has no
 price: the owner sets it (4ml). The sheet shows the cost; set against
-social package 1 at AED 5,000 a month the margin is AED 4,560.11, and the
+social package 1 at AED 5,000 for the period, the margin is AED 4,560.11, and
+  the
 flag line is half that price, AED 2,500.
 
 ## How the cost moves

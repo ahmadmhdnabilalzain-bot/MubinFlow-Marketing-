@@ -1,0 +1,290 @@
+{
+ "url": "https://horizonx.so/tools/spring-tag-input",
+ "family": "tools",
+ "slug": "spring-tag-input",
+ "status": 200,
+ "data": {
+  "title": "Spring Tag Input: Animated Tag Input Field | HorizonX",
+  "h1": [
+   "Spring Tag Input"
+  ],
+  "description": "Spring Tag Input is an animated tag input field: new tags spring out of the caret and removed ones burst into droplets. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Tag limit",
+    "min": 3,
+    "max": 12,
+    "step": "1",
+    "value": "6",
+    "group": "Tags"
+   },
+   {
+    "label": "Scale",
+    "min": 30,
+    "max": 120,
+    "step": "1",
+    "value": "86",
+    "group": "Layout"
+   },
+   {
+    "label": "Field width",
+    "min": 300,
+    "max": 560,
+    "step": "4",
+    "value": "420",
+    "group": "Layout"
+   },
+   {
+    "label": "Spring bounce",
+    "min": 0,
+    "max": 0.6,
+    "step": "0.02",
+    "value": "0.32",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "spring-tag-input"
+   }
+  ],
+  "radios": {
+   "editor-suggestions": [
+    "on",
+    "off"
+   ],
+   "editor-chipStyle": [
+    "tinted",
+    "mono"
+   ],
+   "editor-demo": [
+    "off",
+    "loop"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "files[]",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Label",
+    "value": "Skills"
+   },
+   {
+    "type": "text",
+    "label": "Hint",
+    "value": "Press Enter or comma to add"
+   },
+   {
+    "type": "text",
+    "label": "Placeholder",
+    "value": "Add a skill"
+   },
+   {
+    "type": "text",
+    "label": "Starting tags (comma separated)",
+    "value": "Design, Svelte, Typography"
+   },
+   {
+    "type": "text",
+    "label": "Suggestions (comma separated)",
+    "value": "Typography, Figma, Motion, Accessibility"
+   },
+   {
+    "type": "color",
+    "label": "Card",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Field",
+    "value": "#f7f7f7"
+   },
+   {
+    "type": "color",
+    "label": "Border",
+    "value": "#e4e4e4"
+   },
+   {
+    "type": "color",
+    "label": "Text",
+    "value": "#171717"
+   },
+   {
+    "type": "color",
+    "label": "Secondary text",
+    "value": "#6b6b6b"
+   },
+   {
+    "type": "color",
+    "label": "Focus and counter",
+    "value": "#5b4bff"
+   },
+   {
+    "type": "color",
+    "label": "Stage colour",
+    "value": "#ececec"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "Send 2",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Figma",
+   "Motion",
+   "Accessibility",
+   "Prototyping",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Tags",
+   "Layout",
+   "Palette",
+   "Motion",
+   "Preview",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "Svelte",
+   "Figma",
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 55,
+  "headings": [],
+  "intro": "Spring Tag Input",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 0,
+  "scroll": 9.357
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "HorizonX",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:45:47.066Z"
+}

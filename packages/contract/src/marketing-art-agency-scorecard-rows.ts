@@ -3,7 +3,7 @@ import { IsoDate, Money, text } from "./primitives";
 import {
   MarketingMeasure,
   MarketingOwner,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   MarketingQuantity,
   marketingProse,
   marketingSection,
@@ -40,7 +40,7 @@ export const MarketingScorecardAccounts = marketingSection({
 
 /** The forecast of one month: committed, likely and possible AED. */
 export const MarketingScorecardForecastRow = z.strictObject({
-  month: MarketingPeriod,
+  month: MarketingCalendarMonth,
   committed: Money,
   likely: Money,
   possible: Money,

@@ -1,0 +1,123 @@
+{
+ "version": 1,
+ "subject": "messages:ar:signup.terms",
+ "textHash": [
+  "06fa5ded4b49c020d91b0508f3568de012029c0c18db96b25db1",
+  "e1ec693c3e9d"
+ ],
+ "lines": [
+  {
+   "id": "signup.terms.title",
+   "ar": "شروطنا باختصار",
+   "en": "Our terms in short"
+  },
+  {
+   "id": "signup.terms.chat_1",
+   "ar": "يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة.",
+   "en": [
+    "We do the work you selected and asked for in the ",
+    "order chat."
+   ]
+  },
+  {
+   "id": "signup.terms.record_1",
+   "ar": "تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.",
+   "en": "The chat is kept as the record of what you selected."
+  },
+  {
+   "id": "signup.terms.record_2",
+   "ar": "ولا يمكن تغييرها بعد الدفع.",
+   "en": "It cannot be changed after you pay."
+  },
+  {
+   "id": "signup.terms.record_3",
+   "ar": "ونتحقق من التسليم بالرجوع إليها.",
+   "en": "We check our delivery against it."
+  },
+  {
+   "id": "signup.terms.revision_1",
+   "ar": "يشمل السعر مراجعة واحدة بسيطة.",
+   "en": "The price includes one minor revision."
+  },
+  {
+   "id": "signup.terms.revision_2",
+   "ar": [
+    "يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب ",
+    "تغييرها."
+   ],
+   "en": [
+    "Your feedback must be clear: name the points to ",
+    "change."
+   ]
+  },
+  {
+   "id": "signup.terms.change_1",
+   "ar": "أي طلب إضافي هو أمر تغيير مدفوع.",
+   "en": "Anything more is a paid change order."
+  },
+  {
+   "id": "signup.terms.change_2",
+   "ar": "تدفع قيمته قبل بدء العمل.",
+   "en": "You pay for it before the work starts."
+  },
+  {
+   "id": "signup.terms.money_1",
+   "ar": "لا تُرَدّ المبالغ المدفوعة.",
+   "en": "Payments are not refunded."
+  },
+  {
+   "id": "signup.terms.money_2",
+   "ar": "ولا نمنح أرصدة.",
+   "en": "We give no credits."
+  },
+  {
+   "id": "signup.terms.law_1",
+   "ar": "وحيثما يمنحك القانون حقًّا، يسري القانون.",
+   "en": "Where a law gives you a right, the law applies."
+  }
+ ],
+ "date": "2026-12-17T18:58:28.743Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "06fa5ded4b49c020d91b0508f3568de012029c0c18db96b25db1",
+    "e1ec693c3e9d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T18:58:19.609Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-17T18:58:28.743Z"
+    }
+   ]
+  }
+ ]
+}

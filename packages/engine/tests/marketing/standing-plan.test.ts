@@ -18,7 +18,7 @@ const baseDocs = [...new Set(MARKETING_SCREENS.plan.standing
   .map((k) => kindOf(k).basedOn))].map((artifact) => ({ artifact,
   version: 2 }));
 const approval = (over: object = {}) => ({ id: uid(1), client: CLIENT,
-  period: "2026-12", approvedBy: { userId: "u-1", name: "Faisal",
+  period: "2026-12-01-31d", approvedBy: { userId: "u-1", name: "Faisal",
     role: "client-owner" }, approvedAt: "2026-12-03T08:00:00Z",
   budgets: { contentCreating: "3000.00", boostingAndOthers: "1500.00" },
   documents: baseDocs, standingReleases: [],

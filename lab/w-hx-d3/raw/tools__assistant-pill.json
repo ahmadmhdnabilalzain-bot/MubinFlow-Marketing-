@@ -1,0 +1,281 @@
+{
+ "url": "https://horizonx.so/tools/assistant-pill",
+ "family": "tools",
+ "slug": "assistant-pill",
+ "status": 200,
+ "data": {
+  "title": "Assistant Pill: Interactive AI for WebGL | HorizonX",
+  "h1": [
+   "Assistant Pill"
+  ],
+  "description": "Assistant Pill: An AI assistant input built around a living orb. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Cell size",
+    "min": 16,
+    "max": 360,
+    "step": "4",
+    "value": "64",
+    "group": "Background"
+   },
+   {
+    "label": "Pattern strength",
+    "min": 0,
+    "max": 1,
+    "step": "0.01",
+    "value": "0.3",
+    "group": "Background"
+   },
+   {
+    "label": "Grain",
+    "min": 0,
+    "max": 0.5,
+    "step": "0.01",
+    "value": "0.12",
+    "group": "Background"
+   },
+   {
+    "label": "Prompt interval",
+    "min": 1.6,
+    "max": 6,
+    "step": "0.1",
+    "value": "2.6",
+    "group": "Behaviour"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "assistant-pill"
+   }
+  ],
+  "radios": {
+   "editor-pattern": [
+    "none",
+    "grid",
+    "dots",
+    "blueprint",
+    "panels"
+   ],
+   "editor-fadeEdges": [
+    "on",
+    "off"
+   ],
+   "editor-playback": [
+    "playing",
+    "paused"
+   ],
+   "editor-idleText": [
+    "on",
+    "off"
+   ],
+   "editor-voice": [
+    "simulated",
+    "microphone",
+    "off"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Message the assistant",
+    "value": ""
+   },
+   {
+    "type": "text",
+    "label": "Placeholder",
+    "value": "Ask anything…"
+   },
+   {
+    "type": "text",
+    "label": "Idle prompts (comma separated)",
+    "value": "Summarize my day, Draft a reply to Laura"
+   },
+   {
+    "type": "text",
+    "label": "Corner words (comma separated)",
+    "value": "Assistant, V1, Prototype, Plasma"
+   },
+   {
+    "type": "color",
+    "label": "Center",
+    "value": "#1a4fe6"
+   },
+   {
+    "type": "color",
+    "label": "Glass",
+    "value": "#4fa8ff"
+   },
+   {
+    "type": "color",
+    "label": "Rim and glow",
+    "value": "#92dcff"
+   },
+   {
+    "type": "color",
+    "label": "Plasma",
+    "value": "#6fd0ff"
+   },
+   {
+    "type": "color",
+    "label": "Sparkle accent",
+    "value": "#ff8fc8"
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#18181a"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "New chat",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Orb colours",
+   "Background",
+   "More background controls 2",
+   "Behaviour",
+   "Stage",
+   "More stage controls 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 37,
+  "headings": [],
+  "intro": "Assistant Pill",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   72,
+   72
+  ],
+  "onLoad": 16.443,
+  "hover": 16.406,
+  "click": 30.444,
+  "drag": 12.579,
+  "scroll": 25.751
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "You have three things today. A design review at 11:00 with Laura and Tomás, where the new onboarding flow is the main item. Lunch is blocked from 1:00 to 2:00. At 4:30 there’s a call with the Northwind team about the Q4 contract, and the draft is still waiting on",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:28:41.839Z"
+}

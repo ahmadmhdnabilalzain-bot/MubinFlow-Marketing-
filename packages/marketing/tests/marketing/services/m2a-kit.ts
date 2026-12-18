@@ -21,7 +21,7 @@ import {
 } from "../../../src/marketing";
 
 export const DATE = "2026-12-06";
-export const PERIOD = "2026-12";
+export const PERIOD = "2026-12-01-31d";
 export const CLIENT = "demo-bakery";
 
 type Fixture = { envelope: Record<string, unknown>; body: unknown };

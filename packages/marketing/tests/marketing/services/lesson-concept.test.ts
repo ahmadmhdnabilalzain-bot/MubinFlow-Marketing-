@@ -155,7 +155,10 @@ describe("the record keeps what was learned from", () => {
 describe("the owner drops concepts (LEDGER 4ld, 4lb)", () => {
   it("keeps them as dropped with the reason, and feeds the loop", () => {
     const list = [concept("a"), concept("b"), concept("c")];
-    const r = marketingOwnerDrop(list, [], ["a", "b"], "One headline.");
+    const r = marketingOwnerDrop(list, [], ["a", "b"], "One headline.",
+      "C-0001-J001");
+    expect(r.shown).toEqual({ order: "C-0001-J001",
+      step: "website-concept", shown: ["a", "b", "c"], picked: null });
     expect(r.list.map((c) => c.status)).toEqual(["dropped", "dropped",
       "approved"]);
     expect(r.list[0]!.rejectedWhy).toBe("One headline.");
@@ -168,9 +171,9 @@ describe("the owner drops concepts (LEDGER 4ld, 4lb)", () => {
     expect((made[0]!.quotes ?? []).join(" ")).toContain("One headline.");
   });
   it("refuses a concept that is not there and an empty reason", () => {
-    expect(() => marketingOwnerDrop([concept("a")], [], ["z"], "x"))
+    expect(() => marketingOwnerDrop([concept("a")], [], ["z"], "x", "o"))
       .toThrow("not concepts of this job: z");
-    expect(() => marketingOwnerDrop([concept("a")], [], ["a"], " "))
+    expect(() => marketingOwnerDrop([concept("a")], [], ["a"], " ", "o"))
       .toThrow("reason is needed");
   });
 });

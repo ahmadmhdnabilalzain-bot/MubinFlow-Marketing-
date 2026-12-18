@@ -94,7 +94,7 @@ async function setup() {
     high: { d30: 3600, d60: 4200, d90: 4800 },
     basis: "an estimate from the account's own 28 days",
     readBy: "daily reach" };
-  await put("targets", { client: C, period: "2026-11", version: 1,
+  await put("targets", { client: C, period: "2026-11-01-30d", version: 1,
     startsOn: "2026-11-01", tiers: [{ tier: "standard", rows: [row],
       noBasisYet: [] }], chosen: "standard",
     computedAt: "2026-11-01T06:00:00.000Z" });

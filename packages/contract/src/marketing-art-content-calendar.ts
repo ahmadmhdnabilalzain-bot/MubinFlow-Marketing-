@@ -12,7 +12,7 @@ import {
   MarketingGulfTime,
   MarketingOwner,
   MarketingPercent,
-  MarketingPeriod,
+  MarketingCalendarMonth,
   MarketingWeek,
   marketingOrNotApplicable,
   marketingProse,
@@ -84,7 +84,7 @@ function checkSpan(h: z.infer<typeof Header>, ctx: z.RefinementCtx) {
 }
 
 const Header = marketingSection({
-  month: MarketingPeriod,
+  month: MarketingCalendarMonth,
   /** Set only when the calendar runs into the next month. */
   span: Span.optional(),
   goalOfTheMonth: marketingProse(800),

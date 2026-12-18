@@ -1,0 +1,236 @@
+{
+ "url": "https://horizonx.so/tools/card-fan",
+ "family": "tools",
+ "slug": "card-fan",
+ "status": 200,
+ "data": {
+  "title": "Card Fan: Interactive Gallery for Three.js | HorizonX",
+  "h1": [
+   "Card Fan"
+  ],
+  "description": "Card Fan: A scroll-driven WebGL gallery on a pale grey stage. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Corner radius",
+    "min": 0,
+    "max": 40,
+    "step": "1",
+    "value": "20",
+    "group": "8"
+   },
+   {
+    "label": "Twist",
+    "min": 0,
+    "max": 30,
+    "step": "0.5",
+    "value": "11.5",
+    "group": "8"
+   },
+   {
+    "label": "Shadow",
+    "min": 0,
+    "max": 60,
+    "step": "1",
+    "value": "0",
+    "group": "8"
+   },
+   {
+    "label": "Scroll speed",
+    "min": 0.5,
+    "max": 2,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   },
+   {
+    "label": "Follow",
+    "min": 0,
+    "max": 0.6,
+    "step": "0.01",
+    "value": "0.14",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "card-fan"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "text",
+    "label": "Title",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Title colour",
+    "value": "#121214"
+   },
+   {
+    "type": "file",
+    "label": "Add several images to Card faces. They fill the sample slots first, in order.",
+    "value": ""
+   },
+   {
+    "type": "color",
+    "label": "Background",
+    "value": "#ebebed"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Title",
+   "Cards",
+   "Images",
+   "Solid",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "Motion",
+   "Stage"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 28,
+  "audios": 0,
+  "svgs": 34,
+  "headings": [],
+  "intro": "Card Fan",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 20.361,
+  "hover": 29.938,
+  "click": 30.048,
+  "drag": 0,
+  "scroll": 28.845
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:28:59.861Z"
+}

@@ -1,0 +1,90 @@
+{
+ "url": "https://horizonx.so/cursors/bit-heart",
+ "family": "cursors",
+ "slug": "bit-heart",
+ "status": 200,
+ "data": {
+  "title": "Extra Life cursor: Cursors by HorizonX",
+  "h1": [],
+  "description": "The set's heart in orange with a cream glint. On the stage it turns to pixels for an instant now and then; the cursor itself stays smooth.",
+  "appType": [
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [],
+  "selects": [
+   {
+    "label": "Your AI agent",
+    "options": [
+     "Claude Code",
+     "Codex CLI",
+     "Cursor"
+    ],
+    "value": "claude"
+   },
+   {
+    "label": "Format for the prompt",
+    "options": [
+     "HTML",
+     "Svelte",
+     "React"
+    ],
+    "value": "html"
+   }
+  ],
+  "radios": {},
+  "others": [],
+  "buttons": [
+   "Reset all",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "HTML",
+   "Svelte",
+   "React"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 0,
+  "audios": 0,
+  "svgs": 13,
+  "headings": [],
+  "intro": "",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 0,
+  "hover": 0,
+  "click": 0,
+  "drag": 7.074,
+  "scroll": 0
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Members only",
+   "Export the cursor",
+   "Get it as HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "Already have an account? Log in"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T20:46:31.479Z"
+}

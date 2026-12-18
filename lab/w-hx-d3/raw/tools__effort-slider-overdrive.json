@@ -1,0 +1,233 @@
+{
+ "url": "https://horizonx.so/tools/effort-slider-overdrive",
+ "family": "tools",
+ "slug": "effort-slider-overdrive",
+ "status": 200,
+ "data": {
+  "title": "Overdrive Effort Slider: Interactive Tool | HorizonX",
+  "h1": [
+   "Overdrive Effort Slider"
+  ],
+  "description": "Overdrive Effort Slider: A six-stop effort slider on an angular neon panel. Try it free in your browser.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Recommended stop",
+    "min": 1,
+    "max": 6,
+    "step": "1",
+    "value": "3",
+    "group": "Stops"
+   },
+   {
+    "label": "Starting stop",
+    "min": 1,
+    "max": 6,
+    "step": "1",
+    "value": "2",
+    "group": "Stops"
+   },
+   {
+    "label": "Volume",
+    "min": 0,
+    "max": 100,
+    "step": "5",
+    "value": "70",
+    "group": "Sound"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "effort-slider-overdrive"
+   }
+  ],
+  "radios": {
+   "editor-burst": [
+    "true",
+    "false"
+   ],
+   "editor-shake": [
+    "true",
+    "false"
+   ],
+   "editor-sound": [
+    "true",
+    "false"
+   ]
+  },
+  "others": [
+   {
+    "type": "text",
+    "label": "Title",
+    "value": "EFFORT//"
+   },
+   {
+    "type": "text",
+    "label": "Left caption",
+    "value": "FASTER"
+   },
+   {
+    "type": "text",
+    "label": "Right caption",
+    "value": "SMARTER"
+   },
+   {
+    "type": "text",
+    "label": "Recommended badge",
+    "value": "▲ RECOMMENDED"
+   },
+   {
+    "type": "text",
+    "label": "Stop names (six, comma separated)",
+    "value": "ECO, NORMAL, BOOST, TURBO, OVERCLOCK, OV"
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Copy",
+   "Stops",
+   "Effects",
+   "Sound",
+   "Stage 3"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export",
+   "Copy"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 1,
+  "videos": 94,
+  "audios": 0,
+  "svgs": 33,
+  "headings": [],
+  "intro": "Overdrive Effort Slider",
+  "tierSnippets": [
+   "iquid Pagination Cards · 9 Pixel Card Border Glow Unlock Wave Card Luminous Card Neon Glass Card Wallet Ba"
+  ]
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 0.397,
+  "hover": 0.354,
+  "click": 0.14,
+  "drag": 0.146,
+  "scroll": 0.189
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Loading",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code."
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:30:19.454Z"
+}

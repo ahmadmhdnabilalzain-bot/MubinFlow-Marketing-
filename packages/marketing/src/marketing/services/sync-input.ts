@@ -3,6 +3,7 @@
 // every string is an id, a slug, a day or a member of a list.
 import {
   MarketingClientId, MarketingPlatformId, marketingLooksLikeCardNumber,
+  MarketingPeriod,
 } from "@payroll/contract";
 import { z } from "zod";
 import { MARKETING_CARD_ISSUE } from "./input";
@@ -11,7 +12,7 @@ const client = MarketingClientId;
 const userId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.@:-]{0,79}$/)
   .refine((v) => !marketingLooksLikeCardNumber(v),
     { message: MARKETING_CARD_ISSUE });
-const period = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
+const period = MarketingPeriod;
 const day = z.iso.date();
 
 /** A refresh of a client's tokens. */

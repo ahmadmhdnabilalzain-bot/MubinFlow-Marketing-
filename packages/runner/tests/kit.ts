@@ -17,7 +17,8 @@ export const TASK: MarketingTask = {
   id: "00000000-0000-4000-8000-0000000000f1", client: "demo-bakery",
   agent: "client-onboarding", artifact: "access-checklist", step: "start",
   todo: "Take the start step on access-checklist version 1.",
-  builtFrom: [{ artifact: "client-brief", version: 1 }], period: "2026-12",
+  builtFrom: [{ artifact: "client-brief", version: 1 }],
+    period: "2026-12-01-31d",
   version: 1, state: "running", createdAt: "2026-12-06T09:00:00.000Z" };
 
 export const END: SessionEnd = { reason: "finished", turns: 2,

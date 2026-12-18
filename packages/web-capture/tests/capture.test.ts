@@ -151,7 +151,8 @@ describe("rules", () => {
       allowLocal: true, phoneOnly: true, ignoreRobots: true });
     if (!r.ok) throw new Error(r.why);
     const v = r.manifest.views[0]!;
-    expect(v.consent).toEqual({ seen: true, dismissedWith: "Reject all" });
+    expect(v.consent).toEqual({ seen: true, dismissedWith: "Reject all",
+      buttons: ["Accept all", "Reject all"] });
     expect(r.manifest.notes.join(" ")).toMatch(/cookie banner/);
   });
   it("calls the vision function only when given", async () => {

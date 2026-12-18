@@ -1,30 +1,33 @@
 import { describe, expect, it } from "vitest";
 import {
-  AGENCY_VAT_BP, buildOrder, perMonth, scriptedProof, taxOn, toFils,
+  AGENCY_VAT_BP, buildOrder, piecesIn, scriptedProof, taxOn, toFils,
   fromFils,
 } from "../src";
 import {
-  BOOSTING_FILS, giveRecommendation, signedUp, standard, world,
+  BOOSTING_FILS, giveRecommendation, PERIOD, signedUp, standard, world,
 } from "./kit";
 
 describe("the order", () => {
-  it("a month is a week times 30/7, floored", () => {
-    expect([1, 2, 3, 7].map(perMonth)).toEqual([4, 8, 12, 30]);
+  it("a period holds a week's pieces times days/7, floored", () => {
+    expect([1, 2, 3, 7].map((w) => piecesIn(w, 45)))
+      .toEqual([6, 12, 19, 45]);
+    expect([1, 2, 3, 7].map((w) => piecesIn(w, 7))).toEqual([1, 2, 3, 7]);
+    expect(piecesIn(3, 1)).toBe(0);
   });
   it("charges no VAT by default: the total is the price", () => {
-    const o = buildOrder(standard, AGENCY_VAT_BP)!;
+    const o = buildOrder(standard, AGENCY_VAT_BP, 45)!;
     expect(AGENCY_VAT_BP).toBe(0);
     expect(o.vat).toEqual({ rateBp: 0, amountFils: 0 });
     expect(o.grossFils).toBe(o.netFils);
   });
   it("lines, boosting, services and VAT agree when a rate is set", () => {
-    const o = buildOrder(standard, 500)!;
+    const o = buildOrder(standard, 500, 45)!;
     expect(o.lines.map((l) => l.kind))
       .toEqual(["content", "content", "boosting", "service"]);
-    expect(o.lines[0]).toMatchObject({ quantity: 12, unitFils: 803,
-      netFils: 9636 });
+    expect(o.lines[0]).toMatchObject({ quantity: 19, unitFils: 803,
+      netFils: 803 * 19 });
     expect(o.lines[2]!.taxNote).toBe("to-be-confirmed-by-accountant");
-    expect(o.netFils).toBe(9636 + 7547 * 8 + 40_000 + 150_000);
+    expect(o.netFils).toBe(803 * 19 + 7547 * 12 + 40_000 + 150_000);
     expect(o.vat.amountFils).toBe(taxOn(o.netFils - BOOSTING_FILS, 500));
     expect(o.grossFils).toBe(o.netFils + o.vat.amountFils);
   });
@@ -110,10 +113,10 @@ describe("the tiers of a client", () => {
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
     expect(await w.flow.tierNames(c.client)).toEqual([]);
-    expect(await w.flow.choose(c.client, "standard"))
+    expect(await w.flow.choose(c.client, "standard", PERIOD))
       .toMatchObject({ code: "bad-tier" });
     await giveRecommendation(w, c.client);
-    expect((await w.flow.choose(c.client, "lean")).ok).toBe(true);
+    expect((await w.flow.choose(c.client, "lean", PERIOD)).ok).toBe(true);
   });
 });
 
@@ -122,7 +125,7 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
     const w = world();
     await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", "website");
+    const o = await w.flow.choose(client, "standard", PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.order.service).toBe("website");
     expect((await w.book.order(client, o.order.id))?.service)
@@ -138,7 +141,7 @@ describe("the service picked at sign-up (LEDGER 4lm step 1)", () => {
     const w = world();
     await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", "pigeon-post");
+    const o = await w.flow.choose(client, "standard", PERIOD, "pigeon-post");
     expect(o).toMatchObject({ ok: false, code: "bad-service" });
   });
 });
@@ -148,19 +151,19 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
     const w = world();
     await w.ready;
     const { client } = await signedUp(w);
-    const o = await w.flow.choose(client, "standard", "website");
+    const o = await w.flow.choose(client, "standard", PERIOD, "website");
     if (!o.ok) throw new Error(o.message);
     expect(o.job).toMatch(/^C-\d{4,}-J\d{3,}$/);
     const j = await w.host.ports.store.get(client, "job", o.job ?? "");
     expect(j.ok && j.record).toMatchObject({ kind: "website",
       order: o.order.id });
   });
-  it("a second pick of the same month opens no second job", async () => {
+  it("a second pick of the same period opens no second job", async () => {
     const w = world();
     await w.ready;
     const { client } = await signedUp(w);
-    const a = await w.flow.choose(client, "standard", "website");
-    const b = await w.flow.choose(client, "lean", "website");
+    const a = await w.flow.choose(client, "standard", PERIOD, "website");
+    const b = await w.flow.choose(client, "lean", PERIOD, "website");
     expect(a.ok && b.ok && a.job === b.job).toBe(true);
     const all = await w.host.ports.store.list(client, "job");
     expect(all.ok && all.records.length).toBe(1);
@@ -176,7 +179,7 @@ describe("the pick opens the job (LEDGER 4lm step 1)", () => {
     const w = world();
     await w.ready;
     const { client } = await signedUp(w);
-    expect(await w.flow.choose(client, "standard", "conversion"))
+    expect(await w.flow.choose(client, "standard", PERIOD, "conversion"))
       .toMatchObject({ ok: false, code: "service-coming" });
   });
 });

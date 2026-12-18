@@ -60,7 +60,7 @@ test('the costing example shows cost, the fixed price and the margin', () => {
   assert.match(t, /5 connected accounts x USD 6\.00: 30\.00/);
   assert.match(t, /schedule x16 pieces at 0\.453: 7\.248/);
   assert.match(t, /Total: USD 38\.71\. In AED: 142\.16\./);
-  assert.match(t, /fixed \*\*AED 800\*\* a month/);
+  assert.match(t, /fixed \*\*AED 800\*\* a period/);
   assert.match(t, /Margin AED 657\.84/);
   assert.match(t, /no VAT charged/i);
   assert.doesNotMatch(t, /gross AED 756|Times five/);

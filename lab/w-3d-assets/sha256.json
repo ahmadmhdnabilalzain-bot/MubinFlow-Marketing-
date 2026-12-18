@@ -1,0 +1,146 @@
+{
+ "arch-gateway": {
+  "glb": "c735ddd25fb4e399e7671c00a7280c945b156e213e66ef7bfc24d6033c185d44",
+  "loop": "20a46a61da12c6304482be22835dee415575320f1a41b9b0121e7144f960eb80"
+ },
+ "cafe-table": {
+  "glb": "9603932e32b429c7077afec9dbb199435b718f6048f2771bff7b0704684f340e",
+  "loop": "31dc4365a75d8433fea05e281b134e0240e60a776cf69e79ea3650fb416b8a1b"
+ },
+ "coffee-bags": {
+  "glb": "88fe08b407a309b953358965f8ead08bb400f7aab14733a92c6b3e48b7b1e424",
+  "loop": "ad28a8def9c4f656d7284ed8b95cfb3a828caacb0b72b63b8f12b112256eef72"
+ },
+ "coffee-cup-saucer": {
+  "glb": "1630283d8551492934d458e2b43b924c3143570e5b4a2eda207f0cef71b53a2b",
+  "loop": "eb36091b90c9239c9d9c7aea5e0a11b1a68941d2e4139b3dbbe3d40c63975f43"
+ },
+ "cosmetic-jar-plinth": {
+  "glb": "8a45de59cc8679b7a9df230f28ef1ba558af56848e31275c11539660ef68b28b",
+  "loop": "34151d0252cc7c3b056039b80db349f6f828308a12dbf0c7c0c510d3b959f5c2"
+ },
+ "croissant": {
+  "glb": "91b4c0f6ced2c66fa0f6c4d70de8f559bac07360dbed078b79089196dab129be",
+  "loop": "4e1348063b981ba5c13d7fc9403acb96d7bddcc715900834a670c84f8e58e67b"
+ },
+ "dallah-pot": {
+  "glb": "fb75549fcc79b0201d4c9b613cd7d7d075ae3d930f520a208b06d38f7198d91b",
+  "loop": "479974dc33867e84cc6b680cd5d105c90b95181970db529ec84ae353d48a1ed4"
+ },
+ "date-bowl": {
+  "glb": "a798f9eb9cbde9ecf60fda719b0c3fd7976a813f45a37a898300cfbfa60e01a1",
+  "loop": "e48ebb87b164c5659e31e2d2de0ad04096d9a47b937bf63cdc4facdf5c569f3f"
+ },
+ "dome-pavilion": {
+  "glb": "91b80ec55768f219412691a7f4e766dbded397dbe7a4b9bc9e6bb9368c0ace39",
+  "loop": "9c8fca3ab916fd4ff7709684c5fe02dd31585aed7b16922070ee9132f3232eef"
+ },
+ "earbuds-case": {
+  "glb": "dfea4fd76753b909bb46ab23425dc3472f8c348f1bb03c61cefad004c16f1e27",
+  "loop": "8a895bafdc291bc414f790b59f29fb608a5a7eb958c170a58d7a7f2326c0e150"
+ },
+ "env-city-night": {
+  "glb": "e0c2da6cfa9a2a611b7d782d8bae30f6db534bb4eb1db205e08241f56215bd74",
+  "loop": "372c3d242c20d27ba5a0ac9610c826930cd33136914908a6509c559494c3e0a9"
+ },
+ "env-coast": {
+  "glb": "6f0f9affbc827f9f8a191a6a9d69cb9efc6c43716dd935837e0340a48a4e6ee1",
+  "loop": "57a76689c04537356783694a17ff01c2a3e123dabbb3fc7bd10a2ca03104733b"
+ },
+ "env-desert-dusk": {
+  "glb": "ba5088501426757f0624700f28e9add9310263e465325f4e0eec4f52caa9754c",
+  "loop": "38f2745cd659bed5007f7ea3f30dff0b1978051c1874411f00fc50235c9b08ca"
+ },
+ "env-interior": {
+  "glb": "fb2746634acf7a0a374d9c87f3fc3409bce1aa1939831d999c800bb7c139ba6f",
+  "loop": "6ef2be6926cce997f59763674943c1cdb748c600c5e306ff0569a5fda1573cb2"
+ },
+ "env-studio": {
+  "glb": "c2f0f3c0b2f5e2565c6444446db2ee5d75915fd29294216d4708f64e84e38351",
+  "loop": "0608bf375979cc0030cf1da639a04c7e1913330446e5887c3259e4664ed42250"
+ },
+ "faceted-gem": {
+  "glb": "c54d69ecf0a1fb45cc958f3fa4059f78a8aca697d2cf1601fba3b68ec5c65607",
+  "loop": "901ac43055ee4eb52a61976a709a387500dc6507e6fc0f67f217dbe08db90041"
+ },
+ "floor-lamp": {
+  "glb": "d258f5e5f5741a0e3dd873703ce40b7abf2ef02d1ebd2758d230fdfc3b041ae0",
+  "loop": "713d48977358940122c3d8bf0e52c715a76dcba3ebac686746d2debfbd15157e"
+ },
+ "gift-box-plinth": {
+  "glb": "db0d27a3440dec27170ceae8b9b6b6009e610b900c6ce93ae36c4300777ef037",
+  "loop": "1c554a8fd0a4b8a7ed9ef9b3d7fa9ce5a2d6801a80a6a0c447c04cfa8b47e06d"
+ },
+ "knot-form": {
+  "glb": "5f8429e360e29da7732606588c7072f05bd52ce60128cb4f46af921b87c6fd87",
+  "loop": "9ab68018b2471aacc6d34a96458080a6313deb769d103fdbb11271eb4a6dab95"
+ },
+ "laptop-open": {
+  "glb": "a084ad6b22290ece9257798f41b58b946d56318d9e8d0a36be668ad92284a596",
+  "loop": "baf1734b9b5be421f10c7ac0ae89ee1f3c109d4e3b1e5e93cc8b18869715612b"
+ },
+ "mabkhara-plinth": {
+  "glb": "edc15f9b373385f735b0388ccbb076e3bf7cb614f6e80ba8e0ecf3456a177db5",
+  "loop": "c8b38432e0678628a986d22093ad10542114ce242a0d229b9afe508075300359"
+ },
+ "mashrabiya-panel": {
+  "glb": "c1d178b4294504d0d8e83620ae0ba8e4af5e921d4c21e665c6687946b2ce68c6",
+  "loop": "c73d2be5ccd7dd92ef0a55c9f802aebbb2caa92c8d6d7c70940ce6c8cb973f46"
+ },
+ "orbit-form": {
+  "glb": "cfa28dd5a592ed05a2814a4886b0907bddea06cc5b0c8d938a90ec44aabd9522",
+  "loop": "25d1d87c01552c5cbecd71c7ccbc5ef8426e01ab24f9637a2911c397b67e152f"
+ },
+ "pendant-cluster": {
+  "glb": "c14b4c0558e9b0bb171f06f0cc54367bb8dc24961cf5689024526d9452365c85",
+  "loop": "f7c34c25dbac1a395a8a3f29b6421b5a997bbbcd1c7b5636210cf683b41082f6"
+ },
+ "perfume-plinth": {
+  "glb": "dac3e4a231d3e79b088a4b220e4e3a93fe093117dd71e8618f956a10321f6902",
+  "loop": "ff36188f74984f9c7d4e16ccf55d9dff3ebb84aaabf983649e4ad1fb3988fa64"
+ },
+ "phone-stand": {
+  "glb": "de766b4276dd3a6beb4fbe298c0e6f877dc96574cc37e9893ac5f5d334902b23",
+  "loop": "727bf52a2a87e414cec1a78b74d152e19f1266b35ff1919b3192cf3118835d3f"
+ },
+ "potted-plant": {
+  "glb": "c062ec61ae2438836edee31cdad7e5e5ecac10390e48e2977134beaf51857040",
+  "loop": "639ed53fa03ed9e2c30a9b9aaafa4a2e73c54d9ef4cf4a14ae84d19cb9f80457"
+ },
+ "serum-dropper-plinth": {
+  "glb": "091a2ca965155254ad1d2820c1d833938e4dd26e213b42bb3d1bcde1c2253133",
+  "loop": "4017974eaa29aba432668063cdcfd9049db04788f14d60522589ab02279930ae"
+ },
+ "smart-speaker": {
+  "glb": "e4460f45819cd1b2c977cae235076843b3f03aaaa5be2ca4b34caac57e062257",
+  "loop": "e098d4d9992ae2acb0ca1b74f4119972b69fb2f0a841cdf368b073f332d8fb71"
+ },
+ "stacked-rings": {
+  "glb": "d27fda48942d1551d7b4cdfd622f766fca3abe2b62c9d6f54109d1156e8bc2f7",
+  "loop": "725e99fa2b8afd64c8f50ac0833d23191062dc1638fe035b5d254f287544ea2f"
+ },
+ "tablet-stand": {
+  "glb": "b41fda820b7b9b4231102fbdd3d07dec2bd0610d9e0b1aa0657435f376a8a61b",
+  "loop": "b8d539cbb7dae56f729690c7d2890724a9938064b9c2a587233032aa6103753a"
+ },
+ "tower-trio": {
+  "glb": "bdd2ef9951e78f04c63da8eabf2c5bb657f9404c0d03828de7169ef48b2979c4",
+  "loop": "976363ddb6060f8917824605b13824566e9cdf9ae03cca2a921b116196c59527"
+ },
+ "triple-arch": {
+  "glb": "8866243bfd0f75486f50bbfc45a217f7e6f656af97cc07803680c7387aa3c096",
+  "loop": "5265149a2ebc8eab21e2d9443619c83a383005aa2f063b8d6cc76d8d83625ed6"
+ },
+ "watch-plinth": {
+  "glb": "3e902d05f75822b3a5b9b78b0a9ee6b0831d63f1729c4b5954aae64884767de1",
+  "loop": "98976a80b3951f93e9750b1a5be28d1c7baf724f10a0cd6e10f6b790a090571c"
+ },
+ "wind-tower": {
+  "glb": "9bd9895329e1878545f77fb8148442660cee378d8484ac4f76c27c1995f984d1",
+  "loop": "534ec7c0c5b3e8accadbab2ad765221850b04489fd668c3b048f2618db630df3"
+ },
+ "woven-stool": {
+  "glb": "2fe7c2f77103156e14bb96a933aff35e62bdf2215cc9bcb769b4344b9bc60fee",
+  "loop": "953318cc3056e0515ccf949407100ab9ee4778ce3c8a7e4f8093b47b2c73dbdd"
+ }
+}

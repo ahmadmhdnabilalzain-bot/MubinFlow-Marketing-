@@ -1,0 +1,268 @@
+{
+ "url": "https://horizonx.so/tools/scroll-stack",
+ "family": "tools",
+ "slug": "scroll-stack",
+ "status": 200,
+ "data": {
+  "title": "Scroll Stack: Interactive Carousel | HorizonX",
+  "h1": [
+   "Scroll Stack"
+  ],
+  "description": "Scroll Stack: Configure Scroll Stack in the live HorizonX editor, swap the assets and edit the copy, then export production-ready HTML, Svelte or React…",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Initial card",
+    "min": 0,
+    "max": 4,
+    "step": "1",
+    "value": "2",
+    "group": "Geometry"
+   },
+   {
+    "label": "Card width",
+    "min": 560,
+    "max": 920,
+    "step": "10",
+    "value": "740",
+    "group": "Geometry"
+   },
+   {
+    "label": "Card height",
+    "min": 0.5,
+    "max": 0.8,
+    "step": "0.01",
+    "value": "0.65",
+    "group": "Geometry"
+   },
+   {
+    "label": "Scale step",
+    "min": 0,
+    "max": 0.16,
+    "step": "0.005",
+    "value": "0.08",
+    "group": "Stack treatment"
+   },
+   {
+    "label": "Blur",
+    "min": 0,
+    "max": 12,
+    "step": "0.5",
+    "value": "6",
+    "group": "Stack treatment"
+   },
+   {
+    "label": "Dim",
+    "min": 0,
+    "max": 0.7,
+    "step": "0.01",
+    "value": "0.35",
+    "group": "Stack treatment"
+   },
+   {
+    "label": "Smooth",
+    "min": 0.05,
+    "max": 0.5,
+    "step": "0.01",
+    "value": "0.28",
+    "group": "Stack treatment"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch tool",
+    "options": [
+     "Pulse Dots",
+     "Wave Physics",
+     "Spring Matrix",
+     "Haptic Ring",
+     "Symmetric Wave",
+     "Origami",
+     "Dynamic Island",
+     "Face ID",
+     "Bounce Dots",
+     "Liquid Dots",
+     "Fade Dots",
+     "Swapping Dots",
+     "Bouncing Dots",
+     "Profile Skeleton Loader",
+     "Pulse Dot",
+     "Wave Dots",
+     "Grid Dots",
+     "Pulsating Dots",
+     "Triple Dot",
+     "Ripple Effect",
+     "Breathing Glow",
+     "Apple Breathe",
+     "Apple Pulse",
+     "Smooth Shift",
+     "Fluid Orbit",
+     "Magnetic Dots",
+     "Drop Dot",
+     "Morph Ring",
+     "Scale Pulse",
+     "Trailing Dots",
+     "Classic Spinner",
+     "Ring Sweep",
+     "Concentric Ring",
+     "Dots Ring",
+     "Twin Orbit",
+     "Comet Spinner",
+     "Swirling Spinner",
+     "Radar Sweep",
+     "Orbiting Dot",
+     "Orbiting Circles",
+     "Intersecting Rings",
+     "Clock Spinner",
+     "Gears",
+     "Cross Spinner",
+     "Line Spinner",
+     "Square Spinner",
+     "Dual Arc",
+     "Bobbing Dots",
+     "Word Carousel Loader",
+     "HorizonX Loader",
+     "Follow Halo Drift Button",
+     "Save Slide Button",
+     "Spectrum Glow Button",
+     "Halo Button",
+     "Join Button",
+     "Generate Button",
+     "Signal Buttons",
+     "Neon Edge Button",
+     "Interactive Hover Button",
+     "Relief Button",
+     "Jelly Button",
+     "Magnet",
+     "Shatter Halo Drift Button",
+     "Sparks Halo Drift Button",
+     "Shockwave Halo Drift Button",
+     "Gravity Halo Drift Button",
+     "Decode Halo Drift Button",
+     "Ripple Halo Drift Button",
+     "Calm Halo Drift Button",
+     "Slide to Send",
+     "Breathing Orb",
+     "Searching Orb",
+     "Listening Orb",
+     "Weaving Orb",
+     "Shaping Orb",
+     "Working Orb",
+     "Solving Orb",
+     "Connecting Orb",
+     "Composing Orb",
+     "Falling Text"
+    ],
+    "value": "scroll-stack"
+   }
+  ],
+  "radios": {
+   "editor-enableWheel": [
+    "true",
+    "false"
+   ],
+   "editor-enableDrag": [
+    "true",
+    "false"
+   ],
+   "editor-enableKeyboard": [
+    "true",
+    "false"
+   ],
+   "editor-showProgress": [
+    "true",
+    "false"
+   ],
+   "editor-showCounter": [
+    "true",
+    "false"
+   ],
+   "editor-paused": [
+    "true",
+    "false"
+   ]
+  },
+  "others": [
+   {
+    "type": "file",
+    "label": "Add several images to Card. They fill the sample slots first, in order.",
+    "value": ""
+   }
+  ],
+  "buttons": [
+   "UI/UX · 147",
+   "3D & Perspective · 48",
+   "Loading · 5",
+   "Effect · 36",
+   "Carousel · 44",
+   "Pointer Physics · 46",
+   "Scroll · 28",
+   "Copy Prompt",
+   "MCP",
+   "Export",
+   "HTML",
+   "Assets",
+   "Images",
+   "Solid",
+   "Geometry",
+   "More geometry controls 4",
+   "Stack treatment",
+   "Interaction"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export"
+  ],
+  "stacks": [
+   "HTML"
+  ],
+  "canvases": 0,
+  "videos": 43,
+  "audios": 0,
+  "svgs": 36,
+  "headings": [],
+  "intro": "Scroll Stack",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "area",
+  "size": [
+   760,
+   620
+  ],
+  "onLoad": 8.295,
+  "hover": 5.585,
+  "click": 0.262,
+  "drag": 3.937,
+  "scroll": 11.084
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "No. 03",
+   "Editorial Profile",
+   "Get 50% off a yearly plan",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off",
+   "05 / 05",
+   "Card 5 of 5",
+   "Members only",
+   "Export the code",
+   "Get the HTML, Svelte or React code.",
+   "$149.90",
+   "$299.88",
+   "/year",
+   "Claim 50% off"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:45:18.409Z"
+}

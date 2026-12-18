@@ -1,15 +1,17 @@
 // Steps 14 to 18: thirty days of figures with a post a day, a post
-// judged behind, an alarm answered, a learning note, the next month's
-// calendar, the next month's invoice.
+// judged behind, an alarm answered, a learning note, the next period's
+// calendar, the next period's invoice.
 import { expect } from "vitest";
 import {
   asAgent, drain, enterTargets, oneDay, openService,
 } from "./figures";
+import { marketingPeriodKey, marketingPeriodShift } from "@payroll/contract";
 import { enterPiece } from "./pieces";
 import { WORDS, type Road } from "./road";
 import { walk } from "./steps-study";
 
-const periodOf = (iso: string) => iso.slice(0, 7);
+/** The period after the one the client is in: same days, next start. */
+const nextPeriod = (key: string) => marketingPeriodShift(key, 1)!;
 
 /** One more picture post, asked of the client and released at once. */
 async function dailyPost(r: Road, k: number) {
@@ -166,11 +168,11 @@ export async function learningNote(r: Road) {
 
 export async function nextCalendar(r: Road) {
   const { w, client } = r;
-  r.period = periodOf(w.time.iso());
-  expect(r.period).toBe("2027-01");
+  r.period = nextPeriod(r.period);
+  expect(r.period).toBe("2026-12-31-30d");
   const budget = await w.services.setup.saveBudgets({ session: r.session,
     client, contentCreating: "800.00", boostingAndOthers: "400.00",
-    days: 31 });
+    start: "2026-12-31", days: 30 });
   expect(budget, JSON.stringify(budget)).toMatchObject({ ok: true });
   const before = w.said.length;
   await walk(r);
@@ -192,8 +194,8 @@ export async function nextCalendar(r: Road) {
     x.artifact === "content-calendar" && x.period === r.period);
   expect(tasks.records.map((x: any) => x.record.state)).not.toContain(
     "blocked");
-  r.acct.add("The next calendar", "In January the calendar for the new "
-    + "month was held because it ignored the signed note of week 51; the "
+  r.acct.add("The next calendar", "In January the calendar for the next period "
+    + "was held because it ignored the signed note of week 51; the "
     + "agent cited the note in the header's own field, with the week and "
     + "what changed because of it, and the calendar was kept.",
   { held: held.length, cited });
@@ -201,10 +203,10 @@ export async function nextCalendar(r: Road) {
 
 export async function nextInvoice(r: Road) {
   const { s, w } = r;
-  const month = r.period;
-  const c = await s.flow.choose(r.client, "standard");
+  const c = await s.flow.choose(r.client, "standard",
+    { start: "2026-12-31", days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
-  expect(c.order.month).toBe(month);
+  expect(marketingPeriodKey(c.order.period)).toBe(r.period);
   const p: any = await s.flow.pay(r.client, c.order.id, {
     success: "https://x.test/ok", cancel: "https://x.test/no" });
   expect(p.ok, JSON.stringify(p)).toBe(true);
@@ -220,7 +222,7 @@ export async function nextInvoice(r: Road) {
     "INV-operator-own-2026-00001", "INV-operator-own-2027-00001"]
     .slice(0, invs.length));
   expect(invs).toHaveLength(2);
-  r.acct.add("The month is invoiced", "The January order was paid and "
+  r.acct.add("The next period is invoiced", "The January order was paid and "
     + "numbered; the year of the invoice follows its date.", {
     invoices: invs.map((i: any) => i.number) });
 }

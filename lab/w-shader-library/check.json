@@ -1,0 +1,293 @@
+{
+ "stamp": "2026-12-17T21:57:26.664Z",
+ "rows": [
+  {
+   "id": "dawn-sky",
+   "mode": "shader",
+   "reason": null,
+   "frames": 129,
+   "std": 75.31249285046664,
+   "colours": 149,
+   "moved": 2.768647119341564
+  },
+  {
+   "id": "stellar-sky",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 16.919531567860695,
+   "colours": 96,
+   "moved": 3.859246399176955
+  },
+  {
+   "id": "mist-horizon",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 66.2557871765567,
+   "colours": 69,
+   "moved": 2.8579295267489715
+  },
+  {
+   "id": "arc-horizon",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 15.009376655344692,
+   "colours": 49,
+   "moved": 3.343698559670782
+  },
+  {
+   "id": "curtain-aurora",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 39.80033192183294,
+   "colours": 129,
+   "moved": 16.268197016460906
+  },
+  {
+   "id": "veil-aurora",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 35.36179566654721,
+   "colours": 163,
+   "moved": 4.108801440329218
+  },
+  {
+   "id": "dome-aurora",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 46.521875208991986,
+   "colours": 153,
+   "moved": 16.081692386831275
+  },
+  {
+   "id": "barcode-curtain",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 54.33410355621203,
+   "colours": 273,
+   "moved": 36.87834619341564
+  },
+  {
+   "id": "caustic-lagoon",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 48.66462534941303,
+   "colours": 79,
+   "moved": 31.81509516460905
+  },
+  {
+   "id": "depth-lagoon",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 36.08172735778432,
+   "colours": 168,
+   "moved": 4.756327160493827
+  },
+  {
+   "id": "wave-tank",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 46.31676289332135,
+   "colours": 236,
+   "moved": 41.37529063786008
+  },
+  {
+   "id": "ribbon-wave",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 42.95815693886161,
+   "colours": 315,
+   "moved": 27.27968364197531
+  },
+  {
+   "id": "satin-silk",
+   "mode": "shader",
+   "reason": null,
+   "frames": 128,
+   "std": 49.61852573435333,
+   "colours": 201,
+   "moved": 40.124529320987655
+  },
+  {
+   "id": "folded-silk",
+   "mode": "shader",
+   "reason": null,
+   "frames": 129,
+   "std": 53.507899098932704,
+   "colours": 72,
+   "moved": 47.74488940329218
+  },
+  {
+   "id": "shell-nacre",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 42.20116277078151,
+   "colours": 197,
+   "moved": 29.19593878600823
+  },
+  {
+   "id": "brushed-disc",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 54.90299109147521,
+   "colours": 150,
+   "moved": 27.319609053497942
+  },
+  {
+   "id": "spiral-vortex",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 47.982309522212844,
+   "colours": 206,
+   "moved": 31.64227880658436
+  },
+  {
+   "id": "bloom-vortex",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 26.64867122776603,
+   "colours": 160,
+   "moved": 18.39426183127572
+  },
+  {
+   "id": "kelvin-shear",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 49.47953095554364,
+   "colours": 110,
+   "moved": 27.761028806584363
+  },
+  {
+   "id": "hyperdrive-tunnel",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 88.66910837456716,
+   "colours": 162,
+   "moved": 29.785547839506176
+  },
+  {
+   "id": "searchlight-sweep",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 22.428253885789175,
+   "colours": 84,
+   "moved": 13.648052983539095
+  },
+  {
+   "id": "louver-laser",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 74.79950384854179,
+   "colours": 146,
+   "moved": 52.08070473251029
+  },
+  {
+   "id": "solar-flare",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 48.3058095827365,
+   "colours": 126,
+   "moved": 6.857240226337448
+  },
+  {
+   "id": "ember-plume",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 71.8522512822789,
+   "colours": 143,
+   "moved": 15.642757201646091
+  },
+  {
+   "id": "topo-contours",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 39.957733775398474,
+   "colours": 102,
+   "moved": 24.63108024691358
+  },
+  {
+   "id": "rosette-halftone",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 70.91404636347882,
+   "colours": 160,
+   "moved": 10.933225308641974
+  },
+  {
+   "id": "chladni-plate",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 54.47676205985948,
+   "colours": 69,
+   "moved": 32.789735082304524
+  },
+  {
+   "id": "lissajous-scope",
+   "mode": "shader",
+   "reason": null,
+   "frames": 37,
+   "std": 26.197516893769418,
+   "colours": 48,
+   "moved": 18.338950617283952
+  },
+  {
+   "id": "crystal-hopper",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 49.37660420425054,
+   "colours": 200,
+   "moved": 23.165534979423867
+  },
+  {
+   "id": "origami-fold",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 55.221859935351475,
+   "colours": 56,
+   "moved": 31.81743827160494
+  },
+  {
+   "id": "fresnel-lens",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 30.52422417219193,
+   "colours": 108,
+   "moved": 13.658549382716048
+  },
+  {
+   "id": "frost-glaze",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 55.38591668291087,
+   "colours": 388,
+   "moved": 28.210246913580246
+  }
+ ]
+}

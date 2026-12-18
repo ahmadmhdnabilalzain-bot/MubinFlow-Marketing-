@@ -8,11 +8,11 @@ import { marketingPlanTriggers } from "../../src/marketing/plan-triggers";
 import { FULL_SCOPE } from "./walkthrough-kit";
 
 const have = (artifact: string, status: string, key?: string) => ({
-  artifact, version: 1, status, clientApproved: true, period: "2026-12",
+  artifact, version: 1, status, clientApproved: true, period: "2026-12-01-31d",
   ...(key ? { key } : {}) });
 const ask = (docs: object[], key: string) => marketingCanStart(
   "generation-plan" as never, docs as never, { scope: FULL_SCOPE,
-    period: "2026-12", key, conditions: ["piece-is-generated"] });
+    period: "2026-12-01-31d", key, conditions: ["piece-is-generated"] });
 const names = (r: ReturnType<typeof ask>) => r.missing.map((m) => m.artifact);
 
 describe("a generation plan starts from a build in progress", () => {
@@ -55,7 +55,7 @@ describe("only two documents have an alternative", () => {
 
 describe("a landing page spec that declares generated pictures", () => {
   const spec = (declares?: string[]) => ({ artifact: "landing-page-spec",
-    version: 1, status: "signed-off", period: "2026-12", key: "lp-one",
+    version: 1, status: "signed-off", period: "2026-12-01-31d", key: "lp-one",
     body: { firstScreen: declares ? { declares } : {} } });
   const of = (docs: object[]) => marketingPlanTriggers(docs as never)
     .map((t) => `${t.artifact}:${t.key}`).sort();

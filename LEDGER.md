@@ -7141,3 +7141,24 @@ The owner's words are in
   does it, or carried as a named gap with its unit until closed. The
   lead confirms to the owner only from that list, with the proof for
   each row; complexity is never a reason to leave a row out.
+- **4ob** (2026-12-17) Owner approved USD 15 more model spend for
+  judging round 5 of the app-screen redesign (w-app-design): phone
+  home screen first, plan and figures only if it clearly rises. A
+  one-off spend approval, not a standing rule.
+- **4oc** (2026-12-17) Owner: "Approve both". Approved USD 15.50 more
+  model spend: USD 15 for judging round 6 of the app-screen redesign,
+  and about USD 0.50 to judge the effects helix, sculpt, glow and star
+  and the rebuilt film against their rivals (4nh). A one-off spend
+  approval, not a standing rule.
+- **4od** (2026-12-17) Owner: "Approve both", then "skip them".
+  A reference picture the
+  source refuses to serve (a bot check or 403) may be left out of a
+  judging gate only when it is recorded in a dated list with its
+  reason, and the gate names each one it leaves out. Any other missing
+  reference still stops the run (4ny). We never get round the refusal.
+- **4oe** (2026-12-17) Owner: "10 usd recharged". The Google prepaid
+  credit for pictures (Nano Banana, via the relay) was topped up by
+  USD 10 after it ran out mid-round. A fact, not a rule.
+- **4of** (2026-12-17) Owner: "no cap for judging since you are using
+  claude models here". Restates 4nd for judging: Claude judging runs
+  with no money cap; it is metered and reported.

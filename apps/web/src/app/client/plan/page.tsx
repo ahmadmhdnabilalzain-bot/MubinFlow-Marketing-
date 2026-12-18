@@ -22,9 +22,10 @@ export default async function Plan() {
     offeredTiers(seat, seat.client), moneyOf(seat, seat.client)]);
   if (!tiers.ok) return <Refusal code={tiers.code} message={tiers.message} />;
   if (!money.ok) return <Refusal code={money.code} message={money.message} />;
-  const month = new Date().toISOString().slice(0, 7);
-  const order = money.value.orders.find((o) => o.month === month
-    && o.tier !== "study");
+  const today = new Date().toISOString().slice(0, 10);
+  const mine = money.value.orders.filter((o) => o.tier !== "study");
+  const order = mine.find((o) => today >= o.period.start
+    && today <= o.period.end) ?? mine[0];
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
     <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
@@ -37,7 +38,8 @@ export default async function Plan() {
             {t(`orderState.${order.state}` as never)}</Badge>
         </div>
         <p className="mb-3 text-sm text-ink-2">
-          {t("chosen", { month: day(locale, `${order.month}-01`) })}</p>
+          {t("chosen", { period: `${day(locale, order.period.start)} → `
+            + day(locale, order.period.end) })}</p>
         <PricedLines s={order} /></>
         : <p className="text-ink-2">{t("notChosen")}{" "}
           <Link href="/client/waiting" className="font-medium text-accent">

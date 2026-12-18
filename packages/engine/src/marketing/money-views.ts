@@ -1,3 +1,4 @@
+import { marketingDaysBetween, marketingPeriodOf } from "@payroll/contract";
 import {
   marketingFilsToMoney, marketingMoneyToFils, marketingSignedMoney,
 } from "./plan-size";
@@ -38,7 +39,7 @@ export function marketingInvoiceSplit(input: {
     tax: { amount: marketingFilsToMoney(g - netFils)! } };
 }
 
-/** One charge as the month sees it. */
+/** One charge as the period sees it. */
 export type MarketingPositionCharge = {
   amount: string; state: "pending" | "succeeded" | "failed";
 };
@@ -53,12 +54,12 @@ function total(xs: readonly string[]): number | null {
   return Number.isSafeInteger(sum) ? sum : null;
 }
 
-/** The month. It guarantees one sum: charged = spent + reserved + left,
+/** The period. It guarantees one sum: charged = spent + reserved + left,
  * where charged is what was charged (nothing is given back), spent is the price
  * of pieces delivered, reserved the price of open pieces, and left may
  * be negative. Owed (the price of dropped pieces) is shown apart and is
  * not taken from left, so the money it stands for stays inside left. */
-export function marketingMonthPosition(input: {
+export function marketingPeriodPosition(input: {
   charges: readonly MarketingPositionCharge[];
   delivered: readonly string[]; open: readonly string[];
   dropped: readonly string[];
@@ -119,18 +120,16 @@ export function marketingReadyToSettle(input: {
     : { ok: true, ready: false, reason: "not-finished" };
 }
 
-/** Whole days from a date to the last day of a period (YYYY-MM);
- * negative once the period is over. */
+/** Whole days from a date to the last day of a period (its key,
+ * "2026-12-20-45d"); negative once the period is over. */
 export function marketingDaysLeft(input: { date: string; period: string }):
   { ok: true; days: number } | Refused {
-  const p = /^(\d{4})-(0[1-9]|1[0-2])$/.exec(input.period);
+  const p = marketingPeriodOf(input.period);
   const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(input.date);
   if (!p || !d || Number.isNaN(Date.parse(input.date))) {
     return marketingRefuse("bad-date", "A date or a period is not valid.");
   }
-  const end = Date.UTC(Number(p[1]), Number(p[2]), 0);
-  return { ok: true,
-    days: Math.round((end - Date.parse(input.date)) / 86_400_000) };
+  return { ok: true, days: marketingDaysBetween(input.date, p.end) };
 }
 
 /** The sum of amounts, to the fil. */

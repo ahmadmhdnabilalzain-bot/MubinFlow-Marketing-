@@ -100,7 +100,7 @@ export async function boostAction(h: WorkerHost, n: number,
 
 /** Sets the boosting budget of the period. */
 export async function setBudget(h: WorkerHost, amount: string) {
-  const g = await h.s.get(h.client, "period-budget", "2026-12") as any;
+  const g = await h.s.get(h.client, "period-budget", "2026-12-01-31d") as any;
   await h.s.replace(h.client, "period-budget", { ...g.record,
     budgets: { ...g.record.budgets, boostingAndOthers: amount } },
   g.version);

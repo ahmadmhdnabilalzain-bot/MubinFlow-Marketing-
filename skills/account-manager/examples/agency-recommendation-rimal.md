@@ -94,7 +94,7 @@
 - Days 61 to 90
   - A lighter home page: one slider replaced by one picture (website).
     Owner: `web-developer`. From the client: theme access. Measured by:
-    page weight and the largest paint, in one lab look each month.
+    page weight and the largest paint, in one lab look each period.
     Product today: after-connection (the store).
   - Filming the roaster at work for the reels (social). Owner:
     `social-media-manager`. From the client: a filming slot. Measured
@@ -103,31 +103,34 @@
 
 ## Tiers
 - Ad spend (LEDGER 4hn), a line apart from the fees and from every
-  tier's total: AED 3,000 a month, paid by the client to the platform.
+  tier's total: AED 3,000 for the period, paid by the client to the platform.
   Keep that amount available on your card; after you Connect, we
   spend up to it, never above.
-- Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
+- Lean: content AED 4,000 for the period; boosting AED 3,000 for the period.
+  Plan,
   Instagram: 3 posts a week, to show the roast and the gift boxes; 1
   reel a week, to reach people who do not yet follow. Holds: the
   first-30-day actions and the gift-box posts. Leaves out: boosting
   beyond the posts that already work, and the lighter home page.
-- Standard: content AED 8,000 a month; boosting AED 8,000 a month.
+- Standard: content AED 8,000 for the period; boosting AED 8,000 for the period.
   Plan, Instagram: 4 posts, 2 reels and 1 story set a week, each
   with its reason as above; TikTok: 1 reel a week, the same film cut
   for it. Holds: every action in the first 60 days. Leaves out: the
-  filming and the lighter home page.
-- Ambitious: content AED 14,000 a month; boosting AED 18,000 a month.
+  filming and the lighter home
+  page.
+- Ambitious: content AED 14,000 for the period; boosting AED 18,000 for the
+  period.
   Plan, Instagram: 5 posts, 3 reels and 2 story sets a week, each
   with its reason; TikTok: 3 reels a week. Holds: the whole
   programme. Leaves out: nothing in the programme; it leaves out
   influencers and a challenge, which we advise against for now.
 - SEO and GEO is its own line in the standard and ambitious tiers, at
-  AED 1,500 a month (LEDGER 4ho); it is not inside the content sum.
+  AED 1,500 for the period (LEDGER 4ho); it is not inside the content sum.
   SEO is search engine optimisation; GEO is generative engine
   optimisation, being named and cited in AI answers.
 - Services and fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT
-  charged: SEO and GEO 1,500 a month; scheduling 800 a
-  month; paid ads management 3,000 a month, with daily replies to
+  charged: SEO and GEO 1,500 a period; scheduling 800 a
+  period; paid ads management 3,000 a period, with daily replies to
   comments and direct messages once you say yes (ad spend apart);
   logo package 1,500 once: the logo, three business card drafts (you
   pick one) and a company stamp in blue and black as vector files for
@@ -140,13 +143,13 @@
   priced by the operator's price screen, in each tier. The sums are
   not forced to equal pieces.
 - Targets, in each tier, are aimed at and not guaranteed: unpaid reach
-  and paid reach a month, and profile visits, each from the shop's own
+  and paid reach a period, and profile visits, each from the shop's own
   readings and a published cost for a thousand reached, with the
   working shown. The lean tier aims at 7,286 to 18,000 unpaid reach a
-  month and the standard tier at more, because it posts more; a
+  period and the standard tier at more, because it posts more; a
   measure with no reading yet says so and is read first.
 - The AED 35,000 you gave is a ceiling, not a price. Each tier's
-  content total is the sum of its lines for a month, and the boosting
+  content total is the sum of its lines for a period, and the boosting
   sum stays at or under what you gave; each tier says in one line
   what is left unspent.
 

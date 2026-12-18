@@ -1,0 +1,243 @@
+{
+ "url": "https://horizonx.so/shaders/shader-r",
+ "family": "shaders",
+ "slug": "shader-r",
+ "status": 200,
+ "data": {
+  "title": "Shader R: Animated Grain Shader Background | HorizonX",
+  "h1": [
+   "Shader R"
+  ],
+  "description": "Shader R is an animated WebGL grain shader background you tune live in the browser. Flowing white, dark and orange fields with fine film grain.",
+  "appType": [
+   "Organization",
+   "WebSite",
+   "WebApplication",
+   "BreadcrumbList"
+  ],
+  "ranges": [
+   {
+    "label": "Scale",
+    "min": 0.5,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Texture"
+   },
+   {
+    "label": "Distortion",
+    "min": 0,
+    "max": 2,
+    "step": "0.05",
+    "value": "0.65",
+    "group": "Texture"
+   },
+   {
+    "label": "Contrast",
+    "min": 0.5,
+    "max": 1.8,
+    "step": "0.05",
+    "value": "1.1",
+    "group": "Texture"
+   },
+   {
+    "label": "Speed",
+    "min": 0,
+    "max": 3,
+    "step": "0.05",
+    "value": "1",
+    "group": "Motion"
+   }
+  ],
+  "selects": [
+   {
+    "label": "Switch shader",
+    "options": [
+     "Dust Vortex",
+     "Pixel Beams",
+     "Melting Grains",
+     "Halftone Orbit",
+     "Radial Spectrum",
+     "Halo Drift",
+     "Iridescent Flow",
+     "Iridescent Petal",
+     "Floating Glass",
+     "Color Eclipse",
+     "Phosphor Flow",
+     "Stripe Gradient",
+     "Shader R",
+     "Gradient Dots",
+     "Abalone Nacre Shell",
+     "Chroma Phase Ribbons",
+     "Holographic Aurora Sheet",
+     "Prism Laser Foil",
+     "Rainbow Diffraction Grooves",
+     "Soap Film Interference",
+     "Spectral Caustic Weave",
+     "Alabaster Cyan Lagoon",
+     "Amethyst Slate Canopy",
+     "Bamboo Jade Canopy",
+     "Borealis Teal Dome",
+     "Burnished Bronze Silk",
+     "Cassini Sky Aquamarine",
+     "Celadon Sea Veil",
+     "Cerulean Cobalt Vermilion",
+     "Chartreuse Aqua Wave",
+     "Cinnabar Flame Silk",
+     "Citrine Gold Plume",
+     "Cobalt Solar Silk",
+     "Electric Emerald Vortex",
+     "Flamingo Coral Wave",
+     "Glacial Sapphire Silk",
+     "Hyperion Scarlet Silk",
+     "Jade Moss Silk",
+     "Kinetic Fuchsia Silk",
+     "Luminous Jade Silk",
+     "Magnetar Prussian Silk",
+     "Mirage Indigo Orchid",
+     "Opaline Violet Swell",
+     "Orion Citrine Silk",
+     "Pacific Turquoise Reef",
+     "Periwinkle Rose Cloud",
+     "Phosphor Cobalt Ribbon",
+     "Prism Pearl Canopy",
+     "Rose Sage Ribbon",
+     "Solar Cobalt Wave",
+     "Terracotta Flame Silk",
+     "Tourmaline Teal Aurora",
+     "Violet Iris Glass",
+     "Vortex Chartreuse Mist",
+     "Arctic Cerulean Aurora",
+     "Cobalt Electric Ribbon",
+     "Crimson Amaranth Vortex",
+     "Deep Cyan Lagoon",
+     "Magenta Rose Jet",
+     "Midnight Indigo Flare",
+     "Molten Gold Horizon",
+     "Porcelain Azure Swell",
+     "Prism Plum Champagne",
+     "Sakura Orchid Wave",
+     "Solstice Copper Dawn",
+     "Sunset Coral Swirl",
+     "Verdigris Mint Lagoon",
+     "Warm Amber Silk",
+     "Wisteria Mist Sunburst",
+     "Zephyr Cyan Vortex",
+     "Cobalt Magenta Prism",
+     "Deep Trench Dawn",
+     "Horizon Arc Cobalt",
+     "Horizon Sunset Arc",
+     "Indigo Floor Horizon",
+     "Magma Ridge Wave",
+     "Nordic Slate Wave",
+     "Orchid Limb Glow",
+     "Scarlet Satin Wave",
+     "Sunset Thermal Crown"
+    ],
+    "value": "shader-r"
+   }
+  ],
+  "radios": {},
+  "others": [
+   {
+    "type": "color",
+    "label": "White",
+    "value": "#ffffff"
+   },
+   {
+    "type": "color",
+    "label": "Dark",
+    "value": "#101010"
+   },
+   {
+    "type": "color",
+    "label": "Orange",
+    "value": "#ff7900"
+   }
+  ],
+  "buttons": [
+   "Particles · 5",
+   "Gradients · 89",
+   "Lines · 19",
+   "Ripples · 1",
+   "Waves · 21",
+   "Light · 29",
+   "Dither & Print · 60",
+   "Glass & Metal · 27",
+   "Copy Prompt",
+   "MCP",
+   "Export MP4",
+   "Palette",
+   "Texture",
+   "More texture controls 1",
+   "Motion"
+  ],
+  "exportButtons": [
+   "Copy Prompt",
+   "Export MP4"
+  ],
+  "stacks": [
+   "MP4"
+  ],
+  "canvases": 1,
+  "videos": 9,
+  "audios": 0,
+  "svgs": 32,
+  "headings": [],
+  "intro": "Shader R",
+  "tierSnippets": []
+ },
+ "probe": {
+  "stage": "canvas",
+  "size": [
+   402,
+   670
+  ],
+  "onLoad": 58.838,
+  "hover": 82.434,
+  "click": 56.873,
+  "drag": 68.286,
+  "scroll": 62.616
+ },
+ "exp": {
+  "export": "shows",
+  "file": null,
+  "shown": [
+   "Export shader",
+   "Your look, ready for anywhere.",
+   "Format",
+   "Video · 60 fps",
+   "HTML",
+   "Source code",
+   "Svelte",
+   "Source code",
+   "React",
+   "Source code",
+   "Video size",
+   "480",
+   "720",
+   "1080",
+   "1440",
+   "4K",
+   "MAX",
+   "Keeps preview proportions. MAX uses source size, up to 4096 px on the longest edge.",
+   "Frame rate",
+   "12",
+   "15",
+   "24",
+   "30",
+   "60",
+   "60 frames per second. No audio.",
+   "Duration",
+   "5 s",
+   "10 s",
+   "15 s",
+   "An opaque video of your current shader settings. No transparency.",
+   "Exports are included with every HorizonX membership, within an allowance that grows with your plan. Members get a commercial license: personal, client and commercial projects.",
+   "Exports never use your Library downloads.",
+   "Export Video · 720 · 60 fps"
+  ]
+ },
+ "phoneStatus": 200,
+ "seenAt": "2026-12-17T21:20:18.095Z"
+}

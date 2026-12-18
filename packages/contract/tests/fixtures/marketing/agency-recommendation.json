@@ -365,8 +365,8 @@
     "tiers": [
       {
         "tier": "lean",
-        "monthlyContent": "0.00",
-        "monthlyBoosting": "200.00",
+        "contentForPeriod": "0.00",
+        "boostingForPeriod": "200.00",
         "holds": [
           "a1",
           "a2",
@@ -527,8 +527,8 @@
       },
       {
         "tier": "standard",
-        "monthlyContent": "750.12",
-        "monthlyBoosting": "400.00",
+        "contentForPeriod": "750.12",
+        "boostingForPeriod": "400.00",
         "holds": [
           "a1",
           "a2",
@@ -703,7 +703,7 @@
             "service": "search",
             "workId": "search-month",
             "name": "SEO, GEO, AEO, AIO and SXO",
-            "priceMonthly": "1500.00"
+            "priceForPeriod": "1500.00"
           }
         ],
         "unspent": {
@@ -715,8 +715,8 @@
       },
       {
         "tier": "ambitious",
-        "monthlyContent": "784.54",
-        "monthlyBoosting": "800.00",
+        "contentForPeriod": "784.54",
+        "boostingForPeriod": "800.00",
         "holds": [
           "a1",
           "a2",
@@ -888,7 +888,7 @@
             "service": "search",
             "workId": "search-month",
             "name": "SEO, GEO, AEO, AIO and SXO",
-            "priceMonthly": "1500.00"
+            "priceForPeriod": "1500.00"
           }
         ],
         "unspent": {

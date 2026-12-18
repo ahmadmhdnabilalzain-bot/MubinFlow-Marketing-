@@ -30,7 +30,7 @@ any new tool or export that makes or judges with a model must call
 `ensureReferences` / `marketingEnsureReferences` first and be listed in
 `org/reference-consumers.json` (LEDGER 4ny).
 
-# Unit: w-hx-<part> (HorizonX full study, one of three parts)
+# Unit: w-hx-<part> (HorizonX full study, one of four parts)
 
 ## Why
 The owner: "for horizonx its not just pictures. those guys have many
@@ -49,19 +49,22 @@ Owner rule 4oa: the lead must confirm to the owner that our agents can
 do anything HorizonX claims to do, however complex and advanced the
 designs are. Leave nothing out because it is hard.
 
-## Parts (your start message names yours; file sets never overlap)
-- part a: /explore items, first half of the sorted URL list.
-- part b: /explore items, second half.
-- part c: everything else: /collections, every family page above,
-  /tools editors (their controls), /mcp and /docs (the agent
-  interface: tools, inputs, outputs), figma-plugin, download formats,
-  pricing and licence terms, the language versions, sounds, and every
-  claim the site makes about what it or its agent interface can do
-  (home, what-is-horizonx, about-us, faqs, compare, mcp, docs,
-  vibecoding): one row per claim, family `claim`, with the quoted
-  words, the page, and our holder or gap.
-Get the list with `node tools/web.mjs map https://horizonx.so` and sort
-it; part a takes the first ceil(n/2) /explore URLs.
+## Parts (final ownership, set by the lead on 17 Dec, 20:24)
+Master list: https://horizonx.so/llms-catalog.txt (13,390 URLs).
+- part a: every sound URL (4853, done 17 Dec) plus the non-sound
+  /explore items before .../explore/low-dwarf-upset-04-voice in the
+  sorted list of 6313.
+- part b: the non-sound /explore items from that URL on.
+- part d: the URLs in sitemap-editors.xml and sitemap-tools.xml that
+  are not /explore URLs.
+- part c: every other catalogue URL, including the shader and cursor
+  editors outside the editors sitemap, the machine files, the agent
+  interface (/mcp, /docs), and every claim the site makes (one row per
+  claim, family `claim`, quoted words, page, our holder or gap). Part
+  c owns `org/horizonx-catalogue/sitemap.json` and the test that every
+  catalogue URL lands in exactly one part.
+Rows for every URL are made by script; for sounds, the capture is the
+preview audio plus its measured length, loudness and character.
 
 ## Do
 1. For every URL in your part: read it (`node tools/web.mjs read` or
@@ -94,7 +97,7 @@ it; part a takes the first ceil(n/2) /explore URLs.
    the site map snapshot (`org/horizonx-catalogue/sitemap.json`, which
    you write from the map) has no row, if a row has neither `ours` nor
    `gap`, or if a held `ours` file does not exist. Plant each fault,
-   see it fail. Parts a and b: do not write this test; part c owns it.
+   see it fail. Parts a, b and d: do not write this test; part c owns it.
 6. Summary in `lab/w-hx-<part>/README.md`: counts per family, held vs
    gap, the strongest 10 things in your part that we do not have, and
    for each the kind of unit that would close it.

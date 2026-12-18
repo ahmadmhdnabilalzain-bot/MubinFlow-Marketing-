@@ -1,0 +1,128 @@
+<div id="mf-fx-beams" class="mf-fx" data-fx="still"
+style="position:relative;overflow:hidden;width:100%;height:100%;
+background:radial-gradient(circle at 20% 25%,
+#2b6bff 0%,
+transparent 60%),
+radial-gradient(circle at 40% 75%,
+#18d4a0 0%,
+transparent 60%),
+radial-gradient(circle at 60% 25%,
+#ff4fa3 0%,
+transparent 60%),
+radial-gradient(circle at 80% 75%,
+#ffd9a0 0%,
+transparent 60%),
+#050813"></div>
+<script>(function(){var C={id:"mf-fx-beams",
+vs:[
+"attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
+"}"
+].join(""),
+fs:[
+"#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;",
+"\n#else\nprecision mediump float;\n#endif\nuniform float u_t",
+"ime;uniform vec2 u_res;uniform float u_n;\nuniform vec2 u",
+"_mouse;uniform float u_scroll;\nuniform sampler2D u_tex;u",
+"niform float u_hasTex;\nuniform vec3 u_c[6];\nfloat h(vec2",
+" s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.",
+"5);}\nfloat h1(float x){return fract(sin(x*127.1+311.7)*4",
+"3758.5);}\nfloat vn(vec2 s){vec2 i=floor(s),f=fract(s);f=",
+"f*f*(3.-2.*f);\nreturn mix(mix(h(i),h(i+vec2(1,0)),f.x),\n",
+"mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(",
+"vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);",
+"\np=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}\nvec3 ramp(floa",
+"t t){float x=clamp(t,0.,1.)*(u_n-1.);vec3 a=u_c[0];\nfor(",
+"int i=1;i<6;i++){if(float(i)<u_n){\na=mix(a,u_c[i],clamp(",
+"x-float(i-1),0.,1.));}}return a;}\nvec3 pal(float k){floa",
+"t m=mod(floor(k),u_n);vec3 a=u_c[0];\nfor(int i=1;i<6;i++",
+"){if(float(i)==m)a=u_c[i];}return a;}\nfloat lum(vec3 c){",
+"return dot(c,vec3(.299,.587,.114));}\nvoid main(){\nvec2 p",
+"=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);\np.x+=(",
+"u_mouse.x-.5)*.25*p.y;\nvec3 col=u_c[0]*(.9+.3*smoothstep",
+"(1.4,0.,length(p-vec2(0.,.2))));\nfloat fl=-.68;\nfloat li",
+"ve=smoothstep(fl-.01,fl+.01,p.y);\nfor(int i=0;i<20;i++){",
+"float k=float(i);\nfloat x0=(h1(k)*2.-1.)*2.2;\nfloat sl=(",
+"h1(k+9.)-.5)*1.3;\nfloat bx=x0+sl*(1.-p.y)*.9;\nfloat d=ab",
+"s(p.x-bx);\nfloat ph=fract(u_time*(.07+.09*h1(k+3.))+h1(k",
+"+5.)+u_scroll*.1);\nfloat py=1.-2.*ph*1.4+.2;\nfloat pulse",
+"=exp(-pow((p.y-py)*2.4,2.));\nfloat core=exp(-d*d*2600.)*",
+"(.18+1.5*pulse);\nfloat halo=exp(-d*d*120.)*(.03+.22*puls",
+"e);\ncol+=pal(k+1.)*(core+halo)*live;}\ncol+=pal(1.)*exp(-",
+"abs(p.y-fl)*16.)*.45;\ncol+=mix(pal(2.),vec3(1.),.5)*exp(",
+"-abs(p.y-fl)*70.)*.7;\ncol*=1.-.5*smoothstep(.9,2.2,lengt",
+"h(p));\ncol=1.-exp(-col*1.3);\ncol+=(h(gl_FragCoord.xy)-.5",
+")*.02;\ngl_FragColor=vec4(col,1.);}"
+].join(""),
+cols:[
+0.0196,0.0314,0.0745,0.1686,0.4196,1,0.0941,0.8314,
+0.6275,1,0.3098,0.6392,1,0.851,0.6275,0,
+0,0
+],
+n:5,scrollRate:1.6,maxDpr:1.5,
+budget:true,force:false,
+atlas:null},el=document.getElementById(C.id);
+if(!el)return;
+function still(why){el.setAttribute("data-fx","still");
+el.setAttribute("data-why",why);var c=el.querySelector("canvas");
+if(c)c.remove();}
+var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
+var cv=document.createElement("canvas"),gl=null;
+try{gl=cv.getContext("webgl",{antialias:false,
+powerPreference:"low-power"});}catch(e){}
+var cn=n.connection||{};
+var low=cn.saveData||(n.deviceMemory&&n.deviceMemory<=2)||
+(n.hardwareConcurrency&&n.hardwareConcurrency<=2);
+if(!gl)return still("no-webgl");
+if(q.matches)return still("reduced-motion");
+if(low&&!C.force)return still("low-power");
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);
+gl.compileShader(o);if(!gl.getShaderParameter(o,35713))throw 1;
+return o;}
+var P=gl.createProgram();
+try{gl.attachShader(P,sh(35633,C.vs));gl.attachShader(P,sh(35632,C.fs));
+gl.linkProgram(P);if(!gl.getProgramParameter(P,35714))throw 1;}
+catch(e){return still("shader-failed");}
+gl.useProgram(P);gl.bindBuffer(34962,gl.createBuffer());
+gl.bufferData(34962,new Float32Array([-1,-1,1,-1,-1,1,1,1]),35044);
+var a=gl.getAttribLocation(P,"p");gl.enableVertexAttribArray(a);
+gl.vertexAttribPointer(a,2,5126,false,0,0);
+function U(k){return gl.getUniformLocation(P,k);}
+gl.uniform3fv(U("u_c"),new Float32Array(C.cols));gl.uniform1f(U("u_n"),C.n);
+if(C.atlas){var im=new Image();im.onload=function(){
+gl.bindTexture(3553,gl.createTexture());
+gl.texImage2D(3553,0,6408,6408,5121,im);
+gl.texParameteri(3553,10241,9729);gl.texParameteri(3553,10240,9729);
+gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);
+gl.uniform1i(U("u_tex"),0);gl.uniform1f(U("u_hasTex"),1);};
+im.src=C.atlas;}
+var uT=U("u_time"),uR=U("u_res"),uM=U("u_mouse"),uS=U("u_scroll");
+cv.setAttribute("aria-hidden","true");
+cv.style.cssText="position:absolute;inset:0;width:100%;height:100%";
+el.appendChild(cv);el.setAttribute("data-fx","live");
+var sc=1,mx=.5,my=.5,tx=.5,ty=.5,raf=0,seen=true,last=0,slow=[],frames=0;
+var t0=performance.now();
+el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();
+tx=(e.clientX-b.left)/b.width;ty=1-(e.clientY-b.top)/b.height;});
+function size(){var d=Math.min(devicePixelRatio||1,C.maxDpr)*sc;
+var w=Math.max(1,Math.round(el.clientWidth*d)),
+h=Math.max(1,Math.round(el.clientHeight*d));
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
+function stop(){cancelAnimationFrame(raf);raf=0;}
+function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
+gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
+gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);
+gl.uniform1f(uS,(scrollY/innerHeight)*C.scrollRate);
+gl.drawArrays(5,0,4);frames++;el.__frames=frames;
+if(C.budget&&last){slow.push(now-last>24?1:0);
+if(slow.length>30)slow.shift();
+if(slow.length>=30&&slow.reduce(function(x,y){return x+y;})>=12){
+if(sc>.55){sc*=.8;slow=[];}else{stop();return still("over-budget");}}}
+last=now;go();}
+document.addEventListener("visibilitychange",function(){last=0;
+if(document.hidden)stop();else go();});
+if(window.IntersectionObserver)new IntersectionObserver(function(e){
+seen=e[0].isIntersecting;last=0;if(seen)go();else stop();}).observe(el);
+q.addEventListener&&q.addEventListener("change",function(){
+if(q.matches){stop();still("reduced-motion");}});
+go();})();</script>

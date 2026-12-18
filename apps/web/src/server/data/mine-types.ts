@@ -34,8 +34,8 @@ export type Ask = AskDoc | AskPiece | AskOther;
 
 /** One kind of content and how many of it a tier buys each week. */
 export type Tier = {
-  tier: "lean" | "standard" | "ambitious"; monthlyContent: string;
-  monthlyBoosting: string; buys?: { kind: string; perWeek: number }[];
+  tier: "lean" | "standard" | "ambitious"; contentForPeriod: string;
+  boostingForPeriod: string; buys?: { kind: string; perWeek: number }[];
   /** A tier is a plan: the pieces a week for each platform. */
   plan?: { kind: string; perWeek: number }[];
   leavesOut: string[];

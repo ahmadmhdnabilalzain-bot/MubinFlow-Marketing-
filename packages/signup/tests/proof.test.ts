@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   buildPdf, handleCallback, invoiceRows, maySpend, type PayEvent,
 } from "../src";
-import { giveRecommendation, signedUp, world } from "./kit";
+import {
+  giveRecommendation, keyOf, PERIOD, PERIOD_KEY, signedUp, world,
+} from "./kit";
 
 async function toPayPage(w: ReturnType<typeof world>) {
   const { client, order } = await signedUp(w);
@@ -26,10 +28,10 @@ describe("sign-up to open work, on the scripted provider", () => {
     const w = world();
     const { client, p, ev } = await toPayPage(w);
     expect((await w.book.account(client))?.business).toBe("Rimal Cafe");
-    expect((await maySpend(w.book, client, p.month)).ok).toBe(false);
+    expect((await maySpend(w.book, client, keyOf(p))).ok).toBe(false);
     expect(await handle(w, ev("evt-1", "paid")))
       .toEqual({ ok: true, applied: true });
-    expect(await maySpend(w.book, client, p.month))
+    expect(await maySpend(w.book, client, keyOf(p)))
       .toEqual({ ok: true, by: "payment" });
     const [inv] = await w.book.invoices(client);
     expect(inv!.number).toBe("INV-operator-own-2026-00001");
@@ -49,13 +51,13 @@ describe("sign-up to open work, on the scripted provider", () => {
       const w = world();
       const { client, p, ev } = await toPayPage(w);
       await handle(w, ev("evt-f", "failed"));
-      expect(await maySpend(w.book, client, p.month))
+      expect(await maySpend(w.book, client, keyOf(p)))
         .toMatchObject({ ok: false, code: "payment-failed" });
       const o = await w.book.order(client, p.id);
       expect(o!.notices.map((n) => n.kind)).toEqual(["payment-failed"]);
       expect(await w.book.invoices(client)).toHaveLength(0);
       await handle(w, ev("evt-ok", "paid"));
-      expect((await maySpend(w.book, client, p.month)).ok).toBe(true);
+      expect((await maySpend(w.book, client, keyOf(p))).ok).toBe(true);
     });
 
   it("a repeated call-back does nothing", async () => {
@@ -76,7 +78,7 @@ describe("sign-up to open work, on the scripted provider", () => {
     const r = await handleCallback({ book: w.book, pay: w.pay.port,
       supplier: w.supplier, now: w.now }, body, "0".repeat(64));
     expect(r).toMatchObject({ ok: false, code: "bad-signature" });
-    expect((await maySpend(w.book, client, p.month)).ok).toBe(false);
+    expect((await maySpend(w.book, client, keyOf(p))).ok).toBe(false);
     expect(await w.book.invoices(client)).toHaveLength(0);
   });
 
@@ -92,7 +94,7 @@ describe("sign-up to open work, on the scripted provider", () => {
     const { client, p } = await toPayPage(w);
     const r = await w.flow.markPaid(client, p.id, "operator-1");
     expect(r.ok).toBe(true);
-    expect(await maySpend(w.book, client, p.month))
+    expect(await maySpend(w.book, client, keyOf(p)))
       .toEqual({ ok: true, by: "operator" });
   });
 
@@ -110,7 +112,7 @@ describe("sign-up to open work, on the scripted provider", () => {
       privacy: w.texts.privacy.version });
     if (!c.ok) throw new Error();
     await giveRecommendation(w, c.client);
-    const o = await w.flow.choose(c.client, "standard");
+    const o = await w.flow.choose(c.client, "standard", PERIOD);
     if (!o.ok) throw new Error();
     const r = await w.flow.markPaid(c.client, o.order.id, "op");
     expect(r).toEqual({ ok: true, invoice: "INV-operator-own-2026-00002" });
@@ -122,13 +124,13 @@ describe("only the operator mark opens the gate without payment", () => {
     patch: Record<string, unknown>) => {
     const { order } = { order: (await w.book.orders(client))[0]! };
     await w.book.saveOrder({ ...order, ...patch } as typeof order);
-    return maySpend(w.book, client, order.month);
+    return maySpend(w.book, client, keyOf(order));
   };
   it("opens on the operator's mark, naming the operator", async () => {
     const w = world();
     const { client, order } = await signedUp(w);
     await w.flow.markPaid(client, order.id, "operator-1");
-    expect(await maySpend(w.book, client, order.month))
+    expect(await maySpend(w.book, client, keyOf(order)))
       .toEqual({ ok: true, by: "operator" });
   });
   it("stays shut for a mark on an unpaid order", async () => {
@@ -150,7 +152,7 @@ describe("only the operator mark opens the gate without payment", () => {
     });
   it("stays shut with no order at all", async () => {
     const w = world();
-    expect(await maySpend(w.book, "no-client", "2026-12"))
+    expect(await maySpend(w.book, "no-client", PERIOD_KEY))
       .toMatchObject({ ok: false, code: "no-order" });
   });
 });

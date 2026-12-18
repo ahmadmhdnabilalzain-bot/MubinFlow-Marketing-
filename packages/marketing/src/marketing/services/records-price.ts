@@ -21,7 +21,7 @@ export async function marketingWriteServicePrice(ops: MarketingStoreOps,
     return made.ok ? marketingOk({ price: r, changed: true }) : made;
   }
   const o = old.record;
-  if (o.monthlyPrice === r.monthlyPrice && o.tier === r.tier) {
+  if (o.priceForPeriod === r.priceForPeriod && o.tier === r.tier) {
     return marketingOk({ price: o, changed: false });
   }
   const done = await ops.replace(r.client, "service-price", r, old.version);

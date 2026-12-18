@@ -13,7 +13,8 @@ const concept = (id) => ({ id, status: 'approved',
 const doc = () => ({ body: { landingConcepts: ['a', 'b', 'c'].map(concept),
   conceptComments: [] } });
 const REASON = 'All five carry one headline, one screen and one message.';
-const opts = { client: 'client-x', ids: ['a', 'b'], reason: REASON,
+const opts = { client: 'client-x', order: 'C-0001-J001', ids: ['a', 'b'],
+  reason: REASON,
   at: '2026-12-16T10:00:00.000Z' };
 
 test('the concepts stay, dropped, with the owner\'s reason', () => {
@@ -43,4 +44,12 @@ test('an unknown concept or an empty reason is refused', () => {
     /not concepts of this job: zz/);
   assert.throws(() => dropConcepts(doc(), { ...opts, reason: ' ' }),
     /reason is needed/);
+});
+
+test('the drop files every concept shown as a showing (LEDGER 4nz)', () => {
+  const r = dropConcepts(doc(), opts);
+  assert.deepEqual(r.shown.shown, ['a', 'b', 'c']);
+  assert.equal(r.shown.order, 'C-0001-J001');
+  assert.equal(r.shown.step, 'website-concept');
+  assert.equal(r.shown.picked, null);
 });

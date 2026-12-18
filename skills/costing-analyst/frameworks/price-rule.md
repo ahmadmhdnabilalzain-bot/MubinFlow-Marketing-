@@ -15,10 +15,10 @@ sets it", and nothing is guessed. There is no minimum package price
 a sheet. A small package prices small.
 
 The fixed table (owner, LEDGER 4hj, 4ho, 4hq, 4hs, 4hz), plain AED with
-no VAT: social package 1 AED 5,000 a month and package 2 AED 8,000 a
-month (4hj); SEO (search engine optimisation) and GEO (generative engine
-optimisation, being named and cited in AI answers) 1,500 a month;
-scheduling 800 a month; paid ads management 3,000 a month with the
+no VAT: social package 1 AED 5,000 for the period and package 2 AED 8,000 a
+period (4hj); SEO (search engine optimisation) and GEO (generative engine
+optimisation, being named and cited in AI answers) 1,500 a period;
+scheduling 800 a period; paid ads management 3,000 a period with the
 daily comment and DM replies included (ad spend apart, 4hn); logo
 package (logo, three card drafts, company stamp) 1,500 once; website
 2,000 once; Cloudflare hosting AED 500 a year on the lean plan when the
@@ -50,7 +50,7 @@ no. Offer the package the client can afford, at its own fixed price.
 ## Reading the margin afterwards
 Margin = price minus cost, over price. The engine's
 `agency-margin.ts` returns it by piece and client, adding to the
-month's total to the fil; a cost of another client, a bad price or a
+period's total to the fil; a cost of another client, a bad price or a
 double sale is refused. Use it at the monthly check
 ([variance](../playbooks/monthly-variance-check.md)): sheet cost
 against actual cost, then margin on actual cost. Report to the
@@ -59,14 +59,14 @@ follows (a price change, a package change).
 
 ## Worked
 Social package 1 at AED 5,000; sheet total AED 439.89. Margin on the
-sheet: (5,000 - 439.89) / 5,000 = 91.2%. A month's actual cost of AED
+sheet: (5,000 - 439.89) / 5,000 = 91.2%. A period's actual cost of AED
 520 gives (5,000 - 520) / 5,000 = 89.6%. The flag line is AED 2,500:
 over it, tell the Managing Director. Say so; change nothing alone.
 
 Guidance for the agency's pricing, not legal or tax advice.
 
 ## Choosing
-- Price from the table: every package, every month. A request for a
+- Price from the table: every package, every period. A request for a
   lower price: a smaller package at its own fixed price, never a lower
   price. Does not fit: reading `proposal-discount.ts` as a floor to
   discount towards.

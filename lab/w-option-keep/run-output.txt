@@ -1,0 +1,8 @@
+document: C-0001-J001 website-concept v1, 13 concepts
+shown to the owner (not rejected): c1-lit-card, c2-quoted-request, c5-queue, c6-window-in-type, c13-the-loupe
+kept at submit: true
+after the drop: 13 concepts (c5-queue, c13-the-loupe dropped)
+kept at the drop: true (same set, same time: one record)
+records kept for C-0001-J001: 1
+replace refused: create-only; remove refused: create-only
+options shown and lost from the record: 0

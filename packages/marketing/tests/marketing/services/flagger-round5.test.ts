@@ -78,7 +78,7 @@ describe("2. the period is the one that holds the due time", () => {
   });
   it("judges the next month by its own budget", async () => {
     const k = await flaggerKit();
-    const b = fx("period-budget", k.client, { period: "2027-01",
+    const b = fx("period-budget", k.client, { period: "2027-01-01-31d",
       budgets: { contentCreating: "10.00", boostingAndOthers: "900.00" } });
     await put(k, "period-budget" as never, b);
     await due(k, "850.00", "2027-01-15T09:00:00Z");

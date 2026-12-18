@@ -28,14 +28,15 @@ const SIGNER: Record<string, string> = { "website-copy": "creative-director",
   "website-motion": "creative-director" };
 
 function order(id: string, state: "paid" | "awaiting-payment") {
-  return { id, client: C, month: "2026-12", tier: "website",
+  return { id, client: C, period: { start: "2026-12-01", end: "2026-12-31",
+    days: 31 }, tier: "website",
     lines: [{ kind: "service", description: "Website", quantity: 1,
       unitFils: 100, netFils: 100 }], netFils: 100,
     vat: { rateBp: 0, amountFils: 0 }, grossFils: 100, creditFils: 0,
     state, notices: [], createdAt: "2026-12-16T08:00:00.000Z" };
 }
 
-async function world(orderId: string | null = `${C}-2026-12`) {
+async function world(orderId: string | null = `${C}-2026-12-01-31d`) {
   const store: MarketingStore = marketingMemoryStore();
   let t = 0;
   const now = () => new Date(Date.UTC(2026, 11, 16, 9, 0, t++))
@@ -65,7 +66,7 @@ async function world(orderId: string | null = `${C}-2026-12`) {
 }
 type W = Awaited<ReturnType<typeof world>>;
 const ask = async (w: W) => marketingMayBuild(w.store, C, w.job,
-  await marketingBuildFactsOf(w.store, C, w.job, "2026-12"));
+  await marketingBuildFactsOf(w.store, C, w.job, "2026-12-01-31d"));
 const put = (w: W, o: ReturnType<typeof order>) =>
   w.store.create(C, "signup-order", o as never);
 
@@ -73,27 +74,27 @@ describe("the build gate reads the job's own order (4lt)", () => {
   it("refuses while the order is unpaid, then releases when paid",
     async () => {
       const w = await world();
-      await put(w, order(`${C}-2026-12`, "awaiting-payment"));
+      await put(w, order(`${C}-2026-12-01-31d`, "awaiting-payment"));
       const no = await ask(w);
       expect(no.ok).toBe(false);
       expect(no.code).toBe("unpaid");
-      const got = await w.store.get(C, "signup-order", `${C}-2026-12`);
+      const got = await w.store.get(C, "signup-order", `${C}-2026-12-01-31d`);
       if (!got.ok) throw new Error("no order");
       await w.store.replace(C, "signup-order",
-        order(`${C}-2026-12`, "paid") as never, got.version);
+        order(`${C}-2026-12-01-31d`, "paid") as never, got.version);
       expect((await ask(w)).ok).toBe(true);
     });
   it("is not released by another order's payment", async () => {
     const w = await world();
-    await put(w, order(`${C}-2026-12`, "awaiting-payment"));
-    await put(w, order(`${C}-2026-11`, "paid"));
+    await put(w, order(`${C}-2026-12-01-31d`, "awaiting-payment"));
+    await put(w, order(`${C}-2026-11-01-30d`, "paid"));
     const r = await ask(w);
     expect(r.ok).toBe(false);
     expect(r.code).toBe("unpaid");
   });
   it("holds a job that names no order", async () => {
     const w = await world(null);
-    await put(w, order(`${C}-2026-11`, "paid"));
+    await put(w, order(`${C}-2026-11-01-30d`, "paid"));
     const r = await ask(w);
     expect(r.ok).toBe(false);
     expect(r.message).toContain("no order");

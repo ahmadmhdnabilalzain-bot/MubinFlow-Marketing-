@@ -47,7 +47,6 @@ export function messageHits(json, re, allow = {}) {
 const NOT_AN_OFFER_EN = {
   'me.figures.pace': 'the client\'s own growth pace, not our price',
   'me.figures.stepsLead': 'the client\'s own growth pace, not our price',
-  'signup.operator.lead': 'the operator lists orders by calendar month',
   'costs.clientsHint': 'the operator\'s cost table, by calendar month',
   'costs.months': 'the operator\'s cost table, by calendar month',
   'titles.unsubscribeId': 'unsubscribe from our e-mail, not an offer',
@@ -55,7 +54,6 @@ const NOT_AN_OFFER_EN = {
 const NOT_AN_OFFER_AR = {
   'me.figures.pace': NOT_AN_OFFER_EN['me.figures.pace'],
   'me.figures.stepsLead': NOT_AN_OFFER_EN['me.figures.stepsLead'],
-  'signup.operator.lead': NOT_AN_OFFER_EN['signup.operator.lead'],
   'costs.clientsHint': NOT_AN_OFFER_EN['costs.clientsHint'],
   'costs.months': NOT_AN_OFFER_EN['costs.months'],
   'titles.unsubscribeId': NOT_AN_OFFER_EN['titles.unsubscribeId'],

@@ -8,5 +8,5 @@ export { renderFrame, chromiumPath, type Frame, type View }
 export * from "./effects";
 export { marketingExportEffect, type MarketingExportOptions,
   type MarketingExported } from "./export";
-export { marketingDemoPage, MARKETING_DEMOS,
-  type MarketingDemoSpec } from "./demo";
+export { marketingDemoPage, MARKETING_DEMOS, marketingAtlasFile,
+  type MarketingDemoSpec, type MarketingArtSet } from "./demo";

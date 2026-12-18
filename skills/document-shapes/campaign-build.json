@@ -800,12 +800,18 @@
         "type": "object",
         "properties": {
           "dailyTotal": {"$ref": "#/$defs/__schema24"},
-          "monthlyTotal": {"$ref": "#/$defs/__schema24"},
+          "totalForPeriod": {"$ref": "#/$defs/__schema24"},
           "cap": {"$ref": "#/$defs/__schema24"},
           "remaining": {"$ref": "#/$defs/__schema24"},
           "note": {"type": "string", "minLength": 1, "maxLength": 300}
         },
-        "required": ["dailyTotal", "monthlyTotal", "cap", "remaining", "note"],
+        "required": [
+          "dailyTotal",
+          "totalForPeriod",
+          "cap",
+          "remaining",
+          "note"
+        ],
         "additionalProperties": false
       },
       "__schema30": {
