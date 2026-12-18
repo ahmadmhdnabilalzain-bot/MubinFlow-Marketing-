@@ -7233,3 +7233,11 @@ The owner's words are in
   the build with its tests and an unjudged live run, and report done;
   rows that needed a verdict stay gaps marked "not judged (4oj)". The
   lead merges every unit once green and then reports to the owner.
+- **4on** (2026-12-18) Owner: knowledge for one service (social media,
+  say) "doesnt need to be triggered if a client is doing a website".
+  Rule: an agent opens only the packs of the job's services plus the
+  shared ones; no fallback to all packs. Unit w-pack-scope.
+- **4oo** (2026-12-18) Owner: "whatever you told you will fix now do it
+  then prove it". Fact: the fixes reported on 18 Dec (shared judge and
+  maker knowledge, the judge loop, service-scoped packs, the rival
+  picture check) each end in a test and a live run shown to the owner.
