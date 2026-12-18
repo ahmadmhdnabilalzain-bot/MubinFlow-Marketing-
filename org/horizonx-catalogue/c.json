@@ -151,7 +151,8 @@
     " confirmation flow for downloads and any link to docs/plan lim",
     "its; Actual setup text is behind per-client URLs not included,",
     " so an agent cannot configure the client from this file alone"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -196,7 +197,8 @@
     "zation_servers, scopes_supported, bearer_methods_supported) ar",
     "e empty; no detail on whether the open endpoint has rate limit",
     "s or restrictions"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -15705,7 +15707,8 @@
     "llms-full); Licence terms for the content, such as commercial ",
     "use or the licence for exports; Exact MCP config text; it is o",
     "nly linked to per-client pages"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -18096,7 +18099,8 @@
     "y exist; No sitemap-images or other sitemap detail beyond one ",
     "generic file; No pointer to the MCP endpoint path or llms.txt,",
     " only a mention of /mcp in a comment"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -19258,7 +19262,8 @@
     "xported snippet shape and example output; no sample export cal",
     "l or result; Auth/connection steps in the text itself (only a ",
     "separate setup tool is listed)"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20216,7 +20221,8 @@
     "xported snippet shape and example output; no sample export cal",
     "l or result; Auth/connection steps in the text itself (only a ",
     "separate setup tool is listed)"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20246,7 +20252,8 @@
     "xported snippet shape and example output; no sample export cal",
     "l or result; Auth/connection steps in the text itself (only a ",
     "separate setup tool is listed)"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20279,7 +20286,8 @@
     "xported snippet shape and example output; no sample export cal",
     "l or result; Auth/connection steps in the text itself (only a ",
     "separate setup tool is listed)"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -20933,7 +20941,8 @@
     "lte for a page; Export applies only brand colours, so a moving",
     " piece can't be tuned with the kind of settings the task asks ",
     "for beyond colours and an element id"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -21550,7 +21559,8 @@
     " confirmation flow for downloads and any link to docs/plan lim",
     "its; Actual setup text is behind per-client URLs not included,",
     " so an agent cannot configure the client from this file alone"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
@@ -21578,7 +21588,8 @@
     "zation_servers, scopes_supported, bearer_methods_supported) ar",
     "e empty; no detail on whether the open endpoint has rate limit",
     "s or restrictions"
-   ]
+   ],
+   "rejudge": "not judged (4oj)"
   }
  },
  {
