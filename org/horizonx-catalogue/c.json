@@ -6134,13 +6134,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -6660,13 +6664,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7382,13 +7391,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7502,12 +7515,17 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "gap": {
    "reason": [
-    "we write a DESIGN.md per brand; no shelf of ready design",
-    "systems to download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7748,13 +7766,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -8004,13 +8026,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -8173,13 +8199,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -9193,13 +9224,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -9372,13 +9408,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -9680,13 +9720,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10677,13 +10721,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10807,13 +10855,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10994,13 +11047,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11110,13 +11168,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11433,13 +11495,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11852,13 +11918,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -12217,13 +12287,17 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "built in packages/page-templates (38 originals, EN+AR); not",
+    "judged against its capture yet: next change is a floor-all run",
+    "with the reference pulled; then a verdict file moves this row"
    ],
    "unit": "w-hx-templates-library"
   }

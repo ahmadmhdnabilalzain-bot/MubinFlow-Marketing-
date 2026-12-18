@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2614262
+```json
+{"A": {"colour": 7, "layout": 7, "imagery": 7, "motion": 4, "originality": 6, "reason": "A cohesive iridescent pink-blue palette on near-black, and a balanced centred hero with framed product tiles around it. The renders are clean, but motion is barely visible across the stills, and the ornate frames are the only unusual move."}, "B": {"colour": 7, "layout": 6, "imagery": 7, "motion": 7, "originality": 6, "reason": "A tilted filmstrip carousel whose active frame grows and brightens as the strip advances, with a scrubber and counter tracking it. The motion is clear and purposeful, and the bubble and foil renders are well lit, but the slate background leaves large empty bands, there is no headline, and one frame is a near-empty light streak."}, "verdict": "B is slightly better because its motion is real and readable, while A is the better-composed page but barely moves."}
+```

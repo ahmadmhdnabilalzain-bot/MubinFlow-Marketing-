@@ -42,6 +42,8 @@ const pictures = (client, kind) => ({ async picture(r, dir) {
     `${client.photo}-${((r.index + at) % 3) + 1}-${k}.jpg`);
   const to = path.join(dir, `raw-${r.index}.jpg`);
   fs.copyFileSync(f, to);
+  // the tag of the business the picture was made for travels with it
+  fs.copyFileSync(`${f}.business`, `${to}.business`);
   return { file: to, costAedMicros: 0 };
 } });
 
@@ -72,7 +74,8 @@ async function one(c, kind, lang, family, before) {
     route: "ffmpeg", work: dir, comparison: recordedRefs(kind === "story"
       ? "picture" : kind, w, h),
     ...(before ? {} : { social: { sector: c.sector, clientKey: c.photo,
-      family, proof: true, brand: c.brand, slides: rows.map(({ headline, ...r }) => r) } }) };
+      family, proof: true, brand: c.brand,
+      business: c.brand.name, slides: rows.map(({ headline, ...r }) => r) } }) };
   const t0 = Date.now();
   const r = await makePiece(spec, sheet, refs, seams(spec, sheet, c, kind));
   const ms = Date.now() - t0;
