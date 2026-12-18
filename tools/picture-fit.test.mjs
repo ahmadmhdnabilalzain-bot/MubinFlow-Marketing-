@@ -38,3 +38,54 @@ test('no business or no copy is an error, not a pass', async () => {
   await assert.rejects(pictureFit({ business: '', copy: 'x',
     files: ['a.jpg'], ask: seat({}) }), /needs the business/);
 });
+
+// LEDGER 4og: effects-beat and the app-screen judge ask before scoring.
+import { effectFit } from './effects-beat.mjs';
+import { FIT_KINDS, parseArgs as floorAllArgs } from './floor-all.mjs';
+
+const cfg = { fit: { business: 'Majlis Tea House',
+  copy: 'Afternoon tea, the slow way' } };
+const pair = { effect: 'orb', rival: 'horizonx', piece: 'p' };
+
+test('effects-beat: a picture that does not fit fails the pair', async () => {
+  const asked = [];
+  const ask = async (task, n) => {
+    asked.push(task);
+    return n === 'dental.png' ? 'FIT: no\nREASON: a smile in a mirror'
+      : 'FIT: yes\nREASON: tea pouring';
+  };
+  const bad = await effectFit({ pair, cfg, names: ['tea.png',
+    'dental.png'], ask });
+  assert.deepEqual(bad.lines, ['dental.png: a smile in a mirror']);
+  assert.match(asked[0], /Majlis Tea House/);
+  const good = await effectFit({ pair, cfg, names: ['tea.png'], ask });
+  assert.deepEqual(good.lines, []);
+  // a pair may carry its own business and copy
+  await effectFit({ pair: { ...pair, business: 'Noor Dental',
+    copy: 'Smile' }, cfg, names: ['a.png'], ask });
+  assert.match(asked.at(-1), /Noor Dental/);
+});
+
+test('effects-beat: no business or copy is an error, not a pass', async () => {
+  await assert.rejects(effectFit({ pair, cfg: {}, names: ['a.png'],
+    ask: async () => 'FIT: yes\nREASON: x' }), /needs the business/);
+});
+
+test('the app-screen judge asks about the picture, an effect does not',
+  () => {
+    assert.ok(FIT_KINDS.includes('app-screen'));
+    assert.ok(!FIT_KINDS.includes('effect'));
+    assert.throws(() => floorAllArgs(['--kind', 'app-screen', '--job', 'J',
+      '--subject', 's', '--out', 'o', '--ours', 'a.png', '--piece', 'p',
+      '--brief', 'b']), /--business and --copy are required/);
+  });
+
+test('effects-beat asks about fit before it scores a pair', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('./effects-beat.mjs',
+    import.meta.url), 'utf8');
+  const asked = src.indexOf('await effectFit(');
+  const scored = src.indexOf('await m.marketingEffectPairJudge(');
+  assert.ok(asked > 0 && scored > asked, 'effectFit comes before scoring');
+  assert.match(src.slice(asked, scored), /continue;/);
+});

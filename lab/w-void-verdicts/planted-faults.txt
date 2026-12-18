@@ -18,3 +18,6 @@ F17 the interface mover takes an old win: planted -> FAILS; restored -> passes
 F18 the shader mover reads old verdicts: planted -> FAILS; restored -> passes
 F19 the props mover takes an old verdict: planted -> FAILS; restored -> passes
 F20 the image-effects mover takes an old round: planted -> FAILS; restored -> passes
+G1 effectFit ignores a misfit: planted -> FAILS; restored -> passes
+G2 effects-beat scores a misfit anyway: planted -> FAILS; restored -> passes
+G3 app-screen is excused from fit again: planted -> FAILS; restored -> passes

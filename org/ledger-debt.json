@@ -812,17 +812,6 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4og",
-  "grade": "partial",
-  "unit": "w-void-verdicts",
-  "plan": "picture-fit in effects-beat and the app-screen judge",
-  "files": [
-   "docs/briefs/w-social-templates.md"
-  ],
-  "due": "2026-12-19",
-  "added": "2026-12-18"
- },
- {
   "id": "4ou",
   "grade": "missing",
   "unit": "w-motion-notes",

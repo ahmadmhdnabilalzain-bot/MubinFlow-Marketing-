@@ -719,8 +719,9 @@
   {
     "id": "4og",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
+      "tools/picture-fit.test.mjs",
       "tools/ledger-map.test.mjs"
     ]
   },
