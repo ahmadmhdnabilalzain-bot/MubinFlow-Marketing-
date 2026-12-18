@@ -51,21 +51,31 @@ export const LIQUID = piece({ id: "liquid-surface",
   colourLabels: ["Shadow", "Mid-tone", "Highlight"], motionSlots: [2],
   fallback: [1, 1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0], stillAt: 3,
   choiceKeys: ["view", "interactive"],
-  body: `vec3 shade(vec2 p){
-if(S(12)<.5){p.y=p.y*.5+.9;p.x*=1./max(.35,p.y*.6+.4);}
-p+=(u_m-.5)*vec2(.4,-.4)*(1.-S(13));
-vec2 q=p*S(1)*.7;float sw=S(2)/100.;
-vec2 d=vec2(.5,.2);
-float h=fl(q,d)*sw*1.6+.5*fl(q*2.3,d)*.3;
-vec2 g=vec2(fl(q+vec2(.05,0.),d)-fl(q-vec2(.05,0.),d),
-fl(q+vec2(0.,.05),d)-fl(q-vec2(0.,.05),d))*sw*8.;
-vec3 n=normalize(vec3(-g,.45));
-float diff=dot(n,normalize(vec3(.4,.6,.7)))*.5+.5;
+  body: `float hgt(vec2 w,float sw){vec2 d=vec2(.5,.2);
+return (fl(w,d)*1.2+.4*fl(w*2.3+4.,d))*sw;}
+vec3 shade(vec2 p){
+p+=(u_m-.5)*vec2(.2,-.2)*(1.-S(13));
+float sw=S(2)/100.;
+vec3 env=mix(u_c[1]*.5,u_c[2],smoothstep(-.2,1.,p.y));
+vec2 w;float haze=0.;
+if(S(12)<.5){
+float hz=.12;if(p.y>hz)return mix(u_c[0]*.6,env*.45,smoothstep(hz,1.6,p.y));
+float z=1./(hz-p.y+.015);haze=exp(-z*.12);
+w=vec2(p.x*z*.9,z*.8)*S(1)*.22;
+}else w=p*S(1)*.4;
+float e=.03;
+float h=hgt(w,sw);
+vec2 g=vec2(hgt(w+vec2(e,0.),sw)-hgt(w-vec2(e,0.),sw),
+hgt(w+vec2(0.,e),sw)-hgt(w-vec2(0.,e),sw))/(2.*e);
+vec3 n=normalize(vec3(-g*2.2,1.));
+float fr=pow(1.-clamp(n.z,0.,1.),1.5);
 vec3 L=normalize(vec3(.4,.6,.7));
-float spec=pow(max(dot(reflect(vec3(0,0,-1.),n),L),0.),22.);
-vec3 c=pal(diff);
-c+=(.5+.5*cos(TAU*(h*3.+vec3(0.,.33,.67))))*S(0)*.25*diff;
-c+=u_c[2]*spec*.6;
+float spec=pow(max(dot(reflect(vec3(0,0,-1.),n),L),0.),30.);
+vec3 c=mix(u_c[0],env*.9,fr*1.6+.1);
+vec3 film=.5+.5*cos(TAU*(h*1.8*S(0)+fr*2.+vec3(0.,.33,.67)));
+c=mix(c,c*.4+film*.9*fr,clamp(S(0)*.45,0.,.8));
+c+=u_c[2]*spec*.7;
+c=mix(c,env*.5,(1.-haze)*S(12)*0.+(S(12)<.5?(1.-haze)*.6:0.));
 return c;}` });
 
 export const GRAINS = piece({ id: "melting-grains", name: "Melting grains",
@@ -76,18 +86,22 @@ export const GRAINS = piece({ id: "melting-grains", name: "Melting grains",
   stillAt: 3,
   body: `vec3 shade(vec2 p){
 vec2 q=p/S(0);
-float sdf=length(q*vec2(1.,.8)-vec2(0.,.1))-.7+.25*(fl(q*1.6,vec2(0.,.4))-.5)
-+.12*sin(q.x*3.+u_a);
-float melt=smoothstep(.1,-.3,sdf);
-float g=floor(S(1)*.45);
-vec2 cell=floor(gl_FragCoord.xy/(u_res.y/S(1)*1.5));
-float gr=hs(cell+stp(1.));
-float th=smoothstep(.0,.8,melt+(hs(cell)-.5)*.5);
-float dots=step(gr*.7,th);
-vec3 c=mix(u_c[1],u_c[2],pow(melt,2.));
-c*=dots*S(2)*(.6+.5*melt);
-c+=u_c[1]*exp(-max(sdf,0.)*4.)*.08;
-return u_b+c;}` });
+float sx=.4*sin(q.y*2.2+u_a)+.18*sin(q.y*4.4-u_a*2.);
+float n=fl(q*2.,vec2(0.,.5))-.5;
+float m=smoothstep(.45,.1,abs(q.x-sx)+n*.35);
+float sz=u_res.y/(S(1)*.95);
+vec2 g=gl_FragCoord.xy/sz;vec2 id=floor(g),f=fract(g)-.5;
+vec2 j=(vec2(hs(id),hs(id+3.))-.5)*.35;
+vec2 c=f-j;float rad=.44;
+float keep=step(hs(id+9.),m*1.25);
+float r=length(c);
+vec2 nn=c/rad;float z=sqrt(max(1.-dot(nn,nn),0.));
+float lit=dot(normalize(vec3(nn,z)),normalize(vec3(-.5,.6,.7)))*.5+.5;
+lit=pow(lit,1.6);
+vec3 col=mix(u_c[1]*.45,u_c[2],lit)*(.35+.9*lit)*S(2);
+float sph=smoothstep(rad,rad-.1,r)*keep;
+vec3 bg=u_b+u_c[1]*m*.1+u_b*fl(q*3.,vec2(.2,.2));
+return mix(bg,col,sph);}` });
 
 export const NEURAL = piece({ id: "neural-noise", name: "Neural noise",
   about: "Green filaments of noise that follow the pointer.",

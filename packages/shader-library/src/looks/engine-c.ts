@@ -16,11 +16,13 @@ float n=1./(S(2)*.3+.012);
 float cell=floor(p.x*n),fx=fract(p.x*n)-.5;
 vec2 q=p;q.x+=fx/n*S(1)*3.;
 q.y+=S(3)*.5*sin(q.x*3.+u_a);
-vec2 d=vec2(.5,.2)*(S(7)+.15)*2.;
-float f=fl(q*S(0)*.9,d)+.5*(fl(q*S(0)*S(4)*2.2+3.,d)-.5);
-f=nz(f);f=clamp((f-.5)*S(5)+.5+S(6)*.5,0.,1.);
-vec3 c=pal(f)*(.82+.3*cos(fx*3.14159));
-c*=1.-.35*smoothstep(.42,.5,abs(fx));
+vec2 d=vec2(.9,.4)*(S(7)+.4)*2.;
+float f=fl(q*S(0)*.7,d)+.35*(fl(q*S(0)*S(4)*1.4+3.,d)-.5);
+f=nz(f);f=clamp((f-.5)*S(5)*1.4+.5+S(6)*.5,0.,1.);
+f=mix(f,smoothstep(0.,1.,f),.6);
+vec3 c=pal(f)*(.78+.34*cos(fx*3.14159));
+c*=1.-.6*smoothstep(.4,.5,abs(fx));
+c*=.85+.3*smoothstep(-1.,1.,p.y);
 return c;}` });
 
 export const WAVE_BANDS = piece({ id: "wave-bands", name: "Wave bands",

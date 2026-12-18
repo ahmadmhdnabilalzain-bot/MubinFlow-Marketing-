@@ -10,17 +10,18 @@ export const ABYSS = piece({ id: "abyss", name: "Filament basin",
   fallback: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
   body: `vec3 shade(vec2 p){
 vec2 q=p/S(0);float x=q.x;
-float bas=pow(abs(x),1.6)*.9*S(1)-.7;
-float tur=(fl(vec2(x*1.6,q.y*.6),vec2(0.,.5))-.5)*S(3)*.5;
+float bas=-.7+pow(abs(x),1.5)*S(1)*.6;
 float acc=0.;
-for(int i=0;i<5;i++){float f=float(i);
-float ln=fl(vec2(x*(5.+f*4.)*S(2),q.y*.7+f*2.),vec2(0.,-.4));
-acc+=pow(rdg(ln),7.)*(1.-f*.14);}
-float y=q.y-bas+tur;
-float m=smoothstep(.0,.9,y)*smoothstep(1.7,.5,y);
-float st=pow(hs(floor(gl_FragCoord.xy/1.6)),30.)*S(4)*1.6;
-vec3 c=u_c[0]*(acc*m*.6*S(5)+st*.5);
-return u_b+c;}` });
+for(int i=0;i<6;i++){float f=float(i);
+float n=fl(vec2(x*(1.2+f*.5),f*1.7),vec2(.5+f*.1,0.))-.5;
+float d=q.y-bas+n*S(3)*(.5+f*.12)-f*.03;
+float h=fl(vec2(x*(10.+f*5.)*S(2),d*3.+f),vec2(.8,0.));
+float ln=pow(rdg(h),7.);
+float env=exp(-abs(d)*(2.4+f*.4))*smoothstep(-.5,.0,d);
+acc+=ln*env*(1.-f*.1);}
+float st=pow(hs(floor(gl_FragCoord.xy/2.)),50.)*S(4)*1.5;
+st*=step(.0,q.y-bas+.2)*.8;
+return u_b+u_c[0]*(acc*.6*S(5)+st);}` });
 
 export const ECLIPSE = piece({ id: "eclipse", name: "Colour eclipse",
   about: "A dark disc ringed by ribbons of two lights and a halo.",
@@ -87,17 +88,26 @@ export const FLOAT_GLASS = piece({ id: "float-glass",
   colours: ["#cfd5de", "#ffffff", "#1a1d24"],
   colourLabels: ["Silver", "Light", "Graphite"], backdrop: 2,
   stillAt: 3,
-  body: `vec3 shade(vec2 p){
-vec2 q=p/S(0);float acc=0.;float lit=0.;
-for(int i=0;i<3;i++){float f=float(i);
-vec2 c=vec2(.55*sin(u_a+f*2.1),.4*cos(u_a+f*1.7))*(1.+f*.2);
-vec2 d=q-c;float r=length(d)*(1.7+f*.5);
-float h=1.-smoothstep(0.,1.,r);
-vec2 n=d*S(1)*(1.-r)/max(r,.2);
-float sh=dot(normalize(n+.001),normalize(vec2(-.5,.8)))*.5+.5;
-acc+=h*(.4+.6*sh);lit+=pow(h,6.)*sh;}
-vec3 c=mix(u_b,u_c[0],clamp(acc*.6,0.,1.)*S(2));
-c+=u_c[1]*lit*S(3)*.6;
+  body: `float cres(vec2 q,float k){
+vec2 a=vec2(0.,0.),b=vec2(.28+.05*k,.05);
+return max(length(q-a)-.6,-(length(q-b)-.52));}
+vec3 shade(vec2 p){
+vec2 q=p/S(0);
+vec3 c=mix(u_b*.7,u_b*1.6+u_c[0]*.06,smoothstep(-1.,1.,p.y));
+for(int i=0;i<2;i++){float k=float(i);
+vec2 cc=vec2(.6*cos(u_a+k*3.14),.3*sin(u_a+k*3.14));
+vec2 t=rot(u_a*(1.-2.*k)+k*2.)*(q-cc)*(1.+.25*k);
+float d=cres(t,k);
+float e=.004;
+vec2 g=vec2(cres(t+vec2(e,0.),k)-cres(t-vec2(e,0.),k),
+cres(t+vec2(0.,e),k)-cres(t-vec2(0.,e),k))/(2.*e);
+float inside=smoothstep(.01,-.01,d);
+float edge=exp(-abs(d)*S(1)*14.);
+float sh=dot(normalize(g+.001),normalize(vec2(-.5,.8)))*.5+.5;
+vec3 gl=mix(u_c[2],u_c[0],sh)*(.5+.5*S(2)*sh);
+gl+=u_c[1]*pow(sh,6.)*S(3)*.5*edge;
+c=mix(c,gl+c*.3,inside*.88);
+c+=u_c[1]*exp(-abs(d)*40.)*S(3)*.15;}
 return c;}` });
 
 export const DOT_GRADIENT = piece({ id: "dot-gradient",
@@ -154,15 +164,18 @@ export const HALO = piece({ id: "halo",
   speedLabel: "Light speed",
   body: `vec3 shade(vec2 p){
 vec2 q=p/S(0);
-vec2 a=vec2(.5*cos(u_a),.3*sin(u_a))+vec2(.0,-.35);
+vec2 a=vec2(.9*cos(u_a),.55*sin(u_a))+vec2(.0,-.2);
 float d=length(q-a);
-float h=exp(-d*d*1.4);
-float arc=smoothstep(.15,1.,length(q-vec2(.2,-1.1))*.9);
+float h=exp(-d*d*1.1);
+vec2 b=vec2(-.8*cos(u_a),.6*sin(u_a));
+float h2=exp(-pow(length(q-b)*1.3,2.));
 vec3 warm=vec3(1.,.62,.28),cool=vec3(.28,.45,1.);
-vec3 c=vec3(.03,.04,.07)+cool*exp(-length(q-vec2(-.6,.5))*1.8)*.5;
-c+=warm*h*.9;c+=vec3(1.)*pow(h,3.)*.7;
-c=c/(1.+c*S(2))*S(1)*1.2;
-return mix(c,c*.6,arc*.3);}` });
+vec3 c=vec3(.03,.04,.07)+cool*h2*.9;
+float arc=smoothstep(.8,1.6,length(q-vec2(1.2*sin(u_a),-1.3)));
+c+=warm*h*.9+vec3(1.)*pow(h,3.)*.8;
+c+=cool*.5*exp(-abs(length(q-vec2(-.5,1.1))-1.5)*5.)*(.5+.5*cos(u_a));
+c=c/(1.+c*S(2))*S(1)*1.25;
+return c*(1.-.35*arc);}` });
 
 export const IRID_FLOW = piece({ id: "iridescent-flow",
   name: "Iridescent folds",

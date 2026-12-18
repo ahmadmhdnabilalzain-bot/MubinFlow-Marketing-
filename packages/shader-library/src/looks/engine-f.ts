@@ -125,16 +125,20 @@ export const SILVER_STREAM = piece({ id: "silver-stream",
     "Silver particles"], backdrop: 0, speedLabel: "Flow speed",
   stillAt: 3,
   body: `vec3 shade(vec2 p){
-vec2 q=p/S(6);float acc=0.;
-for(int i=0;i<24;i++){float f=float(i);
-float s=fract(f/24.+u_a/TAU*floor(1.+hs(vec2(f,1.))*2.));
-float x=(s*2.-1.)*1.6;
-float y=S(3)*.5*sin(x*1.6+f*.0)+(hs(vec2(f,2.))-.5)*S(4)*.7;
-vec2 d=q-vec2(x,y);
-float tr=smoothstep(S(2)*.5,0.,-d.x)*step(d.x,0.);
-float tail=exp(-d.y*d.y*900.)*tr*.5;
-acc+=exp(-dot(d,d)*(900./(S(1)*S(1))))+tail*exp(d.x*2.);}
-return u_b+u_c[1]*acc*S(5)*(S(0)/100.);}` });
+vec2 q=p/S(6);
+float cv=S(3)*.4*sin(q.x*1.1+.6)-.12*q.x*q.x;
+vec2 w=vec2(q.x,q.y-cv);
+float env=exp(-w.y*w.y/(S(4)*S(4)*.06));
+vec2 g=vec2(w.x*S(0)*.2+u_a/TAU*4.,w.y*S(0)*.34);
+vec2 id=floor(g),f=fract(g)-.5;
+vec2 j=(vec2(hs(id),hs(id+5.))-.5)*.7;
+vec2 d=f-j;d.x/=1.+S(2)*2.2;
+float r=length(d);
+float pt=smoothstep(S(1)*.08,0.,r)*step(.35,hs(id+9.));
+float bright=.4+.6*hs(id+2.);
+vec3 c=u_c[1]*pt*bright*env*S(5)*1.6;
+c+=u_c[1]*exp(-w.y*w.y*8.)*.04;
+return u_b+c;}` });
 
 export const SIRI = piece({ id: "siri-wave", name: "Voice wave",
   about: "A glowing voice wave that breathes in colour.",
@@ -184,13 +188,18 @@ export const DUST = piece({ id: "dust-vortex", name: "Dust vortex",
     "Shade", "Background"], backdrop: 2, speedLabel: "Flow speed",
   stillAt: 3,
   body: `vec3 shade(vec2 p){
-float r=length(p)+.001,a=atan(p.y,p.x);
-float tw=a+S(1)*.04*log(r)*10.+S(4)*1.6*sin(u_a)+S(2)*.6*sin(r*5.-u_a);
-vec2 g=vec2(tw*S(0)*.04,r*S(0)*.06+u_a*.0);
-float k=fl(g*3.,vec2(0.,S(3)));
-float streak=pow(rdg(fract(k*4.)),mix(2.,9.,S(7)));
-float grain=hs(floor(gl_FragCoord.xy/S(6)));
-float dens=smoothstep(S(5),S(5)+.45,r)*exp(-r*.9);
-float m=step(grain,dens*(.35+.9*streak));
-vec3 c=mix(u_c[1],u_c[0],streak);
-return mix(u_b,c,m*dens*1.4);}` });
+vec2 q=p*vec2(1.,1.5);
+float r=length(q)+.001,a=atan(q.y,q.x);
+float tw=a+S(1)*.004*log(r)*10.+S(4)*1.6*sin(u_a)+S(2)*.2*sin(r*3.-u_a);
+float arm=.5+.5*sin(tw*2.+S(7)*3.);
+float disk=exp(-pow((r-.75)/.5,2.))*smoothstep(S(5),S(5)+.3,r);
+float limb=pow(.5+.5*cos(a+.6),3.);
+float dens=disk*(.25+.75*arm)*(.4+.9*limb);
+float sz=max(S(6),.4)*1.3;
+vec2 g=floor(gl_FragCoord.xy/sz);
+float h=hs(g+stp(2.));
+float dust=step(h,dens*S(0)/260.*1.6);
+float h2=hs(g+7.);
+vec3 c=mix(u_c[1],u_c[0],h2);
+c*=.5+1.2*limb;
+return u_b+c*dust+u_c[1]*disk*.05;}` });

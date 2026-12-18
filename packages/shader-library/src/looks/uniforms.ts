@@ -37,13 +37,13 @@ export function marketingLookUniforms(row: MarketingLookRow,
   if (v["edges"] === "on") e = 1;
   const cols = row.colours.map((_, i) => parseHex(String(
     v[`colour${i}`])));
-  const rest = t.backdrop < 0 ? cols
-    : cols.filter((_, i) => i !== t.backdrop);
-  if (rest.length === 0) rest.push([0, 0, 0]);
-  if (!row.stops) n = rest.length;
+  // u_c[i] is colour input i; the backdrop is also in u_b. The ramp
+  // runs over the colours that are not the backdrop.
+  if (cols.length === 0) cols.push([0, 0, 0]);
+  if (!row.stops) n = cols.length - (t.backdrop < 0 ? 0 : 1);
   const c = new Float32Array(15);
   for (let i = 0; i < 5; i++)
-    c.set(rest[Math.min(i, rest.length - 1)]!, i * 3);
+    c.set(cols[Math.min(i, cols.length - 1)]!, i * 3);
   const b = cols[Math.max(t.backdrop, 0)] ?? [0, 0, 0];
   return { s, n, g, e, c, b: [...b] as [number, number, number],
     speed };
