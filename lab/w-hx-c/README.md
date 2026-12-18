@@ -1,6 +1,6 @@
 # w-hx-c: HorizonX study, part c (everything but /explore items)
 
-Rows: 1279 (1147 pages and files, 132 claims). Written by
+Rows: 501 (369 pages and files, 132 claims). Written by
 `lab/w-hx-c/build-rows.mjs` into `org/horizonx-catalogue/c.json`.
 
 ## Counts per family
@@ -11,23 +11,23 @@ holder yet. A gap names the unit that would close it.
 
 | family | rows | held | partly | gap |
 | --- | --- | --- | --- | --- |
-| tool-editor | 358 | 0 | 358 | 0 |
-| shader | 258 | 0 | 258 | 0 |
 | other | 223 | 127 | 33 | 63 |
 | claim | 132 | 27 | 45 | 60 |
-| texture | 91 | 0 | 0 | 91 |
-| mockup | 50 | 0 | 0 | 50 |
-| cursor | 43 | 0 | 0 | 43 |
 | sound | 27 | 0 | 27 | 0 |
 | docs | 26 | 26 | 0 | 0 |
 | agent-interface | 22 | 0 | 0 | 22 |
 | component | 13 | 0 | 13 | 0 |
 | template | 9 | 0 | 9 | 0 |
 | game-asset | 8 | 0 | 0 | 8 |
+| texture | 7 | 0 | 0 | 7 |
+| shader | 7 | 0 | 7 | 0 |
 | section | 5 | 0 | 5 | 0 |
 | 3d-site | 4 | 0 | 4 | 0 |
+| mockup | 4 | 0 | 0 | 4 |
 | logo | 3 | 0 | 3 | 0 |
+| tool-editor | 3 | 0 | 3 | 0 |
 | orb | 2 | 0 | 2 | 0 |
+| cursor | 1 | 0 | 0 | 1 |
 | dashboard | 1 | 0 | 1 | 0 |
 | design-system | 1 | 0 | 1 | 0 |
 | ui-kit | 1 | 0 | 1 | 0 |
@@ -36,9 +36,9 @@ holder yet. A gap names the unit that would close it.
 
 ## Captures
 
-- Pages with a picture or recording: 1142 of 1147.
-- Pages with a recording of movement: 507.
-- Editor pages whose controls, ranges and steps were read: 787.
+- Pages with a picture or recording: 364 of 369.
+- Pages with a recording of movement: 138.
+- Editor pages whose controls, ranges and steps were read: 12.
 - Not seen, by reason:
   - 1: MCP endpoint: needs sign-in, not called
   - 4: sign-in or payment page: not opened
@@ -59,22 +59,22 @@ Pictures and recordings are in the private references repository
 
 | unit | rows |
 | --- | --- |
-| w-hx-tool-library | 344 |
-| w-effects-frameworks | 269 |
-| w-hx-texture-editor | 99 |
 | w-hx-owner-4fq | 59 |
 | w-hx-templates-library | 56 |
-| w-hx-mockup-editor | 56 |
-| w-hx-cursor-kit | 46 |
 | w-hx-mcp-server | 37 |
-| w-hx-orbs | 35 |
 | w-hx-sound-library | 30 |
 | w-hx-3d-library | 20 |
+| w-hx-tool-library | 20 |
+| w-effects-frameworks | 18 |
+| w-hx-texture-editor | 15 |
 | w-hx-game-assets | 12 |
+| w-hx-mockup-editor | 10 |
 | w-hx-figma-output | 8 |
 | w-hx-placeholder-logos | 6 |
 | w-hx-app-connectors | 6 |
 | w-hx-creator-program | 5 |
+| w-hx-orbs | 4 |
+| w-hx-cursor-kit | 4 |
 | w-hx-icon-library | 4 |
 | w-library-search | 3 |
 | w-hx-community | 2 |

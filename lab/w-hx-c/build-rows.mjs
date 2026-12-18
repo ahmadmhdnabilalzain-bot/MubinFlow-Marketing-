@@ -210,7 +210,16 @@ export function claimRows(dir) {
 }
 
 if (process.argv[1].endsWith('build-rows.mjs')) {
-  const rows = urls.map(rowOf);
+  // Editors and tools belong to part d: one part per URL.
+  const owned = new Set();
+  for (const f of ['d', 'd2', 'd3']) {
+    const j = jread(`org/horizonx-catalogue/${f}.json`) || [];
+    for (const r of j) {
+      const u = [].concat(r.url).join('');
+      owned.add(u.startsWith('/') ? `https://horizonx.so${u}` : u);
+    }
+  }
+  const rows = urls.filter((u) => !owned.has(u)).map(rowOf);
   const claims = claimRows(`${HERE}/claims`);
   const all = [...rows, ...claims];
   fs.mkdirSync('org/horizonx-catalogue', { recursive: true });

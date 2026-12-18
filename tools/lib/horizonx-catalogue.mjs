@@ -8,7 +8,6 @@ export const FAMILIES = new Set(['template', 'section', 'component',
   'mockup', 'image-effect', 'cursor', 'orb', 'sound', 'icon', 'logo',
   'game-asset', 'tool-editor', 'agent-interface', 'docs', 'other',
   'claim']);
-export const PARTS = ['a', 'b', 'c'];
 export const SITE = 'https://horizonx.so';
 
 const text = (x) => (Array.isArray(x) ? x.join(' ') : String(x ?? ''));
@@ -29,12 +28,19 @@ export function sitemapUrls(map) {
   return out;
 }
 
-/** The /explore URLs, sorted; part a takes the first ceil(n/2). */
-export function exploreSplit(urls) {
-  const ex = urls.filter((u) => u.startsWith(`${SITE}/explore`)).sort();
-  const half = Math.ceil(ex.length / 2);
-  return { a: ex.slice(0, half), b: ex.slice(half) };
-}
+/** Part files and the group each belongs to: d, d2 and d3 are one. */
+/** The debt list as full URLs. */
+export const debtUrls = (j) => j.urls.join(' ').split(' ').filter(Boolean)
+  .map((p) => `${SITE}${p}`);
+
+export const PART_FILES = ['a', 'b', 'c', 'd', 'd2', 'd3'];
+export const groupOf = (p) => (p.startsWith('d') ? 'd' : p);
+
+/** A row's URL as a full address: a path, a string or pieces. */
+export const urlOf = (r) => {
+  const u = flat(r.url);
+  return u.startsWith('/') ? `${SITE}${u}` : u;
+};
 
 export function shotsList(root, part) {
   const f = path.join(root, 'lab', `w-hx-${part}`, 'shots.sha256');
@@ -43,38 +49,45 @@ export function shotsList(root, part) {
     .map((l) => l.trim().split(/\s+/)[1]));
 }
 
-/** Returns a list of problems; empty means the catalogue holds. */
-export function check({ root, map, parts, pending = [], lists = {} }) {
+/** Returns a list of problems; empty means the catalogue holds.
+ * `unassigned` is the debt list: catalogue URLs no part covers yet. It
+ * can only shrink: a URL on it that is now covered fails too. */
+export function check({ root, map, parts, unassigned = [], lists = {} }) {
   const bad = [];
-  for (const p of PARTS) {
-    const has = parts[p] !== undefined;
-    if (pending.includes(p) && has) {
-      bad.push(`part ${p} is merged: remove it from pending in sitemap`);
+  for (const p of PART_FILES) {
+    if (parts[p] === undefined) bad.push(`part ${p} file missing`);
+  }
+  const owner = new Map();
+  for (const [p, rows] of Object.entries(parts)) {
+    for (const r of rows) {
+      if (r.family === 'claim') continue;
+      const g = groupOf(p);
+      const set = owner.get(urlOf(r)) || new Set();
+      set.add(g);
+      owner.set(urlOf(r), set);
     }
-    if (!pending.includes(p) && !has) bad.push(`part ${p} file missing`);
   }
-  const rows = PARTS.flatMap((p) => (parts[p] || []).map((r) => [p, r]));
-  const seen = new Set(rows.filter(([, r]) => r.family !== 'claim')
-    .map(([, r]) => flat(r.url)));
-  const all = sitemapUrls(map);
-  const split = exploreSplit(all);
-  const need = [];
-  for (const u of all) {
-    if (!u.startsWith(`${SITE}/explore`)) need.push(u);
+  const debt = new Set(unassigned);
+  for (const u of sitemapUrls(map)) {
+    const g = owner.get(u);
+    if (!g && !debt.has(u)) bad.push(`no row for ${u}`);
+    if (g && debt.has(u)) bad.push(`${u} has a row: drop it from unassigned`);
+    if (g && g.size > 1) bad.push(`${u} is in parts ${[...g].join(' and ')}`);
   }
-  for (const p of ['a', 'b']) if (!pending.includes(p)) need.push(...split[p]);
-  for (const u of need) if (!seen.has(u)) bad.push(`no row for ${u}`);
-  for (const [p, r] of rows) bad.push(...rowProblems(root, p, r, lists));
+  for (const [p, rows] of Object.entries(parts)) {
+    for (const r of rows) bad.push(...rowProblems(root, p, r, lists));
+  }
   return bad;
 }
 
 export function rowProblems(root, part, r, lists = {}) {
   const bad = [];
-  const id = `${part}:${r.id || flat(r.url)}`;
+  const id = `${part}:${r.id || urlOf(r)}`;
   if (!FAMILIES.has(r.family)) bad.push(`${id}: family ${r.family}`);
-  if (!flat(r.url).startsWith(SITE)) bad.push(`${id}: url`);
+  if (!urlOf(r).startsWith(SITE)) bad.push(`${id}: url`);
   const gap = r.gap;
-  if (!(Array.isArray(r.ours) && r.ours.length) && !gap) {
+  const held = Array.isArray(r.ours) && r.ours.length;
+  if (!held && !(gap && Object.keys(gap).length)) {
     bad.push(`${id}: neither ours nor gap`);
   }
   if (gap && (!text(gap.reason).trim() || !text(gap.unit).trim())) {
@@ -100,6 +113,9 @@ function captureProblems(id, part, r, lists) {
   }
   const bad = [];
   const list = lists[part];
+  if (part !== 'c') {
+    return Object.keys(c).length ? [] : [`${id}: empty capture`];
+  }
   if (!list) return [`${id}: no lab/w-hx-${part}/shots.sha256 list`];
   const files = (Array.isArray(c) ? c.map((v) => ['file', v])
     : typeof c === 'string' ? [['file', c]] : Object.entries(c))
