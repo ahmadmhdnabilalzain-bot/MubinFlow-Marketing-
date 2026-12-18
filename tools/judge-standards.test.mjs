@@ -110,6 +110,7 @@ test('4ok: reference notes are grouped by sector when the field exists',
     const ev = JSON.parse(read('org/visual-evidence.json'));
     ev.entries[0].sectors = ['food-drink'];
     ev.entries[1].sectors = ['law'];
+    delete ev.entries[2].sectors;
     fs.writeFileSync(path.join(root, 'org/visual-evidence.json'),
       JSON.stringify(ev));
     // the study files the guidelines' hash is read from
@@ -123,4 +124,6 @@ test('4ok: reference notes are grouped by sector when the field exists',
     const food = notes.split('## food-drink')[1].split('\n## ')[0];
     assert.ok(food.includes(ev.entries[0].id));
     assert.ok(!food.includes(ev.entries[1].id));
+    const general = notes.split('## General')[1].split('\n## ')[0];
+    assert.ok(general.includes(ev.entries[2].id));
   });
