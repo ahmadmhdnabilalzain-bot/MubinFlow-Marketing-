@@ -1,0 +1,213 @@
+{
+  "sha256": "05770703ae4bb365214c63b48d5f54a6de3c8c6eaf7bb643fed6e19224c6b05e",
+  "measured": {
+    "durationS": 12.24,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 306,
+    "duplicateFrames": 147,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 2.1,
+      "what": [
+        "Webpage interface rests static at the hero fold displaying",
+        "headline 'Done-for-you social media for just $99/month.' with",
+        "promotional copy, call-to-action buttons, and social post",
+        "mockups."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.1,
+      "end": 3.4,
+      "what": [
+        "Page scrolls downward vertically past press logos and a dark",
+        "banner labeled 'Trusted by 10,000+ small businesses' to reveal",
+        "an embedded video presentation block titled 'How $99/month",
+        "done-for-you social works for small businesses.'"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "soft ease-in and ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.4,
+      "end": 3.7,
+      "what": [
+        "Brief momentary pause at the video module section."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.7,
+      "end": 5.2,
+      "what": [
+        "Page scrolls rapidly down through 'Social media posts we've",
+        "made' showing multi-column grids of image cards across",
+        "industries."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear with slight ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.2,
+      "end": 6.2,
+      "what": [
+        "Scroll moves past 'Short-form videos we've made' featuring",
+        "vertical video thumbnail cards with play icons."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 6.2,
+      "end": 7.3,
+      "what": [
+        "Page continues scrolling past feature card grid headed 'The",
+        "agency experience, without the agency price.'"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "smooth continuous"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.3,
+      "end": 8,
+      "what": [
+        "Scroll translates past a section detailing 'Three simple steps'",
+        "with three illustrated workflow cards."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 8,
+      "end": 10.6,
+      "what": [
+        "Continuous scroll reveals 'Whole feeds, on brand' section,",
+        "presenting alternating layout cards of client feeds (Yoga",
+        "Studios, Beauty Brand, Real Estate Firm, Dental Clinic)."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "smooth linear scroll"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 10.6,
+      "end": 12.24,
+      "what": [
+        "Page scrolls down to reveal comparison matrix 'How we stack up",
+        "against the alternatives.' and remains stationary until video",
+        "ends."
+      ],
+      "direction": [
+        "upward then static"
+      ],
+      "speed": [
+        "decelerates to stop"
+      ],
+      "easing": [
+        "soft ease-out"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "Continuous digital scroll capture showing high frame rate motion",
+      "without frame drops, jitter, or render tearing."
+    ],
+    "camera": [
+      "Locked viewport perspective capturing standard screen recording",
+      "of browser scrolling vertically."
+    ],
+    "transitions": [
+      "No cuts or fades; continuous single take screen capture",
+      "showcasing website content via vertical translation."
+    ],
+    "text": [
+      "All typography moves rigidly attached to document coordinates,",
+      "except persistent fixed header navigation and bottom floating",
+      "call-to-action pill banner."
+    ],
+    "loops": [
+      "Does not loop; terminates on static view of competitive",
+      "comparison table."
+    ],
+    "rhythm": [
+      "Initial pause, followed by segmented scrolling bursts with",
+      "variable acceleration, pausing briefly before final rest."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:48:03.311+04:00",
+  "words": 301
+}

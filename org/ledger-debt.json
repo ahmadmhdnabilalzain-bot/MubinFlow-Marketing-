@@ -902,35 +902,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
- },
- {
-  "id": "4or",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": [
-   "tools/motion-notes.mjs: Gemini Flash notes + measured figures",
-   "judges read the notes, not frames, for motion"
-  ],
-  "files": [
-   "tools/motion-notes.mjs",
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
- },
- {
-  "id": "4os",
-  "grade": "missing",
-  "unit": "w-motion-notes",
-  "plan": [
-   "length floor, 2 s timeline gaps, sections filled",
-   "short notes are redone, never used"
-  ],
-  "files": [
-   "tools/motion-notes.mjs",
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
  }
 ]

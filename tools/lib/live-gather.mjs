@@ -4,7 +4,6 @@
 // the references from the evidence, their recordings fetched by hash.
 // What cannot be gathered is left null, and the judge names it a gap.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import {
   absentReason, aspectPictures, entriesNow, heldFile, interactionFacts,
@@ -17,10 +16,10 @@ import {
 const bytes = (f) => ({ name: path.basename(f),
   bytes: new Uint8Array(fs.readFileSync(f)) });
 
-async function refMotion(e, id, root, refDir, tmp) {
+async function refMotion(e, root, refDir) {
   const rel = e?.aspects?.motion?.video;
   const file = rel ? heldFile(rel, root, refDir) : null;
-  return file ? motionOf(file, path.join(tmp, id)) : null;
+  return file ? motionOf(file) : null;
 }
 
 function refPhone(e, root, refDir) {
@@ -35,7 +34,6 @@ function refPhone(e, root, refDir) {
 export async function gatherLive({ ids, ours, aspects, m, root, refDir,
   env = process.env }) {
   const all = entriesNow(env, root);
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'live-'));
   const per = (f) => Object.fromEntries(ids.map((id) => [id,
     f(all.get(id), id)]));
   const film = ours.film ?? (ours.capture ? captureFilm(ours.capture)
@@ -45,11 +43,10 @@ export async function gatherLive({ ids, ours, aspects, m, root, refDir,
   if (has('motion')) {
     const refs = {};
     for (const id of ids) {
-      refs[id] = await refMotion(all.get(id), id, root, refDir, tmp);
+      refs[id] = await refMotion(all.get(id), root, refDir);
     }
     const here = film && fs.existsSync(film);
-    out.motion = { ours: here ? await motionOf(film, path.join(tmp,
-      'ours')) : null, refs };
+    out.motion = { ours: here ? await motionOf(film) : null, refs };
   }
   if (has('interaction')) {
     out.interaction = { ours: ours.probe ? oursInteraction(ours.probe)
@@ -66,7 +63,6 @@ export async function gatherLive({ ids, ours, aspects, m, root, refDir,
     out.phone = { ours: ours.probe ? oursPhone(ours.probe) : null,
       refs: per((e) => (e ? refPhone(e, root, refDir) : null)) };
   }
-  fs.rmSync(tmp, { recursive: true, force: true });
   return out;
 }
 

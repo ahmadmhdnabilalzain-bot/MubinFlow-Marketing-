@@ -782,8 +782,20 @@
     "why": "owner: every judging score so far is invalid (4op)" },
   { "id": "4oq", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: references labelled by sector (4oq)" },
-  { "id": "4or", "class": "rule", "grade": "missing", "evidence": [],
+  { "id": "4or", "class": "rule", "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4or a judge input with a film carries notes, no frames",
+      "test: 4or a video with no note is a gap, not frames",
+      "test: 4or the stored figures are ffprobe's, never the model's"
+    ],
     "why": "owner: Gemini Flash describes videos for Opus (4or)" },
-  { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
+  { "id": "4os", "class": "rule", "grade": "enforced",
+    "evidence": [
+      "tools/motion-notes.test.mjs",
+      "test: 4os a note below the floor is refused",
+      "test: 4os a 2-second-plus gap in the timeline is refused",
+      "test: 4os an empty section is refused, whichever it is"
+    ],
     "why": "owner: motion notes have a minimum length (4os)" }
 ]
