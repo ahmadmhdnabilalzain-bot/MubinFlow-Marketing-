@@ -1091,5 +1091,14 @@
     "grade": "n/a",
     "evidence": "jobs/mubinflow-ae-site",
     "why": "An order answer, carried by the order's own signed intake."
+  },
+  {
+    "id": "4pt",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [
+      "brief: docs/briefs/w-agent-mistakes.md"
+    ],
+    "why": "Test lands with w-agent-mistakes."
   }
 ]
