@@ -38,12 +38,14 @@ const ART = `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice"`
 
 const heroSplit = (c: MarketingBlockCtx): string =>
   `<section class="mt-hero" id="top"><div class="mt-wrap">`
-  + `${heroText(c)}<div class="mt-art" role="img" aria-label="${
-    esc(c.t.brand)}">${ART}</div></div></section>`;
+  + `${heroText(c)}<div class="mt-art${c.art ? " photo" : ""}" `
+  + `role="img" aria-label="${esc(c.t.brand)}">${c.art ? "" : ART}`
+  + `</div></div></section>`;
 
 const heroCentre = (c: MarketingBlockCtx): string =>
   `<section class="mt-hero centre" id="top"><div class="mt-wrap">`
-  + `${heroText(c)}</div></section>`;
+  + `${heroText(c)}${c.art ? `<div class="mt-banner" role="img" `
+    + `aria-label="${esc(c.t.brand)}"></div>` : ""}</div></section>`;
 
 const heroStats = (c: MarketingBlockCtx): string =>
   `<section class="mt-hero centre" id="top"><div class="mt-wrap">`

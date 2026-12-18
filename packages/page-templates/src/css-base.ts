@@ -70,6 +70,10 @@ var(--ink)),color-mix(in srgb,var(--accent) 45%,var(--ink)));
 color:var(--on-accent);position:relative;
 overflow:hidden;border:1px solid color-mix(in srgb,var(--ink) 12%,
 transparent)}
+.mt-art.photo{background:var(--art) center/cover}
+.mt-banner{aspect-ratio:21/9;border-radius:calc(var(--r)*1.6);
+background:var(--art) center/cover;width:100%;margin-top:calc(40px*var(--d));
+border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .mt-art svg{position:absolute;inset:0;width:100%;height:100%}
 .mt-art .mt-pat{animation:mt-drift calc(40s/max(var(--m),.01)) linear
 infinite}

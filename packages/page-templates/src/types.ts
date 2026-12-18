@@ -41,6 +41,8 @@ export interface MarketingCopy {
 
 export interface MarketingBlockCtx {
   h: import("./copy-heads").MarketingHeads;
+  /** True when the template wears a picture (CSS variable --art). */
+  art: boolean;
   s: MarketingTemplateSettings;
   t: MarketingCopy;
   lang: MarketingLang;
@@ -69,4 +71,7 @@ export interface MarketingTemplateDef {
   shape: "page" | "screen";
 }
 
-export interface MarketingTemplateFile { path: string; text: string }
+/** One file of a download: text, or bytes for a picture. */
+export interface MarketingTemplateFile {
+  path: string; text: string; bytes?: Uint8Array;
+}

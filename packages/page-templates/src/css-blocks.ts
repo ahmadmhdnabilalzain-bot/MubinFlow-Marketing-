@@ -22,10 +22,25 @@ grid-auto-rows:minmax(150px,auto)}
 gap:10px}
 .mt-tick li::before{content:"\\2713";color:var(--accent-text);
 font-weight:800;margin-inline-end:10px}
+.mt-bento .mt-card.pic{background:linear-gradient(0deg,rgba(0,0,0,.62),
+transparent 60%),var(--art) center/cover;color:#fff;display:flex;
+flex-direction:column;justify-content:end}
+.mt-bento .mt-card.pic p,.mt-bento .mt-card.pic .mt-i{color:#fff}
 .mt-q{font-size:1.15rem;line-height:1.55}
 .mt-who{margin-top:14px;font-size:.92rem}
-.mt-wall{columns:3;column-gap:var(--g)}
-.mt-wall .mt-card{break-inside:avoid;margin-bottom:var(--g)}
+.mt-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.mt-quote{display:grid;gap:14px;align-content:start;position:relative}
+.mt-quote.big{grid-column:span 2;background:var(--ink);color:var(--paper)}
+.mt-quote.big .mt-muted{color:color-mix(in srgb,var(--paper) 70%,var(--ink))}
+.mt-quote.big .mt-q{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.4}
+.mt-quote.big .mt-stars,.mt-quote.big .mt-mark{color:var(--paper)}
+.mt-mark{font:700 4rem/0.6 Georgia,serif;color:var(--accent-text);
+height:28px}
+.mt-stars{letter-spacing:.15em;color:var(--accent-text);font-size:.95rem}
+.mt-av{display:inline-grid;place-items:center;width:40px;height:40px;
+border-radius:50%;background:var(--accent);color:var(--on-accent);
+font-weight:700;margin-inline-end:12px}
+.mt-quote .mt-who{display:flex;align-items:center;margin-top:6px}
 .mt-price{display:flex;flex-direction:column;gap:14px}
 .mt-price strong{font-size:2rem;line-height:1}
 .mt-price ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -73,7 +88,8 @@ justify-content:space-between;align-items:center}
 .mt-bento{grid-template-columns:1fr 1fr}
 .mt-bento .mt-card:nth-child(n){grid-column:auto;grid-row:auto}
 .mt-bento .mt-card:nth-child(1){grid-column:span 2}
-.mt-wall{columns:1}
+.mt-wall{grid-template-columns:1fr}
+.mt-quote.big{grid-column:auto}
 .mt-foot .mt-wrap{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.mt-bento{grid-template-columns:1fr}
 .mt-bento .mt-card:nth-child(1){grid-column:auto}}
