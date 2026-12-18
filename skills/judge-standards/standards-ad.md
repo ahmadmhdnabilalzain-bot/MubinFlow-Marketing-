@@ -140,21 +140,14 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a ad. Their notes: [reference
+7 references are judged beside a ad. Their notes: [reference
 notes](reference-notes.md). Every one is studied, never a favourite few.
 
 - feedbird
-- mixbloom
-- lyfemarketing
-- 99dollarsocial
-- superside
 - vaynermedia
 - wearesocial
 - jellyfish
-- monks
-- whalar
 - viralnation
 - ignitesocialmedia
-- ogilvy
 - edelman
 

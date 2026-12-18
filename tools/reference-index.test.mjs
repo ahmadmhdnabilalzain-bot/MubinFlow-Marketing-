@@ -32,9 +32,15 @@ const copy = () => structuredClone(raw);
 test('every evidence entry has known sectors', () => {
   assert.equal(SECTORS.length, 22);
   assert.deepEqual(sectorProblems(raw), []);
-  for (const e of raw.entries) {
+  for (const e of raw.entries.filter((x) => !x.retired)) {
     assert.ok(e.sectors.length > 0, e.id);
     assert.ok(!e.sectors.includes('general'), e.id);
+  }
+  const gone = raw.entries.filter((x) => x.retired);
+  assert.equal(gone.length, 7);
+  for (const e of gone) {
+    assert.equal(e.retired, 'no sector');
+    assert.equal(e.sectors, undefined, e.id);
   }
 });
 
@@ -42,6 +48,17 @@ test('every reference of the floor list has an entry to carry one', () => {
   for (const k of KINDS) {
     for (const id of idsOfKind(k)) assert.ok(byId.has(id), `${k} ${id}`);
   }
+});
+
+test('a retired entry is skipped by every lookup', () => {
+  const id = raw.entries.find((x) => x.retired).id;
+  assert.ok(!referencesFor({ kind: 'post' }, raw).ids.includes(id));
+  assert.ok(!referencesFor({ kind: 'post', sector: 'health' }, raw).ids
+    .includes(id));
+  const r = copy();
+  delete r.entries.find((x) => x.id === id).retired;
+  assert.match(sectorProblems(r)[0], new RegExp(`${id}: no sectors`));
+  assert.ok(referencesOf('post', undefined, raw).length > 0);
 });
 
 test('fault: a missing sector fails', () => {

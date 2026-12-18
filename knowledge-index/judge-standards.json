@@ -43,24 +43,25 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"8c42f17f65",
+   "hash":"e9102536a7",
    "tags":[
-   "arabic","page","forms","filed","https","colour","copy","icons"
+   "arabic","page","forms","filed","https","pictures","templates","type"
   ],"sections":[
    [1,1,"Reference notes"],
    [8,2,"consultancy"],
-   [100,2,"consumer"],
-   [138,2,"events"],
-   [157,2,"food-drink"],
-   [178,2,"hardware"],
-   [198,2,"health"],
-   [219,2,"law"],
-   [235,2,"property"],
-   [252,2,"software"]
+   [41,2,"consumer"],
+   [87,2,"events"],
+   [106,2,"finance"],
+   [114,2,"food-drink"],
+   [144,2,"hardware"],
+   [164,2,"health"],
+   [193,2,"law"],
+   [209,2,"property"],
+   [226,2,"software"]
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"3546a0903d",
+   "hash":"a237f6e9f6",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
@@ -144,7 +145,7 @@
   ]},
   {"file":
    "standards-post.md",
-   "hash":"2ef17c02d5",
+   "hash":"b0717fcfd6",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
@@ -163,7 +164,7 @@
   ]},
   {"file":
    "standards-story.md",
-   "hash":"15cdd49cd2",
+   "hash":"8e1e65662e",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
