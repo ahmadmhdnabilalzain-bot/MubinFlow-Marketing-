@@ -7488,3 +7488,12 @@ The owner's words are in
   Decision: no second-client test run now; the mubinflow.ae order
   runs to the owner seeing the finished site first. Faults it finds
   are fixed in the shared code for every client (4px, 4py) as it goes.
+- **4qa** (2026-12-18) Owner, asked how to name the live products:
+  "Mention live", then chose "Keep names, mark Live". Rule: the live
+  products keep the names in the signed brief ("MubinFlow for
+  Insurance Brokers", "MubinFlow Marketing"); the six coming-soon
+  products keep the "MubinFlow - X" names (4ir). Every product whose
+  status in the order is live shows a visible "Live" mark, as
+  coming-soon products show "Coming soon" (4is); a product not live
+  never shows it. Status follows the order's record (signed brief
+  plus amendments, 4py): the signed brief has Marketing not live yet.

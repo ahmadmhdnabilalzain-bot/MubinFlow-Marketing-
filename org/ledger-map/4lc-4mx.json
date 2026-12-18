@@ -1149,5 +1149,12 @@
   "grade": "n/a",
   "evidence": [],
   "why": "order of work, no check to enforce"
+ },
+ {
+  "id": "4qa",
+  "class": "rule",
+  "grade": "missing",
+  "evidence": [],
+  "why": "not built yet (debt 4qa)"
  }
 ]
