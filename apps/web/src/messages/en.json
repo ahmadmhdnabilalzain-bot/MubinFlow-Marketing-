@@ -204,7 +204,15 @@
       "nextUp": "Next for your approval",
       "open": "Open",
       "ofSix": "of 6 steps",
-      "clear": "Everything is on track. Nothing needs you right now."
+      "clear": "Everything is on track. Nothing needs you right now.",
+      "pieceLead": "Look at it, then say yes or ask for a change.",
+      "figuresLead": "How your targets are going, day by day.",
+      "latest": "Latest",
+      "planLead": "What is in your plan, and what it costs.",
+      "setupLead": "Six short steps. Leave any step and come back.",
+      "ordersLead": "Each order, each invoice, and what is paid.",
+      "path": "Your path: {low} to {high}",
+      "all": "Everywhere in your app"
     },
     "setup": {
       "title": "Set-up",

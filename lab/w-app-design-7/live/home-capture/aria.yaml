@@ -1,0 +1,92 @@
+- banner:
+  - link "MubinFlow - Marketing":
+    - /url: /client
+  - button "Change language"
+  - complementary "Help":
+    - group
+  - button "Sign out"
+- main:
+  - paragraph: Welcome, Noor
+  - heading "Your work" [level=1]
+  - link "3 What waits for me":
+    - /url: /client/waiting
+  - link "Review now":
+    - /url: /client/waiting
+  - link "14 Questions for me":
+    - /url: /client/questions
+  - link "Next for your approval":
+    - /url: /client/waiting
+    - text: Next for your approval Instagram 10 Dec 2026, 10:00 Our blue cup is back on the counter, filled at seven.
+  - heading "Next for your approval" [level=2]
+  - paragraph: Look at it, then say yes or ask for a change.
+  - link "Review now":
+    - /url: /client/waiting
+  - link "My figures How your targets are going, day by day.":
+    - /url: /client/figures
+    - heading "My figures" [level=2]
+    - text: How your targets are going, day by day.
+  - list:
+    - listitem:
+      - text: Reach Ahead
+      - paragraph: "Your path: 4,290 to 5,160"
+      - paragraph: 5,490 Latest
+      - img "Reach"
+    - listitem:
+      - text: Profile visits Behind
+      - paragraph: "Your path: 517 to 633"
+      - paragraph: 444 Latest
+      - img "Profile visits"
+  - heading "My plan and prices" [level=2]
+  - paragraph: What is in your plan, and what it costs.
+  - link "My plan and prices":
+    - /url: /client/plan
+  - link "Set-up steps done":
+    - /url: /client/setup
+    - text: 2 / 6
+  - heading "Set-up steps done" [level=2]
+  - paragraph: Six short steps. Leave any step and come back.
+  - list:
+    - listitem: Business
+    - listitem: Papers
+    - listitem: Platforms
+    - listitem: Content
+    - listitem: Your sums
+    - listitem: Replies and silence
+  - link "Orders and invoices Each order, each invoice, and what is paid.":
+    - /url: /client/orders
+    - heading "Orders and invoices" [level=2]
+    - paragraph: Each order, each invoice, and what is paid.
+  - heading "Everywhere in your app" [level=2]
+  - list:
+    - listitem:
+      - link "What waits for me 3":
+        - /url: /client/waiting
+    - listitem:
+      - link "Questions for me 14":
+        - /url: /client/questions
+    - listitem:
+      - link "My figures":
+        - /url: /client/figures
+    - listitem:
+      - link "Set-up steps done 2/6":
+        - /url: /client/setup
+    - listitem:
+      - link "My plan and prices":
+        - /url: /client/plan
+    - listitem:
+      - link "Orders and invoices":
+        - /url: /client/orders
+  - navigation "Your places":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /client
+      - listitem:
+        - link "Waiting":
+          - /url: /client/waiting
+      - listitem:
+        - link "Figures":
+          - /url: /client/figures
+      - listitem:
+        - link "Set-up":
+          - /url: /client/setup

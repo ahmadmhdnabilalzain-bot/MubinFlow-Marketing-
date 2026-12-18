@@ -1,0 +1,73 @@
+{
+  "shopfront.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "The front of a small neighbourhood bakery at dawn: a glass display",
+      "case of croissants and pastries, warm light, a blue ceramic coffee",
+      "cup on the counter."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  },
+  "racks.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "Long wooden cooling racks in a bakery kitchen holding rows of",
+      "fresh sourdough loaves and baguettes, light steam, warm morning",
+      "light."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  },
+  "boxes.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "Three kraft bakery boxes in three sizes, small, medium and large,",
+      "in a row on a marble counter, each tied with twine, pastries just",
+      "visible."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  },
+  "bowls.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "Overhead flat lay of six small bowls on a wooden table holding",
+      "flour, dates, cardamom, pistachios, eggs and butter, baker's mise",
+      "en place."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  },
+  "parcel.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "One kraft bakery box tied with twine and a blank paper tag, ready",
+      "for pick-up on a bakery counter, a croissant beside it."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  },
+  "counter.jpg": {
+    "business": "Kestrel Bakery",
+    "subject": [
+      "A close view of a wooden bakery counter with a small brass bell, a",
+      "ceramic jar of wooden spoons and a stack of kraft paper bags,",
+      "morning window light."
+    ],
+    "brief": [
+      "A neighbourhood bakery in Dubai: sourdough, croissants, date and",
+      "cardamom pastries, celebration cakes, orders for pick-up."
+    ]
+  }
+}
