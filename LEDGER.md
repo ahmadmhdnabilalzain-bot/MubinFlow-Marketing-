@@ -7505,3 +7505,6 @@ The owner's words are in
 - **4qc** (2026-12-18) Owner: "Yea contact page is better". The
   mubinflow.ae contact form sits on the Contact page only, not on
   the home page, as the signed brief already has it.
+- **4qd** (2026-12-18) Owner: "Yea of course", to the lead's plan to
+  run the mubinflow.ae concept step again after the am-25 fix (one
+  run, stop at the owner's pick).
