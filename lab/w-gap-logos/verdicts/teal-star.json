@@ -1,0 +1,154 @@
+{
+ "row": "teal-star",
+ "logo": "north-star",
+ "rounds": [
+  {
+   "logo": "north-star",
+   "row": "teal-star",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/teal-star"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1941644,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted geometric sans in deep green sits comfortably",
+     "beside a teal four-point star, with balanced spacing and proportion.",
+     "The mark is crisp but is the stock 'AI sparkle', and the tiny accent",
+     "star will vanish at favicon size."
+    ],
+    "rival": [
+     "The heavy black lettering is confident and tightly set, but the large",
+     "teal-to-mint concave diamond crowds the name and is pushed too close",
+     "to it. The mark is a soft gradient with fuzzy edges that will muddy",
+     "when small, and it is a common placeholder shape."
+    ],
+    "verdict": [
+     "A is better: it is quieter but more resolved, with cleaner edges, a",
+     "more harmonious palette and better proportion between mark and name,",
+     "while B's oversized gradient mark crowds its strong wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:11:20.548Z"
+  },
+  {
+   "logo": "north-star",
+   "row": "teal-star",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/teal-star"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19739640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-balanced lockup: the teal gradient star and deep",
+     "green wordmark go together well, and the mark and name are in good",
+     "proportion with good spacing. But the four-point sparkle with a",
+     "smaller sparkle beside it is the stock 'AI' symbol, and the small star",
+     "will disappear at icon size."
+    ],
+    "rival": [
+     "The bold geometric wordmark is solid and tightly set, but the lone",
+     "grey 'L' looks like an accident, not a decision. The folded, layered",
+     "star has more character than a flat sparkle, but its pale inner facets",
+     "and the clash of mint, grey and black weaken it, and the faint layers",
+     "will blur at small sizes."
+    ],
+    "verdict": [
+     "B is the more polished and coherent lockup, but it is generic. A has",
+     "the more distinctive mark, but its unresolved grey 'L' and uneven",
+     "colours undo it, so B edges ahead on craft and A on originality."
+    ]
+   },
+   "at": "2026-12-18T01:15:52.506Z"
+  }
+ ],
+ "latest": "lose"
+}

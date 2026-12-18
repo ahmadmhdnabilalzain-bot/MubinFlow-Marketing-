@@ -1,0 +1,152 @@
+{
+ "row": "red-bloom",
+ "logo": "tulip-disc",
+ "rounds": [
+  {
+   "logo": "tulip-disc",
+   "row": "red-bloom",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bloom"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1547342,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A well-weighted serif wordmark sits in a calm horizontal lockup, with",
+     "good space around it and a mark sized well against the name. The red,",
+     "blush and deep-brown palette works together, but a tulip in a circle",
+     "is a common idea and the thin stem may break up at small sizes."
+    ],
+    "rival": [
+     "The red disc with sweeping white strokes has more character than a",
+     "stock icon, but its fine lines will fill in when small. The heavy,",
+     "tightly set grotesque wordmark crowds the bottom of the mark, and the",
+     "stacked lockup feels top-heavy, with little room between the mark and",
+     "the name."
+    ],
+    "verdict": [
+     "A is the better logo because its type, spacing and proportions are",
+     "more refined and balanced, even though B's mark is slightly more",
+     "distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:10:13.182Z"
+  },
+  {
+   "logo": "tulip-disc",
+   "row": "red-bloom",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bloom"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19286779999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The serif wordmark is well spaced, its weight balances the mark, and",
+     "the horizontal lockup has generous space around it. The tulip in a red",
+     "disc is neat but generic: its soft gradient and thin stem will weaken",
+     "at small sizes."
+    ],
+    "rival": [
+     "The bold red disc with its fanned white stripes is striking and reads",
+     "well from a distance. However, the heavy grotesque wordmark sits very",
+     "close under an oversized mark, so the stack feels crowded, and the",
+     "thin white slivers near the edges could fill in at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its type, spacing and lockup are more refined",
+     "and balanced, although B's mark is a little bolder and less expected."
+    ]
+   },
+   "at": "2026-12-18T01:14:55.714Z"
+  }
+ ],
+ "latest": "lose"
+}

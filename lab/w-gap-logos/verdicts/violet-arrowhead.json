@@ -1,0 +1,155 @@
+{
+ "row": "violet-arrowhead",
+ "logo": "arrow-down",
+ "rounds": [
+  {
+   "logo": "arrow-down",
+   "row": "violet-arrowhead",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-arrowhead"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1929924,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The semibold grotesk wordmark is clean and sits on the mark's centre",
+     "line, and the purple with dark navy is calm and clear. The rounded",
+     "inverted triangle is crisp and will read well at small sizes, but it",
+     "is a stock shape and makes the mark generic, and the gap to the name",
+     "is a little wide."
+    ],
+    "rival": [
+     "The geometric wordmark is set confidently with tight spacing, and the",
+     "concave triangle with a purple gradient has more character than a flat",
+     "shape. The mark is small next to the heavy name and crowds the L, and",
+     "the gradient and thin lower stem may blur at small sizes."
+    ],
+    "verdict": [
+     "B is slightly better because its mark has more shape and a little more",
+     "distinction, though A is the tidier and safer lockup; neither goes far",
+     "beyond what is common."
+    ]
+   },
+   "at": "2026-12-18T01:11:20.750Z"
+  },
+  {
+   "logo": "arrow-down",
+   "row": "violet-arrowhead",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-arrowhead"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1550308,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, evenly spaced sans weighs about the same as the mark, and",
+     "the mark sits at a good proportion with plenty of clear space. The",
+     "rounded purple gradient triangle is clean and reads well at small",
+     "sizes, but it is a very common shape and does little to set the brand",
+     "apart."
+    ],
+    "rival": [
+     "The inverted triangle with concave sides and a purple-to-lilac fade",
+     "has more character than a plain shape. But the large, tightly tracked",
+     "wordmark crowds the mark: it sits almost against the L and looks small",
+     "next to the name. The gradient also turns thin and pale at the bottom",
+     "point, so the mark may not read well small."
+    ],
+    "verdict": [
+     "A is the better logo because its proportion, spacing and finish are",
+     "more balanced and controlled, while B has the more distinctive mark",
+     "but is let down by a cramped, top-heavy lockup."
+    ]
+   },
+   "at": "2026-12-18T01:15:51.247Z"
+  }
+ ],
+ "latest": "lose"
+}

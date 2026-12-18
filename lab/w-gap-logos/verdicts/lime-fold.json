@@ -1,0 +1,164 @@
+{
+ "row": "lime-fold",
+ "logo": "fold-corner",
+ "rounds": [
+  {
+   "logo": "fold-corner",
+   "row": "lime-fold",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-fold"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1986302,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Lime with a near-black green is a fresh pairing that holds together.",
+     "The rounded square with a quarter-circle bite has clean edges and",
+     "reads well small. The Poppins-style lettering is generic, though, the",
+     "gap between mark and name is too wide, and the mark is a very common",
+     "template shape."
+    ],
+    "rival": [
+     "The heavy grotesk wordmark is tight and confident, and the mark's",
+     "height sits well against it. The bevelled lime cube with its star",
+     "cutout is more involved than B's, but the faceted shading will muddy",
+     "at small sizes, and the mark crowds the 'L'."
+    ],
+    "verdict": [
+     "A edges ahead: its wordmark is stronger and its mark has more",
+     "character, while B is cleaner and reads better small but is more",
+     "generic and looser in composition."
+    ]
+   },
+   "at": "2026-12-18T01:09:04.783Z"
+  },
+  {
+   "logo": "fold-corner",
+   "row": "lime-fold",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-fold"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1543742,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded geometric sans is clean and evenly spaced, and its dark",
+     "green-black matches the lime mark. The mark is a gradient rounded",
+     "square with a quarter-circle bite. It is neat and reads at small",
+     "sizes, but the shape is very generic and the gradient adds little."
+    ],
+    "rival": [
+     "The wordmark is a confident heavy grotesk, but it is set tight and",
+     "outweighs the smaller mark, so the lockup tips towards the name. The",
+     "square with a four-point star cut out, in two lime tones, is a little",
+     "more distinctive than A's mark but still a stock sparkle device, and",
+     "the lime against pure black feels less integrated."
+    ],
+    "verdict": [
+     "A is marginally better because its palette is more cohesive and the",
+     "mark and name are better balanced, though neither goes beyond",
+     "template-level originality."
+    ]
+   },
+   "at": "2026-12-18T01:13:58.461Z"
+  }
+ ],
+ "latest": "lose"
+}

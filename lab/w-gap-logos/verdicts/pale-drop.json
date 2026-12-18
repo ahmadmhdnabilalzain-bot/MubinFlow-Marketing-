@@ -1,0 +1,157 @@
+{
+ "row": "pale-drop",
+ "logo": "drop-arcs",
+ "rounds": [
+  {
+   "logo": "drop-arcs",
+   "row": "pale-drop",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pale-drop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18676779999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-tracked geometric sans in navy sits in a centred, airy",
+     "lockup that holds together. The pale blue outline drop is neat but",
+     "thin and generic, and its hairline stroke and small underline bar will",
+     "fade at small sizes and on the light grey."
+    ],
+    "rival": [
+     "The wide grotesque wordmark is confident, but the gradient on the 'L'",
+     "clashes with the flat letters that follow it. The hollow ring with",
+     "blue gradient segments is a stock placeholder shape that blurs and",
+     "loses its form when small, and the mark is crowded against the name."
+    ],
+    "verdict": [
+     "A is the better logo: its lettering, spacing and centred lockup are",
+     "more controlled, and its mark is simpler and clearer, though neither",
+     "mark is original."
+    ]
+   },
+   "at": "2026-12-18T01:11:00.394Z"
+  },
+  {
+   "logo": "drop-arcs",
+   "row": "pale-drop",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pale-drop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19051640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The stacked lockup is tidy and balanced, with tracked capitals in a",
+     "strong navy. The hairline outline drop and its floating base bar look",
+     "generic, and the thin gradient stroke will thin out or vanish at",
+     "favicon size."
+    ],
+    "rival": [
+     "The wide geometric wordmark is set well, with even weight and spacing.",
+     "The soft blue gradient ring has a pleasant translucent finish, but its",
+     "gradient and thin opening will blur at small sizes, and the large mark",
+     "slightly overpowers the name."
+    ],
+    "verdict": [
+     "A is slightly stronger: its mark has more presence and character,",
+     "while B's stacked layout is neater but its thin, stock drop icon is",
+     "weaker and harder to own."
+    ]
+   },
+   "at": "2026-12-18T01:15:38.431Z"
+  }
+ ],
+ "latest": "lose"
+}

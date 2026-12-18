@@ -1,0 +1,179 @@
+{
+ "row": "red-ribbon-tile",
+ "logo": "ribbon-tile",
+ "rounds": [
+  {
+   "logo": "ribbon-tile",
+   "row": "red-ribbon-tile",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-ribbon-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1926278,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean, heavy geometric sans that balances the weight of the red tile,",
+     "and the two-line lockup sits evenly at a sensible size beside the",
+     "mark. The flowing-ribbon-in-a-rounded-square is well finished and",
+     "holds up small, but the motif is very familiar."
+    ],
+    "rival": [
+     "The tall condensed grotesque has presence and good rhythm, but the",
+     "name overwhelms the mark and the gap to the mark is tight. The",
+     "hard-edged red block with carved white curves reads as an abstract",
+     "letterform and is more distinctive. The flat pure red is stark, and",
+     "the cookie notice covers part of the mark, so the curve finish is hard",
+     "to judge fully."
+    ],
+    "verdict": [
+     "A is the more resolved, balanced and legible lockup, so it is the",
+     "safer logo; B takes the more ownable idea but loses balance between",
+     "mark and name."
+    ]
+   },
+   "at": "2026-12-18T01:11:09.760Z"
+  },
+  {
+   "logo": "ribbon-tile",
+   "row": "red-ribbon-tile",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-ribbon-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1923844,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy sans is solid and evenly spaced, but the name sits a little",
+     "small against the mark. The rounded square with a gradient and white",
+     "swooshes looks like a stock app icon, and the gradient will band and",
+     "blur when printed small or in one colour."
+    ],
+    "rival": [
+     "The tall condensed grotesque is tightly set, and its two lines match",
+     "the height of the mark, so the lockup holds together. The flat red",
+     "block with white arc cut-outs is clean and abstract and should still",
+     "read at small sizes, though the bracket idea is only moderately fresh."
+    ],
+    "verdict": [
+     "A is the stronger logo: its flat, high-contrast mark and condensed",
+     "lettering feel more deliberate and distinctive, while B relies on a",
+     "generic gradient-and-wave icon."
+    ]
+   },
+   "at": "2026-12-18T01:15:41.867Z"
+  }
+ ],
+ "latest": "lose"
+}

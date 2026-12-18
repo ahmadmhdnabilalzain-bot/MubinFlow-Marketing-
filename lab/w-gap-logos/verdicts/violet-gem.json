@@ -1,0 +1,167 @@
+{
+ "row": "violet-gem",
+ "logo": "gem-notch",
+ "rounds": [
+  {
+   "logo": "gem-notch",
+   "row": "violet-gem",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-gem"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1868244,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean geometric sans wordmark sits well beside a balanced purple",
+     "hexagon, with good spacing and a mark-to-name ratio that holds up. The",
+     "hexagon-plus-triangle mark is tidy and reads small, but it is a very",
+     "common stock shape."
+    ],
+    "rival": [
+     "The bold, tightly tracked wordmark carries weight, but the gap is",
+     "tight, the mark sits too close and feels slightly heavy against the",
+     "name, and the purple gradient is generic. The four-part rounded mark",
+     "with its negative-space star is a little more distinctive, but its",
+     "soft edges and gradient will lose definition at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: it is cleaner, better spaced and more balanced",
+     "as a lockup, though B's mark has a touch more originality."
+    ]
+   },
+   "at": "2026-12-18T01:11:20.318Z"
+  },
+  {
+   "logo": "gem-notch",
+   "row": "violet-gem",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-gem"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1919844,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean geometric sans (Poppins-like) in dark navy, sitting neatly",
+     "beside the mark. The mark is a gradient hexagon with a white triangle,",
+     "a template-level form that has neat edges and reads small but says",
+     "nothing ownable."
+    ],
+    "rival": [
+     "A tight, heavy grotesk wordmark with confident spacing. It balances",
+     "well against a two-piece purple mark whose cut-outs form a four-point",
+     "star in the negative space, a small idea that still reads at small",
+     "sizes. The purple gradient with black is pleasant but safe."
+    ],
+    "verdict": [
+     "A is better: its mark uses negative space as a real idea and its",
+     "wordmark has more character, while B is tidy but a stock hexagon and",
+     "triangle with a default geometric font."
+    ]
+   },
+   "at": "2026-12-18T01:15:51.549Z"
+  }
+ ],
+ "latest": "lose"
+}

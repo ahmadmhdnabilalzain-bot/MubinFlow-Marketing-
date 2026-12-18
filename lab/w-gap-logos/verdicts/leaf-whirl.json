@@ -1,0 +1,157 @@
+{
+ "row": "leaf-whirl",
+ "logo": "leaf-turn",
+ "rounds": [
+  {
+   "logo": "leaf-turn",
+   "row": "leaf-whirl",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/leaf-whirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1920764,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans in deep green sits well under a flat",
+     "four-leaf mark, and the two greens work together. The thin leaf veins",
+     "will disappear at small sizes, and a leaf cross is a common idea."
+    ],
+    "rival": [
+     "The rotating petal swirl is made with fair care and reads well small.",
+     "But it is the stock swirl seen on many template logos, its heavy lime",
+     "green clashes with a light, wide wordmark, and the mark crowds the",
+     "name above it."
+    ],
+    "verdict": [
+     "A is the better logo: the mark and the name have a similar weight, the",
+     "palette is calmer and the spacing is cleaner, while B uses a more",
+     "generic swirl and its mark and name are out of balance."
+    ]
+   },
+   "at": "2026-12-18T01:09:53.861Z"
+  },
+  {
+   "logo": "leaf-turn",
+   "row": "leaf-whirl",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/leaf-whirl"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1869364,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is set cleanly and matches the mark's weight,",
+     "and the stacked lockup is centred with good space around it. The",
+     "four-leaf pinwheel is neat, but its thin vein lines will fill in at",
+     "small sizes, and the leaf idea plus a two-green palette is very",
+     "common."
+    ],
+    "rival": [
+     "The seven-blade swirl is drawn with confident curves and clean edges",
+     "and reads well small, though a swirl of this kind is a familiar stock",
+     "form. The light wordmark is too thin for the large, dense mark and",
+     "sits very close beneath it, so the lockup feels top-heavy."
+    ],
+    "verdict": [
+     "The two are close: B has the stronger and more scalable mark, but A",
+     "wins as a whole lockup because its wordmark and mark carry equal",
+     "weight and sit in better balance."
+    ]
+   },
+   "at": "2026-12-18T01:14:40.805Z"
+  }
+ ],
+ "latest": "lose"
+}

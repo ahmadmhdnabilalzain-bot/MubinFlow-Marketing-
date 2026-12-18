@@ -1,0 +1,148 @@
+{
+ "row": "orange-loop",
+ "logo": "orange-loop",
+ "rounds": [
+  {
+   "logo": "orange-loop",
+   "row": "orange-loop",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-loop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1556542,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A solid geometric bold sans in dark brown works with the warm orange",
+     "spiral. The weights match well, though the gap between mark and name",
+     "is a little wide. The loop mark is cleanly filled and still reads at",
+     "small sizes, but it is a familiar swirl, much like a stock",
+     "placeholder."
+    ],
+    "rival": [
+     "The name is set in a neutral grotesk with a grey-to-black fade. The",
+     "mark sits so close that it nearly runs into the 'L', which crowds the",
+     "lockup and makes it read as unresolved. The thin orange outline mark",
+     "uses a soft gradient and loses definition when small, and the",
+     "gradients add mood without a clear purpose."
+    ],
+    "verdict": [
+     "A is better: its solid mark and name are clearly balanced and spaced",
+     "and will hold up at small sizes, while B's mark crowds the name and",
+     "its thin gradient outline is weaker."
+    ]
+   },
+   "at": "2026-12-18T01:10:07.905Z"
+  },
+  {
+   "logo": "orange-loop",
+   "row": "orange-loop",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-loop"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18657579999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark in near-black brown has good weight and",
+     "balance with the mark, and warm orange against dark brown makes a",
+     "confident pairing. The brush-swirl mark is lively but common, and its",
+     "tapered stroke ends may fill in at small sizes."
+    ],
+    "rival": [
+     "Clean geometric sans with comfortable spacing, but the light weight",
+     "looks thin next to the heavy mark and the name is oversized. The",
+     "orange-to-peach gradient stroke is pleasant, though the mark's soft,",
+     "blobby outline reads as generic and loses definition when small."
+    ],
+    "verdict": [
+     "B is the stronger logo: its lettering, weight balance and colour",
+     "pairing are more resolved, but neither mark is original."
+    ]
+   },
+   "at": "2026-12-18T01:14:52.577Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,164 @@
+{
+ "row": "copper-quarters",
+ "logo": "quarter-split",
+ "rounds": [
+  {
+   "logo": "quarter-split",
+   "row": "copper-quarters",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-quarters"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19363020000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy wide sans in near-black is well weighted against the mark,",
+     "and the terracotta and dark brown palette pairs warmly. The four-pane",
+     "squircle has wobbly, uneven corners and uneven gutters, and it is a",
+     "very common window or app-icon motif."
+    ],
+    "rival": [
+     "A clean, tight grotesque in black sits well beside the mark, but the",
+     "name block is slightly heavier and taller than the mark. The ochre",
+     "quarter-segment mark has uneven gaps and loose curve geometry, and it",
+     "reads as a stock window or tile shape."
+    ],
+    "verdict": [
+     "The two are close, and A edges ahead only on originality: its mark is",
+     "slightly more distinctive, while B's lockup is more balanced but its",
+     "mark is more generic and less cleanly drawn."
+    ]
+   },
+   "at": "2026-12-18T01:08:44.041Z"
+  },
+  {
+   "logo": "quarter-split",
+   "row": "copper-quarters",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-quarters"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1803438,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wordmark is a bold, heavy grotesque, stacked and tightly spaced,",
+     "and its weight sits fairly well beside the mark. The terracotta",
+     "gradient is warm but a little muddy. The four-pane rounded square is",
+     "generic, and its corners are uneven and slightly lumpy, so it looks",
+     "less crisp at small sizes."
+    ],
+    "rival": [
+     "The stacked wordmark is condensed, tall and clean, though a little",
+     "heavy beside the mark. The ochre tone is pleasant. The mark of",
+     "quarter-round, leaf-like segments divided by a cross is more",
+     "distinctive and has cleaner geometry, but the right lobe's odd",
+     "extension makes its silhouette slightly awkward."
+    ],
+    "verdict": [
+     "B is slightly better because its mark is more distinctive and more",
+     "cleanly built, while A is a generic window-pane icon with uneven",
+     "edges; both lockups are competent but ordinary."
+    ]
+   },
+   "at": "2026-12-18T01:13:43.778Z"
+  }
+ ],
+ "latest": "lose"
+}

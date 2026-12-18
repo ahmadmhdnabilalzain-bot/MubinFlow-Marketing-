@@ -1,0 +1,152 @@
+{
+ "row": "blue-pinwheel",
+ "logo": "petal-quad",
+ "rounds": [
+  {
+   "logo": "petal-quad",
+   "row": "blue-pinwheel",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-pinwheel"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.16009659999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans in dark navy is spaced evenly. It holds its",
+     "own beside the mark, and there is plenty of room around the lockup.",
+     "The four-petal flower with a blue gradient is clean and easy to read",
+     "small, but it's a very common stock-logo shape."
+    ],
+    "rival": [
+     "The tight black grotesk is confident, but the gap between the mark and",
+     "the 'L' is too small, so the lockup feels cramped. The pinwheel swirl",
+     "uses layered transparent blues with some care, but the overlaps go",
+     "soft at small sizes and the form is a familiar placeholder."
+    ],
+    "verdict": [
+     "A is slightly better because its lockup is better balanced and has",
+     "more space between mark and name, though neither logo goes beyond",
+     "common stock-logo forms."
+    ]
+   },
+   "at": "2026-12-18T01:08:46.708Z"
+  },
+  {
+   "logo": "petal-quad",
+   "row": "blue-pinwheel",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-pinwheel"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1868718,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The four-petal mark is clean and symmetrical with crisp edges and",
+     "reads well small, and the geometric navy wordmark sits in good balance",
+     "with generous space. The petal-cross mark in a blue gradient is a very",
+     "common stock form."
+    ],
+    "rival": [
+     "The swirling three-blade mark has depth, but the soft gradients and",
+     "blurred edges will fade at small sizes. The heavy wordmark carries a",
+     "grey 'L' that looks like a mistake rather than a choice, and the mark",
+     "is large compared with the name."
+    ],
+    "verdict": [
+     "B is better: its lockup is cleaner, better balanced and easier to read",
+     "at small sizes, while A's fuzzy gradient mark and odd grey 'L' weaken",
+     "it, even though A's mark is a little more distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:13:41.941Z"
+  }
+ ],
+ "latest": "lose"
+}

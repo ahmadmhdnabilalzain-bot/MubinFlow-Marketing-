@@ -1,0 +1,142 @@
+{
+ "row": "sprout-tile",
+ "logo": "sprout-ribs",
+ "rounds": [
+  {
+   "logo": "sprout-ribs",
+   "row": "sprout-tile",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/sprout-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1865044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans is clean and its weight matches the solid",
+     "mark. The single green with a dark-green wordmark is tidy but",
+     "expected. The striped organic blob reads clearly, but it is a common",
+     "stock device, and its thin stripes may fill in at small sizes."
+    ],
+    "rival": [
+     "The rounded sans wordmark is fine, but it feels a little heavy and",
+     "wide next to the mark. The mark's square crop, fork-like lines and",
+     "two-tone green are busy. Its white strokes are thin, so it will break",
+     "down when small. It is a generic placeholder with little craft."
+    ],
+    "verdict": [
+     "A is better: its mark is simpler and holds together, and its lockup is",
+     "more balanced, while B's mark is busier and weaker when small."
+    ]
+   },
+   "at": "2026-12-18T01:10:16.943Z"
+  },
+  {
+   "logo": "sprout-ribs",
+   "row": "sprout-tile",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/sprout-tile"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1869478,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark in dark green pairs well with the",
+     "mid-green mark, and the spacing and proportions of the lockup are calm",
+     "and balanced. The striped organic blob is neatly made, but it is a",
+     "very common stock motif and its thin stripes will fill in at small",
+     "sizes."
+    ],
+    "rival": [
+     "The geometric sans wordmark is clean and solid, but the mark is a",
+     "square of two greens with a white trident-like figure whose top",
+     "cut-outs are uneven and look heavy. The pale green lower block weakens",
+     "the mark, and the large square fights the name for attention rather",
+     "than sitting with it."
+    ],
+    "verdict": [
+     "B is the better logo: its lockup is more balanced and its palette more",
+     "coherent, while A's mark is crude and heavy, though neither has an",
+     "idea of its own."
+    ]
+   },
+   "at": "2026-12-18T01:15:01.033Z"
+  }
+ ],
+ "latest": "lose"
+}

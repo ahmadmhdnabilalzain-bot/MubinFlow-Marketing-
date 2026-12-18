@@ -1,0 +1,163 @@
+{
+ "row": "twin-arches",
+ "logo": "arch-twin",
+ "rounds": [
+  {
+   "logo": "arch-twin",
+   "row": "twin-arches",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/twin-arches"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20228680000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The rounded orange 'm', built as two arches on a baseline, is clean",
+     "and should stay clear at small sizes, and the dark brown name pairs",
+     "warmly with the orange. The lettering reads like an unaltered stock",
+     "geometric sans, and the monogram idea is familiar."
+    ],
+    "rival": [
+     "The heavy, tightly spaced geometric wordmark has presence and sits",
+     "well beside the mark. The overlapping orange loops are tidy, but their",
+     "translucent overlap may blur at small sizes, and interlocked rings are",
+     "a very common device."
+    ],
+    "verdict": [
+     "Both are competent but generic, and A is slightly ahead because its",
+     "wordmark has more weight and character, though B's mark should hold up",
+     "better at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:09:33.696Z"
+  },
+  {
+   "logo": "arch-twin",
+   "row": "twin-arches",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/twin-arches"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1946644,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The orange and dark-brown pairing is warm and works well together. The",
+     "mark and name are well balanced with generous space between them, and",
+     "the arch-shaped 'm' with its base bar is simple and should read well",
+     "small. The Poppins-style lettering and the letter-as-arch mark are",
+     "both very common, and the gradient adds nothing."
+    ],
+    "rival": [
+     "The bold geometric wordmark is solid, though the letterspacing is",
+     "tight and slightly uneven. The interlocking orange loops use a",
+     "gradient and see-through overlaps that will blur and lose contrast at",
+     "small sizes, and the looped mark is a stock placeholder idea."
+    ],
+    "verdict": [
+     "B is slightly better: its flat, simple mark will survive small sizes",
+     "and its colours and lockup are better balanced, though neither logo",
+     "goes beyond common placeholder ideas."
+    ]
+   },
+   "at": "2026-12-18T01:14:21.222Z"
+  }
+ ],
+ "latest": "lose"
+}

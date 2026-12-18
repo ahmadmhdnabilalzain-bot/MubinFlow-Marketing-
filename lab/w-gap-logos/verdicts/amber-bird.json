@@ -1,0 +1,175 @@
+{
+ "row": "amber-bird",
+ "logo": "finch",
+ "rounds": [
+  {
+   "logo": "finch",
+   "row": "amber-bird",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/amber-bird"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2004102,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold Didone is well set, but its fine hairlines don't suit the",
+     "flat, polygonal chick. The chick looks like clip art, with a detached",
+     "tail and thin legs that will disappear at small sizes. Yellow plus",
+     "orange is a common choice for a chick and doesn't stand out."
+    ],
+    "rival": [
+     "The heavy soft serif in dark brown has the same rounded weight as the",
+     "mark, and the warm yellows go well with it. The bird is built from a",
+     "few overlapping rounded shapes, has clean edges and should still read",
+     "when small. The mark is a little tall next to the cap height of the",
+     "wordmark."
+    ],
+    "verdict": [
+     "A is better: its mark and wordmark have the same weight and character,",
+     "and the bird is cleaner and more distinctive than B's generic",
+     "geometric chick, which clashes with its high-contrast serif."
+    ]
+   },
+   "at": "2026-12-18T01:08:47.325Z"
+  },
+  {
+   "logo": "finch",
+   "row": "amber-bird",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/amber-bird"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18758779999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean high-contrast Didone wordmark sits in a well-balanced",
+     "horizontal lockup with even spacing. The warm orange bird uses",
+     "overlapping translucent wings that look neat, but the mark is a",
+     "familiar stock-style bird and the fine wing overlaps may blur at small",
+     "sizes."
+    ],
+    "rival": [
+     "The heavy old-style serif wordmark is confident, but it sits tightly",
+     "against the mark. The yellow-on-yellow tints of the mark lose contrast",
+     "on the grey, and the abstract bird built from stacked bars is a more",
+     "unusual idea, though the forms look crude and the light tints would",
+     "fade when small."
+    ],
+    "verdict": [
+     "A is the stronger logo because its lockup is more balanced, its colour",
+     "contrast is clearer and its mark is better finished, even though B's",
+     "mark is slightly more original."
+    ]
+   },
+   "at": "2026-12-18T01:13:43.402Z"
+  }
+ ],
+ "latest": "lose"
+}

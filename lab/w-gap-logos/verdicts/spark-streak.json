@@ -1,0 +1,171 @@
+{
+ "row": "spark-streak",
+ "logo": "flash-cross",
+ "rounds": [
+  {
+   "logo": "flash-cross",
+   "row": "spark-streak",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/spark-streak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2015708,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The name is set in a clean, even geometric sans whose weight sits well",
+     "beside the mark, and the two-blue palette with navy text works",
+     "together. The four-blade X with its centre dot is neat and holds up at",
+     "small sizes, but it is a familiar propeller or sparkle shape and the",
+     "gap between name and mark is slightly wide."
+    ],
+    "rival": [
+     "The tight, heavy grotesk wordmark has confident spacing. The single",
+     "bright blue mark adds energy, but it is raised above the baseline and",
+     "reads as unbalanced, and its thin tapering points will break up at",
+     "small sizes. The shooting-star swoosh is a little less expected than",
+     "A's mark, but it looks less resolved."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is more balanced and its mark is more",
+     "carefully made and works small, even though B's mark tries for more",
+     "character."
+    ]
+   },
+   "at": "2026-12-18T01:09:29.174Z"
+  },
+  {
+   "logo": "flash-cross",
+   "row": "spark-streak",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/spark-streak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19583240000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans in navy is clean and evenly spaced. The",
+     "two-blue crossed-blade star is neatly made, but the gap between name",
+     "and mark is too wide, so the lockup reads as two parts. The thin blade",
+     "tips and the white centre dot will fade at small sizes, and the",
+     "star-and-wordmark pattern is very common."
+    ],
+    "rival": [
+     "The heavy, tightly tracked grotesk gives a confident wordmark, and",
+     "black with one vivid blue is simple and punchy. The angular bolt adds",
+     "movement and sits closer to the name, but it rises above the cap",
+     "height unevenly. Its hairline spikes will break up when small."
+    ],
+    "verdict": [
+     "B is slightly better: its two-colour palette is sharper and its mark",
+     "has more energy and sits more tightly with the name, though both are",
+     "generic placeholder-level logos with fine points that won't hold up",
+     "small."
+    ]
+   },
+   "at": "2026-12-18T01:14:20.307Z"
+  }
+ ],
+ "latest": "lose"
+}

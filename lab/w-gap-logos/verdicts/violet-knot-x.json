@@ -1,0 +1,142 @@
+{
+ "row": "violet-knot-x",
+ "logo": "knot-x",
+ "rounds": [
+  {
+   "logo": "knot-x",
+   "row": "violet-knot-x",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knot-x"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19190439999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean geometric bold sans in a deep near-black violet pairs well with",
+     "the two-tone purple pinwheel; the petals are crisp, the overlap gives",
+     "some depth, and the mark should hold up small. The gap between mark",
+     "and name is a little generous. The four-blade X is a common tech",
+     "shape."
+    ],
+    "rival": [
+     "The heavy condensed caps give it punch, but the letters are crowded",
+     "and the name outweighs the mark. The purple-to-magenta gradient on the",
+     "bone-like X looks soft and blobby, and the gradient will turn muddy at",
+     "small sizes and in one colour."
+    ],
+    "verdict": [
+     "A is better: its mark is cleaner and holds up small, its palette is",
+     "more controlled, and its lockup is more balanced, where B's gradient",
+     "mark and crowded condensed wordmark feel heavier and less refined."
+    ]
+   },
+   "at": "2026-12-18T01:10:27.112Z"
+  },
+  {
+   "logo": "knot-x",
+   "row": "violet-knot-x",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knot-x"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1863878,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The rounded geometric sans has good weight and spacing, and the",
+     "two-tone violet pinwheel pairs well with the near-black name. The",
+     "lockup is balanced with generous space, but the propeller 'X' shape is",
+     "familiar from startup branding."
+    ],
+    "rival": [
+     "The heavy condensed caps have punch, but the purple-to-pink gradient",
+     "mark looks soft and blobby next to the hard black wordmark, and its",
+     "glossy finish will smear at small sizes. The mark is also oversized",
+     "and crowds the name."
+    ],
+    "verdict": [
+     "B is better: its mark, palette and lettering form one coherent,",
+     "cleanly built system, while A's gradient blob fights its blunt",
+     "wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:15:07.381Z"
+  }
+ ],
+ "latest": "win"
+}

@@ -1,0 +1,141 @@
+{
+ "row": "blue-spire",
+ "logo": "spire",
+ "rounds": [
+  {
+   "logo": "spire",
+   "row": "blue-spire",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-spire"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2007702,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and well balanced: the tracked uppercase sans in",
+     "navy sits comfortably under a compact flat mark, and the two blues",
+     "work well together. The trident-like spike and arms read clearly but",
+     "feel familiar, and the needle tip may thin out at small sizes."
+    ],
+    "rival": [
+     "The mark is shaped with some care, but its hairline spike and tapering",
+     "arcs will break up at small sizes. The wide, quirky wordmark is heavy",
+     "and crowds the mark, and the single cyan with black is serviceable but",
+     "generic."
+    ],
+    "verdict": [
+     "B is the better logo because it is more disciplined, works better at",
+     "small sizes and has a more harmonious palette, while A's spindly mark",
+     "and heavy, crowding wordmark make it the weaker system."
+    ]
+   },
+   "at": "2026-12-18T01:08:47.686Z"
+  },
+  {
+   "logo": "spire",
+   "row": "blue-spire",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-spire"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1538022,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold, widely spaced capitals are clean and match the mark's",
+     "weight, and the centred lockup is well proportioned with plenty of",
+     "space around it. The simple two-blue mark reads well small, but the",
+     "subtle gradient adds little, and the trident or psi shape is familiar."
+    ],
+    "rival": [
+     "The wide geometric lettering has character, but the mark's swept wings",
+     "crowd the name, so the lockup feels cramped. The mark's thin spire and",
+     "fine tapers would break up at small sizes, and its sci-fi look is",
+     "common."
+    ],
+    "verdict": [
+     "B is better: a cleaner, more balanced lockup with a simple mark that",
+     "holds up at small sizes, while A's hairline details and crowded",
+     "spacing weaken it even though its lettering is more distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:13:46.726Z"
+  }
+ ],
+ "latest": "win"
+}

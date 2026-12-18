@@ -1,0 +1,153 @@
+{
+ "row": "pink-burst",
+ "logo": "dandelion",
+ "rounds": [
+  {
+   "logo": "dandelion",
+   "row": "pink-burst",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pink-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19506779999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, bold geometric wordmark in deep aubergine with even spacing",
+     "and a well-balanced gap to the mark; the pink dotted sunburst is neat,",
+     "but its many small dots will clog at small sizes and the style is very",
+     "common."
+    ],
+    "rival": [
+     "The light geometric wordmark is legible and spaced evenly, but the",
+     "node-burst mark is crowded against the 'L', so the lockup feels",
+     "cramped and the mark-to-name proportion is uneasy; the pink-on-black",
+     "palette and molecular icon are familiar stock tropes."
+    ],
+    "verdict": [
+     "A is the better logo: its weight, colour and spacing are resolved and",
+     "balanced, while B's mark collides with the name and its pieces never",
+     "settle into a clear lockup."
+    ]
+   },
+   "at": "2026-12-18T01:10:09.372Z"
+  },
+  {
+   "logo": "dandelion",
+   "row": "pink-burst",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pink-burst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1965758,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold rounded geometric wordmark in deep aubergine has good weight,",
+     "even spacing and sits well balanced beside the mark, and the pink",
+     "tones pair warmly with the dark name. The halftone dot burst is tidy,",
+     "but its smallest outer dots will clog or drop out at small sizes, and",
+     "radial dot suns are very common."
+    ],
+    "rival": [
+     "A clean geometric sans in regular weight, though the long name feels",
+     "loosely spaced and slightly overpowers the mark. The two-tone magenta",
+     "molecule or dandelion burst is neatly drawn with thick enough stems to",
+     "hold at small sizes, but it is a familiar stock motif."
+    ],
+    "verdict": [
+     "B is the better logo for its stronger, better-weighted lettering, more",
+     "harmonious palette and more balanced lockup, though neither mark goes",
+     "much beyond a common burst motif."
+    ]
+   },
+   "at": "2026-12-18T01:14:57.420Z"
+  }
+ ],
+ "latest": "lose"
+}

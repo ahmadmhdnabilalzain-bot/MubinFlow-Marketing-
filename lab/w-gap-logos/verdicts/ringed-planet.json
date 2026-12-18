@@ -1,0 +1,157 @@
+{
+ "row": "ringed-planet",
+ "logo": "ringed-planet",
+ "rounds": [
+  {
+   "logo": "ringed-planet",
+   "row": "ringed-planet",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ringed-planet"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20225880000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans is clean and well spaced, and the dark",
+     "aubergine pairs well with the red and pink mark. The ringed-planet",
+     "mark is a stock Saturn shape with a flat outline ring and no",
+     "front-and-back overlap, and the gap between mark and name is a little",
+     "wide."
+    ],
+    "rival": [
+     "The tapered swoosh ring and the orange-to-red gradient give the planet",
+     "more movement and craft. The humanist sans in warm brown is competent",
+     "but plain, and the gradient will lose clarity at small sizes."
+    ],
+    "verdict": [
+     "B is narrowly better because its tapered, gradient ring makes a more",
+     "crafted and dynamic mark than A's stock outlined Saturn, though A is",
+     "cleaner and would read better small."
+    ]
+   },
+   "at": "2026-12-18T01:09:22.440Z"
+  },
+  {
+   "logo": "ringed-planet",
+   "row": "ringed-planet",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/ringed-planet"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19285239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans in deep aubergine is well weighted against the",
+     "mark, and the lockup is balanced, with good space and proportion. The",
+     "crimson sphere and flat pink ring are cleanly built and read well",
+     "small, but a ringed planet is a stock idea."
+    ],
+    "rival": [
+     "The warm brown humanist sans is pleasant, and the orange-to-red",
+     "gradient planet is lively. The tapered swoosh ring is thin and fades",
+     "into the mark, so it will break up at small sizes, and the mark sits",
+     "loosely against the name."
+    ],
+    "verdict": [
+     "B is better: it is the tighter, cleaner lockup, and its mark survives",
+     "small sizes. Both rely on the same common ringed-planet idea, so",
+     "neither scores well on originality."
+    ]
+   },
+   "at": "2026-12-18T01:14:20.321Z"
+  }
+ ],
+ "latest": "lose"
+}

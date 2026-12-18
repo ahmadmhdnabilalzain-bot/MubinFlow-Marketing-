@@ -1,0 +1,158 @@
+{
+ "row": "red-bow",
+ "logo": "bow-frame",
+ "rounds": [
+  {
+   "logo": "bow-frame",
+   "row": "red-bow",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19992680000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The red loop is clean, has even stroke weight and holds up at small",
+     "sizes, and the bold geometric wordmark in near-black matches its",
+     "weight. The lockup is tidy and well spaced, but the infinity knot is",
+     "one of the most common marks there is."
+    ],
+    "rival": [
+     "The overlapping red forms with a translucent pink centre give a bit of",
+     "depth, and the light grotesk wordmark is clean and modern. The mark",
+     "sits higher than the wordmark's baseline and looks heavier than the",
+     "name, so the lockup feels unbalanced, and the overlap tint may blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "The two are close: B is slightly more distinctive because of its",
+     "overlap and colour play, but A has the more balanced and resolved",
+     "lockup, so neither is clearly better than the other."
+    ]
+   },
+   "at": "2026-12-18T01:09:20.745Z"
+  },
+  {
+   "logo": "bow-frame",
+   "row": "red-bow",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-bow"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866078,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy rounded geometric sans in warm near-black pairs well with the",
+     "weight of the red mark, and the mark is well proportioned to the name",
+     "with good space around it. The infinity loop is cleanly made, but its",
+     "gradient will flatten when printed small and the form is very common."
+    ],
+    "rival": [
+     "A clean, light geometric sans with fair spacing; the mark is a bold",
+     "red-to-pink knot with soft curves and a pleasing negative-space bow.",
+     "The mark is drawn large against the name, which unbalances the lockup",
+     "a little, and the flat two-tone overlap reads more loosely at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is the better lockup for its balance and type pairing, though A has",
+     "the more distinctive mark."
+    ]
+   },
+   "at": "2026-12-18T01:14:09.025Z"
+  }
+ ],
+ "latest": "lose"
+}

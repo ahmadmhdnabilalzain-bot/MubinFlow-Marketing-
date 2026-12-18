@@ -1,0 +1,164 @@
+{
+ "row": "blue-waves",
+ "logo": "wave-bands",
+ "rounds": [
+  {
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1576012,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric sans wordmark is clean and well spaced, and the",
+     "three-tone blue wave inside a rounded square is tidy and reads well",
+     "small. But it is a stock app-icon pattern seen everywhere, and the",
+     "lockup is correct rather than considered."
+    ],
+    "rival": [
+     "The stacked, tightly set grotesk name has real weight and matches the",
+     "height of the mark well. The layered wave-banner mark has energy, but",
+     "its two flat blues are ordinary, and the overlapping light layer and",
+     "thin white gaps will fill in and blur at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and its heavy stacked type give it a",
+     "recognisable presence, while B is clean but generic and could belong",
+     "to any brand."
+    ]
+   },
+   "at": "2026-12-18T01:09:43.400Z"
+  },
+  {
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875564,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean, well-crafted app-icon lockup: the bold geometric wordmark is",
+     "well spaced and balanced against a neatly sized rounded square, and",
+     "the blue gradient is harmonious. But the wave-in-a-squircle mark is a",
+     "stock app-icon trope, and its soft gradients will lose definition at",
+     "small sizes."
+    ],
+    "rival": [
+     "The stacked grotesque wordmark is confident and tightly set, and the",
+     "flag-like waving ribbons have more character than a stock icon. But",
+     "the mark is about as tall as the two-line name and crowds it, and the",
+     "thin white gaps and fine ragged edges will fill in at small sizes. The",
+     "pale second blue looks washed out against the saturated primary blue."
+    ],
+    "verdict": [
+     "A is the better logo overall, with tidier craft, balance and",
+     "small-size legibility, though B takes more creative risk and would",
+     "gain most from refining its mark and spacing."
+    ]
+   },
+   "at": "2026-12-18T01:14:31.101Z"
+  }
+ ],
+ "latest": "lose"
+}

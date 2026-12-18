@@ -1,0 +1,153 @@
+{
+ "row": "hex-cube",
+ "logo": "hex-cube",
+ "rounds": [
+  {
+   "logo": "hex-cube",
+   "row": "hex-cube",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/hex-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1915644,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, wide geometric capitals are evenly spaced and match the",
+     "weight of the outlined hexagon, so the lockup feels balanced and sure.",
+     "The isometric cube is cleanly drawn in a tidy two-tone blue, but the",
+     "cube inside a hexagon is a very common tech motif."
+    ],
+    "rival": [
+     "The lowercase geometric sans is friendly and well spaced, but the name",
+     "is large beside the mark, and the lockup feels slightly bottom-heavy.",
+     "The rounded hexagon with a white three-spoke cutout reads well at",
+     "small sizes, but it is a stock placeholder shape with little that the",
+     "brand could own."
+    ],
+    "verdict": [
+     "A is the stronger logo because its mark and lettering share one weight",
+     "and its proportions are better resolved, though neither goes far",
+     "beyond common geometric tech marks."
+    ]
+   },
+   "at": "2026-12-18T01:10:46.089Z"
+  },
+  {
+   "logo": "hex-cube",
+   "row": "hex-cube",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/hex-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1542108,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy uppercase geometric wordmark is evenly spaced and well",
+     "matched to the mark's weight, and the lockup is balanced with good",
+     "clear space. The cube inside a hexagon is a very common tech motif,",
+     "though, and the gradient faces will blur at small sizes."
+    ],
+    "rival": [
+     "The flat white three-way cut-out in a rounded hexagon is clean and",
+     "will read well small. However, the light sky blue looks weak beside",
+     "the near-black wordmark, the large lowercase name overpowers the mark,",
+     "and the idea is stock placeholder work."
+    ],
+    "verdict": [
+     "A is better: its mark and wordmark share one weight and palette, so",
+     "the lockup feels more finished, although neither logo goes beyond",
+     "common tech-logo conventions."
+    ]
+   },
+   "at": "2026-12-18T01:15:28.143Z"
+  }
+ ],
+ "latest": "lose"
+}

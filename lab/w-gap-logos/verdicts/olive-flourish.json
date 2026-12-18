@@ -1,0 +1,149 @@
+{
+ "row": "olive-flourish",
+ "logo": "flourish",
+ "rounds": [
+  {
+   "logo": "flourish",
+   "row": "olive-flourish",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-flourish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18952779999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A confident, well-weighted serif wordmark with a coherent dark-green",
+     "and olive palette. The fern-spiral mark is simple and reads small, but",
+     "its stroke ends look a little rough, it feels generic, and the gap to",
+     "the name is wide enough to loosen the lockup."
+    ],
+    "rival": [
+     "The high-contrast serif name is decent. The pale yellow-olive mark has",
+     "weak contrast on grey and clashes with the deep green text, and its",
+     "ornate, overlapping flourishes look busy and would blur at small",
+     "sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark is simpler and clearer, its colours sit",
+     "together, and its type and mark are better balanced, while B's",
+     "low-contrast, ornate mark weakens both legibility and cohesion."
+    ]
+   },
+   "at": "2026-12-18T01:10:57.923Z"
+  },
+  {
+   "logo": "flourish",
+   "row": "olive-flourish",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-flourish"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1952044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy serif wordmark is well spaced and confident, and the olive",
+     "and near-black palette works together. The monoline fiddlehead mark",
+     "looks hand-drawn and a little loose: its thin underline tail will fade",
+     "at small sizes, the mark is undersized next to the name, and the",
+     "curled-fern idea is common."
+    ],
+    "rival": [
+     "The condensed serif wordmark is elegant and sits well at the mark's",
+     "height. The pale chartreuse flourish has weak contrast on grey and",
+     "clashes with the dark green. Its overlapping hairline strokes are",
+     "fussy, won't hold up small, and read as a generic ornamental swash."
+    ],
+    "verdict": [
+     "A is the better logo: its mark is simpler, its colours work together",
+     "and it holds up better at small sizes, while B's pale, intricate",
+     "flourish loses contrast and clarity even though its lettering is just",
+     "as good."
+    ]
+   },
+   "at": "2026-12-18T01:15:36.526Z"
+  }
+ ],
+ "latest": "lose"
+}

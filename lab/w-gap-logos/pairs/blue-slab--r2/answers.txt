@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.1973244
+```json
+{"A": {"type": 5, "colour": 6, "layout": 7, "imagery": 6, "originality": 4, "reason": "The keyhole mark is clean, holds its shape at small sizes and sits well with the name. But the wide outlined lettering looks dated and loses weight next to the solid mark, and both the blue gradient and the key idea are common choices."}, "B": {"type": 7, "colour": 6, "layout": 7, "imagery": 5, "originality": 5, "reason": "The stacked, extended lettering is crisp, and it matches the mark's height for a tight, modern lockup. The bright blue and black pairing is bold but generic, and the thin, stretched S outline would struggle to read at small sizes."}, "verdict": "B edges ahead because its lettering and lockup are cleaner and more current, although A's mark is the sturdier of the two at small sizes."}
+```

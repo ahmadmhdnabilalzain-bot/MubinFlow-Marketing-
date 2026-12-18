@@ -1,0 +1,152 @@
+{
+ "row": "split-ellipse",
+ "logo": "split-oval",
+ "rounds": [
+  {
+   "logo": "split-oval",
+   "row": "split-ellipse",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/split-ellipse"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19251980000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans is clean and evenly spaced, and its weight",
+     "matches the solid blue oval, so the lockup balances well. But the",
+     "hand-drawn oval with a white wave is a very common template mark, and",
+     "its slightly wobbly edge reads as unfinished rather than intended."
+    ],
+    "rival": [
+     "The mark, two blue shapes split by an S-cut into an oval, is a little",
+     "more distinctive. But its soft gradient and thin tips will blur at",
+     "small sizes, and the light-blue 'L' breaks the wordmark without a",
+     "clear reason, so name and mark feel less settled together."
+    ],
+    "verdict": [
+     "A is the better logo. Neither mark is original, but A's solid mark and",
+     "steady type make a cleaner lockup that holds up at small sizes, while",
+     "B's gradient and two-tone wordmark weaken it."
+    ]
+   },
+   "at": "2026-12-18T01:11:12.537Z"
+  },
+  {
+   "logo": "split-oval",
+   "row": "split-ellipse",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/split-ellipse"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1892524,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark is tightly spaced and well balanced",
+     "against the mark, and the lockup's proportions and space are tidy. The",
+     "blue circle with a white wave is crisp and reads well small, but it is",
+     "one of the most common placeholder marks there is."
+    ],
+    "rival": [
+     "The clean, medium-weight sans wordmark sits well beside a two-blade",
+     "swoosh mark with a soft gradient and a bit of craft. The split oval is",
+     "a familiar tech form, the mark is slightly heavy against the lighter",
+     "name, and its thin tapered tips may break up at small sizes."
+    ],
+    "verdict": [
+     "B is the better-built lockup, with stronger type, balance and",
+     "legibility at small sizes, while A goes slightly further in",
+     "originality; neither rises above a competent stock-style logo."
+    ]
+   },
+   "at": "2026-12-18T01:15:47.171Z"
+  }
+ ],
+ "latest": "lose"
+}

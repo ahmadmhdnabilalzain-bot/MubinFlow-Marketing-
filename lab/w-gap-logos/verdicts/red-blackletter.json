@@ -1,0 +1,152 @@
+{
+ "row": "red-blackletter",
+ "logo": "ornament",
+ "rounds": [
+  {
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1552742,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 7,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The blackletter 'Namesake' is easy to read and well spaced. The red",
+     "mark and near-black lettering go well together, and the lockup is",
+     "balanced with generous space around it. The four diamonds around a",
+     "ring are cleanly drawn and hold up when small, but the device is close",
+     "to a playing-card or heraldic cliché."
+    ],
+    "rival": [
+     "The condensed blackletter in red has real character and a strong",
+     "rhythm. The extreme forms make LOGOIPSUM hard to read, though, and the",
+     "thin spurs and tight counters will close up at small sizes. There is",
+     "no separate mark to balance it: the wordmark carries the whole thing",
+     "alone, which weakens it as a lockup."
+    ],
+    "verdict": [
+     "B is the better logo: it's a complete, balanced lockup with a mark",
+     "that holds up when small and a name that's easy to read, while A is",
+     "bolder and more distinctive but harder to read and lacks a supporting",
+     "mark."
+    ]
+   },
+   "at": "2026-12-18T01:11:06.983Z"
+  },
+  {
+   "logo": "ornament",
+   "row": "red-blackletter",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-blackletter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1876684,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A four-diamond mark around a small ring, set beside a near-black",
+     "blackletter 'Namesake', with sound proportions, balanced spacing and a",
+     "clear lockup. The mark is clean and symmetric and holds up small, but",
+     "it is a stock diamond motif, and the type pairs well with it without",
+     "doing anything new."
+    ],
+    "rival": [
+     "A blackletter wordmark in red with jagged spikes, set heavy and",
+     "tightly tracked to read as one unit, but no separate mark is visible",
+     "and the dense letterforms ('LOGOIPSUM') are hard to read and will fill",
+     "in at small sizes. The single flat red is bold but basic, and the very",
+     "wide horizontal block gives no structure to the lockup."
+    ],
+    "verdict": [
+     "B is better: it is a complete mark-plus-name lockup with balanced",
+     "proportions and a legible name, while A is a single hard-to-read",
+     "wordmark that will not hold up at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:15:37.686Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,154 @@
+{
+ "row": "folded-layers",
+ "logo": "fold-tiles",
+ "rounds": [
+  {
+   "logo": "fold-tiles",
+   "row": "folded-layers",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/folded-layers"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19995020000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark is clean and well weighted, and it",
+     "balances the fanned mark with good spacing. The stack of rounded",
+     "squares in rainbow colours is a common device, the dark last tiles",
+     "turn muddy where they overlap, and the five tiles will blur together",
+     "at small sizes."
+    ],
+    "rival": [
+     "The wordmark is a decent geometric sans, but the mark sits too close",
+     "to it and crowds the 'L'. The mark itself layers a grey outline frame,",
+     "translucent blue and green tiles and a purple play triangle, which",
+     "looks busy, has soft edges where the shapes overlap and will not hold",
+     "up at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is cleaner and better balanced and",
+     "its mark holds together, although neither goes beyond familiar stock",
+     "shapes."
+    ]
+   },
+   "at": "2026-12-18T01:08:55.489Z"
+  },
+  {
+   "logo": "fold-tiles",
+   "row": "folded-layers",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/folded-layers"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866198,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is clean and confident, and its weight",
+     "matches the dark front tile. The fanned rounded squares are a familiar",
+     "stack-of-cards idea, though, and the five-colour gradient fan feels",
+     "generic and loses definition at small sizes."
+    ],
+    "rival": [
+     "The wordmark is well set but light next to the mark. The mark itself",
+     "is a busy pile of overlapping translucent shapes and outlines whose",
+     "blue, green and purple clash, it reads muddy, and it will break down",
+     "when small."
+    ],
+    "verdict": [
+     "A is the stronger logo: its mark is simpler and more coherent and sits",
+     "in better balance with the name, while B's cluttered overlapping mark",
+     "costs it clarity and legibility at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:13:44.077Z"
+  }
+ ],
+ "latest": "lose"
+}

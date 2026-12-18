@@ -1,0 +1,165 @@
+{
+ "row": "aqua-ripple",
+ "logo": "ripple-twin",
+ "rounds": [
+  {
+   "logo": "ripple-twin",
+   "row": "aqua-ripple",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-ripple"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1998148,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold sans in dark green is sturdy, and its weight balances well",
+     "against the mark, so the lockup is even, with generous space. The two",
+     "concentric rings in teal and blue read clearly at any size, but the",
+     "shape is about as basic as a mark gets."
+    ],
+    "rival": [
+     "The light geometric sans in grey is clean and well spaced, but its",
+     "thin strokes feel weaker than the heavier mark beside it, and the",
+     "wordmark slightly outweighs the symbol. The four-arc ring with its",
+     "cyan gradient is crafted neatly and reads small, but this kind of",
+     "rotating-segment circle is a common stock pattern."
+    ],
+    "verdict": [
+     "A is slightly better because its segmented ring shows more craft and",
+     "identity than B's plain concentric circles, though B's lockup is",
+     "better weighted and neither goes much beyond a generic placeholder."
+    ]
+   },
+   "at": "2026-12-18T01:09:40.395Z"
+  },
+  {
+   "logo": "ripple-twin",
+   "row": "aqua-ripple",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-ripple"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1924364,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold dark green sans matches the visual weight of the mark, and",
+     "the teal and blue palette is fresh and has strong contrast, so the",
+     "lockup is clear and reads well small. Two concentric rings is one of",
+     "the most common marks there is, though, and gives the brand nothing it",
+     "can own."
+    ],
+    "rival": [
+     "The light geometric wordmark is well spaced and calm, but its thin",
+     "strokes and grey gradient fade beside the bright cyan mark, so the",
+     "lockup feels unbalanced. The four-lobed ring with an inner circle is",
+     "neatly drawn but generic, and its soft gradient will weaken at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its type, colour and mark are better",
+     "matched and it holds up at small sizes, though A's mark is slightly",
+     "less ordinary and neither is distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:14:31.410Z"
+  }
+ ],
+ "latest": "lose"
+}

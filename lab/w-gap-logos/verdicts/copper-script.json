@@ -1,0 +1,154 @@
+{
+ "row": "copper-script",
+ "logo": "swash",
+ "rounds": [
+  {
+   "logo": "swash",
+   "row": "copper-script",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-script"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1871364,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5,
+     "floor": 5.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A stock calligraphic script that is legible, set over a loose",
+     "hand-drawn brushstroke in terracotta; the warm dark-on-grey palette",
+     "works, but the swoosh is generic, sits far below the name with too",
+     "much gap, and its uneven, thin second stroke would break up at small",
+     "sizes."
+    ],
+    "rival": [
+     "A custom monoline script with some character and an even weight, but",
+     "some letterforms read poorly ('Logoipsum' is hard to decode), and it",
+     "has no separate mark, so the lockup is just a wordmark. The single",
+     "amber-brown on grey is fine but thin, and the light strokes will",
+     "weaken at small sizes."
+    ],
+    "verdict": [
+     "A is marginally stronger because its name reads clearly and it has a",
+     "mark and a warmer two-tone palette, though both are generic",
+     "placeholder-level logos below a good professional standard."
+    ]
+   },
+   "at": "2026-12-18T01:10:37.806Z"
+  },
+  {
+   "logo": "swash",
+   "row": "copper-script",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/copper-script"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1864844,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 5.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy, legible script wordmark in a sensible warm palette, but the",
+     "two brush swooshes underneath are a stock-looking flourish: they read",
+     "as generic, sit loosely apart from the name, and the thin second",
+     "stroke will vanish at small sizes."
+    ],
+    "rival": [
+     "A monoline script set in one amber tone that reads as a handwritten",
+     "signature, but the letterforms are uneven and loose with crowded",
+     "joins. With no separate mark, the lockup is only the wordmark, which",
+     "makes it weak and hard to recognise at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better because its script is more refined and its",
+     "colours make a fuller pair, though both are generic placeholder-level",
+     "logos and neither has a distinctive mark."
+    ]
+   },
+   "at": "2026-12-18T01:15:19.302Z"
+  }
+ ],
+ "latest": "lose"
+}

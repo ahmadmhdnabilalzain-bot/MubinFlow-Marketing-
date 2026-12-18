@@ -1,0 +1,148 @@
+{
+ "row": "stacked-planes",
+ "logo": "plane-stack",
+ "rounds": [
+  {
+   "logo": "plane-stack",
+   "row": "stacked-planes",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/stacked-planes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2015068,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-spaced lockup. The bold geometric sans balances",
+     "the mark, and the three-step blue ramp sits evenly and reads clearly",
+     "at small sizes. The stacked-layers symbol, though, is one of the most",
+     "common marks in tech."
+    ],
+    "rival": [
+     "The folded triangular knot has more depth and is a little more",
+     "distinctive. Its pale outer facets and semi-transparent overlaps go",
+     "weak and muddy when small, and the mark crowds the heavy wordmark with",
+     "too little space between them."
+    ],
+    "verdict": [
+     "A is narrowly better: B's mark is slightly more ambitious, but A is",
+     "the tighter and more legible piece of craft, even though neither goes",
+     "far beyond stock tech-logo convention."
+    ]
+   },
+   "at": "2026-12-18T01:09:28.745Z"
+  },
+  {
+   "logo": "plane-stack",
+   "row": "stacked-planes",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/stacked-planes"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1871644,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans with even spacing sits well beside the",
+     "mark, and the three-step blue gradient looks tidy. The stacked-layers",
+     "icon is a stock motif, the thin planes go weak at small sizes, and the",
+     "mark sits slightly low against the wordmark."
+    ],
+    "rival": [
+     "B's bold wordmark is solid, but the mark crowds it, and the light",
+     "grey-blue 'L' breaks the word apart and fights the navy. The",
+     "interlocking triangular mark has some interest, but its pale fills and",
+     "overlapping outlines make it fussy and unclear at small sizes."
+    ],
+    "verdict": [
+     "A is better: it is a more coherent and controlled lockup with a",
+     "consistent palette and clear spacing, while B's crowded composition,",
+     "muddled colour split and fussy mark undercut its stronger geometric",
+     "idea."
+    ]
+   },
+   "at": "2026-12-18T01:14:17.813Z"
+  }
+ ],
+ "latest": "lose"
+}

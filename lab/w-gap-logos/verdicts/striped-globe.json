@@ -1,0 +1,154 @@
+{
+ "row": "striped-globe",
+ "logo": "stripe-globe",
+ "rounds": [
+  {
+   "logo": "stripe-globe",
+   "row": "striped-globe",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/striped-globe"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19090439999999997,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A heavy geometric uppercase wordmark with even tracking matches the",
+     "weight of the striped circle well, and the navy-and-blue pairing is",
+     "calm and controlled. The stripes are cleanly cut and will read when",
+     "small, but the striped-sun circle is a very common motif."
+    ],
+    "rival": [
+     "The lowercase geometric wordmark is competent but generic, and the",
+     "mark feels slightly oversized next to it. The wavy stripes give a",
+     "little more movement than a straight-striped circle, but the pale-blue",
+     "gradient bands lose contrast and would blur at small sizes."
+    ],
+    "verdict": [
+     "A is better: its mark and name are more tightly matched and its flat",
+     "two-tone palette is crisper and more robust, though B's wavy mark is",
+     "slightly less expected."
+    ]
+   },
+   "at": "2026-12-18T01:11:17.573Z"
+  },
+  {
+   "logo": "stripe-globe",
+   "row": "striped-globe",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/striped-globe"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1934364,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy uppercase wordmark in navy is clean, well tracked and",
+     "balanced against the mark, and the lockup has good proportion and",
+     "breathing room. The striped-sun circle is neatly made, but it is one",
+     "of the most common logo shapes, and its narrowing lower stripes will",
+     "blur when small."
+    ],
+    "rival": [
+     "The rounded lowercase geometric wordmark is friendly and evenly",
+     "spaced, and it sits on the same baseline as the large wave-striped",
+     "circle. The wavy bands give the mark some movement, but they are thin",
+     "and may close up at small sizes, and the mark is a little big for the",
+     "name."
+    ],
+    "verdict": [
+     "A is slightly better: the two are close in craft, but A's wavy, offset",
+     "bands make its mark more its own, while B's tidy lockup relies on the",
+     "overused striped-sun shape."
+    ]
+   },
+   "at": "2026-12-18T01:15:49.585Z"
+  }
+ ],
+ "latest": "lose"
+}

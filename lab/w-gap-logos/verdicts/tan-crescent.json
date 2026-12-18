@@ -1,0 +1,171 @@
+{
+ "row": "tan-crescent",
+ "logo": "dune-rise",
+ "rounds": [
+  {
+   "logo": "crescent",
+   "row": "tan-crescent",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-crescent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19795640000000003,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans is clean and evenly spaced, but it is a",
+     "default choice. The gap between the crescent and the name is too wide,",
+     "so the two read as separate pieces rather than one lockup. The",
+     "crescent is cleanly drawn and holds up small. It is a stock shape,",
+     "though, and in a UAE context it carries religious meaning that should",
+     "be cleared before use."
+    ],
+    "rival": [
+     "The high-contrast serif has more character, and the tight letter",
+     "spacing gives it a premium feel. However, the 'L' fades into grey,",
+     "which looks inconsistent and weakens how well it reads. The gold",
+     "swoosh tucks into the name and makes a more integrated lockup, but its",
+     "gradient and soft edges will smear at small sizes and in one colour."
+    ],
+    "verdict": [
+     "B is slightly better for its typographic character and tighter lockup,",
+     "but its gradient and faded first letter cost legibility at small",
+     "sizes; A is cleaner but generic, and neither has a distinctive mark."
+    ]
+   },
+   "at": "2026-12-18T01:10:23.285Z"
+  },
+  {
+   "logo": "dune-rise",
+   "row": "tan-crescent",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/tan-crescent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1933398,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A solid geometric sans in dark brown sits in good balance with the",
+     "mark, and the warm golds sit well with the brown. The sun-over-dune",
+     "mark is clean but a familiar desert cliché, and its gradients and",
+     "flat-cut base will lose clarity when small."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is refined and well spaced, but the",
+     "grey fade on the 'L' looks like an error and weakens the name. The",
+     "soft-edged gold crescent is vague, feels detached from the wordmark,",
+     "and would blur at small sizes."
+    ],
+    "verdict": [
+     "B is slightly better: its lockup is clearer and more balanced and its",
+     "mark holds together, while A's finer serif is let down by the faded",
+     "first letter and a soft, indistinct mark; neither goes beyond common",
+     "ideas."
+    ]
+   },
+   "at": "2026-12-18T01:15:11.356Z"
+  }
+ ],
+ "latest": "lose"
+}

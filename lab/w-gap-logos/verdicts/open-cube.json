@@ -1,0 +1,142 @@
+{
+ "row": "open-cube",
+ "logo": "open-cube",
+ "rounds": [
+  {
+   "logo": "open-cube",
+   "row": "open-cube",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/open-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1993222,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold navy geometric wordmark balances the mark well, and the",
+     "spacing and proportions are even. The two-blue isometric cube is",
+     "neatly drawn, but its dashed strokes and small ticks will break up at",
+     "small sizes. A dashed 3D cube is a common tech cliché."
+    ],
+    "rival": [
+     "The thin geometric wordmark is clean, but it overpowers the small",
+     "mark. The grey 'Lo' against the black 'goipsum' reads as a fade or a",
+     "mistake rather than a deliberate split. The pale dashed cube is faint",
+     "and loses its form beside the dark, heavy lettering."
+    ],
+    "verdict": [
+     "B is clearly better: its lockup is balanced, its weights are",
+     "consistent and its mark is crisp, while A has a muddled two-tone",
+     "wordmark and a weak, undersized mark."
+    ]
+   },
+   "at": "2026-12-18T01:09:11.000Z"
+  },
+  {
+   "logo": "open-cube",
+   "row": "open-cube",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/open-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1927278,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric wordmark in deep navy balances the mark's weight",
+     "well, and the blue-to-light-blue palette is coherent. The dashed",
+     "isometric cube with arrows is neatly drawn, but its gaps and tiny",
+     "satellite strokes will break up at small sizes, and the motif is a",
+     "common tech placeholder."
+    ],
+    "rival": [
+     "The thin geometric wordmark is clean, but the grey 'Lo' and black",
+     "remainder split the name for no clear reason. The pale, light-weight",
+     "dashed hexagon looks faint next to a name that dominates the lockup,",
+     "and it would weaken further at small sizes."
+    ],
+    "verdict": [
+     "B is better: its weight, colour and mark-to-name proportion form a",
+     "balanced, confident lockup, while A's faint mark and arbitrary",
+     "two-tone name feel unresolved, though neither is original."
+    ]
+   },
+   "at": "2026-12-18T01:14:07.502Z"
+  }
+ ],
+ "latest": "lose"
+}

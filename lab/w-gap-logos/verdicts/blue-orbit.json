@@ -1,0 +1,143 @@
+{
+ "row": "blue-orbit",
+ "logo": "orbit-swept",
+ "rounds": [
+  {
+   "logo": "orbit-swept",
+   "row": "blue-orbit",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-orbit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1607332,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The geometric navy wordmark is clean and well weighted, and the two",
+     "blues on navy make a tidy, coherent palette. The gap and the",
+     "mark-to-name proportion are balanced. The planet-and-ring mark is",
+     "crisp and reads small, but it is a familiar tech cliché, and the thin",
+     "ring will thin out at very small sizes."
+    ],
+    "rival": [
+     "The heavy grotesk wordmark is set tight, and the grey 'Lo' against the",
+     "black 'goipsum' reads like a rendering fault rather than a choice. The",
+     "slashed-ring mark looks soft at the edges, sits large and close to the",
+     "name, and its blue only half carries through to the lettering."
+    ],
+    "verdict": [
+     "B is the better logo: its lettering, palette and lockup are cleaner",
+     "and more confident, while A is let down by the odd two-tone wordmark,",
+     "a softer mark and a cramped lockup, though neither goes much beyond",
+     "common forms."
+    ]
+   },
+   "at": "2026-12-18T01:09:41.410Z"
+  },
+  {
+   "logo": "orbit-swept",
+   "row": "blue-orbit",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-orbit"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1947044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The clean geometric navy wordmark has an even weight that suits the",
+     "mark, and the blue palette holds together well. The gap between mark",
+     "and name is a touch wide, the thin ring tips will vanish at small",
+     "sizes, and the ringed-planet idea is a stock cliché."
+    ],
+    "rival": [
+     "The heavy, tightly spaced grotesk is confident, but the grey 'Lo'",
+     "split looks like a gimmick, and the light-blue ring doesn't sit well",
+     "with the grey and black. The slashed circle reads like a 'no' sign and",
+     "turns muddy at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its type, colour and lockup are more",
+     "coherent, even though neither mark is original and A's mark does a",
+     "little more than B's stock planet."
+    ]
+   },
+   "at": "2026-12-18T01:14:32.517Z"
+  }
+ ],
+ "latest": "lose"
+}

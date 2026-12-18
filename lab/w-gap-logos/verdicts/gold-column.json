@@ -1,0 +1,136 @@
+{
+ "row": "gold-column",
+ "logo": "column-brackets",
+ "rounds": [
+  {
+   "logo": "column-brackets",
+   "row": "gold-column",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-column"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19133640000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The spaced high-contrast serif and the slab I sit well together, with",
+     "a warm gold and brown palette that holds together. The I in brackets",
+     "is clean and reads well small. It is a fairly literal device, and the",
+     "brackets are a slightly different tone from the gold."
+    ],
+    "rival": [
+     "The thin blue humanist caps are neat on their own, but they are too",
+     "light against a heavy copper mark. The copper gradient and the",
+     "corporate blue don't belong to one palette. The oval-and-bar mark is",
+     "oversized next to the name and has a soft gradient finish that will",
+     "blur at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark, type and colour feel like one system,",
+     "while B's oversized gradient mark, clashing copper and blue, and",
+     "mismatched weights pull apart."
+    ]
+   },
+   "at": "2026-12-18T01:10:41.480Z"
+  },
+  {
+   "logo": "column-brackets",
+   "row": "gold-column",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-column"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1911364,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The high-contrast serif capitals are well spaced and match the mark's",
+     "height and weight, so the lockup feels balanced. The gold column",
+     "inside brackets is simple and reads small, though the gold-to-brown",
+     "gradient and the brackets' thin ends will soften at small sizes."
+    ],
+    "rival": [
+     "The light, thin sans is too weak next to a heavy, wide mark, and the",
+     "warm bronze clashes with the cool blue name. The mark overlaps a",
+     "column with an oval ring using translucent gradients, so its edges",
+     "turn muddy and it will break up at small sizes."
+    ],
+    "verdict": [
+     "A is better: its type, colour and mark work as one balanced system,",
+     "while B pairs a fussy translucent mark with a thin type in a clashing",
+     "colour."
+    ]
+   },
+   "at": "2026-12-18T01:15:22.255Z"
+  }
+ ],
+ "latest": "win"
+}

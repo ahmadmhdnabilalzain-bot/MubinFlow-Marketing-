@@ -1,0 +1,162 @@
+{
+ "row": "green-sapling",
+ "logo": "pixel-tree",
+ "rounds": [
+  {
+   "logo": "pixel-tree",
+   "row": "green-sapling",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-sapling"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20097020000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is clean and its weight matches the dense",
+     "square canopy. The side-by-side lockup is well spaced and balanced.",
+     "The pixel-tree mark is neat and reads at small sizes, but the idea is",
+     "a familiar one, and the brown trunk adds a third colour that does",
+     "little for the mark."
+    ],
+    "rival": [
+     "The cut-leaf canopy has more movement and a little more character, and",
+     "the single green with near-black is disciplined. However, the trunk",
+     "runs straight into the tightly leaded stacked name, which crowds the",
+     "lockup. The generic grotesk sits awkwardly under such a thin stem, and",
+     "the small scattered leaf fragments will break up at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo. Its lockup is calmer and better proportioned,",
+     "and its mark holds up at small sizes, while B's more interesting",
+     "canopy is let down by a crowded join between the trunk and the name."
+    ]
+   },
+   "at": "2026-12-18T01:08:58.293Z"
+  },
+  {
+   "logo": "pixel-tree",
+   "row": "green-sapling",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-sapling"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1575542,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans is stacked tightly and matches the mark's",
+     "height, so the horizontal lockup feels balanced and has good space",
+     "around it. The pixel-tree mosaic is neat and will still read at small",
+     "sizes, but rounded-square tree marks are a stock idea, and the brown",
+     "trunk adds a fourth colour that weakens the palette a little."
+    ],
+    "rival": [
+     "Using one green with near-black is coherent, and the leaf shapes",
+     "breaking up into fragments give the mark more movement than a plain",
+     "tree icon. However, the tiny scattered pieces and the thin stem will",
+     "blur or vanish when small, the tight stacked wordmark looks crowded",
+     "where the descender of 'p' sits, and the left-set name sits awkwardly",
+     "under the centred mark."
+    ],
+    "verdict": [
+     "A is slightly better because its lockup is cleaner and more robust at",
+     "small sizes, though B tries a little harder to be original and neither",
+     "goes far beyond a common tree-logo idea."
+    ]
+   },
+   "at": "2026-12-18T01:13:58.137Z"
+  }
+ ],
+ "latest": "lose"
+}

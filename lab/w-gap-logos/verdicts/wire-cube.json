@@ -1,0 +1,160 @@
+{
+ "row": "wire-cube",
+ "logo": "wire-cube",
+ "rounds": [
+  {
+   "logo": "wire-cube",
+   "row": "wire-cube",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/wire-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1912324,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-spaced lockup with a sensible mark-to-name ratio",
+     "and a tidy two-tone blue. The wireframe cube is one of the most common",
+     "stock marks, so it says nothing of its own."
+    ],
+    "rival": [
+     "The rounded, folded cube has a fluid gradient finish and a stroke",
+     "weight that matches the heavy geometric wordmark. The mark is large",
+     "next to the name, though, and its inner fold shapes may blur at small",
+     "sizes."
+    ],
+    "verdict": [
+     "A is the better logo: B is the tidier lockup, but A's folded-cube mark",
+     "and gradient give it a character that B's stock wireframe cube lacks."
+    ]
+   },
+   "at": "2026-12-18T01:10:29.344Z"
+  },
+  {
+   "logo": "wire-cube",
+   "row": "wire-cube",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/wire-cube"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19306779999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold grotesque wordmark is well spaced and well weighted, and it",
+     "sits comfortably beside a clean wireframe cube. The two-blue palette",
+     "is tidy but safe, and an isometric cube is one of the most common tech",
+     "marks, so it is not memorable."
+    ],
+    "rival": [
+     "The rounded ribbon cube has more character than a plain wireframe, but",
+     "its overlapping forms read muddy and would blur at small sizes. The",
+     "heavy wordmark and the oversized mark sit slightly out of balance, and",
+     "the cyan gradient feels like a template."
+    ],
+    "verdict": [
+     "A is slightly better because its lockup is cleaner, better balanced",
+     "and reads more clearly small, though neither logo goes much beyond",
+     "common startup patterns."
+    ]
+   },
+   "at": "2026-12-18T01:15:12.200Z"
+  }
+ ],
+ "latest": "lose"
+}

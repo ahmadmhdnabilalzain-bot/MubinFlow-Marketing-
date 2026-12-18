@@ -1,0 +1,139 @@
+{
+ "row": "blue-spiral",
+ "logo": "spiral-wind",
+ "rounds": [
+  {
+   "logo": "spiral-wind",
+   "row": "blue-spiral",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-spiral"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19931880000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold geometric sans in dark navy sits well beside the mark, with",
+     "even spacing and a balanced mark-to-name ratio. The two-blue spiral",
+     "reads clearly and should hold up at small sizes, but its tail ends",
+     "unevenly, and a spiral swirl is a very common stock mark."
+    ],
+    "rival": [
+     "The mark is oversized and overlaps the start of the name, so the",
+     "lockup feels crowded and unresolved. The tone of the wordmark shifts",
+     "from grey to dark for no clear reason. The swoosh-in-oval mark is",
+     "generic, its edges look soft, and its thin inner curves will break",
+     "down at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its lockup is cleaner and better proportioned,",
+     "and its mark holds up at small sizes, while B's colliding mark, soft",
+     "rendering and stock swooshes weaken it, although neither goes beyond",
+     "common placeholder idioms."
+    ]
+   },
+   "at": "2026-12-18T01:09:43.314Z"
+  },
+  {
+   "logo": "spiral-wind",
+   "row": "blue-spiral",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-spiral"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19574439999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A heavy, evenly spaced sans in dark navy sits well beside the mark.",
+     "The mark and name are balanced and have room around them. The spiral",
+     "is clean and the blue tones work together, but the thin tail and tight",
+     "inner turns will blur at small sizes, and a spiral is a very common",
+     "mark."
+    ],
+    "rival": [
+     "The wordmark is a competent heavy sans, but the oval swooshes run into",
+     "the 'L' and crowd the name, so the lockup has no clear space. The",
+     "layered ellipses are a stock 'swoosh' look, the blue, grey and",
+     "charcoal turn muddy where they overlap, and the mark will lose its",
+     "detail at small sizes."
+    ],
+    "verdict": [
+     "A is better: its mark and name are cleanly separated and balanced and",
+     "its colours work together, while B's mark crashes into its name and",
+     "relies on a generic swoosh."
+    ]
+   },
+   "at": "2026-12-18T01:14:33.213Z"
+  }
+ ],
+ "latest": "win"
+}

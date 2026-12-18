@@ -1,0 +1,160 @@
+{
+ "row": "green-arrows",
+ "logo": "arrow-pair",
+ "rounds": [
+  {
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19539640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, balanced lockup: the mark and name are well",
+     "proportioned, the space between them is generous, and the two greens",
+     "sit comfortably with the dark green bold geometric type. But the mark",
+     "is the stock 'swap' arrow icon, so it says little about the brand and",
+     "is hard to own."
+    ],
+    "rival": [
+     "The heavy, tightly set grey sans goes well with a bright green mark of",
+     "folded, overlapping shapes. The translucent overlap adds some depth,",
+     "but the mark sits almost on top of the 'L' and rises above the name,",
+     "so the lockup looks crowded, and the see-through layers may blur at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: its mark has a more distinctive idea and a",
+     "livelier palette, while B is tidier but built on a generic arrow icon,",
+     "though A needs more space between mark and name."
+    ]
+   },
+   "at": "2026-12-18T01:10:49.873Z"
+  },
+  {
+   "logo": "arrow-pair",
+   "row": "green-arrows",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/green-arrows"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, heavy geometric sans in deep green that sits well beside the",
+     "mark, with even spacing and a sensible mark-to-name ratio. The mark is",
+     "just a stock two-way swap icon with a soft gradient, so it is neat but",
+     "generic and says little about the name."
+    ],
+    "rival": [
+     "The bold grey wordmark is sturdy, but the translucent neon-mint mark",
+     "runs into the 'L', which muddies the overlap and makes the lockup look",
+     "cramped rather than deliberate. The slanted twin shapes try harder",
+     "than A's icon, but the edges and transparency blur and would read",
+     "poorly at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: it is plainer but cleanly built and well",
+     "balanced, while B's colliding, semi-transparent mark weakens both",
+     "legibility and composition."
+    ]
+   },
+   "at": "2026-12-18T01:15:25.525Z"
+  }
+ ],
+ "latest": "lose"
+}

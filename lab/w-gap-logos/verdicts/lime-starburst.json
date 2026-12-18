@@ -1,0 +1,149 @@
+{
+ "row": "lime-starburst",
+ "logo": "starburst",
+ "rounds": [
+  {
+   "logo": "starburst",
+   "row": "lime-starburst",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-starburst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1947524,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, balanced lockup: the mark is about the height of the",
+     "cap line, with a generous, even gap before a well-spaced condensed",
+     "wordmark. Lime with dark olive is a deliberate, harmonious pairing.",
+     "The irregular spiky burst is generic, though, and its thin points",
+     "would break up at favicon size."
+    ],
+    "rival": [
+     "The heavy, tightly set condensed wordmark has punch, but the lime star",
+     "appears to tuck behind the first letters, so mark and name crowd each",
+     "other. Pure black beside a pale lime gives weak contrast for the mark.",
+     "The star-and-swoosh is a familiar stock shape, and its soft inner",
+     "details would blur at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: it is cleaner and better proportioned, and its",
+     "palette feels considered, while A's mark crowds its wordmark. Both",
+     "marks are common shapes, so neither scores well on originality."
+    ]
+   },
+   "at": "2026-12-18T01:10:54.088Z"
+  },
+  {
+   "logo": "starburst",
+   "row": "lime-starburst",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-starburst"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18679640000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, balanced lockup: a bright lime-to-yellow starburst sits",
+     "beside a tidy condensed wordmark in dark olive, with good spacing and",
+     "a sensible size ratio. The burst is crisp and reads small, but this",
+     "pairing of starburst and condensed sans is a common template."
+    ],
+    "rival": [
+     "The condensed black wordmark is heavy and confident, but the grey 'LO'",
+     "running behind a pale, washed-out lime star muddles the start of the",
+     "name. The mark is faint, has soft edges and loses contrast on grey, so",
+     "it will not read well at small sizes."
+    ],
+    "verdict": [
+     "B is better: its mark and name sit clearly apart with strong contrast",
+     "and clean edges, while in A the faint, overlapping mark weakens both",
+     "legibility and balance."
+    ]
+   },
+   "at": "2026-12-18T01:15:29.547Z"
+  }
+ ],
+ "latest": "lose"
+}

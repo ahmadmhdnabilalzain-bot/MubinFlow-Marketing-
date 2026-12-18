@@ -1,0 +1,149 @@
+{
+ "row": "blue-current",
+ "logo": "current-three",
+ "rounds": [
+  {
+   "logo": "current-three",
+   "row": "blue-current",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-current"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931062,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The extended bold sans in dark navy is evenly spaced and balances well",
+     "with the mark, with a clear gap between them. The three-step blue",
+     "gradient reads cleanly, but the wave lines are thin and common, so",
+     "they may blur at small sizes."
+    ],
+    "rival": [
+     "The heavy grotesk wordmark is solid, but the mark sits too close to",
+     "the L and looks small next to the oversized name. The two-blue",
+     "stacked-chevron mark is a stock template shape, and its overlapping",
+     "tints look a little muddy."
+    ],
+    "verdict": [
+     "B is the better logo: its spacing, proportion and palette are more",
+     "controlled, though neither goes beyond a generic template mark."
+    ]
+   },
+   "at": "2026-12-18T01:08:45.620Z"
+  },
+  {
+   "logo": "current-three",
+   "row": "blue-current",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-current"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1930478,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy geometric caps in dark navy are evenly spaced and match the",
+     "weight of the three wave strokes. The light-to-dark blue gradient",
+     "across the stripes holds together well, and the mark-to-name",
+     "proportion and spacing are balanced. The wave-and-stripes motif is",
+     "very common, though, and the thin lines may close up at small sizes."
+    ],
+    "rival": [
+     "The tight, heavy grotesk reads clearly, but its black sits harder",
+     "against the two blues than A's navy does. The mark is small next to",
+     "the long name. The interlocking chevron/S shapes look fussy, and their",
+     "thin joins will blur when the logo is small. Both the mark and the",
+     "wordmark feel generic."
+    ],
+    "verdict": [
+     "A is the better logo: its type, colour and mark form one balanced",
+     "system, while B's small, busy mark and starker palette make it less",
+     "coherent and weaker at small sizes, though neither goes much beyond",
+     "common patterns."
+    ]
+   },
+   "at": "2026-12-18T01:13:46.387Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,176 @@
+{
+ "row": "maroon-eight",
+ "logo": "eight-tile",
+ "rounds": [
+  {
+   "logo": "eight-tile",
+   "row": "maroon-eight",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/maroon-eight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1606046,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The serif wordmark is clean, well weighted and evenly spaced, and it",
+     "sits on the mark's centre line with comfortable room. The mark is a",
+     "plain numeral '8' set in a stock rounded square, though, and the black",
+     "stroke on deep maroon has weak contrast, so it will muddy at small",
+     "sizes."
+    ],
+    "rival": [
+     "The high-contrast display serif has presence and tight, confident",
+     "spacing, and the red-and-black pairing is bold and memorable. The",
+     "pinched, bowed tile and the mirrored ornamental figure are more",
+     "distinctive than A's mark, but the fine interior strokes may break",
+     "down when small, and the large wordmark slightly crowds the mark."
+    ],
+    "verdict": [
+     "B is the stronger logo: its pinched tile, ornamental figure and",
+     "red-and-black palette make a more ownable, higher-contrast mark, while",
+     "A's lettering is tidy but sits beside a generic numeral that is hard",
+     "to read against its maroon tile."
+    ]
+   },
+   "at": "2026-12-18T01:09:08.975Z"
+  },
+  {
+   "logo": "eight-tile",
+   "row": "maroon-eight",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/maroon-eight"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1580542,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The maroon tile and aubergine serif name go well together, and the",
+     "lockup is tidy with good spacing. The mark is just a stock numeral '8'",
+     "in a rounded square with a faint gradient, so it has little craft and",
+     "nothing ownable."
+    ],
+    "rival": [
+     "The high-contrast serif wordmark is confident and sits at a good",
+     "weight beside the mark. The cushion-shaped red tile with mirrored",
+     "black curves looks custom, but the curves read ambiguously (a bow or a",
+     "mirrored '82') and the thin parts may blur at small sizes. Red and",
+     "black is a strong pairing but a common one."
+    ],
+    "verdict": [
+     "A is slightly better: its mark looks drawn for the brand and is more",
+     "distinctive, while B is clean but generic and relies on a typeset",
+     "numeral."
+    ]
+   },
+   "at": "2026-12-18T01:14:05.401Z"
+  }
+ ],
+ "latest": "lose"
+}

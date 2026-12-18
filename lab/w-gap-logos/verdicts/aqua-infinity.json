@@ -1,0 +1,149 @@
+{
+ "row": "aqua-infinity",
+ "logo": "infinity-fade",
+ "rounds": [
+  {
+   "logo": "infinity-fade",
+   "row": "aqua-infinity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-infinity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1869044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, near-black wordmark is well spaced and balanced against a",
+     "mark of similar weight, and there is generous space around the lockup.",
+     "The teal-to-blue gradient infinity mark is smooth, has clean edges and",
+     "would read well small, but the infinity loop is a stock idea."
+    ],
+    "rival": [
+     "The geometric sans wordmark is clean, but it is set large and heavy",
+     "next to the mark, so the mark looks a little small beside it. The",
+     "two-tone teal-to-light infinity shape has visible overlapping halves",
+     "that look patchy, and it repeats a very common motif."
+    ],
+    "verdict": [
+     "B is the better logo: its gradient mark is more finished, its lockup",
+     "is better balanced and its dark wordmark contrasts better, though",
+     "neither is original because both rely on a generic infinity symbol."
+    ]
+   },
+   "at": "2026-12-18T01:10:31.167Z"
+  },
+  {
+   "logo": "infinity-fade",
+   "row": "aqua-infinity",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/aqua-infinity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1948478,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold dark wordmark balances well against the mark: the weights",
+     "match, the gap is generous and the proportions feel settled. The",
+     "teal-to-blue gradient is smooth and pleasant. However, a gradient",
+     "infinity loop is one of the most common stock marks, and the gradient",
+     "will need a flat version for small or one-colour use."
+    ],
+    "rival": [
+     "The light geometric sans is clean and evenly spaced, but its bright",
+     "blue and large size crowd the mark, which looks small beside it. The",
+     "two-tone split infinity with its overlapping loops is a slightly more",
+     "interesting idea, but the pale cyan sections lose contrast and will",
+     "blur at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its lockup is better balanced and its",
+     "type has more weight and contrast, though A's split-tone mark is",
+     "slightly less generic than B's stock gradient infinity."
+    ]
+   },
+   "at": "2026-12-18T01:15:16.974Z"
+  }
+ ],
+ "latest": "lose"
+}

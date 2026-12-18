@@ -1,0 +1,147 @@
+{
+ "row": "mint-snowflake",
+ "logo": "frost-six",
+ "rounds": [
+  {
+   "logo": "frost-six",
+   "row": "mint-snowflake",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/mint-snowflake"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1862358,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 4
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wide-tracked bold caps sit cleanly under the mark in a balanced",
+     "centred stack. The mint snowflake is a stock symbol with thin strokes",
+     "and a faint glow that will blur at small sizes, and its pale tint is",
+     "weak against the grey panel."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is tight and confident. The soft green",
+     "asterisk-flower mark is a generic placeholder shape, though, and its",
+     "pale tint makes the mark look much lighter than the black name."
+    ],
+    "verdict": [
+     "A is slightly better: its lockup is more balanced and its type more",
+     "refined, though both marks are generic stock shapes that read weakly",
+     "when small."
+    ]
+   },
+   "at": "2026-12-18T01:10:54.309Z"
+  },
+  {
+   "logo": "frost-six",
+   "row": "mint-snowflake",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/mint-snowflake"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1874324,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The widely tracked, heavy capitals sit calmly under a centred",
+     "snowflake with good balance and space, and the mint with dark",
+     "green-black is a coherent pair. The snowflake is cleanly drawn, but",
+     "its fine branches and dots will fill in at small sizes, and it is a",
+     "literal, familiar symbol."
+    ],
+    "rival": [
+     "The bold geometric wordmark is tight and solid but generic, and it",
+     "overpowers the small, soft-green six-petal asterisk. The green against",
+     "near-black is pleasant but weakly tied together, and the mark is a",
+     "common stock asterisk shape that reads only adequately at small size."
+    ],
+    "verdict": [
+     "B is the stronger logo: its stacked lockup is better balanced and its",
+     "palette more coherent, while A pairs a generic heavy wordmark with an",
+     "undersized stock asterisk, though neither goes far beyond common",
+     "placeholder territory."
+    ]
+   },
+   "at": "2026-12-18T01:15:31.070Z"
+  }
+ ],
+ "latest": "win"
+}

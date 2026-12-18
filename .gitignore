@@ -77,3 +77,8 @@ lab/w-hx-d3/shots/
 lab/w-hx-d2/shots/
 lab/w-hx-d2/raw/
 lab/w-hx-d2/raw-copy/
+
+# Crops of HorizonX logo pages for the logo beat check are never
+# committed (LEDGER 4mg); their sha256 list is lab/w-gap-logos/rivals.sha256.
+lab/w-gap-logos/pairs/*/rival-*.png
+lab/w-gap-logos/refs.sha256

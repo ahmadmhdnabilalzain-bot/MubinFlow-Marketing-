@@ -1,0 +1,157 @@
+{
+ "row": "pixel-cross",
+ "logo": "pixel-plus",
+ "rounds": [
+  {
+   "logo": "pixel-plus",
+   "row": "pixel-cross",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pixel-cross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19998680000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean geometric bold sans with even spacing sits well beside the",
+     "pixel cross, and the two blues with a navy wordmark are calm and",
+     "pleasant. The mark is built from many small squares, which will blur",
+     "at favicon size, and pixel or plus crosses are a common device."
+    ],
+    "rival": [
+     "The heavy, tightly set grotesque is confident but generic. The four",
+     "blue corner squares joined by pale curves give a simple pinwheel that",
+     "should hold up small. The light-blue fill looks faint beside the solid",
+     "blue and black, and the whole lockup reads as a stock template."
+    ],
+    "verdict": [
+     "A is slightly better: its type and mark are more evenly matched and",
+     "its palette is more consistent, though neither goes far beyond common",
+     "templates."
+    ]
+   },
+   "at": "2026-12-18T01:09:16.823Z"
+  },
+  {
+   "logo": "pixel-plus",
+   "row": "pixel-cross",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/pixel-cross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1906958,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy geometric sans in navy, with a well-balanced mark-to-name ratio",
+     "and generous space around the lockup. The dot-grid plus is built from",
+     "many small rounded tiles, so it will fill in and blur at favicon",
+     "sizes. Its medical or 'add' meaning is generic."
+    ],
+    "rival": [
+     "A heavy, tightly set grotesk with real presence that matches the",
+     "weight of the mark. The grey 'Lo' looks like a mistake rather than a",
+     "choice. The pixel-corner mark is clean and bold, and its two-blue",
+     "palette is standard tech fare."
+    ],
+    "verdict": [
+     "A narrowly wins: its bolder, simpler mark holds up better at small",
+     "sizes and its wordmark has more character, though both are",
+     "stock-template logos with little to own."
+    ]
+   },
+   "at": "2026-12-18T01:14:09.642Z"
+  }
+ ],
+ "latest": "lose"
+}

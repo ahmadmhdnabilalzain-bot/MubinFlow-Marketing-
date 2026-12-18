@@ -1,0 +1,161 @@
+{
+ "row": "red-glitch",
+ "logo": "slash-glitch",
+ "rounds": [
+  {
+   "logo": "slash-glitch",
+   "row": "red-glitch",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-glitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1987588,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold geometric caps have even spacing and pair well with the",
+     "near-black brown and coral red. The lockup is balanced, with generous",
+     "clear space between mark and name. The striped rounded square is clean",
+     "and readable small but is a very common stock shape."
+    ],
+    "rival": [
+     "The wide, heavy grotesk wordmark is solid, but the grey 'LO' against",
+     "the black remainder splits the name for no clear reason. The red",
+     "angular mark sits too tight to the letters and its fragmented cuts",
+     "look busy, so it may break up at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its lockup is calmer and more coherent, and its",
+     "mark is cleaner, though neither goes far beyond common placeholder",
+     "conventions."
+    ]
+   },
+   "at": "2026-12-18T01:09:20.182Z"
+  },
+  {
+   "logo": "slash-glitch",
+   "row": "red-glitch",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-glitch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1551262,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, wide sans wordmark is well spaced and its weight matches",
+     "the mark, so the lockup feels balanced and fairly generous. The",
+     "gradient square with diagonal stripes is clean but very generic, and",
+     "the soft gradient and thin white gaps will fill in or band at small",
+     "sizes."
+    ],
+    "rival": [
+     "The tight, heavy extended grotesque wordmark is confident and has more",
+     "character than A's. The flat red mark is about the same height as the",
+     "cap letters and sits very close to the name, so it looks cramped. Its",
+     "angular cut-out shapes are a little more distinctive but busy, and",
+     "they risk breaking up when small. Part of the mark is covered, so the",
+     "imagery score is provisional."
+    ],
+    "verdict": [
+     "The two are close, and neither stands out. B is slightly stronger on",
+     "lettering and a little more ownable, while A has the more balanced,",
+     "comfortable layout, so the choice depends on whether the wordmark or",
+     "the lockup matters more."
+    ]
+   },
+   "at": "2026-12-18T01:14:17.757Z"
+  }
+ ],
+ "latest": "lose"
+}

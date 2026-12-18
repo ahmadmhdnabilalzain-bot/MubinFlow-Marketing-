@@ -1,0 +1,176 @@
+{
+ "row": "orange-core",
+ "logo": "ring-core",
+ "rounds": [
+  {
+   "logo": "ring-core",
+   "row": "orange-core",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-core"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19308779999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, wide capitals of NAMESAKE are confident and match the visual",
+     "weight of the mark well, with fair spacing. The concentric-target mark",
+     "is one of the most common logo shapes. Its pale peach outer ring and",
+     "yellow dot are weak against the light grey and the thin rings will",
+     "fill in when small."
+    ],
+    "rival": [
+     "Clean geometric lowercase wordmark in a warm dark brown. It sits well",
+     "beside the mark, though the weight is a little light next to the heavy",
+     "mark. The mark is a gradient orange rounded square with offset rings.",
+     "It is tidy but generic, and the gradient and overlapping inner ring",
+     "will blur at small sizes."
+    ],
+    "verdict": [
+     "A is slightly better: its softer, offset rounded-square mark is a",
+     "little less clichéd than B's plain target, and its palette holds",
+     "together more firmly. Neither logo rises above competent placeholder",
+     "quality."
+    ]
+   },
+   "at": "2026-12-18T01:11:01.003Z"
+  },
+  {
+   "logo": "ring-core",
+   "row": "orange-core",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/orange-core"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1926044,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, tightly set sans is solid and legible, and the warm",
+     "orange-to-yellow rings sit well with the dark brown name. The mark is",
+     "generic concentric circles, though, and its thin pale outer ring will",
+     "fade at small sizes."
+    ],
+    "rival": [
+     "The light geometric lowercase has good rhythm and spacing and",
+     "contrasts well with the bolder mark. The stacked, rounded-square",
+     "orange mark with tonal overlaps is more crafted than A's rings, but",
+     "still sits close to familiar template style, and it is slightly",
+     "oversized next to the name."
+    ],
+    "verdict": [
+     "B is slightly better because its mark has more considered form and",
+     "layering and its lettering is more refined, but both are",
+     "template-grade logos that stay close to common geometric clichés."
+    ]
+   },
+   "at": "2026-12-18T01:15:39.282Z"
+  }
+ ],
+ "latest": "lose"
+}

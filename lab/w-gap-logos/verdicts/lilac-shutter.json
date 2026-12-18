@@ -1,0 +1,135 @@
+{
+ "row": "lilac-shutter",
+ "logo": "iris-six",
+ "rounds": [
+  {
+   "logo": "iris-six",
+   "row": "lilac-shutter",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lilac-shutter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1919844,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold geometric sans in deep navy matches the mark's weight, and the",
+     "lockup is well spaced and balanced. The two-tone violet pinwheel star",
+     "is clean and still reads at small sizes, but this kind of rounded",
+     "star-in-a-circle mark is common in tech branding."
+    ],
+    "rival": [
+     "The light grey wordmark is clean but faint, and it is heavier than the",
+     "thin-lined mark next to it. The lilac outline and grey give weak",
+     "contrast, and a camera-aperture symbol is a common choice that blurs",
+     "at small sizes."
+    ],
+    "verdict": [
+     "A is better: its mark and name share one weight, its colours have",
+     "clear contrast, and its mark holds up small, while B's thin aperture",
+     "in faint lilac and grey looks weak and generic."
+    ]
+   },
+   "at": "2026-12-18T01:10:47.968Z"
+  },
+  {
+   "logo": "iris-six",
+   "row": "lilac-shutter",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lilac-shutter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1904244,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The two-tone purple pinwheel star is cleanly cut, has a strong",
+     "silhouette and holds up small. The bold dark navy geometric sans",
+     "matches its weight, and the mark and name are balanced with",
+     "comfortable spacing. The concept itself is still fairly common."
+    ],
+    "rival": [
+     "The camera-aperture mark is a familiar idea. Its thin purple strokes",
+     "and small filled hexagon would break up at small sizes. The light grey",
+     "grotesk name is evenly spaced but weak, and next to the mark it looks",
+     "pale and slightly oversized."
+    ],
+    "verdict": [
+     "B is the better logo: its mark and name match in weight, its palette",
+     "has contrast, and it reads at small sizes, while A's fine strokes and",
+     "pale type are fragile."
+    ]
+   },
+   "at": "2026-12-18T01:15:28.187Z"
+  }
+ ],
+ "latest": "win"
+}

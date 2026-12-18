@@ -1,0 +1,160 @@
+{
+ "row": "lime-notch",
+ "logo": "notch-block",
+ "rounds": [
+  {
+   "logo": "notch-block",
+   "row": "lime-notch",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-notch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1994182,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A lime notched square beside a dark-olive rounded geometric sans is a",
+     "crisp, well-spaced lockup. The single-colour mark has clean edges and",
+     "will hold up at favicon size, but the bookmark-notch shape and",
+     "Poppins-style lettering are common choices."
+    ],
+    "rival": [
+     "A heavy geometric sans paired with a two-part green mark gives a",
+     "solid, legible lockup. However, the mark's two tones and translucent",
+     "overlap will blur at small sizes, and the open-bracket mark is a",
+     "familiar placeholder idiom."
+    ],
+    "verdict": [
+     "B is the stronger logo: its simpler mark reads cleanly at small sizes,",
+     "the lime and dark olive pair with good contrast, and the lockup is",
+     "better balanced. Neither logo goes far beyond common placeholder",
+     "conventions."
+    ]
+   },
+   "at": "2026-12-18T01:09:05.961Z"
+  },
+  {
+   "logo": "notch-block",
+   "row": "lime-notch",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/lime-notch"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1957078,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and well balanced: a lime gradient tile with a",
+     "notch cut out, a sensible gap, and a bold dark-olive sans whose weight",
+     "matches the mark. It reads well small, but a notched square with a",
+     "gradient is a very common template move."
+    ],
+    "rival": [
+     "The heavy geometric wordmark is solid and sets tightly, and the",
+     "lime-and-black palette works. The mark is two overlapping translucent",
+     "green forms, which shows some craft and more character than B, but it",
+     "is large for the name, sits close to it, and the translucency will",
+     "thin out at small sizes."
+    ],
+    "verdict": [
+     "B is slightly better as a usable logo because its proportions, spacing",
+     "and small-size legibility are tidier, although A's overlapping mark is",
+     "the more distinctive idea; both sit at or just below competent",
+     "stock-template level."
+    ]
+   },
+   "at": "2026-12-18T01:14:00.298Z"
+  }
+ ],
+ "latest": "lose"
+}

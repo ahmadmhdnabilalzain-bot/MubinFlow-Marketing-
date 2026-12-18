@@ -1,0 +1,183 @@
+{
+ "row": "rust-fox",
+ "logo": "facet-fox",
+ "rounds": [
+  {
+   "logo": "facet-fox",
+   "row": "rust-fox",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/rust-fox"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1571622,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The single-line lockup is tidy, and the mark and name are well",
+     "proportioned with good space around them. The low-poly origami fox",
+     "head is a very common cliché, though. Its four or five tones of",
+     "orange, brown and beige will blur at small sizes, and the wordmark's",
+     "slightly loose tracking feels generic."
+    ],
+    "rival": [
+     "The heavy, wide, stacked wordmark matches the solid weight of the",
+     "mark, and the rust-and-dark-brown pair is warm and confident. The mark",
+     "is much taller than the two-line name, and its jagged base and",
+     "floating ear shard look slightly unresolved. The flat silhouette",
+     "should still read well at small sizes."
+    ],
+    "verdict": [
+     "A is the stronger logo: its flat two-colour mark is more ownable and",
+     "holds up better at small sizes than B's familiar multi-shade faceted",
+     "fox, though A needs its mark-to-name proportion tightened."
+    ]
+   },
+   "at": "2026-12-18T01:11:13.885Z"
+  },
+  {
+   "logo": "facet-fox",
+   "row": "rust-fox",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/rust-fox"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy, evenly spaced wordmark sits cleanly beside a balanced mark.",
+     "But the faceted low-poly fox head is a stock trope, and its many small",
+     "tonal planes muddy when small."
+    ],
+    "rival": [
+     "The heavy extended grotesk is set tight in two lines, and its weight",
+     "matches the solid flat silhouette. Rust and deep brown work well",
+     "together. The mark is too big next to the name block, though, and the",
+     "zigzag cut at the bottom of the mark reads as unfinished."
+    ],
+    "verdict": [
+     "A is the better logo: its single bold silhouette reads small and owns",
+     "more of a look, while B is a familiar low-poly fox that blurs when",
+     "small."
+    ]
+   },
+   "at": "2026-12-18T01:15:47.574Z"
+  }
+ ],
+ "latest": "lose"
+}

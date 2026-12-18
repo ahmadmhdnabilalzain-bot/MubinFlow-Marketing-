@@ -1,0 +1,170 @@
+{
+ "row": "gold-quill",
+ "logo": "quill",
+ "rounds": [
+  {
+   "logo": "quill",
+   "row": "gold-quill",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-quill"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2029668,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The heavy serif wordmark is well set, and the mustard and dark brown",
+     "work well together. The gap between the tilted leaf and the name is",
+     "too wide, so the two read as separate parts. The fine vein lines will",
+     "be lost at small sizes, and a leaf or quill is a common idea."
+    ],
+    "rival": [
+     "The mark sits close to the name and rises above it, so the lockup",
+     "holds together and has energy. The open feather outline and its stem",
+     "are cleanly drawn. The bright orange-yellow against near-black is",
+     "punchy but less refined. The wide serif is competent but plain, and",
+     "the quill is just as common an idea."
+    ],
+    "verdict": [
+     "B is slightly better: its tight lockup reads as one unit, while A's",
+     "mark and name drift apart, though A has the more refined palette and",
+     "neither goes beyond a stock feather idea."
+    ]
+   },
+   "at": "2026-12-18T01:09:52.864Z"
+  },
+  {
+   "logo": "quill",
+   "row": "gold-quill",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/gold-quill"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20184439999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The mustard and dark brown palette is warm and works well together,",
+     "and the sharp bold serif name is set cleanly. The mark reads as half",
+     "leaf, half feather, and its hairline veins will break up at small",
+     "sizes. The gap between mark and name is wide enough that the lockup",
+     "feels like two separate pieces."
+    ],
+    "rival": [
+     "The heavy, tightly spaced serif wordmark is confident, and the solid",
+     "quill with negative-space cuts is clean and will read at small sizes.",
+     "But the mark sits high off the 'm' like a superscript, so the lockup",
+     "leans to the top right, and the cool grey sits loosely beside the warm",
+     "orange-yellow."
+    ],
+    "verdict": [
+     "B is narrowly better because its palette and horizontal lockup hold",
+     "together more calmly, even though A's quill is the better-made and",
+     "more scalable mark; both are common feather-and-serif ideas."
+    ]
+   },
+   "at": "2026-12-18T01:14:44.343Z"
+  }
+ ],
+ "latest": "lose"
+}

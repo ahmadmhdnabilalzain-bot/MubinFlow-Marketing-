@@ -1,0 +1,137 @@
+{
+ "row": "node-chain",
+ "logo": "chain-nodes",
+ "rounds": [
+  {
+   "logo": "chain-nodes",
+   "row": "node-chain",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/node-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1870278,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean geometric sans in a dark aubergine sits well with the mark,",
+     "with balanced spacing and a sensible mark-to-name ratio. The",
+     "interlocked-links mark is crisp and works well in two violets, though",
+     "the overlap knot is busy at small sizes and chain links are a common",
+     "idea."
+    ],
+    "rival": [
+     "The wordmark is bold and well kerned, but the mark sits very large",
+     "next to the name and nearly touches the L. The two-tone purple blob",
+     "mark has soft, generic shapes: two dark caps on a light cross-like",
+     "form that loses definition and would blur when small."
+    ],
+    "verdict": [
+     "B is better: its lockup is more balanced, its palette more controlled",
+     "and its mark more cleanly drawn, while A's oversized, soft mark crowds",
+     "the name and reads less clearly."
+    ]
+   },
+   "at": "2026-12-18T01:10:01.439Z"
+  },
+  {
+   "logo": "chain-nodes",
+   "row": "node-chain",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/node-chain"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1870044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A confident geometric bold wordmark in dark aubergine that balances",
+     "well with the mark, with good spacing and proportion. The interlocking",
+     "chain-link cross is cleanly drawn and uses a two-purple palette,",
+     "though the overlap in the middle gets busy small and the link motif is",
+     "familiar."
+    ],
+    "rival": [
+     "A clean, heavy geometric sans that sits at a fair weight beside the",
+     "mark. The mark is a soft plus or cross built from rounded blobs with",
+     "two flat violet caps. It reads as generic, and the two-tone pieces",
+     "feel unresolved and muddy at small sizes."
+    ],
+    "verdict": [
+     "B is better: its lettering and lockup are more balanced, its mark is",
+     "crisper and has a clearer idea, and its palette holds together, while",
+     "A's blob cross is generic and less well finished."
+    ]
+   },
+   "at": "2026-12-18T01:14:49.202Z"
+  }
+ ],
+ "latest": "win"
+}

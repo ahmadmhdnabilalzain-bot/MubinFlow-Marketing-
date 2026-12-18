@@ -1165,6 +1165,37 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/logo-library:
+    dependencies:
+      '@napi-rs/canvas':
+        specifier: 1.2.1
+        version: 1.2.1
+      '@payroll/marketing-brand-kit':
+        specifier: workspace:*
+        version: link:../brand-kit
+      fontkit:
+        specifier: 2.0.4
+        version: 2.0.4
+      pdf-lib:
+        specifier: 1.17.1
+        version: 1.17.1
+    devDependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@types/fontkit':
+        specifier: 2.0.9
+        version: 2.0.9
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/marketing:
     dependencies:
       '@payroll/contract':

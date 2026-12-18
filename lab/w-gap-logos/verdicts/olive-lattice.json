@@ -1,0 +1,145 @@
+{
+ "row": "olive-lattice",
+ "logo": "lattice-weave",
+ "rounds": [
+  {
+   "logo": "lattice-weave",
+   "row": "olive-lattice",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-lattice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1882878,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A refined, high-contrast serif with even spacing that sits well beside",
+     "the mark, in a lockup with balanced proportions and generous space.",
+     "The woven lattice is neat and turns two olive tones into an over-under",
+     "weave, but the rounded bar ends and close tones blur at small sizes,",
+     "and the colour is pleasant without much range."
+    ],
+    "rival": [
+     "The wordmark is a heavy, plain geometric sans that is legible but",
+     "generic, set close to a mark that is about as tall as the name. Each",
+     "half of the mark is a set of nested concentric arcs, and the thin",
+     "parallel lines in a pale yellow-green will fill in or fade at small",
+     "sizes and on light grounds. The mark's yellow-green also sits",
+     "awkwardly against the near-black text."
+    ],
+    "verdict": [
+     "A is the stronger logo: its type pairing is more considered, its mark",
+     "holds up better and it has a clearer idea, while B pairs a stock sans",
+     "with a fine-line mark that is low in contrast and loses detail when",
+     "small."
+    ]
+   },
+   "at": "2026-12-18T01:10:02.638Z"
+  },
+  {
+   "logo": "lattice-weave",
+   "row": "olive-lattice",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/olive-lattice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18686439999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 6.75
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted serif sits well against a compact woven lattice",
+     "mark with balanced spacing. The gradient on the weave looks a little",
+     "dated and muddy, and the hash-like grid is a familiar shape that turns",
+     "into a plain # at small sizes."
+    ],
+    "rival": [
+     "The bold geometric sans is solid but generic, and the grey 'L'",
+     "clashing with the dark 'ogoipsum' looks like a mistake. The mark is a",
+     "mirrored set of concentric arcs in a pale yellow that loses contrast",
+     "on grey, and its thin lines will close up when small."
+    ],
+    "verdict": [
+     "A is the better logo: its serif lettering and lattice mark form a more",
+     "coherent, more readable lockup, while B's thin pale mark and",
+     "inconsistent letter colour weaken it."
+    ]
+   },
+   "at": "2026-12-18T01:14:50.053Z"
+  }
+ ],
+ "latest": "lose"
+}
