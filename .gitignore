@@ -94,3 +94,4 @@ lab/w-ui-floor/rivals/
 # w-ui-floor: our own work-in-progress rounds are kept out; the judged
 # round is filed as webp in lab/w-ui-floor/judged/.
 lab/w-ui-floor/ours/
+lab/owner-tests/videos/
