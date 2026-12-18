@@ -15,7 +15,7 @@ vec2 m=(u_m-.5)*vec2(2.,-2.);
 vec2 q=(p+m*S(7)*.15)/S(5);float r=length(q),a=atan(q.y,q.x);
 float fold=S(1)*.5*sin(a*3.+u_a)+S(6)*.3*sin(a*5.-u_a*2.);
 float rr=r+fold*.25;
-float f=fl(vec2(a*S(0)*.05,rr*3.)+vec2(0.,u_a/TAU),vec2(0.,.5));
+float f=fl(vec2(a*S(0)*.05,rr*3.),vec2(0.,.5));
 float fil=pow(rdg(fract(f*S(0)*.12+rr)),6.)*S(4);
 float sheen=pow(.5+.5*cos(a*2.-u_a+rr*5.),4.)*S(2);
 vec3 irid=.5+.5*cos(TAU*(rr*.8+vec3(0.,.33,.67)));
@@ -32,7 +32,7 @@ export const SPECTRUM = piece({ id: "radial-spectrum",
   colours: ["#f2f4ff"], colourLabels: ["Filaments"], backdrop: -1,
   motionSlots: [5], stillAt: 3,
   body: `vec3 shade(vec2 p){
-vec2 q=p/S(0);float r=length(q),a=atan(q.y,q.x)+S(5)*u_a;
+vec2 q=p/S(0);float r=length(q),a=atan(q.y,q.x)+S(5)*1.5*sin(u_a);
 float tur=(fl(vec2(a*1.5,r*2.),vec2(0.,.6))-.5)*S(2);
 float f=fl(vec2(a*S(3)*3.,r*1.6+tur),vec2(0.,-.5));
 float fil=pow(rdg(f),6.);
@@ -185,7 +185,7 @@ export const DUST = piece({ id: "dust-vortex", name: "Dust vortex",
   stillAt: 3,
   body: `vec3 shade(vec2 p){
 float r=length(p)+.001,a=atan(p.y,p.x);
-float tw=a+S(1)*.04*log(r)*10.+S(4)*u_a+S(2)*.6*sin(r*5.-u_a);
+float tw=a+S(1)*.04*log(r)*10.+S(4)*1.6*sin(u_a)+S(2)*.6*sin(r*5.-u_a);
 vec2 g=vec2(tw*S(0)*.04,r*S(0)*.06+u_a*.0);
 float k=fl(g*3.,vec2(0.,S(3)));
 float streak=pow(rdg(fract(k*4.)),mix(2.,9.,S(7)));

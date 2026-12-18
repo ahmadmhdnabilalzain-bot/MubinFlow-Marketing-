@@ -1,0 +1,70 @@
+{
+ "effect": "rose-pleat-018",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "azure-lilac-vortex",
+  "url": "https://horizonx.so/shaders/azure-lilac-vortex"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1890846,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 6,
+ "rivalOriginality": 4,
+ "oursOverall": 6.75,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "The oxblood, rose and warm grey rings have a glowing pink edge and a",
+   "fine film grain, which give real depth and no banding. Across the",
+   "stills the centre swells and the rings ripple outward, a clear organic",
+   "motion with a small new highlight, though the liquid-gradient look is",
+   "a known trend and the greys turn a little muddy."
+  ],
+  "rival": [
+   "The navy to cobalt to cyan to white ramp is clean but familiar. A",
+   "dot-grid screen sits over the colour and gives it some texture, but",
+   "the grid looks a little muddy, like moiré, and a stray rounded corner",
+   "shows at the top right. Across the stills only the diagonal edge",
+   "drifts a little, so the motion feels almost static and has no clear",
+   "purpose."
+  ],
+  "verdict": [
+   "B is better: its palette is more distinctive, its glowing edges and",
+   "grain give it depth, and its rippling motion is visible and",
+   "purposeful, while A is a common blue gradient that barely moves."
+  ]
+ },
+ "at": "2026-12-18T01:24:41.830Z",
+ "url": "https://horizonx.so/shaders/azure-lilac-vortex",
+ "look": "rose-pleat-018"
+}

@@ -4,9 +4,8 @@
 // u_n colour stops in play (1..7), u_g grain, u_e edge fade, u_m pointer
 // (0..1), u_c[5] colours, u_b backdrop. `pal` runs the colours dark to
 // light over the stops; `fl` is value noise that flows and closes.
-import { LOOP_SECONDS } from "../glsl";
-
-export { LOOP_SECONDS };
+/** One loop of a look, at speed 1: short enough to show in a second. */
+export const LOOP_SECONDS = 8;
 export const LOOK_SLOTS = 16;
 export const LOOK_VERTEX = `#version 300 es
 in vec2 p;
@@ -38,6 +37,7 @@ vec3 pal(float t){int n=int(u_n+.5);if(n<2)return u_c[0];
 float x=clamp(t,0.,1.)*float(n-1);int i=int(min(floor(x),float(n-2)));
 return mix(stop(i),stop(i+1),smoothstep(0.,1.,x-float(i)));}
 vec3 spl(float t,float k){return vec3(pal(t+k).r,pal(t).g,pal(t-k).b);}
+float stp(float k){return mod(floor(u_a*k),floor(TAU*k));}
 float rdg(float n){return 1.-abs(2.*n-1.);}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 `;

@@ -1,0 +1,66 @@
+{
+ "effect": "saffron-topographic-flow-224",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "topographic-flow",
+  "url": "https://horizonx.so/shaders/topographic-flow"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2233948,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 6,
+ "rivalOriginality": 5,
+ "oursOverall": 6.5,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A restrained navy and mint duotone. The varied line weights and focus",
+   "blur give it real depth, and the dense contour funnel makes a strong",
+   "focal sweep. The tight bands alias into moiré, and the motion is a",
+   "smooth but modest drift."
+  ],
+  "rival": [
+   "A grey-on-black liquid contour field. It reads murky and low-contrast,",
+   "with soft, smeared detail and visible compression noise, and the three",
+   "stills barely change, so the motion is close to static."
+  ],
+  "verdict": [
+   "B is better: it has a clearer palette, depth and composition, and",
+   "visible smooth motion, while A is muddy and nearly still, though B's",
+   "dense lines need anti-aliasing to reach a premium finish."
+  ]
+ },
+ "at": "2026-12-18T01:34:38.678Z",
+ "url": "https://horizonx.so/shaders/topographic-flow",
+ "look": "saffron-topographic-flow-224"
+}

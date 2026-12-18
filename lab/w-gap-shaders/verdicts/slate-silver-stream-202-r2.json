@@ -1,0 +1,101 @@
+{
+ "effect": "slate-silver-stream-202",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "silver-stream",
+  "url": "https://horizonx.so/shaders/silver-stream"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2218942,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.75,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "White glowing heads with soft tails on near-black is a flat,",
+   "single-value palette, and the glow blobs show hard vertical clipping",
+   "seams and merge into each other when they overlap. The diagonal drift",
+   "is readable, but the sprites jitter and collide, and the forms read as",
+   "a literal sperm-swarm cliché, which a client brief would rarely want."
+  ],
+  "rival": [
+   "Fine silver strands curving over a deep green-black make a confident",
+   "sweep, with a large calm negative space and strands that taper into",
+   "scattered points for real depth. The finish is lightly compressed and",
+   "the motion between stills is a subtle shimmer rather than a clear",
+   "flow, but the flow-field reads as considered and ownable."
+  ],
+  "verdict": [
+   "B is the better piece: its restrained palette, sweeping composition",
+   "and fine-line depth feel deliberate and distinctive, while A's clipped",
+   "glow sprites and literal subject look like an unfinished particle",
+   "demo."
+  ]
+ },
+ "at": "2026-12-18T01:33:45.526Z",
+ "url": "https://horizonx.so/shaders/silver-stream",
+ "look": "slate-silver-stream-202"
+}

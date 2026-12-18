@@ -1,0 +1,98 @@
+{
+ "effect": "orchid-dither-wave-246",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "wave-1",
+  "url": "https://horizonx.so/shaders/wave-1"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2205182,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 4.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.25,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A near-black on black noise ridge is so low in contrast that the",
+   "effect almost disappears, and the stochastic grain looks muddy rather",
+   "than finished. The ridge does shift between the stills, but the motion",
+   "is hard to read."
+  ],
+  "rival": [
+   "The black and white ordered-dither halftone wave reads clearly, and a",
+   "strong diagonal falloff fills the frame with good balance. The dot",
+   "grid is crisp, but the dithering style is familiar, and the wave",
+   "motion across the stills is a simple undulation."
+  ],
+  "verdict": [
+   "A is the better piece: its high-contrast dithered wave is legible,",
+   "balanced and crisply rendered, while B's near-invisible dark-on-dark",
+   "grain wastes the same idea."
+  ]
+ },
+ "at": "2026-12-18T01:34:54.515Z",
+ "url": "https://horizonx.so/shaders/wave-1",
+ "look": "orchid-dither-wave-246"
+}

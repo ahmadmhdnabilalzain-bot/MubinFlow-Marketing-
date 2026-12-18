@@ -1,0 +1,78 @@
+{
+ "effect": "orchid-folds-005",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "alabaster-ice-silk",
+  "url": "https://horizonx.so/shaders/alabaster-ice-silk"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22399819999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 6,
+ "rivalOriginality": 3,
+ "oursOverall": 6,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 6,
+   "floor": 6.75
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The dithered pixel noise gives a generic gradient blob a distinctive",
+   "retro texture, and the forms shift visibly across the stills. The",
+   "magenta-violet-pink palette is loud and a little flat, and the grain",
+   "makes edges look rough rather than refined."
+  ],
+  "rival": [
+   "A clean cyan-to-cobalt palette with a soft white highlight and a",
+   "smooth, grainy blur, but the dark vignette edges look muddy. The three",
+   "stills barely differ, so the motion reads as nearly static, and the",
+   "blurred-gradient look is very common."
+  ],
+  "verdict": [
+   "B is slightly better: its dithered finish and visible movement make it",
+   "more distinctive than A, which is more polished but almost motionless",
+   "and very familiar."
+  ]
+ },
+ "at": "2026-12-18T01:22:13.662Z",
+ "url": "https://horizonx.so/shaders/alabaster-ice-silk",
+ "look": "orchid-folds-005"
+}

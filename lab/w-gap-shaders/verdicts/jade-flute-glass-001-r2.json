@@ -1,0 +1,97 @@
+{
+ "effect": "jade-flute-glass-001",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "a-shader",
+  "url": "https://horizonx.so/shaders/a-shader"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2253062,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 3.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 3
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.75,
+   "floor": 6.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The cool grey-blue blotches read as muddy and low-resolution, and the",
+   "thick dark rules are spaced unevenly with no clear focal structure.",
+   "The three stills look identical, so no purposeful motion can be seen."
+  ],
+  "rival": [
+   "A restrained monochrome fluted-glass effect. The ribs are fine and",
+   "crisp and the gradients are clean, and the diagonal light-dark split",
+   "gives it some structure. Across the stills the motion is barely",
+   "visible, and ribbed glass is a familiar trend."
+  ],
+  "verdict": [
+   "A is better because its render is cleaner and its composition is",
+   "clearer, while B looks blurry and unresolved; neither shows much",
+   "motion."
+  ]
+ },
+ "at": "2026-12-18T01:20:43.979Z",
+ "url": "https://horizonx.so/shaders/a-shader",
+ "look": "jade-flute-glass-001"
+}

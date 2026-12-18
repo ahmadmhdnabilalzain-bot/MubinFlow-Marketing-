@@ -1,0 +1,95 @@
+{
+ "effect": "meadow-iridescent-petal-107",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "iridescent-petal",
+  "url": "https://horizonx.so/shaders/iridescent-petal"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22114679999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 7,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The lavender halo around a near-black star with a pink core is",
+   "pleasant, but the scene is a blurred, centred glow with no detail and",
+   "heavy dark mass. Across the stills it rotates, breathes and the core",
+   "fades, which reads as smooth but simple, and the idea is a common",
+   "gradient-blob effect."
+  ],
+  "rival": [
+   "A restrained aubergine, sage and slate palette with an iridescent",
+   "white rim gives the folded ribbon forms real depth, and the S-curve",
+   "composition is strong. The fine wave lines show moiré and the edges",
+   "are slightly soft, and over the stills the forms only drift a little."
+  ],
+  "verdict": [
+   "A is better: its layered folded forms, more sophisticated palette and",
+   "lit iridescent edges have much more depth and individuality than B's",
+   "generic blurred star glow, even though A's line texture shows some",
+   "moiré."
+  ]
+ },
+ "at": "2026-12-18T01:29:14.899Z",
+ "url": "https://horizonx.so/shaders/iridescent-petal",
+ "look": "meadow-iridescent-petal-107"
+}

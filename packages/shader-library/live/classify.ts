@@ -3,7 +3,9 @@
 export type CatRow = { url: string; controls: { ranges: string[];
   choices: string[]; other: string[] } };
 
-const RANGE = /^(\w+): (.*?) (-?[\d.]+)\.\.(-?[\d.]+) step ([\d.]+) = (-?[\d.]+)$/;
+const N = "(-?[\\d.]+)";
+const RANGE = new RegExp(
+  `^(\\w+): (.*?) ${N}\\.\\.${N} step ([\\d.]+) = ${N}$`);
 export type Parsed = { group: string; label: string; min: number;
   max: number; step: number; def: number };
 

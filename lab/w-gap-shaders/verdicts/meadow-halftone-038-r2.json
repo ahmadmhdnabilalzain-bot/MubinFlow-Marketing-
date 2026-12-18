@@ -1,0 +1,67 @@
+{
+ "effect": "meadow-halftone-038",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "cmyk-rosette-halftone",
+  "url": "https://horizonx.so/shaders/cmyk-rosette-halftone"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22222619999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 2,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 1,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 2,
+ "oursOverall": 5.75,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "B is a clean, even halftone dot grid. The dots are crisp, and the",
+   "diagonal light band changes dot size smoothly, with no banding or",
+   "jagged edges. The palette is a single green on black, and the motion",
+   "is a slow drift of the light band, which is pleasant but limited.",
+   "Halftone gradients like this are common."
+  ],
+  "rival": [
+   "The effect never renders. All three stills show a black canvas with a",
+   "loading spinner beside the editor panel, so the effect itself is",
+   "absent and only the UI chrome is visible. The side panel promises a",
+   "CMYK rosette halftone, but none of it appears on screen."
+  ],
+  "verdict": [
+   "B is clearly better. It is a working, well-finished halftone with",
+   "smooth motion, while A shows only a loading spinner on a black canvas."
+  ]
+ },
+ "at": "2026-12-18T01:24:57.782Z",
+ "url": "https://horizonx.so/shaders/cmyk-rosette-halftone",
+ "look": "meadow-halftone-038"
+}

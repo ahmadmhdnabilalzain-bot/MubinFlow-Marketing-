@@ -1,0 +1,79 @@
+{
+ "effect": "meadow-ring-lines-195",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "shader-lines",
+  "url": "https://horizonx.so/shaders/shader-lines"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1909246,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 6,
+ "oursOverall": 6,
+ "falls": [
+  {
+   "criterion": "aesthetics",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The two blues work well together, and the vignette gives a sense of",
+   "depth. The layout is centred and fills the frame, and the lobes turn",
+   "and change shape smoothly. The pinch at the centre shows moiré",
+   "artefacts, though, and hypnotic contour rings are a familiar op-art",
+   "effect."
+  ],
+  "rival": [
+   "The palette is just white on black, with a soft glow where the ring",
+   "crosses the slit lines. The ring runs past the left and right edges,",
+   "which spoils the balance, and its broken segments look slightly",
+   "aliased. Across the stills it only wobbles and shifts a little."
+  ],
+  "verdict": [
+   "A is a little better: the light ring seen through vertical slits is",
+   "less common than B's contour swirl, but neither has strong enough",
+   "craft or motion to get past competent."
+  ]
+ },
+ "at": "2026-12-18T01:32:57.250Z",
+ "url": "https://horizonx.so/shaders/shader-lines",
+ "look": "meadow-ring-lines-195"
+}

@@ -82,7 +82,7 @@ vec2 q=(g*2.-u_res)/u_res.y;
 float y=q.y*.5+.5;
 float w=S(0)*(sin(q.x*S(1)*4.+u_a)+.5*sin(q.x*S(1)*9.-u_a*2.));
 float lvl=S(2)+w;
-float th=hs(g+floor(u_a*3.))-.5;
+float th=hs(g+stp(3.))-.5;
 float m=step(y,lvl+th*S(3)*.3);
 vec3 bg=vec3(.04,.045,.05);
 return mix(bg,u_c[0],m);}` });

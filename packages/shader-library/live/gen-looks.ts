@@ -38,9 +38,10 @@ function build(r: CatRow, idx: number): MarketingLookRow {
   const slug = slugOf(r.url);
   const rng = r.controls.ranges.map(parseRange);
   const grad = isGradient(r);
-  const tech: string = grad ? gradientTechnique(rng.find((x) => x.group === "Look")!
-    .label) : (BESPOKE[slug] ?? (() => { throw new Error(
-    `no bespoke technique for ${slug}`); })());
+  const first = rng.find((x) => x.group === "Look")!;
+  const own = BESPOKE[slug];
+  if (!grad && !own) throw new Error(`no bespoke technique for ${slug}`);
+  const tech: string = grad ? gradientTechnique(first.label) : own!;
   const t = marketingTechniqueById(tech);
   const h = hash(r.url);
   const pal = marketingPaletteAt(h % MARKETING_PALETTES.length);
@@ -48,10 +49,13 @@ function build(r: CatRow, idx: number): MarketingLookRow {
     [p.min, p.max, p.step, p.def] as [number, number, number, number];
   const stops = rng.find((x) => /Palette Stops/.test(x.label));
   const grain = rng.find((x) => /Grain Amount/.test(x.label));
+  // A row with no speed slider still gets ours: 0 to 3, default 1.
   const speed = rng.filter((x) => x.group === "Motion").find(
-    (x) => /speed|velocity/i.test(x.label)) ?? rng.at(-1)!;
+    (x) => /speed|velocity/i.test(x.label));
   const params = rng.filter((x) => x !== stops && x !== grain
     && x !== speed);
+  const spd = speed ? quad(speed) : [0, 3, 0.02, 1] as
+    [number, number, number, number];
   const slots = grad ? slotsOf(params.filter((x) => x.group === "Look"))
     : params.map((_, i) => i);
   const choices = r.controls.choices.map((c) => {
@@ -68,7 +72,7 @@ function build(r: CatRow, idx: number): MarketingLookRow {
   ranges: params.map((p, i) => ({ slot: slots[i]!, min: p.min,
     max: p.max, step: p.step, def: p.def })),
   stops: stops ? quad(stops) : null, grain: grain ? quad(grain) : null,
-  speed: quad(speed), choices, seed: [q(((h >>> 3) % 997) / 37),
+  speed: spd, choices, seed: [q(((h >>> 3) % 997) / 37),
     q(((h >>> 7) % 991) / 41)] };
 }
 

@@ -1,0 +1,73 @@
+{
+ "effect": "orchid-neural-noise-142",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "neural-noise-cursor",
+  "url": "https://horizonx.so/shaders/neural-noise-cursor"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2204582,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 6,
+ "oursOverall": 6.25,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A crisp, glowing caustic network with good depth from the bright",
+   "filaments to the soft haze, clean and with no banding; the",
+   "near-monochrome cyan-white on black is handsome but generic, and the",
+   "motion is a fluid, organic warp of the whole web."
+  ],
+  "rival": [
+   "The spiral vortex gives the frame a clear central focal point and a",
+   "more distinctive idea, but the dim green strands are muddy and soft,",
+   "the frame has visible rounded-corner edges, and the motion across the",
+   "stills is close to static."
+  ],
+  "verdict": [
+   "A is the better piece: its render is cleaner and brighter, and it",
+   "visibly moves. B has the stronger compositional idea, but its",
+   "execution is murky and it barely animates."
+  ]
+ },
+ "at": "2026-12-18T01:30:34.068Z",
+ "url": "https://horizonx.so/shaders/neural-noise-cursor",
+ "look": "orchid-neural-noise-142"
+}

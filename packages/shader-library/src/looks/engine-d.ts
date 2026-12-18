@@ -121,7 +121,8 @@ float sh=1.+S(3)*.5*sin(u_a*2.+hs(cell)*TAU);
 float m=smoothstep(rad+.7,rad-.3,length(f*sp));
 vec3 col=mix(u_c[2],mix(u_c[3],u_c[1],t),smoothstep(0.,.6,t));
 col=mix(col,u_c[4],smoothstep(.75,1.,t)*.5);
-float ed=smoothstep(0.,.3,min(min(gl_FragCoord.x,u_res.x-gl_FragCoord.x)/u_res.x,.3));
+float ex=min(gl_FragCoord.x,u_res.x-gl_FragCoord.x)/u_res.x;
+float ed=smoothstep(0.,.3,min(ex,.3));
 m*=mix(1.,ed,S(4));
 return u_b+col*m*S(2)*sh*(.5+.5*fld);}` });
 

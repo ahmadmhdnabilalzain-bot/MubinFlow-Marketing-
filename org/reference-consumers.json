@@ -67,6 +67,17 @@
    ]
   },
   {
+   "path": "tools/shaders-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/media-review.mjs",
    "export": "main",
    "needs": [

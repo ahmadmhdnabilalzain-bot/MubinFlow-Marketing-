@@ -15,7 +15,7 @@ float petal=sin(a*5.+u_a)*.5+.5;
 float ph=r*S(3)*7.-S(2)*1.6*petal*r+u_a;
 float h=.5+.5*sin(ph);
 float rim=pow(h,2.);
-vec3 irid=.5+.5*cos(TAU*(ph/TAU*.5+vec3(0.,.33,.67)));
+vec3 irid=.5+.5*cos(TAU*((ph-u_a)/TAU*.5+vec3(0.,.33,.67)));
 vec3 c=mix(u_c[0],u_c[1],rim);
 c=mix(c,c*irid*1.5,S(4)*.4);
 c*=S(0)*smoothstep(2.4,.1,r);
@@ -61,7 +61,8 @@ vec2 g=vec2(fl(q+vec2(.05,0.),d)-fl(q-vec2(.05,0.),d),
 fl(q+vec2(0.,.05),d)-fl(q-vec2(0.,.05),d))*sw*8.;
 vec3 n=normalize(vec3(-g,.45));
 float diff=dot(n,normalize(vec3(.4,.6,.7)))*.5+.5;
-float spec=pow(max(dot(reflect(vec3(0,0,-1.),n),normalize(vec3(.4,.6,.7))),0.),22.);
+vec3 L=normalize(vec3(.4,.6,.7));
+float spec=pow(max(dot(reflect(vec3(0,0,-1.),n),L),0.),22.);
 vec3 c=pal(diff);
 c+=(.5+.5*cos(TAU*(h*3.+vec3(0.,.33,.67))))*S(0)*.25*diff;
 c+=u_c[2]*spec*.6;
@@ -80,7 +81,7 @@ float sdf=length(q*vec2(1.,.8)-vec2(0.,.1))-.7+.25*(fl(q*1.6,vec2(0.,.4))-.5)
 float melt=smoothstep(.1,-.3,sdf);
 float g=floor(S(1)*.45);
 vec2 cell=floor(gl_FragCoord.xy/(u_res.y/S(1)*1.5));
-float gr=hs(cell+floor(u_a));
+float gr=hs(cell+stp(1.));
 float th=smoothstep(.0,.8,melt+(hs(cell)-.5)*.5);
 float dots=step(gr*.7,th);
 vec3 c=mix(u_c[1],u_c[2],pow(melt,2.));
@@ -114,7 +115,7 @@ export const TELEVISION = piece({ id: "old-television",
     "Dark colour"], backdrop: 1, motionSlots: [2], stillAt: 3,
   body: `vec3 shade(vec2 p){
 vec2 m=(u_m-.5)*2.;
-float n=fl(p*S(1)*3.+vec2(0.,u_a),vec2(0.,1.));
+float n=fl(p*S(1)*3.,vec2(0.,1.));
 float roll=fl(vec2(0.,p.y*.6),vec2(0.,.5));
 float scan=.9+.1*sin(gl_FragCoord.y*1.6);
 float bl=exp(-dot(p-m*S(2)*.3,p-m*S(2)*.3)*.9/S(0))*.6;
@@ -177,6 +178,6 @@ float pl=fl(q*(.6+S(2)*3.),vec2(.5,.2));
 pl=clamp((pl-.5)*S(3)+.5,0.,1.);
 float wv=.5+.5*sin(dot(q,vec2(cos(S(6)*.01745),sin(S(6)*.01745)))*S(4)*3.-u_a);
 float v=mix(pl,wv,.35)*mix(1.,wv,S(5)*.5);
-float th=(hs(g+floor(u_a))-.5)*.12;
+float th=(hs(g+stp(1.))-.5)*.12;
 float m=step(S(1),v+th);
 return mix(u_b,u_c[1],m);}` });

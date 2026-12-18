@@ -41,7 +41,11 @@ export function marketingLookRenderer(gl: WebGL2RenderingContext,
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(prog, n);
+  const buf = gl.getParameter(gl.ARRAY_BUFFER_BINDING) as WebGLBuffer;
   return { draw(timeS, v, pointer = [0.5, 0.5]) {
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const k = marketingLookUniforms(row, t, schema, v);
     const cv = gl.canvas;
     gl.viewport(0, 0, cv.width, cv.height);

@@ -1,0 +1,73 @@
+{
+ "effect": "copper-halftone-orbit-092",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "halftone-orbit",
+  "url": "https://horizonx.so/shaders/halftone-orbit"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22525479999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 5,
+ "oursOverall": 6.75,
+ "falls": [
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The halftone dots are crisp on a near-black ground, and the dot size",
+   "steps smoothly from the dense ring core to the fine background screen,",
+   "with no banding or jagged edges. The ring visibly reshapes between",
+   "stills into an organic, breathing loop, though a halftone blob is a",
+   "fairly familiar web effect."
+  ],
+  "rival": [
+   "The ring has some volume from soft lighting on its lower left, but the",
+   "whole frame is blurry and grey, like a low-resolution capture, so the",
+   "dots lose their edges and contrast. The three stills are almost",
+   "identical, so the motion reads as nearly static and adds little."
+  ],
+  "verdict": [
+   "A is better: its render is sharp and its morphing motion is clearly",
+   "visible, while B is soft, muddy and barely moves."
+  ]
+ },
+ "at": "2026-12-18T01:28:21.163Z",
+ "url": "https://horizonx.so/shaders/halftone-orbit",
+ "look": "copper-halftone-orbit-092"
+}
