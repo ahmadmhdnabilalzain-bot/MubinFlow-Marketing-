@@ -19,17 +19,18 @@ export const EFFECT_META: Record<string, EffectMeta> = {
     moods: ["calm", "quiet", "minimal"],
     tags: ["background", "noise", "texture"],
     weight: "light", pictures: false },
-  orb: { summary: "Glass sphere with a turning energy field, filaments "
-    + "and a halo; the pointer tilts it.", moods: ["bold", "tech",
-    "dark", "futuristic"], tags: ["hero", "sphere", "plasma", "glass"],
+  orb: { summary: "Plasma globe in ink and gold with orbit rings and a "
+    + "dial; the pointer tilts it.", moods: ["bold", "tech", "dark",
+    "futuristic"], tags: ["hero", "globe", "plasma", "rings"],
   weight: "rich", pictures: false },
-  blob: { summary: "Soft 3D blob in brushed metal lit by the brand "
-    + "colours.", moods: ["playful", "premium", "soft"],
-  tags: ["hero", "3d", "metal", "sphere"],
+  blob: { summary: "Orrery: a ribbed cobalt body, a glowing orbit ring "
+    + "with a glass torus, a satin pill and a bead.", moods: ["playful",
+    "premium", "bold"], tags: ["hero", "3d", "orrery", "cobalt"],
   weight: "rich", pictures: false },
-  glass: { summary: "Glass sphere with chromatic refraction.",
-    moods: ["premium", "tech", "clean"],
-    tags: ["hero", "3d", "glass", "refraction"],
+  glass: { summary: "Bevelled eight-pointed glass star with an engraved "
+    + "inner star over sliding light bars, on a dark ink palette.",
+    moods: ["premium", "tech", "dark"],
+    tags: ["hero", "3d", "glass", "star", "refraction"],
     weight: "rich", pictures: false },
   gallery: { summary: "Curved 3D card gallery the viewer sits inside; "
     + "edge cards grow and tilt.", moods: ["editorial", "premium",
@@ -43,9 +44,10 @@ export const EFFECT_META: Record<string, EffectMeta> = {
     + "the viewer, moved by scroll.", moods: ["immersive", "bold",
     "dark"], tags: ["slider", "scroll", "tunnel", "3d"],
   weight: "rich", pictures: true },
-  film: { summary: "Two film strips slide past; the frame under the "
-    + "pointer lifts and shows a play button.", moods: ["cinematic",
-    "editorial", "dark"], tags: ["video", "cards", "film", "showreel"],
+  film: { summary: "Dark film strip that hops frame by frame and rests "
+    + "on a lit hero frame; the frame under the pointer plays.",
+    moods: ["cinematic", "editorial", "dark"],
+    tags: ["video", "cards", "film", "showreel"],
   weight: "rich", pictures: true },
   tilt: { summary: "Card that leans toward the pointer with a moving "
     + "glare and a floating chip.", moods: ["premium", "clean",
@@ -67,4 +69,20 @@ export const EFFECT_META: Record<string, EffectMeta> = {
     + "rest smaller and dimmer.", moods: ["clean", "calm", "premium"],
   tags: ["cards", "carousel", "slider", "product"],
   weight: "standard", pictures: true },
+  helix: { summary: "Picture cards climb a 3D spiral; near cards are "
+    + "large and sharp, the far side fades.", moods: ["editorial",
+    "premium", "playful"], tags: ["gallery", "cards", "helix", "3d"],
+  weight: "rich", pictures: true },
+  sculpt: { summary: "Banded satin sculpture in soft studio light, "
+    + "lit in the brand colours; the pointer turns it.", moods:
+    ["premium", "soft", "bold"], tags: ["hero", "3d", "satin",
+    "sculpture"], weight: "rich", pictures: false },
+  glow: { summary: "Nested pointed glass arches on black, with a "
+    + "prismatic light wedge, a floor reflection and motes.", moods:
+    ["dark", "premium", "cinematic"], tags: ["hero", "glass", "arches",
+    "light"], weight: "rich", pictures: false },
+  star: { summary: "Four-point star cut from a diamond frame filled "
+    + "with rising columns of coloured light.", moods: ["dark",
+    "tech", "futuristic"], tags: ["hero", "star", "portal", "light"],
+  weight: "rich", pictures: false },
 };
