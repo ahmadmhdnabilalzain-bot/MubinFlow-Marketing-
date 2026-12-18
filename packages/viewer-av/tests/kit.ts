@@ -20,9 +20,10 @@ export function clip(sound = true): Uint8Array {
 
 const NOTES = mkdtempSync(path.join(tmpdir(), "av-notes-"));
 mkdirSync(path.join(NOTES, "org", "motion-notes"), { recursive: true });
-copyFileSync(path.resolve(__dirname, "../../../org",
-  "motion-note-rules.json"), path.join(NOTES, "org",
-  "motion-note-rules.json"));
+for (const f of ["motion-note-rules.json", "video-sheet.json"]) {
+  copyFileSync(path.resolve(__dirname, "../../../org", f),
+    path.join(NOTES, "org", f));
+}
 process.env.MF_NOTES_ROOT = NOTES;
 const w = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`)
   .join(" ");
@@ -44,7 +45,11 @@ export function fileNote(bytes: Uint8Array, o: { arabic?: number;
     loudnessLufs: -20 },
   timeline: [{ start: 0, end: 2, what: w(per), direction: w(per),
     speed: w(per), easing: w(per), smooth: true }],
-  sections: Object.fromEntries(SECTIONS.map((k) => [k, w(per)])),
+  sections: Object.fromEntries(SECTIONS.map((k) => [k, k === "music"
+    ? `${w(per)} estimated` : w(per)])),
+  archetypes: [{ kind: "commercial", from: 0, to: 2 }],
+  sheet: Object.fromEntries(["continuity", "performance",
+    "cinematography", "realism"].map((k) => [k, w(per)])),
   arabicCaptions: Array.from({ length: o.arabic ?? 0 }, (_, i) => ({
     at: 0.5 + i * 0.4, box: { x: 0.1, y: 0.7, w: 0.6, h: 0.2 } })),
   model: "m", date: "d" };

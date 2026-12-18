@@ -39,13 +39,13 @@
       "start": 0,
       "end": 0.4,
       "what": [
-        "White blank screen displays before color transition."
+        "White blank screen cuts to solid vibrant yellow display"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "instant"
       ],
       "easing": [
         "none"
@@ -56,53 +56,35 @@
       "start": 0.4,
       "end": 1.2,
       "what": [
-        "Bright chartreuse yellow solid background fills the entire",
-        "frame."
+        "Solid bright yellow background displays with cookie prompt",
+        "appearing at base"
       ],
       "direction": [
-        "none"
-      ],
-      "speed": [
         "static"
       ],
-      "easing": [
+      "speed": [
         "none"
       ],
-      "smooth": false
-    },
-    {
-      "start": 1.2,
-      "end": 1.5,
-      "what": [
-        "A website cookie consent banner pops up along the bottom edge",
-        "with dark buttons."
-      ],
-      "direction": [
-        "upward"
-      ],
-      "speed": [
-        "fast"
-      ],
       "easing": [
-        "abrupt start and stop"
+        "none"
       ],
       "smooth": true
     },
     {
-      "start": 1.5,
-      "end": 4.3,
+      "start": 1.2,
+      "end": 4.4,
       "what": [
-        "Whalar whale-tail geometric logo animates in the screen center",
-        "through morphing textures and glitching digital noise."
+        "Central stylized Whalar whale-tail geometric logo morphs through",
+        "glitching, wireframe, textured, and colorful digital states"
       ],
       "direction": [
-        "in-place morphing"
+        "center pulsing and morphing"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "ease-in-out"
+        "abrupt cuts and soft morphs"
       ],
       "smooth": true
     },
@@ -110,50 +92,68 @@
       "start": 4.4,
       "end": 5,
       "what": [
-        "Homepage header loads with top nav bar and a montage of creator",
-        "video clips revealing behind cutouts."
+        "Website header 'whalar' reveals; mixed-media reel flashes",
+        "central creator video"
       ],
       "direction": [
-        "stationary scroll start"
+        "downward reveal"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "none"
+        "snappy ease-out"
       ],
-      "smooth": false
+      "smooth": true
     },
     {
       "start": 5,
       "end": 8.3,
       "what": [
-        "Rapid-cut video montage plays featuring multiple content",
-        "creators dancing, talking, and stylized glitch effects."
+        "Rapid montage of creator video clips with hand-drawn white and",
+        "neon outline scribbles and text overlays"
       ],
       "direction": [
-        "none"
+        "rapid central cuts"
       ],
       "speed": [
-        "very fast cuts"
+        "very fast"
       ],
       "easing": [
-        "abrupt cuts"
+        "abrupt"
       ],
       "smooth": false
     },
     {
       "start": 8.3,
-      "end": 9.2,
+      "end": 12.2,
       "what": [
-        "Page scrolls downward rapidly to a yellow section reading 'WE",
-        "TRANSFORM BRANDS INTO CULTURAL DRIVERS'."
+        "Scroll down website passing bold text 'WE TRANSFORM BRANDS INTO",
+        "CULTURAL DRIVERS' to client testimonial and metrics"
       ],
       "direction": [
-        "upward scroll"
+        "vertical upward scroll"
       ],
       "speed": [
-        "fast"
+        "fast scrolling"
+      ],
+      "easing": [
+        "smooth linear scroll"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12.2,
+      "end": 14.6,
+      "what": [
+        "Grid transition reveals 'UNLOCK THE POWER OF CREATOR-LED MEDIA'",
+        "with video of dancing creator"
+      ],
+      "direction": [
+        "vertical upward scroll"
+      ],
+      "speed": [
+        "moderate"
       ],
       "easing": [
         "soft ease-out"
@@ -161,50 +161,14 @@
       "smooth": true
     },
     {
-      "start": 9.3,
-      "end": 10.5,
+      "start": 14.6,
+      "end": 16.5,
       "what": [
-        "Page continues scrolling through dark testimonials and imagery",
-        "featuring TikTok creator partnership text."
+        "Scrolls through blue and dark berry partner banner sections",
+        "displaying brand and platform logos"
       ],
       "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "smooth continuous"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 10.5,
-      "end": 12.2,
-      "what": [
-        "Continuous scroll reveals stat metrics '0.8X ROI' and '253%",
-        "IMPACT' next to video loops."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "moderate"
-      ],
-      "easing": [
-        "ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 12.3,
-      "end": 14.5,
-      "what": [
-        "Screen scrolls past 'COVERGIRL #BEACOVERGIRL' case study into",
-        "yellow four-quadrant service capabilities grid."
-      ],
-      "direction": [
-        "upward scroll"
+        "vertical upward scroll"
       ],
       "speed": [
         "fast"
@@ -215,117 +179,148 @@
       "smooth": true
     },
     {
-      "start": 14.6,
-      "end": 16,
-      "what": [
-        "Scroll moves through blue 'OUR CLIENTS' brand logo cloud into",
-        "dark magenta 'OUR PARTNERS' section."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "smooth continuous"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 16.1,
+      "start": 16.5,
       "end": 17.92,
       "what": [
-        "Scroll finishes at the footer section displaying animated",
-        "headline 'WORK GROW WITH MAKE CREATE' and bold text 'WE ARE",
-        "WHALAR'."
+        "Scroll reaches footer lockup 'PARTNER WORK GROW MAKE CREATE' and",
+        "bold centered title 'WE ARE WHALAR'"
       ],
       "direction": [
-        "upward scroll to stop"
+        "vertical scroll to static lock"
       ],
       "speed": [
-        "moderate decelerating"
+        "decelerating"
       ],
       "easing": [
-        "ease-out stop"
+        "smooth ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
     "hook": [
-      "[0.0-17.9 s] Begins with high-contrast electric lime yellow and",
-      "an animated, glitching logo that disrupts expectations before",
-      "jumping into high-energy creator video montages."
+      "[0.0-17.9 s] The video opens with a stark yellow canvas followed",
+      "by a rapidly morphing chromatic logo mark, seizing attention",
+      "through high-contrast digital glitches and kinetic texture",
+      "transitions."
     ],
     "shots": [
-      "[0.0-17.9 s] Screen-recording style sequence. Shot 1",
-      "(0:00-0:00.4): white screen. Shot 2 (0:00.4-0:04.3): lime yellow",
-      "intro animation with logo morph. Shots 3-17 (0:04.4-0:08.3):",
-      "rapid 0.2s cuts of various creators performing to camera. Shot",
-      "18 (0:08.3-0:17.92): vertical webpage scrolling showcase",
-      "traversing agency sections, client metrics, case studies,",
-      "partner logos, and website footer."
+      "[0.0-17.9 s] 0.0-4.4s: full-screen brand logo animation against",
+      "bright lime-yellow background. 4.4-8.3s: fast-cut UI hero reel",
+      "featuring diverse creators with neon line VFX. 8.3-12.2s:",
+      "webpage scroll showcasing large agency headlines, client quotes",
+      "(TikTok), and metrics. 12.2-14.6s: creator-led media feature",
+      "block with video loop. 14.6-17.92s: partner badges, navigation",
+      "tiers, and final bold agency typographic lockup."
     ],
     "captions": [
-      "[0.0-17.9 s] Website textual content displayed throughout",
-      "scroll: 'THE WORLD'S LEADING CREATOR AND SOCIAL AGENCY', 'WE",
-      "TRANSFORM BRANDS INTO CULTURAL DRIVERS', '0.5X ROI', '253%",
-      "IMPACT', 'UNLOCK THE POWER OF CREATOR-LED MEDIA', and 'WE ARE",
-      "WHALAR'."
+      "[0.0-17.9 s] The on-screen captions include baked-in website UI",
+      "copy: 'THE WORLD'S LEADING CREATOR AND SOCIAL AGENCY'",
+      "(04.600-07.800), 'WE TRANSFORM BRANDS INTO CULTURAL DRIVERS'",
+      "(08.300-09.200), 'Working with Whalar was beyond exceptional...'",
+      "(09.300-10.000), 'NO ONE ELSE HAS THE SAME UNDERSTANDING,",
+      "PROXIMITY & TRUST OF CREATORS' (10.200-10.600), 'WE ARE THE",
+      "SECRET GROWTH WEAPON FOR CMOS' (10.600-11.400), 'UNLOCKING THE",
+      "POWER OF CREATORS' (11.600-12.200), and 'WE ARE WHALAR'",
+      "(16.600-17.920), along with a standard cookie consent notice",
+      "overlay at the bottom from 01.200 to 17.920."
     ],
     "transitions": [
-      "[0.0-17.9 s] Hard cuts throughout creator reel segment;",
-      "continuous smooth vertical page scrolling downward across the",
-      "website body."
+      "[0.0-17.9 s] Hard cuts throughout the animated logo glitch",
+      "segment (01.7-04.4s) and creator montage (05.0-08.3s), shifting",
+      "into continuous vertical webpage scroll motion downwards across",
+      "content blocks from 08.3s to 17.92s."
     ],
     "effects": [
-      "[0.0-17.9 s] Digital noise displacement, textural fills within",
-      "vector logo, outline cutout filters on creators, and live web",
-      "scroll rendering."
+      "[0.0-17.9 s] Animated textured glitching, wireframe render",
+      "rotations, color displacement on vector shapes, rotoscoped",
+      "hand-drawn sketch outlines, and dynamic screen recording scroll",
+      "effects."
     ],
     "sfx": [
-      "[0.0-17.9 s] None. No sound effects are present in the video."
+      "[0.0-17.9 s] None present in the media stream; silence",
+      "throughout."
     ],
     "music": [
-      "[0.0-17.9 s] None. The video file contains no audio track."
+      "[0.0-17.9 s] None present in the media stream; silent playback."
     ],
     "voiceover": [
-      "[0.0-17.9 s] None. No spoken commentary or speech occurs."
+      "[0.0-17.9 s] None present in the media stream; entirely visual",
+      "narrative."
     ],
     "colour": [
-      "[0.0-17.9 s] Dominant vibrant neon lime yellow, contrasted with",
-      "solid black, stark white, royal blue, and deep berry magenta",
-      "section backgrounds."
+      "[0.0-17.9 s] Dominant electric lime/neon yellow (#E2FC18)",
+      "combined with black (#000000), stark white (#FFFFFF), deep royal",
+      "blue, and rich berry red backgrounds across alternating web",
+      "sections."
     ],
     "typography": [
-      "[0.0-17.9 s] Heavy uppercase sans-serif condensed headline",
-      "typography paired with clean, minimalist modern sans-serif body",
-      "copy."
+      "[0.0-17.9 s] Modern clean sans-serif typography featuring bold",
+      "condensed uppercase headlines ('WE TRANSFORM BRANDS INTO",
+      "CULTURAL DRIVERS', 'WE ARE WHALAR') and minimalist lightweight",
+      "body sans-serif, appearing as baked-in website copy and crisp UI",
+      "overlays."
     ],
     "pacing": [
-      "[0.0-17.9 s] Starts steady, surges into extreme rapid-fire cuts",
-      "during creator showcase (around 5 cuts per second), then settles",
-      "into a fluid, brisk downward scroll."
+      "[0.0-17.9 s] Begins with rapid micro-cuts and glitch variations",
+      "(under 0.3s per state), accelerates during the creator clip",
+      "burst (0.2s cuts between 5s and 8.3s), and settles into a rapid",
+      "continuous downward scroll."
     ],
     "branding": [
-      "[0.0-17.9 s] Whalar branding featured prominently via tail",
-      "emblem, top navigation logo, and final hero footer text 'WE ARE",
-      "WHALAR'."
+      "[0.0-17.9 s] Whalar brand identity featured prominently via",
+      "geometric whale-tail emblem animation, main header navigation",
+      "logo, and final large-scale typographic lockup 'WE ARE WHALAR'."
     ],
     "cta": [
-      "[0.0-17.9 s] Various website call-to-action buttons visible",
-      "during the scroll including 'Explore What We Do', 'Media",
-      "Capabilities', and 'Get Started'."
+      "[0.0-17.9 s] 'The Whalar Way', 'Explore Work', 'Media",
+      "Capabilities', and 'Get Started' action buttons embedded",
+      "throughout interface."
     ],
     "endingLoop": [
-      "[0.0-17.9 s] Ends statically resting on the lower footer section",
-      "showing 'WE ARE WHALAR' and does not seamlessly loop back to the",
-      "opening blank screen."
+      "[0.0-17.9 s] Ends on clean monochrome footer screen with 'WE ARE",
+      "WHALAR'; does not loop back to the initial neon yellow screen."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 17.92
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-17.9 s] Opening frame is solid white quickly snapping to",
+      "neon yellow with a centered morphing glyph; closing frame",
+      "settles on high-contrast black-and-white web footer with",
+      "prominent 'WE ARE WHALAR' typography."
+    ],
+    "canvas": [
+      "[0.0-17.9 s] 8:5 display ratio; safe zones centered within",
+      "central 75% column flanked by persistent cookie UI overlay at",
+      "bottom; fast, energetic presentation tempo."
+    ],
+    "artDirection": [
+      "[0.0-17.9 s] Neon lime (#E2FC18), jet black (#000000), crisp",
+      "white (#FFFFFF), cobalt blue (#2343FA), deep burgundy (#5E102F);",
+      "flat shadowless vector elements combined with multimedia video",
+      "textures and clean responsive web UI."
+    ],
+    "choreography": [
+      "[0.0-17.9 s] 0.0-1.2s blank snap to neon yellow; 1.2-4.4s rapid",
+      "shape morphs and texture glitch iterations; 4.4-8.3s snappy UI",
+      "reveal and rapid-fire video montage; 8.3-17.92s continuous",
+      "linear scroll deceleration into final footer lockup."
+    ],
+    "camera": [
+      "[0.0-17.9 s] Locked-off digital screen recording vantage",
+      "maintaining strict planar 2D alignment with continuous vertical",
+      "page traversal."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:26:28.183+04:00",
-  "words": 529
+  "date": "2026-12-18T08:09:52.219+04:00",
+  "words": 714
 }

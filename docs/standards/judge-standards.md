@@ -600,6 +600,13 @@ each (org/visual-evidence.json). Open the reference sites themselves to study
 them; an aspect with no picture filed is studied from the live site or written
 as not seen. A reference not seen is never described from memory.
 
+## General
+
+- gpt-astra-intro (video): private:lab/owner-tests/videos; not seen: no
+  picture is filed, so it is never described or scored as beaten.
+- solace-agent-mesh (video): private:lab/owner-tests/videos; not seen: no
+  picture is filed, so it is never described or scored as beaten.
+
 ## consumer
 
 - ouraring.com (website): https://ouraring.com; pictures filed for copy,
@@ -1092,7 +1099,8 @@ Picture fit: Every picture shows the business and the subject its own copy
   piece whatever its other scores.
 References it is judged beside: feedbird, mixbloom, lyfemarketing,
   99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
+  solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -1129,7 +1137,7 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a ad. Their notes: [reference
+16 references are judged beside a ad. Their notes: [reference
 notes](reference-notes.md). Every one is studied, never a favourite few.
 
 - feedbird
@@ -1146,6 +1154,8 @@ notes](reference-notes.md). Every one is studied, never a favourite few.
 - ignitesocialmedia
 - ogilvy
 - edelman
+- gpt-astra-intro
+- solace-agent-mesh
 
 ## Standards for a card-page
 
@@ -2682,7 +2692,8 @@ Picture fit: Every picture shows the business and the subject its own copy
   piece whatever its other scores.
 References it is judged beside: feedbird, mixbloom, lyfemarketing,
   99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks,
-  whalar, viralnation, ignitesocialmedia, ogilvy, edelman.
+  whalar, viralnation, ignitesocialmedia, ogilvy, edelman, gpt-astra-intro,
+  solace-agent-mesh.
 ```
 
 ## The creative director's rubric
@@ -2719,7 +2730,7 @@ copy, art direction).
 
 ## Reference sites
 
-14 references are judged beside a story. Their notes: [reference
+16 references are judged beside a story. Their notes: [reference
 notes](reference-notes.md). Every one is studied, never a favourite few.
 
 - feedbird
@@ -2736,6 +2747,8 @@ notes](reference-notes.md). Every one is studied, never a favourite few.
 - ignitesocialmedia
 - ogilvy
 - edelman
+- gpt-astra-intro
+- solace-agent-mesh
 
 ## Standards for a ui-component
 

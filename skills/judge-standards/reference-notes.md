@@ -5,6 +5,13 @@ each (org/visual-evidence.json). Open the reference sites themselves to study
 them; an aspect with no picture filed is studied from the live site or written
 as not seen. A reference not seen is never described from memory.
 
+## General
+
+- gpt-astra-intro (video): private:lab/owner-tests/videos; not seen: no
+  picture is filed, so it is never described or scored as beaten.
+- solace-agent-mesh (video): private:lab/owner-tests/videos; not seen: no
+  picture is filed, so it is never described or scored as beaten.
+
 ## consumer
 
 - ouraring.com (website): https://ouraring.com; pictures filed for copy,

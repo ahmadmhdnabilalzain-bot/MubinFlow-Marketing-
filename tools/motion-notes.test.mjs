@@ -40,7 +40,10 @@ function goodNote(d, sha256 = 'a'.repeat(64)) {
     smooth: true }));
   const sections = Object.fromEntries(SECTIONS.map((k) => [k,
     words(per)]));
+  const sheet = Object.fromEntries(['continuity', 'performance',
+    'cinematography', 'realism'].map((k) => [k, words(per)]));
   const note = { sha256, measured: measured(d), timeline, sections,
+    archetypes: [{ kind: 'commercial', from: 0, to: d }], sheet,
     model: 'gemini-test', date: '2026-12-18' };
   return { ...note, words: wordsOf(note) };
 }
@@ -381,8 +384,8 @@ test('4os: a long video is described in parts, each meeting its floor',
       asked.push(len);
       assert.match(prompt, /part \d of 3/);
       const g = goodNote(len);
-      return { answer: { timeline: g.timeline, sections: g.sections },
-        model: 'm' };
+      return { answer: { timeline: g.timeline, sections: g.sections,
+        archetypes: g.archetypes, sheet: g.sheet }, model: 'm' };
     };
     const r = await describeVideo(f, { usage: {}, date: 'd', root, askFn });
     assert.deepEqual(asked.map(Math.round), [33, 33, 33]);
@@ -393,4 +396,186 @@ test('4os: a long video is described in parts, each meeting its floor',
     assert.match(r.note.sections.hook, /^\[0\.0-33\.3 s\] w0/);
     assert.equal(planSegments(60).length, 1);
     assert.equal(planSegments(129.5).length, 3);
+  });
+
+const withSound = (n) => ({ ...n, measured: { ...n.measured,
+  hasAudio: true } });
+
+test('4oz: a note names its archetype, and each stretch is covered', () => {
+  const n = goodNote(8);
+  n.archetypes = [];
+  assert.match(noteProblems(n).join(), /no archetype named/);
+  n.archetypes = [{ kind: 'sitcom', from: 0, to: 8 }];
+  assert.match(noteProblems(n).join(), /archetype is unknown/);
+  n.archetypes = [{ kind: 'ugc', from: 0, to: 3 }];
+  assert.match(noteProblems(n).join(), /archetypes leave 5\.0 s/);
+});
+
+test('4oz: sheet B needs each of its parts, and "none seen" is ok', () => {
+  for (const k of ['continuity', 'performance', 'cinematography',
+    'realism']) {
+    const n = goodNote(8);
+    n.sheet[k] = '';
+    assert.match(noteProblems(n).join(), new RegExp(`sheet part ${k}`));
+  }
+  const n = goodNote(8);
+  n.sheet.realism = 'none seen';
+  assert.deepEqual(noteProblems(n), []);
+  n.sheet.continuity = 'none';
+  assert.match(noteProblems(n).join(), /sheet continuity none/);
+});
+
+test('4oy: sheet A needs each of its parts, hex colours included', () => {
+  const a = (n) => ({ ...n, archetypes: [{ kind: 'motion-graphics',
+    from: 0, to: 8 }], sheet: { anchors: words(9), canvas: words(9),
+    artDirection: `${words(9)} #0a0a0a #ffffff #ff6600`,
+    choreography: words(9), camera: words(9) } });
+  const n = a(goodNote(8));
+  n.sections.typography = `${words(9)} baked`;
+  assert.deepEqual(noteProblems(n), []);
+  for (const k of ['anchors', 'canvas', 'artDirection', 'choreography',
+    'camera']) {
+    const m = a(goodNote(8));
+    m.sections.typography = `${words(9)} baked`;
+    delete m.sheet[k];
+    assert.match(noteProblems(m).join(), new RegExp(`sheet part ${k}`));
+  }
+  const nohex = a(goodNote(8));
+  nohex.sections.typography = 'baked';
+  nohex.sheet.artDirection = words(9);
+  assert.match(noteProblems(nohex).join(), /needs hex colours/);
+  const over = a(goodNote(8));
+  assert.match(noteProblems(over).join(), /needs baked or overlay/);
+});
+
+test('4oy: the music bed must say measured or estimated', () => {
+  const n = withSound(goodNote(8));
+  assert.match(noteProblems(n).join(), /music: needs measured or est/);
+  n.sections.music = `${words(9)} tempo 96 BPM estimated`;
+  assert.doesNotMatch(noteProblems(n).join(), /music: needs/);
+});
+
+test('4oz: a mixed film gets both sheets, split by time range', () => {
+  const n = goodNote(8);
+  n.archetypes = [{ kind: 'motion-graphics', from: 0, to: 4 },
+    { kind: 'ugc', from: 4, to: 8 }];
+  n.sections.typography = `${words(9)} overlay`;
+  n.sheet.anchors = words(9);
+  const bad = noteProblems(n).join();
+  assert.match(bad, /sheet part canvas/); // sheet A part missing
+  assert.doesNotMatch(bad, /sheet part continuity/); // sheet B present
+  Object.assign(n.sheet, { canvas: words(9), choreography: words(9),
+    camera: words(9), artDirection: `${words(9)} #0a0a0a` });
+  assert.deepEqual(noteProblems(n), []); // both sheets written
+  delete n.sheet.continuity; // the ugc stretch needs sheet B too
+  assert.match(noteProblems(n).join(), /sheet part continuity/);
+});
+
+test('4oy: the template is one file, read by the prompt and judge text',
+  async () => {
+    const { sheetPrompt } = await import('./lib/motion-gemini.mjs');
+    const t = sheetPrompt();
+    for (const title of ['Visual anchors', 'Locked art direction',
+      'Virtual camera', 'Continuity anchors', 'Realism faults']) {
+      assert.match(t, new RegExp(title));
+    }
+    const n = goodNote(8);
+    assert.match(judgeText('v.mp4', n), /Archetype: commercial 0\.0-8\.0 s/);
+    assert.match(judgeText('v.mp4', n), /Continuity anchors \(sheet B\)/);
+  });
+
+const ARABIC_WORDS = [{ type: 'word', text: '\u0645\u0631\u062D\u0628\u0627',
+  start: 0.2, end: 0.7 }, { type: 'word', text: '\u0628\u0643\u0645',
+  start: 0.8, end: 1.2 }];
+
+async function voiceFilm(name) {
+  const f = path.join(tmp, name);
+  ff('-f', 'lavfi', '-i', 'testsrc=size=160x120:rate=10', '-f', 'lavfi',
+    '-i', 'sine=frequency=440:duration=2', '-t', '2', '-pix_fmt',
+    'yuv420p', '-shortest', f);
+  return f;
+}
+const soundAnswer = () => {
+  const g = goodNote(2);
+  g.sections.music = `${g.sections.music} estimated`;
+  g.sections.typography = `${g.sections.typography} baked`;
+  return { timeline: g.timeline, sections: g.sections,
+    archetypes: g.archetypes, sheet: g.sheet };
+};
+
+test('4ou: Arabic voice-over words come from speech-to-text, not Gemini',
+  async () => {
+    const f = await voiceFilm('arabic-voice.mp4');
+    const root = path.join(tmp, 'store-voice');
+    const asked = [];
+    const r = await describeVideo(f, { usage: {}, date: 'd', root,
+      withVoice: true,
+      askFn: async () => ({ answer: soundAnswer(), model: 'm' }),
+      voiceAsk: async (audio) => {
+        asked.push(audio.length);
+        return { words: ARABIC_WORDS, language_code: 'ara',
+          language_probability: 0.98, audio_duration_secs: 2 };
+      } });
+    assert.ok(r.note, r.problems.join());
+    assert.equal(asked.length, 1);
+    assert.deepEqual(r.note.arabicVoice.map((w) => w.text),
+      ['\u0645\u0631\u062D\u0628\u0627', '\u0628\u0643\u0645']);
+    assert.equal(r.note.voiceLanguage, 'ara');
+    assert.deepEqual(noteProblems(r.note), []); // code's Arabic is allowed
+    assert.match(judgeText('v.mp4', r.note),
+      /read by speech-to-text \(not by Gemini\)/);
+    // the same Arabic in a Gemini field is still refused
+    const bad = { ...r.note, sections: { ...r.note.sections,
+      voiceover: '\u0645\u0631\u062D\u0628\u0627 words here' } };
+    assert.match(noteProblems(bad).join(), /Arabic script/);
+  });
+
+test('4ou: speech that is not Arabic is not kept; no sound, no call',
+  async () => {
+    const root = path.join(tmp, 'store-voice-en');
+    const en = await describeVideo(await voiceFilm('en-voice.mp4'),
+      { usage: {}, date: 'd', root, withVoice: true,
+        askFn: async () => ({ answer: soundAnswer(), model: 'm' }),
+        voiceAsk: async () => ({ words: [{ type: 'word', text: 'hello',
+          start: 0, end: 1 }], language_code: 'eng',
+        language_probability: 0.99 }) });
+    assert.equal(en.note.arabicVoice, undefined);
+    assert.equal(en.note.voiceLanguage, 'eng');
+    let called = 0;
+    const f = clip('quiet.mp4', 'testsrc=size=160x120:rate=10');
+    const quiet = await describeVideo(f, { usage: {}, date: 'd',
+      withVoice: true,
+      root: path.join(tmp, 'store-voice-q'),
+      askFn: async () => ({ answer: goodNote(2), model: 'm' }),
+      voiceAsk: async () => { called++; return null; } });
+    assert.ok(quiet.note);
+    assert.equal(called, 0);
+  });
+
+test('4ml: speech-to-text is priced by the second of audio', async () => {
+  const { estimateCall, readAnswer, readRequest, priceRow } = await import(
+    './lib/usage-meter.mjs');
+  const r = readRequest('https://api.elevenlabs.io/v1/speech-to-text',
+    'POST', new Uint8Array(32000));
+  const e = estimateCall(r);
+  assert.equal(e.model, 'scribe_v3');
+  const rate = priceRow('elevenlabs/scribe_v3').micros;
+  assert.equal(Math.round(e.micros), Math.round(rate * 2));
+  assert.equal(Math.round(e.worstMicros), Math.round(rate * 8));
+  const a = readAnswer(r, e, 200, { 'content-type': 'application/json' },
+    Buffer.from(JSON.stringify({ audio_duration_secs: 10 })));
+  assert.equal(Math.round(a.micros), Math.round(rate * 10));
+});
+
+test('4ou: speech-to-text is off by default (the key may not use it)',
+  async () => {
+    const f = await voiceFilm('voice-off.mp4');
+    let called = 0;
+    const r = await describeVideo(f, { usage: {}, date: 'd',
+      root: path.join(tmp, 'store-voice-off'),
+      askFn: async () => ({ answer: soundAnswer(), model: 'm' }),
+      voiceAsk: async () => { called++; return null; } });
+    assert.ok(r.note);
+    assert.equal(called, 0);
+    assert.equal(r.note.voiceLanguage, undefined);
   });

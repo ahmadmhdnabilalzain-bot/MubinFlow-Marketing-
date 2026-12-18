@@ -1,44 +1,41 @@
 | video | s | fps | cuts | sound | LUFS | words | floor |
 |---|---|---|---|---|---|---|---|
-| videos/solace-agent-mesh.mp4 | 28.491 | 30/30 | 0 | 44100 | -10.4 | 531 | 450 |
-| videos/oracle-ai-database.mp4 | 55.111 | 30/30 | 21 | 44100 | -18.1 | 1006 | 900 |
-| videos/gpt-astra-intro.mp4 | 129.474 | 24/24 | 1 | 44100 | -13.3 | 2712 | 1950 |
-| brandcrowd.com/home.mp4 | 10 | 25/25 | 19 | none | null | 392 | 300 |
-| hihello.com/case.mp4 | 18.28 | 25/25 | 0 | none | null | 395 | 300 |
-| marrow.red/home.mp4 | 26.12 | 25/25 | 1 | none | null | 610 | 450 |
-| feedbird/home.mp4 | 13.84 | 25/25 | 22 | none | null | 401 | 300 |
-| 99dollarsocial/home.mp4 | 12.24 | 25/25 | 22 | none | null | 443 | 300 |
-| ogilvy/home.mp4 | 13.72 | 25/25 | 34 | none | null | 428 | 300 |
-| whalar/home.mp4 | 17.92 | 25/25 | 17 | none | null | 529 | 300 |
-| linear.app/home.mp4 | 12.12 | 25/25 | 11 | none | null | 435 | 300 |
-| clay.com/service.mp4 | 13.44 | 25/25 | 0 | none | null | 624 | 300 |
-| baseten.co/home.mp4 | 13.68 | 25/25 | 13 | none | null | 418 | 300 |
-| loops/navbar.mp4 | 12 | 25/25 | 0 | none | null | 404 | 300 |
-| loops/hero-centred.mp4 | 12 | 25/25 | 0 | none | null | 521 | 300 |
+| videos/solace-agent-mesh.mp4 | 28.491 | 30/30 | 0 | 44100 | -10.4 | 737 | 450 |
+| videos/oracle-ai-database.mp4 | 55.111 | 30/30 | 21 | 44100 | -18.1 | 1324 | 900 |
+| videos/gpt-astra-intro.mp4 | 129.474 | 24/24 | 1 | 44100 | -13.3 | 3330 | 1950 |
+| brandcrowd.com/home.mp4 | 10 | 25/25 | 19 | none | null | 485 | 300 |
+| hihello.com/case.mp4 | 18.28 | 25/25 | 0 | none | null | 614 | 300 |
+| marrow.red/home.mp4 | 26.12 | 25/25 | 1 | none | null | 698 | 450 |
+| feedbird/home.mp4 | 13.84 | 25/25 | 22 | none | null | 590 | 300 |
+| 99dollarsocial/home.mp4 | 12.24 | 25/25 | 22 | none | null | 572 | 300 |
+| ogilvy/home.mp4 | 13.72 | 25/25 | 34 | none | null | 612 | 300 |
+| whalar/home.mp4 | 17.92 | 25/25 | 17 | none | null | 714 | 300 |
+| linear.app/home.mp4 | 12.12 | 25/25 | 11 | none | null | 660 | 300 |
+| clay.com/service.mp4 | 13.44 | 25/25 | 0 | none | null | 439 | 300 |
+| baseten.co/home.mp4 | 13.68 | 25/25 | 13 | none | null | 660 | 300 |
+| loops/navbar.mp4 | 12 | 25/25 | 0 | none | null | 665 | 300 |
+| loops/hero-centred.mp4 | 12 | 25/25 | 0 | none | null | 761 | 300 |
 
-calls 43, cost USD 1.7125, model gemini-3.8-flash
+calls 80, cost USD 3.0486, model gemini-3.8-flash
 
 --- judge input for videos/solace-agent-mesh.mp4: 2 blocks, images 0, hash fc60e6d7ee98
 [solace-agent-mesh.mp4: a video, given as notes and figures]
 Measured by code (true): 28.5 s, 1920x1080 (16:9), frame rate 30 stated and 30 average, 847 frames, 132 repeating the one before, 6 dropped, 0 cuts at [] s, sound 44100 Hz, loudness -10.4 LUFS.
 Written by a reader that watched it and judged nothing:
-0.0-1.1 s: Glowing arrow cursor enters from screen left following dotted trail; prompt text appears word by word. Direction: left to center. Speed: medium. Easing: linear to ease-out. Smooth.
-1.1-2.6 s: Cursor approaches fork node; decision bubble 'Order more stock?' appears alongside YES and NO paths. Direction: forward horizontally. Speed: steady. Easing: ease-in-out. Smooth.
-2.6-4.1 s: Cursor takes NO branch downwards, text transitions to 'on yesterday's data?'. Direction: downward curve then right. Speed: medium. Easing: cubic-bezier. Smooth.
-4.1-5.0 s: Warning indicator 'NO STOCK' pops up as cursor turns grey and halts temporarily. Direction: stationary forward. Speed: decelerating. Easing: ease-out. Smooth.
-5.0-6.8 s: Green glow charges arrow; zooms forward with streak lines introducing 'Agent Mesh'. Direction: straight right then down-left tilt. Speed: fast acceleration. Easing: ease-in. Smooth.
-6.9-9.5 s: Arrow swoops down into software interface of Solace Agent Mesh dashboard; prompt input zooms to focus. Direction: downward plunge into central UI. Speed: rapid zoom. Easing: ease-out. Smooth.
-9.6-12.8 s: Chat input bar centers; typed text 'Build an agent to tria
+Archetype: motion-graphics 0.0-28.5 s.
+Visual anchors (sheet A): [0.0-28.5 s] Starts on a minimal dark dotted grid with a wandering green vector cursor; ends on the crisp Solace Agent Mesh logo with CTA button; flat vector UI with neon glow accents.
+Canvas and delivery (sheet A): [0.0-28.5 s] 16:9 widescreen format, primary visual focal points strictly constrained within the central 60% safe boundary.
+Locked art direction (sheet A): [0.0-28.5 s] Dark blue infinite grid canvas (#04192B), luminous mint green (#00FF9D) and teal (#18D7A6) primary vector indicators, glassmorphic dark container elements (#0B2942).
+Second-by-second choreography (sheet A): [0.0-28.5 s] 0-4s analytical path split, 4-12s swift drop and morph into modular builder UI, 12-16s rapid vertical card populating, 16-22s energetic particle pop and path trajectory, 22-26s exponential climbing stroke, 26-28.49s soft snap to logo lockup.
+Virtual camera (sheet A): [0.0-28.5 s] Infinite 2.5D virtual orthographic camera tracking the glowing pointer across a seamless unified canvas with smooth zoom ins and tracking pans.
+0.0-2.0 s: Pointer icon glides across dotted grid while text 'Are your agents making decisions
 
---- judge input for loops/hero-centred.mp4: 14 blocks, images 6, hash 699403694e4f
+--- judge input for loops/hero-centred.mp4: 22 blocks, images 10, hash 699403694e4f
 [hero-centred.mp4: a video, given as notes and figures]
 Measured by code (true): 12.0 s, 960x416 (30:13), frame rate 25 stated and 25 average, 300 frames, 249 repeating the one before, 0 dropped, 0 cuts at [] s, no sound track.
 Written by a reader that watched it and judged nothing:
-0.0-2.0 s: English landing hero interface displayed against an off-white background with subtle yellow upper gradient glow Direction: static. Speed: none. Easing: none. Smooth.
-2.0-2.6 s: Background fades from light off-white to a dark slate-gray while text shifts to white Direction: color shift in place. Speed: moderate. Easing: soft start and stop. Smooth.
-2.6-4.5 s: English hero layout displayed on dark theme background with reversed button fills Direction: static. Speed: none. Easing: none. Smooth.
-4.5-5.0 s: Cross-fade transition from English text on dark theme to Arabic layout on light theme Direction: dissolve in place. Speed: moderate. Easing: soft start and stop. Smooth.
-5.0-7.0 s: Arabic landing page hero shown on light theme background with RTL orientation Direction: static. Speed: none. Easing: none. Smooth.
-7.0-7.6 s: Background fades from off-white to dark slate while Arabic text transitions to white Direction: color shift in place. Speed: moderate. Easing: soft start and stop. Smooth.
-7.6-9.5 s: Arabic hero interface displayed in dark mode with dark background and reversed pill buttons Direction: static. Speed: none. Easing: none. Smooth.
-9.5-10.0 s: Cross-fade dissolve from Arabic 
+Archetype: motion-graphics 0.0-12.0 s.
+Visual anchors (sheet A): [0.0-12.0 s] The opening frame establishes a clean minimalist UI hero section centered on a light cream dotted background with black text. The end frame settles on the identical composition. Style exhibits flat modern UI vector design with micro-dot texture and subtle radial ambient lighting.
+Canvas and delivery (sheet A): [0.0-12.0 s] Landscape 16:9 aspect ratio; all critical text, buttons, and badges are centered within the 70% safe zone. Tempo is slow, deliberate, and premium.
+Locked art direction (sheet A): [0.0-12.0 s] Light background #F9F9F9, dark background #1E2024, dark text #111111, light text #FFFFFF, secondary text #666666 / #A0A5AA, accent badge dot #F5A623. Flat digital UI surface physics with soft ambient radial diffusion behind header tags.
+Second-by-second choreography (sheet A): [0.0-12.0 s] 0.0-2.0s static light English hold; 2.0-2.6s liquid morph cross-dissolve into dark mode; 2.6-4.5s static dark English hold; 4.5-5.0s cross-dissolve into light Arabic layout; 5.0-7.0s static light Arabic hold; 7.0-7.6s soft dissolve into dark Arabic layout; 7.6-9.5s static dark Arabic hold; 9.5-10.0s dissolve returning to light E

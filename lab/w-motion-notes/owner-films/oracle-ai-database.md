@@ -1,6 +1,6 @@
 # oracle-ai-database.mp4
 
-Note 95391d09ceae2ead90218842624690ce2f35e61d830c074fcd9a1ddb9d6a2f19; 1006 words; gemini-3.8-flash; 2026-12-18T07:12:19.728+04:00.
+Note 95391d09ceae2ead90218842624690ce2f35e61d830c074fcd9a1ddb9d6a2f19; 1324 words; gemini-3.8-flash; 2026-12-18T07:59:59.195+04:00.
 
 ## Measured by code
 
@@ -9,119 +9,142 @@ Note 95391d09ceae2ead90218842624690ce2f35e61d830c074fcd9a1ddb9d6a2f19; 1006 word
 - 378 repeating frames, 0 dropped
 - 21 cuts at 1.63, 2.97, 7.13, 7.9, 10.77, 14.73, 23.93, 25.23, 26, 27.43, 33.97, 41.27, 41.8, 42.3, 42.8, 43.33, 44.37, 45.4, 46.47, 47.5, 48.53 s
 - sound: 44100 Hz, -18.1 LUFS
+- voice: not read
+
+## Archetype: commercial 0-4.6 s, motion-graphics 4.6-7.13 s, commercial 7.13-7.9 s, motion-graphics 7.9-10.77 s, motion-graphics 10.77-14.73 s, commercial 14.73-16.7 s, motion-graphics 16.7-23.93 s, commercial 23.93-27.43 s, motion-graphics 27.43-33.97 s, commercial 33.97-35.5 s, motion-graphics 35.5-41.27 s, commercial 41.27-48.53 s, commercial 48.53-50.2 s, motion-graphics 50.2-55.11 s
+
+### Sheet A 1. Visual anchors
+
+[0.0-55.1 s] Opens with automated industrial plant; settles on clean matte black end card featuring the white Oracle brand mark and copyright text.
+
+### Sheet A 2. Canvas and delivery
+
+[0.0-55.1 s] 16:9 widescreen layout with core visual typography and critical graphic elements kept inside the central 70% safe region.
+
+### Sheet A 3. Locked art direction
+
+[0.0-55.1 s] Corporate enterprise tones: forest green (#1A3A2A), warm amber yellow (#E89B27), neutral tech gray (#1E2229), and pure white (#FFFFFF).
+
+### Sheet A 4. Second-by-second choreography
+
+[0.0-55.1 s] Fluid graphic transitions: kinetic text snaps in, underlines expand linearly, vector graphic layers slide with smooth ease-out curves.
+
+### Sheet A 5. Virtual camera
+
+[0.0-55.1 s] Dynamic digital camera setups: smooth forward dollys down server aisles and smooth macro pans across computational circuitry.
+
+### Sheet B 2. Continuity anchors
+
+[0.0-55.1 s] Consistent high-tech enterprise thematic across robotics, medical care, business operations, and automated logistics.
+
+### Sheet B 3. Subject, wardrobe and performance
+
+[0.0-55.1 s] Corporate actors and engineers demonstrate authentic professional activities: coding, consulting telemetry, reviewing blueprints, handling deliveries.
+
+### Sheet B 4. Cinematography
+
+[0.0-55.1 s] Crisp digital cinematography with balanced depth of field, cool blue cinematic color grading for tech sequences, and warm sunlight for exterior human beats.
+
+### Sheet B 7. Realism faults
+
+[0.0-55.1 s] None seen; photorealistic live action and pristine digital animations throughout.
 
 ## Sections
 
 ### hook
 
-Opens with automated precision robotics and industrial circuit assembly alongside high-contrast clean typography to establish technological credibility.
+[0.0-55.1 s] The video opens with a cinematic shot of high-tech robotic arms in an automated factory, immediately juxtaposing modern AI hype against real-world execution to capture B2B tech decision-makers.
 
 ### shots
 
-High-tech factory automation, corporate environments, server corridors, database application software demos, and rapid real-world industry vignettes covering logistics, aerospace, healthcare, retail, and renewable energy.
+[0.0-55.1 s] High-production commercial B-roll blends with high-fidelity vector motion design: 0:00 factory robotic assembly; 0:01 macro electronic assembly; 0:03 busy city business exterior; 0:04 green vector graphics; 0:07 split screen of battery robotics and server room IT workers; 0:08 database web app prompt; 0:10 particle graphics; 0:14 3D server farm hallway; 0:16 green graphic brand cards; 0:23 microchip PCB; 0:25 programmer face reflection; 0:26 code editor hands; 0:27 vector data animation; 0:29 SQL editor UI; 0:31 conversational AI SQL builder; 0:34 orbital Earth networks; 0:35 green graphic core messages; 0:41 drone launch; 0:41 package handoff; 0:42 clinical healthcare monitor; 0:42 point-of-sale tap; 0:43 board room handshake; 0:44 tablet business review; 0:45 in-car telemetry; 0:46 solar field engineer; 0:47 skyscraper construction sunset; 0:48 commercial jet underbelly; 0:50 logo resolve.
 
 ### captions
 
-Central dynamic text overlays: 'You’ve heard promises', 'of AI transformation.', 'But what about real solutions', 'that can help improve your business', 'right now?', 'To unlock the potential', 'of generative AI,', 'you need AI to meet your data', 'where it already lives', 'Oracle AI Database', 'does just that.', 'It’s more than a database...', 'It’s an AI-optimized converged data engine', 'that simplifies app development', 'and puts AI to practical use.', 'Whether handling different types of data,', 'from relational, to JSON, to vectors', 'or scaling across clouds,', 'with Oracle AI Database,', 'developers can be more productive', 'and businesses can deliver more value.', 'transforms how you use data for endless new possibilities.'
+[0.0-55.1 s] 0:00-0:01 'You've heard promises' overlay centered; 0:01-0:02 'of AI transformation.' overlay centered; 0:02-0:04 'But what about real solutions' overlay center-left; 0:04-0:06 'that can help improve your business' overlay center; 0:06-0:07 'right now?' overlay center with yellow underline; 0:10-0:11 'To unlock the potential' overlay center; 0:12-0:13 'of generative AI,' overlay center; 0:13-0:14 'you need AI to meet your data' overlay center; 0:14-0:16 'where it already lives.' overlay center; 0:16-0:18 'ORACLE AI Database' overlay centered; 0:18-0:19 'does just that.' overlay center; 0:19-0:20 'It's more than a database...' overlay center-left; 0:20-0:22 'It's an AI-optimized converged data engine' overlay center-left; 0:22-0:23 'that simplifies app development' overlay center-left; 0:23-0:25 'and puts AI to practical use.' overlay center-left with yellow underline; 0:25-0:27 'Whether handling different types of data,' overlay center-left; 0:27-0:29 'from relational, to JSON, to vectors' overlay center-left; 0:33-0:35 'or scaling across clouds,' overlay center-left; 0:35-0:37 'with Oracle AI Database,' overlay center-left; 0:37-0:39 'developers can be more productive' overlay center-left; 0:39-0:41 'and businesses can deliver more value.' overlay center-left with yellow underline; 0:43-0:44 'Oracle AI Database' overlay center; 0:44-0:45 'transforms how' overlay center; 0:45-0:46 'you use data' overlay center; 0:46-0:47 'for endless' overlay center; 0:47-0:48 'new possibilities.' overlay center; 0:50-0:55 'ORACLE' baked corporate brand lockup.
 
 ### transitions
 
-Clean cuts, graphic shape wipes, and seamless camera-match zooms moving between abstract motion graphics and realistic enterprise footage.
+[0.0-55.1 s] Clean straight cuts connect the industrial live-action shots; horizontal graphic wipes and organic wave morphs transition between live action, UI demos, and graphic message slates.
 
 ### effects
 
-Floating neon analytics HUD graphics, particle swarm physics simulations, glowing trace animations on semiconductor chips, and UI screen magnifications.
+[0.0-55.1 s] Floating data HUDs, glowing UI vector diagrams, particle trails forming words, dynamic SQL highlighting, illuminated PCB light circuits, and stylized globe telemetry vectors.
 
 ### sfx
 
-Subtle UI digital chimes, ambient industrial hum, swooshes during graphic wipes, and subdued notification tones on interface elements.
+[0.0-55.1 s] Muted industrial robotic whirrs, subtle electronic UI clicks, typing clicks during text entry, ambient low-frequency swooshes on transitions, and synthetic sparkle chimes accenting tech reveals.
 
 ### music
 
-Modern, driving electronic corporate soundtrack driven by crisp synth pulses, rising percussion build-ups, and an inspiring forward cadence.
+[0.0-55.1 s] Modern, upbeat corporate electronic underscore featuring pulsing synthesizers, driving electro-pop percussion, and uplifting melodic chords; estimated tempo 118 BPM.
 
 ### voiceover
 
-Confident, measured corporate narration delivering value propositions with crisp pronunciation and natural pauses synchronized to title transitions.
+[0.0-55.1 s] A professional, articulate corporate narrator delivering an authoritative, reassuring, and forward-looking product overview with measured pacing matching visual text transitions.
 
 ### colour
 
-Teal and deep forest green corporate color palette contrasted with cool silver tones, glowing cyan data highlights, and amber yellow accent bars.
+[0.0-55.1 s] Deep enterprise forest greens (#1B3B2B, #264D3B) accented by warm sunshine yellow rules (#FFB800), clean white text, tech blues, and realistic industrial daylight palettes.
 
 ### typography
 
-Sans-serif corporate geometric typeface displayed in bold and regular weights, featuring yellow emphasis underlines.
+[0.0-55.1 s] Clean humanist sans-serif (Oracle Sans) set in bold and regular weights. All headline texts are positioned as clean graphic overlays except the final logo animation which is baked into the canvas.
 
 ### pacing
 
-Starts moderately paced, accelerates through mid-video technical product highlights, and finishes with rapid quarter-second industry montage cuts.
+[0.0-55.1 s] Starts with moderate 1.5-second cinematic shots, speeds up through mid-video live-action montage at sub-second cuts (0:41-0:43), then settles smoothly into the final logo lockup.
 
 ### branding
 
-Oracle AI Database branding featured prominently throughout middle sections, concluding with the standard minimalist Oracle logomark animation on a solid black screen.
+[0.0-55.1 s] Oracle AI Database branding featured prominently at 0:17 and 0:35 in stylized typographic layouts, resolving with the global Oracle logo lockup from 0:50 to 0:55.
 
 ### cta
 
-No direct imperative text; concludes with brand reinforcement via the Oracle master logo.
+[0.0-55.1 s] No explicit URL; brand-awareness finish emphasizing Oracle AI Database as the complete solution for enterprise AI transformation.
 
 ### endingLoop
 
-Ends on a static black screen displaying the Oracle brand mark and copyright notice; does not form a continuous visual loop.
+[0.0-55.1 s] Fades to solid black after the animated Oracle logo resolves with the copyright notice, creating a deliberate commercial ending rather than a seamless loop.
 
 ## Timeline
 
-**0-1.63 s** Automated robotic arms assembling electronics on conveyor line, slow push-in shot; text displays sequentially Direction: Forward camera movement, mechanical articulating motions. Speed: Moderate. Easing: Ease-in-out. Smooth.
+**0-1.63 s** Camera tracks slowly forward down an automated factory conveyor corridor lined with dual rows of articulated robotic arms moving in rhythm. Direction: forward. Speed: slow. Easing: linear. Smooth.
 
-**1.63-2.97 s** Extreme close-up macro tracking across circuit board under automated manufacturing head; text overlay appears Direction: Forward tracking and downward component placement. Speed: Moderate. Easing: Linear. Smooth.
+**1.63-2.97 s** Camera tracks inward toward a circuit board resting on a surface while pick-and-place robotic nozzles descend vertically from above. Direction: forward and down. Speed: medium. Easing: soft start and stop. Smooth.
 
-**2.97-4.67 s** Pedestrians and corporate business personnel walking outside contemporary office building; pedestrian walks past camera obstructing view Direction: Leftward and rightward lateral human walking motion. Speed: Moderate. Easing: Linear. Smooth.
+**2.97-4.6 s** Camera tracks sideways left along an urban glass office exterior as crowds of businesspeople in tailored suits descend concrete stairs. Direction: leftward. Speed: medium. Easing: linear. Smooth.
 
-**4.67-7.13 s** Curved green abstract graphic background wipe; centered text animates with yellow underscore highlight Direction: Horizontal flow from left to right, static text entry. Speed: Moderate. Easing: Ease-out. Smooth.
+**4.6-7.13 s** A deep forest green graphic canvas wipes in from the left behind passing pedestrians, displaying clean white kinetic text. Direction: left to right wipe. Speed: fast. Easing: ease-out. Smooth.
 
-**7.13-7.9 s** Split screen featuring dual robotic arms handling battery module on left, two data center technicians analyzing glowing holographic UI charts on right Direction: Vertical mechanical movement, glowing UI float. Speed: Moderate. Easing: Ease-in-out. Smooth.
+**7.13-7.9 s** Split-screen presentation with automated battery manufacturing on the left and two engineers consulting a laptop with glowing holographic UI on the right. Direction: static framed. Speed: medium. Easing: linear. Smooth.
 
-**7.9-10.77 s** Software UI screen displaying database prompt input, spinner loader activating, and delivery time tabular metrics populating Direction: Cursor text input downward, linear spinner rotation. Speed: Fast. Easing: Linear. Smooth.
+**7.9-10.77 s** Screen capture UI showing dynamic typing into an AI database prompt field, followed by a loading spinner and rendered tabular query data. Direction: upward scroll and cursor movement. Speed: medium. Easing: linear. Smooth.
 
-**10.77-14.73 s** Dark teal background with swirling orange and white micro-particles condensing into a circular vortex, transitioning to white background with green wave Direction: Curvilinear clockwise flow, rightward wipe. Speed: Moderate to fast. Easing: Ease-in-out. Smooth.
+**10.77-14.73 s** Stylized particles drift across a deep teal void, coalescing and undulating around bold central typography, followed by a white curved shape expanding from the left. Direction: rightward drift then left-to-right wipe. Speed: medium. Easing: ease-in-out. Smooth.
 
-**14.73-16.73 s** Symmetrical perspective shot moving forward down an endless server farm aisle with flickering blue LED server racks Direction: Forward tracking through center axis. Speed: Constant moderate. Easing: Linear. Smooth.
+**14.73-16.7 s** Virtual camera dollys down an infinite perspective corridor of dark server racks with pulsating vertical blue LED arrays. Direction: forward dolly. Speed: medium. Easing: linear. Smooth.
 
-**16.73-23.93 s** Dark green branded background with contoured organic shapes; typography transitions sequentially displaying value propositions Direction: Stationary framing with subtle background undulation. Speed: Moderate. Easing: Ease-out. Smooth.
+**16.7-23.93 s** Wavy organic green layers animate across the screen while text reveals, followed by animated vector graphic slides highlighting database capabilities. Direction: layered vertical undulation. Speed: medium. Easing: ease-out. Smooth.
 
-**23.93-25.23 s** Microchip processor macro visual with etched AI logo, illuminated circuit traces pulsating across black motherboard substrate Direction: Slow tilt and camera drift. Speed: Slow. Easing: Ease-in-out. Smooth.
+**23.93-25.23 s** Macro camera glides over a matte black circuit substrate with glowing electric blue PCB traces leading toward a metallic square AI processor chip. Direction: diagonal top-right to bottom-left. Speed: slow. Easing: soft start and stop. Smooth.
 
-**25.23-26 s** Extreme close-up profile shot of engineer wearing clear glasses reflecting blue glowing digital code display Direction: Subtle camera drift, static eye gaze. Speed: Slow. Easing: Linear. Smooth.
+**25.23-26 s** Macro close-up shot panning past the profile of a professional wearing clear modern glasses that reflect scrolling lines of glowing monitor text. Direction: pan right. Speed: slow. Easing: ease-out. Smooth.
 
-**26-27.43 s** Over-the-shoulder angle of hands typing code in modern IDE development environment on laptop computer Direction: Rapid horizontal and vertical typing movement. Speed: Fast. Easing: Abrupt. Smooth.
+**26-27.43 s** Over-the-shoulder perspective of software developer hands typing code rapidly on a backlit laptop keyboard against a dark blurred room. Direction: slight push forward. Speed: slow. Easing: linear. Smooth.
 
-**27.43-29.47 s** Motion graphic showing green database cylinder storage with magnifying glass scanning relational, text, image, and vector formats Direction: Upward icon scroll inside lens, zooming into code terminal. Speed: Moderate. Easing: Ease-in-out. Smooth.
+**27.43-31.5 s** Motion graphic 2D database icon zooms into an SQL code editor UI where custom vector queries are highlighted and modified. Direction: zoom-in center. Speed: fast then static. Easing: snappy ease-out. Smooth.
 
-**29.47-31.53 s** Screen recording of APEX Code Editor highlighting SQL query vector embedding functions Direction: Cursor drag selecting code lines. Speed: Moderate. Easing: Ease-in-out. Smooth.
+**31.5-33.97 s** Screen demonstration of an AI assistant chat interface parsing natural language medical prompts into syntax-highlighted SQL blocks. Direction: vertical layout feed. Speed: medium. Easing: linear. Smooth.
 
-**31.53-33.97 s** Chatbot AI assistant interface receiving natural language prompt and outputting generated SQL query block Direction: Downward chat flow, typewriter code generation. Speed: Fast. Easing: Ease-out. Smooth.
+**33.97-35.5 s** High-altitude satellite view of the nighttime globe with illuminated network traffic arcs radiating outwards across continents. Direction: slow orbit clockwise. Speed: slow. Easing: linear. Smooth.
 
-**33.97-35.53 s** Orbital satellite view of Earth with global digital cloud interconnectivity lines radiating across continents and cities Direction: Slow counterclockwise planetary rotation and forward push. Speed: Slow. Easing: Linear. Smooth.
+**35.5-41.27 s** Layered forest green vector backdrop frames sequential animated statement headlines with yellow accent rule highlights. Direction: subtle floating undulation. Speed: slow. Easing: ease-in-out. Smooth.
 
-**35.53-41.27 s** Dark forest green animated graphic canvas displaying modular text statements highlighting developer productivity and business value Direction: Wipe transitions with subtle animated yellow accents. Speed: Moderate. Easing: Ease-out. Smooth.
+**41.27-43.33 s** Rapid montage: drone hand-launch against mountains, courier hand delivery, hospital ICU monitoring, and contactless mobile card payment at retail counter. Direction: rapid sequential cuts. Speed: fast. Easing: abrupt cuts. Smooth.
 
-**41.27-41.8 s** Hand launching quadcopter drone into clear open sky in front of mountain range background Direction: Upward drone launch and propeller rotation. Speed: Fast. Easing: Ease-out. Smooth.
+**43.33-48.53 s** Diverse montage: corporate executives shaking hands, colleagues collaborating over a tablet, Tesla interior autopilot view, solar technician typing, and cranes over a city at dusk. Direction: continuous forward momentum. Speed: medium. Easing: linear cuts. Smooth.
 
-**41.8-42.3 s** Courier in uniform handing cardboard delivery box parcel with QR shipping label directly to customer Direction: Forward lateral handoff. Speed: Moderate. Easing: Ease-out. Smooth.
+**48.53-50.2 s** Low-angle shot tracking a passenger airliner flying overhead through clouds, dissolving into a glowing white oval logo icon in center frame. Direction: upward flight directly overhead. Speed: fast. Easing: linear. Smooth.
 
-**42.3-42.8 s** Healthcare worker in surgical scrub cap, mask, and blue uniform consulting electronic medical tablet beside patient monitoring equipment Direction: Static shot with slight hand motion. Speed: Slow. Easing: Linear. Smooth.
-
-**42.8-43.33 s** Customer tapping smartphone against POS checkout terminal screen to complete contactless mobile digital payment Direction: Forward hand tap movement. Speed: Fast. Easing: Ease-in-out. Smooth.
-
-**43.33-44.37 s** Medium wide shot of two business colleagues shaking hands in contemporary sunlit boardroom window Direction: Static frame with handshake movement. Speed: Moderate. Easing: Ease-out. Smooth.
-
-**44.37-45.4 s** Two colleagues reviewing workflow analytics together on digital tablet screen seated at office desk Direction: Hand gesture pointing towards tablet screen. Speed: Moderate. Easing: Ease-out. Smooth.
-
-**45.4-46.47 s** Dashboard screen inside autonomous vehicle visualizing lane tracking, surrounding traffic cars, and navigation Direction: Dynamic 3D model movement simulating road trajectory. Speed: Moderate. Easing: Linear. Smooth.
-
-**46.47-47.5 s** Solar engineer wearing safety hardhat and work jacket operating laptop computer in front of large solar panel array Direction: Static framing with fingers typing. Speed: Slow. Easing: Linear. Smooth.
-
-**47.5-48.53 s** City skyline at twilight showing high-rise commercial construction cranes moving above lighted skyscrapers Direction: Slow crane jib articulation across skyline. Speed: Slow. Easing: Linear. Smooth.
-
-**48.53-50.17 s** Low angle shot of commercial airliner jet ascending directly overhead against cloudy sky, fading into white logo animation Direction: Upward diagonal forward flight across frame. Speed: Fast. Easing: Linear. Smooth.
-
-**50.17-55.11 s** Minimalist black end card featuring Oracle brand mark and logo badge resolution Direction: Center lock animation morphing into final wordmark. Speed: Moderate. Easing: Ease-out. Smooth.
+**50.2-55.11 s** The white pill insignia settles on a dark slate background, morphing and resolving horizontally into the complete Oracle corporate logo lockup. Direction: horizontal expansion. Speed: medium. Easing: ease-out. Smooth.

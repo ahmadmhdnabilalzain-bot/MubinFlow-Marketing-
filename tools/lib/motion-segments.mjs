@@ -38,6 +38,15 @@ const shift = (n, by) => Math.round((n + by) * 1000) / 1000;
 const span = (seg, k) => `[${seg.start.toFixed(1)}-${(seg.start
   + seg.length).toFixed(1)} s]`;
 
+/** The sheet fields of every part, each joined with its time span. */
+function mergeSheet(parts) {
+  const keys = new Set(parts.flatMap(({ answer }) => Object.keys(
+    answer.sheet ?? {})));
+  return Object.fromEntries([...keys].map((k) => [k, parts.filter(
+    ({ answer }) => answer.sheet?.[k]).map(({ seg, answer }) =>
+    `${span(seg)} ${answer.sheet[k]}`).join(' ')]));
+}
+
 /** The parts' answers (each in its own time, from 0) as one answer in
  * the video's time. */
 export function mergeAnswers(parts) {
@@ -48,6 +57,10 @@ export function mergeAnswers(parts) {
     sections: Object.fromEntries(SECTIONS.map((k) => [k, parts.map(
       ({ seg, answer }) => `${span(seg)} ${answer.sections[k]}`)
       .join(' ')])),
+    archetypes: parts.flatMap(({ seg, answer }) => (answer.archetypes
+      ?? []).map((a) => ({ ...a, from: shift(a.from, seg.start),
+      to: shift(a.to, seg.start) }))),
+    sheet: mergeSheet(parts),
     arabicCaptions: parts.flatMap(({ seg, answer }) => (answer
       .arabicCaptions ?? []).map((c) => ({ ...c,
       at: shift(c.at, seg.start) }))) };

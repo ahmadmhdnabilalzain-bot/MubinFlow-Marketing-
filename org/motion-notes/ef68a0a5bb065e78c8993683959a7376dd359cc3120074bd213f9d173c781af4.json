@@ -54,30 +54,29 @@
   "timeline": [
     {
       "start": 0,
-      "end": 0.36,
+      "end": 0.4,
       "what": [
-        "Static blank white screen before layout loads."
+        "Blank white screen transitions into a red agency showcase grid"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "stationary"
+        "instant"
       ],
       "easing": [
-        "none"
+        "linear"
       ],
-      "smooth": false
+      "smooth": true
     },
     {
-      "start": 0.36,
+      "start": 0.4,
       "end": 1.3,
       "what": [
-        "Red background layout appears with scattered portfolio thumbnail",
-        "images filling the grid."
+        "Thumbnail grid tiles pop into view sequentially on red backdrop"
       ],
       "direction": [
-        "inward fade"
+        "forward/reveal"
       ],
       "speed": [
         "fast"
@@ -89,34 +88,16 @@
     },
     {
       "start": 1.3,
-      "end": 1.7,
+      "end": 3.9,
       "what": [
-        "Large white Ogilvy wordmark scales up and centers across the red",
-        "screen."
+        "Central white 'Ogilvy' wordmark appears over the video grid",
+        "tiles; cookie banner appears at 01.700 and clears at 03.000"
       ],
       "direction": [
-        "scale up forward"
+        "static / overlay"
       ],
       "speed": [
         "moderate"
-      ],
-      "easing": [
-        "ease-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 1.7,
-      "end": 3,
-      "what": [
-        "Cookie banner fades in at bottom and flickers as thumbnail",
-        "frames subtly animate in background."
-      ],
-      "direction": [
-        "none"
-      ],
-      "speed": [
-        "stationary"
       ],
       "easing": [
         "linear"
@@ -124,35 +105,17 @@
       "smooth": true
     },
     {
-      "start": 3,
-      "end": 3.8,
+      "start": 3.9,
+      "end": 5.2,
       "what": [
-        "Logo disappears momentarily then reappears superimposed over",
-        "grid cells."
-      ],
-      "direction": [
-        "cut / pop"
-      ],
-      "speed": [
-        "instant"
-      ],
-      "easing": [
-        "step"
-      ],
-      "smooth": false
-    },
-    {
-      "start": 3.8,
-      "end": 4.5,
-      "what": [
-        "Thumbnails fade out upward as red page scrolls downward into",
-        "typography section."
+        "Thumbnail grid tiles fade out as page scrolls down, revealing",
+        "agency manifesto paragraph against red background"
       ],
       "direction": [
         "upward"
       ],
       "speed": [
-        "fast"
+        "medium"
       ],
       "easing": [
         "ease-in-out"
@@ -160,17 +123,16 @@
       "smooth": true
     },
     {
-      "start": 4.5,
-      "end": 5.28,
+      "start": 5.2,
+      "end": 5.7,
       "what": [
-        "Manifesto statement text stays centered as background shifts",
-        "toward pink-white gradient."
+        "Manifesto fades into a light pinkish gradient background"
       ],
       "direction": [
-        "upward drift"
+        "upward"
       ],
       "speed": [
-        "slow"
+        "fast"
       ],
       "easing": [
         "ease-in"
@@ -178,71 +140,35 @@
       "smooth": true
     },
     {
-      "start": 5.28,
-      "end": 7,
+      "start": 5.7,
+      "end": 12,
       "what": [
-        "Website scrolls vertically through project work gallery",
-        "displaying tiled dynamic multimedia cards."
+        "Rapid succession of portfolio project thumbnails cycling and",
+        "scrolling down the page"
       ],
       "direction": [
         "upward"
       ],
       "speed": [
-        "fast"
+        "rapid cuts"
       ],
       "easing": [
-        "linear"
+        "abrupt"
       ],
-      "smooth": true
+      "smooth": false
     },
     {
-      "start": 7,
-      "end": 9,
-      "what": [
-        "Rapid scrolling continues across diverse client campaigns,",
-        "commercials, and graphic thumbnails."
-      ],
-      "direction": [
-        "upward"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 9,
-      "end": 11.92,
-      "what": [
-        "Continuous page scroll reveals branding projects including",
-        "Coca-Cola, Fanta, and digital work."
-      ],
-      "direction": [
-        "upward"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 11.92,
+      "start": 12,
       "end": 13.72,
       "what": [
-        "Scroll settles on bottom portfolio grid featuring Vaseline and",
-        "Hellmann's campaign tiles."
+        "Scrolling settles onto lower grid items featuring Vaseline,",
+        "Hellmann's, and Coca-Cola campaigns"
       ],
       "direction": [
-        "upward to stop"
+        "static / resting"
       ],
       "speed": [
-        "decelerating"
+        "stopped"
       ],
       "easing": [
         "ease-out"
@@ -252,70 +178,117 @@
   ],
   "sections": {
     "hook": [
-      "[0.0-13.7 s] Opens with an energetic flash of Ogilvy's vivid red",
-      "brand identity and montage tiles, immediately arresting",
-      "attention with bold serif typography."
+      "[0.0-13.7 s] The video opens with a quick pop of diverse",
+      "creative campaign clips over a stark bold red background, locked",
+      "by the iconic Ogilvy logo in high-contrast white."
     ],
     "shots": [
-      "[0.0-13.7 s] Screen-recorded desktop browser UI: static white",
-      "canvas (0:00), animated red grid landing view with central",
-      "branding (0:00-0:04), mission statement copy block on gradient",
-      "(0:04-0:05), and vertical website scroll displaying grid work",
-      "(0:05-0:13)."
+      "[0.0-13.7 s] Single UI screen recording capturing responsive web",
+      "design interactions. 0.00-0.40s: White preload frame.",
+      "0.40-1.30s: Red homepage grid loading. 1.30-3.90s: Hero lockup",
+      "with bold logo centered. 3.90-5.60s: Smooth downward scroll",
+      "through brand mission text. 5.60-13.72s: Fast stepped scroll",
+      "showcasing project case studies."
     ],
     "captions": [
-      "[0.0-13.7 s] Navigation links 'Work, About, Team, Ideas,",
-      "Careers, Contact' top border; agency manifesto paragraph at 0:04",
-      "reading 'People expect more of brands than ever before...';",
-      "on-screen project labels inside video thumbnails."
+      "[0.0-13.7 s] Navigation overlay at top: 'Work', 'About', 'Team',",
+      "'Ideas', 'Careers', and 'Contact'. Manifesto overlay text",
+      "appears at 04.30-05.60s: 'People expect more of brands than ever",
+      "before. They expect brands to go beyond. We innovate and create",
+      "at the intersections to bring forth the best possible growth",
+      "solutions for our clients. Ogilvy inspires brands and people to",
+      "impact the world.' Baked-in thumbnail texts include 'Ah s***,",
+      "here we go again.' (Huggies), 'Fade in / Heartbreak / Fade out',",
+      "and 'THE NIPPLE SPONSORSHIP' (Vaseline)."
     ],
     "transitions": [
-      "[0.0-13.7 s] Instant jump cuts and digital web layout scrolling",
-      "transitions; quick logo fades and grid element reveals."
+      "[0.0-13.7 s] Hard cuts generated by rapid stepping of the",
+      "webpage scrollbar, combined with CSS fade-in animations on",
+      "initial load and typography reveal."
     ],
     "effects": [
-      "[0.0-13.7 s] Dynamic web UI motion, smooth layout scrolling,",
-      "animated thumbnail video previews, and soft gradient masking."
+      "[0.0-13.7 s] Dynamic web grid layouts, CSS opacity fades,",
+      "responsive typography shifts, gradient wash transitions."
     ],
     "sfx": [
-      "[0.0-13.7 s] None present in the media stream."
+      "[0.0-13.7 s] None present in the original capture."
     ],
     "music": [
-      "[0.0-13.7 s] None present in the media stream."
+      "[0.0-13.7 s] None present in the original capture."
     ],
     "voiceover": [
-      "[0.0-13.7 s] None present in the media stream."
+      "[0.0-13.7 s] None present in the original capture."
     ],
     "colour": [
-      "[0.0-13.7 s] Dominant signature crimson red (#EB1424 range)",
-      "contrasting with crisp white text, followed by soft red-to-white",
-      "gradient and full-spectrum client video assets."
+      "[0.0-13.7 s] Dominant Ogilvy heritage red (#E02726 to #FF3333)",
+      "with crisp white (#FFFFFF) typography, clean slate dark tones in",
+      "project thumbnails, shifting to a muted pinkish-white header",
+      "gradient."
     ],
     "typography": [
       "[0.0-13.7 s] High-contrast editorial serif for the central",
-      "Ogilvy logo and manifesto headlines; clean neutral sans-serif",
-      "for UI menus and metadata."
+      "'Ogilvy' logo and manifesto copy, paired with a modern clean",
+      "sans-serif for the navigation bar ('Work', 'About', 'Team',",
+      "'Ideas', 'Careers', 'Contact'). All navigational and manifesto",
+      "type sits on clean space as an overlay, while campaign copy is",
+      "baked into the video thumbnails."
     ],
     "pacing": [
-      "[0.0-13.7 s] Initial rapid identity bursts transition into a",
-      "steady, rapid vertical scroll through agency case studies."
+      "[0.0-13.7 s] Deliberate and rhythmic in the first 4 seconds,",
+      "accelerating into rapid staccato cuts (~5 cuts per second) from",
+      "5.7s to 12.0s, concluding in a static resting showcase."
     ],
     "branding": [
-      "[0.0-13.7 s] Continuous presence of the prominent Ogilvy",
-      "wordmark at center and top navigation header alongside renowned",
-      "client work."
+      "[0.0-13.7 s] Ogilvy wordmark logo anchored prominently in",
+      "central hero placement and top header, alongside client brand",
+      "imagery (Coca-Cola, Huggies, Corona, Fanta, Vaseline,",
+      "Hellmann's, IKEA)."
     ],
     "cta": [
-      "[0.0-13.7 s] Passive navigational cues offering links to 'Work',",
-      "'Contact', and interactive campaign showcases."
+      "[0.0-13.7 s] Passive navigation links ('Work', 'About',",
+      "'Contact') serve as primary user interaction prompts."
     ],
     "endingLoop": [
-      "[0.0-13.7 s] Ends statically resting on a three-column portfolio",
-      "grid; does not seamlessly loop back to the initial blank canvas."
+      "[0.0-13.7 s] Ends statically on lower portfolio thumbnails with",
+      "header branding intact; does not loop seamlessly."
     ]
   },
   "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 13.72
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-13.7 s] Starts on clean white void, expands to a bold red",
+      "grid displaying multimedia client campaigns, resolves into a",
+      "multi-row portfolio matrix with Ogilvy header lockup."
+    ],
+    "canvas": [
+      "[0.0-13.7 s] 8:5 aspect ratio screencast. Core actions and",
+      "editorial text centered in the middle 70% zone. Logo pinned dead",
+      "center then migrating to top masthead."
+    ],
+    "artDirection": [
+      "[0.0-13.7 s] Red palette (#E62B28) with pure white (#FFFFFF)",
+      "vector typography. Flat UI interface, shadowless modern digital",
+      "layout, crisp screen-space surfaces."
+    ],
+    "choreography": [
+      "[0.0-13.7 s] 0.0-1.3s snappy grid pop-in; 1.3-3.9s locked logo",
+      "display; 3.9-5.7s fluid scroll reveal of brand statement;",
+      "5.7-12.0s rapid step-cuts down the portfolio archive;",
+      "12.0-13.72s settle and hold."
+    ],
+    "camera": [
+      "[0.0-13.7 s] Fixed virtual UI viewpoint capturing vertical page",
+      "scroll, zero depth of field, locked orthographic web canvas."
+    ]
+  },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T07:26:08.109+04:00",
-  "words": 428
+  "date": "2026-12-18T08:09:13.088+04:00",
+  "words": 612
 }

@@ -1,0 +1,232 @@
+{
+  "sha256": "88a01359d44c3e6930b83413ea7d308c9cfc88f492241341a13e1a5aee38cef1",
+  "measured": {
+    "durationS": 9.28,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "aspectRatio": "8:5",
+    "frames": 232,
+    "duplicateFrames": 74,
+    "droppedFrames": 0,
+    "cutCount": 17,
+    "cutTimes": [
+      2.96,
+      3.16,
+      3.4,
+      3.72,
+      3.88,
+      4.12,
+      4.28,
+      4.48,
+      4.68,
+      4.88,
+      5.08,
+      5.28,
+      5.48,
+      5.72,
+      5.92,
+      6.16,
+      6.6
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.8,
+      "what": [
+        "Initial white screen before webpage asset loads"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.8,
+      "end": 1.6,
+      "what": [
+        "Webpage homepage hero displays with headline and testimonial",
+        "grid"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.6,
+      "end": 2.96,
+      "what": [
+        "Interactive video widget pops up in bottom right corner and",
+        "begins playback"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.96,
+      "end": 6.6,
+      "what": [
+        "Rapid scrolling down through the website homepage sections",
+        "showing services, team, and blog"
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 6.6,
+      "end": 9.28,
+      "what": [
+        "A modal popup overlays the screen with intake questionnaire CTA",
+        "while video widget continues playing"
+      ],
+      "direction": [
+        "pop-in"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "hook": [
+      "[0.0-9.3 s] The video opens with a clean, professional law firm",
+      "homepage, quickly activated by an engaging talking-head video",
+      "widget in the lower right corner."
+    ],
+    "shots": [
+      "[0.0-9.3 s] Shot 1 (0.0-1.6s): Full screen capture of ALH Law",
+      "Group landing page. Shot 2 (1.6-2.96s): Interactive video",
+      "overlay appears at bottom right. Shot 3 (2.96-6.6s): Fast",
+      "downward webpage scroll passing founder bio and team showcase.",
+      "Shot 4 (6.6-9.28s): Dark overlay popup modal centers on screen",
+      "with intake prompt."
+    ],
+    "captions": [
+      "[0.0-9.3 s] No baked subtitle tracks, but website text includes",
+      "headline 'Strategic Business & Estate Planning Law Firm' (0.8s,",
+      "top center), 'Find Your Path to Clarity and Resolution' (4.1s,",
+      "center), and modal text 'Not sure if we're the right fit for",
+      "you? Find out in 2 minutes.' (6.6-9.28s, center)."
+    ],
+    "transitions": [
+      "[0.0-9.3 s] Hard cuts between discrete screengrab scroll states",
+      "and direct overlay popups."
+    ],
+    "effects": [
+      "[0.0-9.3 s] Dimmed background overlay layer appearing behind the",
+      "central modal dialog at 6.6s."
+    ],
+    "sfx": [
+      "[0.0-9.3 s] None present in the track."
+    ],
+    "music": [
+      "[0.0-9.3 s] None present in the track."
+    ],
+    "voiceover": [
+      "[0.0-9.3 s] None present in the track."
+    ],
+    "colour": [
+      "[0.0-9.3 s] Dominated by white background (#FFFFFF), slate dark",
+      "blue (#1D2B44), soft gold accent (#D5E05B), and neutral dark",
+      "grey typography."
+    ],
+    "typography": [
+      "[0.0-9.3 s] Overlay website fonts featuring elegant serif",
+      "headlines paired with clean sans-serif body and CTA button",
+      "typography."
+    ],
+    "pacing": [
+      "[0.0-9.3 s] Moderate start, accelerating rapidly into scroll",
+      "captures between 2.96s and 6.6s, settling into static modal",
+      "capture for the remaining duration."
+    ],
+    "branding": [
+      "[0.0-9.3 s] 'ALH Law Group' circular navy blue logo permanently",
+      "anchored in the top-left navigation corner."
+    ],
+    "cta": [
+      "[0.0-9.3 s] Multiple interactive buttons: 'Schedule a call'",
+      "(0.8s), 'Book A Call Now' on widget (1.6s), and 'Start your",
+      "Intake Process' (6.6s)."
+    ],
+    "endingLoop": [
+      "[0.0-9.3 s] Freezes on the final modal screen capture; does not",
+      "create a seamless loop back to white screen."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 9.28
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-9.3 s] Blank white frame at 0.0s transitioning to ALH Law",
+      "Group website hero; ends with centered modal card asking intake",
+      "qualification over dim background."
+    ],
+    "canvas": [
+      "[0.0-9.3 s] 8:5 ratio screen capture; navigation bar pinned top,",
+      "video overlay pinned bottom right, modal centered within inner",
+      "60%."
+    ],
+    "artDirection": [
+      "[0.0-9.3 s] Website UI design; clean flat surfaces with white",
+      "background #FFFFFF, dark blue brand shade #1D2B44, and lime",
+      "accent button #D5E05B."
+    ],
+    "choreography": [
+      "[0.0-9.3 s] Hero reveal at 0.8s, video widget trigger at 1.6s,",
+      "stepped downward scroll sweep 2.96-6.6s, centered modal snap-in",
+      "at 6.6s."
+    ],
+    "camera": [
+      "[0.0-9.3 s] Locked-off virtual screencast capturing browser",
+      "window activity."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T08:03:49.515+04:00",
+  "words": 457
+}

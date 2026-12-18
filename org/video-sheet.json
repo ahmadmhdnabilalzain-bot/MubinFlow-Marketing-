@@ -1,0 +1,224 @@
+{
+ "note": [
+  "The shared video sheet (LEDGER 4oy, 4oz), written once. A motion",
+  "note names the archetype of each stretch of the film and writes the",
+  "matching sheet: A for motion graphics, vector and UI motion and",
+  "walkthroughs, B for UGC, commercial, product and narrative film. A",
+  "part with a `key` is its own field of the note's `sheet`; a part with",
+  "`maps` is already written in those 4ou sections (not repeated) and",
+  "is checked there. Source: docs/standards/video-sheets.md. The same",
+  "template is the brief a maker gives a video model (4ol).",
+  "Read by tools/lib/motion-notes.mjs, tools/lib/motion-gemini.mjs and",
+  "packages/contract/src/marketing-motion-note.ts."
+ ],
+ "archetypes": {
+  "motion-graphics": "A",
+  "commercial": "B",
+  "ugc": "B",
+  "product-commercial": "B",
+  "narrative": "B"
+ },
+ "sheets": {
+  "A": {
+   "title": "Motion graphics, vector and UI motion, walkthroughs",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Visual anchors",
+     "key": "anchors",
+     "ask": [
+      "the opening frame (composition, type placement, palette),",
+      "the end frame, style and texture (lighting, material",
+      "finish such as frosted glass, matte clay or flat vector,",
+      "mood)"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Canvas and delivery",
+     "key": "canvas",
+     "ask": [
+      "aspect ratio; safe zones (is the critical action in the",
+      "centre 70%; where captions, UI and logo sit); tempo (fast",
+      "and energetic, or slow and luxurious). Duration and cut",
+      "count are measured by code"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Locked art direction",
+     "key": "artDirection",
+     "ask": [
+      "background, surface and accent colour as hex values;",
+      "material and lighting physics (diffusion, rim light,",
+      "gloss, flat shadowless); environment (solid void, infinite",
+      "gradient, architectural space)"
+     ],
+     "requires": [
+      {
+       "pattern": "#[0-9a-fA-F]{6}",
+       "why": "hex colours"
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Second-by-second choreography",
+     "key": "choreography",
+     "ask": [
+      "hook 0-2 s, core action, settle and lock-up in the last 2",
+      "s; each beat with its time span and a motion physics verb",
+      "(snappy ease-out, weighted drop, elastic bounce, liquid",
+      "morph)"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Virtual camera",
+     "key": "camera",
+     "ask": [
+      "the rig (locked-off or moving: dolly, orbit, whip-pan)",
+      "kept apart from object motion; lens and depth (macro with",
+      "shallow blur, or wide)"
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Typography",
+     "maps": [
+      "typography",
+      "captions"
+     ],
+     "ask": [
+      "in the typography and captions sections: exact words in",
+      "\"quotes\", each with entry, exit and position; say whether",
+      "the text is baked into the picture or sits on clean space",
+      "as an overlay"
+     ],
+     "requires": [
+      {
+       "section": "typography",
+       "pattern": "baked|overlay|no (on-screen )?text",
+       "why": "baked or overlay"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Audio",
+     "maps": [
+      "sfx",
+      "music"
+     ],
+     "ask": [
+      "in the sfx and music sections: impact cues with timestamps",
+      "(which sound, on which visual event); the music bed with",
+      "tempo (BPM) and instruments, or foley only; say whether a",
+      "figure was measured or estimated"
+     ],
+     "requires": [
+      {
+       "section": "music",
+       "when": "hasAudio",
+       "pattern": "measured|estimated",
+       "why": "measured or estimated"
+      }
+     ]
+    }
+   ]
+  },
+  "B": {
+   "title": "UGC, commercial, product film, narrative",
+   "parts": [
+    {
+     "n": 1,
+     "title": "Format and archetype",
+     "maps": [
+      "archetypes"
+     ],
+     "ask": [
+      "the archetype of each stretch: commercial, ugc, product-",
+      "commercial or narrative"
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Continuity anchors",
+     "key": "continuity",
+     "ask": [
+      "the start frame; talent (front and three-quarter view);",
+      "product or prop; location or set"
+     ]
+    },
+    {
+     "n": 3,
+     "title": "Subject, wardrobe and performance",
+     "key": "performance",
+     "ask": [
+      "subject profile (age, hair, build, skin texture); wardrobe",
+      "and styling (fabrics, fit); blocking (the one physical",
+      "task); micro-expression and eye-line"
+     ]
+    },
+    {
+     "n": 4,
+     "title": "Cinematography",
+     "key": "cinematography",
+     "ask": [
+      "camera and lens (focal length, aperture or phone camera);",
+      "camera movement; lighting setup; film stock or colour",
+      "grade, in real camera terms"
+     ]
+    },
+    {
+     "n": 5,
+     "title": "Time-coded action and dialogue",
+     "maps": [
+      "shots",
+      "voiceover"
+     ],
+     "ask": [
+      "in the shots and voiceover sections: opening beat 0-3 s,",
+      "hero moment, resolution; dialogue words with time, and its",
+      "pace"
+     ]
+    },
+    {
+     "n": 6,
+     "title": "Audio",
+     "maps": [
+      "voiceover",
+      "sfx",
+      "music"
+     ],
+     "ask": [
+      "in the voiceover, sfx and music sections: voice delivery;",
+      "environmental foley; acoustic space (dry studio or natural",
+      "room echo); music tempo (BPM), marked measured or",
+      "estimated"
+     ],
+     "requires": [
+      {
+       "section": "music",
+       "when": "hasAudio",
+       "pattern": "measured|estimated",
+       "why": "measured or estimated"
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "title": "Realism faults",
+     "key": "realism",
+     "ask": [
+      "faults observed: physics (morphing fingers, extra limbs,",
+      "warping labels, floating objects) and visual (waxy skin,",
+      "over-saturated glow, floaty slow motion, background",
+      "warping); write \"none seen\" only after looking"
+     ],
+     "noneOk": true
+    }
+   ]
+  }
+ }
+}
