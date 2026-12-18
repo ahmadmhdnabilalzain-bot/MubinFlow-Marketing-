@@ -15,7 +15,8 @@ import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
-import { asData, buildSystemPrompt, buildTaskMessage } from "./prompt";
+import { asData, buildSystemPrompt } from "./prompt";
+import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
@@ -134,7 +135,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
-  const first = buildTaskMessage(t, stepPreload(know, t,
+  const first = buildFirstMessage(cfg.root, t, stepPreload(know, t,
     artifactInfo(cfg.root, t.artifact)));
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);

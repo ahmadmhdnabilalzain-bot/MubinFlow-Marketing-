@@ -17,6 +17,7 @@ import {
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import { marketingStandardsFor } from "./standards";
 import {
   marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
 } from "./floor-live-judge";
@@ -83,7 +84,7 @@ const scoresOf = (r: Row): MarketingFloorScores => Object.fromEntries(
 
 /** The task: the candidates, blind, and the form of the answer. */
 export function marketingVisualTask(kind: string, n: number,
-  names: string[]): string {
+  names: string[], standards = ""): string {
   const more = extrasOf(kind);
   const form = [...POINTS.map((c) => `"${c}": n${c === "navigation"
     ? " or null" : ""}`), ...more.map((c) => `"${c}": n or null`)]
@@ -107,7 +108,7 @@ export function marketingVisualTask(kind: string, n: number,
     + '"originality" (0 to 10) is how far it goes beyond what is common '
     + "in its field; a copy of another scores low. Reply with one JSON "
     + `object only: {"A": {${form}, "originality": n}, ...} for every `
-    + "letter."].join("\n");
+    + "letter.", ...(standards === "" ? [] : [standards])].join("\n");
 }
 
 type Call = { text: string; costUsd: number };
@@ -164,7 +165,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
       bytes: f.bytes })));
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
-        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`));
+        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
+    marketingStandardsFor(i.kind));
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model;
     order.forEach((e, k) => {

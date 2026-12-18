@@ -212,6 +212,7 @@ export * from "./marketing-stage-production";
 export * from "./marketing-stage-reach";
 export * from "./marketing-stage-results";
 export * from "./marketing-stage-strategy";
+export * from "./marketing-standards";
 export * from "./marketing-standing-release";
 export * from "./marketing-strands";
 export * from "./marketing-targets";

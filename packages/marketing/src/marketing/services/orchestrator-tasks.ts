@@ -135,14 +135,16 @@ retries: number, now: string): Promise<Step> {
 export async function marketingSetTask(store: MarketingStore,
   client: string, id: string, state: MarketingTask["state"],
   blocked?: { reason: NonNullable<MarketingTask["blockedReason"]>;
-    at: string }): Promise<MarketingAnswer<object, "store-failed">> {
+    at: string; note?: string }): Promise<MarketingAnswer<object, "store-failed">> {
   const r = await store.transaction(client, async (tx) => {
     const t = await tx.get(client, "task", id);
     if (!t.ok) return marketingRefuse("store-failed", t.message);
     const { blockedReason: _r, blockedAt: _a, ...rest } = t.record;
     const next = blocked === undefined ? { ...rest, state }
       : { ...rest, state, blockedReason: blocked.reason,
-        blockedAt: blocked.at };
+        blockedAt: blocked.at,
+        ...(blocked.note === undefined ? {}
+          : { blockedNote: blocked.note.slice(0, 200) }) };
     const w = await tx.replace(client, "task", next, t.version);
     return w.ok ? marketingOk() : marketingRefuse("store-failed", w.message);
   });
