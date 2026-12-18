@@ -886,5 +886,18 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4py",
+  "grade": "missing",
+  "unit": "upgrade-change-list",
+  "plan": "change list on upgrade briefs; transcript in order context",
+  "files": [
+   "packages/contract/src/marketing-art-client-brief.ts",
+   "tools/lib/intake-gate.mjs",
+   "tools/lib/order-context.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

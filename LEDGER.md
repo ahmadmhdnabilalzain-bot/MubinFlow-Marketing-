@@ -7468,3 +7468,16 @@ The owner's words are in
   website study and the business read. No call on an order may leave
   it out; a test fails if one does. Found: the concept review saw
   only the suite record and brand, not the signed brief.
+- **4py** (2026-12-18) Owner: "in regular case scenario, the
+  conversation itself would carry on all that. Everything should be
+  registered ... there might be a client who want to upgrade and as
+  well adjust some stuff in his website, add products, remove previous
+  products, whatever ... your role is basically to make sure that this
+  is programmable and going in the right direction for any future
+  inquiries." Rule: (a) everything a client says about an order is
+  registered in that order (intake, transcript, reintake), never only
+  in the ledger or the lead's chat; (b) an upgrade order records a
+  change list against the current site, each product, page and
+  service marked keep, change, remove or add, with names; concepts
+  and builds are checked against it; (c) the onboarding transcript
+  is part of the shared order context (4px).
