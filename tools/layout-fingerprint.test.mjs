@@ -2,6 +2,7 @@
 // A planted re-skin (a floor site's structure with colours, words and
 // logo swapped) goes back; an original layout passes; the threshold is
 // the floor sites' own largest spread plus the margin, filed in org/.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

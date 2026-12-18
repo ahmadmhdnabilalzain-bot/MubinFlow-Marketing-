@@ -3,6 +3,7 @@
 // passing verdict, and each rule fails when it is broken (a missing
 // reference, a verdict below one reference, another version, a
 // reference not seen).
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import {
   allLists, fetchOne, readList, refsDir, sha256,
 } from './references.mjs';
+import { assertJudgingOpen } from './judging-hold.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -71,6 +72,7 @@ function pictureGap(p, root, refDir, held, got, lost) {
  * pictures by hash. Throws `references missing: ...` on any gap.
  * Returns the repository paths fetched. */
 export async function ensureReferences(needs, o = {}) {
+  assertJudgingOpen('ensureReferences');
   const root = o.root ?? ROOT;
   const env = o.env ?? process.env;
   const refDir = refsDir(env);

@@ -1,0 +1,76 @@
+// The owner's judging hold (LEDGER 4oj, 4ok) is enforced in code: the
+// real file is held, ensureReferences and picture-fit refuse while
+// held, and the gate opens only for an open file given to tests.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { judgingHeld, assertJudgingOpen }
+  from './lib/judging-hold.mjs';
+import { ensureReferences } from './lib/ensure-references.mjs';
+import { pictureFit } from './lib/picture-fit.mjs';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const HELD = path.join(here, 'fixtures', 'judging-held.json');
+const OPEN = path.join(here, 'fixtures', 'judging-open.json');
+const HOLD = /judging is held by the owner \(4oj, 4ok\)/;
+
+async function withFile(file, fn) {
+  const was = process.env.MF_JUDGING_HOLD_FILE;
+  if (file) process.env.MF_JUDGING_HOLD_FILE = file;
+  else delete process.env.MF_JUDGING_HOLD_FILE;
+  try { return await fn(); } finally {
+    if (was === undefined) delete process.env.MF_JUDGING_HOLD_FILE;
+    else process.env.MF_JUDGING_HOLD_FILE = was;
+  }
+}
+
+test('4ok: the real hold file is held, with both ledger items', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
+    'judging-hold.json'), 'utf8'));
+  assert.equal(real.held, true);
+  assert.deepEqual(real.ledger, ['4oj', '4ok']);
+});
+
+test('4ok: with no override the real run is held', async () => {
+  assert.equal(await withFile(null, () => judgingHeld()), true);
+  await withFile(null, () => assert.throws(
+    () => assertJudgingOpen('a judge'), HOLD));
+});
+
+test('4ok: an unreadable hold file counts as held', async () => {
+  await withFile(path.join(here, 'fixtures', 'none.json'), () =>
+    assert.equal(judgingHeld(), true));
+});
+
+test('4ok: ensureReferences throws when held', async () => {
+  await withFile(HELD, () => assert.rejects(
+    ensureReferences({ pack: [] }), HOLD));
+});
+
+test('4ok: picture-fit throws when held, before any model call', async () => {
+  let asked = 0;
+  await withFile(HELD, () => assert.rejects(pictureFit({ business: 'b',
+    copy: 'c', files: ['x.png'], ask: async () => { asked++; } }), HOLD));
+  assert.equal(asked, 0);
+});
+
+test('4ok: with an open fixture the gate does not throw', async () => {
+  await withFile(OPEN, async () => {
+    assert.equal(judgingHeld(), false);
+    assert.doesNotThrow(() => assertJudgingOpen('a judge'));
+    assert.deepEqual(await ensureReferences({ pack: [] }), []);
+    const rows = await pictureFit({ business: 'b', copy: 'c',
+      files: ['x.png'], ask: async () => 'FIT: yes\nREASON: ok' });
+    assert.equal(rows[0].fits, true);
+  });
+});
+
+test('4ok: ensureReferences keeps its gate call', () => {
+  const src = fs.readFileSync(path.join(here, 'lib',
+    'ensure-references.mjs'), 'utf8');
+  const body = src.slice(src.indexOf('export async function '
+    + 'ensureReferences'));
+  assert.match(body.slice(0, 200), /assertJudgingOpen\(/);
+});

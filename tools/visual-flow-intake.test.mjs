@@ -2,6 +2,7 @@
 // opens only with the signed intake of the chat; our own site may skip
 // the chat only with a recorded stand-in brief, a file; nothing else
 // skips it. Also: the gate's list of fields is the contract's.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

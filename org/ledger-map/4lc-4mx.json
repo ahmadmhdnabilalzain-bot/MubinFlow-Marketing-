@@ -744,5 +744,28 @@
     "grade": "n/a",
     "evidence": [],
     "why": "owner: hold all paid judging until lifted (4oj)"
+  },
+  {
+    "id": "4ok",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/judging-hold.test.mjs"
+    ],
+    "why": "owner: no judging until the wiring and briefing are done (4ok)"
+  },
+  {
+    "id": "4ol",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [],
+    "why": "owner: judge and makers share one knowledge (4ol)"
+  },
+  {
+    "id": "4om",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": [],
+    "why": "owner: units skip judging, finish, merge (4om)"
   }
 ]

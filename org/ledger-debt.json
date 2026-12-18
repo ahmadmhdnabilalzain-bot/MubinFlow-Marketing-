@@ -859,5 +859,19 @@
   ],
   "due": "2026-12-20",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4ol",
+  "grade": "partial",
+  "unit": "w-judge-loop",
+  "plan": [
+   "One function builds the judge's and makers' knowledge; a test",
+   "fails if they differ in anything but the Opus seat."
+  ],
+  "files": [
+   "docs/briefs/w-judge-loop.md"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
  }
 ]
