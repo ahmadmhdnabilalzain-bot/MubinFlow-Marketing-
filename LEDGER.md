@@ -7397,3 +7397,10 @@ The owner's words are in
   3 pictures; and a deliverable list the client must answer
   "Confirmed" before building starts. Every other service follows
   the same pattern. Unit w-intake-stages.
+- **4pk** (2026-12-18) Owner: Google's video reports are references
+  for how our agents think about motion, never templates. A maker
+  never copies a reference's timeline, captions or wording into a
+  client's piece; each client is treated on its own. A check refuses
+  a video spec, script or prompt that repeats a reference note's
+  wording beyond a small overlap. Units w-motion-notes (the check),
+  w-ui-motion and w-gen-models (wired where specs are accepted).

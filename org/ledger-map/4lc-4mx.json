@@ -965,5 +965,12 @@
     "grade": "missing",
     "evidence": [],
     "why": "owner: staged intake questions per service; scope lock"
+  },
+  {
+    "id": "4pk",
+    "class": "rule",
+    "grade": "missing",
+    "evidence": [],
+    "why": "owner: video notes guide thinking; specs never copy them"
   }
 ]
