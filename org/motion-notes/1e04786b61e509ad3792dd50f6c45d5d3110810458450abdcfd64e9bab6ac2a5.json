@@ -6,25 +6,29 @@
     "fpsAverage": 25,
     "width": 960,
     "height": 44,
+    "aspectRatio": "240:11",
     "frames": 300,
     "duplicateFrames": 249,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 0,
+    "cutTimes": [],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
-      "end": 2,
+      "end": 2.1,
       "what": [
-        "Static display of navigation bar in light mode with English",
-        "text: 'Your Brand' logo at left, links 'Services', 'Pricing'",
-        "(with rounded pill background), 'Work', 'Contact', and yellow",
-        "button 'Book a call' at far right."
+        "Light mode English website navigation header displaying logo,",
+        "links, and CTA button against an off-white background."
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "none"
       ],
       "easing": [
         "none"
@@ -32,22 +36,20 @@
       "smooth": true
     },
     {
-      "start": 2,
+      "start": 2.1,
       "end": 2.6,
       "what": [
-        "Background color fades smoothly from light gray (#f5f5f7) to",
-        "dark charcoal/black (#0f141c). Logo text and navigation labels",
-        "transition from dark gray/black to light off-white. The yellow",
-        "button styling remains yellow with dark text."
+        "Background transitions from light off-white to dark navy blue;",
+        "text and logo elements flip brightness to white."
       ],
       "direction": [
-        "none"
+        "in-place cross-fade"
       ],
       "speed": [
-        "moderate"
+        "fast"
       ],
       "easing": [
-        "ease-in-out"
+        "smooth ease-in-out"
       ],
       "smooth": true
     },
@@ -55,13 +57,13 @@
       "start": 2.6,
       "end": 4.5,
       "what": [
-        "Static display of navigation bar in dark mode with English text."
+        "Dark mode English website navigation bar remains static."
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "none"
       ],
       "easing": [
         "none"
@@ -70,37 +72,34 @@
     },
     {
       "start": 4.5,
-      "end": 5,
+      "end": 5.1,
       "what": [
-        "Cross-fade transition and full flip layout: the English",
-        "navigation bar transitions to an Arabic navigation bar in light",
-        "mode. Logo moves to right side, menu items reorder right-to-left",
-        "with Arabic text, call-to-action button switches to left side",
-        "with Arabic text."
+        "Navigation bar flips layout to right-to-left orientation and",
+        "switches content to Arabic while background reverts to light",
+        "theme."
       ],
       "direction": [
-        "cross-dissolve and horizontal reorientation"
+        "horizontal cross-fade and spatial swap"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "ease-in-out"
+        "smooth ease-in-out"
       ],
       "smooth": true
     },
     {
-      "start": 5,
+      "start": 5.1,
       "end": 7.1,
       "what": [
-        "Static display of navigation bar in light mode with Arabic text",
-        "layout."
+        "Light mode Arabic website navigation bar stays static."
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "none"
       ],
       "easing": [
         "none"
@@ -109,34 +108,33 @@
     },
     {
       "start": 7.1,
-      "end": 7.7,
+      "end": 7.6,
       "what": [
-        "Background fades from light gray to dark charcoal; Arabic text",
-        "and logo transition from dark to light off-white; yellow button",
-        "maintains color."
+        "Arabic navigation bar transitions from light theme to dark navy",
+        "blue background with white text."
       ],
       "direction": [
-        "none"
+        "in-place cross-fade"
       ],
       "speed": [
-        "moderate"
+        "fast"
       ],
       "easing": [
-        "ease-in-out"
+        "smooth ease-in-out"
       ],
       "smooth": true
     },
     {
-      "start": 7.7,
+      "start": 7.6,
       "end": 9.5,
       "what": [
-        "Static display of Arabic navigation bar in dark mode."
+        "Dark mode Arabic website navigation bar remains static."
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "none"
       ],
       "easing": [
         "none"
@@ -145,34 +143,34 @@
     },
     {
       "start": 9.5,
-      "end": 10,
+      "end": 10.1,
       "what": [
-        "Cross-fade transition from Arabic dark mode layout back to",
-        "English light mode layout, repositioning logo to left and CTA",
-        "button to right."
+        "Arabic navigation bar reverts layout and language back to",
+        "English light mode header."
       ],
       "direction": [
-        "cross-dissolve and horizontal reorientation"
+        "horizontal cross-fade and spatial swap"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "ease-in-out"
+        "smooth ease-in-out"
       ],
       "smooth": true
     },
     {
-      "start": 10,
+      "start": 10.1,
       "end": 12,
       "what": [
-        "Static display of initial English light mode navigation bar."
+        "Light mode English website navigation bar remains static until",
+        "video end."
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
-        "static"
+        "none"
       ],
       "easing": [
         "none"
@@ -181,41 +179,174 @@
     }
   ],
   "sections": {
-    "smoothness": [
-      "Transitions feature smooth linear/ease-in-out cross-fades and",
-      "color morphs without visible frame drops, jitter, or popping",
-      "artifacts."
+    "hook": [
+      "[0.0-12.0 s] The video opens with a clean, modern UI header",
+      "component in light mode, instantly signaling a web design",
+      "showcase before smoothly switching themes and languages."
     ],
-    "camera": [
-      "Locked static frontal camera view centered on the navigation bar",
-      "banner throughout the entire clip; no pan, tilt, or zoom",
-      "movements."
+    "shots": [
+      "[0.0-12.0 s] Single continuous locked-off macro presentation of",
+      "a digital website header bar over an ultra-wide panoramic aspect",
+      "ratio throughout 0:00 to 12:00."
+    ],
+    "captions": [
+      "[0.0-12.0 s] Navigation links 'Services', 'Pricing' (enclosed in",
+      "a light pill box), 'Work', 'Contact' appear from 0:00 to 4:50",
+      "and 10:00 to 12:00 in the center-left. Arabic captions replace",
+      "them in RTL layout from 4:50 to 10:00. Call to action button",
+      "text 'Book a call' appears on the right from 0:00 to 4:50 and",
+      "10:00 to 12:00, while Arabic caption appears on the button on",
+      "the left from 4:50 to 10:00. All text sits on clean space as an",
+      "overlay."
     ],
     "transitions": [
-      "Color theme changes occur via direct opacity cross-fades (at",
-      "~2.0s-2.6s and ~7.1s-7.7s). Language/layout shifts occur via",
-      "0.5-second cross-dissolve overlays blending LTR to RTL and vice",
-      "versa (at ~4.5s-5.0s and ~9.5s-10.0s)."
+      "[0.0-12.0 s] Cross-fade color transitions occur between 2.1-2.6s",
+      "and 7.1-7.6s; full layout and localization swap transitions",
+      "occur via opacity cross-fade between 4.5-5.1s and 9.5-10.1s."
     ],
-    "text": [
-      "English text displays 'Your Brand', 'Services', 'Pricing',",
-      "'Work', 'Contact', and 'Book a call'. Arabic text presents",
-      "translated mirrored equivalents in RTL order. Text color",
-      "transitions from dark gray/black in light theme to white/light",
-      "gray in dark theme without positional drift during theme shifts."
+    "effects": [
+      "[0.0-12.0 s] Smooth CSS-style UI state morphing, color",
+      "interpolation, and layout mirroring."
     ],
-    "loops": [
-      "The video ends at 12.0s on the exact same frame composition,",
-      "light theme, and English copy as it begins at 0.0s, enabling a",
-      "seamless infinite loop."
+    "sfx": [
+      "[0.0-12.0 s] None present in the track; visual events transition",
+      "silently without foley or audio cues."
     ],
-    "rhythm": [
-      "Evenly timed cadence: ~2.0-second static holds between theme",
-      "changes, alternating 0.5-second transitions for color modes and",
-      "layout switches."
+    "music": [
+      "[0.0-12.0 s] None; silent audio track throughout."
+    ],
+    "voiceover": [
+      "[0.0-12.0 s] None; no spoken words or dialogue."
+    ],
+    "colour": [
+      "[0.0-12.0 s] Light theme background is off-white (#F3F4F6) with",
+      "dark slate text (#111827). Dark theme background is deep slate",
+      "navy (#0F172A) with crisp white text (#FFFFFF). Accent button",
+      "uses warm amber gold (#F59E0B) with dark text."
+    ],
+    "typography": [
+      "[0.0-12.0 s] Modern clean geometric sans-serif typeface in",
+      "English ('Your Brand', 'Services', 'Pricing', 'Work', 'Contact',",
+      "'Book a call') and matching modern sans-serif Arabic typography",
+      "for translated counterparts, set in medium and semi-bold",
+      "weights, rendered crisp as vector UI overlay."
+    ],
+    "pacing": [
+      "[0.0-12.0 s] Deliberate and rhythmic; transitions occur roughly",
+      "every 2.5 seconds allowing ample time to inspect each UI",
+      "variation."
+    ],
+    "branding": [
+      "[0.0-12.0 s] Brand mark 'Your Brand' preceded by a yellow-orange",
+      "spark icon positioned on the left in English LTR layout",
+      "(0:00-4:50, 10:00-12:00) and on the right in Arabic RTL layout",
+      "(4:50-10:00)."
+    ],
+    "cta": [
+      "[0.0-12.0 s] Prominent rounded rectangular button labeled 'Book",
+      "a call' (in English at right) and translated Arabic caption (at",
+      "left) displayed persistently across all variations."
+    ],
+    "endingLoop": [
+      "[0.0-12.0 s] The sequence transitions back to the exact initial",
+      "English light mode state at 10.1s, creating a seamless visual",
+      "loop with the first frame."
+    ]
+  },
+  "arabicCaptions": [
+    {
+      "at": 5.5,
+      "box": {
+        "x": 0.81,
+        "y": 0.35,
+        "w": 0.14,
+        "h": 0.35
+      }
+    },
+    {
+      "at": 5.5,
+      "box": {
+        "x": 0.52,
+        "y": 0.35,
+        "w": 0.26,
+        "h": 0.35
+      }
+    },
+    {
+      "at": 5.5,
+      "box": {
+        "x": 0.05,
+        "y": 0.25,
+        "w": 0.08,
+        "h": 0.5
+      }
+    },
+    {
+      "at": 8,
+      "box": {
+        "x": 0.81,
+        "y": 0.35,
+        "w": 0.14,
+        "h": 0.35
+      }
+    },
+    {
+      "at": 8,
+      "box": {
+        "x": 0.52,
+        "y": 0.35,
+        "w": 0.26,
+        "h": 0.35
+      }
+    },
+    {
+      "at": 8,
+      "box": {
+        "x": 0.05,
+        "y": 0.25,
+        "w": 0.08,
+        "h": 0.5
+      }
+    }
+  ],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 12
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-12.0 s] Opening frame presents an English LTR light theme",
+      "navbar with yellow accent CTA button; closing frame matches the",
+      "initial composition identically. Flat clean minimalist UI",
+      "aesthetic with rounded pill button styling."
+    ],
+    "canvas": [
+      "[0.0-12.0 s] Ultra-wide banner aspect ratio (240:11). Safe zones",
+      "keep brand on the far flank, navigation in the",
+      "center-left/center-right, and CTA button opposite. Pacing is",
+      "steady and functional."
+    ],
+    "artDirection": [
+      "[0.0-12.0 s] Light background #F3F4F6, dark background #0F172A,",
+      "accent amber #F59E0B. Clean, 2D flat digital UI interface with",
+      "subtle rounded borders and no drop shadows."
+    ],
+    "choreography": [
+      "[0.0-12.0 s] 0-2.1s static English light navbar; 2.1-2.6s smooth",
+      "color cross-fade into dark mode; 4.5-5.1s RTL localization flip",
+      "into light mode; 7.1-7.6s smooth color cross-fade to Arabic dark",
+      "mode; 9.5-10.1s RTL-to-LTR cross-fade loop back to initial",
+      "state."
+    ],
+    "camera": [
+      "[0.0-12.0 s] Fixed virtual locked-off 2D canvas, perfectly",
+      "orthographic flat framing with zero focal distortion."
     ]
   },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:45:28.671+04:00",
-  "words": 379
+  "date": "2026-12-18T08:13:27.728+04:00",
+  "words": 665
 }

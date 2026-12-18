@@ -15,6 +15,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), 'utf8'));
 const floor = read('org/reference-floor.json');
 const list = (v) => (Array.isArray(v) ? v : []);
+/** Film references (LEDGER 4ov): a quality reference for video that
+ * serves every sector; its evidence is its motion note. */
+export const filmIds = new Set(floor.groups.flatMap((g) =>
+  g.references.filter((r) => r.note).map((r) => r.id)));
 
 /** There is no `general` sector (LEDGER 4pg): a label of it fails. */
 export const NOT_A_SECTOR = 'general';
@@ -133,7 +137,8 @@ export function idsFor(kind, sector, raw = rawEvidenceNow()) {
   const ids = idsOfKind(kind).filter((id) => !by.get(id)?.retired);
   if (sector === undefined) return ids;
   checkSector(sector);
-  return ids.filter((id) => by.has(id) && serves(by.get(id), sector));
+  return ids.filter((id) => filmIds.has(id)
+    || (by.has(id) && serves(by.get(id), sector)));
 }
 
 /** What a verdict says of the sector it was judged for. */

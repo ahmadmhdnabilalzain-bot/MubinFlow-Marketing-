@@ -104,12 +104,7 @@ References it is judged beside: seosherpa, ayrank, digitalgravity,
 
 ## Reference sites
 
-5 references are judged beside a report. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- seosherpa
-- ayrank
-- digitalgravity
-- seotechexperts
-- mutant
+5 references are judged beside a report, in 1 sectors (consultancy). Read only
+your job's sector in the [reference notes](reference-notes.md), and for video
+the owner films; every reference there is studied, never a favourite few.
 

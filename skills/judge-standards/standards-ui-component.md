@@ -101,14 +101,8 @@ References it is judged beside: ui.shadcn.com, radix-ui.com,
 
 ## Reference sites
 
-7 references are judged beside a ui-component. Their notes: [reference
-notes](reference-notes.md). Every one is studied, never a favourite few.
-
-- ui.shadcn.com
-- radix-ui.com
-- ui.aceternity.com
-- magicui.design
-- tailwindcss.com
-- untitledui.com
-- heroui.com
+7 references are judged beside a ui-component, in 1 sectors (software). Read
+only your job's sector in the [reference notes](reference-notes.md), and for
+video the owner films; every reference there is studied, never a favourite
+few.
 

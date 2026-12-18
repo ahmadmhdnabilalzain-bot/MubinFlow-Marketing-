@@ -6,9 +6,11 @@
 // model and the cost the command reports. A film is never sent, and
 // never read as stills (LEDGER 4or): the judge is given its motion note
 // and measured figures (tools/lib/motion-notes.mjs); a film with no
-// valid note is a gap and the call is not made.
+// valid note is a gap and the call is not made. The one picture a film
+// may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { gatedCommand } from "./usage.mjs";
 
@@ -32,9 +34,10 @@ export function contentOf(task, files = [], notesRoot) {
   for (const f of files) {
     const type = f.type ?? KINDS[path.extname(f.name).toLowerCase()];
     if (type) show(f, type);
-    else if (/\.(mp4|webm|mov)$/i.test(f.name)) {
-      blocks.push({ type: "text", text: judgeText(f.name,
-        noteFor(f.bytes, f.name, notesRoot)) });
+    else if (isFilmName(f.name)) {
+      const note = noteFor(f.bytes, f.name, notesRoot);
+      blocks.push({ type: "text", text: judgeText(f.name, note) });
+      for (const c of arabicCrops(f.bytes, f.name, note)) show(c, c.type);
     } else throw new Error(`${f.name}: not a picture or a film`);
   }
   return [...blocks, { type: "text", text: task }];

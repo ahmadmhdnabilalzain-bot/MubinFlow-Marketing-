@@ -6,22 +6,49 @@
     "fpsAverage": 25,
     "width": 1440,
     "height": 900,
+    "aspectRatio": "8:5",
     "frames": 306,
     "duplicateFrames": 147,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 22,
+    "cutTimes": [
+      2.2,
+      2.4,
+      2.68,
+      2.92,
+      3.12,
+      3.32,
+      3.44,
+      3.64,
+      3.84,
+      4.08,
+      4.32,
+      4.48,
+      4.68,
+      4.88,
+      5.08,
+      5.28,
+      5.6,
+      5.88,
+      6.04,
+      6.24,
+      9.08,
+      9.28
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
-      "end": 2.1,
+      "end": 2.2,
       "what": [
-        "Webpage interface rests static at the hero fold displaying",
-        "headline 'Done-for-you social media for just $99/month.' with",
-        "promotional copy, call-to-action buttons, and social post",
-        "mockups."
+        "Initial landing page view displays with header, headline, and",
+        "real-time social card graphic"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
         "none"
@@ -32,112 +59,107 @@
       "smooth": true
     },
     {
-      "start": 2.1,
-      "end": 3.4,
+      "start": 2.2,
+      "end": 2.7,
       "what": [
-        "Page scrolls downward vertically past press logos and a dark",
-        "banner labeled 'Trusted by 10,000+ small businesses' to reveal",
-        "an embedded video presentation block titled 'How $99/month",
-        "done-for-you social works for small businesses.'"
+        "Webpage scrolls rapidly downward through partner logos into the",
+        "trusted statistics section"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
-        "medium"
+        "fast"
       ],
       "easing": [
-        "soft ease-in and ease-out"
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.7,
+      "end": 3.4,
+      "what": [
+        "Viewport transitions down past numerical metrics to the embedded",
+        "video showcase block"
+      ],
+      "direction": [
+        "up"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
       ],
       "smooth": true
     },
     {
       "start": 3.4,
-      "end": 3.7,
+      "end": 5.4,
       "what": [
-        "Brief momentary pause at the video module section."
+        "Fast continuous scroll through the sample social media posts",
+        "gallery grid"
       ],
       "direction": [
-        "none"
-      ],
-      "speed": [
-        "none"
-      ],
-      "easing": [
-        "none"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 3.7,
-      "end": 5.2,
-      "what": [
-        "Page scrolls rapidly down through 'Social media posts we've",
-        "made' showing multi-column grids of image cards across",
-        "industries."
-      ],
-      "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
         "fast"
       ],
       "easing": [
-        "linear with slight ease-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 5.2,
-      "end": 6.2,
+      "start": 5.4,
+      "end": 6.3,
       "what": [
-        "Scroll moves past 'Short-form videos we've made' featuring",
-        "vertical video thumbnail cards with play icons."
+        "Page scrolls down over short-form video carousel thumbnails"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
-        "medium"
+        "fast"
       ],
       "easing": [
-        "soft ease-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 6.2,
-      "end": 7.3,
+      "start": 6.3,
+      "end": 7.2,
       "what": [
-        "Page continues scrolling past feature card grid headed 'The",
-        "agency experience, without the agency price.'"
+        "Scroll continues across the six feature value-proposition cards"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
-        "medium"
+        "fast"
       ],
       "easing": [
-        "smooth continuous"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 7.3,
+      "start": 7.2,
       "end": 8,
       "what": [
-        "Scroll translates past a section detailing 'Three simple steps'",
-        "with three illustrated workflow cards."
+        "Page scrolls past the three-step onboarding breakdown section"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
-        "fast"
+        "medium"
       ],
       "easing": [
-        "ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
@@ -145,18 +167,17 @@
       "start": 8,
       "end": 10.6,
       "what": [
-        "Continuous scroll reveals 'Whole feeds, on brand' section,",
-        "presenting alternating layout cards of client feeds (Yoga",
-        "Studios, Beauty Brand, Real Estate Firm, Dental Clinic)."
+        "Systematic scroll through diverse branded social media feed",
+        "layouts and visual examples"
       ],
       "direction": [
-        "upward"
+        "up"
       ],
       "speed": [
-        "moderate"
+        "medium"
       ],
       "easing": [
-        "smooth linear scroll"
+        "linear"
       ],
       "smooth": true
     },
@@ -164,50 +185,133 @@
       "start": 10.6,
       "end": 12.24,
       "what": [
-        "Page scrolls down to reveal comparison matrix 'How we stack up",
-        "against the alternatives.' and remains stationary until video",
-        "ends."
+        "Page glides down and settles onto the competitive comparison",
+        "pricing matrix"
       ],
       "direction": [
-        "upward then static"
+        "up"
       ],
       "speed": [
-        "decelerates to stop"
+        "medium"
       ],
       "easing": [
-        "soft ease-out"
+        "ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
-    "smoothness": [
-      "Continuous digital scroll capture showing high frame rate motion",
-      "without frame drops, jitter, or render tearing."
+    "hook": [
+      "[0.0-12.2 s] The first 3 seconds hook the viewer with an",
+      "immediate value proposition headline 'Done-for-you social media",
+      "for just $99/month' alongside interactive visual mockups and",
+      "rapid verification logos."
     ],
-    "camera": [
-      "Locked viewport perspective capturing standard screen recording",
-      "of browser scrolling vertically."
+    "shots": [
+      "[0.0-12.2 s] Single continuous captured browser screen scroll",
+      "exploring the landing page from hero section to bottom",
+      "comparison matrix without conventional camera scene cuts."
+    ],
+    "captions": [
+      "[0.0-12.2 s] Landing page texts act as on-screen text:",
+      "'Done-for-you social media for just $99/month.' (0.0-2.2s,",
+      "top-left), 'Trusted by 10,000+ small businesses' (2.5-3.1s,",
+      "center), 'Social media posts we\\'ve made.' (3.8-5.3s, center),",
+      "'The agency experience, without the agency price.' (6.2-7.1s,",
+      "center), and 'How we stack up against the alternatives.'",
+      "(10.6-12.24s, center). All elements are baked into the page",
+      "presentation."
     ],
     "transitions": [
-      "No cuts or fades; continuous single take screen capture",
-      "showcasing website content via vertical translation."
+      "[0.0-12.2 s] Continuous rapid vertical page scroll motion with",
+      "hard browser frame cuts detected during acceleration phases."
     ],
-    "text": [
-      "All typography moves rigidly attached to document coordinates,",
-      "except persistent fixed header navigation and bottom floating",
-      "call-to-action pill banner."
+    "effects": [
+      "[0.0-12.2 s] Smooth UI motion rendering, soft dynamic drop",
+      "shadows on mobile post mockups, and floating persistent bottom",
+      "sticky banner."
     ],
-    "loops": [
-      "Does not loop; terminates on static view of competitive",
-      "comparison table."
+    "sfx": [
+      "[0.0-12.2 s] No sound effects are present in the video asset."
     ],
-    "rhythm": [
-      "Initial pause, followed by segmented scrolling bursts with",
-      "variable acceleration, pausing briefly before final rest."
+    "music": [
+      "[0.0-12.2 s] No musical track or audio accompaniment is present."
+    ],
+    "voiceover": [
+      "[0.0-12.2 s] No speech or spoken voiceover occurs throughout the",
+      "video."
+    ],
+    "colour": [
+      "[0.0-12.2 s] Warm minimalist digital UI palette featuring warm",
+      "cream (#FFFBF5) background, deep charcoal brown typography",
+      "(#2D221E), coral orange primary CTAs (#FA5A3A), and clean white",
+      "card containers (#FFFFFF)."
+    ],
+    "typography": [
+      "[0.0-12.2 s] High-contrast clean modern styling combining an",
+      "elegant serif heading typeface with clean legible geometric",
+      "sans-serif body text; all copy sits baked into the web interface",
+      "graphics."
+    ],
+    "pacing": [
+      "[0.0-12.2 s] Rapid, dynamic web UI walkthrough that accelerates",
+      "through visual portfolio sections before gently easing onto the",
+      "comparison pricing table."
+    ],
+    "branding": [
+      "[0.0-12.2 s] '99 Social' brand logo and wordmark remain",
+      "permanently anchored in the top-left navigation bar alongside",
+      "coral-themed signature buttons."
+    ],
+    "cta": [
+      "[0.0-12.2 s] Prominent coral buttons stating 'Get started from",
+      "$99/mo' and 'Book a demo' appear repeatedly in the navigation",
+      "header, hero section, and floating sticky footer bar."
+    ],
+    "endingLoop": [
+      "[0.0-12.2 s] Ends statically resting on the detailed competitor",
+      "comparison chart; it does not seamlessly loop back to the top",
+      "hero section."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 12.24
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-12.2 s] Opens on the hero layout with clear headline",
+      "typography and floating Instagram card visual; concludes on the",
+      "multi-column competitor feature comparison table with warm cream",
+      "and soft coral accents."
+    ],
+    "canvas": [
+      "[0.0-12.2 s] 8:5 display ratio, center 70% holds all critical",
+      "content and tabular figures, floating navigation and bottom",
+      "banner sit in safe margins."
+    ],
+    "artDirection": [
+      "[0.0-12.2 s] Background #FFF8F0, containers #FFFFFF, accents",
+      "#FF5B37 and #2B2118; flat modern web aesthetic with soft diffuse",
+      "elevations and glassmorphic top navigation bar."
+    ],
+    "choreography": [
+      "[0.0-12.2 s] 0-2.2s locked hero overview, 2.2-7.0s brisk",
+      "downward scroll pass through social proof and service cards,",
+      "7.0-10.5s visual grid case study presentation, 10.5-12.24s",
+      "deceleration and lock onto comparison table."
+    ],
+    "camera": [
+      "[0.0-12.2 s] Locked-off digital screen recording mimicking",
+      "linear page scrolling without perspective distortion or virtual",
+      "camera rotation."
     ]
   },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:48:03.311+04:00",
-  "words": 301
+  "date": "2026-12-18T08:08:35.830+04:00",
+  "words": 572
 }

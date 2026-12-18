@@ -43,35 +43,36 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"e9102536a7",
+   "hash":"8eadddb9c8",
    "tags":[
-   "arabic","page","forms","filed","https","pictures","templates","type"
+   "arabic","page","forms","filed","https","pictures","type","colour"
   ],"sections":[
    [1,1,"Reference notes"],
-   [8,2,"consultancy"],
-   [41,2,"consumer"],
-   [87,2,"events"],
-   [106,2,"finance"],
-   [114,2,"food-drink"],
-   [144,2,"hardware"],
-   [164,2,"health"],
-   [193,2,"law"],
-   [209,2,"property"],
-   [226,2,"software"]
+   [9,2,"consultancy"],
+   [42,2,"consumer"],
+   [88,2,"events"],
+   [107,2,"finance"],
+   [115,2,"food-drink"],
+   [145,2,"hardware"],
+   [165,2,"health"],
+   [194,2,"law"],
+   [210,2,"property"],
+   [227,2,"software"],
+   [370,2,"Owner films: video floor for every order"]
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"a237f6e9f6",
+   "hash":"fdd68af646",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
    [1,1,"Standards for a ad"],
-   [109,2,"The creative director's rubric"],
-   [141,2,"Reference sites"]
+   [110,2,"The creative director's rubric"],
+   [142,2,"Reference sites"]
   ]},
   {"file":
    "standards-card-page.md",
-   "hash":"256a0fb26b",
+   "hash":"cc712cd2ad",
    "tags":[
    "every","first","phone","picture","action","button","page","text"
   ],"sections":[
@@ -81,7 +82,7 @@
   ]},
   {"file":
    "standards-concept.md",
-   "hash":"ee449344aa",
+   "hash":"62c03628e0",
    "tags":[
    "every","first","phone","picture","button","page","text","show"
   ],"sections":[
@@ -90,7 +91,7 @@
   ]},
   {"file":
    "standards-deck.md",
-   "hash":"e9e191b1de",
+   "hash":"a7fa074b52",
    "tags":[
    "every","first","picture","button","page","phone","text","show"
   ],"sections":[
@@ -99,7 +100,7 @@
   ]},
   {"file":
    "standards-email.md",
-   "hash":"d8297bd0d3",
+   "hash":"a9f51cb23d",
    "tags":[
    "every","first","picture","button","page","phone","text","show"
   ],"sections":[
@@ -108,7 +109,7 @@
   ]},
   {"file":
    "standards-guide.md",
-   "hash":"477b46073a",
+   "hash":"d84bdadda3",
    "tags":[
    "every","first","picture","button","page","phone","text","show"
   ],"sections":[
@@ -117,7 +118,7 @@
   ]},
   {"file":
    "standards-kit.md",
-   "hash":"12baa366fd",
+   "hash":"8f09d81816",
    "tags":[
    "every","first","button","page","phone","picture","text","show"
   ],"sections":[
@@ -126,7 +127,7 @@
   ]},
   {"file":
    "standards-logo.md",
-   "hash":"ec9705031b",
+   "hash":"aed7635e51",
    "tags":[
    "every","first","button","page","phone","picture","text","show"
   ],"sections":[
@@ -135,7 +136,7 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"ab9a68895c",
+   "hash":"a541c4694c",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[
@@ -145,7 +146,7 @@
   ]},
   {"file":
    "standards-post.md",
-   "hash":"b0717fcfd6",
+   "hash":"8be268362b",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
@@ -155,7 +156,7 @@
   ]},
   {"file":
    "standards-report.md",
-   "hash":"8cffc98043",
+   "hash":"d69c4daac0",
    "tags":[
    "every","first","picture","button","page","phone","text","show"
   ],"sections":[
@@ -164,17 +165,17 @@
   ]},
   {"file":
    "standards-story.md",
-   "hash":"8e1e65662e",
+   "hash":"68539ba348",
    "tags":[
    "every","first","picture","text","button","page","phone","action"
   ],"sections":[
    [1,1,"Standards for a story"],
-   [109,2,"The creative director's rubric"],
-   [141,2,"Reference sites"]
+   [110,2,"The creative director's rubric"],
+   [142,2,"Reference sites"]
   ]},
   {"file":
    "standards-ui-component.md",
-   "hash":"1cfb838a9e",
+   "hash":"8889d32cc2",
    "tags":[
    "every","first","button","page","phone","picture","text","show"
   ],"sections":[

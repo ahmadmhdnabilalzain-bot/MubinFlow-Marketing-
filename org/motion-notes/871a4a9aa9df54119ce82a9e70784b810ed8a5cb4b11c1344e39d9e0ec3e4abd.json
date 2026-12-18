@@ -6,20 +6,25 @@
     "fpsAverage": 25,
     "width": 1440,
     "height": 900,
+    "aspectRatio": "8:5",
     "frames": 457,
     "duplicateFrames": 131,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 0,
+    "cutTimes": [],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
       "end": 0.3,
       "what": [
-        "Blank white screen transitions as the HiHello customer story",
-        "webpage loads into view."
+        "White blank canvas initializes before page render"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
         "instant"
@@ -27,17 +32,17 @@
       "easing": [
         "abrupt"
       ],
-      "smooth": true
+      "smooth": false
     },
     {
       "start": 0.3,
       "end": 1.1,
       "what": [
-        "The webpage hero section displays stationary content including",
-        "the CHRISTUS Health headline and digital business card mockup."
+        "HiHello website hero page displays with top navigation, title,",
+        "copy, and product preview card"
       ],
       "direction": [
-        "none"
+        "static"
       ],
       "speed": [
         "static"
@@ -49,72 +54,48 @@
     },
     {
       "start": 1.1,
-      "end": 2.3,
+      "end": 1.7,
       "what": [
-        "A cookie consent banner pop-up appears in the lower-left corner",
-        "titled 'We Take Privacy Seriously' and remains static until",
-        "dismissed."
+        "Cookie consent modal banner pops up in bottom left and stays",
+        "briefly"
       ],
       "direction": [
-        "fade in"
+        "static"
       ],
       "speed": [
-        "fast"
+        "instant"
       ],
       "easing": [
-        "softly"
+        "abrupt"
       ],
-      "smooth": true
+      "smooth": false
+    },
+    {
+      "start": 1.7,
+      "end": 2.3,
+      "what": [
+        "Cookie consent modal is dismissed and page remains static"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": false
     },
     {
       "start": 2.3,
-      "end": 4.6,
+      "end": 4.5,
       "what": [
-        "The page begins scrolling downward smoothly, moving the hero",
-        "headline off-screen upwards while revealing the impact metrics",
-        "and 'Creating a consistent brand experience' challenge section."
+        "Webpage content scrolls upward showing Impact statistics section",
+        "and beginning of The Challenge narrative"
       ],
       "direction": [
-        "upwards (page content moves up as viewport scrolls down)"
-      ],
-      "speed": [
-        "moderate"
-      ],
-      "easing": [
-        "linear with smooth start"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 4.6,
-      "end": 9.4,
-      "what": [
-        "Continuous downward scrolling brings up the 'A small spark that",
-        "rippled upward' section, large quote callouts from Trey Blair",
-        "and Chris Dickerman, and imagery of digital cards and badges."
-      ],
-      "direction": [
-        "upwards"
-      ],
-      "speed": [
-        "moderate to steady"
-      ],
-      "easing": [
-        "linear"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 9.4,
-      "end": 13.5,
-      "what": [
-        "The viewport scrolls past the 'Enterprise scale deployment'",
-        "subsection, showcasing a floating Microsoft Entra ID graphic",
-        "overlay, further customer quotes, and an email signature",
-        "template mockup."
-      ],
-      "direction": [
-        "upwards"
+        "upward"
       ],
       "speed": [
         "moderate"
@@ -125,75 +106,222 @@
       "smooth": true
     },
     {
-      "start": 13.5,
-      "end": 17.2,
+      "start": 4.5,
+      "end": 7,
       "what": [
-        "Scrolling proceeds across 'Modern, scalable foundation' and",
-        "quantitative result boxes (23,000+ digital impressions, ~200",
-        "initial users, 100%, seamless automated provisioning) down to a",
-        "purple CTA banner."
+        "Webpage scrolls down continuously through 'A small spark that",
+        "rippled upward' section and quote card"
       ],
       "direction": [
-        "upwards"
+        "upward"
       ],
       "speed": [
         "moderate"
       ],
       "easing": [
-        "decelerating towards rest"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 17.2,
+      "start": 7,
+      "end": 9.5,
+      "what": [
+        "Page scrolls past Cohesive brand experience graphics, digital",
+        "business card examples, and quote by Chris Dickerman"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.5,
+      "end": 12,
+      "what": [
+        "Scrolling continues past Enterprise scale deployment heading,",
+        "Microsoft Entra ID graphic card, and HR rollout block"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12,
+      "end": 14.5,
+      "what": [
+        "Scrolling continues through Active marketing channel graphics,",
+        "reaching Modern scalable foundation results section"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 14.5,
+      "end": 16.5,
+      "what": [
+        "Page scrolls down past 23,000+ digital impressions metrics boxes",
+        "into the vibrant purple gradient CTA banner"
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 16.5,
       "end": 18.28,
       "what": [
-        "The page reaches the footer area containing company links, legal",
-        "terms, and social icons, coming to a complete standstill."
+        "Final scroll reaches complete website footer with multi-column",
+        "navigation links and copyright notice, settling to static rest"
       ],
       "direction": [
-        "none"
+        "upward"
       ],
       "speed": [
-        "static"
+        "decelerating"
       ],
       "easing": [
-        "soft stop"
+        "soft ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
-    "smoothness": [
-      "The vertical page scroll proceeds with fluid, continuous",
-      "web-browser motion without frame stuttering or sudden tearing."
+    "hook": [
+      "[0.0-18.3 s] The video starts with a brief white screen,",
+      "snapping at 0.3 s to a crisp case study page for CHRISTUS Health",
+      "on the HiHello website, showcasing digital business card",
+      "modernization."
     ],
-    "camera": [
-      "Static frontal digital screen capture; all movement is driven",
-      "entirely by vertical document scrolling with no focal zoom or",
-      "tilt."
+    "shots": [
+      "[0.0-18.3 s] Single continuous take screen capture recording an",
+      "entire vertical scroll of the HiHello B2B web page from header",
+      "to footer without cuts."
+    ],
+    "captions": [
+      "[0.0-18.3 s] No separate video caption titles appear; text is",
+      "rendered directly as live web page interface copy throughout."
     ],
     "transitions": [
-      "Starts with an initial cut from empty white to the webpage hero;",
-      "subsequent layout shifts are continuous translation wipes caused",
-      "by vertical scrolling."
+      "[0.0-18.3 s] Continuous single take scroll without scene",
+      "transitions, hard cuts, or dissolves."
     ],
-    "text": [
-      "All typographic elements (headlines, body text, impact metrics,",
-      "quotes) scroll synchronously alongside page graphics from bottom",
-      "to top."
+    "effects": [
+      "[0.0-18.3 s] Standard screen-recording rendering with clear",
+      "native UI scaling and fluid vertical scrolling kinematics."
     ],
-    "loops": [
-      "The clip does not loop; it ends statically at the bottom footer",
-      "of the website."
+    "sfx": [
+      "[0.0-18.3 s] No sound effects occur in the recording; complete",
+      "digital silence."
     ],
-    "rhythm": [
-      "Steady, unhurried reading pace that maintains an even velocity",
-      "throughout the case study overview before halting softly at the",
-      "base."
+    "music": [
+      "[0.0-18.3 s] No musical track is present throughout the entire",
+      "duration."
+    ],
+    "voiceover": [
+      "[0.0-18.3 s] No spoken dialogue, narration, or automated audio",
+      "track."
+    ],
+    "colour": [
+      "[0.0-18.3 s] Clean bright white background with soft lavender",
+      "and deep purple brand accents (#7822FF, #4E148C), neutral grey",
+      "typography, and professional corporate photo thumbnails."
+    ],
+    "typography": [
+      "[0.0-18.3 s] Modern clean geometric sans-serif (Inter / System",
+      "UI) in varied weights: large purple and dark headings like",
+      "'CHRISTUS Health Modernized Executive Presence Across its",
+      "International Healthcare Network' and 'Ready to see what HiHello",
+      "can do for your team?'; all text sits baked directly into the",
+      "web layout UI rather than as independent video overlays."
+    ],
+    "pacing": [
+      "[0.0-18.3 s] Deliberate and readable vertical scroll pacing",
+      "averaging approximately 100-150 pixels per second across 18",
+      "seconds."
+    ],
+    "branding": [
+      "[0.0-18.3 s] HiHello logo fixed at top-left and repeated in",
+      "footer; CHRISTUS Health logo prominently displayed in case study",
+      "sidebar."
+    ],
+    "cta": [
+      "[0.0-18.3 s] Prominent gradient banner near footer with purple",
+      "button reading 'Learn More' under 'Ready to see what HiHello can",
+      "do for your team?'."
+    ],
+    "endingLoop": [
+      "[0.0-18.3 s] Settles motionless on the website sitemap footer",
+      "from 17.0 s to 18.28 s; does not form an infinite loop with the",
+      "initial blank opening frame."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 18.28
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-18.3 s] Starts on blank frame to full web page hero",
+      "featuring title 'CHRISTUS Health Modernized Executive Presence'",
+      "and digital card mockup; ends settled on four-column sitemap",
+      "footer on white field; clean corporate software aesthetic."
+    ],
+    "canvas": [
+      "[0.0-18.3 s] 8:5 display ratio; central 80% contains primary",
+      "content body with pinned top navbar and left-aligned metadata",
+      "sidebar; steady, controlled scroll tempo."
+    ],
+    "artDirection": [
+      "[0.0-18.3 s] Base background #FFFFFF; accent colors #8F44FD,",
+      "#3F1052, and crisp cool greys (#667085); flat shadowless",
+      "surfaces with subtle drop shadows on floating UI card",
+      "components."
+    ],
+    "choreography": [
+      "[0.0-18.3 s] 0-2s initial load and cookie modal dismissal; 2-15s",
+      "continuous linear upward scroll through challenge, solution, and",
+      "metric sections; 16-18s decelerating settle onto CTA and footer",
+      "links."
+    ],
+    "camera": [
+      "[0.0-18.3 s] Fixed screen viewport capture rig; static 2D",
+      "perspective with vertical 1D scroll tracking."
     ]
   },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:46:59.789+04:00",
-  "words": 328
+  "date": "2026-12-18T08:06:11.319+04:00",
+  "words": 614
 }

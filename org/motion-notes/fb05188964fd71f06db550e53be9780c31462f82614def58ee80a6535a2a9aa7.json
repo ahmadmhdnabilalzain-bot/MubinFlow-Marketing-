@@ -6,43 +6,49 @@
     "fpsAverage": 25,
     "width": 1440,
     "height": 900,
+    "aspectRatio": "8:5",
     "frames": 653,
     "duplicateFrames": 187,
-    "droppedFrames": 0
+    "droppedFrames": 0,
+    "cutCount": 1,
+    "cutTimes": [
+      20
+    ],
+    "hasAudio": false,
+    "sampleRateHz": null,
+    "loudnessLufs": null
   },
   "timeline": [
     {
       "start": 0,
-      "end": 1.4,
+      "end": 1,
       "what": [
-        "The web page loads from pure white, displaying the top",
-        "navigation header and revealing a circular red graphic element",
-        "on the left."
+        "Blank screen transitioning into the loading top navigation",
+        "header"
       ],
       "direction": [
-        "fade in and scale"
+        "static"
       ],
       "speed": [
-        "moderate"
+        "normal"
       ],
       "easing": [
-        "soft start and stop"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 1.4,
-      "end": 3.8,
+      "start": 1,
+      "end": 2.4,
       "what": [
-        "Headline copy 'We are linking' and 'Brand, Culture & Purpose'",
-        "sequentially fades in along with body paragraph below the red",
-        "circle."
+        "Red circle graphic renders and 'We are linking' text gently",
+        "fades in"
       ],
       "direction": [
-        "in place / upward fade"
+        "inward fade"
       ],
       "speed": [
-        "gradual"
+        "medium"
       ],
       "easing": [
         "ease-out"
@@ -50,11 +56,28 @@
       "smooth": true
     },
     {
-      "start": 3.8,
-      "end": 6.8,
+      "start": 2.4,
+      "end": 4,
       "what": [
-        "The hero text section remains static while background video",
-        "preview at the bottom edge becomes slightly visible."
+        "Hero typography 'Brand, Culture & Purpose' reveals with",
+        "descriptive text beneath"
+      ],
+      "direction": [
+        "vertical fade"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4,
+      "end": 6.7,
+      "what": [
+        "Static display of primary hero landing page statement"
       ],
       "direction": [
         "static"
@@ -63,148 +86,16 @@
         "none"
       ],
       "easing": [
-        "constant"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 6.8,
+      "start": 6.7,
       "end": 8.4,
       "what": [
-        "The viewport scrolls downward, bringing into view a black split",
-        "section featuring a video reel of tennis and the text",
-        "'Positioning Brands for Success'."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast to medium"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 8.4,
-      "end": 10.4,
-      "what": [
-        "The webpage continues scrolling downward past the tennis video",
-        "section to reveal a 4-column portfolio grid including Skyline,",
-        "NuLumenTek, RAI, and Vigilance Group."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 10.4,
-      "end": 12,
-      "what": [
-        "Page scrolls further down through 'Strategy that Drives Brand",
-        "Value' section displaying category columns with icons and",
-        "descriptions."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "continuous moderate"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 12,
-      "end": 14.2,
-      "what": [
-        "The page scrolls down to reveal 'Stages of Engagement: Making",
-        "Brands Work!' accordion list with expandable items like CREATE,",
-        "GROW, ADAPT."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 14.2,
-      "end": 16.4,
-      "what": [
-        "Scroll continues past another portfolio project grid showcasing",
-        "Nugaal, Meteora Developers, Tissoli, Crystal Lagoon, and Emaad."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "rapid"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 16.4,
-      "end": 18,
-      "what": [
-        "Scroll reveals the 'Services: Purpose Delivered' interactive",
-        "accordion section with red expandable plus buttons."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "moderate"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 18,
-      "end": 20,
-      "what": [
-        "Page scrolls down showing packaged goods portfolio tiles:",
-        "Masterchef, A.C. Perch's Thehandel, Gostos, Leonidas Chocolate",
-        "Cafe, Nubug, and Jiaaozi."
-      ],
-      "direction": [
-        "upward scroll"
-      ],
-      "speed": [
-        "fast"
-      ],
-      "easing": [
-        "ease-in-out"
-      ],
-      "smooth": true
-    },
-    {
-      "start": 20,
-      "end": 22,
-      "what": [
-        "Scroll proceeds down into the 'GET IN TOUCH: Belief is Earned!'",
-        "contact form with fields for name, company, designation, and",
-        "phone number."
+        "Page scrolls downward revealing WTL tennis video banner and",
+        "secondary positioning title"
       ],
       "direction": [
         "upward scroll"
@@ -218,31 +109,47 @@
       "smooth": true
     },
     {
-      "start": 22,
-      "end": 23.8,
+      "start": 8.4,
+      "end": 10.6,
       "what": [
-        "Scrolls past more project cards (NAPCO, BMTS, Baykron, Onkod)",
-        "into two colorful illustrated blog cards ('How to Localise a",
-        "Brand...', 'Brand Accessibility...')."
+        "Page scrolls into portfolio gallery grid showing architectural,",
+        "packaging, and digital branding projects"
       ],
       "direction": [
         "upward scroll"
       ],
       "speed": [
-        "rapid"
+        "medium-fast"
       ],
       "easing": [
-        "ease-in-out"
+        "linear"
       ],
       "smooth": true
     },
     {
-      "start": 23.8,
-      "end": 25,
+      "start": 10.6,
+      "end": 12.6,
       "what": [
-        "The viewport scrolls to the bottom of the page, arriving at the",
-        "detailed website footer with comprehensive capabilities links",
-        "and copyright notice."
+        "Scroll continues past 'Strategy that Drives Brand Value' sector",
+        "categories block"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12.6,
+      "end": 14.8,
+      "what": [
+        "Scroll advances across brand case study imagery cards and",
+        "'Stages of Engagement' accordion"
       ],
       "direction": [
         "upward scroll"
@@ -251,58 +158,215 @@
         "fast"
       ],
       "easing": [
-        "decelerates to stop"
+        "ease-out"
       ],
       "smooth": true
     },
     {
-      "start": 25,
-      "end": 26.12,
+      "start": 14.8,
+      "end": 17.5,
       "what": [
-        "The page remains resting at the full footer area with static",
-        "legal and social media links visible."
+        "Page scrolls down past project tiles like Nugaal and Tissoli",
+        "toward the Services accordion section"
       ],
       "direction": [
-        "static"
+        "upward scroll"
       ],
       "speed": [
-        "none"
+        "medium"
       ],
       "easing": [
-        "constant"
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 17.5,
+      "end": 20,
+      "what": [
+        "Scroll moves rapidly over CPG & FMCG packaging showcase tiles to",
+        "contact input form"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 20,
+      "end": 22.8,
+      "what": [
+        "Hard cut to contact section scrolling directly down into product",
+        "render showcases"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 22.8,
+      "end": 24.5,
+      "what": [
+        "Scroll passes two colorful patterned brand thought-leadership",
+        "article feature cards"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium-slow"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 24.5,
+      "end": 26.12,
+      "what": [
+        "Final scroll reaches comprehensive agency site footer directory",
+        "and legal copyright text"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "slow settle"
+      ],
+      "easing": [
+        "ease-out"
       ],
       "smooth": true
     }
   ],
   "sections": {
-    "smoothness": [
-      "Screen recording captures clean, stepped vertical scrolling",
-      "interspersed with brief pauses at major page sections without",
-      "major stuttering."
+    "hook": [
+      "[0.0-26.1 s] Begins with a minimal clean white page snapping in",
+      "a red circular branding logo, immediately presenting a modern",
+      "boutique agency aesthetic."
     ],
-    "camera": [
-      "Fixed screen capture viewport, only translating vertically via",
-      "browser scroll controls with no pan or 3D tilt."
+    "shots": [
+      "[0.0-26.1 s] Shot 1 (0.00s-20.00s): Continuous screen-capture",
+      "viewport scroll traveling downward from top navigation header",
+      "through hero intro, case studies, engagement stages, and",
+      "services. Shot 2 (20.00s-26.12s): Continued scroll capture down",
+      "past contact form fields, graphic cards, blog editorial cards,",
+      "and resting on the full site footer directory."
+    ],
+    "captions": [
+      "[0.0-26.1 s] Text is baked directly into the webpage canvas",
+      "rather than overlaid video graphics: 'We are linking Brand,",
+      "Culture & Purpose' (01.80-06.80s, center-left), 'Positioning",
+      "Brands for Success' (07.00-08.90s, left side), 'Strategy that",
+      "Drives Brand Value' (10.50-12.00s, center), 'Making Brands",
+      "Work!' (12.80-14.20s, center-left), 'Purpose Delivered'",
+      "(16.00-18.00s, left side), and 'Belief is Earned!' (20.10-21.60s",
+      "and 24.00-26.12s, left side)."
     ],
     "transitions": [
-      "No video cuts; continuous single-take capture of web page",
-      "navigation and interaction."
+      "[0.0-26.1 s] A single hard cut takes place at 20.00 seconds as",
+      "the screencast captures the jump along the contact section; all",
+      "other visual movement is fluid vertical page scrolling."
     ],
-    "text": [
-      "Header, body, and UI typography appears statically embedded on",
-      "the page, with headline copy fading and scrolling into",
-      "visibility."
+    "effects": [
+      "[0.0-26.1 s] Smooth vertical UI scrolling, responsive CSS",
+      "element positioning, web video embed playback within tennis",
+      "banner mockup, and web font glyph rendering."
     ],
-    "loops": [
-      "Does not loop; linear progression from the site header down to",
-      "the bottom footer."
+    "sfx": [
+      "[0.0-26.1 s] No sound effects appear in the video recording."
     ],
-    "rhythm": [
-      "Steady inspection pace featuring quick downward scrolls",
-      "separated by 1-2 second stops to preview content blocks."
+    "music": [
+      "[0.0-26.1 s] No background music track is present in this screen",
+      "recording."
+    ],
+    "voiceover": [
+      "[0.0-26.1 s] No voiceover or spoken dialogue is present."
+    ],
+    "colour": [
+      "[0.0-26.1 s] Dominated by crisp white backgrounds (#FFFFFF),",
+      "rich bold red branding accents (#CC1E24), charcoal dark gray",
+      "text elements (#222222), and soft slate neutrals."
+    ],
+    "typography": [
+      "[0.0-26.1 s] Editorial serif typefaces used for prominent",
+      "headlines paired with clean minimalist geometric sans-serif",
+      "typefaces for navigation, body paragraphs, and UI tags, baked",
+      "into the page interface."
+    ],
+    "pacing": [
+      "[0.0-26.1 s] Deliberate and steady web browsing pace",
+      "accelerating briefly across the middle case study galleries",
+      "before slowing gently into the footer."
+    ],
+    "branding": [
+      "[0.0-26.1 s] Marrow agency branding appears continuously in the",
+      "fixed top-left header badge along with the branded chat widget",
+      "labeled 'Marrow Helper' in the lower-right corner."
+    ],
+    "cta": [
+      "[0.0-26.1 s] 'Our Work' and 'Meet Us' pill buttons remain",
+      "anchored in the top right navigation bar; an interactive contact",
+      "form and 'Send' button invite project inquiries at 21.00s."
+    ],
+    "endingLoop": [
+      "[0.0-26.1 s] The video ends at rest across the multi-column site",
+      "footer links, not forming a continuous visual loop with the",
+      "blank opening screen."
+    ]
+  },
+  "arabicCaptions": [],
+  "archetypes": [
+    {
+      "kind": "motion-graphics",
+      "from": 0,
+      "to": 26.12
+    }
+  ],
+  "sheet": {
+    "anchors": [
+      "[0.0-26.1 s] Opens on a clean, empty white workspace before",
+      "resolving into the Marrow design agency homepage; ends resting",
+      "steadily on an extensive five-column sitemap footer."
+    ],
+    "canvas": [
+      "[0.0-26.1 s] Screen recording formatted at 8:5 aspect ratio;",
+      "content is arranged within an expansive desktop web grid keeping",
+      "core typography centered and nav links along perimeter bands."
+    ],
+    "artDirection": [
+      "[0.0-26.1 s] Clean web design environment featuring #FFFFFF",
+      "white backdrops, #CC1E24 vivid red brand accents, #111111 dark",
+      "charcoal body text, flat vector UI components, and photographic",
+      "project thumbnails."
+    ],
+    "choreography": [
+      "[0.0-26.1 s] 0.0-2.0s: Interface and logo reveal; 2.0-7.0s: Hero",
+      "headline fade and hold; 7.0-19.0s: Accelerated vertical scroll",
+      "across portfolio showcase sections; 20.0-26.12s: Settle onto",
+      "contact and footer directory."
+    ],
+    "camera": [
+      "[0.0-26.1 s] Fixed, locked-off screen-capture perspective of a",
+      "digital desktop web browser without perspective camera moves or",
+      "artificial zoom depth."
     ]
   },
   "model": "gemini-3.8-flash",
-  "date": "2026-12-18T06:47:23.855+04:00",
-  "words": 441
+  "date": "2026-12-18T08:06:54.704+04:00",
+  "words": 698
 }

@@ -14,6 +14,7 @@ import { register } from 'tsx/esm/api';
 import {
   NOT_A_SECTOR, SECTORS, blankListNow, blankProblems, idsOfKind,
   referencesFor, sectorNote, sectorProblems,
+  filmIds,
 } from './lib/reference-index.mjs';
 import { referencesOf, visualShownProblems } from './lib/visual-floor.mjs';
 import { parseArgs } from './floor-all.mjs';
@@ -46,7 +47,9 @@ test('every evidence entry has known sectors', () => {
 
 test('every reference of the floor list has an entry to carry one', () => {
   for (const k of KINDS) {
-    for (const id of idsOfKind(k)) assert.ok(byId.has(id), `${k} ${id}`);
+    for (const id of idsOfKind(k).filter((x) => !filmIds.has(x))) {
+      assert.ok(byId.has(id), `${k} ${id}`);
+    }
   }
 });
 
