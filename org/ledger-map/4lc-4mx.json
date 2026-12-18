@@ -723,5 +723,12 @@
     "evidence": [
       "tools/ledger-map.test.mjs"
     ]
+  },
+  {
+    "id": "4oh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [],
+    "why": "owner: the judge covers every creative-director aspect, copy and story as well as the look; built in w-cd-judge (4oh)"
   }
 ]

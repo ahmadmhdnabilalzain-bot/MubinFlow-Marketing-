@@ -7173,3 +7173,21 @@ The owner's words are in
   through the flow from the business's own brief and carry the
   business they were made for; a template takes only pictures made
   for its business.
+- **4oh** (2026-12-18) Owner proposed a creative-director rubric
+  (hook and big idea, narrative arc, brand distinctiveness and art
+  direction, copy punch and voice, proof and risk reversal, editorial
+  restraint; deductions for a template look, buzzword headlines,
+  clutter and passive calls to action; a critique per category, the
+  score math and three creative-director notes), then: "do what you
+  think is best. eventually i need the judgement to cover all
+  aspects. otherwise he is not acting like a creative director".
+  Rule: the judge covers every aspect a creative director would,
+  copy and story as well as the look. Each verdict gives a critique
+  per aspect, its score math and three creative-director notes. A
+  piece passes only when it beats the references (4nt) and clears
+  the rubric. Countable faults (buzzwords, headline length, passive
+  calls to action, focal points) are counted by code, in English and
+  Arabic. Proof is never invented: no real result means the proof
+  aspect is not applicable. Aspects that a piece cannot have (copy in
+  a background effect) are not applicable for it, never scored
+  zero. Past passes are judged again with the rubric.
