@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2223268
+```json
+{"A": {"colour": 6, "layout": 6, "imagery": 6, "motion": 6, "originality": 4, "reason": "A clean navy-and-white node graph with one gold accent that shows where to look. The highlighted node pulls its links and the clusters re-form visibly across the stills, so the motion has a purpose, though the piece is still a familiar force-directed graph."},
+ "B": {"colour": 5, "layout": 4, "imagery": 5, "motion": 5, "originality": 3, "reason": "A low-contrast plexus with faint blue-grey lines and no focal accent. The toolbar overlay eats the bottom of the frame. The motion is a gentle drift plus one cluster gathering, which is the stock plexus look."},
+ "verdict": "A is better because its single gold accent and its visible, directed reflow give it a focal point and a purpose that B's even, low-contrast plexus lacks."}
+```
