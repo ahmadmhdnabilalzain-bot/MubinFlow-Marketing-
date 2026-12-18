@@ -18,7 +18,7 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
 const HTML_BEFORE: Record<string, string> = {
   grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
   noise: "fcd65f3ba3b4a4ad", orb: "2617c397265cc275",
-  blob: "91f290b2464c4a98", glass: "0437ffdd63516d72",
+  blob: "a1471208e217bc1d", glass: "0437ffdd63516d72",
   gallery: "a9ae6f6bf2f650f6", tunnel: "52d4eb64d1f73c28",
   chroma: "5976923214244c8e", film: "496f04003f987437",
   tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
@@ -26,7 +26,7 @@ const HTML_BEFORE: Record<string, string> = {
   carousel: "c32c4a3cae428b81",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "33747de0002905c4", sculpt: "88a79b91eadea675",
+  helix: "33747de0002905c4", sculpt: "758e414e253cf203",
   glow: "becc7ef5e325b893", star: "dd45d785354f8266",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
