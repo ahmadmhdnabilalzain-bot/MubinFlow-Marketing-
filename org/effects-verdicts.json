@@ -11971,6 +11971,443 @@
   },
   {
    "effect": "star",
+   "round": 7,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2102382,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The warm gold star glows through a liquid-chrome rounded-diamond frame",
+     "with thin-film iridescent edges and a sparse starfield, so it reads as",
+     "a designed brand mark rather than a stock effect. The finish is",
+     "slightly soft and low-resolution in places, and the motion is limited",
+     "to the reflections drifting across the chrome and stars twinkling."
+    ],
+    "rival": [
+     "The cyan-on-black energy orb is clean and well lit, with fine filament",
+     "detail, a soft rim highlight and no visible banding. But it is a",
+     "familiar plasma-sphere trope, centred with nothing else in the frame,",
+     "and the motion is only a gentle churn of the filaments inside the",
+     "sphere."
+    ],
+    "verdict": [
+     "B is better: it matches A on render quality and motion and goes",
+     "clearly further on originality and composition with its iridescent",
+     "glass-and-gold emblem, while A is a well-made but generic plasma orb."
+    ]
+   },
+   "at": "2026-12-18T00:14:04.455Z"
+  },
+  {
+   "effect": "star",
+   "round": 8,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1750166,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The gold-on-black palette, the iridescent glass ring and the",
+     "four-point star look premium together, and the ring's refraction",
+     "shifts from still to still. The reflection floor is cropped by the",
+     "bottom edge, and the faint frame and circle lines clutter the",
+     "composition a little."
+    ],
+    "rival": [
+     "A clean cyan plasma orb with a soft glow, but it is a common effect,",
+     "and it sits in a mostly empty black card that has a stray UI heart",
+     "button. Across the stills the filaments only change slightly, so the",
+     "motion reads as faint rather than purposeful."
+    ],
+    "verdict": [
+     "A is the stronger piece: its material, lighting and composition show",
+     "more craft and identity, while B is a competent version of a stock",
+     "plasma-orb effect."
+    ]
+   },
+   "at": "2026-12-18T00:17:27.852Z"
+  },
+  {
+   "effect": "star",
+   "round": 9,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1769846,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 7.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The gold-on-black palette with iridescent refraction feels premium,",
+     "and the layering works: the glass diamond frame, the nested four-point",
+     "star, the reflective floor and the starfield. The frame is tight,",
+     "though: the ring and the reflection are cropped. The motion is only a",
+     "slight shift in refraction and a twinkle, and the stills look slightly",
+     "soft."
+    ],
+    "rival": [
+     "It's a clean cyan plasma orb with a convincing glass rim, soft glow",
+     "and no visible banding. The tendrils swirl visibly between stills, but",
+     "the single-hue palette, small centred subject and familiar energy-ball",
+     "idea make it competent rather than distinctive."
+    ],
+    "verdict": [
+     "B is the stronger piece: its palette, its layered glass-and-reflection",
+     "build and its more ownable form go further than A's common plasma-orb",
+     "effect, even though A's motion is a little livelier."
+    ]
+   },
+   "at": "2026-12-18T00:19:43.892Z"
+  },
+  {
+   "effect": "star",
+   "round": 10,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2090382,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A warm gold-on-black scheme with an iridescent glass shape and a",
+     "reflection floor makes a composed, premium staging. The glass edges",
+     "get smeary and muddy in places, and between frames only the caustics",
+     "and the progress marks change, so the motion reads as a slow shimmer."
+    ],
+    "rival": [
+     "The blue energy orb has crisp filaments and a clean glass rim, but it",
+     "is a familiar stock motif. It sits alone on flat black with no",
+     "staging, and the heart-icon card UI makes it look like a library tile."
+    ],
+    "verdict": [
+     "A is the better piece because its palette, staging and reflection give",
+     "it a considered, ownable identity, while B is a well-rendered but",
+     "generic plasma orb with no composition around it."
+    ]
+   },
+   "at": "2026-12-18T00:21:52.447Z"
+  },
+  {
+   "effect": "star",
+   "round": 11,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2128582,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A restrained black-and-gold palette with a glowing nested-star core",
+     "inside a glass rounded diamond, a floor reflection and a faint orbit",
+     "ring gives it a composed, premium feel. The glass refraction is",
+     "blotchy and smeared in places, though, and the reflection and floor",
+     "glow look muddy. The motion is mostly shifting caustics and a light",
+     "sweep."
+    ],
+    "rival": [
+     "A clean blue plasma orb with a soft rim light and no visible banding,",
+     "but it is a stock-looking motif placed small in a centred empty frame.",
+     "The plasma churns smoothly, but the piece adds nothing beyond the",
+     "familiar energy-sphere effect."
+    ],
+    "verdict": [
+     "A is the better piece because its gold glass mark, reflection and",
+     "staging show real art direction and an ownable form, while B is a",
+     "cleaner but generic plasma orb that is centred on an empty frame."
+    ]
+   },
+   "at": "2026-12-18T00:25:30.527Z"
+  },
+  {
+   "effect": "star",
+   "round": 12,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-plasma-orb",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2098582,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 4,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tight black-and-gold palette with a reflective floor, a halo ring",
+     "and a starfield gives it a considered, premium stage. The glass render",
+     "has nice chromatic edge highlights, but the inner caustic blobs look",
+     "smeary, the glow rings show faint banding, and motion across stills is",
+     "limited to slow drifting refractions and a pager indicator."
+    ],
+    "rival": [
+     "A clean cyan plasma orb with a soft rim light and a convincing glow,",
+     "but it is a single centred sphere on flat black with no setting, and",
+     "the heart button reads as a template card. The filament churn is",
+     "subtle and the orb is a very common stock effect."
+    ],
+    "verdict": [
+     "A is the stronger piece: its staged composition, warmer and more",
+     "ownable palette and more distinctive form outweigh some muddy",
+     "refraction, while B is a competent but generic plasma-ball effect."
+    ]
+   },
+   "at": "2026-12-18T01:17:50.986Z"
+  },
+  {
+   "effect": "star",
    "round": 6,
    "rival": {
     "id": "unicorn-studio",
@@ -12060,6 +12497,468 @@
     ]
    },
    "at": "2026-12-17T23:31:06.895Z"
+  },
+  {
+   "effect": "star",
+   "round": 7,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2080902,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 6.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A black-and-gold palette with iridescent rim highlights gives a",
+     "convincing liquid-chrome finish, with real depth and a strong central",
+     "star flare. The scattered starfield and the lack of any type make it a",
+     "centred emblem rather than a composed layout. The motion is a gentle",
+     "swirl of reflections and a twinkle in the stars, smooth but modest."
+    ],
+    "rival": [
+     "A restrained dark field with warm pink-copper streaks and a soft",
+     "violet tint, set off by a clean serif headline with good hierarchy.",
+     "The streak texture shows hard vertical banding and aliasing where it",
+     "is clipped to the mark. Across the stills the texture inside the mark",
+     "only flickers slightly and the composition never changes, so the",
+     "motion reads as a shimmer rather than a designed move."
+    ],
+    "verdict": [
+     "B is the better piece: its rendered glass-and-gold mark has real",
+     "depth, lighting and finish, while A's banded streak texture and",
+     "near-static motion drag it down, even though A's type layout is",
+     "stronger."
+    ]
+   },
+   "at": "2026-12-18T00:13:31.022Z"
+  },
+  {
+   "effect": "star",
+   "round": 8,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2119262,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A glass diamond in gold and black, with an iridescent sheen, a bright",
+     "star at the centre and a floor reflection: rich and well lit, though",
+     "the palette is a familiar luxury choice and the glass looks slightly",
+     "soft and muddy in places. Across the stills the sheen and the stars",
+     "shift a little and the light moves, so it is alive but restrained",
+     "rather than rich."
+    ],
+    "rival": [
+     "A clean poster layout with a serif headline under a mark filled with a",
+     "pink and violet image; the composition and type sit well, but the fill",
+     "shows harsh vertical streaks and jagged stripe edges, and the soft",
+     "halo looks smeared. The three stills are almost the same, apart from a",
+     "slight shift inside the fill, so the motion barely reads."
+    ],
+    "verdict": [
+     "A is better: it has the more finished render, depth from the",
+     "reflection and real if subtle motion, while B has the stronger",
+     "typographic layout but lets itself down with streaky artefacts and",
+     "near-static motion."
+    ]
+   },
+   "at": "2026-12-18T00:16:52.683Z"
+  },
+  {
+   "effect": "star",
+   "round": 9,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1751886,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A rich, consistent black-and-gold palette, and an iridescent glass",
+     "ring with good glow, nested starbursts and a reflection floor give",
+     "real depth. Across the stills only the caustics and stars move a",
+     "little, and the gold-glow-plus-mirror-floor look is common; the",
+     "reflection crowds the bottom third and is cropped hard."
+    ],
+    "rival": [
+     "This is the better-composed card: a clear mark-over-headline",
+     "hierarchy, generous space and a tidy frame. But the streaky,",
+     "glitch-textured fill reads as noisy and low-fidelity, the glow is",
+     "flat, and the three stills barely change."
+    ],
+    "verdict": [
+     "A is stronger overall: its render has far more depth and finish and it",
+     "visibly moves, while B's better layout does not make up for its noisy",
+     "fill and near-static motion."
+    ]
+   },
+   "at": "2026-12-18T00:19:07.440Z"
+  },
+  {
+   "effect": "star",
+   "round": 10,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20701419999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 6,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The glass rim has convincing gold light, chromatic dispersion and",
+     "depth, with a floor reflection and nested rings glowing toward the",
+     "centre, all centred and balanced on a star field. The motion is a slow",
+     "tilt with shifting refractions, smooth but modest, and the",
+     "gold-glass-orb look is familiar from many launch pages."
+    ],
+    "rival": [
+     "A restrained near-black field with a warm rose-and-violet glow works",
+     "well with the serif headline, but the striped fill in the shape reads",
+     "as vertical banding and noise, and the edges are soft and slightly",
+     "ragged. Across the three stills only the texture inside the shape",
+     "shifts a little, so the motion is barely visible and adds little."
+    ],
+    "verdict": [
+     "B is better: its glass render has real lighting, depth and finish",
+     "where A's striped fill looks banded and its motion barely registers."
+    ]
+   },
+   "at": "2026-12-18T00:21:19.265Z"
+  },
+  {
+   "effect": "star",
+   "round": 11,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2087182,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Gold on black with a warm glow is rich and cohesive. The centred",
+     "diamond, horizon line and reflection give it a strong axis, though the",
+     "corner crosshairs feel like leftover scaffolding. The glass bevel has",
+     "convincing refraction and chromatic fringing, but the reflection is",
+     "soft and muddy. Across the stills the liquid highlights travel around",
+     "the rim, which is smooth but small. The look stays close to a familiar",
+     "luxury glass-icon render."
+    ],
+    "rival": [
+     "The pink, copper and violet texture inside the mark sits well against",
+     "the warm charcoal. The mark-over-headline layout is clear but generic,",
+     "and the type block floats with a lot of empty space. The",
+     "vertical-streak fill is interesting, but its edges look a little rough",
+     "and the halo is flat. Almost nothing changes across the stills, so the",
+     "motion barely registers."
+    ],
+    "verdict": [
+     "A is the better piece: its render has more depth, its lighting is",
+     "richer and its motion is visible, while B is a mostly static badge",
+     "whose textured fill is its only notable idea."
+    ]
+   },
+   "at": "2026-12-18T00:24:55.800Z"
+  },
+  {
+   "effect": "star",
+   "round": 12,
+   "rival": {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "piece": "scene-star",
+    "url": "https://unicorn.studio/"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2070622,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 5.75,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.75,
+     "floor": 6.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The gold-on-black glass badge looks rich, with real refraction and a",
+     "floor reflection that change between stills. But the chromatic edge",
+     "streaks look muddy, the rings band a little, and a glowing gem with",
+     "starfield and mirrored floor is a well-worn premium-crypto trope."
+    ],
+    "rival": [
+     "The layout is restrained and confident: the mark sits up top, the",
+     "serif 'Now live.' anchors the bottom, and there is plenty of breathing",
+     "room. The pink-and-violet texture inside the shape makes an",
+     "interesting window, but the vertical streaks look aliased and noisy,",
+     "and across the stills the motion barely registers."
+    ],
+    "verdict": [
+     "The two are close. A edges ahead as a live effect because its glass",
+     "render and visible motion do more work, while B wins on composition",
+     "and typography but shows almost no movement and a rougher texture."
+    ]
+   },
+   "at": "2026-12-18T01:17:17.634Z"
   },
   {
    "effect": "tilt",
@@ -12683,6 +13582,467 @@
     ]
    },
    "at": "2026-12-17T15:34:19.894Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 6,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2094182,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 8,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6.75,
+     "floor": 7.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The cream, cobalt and vermilion palette is restrained and consistent,",
+     "and the soft ceramic objects in a curved recursive tunnel feel tactile",
+     "and unusual. The edges ghost and smear heavily, though, and the motion",
+     "reads as a modest drift with motion blur rather than a rich move."
+    ],
+    "rival": [
+     "Bold blue, red and orange cards on a curved carousel make a lively",
+     "gallery, but the thumbnails are a mixed bag and the corner labels and",
+     "heart button feel generic. The motion is a familiar curved card",
+     "scroll, and the near edges are blurred and stretched."
+    ],
+    "verdict": [
+     "A is better: it has a more coherent palette and a more distinctive,",
+     "crafted spatial idea, while B is a competent but common curved",
+     "card-carousel gallery."
+    ]
+   },
+   "at": "2026-12-18T00:28:25.932Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 7,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2093582,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 5,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 6,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Its sculptural still-life objects in cobalt and red on cream make a",
+     "more unusual gallery-tunnel idea, but the heavy fisheye warping,",
+     "blurry soft centre and haze across the stills muddy the render, and",
+     "the motion reads as distortion rather than purposeful travel."
+    ],
+    "rival": [
+     "A bold blue/red/cream palette that holds together on a clean grey",
+     "ground; the curved card corridor reads clearly and scrolls with",
+     "visible motion blur, but the poster-tunnel carousel is a known pattern",
+     "and the edge cards smear a little."
+    ],
+    "verdict": [
+     "A is the stronger piece: its palette, crisp cards and legible corridor",
+     "motion carry the effect, while B's more original idea is let down by",
+     "its smeared, low-clarity rendering."
+    ]
+   },
+   "at": "2026-12-18T00:30:31.978Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 8,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20967819999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 8,
+   "rivalOriginality": 5,
+   "oursOverall": 7.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A restrained cobalt, cream and red-orange palette with soft, clean 3D",
+     "lighting forms a convincing sculpted tunnel of gallery niches. The far",
+     "end smears into blur and the curved rings repeat a lot, but it reads",
+     "as one coherent, crafted world."
+    ],
+    "rival": [
+     "Saturated blue and red cards bend smoothly along a curved strip, but",
+     "they come from mixed sources: posters, a portrait and a glass flower,",
+     "with no single art direction. The stills show ghosting and smearing,",
+     "and the curved card carousel is a common gallery pattern."
+    ],
+    "verdict": [
+     "A is better because it builds a unified, well-lit sculptural space",
+     "with its own visual language, while B is a familiar bent-carousel",
+     "layout of mismatched thumbnails that is cleaner in motion but less",
+     "crafted and less original."
+    ]
+   },
+   "at": "2026-12-18T00:31:55.413Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 9,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2090782,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 8,
+   "rivalOriginality": 6,
+   "oursOverall": 7.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 7.25,
+     "floor": 8
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tunnel of rounded framed rooms holding glossy red and blue 3D",
+     "objects, with soft lighting and convincing depth; the zoom through the",
+     "rings feels purposeful, though the far centre smears and the ripple",
+     "halos read slightly soft."
+    ],
+    "rival": [
+     "A curved cylindrical gallery of editorial poster cards in a tight",
+     "blue, red and black palette on a pale ground; clean and well balanced,",
+     "but the curved-carousel-of-cards idea is a familiar portfolio trope",
+     "and the edge motion blur is modest."
+    ],
+    "verdict": [
+     "B is the stronger piece: its rendered 3D tunnel has richer depth and a",
+     "more original spatial idea, while A is a polished but common curved",
+     "card carousel."
+    ]
+   },
+   "at": "2026-12-18T00:33:42.937Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 10,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2094662,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 7,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 6,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 8,
+   "rivalOriginality": 6,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6.25,
+     "floor": 8.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A coherent cobalt, coral-red and cream palette and a surreal fisheye",
+     "tunnel of gallery rooms. The rendered objects look soft and slightly",
+     "smeared, the bright white centre washes out detail, and the wrap",
+     "distortion is heavy enough to muddle the composition."
+    ],
+    "rival": [
+     "A clean, balanced curved card carousel with crisp tiles and strong red",
+     "and blue accents, plus a smooth drift with motion blur on the near",
+     "cards. The palette is a bit busy from tile to tile, and the",
+     "bent-gallery corridor is a fairly common pattern."
+    ],
+    "verdict": [
+     "B is the better-made piece: clearer composition, sharper images and",
+     "more readable motion. A is the bolder idea, but its warped, hazy",
+     "render costs it more than its originality earns."
+    ]
+   },
+   "at": "2026-12-18T00:35:10.711Z"
+  },
+  {
+   "effect": "tunnel",
+   "round": 11,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "tools-tunnel-fold",
+    "url": "https://horizonx.so/tools"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1777646,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 7,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 6,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 7,
+     "floor": 8.25
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The cream, cobalt and glossy red objects make a calm, cohesive",
+     "palette, and the nested-arch push-in is a more unusual idea than A's.",
+     "The fisheye warp smears and ghosts the centre of the tunnel and",
+     "softens the rings, which costs it finish."
+    ],
+    "rival": [
+     "The saturated blue, red and cream posters sit well on the pale grey,",
+     "and the curved corridor builds depth with good balance. The slide",
+     "along the arc is smooth with intended motion blur, but the curved",
+     "poster carousel is a well-worn web effect."
+    ],
+    "verdict": [
+     "A narrowly wins because it is crisp and controlled throughout, while B",
+     "is the more original idea but its blurred, smeared centre undercuts",
+     "the render quality."
+    ]
+   },
+   "at": "2026-12-18T01:22:35.790Z"
   },
   {
    "effect": "wobble",
