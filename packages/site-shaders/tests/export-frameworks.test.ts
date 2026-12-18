@@ -17,10 +17,10 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * poster and atlas, joined by a NUL (see the report for how). */
 const HTML_BEFORE: Record<string, string> = {
   grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
-  noise: "fcd65f3ba3b4a4ad", orb: "2617c397265cc275",
+  noise: "fcd65f3ba3b4a4ad", orb: "51a967475504d4ea",
   blob: "91f290b2464c4a98", glass: "42bfaf06254f6e65",
   gallery: "a8f8ac8dea1c9423", tunnel: "52d4eb64d1f73c28",
-  chroma: "adf5b1738e144631", film: "496f04003f987437",
+  chroma: "adf5b1738e144631", film: "3bd3574838c3b28d",
   tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
   marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
   carousel: "c32c4a3cae428b81",

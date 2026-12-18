@@ -53,12 +53,17 @@
    "rival": "unicorn-studio",
    "piece": "hero-scenes",
    "reason": [
-    "Round 6 (rebuilt film) judged short on: layout 6 against 7,",
-    "originality 6 against 7; colour 7 and imagery 8 against 6 now hold.",
-    "Judge: the reference is a clear centred hero among framed cards; ours",
-    "is a strip with no focal frame."
+    "Round 12 (film as a lens-swelled strip, judged six times, rounds 7 to",
+    "12): colour 6 against 7, layout 6 against 7; originality 7 holds,",
+    "motion 7 and imagery 7 hold. The lens version scored originality 8,",
+    "motion 8 and imagery 8 in round 7 but layout 6 against 8: the judge",
+    "calls the bulging centre lumpy and the strip low. Next change: a",
+    "curved drum strip with flat frames (rounds 10 and 11) kept layout 6",
+    "to 7 but lost imagery and colour because the frames shrank and dimmed;",
+    "keep that drum, make the hero frame two thirds of the strip height,",
+    "light its neighbours at nine tenths and add a headline lock-up."
    ],
-   "unit": "w-effects-lift-2"
+   "unit": "w-effects-lift-3"
   },
   {
    "effect": "gallery",
@@ -113,16 +118,34 @@
   },
   {
    "effect": "orb",
+   "rival": "horizonx",
+   "piece": "tools-plasma-orb",
+   "reason": [
+    "Round 11 (rebuilt orb) judged short on imagery 6 against 7 only;",
+    "originality 6 against 4, layout 7 and colour 7 hold. Judge: the",
+    "filaments are crisp now but the globe reads a little smeared at the",
+    "size of the reference (331 by 248). It won this pair in round 5 as",
+    "the old blue orb; the rebuild trades that win for originality.",
+    "Next change: render the globe's filament layers at twice the pixel",
+    "density and add a clear glass shell with a sharper rim."
+   ],
+   "unit": "w-effects-lift-3"
+  },
+  {
+   "effect": "orb",
    "rival": "unicorn-studio",
    "piece": "scene-star",
    "reason": [
-    "Round 5 judged short on: layout 6 against 7, aesthetics 6.75 against",
-    "7, originality 4 against 8. Judge: A is the better piece overall",
-    "because it has a distinct form, a typographic system and a brand feel,",
-    "though B's render and motion are smoother and A needs richer movement",
-    "and cleaner texture to match it."
+    "Round 11 (orb as a plasma globe with orbit rings, a dial and a",
+    "timecode, five rounds 7 to 11): layout 7 against 8, originality 5",
+    "against 7; colour, imagery and motion 7 hold. Judge: the gold dial",
+    "and brackets are a well-worn sci-fi readout. An eclipse over water",
+    "(rounds 9 and 10) scored colour 7, layout 7 but imagery 5 and",
+    "originality 4 to 5: a stock motif with a rough reflection. Next",
+    "change: drop the readout, give the globe an ownable mark (a cut-out",
+    "frame or a monogram window) and set it among a typographic lock-up."
    ],
-   "unit": "w-effects-imagery"
+   "unit": "w-effects-lift-3"
   },
   {
    "effect": "sculpt",
