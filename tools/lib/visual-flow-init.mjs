@@ -47,17 +47,19 @@ function brandOf(opts, signed) {
       ?? 'logo-order-linked', status: 'waiting' } : undefined };
 }
 
-function refuse(problems) {
+export function refuse(problems) {
   for (const b of problems) console.log(`REFUSED ${b}`);
   process.exitCode = 1;
 }
 
-export function init(file, opts) {
+/** The order `opts` open: `{ order }`, or `{ problems }` when refused.
+ * Shared by `init` and `reintake` so both hold the same checks. */
+export function openedOrder(opts) {
   const intake = { intake: opts.intake,
     standIn: opts['stand-in-brief'] ?? opts['stand-in'],
     job: opts.job ?? 'client' };
   const bad = intakeProblems(intake);
-  if (bad.length > 0) return refuse(bad);
+  if (bad.length > 0) return { problems: bad };
   const signed = opts.intake ? read(opts.intake) : undefined;
   // The order's sector is the signed intake's, asked first and never
   // guessed (LEDGER 4ph, 4pi); our own site names it (--sector). A new
@@ -66,15 +68,15 @@ export function init(file, opts) {
   const sector = signed?.sector ?? opts.sector;
   const sectorNew = signed?.sectorNew === true;
   const sbad = sectorNew ? [] : sectorProblem(sector);
-  if (sbad.length > 0) return refuse(sbad.map((b) => `order: ${b}`));
+  if (sbad.length > 0) return { problems: sbad.map((b) => `order: ${b}`) };
   if (sectorNew) {
     addSector({ sector, words: signed.sectorWords,
       order: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site` });
   }
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
-  if (cross.length > 0) return refuse(cross);
-  write(file, { ...brandOf(opts, signed), sector,
+  if (cross.length > 0) return { problems: cross };
+  return { order: { ...brandOf(opts, signed), sector,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
     client: opts.client ?? 'fictional',
@@ -89,6 +91,12 @@ export function init(file, opts) {
       file: opts.read, version: 1, writtenBy: opts['read-by'],
       signedBy: opts['read-signed-by'] } : undefined, pictures: 0,
     intake: intakeRecord(intake), ...intakeFields(signed),
-    records: [], sent: [] });
+    records: [], sent: [] } };
+}
+
+export function init(file, opts) {
+  const r = openedOrder(opts);
+  if (r.problems) return refuse(r.problems);
+  write(file, r.order);
   console.log(`order opened: ${file}`);
 }

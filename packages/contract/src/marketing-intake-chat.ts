@@ -127,6 +127,13 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Why the agent's last try was refused, for its next turn. */
   notice: marketingData(1200, 0).optional(),
   confirmedAt: Timestamp.optional(),
+  /** The file of the signed intake, once handed over. */
+  signedRef: marketingData(200).optional(),
+  /** Each time the client changed the list after confirming: when,
+   * why, and the signed intake file it superseded (kept, not deleted). */
+  reopenings: z.array(z.strictObject({ at: Timestamp,
+    reason: marketingData(500), supersededRef: marketingData(200)
+      .optional() })).max(20).optional(),
   startedAt: Timestamp,
 });
 export type MarketingIntakeChatState =

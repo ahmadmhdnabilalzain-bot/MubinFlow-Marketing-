@@ -77,6 +77,27 @@ describe("the chat page's hand-over gate", () => {
         .toBe(true);
       expect((await chatView(ports, C))?.status).toBe("handed-over");
     });
+  it("reopens a handed-over chat; it needs the word again", async () => {
+    const ports = world();
+    const send = { say: `Send this? ${READ}`, ready: true, floor: FLOOR,
+      brief: BRIEF, brandSource: BRAND, ...GUARD };
+    const who = { reviewer: says(true), agent: agentOf(
+      { say: "Tell me about it." }, send) };
+    expect(await act(ports, who, { kind: "reopen", client: C,
+      text: "x" })).toMatchObject({ ok: false, code: "no-chat" });
+    await act(ports, who, { kind: "start", client: C, order: "o-1" });
+    await act(ports, who, { kind: "reply", client: C,
+      text: "all, I like example.com" });
+    expect(await act(ports, who, { kind: "reopen", client: C,
+      text: "x" })).toMatchObject({ ok: false, code: "not-confirmed" });
+    await act(ports, who, { kind: "confirm", client: C, text: "Confirmed" });
+    await act(ports, who, { kind: "hand-over", client: C });
+    expect((await act(ports, who, { kind: "reopen", client: C,
+      text: "add horizonx.so" })).ok).toBe(true);
+    expect((await chatView(ports, C))?.status).toBe("open");
+    expect(await act(ports, who, { kind: "hand-over", client: C }))
+      .toMatchObject({ ok: false, code: "not-ready" });
+  });
   it("says plainly when the host has no agent or no reviewer",
     async () => {
       const a = await act(world(), { agent: noChatAgent,

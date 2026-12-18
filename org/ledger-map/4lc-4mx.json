@@ -1077,5 +1077,12 @@
       "tools/judging-hold.test.mjs"
     ],
     "why": "only mubinflow-ae-site is in allow; other orders refused"
+  },
+  {
+    "id": "4pr",
+    "class": "fact",
+    "grade": "n/a",
+    "evidence": "jobs/mubinflow-ae-site",
+    "why": "An order answer, carried by the order's own intake record."
   }
 ]
