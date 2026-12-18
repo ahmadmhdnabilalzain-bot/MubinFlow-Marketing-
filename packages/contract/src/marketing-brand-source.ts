@@ -12,11 +12,38 @@ export const MARKETING_BRAND_FROM = ["client-upload", "current-site"] as
 const From = z.enum(MARKETING_BRAND_FROM);
 const Hex = z.string().regex(/^[0-9A-F]{6}$/);
 
+/** The kept logo: one file or a list of files, primary first. A string
+ * that joins files with a comma or semicolon is the legacy form: it is
+ * still read (see `marketingLogoFiles`) but refused at signing. */
+const LogoFile = z.union([text(1, 200), z.array(text(1, 200)).min(1)
+  .max(8)]);
+
+/** The files of a kept logo, primary first: one file, a list, or a
+ * legacy string joined by commas or semicolons. */
+export function marketingLogoFiles(file: string | readonly string[]):
+  string[] {
+  const parts = (typeof file === "string" ? file.split(/[,;]/) : file)
+    .flatMap((f) => f.split(/[,;]/)).map((f) => f.trim())
+    .filter((f) => f.length > 0);
+  return [...new Set(parts)];
+}
+
+/** Why a brand source may not be signed: a logo given as one string
+ * that joins files (code `logo-file-joined`). [] when it may. */
+export function marketingLogoSignProblems(source: unknown): string[] {
+  const f = (source as { logo?: { file?: unknown } } | undefined)
+    ?.logo?.file;
+  return typeof f === "string" && marketingLogoFiles(f).length > 1
+    ? ["logo-file-joined: give the logo files as a list of file names, "
+      + 'logo:{file:["a.svg","b.svg"],from}, not one joined string']
+    : [];
+}
+
 /** The brand the client already has, as taken from them and from their
  * current site, and whether the client has confirmed it. */
 export const MarketingBrandExisting = z.strictObject({
   kind: z.literal("existing"),
-  logo: z.strictObject({ file: text(1, 200), from: From }),
+  logo: z.strictObject({ file: LogoFile, from: From }),
   colours: z.array(z.strictObject({ hex: Hex, from: From })).min(1).max(8),
   fonts: z.array(z.strictObject({ name: text(1, 80), from: From }))
     .max(6),
@@ -65,6 +92,8 @@ export function marketingBrandSourceProblems(source: unknown,
  * logo of the logo job and its colours. */
 export const MarketingBrandKept = z.strictObject({
   logo: text(1, 200),
+  /** Every kept logo file, `logo` (the primary) first. */
+  files: z.array(text(1, 200)).min(1).max(8).optional(),
   colours: z.array(Hex).min(1).max(8),
 });
 export type MarketingBrandKept = z.infer<typeof MarketingBrandKept>;
@@ -74,7 +103,8 @@ export function marketingBrandKept(source: MarketingBrandSource,
   logo?: MarketingLogoJob & { colours?: readonly string[] }):
   MarketingBrandKept | null {
   if (source.kind === "existing") {
-    return { logo: source.logo.file,
+    const files = marketingLogoFiles(source.logo.file);
+    return { logo: files[0] ?? "", files,
       colours: source.colours.map((c) => c.hex) };
   }
   if (logo?.approved !== true || logo.file === undefined) return null;
@@ -82,6 +112,16 @@ export function marketingBrandKept(source: MarketingBrandSource,
 }
 
 const up = (h: string) => h.replace(/^#/, "").toUpperCase();
+
+/** Whether a draft's logo is a kept one: any kept file, or a list or
+ * joined string made only of kept files. */
+export function marketingLogoKept(logo: string | undefined,
+  kept: MarketingBrandKept): boolean {
+  if (logo === undefined) return false;
+  const have = marketingLogoFiles(kept.files ?? kept.logo);
+  const named = marketingLogoFiles(logo);
+  return named.length > 0 && named.every((f) => have.includes(f));
+}
 
 /** Why a concept's palette does not keep the brand: each brand colour
  * is in it, and the logo is the recorded one. */
@@ -96,7 +136,7 @@ export function marketingConceptBrandProblems(
         + "palette; an existing brand is kept");
     }
   }
-  if (c.logo !== kept.logo) {
+  if (!marketingLogoKept(c.logo, kept)) {
     out.push(c.logo === undefined
       ? `concept ${c.id}: it does not carry the recorded logo`
       : `concept ${c.id}: it replaces the logo; an existing brand is kept`);
@@ -110,7 +150,7 @@ export function marketingDesignBrandProblems(
   d: { logo?: string | undefined; colours?: readonly string[] | undefined },
   kept: MarketingBrandKept): string[] {
   const out: string[] = [];
-  if (d.logo !== kept.logo) {
+  if (!marketingLogoKept(d.logo, kept)) {
     out.push(d.logo === undefined
       ? "website design: it does not carry the recorded logo"
       : "website design: it replaces the logo; an existing brand is kept");

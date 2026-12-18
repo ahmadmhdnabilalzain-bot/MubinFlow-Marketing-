@@ -229,6 +229,19 @@ describe("the signing refuses what the gates did not pass", () => {
     expect(why({ ...confirmed, review: { ...confirmed.review!,
       enough: false } })).toMatch(/no recorded yes/);
   });
+  it("am-9: refuses a logo given as one joined string, a list signs",
+    async () => {
+      const { confirmed, at } = await sign();
+      const brand = (file: string | string[]) => ({ ...confirmed,
+        brandSource: { kind: "existing" as const, logo: { file, from:
+          "client-upload" as const }, colours: [{ hex: "0A0A0A", from:
+          "client-upload" as const }], fonts: [], tone: [],
+        confirmedByClient: true } });
+      const r = marketingSignIntake(brand("a.svg, b.svg"), at);
+      expect(r.ok ? "" : r.problems.join("|")).toMatch(/logo-file-joined/);
+      expect(marketingSignIntake(brand(["a.svg", "b.svg"]), at).ok)
+        .toBe(true);
+    });
   it("refuses a chat the client has not confirmed", async () => {
     const { rig } = await sign();
     expect(await rig.chat.handOver(CLIENT)).toMatchObject({ ok: false,

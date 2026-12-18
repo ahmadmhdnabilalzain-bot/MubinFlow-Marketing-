@@ -90,7 +90,9 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
       + "from `sectorsWeHold`, or a new kebab-case id when none fits "
       + "(never \"general\").", properties: { words: str, id: str } },
     brandSource: { description: "Once known: {kind:\"existing\", "
-      + "logo:{file,from}, colours:[{hex,from}], fonts:[{name,from}], "
+      + "logo:{file,from} (file is one name, or a list of names when "
+      + "several logo files are kept, never one comma-joined string), "
+      + "colours:[{hex,from}], fonts:[{name,from}], "
       + "tone:[{note,from}], confirmedByClient:true} (`from` is "
       + "client-upload or current-site; hex is 6 capital digits) or "
       + "{kind:\"none\"}." },

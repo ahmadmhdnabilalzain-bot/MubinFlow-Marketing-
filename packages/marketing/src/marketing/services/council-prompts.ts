@@ -62,7 +62,8 @@ export function packet(i: MarketingCouncilInput, kept: MarketingBrandKept,
     coreManifest(i)) : data(`website knowledge core, id ${coreId(i)}: `
     + "the owner's do's and don'ts; item ids are cited", i.core.text),
   data("the brand to keep: no concept changes it", `logo file: ${
-    kept.logo}\ncolours: ${kept.colours.join(", ")}\n${brandRest(i)}`),
+    kept.logo}\n${otherLogos(kept)}colours: ${kept.colours.join(", ")}\n${
+    brandRest(i)}`),
   data("the floor of this sector: no concept may be judged below these "
     + "sites", floorText(i)),
   data("signed client brief", i.brief),
@@ -102,6 +103,14 @@ export function floorText(i: MarketingCouncilInput): string {
       + "back:", ...f.guidelines.items.map((g) =>
       `- ${g.id}: ${g.sentence} (gate: ${g.check})`)].join("\n")]
     .join("\n");
+}
+
+/** The other kept logo files, a line of their own; the first one is
+ * on the `logo file:` line, the one a draft names. */
+function otherLogos(kept: MarketingBrandKept): string {
+  const rest = (kept.files ?? []).filter((f) => f !== kept.logo);
+  return rest.length === 0 ? "" : `other kept logo files (any may be `
+    + `named): ${rest.join(" | ")}\n`;
 }
 
 /** The fonts and tone of an existing brand, as the intake recorded them. */
