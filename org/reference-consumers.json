@@ -273,6 +273,17 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/cd-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
   }
  ],
  "exempt": [

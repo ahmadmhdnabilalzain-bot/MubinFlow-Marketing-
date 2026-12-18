@@ -827,22 +827,5 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
- },
- {
-  "id": "4oh",
-  "grade": "partial",
-  "unit": "w-cd-judge",
-  "plan": [
-   "Creative-director aspects, weights and deductions in the contract",
-   "Countable faults counted by code in English and Arabic",
-   "Critique, score math and three notes in every verdict; re-judge past passes"
-  ],
-  "files": [
-   "packages/contract/src/marketing-floor-aspects.ts",
-   "tools/floor-all.mjs",
-   "tools/floor-social.mjs"
-  ],
-  "due": "2026-12-20",
-  "added": "2026-12-18"
  }
 ]
