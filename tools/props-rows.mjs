@@ -124,7 +124,7 @@ function propRows(rows) {
       .test(fs.readFileSync(path.join(ROOT, PROPS, f), 'utf8')));
     const v = sampleOf(by[b]);
     setRow(r, [`${PROPS}/index.mjs`, `${PROPS}/${fam}`,
-      `${LAB}/catalogue.json`, `${LAB}/covers/${s.id}.webp`,
+      `${LAB}/catalogue.json`, `${LAB}/covers/prop-${s.id}.webp`,
       `${LAB}/items/${s.id}/README.md`, `${LAB}/index.html`,
       ...(v ? [v.f] : [])], v ? [v] : [],
     `${by[b].length} props from the ${b} builder, glb, fbx and blend each.`);

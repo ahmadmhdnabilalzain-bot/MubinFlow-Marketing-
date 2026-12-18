@@ -18,7 +18,7 @@
    "bytes": 107360,
    "glb": "89d77bae19b4d0b2a851cde847fea0353185638129f90e99c2ee0b26df4e17e1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/lubricant-spray.webp",
+   "cover": "covers/prop-lubricant-spray.webp",
    "builder": "bottles",
    "mat": "metal",
    "asked": [
@@ -48,7 +48,7 @@
    "bytes": 205116,
    "glb": "8c247b0d18421aff30d09bc88d003bd038e1ea604abedd2eaefff13b8c4def3c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/machete.webp",
+   "cover": "covers/prop-machete.webp",
    "builder": "blade",
    "mat": "steel, wood and metal",
    "asked": [
@@ -77,7 +77,7 @@
    "bytes": 222596,
    "glb": "f63fb812bfd66e838de56224f5cfce09c97a62d329f1b67bc7a9d6cb3f3eb2de",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/magnifying-glass-01.webp",
+   "cover": "covers/prop-magnifying-glass-01.webp",
    "builder": "optical",
    "mat": "glass and metal",
    "asked": [
@@ -107,7 +107,7 @@
    "bytes": 308924,
    "glb": "370a32940485e5007d0914ed416a671ec333a71901e24095ab0b51efc5e6a9e6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mantel-clock-01.webp",
+   "cover": "covers/prop-mantel-clock-01.webp",
    "builder": "clock",
    "mat": "wood, brass and metal",
    "asked": [
@@ -135,7 +135,7 @@
    "bytes": 156296,
    "glb": "0085c3a90a1ecac3825a7856a2de236536530a07211d88925cfb46571f20a8d1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/marble-bust-01.webp",
+   "cover": "covers/prop-marble-bust-01.webp",
    "builder": "bust",
    "mat": "stone",
    "asked": [
@@ -165,7 +165,7 @@
    "bytes": 166808,
    "glb": "40e5e8bb27aa4804e87b453f7d826c61ec72fc774015ba688bf4e7cac777e3b4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/measuring-tape-01.webp",
+   "cover": "covers/prop-measuring-tape-01.webp",
    "builder": "caseBox",
    "mat": "rubber, plastic and metal",
    "asked": [
@@ -193,7 +193,7 @@
    "bytes": 166764,
    "glb": "2dd46ad86f83da1ae6c82f81304f10f304a49c04cd39aef3d26a0867cb72cf52",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/medical-box.webp",
+   "cover": "covers/prop-medical-box.webp",
    "builder": "caseBox",
    "mat": "metal",
    "asked": [
@@ -221,7 +221,7 @@
    "bytes": 24004,
    "glb": "31ed401ce27de24e30a9bb25b70cace681e59f7c15f768e4dab739e154e98c1e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/medical-tape.webp",
+   "cover": "covers/prop-medical-tape.webp",
    "builder": "roll",
    "mat": "paper",
    "asked": [
@@ -251,7 +251,7 @@
    "bytes": 205056,
    "glb": "bf89fa7927426f688285bc53ace435a2a7294eb02b81120ea9350f5dd4c501b7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/medieval-dagger.webp",
+   "cover": "covers/prop-medieval-dagger.webp",
    "builder": "blade",
    "mat": "steel, wood and leather",
    "asked": [
@@ -279,7 +279,7 @@
    "bytes": 152864,
    "glb": "3e1db1c1965d930a9620e421950a70e0209b84a77899a00e7cbc91c5430dc3fc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/megaphone-01.webp",
+   "cover": "covers/prop-megaphone-01.webp",
    "builder": "megaphone",
    "mat": "plastic",
    "asked": [
@@ -309,7 +309,7 @@
    "bytes": 160416,
    "glb": "b773f3b3cb9312b835f5eca6dc46094a28302b3ff4b8492483903e6bc7c33f4e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-detector.webp",
+   "cover": "covers/prop-metal-detector.webp",
    "builder": "detector",
    "mat": "plastic, metal and rubber",
    "asked": [
@@ -337,7 +337,7 @@
    "bytes": 191560,
    "glb": "4ac6345c6ceb27e1337ef3207e0bc069f2177d43e19f07d8cbb15129d177dffc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-jerrycan.webp",
+   "cover": "covers/prop-metal-jerrycan.webp",
    "builder": "jerrycan",
    "mat": "metal",
    "asked": [
@@ -365,7 +365,7 @@
    "bytes": 191476,
    "glb": "61b78f45a3627e32f737a9553c519926ce716ddaf878c5a728879f3fa026742e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-jerrycan-green.webp",
+   "cover": "covers/prop-metal-jerrycan-green.webp",
    "builder": "jerrycan",
    "mat": "metal",
    "asked": [
@@ -393,7 +393,7 @@
    "bytes": 58996,
    "glb": "68ffccb171cf50617f0103aa16c4494d62b5cead63f4745e888e5539d13aeac1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-jug.webp",
+   "cover": "covers/prop-metal-jug.webp",
    "builder": "vessel",
    "mat": "metal",
    "asked": [
@@ -421,7 +421,7 @@
    "bytes": 156176,
    "glb": "a2f64e95c1415d8889fbb94b68c2275760c8024d11e76a190f53923df85afe7b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-office-desk.webp",
+   "cover": "covers/prop-metal-office-desk.webp",
    "builder": "table",
    "mat": "metal",
    "asked": [
@@ -450,7 +450,7 @@
    "bytes": 173732,
    "glb": "e633b99227e0c4b198950c4ede819985d82938f5b858c5a978eedefeadd312a8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-stool-01.webp",
+   "cover": "covers/prop-metal-stool-01.webp",
    "builder": "stool",
    "mat": "metal and leather",
    "asked": [
@@ -480,7 +480,7 @@
    "bytes": 173764,
    "glb": "b5996ba042ca8e07104a8ba9ab56c8c9b8d2072c2a815774d9e61769c8b58835",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-stool-02.webp",
+   "cover": "covers/prop-metal-stool-02.webp",
    "builder": "stool",
    "mat": "wood, metal and rubber",
    "asked": [
@@ -508,7 +508,7 @@
    "bytes": 173748,
    "glb": "6226e6c8ca70315371f5519a9999f0fcc5a36465d372c06f8c9092a29af6f7f0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-stool-03.webp",
+   "cover": "covers/prop-metal-stool-03.webp",
    "builder": "stool",
    "mat": "metal",
    "asked": [
@@ -537,7 +537,7 @@
    "bytes": 166724,
    "glb": "e4af8f22c93bebd6ca8070171a732f7d5a8f30588bf783abfc910d420e6bd5fc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-tool-chest.webp",
+   "cover": "covers/prop-metal-tool-chest.webp",
    "builder": "caseBox",
    "mat": "steel and metal",
    "asked": [
@@ -567,7 +567,7 @@
    "bytes": 166668,
    "glb": "3976633121fca7754fb28ecfd806d3bfe2b734f5a00c698a8c7e3e1bd90ec307",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-toolbox.webp",
+   "cover": "covers/prop-metal-toolbox.webp",
    "builder": "caseBox",
    "mat": "metal, brass and wood",
    "asked": [
@@ -595,7 +595,7 @@
    "bytes": 221228,
    "glb": "f831bf71d6ebd911bc4079142135894b1f7dca23ab1e8d402f008258c99f0c12",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/metal-trash-can.webp",
+   "cover": "covers/prop-metal-trash-can.webp",
    "builder": "utilityBox",
    "mat": "metal",
    "asked": [
@@ -625,7 +625,7 @@
    "bytes": 181896,
    "glb": "f95db33dc5dffbafae6b31f5063237640e688f51e8bbdebcf81645b2d3e9e257",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mid-century-lounge-chair.webp",
+   "cover": "covers/prop-mid-century-lounge-chair.webp",
    "builder": "chair",
    "mat": "leather, wood and metal",
    "asked": [
@@ -654,7 +654,7 @@
    "bytes": 181944,
    "glb": "a7fb3cc94dad640db37d4251d17d6111ed9b75fbc6eee029dfe21330c10203a6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modern-arm-chair-01.webp",
+   "cover": "covers/prop-modern-arm-chair-01.webp",
    "builder": "chair",
    "mat": "wood and leather",
    "asked": [
@@ -683,7 +683,7 @@
    "bytes": 71452,
    "glb": "76260c83da207d0117ff2fa5efdd4b2cbba0320b1bed3b83b03a7b4489c9d7d7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modern-ceiling-lamp-01.webp",
+   "cover": "covers/prop-modern-ceiling-lamp-01.webp",
    "builder": "pendant",
    "mat": "glass and metal",
    "asked": [
@@ -712,7 +712,7 @@
    "bytes": 211864,
    "glb": "91217a17b4b4e808a984c79bdae1907e53fab5910ec4ad5aeb5c5318c153a809",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modern-coffee-table-01.webp",
+   "cover": "covers/prop-modern-coffee-table-01.webp",
    "builder": "table",
    "mat": "stone and wood",
    "asked": [
@@ -741,7 +741,7 @@
    "bytes": 211908,
    "glb": "39527706f2a7089616368b0bc2ac3e5e6e9d4ea641e7aaf88bd3f145d4f69e4a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modern-coffee-table-02.webp",
+   "cover": "covers/prop-modern-coffee-table-02.webp",
    "builder": "table",
    "mat": "stone and wood",
    "asked": [
@@ -770,7 +770,7 @@
    "bytes": 337888,
    "glb": "95de61d0d834262d65c01aa23f4e4e97edd223259c7dcb6f941595c36ecd3766",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modern-wooden-cabinet.webp",
+   "cover": "covers/prop-modern-wooden-cabinet.webp",
    "builder": "cabinet",
    "mat": "wood and metal",
    "asked": [
@@ -799,7 +799,7 @@
    "bytes": 171260,
    "glb": "b1ac7880cde12a1ffff577eae5f5d377182f0f801f6b19dec60c2cd9a0320c19",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modified-thermos.webp",
+   "cover": "covers/prop-modified-thermos.webp",
    "builder": "vessel",
    "mat": "metal and ceramic",
    "asked": [
@@ -827,7 +827,7 @@
    "bytes": 99944,
    "glb": "5e0b6e99cde3eef88066be9e35ddfb61d6e79f214a9b0761b953d37cc68794c9",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-airduct-circular-01.webp",
+   "cover": "covers/prop-modular-airduct-circular-01.webp",
    "builder": "duct",
    "mat": "metal",
    "asked": [
@@ -855,7 +855,7 @@
    "bytes": 153900,
    "glb": "3f4a35e7a71c22aa30c759ffe25e8a816baf2725a4b3e925b2e6e260b4b0dec0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-airduct-rectangular-01.webp",
+   "cover": "covers/prop-modular-airduct-rectangular-01.webp",
    "builder": "duct",
    "mat": "metal",
    "asked": [
@@ -883,7 +883,7 @@
    "bytes": 222644,
    "glb": "5ec6cb2b8cd39606d218505b878517fed9e6c7382c06103f2cb94aacaeceee0f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-chainlink-fence.webp",
+   "cover": "covers/prop-modular-chainlink-fence.webp",
    "builder": "fence",
    "mat": "metal",
    "asked": [
@@ -911,7 +911,7 @@
    "bytes": 559220,
    "glb": "a524aa97a36f83d58b209ce1b2644768443e2e15d1d0f2fda2c97441e2606003",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-cliff-wall.webp",
+   "cover": "covers/prop-modular-cliff-wall.webp",
    "builder": "cliff",
    "mat": "stone",
    "asked": [
@@ -941,7 +941,7 @@
    "bytes": 335380,
    "glb": "6b6c9f132482ffe6a6534a2cc38fe351ae445fb2a704546a6b76db87e1808dda",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-electric-cables.webp",
+   "cover": "covers/prop-modular-electric-cables.webp",
    "builder": "cables",
    "mat": "rubber, plastic and metal",
    "asked": [
@@ -971,7 +971,7 @@
    "bytes": 473440,
    "glb": "e928590fc4886a7ad4530a5e6283dde96f8c022bc7cae63e54b1ed8f295df95a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-electricity-poles.webp",
+   "cover": "covers/prop-modular-electricity-poles.webp",
    "builder": "poles",
    "mat": "wood, metal and ceramic",
    "asked": [
@@ -1002,7 +1002,7 @@
    "bytes": 757828,
    "glb": "a743f2a5a51d5ba90ae7fcad88da3559cfce8062762c17956d05ba42522210a5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-factory-facade.webp",
+   "cover": "covers/prop-modular-factory-facade.webp",
    "builder": "facade",
    "mat": "stone, concrete, metal and glass",
    "asked": [
@@ -1030,7 +1030,7 @@
    "bytes": 562288,
    "glb": "b95fd41c5b47767e1db77c1d6428f664ba5e0e054ea2d9fbdc3b9bc54378a708",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-fire-escape.webp",
+   "cover": "covers/prop-modular-fire-escape.webp",
    "builder": "fireEscape",
    "mat": "metal",
    "asked": [
@@ -1058,7 +1058,7 @@
    "bytes": 1087084,
    "glb": "e5798e499b618f5171aaeefea9ac5fd349ea070330a3db9437c9562fedeb730a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-fort-01.webp",
+   "cover": "covers/prop-modular-fort-01.webp",
    "builder": "fort",
    "mat": "stone",
    "asked": [
@@ -1086,7 +1086,7 @@
    "bytes": 280288,
    "glb": "c1dc43eca57cc538b78a95ceef628562471cb85a1e946bc772ef27a6d6b0d10b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-industrial-pipes-01.webp",
+   "cover": "covers/prop-modular-industrial-pipes-01.webp",
    "builder": "pipes",
    "mat": "metal",
    "asked": [
@@ -1114,7 +1114,7 @@
    "bytes": 280432,
    "glb": "053b8c71e412241a4e1dffa2581f8b39381889d5741b9fd3f610ccc086ed9c24",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-metal-gutter.webp",
+   "cover": "covers/prop-modular-metal-gutter.webp",
    "builder": "pipes",
    "mat": "metal",
    "asked": [
@@ -1143,7 +1143,7 @@
    "bytes": 331804,
    "glb": "8b2e991431970364c73340dba4207c49bafb75573715996f14eeeabf4af92b6f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-pipes.webp",
+   "cover": "covers/prop-modular-pipes.webp",
    "builder": "pipes",
    "mat": "metal and plastic",
    "asked": [
@@ -1173,7 +1173,7 @@
    "bytes": 226324,
    "glb": "43d9515fbfa2842a9133a294deb10efce703eb3d701deaeafe70464644b57190",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-pipes-plastic-01.webp",
+   "cover": "covers/prop-modular-pipes-plastic-01.webp",
    "builder": "pipes",
    "mat": "plastic, rubber and metal",
    "asked": [
@@ -1202,7 +1202,7 @@
    "bytes": 260772,
    "glb": "1d376b9487ea6e8953e7b37114a59bcd013ad7614ede35ef49371767de56b5f7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-street-seating.webp",
+   "cover": "covers/prop-modular-street-seating.webp",
    "builder": "bench",
    "mat": "metal and wood",
    "asked": [
@@ -1233,7 +1233,7 @@
    "bytes": 682816,
    "glb": "0443b5f5c8f9552cc26812c2bc74c4fb6fcc76ae7649febacd316f1c820cd145",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-urban-apartments-facade.webp",
+   "cover": "covers/prop-modular-urban-apartments-facade.webp",
    "builder": "facade",
    "mat": "concrete, glass, metal and stone",
    "asked": [
@@ -1262,7 +1262,7 @@
    "bytes": 436044,
    "glb": "5647e0f5221d800e6c9d63d45e69858e5083bf85740a49c382acf2d6f879b079",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/modular-wooden-pier.webp",
+   "cover": "covers/prop-modular-wooden-pier.webp",
    "builder": "pier",
    "mat": "wood and metal",
    "asked": [
@@ -1290,7 +1290,7 @@
    "bytes": 107196,
    "glb": "256628038de584d21dd6639cb3bc044c5e62a6dab7cd8700a59d36e9df7c6c9e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-01.webp",
+   "cover": "covers/prop-moon-rock-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1318,7 +1318,7 @@
    "bytes": 107196,
    "glb": "4d8bdcdd84efb4fb58a41773b9fb8820c8980da8cd52cd2e21432866c333c50a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-02.webp",
+   "cover": "covers/prop-moon-rock-02.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1346,7 +1346,7 @@
    "bytes": 107188,
    "glb": "2db4607ebd4777f010c9bdf1047cc71e433ed9ff5fdb714c266243b496004358",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-03.webp",
+   "cover": "covers/prop-moon-rock-03.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1374,7 +1374,7 @@
    "bytes": 107200,
    "glb": "8b8dbee10aa4caa18b183b4cc5da57462d5452890461cdc7f4fccf90c4e9463b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-04.webp",
+   "cover": "covers/prop-moon-rock-04.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1402,7 +1402,7 @@
    "bytes": 107204,
    "glb": "fb26b0b19cd9430dbf5947fc8b9897e5429fbbeeac568b94d53477f960d0437a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-05.webp",
+   "cover": "covers/prop-moon-rock-05.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1430,7 +1430,7 @@
    "bytes": 107188,
    "glb": "ae9ed3c3d7a3c4dc27e7e98782c2af04bd0a76a320667f0c8ab57c30eff872ad",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-06.webp",
+   "cover": "covers/prop-moon-rock-06.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1458,7 +1458,7 @@
    "bytes": 107188,
    "glb": "994951fb2caf8660c9ffe313e5111d08b47dca9e9bb4ea3f7c603fc8fc2d8a6c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moon-rock-07.webp",
+   "cover": "covers/prop-moon-rock-07.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1486,7 +1486,7 @@
    "bytes": 285672,
    "glb": "f151a7f7861d637b60923025071bf2ed453d85847f194bd2ab08b951421770ac",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mosasaurus.webp",
+   "cover": "covers/prop-mosasaurus.webp",
    "builder": "creature",
    "mat": "scales",
    "asked": [
@@ -1514,7 +1514,7 @@
    "bytes": 10712,
    "glb": "f8a252a2ccb562cb9a8ea620e259645ecd493e371b4b4c2252338b538e9c10de",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/moss-01.webp",
+   "cover": "covers/prop-moss-01.webp",
    "builder": "tuft",
    "mat": "plant",
    "asked": [
@@ -1542,7 +1542,7 @@
    "bytes": 1285776,
    "glb": "83bb584458329a1577e4b43951e6d1e2273a4e58816b5f5fe1bd7a9b37550417",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mountainside.webp",
+   "cover": "covers/prop-mountainside.webp",
    "builder": "mountain",
    "mat": "stone",
    "asked": [
@@ -1571,7 +1571,7 @@
    "bytes": 59504,
    "glb": "f8d3e59650dbba4bced2062b6a93f7a2f774b03c8fdb2275b5e8f41ac56082d3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mounted-fluorescent-lights.webp",
+   "cover": "covers/prop-mounted-fluorescent-lights.webp",
    "builder": "tubeLight",
    "mat": "metal and glass",
    "asked": [
@@ -1600,7 +1600,7 @@
    "bytes": 148588,
    "glb": "f3eb2ffc1aedc17965c6ffcc3b669c103353167582130992df0c437da1eb6b30",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/mousetrap.webp",
+   "cover": "covers/prop-mousetrap.webp",
    "builder": "snap",
    "mat": "wood and metal",
    "asked": [
@@ -1628,7 +1628,7 @@
    "bytes": 171248,
    "glb": "5efe2105fd226bd9676d758e6f72270d0d634cd9a7bccddc2213110c27718dd0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/multi-cleaner-5-litre.webp",
+   "cover": "covers/prop-multi-cleaner-5-litre.webp",
    "builder": "vessel",
    "mat": "plastic",
    "asked": [
@@ -1656,7 +1656,7 @@
    "bytes": 171260,
    "glb": "e56eb543373b2994a9381750f1fea3e8f4fe912bd9d09d310cf6978076f8b937",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/multi-cleaner-bottle.webp",
+   "cover": "covers/prop-multi-cleaner-bottle.webp",
    "builder": "vessel",
    "mat": "plastic",
    "asked": [
@@ -1684,7 +1684,7 @@
    "bytes": 107172,
    "glb": "ea3c54b4bd086e842ce22d63ae7a45449d540902bc50cdf2f3916df5b5e8119f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulder-02.webp",
+   "cover": "covers/prop-namaqualand-boulder-02.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1712,7 +1712,7 @@
    "bytes": 107168,
    "glb": "2246919588ed986dc874ca2547efb07fc59beb994dbe55e9eba8f83665db58f9",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulder-03.webp",
+   "cover": "covers/prop-namaqualand-boulder-03.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1740,7 +1740,7 @@
    "bytes": 107164,
    "glb": "a2f4b58a31a91c2a8766b87abee1e80501f979cf1e7b15374fcc9cd7c4aeeefa",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulder-04.webp",
+   "cover": "covers/prop-namaqualand-boulder-04.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1768,7 +1768,7 @@
    "bytes": 107188,
    "glb": "f6d6712d13178c79d92fda9708ff5f53a7444912ed1b99dd39fe9fcca2c4c7ba",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulder-05.webp",
+   "cover": "covers/prop-namaqualand-boulder-05.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1796,7 +1796,7 @@
    "bytes": 107188,
    "glb": "0ef620b3b307b4ac5bdd8ccc02e3de719f13b25523219f8b7540d23273c77a9a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulder-06.webp",
+   "cover": "covers/prop-namaqualand-boulder-06.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1824,7 +1824,7 @@
    "bytes": 107176,
    "glb": "02db0ed72524464c377a47db7ef6ca2de4f9728b1eb0ab7f3cee84812b2e293e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-boulders-01.webp",
+   "cover": "covers/prop-namaqualand-boulders-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1852,7 +1852,7 @@
    "bytes": 559240,
    "glb": "370b4b8da3babfc6ee4ce6226fb57b333a32ad17fd3f00367700c4128550c5d5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-cliff-01.webp",
+   "cover": "covers/prop-namaqualand-cliff-01.webp",
    "builder": "cliff",
    "mat": "stone",
    "asked": [
@@ -1880,7 +1880,7 @@
    "bytes": 559220,
    "glb": "8754ef3cdcf45650868969b82899e379f41a6206a70920d908df40cb5efbd340",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-cliff-02.webp",
+   "cover": "covers/prop-namaqualand-cliff-02.webp",
    "builder": "cliff",
    "mat": "stone",
    "asked": [
@@ -1908,7 +1908,7 @@
    "bytes": 107176,
    "glb": "a59c258f0b0dad14433c29a76bfbd3dca234fbc721d263a282c74511ea18ecb4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-rocks-01.webp",
+   "cover": "covers/prop-namaqualand-rocks-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1936,7 +1936,7 @@
    "bytes": 107200,
    "glb": "ffa65a8a4ad44ff65349d41131af1cb485164850dc9185af80d61c042a32267c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/namaqualand-stones-01.webp",
+   "cover": "covers/prop-namaqualand-stones-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -1964,7 +1964,7 @@
    "bytes": 30884,
    "glb": "e01a32b0fcf3165f6d266d6ef8a45dd6d84103d4eb86d8b086b47ddd9ac0a1f1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/nettle-plant.webp",
+   "cover": "covers/prop-nettle-plant.webp",
    "builder": "tuft",
    "mat": "plant",
    "asked": [
@@ -1993,7 +1993,7 @@
    "bytes": 267932,
    "glb": "70533e3b322db2d76ea072e76853861636cc649a9d81e3e474f6c45821728dc6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/oak-barrel.webp",
+   "cover": "covers/prop-oak-barrel.webp",
    "builder": "vessel",
    "mat": "wood and metal",
    "asked": [
@@ -2021,7 +2021,7 @@
    "bytes": 158512,
    "glb": "c6ac5440fe0510ffb75a9c60fb937404f7a640d3e69e950465b403214208a3be",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ocean-buoy.webp",
+   "cover": "covers/prop-ocean-buoy.webp",
    "builder": "buoy",
    "mat": "metal",
    "asked": [
@@ -2049,7 +2049,7 @@
    "bytes": 68636,
    "glb": "32b1c911880bf2d8360330c8ca528831b7be41009dbd8bd36e6aa637edb294b0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/office-notepads.webp",
+   "cover": "covers/prop-office-notepads.webp",
    "builder": "stack",
    "mat": "paper",
    "asked": [
@@ -2077,7 +2077,7 @@
    "bytes": 43676,
    "glb": "6b096003df3aa2e29e883c3604e8100b6910e2cc99ff9f9db2d834545180a6c8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/oil-tin.webp",
+   "cover": "covers/prop-oil-tin.webp",
    "builder": "vessel",
    "mat": "metal",
    "asked": [
@@ -2106,7 +2106,7 @@
    "bytes": 236616,
    "glb": "c5c34c579cbdc3c35d091dc3d8c0ecdb09a658fdff852a09e430f60b04967fd3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-bed-frame.webp",
+   "cover": "covers/prop-old-bed-frame.webp",
    "builder": "bed",
    "mat": "steel and metal",
    "asked": [
@@ -2136,7 +2136,7 @@
    "bytes": 192792,
    "glb": "bf292dd7162b0de6697ef9ff69f8e1e24bcdf1511a1ad7a8330935392fd3b556",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-drill-press.webp",
+   "cover": "covers/prop-old-drill-press.webp",
    "builder": "machine",
    "mat": "steel, plastic and rubber",
    "asked": [
@@ -2167,7 +2167,7 @@
    "bytes": 124104,
    "glb": "48f792778937dbdd69c282fa773ad1792d16ab0c2d332db629039b8b846aada8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-gas-mask.webp",
+   "cover": "covers/prop-old-gas-mask.webp",
    "builder": "mask",
    "mat": "rubber, metal, glass and plastic",
    "asked": [
@@ -2196,7 +2196,7 @@
    "bytes": 192760,
    "glb": "917bf916f1a75f1ed5d7bc8c138bd904ad61131da2aebeda75f1fcc3bcd7053c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-military-compressor.webp",
+   "cover": "covers/prop-old-military-compressor.webp",
    "builder": "machine",
    "mat": "steel and rubber",
    "asked": [
@@ -2226,7 +2226,7 @@
    "bytes": 336820,
    "glb": "57c5a2dbda58b56ed09c65b7aecfcd28c84879abc6947d2c951ee8d3598243cf",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-military-crate.webp",
+   "cover": "covers/prop-old-military-crate.webp",
    "builder": "crateWood",
    "mat": "wood, metal and fabric",
    "asked": [
@@ -2254,7 +2254,7 @@
    "bytes": 265184,
    "glb": "dd4f0c081e5cedadc3d9c4faee9488d4fd5128a57fd9d8af8012a92e3d7f5606",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/old-tyre.webp",
+   "cover": "covers/prop-old-tyre.webp",
    "builder": "wheel",
    "mat": "rubber",
    "asked": [
@@ -2283,7 +2283,7 @@
    "bytes": 205064,
    "glb": "835d35239426d5d531871a9c02957a783d2c4e775d76637c59284c2ea4e1d6dc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ornate-medieval-dagger.webp",
+   "cover": "covers/prop-ornate-medieval-dagger.webp",
    "builder": "blade",
    "mat": "metal and leather",
    "asked": [
@@ -2311,7 +2311,7 @@
    "bytes": 146544,
    "glb": "a8179f7ff7a06395ac3e023a62e516b0ca92e29283578ee1b1ebaab0ab4dba41",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ornate-medieval-mace.webp",
+   "cover": "covers/prop-ornate-medieval-mace.webp",
    "builder": "hammer",
    "mat": "metal",
    "asked": [
@@ -2340,7 +2340,7 @@
    "bytes": 92532,
    "glb": "67c28436464e8b86c587cb95e2e6ae325dab9054ac75d190d911761db1948b6e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ornate-mirror-01.webp",
+   "cover": "covers/prop-ornate-mirror-01.webp",
    "builder": "board",
    "mat": "metal and glass",
    "asked": [
@@ -2370,7 +2370,7 @@
    "bytes": 146552,
    "glb": "35cbcc960ccfca6c5c7f98fe69adb7dad8ea5bdf577a9c6faf81e81ac2865361",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ornate-war-hammer.webp",
+   "cover": "covers/prop-ornate-war-hammer.webp",
    "builder": "hammer",
    "mat": "metal, brass and wood",
    "asked": [
@@ -2398,7 +2398,7 @@
    "bytes": 138032,
    "glb": "84abff2fffe5565ac442a0c7f07e4cf835e93a002093023e53868a8076e9dd28",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/othonna-cerarioides.webp",
+   "cover": "covers/prop-othonna-cerarioides.webp",
    "builder": "quiverTree",
    "mat": "wood",
    "asked": [
@@ -2426,7 +2426,7 @@
    "bytes": 222880,
    "glb": "2ff09e936a9572f15c4e23afdf12455634f1b5b1725c51da4dacff5cca784ee8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ottoman-01.webp",
+   "cover": "covers/prop-ottoman-01.webp",
    "builder": "ottoman",
    "mat": "leather",
    "asked": [
@@ -2455,7 +2455,7 @@
    "bytes": 136896,
    "glb": "3f81f7c1df62d1a53970927b92e877b2019aafb0f00e0792adbc06e057df5b36",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/outdoor-table-chair-set-01.webp",
+   "cover": "covers/prop-outdoor-table-chair-set-01.webp",
    "builder": "table",
    "mat": "wood and metal",
    "asked": [
@@ -2484,7 +2484,7 @@
    "bytes": 195180,
    "glb": "b49c40a208cee87f6fbd767901ce3957c2669de50260c0f5ac8d406f9b6d0915",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/overhead-crane.webp",
+   "cover": "covers/prop-overhead-crane.webp",
    "builder": "crane",
    "mat": "steel and rubber",
    "asked": [
@@ -2513,7 +2513,7 @@
    "bytes": 219332,
    "glb": "0d7a6238742ed343d53f1526832b74f965633991b89ae5d51a836197bfd544f4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/oxygen-tank.webp",
+   "cover": "covers/prop-oxygen-tank.webp",
    "builder": "tank",
    "mat": "metal and paint",
    "asked": [
@@ -2541,7 +2541,7 @@
    "bytes": 228428,
    "glb": "672a4ad38238a2ce8dddb08247f9d3d761e725aea98802ae7f705afe7f9e49cb",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pachira-aquatica-01.webp",
+   "cover": "covers/prop-pachira-aquatica-01.webp",
    "builder": "tree",
    "mat": "wood",
    "asked": [
@@ -2569,7 +2569,7 @@
    "bytes": 216168,
    "glb": "2ef07b900612ee47a1008a3b9a3696dd018e60468ef9968a0133b39f54d9e96e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-bench.webp",
+   "cover": "covers/prop-painted-wooden-bench.webp",
    "builder": "bench",
    "mat": "wood",
    "asked": [
@@ -2597,7 +2597,7 @@
    "bytes": 304304,
    "glb": "467dcbb940db8e3df4e85eb354fc0392bd41781ee8cfa1c008f24405b4f70499",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-cabinet.webp",
+   "cover": "covers/prop-painted-wooden-cabinet.webp",
    "builder": "cabinet",
    "mat": "wood",
    "asked": [
@@ -2625,7 +2625,7 @@
    "bytes": 438160,
    "glb": "1492975a3ae07a0a1c15fb518f24bf7afd0415c8acb6c6e58f8cb193e3b1cd3f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-cabinet-02.webp",
+   "cover": "covers/prop-painted-wooden-cabinet-02.webp",
    "builder": "cabinet",
    "mat": "wood",
    "asked": [
@@ -2653,7 +2653,7 @@
    "bytes": 182000,
    "glb": "9aaa20658526c30a268e5e7b05813c418198931b72d12b1d68e6a6277357c117",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-chair-01.webp",
+   "cover": "covers/prop-painted-wooden-chair-01.webp",
    "builder": "chair",
    "mat": "wood",
    "asked": [
@@ -2681,7 +2681,7 @@
    "bytes": 181920,
    "glb": "08dc2b71eaa9fd022419bbc73124fb101a2ec847e0cd0be1a4e135f42f76b11b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-chair-02.webp",
+   "cover": "covers/prop-painted-wooden-chair-02.webp",
    "builder": "chair",
    "mat": "wood",
    "asked": [
@@ -2709,7 +2709,7 @@
    "bytes": 203524,
    "glb": "214a7d3dba031ba17df65f50c6d9216bcf17c197873f453a2b5769bc8db49af0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-nightstand.webp",
+   "cover": "covers/prop-painted-wooden-nightstand.webp",
    "builder": "cabinet",
    "mat": "wood",
    "asked": [
@@ -2737,7 +2737,7 @@
    "bytes": 182668,
    "glb": "2ecd77d24699e7f16a2e30d8ecbbce133274d58717888f5474b739a1fb89863b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-shelves.webp",
+   "cover": "covers/prop-painted-wooden-shelves.webp",
    "builder": "shelves",
    "mat": "wood",
    "asked": [
@@ -2766,7 +2766,7 @@
    "bytes": 381064,
    "glb": "4dd03363b0a1d6e42e69ee63f7ff2b8741ab8f992ca4dfd4d4c789ad7efdfab8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-sofa.webp",
+   "cover": "covers/prop-painted-wooden-sofa.webp",
    "builder": "sofa",
    "mat": "wood and fabric",
    "asked": [
@@ -2794,7 +2794,7 @@
    "bytes": 173820,
    "glb": "38be11aa5ebd81c28dd2c2ba40c99591834051bee54fdde6ff44cf3835751ef2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-stool.webp",
+   "cover": "covers/prop-painted-wooden-stool.webp",
    "builder": "stool",
    "mat": "wood",
    "asked": [
@@ -2822,7 +2822,7 @@
    "bytes": 136908,
    "glb": "06313d97c3ab05d13b5d6964ca10d7112ba3e79ee97a14e77dd47bb1cd39c522",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/painted-wooden-table.webp",
+   "cover": "covers/prop-painted-wooden-table.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -2853,7 +2853,7 @@
    "bytes": 61756,
    "glb": "1523c86a8bfea7a051335132ac503375219c2a0781a3c202b832819f75245cd5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pastic-torch-6v.webp",
+   "cover": "covers/prop-pastic-torch-6v.webp",
    "builder": "flashlight",
    "mat": "plastic, metal, glass and rubber",
    "asked": [
@@ -2881,7 +2881,7 @@
    "bytes": 34120,
    "glb": "d89414edb2b0d43ffe27b1a9fd6ff562ae8828ebca3c5a37fedc69de24ffd9b5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/periwinkle-plant.webp",
+   "cover": "covers/prop-periwinkle-plant.webp",
    "builder": "tuft",
    "mat": "plant",
    "asked": [
@@ -2910,7 +2910,7 @@
    "bytes": 185356,
    "glb": "83397aed61aee89bdc665de808739c15bc2075cd7b25af403456ce4ef105b836",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/picke-dirty-01.webp",
+   "cover": "covers/prop-picke-dirty-01.webp",
    "builder": "spade",
    "mat": "wood and metal",
    "asked": [
@@ -2938,7 +2938,7 @@
    "bytes": 374492,
    "glb": "c58abfc479e260c2589e3bfdd80f80306864b5073985e22e2e5ff50b5e544afc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pine-roots.webp",
+   "cover": "covers/prop-pine-roots.webp",
    "builder": "roots",
    "mat": "wood",
    "asked": [
@@ -2966,7 +2966,7 @@
    "bytes": 123664,
    "glb": "81302888266bcf2d8ba9ded10e0c90c3c423ea49d4a0c253a844eca548fae5d1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pine-sapling-medium.webp",
+   "cover": "covers/prop-pine-sapling-medium.webp",
    "builder": "pine",
    "mat": "wood",
    "asked": [
@@ -2994,7 +2994,7 @@
    "bytes": 109144,
    "glb": "1f5458566116c755aa047027bbe1df415d26cb2b15b247725e7dde1065282665",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pine-sapling-small.webp",
+   "cover": "covers/prop-pine-sapling-small.webp",
    "builder": "pine",
    "mat": "wood",
    "asked": [
@@ -3022,7 +3022,7 @@
    "bytes": 123652,
    "glb": "906213e48f503e9bed9250f81713d719d2440fbec7e745d079e4493c15247c60",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pine-tree.webp",
+   "cover": "covers/prop-pine-tree.webp",
    "builder": "pine",
    "mat": "wood",
    "asked": [
@@ -3050,7 +3050,7 @@
    "bytes": 123692,
    "glb": "96cb4786dac1a8ef98ac4ebc5175e2032cc00ed862f65728b0760f8e124f7d0a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pine-tree-01.webp",
+   "cover": "covers/prop-pine-tree-01.webp",
    "builder": "pine",
    "mat": "wood",
    "asked": [
@@ -3078,7 +3078,7 @@
    "bytes": 37952,
    "glb": "1ff935455ac7add3d4c18d3feceff04585c8c65f62a14a313cb630c30b1863b7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pipe-wrench.webp",
+   "cover": "covers/prop-pipe-wrench.webp",
    "builder": "wrench",
    "mat": "metal",
    "asked": [
@@ -3106,7 +3106,7 @@
    "bytes": 240420,
    "glb": "4473fea0ca93e8a8ee51242f22599d4c9963fe73c6c83955533d6e0d50e6353d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/planter-box-01.webp",
+   "cover": "covers/prop-planter-box-01.webp",
    "builder": "planter",
    "mat": "wood",
    "asked": [
@@ -3135,7 +3135,7 @@
    "bytes": 276884,
    "glb": "0b9867c32ffd47c14715a1360e7b0106528b7f2ffe51046568fa09c569e39498",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/planter-box-02.webp",
+   "cover": "covers/prop-planter-box-02.webp",
    "builder": "planter",
    "mat": "wood and metal",
    "asked": [
@@ -3163,7 +3163,7 @@
    "bytes": 240240,
    "glb": "3cf55a5547f342e7c4a2ae066c8083f4e882754b6b98297fabdfcd41537cf852",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/planter-box-03.webp",
+   "cover": "covers/prop-planter-box-03.webp",
    "builder": "planter",
    "mat": "wood",
    "asked": [
@@ -3191,7 +3191,7 @@
    "bytes": 56752,
    "glb": "8ffece23c883646676ae3df17d18df6ba3752ca0d61eb1edf9c44f823551d887",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/planter-pot-clay.webp",
+   "cover": "covers/prop-planter-pot-clay.webp",
    "builder": "vessel",
    "mat": "ceramic",
    "asked": [
@@ -3219,7 +3219,7 @@
    "bytes": 171296,
    "glb": "408b297a937d0ccf15ed4adbb73832a51df59857bb513dd428760da437a6575b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-bottle-gallon.webp",
+   "cover": "covers/prop-plastic-bottle-gallon.webp",
    "builder": "vessel",
    "mat": "plastic",
    "asked": [
@@ -3248,7 +3248,7 @@
    "bytes": 247328,
    "glb": "189eba19eb71874da3e1fbae0a0a23cfcfc22261042f290eaffb7e2c7b603501",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-broom.webp",
+   "cover": "covers/prop-plastic-broom.webp",
    "builder": "broom",
    "mat": "plastic and metal",
    "asked": [
@@ -3276,7 +3276,7 @@
    "bytes": 496232,
    "glb": "59eba68b4660475e927b955e65f5256ff8740761d4b2d801a45762fe128455b3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-container.webp",
+   "cover": "covers/prop-plastic-container.webp",
    "builder": "crateMoulded",
    "mat": "plastic",
    "asked": [
@@ -3304,7 +3304,7 @@
    "bytes": 271136,
    "glb": "412e4e5aa3779754b8448c70f3db0aaa2c9414fbc0983cd69d1d32440334b75f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-crate-01.webp",
+   "cover": "covers/prop-plastic-crate-01.webp",
    "builder": "crateMoulded",
    "mat": "plastic",
    "asked": [
@@ -3332,7 +3332,7 @@
    "bytes": 338536,
    "glb": "16141a8c4212713b4c47ec2cc25a381c03e8bfd7466a4675b0a37f6c0b6c72e7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-crate-02.webp",
+   "cover": "covers/prop-plastic-crate-02.webp",
    "builder": "crateMoulded",
    "mat": "plastic",
    "asked": [
@@ -3360,7 +3360,7 @@
    "bytes": 338504,
    "glb": "4f19a87f9e724dadfd6d61fa7894fa9456ed78e1aecb201b0fc7b01b0b665fa5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-crate-03.webp",
+   "cover": "covers/prop-plastic-crate-03.webp",
    "builder": "crateMoulded",
    "mat": "plastic",
    "asked": [
@@ -3388,7 +3388,7 @@
    "bytes": 191476,
    "glb": "b15a66eb265dc476d75c5664fc227cc7b52cb09e1e9b0324f93fc91387e4123b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-jerrycan.webp",
+   "cover": "covers/prop-plastic-jerrycan.webp",
    "builder": "jerrycan",
    "mat": "plastic",
    "asked": [
@@ -3416,7 +3416,7 @@
    "bytes": 250040,
    "glb": "adc3d3c0214cfa35699b0b480a3cd1d945d8fa3fbb2208cd2f5374c5fdc849fc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-monobloc-chair-01.webp",
+   "cover": "covers/prop-plastic-monobloc-chair-01.webp",
    "builder": "chair",
    "mat": "plastic",
    "asked": [
@@ -3444,7 +3444,7 @@
    "bytes": 171260,
    "glb": "213e6d3b2682112f5fc85fc046b65d0a8cad08526f423c9ffa6caf0f9ad38ac0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plastic-thermos.webp",
+   "cover": "covers/prop-plastic-thermos.webp",
    "builder": "vessel",
    "mat": "plastic",
    "asked": [
@@ -3473,7 +3473,7 @@
    "bytes": 59860,
    "glb": "311f139bd518fe012d53fa30fa4256a3050fa8dc7ed777fed88dcf73be0d3ae4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pliers.webp",
+   "cover": "covers/prop-pliers.webp",
    "builder": "pliers",
    "mat": "steel and rubber",
    "asked": [
@@ -3502,7 +3502,7 @@
    "bytes": 109816,
    "glb": "0dac2c932106f37eb0af1bdbdc5b42ba89c553fb2293e7bea8c675a05d2e5d7a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/plunger.webp",
+   "cover": "covers/prop-plunger.webp",
    "builder": "broom",
    "mat": "rubber and wood",
    "asked": [
@@ -3531,7 +3531,7 @@
    "bytes": 282432,
    "glb": "2980db7f5ab548ab298fe7a433295f42ff0ef4c7a9f6aee353ac7e0442118031",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pocket-watch.webp",
+   "cover": "covers/prop-pocket-watch.webp",
    "builder": "clock",
    "mat": "brass and glass",
    "asked": [
@@ -3559,7 +3559,7 @@
    "bytes": 198300,
    "glb": "8d10226eeb8e4c6d2c6a3eff6271f528d608caf1edaa330b0312c93abc2594e7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/portable-cassette-player.webp",
+   "cover": "covers/prop-portable-cassette-player.webp",
    "builder": "appliance",
    "mat": "plastic",
    "asked": [
@@ -3589,7 +3589,7 @@
    "bytes": 192828,
    "glb": "289b1c0c6070ef39fcf425d9c3ee7e546c0035c8ca62e62375edb9377339f1b1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/portable-generator.webp",
+   "cover": "covers/prop-portable-generator.webp",
    "builder": "machine",
    "mat": "steel, plastic and rubber",
    "asked": [
@@ -3619,7 +3619,7 @@
    "bytes": 93716,
    "glb": "e0e06747bb96f0340a0f4b330d822b1e25f99ac5b6b628523d5736100e05bbaa",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/portable-searchlight.webp",
+   "cover": "covers/prop-portable-searchlight.webp",
    "builder": "searchlight",
    "mat": "plastic, metal and glass",
    "asked": [
@@ -3650,7 +3650,7 @@
    "bytes": 192832,
    "glb": "91d7e98735f2a52526148fd377f49d125905186ec212764e889067b019466d41",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/portable-welding-cart.webp",
+   "cover": "covers/prop-portable-welding-cart.webp",
    "builder": "machine",
    "mat": "steel, rubber, brass and fabric",
    "asked": [
@@ -3678,7 +3678,7 @@
    "bytes": 91176,
    "glb": "c7229d0e694ddb55f1a6bd9a44b1837dd06e58318c3125fb7699ba61dea22327",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/postcard-set-01.webp",
+   "cover": "covers/prop-postcard-set-01.webp",
    "builder": "stack",
    "mat": "paper",
    "asked": [
@@ -3706,7 +3706,7 @@
    "bytes": 56736,
    "glb": "2d12882663a964e2505ae0fe1cefc790133afbda14f76b0f87f866ffd103fb8d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pot-enamel-01.webp",
+   "cover": "covers/prop-pot-enamel-01.webp",
    "builder": "vessel",
    "mat": "metal",
    "asked": [
@@ -3736,7 +3736,7 @@
    "bytes": 182644,
    "glb": "10a809d5eb7a74283120739b7b8468636cfc986aef606bbec0f711dcf10e1695",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/potion-shelf.webp",
+   "cover": "covers/prop-potion-shelf.webp",
    "builder": "shelves",
    "mat": "wood, metal and glass",
    "asked": [
@@ -3764,7 +3764,7 @@
    "bytes": 194488,
    "glb": "f70cd20e0c1b5581acd41e40998a6e9943dbd64428ad95ba63107b778b6c2533",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/potted-plant-01.webp",
+   "cover": "covers/prop-potted-plant-01.webp",
    "builder": "pottedPlant",
    "mat": "ceramic",
    "asked": [
@@ -3792,7 +3792,7 @@
    "bytes": 194528,
    "glb": "fcc85d03830cfa3ee21dd686267a8de2d796ee09dfff7264ad419c5e0ef4afda",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/potted-plant-02.webp",
+   "cover": "covers/prop-potted-plant-02.webp",
    "builder": "pottedPlant",
    "mat": "ceramic",
    "asked": [
@@ -3820,7 +3820,7 @@
    "bytes": 194620,
    "glb": "db57b112692ecf61763796ba553cfe362909cb4d767a246d2e21d68e294bc517",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/potted-plant-04.webp",
+   "cover": "covers/prop-potted-plant-04.webp",
    "builder": "pottedPlant",
    "mat": "ceramic",
    "asked": [
@@ -3849,7 +3849,7 @@
    "bytes": 153524,
    "glb": "b5d2d2dc59852635e1b8e67ed780a2aa8acab514635aefc0004200e07e09a4bb",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/power-box-01.webp",
+   "cover": "covers/prop-power-box-01.webp",
    "builder": "utilityBox",
    "mat": "metal and plastic",
    "asked": [
@@ -3878,7 +3878,7 @@
    "bytes": 118116,
    "glb": "2083caf519c94dfadf49ece05c1cbeff4d0c16ef12f1645a9415fb4e589fe2be",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/power-cell.webp",
+   "cover": "covers/prop-power-cell.webp",
    "builder": "cell",
    "mat": "metal and paint",
    "asked": [
@@ -3907,7 +3907,7 @@
    "bytes": 51500,
    "glb": "b4cc69b05b1a0b791942667696c9ac1a5c88287207c1fc86048a76a4e6bcdc6a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/projector-screen.webp",
+   "cover": "covers/prop-projector-screen.webp",
    "builder": "screen",
    "mat": "metal and fabric",
    "asked": [
@@ -3936,7 +3936,7 @@
    "bytes": 219352,
    "glb": "f22411030664a9a55b6182608bda27793a297d29cc9702272d3d488f2b8e4195",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/propane-tank.webp",
+   "cover": "covers/prop-propane-tank.webp",
    "builder": "tank",
    "mat": "metal and brass",
    "asked": [
@@ -3965,7 +3965,7 @@
    "bytes": 219344,
    "glb": "4c542aaa358a6d2a3e7358be0344386a3cc84a4fd87716d490b9a6756a5b0d23",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/propane-torch.webp",
+   "cover": "covers/prop-propane-torch.webp",
    "builder": "tank",
    "mat": "metal and brass",
    "asked": [
@@ -3994,7 +3994,7 @@
    "bytes": 219364,
    "glb": "fa67bcfc91b3d987f886fb84f1b8749531410de95731ee2ce7138a589b4d96a7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/propane-torch-02.webp",
+   "cover": "covers/prop-propane-torch-02.webp",
    "builder": "tank",
    "mat": "metal and brass",
    "asked": [
@@ -4023,7 +4023,7 @@
    "bytes": 96952,
    "glb": "8ee4c8fd9dc92c53e4858ce8a7f73fa2e33f2f8f943085cfbdb2883460c6e995",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/pull-chain-light-socket.webp",
+   "cover": "covers/prop-pull-chain-light-socket.webp",
    "builder": "socket",
    "mat": "ceramic and brass",
    "asked": [
@@ -4051,7 +4051,7 @@
    "bytes": 138004,
    "glb": "5f12eb9f71cd7b6ea8851a5ca3de6b2691997db63cc5975a63de305b67d049a5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/quiver-tree-01.webp",
+   "cover": "covers/prop-quiver-tree-01.webp",
    "builder": "quiverTree",
    "mat": "wood",
    "asked": [
@@ -4079,7 +4079,7 @@
    "bytes": 138152,
    "glb": "61edf5369fafdd30ce18e21d511dcb40634b1b7f0a3da639db6fc46cfde02073",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/quiver-tree-02.webp",
+   "cover": "covers/prop-quiver-tree-02.webp",
    "builder": "quiverTree",
    "mat": "wood",
    "asked": [
@@ -4107,7 +4107,7 @@
    "bytes": 31576,
    "glb": "bd554e4a7284e70f77da604da199b39a7fe1e4e079708fb08a1ec4be08451f9d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ratchet-wrench.webp",
+   "cover": "covers/prop-ratchet-wrench.webp",
    "builder": "wrench",
    "mat": "metal",
    "asked": [
@@ -4138,7 +4138,7 @@
    "bytes": 209572,
    "glb": "7fa9bc2db26187ada2203067eb04b0a38c482626de91ae733c0563f8a1df5e30",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/retro-multimeter.webp",
+   "cover": "covers/prop-retro-multimeter.webp",
    "builder": "appliance",
    "mat": "plastic, rubber, metal and glass",
    "asked": [
@@ -4166,7 +4166,7 @@
    "bytes": 264840,
    "glb": "ad596594b4f664e7f8c0360e300f506b329ab14d1ce5eacc078532d2729837be",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rigged-human-skeleton.webp",
+   "cover": "covers/prop-rigged-human-skeleton.webp",
    "builder": "bone",
    "mat": "bone",
    "asked": [
@@ -4194,7 +4194,7 @@
    "bytes": 107192,
    "glb": "daba1dd63479bd3a54fb32378f671eeb847dfd3dcc47503b438518737468b2a5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-07.webp",
+   "cover": "covers/prop-rock-07.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -4222,7 +4222,7 @@
    "bytes": 107188,
    "glb": "27c3c00b9d0cabe1cb47f08061d137cf0e21afa885d9489002103bc406e3bcf4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-09.webp",
+   "cover": "covers/prop-rock-09.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -4250,7 +4250,7 @@
    "bytes": 559216,
    "glb": "09a76f375fbd0b3be744df49415a3b933b1775654527242e3a478e41d6052c60",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-face-01.webp",
+   "cover": "covers/prop-rock-face-01.webp",
    "builder": "cliff",
    "mat": "stone",
    "asked": [
@@ -4278,7 +4278,7 @@
    "bytes": 559228,
    "glb": "941dc849ab17d2dff164f3f12744b1cb79276471c4fb050c1d8ba8ba47e58f82",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-face-02.webp",
+   "cover": "covers/prop-rock-face-02.webp",
    "builder": "cliff",
    "mat": "stone",
    "asked": [
@@ -4306,7 +4306,7 @@
    "bytes": 364464,
    "glb": "35e4de33b27eb89aa8f16ff6866fead7230d4a014eac7350c1d37333e510842d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-moss-set-01.webp",
+   "cover": "covers/prop-rock-moss-set-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -4334,7 +4334,7 @@
    "bytes": 364492,
    "glb": "fdc27e0ea189895c6aa9df3848f7c3d61e9ac35255cf08d8507f31150005b7c3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rock-moss-set-02.webp",
+   "cover": "covers/prop-rock-moss-set-02.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -4362,7 +4362,7 @@
    "bytes": 306536,
    "glb": "4c576bf15510d19d23eea1e37507dbd0fdde06dcff93f1ed1c037bc7e858d815",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rockingchair-01.webp",
+   "cover": "covers/prop-rockingchair-01.webp",
    "builder": "chair",
    "mat": "wood",
    "asked": [
@@ -4390,7 +4390,7 @@
    "bytes": 580964,
    "glb": "0b03e112bbb821f729f534ab6fa6ea172fa47605109f783c5380027e6adc704a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rollershutter-door.webp",
+   "cover": "covers/prop-rollershutter-door.webp",
    "builder": "shutter",
    "mat": "steel",
    "asked": [
@@ -4418,7 +4418,7 @@
    "bytes": 468364,
    "glb": "3db772b6c10ac6c72d57f139b8b75f8c76ed1a11fc59cc72363303d3a4779e34",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rollershutter-window-01.webp",
+   "cover": "covers/prop-rollershutter-window-01.webp",
    "builder": "shutter",
    "mat": "metal",
    "asked": [
@@ -4446,7 +4446,7 @@
    "bytes": 412236,
    "glb": "5b8e10c08b9d874dd2a0b58449f01614977f42b2ea9c89a938cd04e2353c2c55",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rollershutter-window-02.webp",
+   "cover": "covers/prop-rollershutter-window-02.webp",
    "builder": "shutter",
    "mat": "metal",
    "asked": [
@@ -4474,7 +4474,7 @@
    "bytes": 400944,
    "glb": "4eeeee1a1ab1a5bf11a43f46b9888c387c5cf8035d2aea947049729d4ff25f12",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rollershutter-window-03.webp",
+   "cover": "covers/prop-rollershutter-window-03.webp",
    "builder": "shutter",
    "mat": "metal",
    "asked": [
@@ -4502,7 +4502,7 @@
    "bytes": 374464,
    "glb": "d4f20d60ac6942dfede3e46b4b5c201b014b7fb5af7e715b67aa358133bacae3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/root-cluster-01.webp",
+   "cover": "covers/prop-root-cluster-01.webp",
    "builder": "roots",
    "mat": "wood",
    "asked": [
@@ -4530,7 +4530,7 @@
    "bytes": 374492,
    "glb": "0d2909098271a4e338be933fec38b3b776db28a2a5372fe84fd057fb9a29157a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/root-cluster-02.webp",
+   "cover": "covers/prop-root-cluster-02.webp",
    "builder": "roots",
    "mat": "wood",
    "asked": [
@@ -4559,7 +4559,7 @@
    "bytes": 166168,
    "glb": "cb17b4659813159abe38de3031cc77f01ddd312094df266fd9c8ddc3fd32bec0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/round-spectacles.webp",
+   "cover": "covers/prop-round-spectacles.webp",
    "builder": "optical",
    "mat": "metal and glass",
    "asked": [
@@ -4588,7 +4588,7 @@
    "bytes": 245224,
    "glb": "1c0ffe0470757b276ff807fe11f8384d7c0998713594f6d6d6f5c302f4fca441",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/round-wooden-shield.webp",
+   "cover": "covers/prop-round-wooden-shield.webp",
    "builder": "shield",
    "mat": "wood and metal",
    "asked": [
@@ -4616,7 +4616,7 @@
    "bytes": 128212,
    "glb": "0bdcddb20127403034e8ff7e1100dfafc250f44000b68dd89cd5382472290ac4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/round-wooden-table-01.webp",
+   "cover": "covers/prop-round-wooden-table-01.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -4645,7 +4645,7 @@
    "bytes": 128220,
    "glb": "2b158dcca6f45ee291c51bd3fede3b3e7350eb192d49428c4adcd3004d940ad0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/round-wooden-table-02.webp",
+   "cover": "covers/prop-round-wooden-table-02.webp",
    "builder": "table",
    "mat": "wood and metal",
    "asked": [
@@ -4673,7 +4673,7 @@
    "bytes": 103996,
    "glb": "34b73e3d255efe4f82f2f2ce893523f231604454e1431c2db91e5cabc3363a35",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rubber-boots.webp",
+   "cover": "covers/prop-rubber-boots.webp",
    "builder": "boots",
    "mat": "rubber",
    "asked": [
@@ -4702,7 +4702,7 @@
    "bytes": 139184,
    "glb": "f6bf197fcc2b8513666af2a44204a0830d33971f34d3eb06dfcbec14a363115c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rubber-duck-toy.webp",
+   "cover": "covers/prop-rubber-duck-toy.webp",
    "builder": "toy",
    "mat": "rubber and plastic",
    "asked": [
@@ -4731,7 +4731,7 @@
    "bytes": 43676,
    "glb": "20f7677db13d418d48a93816189ea152ca11328ebcb1ce7ad38816827afe53de",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/russian-food-cans-01.webp",
+   "cover": "covers/prop-russian-food-cans-01.webp",
    "builder": "vessel",
    "mat": "metal and paper",
    "asked": [
@@ -4760,7 +4760,7 @@
    "bytes": 199784,
    "glb": "a2fa562c2dbdb50ca116eaed04b49ccede63e2db978af1cb147e9b06078e4a13",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rusted-hacksaw.webp",
+   "cover": "covers/prop-rusted-hacksaw.webp",
    "builder": "saw",
    "mat": "steel and wood",
    "asked": [
@@ -4789,7 +4789,7 @@
    "bytes": 185352,
    "glb": "2f1bc36e385ca3122ad158f0243af97736a763e4996494b95bd12efe9524872b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rusted-spade-01.webp",
+   "cover": "covers/prop-rusted-spade-01.webp",
    "builder": "spade",
    "mat": "wood and metal",
    "asked": [
@@ -4817,7 +4817,7 @@
    "bytes": 265212,
    "glb": "c3deead6283cb85b4215e51b14b35ff437442442ef7f886ad0ac00844506a97d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rusted-wheel-rim-01.webp",
+   "cover": "covers/prop-rusted-wheel-rim-01.webp",
    "builder": "wheel",
    "mat": "steel",
    "asked": [
@@ -4845,7 +4845,7 @@
    "bytes": 265248,
    "glb": "0de779659fe388569631837b92b9bd970d1301dd38c82b27812daf642c75c38e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/rusted-wheel-rim-02.webp",
+   "cover": "covers/prop-rusted-wheel-rim-02.webp",
    "builder": "wheel",
    "mat": "steel",
    "asked": [
@@ -4873,7 +4873,7 @@
    "bytes": 107176,
    "glb": "7476adc393ddec79f134739f7985177a8522d109cb88e9da14925df388a40798",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sand-rocks-small-01.webp",
+   "cover": "covers/prop-sand-rocks-small-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -4901,7 +4901,7 @@
    "bytes": 129448,
    "glb": "72a096bfbc77cd93a6cf7fdfc84c4bb4b1a601e84d13820908e2a26234405a87",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/scandinavian-masonry-heater.webp",
+   "cover": "covers/prop-scandinavian-masonry-heater.webp",
    "builder": "stove",
    "mat": "metal",
    "asked": [
@@ -4930,7 +4930,7 @@
    "bytes": 249836,
    "glb": "605eecf2aefc4e446d3fe71f0695e567a4fc03f41c01ddf66804454c27953ba6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/schoolchair-01.webp",
+   "cover": "covers/prop-schoolchair-01.webp",
    "builder": "chair",
    "mat": "plastic and metal",
    "asked": [
@@ -4959,7 +4959,7 @@
    "bytes": 136896,
    "glb": "7417b98ce482839a460ff13d61dd811adb8e920863d123839250420918edeb47",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/schooldesk-01.webp",
+   "cover": "covers/prop-schooldesk-01.webp",
    "builder": "table",
    "mat": "wood and metal",
    "asked": [
@@ -4988,7 +4988,7 @@
    "bytes": 251872,
    "glb": "6a3abc91e9b1976d7bf2dd430efc676a8d106a8c6a9278761255e7913bac2cd3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/scifi-cargo-container.webp",
+   "cover": "covers/prop-scifi-cargo-container.webp",
    "builder": "scifi",
    "mat": "steel and paint",
    "asked": [
@@ -5017,7 +5017,7 @@
    "bytes": 302984,
    "glb": "d5c2fcb88e59f710ef7fac25eeb0d867f3bc1446be55a48ff81de9d69658b904",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/scifi-hatch.webp",
+   "cover": "covers/prop-scifi-hatch.webp",
    "builder": "scifi",
    "mat": "steel and paint",
    "asked": [
@@ -5046,7 +5046,7 @@
    "bytes": 251856,
    "glb": "ae4cfa3cbd609336c04b8dfe760f235f7438c7931668e16d995251fa1a9fb43f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/scifi-wall-panel.webp",
+   "cover": "covers/prop-scifi-wall-panel.webp",
    "builder": "scifi",
    "mat": "steel and paint",
    "asked": [
@@ -5075,7 +5075,7 @@
    "bytes": 35016,
    "glb": "2bcbde023e0a96cbb87f3de7d2982455b1a3e711b1842354f19558ba16db8570",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/screwdriver.webp",
+   "cover": "covers/prop-screwdriver.webp",
    "builder": "screwdriver",
    "mat": "plastic and steel",
    "asked": [
@@ -5104,7 +5104,7 @@
    "bytes": 34996,
    "glb": "6253674f05594a77649cbf5a2c19b4e9c0b85ba88d278e2174e9c3f9d5fbc9f9",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/screwdrivers-02.webp",
+   "cover": "covers/prop-screwdrivers-02.webp",
    "builder": "screwdriver",
    "mat": "wood and steel",
    "asked": [
@@ -5133,7 +5133,7 @@
    "bytes": 106768,
    "glb": "49a730e60f75639e5d8298cf22d1e07f0123bf2c8b0f26244cf49f408dd30f70",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/seadogs-compass.webp",
+   "cover": "covers/prop-seadogs-compass.webp",
    "builder": "optical",
    "mat": "brass and glass",
    "asked": [
@@ -5161,7 +5161,7 @@
    "bytes": 228376,
    "glb": "2541f509b8fe15990e69fc7755bad8a82a847f572be3b3cc9173bdd66b0b2252",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/searsia-burchellii.webp",
+   "cover": "covers/prop-searsia-burchellii.webp",
    "builder": "tree",
    "mat": "wood",
    "asked": [
@@ -5189,7 +5189,7 @@
    "bytes": 228404,
    "glb": "cc96e16890faea60962523f2a8b727d1bd3a0e97505ce4bd712e7077bbed6e9e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/searsia-lucida.webp",
+   "cover": "covers/prop-searsia-lucida.webp",
    "builder": "tree",
    "mat": "wood",
    "asked": [
@@ -5218,7 +5218,7 @@
    "bytes": 133784,
    "glb": "8c8add483b12b04d6d7ec5e9bec798f8ad7bc6c3d95465b461d8a1bea4929ae6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/security-camera-01.webp",
+   "cover": "covers/prop-security-camera-01.webp",
    "builder": "camera",
    "mat": "metal and glass",
    "asked": [
@@ -5246,7 +5246,7 @@
    "bytes": 133820,
    "glb": "ca7773ff252444408cc0c3a707c9d6067d80840db4ff793a2e41dfeb1cc002c2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/security-camera-02.webp",
+   "cover": "covers/prop-security-camera-02.webp",
    "builder": "camera",
    "mat": "metal",
    "asked": [
@@ -5275,7 +5275,7 @@
    "bytes": 100280,
    "glb": "0af41589f71c4b651a4e94590153805d4a7afa96af880c2a6edab4eea08a5fd6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/security-light.webp",
+   "cover": "covers/prop-security-light.webp",
    "builder": "streetLamp",
    "mat": "metal and glass",
    "asked": [
@@ -5303,7 +5303,7 @@
    "bytes": 185520,
    "glb": "dc87ab467cb781ecc40be5d49a03057f4110e6295cc5e90d7149dfb97eab327c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/seeding-tray-01.webp",
+   "cover": "covers/prop-seeding-tray-01.webp",
    "builder": "planter",
    "mat": "plastic",
    "asked": [
@@ -5332,7 +5332,7 @@
    "bytes": 124572,
    "glb": "b1bc283dafb4daf920a18d830734229e3847ac8f62e696e5b845e88a361cd505",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/service-pistol.webp",
+   "cover": "covers/prop-service-pistol.webp",
    "builder": "weapon",
    "mat": "metal and wood",
    "asked": [
@@ -5360,7 +5360,7 @@
    "bytes": 204600,
    "glb": "f47cf5e0cde116f077363bc90a6d0beaf872208f677cbb7b7db930d850485fac",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shelf-01.webp",
+   "cover": "covers/prop-shelf-01.webp",
    "builder": "shelves",
    "mat": "wood",
    "asked": [
@@ -5389,7 +5389,7 @@
    "bytes": 212372,
    "glb": "d9a1f09205f02b0ed4d36fe34f098eaed8884a8fee92a7c7edd21fe209c97629",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ship-pinnace.webp",
+   "cover": "covers/prop-ship-pinnace.webp",
    "builder": "ship",
    "mat": "wood and fabric",
    "asked": [
@@ -5417,7 +5417,7 @@
    "bytes": 442468,
    "glb": "d1f05670f4da065ce7086c4037b0c09023f9ec6188b6fa415dbe85cff4fa5916",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shrub-01.webp",
+   "cover": "covers/prop-shrub-01.webp",
    "builder": "shrub",
    "mat": "wood",
    "asked": [
@@ -5445,7 +5445,7 @@
    "bytes": 442204,
    "glb": "0ef25a4bc760319dac414259a1f346ab7111d67af30787e75e12f81c24b6d4b2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shrub-02.webp",
+   "cover": "covers/prop-shrub-02.webp",
    "builder": "shrub",
    "mat": "wood",
    "asked": [
@@ -5473,7 +5473,7 @@
    "bytes": 442500,
    "glb": "c516f6f9be5644fd302453c7501153ae5cdfbcb5d18c02bb4e9ac1443dbeaddd",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shrub-03.webp",
+   "cover": "covers/prop-shrub-03.webp",
    "builder": "shrub",
    "mat": "wood",
    "asked": [
@@ -5501,7 +5501,7 @@
    "bytes": 442544,
    "glb": "66f994de7d44eb446b88bd26b8cf32db1496ff72efd599a0f8a7a655f6678544",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shrub-04.webp",
+   "cover": "covers/prop-shrub-04.webp",
    "builder": "shrub",
    "mat": "wood",
    "asked": [
@@ -5529,7 +5529,7 @@
    "bytes": 442612,
    "glb": "27de07089982ee7596ba9c375953e495199c6515879808d997a34e0f56dfdc45",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/shrub-sorrel-01.webp",
+   "cover": "covers/prop-shrub-sorrel-01.webp",
    "builder": "shrub",
    "mat": "plant",
    "asked": [
@@ -5557,7 +5557,7 @@
    "bytes": 136864,
    "glb": "4d9015e862bb2488a316012d5ddffbfc7f7a240b61f31e1adce53d5ac039220c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/side-table-01.webp",
+   "cover": "covers/prop-side-table-01.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -5586,7 +5586,7 @@
    "bytes": 136856,
    "glb": "94f22198a3853daac418e387afb93781b956ef1dcd1433c28c2561c94583123d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/side-table-tall-01.webp",
+   "cover": "covers/prop-side-table-tall-01.webp",
    "builder": "table",
    "mat": "wood and brass",
    "asked": [
@@ -5615,7 +5615,7 @@
    "bytes": 61764,
    "glb": "85b2f5bec026241f64033882a88c5e26fd4da85714235dc02371eb0029d5aaeb",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/signal-flashlight.webp",
+   "cover": "covers/prop-signal-flashlight.webp",
    "builder": "flashlight",
    "mat": "metal and leather",
    "asked": [
@@ -5643,7 +5643,7 @@
    "bytes": 374500,
    "glb": "718392bd2bceb029c77791050ebb8fcdc899fa42347eedb592b844a4c4d41963",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/single-root.webp",
+   "cover": "covers/prop-single-root.webp",
    "builder": "roots",
    "mat": "plant",
    "asked": [
@@ -5673,7 +5673,7 @@
    "bytes": 146500,
    "glb": "284382f79f84079125e66902690f8a7564f8a7f03c5e18c756589e14fdbc6227",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sledgehammer-01.webp",
+   "cover": "covers/prop-sledgehammer-01.webp",
    "builder": "hammer",
    "mat": "steel, plastic and rubber",
    "asked": [
@@ -5701,7 +5701,7 @@
    "bytes": 219328,
    "glb": "f79fd8d6f1a4f3eb3411a642683e46d71b57901c3fc5bb70733274e47ecfba3e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/small-lpg-tank.webp",
+   "cover": "covers/prop-small-lpg-tank.webp",
    "builder": "tank",
    "mat": "metal",
    "asked": [
@@ -5729,7 +5729,7 @@
    "bytes": 43672,
    "glb": "1f14cef1554950847169806763ffa6993db44011b3135ca4f36f90fc1f858029",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/small-oil-can-01.webp",
+   "cover": "covers/prop-small-oil-can-01.webp",
    "builder": "vessel",
    "mat": "metal",
    "asked": [
@@ -5759,7 +5759,7 @@
    "bytes": 61816,
    "glb": "c0f0219b1240a3f6023fc0ff67bb803b29e80c1d49759c742f6e539e4c526862",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/small-plastic-torch.webp",
+   "cover": "covers/prop-small-plastic-torch.webp",
    "builder": "flashlight",
    "mat": "plastic, glass and metal",
    "asked": [
@@ -5787,7 +5787,7 @@
    "bytes": 136896,
    "glb": "2dffe0f800fccb3008486d7b4b8096139075a7c7c444ea8c61fec2a588a6d3e1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/small-wooden-table-01.webp",
+   "cover": "covers/prop-small-wooden-table-01.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -5816,7 +5816,7 @@
    "bytes": 351364,
    "glb": "d49123fddb229c4ec270e65a881b0e8bbb9239bf46859f8c0e405201067e75e8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sofa-01.webp",
+   "cover": "covers/prop-sofa-01.webp",
    "builder": "sofa",
    "mat": "wood and fabric",
    "asked": [
@@ -5846,7 +5846,7 @@
    "bytes": 351380,
    "glb": "5625a17bdefb2265075f87355e0d7ed29ab2879fb3c6292783bda0a3782fe554",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sofa-02.webp",
+   "cover": "covers/prop-sofa-02.webp",
    "builder": "sofa",
    "mat": "leather, wood and fabric",
    "asked": [
@@ -5876,7 +5876,7 @@
    "bytes": 410756,
    "glb": "bd0e42e6fcee1d4e52153c3601c1dc6f6c4c8ac9618693f68f9124a266de9410",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sofa-03.webp",
+   "cover": "covers/prop-sofa-03.webp",
    "builder": "sofa",
    "mat": "leather, wood and fabric",
    "asked": [
@@ -5905,7 +5905,7 @@
    "bytes": 212576,
    "glb": "cbd8d8fdbc9fe3cd31017cb048aefdaf82c28bddc6ef196c47717acc05940a57",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/spinning-wheel-01.webp",
+   "cover": "covers/prop-spinning-wheel-01.webp",
    "builder": "craft",
    "mat": "wood and metal",
    "asked": [
@@ -5933,7 +5933,7 @@
    "bytes": 107356,
    "glb": "d10a8df8c13bd6d55d3150e7cb5fc2e03810ef9c77780a9a55949fc8c6165f4a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/spray-paint-bottles.webp",
+   "cover": "covers/prop-spray-paint-bottles.webp",
    "builder": "bottles",
    "mat": "metal",
    "asked": [
@@ -5961,7 +5961,7 @@
    "bytes": 107352,
    "glb": "1f788879a7aa43f3cf4f92e2e43c31a0ca5ff089417c0dfb83e81f84b323973e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/spray-paint-bottles-02.webp",
+   "cover": "covers/prop-spray-paint-bottles-02.webp",
    "builder": "bottles",
    "mat": "metal",
    "asked": [
@@ -5991,7 +5991,7 @@
    "bytes": 131684,
    "glb": "c0f83f9688f4485457dbe9fa41a98415352c21aec04b54c3f82b46f9af81c870",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/standing-chalkboard-01.webp",
+   "cover": "covers/prop-standing-chalkboard-01.webp",
    "builder": "board",
    "mat": "wood, stone and metal",
    "asked": [
@@ -6019,7 +6019,7 @@
    "bytes": 118356,
    "glb": "2fb94481faf989736c67695b37f9e12dcbac3ec71a8b4d1f6608c1b91ebd1c9d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/standing-picture-frame-01.webp",
+   "cover": "covers/prop-standing-picture-frame-01.webp",
    "builder": "stack",
    "mat": "wood",
    "asked": [
@@ -6047,7 +6047,7 @@
    "bytes": 118404,
    "glb": "8f41cd4ec4b6f7bb8a4d65dc82518906e229e471c843ab65b384941bfea7d827",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/standing-picture-frame-02.webp",
+   "cover": "covers/prop-standing-picture-frame-02.webp",
    "builder": "stack",
    "mat": "wood",
    "asked": [
@@ -6077,7 +6077,7 @@
    "bytes": 68652,
    "glb": "034fbd44f09e095125804aa954ea68ad944ab83e23405c53599abe860cc3c6f1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/stationery-supplies.webp",
+   "cover": "covers/prop-stationery-supplies.webp",
    "builder": "stack",
    "mat": "plastic, metal and rubber",
    "asked": [
@@ -6106,7 +6106,7 @@
    "bytes": 225924,
    "glb": "e0fd73c96b85af4db43fa90f1a18aedc28eecbf3da72cdb715e5716827b556be",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/steel-frame-shelves-01.webp",
+   "cover": "covers/prop-steel-frame-shelves-01.webp",
    "builder": "shelves",
    "mat": "steel and wood",
    "asked": [
@@ -6135,7 +6135,7 @@
    "bytes": 226012,
    "glb": "b4abe862eab56a984a710a9d0d9372d1650d0cb1c729b74eb14ec2653e731c52",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/steel-frame-shelves-02.webp",
+   "cover": "covers/prop-steel-frame-shelves-02.webp",
    "builder": "shelves",
    "mat": "steel and wood",
    "asked": [
@@ -6164,7 +6164,7 @@
    "bytes": 240664,
    "glb": "5e7a03c926e0545dc7aa007bd9dc2c2d4620258e4b70dd2467442ec41694383b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/steel-frame-shelves-03.webp",
+   "cover": "covers/prop-steel-frame-shelves-03.webp",
    "builder": "shelves",
    "mat": "steel and wood",
    "asked": [
@@ -6193,7 +6193,7 @@
    "bytes": 128652,
    "glb": "e5f4c7ce2fef82f6d90abcee54676b7b025368e41fb2838cb79458ceef3f63be",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/stick-grenade.webp",
+   "cover": "covers/prop-stick-grenade.webp",
    "builder": "weapon",
    "mat": "metal and wood",
    "asked": [
@@ -6221,7 +6221,7 @@
    "bytes": 107200,
    "glb": "4dabf96821e47ec6215ddc1e5caf5350124debbcfb6797b0da267194ee8eb41d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/stone-01.webp",
+   "cover": "covers/prop-stone-01.webp",
    "builder": "rock",
    "mat": "stone",
    "asked": [
@@ -6249,7 +6249,7 @@
    "bytes": 586064,
    "glb": "5948efff2579ba926b98a59d909a61c67699645db5df040b3daef1dbd04352a2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/stone-fire-pit.webp",
+   "cover": "covers/prop-stone-fire-pit.webp",
    "builder": "masonry",
    "mat": "stone",
    "asked": [
@@ -6277,7 +6277,7 @@
    "bytes": 727920,
    "glb": "99e0c1c343a8729258fbda9560eb2bd435aab063ca172c6df0b316626fbb57b7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/stone-walls-kit.webp",
+   "cover": "covers/prop-stone-walls-kit.webp",
    "builder": "masonry",
    "mat": "stone",
    "asked": [
@@ -6305,7 +6305,7 @@
    "bytes": 239896,
    "glb": "eccb3cecd3e45cfa9cdcaa1216bedfe656b7199d188210ffa862d2e4c03c54f4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/strawberry-chocolate-cake.webp",
+   "cover": "covers/prop-strawberry-chocolate-cake.webp",
    "builder": "food",
    "mat": "food",
    "asked": [
@@ -6334,7 +6334,7 @@
    "bytes": 100216,
    "glb": "9106083e35a73772c4ec781bb05b01dfd0252a210557841f473bbe5393a2f401",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/street-lamp-01.webp",
+   "cover": "covers/prop-street-lamp-01.webp",
    "builder": "streetLamp",
    "mat": "metal and glass",
    "asked": [
@@ -6363,7 +6363,7 @@
    "bytes": 100228,
    "glb": "9dc3a6bdd8312e9adcfe35feaa892699fb1edea6696383cf93bba55982b7605d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/street-lamp-02.webp",
+   "cover": "covers/prop-street-lamp-02.webp",
    "builder": "streetLamp",
    "mat": "metal and glass",
    "asked": [
@@ -6391,7 +6391,7 @@
    "bytes": 189904,
    "glb": "22b0d5416952b4cb2bbccc981fb930ee295a6bb2f2cff55bfdc7a2c745ba0b76",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/street-rat.webp",
+   "cover": "covers/prop-street-rat.webp",
    "builder": "creature",
    "mat": "fur",
    "asked": [
@@ -6419,7 +6419,7 @@
    "bytes": 203356,
    "glb": "94579e599018dbf441303ae470e25ac40f3e0ed081b7e13d6bf81cdf4f18783e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sungka-board.webp",
+   "cover": "covers/prop-sungka-board.webp",
    "builder": "craft",
    "mat": "wood",
    "asked": [
@@ -6448,7 +6448,7 @@
    "bytes": 203284,
    "glb": "aeb9c20c7eb318e48227d867ebb29be12748ea832b9c78fe487dfe12e3c41504",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sungka-board-02.webp",
+   "cover": "covers/prop-sungka-board-02.webp",
    "builder": "craft",
    "mat": "wood and bone",
    "asked": [
@@ -6476,7 +6476,7 @@
    "bytes": 120256,
    "glb": "f1be5f6945eef4aef1725a20c7b3525e415cf3f659ad85974c7fe421683ab723",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/sweet-potato.webp",
+   "cover": "covers/prop-sweet-potato.webp",
    "builder": "food",
    "mat": "food",
    "asked": [
@@ -6505,7 +6505,7 @@
    "bytes": 127764,
    "glb": "3e95c92c756c8cf7c50adf0d0807fa089294f828b8a0223bfa9897e945d89495",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tea-set-01.webp",
+   "cover": "covers/prop-tea-set-01.webp",
    "builder": "utensil",
    "mat": "ceramic and metal",
    "asked": [
@@ -6535,7 +6535,7 @@
    "bytes": 211184,
    "glb": "586c7e5ba0d58d3160e5feaf1973df202d3660a8e1c0107d4d7a6f497678efd7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/television-01.webp",
+   "cover": "covers/prop-television-01.webp",
    "builder": "appliance",
    "mat": "wood, metal and glass",
    "asked": [
@@ -6565,7 +6565,7 @@
    "bytes": 187160,
    "glb": "8d1041a09b99efbbbeec81b7465b49fb32e5c3925380e1baf53c7a77958cf6c4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/television-02.webp",
+   "cover": "covers/prop-television-02.webp",
    "builder": "appliance",
    "mat": "plastic, glass and metal",
    "asked": [
@@ -6593,7 +6593,7 @@
    "bytes": 321716,
    "glb": "6f86996a01f540f172534c515d16c3257fa36a8deadfa3155a2f5601005cbcfd",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/throw-pillows-01.webp",
+   "cover": "covers/prop-throw-pillows-01.webp",
    "builder": "sofa",
    "mat": "fabric",
    "asked": [
@@ -6623,7 +6623,7 @@
    "bytes": 84620,
    "glb": "b7988c548d10456be0f12f49fcca479fbbdee19493dc92f69886ee3e3fa0bfd7",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tire-pump.webp",
+   "cover": "covers/prop-tire-pump.webp",
    "builder": "pump",
    "mat": "steel, plastic and rubber",
    "asked": [
@@ -6652,7 +6652,7 @@
    "bytes": 59828,
    "glb": "03d0e4a86c9dc388e78f79069a153ac1b5deefa977dabcb25f007f104cc25fac",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tongue-groove-pliers.webp",
+   "cover": "covers/prop-tongue-groove-pliers.webp",
    "builder": "pliers",
    "mat": "steel and rubber",
    "asked": [
@@ -6681,7 +6681,7 @@
    "bytes": 132384,
    "glb": "a743af6dbcdb773add78b1ebfaba8b66f913a78612b810e08ab3f8d0e13dd257",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tool-cart.webp",
+   "cover": "covers/prop-tool-cart.webp",
    "builder": "cart",
    "mat": "steel and rubber",
    "asked": [
@@ -6709,7 +6709,7 @@
    "bytes": 35212,
    "glb": "12f0f5f4ba815b061c85fe4703edd96e8d5c948a5f2e2738efb8b52facd8433b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/trashbag.webp",
+   "cover": "covers/prop-trashbag.webp",
    "builder": "bag",
    "mat": "plastic",
    "asked": [
@@ -6738,7 +6738,7 @@
    "bytes": 231264,
    "glb": "277f2d668f05cf056c0cd49ea287364ff783000c055b4c260aee3f44505c171b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/treasure-chest.webp",
+   "cover": "covers/prop-treasure-chest.webp",
    "builder": "chest",
    "mat": "wood and metal",
    "asked": [
@@ -6766,7 +6766,7 @@
    "bytes": 228392,
    "glb": "bd2bf26c9cc3482b86280e9eff9b522f0d80c64b64a49b7d94e342f8f9c1a61e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tree-small-02.webp",
+   "cover": "covers/prop-tree-small-02.webp",
    "builder": "tree",
    "mat": "wood",
    "asked": [
@@ -6794,7 +6794,7 @@
    "bytes": 258244,
    "glb": "070ce3c4ef76977860fab6c6fa5417ea2a96462cd21c597241619ac5d693e620",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tree-stump.webp",
+   "cover": "covers/prop-tree-stump.webp",
    "builder": "stump",
    "mat": "wood",
    "asked": [
@@ -6822,7 +6822,7 @@
    "bytes": 258352,
    "glb": "13af74cad42870b9ecd6c1256c34e65b61e09ec38337c3403a558e8c4c73937a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tree-stump-01.webp",
+   "cover": "covers/prop-tree-stump-01.webp",
    "builder": "stump",
    "mat": "wood",
    "asked": [
@@ -6850,7 +6850,7 @@
    "bytes": 258360,
    "glb": "1939042c875368ee1cf26fee375c1aa46d08a2454a6afe42114aea60af71916e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/tree-stump-02.webp",
+   "cover": "covers/prop-tree-stump-02.webp",
    "builder": "stump",
    "mat": "wood",
    "asked": [
@@ -6879,7 +6879,7 @@
    "bytes": 185044,
    "glb": "05ccf397d8e588200224d0f7a7fa448d9cc369148f4cbda59ae8dc8aae4a0338",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/trowel-01.webp",
+   "cover": "covers/prop-trowel-01.webp",
    "builder": "spade",
    "mat": "steel and wood",
    "asked": [
@@ -6908,7 +6908,7 @@
    "bytes": 187416,
    "glb": "290c0063e2251f07d82a9053e80eeb72b4201843e323ee3e854eb25c81c18484",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/ukulele-01.webp",
+   "cover": "covers/prop-ukulele-01.webp",
    "builder": "craft",
    "mat": "wood and metal",
    "asked": [
@@ -6936,7 +6936,7 @@
    "bytes": 153552,
    "glb": "eff40621ddf61baa68f7274ed12ab43a53857472f3b5060c7e7a17655f6a925f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/utility-box-01.webp",
+   "cover": "covers/prop-utility-box-01.webp",
    "builder": "utilityBox",
    "mat": "metal",
    "asked": [
@@ -6964,7 +6964,7 @@
    "bytes": 221372,
    "glb": "d1b3797a44a7047ab8070acbba61432cadbddc6e49cd9ebe26476a39a0245121",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/utility-box-02.webp",
+   "cover": "covers/prop-utility-box-02.webp",
    "builder": "utilityBox",
    "mat": "metal",
    "asked": [
@@ -6995,7 +6995,7 @@
    "bytes": 186836,
    "glb": "4da06cabbe5d82d243a2c1da4048cb3ca830fc5395562dbafda73bacae0edc77",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-binocular.webp",
+   "cover": "covers/prop-vintage-binocular.webp",
    "builder": "optical",
    "mat": "metal, leather, brass and glass",
    "asked": [
@@ -7025,7 +7025,7 @@
    "bytes": 639672,
    "glb": "e9b6f229ee986cbd87f7d5f21237e9bc832b5dbcab09113bd3a0f81adae48723",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-cabinet-01.webp",
+   "cover": "covers/prop-vintage-cabinet-01.webp",
    "builder": "cabinet",
    "mat": "wood, glass and brass",
    "asked": [
@@ -7054,7 +7054,7 @@
    "bytes": 137836,
    "glb": "d679b7480a5826444f80a9c8e2c1824cdda8d5823fbdc2450f0745a49bd4a481",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-crutches-01.webp",
+   "cover": "covers/prop-vintage-crutches-01.webp",
    "builder": "crutches",
    "mat": "wood and metal",
    "asked": [
@@ -7083,7 +7083,7 @@
    "bytes": 236576,
    "glb": "c6c8c0f0ee12e836939639921a645be8698403a57940f465837f84e2e825d169",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-day-bed.webp",
+   "cover": "covers/prop-vintage-day-bed.webp",
    "builder": "bed",
    "mat": "wood and fabric",
    "asked": [
@@ -7113,7 +7113,7 @@
    "bytes": 252768,
    "glb": "a6ab5d77990f0dc2d868c5d1d6b6313aac0c99391a3af63391f6bcb1ead555d3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-electric-kettle.webp",
+   "cover": "covers/prop-vintage-electric-kettle.webp",
    "builder": "kettle",
    "mat": "metal, wood and brass",
    "asked": [
@@ -7143,7 +7143,7 @@
    "bytes": 61748,
    "glb": "67a1eb59fa57dc3d658e7aff071a1d774e73309e77f8dea25cdadab727f94a8e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-flashlight.webp",
+   "cover": "covers/prop-vintage-flashlight.webp",
    "builder": "flashlight",
    "mat": "metal, plastic and glass",
    "asked": [
@@ -7173,7 +7173,7 @@
    "bytes": 395288,
    "glb": "a363e964bd46f4edf1cbb67d59f01c13d4f72aac40f2bb2c59d1e04b185cb51d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-grandfather-clock-01.webp",
+   "cover": "covers/prop-vintage-grandfather-clock-01.webp",
    "builder": "clock",
    "mat": "wood, brass and glass",
    "asked": [
@@ -7202,7 +7202,7 @@
    "bytes": 165416,
    "glb": "1a38aa48b6ae8e7c8ca3182de2a054d87ed69f9d2890ef3a032afc4ff7e6145c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-hand-drill.webp",
+   "cover": "covers/prop-vintage-hand-drill.webp",
    "builder": "drill",
    "mat": "wood and metal",
    "asked": [
@@ -7231,7 +7231,7 @@
    "bytes": 155412,
    "glb": "ac579e80e6a4efb18175f020f8b2c2ad4338af4441e0552d888566747dd65209",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-lighter.webp",
+   "cover": "covers/prop-vintage-lighter.webp",
    "builder": "snap",
    "mat": "brass and metal",
    "asked": [
@@ -7261,7 +7261,7 @@
    "bytes": 140536,
    "glb": "5ab4a66b4c8d747c21e1d9eef4408c0856bdc97b5931d34b096df7d84dd34faf",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-microscope.webp",
+   "cover": "covers/prop-vintage-microscope.webp",
    "builder": "instrument",
    "mat": "brass, steel and glass",
    "asked": [
@@ -7292,7 +7292,7 @@
    "bytes": 138696,
    "glb": "0204e9478f3a1d88f21708ed7ebef1af1ff21a7c3c0c45294bb5126eab4ef09c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-microwave.webp",
+   "cover": "covers/prop-vintage-microwave.webp",
    "builder": "appliance",
    "mat": "steel, plastic, glass and rubber",
    "asked": [
@@ -7322,7 +7322,7 @@
    "bytes": 167196,
    "glb": "287a80a19e7756dab8b7290d7f21f701f3dacc07fc24944fbbc65f5f453d0e98",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-oil-lamp.webp",
+   "cover": "covers/prop-vintage-oil-lamp.webp",
    "builder": "lantern",
    "mat": "brass, ceramic and glass",
    "asked": [
@@ -7350,7 +7350,7 @@
    "bytes": 282432,
    "glb": "2980db7f5ab548ab298fe7a433295f42ff0ef4c7a9f6aee353ac7e0442118031",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-pocket-watch.webp",
+   "cover": "covers/prop-vintage-pocket-watch.webp",
    "builder": "clock",
    "mat": "metal",
    "asked": [
@@ -7379,7 +7379,7 @@
    "bytes": 299772,
    "glb": "4cb57e2c12f066d78a25e0ce7d21faa28ef7eb3062b31a81d4509852d9f22e5e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-radio-transceiver.webp",
+   "cover": "covers/prop-vintage-radio-transceiver.webp",
    "builder": "appliance",
    "mat": "metal and plastic",
    "asked": [
@@ -7409,7 +7409,7 @@
    "bytes": 243444,
    "glb": "9c703dda615369db80543fdc5bc286345f56d5883ceab166aa7e9ccad019db1d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-spacecraft-instrument.webp",
+   "cover": "covers/prop-vintage-spacecraft-instrument.webp",
    "builder": "appliance",
    "mat": "metal, glass and plastic",
    "asked": [
@@ -7438,7 +7438,7 @@
    "bytes": 155368,
    "glb": "73bb31bf001d2f85c39a0ee6cf519bd1b6012b68c93041d0015d372b604b41c6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-stapler.webp",
+   "cover": "covers/prop-vintage-stapler.webp",
    "builder": "snap",
    "mat": "metal and brass",
    "asked": [
@@ -7467,7 +7467,7 @@
    "bytes": 222312,
    "glb": "06ea9711a565767c29f0c6c2b6cbf97c5b7ea85d8188ab8b70cc40ca7e1a7946",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-suitcase.webp",
+   "cover": "covers/prop-vintage-suitcase.webp",
    "builder": "caseBox",
    "mat": "leather and metal",
    "asked": [
@@ -7496,7 +7496,7 @@
    "bytes": 335824,
    "glb": "b86cbc34de324d9e5f255c0eddec252aa3722363df882496affbfb8b5c35562b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-telephone-wall-clock.webp",
+   "cover": "covers/prop-vintage-telephone-wall-clock.webp",
    "builder": "clock",
    "mat": "metal and glass",
    "asked": [
@@ -7525,7 +7525,7 @@
    "bytes": 133804,
    "glb": "5ba32ca186318bcfb57a4c1f65c4d398454460e171b5b106d1b0892e66feb4b5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-video-camera.webp",
+   "cover": "covers/prop-vintage-video-camera.webp",
    "builder": "camera",
    "mat": "metal and glass",
    "asked": [
@@ -7554,7 +7554,7 @@
    "bytes": 371172,
    "glb": "9fc76e9272c4797a0b305599ad211e2679ddd2a9e8fbcc2ab28ed173dfe5cfa0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/vintage-wooden-drawer-01.webp",
+   "cover": "covers/prop-vintage-wooden-drawer-01.webp",
    "builder": "cabinet",
    "mat": "wood and brass",
    "asked": [
@@ -7583,7 +7583,7 @@
    "bytes": 335776,
    "glb": "45d4ec2219db094ea25b29a5c22762116f9f1238c22f227b9999ba4cdf2af8c4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wall-clock.webp",
+   "cover": "covers/prop-wall-clock.webp",
    "builder": "clock",
    "mat": "metal and glass",
    "asked": [
@@ -7612,7 +7612,7 @@
    "bytes": 229004,
    "glb": "55fc5cf2b7d0951a388a3188bd2bdf8ebaf6ac7ae1b9e46da93230710e3a8898",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wall-torch.webp",
+   "cover": "covers/prop-wall-torch.webp",
    "builder": "wallTorch",
    "mat": "wood and metal",
    "asked": [
@@ -7640,7 +7640,7 @@
    "bytes": 228424,
    "glb": "d8fc9e1888a9b76504ca80981d36618bbdf3477a222dcb1ab6ca41e6854ef6e3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/water-manhole-cover.webp",
+   "cover": "covers/prop-water-manhole-cover.webp",
    "builder": "cover",
    "mat": "metal",
    "asked": [
@@ -7668,7 +7668,7 @@
    "bytes": 118720,
    "glb": "4e587e5d73d4599d1eba8c07b3fb1a0c083a59ab3e681f9683f7f43f224baab0",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/watering-can-metal-01.webp",
+   "cover": "covers/prop-watering-can-metal-01.webp",
    "builder": "kettle",
    "mat": "metal",
    "asked": [
@@ -7696,7 +7696,7 @@
    "bytes": 61272,
    "glb": "eb38ac1ac1c553d5e7b929880f4a025ec93c18f81b1e4fd856296ad2758c1f60",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/weed-plant-02.webp",
+   "cover": "covers/prop-weed-plant-02.webp",
    "builder": "tuft",
    "mat": "plant",
    "asked": [
@@ -7724,7 +7724,7 @@
    "bytes": 113832,
    "glb": "19d1ece1838a25a0deaa59986dd1ba3bd54618309a1fbb29d6af2b1d53940bc4",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wetfloorsign-01.webp",
+   "cover": "covers/prop-wetfloorsign-01.webp",
    "builder": "sign",
    "mat": "plastic",
    "asked": [
@@ -7753,7 +7753,7 @@
    "bytes": 304744,
    "glb": "ca3526008633b733aeb2f3209c3db76d0d657ab4f319224cb6ae25bb71a2e0c2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wheelchair-01.webp",
+   "cover": "covers/prop-wheelchair-01.webp",
    "builder": "wheelchair",
    "mat": "metal and plastic",
    "asked": [
@@ -7781,7 +7781,7 @@
    "bytes": 481848,
    "glb": "32f0d16a85a3406d9a039b6c03691947176217d5ca8a4093d780742c4d1ca092",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wicker-basket-01.webp",
+   "cover": "covers/prop-wicker-basket-01.webp",
    "builder": "basket",
    "mat": "wood",
    "asked": [
@@ -7809,7 +7809,7 @@
    "bytes": 784128,
    "glb": "19f8380db2391813c0a1b41757c40442495f5bc5fa053e35c67676e69033485a",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wicker-basket-02.webp",
+   "cover": "covers/prop-wicker-basket-02.webp",
    "builder": "basket",
    "mat": "wood",
    "asked": [
@@ -7837,7 +7837,7 @@
    "bytes": 442380,
    "glb": "75394ed69fad40140d9ce367bd27159704ff3826de17843a1ad4d3b12cfaa2e2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wild-rooibos-bush.webp",
+   "cover": "covers/prop-wild-rooibos-bush.webp",
    "builder": "shrub",
    "mat": "wood",
    "asked": [
@@ -7866,7 +7866,7 @@
    "bytes": 267928,
    "glb": "200cd1ea2669af3a9266fd6c46be4d99df04d3b123a8aa7e5315e686b76143c1",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wine-barrel-01.webp",
+   "cover": "covers/prop-wine-barrel-01.webp",
    "builder": "vessel",
    "mat": "wood and metal",
    "asked": [
@@ -7895,7 +7895,7 @@
    "bytes": 222424,
    "glb": "5ce658a614086873dfa5430b4647677631a384b7e1a05b2a833cbde583636c67",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wine-bottles-01.webp",
+   "cover": "covers/prop-wine-bottles-01.webp",
    "builder": "bottles",
    "mat": "glass and wax",
    "asked": [
@@ -7923,7 +7923,7 @@
    "bytes": 78448,
    "glb": "75b1da06bde00c245c3410b78cc1561cc344f8ee86825098147875dcb0bc1edc",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wolf-skull.webp",
+   "cover": "covers/prop-wolf-skull.webp",
    "builder": "bone",
    "mat": "bone",
    "asked": [
@@ -7952,7 +7952,7 @@
    "bytes": 132964,
    "glb": "02cc95191e494ae3a0a2cd4c070a2e4f1d7075b51fc53c4e8f963d1682e1e423",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-axe.webp",
+   "cover": "covers/prop-wooden-axe.webp",
    "builder": "axe",
    "mat": "wood and metal",
    "asked": [
@@ -7981,7 +7981,7 @@
    "bytes": 132944,
    "glb": "9bb10110e58315590eb3239f7907f710dbecd52d76894650ce4245064f336b11",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-axe-02.webp",
+   "cover": "covers/prop-wooden-axe-02.webp",
    "builder": "axe",
    "mat": "wood and metal",
    "asked": [
@@ -8010,7 +8010,7 @@
    "bytes": 132964,
    "glb": "e456fbf3ed3f98178973043a583b66abac38810fbc6907ea7ca116931aad52f5",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-axe-03.webp",
+   "cover": "covers/prop-wooden-axe-03.webp",
    "builder": "axe",
    "mat": "wood and metal",
    "asked": [
@@ -8039,7 +8039,7 @@
    "bytes": 1239560,
    "glb": "95f152090411ffd64e653c34101715b06a832a66937afab5b1373ee39f953042",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-barrels-01.webp",
+   "cover": "covers/prop-wooden-barrels-01.webp",
    "builder": "bottles",
    "mat": "wood and metal",
    "asked": [
@@ -8068,7 +8068,7 @@
    "bytes": 205176,
    "glb": "cbbbf646045f665fa00d34f22f0c255bb484062ee1af42964d069ca015e0665c",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bookshelf-worn.webp",
+   "cover": "covers/prop-wooden-bookshelf-worn.webp",
    "builder": "shelves",
    "mat": "wood and metal",
    "asked": [
@@ -8096,7 +8096,7 @@
    "bytes": 116236,
    "glb": "c6f8b8c6dd184a9cea6b28a21bd3f2debe80fbee62a4f2838733cfc4d1d46477",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bowl-01.webp",
+   "cover": "covers/prop-wooden-bowl-01.webp",
    "builder": "vessel",
    "mat": "wood",
    "asked": [
@@ -8124,7 +8124,7 @@
    "bytes": 116244,
    "glb": "50c3b1cd92a5e0ec1beefb2c5f616b99173ec55cfc2ec3b92903e7dee03ba1a6",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bowl-02.webp",
+   "cover": "covers/prop-wooden-bowl-02.webp",
    "builder": "vessel",
    "mat": "wood",
    "asked": [
@@ -8153,7 +8153,7 @@
    "bytes": 247336,
    "glb": "9c3882e3e69d47eb489a6755ac397de816a70b210c2b7cb72060516a408e47ee",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-broom.webp",
+   "cover": "covers/prop-wooden-broom.webp",
    "builder": "broom",
    "mat": "wood and metal",
    "asked": [
@@ -8182,7 +8182,7 @@
    "bytes": 281192,
    "glb": "e2afadc9d3589dc70cbea7e9ff7cf502de913e8302d67f37472651e7d11a60ec",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bucket.webp",
+   "cover": "covers/prop-wooden-bucket.webp",
    "builder": "vessel",
    "mat": "wood and metal",
    "asked": [
@@ -8211,7 +8211,7 @@
    "bytes": 281196,
    "glb": "04c751957eac049443271482c2987c7cf716ea9a0723f97465a49e7796910903",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bucket-01.webp",
+   "cover": "covers/prop-wooden-bucket-01.webp",
    "builder": "vessel",
    "mat": "wood and metal",
    "asked": [
@@ -8240,7 +8240,7 @@
    "bytes": 281180,
    "glb": "03f9bda00f6cd752489dfec455ed6e25f073389d58f6455f980701bf7af71863",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-bucket-02.webp",
+   "cover": "covers/prop-wooden-bucket-02.webp",
    "builder": "vessel",
    "mat": "wood and metal",
    "asked": [
@@ -8269,7 +8269,7 @@
    "bytes": 138532,
    "glb": "1550a1da3fab8d9c0b8a340578f4b30c67ffd837661b6c75a8274e5c9063e56e",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-candlestick.webp",
+   "cover": "covers/prop-wooden-candlestick.webp",
    "builder": "candlestick",
    "mat": "wood and wax",
    "asked": [
@@ -8298,7 +8298,7 @@
    "bytes": 382104,
    "glb": "c7f28a14a3f65a112b23c0f59801a441941691d62efcdd19cf8e03fae795be8f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-crate-01.webp",
+   "cover": "covers/prop-wooden-crate-01.webp",
    "builder": "crateWood",
    "mat": "wood and metal",
    "asked": [
@@ -8328,7 +8328,7 @@
    "bytes": 426832,
    "glb": "d8c001ad3c35c5faf9beab0066c7c16bc4e7c2acd90b60215988ce14d231ad83",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-crate-02.webp",
+   "cover": "covers/prop-wooden-crate-02.webp",
    "builder": "crateWood",
    "mat": "wood, brass and metal",
    "asked": [
@@ -8356,7 +8356,7 @@
    "bytes": 127740,
    "glb": "51fb1d8608bd3decbfc275581733f31c38176662f406a67b222e6431935cc826",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-cutting-board.webp",
+   "cover": "covers/prop-wooden-cutting-board.webp",
    "builder": "utensil",
    "mat": "wood",
    "asked": [
@@ -8384,7 +8384,7 @@
    "bytes": 193944,
    "glb": "171bc35d07206df2a619cd8309da34a440f17612342ea585198d0c154c072a65",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-display-shelves-01.webp",
+   "cover": "covers/prop-wooden-display-shelves-01.webp",
    "builder": "shelves",
    "mat": "wood",
    "asked": [
@@ -8413,7 +8413,7 @@
    "bytes": 146512,
    "glb": "3a107c0f380445091dadff1f4cf7b0d190c5c6711f12db1a15bf0941a11a8e2d",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-hammer-01.webp",
+   "cover": "covers/prop-wooden-hammer-01.webp",
    "builder": "hammer",
    "mat": "wood and metal",
    "asked": [
@@ -8442,7 +8442,7 @@
    "bytes": 205048,
    "glb": "e72557f3ff2c5d478f008137da81a2e78841f57b17f17481f438e70afd4e961f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-handle-saber.webp",
+   "cover": "covers/prop-wooden-handle-saber.webp",
    "builder": "blade",
    "mat": "wood and metal",
    "asked": [
@@ -8471,7 +8471,7 @@
    "bytes": 124524,
    "glb": "1c7429392f22b363a05633736016aeda4e65a867916eafb7f40ea35f297036b8",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-ladder.webp",
+   "cover": "covers/prop-wooden-ladder.webp",
    "builder": "ladder",
    "mat": "wood and metal",
    "asked": [
@@ -8500,7 +8500,7 @@
    "bytes": 132692,
    "glb": "1965cc4aed79bacca2578b518517b5f0e8f09826676cbb8b59ff28bf92c98ff2",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-ladder-02.webp",
+   "cover": "covers/prop-wooden-ladder-02.webp",
    "builder": "ladder",
    "mat": "wood and steel",
    "asked": [
@@ -8531,7 +8531,7 @@
    "bytes": 167184,
    "glb": "ecdb3263edf4f23021e9d4a2bf335d84ad26d90a4637010f6881342c591a441f",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-lantern-01.webp",
+   "cover": "covers/prop-wooden-lantern-01.webp",
    "builder": "lantern",
    "mat": "wood, glass, metal and wax",
    "asked": [
@@ -8560,7 +8560,7 @@
    "bytes": 426748,
    "glb": "9acb100105a634eb3456e2561ccab5192edf7dfeae54ef4648309d0e77b7b815",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-military-crate.webp",
+   "cover": "covers/prop-wooden-military-crate.webp",
    "builder": "crateWood",
    "mat": "wood and metal",
    "asked": [
@@ -8589,7 +8589,7 @@
    "bytes": 136812,
    "glb": "af785380f7d7413a7ecc764fc44d81c895a07c2dd24e24a6c86f551834c65065",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-picnic-table.webp",
+   "cover": "covers/prop-wooden-picnic-table.webp",
    "builder": "table",
    "mat": "wood and metal",
    "asked": [
@@ -8617,7 +8617,7 @@
    "bytes": 128952,
    "glb": "e01600af6a1dbe454559832a4935213f9c45d3aef2b6d10c7de1a986a1ca3821",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-spoon.webp",
+   "cover": "covers/prop-wooden-spoon.webp",
    "builder": "utensil",
    "mat": "wood",
    "asked": [
@@ -8645,7 +8645,7 @@
    "bytes": 173808,
    "glb": "1752f708b69a3e3b3e4c9d9839db2a63a66657e789e642925425b8aa2c201225",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-stool-01.webp",
+   "cover": "covers/prop-wooden-stool-01.webp",
    "builder": "stool",
    "mat": "wood",
    "asked": [
@@ -8673,7 +8673,7 @@
    "bytes": 123724,
    "glb": "5f7f0d00a709912cce8226044f4b9c33f482aaaeb77a38b8dfe0f1f6ba44790b",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-stool-02.webp",
+   "cover": "covers/prop-wooden-stool-02.webp",
    "builder": "stool",
    "mat": "wood",
    "asked": [
@@ -8701,7 +8701,7 @@
    "bytes": 136860,
    "glb": "cf7609156a6088bee7ee91f73a752484b02266c8614989bce4c44c2e2a5af332",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/wooden-table-02.webp",
+   "cover": "covers/prop-wooden-table-02.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -8729,7 +8729,7 @@
    "bytes": 181876,
    "glb": "eada63f4c87607696c01232cb731e8427aaf8c928006c475c30e7d117860ef75",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/woodenchair-01.webp",
+   "cover": "covers/prop-woodenchair-01.webp",
    "builder": "chair",
    "mat": "wood",
    "asked": [
@@ -8757,7 +8757,7 @@
    "bytes": 136856,
    "glb": "acdd6055a17e84019ead44acbf906853dfdf443de0de81412d45648277d551a3",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/woodentable-01.webp",
+   "cover": "covers/prop-woodentable-01.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -8785,7 +8785,7 @@
    "bytes": 136968,
    "glb": "dd6ff90d80a4b64747ba25b2d8a50f694ade84cc846af5cecd435897bfcc1fae",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/woodentable-02.webp",
+   "cover": "covers/prop-woodentable-02.webp",
    "builder": "table",
    "mat": "wood",
    "asked": [
@@ -8814,7 +8814,7 @@
    "bytes": 136932,
    "glb": "f53900a82f875644bf9df174ba5d090b184d5f7ea66e05c1bf7639232fb8c0aa",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/woodentable-03.webp",
+   "cover": "covers/prop-woodentable-03.webp",
    "builder": "table",
    "mat": "wood and metal",
    "asked": [
@@ -8842,7 +8842,7 @@
    "bytes": 226096,
    "glb": "f3f012b59ac05824f79d49802eb40e28141eb540209dc85f0b345e9dd86c2038",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/worn-metal-rack.webp",
+   "cover": "covers/prop-worn-metal-rack.webp",
    "builder": "shelves",
    "mat": "metal",
    "asked": [
@@ -8870,7 +8870,7 @@
    "bytes": 123308,
    "glb": "dba37d5603ed79a74e6611ed1db2465b1675b03b6f964d76080d4604b1f29c07",
    "licence": "CC0 1.0 style, our own",
-   "cover": "covers/yellow-onion.webp",
+   "cover": "covers/prop-yellow-onion.webp",
    "builder": "food",
    "mat": "food",
    "asked": [

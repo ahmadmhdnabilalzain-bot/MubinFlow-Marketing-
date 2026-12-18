@@ -76,7 +76,7 @@ async function renderStills(items, loops = false) {
         fs.writeFileSync(held(it.id, `${n}.jpg`), await shoot(v.page, az, 768));
       }
       await toWebp(held(it.id, 'front.jpg'),
-        path.join(MARKETING_PROPS_DIR, 'covers', `${it.id}.webp`));
+        path.join(MARKETING_PROPS_DIR, 'covers', `prop-${it.id}.webp`));
       if (loops) {
         await encodeLoop(held(it.id, 'loop.mp4'), 12, 48, (az) =>
           shoot(v.page, az, 480));

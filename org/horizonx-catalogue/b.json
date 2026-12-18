@@ -67,7 +67,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/lubricant-spray.webp",
+   "lab/w-gap-props/covers/prop-lubricant-spray.webp",
    "lab/w-gap-props/items/lubricant-spray/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/lubricant-spray--r1.json"
@@ -1566,7 +1566,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/machete.webp",
+   "lab/w-gap-props/covers/prop-machete.webp",
    "lab/w-gap-props/items/machete/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/machete--r1.json"
@@ -2040,7 +2040,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/magnifying-glass-01.webp",
+   "lab/w-gap-props/covers/prop-magnifying-glass-01.webp",
    "lab/w-gap-props/items/magnifying-glass-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/magnifying-glass-01--r1.json"
@@ -2299,7 +2299,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mantel-clock-01.webp",
+   "lab/w-gap-props/covers/prop-mantel-clock-01.webp",
    "lab/w-gap-props/items/mantel-clock-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -2457,7 +2457,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/marble-bust-01.webp",
+   "lab/w-gap-props/covers/prop-marble-bust-01.webp",
    "lab/w-gap-props/items/marble-bust-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/marble-bust-01--r1.json"
@@ -2897,7 +2897,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/measuring-tape-01.webp",
+   "lab/w-gap-props/covers/prop-measuring-tape-01.webp",
    "lab/w-gap-props/items/measuring-tape-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/measuring-tape-01--r1.json"
@@ -2980,7 +2980,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/medical-box.webp",
+   "lab/w-gap-props/covers/prop-medical-box.webp",
    "lab/w-gap-props/items/medical-box/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/measuring-tape-01--r1.json"
@@ -3067,7 +3067,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/medical-tape.webp",
+   "lab/w-gap-props/covers/prop-medical-tape.webp",
    "lab/w-gap-props/items/medical-tape/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/medical-tape--r1.json"
@@ -3228,7 +3228,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/medieval-dagger.webp",
+   "lab/w-gap-props/covers/prop-medieval-dagger.webp",
    "lab/w-gap-props/items/medieval-dagger/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/machete--r1.json"
@@ -3381,7 +3381,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/megaphone-01.webp",
+   "lab/w-gap-props/covers/prop-megaphone-01.webp",
    "lab/w-gap-props/items/megaphone-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/megaphone-01--r1.json"
@@ -3854,7 +3854,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-detector.webp",
+   "lab/w-gap-props/covers/prop-metal-detector.webp",
    "lab/w-gap-props/items/metal-detector/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-detector--r1.json"
@@ -3937,7 +3937,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-jerrycan.webp",
+   "lab/w-gap-props/covers/prop-metal-jerrycan.webp",
    "lab/w-gap-props/items/metal-jerrycan/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jerrycan--r1.json"
@@ -4020,7 +4020,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-jerrycan-green.webp",
+   "lab/w-gap-props/covers/prop-metal-jerrycan-green.webp",
    "lab/w-gap-props/items/metal-jerrycan-green/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jerrycan--r1.json"
@@ -4103,7 +4103,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-jug.webp",
+   "lab/w-gap-props/covers/prop-metal-jug.webp",
    "lab/w-gap-props/items/metal-jug/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -4186,7 +4186,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-office-desk.webp",
+   "lab/w-gap-props/covers/prop-metal-office-desk.webp",
    "lab/w-gap-props/items/metal-office-desk/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -4270,7 +4270,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-stool-01.webp",
+   "lab/w-gap-props/covers/prop-metal-stool-01.webp",
    "lab/w-gap-props/items/metal-stool-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -4352,7 +4352,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-stool-02.webp",
+   "lab/w-gap-props/covers/prop-metal-stool-02.webp",
    "lab/w-gap-props/items/metal-stool-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -4434,7 +4434,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-stool-03.webp",
+   "lab/w-gap-props/covers/prop-metal-stool-03.webp",
    "lab/w-gap-props/items/metal-stool-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -4516,7 +4516,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-tool-chest.webp",
+   "lab/w-gap-props/covers/prop-metal-tool-chest.webp",
    "lab/w-gap-props/items/metal-tool-chest/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/measuring-tape-01--r1.json"
@@ -4599,7 +4599,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-toolbox.webp",
+   "lab/w-gap-props/covers/prop-metal-toolbox.webp",
    "lab/w-gap-props/items/metal-toolbox/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/measuring-tape-01--r1.json"
@@ -4682,7 +4682,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/metal-trash-can.webp",
+   "lab/w-gap-props/covers/prop-metal-trash-can.webp",
    "lab/w-gap-props/items/metal-trash-can/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-trash-can--r1.json"
@@ -4922,7 +4922,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mid-century-lounge-chair.webp",
+   "lab/w-gap-props/covers/prop-mid-century-lounge-chair.webp",
    "lab/w-gap-props/items/mid-century-lounge-chair/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -5463,7 +5463,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modern-arm-chair-01.webp",
+   "lab/w-gap-props/covers/prop-modern-arm-chair-01.webp",
    "lab/w-gap-props/items/modern-arm-chair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -5545,7 +5545,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modern-ceiling-lamp-01.webp",
+   "lab/w-gap-props/covers/prop-modern-ceiling-lamp-01.webp",
    "lab/w-gap-props/items/modern-ceiling-lamp-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-ceiling-lamp-01--r1.json"
@@ -5628,7 +5628,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modern-coffee-table-01.webp",
+   "lab/w-gap-props/covers/prop-modern-coffee-table-01.webp",
    "lab/w-gap-props/items/modern-coffee-table-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -5712,7 +5712,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modern-coffee-table-02.webp",
+   "lab/w-gap-props/covers/prop-modern-coffee-table-02.webp",
    "lab/w-gap-props/items/modern-coffee-table-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -5796,7 +5796,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modern-wooden-cabinet.webp",
+   "lab/w-gap-props/covers/prop-modern-wooden-cabinet.webp",
    "lab/w-gap-props/items/modern-wooden-cabinet/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -5950,7 +5950,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modified-thermos.webp",
+   "lab/w-gap-props/covers/prop-modified-thermos.webp",
    "lab/w-gap-props/items/modified-thermos/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -6033,7 +6033,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-airduct-circular-01.webp",
+   "lab/w-gap-props/covers/prop-modular-airduct-circular-01.webp",
    "lab/w-gap-props/items/modular-airduct-circular-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-airduct-circular-01--r1.json"
@@ -6115,7 +6115,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-airduct-rectangular-01.webp",
+   "lab/w-gap-props/covers/prop-modular-airduct-rectangular-01.webp",
    "lab/w-gap-props/items/modular-airduct-rectangular-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-airduct-circular-01--r1.json"
@@ -6197,7 +6197,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-chainlink-fence.webp",
+   "lab/w-gap-props/covers/prop-modular-chainlink-fence.webp",
    "lab/w-gap-props/items/modular-chainlink-fence/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-chainlink-fence--r1.json"
@@ -6282,7 +6282,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-cliff-wall.webp",
+   "lab/w-gap-props/covers/prop-modular-cliff-wall.webp",
    "lab/w-gap-props/items/modular-cliff-wall/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-cliff-wall--r1.json"
@@ -6366,7 +6366,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-electric-cables.webp",
+   "lab/w-gap-props/covers/prop-modular-electric-cables.webp",
    "lab/w-gap-props/items/modular-electric-cables/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-electric-cables--r1.json"
@@ -6448,7 +6448,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-electricity-poles.webp",
+   "lab/w-gap-props/covers/prop-modular-electricity-poles.webp",
    "lab/w-gap-props/items/modular-electricity-poles/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-electricity-poles--r1.json"
@@ -6530,7 +6530,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-factory-facade.webp",
+   "lab/w-gap-props/covers/prop-modular-factory-facade.webp",
    "lab/w-gap-props/items/modular-factory-facade/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-factory-facade--r1.json"
@@ -6612,7 +6612,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-fire-escape.webp",
+   "lab/w-gap-props/covers/prop-modular-fire-escape.webp",
    "lab/w-gap-props/items/modular-fire-escape/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-fire-escape--r2.json"
@@ -6696,7 +6696,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-fort-01.webp",
+   "lab/w-gap-props/covers/prop-modular-fort-01.webp",
    "lab/w-gap-props/items/modular-fort-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-fort-01--r1.json"
@@ -6779,7 +6779,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-industrial-pipes-01.webp",
+   "lab/w-gap-props/covers/prop-modular-industrial-pipes-01.webp",
    "lab/w-gap-props/items/modular-industrial-pipes-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-industrial-pipes-01--r1.json"
@@ -6862,7 +6862,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-metal-gutter.webp",
+   "lab/w-gap-props/covers/prop-modular-metal-gutter.webp",
    "lab/w-gap-props/items/modular-metal-gutter/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-industrial-pipes-01--r1.json"
@@ -6945,7 +6945,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-pipes.webp",
+   "lab/w-gap-props/covers/prop-modular-pipes.webp",
    "lab/w-gap-props/items/modular-pipes/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-industrial-pipes-01--r1.json"
@@ -7028,7 +7028,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-pipes-plastic-01.webp",
+   "lab/w-gap-props/covers/prop-modular-pipes-plastic-01.webp",
    "lab/w-gap-props/items/modular-pipes-plastic-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-industrial-pipes-01--r1.json"
@@ -7111,7 +7111,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-street-seating.webp",
+   "lab/w-gap-props/covers/prop-modular-street-seating.webp",
    "lab/w-gap-props/items/modular-street-seating/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-street-seating--r1.json"
@@ -7193,7 +7193,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-urban-apartments-facade.webp",
+   "lab/w-gap-props/covers/prop-modular-urban-apartments-facade.webp",
    "lab/w-gap-props/items/modular-urban-apartments-facade/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-factory-facade--r1.json"
@@ -7276,7 +7276,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/modular-wooden-pier.webp",
+   "lab/w-gap-props/covers/prop-modular-wooden-pier.webp",
    "lab/w-gap-props/items/modular-wooden-pier/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-wooden-pier--r1.json"
@@ -7894,7 +7894,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-01.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-01.webp",
    "lab/w-gap-props/items/moon-rock-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -7978,7 +7978,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-02.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-02.webp",
    "lab/w-gap-props/items/moon-rock-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8062,7 +8062,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-03.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-03.webp",
    "lab/w-gap-props/items/moon-rock-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8146,7 +8146,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-04.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-04.webp",
    "lab/w-gap-props/items/moon-rock-04/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8230,7 +8230,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-05.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-05.webp",
    "lab/w-gap-props/items/moon-rock-05/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8314,7 +8314,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-06.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-06.webp",
    "lab/w-gap-props/items/moon-rock-06/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8398,7 +8398,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moon-rock-07.webp",
+   "lab/w-gap-props/covers/prop-moon-rock-07.webp",
    "lab/w-gap-props/items/moon-rock-07/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -8633,7 +8633,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mosasaurus.webp",
+   "lab/w-gap-props/covers/prop-mosasaurus.webp",
    "lab/w-gap-props/items/mosasaurus/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mosasaurus--r1.json"
@@ -8787,7 +8787,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/moss-01.webp",
+   "lab/w-gap-props/covers/prop-moss-01.webp",
    "lab/w-gap-props/items/moss-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moss-01--r1.json"
@@ -9145,7 +9145,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mountainside.webp",
+   "lab/w-gap-props/covers/prop-mountainside.webp",
    "lab/w-gap-props/items/mountainside/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mountainside--r1.json"
@@ -9229,7 +9229,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mounted-fluorescent-lights.webp",
+   "lab/w-gap-props/covers/prop-mounted-fluorescent-lights.webp",
    "lab/w-gap-props/items/mounted-fluorescent-lights/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mounted-fluorescent-lights--r1.json"
@@ -9312,7 +9312,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/mousetrap.webp",
+   "lab/w-gap-props/covers/prop-mousetrap.webp",
    "lab/w-gap-props/items/mousetrap/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mousetrap--r1.json"
@@ -9558,7 +9558,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/multi-cleaner-5-litre.webp",
+   "lab/w-gap-props/covers/prop-multi-cleaner-5-litre.webp",
    "lab/w-gap-props/items/multi-cleaner-5-litre/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -9641,7 +9641,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/multi-cleaner-bottle.webp",
+   "lab/w-gap-props/covers/prop-multi-cleaner-bottle.webp",
    "lab/w-gap-props/items/multi-cleaner-bottle/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -9810,7 +9810,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulder-02.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulder-02.webp",
    "lab/w-gap-props/items/namaqualand-boulder-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -9893,7 +9893,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulder-03.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulder-03.webp",
    "lab/w-gap-props/items/namaqualand-boulder-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -9977,7 +9977,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulder-04.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulder-04.webp",
    "lab/w-gap-props/items/namaqualand-boulder-04/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -10060,7 +10060,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulder-05.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulder-05.webp",
    "lab/w-gap-props/items/namaqualand-boulder-05/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -10144,7 +10144,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulder-06.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulder-06.webp",
    "lab/w-gap-props/items/namaqualand-boulder-06/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -10227,7 +10227,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-boulders-01.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-boulders-01.webp",
    "lab/w-gap-props/items/namaqualand-boulders-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -10310,7 +10310,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-cliff-01.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-cliff-01.webp",
    "lab/w-gap-props/items/namaqualand-cliff-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-cliff-wall--r1.json"
@@ -10393,7 +10393,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-cliff-02.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-cliff-02.webp",
    "lab/w-gap-props/items/namaqualand-cliff-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-cliff-wall--r1.json"
@@ -10476,7 +10476,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-rocks-01.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-rocks-01.webp",
    "lab/w-gap-props/items/namaqualand-rocks-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -10560,7 +10560,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/namaqualand-stones-01.webp",
+   "lab/w-gap-props/covers/prop-namaqualand-stones-01.webp",
    "lab/w-gap-props/items/namaqualand-stones-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -11174,7 +11174,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/nettle-plant.webp",
+   "lab/w-gap-props/covers/prop-nettle-plant.webp",
    "lab/w-gap-props/items/nettle-plant/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moss-01--r1.json"
@@ -13445,7 +13445,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/oak-barrel.webp",
+   "lab/w-gap-props/covers/prop-oak-barrel.webp",
    "lab/w-gap-props/items/oak-barrel/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -13735,7 +13735,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ocean-buoy.webp",
+   "lab/w-gap-props/covers/prop-ocean-buoy.webp",
    "lab/w-gap-props/items/ocean-buoy/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ocean-buoy--r1.json"
@@ -13889,7 +13889,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/office-notepads.webp",
+   "lab/w-gap-props/covers/prop-office-notepads.webp",
    "lab/w-gap-props/items/office-notepads/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/office-notepads--r1.json"
@@ -13971,7 +13971,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/oil-tin.webp",
+   "lab/w-gap-props/covers/prop-oil-tin.webp",
    "lab/w-gap-props/items/oil-tin/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -14054,7 +14054,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-bed-frame.webp",
+   "lab/w-gap-props/covers/prop-old-bed-frame.webp",
    "lab/w-gap-props/items/old-bed-frame/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-bed-frame--r1.json"
@@ -14136,7 +14136,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-drill-press.webp",
+   "lab/w-gap-props/covers/prop-old-drill-press.webp",
    "lab/w-gap-props/items/old-drill-press/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-drill-press--r1.json"
@@ -14219,7 +14219,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-gas-mask.webp",
+   "lab/w-gap-props/covers/prop-old-gas-mask.webp",
    "lab/w-gap-props/items/old-gas-mask/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-gas-mask--r1.json"
@@ -14303,7 +14303,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-military-compressor.webp",
+   "lab/w-gap-props/covers/prop-old-military-compressor.webp",
    "lab/w-gap-props/items/old-military-compressor/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-drill-press--r1.json"
@@ -14387,7 +14387,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-military-crate.webp",
+   "lab/w-gap-props/covers/prop-old-military-crate.webp",
    "lab/w-gap-props/items/old-military-crate/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-military-crate--r1.json"
@@ -14470,7 +14470,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/old-tyre.webp",
+   "lab/w-gap-props/covers/prop-old-tyre.webp",
    "lab/w-gap-props/items/old-tyre/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-tyre--r1.json"
@@ -15954,7 +15954,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ornate-medieval-dagger.webp",
+   "lab/w-gap-props/covers/prop-ornate-medieval-dagger.webp",
    "lab/w-gap-props/items/ornate-medieval-dagger/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/machete--r1.json"
@@ -16037,7 +16037,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ornate-medieval-mace.webp",
+   "lab/w-gap-props/covers/prop-ornate-medieval-mace.webp",
    "lab/w-gap-props/items/ornate-medieval-mace/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-medieval-mace--r1.json"
@@ -16119,7 +16119,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ornate-mirror-01.webp",
+   "lab/w-gap-props/covers/prop-ornate-mirror-01.webp",
    "lab/w-gap-props/items/ornate-mirror-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-mirror-01--r1.json"
@@ -16202,7 +16202,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ornate-war-hammer.webp",
+   "lab/w-gap-props/covers/prop-ornate-war-hammer.webp",
    "lab/w-gap-props/items/ornate-war-hammer/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-medieval-mace--r1.json"
@@ -16720,7 +16720,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/othonna-cerarioides.webp",
+   "lab/w-gap-props/covers/prop-othonna-cerarioides.webp",
    "lab/w-gap-props/items/othonna-cerarioides/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/othonna-cerarioides--r1.json"
@@ -16803,7 +16803,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ottoman-01.webp",
+   "lab/w-gap-props/covers/prop-ottoman-01.webp",
    "lab/w-gap-props/items/ottoman-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ottoman-01--r1.json"
@@ -16886,7 +16886,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/outdoor-table-chair-set-01.webp",
+   "lab/w-gap-props/covers/prop-outdoor-table-chair-set-01.webp",
    "lab/w-gap-props/items/outdoor-table-chair-set-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -17043,7 +17043,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/overhead-crane.webp",
+   "lab/w-gap-props/covers/prop-overhead-crane.webp",
    "lab/w-gap-props/items/overhead-crane/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/overhead-crane--r1.json"
@@ -17133,7 +17133,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/oxygen-tank.webp",
+   "lab/w-gap-props/covers/prop-oxygen-tank.webp",
    "lab/w-gap-props/items/oxygen-tank/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/oxygen-tank--r1.json"
@@ -17217,7 +17217,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pachira-aquatica-01.webp",
+   "lab/w-gap-props/covers/prop-pachira-aquatica-01.webp",
    "lab/w-gap-props/items/pachira-aquatica-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pachira-aquatica-01--r1.json"
@@ -17379,7 +17379,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-bench.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-bench.webp",
    "lab/w-gap-props/items/painted-wooden-bench/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-street-seating--r1.json"
@@ -17461,7 +17461,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-cabinet.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-cabinet.webp",
    "lab/w-gap-props/items/painted-wooden-cabinet/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -17544,7 +17544,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-cabinet-02.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-cabinet-02.webp",
    "lab/w-gap-props/items/painted-wooden-cabinet-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -17627,7 +17627,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-chair-01.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-chair-01.webp",
    "lab/w-gap-props/items/painted-wooden-chair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -17709,7 +17709,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-chair-02.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-chair-02.webp",
    "lab/w-gap-props/items/painted-wooden-chair-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -17791,7 +17791,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-nightstand.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-nightstand.webp",
    "lab/w-gap-props/items/painted-wooden-nightstand/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -17874,7 +17874,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-shelves.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-shelves.webp",
    "lab/w-gap-props/items/painted-wooden-shelves/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -17955,7 +17955,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-sofa.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-sofa.webp",
    "lab/w-gap-props/items/painted-wooden-sofa/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-sofa--r1.json"
@@ -18038,7 +18038,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-stool.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-stool.webp",
    "lab/w-gap-props/items/painted-wooden-stool/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -18120,7 +18120,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/painted-wooden-table.webp",
+   "lab/w-gap-props/covers/prop-painted-wooden-table.webp",
    "lab/w-gap-props/items/painted-wooden-table/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -18505,7 +18505,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pastic-torch-6v.webp",
+   "lab/w-gap-props/covers/prop-pastic-torch-6v.webp",
    "lab/w-gap-props/items/pastic-torch-6v/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pastic-torch-6v--r1.json"
@@ -19577,7 +19577,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/periwinkle-plant.webp",
+   "lab/w-gap-props/covers/prop-periwinkle-plant.webp",
    "lab/w-gap-props/items/periwinkle-plant/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moss-01--r1.json"
@@ -20503,7 +20503,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/picke-dirty-01.webp",
+   "lab/w-gap-props/covers/prop-picke-dirty-01.webp",
    "lab/w-gap-props/items/picke-dirty-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/picke-dirty-01--r1.json"
@@ -20587,7 +20587,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pine-roots.webp",
+   "lab/w-gap-props/covers/prop-pine-roots.webp",
    "lab/w-gap-props/items/pine-roots/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-roots--r1.json"
@@ -20671,7 +20671,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pine-sapling-medium.webp",
+   "lab/w-gap-props/covers/prop-pine-sapling-medium.webp",
    "lab/w-gap-props/items/pine-sapling-medium/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-sapling-medium--r1.json"
@@ -20755,7 +20755,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pine-sapling-small.webp",
+   "lab/w-gap-props/covers/prop-pine-sapling-small.webp",
    "lab/w-gap-props/items/pine-sapling-small/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-sapling-medium--r1.json"
@@ -20842,7 +20842,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pine-tree.webp",
+   "lab/w-gap-props/covers/prop-pine-tree.webp",
    "lab/w-gap-props/items/pine-tree/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-sapling-medium--r1.json"
@@ -20926,7 +20926,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pine-tree-01.webp",
+   "lab/w-gap-props/covers/prop-pine-tree-01.webp",
    "lab/w-gap-props/items/pine-tree-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-sapling-medium--r1.json"
@@ -21072,7 +21072,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pipe-wrench.webp",
+   "lab/w-gap-props/covers/prop-pipe-wrench.webp",
    "lab/w-gap-props/items/pipe-wrench/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pipe-wrench--r1.json"
@@ -21298,7 +21298,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/planter-box-01.webp",
+   "lab/w-gap-props/covers/prop-planter-box-01.webp",
    "lab/w-gap-props/items/planter-box-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/planter-box-01--r1.json"
@@ -21382,7 +21382,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/planter-box-02.webp",
+   "lab/w-gap-props/covers/prop-planter-box-02.webp",
    "lab/w-gap-props/items/planter-box-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/planter-box-01--r1.json"
@@ -21466,7 +21466,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/planter-box-03.webp",
+   "lab/w-gap-props/covers/prop-planter-box-03.webp",
    "lab/w-gap-props/items/planter-box-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/planter-box-01--r1.json"
@@ -21550,7 +21550,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/planter-pot-clay.webp",
+   "lab/w-gap-props/covers/prop-planter-pot-clay.webp",
    "lab/w-gap-props/items/planter-pot-clay/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -21633,7 +21633,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-bottle-gallon.webp",
+   "lab/w-gap-props/covers/prop-plastic-bottle-gallon.webp",
    "lab/w-gap-props/items/plastic-bottle-gallon/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -21716,7 +21716,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-broom.webp",
+   "lab/w-gap-props/covers/prop-plastic-broom.webp",
    "lab/w-gap-props/items/plastic-broom/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-broom--r2.json"
@@ -21799,7 +21799,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-container.webp",
+   "lab/w-gap-props/covers/prop-plastic-container.webp",
    "lab/w-gap-props/items/plastic-container/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-container--r1.json"
@@ -21883,7 +21883,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-crate-01.webp",
+   "lab/w-gap-props/covers/prop-plastic-crate-01.webp",
    "lab/w-gap-props/items/plastic-crate-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-container--r1.json"
@@ -21967,7 +21967,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-crate-02.webp",
+   "lab/w-gap-props/covers/prop-plastic-crate-02.webp",
    "lab/w-gap-props/items/plastic-crate-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-container--r1.json"
@@ -22051,7 +22051,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-crate-03.webp",
+   "lab/w-gap-props/covers/prop-plastic-crate-03.webp",
    "lab/w-gap-props/items/plastic-crate-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-container--r1.json"
@@ -22135,7 +22135,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-jerrycan.webp",
+   "lab/w-gap-props/covers/prop-plastic-jerrycan.webp",
    "lab/w-gap-props/items/plastic-jerrycan/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jerrycan--r1.json"
@@ -22218,7 +22218,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-monobloc-chair-01.webp",
+   "lab/w-gap-props/covers/prop-plastic-monobloc-chair-01.webp",
    "lab/w-gap-props/items/plastic-monobloc-chair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -22300,7 +22300,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plastic-thermos.webp",
+   "lab/w-gap-props/covers/prop-plastic-thermos.webp",
    "lab/w-gap-props/items/plastic-thermos/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -22461,7 +22461,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pliers.webp",
+   "lab/w-gap-props/covers/prop-pliers.webp",
    "lab/w-gap-props/items/pliers/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pliers--r1.json"
@@ -22626,7 +22626,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/plunger.webp",
+   "lab/w-gap-props/covers/prop-plunger.webp",
    "lab/w-gap-props/items/plunger/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-broom--r2.json"
@@ -22709,7 +22709,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pocket-watch.webp",
+   "lab/w-gap-props/covers/prop-pocket-watch.webp",
    "lab/w-gap-props/items/pocket-watch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -22874,7 +22874,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/portable-cassette-player.webp",
+   "lab/w-gap-props/covers/prop-portable-cassette-player.webp",
    "lab/w-gap-props/items/portable-cassette-player/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -22958,7 +22958,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/portable-generator.webp",
+   "lab/w-gap-props/covers/prop-portable-generator.webp",
    "lab/w-gap-props/items/portable-generator/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-drill-press--r1.json"
@@ -23041,7 +23041,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/portable-searchlight.webp",
+   "lab/w-gap-props/covers/prop-portable-searchlight.webp",
    "lab/w-gap-props/items/portable-searchlight/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-searchlight--r1.json"
@@ -23126,7 +23126,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/portable-welding-cart.webp",
+   "lab/w-gap-props/covers/prop-portable-welding-cart.webp",
    "lab/w-gap-props/items/portable-welding-cart/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-drill-press--r1.json"
@@ -23209,7 +23209,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/postcard-set-01.webp",
+   "lab/w-gap-props/covers/prop-postcard-set-01.webp",
    "lab/w-gap-props/items/postcard-set-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/office-notepads--r1.json"
@@ -23291,7 +23291,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pot-enamel-01.webp",
+   "lab/w-gap-props/covers/prop-pot-enamel-01.webp",
    "lab/w-gap-props/items/pot-enamel-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -23377,7 +23377,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/potion-shelf.webp",
+   "lab/w-gap-props/covers/prop-potion-shelf.webp",
    "lab/w-gap-props/items/potion-shelf/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -23461,7 +23461,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/potted-plant-01.webp",
+   "lab/w-gap-props/covers/prop-potted-plant-01.webp",
    "lab/w-gap-props/items/potted-plant-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/potted-plant-01--r1.json"
@@ -23545,7 +23545,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/potted-plant-02.webp",
+   "lab/w-gap-props/covers/prop-potted-plant-02.webp",
    "lab/w-gap-props/items/potted-plant-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/potted-plant-01--r1.json"
@@ -23629,7 +23629,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/potted-plant-04.webp",
+   "lab/w-gap-props/covers/prop-potted-plant-04.webp",
    "lab/w-gap-props/items/potted-plant-04/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/potted-plant-01--r1.json"
@@ -23713,7 +23713,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/power-box-01.webp",
+   "lab/w-gap-props/covers/prop-power-box-01.webp",
    "lab/w-gap-props/items/power-box-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-trash-can--r1.json"
@@ -23799,7 +23799,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/power-cell.webp",
+   "lab/w-gap-props/covers/prop-power-cell.webp",
    "lab/w-gap-props/items/power-cell/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/power-cell--r1.json"
@@ -24929,7 +24929,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/projector-screen.webp",
+   "lab/w-gap-props/covers/prop-projector-screen.webp",
    "lab/w-gap-props/items/projector-screen/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/projector-screen--r1.json"
@@ -25085,7 +25085,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/propane-tank.webp",
+   "lab/w-gap-props/covers/prop-propane-tank.webp",
    "lab/w-gap-props/items/propane-tank/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/oxygen-tank--r1.json"
@@ -25169,7 +25169,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/propane-torch.webp",
+   "lab/w-gap-props/covers/prop-propane-torch.webp",
    "lab/w-gap-props/items/propane-torch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/oxygen-tank--r1.json"
@@ -25254,7 +25254,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/propane-torch-02.webp",
+   "lab/w-gap-props/covers/prop-propane-torch-02.webp",
    "lab/w-gap-props/items/propane-torch-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/oxygen-tank--r1.json"
@@ -25415,7 +25415,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/pull-chain-light-socket.webp",
+   "lab/w-gap-props/covers/prop-pull-chain-light-socket.webp",
    "lab/w-gap-props/items/pull-chain-light-socket/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pull-chain-light-socket--r1.json"
@@ -25959,7 +25959,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/quiver-tree-01.webp",
+   "lab/w-gap-props/covers/prop-quiver-tree-01.webp",
    "lab/w-gap-props/items/quiver-tree-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/othonna-cerarioides--r1.json"
@@ -26042,7 +26042,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/quiver-tree-02.webp",
+   "lab/w-gap-props/covers/prop-quiver-tree-02.webp",
    "lab/w-gap-props/items/quiver-tree-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/othonna-cerarioides--r1.json"
@@ -26204,7 +26204,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ratchet-wrench.webp",
+   "lab/w-gap-props/covers/prop-ratchet-wrench.webp",
    "lab/w-gap-props/items/ratchet-wrench/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pipe-wrench--r1.json"
@@ -26824,7 +26824,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/retro-multimeter.webp",
+   "lab/w-gap-props/covers/prop-retro-multimeter.webp",
    "lab/w-gap-props/items/retro-multimeter/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -27067,7 +27067,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rigged-human-skeleton.webp",
+   "lab/w-gap-props/covers/prop-rigged-human-skeleton.webp",
    "lab/w-gap-props/items/rigged-human-skeleton/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rigged-human-skeleton--r1.json"
@@ -27311,7 +27311,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-07.webp",
+   "lab/w-gap-props/covers/prop-rock-07.webp",
    "lab/w-gap-props/items/rock-07/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -27394,7 +27394,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-09.webp",
+   "lab/w-gap-props/covers/prop-rock-09.webp",
    "lab/w-gap-props/items/rock-09/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -27477,7 +27477,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-face-01.webp",
+   "lab/w-gap-props/covers/prop-rock-face-01.webp",
    "lab/w-gap-props/items/rock-face-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-cliff-wall--r1.json"
@@ -27560,7 +27560,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-face-02.webp",
+   "lab/w-gap-props/covers/prop-rock-face-02.webp",
    "lab/w-gap-props/items/rock-face-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modular-cliff-wall--r1.json"
@@ -27643,7 +27643,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-moss-set-01.webp",
+   "lab/w-gap-props/covers/prop-rock-moss-set-01.webp",
    "lab/w-gap-props/items/rock-moss-set-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -27726,7 +27726,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rock-moss-set-02.webp",
+   "lab/w-gap-props/covers/prop-rock-moss-set-02.webp",
    "lab/w-gap-props/items/rock-moss-set-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -27809,7 +27809,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rockingchair-01.webp",
+   "lab/w-gap-props/covers/prop-rockingchair-01.webp",
    "lab/w-gap-props/items/rockingchair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -27892,7 +27892,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rollershutter-door.webp",
+   "lab/w-gap-props/covers/prop-rollershutter-door.webp",
    "lab/w-gap-props/items/rollershutter-door/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rollershutter-door--r1.json"
@@ -27976,7 +27976,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rollershutter-window-01.webp",
+   "lab/w-gap-props/covers/prop-rollershutter-window-01.webp",
    "lab/w-gap-props/items/rollershutter-window-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rollershutter-door--r1.json"
@@ -28061,7 +28061,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rollershutter-window-02.webp",
+   "lab/w-gap-props/covers/prop-rollershutter-window-02.webp",
    "lab/w-gap-props/items/rollershutter-window-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rollershutter-door--r1.json"
@@ -28146,7 +28146,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rollershutter-window-03.webp",
+   "lab/w-gap-props/covers/prop-rollershutter-window-03.webp",
    "lab/w-gap-props/items/rollershutter-window-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rollershutter-door--r1.json"
@@ -28231,7 +28231,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/root-cluster-01.webp",
+   "lab/w-gap-props/covers/prop-root-cluster-01.webp",
    "lab/w-gap-props/items/root-cluster-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-roots--r1.json"
@@ -28316,7 +28316,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/root-cluster-02.webp",
+   "lab/w-gap-props/covers/prop-root-cluster-02.webp",
    "lab/w-gap-props/items/root-cluster-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-roots--r1.json"
@@ -28566,7 +28566,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/round-spectacles.webp",
+   "lab/w-gap-props/covers/prop-round-spectacles.webp",
    "lab/w-gap-props/items/round-spectacles/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/magnifying-glass-01--r1.json"
@@ -28652,7 +28652,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/round-wooden-shield.webp",
+   "lab/w-gap-props/covers/prop-round-wooden-shield.webp",
    "lab/w-gap-props/items/round-wooden-shield/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/round-wooden-shield--r1.json"
@@ -28736,7 +28736,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/round-wooden-table-01.webp",
+   "lab/w-gap-props/covers/prop-round-wooden-table-01.webp",
    "lab/w-gap-props/items/round-wooden-table-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -28820,7 +28820,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/round-wooden-table-02.webp",
+   "lab/w-gap-props/covers/prop-round-wooden-table-02.webp",
    "lab/w-gap-props/items/round-wooden-table-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -28982,7 +28982,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rubber-boots.webp",
+   "lab/w-gap-props/covers/prop-rubber-boots.webp",
    "lab/w-gap-props/items/rubber-boots/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rubber-boots--r1.json"
@@ -29066,7 +29066,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rubber-duck-toy.webp",
+   "lab/w-gap-props/covers/prop-rubber-duck-toy.webp",
    "lab/w-gap-props/items/rubber-duck-toy/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rubber-duck-toy--r1.json"
@@ -29226,7 +29226,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/russian-food-cans-01.webp",
+   "lab/w-gap-props/covers/prop-russian-food-cans-01.webp",
    "lab/w-gap-props/items/russian-food-cans-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -29309,7 +29309,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rusted-hacksaw.webp",
+   "lab/w-gap-props/covers/prop-rusted-hacksaw.webp",
    "lab/w-gap-props/items/rusted-hacksaw/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rusted-hacksaw--r1.json"
@@ -29392,7 +29392,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rusted-spade-01.webp",
+   "lab/w-gap-props/covers/prop-rusted-spade-01.webp",
    "lab/w-gap-props/items/rusted-spade-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/picke-dirty-01--r1.json"
@@ -29476,7 +29476,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rusted-wheel-rim-01.webp",
+   "lab/w-gap-props/covers/prop-rusted-wheel-rim-01.webp",
    "lab/w-gap-props/items/rusted-wheel-rim-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-tyre--r1.json"
@@ -29559,7 +29559,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/rusted-wheel-rim-02.webp",
+   "lab/w-gap-props/covers/prop-rusted-wheel-rim-02.webp",
    "lab/w-gap-props/items/rusted-wheel-rim-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-tyre--r1.json"
@@ -30189,7 +30189,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sand-rocks-small-01.webp",
+   "lab/w-gap-props/covers/prop-sand-rocks-small-01.webp",
    "lab/w-gap-props/items/sand-rocks-small-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -30787,7 +30787,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/scandinavian-masonry-heater.webp",
+   "lab/w-gap-props/covers/prop-scandinavian-masonry-heater.webp",
    "lab/w-gap-props/items/scandinavian-masonry-heater/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/scandinavian-masonry-heater--r1.json"
@@ -31024,7 +31024,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/schoolchair-01.webp",
+   "lab/w-gap-props/covers/prop-schoolchair-01.webp",
    "lab/w-gap-props/items/schoolchair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -31106,7 +31106,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/schooldesk-01.webp",
+   "lab/w-gap-props/covers/prop-schooldesk-01.webp",
    "lab/w-gap-props/items/schooldesk-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -31192,7 +31192,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/scifi-cargo-container.webp",
+   "lab/w-gap-props/covers/prop-scifi-cargo-container.webp",
    "lab/w-gap-props/items/scifi-cargo-container/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/scifi-cargo-container--r1.json"
@@ -31279,7 +31279,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/scifi-hatch.webp",
+   "lab/w-gap-props/covers/prop-scifi-hatch.webp",
    "lab/w-gap-props/items/scifi-hatch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/scifi-cargo-container--r1.json"
@@ -31365,7 +31365,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/scifi-wall-panel.webp",
+   "lab/w-gap-props/covers/prop-scifi-wall-panel.webp",
    "lab/w-gap-props/items/scifi-wall-panel/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/scifi-cargo-container--r1.json"
@@ -31529,7 +31529,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/screwdriver.webp",
+   "lab/w-gap-props/covers/prop-screwdriver.webp",
    "lab/w-gap-props/items/screwdriver/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/screwdriver--r1.json"
@@ -31613,7 +31613,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/screwdrivers-02.webp",
+   "lab/w-gap-props/covers/prop-screwdrivers-02.webp",
    "lab/w-gap-props/items/screwdrivers-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/screwdriver--r1.json"
@@ -31759,7 +31759,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/seadogs-compass.webp",
+   "lab/w-gap-props/covers/prop-seadogs-compass.webp",
    "lab/w-gap-props/items/seadogs-compass/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/magnifying-glass-01--r1.json"
@@ -31842,7 +31842,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/searsia-burchellii.webp",
+   "lab/w-gap-props/covers/prop-searsia-burchellii.webp",
    "lab/w-gap-props/items/searsia-burchellii/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pachira-aquatica-01--r1.json"
@@ -31926,7 +31926,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/searsia-lucida.webp",
+   "lab/w-gap-props/covers/prop-searsia-lucida.webp",
    "lab/w-gap-props/items/searsia-lucida/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pachira-aquatica-01--r1.json"
@@ -32010,7 +32010,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/security-camera-01.webp",
+   "lab/w-gap-props/covers/prop-security-camera-01.webp",
    "lab/w-gap-props/items/security-camera-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-camera-01--r1.json"
@@ -32094,7 +32094,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/security-camera-02.webp",
+   "lab/w-gap-props/covers/prop-security-camera-02.webp",
    "lab/w-gap-props/items/security-camera-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-camera-01--r1.json"
@@ -32178,7 +32178,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/security-light.webp",
+   "lab/w-gap-props/covers/prop-security-light.webp",
    "lab/w-gap-props/items/security-light/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-light--r1.json"
@@ -32418,7 +32418,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/seeding-tray-01.webp",
+   "lab/w-gap-props/covers/prop-seeding-tray-01.webp",
    "lab/w-gap-props/items/seeding-tray-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/planter-box-01--r1.json"
@@ -32580,7 +32580,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/service-pistol.webp",
+   "lab/w-gap-props/covers/prop-service-pistol.webp",
    "lab/w-gap-props/items/service-pistol/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/service-pistol--r1.json"
@@ -32887,7 +32887,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shelf-01.webp",
+   "lab/w-gap-props/covers/prop-shelf-01.webp",
    "lab/w-gap-props/items/shelf-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -33043,7 +33043,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ship-pinnace.webp",
+   "lab/w-gap-props/covers/prop-ship-pinnace.webp",
    "lab/w-gap-props/items/ship-pinnace/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ship-pinnace--r1.json"
@@ -33127,7 +33127,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shrub-01.webp",
+   "lab/w-gap-props/covers/prop-shrub-01.webp",
    "lab/w-gap-props/items/shrub-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -33211,7 +33211,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shrub-02.webp",
+   "lab/w-gap-props/covers/prop-shrub-02.webp",
    "lab/w-gap-props/items/shrub-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -33295,7 +33295,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shrub-03.webp",
+   "lab/w-gap-props/covers/prop-shrub-03.webp",
    "lab/w-gap-props/items/shrub-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -33379,7 +33379,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shrub-04.webp",
+   "lab/w-gap-props/covers/prop-shrub-04.webp",
    "lab/w-gap-props/items/shrub-04/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -33463,7 +33463,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/shrub-sorrel-01.webp",
+   "lab/w-gap-props/covers/prop-shrub-sorrel-01.webp",
    "lab/w-gap-props/items/shrub-sorrel-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -33547,7 +33547,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/side-table-01.webp",
+   "lab/w-gap-props/covers/prop-side-table-01.webp",
    "lab/w-gap-props/items/side-table-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -33631,7 +33631,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/side-table-tall-01.webp",
+   "lab/w-gap-props/covers/prop-side-table-tall-01.webp",
    "lab/w-gap-props/items/side-table-tall-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -33785,7 +33785,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/signal-flashlight.webp",
+   "lab/w-gap-props/covers/prop-signal-flashlight.webp",
    "lab/w-gap-props/items/signal-flashlight/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pastic-torch-6v--r1.json"
@@ -34545,7 +34545,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/single-root.webp",
+   "lab/w-gap-props/covers/prop-single-root.webp",
    "lab/w-gap-props/items/single-root/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pine-roots--r1.json"
@@ -34778,7 +34778,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sledgehammer-01.webp",
+   "lab/w-gap-props/covers/prop-sledgehammer-01.webp",
    "lab/w-gap-props/items/sledgehammer-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-medieval-mace--r1.json"
@@ -35003,7 +35003,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/small-lpg-tank.webp",
+   "lab/w-gap-props/covers/prop-small-lpg-tank.webp",
    "lab/w-gap-props/items/small-lpg-tank/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/oxygen-tank--r1.json"
@@ -35087,7 +35087,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/small-oil-can-01.webp",
+   "lab/w-gap-props/covers/prop-small-oil-can-01.webp",
    "lab/w-gap-props/items/small-oil-can-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -35170,7 +35170,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/small-plastic-torch.webp",
+   "lab/w-gap-props/covers/prop-small-plastic-torch.webp",
    "lab/w-gap-props/items/small-plastic-torch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pastic-torch-6v--r1.json"
@@ -35251,7 +35251,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/small-wooden-table-01.webp",
+   "lab/w-gap-props/covers/prop-small-wooden-table-01.webp",
    "lab/w-gap-props/items/small-wooden-table-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -35805,7 +35805,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sofa-01.webp",
+   "lab/w-gap-props/covers/prop-sofa-01.webp",
    "lab/w-gap-props/items/sofa-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-sofa--r1.json"
@@ -35885,7 +35885,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sofa-02.webp",
+   "lab/w-gap-props/covers/prop-sofa-02.webp",
    "lab/w-gap-props/items/sofa-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-sofa--r1.json"
@@ -35968,7 +35968,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sofa-03.webp",
+   "lab/w-gap-props/covers/prop-sofa-03.webp",
    "lab/w-gap-props/items/sofa-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-sofa--r1.json"
@@ -37457,7 +37457,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/spinning-wheel-01.webp",
+   "lab/w-gap-props/covers/prop-spinning-wheel-01.webp",
    "lab/w-gap-props/items/spinning-wheel-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/spinning-wheel-01--r1.json"
@@ -37602,7 +37602,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/spray-paint-bottles.webp",
+   "lab/w-gap-props/covers/prop-spray-paint-bottles.webp",
    "lab/w-gap-props/items/spray-paint-bottles/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/lubricant-spray--r1.json"
@@ -37685,7 +37685,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/spray-paint-bottles-02.webp",
+   "lab/w-gap-props/covers/prop-spray-paint-bottles-02.webp",
    "lab/w-gap-props/items/spray-paint-bottles-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/lubricant-spray--r1.json"
@@ -37850,7 +37850,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/standing-chalkboard-01.webp",
+   "lab/w-gap-props/covers/prop-standing-chalkboard-01.webp",
    "lab/w-gap-props/items/standing-chalkboard-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-mirror-01--r1.json"
@@ -37933,7 +37933,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/standing-picture-frame-01.webp",
+   "lab/w-gap-props/covers/prop-standing-picture-frame-01.webp",
    "lab/w-gap-props/items/standing-picture-frame-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/office-notepads--r1.json"
@@ -38015,7 +38015,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/standing-picture-frame-02.webp",
+   "lab/w-gap-props/covers/prop-standing-picture-frame-02.webp",
    "lab/w-gap-props/items/standing-picture-frame-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/office-notepads--r1.json"
@@ -38097,7 +38097,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/stationery-supplies.webp",
+   "lab/w-gap-props/covers/prop-stationery-supplies.webp",
    "lab/w-gap-props/items/stationery-supplies/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/office-notepads--r1.json"
@@ -38269,7 +38269,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/steel-frame-shelves-01.webp",
+   "lab/w-gap-props/covers/prop-steel-frame-shelves-01.webp",
    "lab/w-gap-props/items/steel-frame-shelves-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -38353,7 +38353,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/steel-frame-shelves-02.webp",
+   "lab/w-gap-props/covers/prop-steel-frame-shelves-02.webp",
    "lab/w-gap-props/items/steel-frame-shelves-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -38437,7 +38437,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/steel-frame-shelves-03.webp",
+   "lab/w-gap-props/covers/prop-steel-frame-shelves-03.webp",
    "lab/w-gap-props/items/steel-frame-shelves-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -38599,7 +38599,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/stick-grenade.webp",
+   "lab/w-gap-props/covers/prop-stick-grenade.webp",
    "lab/w-gap-props/items/stick-grenade/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/service-pistol--r1.json"
@@ -38850,7 +38850,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/stone-01.webp",
+   "lab/w-gap-props/covers/prop-stone-01.webp",
    "lab/w-gap-props/items/stone-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moon-rock-01--r1.json"
@@ -38933,7 +38933,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/stone-fire-pit.webp",
+   "lab/w-gap-props/covers/prop-stone-fire-pit.webp",
    "lab/w-gap-props/items/stone-fire-pit/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/stone-fire-pit--r1.json"
@@ -39020,7 +39020,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-kit.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/stone-walls-kit.webp",
+   "lab/w-gap-props/covers/prop-stone-walls-kit.webp",
    "lab/w-gap-props/items/stone-walls-kit/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/stone-fire-pit--r1.json"
@@ -39244,7 +39244,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/strawberry-chocolate-cake.webp",
+   "lab/w-gap-props/covers/prop-strawberry-chocolate-cake.webp",
    "lab/w-gap-props/items/strawberry-chocolate-cake/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/strawberry-chocolate-cake--r1.json"
@@ -39405,7 +39405,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/street-lamp-01.webp",
+   "lab/w-gap-props/covers/prop-street-lamp-01.webp",
    "lab/w-gap-props/items/street-lamp-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-light--r1.json"
@@ -39489,7 +39489,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/street-lamp-02.webp",
+   "lab/w-gap-props/covers/prop-street-lamp-02.webp",
    "lab/w-gap-props/items/street-lamp-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-light--r1.json"
@@ -39573,7 +39573,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/street-rat.webp",
+   "lab/w-gap-props/covers/prop-street-rat.webp",
    "lab/w-gap-props/items/street-rat/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mosasaurus--r1.json"
@@ -40120,7 +40120,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sungka-board.webp",
+   "lab/w-gap-props/covers/prop-sungka-board.webp",
    "lab/w-gap-props/items/sungka-board/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/spinning-wheel-01--r1.json"
@@ -40203,7 +40203,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sungka-board-02.webp",
+   "lab/w-gap-props/covers/prop-sungka-board-02.webp",
    "lab/w-gap-props/items/sungka-board-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/spinning-wheel-01--r1.json"
@@ -40598,7 +40598,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/sweet-potato.webp",
+   "lab/w-gap-props/covers/prop-sweet-potato.webp",
    "lab/w-gap-props/items/sweet-potato/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/strawberry-chocolate-cake--r1.json"
@@ -41512,7 +41512,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tea-set-01.webp",
+   "lab/w-gap-props/covers/prop-tea-set-01.webp",
    "lab/w-gap-props/items/tea-set-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tea-set-01--r1.json"
@@ -41811,7 +41811,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/television-01.webp",
+   "lab/w-gap-props/covers/prop-television-01.webp",
    "lab/w-gap-props/items/television-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -41894,7 +41894,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/television-02.webp",
+   "lab/w-gap-props/covers/prop-television-02.webp",
    "lab/w-gap-props/items/television-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -42685,7 +42685,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/throw-pillows-01.webp",
+   "lab/w-gap-props/covers/prop-throw-pillows-01.webp",
    "lab/w-gap-props/items/throw-pillows-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-sofa--r1.json"
@@ -43064,7 +43064,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tire-pump.webp",
+   "lab/w-gap-props/covers/prop-tire-pump.webp",
    "lab/w-gap-props/items/tire-pump/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tire-pump--r1.json"
@@ -43303,7 +43303,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tongue-groove-pliers.webp",
+   "lab/w-gap-props/covers/prop-tongue-groove-pliers.webp",
    "lab/w-gap-props/items/tongue-groove-pliers/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pliers--r1.json"
@@ -43538,7 +43538,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tool-cart.webp",
+   "lab/w-gap-props/covers/prop-tool-cart.webp",
    "lab/w-gap-props/items/tool-cart/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tool-cart--r1.json"
@@ -44225,7 +44225,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/trashbag.webp",
+   "lab/w-gap-props/covers/prop-trashbag.webp",
    "lab/w-gap-props/items/trashbag/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/trashbag--r1.json"
@@ -44309,7 +44309,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/treasure-chest.webp",
+   "lab/w-gap-props/covers/prop-treasure-chest.webp",
    "lab/w-gap-props/items/treasure-chest/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/treasure-chest--r1.json"
@@ -44393,7 +44393,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tree-small-02.webp",
+   "lab/w-gap-props/covers/prop-tree-small-02.webp",
    "lab/w-gap-props/items/tree-small-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pachira-aquatica-01--r1.json"
@@ -44479,7 +44479,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tree-stump.webp",
+   "lab/w-gap-props/covers/prop-tree-stump.webp",
    "lab/w-gap-props/items/tree-stump/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tree-stump--r1.json"
@@ -44562,7 +44562,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tree-stump-01.webp",
+   "lab/w-gap-props/covers/prop-tree-stump-01.webp",
    "lab/w-gap-props/items/tree-stump-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tree-stump--r1.json"
@@ -44645,7 +44645,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/tree-stump-02.webp",
+   "lab/w-gap-props/covers/prop-tree-stump-02.webp",
    "lab/w-gap-props/items/tree-stump-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tree-stump--r1.json"
@@ -44804,7 +44804,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/trowel-01.webp",
+   "lab/w-gap-props/covers/prop-trowel-01.webp",
    "lab/w-gap-props/items/trowel-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/picke-dirty-01--r1.json"
@@ -45343,7 +45343,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/ukulele-01.webp",
+   "lab/w-gap-props/covers/prop-ukulele-01.webp",
    "lab/w-gap-props/items/ukulele-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/spinning-wheel-01--r1.json"
@@ -45886,7 +45886,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/utility-box-01.webp",
+   "lab/w-gap-props/covers/prop-utility-box-01.webp",
    "lab/w-gap-props/items/utility-box-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-trash-can--r1.json"
@@ -45969,7 +45969,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/utility-box-02.webp",
+   "lab/w-gap-props/covers/prop-utility-box-02.webp",
    "lab/w-gap-props/items/utility-box-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-trash-can--r1.json"
@@ -48734,7 +48734,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-binocular.webp",
+   "lab/w-gap-props/covers/prop-vintage-binocular.webp",
    "lab/w-gap-props/items/vintage-binocular/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/magnifying-glass-01--r1.json"
@@ -48817,7 +48817,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-cabinet-01.webp",
+   "lab/w-gap-props/covers/prop-vintage-cabinet-01.webp",
    "lab/w-gap-props/items/vintage-cabinet-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -48900,7 +48900,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-crutches-01.webp",
+   "lab/w-gap-props/covers/prop-vintage-crutches-01.webp",
    "lab/w-gap-props/items/vintage-crutches-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-crutches-01--r1.json"
@@ -48984,7 +48984,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-day-bed.webp",
+   "lab/w-gap-props/covers/prop-vintage-day-bed.webp",
    "lab/w-gap-props/items/vintage-day-bed/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-bed-frame--r1.json"
@@ -49066,7 +49066,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-electric-kettle.webp",
+   "lab/w-gap-props/covers/prop-vintage-electric-kettle.webp",
    "lab/w-gap-props/items/vintage-electric-kettle/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-electric-kettle--r1.json"
@@ -49150,7 +49150,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-flashlight.webp",
+   "lab/w-gap-props/covers/prop-vintage-flashlight.webp",
    "lab/w-gap-props/items/vintage-flashlight/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/pastic-torch-6v--r1.json"
@@ -49234,7 +49234,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-grandfather-clock-01.webp",
+   "lab/w-gap-props/covers/prop-vintage-grandfather-clock-01.webp",
    "lab/w-gap-props/items/vintage-grandfather-clock-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -49317,7 +49317,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-hand-drill.webp",
+   "lab/w-gap-props/covers/prop-vintage-hand-drill.webp",
    "lab/w-gap-props/items/vintage-hand-drill/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-hand-drill--r1.json"
@@ -49401,7 +49401,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-lighter.webp",
+   "lab/w-gap-props/covers/prop-vintage-lighter.webp",
    "lab/w-gap-props/items/vintage-lighter/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mousetrap--r1.json"
@@ -49484,7 +49484,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-microscope.webp",
+   "lab/w-gap-props/covers/prop-vintage-microscope.webp",
    "lab/w-gap-props/items/vintage-microscope/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-microscope--r1.json"
@@ -49568,7 +49568,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-microwave.webp",
+   "lab/w-gap-props/covers/prop-vintage-microwave.webp",
    "lab/w-gap-props/items/vintage-microwave/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -49651,7 +49651,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-oil-lamp.webp",
+   "lab/w-gap-props/covers/prop-vintage-oil-lamp.webp",
    "lab/w-gap-props/items/vintage-oil-lamp/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-oil-lamp--r1.json"
@@ -49797,7 +49797,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-pocket-watch.webp",
+   "lab/w-gap-props/covers/prop-vintage-pocket-watch.webp",
    "lab/w-gap-props/items/vintage-pocket-watch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -49880,7 +49880,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-radio-transceiver.webp",
+   "lab/w-gap-props/covers/prop-vintage-radio-transceiver.webp",
    "lab/w-gap-props/items/vintage-radio-transceiver/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -49964,7 +49964,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-spacecraft-instrument.webp",
+   "lab/w-gap-props/covers/prop-vintage-spacecraft-instrument.webp",
    "lab/w-gap-props/items/vintage-spacecraft-instrument/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/portable-cassette-player--r1.json"
@@ -50051,7 +50051,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-stapler.webp",
+   "lab/w-gap-props/covers/prop-vintage-stapler.webp",
    "lab/w-gap-props/items/vintage-stapler/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mousetrap--r1.json"
@@ -50134,7 +50134,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-suitcase.webp",
+   "lab/w-gap-props/covers/prop-vintage-suitcase.webp",
    "lab/w-gap-props/items/vintage-suitcase/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/measuring-tape-01--r1.json"
@@ -50217,7 +50217,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-telephone-wall-clock.webp",
+   "lab/w-gap-props/covers/prop-vintage-telephone-wall-clock.webp",
    "lab/w-gap-props/items/vintage-telephone-wall-clock/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -50300,7 +50300,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-video-camera.webp",
+   "lab/w-gap-props/covers/prop-vintage-video-camera.webp",
    "lab/w-gap-props/items/vintage-video-camera/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/security-camera-01--r1.json"
@@ -50384,7 +50384,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/vintage-wooden-drawer-01.webp",
+   "lab/w-gap-props/covers/prop-vintage-wooden-drawer-01.webp",
    "lab/w-gap-props/items/vintage-wooden-drawer-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/modern-wooden-cabinet--r1.json"
@@ -51727,7 +51727,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wall-clock.webp",
+   "lab/w-gap-props/covers/prop-wall-clock.webp",
    "lab/w-gap-props/items/wall-clock/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mantel-clock-01--r1.json"
@@ -51812,7 +51812,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wall-torch.webp",
+   "lab/w-gap-props/covers/prop-wall-torch.webp",
    "lab/w-gap-props/items/wall-torch/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wall-torch--r1.json"
@@ -52055,7 +52055,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/water-manhole-cover.webp",
+   "lab/w-gap-props/covers/prop-water-manhole-cover.webp",
    "lab/w-gap-props/items/water-manhole-cover/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/water-manhole-cover--r1.json"
@@ -52201,7 +52201,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/watering-can-metal-01.webp",
+   "lab/w-gap-props/covers/prop-watering-can-metal-01.webp",
    "lab/w-gap-props/items/watering-can-metal-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-electric-kettle--r1.json"
@@ -52429,7 +52429,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/weed-plant-02.webp",
+   "lab/w-gap-props/covers/prop-weed-plant-02.webp",
    "lab/w-gap-props/items/weed-plant-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/moss-01--r1.json"
@@ -52512,7 +52512,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wetfloorsign-01.webp",
+   "lab/w-gap-props/covers/prop-wetfloorsign-01.webp",
    "lab/w-gap-props/items/wetfloorsign-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wetfloorsign-01--r1.json"
@@ -52595,7 +52595,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-device.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wheelchair-01.webp",
+   "lab/w-gap-props/covers/prop-wheelchair-01.webp",
    "lab/w-gap-props/items/wheelchair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wheelchair-01--r1.json"
@@ -52752,7 +52752,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wicker-basket-01.webp",
+   "lab/w-gap-props/covers/prop-wicker-basket-01.webp",
    "lab/w-gap-props/items/wicker-basket-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wicker-basket-01--r1.json"
@@ -52837,7 +52837,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wicker-basket-02.webp",
+   "lab/w-gap-props/covers/prop-wicker-basket-02.webp",
    "lab/w-gap-props/items/wicker-basket-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wicker-basket-01--r1.json"
@@ -52921,7 +52921,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-nature.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wild-rooibos-bush.webp",
+   "lab/w-gap-props/covers/prop-wild-rooibos-bush.webp",
    "lab/w-gap-props/items/wild-rooibos-bush/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/shrub-01--r1.json"
@@ -53066,7 +53066,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wine-barrel-01.webp",
+   "lab/w-gap-props/covers/prop-wine-barrel-01.webp",
    "lab/w-gap-props/items/wine-barrel-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -53149,7 +53149,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wine-bottles-01.webp",
+   "lab/w-gap-props/covers/prop-wine-bottles-01.webp",
    "lab/w-gap-props/items/wine-bottles-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/lubricant-spray--r1.json"
@@ -53385,7 +53385,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wolf-skull.webp",
+   "lab/w-gap-props/covers/prop-wolf-skull.webp",
    "lab/w-gap-props/items/wolf-skull/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/rigged-human-skeleton--r1.json"
@@ -53469,7 +53469,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-axe.webp",
+   "lab/w-gap-props/covers/prop-wooden-axe.webp",
    "lab/w-gap-props/items/wooden-axe/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-axe--r1.json"
@@ -53553,7 +53553,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-axe-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-axe-02.webp",
    "lab/w-gap-props/items/wooden-axe-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-axe--r1.json"
@@ -53637,7 +53637,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-axe-03.webp",
+   "lab/w-gap-props/covers/prop-wooden-axe-03.webp",
    "lab/w-gap-props/items/wooden-axe-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-axe--r1.json"
@@ -53718,7 +53718,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-barrels-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-barrels-01.webp",
    "lab/w-gap-props/items/wooden-barrels-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/lubricant-spray--r1.json"
@@ -53801,7 +53801,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bookshelf-worn.webp",
+   "lab/w-gap-props/covers/prop-wooden-bookshelf-worn.webp",
    "lab/w-gap-props/items/wooden-bookshelf-worn/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -53885,7 +53885,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bowl-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-bowl-01.webp",
    "lab/w-gap-props/items/wooden-bowl-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -53968,7 +53968,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bowl-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-bowl-02.webp",
    "lab/w-gap-props/items/wooden-bowl-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -54051,7 +54051,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-broom.webp",
+   "lab/w-gap-props/covers/prop-wooden-broom.webp",
    "lab/w-gap-props/items/wooden-broom/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/plastic-broom--r2.json"
@@ -54136,7 +54136,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bucket.webp",
+   "lab/w-gap-props/covers/prop-wooden-bucket.webp",
    "lab/w-gap-props/items/wooden-bucket/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -54219,7 +54219,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bucket-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-bucket-01.webp",
    "lab/w-gap-props/items/wooden-bucket-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -54302,7 +54302,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-round.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-bucket-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-bucket-02.webp",
    "lab/w-gap-props/items/wooden-bucket-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-jug--r1.json"
@@ -54385,7 +54385,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-candlestick.webp",
+   "lab/w-gap-props/covers/prop-wooden-candlestick.webp",
    "lab/w-gap-props/items/wooden-candlestick/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-candlestick--r1.json"
@@ -54469,7 +54469,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-crate-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-crate-01.webp",
    "lab/w-gap-props/items/wooden-crate-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-military-crate--r1.json"
@@ -54552,7 +54552,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-crate-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-crate-02.webp",
    "lab/w-gap-props/items/wooden-crate-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-military-crate--r1.json"
@@ -54635,7 +54635,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-cutting-board.webp",
+   "lab/w-gap-props/covers/prop-wooden-cutting-board.webp",
    "lab/w-gap-props/items/wooden-cutting-board/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tea-set-01--r1.json"
@@ -54723,7 +54723,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-display-shelves-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-display-shelves-01.webp",
    "lab/w-gap-props/items/wooden-display-shelves-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -54807,7 +54807,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-hammer-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-hammer-01.webp",
    "lab/w-gap-props/items/wooden-hammer-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/ornate-medieval-mace--r1.json"
@@ -54889,7 +54889,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-handle-saber.webp",
+   "lab/w-gap-props/covers/prop-wooden-handle-saber.webp",
    "lab/w-gap-props/items/wooden-handle-saber/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/machete--r1.json"
@@ -54973,7 +54973,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-ladder.webp",
+   "lab/w-gap-props/covers/prop-wooden-ladder.webp",
    "lab/w-gap-props/items/wooden-ladder/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-ladder--r1.json"
@@ -55057,7 +55057,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-tool.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-ladder-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-ladder-02.webp",
    "lab/w-gap-props/items/wooden-ladder-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/wooden-ladder--r1.json"
@@ -55141,7 +55141,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-light.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-lantern-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-lantern-01.webp",
    "lab/w-gap-props/items/wooden-lantern-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/vintage-oil-lamp--r1.json"
@@ -55225,7 +55225,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-military-crate.webp",
+   "lab/w-gap-props/covers/prop-wooden-military-crate.webp",
    "lab/w-gap-props/items/wooden-military-crate/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/old-military-crate--r1.json"
@@ -55308,7 +55308,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-picnic-table.webp",
+   "lab/w-gap-props/covers/prop-wooden-picnic-table.webp",
    "lab/w-gap-props/items/wooden-picnic-table/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -55392,7 +55392,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-small.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-spoon.webp",
+   "lab/w-gap-props/covers/prop-wooden-spoon.webp",
    "lab/w-gap-props/items/wooden-spoon/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/tea-set-01--r1.json"
@@ -55476,7 +55476,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-stool-01.webp",
+   "lab/w-gap-props/covers/prop-wooden-stool-01.webp",
    "lab/w-gap-props/items/wooden-stool-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -55558,7 +55558,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-stool-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-stool-02.webp",
    "lab/w-gap-props/items/wooden-stool-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-stool-01--r1.json"
@@ -55640,7 +55640,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/wooden-table-02.webp",
+   "lab/w-gap-props/covers/prop-wooden-table-02.webp",
    "lab/w-gap-props/items/wooden-table-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -55724,7 +55724,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/woodenchair-01.webp",
+   "lab/w-gap-props/covers/prop-woodenchair-01.webp",
    "lab/w-gap-props/items/woodenchair-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/mid-century-lounge-chair--r1.json"
@@ -55803,7 +55803,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/woodentable-01.webp",
+   "lab/w-gap-props/covers/prop-woodentable-01.webp",
    "lab/w-gap-props/items/woodentable-01/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -55884,7 +55884,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/woodentable-02.webp",
+   "lab/w-gap-props/covers/prop-woodentable-02.webp",
    "lab/w-gap-props/items/woodentable-02/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -55968,7 +55968,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-seat.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/woodentable-03.webp",
+   "lab/w-gap-props/covers/prop-woodentable-03.webp",
    "lab/w-gap-props/items/woodentable-03/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/metal-office-desk--r2.json"
@@ -56052,7 +56052,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-box.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/worn-metal-rack.webp",
+   "lab/w-gap-props/covers/prop-worn-metal-rack.webp",
    "lab/w-gap-props/items/worn-metal-rack/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/painted-wooden-shelves--r1.json"
@@ -56218,7 +56218,7 @@
    "tools/lib/asset-3d/props/index.mjs",
    "tools/lib/asset-3d/props/fam-misc.mjs",
    "lab/w-gap-props/catalogue.json",
-   "lab/w-gap-props/covers/yellow-onion.webp",
+   "lab/w-gap-props/covers/prop-yellow-onion.webp",
    "lab/w-gap-props/items/yellow-onion/README.md",
    "lab/w-gap-props/index.html",
    "lab/w-gap-props/verdicts/strawberry-chocolate-cake--r1.json"
