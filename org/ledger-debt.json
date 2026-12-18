@@ -854,7 +854,7 @@
   "id": "4pu",
   "grade": "missing",
   "unit": "brand-name-latin",
-  "plan": "make takes the kept Latin name; copy check refuses a transliteration",
+  "plan": "make takes the Latin name; copy refuses transliteration",
   "files": [
    "tools/lib/make-rules.mjs"
   ],
