@@ -8,34 +8,6 @@
  ],
  "gaps": [
   {
-   "effect": "blob",
-   "rival": "horizonx",
-   "piece": "tools-cobalt-sphere",
-   "reason": [
-    "Round 5 judged short on: colour 5 against 6, layout 5 against 6,",
-    "imagery 5 against 7, motion 4 against 6, aesthetics 4.75 against 7.25,",
-    "originality 4 against 7. Judge: B is stronger: its render is cleaner",
-    "and more finished, the ribbed form gives it a clearer character, and",
-    "its motion visibly transforms the shape, while A is a hazier, more",
-    "generic blob that hardly moves."
-   ],
-   "unit": "w-effects-imagery"
-  },
-  {
-   "effect": "blob",
-   "rival": "lusion",
-   "piece": "hero-objects",
-   "reason": [
-    "Round 5 judged short on: colour 5 against 7, layout 5 against 7,",
-    "imagery 6 against 8, motion 5 against 6, aesthetics 5.25 against 8,",
-    "originality 3 against 7. Judge: B is the stronger piece: it has a",
-    "richer material render, a more deliberate palette and composition, and",
-    "a more distinctive motif, while A is a well-lit but generic glowing",
-    "blob."
-   ],
-   "unit": "w-effects-imagery"
-  },
-  {
    "effect": "chroma",
    "rival": "horizonx",
    "piece": "home-gallery",
@@ -129,13 +101,14 @@
    "rival": "horizonx",
    "piece": "tools-cobalt-sphere",
    "reason": [
-    "Round 6 judged short on: colour 5 against 7, layout 5 against 7,",
-    "imagery 4 against 8, motion 4 against 6, aesthetics 4.5 against 8,",
-    "originality 4 against 7. Judge: mustard on blue-grey reads dull and",
-    "the render is soft. Next: a saturated body on near-black, crisper",
-    "lobes, a clearer centred composition and a visible shape change."
+    "Round 16 judged short on: colour 5 against 6, imagery 4",
+    "against 7, aesthetics 5.25 against 7.25; originality 5 against 4 is",
+    "ahead. Judge: the twisted gold ribbon is the more original form but",
+    "its render is noisy with aliased edges, and the gold reads flat.",
+    "Next: render at the full device ratio with edge coverage from the",
+    "distance field, a calmer env with softer softboxes and a deeper gold."
    ],
-   "unit": "w-effects-lift-2"
+   "unit": "w-effects-fix-2"
   },
   {
    "effect": "star",

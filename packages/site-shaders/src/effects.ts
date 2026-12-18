@@ -1,7 +1,8 @@
 // The live effect library (LEDGER 4ng): seven effects written for this
 // package, each a WebGL1 fragment shader driven by brand colours. The
 // body is joined to the shared head (glsl.ts) by presets.ts.
-import { BLOB, GLASS } from "./fx-sphere";
+import { GLASS } from "./fx-sphere";
+import { BLOB } from "./fx-blob";
 import { CHROMA, GALLERY } from "./fx-gallery";
 import { FILM } from "./fx-film";
 import { ORB } from "./fx-orb";
