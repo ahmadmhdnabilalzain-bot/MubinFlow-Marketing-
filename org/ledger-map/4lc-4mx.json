@@ -777,5 +777,9 @@
   { "id": "4on", "class": "rule", "grade": "missing", "evidence": [],
     "why": "owner: packs follow the job's services (4on)" },
   { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
-    "why": "owner: fix what was reported, then prove it (4oo)" }
+    "why": "owner: fix what was reported, then prove it (4oo)" },
+  { "id": "4op", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: every judging score so far is invalid (4op)" },
+  { "id": "4oq", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: references labelled by sector (4oq)" }
 ]

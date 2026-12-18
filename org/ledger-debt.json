@@ -872,5 +872,35 @@
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"
+ },
+ {
+  "id": "4op",
+  "grade": "missing",
+  "unit": "w-void-verdicts",
+  "plan": [
+   "org/verdict-void.json cut; verdictCounts and its twin",
+   "old rows back to gaps; gates refuse old verdicts"
+  ],
+  "files": [
+   "org/verdict-void.json",
+   "tools/lib/verdict-void.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oq",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": [
+   "sectors on every evidence entry",
+   "referencesFor(kind, sector, aspect) and its twin"
+  ],
+  "files": [
+   "org/visual-evidence.json",
+   "tools/lib/reference-index.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
  }
 ]

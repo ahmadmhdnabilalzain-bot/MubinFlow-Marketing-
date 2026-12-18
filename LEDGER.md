@@ -7241,3 +7241,11 @@ The owner's words are in
   then prove it". Fact: the fixes reported on 18 Dec (shared judge and
   maker knowledge, the judge loop, service-scoped packs, the rival
   picture check) each end in a test and a live run shown to the owner.
+- **4op** (2026-12-18) Owner: "all previous judging scores are invalid".
+  Rule: no verdict dated before the cut counts anywhere (rows, gates,
+  wins, floor passes); old scores stay as history only. Unit
+  w-void-verdicts.
+- **4oq** (2026-12-18) Owner: "fix the business sector label. it will
+  save tokens". Rule: every reference carries its sector, and agents
+  and judges look references up by kind, sector and aspect instead of
+  reading them all. Unit w-ref-sector.
