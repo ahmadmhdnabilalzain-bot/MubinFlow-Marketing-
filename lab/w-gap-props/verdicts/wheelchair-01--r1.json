@@ -1,0 +1,90 @@
+{
+ "prop": "wheelchair-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1951318,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole chair is in frame, but it is crude. Wheels are hollow rings",
+   "with no spokes or hubs, the frame is bare rods with no armrests or",
+   "footrests, and the tube texture is noisy. The shading is flat and the",
+   "proportions are off, so it reads more as a sketch than a wheelchair."
+  ],
+  "rival": [
+   "A believable chair: the teal upholstery, padded armrests, black frame",
+   "and spoked wheels look like real metal, rubber and fabric, and the",
+   "shading is soft. But the wheels are cut off at the bottom edge, a UI",
+   "card sits in the right of the frame, and the rear three-quarter view",
+   "is ordinary."
+  ],
+  "verdict": [
+   "A is clearly better: it has believable materials, real detail and",
+   "correct construction, while B is a crude blockout, though A loses",
+   "points for its cropped wheels and the overlay in the frame."
+  ]
+ },
+ "at": "2026-12-18T01:42:15.431Z"
+}

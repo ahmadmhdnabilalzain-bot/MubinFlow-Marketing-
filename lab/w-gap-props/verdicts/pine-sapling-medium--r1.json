@@ -1,0 +1,84 @@
+{
+ "prop": "pine-sapling-medium",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20059079999999999,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole tree is in frame and centred, but it is a stacked-cone",
+   "clip-art tree in one flat green, with no trunk and no needles. It",
+   "shows visible faceting and reads as a generic Christmas tree icon, not",
+   "a pine sapling."
+  ],
+  "rival": [
+   "The needles and bark look believable, with natural colour and an airy,",
+   "irregular crown that reads as a real young pine. The frame crops the",
+   "bottom of the tree, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is the better model because it is detailed and realistic and",
+   "actually reads as a pine sapling, though the poor framing of its",
+   "screenshot hurts its layout score; B is fully visible but crude and",
+   "generic."
+  ]
+ },
+ "at": "2026-12-18T01:34:12.243Z"
+}

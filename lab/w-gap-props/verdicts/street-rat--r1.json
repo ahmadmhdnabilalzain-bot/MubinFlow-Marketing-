@@ -1,0 +1,88 @@
+{
+ "prop": "street-rat",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1948244,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 4,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Two flat brown spheres with a pink tube tail. There are no ears, eyes,",
+   "legs or whiskers, so it barely reads as a rat, and the low-poly",
+   "shading shows facets with no fur or surface detail."
+  ],
+  "rival": [
+   "Believable dark fur, pink ears and feet, a scaly tail and whiskers",
+   "make it read clearly as a street rat. However, there is a misplaced",
+   "extra ear-like blob on the back, the tail is cut off by the bottom",
+   "edge, and a UI card intrudes into the frame."
+  ],
+  "verdict": [
+   "B is far better: it reads as a real rat with believable fur and",
+   "anatomy, while A is a crude two-sphere placeholder, though B loses",
+   "points for the cropped tail and the stray ear on its back."
+  ]
+ },
+ "at": "2026-12-18T01:40:56.038Z"
+}

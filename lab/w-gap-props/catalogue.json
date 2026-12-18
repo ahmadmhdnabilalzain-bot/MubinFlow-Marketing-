@@ -26,8 +26,8 @@
     0.06,
     0.16
    ],
-   "fbx": "db9dee4be5ac6340517630a70a280220ffad1ee2f969ed625098d35683432b77",
-   "blend": "4d147a87d7bd25c1673d745a1c7fcc8932a3f09418332398dac89c23011f0a2e"
+   "fbx": "834965b0fe250a6e67b3a619136394f2b8fcf078bcba13d0812f5871a67cf2cb",
+   "blend": "c08cddebf471d869dbd8ed4a702ca43aa7f873376541d2c036f2f41e5906f16f"
   },
   {
    "id": "machete",
@@ -45,8 +45,8 @@
     0.096,
     0.117
    ],
-   "bytes": 206048,
-   "glb": "4d728981ed1a813644ac7ba2faf39fcced035decc8586f8c30d4083509205614",
+   "bytes": 205116,
+   "glb": "8c247b0d18421aff30d09bc88d003bd038e1ea604abedd2eaefff13b8c4def3c",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/machete.webp",
    "builder": "blade",
@@ -56,8 +56,8 @@
     0.06,
     0.76
    ],
-   "fbx": "9dadb3f2168ceb4d3ae5aa04c3b81b2d35b5eccac1182644ed240b07fd9b20bd",
-   "blend": "0704675a943ffee3ecd1e46eb43974454e8079922b2eab07c9f4a69255e1b858"
+   "fbx": "d4e553ed213895f7830738a519296b772a0530ee3d6ae06634e8c2e9fbf9dc69",
+   "blend": "5610ca1af2c3a09f59f7c9a562348a115b991b3f43195121d4d0396e0fe1f6d4"
   },
   {
    "id": "magnifying-glass-01",
@@ -74,8 +74,8 @@
     0.268,
     0.024
    ],
-   "bytes": 223528,
-   "glb": "c4bcd6e0f94a5027d26c31c5060af96271f3d9e9ba4877b0dbc62e7e4e735635",
+   "bytes": 222596,
+   "glb": "f63fb812bfd66e838de56224f5cfce09c97a62d329f1b67bc7a9d6cb3f3eb2de",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/magnifying-glass-01.webp",
    "builder": "optical",
@@ -85,8 +85,8 @@
     0.03,
     0.27
    ],
-   "fbx": "786dcb3c334d4003aeda280191654fef7c11d7a450b1d0da8bce22c2bc53a487",
-   "blend": "6543e2fa0d4b88b5427e986adb86d22c4e9d946394d679e224686ae73cc485ee"
+   "fbx": "1a4041f0b27e110be1b23955d2ab41e01b7e0dada9880f93a6829a52156760cc",
+   "blend": "446e6e4d8a135d0fea1f19cd1479bcdd95c1b38f7ec871b95ad12d3e52f9c05c"
   },
   {
    "id": "mantel-clock-01",
@@ -104,8 +104,8 @@
     0.16,
     0.14
    ],
-   "bytes": 309856,
-   "glb": "42d35f2a85fa29f17b7eca11fd4d29ff8b812fac4237905e76214d3f820b6a51",
+   "bytes": 308924,
+   "glb": "370a32940485e5007d0914ed416a671ec333a71901e24095ab0b51efc5e6a9e6",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/mantel-clock-01.webp",
    "builder": "clock",
@@ -115,8 +115,8 @@
     0.13,
     0.16
    ],
-   "fbx": "087834606e765a42eee08e975a2dad567d215cc13d08b9e008c1bffaa7564fcc",
-   "blend": "b0ae09e3a4f235fa669b6e998f35ae6d4e053f980d3243f82e866a319642b6b1"
+   "fbx": "26ddb9e2413d68f133b9ce9493d7d39517b8696d2d1ebfb9f5aec40e777e4694",
+   "blend": "5c6a8f46e7b10db6cc15f6812e51c6813c62823148d9aa4c071e7760780c6d76"
   },
   {
    "id": "marble-bust-01",
@@ -143,8 +143,8 @@
     0.3,
     0.52
    ],
-   "fbx": "88ca40d89c35a0cc4f3adb9193b01fd226a73c1e8dd02c87c960f648b77a44f4",
-   "blend": "9a777e33268db976683b5a0a7d0f86c9bc1961bc1ac743aac01615951f70d955"
+   "fbx": "3c78189fb5addf7e8bfc61192e5b26a317ce06eb53c8299bb1caa45831ddd294",
+   "blend": "58b0ab563a12141f669423b050fcdca8c87e12403ffa5faaca02c561edaae208"
   },
   {
    "id": "measuring-tape-01",
@@ -173,8 +173,8 @@
     0.17,
     0.07
    ],
-   "fbx": "9a8cf6f0156c5ed449ee8e70b7e6f60920370e6be241820a50a7d8f60cd82b17",
-   "blend": "3f2d1f8030c6e7ffe14a78d2eb4a683945161aadd6e72ac976fd1289b24e1e25"
+   "fbx": "5c63ac78f7e9563565e8bc43266717e88bd962a4e40160dd35464051e1598203",
+   "blend": "809421a90ebf22309825b14130d674498c763eb0bdd748f3f011b86c1f88f707"
   },
   {
    "id": "medical-box",
@@ -201,8 +201,8 @@
     0.35,
     0.1
    ],
-   "fbx": "98af60c6831cae00dd5188b5961b3eaef6fdc59ddd73a80c1323e2027a052e9a",
-   "blend": "4851c19257b0795d1870ff414a89c513556db2be4f3f7868d44fdac0e58034d9"
+   "fbx": "7372e662388311946c41fbd876592b809c6ca32733c85fcc773050a4229391f2",
+   "blend": "e5c03b7bb18d2835503b1e2dc1da3313d9fb47ed18a49d58ce8a8d3652ff37ee"
   },
   {
    "id": "medical-tape",
@@ -229,8 +229,8 @@
     0.04,
     0.02
    ],
-   "fbx": "1d944a9a1d41d642981291b7f66f372ca35166544fb31fefc6a13ff1aeae7a1c",
-   "blend": "90776887ed2f0d2f53b6521a418d1208fb8934a1eb89ff2dc4ec77d962608feb"
+   "fbx": "d3ba7ca6b394b0caf926d0e8799d4af04e608abc3c763b50988b7cb9ff5e6346",
+   "blend": "fcd8a2088e676e66adaa0a263285ba059e2674cddf7f4064606d7fdb61dc6031"
   },
   {
    "id": "medieval-dagger",
@@ -248,8 +248,8 @@
     0.047,
     0.057
    ],
-   "bytes": 205988,
-   "glb": "42ce8500c5c2272564dcf784eebc7da9263659c89b4e8be402b39e9b398de3ba",
+   "bytes": 205056,
+   "glb": "bf89fa7927426f688285bc53ace435a2a7294eb02b81120ea9350f5dd4c501b7",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/medieval-dagger.webp",
    "builder": "blade",
@@ -259,8 +259,8 @@
     0.03,
     0.373
    ],
-   "fbx": "094addb06f2cadee6d075816111f0b3bdb4c13d788834694947f0e7e2d6f3749",
-   "blend": "a48e5bcdcceb27d508d324674b3f19dcbd8e4fe5877cdc62423ec4c3bad54967"
+   "fbx": "af7da2984cdfc184f7bf064d2ee862487888a7d4df51c5c786ea2323c346858f",
+   "blend": "0b094e503528f3cedf153743b6e4aa63549daa777b2efecf3f887da52d928634"
   },
   {
    "id": "megaphone-01",
@@ -287,8 +287,8 @@
     0.23,
     0.3
    ],
-   "fbx": "66806b39cfbdf6846167d48b35889d76c28dada8ca548a25092cd99445f22c3c",
-   "blend": "08264a2ca41962c3b8595bceb81b691f065ff89df0bf414866108bd412d0213a"
+   "fbx": "4f9bafda55f5d40584c1fc5f74df1f639d96e6d885dfaf25c8ba498a4b5678fd",
+   "blend": "87e409be57b957ab471595bca302d1d2fe07a3c4ddbe2f770c97c4e3250d9b8c"
   },
   {
    "id": "metal-detector",
@@ -317,8 +317,8 @@
     1.19,
     1.12
    ],
-   "fbx": "a6f059dc8aaa61a08d9f11f8fbd7905d32217440119cf669aa7623d101cd8e45",
-   "blend": "1c9d30e8bde94d1b61cd9d07b4eb39955ccaf58745c8aa88e47000237bfa9a44"
+   "fbx": "95bcc1c57013df20cd0b4d6fc0121bf15245b6edf438cbf1bbe8dcdd6ceb2f7b",
+   "blend": "389e88718a8ced61b955d6890b6426871fd33c89e5670020fda0f3f8d60832b3"
   },
   {
    "id": "metal-jerrycan",
@@ -345,8 +345,8 @@
     0.17,
     0.46
    ],
-   "fbx": "e72f17f0265033cff0d22a76c22a6e32d3530e16e442a1bc02d079e1852f436d",
-   "blend": "b0fdba99548008799c6021b234bb16788859f4b2df81861937fcceec5be55e72"
+   "fbx": "1290c08ea4b4a3c4831b281ca23a41378ae2e384e05c7bb116dce7d92105fe15",
+   "blend": "735ba4f7d5a6f8f0730a683a36473bdb5ff15c81a40e88b50c91ca448edcb6d1"
   },
   {
    "id": "metal-jerrycan-green",
@@ -373,8 +373,8 @@
     0.17,
     0.5
    ],
-   "fbx": "e9749dd721058af844b84b92a2a06c0b74e2155d988cac49cf2b08cabe53c672",
-   "blend": "3325af1d32d958b4bd684193b30a95738eab31a51919b727c5dd77b01b5a5c38"
+   "fbx": "0ae39c62f4f0f79b637865858c8d7969e1f69968bfbf162fdbe55b8c2da1c762",
+   "blend": "c15cc159d3d8b5e128b8b49e80f60699c1e37399972c5ec67096de7acc2667ce"
   },
   {
    "id": "metal-jug",
@@ -401,8 +401,8 @@
     0.2,
     0.29
    ],
-   "fbx": "103a0cf5f0700d5f38d0162def97032dffb13fe76aff343878f1fa590f8ecf62",
-   "blend": "d67c621c1519f721f139c4a7dd2fc999c4f7146dba0bb9ca1afa1b949140be51"
+   "fbx": "4a987c8956fa01419ba903f197f2ec1544556178619cc1edb1e2652e4bccf98b",
+   "blend": "212e6e21117adb8895e7664e6ae0d10c3e463d7e107c2f9b95a2e7bd81ff75f6"
   },
   {
    "id": "metal-office-desk",
@@ -418,8 +418,8 @@
     0.79,
     0.95
    ],
-   "bytes": 157108,
-   "glb": "abafe7808de024aa750f395b43bb8ff0b867b475fc51a9fee3542ade8028d7df",
+   "bytes": 156176,
+   "glb": "a2f64e95c1415d8889fbb94b68c2275760c8024d11e76a190f53923df85afe7b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/metal-office-desk.webp",
    "builder": "table",
@@ -429,8 +429,8 @@
     0.95,
     0.79
    ],
-   "fbx": "4df0cda99d406527ac7a508592b843dac1b33955246b64b83e7843323ab59869",
-   "blend": "d40d00366289e86cf0c38c2fe59ee60ec66bdccf45e3ea346453bc32785ddcdb"
+   "fbx": "f734d76cb323a03a5a6f6b9cf51ce103ab5ad645edb2c0db218804200df7c415",
+   "blend": "1f08c84f9ae27d7059f3d8f613f8b9d4554be6dee2a9793de686f837c3f2bcb5"
   },
   {
    "id": "metal-stool-01",
@@ -447,8 +447,8 @@
     0.881,
     0.35
    ],
-   "bytes": 174664,
-   "glb": "da456e5603595eb8d8119ce17f35ef4090e261ff51d25e66b1ae3aa7d1d42db5",
+   "bytes": 173732,
+   "glb": "e633b99227e0c4b198950c4ede819985d82938f5b858c5a978eedefeadd312a8",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/metal-stool-01.webp",
    "builder": "stool",
@@ -458,8 +458,8 @@
     0.36,
     0.88
    ],
-   "fbx": "c598829e52a193e85b73e2ea29bc2b6a1f2e2c54961b288fd41b193afe778f14",
-   "blend": "990405d052c3d775036d42eb3abeec19b6de7a2c97445983fe970e46d63a5505"
+   "fbx": "b421199ffb59a1f9b16a6da3217b3421c6debb4f8842f57bb014932cefd34fd9",
+   "blend": "230ff2a345fcfa04d0235c6109c147252606767cf3f00298e0dba4dbccb3e1c9"
   },
   {
    "id": "metal-stool-02",
@@ -477,8 +477,8 @@
     0.463,
     0.45
    ],
-   "bytes": 174696,
-   "glb": "d40d2e16e5d34eac07a9dcb27ebab5700bf7d2064f76e2ec37d9a0e656672d5f",
+   "bytes": 173764,
+   "glb": "b5996ba042ca8e07104a8ba9ab56c8c9b8d2072c2a815774d9e61769c8b58835",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/metal-stool-02.webp",
    "builder": "stool",
@@ -488,8 +488,8 @@
     0.47,
     0.46
    ],
-   "fbx": "3497d9b79ff635e6a3cb415832ed59cd0494b08de4d227e4353b7ac730c22d81",
-   "blend": "e319a7dcb3156a296e19a78eadf721187f65043f3fa41ac80f7ad6015c906d09"
+   "fbx": "8d3ecf698e53f7f7ccd6becd6b7395af4748e00e0c62b1e4672f5c5a8e3faf5f",
+   "blend": "0d885291299b4dd5bb4751ce80d0e55a7f77659af5156aabef73c0c2d5e2b50b"
   },
   {
    "id": "metal-stool-03",
@@ -505,8 +505,8 @@
     1.021,
     0.46
    ],
-   "bytes": 174680,
-   "glb": "3d7de8b00b3094d8fe839c59682e1ee2d01175f7bebba2c85b8807bd4fc2e1b9",
+   "bytes": 173748,
+   "glb": "6226e6c8ca70315371f5519a9999f0fcc5a36465d372c06f8c9092a29af6f7f0",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/metal-stool-03.webp",
    "builder": "stool",
@@ -516,8 +516,8 @@
     0.47,
     1.02
    ],
-   "fbx": "9628dc0349094669c02a2aa1336283355f5b521a12300b85b3e0aba34935976f",
-   "blend": "fea95975d846256dc338f9dcf07e24030c5f91a97cbaed1247d0d5f32fc1e9ce"
+   "fbx": "6cc355248e588dafca700ffd328827d22b88e6da76f6410c6ea6b04e2423481d",
+   "blend": "26e76070fd2d95dfacaf57fedc9a0d88a8d32a18dc68187c7770c434728fbd86"
   },
   {
    "id": "metal-tool-chest",
@@ -545,8 +545,8 @@
     0.41,
     0.65
    ],
-   "fbx": "ccae0e901d13c8cda5044986d9c6cce8093e943fb5465883616ab95685bb300a",
-   "blend": "0982a88e79239cef2b54268e2b8c075be0683314105bc9a477ea5a660f05f37f"
+   "fbx": "f06e83c8af7567f82ba32f9a80515f6a9302e77499423b1e0f8d64df0c979bc6",
+   "blend": "4bfc018f23cc2b7f66ba8707e919aae0a8383e23d2069c6e7cbc3d7143747096"
   },
   {
    "id": "metal-toolbox",
@@ -575,8 +575,8 @@
     0.29,
     0.35
    ],
-   "fbx": "ec92fa525174e1d9b3e39dd9691b6cbde9a344f085ba448ba3bc077885634714",
-   "blend": "c92bd8d3908beaf0a70a03ddb5951cdb998e4b5830aff93e466b09a051ef9cfc"
+   "fbx": "2446f346b7afc9a2fc3db4db7ecacf0335909cc81df79b434c3b7de1a81e0f72",
+   "blend": "bc81b09a6d3322b30ce8c6e0b36b7d6ee7acc7354e1216a7b4ccc6a647f5caaa"
   },
   {
    "id": "metal-trash-can",
@@ -603,8 +603,8 @@
     0.56,
     0.91
    ],
-   "fbx": "7776541e2af748bd125a918372fedf163f346dcb81169714d22ffaf94f777972",
-   "blend": "2a0ac93351d9700e414ff5d361087c593c68972e4ab70381745a1b81a6427260"
+   "fbx": "68c629e6d4b5b4fb6a6b77440024d842727c82a976ac9c6c4473917e22c9ef78",
+   "blend": "c2c340616bdfe823715cc351c8e277c245183cf139123592d56ddb5b93481355"
   },
   {
    "id": "mid-century-lounge-chair",
@@ -622,8 +622,8 @@
     1.135,
     0.81
    ],
-   "bytes": 182828,
-   "glb": "a14f92f9aa19bd3ffb376f8af0bc09805ca7f1ecb3eaf9bb5fc45a909ace0999",
+   "bytes": 181896,
+   "glb": "f95db33dc5dffbafae6b31f5063237640e688f51e8bbdebcf81645b2d3e9e257",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/mid-century-lounge-chair.webp",
    "builder": "chair",
@@ -633,8 +633,8 @@
     1.19,
     1.17
    ],
-   "fbx": "0306119b96b2339b6e899148864231e8ecd5ad4069048bc6e2d7c84c45259e22",
-   "blend": "5246b4a6e7ba39e28887aae7e4e4c47e3849d16fb4a3b489170415250b7ee4be"
+   "fbx": "519a602bc1f0c38f23d7ed6819a34f312b2c57057f6510ea9eebb7fc74095925",
+   "blend": "c0cbb34ff40cf3ddaf0645c82b774fc9865fd6474582ff4ffc45a63f936c8a4e"
   },
   {
    "id": "modern-arm-chair-01",
@@ -651,8 +651,8 @@
     0.985,
     0.81
    ],
-   "bytes": 182876,
-   "glb": "4d60295f31aee38e68eae6ae9c19f9fba140bf4e9840bced63dad2e4e0a004d3",
+   "bytes": 181944,
+   "glb": "a7fb3cc94dad640db37d4251d17d6111ed9b75fbc6eee029dfe21330c10203a6",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modern-arm-chair-01.webp",
    "builder": "chair",
@@ -662,8 +662,8 @@
     0.99,
     1.02
    ],
-   "fbx": "31bfd44a30a1cc6c24747b0e15fcc85b313e73aad24797ac8e9e7c399bdd7e3a",
-   "blend": "24abba113c2bab4390d8c292656ac693ed6a16707070a7331b104cf1d96d9c1e"
+   "fbx": "665649ecf6336e58d062e1f14afceb139893ac31c0df0791e0b5006908a81dfd",
+   "blend": "a0c1ea5915f769b71474bbae98079cd62bae029a8d5d05e8db2317977829e65a"
   },
   {
    "id": "modern-ceiling-lamp-01",
@@ -691,8 +691,8 @@
     0.43,
     0.95
    ],
-   "fbx": "ce903b00e130f932e044e4d8d459e6fa993f987b02da974fc6203bad45c15673",
-   "blend": "7415536f24731914b874b3eb723482028a76252d2f7611a05470842c3fbef3ac"
+   "fbx": "02ac77690d8646b4b64c1f5ad4dde274282a1e51b27b5f383c1c7754a92faa90",
+   "blend": "f7a9cf76e03b77b549a020b409d7ff5c15d0f776a7deb5d865d2d2e3ee8b59a3"
   },
   {
    "id": "modern-coffee-table-01",
@@ -709,8 +709,8 @@
     0.39,
     0.6
    ],
-   "bytes": 212796,
-   "glb": "bbc39a237347b31d23fe8682307bf1100a151d19293ea1781b3ce12f1c38103c",
+   "bytes": 211864,
+   "glb": "91217a17b4b4e808a984c79bdae1907e53fab5910ec4ad5aeb5c5318c153a809",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modern-coffee-table-01.webp",
    "builder": "table",
@@ -720,8 +720,8 @@
     0.6,
     0.39
    ],
-   "fbx": "9e433aafd624877096c5fc3142aed11377f46d69b52f60f43825327c8fefe55a",
-   "blend": "f5a5071130923a445d0328b6cdcca5ebceda8b3e092c24458b442bc3ec78f956"
+   "fbx": "105349ebd689c8dabe6b7b8f35c871695d1977f6ea116735d09c798971d2615e",
+   "blend": "56649ab774580b60283350c3d1583d4013cc952ab92cf538dd348daebe9551c9"
   },
   {
    "id": "modern-coffee-table-02",
@@ -738,8 +738,8 @@
     0.37,
     1.2
    ],
-   "bytes": 212840,
-   "glb": "a9ed438288ae9d55f4d1f3c82a2c2a6456add8f11148daa63553c15db158edd4",
+   "bytes": 211908,
+   "glb": "39527706f2a7089616368b0bc2ac3e5e6e9d4ea641e7aaf88bd3f145d4f69e4a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modern-coffee-table-02.webp",
    "builder": "table",
@@ -749,8 +749,8 @@
     1.2,
     0.37
    ],
-   "fbx": "709c24b47ecba3fff8c5ef441c752a03ef3669be3981f23342df25a8c6f04e1f",
-   "blend": "89b0423c022b39ddbcc2991e741ca7ddeb72b877ce0fb1e3ed97bd54087a8882"
+   "fbx": "f8a63ec0eedd8786ece247dca9faea38cd2a9d4b41ef59718da76e62df831a26",
+   "blend": "722b15d697921c6fb37fa32b0fda706061b69c9d2a807fb9dd77af254deb12bd"
   },
   {
    "id": "modern-wooden-cabinet",
@@ -767,8 +767,8 @@
     0.68,
     0.565
    ],
-   "bytes": 338820,
-   "glb": "ccdbec76a71d7244096cbb459bb47c6a134992ea5eaf3f4e92fa9ff7c5ca4b6b",
+   "bytes": 337888,
+   "glb": "95de61d0d834262d65c01aa23f4e4e97edd223259c7dcb6f941595c36ecd3766",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modern-wooden-cabinet.webp",
    "builder": "cabinet",
@@ -778,8 +778,8 @@
     0.52,
     0.68
    ],
-   "fbx": "e334205f41810195701885013a39a1b7f426ab0107df4ce507a7464b215a834b",
-   "blend": "e5fbbb29312674ae4c34d5fa4537f945866ae299193a3fb78a74e5ac9be172c6"
+   "fbx": "013312d919e790534cf03676d518be91aa4deaf1b18823e6b558a65fac62358e",
+   "blend": "21777257e4e902d48de1ebc305f878055b2c6e76b6436338ab467cd4d220e119"
   },
   {
    "id": "modified-thermos",
@@ -807,8 +807,8 @@
     0.1,
     0.31
    ],
-   "fbx": "7a03ca0c2f3cccba54f5d3217bbe225d565581b4e5e4c45b12fcada9fd336d10",
-   "blend": "81cb9deb021a6c69926aa77e9db12814b18369b7504ac68fcaef1d3a3cbe7e2d"
+   "fbx": "826ae3632d592c1e528afd753ae837d04d65ef19722b7821ca68000fc050e9bd",
+   "blend": "332f4efd679a1a66e1b4509e8f65d4a649e2393fe8589d023972a29056d371be"
   },
   {
    "id": "modular-airduct-circular-01",
@@ -835,8 +835,8 @@
     1.46,
     1.32
    ],
-   "fbx": "c34cb43ace57f31852c2e252e1a38deefaa4ac7689a739819e6195a688359117",
-   "blend": "b9747fa5bcde5dcd0523c1501d9cb988c3a77e5662e4f0d2fdd2b4c9f7db7a4d"
+   "fbx": "ec84394cd3efb75f3e329fce28b80c975bbc47157cbdeb0c165b7bcf5f9c7758",
+   "blend": "3485a3c0442e64c57babea18cd459a53a8e69217d8591857385bf68c8afb80d5"
   },
   {
    "id": "modular-airduct-rectangular-01",
@@ -863,8 +863,8 @@
     2.59,
     1.26
    ],
-   "fbx": "e88bf535598f1e717f0c07bd80fa724d89bb069a0c96e258db09a5140e4774ce",
-   "blend": "5161312c43cf88e8fddeb772b8e32a1192109300ae17ac0cb33b3d0d94a26f5c"
+   "fbx": "428a879ba3e1ebcd7231aa1aca0d3ebca47bd56a59d762edc7260dc7d9591033",
+   "blend": "40d1d094115b836bd0cc3e06041b19fe5023a196b8ced4dbc2202a0786fb24e2"
   },
   {
    "id": "modular-chainlink-fence",
@@ -891,8 +891,8 @@
     2.15,
     2.52
    ],
-   "fbx": "2ffae525088189b6454ef0d6e7b905803530667833879f7ff954b157535ab1f0",
-   "blend": "3e7361ea00a759e168bb0dd5b034d8d724154913152bdd31efc264f106e9c2e4"
+   "fbx": "901ec755f68fc7caaa8ffb13ebcca9d1ed5c8543295481123ad9b2c8699a09fa",
+   "blend": "48a534a0523c720117ffb50b23deeeaa39649f1962f479e135d994f5c2772f01"
   },
   {
    "id": "modular-cliff-wall",
@@ -919,8 +919,8 @@
     2.01,
     4.39
    ],
-   "fbx": "f54aedf324852d476c896379d41001319c52a7f999c76c896047ef22f23e613b",
-   "blend": "dd60627a42be407a14bd24d001aca42e76002cf518cbe52b2c0826e34ad87927"
+   "fbx": "cd1f2550f343530642591524ef6ce7b023450f38ca2e2607c8485316ee05a3f9",
+   "blend": "8e791c3570bb1a673f506738fadc903083a0279cd7dea4a7cde9f1d72d7bd033"
   },
   {
    "id": "modular-electric-cables",
@@ -949,8 +949,8 @@
     0.22,
     0.76
    ],
-   "fbx": "6eb62982c808e0090b56ca8b13df041ce91e1b86f67b2925c462ab2829f9c9db",
-   "blend": "90722cf2359e43f616602c7053f3672a546b1f164077ec379f2eed1117eb145e"
+   "fbx": "b5d9cf8af5a51eccacc24a6aa9e709293e64c692724d4f9c9c2d483c44aafdea",
+   "blend": "dd0f445b88662b3d1906dbad9421d3f3ec30c7ebac6e6a578381095a9d55e3ab"
   },
   {
    "id": "modular-electricity-poles",
@@ -968,8 +968,8 @@
     7,
     1.9
    ],
-   "bytes": 474372,
-   "glb": "ae35b218171444c449c4725f305e9c3942d2a15d67db08fec630947dfe106223",
+   "bytes": 473440,
+   "glb": "e928590fc4886a7ad4530a5e6283dde96f8c022bc7cae63e54b1ed8f295df95a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modular-electricity-poles.webp",
    "builder": "poles",
@@ -979,8 +979,8 @@
     1.96,
     7
    ],
-   "fbx": "8b457f4b8c5d7c1bd03e491dc890661aea55e62be2b0710bfa108200752b1702",
-   "blend": "78eb8e60e8ece4d06df75308cbd4788d2d31a0f0adbf843a144ade87ce9436c6"
+   "fbx": "163a4c6afc6b3a9dcc2879401050513d7b0955107b021a7f0112514d12fc2be3",
+   "blend": "5dec8ac45f9137a65a5122b692efa61994cc7e085ae2533ab3cff9074d403ebd"
   },
   {
    "id": "modular-factory-facade",
@@ -1010,8 +1010,8 @@
     5.36,
     29
    ],
-   "fbx": "2d4ce921c28ff4784321a3d99cbf40e454aabaeec01171ef58a70522533c6f24",
-   "blend": "607bcae2cfee779cc5ebc6dab675c134199789492e899c8e8cdf44e2a67f3419"
+   "fbx": "18e2cf646693a995d1e072868925138f73cbb26cbfb550827452aa19101c2531",
+   "blend": "d5cd17f3c80ff0d5b73b8c98200a9f5a4728083b743c3fc382a90b8a261933cc"
   },
   {
    "id": "modular-fire-escape",
@@ -1038,8 +1038,8 @@
     1.42,
     9.76
    ],
-   "fbx": "e1f8d5f168ca38eaf9a6b2989ce2a0659544c493c93d21aef0d716961f1e196b",
-   "blend": "51646e2786b9a60405c7649ee9926a6e1e4b0be1082d0f690658aec3b8594b1d"
+   "fbx": "c807560a2acc51705a65cace1a822186248dbe30294cb40b0fce1d32224ee1b1",
+   "blend": "193d8d6ce3e7e75f7f82471eccbcc1991f98941486e427b3511e071fedfe64ff"
   },
   {
    "id": "modular-fort-01",
@@ -1066,8 +1066,8 @@
     42.67,
     13.67
    ],
-   "fbx": "8114da698b5f24bce3b81e51647b172ab6dcffb4be9ade0cb39a0b8714938b58",
-   "blend": "c916ee5a909f4b46e4e6738c91f4860d53027672b6e263d6d9d3e58bd4828f90"
+   "fbx": "b85919d06ba0e4dd5b36280e181849ba9e7d5668992300b0a74d91e54d128712",
+   "blend": "3eb2b01db6ee3c840733897fa59d5e599a1814421089d063a968eeda6d035431"
   },
   {
    "id": "modular-industrial-pipes-01",
@@ -1094,8 +1094,8 @@
     0.31,
     1.96
    ],
-   "fbx": "82302ff4eaca9ba348518db9c0580a67c7f5b00cbcecde2a459cab07ed1b8758",
-   "blend": "5212030756e3a26b7aceaf3b075c8e9fffc195e49c656be0d4d60d6686958788"
+   "fbx": "81763fbd9b69b241c185caeb75fb6f30ab75bb4a5cae80126d02e0cbe82db8f6",
+   "blend": "231e92e42ec6f222cb998d7b25ebddc390355920bf549e3aa0d7725f346f2376"
   },
   {
    "id": "modular-metal-gutter",
@@ -1122,8 +1122,8 @@
     1.51,
     1.84
    ],
-   "fbx": "18f96d9008a65e041637457d30155977736c31e41f5d63b2b9e4175ffa54dbaa",
-   "blend": "24226b0b1b69c4430820576e296af2fb63543fadb598f6e7e259aef72fd30414"
+   "fbx": "a578966488b64c8db537b18930eb5afbf8132b8ec75aa3576c1aed45fd278833",
+   "blend": "2c88da1013b92b7cba70f674d743652adb8a3c64792db8d97c1e05943f4931e0"
   },
   {
    "id": "modular-pipes",
@@ -1151,8 +1151,8 @@
     0.46,
     2.44
    ],
-   "fbx": "5c48976d9af39a4b43cecc2c3ef14fdd0d622303e1329dba40502c0398ed86fe",
-   "blend": "f6ab92cd8473dadfdb2e6a457251899bc6adcfb0f1ae1209fd137e551ec0ad05"
+   "fbx": "58f02075fcfec32075215fa6b1e6801dc5a5c69909048bc0e519a0dbc79b7eda",
+   "blend": "feab28107d6b79e0c24dc30b40b8d28ecc7ccc55823b371d97e9b91df91157d8"
   },
   {
    "id": "modular-pipes-plastic-01",
@@ -1181,8 +1181,8 @@
     0.36,
     0.08
    ],
-   "fbx": "d00327c178bde5290749992120ca16db8cc88e0cd6cb67c6b3bbb51178078da4",
-   "blend": "df2197daab202e845ec3516763fe4bdd83755a3a9af003e5bc2c57fd3bb4c9ba"
+   "fbx": "838464a8f004028016ccd12be54fb70da528bf6dac69eaea0809b28342ce2c51",
+   "blend": "7e88396ef552be00d09f22d61606c41c7c1a6e53c367fd73e3c92b8e45dc8766"
   },
   {
    "id": "modular-street-seating",
@@ -1199,8 +1199,8 @@
     0.905,
     0.76
    ],
-   "bytes": 261704,
-   "glb": "49d5020100d1cc32adb97a033c6e21e47b6d4937b2f3068197c8da3fb98f55c2",
+   "bytes": 260772,
+   "glb": "1d376b9487ea6e8953e7b37114a59bcd013ad7614ede35ef49371767de56b5f7",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modular-street-seating.webp",
    "builder": "bench",
@@ -1210,8 +1210,8 @@
     0.77,
     0.95
    ],
-   "fbx": "f360f0b4f8cfaab20f0e7b566f34e9c76cb9fb618ea1e5cd0795301562e2c407",
-   "blend": "0e04359e432a0dfa7fffebfd6af7062a71e067129b03dd2331b45f6d07613bd2"
+   "fbx": "473552aaafd064ec9c74078544e6ec108c1af951c74c42587d62c320660b377c",
+   "blend": "f93bb9cca495fb9bb1759dd15efcc2e1ac1efec3382dd16e946f2fda14cd0931"
   },
   {
    "id": "modular-urban-apartments-facade",
@@ -1241,8 +1241,8 @@
     6.67,
     17
    ],
-   "fbx": "7916355b09ef00311cf93e6a8af20e6ba4f2ada214687e43c51c556fe48061eb",
-   "blend": "4af3095a9ad53a855980bd5b81e46627a74eee17d0ac660c759f4466697aa463"
+   "fbx": "00bce630ee8a4fd2240a1abd923b560e800269e001a2f20d0698a4cdb0c3b71c",
+   "blend": "92232b00013884b335d29bd962f6856079aeaf69b29a8a210243c761e560bf8f"
   },
   {
    "id": "modular-wooden-pier",
@@ -1259,8 +1259,8 @@
     1.85,
     19.009
    ],
-   "bytes": 436976,
-   "glb": "0cd0cdc4df30781f8eec657a4ff5864f864cce92c489f746fc33ebd4f7e2dd5e",
+   "bytes": 436044,
+   "glb": "5647e0f5221d800e6c9d63d45e69858e5083bf85740a49c382acf2d6f879b079",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/modular-wooden-pier.webp",
    "builder": "pier",
@@ -1270,8 +1270,8 @@
     19.03,
     7.52
    ],
-   "fbx": "285dfecfd65846fc6828d65562bc0abb9295f4a343565e8151811309d2f595bf",
-   "blend": "5bd13df89e43252e5a9c8d7cbad0430786ecb3e1dd6eca453c8249ae65aa4a0f"
+   "fbx": "c4030a229c59b38f6b32974624a48b3726caa0437deaf4e1e04ae1a4eaa1d38e",
+   "blend": "d8cbdfadd815d941a037a5de314ccaf724b4e568fedd4a3f360369ef4918e675"
   },
   {
    "id": "moon-rock-01",
@@ -1298,8 +1298,8 @@
     0.11,
     0.08
    ],
-   "fbx": "69867f53e21c7159bb7670858f78702f0d335f5175739b2b1b81094f74d523f4",
-   "blend": "e9c58f52e06aa461b5cedd0b054b0bdb53f88947b46a23132b8dded693bc31e9"
+   "fbx": "07d8e71220244b83c467c7a597338d501924be741eb0eb7db39ce1981702cbf5",
+   "blend": "f9dede924d7bd3d847babdfdf729c8956b17a650134f251faa22e0213df50225"
   },
   {
    "id": "moon-rock-02",
@@ -1326,8 +1326,8 @@
     0.25,
     0.2
    ],
-   "fbx": "64da411bc940b5d6a6e664d161f45842e47c3e1b6884d120b232f05278b529d2",
-   "blend": "5d655215ead769d9cb8e66db668ebea99a15a522dde4aaee6265ac4d8de64b9c"
+   "fbx": "2578f0b217b5f5627dbaee241cb6a96a879526302fa1a208334e387e83f4bc00",
+   "blend": "42b41df6974c934050c5faab8f87df492dc56a9da0688bf0a172f1f5dde10a47"
   },
   {
    "id": "moon-rock-03",
@@ -1354,8 +1354,8 @@
     0.09,
     0.06
    ],
-   "fbx": "2f5369db81044015a214104a63bfb67726c43f134a15158b63fb298bd20820e0",
-   "blend": "65b1657add7b6c018e09f04ef7cba8d49bd1bcf7f7e369faccb104f489f587ba"
+   "fbx": "2be8235c20bea7dd99fa59036f017726daa962f296641c173eea0321de0ce1f8",
+   "blend": "40207b9f39a772c8413bd80fc29a254f3d03609d9954ae1c70555ab60da93d7e"
   },
   {
    "id": "moon-rock-04",
@@ -1382,8 +1382,8 @@
     0.17,
     0.05
    ],
-   "fbx": "2273f6b4961b0b125d95efb52a603366fc73b112e89efe56ed0caa32a37744f6",
-   "blend": "43a24e5bb2cb756b8b35cd945b370fba6955d88ccdc0bd39385d8639471bc0c9"
+   "fbx": "12c85bdae3890aee04374a1e7a4fdca9b5b2d902526d9b17cf81c80b0623adf2",
+   "blend": "66bb13cfd9bcc373049ca495e9415792e25d9e8668ff243638606764aa04172b"
   },
   {
    "id": "moon-rock-05",
@@ -1410,8 +1410,8 @@
     0.08,
     0.07
    ],
-   "fbx": "c379a999145ffb8afb60d0e03203b33f7b603655f94c250319b5c92a1e4ac4a8",
-   "blend": "471eef0ad8b6768c1c669d3d5fe37dae44ed81655d5051c79a2c78b6904e12fb"
+   "fbx": "a5d38e1d1fd83ca5ffc9aa7f5cbab65de1a8f18b757edecfc88ab910d46f2e75",
+   "blend": "1f1ddab1e713e3155fd25b25d430303b1912c83a2980b22285022537f80f2515"
   },
   {
    "id": "moon-rock-06",
@@ -1438,8 +1438,8 @@
     0.09,
     0.06
    ],
-   "fbx": "c560fb171c998c16c9c92f5d537ca241ee313abc016057b0cba5016606b5d51e",
-   "blend": "ffb0952f6bc2182e04bb608330da7069de2510b9f19b95ecbc7fc59faabca4fe"
+   "fbx": "c727df3796b6f8912a1543f78dde882af1defb808aafb1666dab928c7d23ea39",
+   "blend": "8082bd3814cae6492e2e333179a4e40d960965c03f2665d7aca5ea7499e042ef"
   },
   {
    "id": "moon-rock-07",
@@ -1466,8 +1466,8 @@
     0.07,
     0.06
    ],
-   "fbx": "4068a2816bf58e5d434721ae0fea663b4d3a76a34db3f15978105e3180b83fab",
-   "blend": "ce9137d89322014ab0d4eae0a179fc6999ca7b07cc413593d70f953735738069"
+   "fbx": "9a27e1900ae8017497e2611f763108cae1fa443a61618c20fcdfd0f86a496dfd",
+   "blend": "ccc6ba73c076afd8b8d5ebdc98e39868cc8b245819b5c1183fb6e52218168144"
   },
   {
    "id": "mosasaurus",
@@ -1494,8 +1494,8 @@
     5.5,
     1.1
    ],
-   "fbx": "dc998ca834cac1a7a74fa1f277f5cb7ecaf8fdb05317fb39a29c188b51bd33b7",
-   "blend": "b955bf47df9c5bcc0ddeb3596aa4d0eae9d7203ecc71d4f0a0a9068442e44d53"
+   "fbx": "3d948d9dc8b5f2296ceb282979e8256039398c4c5553d94cc9b0d75a6aad4984",
+   "blend": "40c08422baf13edbfd91c8a306315c21c14301e7d7e93b39378bc9cf25117c77"
   },
   {
    "id": "moss-01",
@@ -1522,8 +1522,8 @@
     0.03,
     0.04
    ],
-   "fbx": "a5b89f8464f8a0a826d5fa65e2c2b7e54611adcf5356c58809297eef6c094133",
-   "blend": "459b225826ace06067a33f9bca8f98948befd34cbf5fd042b065b68392858e74"
+   "fbx": "4a0eb768d1f77fbdb0dd617158575e4504b8dd1baedac83cdf50407ade5a3f87",
+   "blend": "77af2d4eaf66a750df1922b59a1c844660e1cc96b8a70db9ab7dd0ea1e3ea2ef"
   },
   {
    "id": "mountainside",
@@ -1550,8 +1550,8 @@
     5.25,
     10.52
    ],
-   "fbx": "248b025781c7c9d3e7cd0dcba04849bed1194a9be18fe83a0886e6aecd4958cd",
-   "blend": "4b127d7244d8d69f125bed9db9a4bb406c81013a5b75d21786f5cad23ff3a89e"
+   "fbx": "12da23e5d256c89f7c1beb12e4ee899ce2eb9a089a68a9556d279eeb41024686",
+   "blend": "1f966af47d004a89f0b7e5632d1463bb0cf2beb9a2659d54ce9e8e269c1f22f6"
   },
   {
    "id": "mounted-fluorescent-lights",
@@ -1579,8 +1579,8 @@
     0.64,
     0.04
    ],
-   "fbx": "e44f9f998aeb8d977ce97f4f94a739329936f0a27a3e8da2679a66a327943a15",
-   "blend": "440081d4c1d34368f0de9fb5e6a498d39b6369379b4ee41571d73e5a50f56122"
+   "fbx": "86ad203277a7c489f2f7ee2fa7ee35bbbf45333ab3d6a4092aad781da5624ef3",
+   "blend": "63f1edd923252895691383973d209646247286e0c0a5fc0d5d06979f1d15ba38"
   },
   {
    "id": "mousetrap",
@@ -1597,8 +1597,8 @@
     0.064,
     0.1
    ],
-   "bytes": 149520,
-   "glb": "dee6492689dcb7e93a1c52cdc8e93cb36a4ff62f2919fdf15fa3f72e31171170",
+   "bytes": 148588,
+   "glb": "f3eb2ffc1aedc17965c6ffcc3b669c103353167582130992df0c437da1eb6b30",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/mousetrap.webp",
    "builder": "snap",
@@ -1608,8 +1608,8 @@
     0.1,
     0.02
    ],
-   "fbx": "48732dca64e165507679ae3bad83218e00fc17f768976697640e680f6e348b51",
-   "blend": "fd0695cef9af690834f418031676e51b3c9eea357853c56c7541268f536c3358"
+   "fbx": "3c160a9b95114d7acd12f8ea2900ecaca110c0080f9f2fe959bdae96f783e43e",
+   "blend": "5ac928a6368c5d2628f83cd252e0fd07b3913922baec9a30e68b65c47839ed16"
   },
   {
    "id": "multi-cleaner-5-litre",
@@ -1636,8 +1636,8 @@
     0.11,
     0.3
    ],
-   "fbx": "9558919db122ecd53f83fa765cd85f84c92ca657c1fd151cb42cbbec141c7f9b",
-   "blend": "a1ac166c89bda5c5ff64fcbb1c38149b2bf16b08ad383e714cdb2d6bb2ce642a"
+   "fbx": "8e0d24010fc1e22b7246f8907372363441e12d6d1a2d14717dd7fcc4b728663e",
+   "blend": "00e933f369098844c31c69cd2b61583feb5621872e51506a938c6e469c92d88c"
   },
   {
    "id": "multi-cleaner-bottle",
@@ -1664,8 +1664,8 @@
     0.09,
     0.23
    ],
-   "fbx": "77402208e35a39dc98c047f5932c2b9465ab0f3fe256eb2d43808c883d75dfae",
-   "blend": "fa834efba7c310b51fc7f522b03a1bb804460c16bf5b02778129b0176163142c"
+   "fbx": "07d838081d1c37a0729b10fa59b0f6cd569e6c1576e8f4a9d5fd2a78a96f56bd",
+   "blend": "3f08bd3e03f3ce69a5e5438540d7b8ca1d532bad122246335053890aace458cc"
   },
   {
    "id": "namaqualand-boulder-02",
@@ -1692,8 +1692,8 @@
     1.23,
     0.88
    ],
-   "fbx": "28343f742d65a019bc1751badae72d3a7813d5fb699ff81ee66a87155b3b8535",
-   "blend": "bbf6f4d1b063759a3bf47bc8d1ded3930a33ab9fc528ce0d46ec96b9ba91b2c7"
+   "fbx": "d1c6b027d139d8d6749dfecf74896b8a28d1e443454691efdab8a0737d21c2f3",
+   "blend": "169d961705f2d66f2ff223917f966025857001766b2b457348e5ce3c2f9fa33a"
   },
   {
    "id": "namaqualand-boulder-03",
@@ -1720,8 +1720,8 @@
     3.06,
     1.47
    ],
-   "fbx": "bb74cb66217728475285bb6fb27a06518ac285e2016dce4d333db11a22cc1306",
-   "blend": "54f6c0afe82d74483343bcaa36c2dbe64d100a90dfd4a7c567b42f2fa4660358"
+   "fbx": "2a24eae11323ed1d2c6ef1348c8747d6a6cdafb8be4a63c018f01ade9447249f",
+   "blend": "0ce16b39b12c040af57c797ec0162c8be0d33e49927b8d7b213fc06cfbaec018"
   },
   {
    "id": "namaqualand-boulder-04",
@@ -1748,8 +1748,8 @@
     2.5,
     1.9
    ],
-   "fbx": "38ea4da8c4f8720a5ade61478d294b1c12d9c4385e134c4324b8289a9e2e2481",
-   "blend": "222c03a69d179cc21139d29d21ceacaca09d0f989da09cd1023b2043b89d9efb"
+   "fbx": "8c434c244a3ce1bfa79cd2dd1aa680f0c0b2e1bf44f52db67a03c66418e4b020",
+   "blend": "9bbbfe0c4f16fbcd9a7e162fc99421c641682b4e1474efc9eaa69960fa4de000"
   },
   {
    "id": "namaqualand-boulder-05",
@@ -1776,8 +1776,8 @@
     0.75,
     0.54
    ],
-   "fbx": "9a34b5fb6d842a87fc890831c156aeba7533dcf956682a9c4f71fb35747ac098",
-   "blend": "e1e36fd1d588778c06bc5a36162ea07c6445e185fcb71a3dade604bfd9c253c9"
+   "fbx": "326bb275affe9bd56adee67f03431e35544ce9b2d35b631ea8e2421c10f9f9fb",
+   "blend": "ba2b0e5d6a2cbc42080cd296ec83936468ccc62e71b760bfadf9b6f950c0bdf3"
   },
   {
    "id": "namaqualand-boulder-06",
@@ -1804,8 +1804,8 @@
     1.21,
     0.65
    ],
-   "fbx": "eaf44342ffb1eacc4c5722e587ed188b173ea75ccaa5cd9a7990addeec0507b5",
-   "blend": "de7a06d98d9e66e7ff39456c9b1c0206db215e4597eff3fcd64799dc20a89380"
+   "fbx": "f4ea39c1cbca17baf1e1d7ac074612bbd983cb60db8bf92ec351def662698385",
+   "blend": "bf2bfe4cf0e5c3c99d8307112ae291914918250743adb13a384a5c89f23c2b24"
   },
   {
    "id": "namaqualand-boulders-01",
@@ -1832,8 +1832,8 @@
     0.59,
     0.25
    ],
-   "fbx": "4233592b9880bd9c71010306e3336a29675d8fc91b553ca097a921b30ec535e5",
-   "blend": "3ec2710c83ab7dc503ad957a79c801a36b120c79fd9b8909beee3dfdd179cc1d"
+   "fbx": "8f241b9a9da854a3a0d5199c03984c684a28305567165a7e2051165e83ba5f56",
+   "blend": "bc9ef3e204423ea6197ee95aaa925f8dbde44bc5e9cbabce54a6adc335fb0e58"
   },
   {
    "id": "namaqualand-cliff-01",
@@ -1860,8 +1860,8 @@
     4.39,
     4.96
    ],
-   "fbx": "2e5b8669e9276a550b48350fbb1836993fa066ec55d356fb59a626f6083cdbee",
-   "blend": "ad1d768536c92a8f834a0e4866093c7023799774ed0a6721eeb9c3e6bdc83027"
+   "fbx": "41c8c974b57d57b85d5b10a1592356af708fd1d027a4d6fe26f9c396bfaf42c4",
+   "blend": "065d1eab664845c6b1c746cce4fc1964c37a5c98c5c39561f26b13d4c974c1bf"
   },
   {
    "id": "namaqualand-cliff-02",
@@ -1888,8 +1888,8 @@
     6.59,
     7.18
    ],
-   "fbx": "beffceca4a7b5994d9db1f97686d1693fc80a444394e80a31e4c3b6a0b5387af",
-   "blend": "8ac25891aae500dc59ad1753c5e3783b3f1e17e49dccce3315653ba0d0237877"
+   "fbx": "e6cc7c8509d8b6630287e4df1a096a2ea96566842849fd88da8a72a470b68bb5",
+   "blend": "adf597d041983fcb32e38014bcd7e8f50ec5bfb19d869b555f4771108fb14828"
   },
   {
    "id": "namaqualand-rocks-01",
@@ -1916,8 +1916,8 @@
     0.22,
     0.15
    ],
-   "fbx": "91dfd8a74790fdc96baad6570e78cb037ed70488a7b682633e50e7494d5db7fb",
-   "blend": "f27f9dd961c25ed14319d653c5fbc06b63019039de27cca55696416dd871074b"
+   "fbx": "87bf41c5b0dbeb7926ee0e1e90658f44752bd255fbd33518356f71dc083ec32f",
+   "blend": "926f6d591f7ddacdf9e2b36ca295dfde9a1ee048a020dea1d12674bdd8031a4f"
   },
   {
    "id": "namaqualand-stones-01",
@@ -1944,8 +1944,8 @@
     0.11,
     0.08
    ],
-   "fbx": "f7fb58bdd58327891bc2880ea9cbe73eb0ecd0faf94a1f74e2778a77422911ce",
-   "blend": "768d239ba17eca001277a4eb46c36e216dcec25a5e6505229669505a21eb5ffb"
+   "fbx": "46f4f4537a63b7497919f6bc805b4368b0dc4ad88884847cfa41667f9d45c13b",
+   "blend": "af0aa2682780db0fd5051f154f587fd4a97664c0bf464bdb806ff210120efe87"
   },
   {
    "id": "nettle-plant",
@@ -1972,8 +1972,8 @@
     0.1,
     0.22
    ],
-   "fbx": "9682c02d346025628ce918583ea0c3cb107daff9c14583fefacfc45b337ed0b9",
-   "blend": "26af092bbf8ca2118d6724428c648448b879d362eb855b36f3d5d87d4f667cb6"
+   "fbx": "47992132544e8bb71a2f83e95a6a1ca66501a7ceb2fb6d4c4de5a9ffee90126d",
+   "blend": "3e9af11e6b95de1883ac0bd30fa3d68b924cffe8616fddb119e0f0f1b0714f85"
   },
   {
    "id": "oak-barrel",
@@ -1990,8 +1990,8 @@
     0.85,
     0.62
    ],
-   "bytes": 268864,
-   "glb": "fae9542469e255da1a8d55314aeabcc7ea647ac273ac2647f94a167346657f7c",
+   "bytes": 267932,
+   "glb": "70533e3b322db2d76ea072e76853861636cc649a9d81e3e474f6c45821728dc6",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/oak-barrel.webp",
    "builder": "vessel",
@@ -2001,8 +2001,8 @@
     0.62,
     0.85
    ],
-   "fbx": "c2fc503366d9ffea9ccf0d82b0a686369d3a58b85be2b5e7177cf0029d79b1d6",
-   "blend": "edfbe2242460f7300d4748c40e3a7bc09538ae4924f48f9d2831b7084f8c7817"
+   "fbx": "8d273a713dbdcd898bfa668c6442ef05965b80366bc17f45b96e4eb6746e58e5",
+   "blend": "c5b5419a134d533b2577d2db002c021355f9c92b1d9c50f03290b490209c35bb"
   },
   {
    "id": "ocean-buoy",
@@ -2029,8 +2029,8 @@
     0.95,
     2.66
    ],
-   "fbx": "4f1c9cbb13d099662c6c7b7489b88262be24885ab9129628d01d2b3154eddfe8",
-   "blend": "c8858228d878b33679fcf0f04b7be703e22b6c83c0cd2e1c3d32bd89487f1b90"
+   "fbx": "319e8f03fb7c343ba97162b6d8fbfccdc6c266b05349ae9f6093c7e828f34e07",
+   "blend": "f8bb614f166fc53ace2ae66ca8fa46f929090891fa4152eadbaf5ba934ea955a"
   },
   {
    "id": "office-notepads",
@@ -2057,8 +2057,8 @@
     0.66,
     0.02
    ],
-   "fbx": "516dbcb75d79af55e6d963395f59d82e1e143602707f51ca4f8dcc8e6a4fdb00",
-   "blend": "011cb1aaed54391de5057f6131bb29d12ec123f2fb55e94f770d6afc280ad40e"
+   "fbx": "a03a47b6e636671a7c823da4081f187b68ec42cd0db34f354eedb0b0c901b729",
+   "blend": "cd774a71f4a47f6e89b41a6b0472d42607042d791558be41b705d775360a6632"
   },
   {
    "id": "oil-tin",
@@ -2085,8 +2085,8 @@
     0.15,
     0.2
    ],
-   "fbx": "93469584056aef92e2247b3dbd99a09ab0dc65c0fa6b95c3d1c9692d1b9e16f7",
-   "blend": "094c913fba9f16e3c9d771d399c4dfd4eb9d9f74d8a8d61a03fc699cb1138de3"
+   "fbx": "2b773c63ec5eba26e0c295b4f76ba2bc03c24f46ca28d12a455013232abcd7ab",
+   "blend": "56432157288863d33672381006763b5249e258422a3eb3d7205c551c50717410"
   },
   {
    "id": "old-bed-frame",
@@ -2103,8 +2103,8 @@
     1.2,
     2
    ],
-   "bytes": 237548,
-   "glb": "64467400d4fc986d447e4bfddddf0ddc9fd249d190283417bfcb3f023c628e8e",
+   "bytes": 236616,
+   "glb": "c5c34c579cbdc3c35d091dc3d8c0ecdb09a658fdff852a09e430f60b04967fd3",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/old-bed-frame.webp",
    "builder": "bed",
@@ -2114,8 +2114,8 @@
     2,
     1.2
    ],
-   "fbx": "e2c938230828d2bcf88414ded0d73cbbe6575a85a8053c3ba5a971d12eb01c71",
-   "blend": "df539d7a5341199378b10da60ab48ecf3fe69813c5d6b6d8510bf85ec335179e"
+   "fbx": "4f85eca5f2344f0dae3dc3c9db402fa902ecce4b7abddca2c13b1bab265daade",
+   "blend": "06791252d14e0a0daf9963f2130961da3e7540b9ffc74f75886fc3f69ae2c656"
   },
   {
    "id": "old-drill-press",
@@ -2144,8 +2144,8 @@
     0.61,
     1.05
    ],
-   "fbx": "21f1daf84a73977098d6f0db3b7a5298ad64b389651db2070da68ad0b86ebe3c",
-   "blend": "2a96ce81dd1136356a8d85cc57625e9a4931112628efbf3a2094510bf123cc52"
+   "fbx": "0a9db8c03832fb4c3f041949770ae7eff17667d0787cdeabced1806c2b39e254",
+   "blend": "4104423861bb74d580b5386ea29e390534b5cff25dc902a0b5558ee58b8732a9"
   },
   {
    "id": "old-gas-mask",
@@ -2175,8 +2175,8 @@
     0.31,
     1.13
    ],
-   "fbx": "cbba48f5a2d3425266b22741688bc89d8821b76a775ae22fde69b7c4e15f7724",
-   "blend": "4ab8f4a63ae461771fac1bb91a7515788b1ac06f53f54e9a9f6c5b268f182a50"
+   "fbx": "56064cd033fa18685973a327d406340637a77ac63de8507207449f04b872d827",
+   "blend": "09d3290a8e64a5439d8fe081a1f728611b2e096939da3eaf1f532c507c78e665"
   },
   {
    "id": "old-military-compressor",
@@ -2204,8 +2204,8 @@
     1.68,
     1.18
    ],
-   "fbx": "8e1946004ebd422426c64ef14d094ab500fe3b0b8ba5f282a53fbd234309a0d8",
-   "blend": "5716e79590c597bbae22fc8b8188b29399e5302f2388a54af04fef63db90e2c9"
+   "fbx": "da1f2806cf3dac1789e740131e802d44c8122b317233c759586a68d7c975d8f2",
+   "blend": "90fc85e93e550a4ab5eeb1b9ad735f00ddd5b35b079bcb85c7eb84f1ebf3da0c"
   },
   {
    "id": "old-military-crate",
@@ -2223,8 +2223,8 @@
     0.325,
     0.992
    ],
-   "bytes": 337752,
-   "glb": "8227a964640d1f81347b3a753ec76edaec87e97b627bc557f14cf54059e9eaf3",
+   "bytes": 336820,
+   "glb": "57c5a2dbda58b56ed09c65b7aecfcd28c84879abc6947d2c951ee8d3598243cf",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/old-military-crate.webp",
    "builder": "crateWood",
@@ -2234,8 +2234,8 @@
     0.98,
     0.3
    ],
-   "fbx": "c606ae1e30bec2063ff0c35c9d99057661d4d3d0aaabcee1ea24d870d862539f",
-   "blend": "2ee5f94a1c6687f32c2cb5d2acf3d62fcb04bf0444715fec43e5306f461af969"
+   "fbx": "c018d6a53daa840a6eefa737cb37d53b8d5193b2b3f4ed3c13e41a24a9f63c41",
+   "blend": "c75a5dec69dcbb277d9c16cb94c89ab869e579f1dfc1861b0cc6e3bc2ceb8395"
   },
   {
    "id": "old-tyre",
@@ -2262,8 +2262,8 @@
     0.16,
     0.6
    ],
-   "fbx": "53db3139f5c477ea2a4f948a708e9dc510499b7cdec3c6c1e9506160a899a05d",
-   "blend": "0258a969c16494622f4042a23b1cd031d81f3d3636efab73385b29490cb01408"
+   "fbx": "cd0e316722ea1cec1af465fd9059841e5ede219d0a38b0dd01c4e5182ff3b2db",
+   "blend": "4e78daa8075d86b54a9b2accaf1821dfda4b6822a7830b4b3224a50997a390ee"
   },
   {
    "id": "ornate-medieval-dagger",
@@ -2280,8 +2280,8 @@
     0.045,
     0.055
    ],
-   "bytes": 205996,
-   "glb": "4a3e2287262181140ab3ba52c16b30dca967c54e5ad43c99e7ad2aeffc3c0e11",
+   "bytes": 205064,
+   "glb": "835d35239426d5d531871a9c02957a783d2c4e775d76637c59284c2ea4e1d6dc",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/ornate-medieval-dagger.webp",
    "builder": "blade",
@@ -2291,8 +2291,8 @@
     0.02,
     0.35
    ],
-   "fbx": "4d811e8d31516bc8896ca04a678dd12748e8db8c210acca82b3f6c6295831b56",
-   "blend": "e104d75757f0336bd24f37d23be8edf524dfe7cad8085d3dae43b4283e253582"
+   "fbx": "2c686efbff942dea1eeb69a622f5ab95af3ea10e37ec1fe12eae4f32a30e598e",
+   "blend": "c36127a4e5e444b751c4eaf09d1bad3eb22c16fc9f07747c7d537a08318918cf"
   },
   {
    "id": "ornate-medieval-mace",
@@ -2308,8 +2308,8 @@
     0.093,
     0.083
    ],
-   "bytes": 147476,
-   "glb": "0b452a6e34b93202c66b45a344b061aec880c7d909604c360789b6225e526d07",
+   "bytes": 146544,
+   "glb": "a8179f7ff7a06395ac3e023a62e516b0ca92e29283578ee1b1ebaab0ab4dba41",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/ornate-medieval-mace.webp",
    "builder": "hammer",
@@ -2319,8 +2319,8 @@
     0.1,
     0.63
    ],
-   "fbx": "25f784ad567bf289688237a92cf8b9c563c624b7ee12520761da3d41f68a3d7b",
-   "blend": "89bfe171d1d8428215ccbee30ba766fddbc1c5f9c0116a8f3de9cfc18e6cf7f5"
+   "fbx": "4ead42c19b08ebc2d0fac1ef560887fd4afd25e2c04e8da426e506181ac25965",
+   "blend": "b51d9e5d57216fe199bcef67fc45efd90ea2c8e27747f152cd2ab30a0481d055"
   },
   {
    "id": "ornate-mirror-01",
@@ -2348,8 +2348,8 @@
     0.03,
     0.74
    ],
-   "fbx": "3619d1229a587d4612d8023878e48a2adb9e0518fffd75bc3be03a143697c20c",
-   "blend": "8c3e608c113514f6503bacd5ada0054a9a4ef02c5b0483f26b6ad94979dd3474"
+   "fbx": "db9c108b37634138a647e35582034aa0202c886447e93b7b6a0ef283510b5bbb",
+   "blend": "8409084569ae6d7dcc0f53941fb2746bde644b8c60779c31ccdd8710f3d1d54a"
   },
   {
    "id": "ornate-war-hammer",
@@ -2367,8 +2367,8 @@
     0.104,
     0.094
    ],
-   "bytes": 147484,
-   "glb": "46f3a09020debb7ad7e4809123a993aae4a852600a046e8d12341539e7cd00bb",
+   "bytes": 146552,
+   "glb": "35cbcc960ccfca6c5c7f98fe69adb7dad8ea5bdf577a9c6faf81e81ac2865361",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/ornate-war-hammer.webp",
    "builder": "hammer",
@@ -2378,8 +2378,8 @@
     0.04,
     0.71
    ],
-   "fbx": "d52caf1f3ea95b7a790c8f93e2655762e55988d8f583875fe6b3b440e924faef",
-   "blend": "d6207d9be923cceda6b433193dc244d26305208c54f22d1c40a80d21cb6ffcce"
+   "fbx": "2e8dcb112d9257bd8db165702f8ea2e025f0fad2410e29330ea45423613763e7",
+   "blend": "770e22ea3c88128bcfda5ec51385335a44e1b10e4a61bebc3d3af6b7ff879ae2"
   },
   {
    "id": "othonna-cerarioides",
@@ -2395,8 +2395,8 @@
     2.216,
     1.733
    ],
-   "bytes": 138964,
-   "glb": "a51c8f85a11f4d5cd5680dc657e537260913b5fb0e0b3495d23183d417fc61cd",
+   "bytes": 138032,
+   "glb": "84abff2fffe5565ac442a0c7f07e4cf835e93a002093023e53868a8076e9dd28",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/othonna-cerarioides.webp",
    "builder": "quiverTree",
@@ -2406,8 +2406,8 @@
     1.8,
     1.97
    ],
-   "fbx": "fe3142e0c4a17d8b7dc3a7ddfb1236433a0b71cd66a2f6622c13bc96db676a72",
-   "blend": "c140c418bd0f9b8235099bab9dbcd77174dcdb5bface6b2cf9b48c03f222e19d"
+   "fbx": "69dfadb687f6526f7ab260e6fcbf499ce07edacfdb02b9bb9b1eeb0b52cbf5aa",
+   "blend": "65a8ca8000f32231db55eefc23a0af0f5b5cfcfcbeabeda9feea3bb0790ec7b1"
   },
   {
    "id": "ottoman-01",
@@ -2434,8 +2434,8 @@
     0.62,
     0.62
    ],
-   "fbx": "0febd9ef5a7bf9a0928bc0c2dc1c0bcb0511342b848eceeee35078e9b031c3d8",
-   "blend": "8cc85dd43cacca71ae4730be7ef54c0da52362e9e3c02d6ac45a3e9a345c50b2"
+   "fbx": "9bda56d6a710f33dc4df4421ef0100d2f139b4d5f1df647d3ea5b3141fef6a5f",
+   "blend": "923a1c0aaace7094e41bdd8b22be18429de9e5356ab2055e1a1d36d309c94d72"
   },
   {
    "id": "outdoor-table-chair-set-01",
@@ -2452,8 +2452,8 @@
     0.86,
     1.6
    ],
-   "bytes": 137828,
-   "glb": "5553b85a34915b8e0e38e8189cbdb940cd881294a2b6758f98af55ffac968c5c",
+   "bytes": 136896,
+   "glb": "3f81f7c1df62d1a53970927b92e877b2019aafb0f00e0792adbc06e057df5b36",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/outdoor-table-chair-set-01.webp",
    "builder": "table",
@@ -2463,8 +2463,8 @@
     1.83,
     0.86
    ],
-   "fbx": "861b6e3fa0559749df66f9dc41432973ffb0a7ba70a5c71d9e383562d17c7518",
-   "blend": "a8ebcc94c8b9cecf820357846faadd53e9672ae1dd32a157f9e94a27d36f9f4a"
+   "fbx": "162c0e58fed5388c0ae1d35c8abc10c2176206eef37a0916536280a229597bcd",
+   "blend": "a3ab1d9cf8ad73bcbd6422b456e8c6bbb4a911d62cab6f5611e7d453b6832d4d"
   },
   {
    "id": "overhead-crane",
@@ -2492,8 +2492,8 @@
     4,
     5.13
    ],
-   "fbx": "a81b39914ef585c0a7f5f808d53ac2c53023ad68b1f851d43c9f33efcbb4bce5",
-   "blend": "1b57e55bd3160c676f0f584060da780e76a02fcb007c30e1d62f86f7ddcdf419"
+   "fbx": "d0a01dbb8bc750932abf7883efa0e953adf6c89ec6b0420c854cbd4d542e9a6b",
+   "blend": "0d684ddbe4a57b683a7fff42da62868e6927621ae54587a88034aeda327f2a78"
   },
   {
    "id": "oxygen-tank",
@@ -2521,8 +2521,8 @@
     0.36,
     1.3
    ],
-   "fbx": "0b29a36e32e8f4a09694157992431890d8d006b97bf34cf51bc078b181311c86",
-   "blend": "d41672e0be472c46b1dee09ba0043ba269da681bcbeb67b80fc040b40cd8dae0"
+   "fbx": "7721ff9e66f3041ad1b06faf192c3d59d3d461312d154d6ffab02aeb022757b5",
+   "blend": "81d437b87035a4b4f11d268ded86ef4d38946fba271e397e2ca5a61a2904fb1c"
   },
   {
    "id": "pachira-aquatica-01",
@@ -2538,8 +2538,8 @@
     1.981,
     0.936
    ],
-   "bytes": 229360,
-   "glb": "74e6ab8ffee88d77009cc93071b525e312eda23d029d15524848a75d4b22ea46",
+   "bytes": 228428,
+   "glb": "672a4ad38238a2ce8dddb08247f9d3d761e725aea98802ae7f705afe7f9e49cb",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pachira-aquatica-01.webp",
    "builder": "tree",
@@ -2549,8 +2549,8 @@
     1,
     1.9
    ],
-   "fbx": "8d1e7159b1af7c1be332d2fab49733b470baec524d487750468fdd5c473ea538",
-   "blend": "b4117fd2b48be0784908075822b8824fc2cbc12e207fa624792a260d0e0dd0e7"
+   "fbx": "18b647e258b9b9871e57991ae66ff698e596078059250f4a0ccb0b3a801ae68b",
+   "blend": "4939a13d962e990d3a622f57799e691526bab7e03d4d045971367acb390d0dd4"
   },
   {
    "id": "painted-wooden-bench",
@@ -2566,8 +2566,8 @@
     0.875,
     0.49
    ],
-   "bytes": 217100,
-   "glb": "96a76706ea3f683a556009303e066811cae713ac01e872556731606f2f784248",
+   "bytes": 216168,
+   "glb": "2ef07b900612ee47a1008a3b9a3696dd018e60468ef9968a0133b39f54d9e96e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-bench.webp",
    "builder": "bench",
@@ -2577,8 +2577,8 @@
     0.5,
     0.89
    ],
-   "fbx": "194eaed6262882052301407b8eb4acdbe995b473b051da403bd3b0aed7aaa50c",
-   "blend": "8c9bf16327886f8b09b8f30dff157c61c176032386a029f6174e126f61c8e391"
+   "fbx": "b928fa96277029c9961b6746eb89b4862a166c755213f6eefbd13ee1a7e95227",
+   "blend": "3143018a928c72a01b59b87c86c7e70600bd8fbddc622c6ba12ed6527e4ea6ad"
   },
   {
    "id": "painted-wooden-cabinet",
@@ -2594,8 +2594,8 @@
     1.18,
     0.665
    ],
-   "bytes": 305236,
-   "glb": "812858f05a2f3adb6b6c0b59d1893c8535558640d65be2ff0fabc944471b8eb8",
+   "bytes": 304304,
+   "glb": "467dcbb940db8e3df4e85eb354fc0392bd41781ee8cfa1c008f24405b4f70499",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-cabinet.webp",
    "builder": "cabinet",
@@ -2605,8 +2605,8 @@
     0.62,
     1.18
    ],
-   "fbx": "c3e277c55700e4eadd7dd08164d190eff0186f4857648d5557c58584e0f0dd21",
-   "blend": "f89165646446e0600c6080838da86e51918292007c42af66e7aa914057410da8"
+   "fbx": "d0283cdb18656281eeb76147e9787d825a3b85ace4144eb59a3ab1948bb8d48f",
+   "blend": "3bfe817b4efa85619b66b70dbf92e45c0d34536e7e4690630f75de4364f0e01f"
   },
   {
    "id": "painted-wooden-cabinet-02",
@@ -2622,8 +2622,8 @@
     2.3,
     0.775
    ],
-   "bytes": 439092,
-   "glb": "e6adf6134cd207fd7f9163f53a33bf49c742051c36bc1e941598fbdecbfc9730",
+   "bytes": 438160,
+   "glb": "1492975a3ae07a0a1c15fb518f24bf7afd0415c8acb6c6e58f8cb193e3b1cd3f",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-cabinet-02.webp",
    "builder": "cabinet",
@@ -2633,8 +2633,8 @@
     0.73,
     2.57
    ],
-   "fbx": "c15160daad44921dd8196b58ea15085d775988ff4deadb27ba1b4e12ca6d0be7",
-   "blend": "9e52a455ce2e8ae7f35f0dcb5aaac2abf25bb71acae80a7ec6d940a0d029526b"
+   "fbx": "cde7e1ab6ba84b1893ef867917372243c56d0d52994081811a768da7e4041e0d",
+   "blend": "53bbc376e337298b3102a798486e50f6931cf03fcbdcd3f848d95ee7744f6fad"
   },
   {
    "id": "painted-wooden-chair-01",
@@ -2650,8 +2650,8 @@
     0.925,
     0.486
    ],
-   "bytes": 182932,
-   "glb": "488023eaccb2d45fb2e99b2bcd7683f0617e9711f1dbbfce8d002d37a30e776e",
+   "bytes": 182000,
+   "glb": "9aaa20658526c30a268e5e7b05813c418198931b72d12b1d68e6a6277357c117",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-chair-01.webp",
    "builder": "chair",
@@ -2661,8 +2661,8 @@
     0.54,
     0.96
    ],
-   "fbx": "fe45e68825bb071cbc45d845ee55bf3125a59a454942e4d5bd1f5925846e159e",
-   "blend": "64bd53b38294dcea0c1baca3a7d5db5d709cd9b71933d094b50cb5db2c168141"
+   "fbx": "efe8487b4ca2d06c964aff74253cad33044f5475c9865ae3957e882e8ee2811e",
+   "blend": "8d07ea94fb9489db476383c222b81a2c2e9743a6f51d497319c2413ba92a1ff5"
   },
   {
    "id": "painted-wooden-chair-02",
@@ -2678,8 +2678,8 @@
     1.225,
     0.594
    ],
-   "bytes": 182852,
-   "glb": "c117e7dadece1486938ff4aed2d2c9e89b0666707239f3ba32b69d212e747fef",
+   "bytes": 181920,
+   "glb": "08dc2b71eaa9fd022419bbc73124fb101a2ec847e0cd0be1a4e135f42f76b11b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-chair-02.webp",
    "builder": "chair",
@@ -2689,8 +2689,8 @@
     0.66,
     1.26
    ],
-   "fbx": "a9e71af3a621cf878e9745a1dd42abe010cddaf3292a81fa9ac9e6ef92b1a0b2",
-   "blend": "65111ccbd0e13108eedfbda247dbbb8c7db2f7a5d4f8541d165904ac3d3eccc7"
+   "fbx": "fc1b0522123a7611c1f43b7a2d5ae38d15d8ef519bd4a5df9e425a917c0ea2a6",
+   "blend": "184659775e9a91da16a00203e0e19682d7bb0b60b0af1c5d5e96160064d424c6"
   },
   {
    "id": "painted-wooden-nightstand",
@@ -2706,8 +2706,8 @@
     0.62,
     0.555
    ],
-   "bytes": 204456,
-   "glb": "96211ebb48e063da62922a43c37f2e291d5ec1461b9135d8cbf31c3e9c5316dd",
+   "bytes": 203524,
+   "glb": "214a7d3dba031ba17df65f50c6d9216bcf17c197873f453a2b5769bc8db49af0",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-nightstand.webp",
    "builder": "cabinet",
@@ -2717,8 +2717,8 @@
     0.51,
     0.62
    ],
-   "fbx": "841d3c449e9a88f7094a77d2aecad07b2262142570140aa36a8bfc9e2a1bf25f",
-   "blend": "81ab4186a00b3c181cdbfa06ff0240313268aeff5f9e88a68d09d23e4d866653"
+   "fbx": "b1ac7cd5ec1b3c2b0823420ff3067ea0b5820a84f424bd5aff3177f454543e1a",
+   "blend": "737e177847eb28f5e2993629993d3bcf74864504922121ca5ea5a01993e4a9d3"
   },
   {
    "id": "painted-wooden-shelves",
@@ -2734,8 +2734,8 @@
     1.12,
     0.37
    ],
-   "bytes": 183596,
-   "glb": "8d64f5f534bd0dd5d5d379d60f1f002ceedf35c7697c1bb87d6ed4520b707c24",
+   "bytes": 182668,
+   "glb": "2ecd77d24699e7f16a2e30d8ecbbce133274d58717888f5474b739a1fb89863b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-shelves.webp",
    "builder": "shelves",
@@ -2745,8 +2745,8 @@
     0.37,
     1.12
    ],
-   "fbx": "c75d4a6ae228d561fa5fcbed6dfb0c50ae1cb4fd5a4b42cf3da05e9e61e5869f",
-   "blend": "fa6314bf728f60dcad218c5944aaac39b9d61aeed504acc206934d026f9bab65"
+   "fbx": "a42665fa347bc5dee458b948970ecbc7bd1971c00d47b301f702f962799bbb69",
+   "blend": "bce58d8dd15af050a6255db273a4f12df2f0caae55f8b70f85adfdaf2baeba10"
   },
   {
    "id": "painted-wooden-sofa",
@@ -2763,8 +2763,8 @@
     0.92,
     0.79
    ],
-   "bytes": 381996,
-   "glb": "6e5dab4f4e5d55605d249eee671a1f6f27b0c2b5892e472c3daf5cb9acbaf313",
+   "bytes": 381064,
+   "glb": "4dd03363b0a1d6e42e69ee63f7ff2b8741ab8f992ca4dfd4d4c789ad7efdfab8",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-sofa.webp",
    "builder": "sofa",
@@ -2774,8 +2774,8 @@
     0.79,
     1.28
    ],
-   "fbx": "e148c9150a2f4d7c33debeb9f3899b0d811497d309698e314b243b951a0cb2dd",
-   "blend": "84fc772d8f90c21fa817d2bc4b55fad1f1e716c32134c86c4a3d5df3e1adf95f"
+   "fbx": "4488cc7c4cc721355f246dbb8b2d705cb6f6c21a26f066f6cd44f060fdf249c2",
+   "blend": "c8ca439c8154ac3a0e0d19a3535ad287e7bcc7455dd999327c142985274dbac0"
   },
   {
    "id": "painted-wooden-stool",
@@ -2791,8 +2791,8 @@
     0.582,
     0.38
    ],
-   "bytes": 174752,
-   "glb": "faaa6c8914811eb7da4fc0736f8797f4e011c15b2093f5112be834b640e02744",
+   "bytes": 173820,
+   "glb": "38be11aa5ebd81c28dd2c2ba40c99591834051bee54fdde6ff44cf3835751ef2",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-stool.webp",
    "builder": "stool",
@@ -2802,8 +2802,8 @@
     0.41,
     0.58
    ],
-   "fbx": "90297b14352e81e520aa12b7858daf542809fa1433a8392a36754c788b65dfac",
-   "blend": "d0fe66f920c8773f84f6e6021011b9c1c69ed592bb6a1addfb131e8f4d685a75"
+   "fbx": "cc83ce5800b85abb4a29f276213a1fcbd3f323f2e22bd3c0895ace91a0e67fe4",
+   "blend": "03e01eb3eddc8f1903116cd25df224ab781df6744e5976734155dd4b41815320"
   },
   {
    "id": "painted-wooden-table",
@@ -2819,8 +2819,8 @@
     0.96,
     1.14
    ],
-   "bytes": 137840,
-   "glb": "291ba7ce5383dd779f096b9db348ae82d42eef79659dc82058ae90387610c2b0",
+   "bytes": 136908,
+   "glb": "06313d97c3ab05d13b5d6964ca10d7112ba3e79ee97a14e77dd47bb1cd39c522",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/painted-wooden-table.webp",
    "builder": "table",
@@ -2830,8 +2830,8 @@
     1.14,
     0.96
    ],
-   "fbx": "023020632f0d1d7d63e539309e28a7c4b1cd82f2b92743eabb2deb42e206d35d",
-   "blend": "0e489c16c196e814a4a4eba156ff065021c9c8525ef8fba207d41650dbb36547"
+   "fbx": "9b328379acf0a5b9c7901dbae77faa35f0e828bcb8cc00c614aef400c2612d83",
+   "blend": "ccc0ac699e77ec8a0527d174ce724f4f98666707483d8106552390f5fdd1f281"
   },
   {
    "id": "pastic-torch-6v",
@@ -2861,8 +2861,8 @@
     0.22,
     0.14
    ],
-   "fbx": "01060121f5f3363877a7fc33936440656a9249612a2c8cd53c898dd6b78f7226",
-   "blend": "d762334ba76fd60e1798702ca81e6c9556b380b1ed6ab9471939df4a0378f457"
+   "fbx": "241b4efb6d99bc169c68f7349d24d1eb21b5e8f252f9e3ece79d35549088ee6a",
+   "blend": "477576ca5a275f531b7e7bca5d09d15de5532314e57f175bad11fd5800e80f4a"
   },
   {
    "id": "periwinkle-plant",
@@ -2889,8 +2889,8 @@
     0.32,
     0.41
    ],
-   "fbx": "6bcf9f9ca8e6d09817283e31b8228830c8fe4a02ac8fb6e5fbeea61e30adde53",
-   "blend": "a121bacb806ed97903c05cc040a862003ccfbae1a357152bffc5b9404f0defb9"
+   "fbx": "d65023442981a492672f3f37750fdaa078b2f4224693ccc386e7115b1a30da0a",
+   "blend": "e6f45818c94eb79dc11e4ee2beb948f192075292afa722cec91c69f26822f4f9"
   },
   {
    "id": "picke-dirty-01",
@@ -2907,8 +2907,8 @@
     0.182,
     0.05
    ],
-   "bytes": 186288,
-   "glb": "967d08a52f9c3fd0bc730d8c5722c73a150e67da71b6db659bbcc9ca1d146ecb",
+   "bytes": 185356,
+   "glb": "83397aed61aee89bdc665de808739c15bc2075cd7b25af403456ce4ef105b836",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/picke-dirty-01.webp",
    "builder": "spade",
@@ -2918,8 +2918,8 @@
     0.07,
     1.12
    ],
-   "fbx": "8da12fe094aee24d126b87fe56afddfe2020a6e71bc722d9b658ce48de75eaa1",
-   "blend": "444baadcd0c819f71bd9ee6cce9c2b1993ee72ada41bb980419ae27a785552b4"
+   "fbx": "2dccc3ccd4abb81fbdee938efde1c389dba5b4598bc485b2a6f2b3ff6951e237",
+   "blend": "4ebbba16466ce36e4c895f3d62baafb7d11c01e12720dd5426e58fc3163e4cda"
   },
   {
    "id": "pine-roots",
@@ -2935,8 +2935,8 @@
     0.238,
     1.683
    ],
-   "bytes": 375424,
-   "glb": "cba6a0e34c927c5022f6cd57d92aed724422646b84775394402b10dbc21a2acf",
+   "bytes": 374492,
+   "glb": "c58abfc479e260c2589e3bfdd80f80306864b5073985e22e2e5ff50b5e544afc",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pine-roots.webp",
    "builder": "roots",
@@ -2946,8 +2946,8 @@
     1.89,
     0.16
    ],
-   "fbx": "1e988956c4e88c78bbd43d788dfd9b839cc517f4daa65e9089d97050b20eeee9",
-   "blend": "969550a096ea8dfd37b40bdb5c37c9c906385f50773318fb3c34a76065b3637f"
+   "fbx": "64f86b8d3c726250e5a03fcf963ca70324d1322902b8b97e3e56bb7691980f52",
+   "blend": "49affd0dc13d58098502372e2bdea54cdc6c6c79da12a83d9ee1f02fad831c0c"
   },
   {
    "id": "pine-sapling-medium",
@@ -2963,8 +2963,8 @@
     11.066,
     12.328
    ],
-   "bytes": 124596,
-   "glb": "5a72a08d67e3b8bb0e8818712867746842e92bbf97b8eededc1b466590288062",
+   "bytes": 123664,
+   "glb": "81302888266bcf2d8ba9ded10e0c90c3c423ea49d4a0c253a844eca548fae5d1",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pine-sapling-medium.webp",
    "builder": "pine",
@@ -2974,8 +2974,8 @@
     5.41,
     11.5
    ],
-   "fbx": "ad82bf38442454361bc484a6713d77572975d2045bc2f3ec6d15343ec88499b8",
-   "blend": "03f65e57065a88a3b4f2eb7e4cc443c7fe45856fd05c17bc2dca6306dda286f0"
+   "fbx": "344e2a9c0cea23103a1d895b618e77e5961110e29cc4a8934c66f7d6569a1579",
+   "blend": "e039ca53098f0f2588f5309b53effb493dc0c5e402d98db4ee4f85302417838d"
   },
   {
    "id": "pine-sapling-small",
@@ -2991,8 +2991,8 @@
     1.124,
     1.544
    ],
-   "bytes": 110076,
-   "glb": "522e943811ba589f1f776798bb0c18b412a7f32f9ad1d0b832a7dd4bc3139c0b",
+   "bytes": 109144,
+   "glb": "1f5458566116c755aa047027bbe1df415d26cb2b15b247725e7dde1065282665",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pine-sapling-small.webp",
    "builder": "pine",
@@ -3002,8 +3002,8 @@
     0.77,
     1.3
    ],
-   "fbx": "3c9e80da56d7aed4ab10952b3edb4d17ba8292d5719be230447330590c46e2f9",
-   "blend": "cb153ce0f98a2723848c406c8ff03990d2f6968e9d4f3fc7c81ed392679cc694"
+   "fbx": "cf8a49f5c57d5f84a6f71f7564e6dbcf183ea0d6b7523b74f2f042ef71c046f0",
+   "blend": "808adb0b0cae9aeeeeefa87a07731fec2192425048ba3907f726439e23916873"
   },
   {
    "id": "pine-tree",
@@ -3019,8 +3019,8 @@
     13.471,
     3.65
    ],
-   "bytes": 124584,
-   "glb": "c5a917e922e72da7b08e44ba632a957849b50d3f2d7e97545405a52dffa3b7bc",
+   "bytes": 123652,
+   "glb": "906213e48f503e9bed9250f81713d719d2440fbec7e745d079e4493c15247c60",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pine-tree.webp",
    "builder": "pine",
@@ -3030,8 +3030,8 @@
     4.5,
     14
    ],
-   "fbx": "25b28fd7bd924d678af9a103d9d2c825cd7e6eac370c06b98f08d4ec5b08d79d",
-   "blend": "0bd98ff24fa976e8e7e9a62217326c274dd9dd8c0927380eca1193d9256c6c37"
+   "fbx": "482a582f312804ce3a9f19c56167fb530d8a24c4dc572a59f238bb9c2817caaa",
+   "blend": "1209c2d10f8fe4e5d2e9d409affdfb0a40655eb058a10f04944c69d5c88cb61c"
   },
   {
    "id": "pine-tree-01",
@@ -3047,8 +3047,8 @@
     19.62,
     19.292
    ],
-   "bytes": 124624,
-   "glb": "6027dc4b4c31fa43566073681904f544f316cd85b0e82ae14c5a39a9173065fb",
+   "bytes": 123692,
+   "glb": "96cb4786dac1a8ef98ac4ebc5175e2032cc00ed862f65728b0760f8e124f7d0a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/pine-tree-01.webp",
    "builder": "pine",
@@ -3058,8 +3058,8 @@
     8.55,
     20.39
    ],
-   "fbx": "c5e4b53a8ab08f9947ace1c5430e20256860d0ef43b50e0698360a0bb6174db7",
-   "blend": "f8bd9c38a118fb829f2c3331b4ab3750b9eb75b0b6029bce357ddeb1d99ff11b"
+   "fbx": "272ad774228c7a0a29dcf35c626097876e35da2df0f4bdd9e20d893fe8efdd45",
+   "blend": "3f4ecc97f23a0681b90f7dbbe8123d91df64862970164abb40c28317ee858094"
   },
   {
    "id": "pipe-wrench",
@@ -3086,8 +3086,8 @@
     0.03,
     0.4
    ],
-   "fbx": "b23fbe37f4fb360d1e8fac10dfe17ddc87a8b1050eec0ccca87a56dd1debeaf2",
-   "blend": "b2eef7c789a3c7504c08b15dc220f56d1e21cb614ce3fccf08a36a258632118c"
+   "fbx": "e8e735612d7c593a39d3c712fb946a6c757e12a41c4d1f765747bdc7dc0d3613",
+   "blend": "98bd2e3bbe51f8fc599ff5a5f2dfce47d658ed550057a6106667f261d1913ef9"
   },
   {
    "id": "planter-box-01",
@@ -3103,8 +3103,8 @@
     0.534,
     0.41
    ],
-   "bytes": 241352,
-   "glb": "71b23492a4ba92c278cb8995aedd3f99364beb85aeae6babe26d86ede2533cea",
+   "bytes": 240420,
+   "glb": "4473fea0ca93e8a8ee51242f22599d4c9963fe73c6c83955533d6e0d50e6353d",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/planter-box-01.webp",
    "builder": "planter",
@@ -3114,8 +3114,8 @@
     0.41,
     0.42
    ],
-   "fbx": "7d19ec802f727cd09010acbc86366de9c4bfe2b3b81863fb2fc5b9c314cdc784",
-   "blend": "42a8c6855d81eaf5b245ed7df6ad687e2a6763ca0b013518c85705c5f7185484"
+   "fbx": "6fe562731304da9fe03289c06c5726f94a4479e4d8f60dde1365fed1b8d2131e",
+   "blend": "3e8f0952fb5e18b2ceda9cd19407edf9266dd815861dc7a6a77d0ba4ec7083fb"
   },
   {
    "id": "planter-box-02",
@@ -3132,8 +3132,8 @@
     0.564,
     0.47
    ],
-   "bytes": 277816,
-   "glb": "87e5e73c5501ab1f3757740ee8ac99c32643781e7aa7e64df3f797025aaaa990",
+   "bytes": 276884,
+   "glb": "0b9867c32ffd47c14715a1360e7b0106528b7f2ffe51046568fa09c569e39498",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/planter-box-02.webp",
    "builder": "planter",
@@ -3143,8 +3143,8 @@
     0.47,
     0.45
    ],
-   "fbx": "6c2783b10f7f8c8fecf617e855d5485b0a572b73c22bd5a3812001c0a7b1d585",
-   "blend": "0dc8c92ee903742239b559db6b2990539b17840b9de067b8ffc4575530f0cbcc"
+   "fbx": "bce578eb05bc116e5cf092dcc1a7dab8e96f6589dccedb0ae9e0ad68d40fed10",
+   "blend": "b5ad947f7644e56275e44b266e9e96ccddfa72b292001d028f45256476a85dd6"
   },
   {
    "id": "planter-box-03",
@@ -3160,8 +3160,8 @@
     0.974,
     0.66
    ],
-   "bytes": 241172,
-   "glb": "fc8bbe778fea24564939fe1e117c66c8be4bd2cbd59d9a2f9cff01e950b45e51",
+   "bytes": 240240,
+   "glb": "3cf55a5547f342e7c4a2ae066c8083f4e882754b6b98297fabdfcd41537cf852",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/planter-box-03.webp",
    "builder": "planter",
@@ -3171,8 +3171,8 @@
     0.66,
     0.86
    ],
-   "fbx": "67a65b261ee91f8a038467a14723c3c8a3b5647a4ec6612f5e87b7a109532312",
-   "blend": "1392ce298c924937c58e36be75b8b0a2962a21d01d0b94c1ce6e2969d57f7ae5"
+   "fbx": "aae3cd5d166cedc9e68e82da51bcfc9134985ddaea385b16f6fbd393dba979f2",
+   "blend": "3058fa751af621aa6a78e4351a9fcbf294d037ad9f29d0c2ada3bfd045d36280"
   },
   {
    "id": "planter-pot-clay",
@@ -3199,8 +3199,8 @@
     0.26,
     0.22
    ],
-   "fbx": "2dc51ed1abddb04639117447c955abf39ce317863ec496f55cb497fed7ab4302",
-   "blend": "f828722006b1ccd5c59661f58c773056f18d78a01a8b57298a68515e03f20448"
+   "fbx": "ffea50506e52cef80294ba685b2b5e2a0c9f17ee8c80e302d75945f1f208853a",
+   "blend": "ad4a24c0aceffb141e663ba83d71c227b961e9abab603cce0d9f05bbf0fce4bc"
   },
   {
    "id": "plastic-bottle-gallon",
@@ -3227,8 +3227,8 @@
     0.13,
     0.27
    ],
-   "fbx": "48ecafebd43b903d9587583e2ec1e35ddcc57148798f53ed78d4384320d46bf3",
-   "blend": "b59aaf69f91de29d587038b0de9d85d6b5af9901c12b16ca14e27701f742a6f5"
+   "fbx": "2c7aab3a5a6b6ccc3c388691dfdf29102e8cf02b05bcfcec96c8e36a3fc97eb8",
+   "blend": "cba302b89453fc2604cb34ddc0711b51d7b708d0f7943f3f5a602669b0e01b98"
   },
   {
    "id": "plastic-broom",
@@ -3245,8 +3245,8 @@
     0.103,
     0.28
    ],
-   "bytes": 248260,
-   "glb": "c20f5175206e1215a94c926900628f05b861a8bdb98e180ae142577960d75721",
+   "bytes": 247328,
+   "glb": "189eba19eb71874da3e1fbae0a0a23cfcfc22261042f290eaffb7e2c7b603501",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/plastic-broom.webp",
    "builder": "broom",
@@ -3256,8 +3256,8 @@
     0.57,
     1.2
    ],
-   "fbx": "55646282816a81e6afbc92fcf77765497bb9f7c0d73e90eb63a03e96a98c302d",
-   "blend": "001ebc711c2e82935d7370c90407d402a010caafdf03a1dc18b50c087388ba2d"
+   "fbx": "9d8e87ab09be152db17a65efe85834089800591ec198ec1c06218a53a4f9d988",
+   "blend": "62c3f309e29e0ad7d433e9c2c02836942ed28383feec7bc9db2e9226f80fefbd"
   },
   {
    "id": "plastic-container",
@@ -3284,8 +3284,8 @@
     0.63,
     0.43
    ],
-   "fbx": "2e38af88f80db927cc14c414b3cbb41f876ef0646b5811c7775fecad166698c5",
-   "blend": "e90a8ee7817202d3d29f6500bfe89c1ea1b3390a8f64c4dff5896b3f30dd442b"
+   "fbx": "e6068cbf0ef29d681a55398cfe7b81cf7f2b5a1a7b13e177116c4808a8b89bf1",
+   "blend": "1eddf76d255b15b01cd4f5aaafb97b16d501ea5bf5f2c866e3e970fa76238433"
   },
   {
    "id": "plastic-crate-01",
@@ -3312,8 +3312,8 @@
     0.41,
     0.26
    ],
-   "fbx": "5a99718a6c99502688c2e681b9875110410353cc7f571157e654a322cd3b412e",
-   "blend": "ab798e03b64ccbc21d78bb9c4fa0a880a2962081d772173fa11d0d4e5921e06a"
+   "fbx": "9b961960b6cd9af7bc70ba10ebfdf9bea8f1b474a89ce90b542baf023d82a192",
+   "blend": "d1e1f3ee6467bd689efeb03b668eff19738e797ae50c00816b0fca63228c19de"
   },
   {
    "id": "plastic-crate-02",
@@ -3340,8 +3340,8 @@
     0.41,
     0.25
    ],
-   "fbx": "572308b89cb30dbb4fc52098cb78e178a564095d8d2c134b7d4638bc5acac606",
-   "blend": "73219364c483f41a510ca06ea778847589469984a03d4352cbab29a997b39593"
+   "fbx": "1a15077150798d68136b4b49459296974e4f7c04bc6be88eb6d4d0ac75882999",
+   "blend": "1f09b9670748553bf838fbf86acbe0893cee4e80b0dc98633a46236ab5b904c8"
   },
   {
    "id": "plastic-crate-03",
@@ -3368,8 +3368,8 @@
     0.26,
     0.27
    ],
-   "fbx": "b2197a35d2e5a4b96139a613e11e3ae50ccdc68e14730dbd004b307dba9d4851",
-   "blend": "c7777c289d8782017acb91a0e9c4046df2217d219c06c77f952f1992b607616c"
+   "fbx": "6c89507bb46de22144a198e046e39408ea656a9c825269e86b39ca005bfa10df",
+   "blend": "deccf39642e6b4a378ac19d969acd49fa3bdf1a1239c9e0430f4e0254733fb72"
   },
   {
    "id": "plastic-jerrycan",
@@ -3396,8 +3396,8 @@
     0.34,
     0.32
    ],
-   "fbx": "21829e8d28614d6e6df163199f8fd8105dd87644706b03f78c4d31ea9ef220ea",
-   "blend": "eb712bb067360261df1a8ad21c0aafa2b7f9991b9b7432575cc8b57cc1e277a6"
+   "fbx": "f635273ba57a55073f0d8af78081a3659609b35676a9a15345de11dffc3792a3",
+   "blend": "72093a54a915c88a5348561842ea5825ef27037b658c4b272648bf2ab495e321"
   },
   {
    "id": "plastic-monobloc-chair-01",
@@ -3413,8 +3413,8 @@
     0.685,
     0.539
    ],
-   "bytes": 250972,
-   "glb": "82429ef3cf32ccef6dff9bfa113db814ffecabb16546b871cd3e58c09ed7f8eb",
+   "bytes": 250040,
+   "glb": "adc3d3c0214cfa35699b0b480a3cd1d945d8fa3fbb2208cd2f5374c5fdc849fc",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/plastic-monobloc-chair-01.webp",
    "builder": "chair",
@@ -3424,8 +3424,8 @@
     0.63,
     0.88
    ],
-   "fbx": "c9c3fb1429af46bfb9c3f4c5b7c22b78b900d78701f51d9d17c7768b6bc090ce",
-   "blend": "43d5b62aa1c2dbda1bb72d8ec6ee6c297224b3c3d993b03b27c0a0f2c82bc798"
+   "fbx": "a9ce803c5297fef3b5efc12dd55f9463d9ffc8aaa82e1f81014754c64a51376f",
+   "blend": "af6608892b3fbf2d23828a12d0a3155e8785bd6d603c5886b9788b371fc724ba"
   },
   {
    "id": "plastic-thermos",
@@ -3452,8 +3452,8 @@
     0.11,
     0.32
    ],
-   "fbx": "8271e4eeb36271fbad2c9190da5b64c6ae6069e54669f2137bd3dd2f3919980a",
-   "blend": "032a092da8c22bca6839763e6cb8d8bb909ac749b3a3e53900acfb00ad8e01ad"
+   "fbx": "ea7b58123bc2121ae6ea908e8e861807d480347e7372758b9a6930e5bde588ee",
+   "blend": "e37f7b710b1b49ddc9b6d0c7dbbdc6e5fea0de59ed5018d4fbb349b0a9df8ea6"
   },
   {
    "id": "pliers",
@@ -3481,8 +3481,8 @@
     0.02,
     0.18
    ],
-   "fbx": "d68c900558bfb9530a649ed645294d6e8c222b178425d9a9579d112efc9c238b",
-   "blend": "0d3f6770fd4a52a710d9a4f4f2660f98b300512bc1c291f8f046427b874fdbee"
+   "fbx": "82c73de04ca964a990dd65fd9178e7192596936e579bec4bad631284d19bc7b9",
+   "blend": "f422ecaee1c477ad537f36937f3dbf9bef2e3f307864ca337bbdae922a04cfb6"
   },
   {
    "id": "plunger",
@@ -3499,8 +3499,8 @@
     0.17,
     0.17
    ],
-   "bytes": 110748,
-   "glb": "0b0f7594fae77efff9a48c9e7c2c69ccc769910d8922abcbd93ca26f74e8439c",
+   "bytes": 109816,
+   "glb": "0dac2c932106f37eb0af1bdbdc5b42ba89c553fb2293e7bea8c675a05d2e5d7a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/plunger.webp",
    "builder": "broom",
@@ -3510,8 +3510,8 @@
     0.17,
     0.42
    ],
-   "fbx": "94c0e5afe256e675aa327d58e8772c554df3aab01d7a2c5ff03de28cfe0cd568",
-   "blend": "5de043779bf22684c0dc51a2c42e25853a6032dcf24f7b19039f28498e4f099d"
+   "fbx": "24f3d15711daa10a51a3e7de8f357e579f0fedc8ea3af472b790a8850178ad7f",
+   "blend": "d3fb6689865ae90dd920469c7c4cf1d8af9f82160d98a06d56dc5e2c63e52740"
   },
   {
    "id": "pocket-watch",
@@ -3539,8 +3539,8 @@
     0.02,
     0.08
    ],
-   "fbx": "c80c6b6c91035094119a78ed59557e3e26c1f8fcb0258e7b1b945459cd6abe0e",
-   "blend": "befb1d9b54323a12f59d58c3a70a73d1d9e727376fc7d66360544bdbfa81691c"
+   "fbx": "74d8b2c626a8c60353c8f58fc26d3ac1c1e1d16343e16a0bb48f351b67345b5e",
+   "blend": "d5ffa49f60f9a7fd52d286fd9b3a49f61a15078e9616baa8adaaf8d18b996960"
   },
   {
    "id": "portable-cassette-player",
@@ -3549,26 +3549,26 @@
    "tags": [
     "plastic"
    ],
-   "triangles": 408,
-   "materials": 1,
+   "triangles": 708,
+   "materials": 4,
    "size": [
-    0.25,
-    0.3,
-    0.25
+    0.17,
+    0.123,
+    0.064
    ],
-   "bytes": 137872,
-   "glb": "efb31b3ef77a98536f645aafb3f2272a9c87bf9bb31b5b7fac927c97519d64dc",
+   "bytes": 198300,
+   "glb": "8d10226eeb8e4c6d2c6a3eff6271f528d608caf1edaa330b0312c93abc2594e7",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/portable-cassette-player.webp",
-   "builder": "table",
+   "builder": "appliance",
    "mat": "plastic",
    "asked": [
     0.17,
     0.04,
     0.13
    ],
-   "fbx": "c0a8b800197a71c5145197c7952c4bc8eec2f0cdff4342c5f14b6f3028b6eb70",
-   "blend": "aed23624927d6b19ae359dd5bc8da676e9485539dba00c60dba57fd4374ebab1"
+   "fbx": "db783524de54eb38b0046a8672fe6c81fcbc67dc08065dae3928ed0a03ce2e4f",
+   "blend": "dc84370b7e4172a1615f101d9753681684eb95e7197d45f641cec706915ac52c"
   },
   {
    "id": "portable-generator",
@@ -3579,26 +3579,26 @@
     "plastic",
     "rubber"
    ],
-   "triangles": 408,
-   "materials": 1,
+   "triangles": 804,
+   "materials": 5,
    "size": [
-    0.82,
-    0.58,
+    0.89,
+    0.552,
     0.56
    ],
-   "bytes": 137888,
-   "glb": "dda179608f2d87aa4ec0c4d4fbe94bb51960558e01205963a78c290703175aea",
+   "bytes": 192828,
+   "glb": "289b1c0c6070ef39fcf425d9c3ee7e546c0035c8ca62e62375edb9377339f1b1",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/portable-generator.webp",
-   "builder": "table",
+   "builder": "machine",
    "mat": "steel, plastic and rubber",
    "asked": [
     0.82,
     0.56,
     0.58
    ],
-   "fbx": "0ef2b1d919418564a3bef1e920575f2f1ba1a428c09b7d54dfc5353987c38997",
-   "blend": "95985fae4f244dbff3d49273f5a36f758bebaf33fd7beda36576cddea996ed06"
+   "fbx": "4c64ca3a7c0d6c8188dd69da8bd6c529063fba2c8ce3c84fd72a7e12f94e22b4",
+   "blend": "f8825ac2ad1751fe44164cc0b5b98ee8b1aef2d0f32b413958cd7aeedf9ed370"
   },
   {
    "id": "portable-searchlight",
@@ -3609,26 +3609,26 @@
     "metal",
     "glass"
    ],
-   "triangles": 408,
-   "materials": 1,
+   "triangles": 380,
+   "materials": 3,
    "size": [
-    0.25,
-    0.3,
-    0.25
+    0.175,
+    0.173,
+    0.111
    ],
-   "bytes": 137872,
-   "glb": "efb31b3ef77a98536f645aafb3f2272a9c87bf9bb31b5b7fac927c97519d64dc",
+   "bytes": 93716,
+   "glb": "e0e06747bb96f0340a0f4b330d822b1e25f99ac5b6b628523d5736100e05bbaa",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/portable-searchlight.webp",
-   "builder": "table",
+   "builder": "searchlight",
    "mat": "plastic, metal and glass",
    "asked": [
     0.16,
     0.25,
     0.18
    ],
-   "fbx": "3836d701418ac4cb04d0e56d4bca2cda6873835b8ff5fa086bac506f9cbe710f",
-   "blend": "2c7ab2437530041ee18e4b75c895949c1b09c56ead642dd133f223abf4e366f3"
+   "fbx": "23123e3bda451263648315727ce4586e6b8752a55ea3a5de90fba5d81a54a7ee",
+   "blend": "f1d7c9e66931278a54623abf14f6a51aad4d95bb262d96a326d7fb9ee7e36ba0"
   },
   {
    "id": "portable-welding-cart",
@@ -3640,26 +3640,26 @@
     "brass",
     "fabric"
    ],
-   "triangles": 408,
-   "materials": 1,
+   "triangles": 804,
+   "materials": 5,
    "size": [
-    0.84,
-    1.1,
+    0.91,
+    1.404,
     0.66
    ],
-   "bytes": 137872,
-   "glb": "0c034ef3677441bf60cdf2cd85fdbf7463ef88d32dbacf96befb5262f6d037aa",
+   "bytes": 192832,
+   "glb": "91d7e98735f2a52526148fd377f49d125905186ec212764e889067b019466d41",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/portable-welding-cart.webp",
-   "builder": "table",
+   "builder": "machine",
    "mat": "steel, rubber, brass and fabric",
    "asked": [
     0.84,
     0.66,
     1.56
    ],
-   "fbx": "088ede6923183e7f5c925496d90d415c0b335c4c5a785badc23371598d180add",
-   "blend": "5c7e3494b3babde571baf2216ecf50ebc7d7306ae2086304d1b87fdfa2427e4d"
+   "fbx": "1b06b351c6acfd602bd587aaa203b7b81519570a9530fba0c061b0ea9e15ade9",
+   "blend": "071ae8ad705b59ed5fbf508f923c11f84fe358e46a1c079a38a6838ec4f6db44"
   },
   {
    "id": "postcard-set-01",
@@ -3686,8 +3686,8 @@
     0.002,
     0.55
    ],
-   "fbx": "0a44066c72474c44a2591cbf6f27fcf6d84a9e03524a239c13015f719b97ce85",
-   "blend": "7e2f9931de73d0041ea217f85343e8b9df45d42c8abe390d0ae0f563eb06c8bc"
+   "fbx": "720e52c49df2077728883baf045e12b81d89fb391cabe6a8a5df1a8f6b735506",
+   "blend": "ce330fd5f0750caa826f145dc650fd8b2373c1ab7f9a28e741e160f1b8665bee"
   },
   {
    "id": "pot-enamel-01",
@@ -3714,8 +3714,8 @@
     0.18,
     0.18
    ],
-   "fbx": "7962ae5bff5fbfecb72336cb2aaf5172c12e92be3f87500127608b0a060c268c",
-   "blend": "e41ca94b2449bd2e4b4b8b918a9673718f0940b57dc2201e73a7ed03b1799ecc"
+   "fbx": "799818bf1c718c5527df875aa8477f539a8acbbd3d436d2c556e458e40cae8b7",
+   "blend": "75aad600d00d8f67f7f548788fb4dfaf17cba1e8f27fc42d8c2ece78444d418a"
   },
   {
    "id": "potion-shelf",
@@ -3733,8 +3733,8 @@
     0.8,
     0.2
    ],
-   "bytes": 183576,
-   "glb": "e1b04a9c08c46349bde6970adff5011c97002706208f2bc0cce8f7be0602dabf",
+   "bytes": 182644,
+   "glb": "10a809d5eb7a74283120739b7b8468636cfc986aef606bbec0f711dcf10e1695",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/potion-shelf.webp",
    "builder": "shelves",
@@ -3744,8 +3744,8 @@
     0.2,
     0.8
    ],
-   "fbx": "5c0b1e7e905dea89286020c54cee5081b35aca2f508a51f82e258351443fb526",
-   "blend": "c1fb45345f12b1f0a7f61491d9c4a5796daf576f8958f6b3b230918ca5d09d6d"
+   "fbx": "c165608b55ae4e78a33ada463fa23b5879c247622cb84539f09ef7fa45395238",
+   "blend": "428c81b314106c4c12b50c6514028b1dee7a5c42a5cc421a576496f621e691a6"
   },
   {
    "id": "potted-plant-01",
@@ -3772,8 +3772,8 @@
     0.63,
     1.35
    ],
-   "fbx": "b8e7fec2d13272ac2f6623fd48aa6a4ec7699f5f4c79da21b49e86b4ea81d256",
-   "blend": "88eb852c95bc763911bb4dc4af1c231f03db9e991a927b6ee278c0499753b9e9"
+   "fbx": "c302775f53b65cf6e0b70e600abc6f81c6ef7f1f161aa270133e6c65d119d51e",
+   "blend": "cb535cb000b24ddcaee9f6685baa207293cabcc4cb3036bd99750754b9249007"
   },
   {
    "id": "potted-plant-02",
@@ -3800,8 +3800,8 @@
     0.66,
     0.84
    ],
-   "fbx": "7924643a35a5047bbd79d3faa25e76474de9472a6084aa1bf693a9691b33eb75",
-   "blend": "a67af6f11cc8fcd6e74040ad26b485884d4033a43d68e24a73b3a5384f2cca28"
+   "fbx": "6b8ac10f0c217dfd4c51910da466f84e9d9b8a3e473e6a352ef970f82b11b3d1",
+   "blend": "bb9fbcdf4de20209315ca93a896ea7aad7f2787ca575d4dbcbeb7348b6525b31"
   },
   {
    "id": "potted-plant-04",
@@ -3828,8 +3828,8 @@
     0.18,
     0.27
    ],
-   "fbx": "0e277bbab49493cf4ef2689b6b0adce2173488d1a77c48a389a31446a3aaf592",
-   "blend": "f5289cc12b52856ae813cb9c1c8e1eabc01df1eff3670b7bb7c5b5ad831707f4"
+   "fbx": "b59da8665e32903470e0451409172b9de1a8c3a866898ee3796af026400459ee",
+   "blend": "2ff670c4b72a47083846405eefec932a7cacd8ba56ee79c734f31bee07cf1b5a"
   },
   {
    "id": "power-box-01",
@@ -3857,8 +3857,8 @@
     0.42,
     0.5
    ],
-   "fbx": "a8b3ac7bcfb6e1e4ec1ae53478be804f55ac54845a71f4742afc1c5931672ce3",
-   "blend": "0ed87dd064da00ece12b7501f08e66622fb6cbebc790edcd19868bf6df8abce9"
+   "fbx": "930d530945da5025c8efc2400675813d84119b742747c60c2c890f1604e4fe65",
+   "blend": "5fdec7de4adf84f02f05c4ccb7a00e51e5d8adad8ca165adcaa8e2face8d5209"
   },
   {
    "id": "power-cell",
@@ -3886,8 +3886,8 @@
     0.2,
     0.4
    ],
-   "fbx": "0a3b1b9928d4bcf5c5dd0c0547ab5bf65c487f163ea7c5dfc087965693828c7a",
-   "blend": "49b07adaa27f2d698fd6c4bc279ee0cf78cd677c40fc574450d16fd2d47cc424"
+   "fbx": "e0061969c81b6a42fbb17eb8ce20eddf3b484dacfc901d75a01e20da5fd282a6",
+   "blend": "1872f5c13f8ca87eeb7cb8a5239f3d92360b7deb343ed7c327e5c4341362cba6"
   },
   {
    "id": "projector-screen",
@@ -3915,8 +3915,8 @@
     0.92,
     1.8
    ],
-   "fbx": "2f8f34e15c3e1b51df71b20e87703014e9699f4225646a4a555d57554030e94d",
-   "blend": "1aa502fe6a89a728a43abdee140ca1f48cf5778b8637e147b0583494d3820a3b"
+   "fbx": "6d85f96c2228bb65990475782fa7932eca879fbc393dece56c80e158816aeee4",
+   "blend": "8b1ae114fbeca16c8b9b9d56957738ce5e7a87cba01f71db92f5374d9a3aac15"
   },
   {
    "id": "propane-tank",
@@ -3944,8 +3944,8 @@
     0.34,
     0.55
    ],
-   "fbx": "ac8db9d3c1790b1274d1107bd7aacd187b897046b8758bf53f82d4b491a63d6e",
-   "blend": "0386f725c39e2435dd5b64b8973b447354695e7fec9b333f48768272d3cf1267"
+   "fbx": "beef3c57d9b4b7bed83f0667b06e9b7c875c3fd178406fa8ef9c00fdd769e954",
+   "blend": "9114ef2603df7009963f058baf735473387c36f7154cdca9dabcff76649c80ee"
   },
   {
    "id": "propane-torch",
@@ -3973,8 +3973,8 @@
     0.06,
     0.33
    ],
-   "fbx": "d482126855f5b5262f36d8bb20c9b9717a1f1d562b0b55aa2903a0f1263143a3",
-   "blend": "f968ff7e443d0acfa079164dd9f7ac579e9f3265ac37b6bcff355e0a15021899"
+   "fbx": "d1262280cf330db99f0b39f62eb2a4d710039abcdcb0f776cf3ecae29e4b7cc1",
+   "blend": "87b2c9c9c967a48b6b9e2fe000baa1bcb28f2dea697e97b26c94e1d1856ea311"
   },
   {
    "id": "propane-torch-02",
@@ -4002,8 +4002,8 @@
     0.07,
     0.4
    ],
-   "fbx": "d9cbc02d7998f1bf677ff605a543ce3e0eeec4a2dc9fb997c7b5354d81ae503c",
-   "blend": "288e84ea2c32c42ba91c76d40b6eadc1611f6e2129906bbf36ea8f3378b61a0f"
+   "fbx": "6c9eb87852bead12514fe6ff8c831e4da5be6f7d50853f79dc72c4be3336b13b",
+   "blend": "f63370bed2e13701245b7ae2c8e35f6a0decd8f9a33131916a9d76be284a59b6"
   },
   {
    "id": "pull-chain-light-socket",
@@ -4031,8 +4031,8 @@
     0.11,
     0.16
    ],
-   "fbx": "324c3512bab020f1f5faa19e7a8167c4253ba5f64ad2d612016204cb4d37d3ec",
-   "blend": "46a75b7f73143096fdb5e7dace39cf44376f117871004b0577ad86ef49ecea48"
+   "fbx": "e591ee18ab09c27e2a47dfa4631222d7cee2dad1a61e0eb20e76afd1f5e735ac",
+   "blend": "0893295cda340e7ecbf0afc1bd6b3f9ad3d5cbd27e6bbcb0ef54fc0e13d85057"
   },
   {
    "id": "quiver-tree-01",
@@ -4048,8 +4048,8 @@
     3.003,
     1.438
    ],
-   "bytes": 138936,
-   "glb": "d389b6426b0481237b5fcc3df2a7e8efa23e38e45fdd3ac115b3ef218036a45f",
+   "bytes": 138004,
+   "glb": "5f12eb9f71cd7b6ea8851a5ca3de6b2691997db63cc5975a63de305b67d049a5",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/quiver-tree-01.webp",
    "builder": "quiverTree",
@@ -4059,8 +4059,8 @@
     0.97,
     2.71
    ],
-   "fbx": "0bedbba3d3ca56b4f9f1180a12e17db8b3ff79ae8fa4e4963cd5db295d4319ab",
-   "blend": "9c307a9cbae4e6ab63f6ef59918b7452716b73ea946c8e28720514929ba77c1a"
+   "fbx": "22b8915ac35bf5c2b837d8c5139448e0e6586b9eca7c799b44a7521245fd1b43",
+   "blend": "7dcc512bb4fe203a4cbd68bacdf442c5bf11572da32fb2ff05f41444c569fd4e"
   },
   {
    "id": "quiver-tree-02",
@@ -4076,8 +4076,8 @@
     1.51,
     1.085
    ],
-   "bytes": 139084,
-   "glb": "e86bd6279697e5eaf5413fdfebdb8181ec781c404c80c4e56c467c93928613d3",
+   "bytes": 138152,
+   "glb": "61edf5369fafdd30ce18e21d511dcb40634b1b7f0a3da639db6fc46cfde02073",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/quiver-tree-02.webp",
    "builder": "quiverTree",
@@ -4087,8 +4087,8 @@
     0.88,
     1.47
    ],
-   "fbx": "7a737556f61a538cc70fb9d186ffabceb343b1a6f3f34e8b9d29c9ce41c3b54a",
-   "blend": "bb21547230e632e57310955614b0306bfa4bb8af8614c3e8916a433e18c5b07c"
+   "fbx": "805b9766264d31ccaf6e41f58ae9e52cafff50e201de23e0b5c303366f52c0bf",
+   "blend": "f21ac1efd018eaf9445ac0a87b016bb18ac24890306750c93348481171b6a169"
   },
   {
    "id": "ratchet-wrench",
@@ -4115,8 +4115,8 @@
     0.04,
     0.25
    ],
-   "fbx": "2c32f9ba4c05b162e20e0af514ce855da4553307e5d31e6149f45f1cdcb22c76",
-   "blend": "3b4de658eb86ea59e7e1bc6e8127f2a7980795720743be82afc7fb6bf8a4ee70"
+   "fbx": "d13811d65a7b799a5ca1b77a458da0812e059695fbcaa23c4a3bbfbd972f6383",
+   "blend": "ca8838115d2ba150d5ec1ad278ee6d01237570a595f26e064e760375fb53cec5"
   },
   {
    "id": "retro-multimeter",
@@ -4146,8 +4146,8 @@
     0.2,
     0.28
    ],
-   "fbx": "b02a6ffe1de5ac0be26d32d4ba350e7b8983562cec26bb001428ac9cd10d9185",
-   "blend": "f4b99ce69dfeeb714130318233fbf0733646535e1d5cb10a0a53fb07a7e8da7f"
+   "fbx": "c7bbf2d3d50dc91c24d5b17b5067bfe6715122d14344f794c024ee7057637c8d",
+   "blend": "f9d3a32896621fde96cc478dda7051b892f3dc7ea8dccb3356e7446f6a8ccddf"
   },
   {
    "id": "rigged-human-skeleton",
@@ -4174,8 +4174,8 @@
     0.3,
     1.75
    ],
-   "fbx": "7bf60b244ddb5dc1221b2ae18477618377dbf2b292abae6a02c60b007119168b",
-   "blend": "bc42eff68c6b96a6c15c5a7e17a7c16a673093d9b44b769e5e89c2f689955763"
+   "fbx": "dd9301ac6a20a3a449e8ff64cc78abf455f8a1dc6e587a1e7cd0ee0d0fcc6ebd",
+   "blend": "9f5aafe7fdd48dc49835915c56ba89319ffe477e98eea1dd46fca57fd4fca576"
   },
   {
    "id": "rock-07",
@@ -4202,8 +4202,8 @@
     0.32,
     0.14
    ],
-   "fbx": "c96b41e1ea6f714036d2db0836e44dbafc5b8f65361ac375481759e3605822f2",
-   "blend": "9f14d780d680880132dc3aa3440a0096bfbc84584cd0de15c28d4b2ade4d196a"
+   "fbx": "ad92129ef5c01dee3320f990e7e929bf21116454f17637b6125327e9736356a7",
+   "blend": "fe9b830e3f0b905d922a598696f7064e2e34dfdb9dc03cb6510aaef96e97a514"
   },
   {
    "id": "rock-09",
@@ -4230,8 +4230,8 @@
     0.14,
     0.03
    ],
-   "fbx": "9406055daf34177b429debee643e179b60cb5fb9679984e60ac473e43ba2a5ac",
-   "blend": "1747f58ae3042fa01b76a65274c1c7e02750abb709072affd8b5af2105a8893f"
+   "fbx": "0d8f80e7f8295c9307135767601bf92f20ffddb9326607af1648b6674f112fbe",
+   "blend": "9804ff074bb10f3a6163dc6e151ce2cc726dfd59a958fcb7f16f7247e2c294ca"
   },
   {
    "id": "rock-face-01",
@@ -4258,8 +4258,8 @@
     5.62,
     4.98
    ],
-   "fbx": "5cf118678af80dd54ea16acc5e43bc4e3f07592617dc07c422e43aa8233d78ae",
-   "blend": "3596b6fdced6877f5041fe47b945ed6532dc1ddeecb325d7ef8297e820208cae"
+   "fbx": "010d6a1d2263c1497f4a3ca66b9b27d1b22f1561ab79fd6a747f7dce2e2cadf6",
+   "blend": "5fdc3d9e0cbba89c459fabcf0b19484285cba381f50c16bc6bfd6cdd5b1eb0b6"
   },
   {
    "id": "rock-face-02",
@@ -4286,8 +4286,8 @@
     3.47,
     4.73
    ],
-   "fbx": "2db42209a9270a2ac13aede7ae18c29a0529dedd40d499d482aa11fe35783bbe",
-   "blend": "8410789f5dd272f7fe5a017b42321e1513ad277c6242cff4111539ccc17aec98"
+   "fbx": "21093243f3dc556474ccfe02acc59fd2a524355bef1e7e2dfdad28e57906ccfa",
+   "blend": "9078afe33df34ec81074f23561be500375fb5dae79da438e6eaeb32221df88a9"
   },
   {
    "id": "rock-moss-set-01",
@@ -4314,8 +4314,8 @@
     6.95,
     1.77
    ],
-   "fbx": "682a3323b4450f729ac3355d2a3f958ba5576b218243edddeb683fbc0966575f",
-   "blend": "0875bba91685c2ddc9b4a4ffd8d1360cc1554761a749f3c72bceaaaee9047062"
+   "fbx": "9a20862bbc2fae8d7e04cb7903be7ce9b42649be31362d39a028a3c9ffc92f1e",
+   "blend": "a94662ece8b7811851b7945a07daaae5df51e52f86a67b4fe97c579d3067b087"
   },
   {
    "id": "rock-moss-set-02",
@@ -4342,8 +4342,8 @@
     3.41,
     1.37
    ],
-   "fbx": "fb009e07f9fc316562d2a75062c0f04540e38015894441e377551b4da4f3d24f",
-   "blend": "e0bdb9b66f8b06bcf7b2fd6240d0e226d5b5f68fd564703e40538cfa7a671d70"
+   "fbx": "6d88631445bf9a8e7fcaf3b4f03a8f00d9479372d8919d8f6ab1cc2f35884898",
+   "blend": "8456f340cca2771807a0ce180b9b9c8834b00efb0245f7b98e2a94b054815750"
   },
   {
    "id": "rockingchair-01",
@@ -4359,8 +4359,8 @@
     1.228,
     1.228
    ],
-   "bytes": 307468,
-   "glb": "14859416826a16cc5246f3ab6e4c43e62fb841575ea8519bbf10997020ff246a",
+   "bytes": 306536,
+   "glb": "4c576bf15510d19d23eea1e37507dbd0fdde06dcff93f1ed1c037bc7e858d815",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/rockingchair-01.webp",
    "builder": "chair",
@@ -4370,8 +4370,8 @@
     0.83,
     1
    ],
-   "fbx": "2efb72fcbcba91d0787179034bdd0e7074087221bb6b31cfb2be99283db7df70",
-   "blend": "06f3bd26a839de83c8b887535a51d86f283d2821e52c895fd284f1168f16d95c"
+   "fbx": "990a01a88f0d1dddb0c209b41206a2a448856d6fda9d9084b3da8f6eeca63400",
+   "blend": "8ce7de0de6739accc47f41132e968a2ed3626671eb82bcd23e1ef0de5c0858dd"
   },
   {
    "id": "rollershutter-door",
@@ -4398,8 +4398,8 @@
     0.3,
     2.4
    ],
-   "fbx": "0c450685f9c34ab2dd029dd9de0c191fda7efb067ea1066e76b779fb178f83b5",
-   "blend": "363312af604aa467711e76d310843666357616811f3899c1d851fdff24fad4a2"
+   "fbx": "89a8691caa9293ba7f9e80b8a051915222fb6ce1a8d996093542c0aee90146b0",
+   "blend": "989ad2f28d690e3803a598a697892c20d4a16565520cc692c81203f7e7f16fd2"
   },
   {
    "id": "rollershutter-window-01",
@@ -4426,8 +4426,8 @@
     0.3,
     1.85
    ],
-   "fbx": "15d21c83ae7ee47a7a9fc6bf4c33f78e26454f3878b39ea65a9b0e16fadbecd2",
-   "blend": "6a886a1327f9bc8d9329495165ea4d630f489db5719ecfd914ffc5682c3e3e57"
+   "fbx": "86b5bfdf97e1916cf1c9b1321e4a5ea12842e4628dcedd9af84114aa6defb624",
+   "blend": "625e9b3151eea3d592dc0da322d0e5629511126c059c807e028257dc9204ed40"
   },
   {
    "id": "rollershutter-window-02",
@@ -4454,8 +4454,8 @@
     0.17,
     1.56
    ],
-   "fbx": "4cdcf4e6523a3e26cf6567598439e1c9ddc753f5f43cef9c2a111513fe9cf810",
-   "blend": "7ee033252570aa6c9386c5d2b1d1a81098b65ccebb56271e8e96c7dc4ed995d0"
+   "fbx": "29bd58a4d29c833ad8a887bd3947b26c088aae35417c82ff5c00605a0687247a",
+   "blend": "ae501b6ad5448d0fc622f28473d499889b1789388330146f8f3b663448c53159"
   },
   {
    "id": "rollershutter-window-03",
@@ -4482,8 +4482,8 @@
     0.15,
     1.55
    ],
-   "fbx": "57ecd41189a8033ab9ed8d48dc015ed0b3a71af87417f87de213fbb6749f1e31",
-   "blend": "4562f21786875db94f91217b3e56d1122d6760eee6fecd6767c1e784e1deceda"
+   "fbx": "46925c7236715daa3fddf083dc3bacec1473ad81e1d6e6fd6b178df605dbed60",
+   "blend": "8c9abf312d9d7135ece1c65c241731197d1e4938701234159fe4ea9d32e7eaa2"
   },
   {
    "id": "root-cluster-01",
@@ -4499,8 +4499,8 @@
     1.459,
     3.543
    ],
-   "bytes": 375396,
-   "glb": "e36c6d3767589c0cdd1849a87ef439a25cd551f4658d33ada82509a77dd4d0f4",
+   "bytes": 374464,
+   "glb": "d4f20d60ac6942dfede3e46b4b5c201b014b7fb5af7e715b67aa358133bacae3",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/root-cluster-01.webp",
    "builder": "roots",
@@ -4510,8 +4510,8 @@
     2.68,
     1.51
    ],
-   "fbx": "6f822cbe9093f5014938190033df488c48a66749bebe29613ccfd7420aaa1196",
-   "blend": "f39253e6a9d863eac8f7a6a682fe68fa90a5be39706d697477276227b078c95f"
+   "fbx": "e64706d82c9964f2f3a245c0fb36b897750a036fa57b66bfe88c488e63dc9d03",
+   "blend": "b2f7e575a663eb032d9e6f694e7e80037e04e5df090f99ffff88c9cf2c655cfb"
   },
   {
    "id": "root-cluster-02",
@@ -4527,8 +4527,8 @@
     0.329,
     2.22
    ],
-   "bytes": 375424,
-   "glb": "1041dc8ffaee4a49ebb8aef41f3e61e633c306a92267886ebb5730a9e5cb662e",
+   "bytes": 374492,
+   "glb": "0d2909098271a4e338be933fec38b3b776db28a2a5372fe84fd057fb9a29157a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/root-cluster-02.webp",
    "builder": "roots",
@@ -4538,8 +4538,8 @@
     2.71,
     0.2
    ],
-   "fbx": "0df9190a7e0fa30ea614da3da6fff9b07c7b718de3c65c9d4c854cd770d6f883",
-   "blend": "beef08249a31ceb69c2b09633abb92e6468e0c28b68b929c932c4caa110d2fc0"
+   "fbx": "546e07d3b32e8f5eaea7cf6b440806b3191ca186277f6811055cc226ac5bc72f",
+   "blend": "244d785cd75be6a8dc9b263f70e13fa808f249008f9d94a5f3b165318c14c9c2"
   },
   {
    "id": "round-spectacles",
@@ -4549,26 +4549,26 @@
     "metal",
     "glass"
    ],
-   "triangles": 336,
-   "materials": 1,
+   "triangles": 1080,
+   "materials": 2,
    "size": [
-    0.25,
-    0.3,
-    0.25
+    0.159,
+    0.072,
+    0.139
    ],
-   "bytes": 129052,
-   "glb": "e41f3ea8d0b653f7805c911311a5238901e4e3d7a5d948ac5e8f23f9581858ea",
+   "bytes": 166168,
+   "glb": "cb17b4659813159abe38de3031cc77f01ddd312094df266fd9c8ddc3fd32bec0",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/round-spectacles.webp",
-   "builder": "table",
+   "builder": "optical",
    "mat": "metal and glass",
    "asked": [
     0.16,
     0.15,
     0.05
    ],
-   "fbx": "b46181d306212f93474b3af231f1333fca56a3ef83abaa58f444277101285c9a",
-   "blend": "0079304cd7fb5ccb4a3d0c17335303d84e16c40ba5623c59742ef959e39fca5b"
+   "fbx": "8b22044b18e002466a638e9261850888dd741d6b3946a0c670db284180267579",
+   "blend": "af19d56c1192c3b1de1e5118ab9431afd6076b2dd55e7bfa4e4c283273e42b8f"
   },
   {
    "id": "round-wooden-shield",
@@ -4578,26 +4578,26 @@
     "wood",
     "metal"
    ],
-   "triangles": 336,
-   "materials": 1,
+   "triangles": 1916,
+   "materials": 3,
    "size": [
-    0.25,
-    0.82,
-    0.25
+    0.844,
+    0.844,
+    0.148
    ],
-   "bytes": 129084,
-   "glb": "718056e5e99581fa6c9653ec54f68627a5063e51b39dc0b9ae342bb3df89948d",
+   "bytes": 245224,
+   "glb": "1c0ffe0470757b276ff807fe11f8384d7c0998713594f6d6d6f5c302f4fca441",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/round-wooden-shield.webp",
-   "builder": "table",
+   "builder": "shield",
    "mat": "wood and metal",
    "asked": [
     0.82,
     0.16,
     0.82
    ],
-   "fbx": "c25833b8d92576fc052d6f3ede7cffc7af822894f221cb173e428b1f1cf3610f",
-   "blend": "77f74440ab5b5a714a48575952fa42d538197f44f3d60e9f226a0b0d3767b69e"
+   "fbx": "c7590f6758ac117310cd9b0686f2c937782d0524a25871758aa735baf7b3e768",
+   "blend": "bd499a6d74fd182358e56a8d7ae65ec472d96ce39d4391f1197bdf89a25c6ab5"
   },
   {
    "id": "round-wooden-table-01",
@@ -4613,8 +4613,8 @@
     1,
     1.4
    ],
-   "bytes": 129144,
-   "glb": "6b8efdfb19225b1bad0f6c1136b5db9b0f17d662967238d81abcbdf876f7a045",
+   "bytes": 128212,
+   "glb": "0bdcddb20127403034e8ff7e1100dfafc250f44000b68dd89cd5382472290ac4",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/round-wooden-table-01.webp",
    "builder": "table",
@@ -4624,8 +4624,8 @@
     1.4,
     1
    ],
-   "fbx": "0f328346ab994e833ca189df404aa8fb18efe5dd645bad77290a2ddfba630532",
-   "blend": "b055fc75491e880a024b271e07c38f14509f04e989a787ece9861b45a072f383"
+   "fbx": "fb089c895b5ecb0130affe4f0a9ae76e13e78a846f3e2da36721b3fa54587e19",
+   "blend": "a129795c85fd990f7a7e1293ba32e8972d17be8ca88e472e5bd449c8814a65f6"
   },
   {
    "id": "round-wooden-table-02",
@@ -4642,8 +4642,8 @@
     0.75,
     0.8
    ],
-   "bytes": 129152,
-   "glb": "bbaf66c5c2e11869cca61777100edf7a3d27b05d7eb9767cf49482928b0fe8e1",
+   "bytes": 128220,
+   "glb": "2b158dcca6f45ee291c51bd3fede3b3e7350eb192d49428c4adcd3004d940ad0",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/round-wooden-table-02.webp",
    "builder": "table",
@@ -4653,8 +4653,8 @@
     0.8,
     0.75
    ],
-   "fbx": "380a9e58b69570e4c1db03a6548ccfe75424345ce409dd16cf9468270883c215",
-   "blend": "f24a74dc305c5f68d8f8d63c711894153cd301f1f9227cb1962c266e7cf80a7e"
+   "fbx": "fe96ab9ab9b2d339b39b14c9bd16218f8dd8bf1b6dcc4f3ff5a5f075339ba924",
+   "blend": "3d04ef2a18eb579888aae3d559d3e4e0317476004a6bbd1962d787484e1aa76c"
   },
   {
    "id": "rubber-boots",
@@ -4681,8 +4681,8 @@
     0.27,
     0.37
    ],
-   "fbx": "297f2f5b9e38c419717a36555c5c1dcff6889bf0d2597413485b2496c410e025",
-   "blend": "d9e943a090db4e44aca2cc6d1707aee592f1d19ce5f22ac366325b0ce02d2f6a"
+   "fbx": "3a18e31572b52561ab54bd920899623cff617d8820f204604de9907309c45d06",
+   "blend": "9a4267d8bbaa0dea86b8f1fafcc979ed77748dd5fb44e6df5b286dc590cd943c"
   },
   {
    "id": "rubber-duck-toy",
@@ -4710,8 +4710,8 @@
     0.3,
     0.29
    ],
-   "fbx": "500e4d7d2b6f116389d3d7b87653176a7375ed1255e4f4b0d5fc80a7fa904ed3",
-   "blend": "76da58da415471d56214f5d286caa10aea1e4c1777659fe374179583303daafe"
+   "fbx": "d2979aed3edf0385239f3a49c46deb701e80544e2c531bfc053618b44b2b9b9c",
+   "blend": "c9b6955a69cbbf8c7785e51dd6a350979e7e5ce550d7563535e6880293dd2bd2"
   },
   {
    "id": "russian-food-cans-01",
@@ -4739,8 +4739,8 @@
     0.05,
     0.08
    ],
-   "fbx": "6ecdeb3336c9482818ec221039a0c67394b680bb345cbc5de2ff7101c3429e19",
-   "blend": "e1aa27e28cf0340d4c521d314bb483938fa39a01e7b1aa0bf42e2f99366e5c15"
+   "fbx": "be692982f91ca0ad229b348a1301dbb669fa8600af38af38ea2f7d8bf3ba9893",
+   "blend": "d60124378b18dd086c7f40c07027c7ee984c734655953cc17926185d329b7fca"
   },
   {
    "id": "rusted-hacksaw",
@@ -4757,8 +4757,8 @@
     0.084,
     0.03
    ],
-   "bytes": 200716,
-   "glb": "c6ab9326a495b5efb9f1c3edc28da29b0a4b21197c394e0afe5e20eae602ea6a",
+   "bytes": 199784,
+   "glb": "a2fa562c2dbdb50ca116eaed04b49ccede63e2db978af1cb147e9b06078e4a13",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/rusted-hacksaw.webp",
    "builder": "saw",
@@ -4768,8 +4768,8 @@
     0.03,
     0.11
    ],
-   "fbx": "9d5420f8c0be2b4334ad848d2f43f33fdb46cd01291f14f3ba9aadba72348cf6",
-   "blend": "3a3f97816107a9a33b493c6db2c19d4a2a9ea534cbe4490eef8e0dc221f3cd9e"
+   "fbx": "4c709b60decc47e022bb24c23a8ca768fc2e6fc981eb5aa9c140fa7e039ea113",
+   "blend": "8e016bef6f51e93cbd359735c13c51c8745592a751443ba2a64c918de7123704"
   },
   {
    "id": "rusted-spade-01",
@@ -4786,8 +4786,8 @@
     0.182,
     0.05
    ],
-   "bytes": 186284,
-   "glb": "c3588e8bb524bff25a866ba9d7c76c770fc501940722db97fa396bf83ba7ac1a",
+   "bytes": 185352,
+   "glb": "2f1bc36e385ca3122ad158f0243af97736a763e4996494b95bd12efe9524872b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/rusted-spade-01.webp",
    "builder": "spade",
@@ -4797,8 +4797,8 @@
     0.05,
     1.1
    ],
-   "fbx": "0c1c1869a6c4bdabc86d62f50d154383ec6c88e3ff66166555f885e02745d84d",
-   "blend": "0f32cfbcad9643eb483b4abe636005956b5a7c5b4929c371fd8338d3c2dcec5d"
+   "fbx": "a89b9196e8468349dabd39abe3efe6881379a8a40d983f8ef4167d6290cc6ed3",
+   "blend": "5655d28bb074f3cd6397bdeca5da4901fa95957dd9306bbff7d5362799abf727"
   },
   {
    "id": "rusted-wheel-rim-01",
@@ -4825,8 +4825,8 @@
     0.15,
     0.4
    ],
-   "fbx": "81a9590c4f5c028d6ac10a760eefc39215c95e6d03ba4bca8dda07311fac2544",
-   "blend": "44636842acf630f7e0968b979a16e2c1afe66edb5cb3d02583ab0c7f3ae29f5a"
+   "fbx": "c50a14ea37328b333456ec270e5294008d368584b3fb3800ef14c2991f255cae",
+   "blend": "c3218c664eebf03797b6617414ab22b288d7e3b7232c5f9dfc28781d0b917453"
   },
   {
    "id": "rusted-wheel-rim-02",
@@ -4853,8 +4853,8 @@
     0.12,
     0.34
    ],
-   "fbx": "c3cce1252b2b40c07e39eac2012d8d172718dcb2b40fcc68bb0f38c71bde9f93",
-   "blend": "62b61b959347e99ddb421be4b9da2c6b83995ca9ee86a4f702144336a5cf0ac4"
+   "fbx": "e82bb72e7f6138d7e1a8a2cbf64dac4910c94f33fe5d6d0f86c8b2939230500d",
+   "blend": "3452f950c61fab2df1efe8ddd07bbc91d2c042c295c3c2dd42366127055db508"
   },
   {
    "id": "sand-rocks-small-01",
@@ -4881,8 +4881,8 @@
     3.88,
     0.54
    ],
-   "fbx": "a514b7768eca0b82d5057877e876966fb7993cde32151f1bf9fba5691ab14e77",
-   "blend": "29de2124ae61b7d84afbbd54af1fd20c8471a83fc167d6c7e00e6ec4df7e61bd"
+   "fbx": "b9809ee13850ad2e4b4a430072647394f490fc65c8d47c0625f13da9da41ca12",
+   "blend": "6424f8fae5704bc389280f1612513c961b111c304486bb60cfea9a891cfa52f4"
   },
   {
    "id": "scandinavian-masonry-heater",
@@ -4909,8 +4909,8 @@
     1.33,
     2.36
    ],
-   "fbx": "281ae8238b3dbc0cc0dcb53f14be40f26790608f1a747a7f3a564ebc0e724349",
-   "blend": "702a53582e1c05e067c51e528aea34f7c1a8a7ff112674b78b51672b3ef5b05d"
+   "fbx": "cd88adba82c94c2dc98ec25d88e50de9451bed2a2c010120c5f264889b197023",
+   "blend": "1c31ddaf3a97bbd0e0d30c5d390a4c1ebc96fc21b4ba8b87b7bd8480ae555e32"
   },
   {
    "id": "schoolchair-01",
@@ -4927,8 +4927,8 @@
     0.745,
     0.584
    ],
-   "bytes": 250768,
-   "glb": "7ec619904accb7090d169095355881c3b4e1419ae2e267ecf98390465fe18939",
+   "bytes": 249836,
+   "glb": "605eecf2aefc4e446d3fe71f0695e567a4fc03f41c01ddf66804454c27953ba6",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/schoolchair-01.webp",
    "builder": "chair",
@@ -4938,8 +4938,8 @@
     0.68,
     1.01
    ],
-   "fbx": "6e1141f32469ae220c32818c85c9cc245d68388a26ba24a242f14e8aa8c939e1",
-   "blend": "90982d15a8f631f8ba2fca6af400be7a39bee0f861b8c79f1b9308a6836ee188"
+   "fbx": "5e78782172608c180d1fa4142271624f93911e651464f9e8346747bd4132abc4",
+   "blend": "24e53a25978173e68f1beab4c757f468ebb31bc95ff4219bc31b89d40fddbdc4"
   },
   {
    "id": "schooldesk-01",
@@ -4956,8 +4956,8 @@
     0.88,
     0.55
    ],
-   "bytes": 137828,
-   "glb": "f25978a7d8c5437161a0451a1bbe90a8b0cb2c18ca19f2e054474e440f515395",
+   "bytes": 136896,
+   "glb": "7417b98ce482839a460ff13d61dd811adb8e920863d123839250420918edeb47",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/schooldesk-01.webp",
    "builder": "table",
@@ -4967,8 +4967,8 @@
     0.55,
     0.88
    ],
-   "fbx": "34d7693f2849a20506f5e0f16868c2dea318cd790f78fccded099e4b98ad5d31",
-   "blend": "8297649724adeb85e11b9093a572d97c9898ca5fa405fe5f69eb77fabf8d3a51"
+   "fbx": "f1d02210c088fae45a2461c78f8b5013413af6d9b869a1645d6f71e3cc279f5f",
+   "blend": "26c9ef564c2a33d9caaa838df3fb5771c88f1346057e25cd519c633bce9ac1e2"
   },
   {
    "id": "scifi-cargo-container",
@@ -4996,8 +4996,8 @@
     0.58,
     0.48
    ],
-   "fbx": "b8241b59ecfb67eb8df847b5caad0eca5f125d176c9292f3fa32f4a1eaee4bb6",
-   "blend": "147818344345fefeec1288fc6cdb95ff2b81feb80501d2e94fb1f0146748f358"
+   "fbx": "247bcaa13bdac9ca4bfc1054dad282891a864e0ac10e59be4978fb4021f38d32",
+   "blend": "d17e48b15b2dac7977eb10eadb6d164e2245b71057d99123c9f0237ded0adc96"
   },
   {
    "id": "scifi-hatch",
@@ -5025,8 +5025,8 @@
     0.2,
     2
    ],
-   "fbx": "1b497969af5f7bc6501aa9c6b477d5b41dfa45a01e71581ab2038c7a15d46def",
-   "blend": "f7ddf3f9683dde806311630118c9963e078c5c98d27ed1c1faa8aff2c612d4f7"
+   "fbx": "0255e55ecfa7786e3086c1ddbf668aefbd51ffbbea26d20ea1fca092b40b5f8b",
+   "blend": "4032ebb0e1ca28ffad069bdd0224a617604b736dda7cf233f68780fba27b3258"
   },
   {
    "id": "scifi-wall-panel",
@@ -5054,8 +5054,8 @@
     0.15,
     2.4
    ],
-   "fbx": "a9dbe61b33a14541048c565194ca5bc42ed56ac247f88a34884407920092fa0e",
-   "blend": "991da1c7f36d6d8622bd258a2404e6a68b7d8c3cd5e6996d4ceca1cd0ee99f00"
+   "fbx": "d6c1198b7cbde4c3df48433430d66f918819ff779a11f8b6493fc200b8e628a3",
+   "blend": "91cfe6d46a7df7a19be692df7c14f28555eedcec428087bce7cd4ae7006c3e53"
   },
   {
    "id": "screwdriver",
@@ -5083,8 +5083,8 @@
     0.03,
     0.21
    ],
-   "fbx": "e63f079663a94df6034b4c591ea9d510da647010e557ce97f1fc1c96a2c8a7c9",
-   "blend": "0e70c616bcc62f62549278a714a684976009075f25683c9a64b0dcafcdb9d89b"
+   "fbx": "88604d79bd366e1c6d9ef3dd3545b3c8667e3bd630d0ec62126e257301b8a557",
+   "blend": "17623a3575fb4d6444c9655ba64618e1870eb8755f286de06c028b3a0949a3bc"
   },
   {
    "id": "screwdrivers-02",
@@ -5112,8 +5112,8 @@
     0.27,
     0.03
    ],
-   "fbx": "f6ff35ae2761fb6155b37e8c8168a36d48c762cd5eb9253ef72da166d5ae9989",
-   "blend": "36f05ea24f1beb89e5faaa58159d143e8a6b3ef361c8a2d2eba0ad33168b93a8"
+   "fbx": "26f9d931628aaded77ad5036e0b18e66158ab79b33b99bd4c61e184e02208df0",
+   "blend": "61e28c3d78ee65554cef40b2d97dce7eaa9ce90963f62f3e804f902a24c5daab"
   },
   {
    "id": "seadogs-compass",
@@ -5141,8 +5141,8 @@
     0.15,
     0.09
    ],
-   "fbx": "093748052073c6921b724e76bd3fa6b1602f3bd384fd87948dc3554755bd6e7b",
-   "blend": "e4a98922918b5b25ed21ff60d35dbe26173f2987b03e6dc40de16284f54dc50b"
+   "fbx": "0f2ab96470354f09b6f33f218536665a596ef072755aff4d4df0417a8d837bb4",
+   "blend": "fe7c0756a15c63b8df15ffcc05df51c6efc55355c87a2092b05cd70306d68ab4"
   },
   {
    "id": "searsia-burchellii",
@@ -5158,8 +5158,8 @@
     3.391,
     5.001
    ],
-   "bytes": 229308,
-   "glb": "da495e607bf1652b04f51b297249403f1c04ec758a9a858c698900cdb1792c98",
+   "bytes": 228376,
+   "glb": "2541f509b8fe15990e69fc7755bad8a82a847f572be3b3cc9173bdd66b0b2252",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/searsia-burchellii.webp",
    "builder": "tree",
@@ -5169,8 +5169,8 @@
     5.05,
     3.25
    ],
-   "fbx": "5a64e93f403ab99da231933864914decf4e95e0efb3abb6c86028914f6255ee6",
-   "blend": "751bc43f2c9f31a24a7d902b432120f20650a939be115df2d8f1f95b7f3c7baf"
+   "fbx": "58b7486117d4ae516facca88b7aa37ffb5d065c22473931a709dc2f234e03d60",
+   "blend": "39a784573e36af86b04f5eacd16389061135fc60eaa6b97663007e152b09a147"
   },
   {
    "id": "searsia-lucida",
@@ -5186,8 +5186,8 @@
     2.476,
     2.807
    ],
-   "bytes": 229336,
-   "glb": "8aead3c2a8119260800a5d376138fc01f56f8d1f32f775a95ea8e7f790a55563",
+   "bytes": 228404,
+   "glb": "cc96e16890faea60962523f2a8b727d1bd3a0e97505ce4bd712e7077bbed6e9e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/searsia-lucida.webp",
    "builder": "tree",
@@ -5197,8 +5197,8 @@
     2.84,
     2.34
    ],
-   "fbx": "9b28f97c83a7269b166f2673580d8ee90fec9cc82c2311d5ed78327150692b8d",
-   "blend": "18f585c3531540172da426846eec4da052f27938c01ac2bae84ddab3d6d99a5f"
+   "fbx": "e6c6ea0dea5faee29ec25c710ca7b07da3f88e3d0a558bc8af6a5d66b8be75f8",
+   "blend": "f33248603a503080abe2833e4b4dd3aa13b4a8689b07d80c66beece552607c5c"
   },
   {
    "id": "security-camera-01",
@@ -5226,8 +5226,8 @@
     0.55,
     0.29
    ],
-   "fbx": "67f32a708541540c60595187c289161694990b9ea40f5862004489e32259daba",
-   "blend": "05eb53b2fba6a78d9b8f0bf5d43e364b3328f9b3520a8b02353f3c95de088e82"
+   "fbx": "b1cfa8ee06f34efb37ee1416fd8787ac9c8649b2522c0617681d0cc7bec0b562",
+   "blend": "a5c1c36fad5674faaf36a5965f13d9aff241ee415e70c752d7fc5de8b7db968c"
   },
   {
    "id": "security-camera-02",
@@ -5254,8 +5254,8 @@
     0.39,
     0.21
    ],
-   "fbx": "0fcef9f69f98afe273a4eed05efb3e2d6a4ec126595b97b7347df0b93967f2d6",
-   "blend": "d38b9bf91fc22ae5e1da0bef94f97b940ede2c0f8e4824e3a74ae96362393a80"
+   "fbx": "77ca5a12b5f322b7116abb8900aeb8198e94c7d96f291ef1bf38cef15c21eecd",
+   "blend": "23d55baf5e4a8aff4763d356ca12ddc530bbbbcc9b35db9d4e1796149b347889"
   },
   {
    "id": "security-light",
@@ -5283,8 +5283,8 @@
     0.42,
     0.53
    ],
-   "fbx": "5c09ba405bca61f92c7453e5d1d6ece092d830f1521d14cebf257b311a0f52d5",
-   "blend": "f79f2fddc42eb6397035417233ead803ba394343bf92703c5079f13489a28fd5"
+   "fbx": "6957e74c6ff902f8f3c4a84f065b4a6715e6e62c24da6723b5981ea9e7df4a6f",
+   "blend": "b4b17c4a722b56f6c171fd9f4b0616ee331d70fc8e0f0b86bcf806707e928bd2"
   },
   {
    "id": "seeding-tray-01",
@@ -5300,8 +5300,8 @@
     0.174,
     0.22
    ],
-   "bytes": 186452,
-   "glb": "3f5f0e262018dc668c275d585074a77bcd366269477aa05d4ff24d6768a59a9b",
+   "bytes": 185520,
+   "glb": "dc87ab467cb781ecc40be5d49a03057f4110e6295cc5e90d7149dfb97eab327c",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/seeding-tray-01.webp",
    "builder": "planter",
@@ -5311,8 +5311,8 @@
     0.22,
     0.06
    ],
-   "fbx": "6393bfb6b5899272436858c9988e6eed9fd54a5a28c44b7cdb5813f1dab8d39e",
-   "blend": "d99715a4db32802b9ed37c1e34a1830a0bcc8eb6452c28ad098ed22dcfb7d780"
+   "fbx": "dd5624187f46fe4e5b02ae5570824e96c72d82c67282a336d0251a1833143d1e",
+   "blend": "d9c964cfe90a83c297a63ee5e37e4f0c7611d0e94ca881c0dc80f785cbd572b5"
   },
   {
    "id": "service-pistol",
@@ -5329,8 +5329,8 @@
     0.108,
     0.03
    ],
-   "bytes": 125504,
-   "glb": "d853430db92cd62839e00412387866182ff00d6bc46edccb022e0f9d1bc5430f",
+   "bytes": 124572,
+   "glb": "b1bc283dafb4daf920a18d830734229e3847ac8f62e696e5b845e88a361cd505",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/service-pistol.webp",
    "builder": "weapon",
@@ -5340,8 +5340,8 @@
     0.03,
     0.28
    ],
-   "fbx": "6042510c253d2d2777c32420d2012b672d36b9c3302dc075718debf83fb53e9f",
-   "blend": "d8a6e1eb906f45ab029e08f85d52be2d2e633552968758d194d0b67172ba063c"
+   "fbx": "ee47b4203974096c69e2906068b502c4afc8be41ac263b5253573ed7f6a26e41",
+   "blend": "c62a6c41cc8fb3cd1e59d25732dcf85565311b0a0e4b1049abb4a96fb57cfc60"
   },
   {
    "id": "shelf-01",
@@ -5357,8 +5357,8 @@
     2.08,
     0.26
    ],
-   "bytes": 205532,
-   "glb": "a936ae0df140a6e831c0a64a11bec36a26c2f402159aa718bf078ca299f41482",
+   "bytes": 204600,
+   "glb": "f47cf5e0cde116f077363bc90a6d0beaf872208f677cbb7b7db930d850485fac",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shelf-01.webp",
    "builder": "shelves",
@@ -5368,8 +5368,8 @@
     0.26,
     2.08
    ],
-   "fbx": "fdc991b9921cdaf7c76674a237f82caf69bf59cae72fa30693ee7921e821178b",
-   "blend": "1fa9af9c9c27f5164d9a9c9d2fb75af6e8b0e01f4c307b3512d1ac8fd800922e"
+   "fbx": "ad31bd8ac2467f90bfdc5c5f7f945cf6094783f39121dc6660fea1cbb4dbb248",
+   "blend": "713828e5a804d5ceb59c60139a0e145b23d461f3fe9dfd848c48376610e29f6b"
   },
   {
    "id": "ship-pinnace",
@@ -5386,8 +5386,8 @@
     45.959,
     33.821
    ],
-   "bytes": 213304,
-   "glb": "63a379b20f64e723f4808a05c0f6c769b22892a5d988f22a31f73b669c3576d4",
+   "bytes": 212372,
+   "glb": "d9a1f09205f02b0ed4d36fe34f098eaed8884a8fee92a7c7edd21fe209c97629",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/ship-pinnace.webp",
    "builder": "ship",
@@ -5397,8 +5397,8 @@
     39.79,
     32.58
    ],
-   "fbx": "331da52bc48ba2d7209099af220089b6d460d58183bf1f3833356bf00843dde3",
-   "blend": "eac10d114a1f0081c2f950c9e402be2b402a4d75cb22bf3c1337c1c0b1bcfd30"
+   "fbx": "0f6cb49ae8d7374baae21efefcdebbd47deafb8defdf33d138d7a59d77f5ac15",
+   "blend": "c33f319aa8584152b2a83e8567221a842482da3a8be3793150e010dcfb99837b"
   },
   {
    "id": "shrub-01",
@@ -5414,8 +5414,8 @@
     0.409,
     0.206
    ],
-   "bytes": 443400,
-   "glb": "9c0433df436ca05ef2f1688bcfeeb0d0b8fcfc2f13c07c4c85ebf9109d2d8760",
+   "bytes": 442468,
+   "glb": "d1f05670f4da065ce7086c4037b0c09023f9ec6188b6fa415dbe85cff4fa5916",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shrub-01.webp",
    "builder": "shrub",
@@ -5425,8 +5425,8 @@
     0.22,
     0.4
    ],
-   "fbx": "ef2d73d6d83a6be631fc90780928062f3c7fa98b19b5c97b79df397cac731e21",
-   "blend": "d88b46d48373d153c3675930f229af9869744253b2369f89d705131f357536ab"
+   "fbx": "5ccffb3b65d5792947274d5390b3f5229cfa5a41852380422862ee1d57feb3f5",
+   "blend": "91ed34e93ec480cb6b12c686894f4451fd5ce9d8831da2939e4df364abb7fcd1"
   },
   {
    "id": "shrub-02",
@@ -5442,8 +5442,8 @@
     2.648,
     2.695
    ],
-   "bytes": 443136,
-   "glb": "f93593854a4ed86e24b8a1439e1148eec2e0c41373c68642dd12ea68f03c6589",
+   "bytes": 442204,
+   "glb": "0ef25a4bc760319dac414259a1f346ab7111d67af30787e75e12f81c24b6d4b2",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shrub-02.webp",
    "builder": "shrub",
@@ -5453,8 +5453,8 @@
     2.54,
     2.55
    ],
-   "fbx": "412d3b6ba771814bf175a4d5156ccfc098be31baee32299513504a5b08fbe6e0",
-   "blend": "fafe81aca340ece5b9a3e8cc877e68474d58307ccb64a5aafaad0609794abc18"
+   "fbx": "dccb2f55b156a2f4fad15395edbf39db681dc3dd0eee8b11be1355681983ba10",
+   "blend": "e18ea70298817c158024f0f247f95b3edf1816c85ea3d4e0de667bce0a836e87"
   },
   {
    "id": "shrub-03",
@@ -5470,8 +5470,8 @@
     0.452,
     0.152
    ],
-   "bytes": 443432,
-   "glb": "9caccf2b4fc81675763008d25997e5fddf527fa890fb8b76420e0f275b72f6a0",
+   "bytes": 442500,
+   "glb": "c516f6f9be5644fd302453c7501153ae5cdfbcb5d18c02bb4e9ac1443dbeaddd",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shrub-03.webp",
    "builder": "shrub",
@@ -5481,8 +5481,8 @@
     0.15,
     0.4
    ],
-   "fbx": "6590a6e34472cceee5db7fa206909eb9085938e1ee66b1c2523c1be9663bd295",
-   "blend": "a7b7fcaa4adca72f8e6550b10aaecc0336cde72ea05bcb09dff6cd7ef2722a2b"
+   "fbx": "2cb8a1b6122ffad6f0e4678731150101c351db3fd62cf7c36883c275216b93bc",
+   "blend": "774d9fadb86505245db6116a6274cc93ea1fa306f6d90fed394f75ea47e4cc74"
   },
   {
    "id": "shrub-04",
@@ -5498,8 +5498,8 @@
     0.316,
     0.211
    ],
-   "bytes": 443476,
-   "glb": "a84cdad8ef153b874457c0850392d0c2d4ab60b5e8594c68cd140bbd135ea567",
+   "bytes": 442544,
+   "glb": "66f994de7d44eb446b88bd26b8cf32db1496ff72efd599a0f8a7a655f6678544",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shrub-04.webp",
    "builder": "shrub",
@@ -5509,8 +5509,8 @@
     0.19,
     0.28
    ],
-   "fbx": "a1e07e52d547ee858d75dcb596b6c1eb60e2adf56c50042bec36395eacb63d48",
-   "blend": "858190f2be38ec8a3b0dd425cf402e68968b6172c0dffd35f5f6e301245da806"
+   "fbx": "88055e54a7586e8601ac8ff5715b7498d0963a96ec489a0c36416b4fc0faa9a9",
+   "blend": "6263fae2636d3736970146b790f494131c97108c10de8cffaac85e162b651243"
   },
   {
    "id": "shrub-sorrel-01",
@@ -5526,8 +5526,8 @@
     0.078,
     0.148
    ],
-   "bytes": 443544,
-   "glb": "b5d468a915e60327fbb5ea2d8df1092c7c6c1f5f0357a856159afb1779c93e44",
+   "bytes": 442612,
+   "glb": "27de07089982ee7596ba9c375953e495199c6515879808d997a34e0f56dfdc45",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/shrub-sorrel-01.webp",
    "builder": "shrub",
@@ -5537,8 +5537,8 @@
     0.15,
     0.06
    ],
-   "fbx": "e3f29442ccf9aced3fb2e1f87f6613961244a3ab7f6495cc85ded38b8dca30f6",
-   "blend": "c0cfa61eb9b4686c79a48d84fc19292309fb0dcfe3921eb712bd84c8bc231ce9"
+   "fbx": "ddce180a8633c271d0a0b171282635bf06dfe94f34b2694a76ce2e5fd70c8921",
+   "blend": "353632be869c5bea9d2b2ed152658f913f66e9acc3177c87f5f60b742e895f08"
   },
   {
    "id": "side-table-01",
@@ -5554,8 +5554,8 @@
     0.55,
     0.45
    ],
-   "bytes": 137796,
-   "glb": "d96a56bd35e67b7faaa674f67e600dada48792e022e3993921e5303c858f0f58",
+   "bytes": 136864,
+   "glb": "4d9015e862bb2488a316012d5ddffbfc7f7a240b61f31e1adce53d5ac039220c",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/side-table-01.webp",
    "builder": "table",
@@ -5565,8 +5565,8 @@
     0.45,
     0.55
    ],
-   "fbx": "e8b027a5323f202bff244a6ee87914902e8dc79e629d22128b0e0c81bd6d9a06",
-   "blend": "95e2297369eba4864763d11310a9b007de086799887c5da138075f22e3b72276"
+   "fbx": "2fcb398e411b7570b10c6d61704c1af9757f455e0cc1b7353838a7954bc7de51",
+   "blend": "a0e6ced90d3d6bf8da6f450a5eadba2b03e057526afe151b85ecf9ddec123aa5"
   },
   {
    "id": "side-table-tall-01",
@@ -5583,8 +5583,8 @@
     0.76,
     0.38
    ],
-   "bytes": 137788,
-   "glb": "c76fe6428eeb22114f08224f9d8dff5ef608f697aaed03baeaa2052ae1fda258",
+   "bytes": 136856,
+   "glb": "94f22198a3853daac418e387afb93781b956ef1dcd1433c28c2561c94583123d",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/side-table-tall-01.webp",
    "builder": "table",
@@ -5594,8 +5594,8 @@
     0.38,
     0.76
    ],
-   "fbx": "0fff53727b2955bc80db100ee918041ea04dd808ef4ebd377b3e8312f942d7c9",
-   "blend": "619606b7d0a39b138970393a82ce5467fbbb396b905884913836515c784c7eec"
+   "fbx": "1d50ba8a5158d13d86738bbe0eb2d667c542faf191d911b998ffd09cfd253f52",
+   "blend": "75c37810912efd917694d02f619d281a36cbbd64842602a84e05f7ce5b34c12d"
   },
   {
    "id": "signal-flashlight",
@@ -5623,8 +5623,8 @@
     0.04,
     0.15
    ],
-   "fbx": "013a7a527a0a351cfd6fb9185c972152e8de58d630cffd22171a22ac1431bc6c",
-   "blend": "a82fec6870eebfc52d325ff8fd46e402996277b978c2a7ad8671d34b8f60fb7e"
+   "fbx": "97a364405a3149f10d7cb7e9ff3ffec0eaa6bfefd3dfd5dc0d949a1b0b265307",
+   "blend": "b9c54b2c2a7bafc0c988b2ee396f40ab032b9a30e6fb2f7d21822dcd9b44cdf9"
   },
   {
    "id": "single-root",
@@ -5640,8 +5640,8 @@
     0.262,
     1.478
    ],
-   "bytes": 375432,
-   "glb": "127f1f12654b5467e19ca9df576919c1bd63e4e82c8df1354ffff1d053a4f43b",
+   "bytes": 374500,
+   "glb": "718392bd2bceb029c77791050ebb8fcdc899fa42347eedb592b844a4c4d41963",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/single-root.webp",
    "builder": "roots",
@@ -5651,8 +5651,8 @@
     1.84,
     0.18
    ],
-   "fbx": "3daa8743ab2ee87137fb48be6c44af2b1dd9804a0280b903b422987dcaa18168",
-   "blend": "b11ec68194b7800ccd18d52b459be454de45d59b52cf47e0c29b0dff277aebf8"
+   "fbx": "c78b627dc4dfefb6cf9e67db3e808e6db8cd3e7ed502b3e83b79b37e366e8e12",
+   "blend": "21c6804f570cdef13ff65f4bd24d31cca22af766844b572f9cc71d551fa63d3b"
   },
   {
    "id": "sledgehammer-01",
@@ -5670,8 +5670,8 @@
     0.146,
     0.132
    ],
-   "bytes": 147432,
-   "glb": "5c52a248f73f24042949468ebcbe992b1a1d7269cce43690b5f306a44e4c807e",
+   "bytes": 146500,
+   "glb": "284382f79f84079125e66902690f8a7564f8a7f03c5e18c756589e14fdbc6227",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sledgehammer-01.webp",
    "builder": "hammer",
@@ -5681,8 +5681,8 @@
     0.09,
     1.01
    ],
-   "fbx": "d20c8904427c18ba15436b2bc098879575b9703223cddf7956465c7ef7b170db",
-   "blend": "953e03c47b8756e3f922c61793a0c95a6a21b2de826d08ee043f96d537f0fbde"
+   "fbx": "c1cec03fcc67e0c452bdd3577066753a6dcfca15a2b52f8b52e618ec9ebe187d",
+   "blend": "c9716f1c7f4dcdacf0686ce6b6aaa5200435f4c639fd5f2d2dfb84ccd5402bd0"
   },
   {
    "id": "small-lpg-tank",
@@ -5709,8 +5709,8 @@
     0.41,
     0.64
    ],
-   "fbx": "c827caeff0a3e89d38c47690f9e79ace5a61d75c1e6cb3eb7b4ca68f99e5ec4b",
-   "blend": "e0fb98db095e195bdf61f793de6b20f1a6545bccc4cf4ccc33efec5aeded5491"
+   "fbx": "da69b8707269cb322e516226c123ffbb288efbca560ac1362f5e79a7f7c0b6ff",
+   "blend": "144c8795e7efcc140deb7b402089b1be04cc425723e04623a337aad4f2058146"
   },
   {
    "id": "small-oil-can-01",
@@ -5737,8 +5737,8 @@
     0.1,
     0.24
    ],
-   "fbx": "aa9d9522fd41f793e3d51c5c5ec2aaa80d81969b2c2318da6e4dd809ab7a1410",
-   "blend": "94dc0b7331502e5108e89d8ca8707edebe9815e1ac18a2f26129948ba181e39e"
+   "fbx": "b678c91f9a66380f4f3c6ff369db4842602fb059805b540995945f12d567b94d",
+   "blend": "8933fbe2cbaff25c4adc012ccda56a1fec8ba7a37c091f1e13f521ba13eddb91"
   },
   {
    "id": "small-plastic-torch",
@@ -5767,8 +5767,8 @@
     0.23,
     0.06
    ],
-   "fbx": "94728bd66451ef3502df05e684607c8d2ab75bd75275be36a0df2606014cc836",
-   "blend": "41aa9be184d75854d8546c6006fd1e1c4134a84c6a5644559ae0d39667661fab"
+   "fbx": "89de4690ffcfbdf93b97343dbaa5f81f48dcba5294f0145f11078c1ffa0d9c29",
+   "blend": "8a4914e15de3d5a314e36999c7bc2450aa0309b0236de0763783b99b0264516c"
   },
   {
    "id": "small-wooden-table-01",
@@ -5784,8 +5784,8 @@
     0.53,
     0.44
    ],
-   "bytes": 137828,
-   "glb": "d0928c08ceb902b4cadea34fdb7c62c93e160257e3fc548084b8c3220fbc98a9",
+   "bytes": 136896,
+   "glb": "2dffe0f800fccb3008486d7b4b8096139075a7c7c444ea8c61fec2a588a6d3e1",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/small-wooden-table-01.webp",
    "builder": "table",
@@ -5795,8 +5795,8 @@
     0.44,
     0.53
    ],
-   "fbx": "b3ea2ee6c3a541a8058079da79abf8b38ec4065f9c31a633b84ce756a2549815",
-   "blend": "2ef9175b903c4d6b75ec9394d4a98b6a5f4b442126caaaa57b08299d185030e6"
+   "fbx": "7dfff0931401cf3270fe835c2f6d6055e73ff2e9b1e293d6a87236617225d564",
+   "blend": "3a5024c6b25648030729717299bd443f45579eafc02b85cac897421e044e496f"
   },
   {
    "id": "sofa-01",
@@ -5813,8 +5813,8 @@
     0.64,
     0.66
    ],
-   "bytes": 352296,
-   "glb": "2f9c557a24b7184eaa9b5ba1f77307a62fb4990f8b1622feee06851de6a86c8c",
+   "bytes": 351364,
+   "glb": "d49123fddb229c4ec270e65a881b0e8bbb9239bf46859f8c0e405201067e75e8",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sofa-01.webp",
    "builder": "sofa",
@@ -5824,8 +5824,8 @@
     0.66,
     0.8
    ],
-   "fbx": "67de40649752b74da9a4f4a61a9f2d36fcde6af76c8f8c9d4d046de3d81defd9",
-   "blend": "e0b8ad3046ab7affed2fd8dcd392d08baa2f783bfa75417f594d9e8bdeaa05b3"
+   "fbx": "60189695a66e8d51ae5db8a565e885e46adc1b352d6efd26019a234194a929b9",
+   "blend": "dc132f1312aa028e955d1ca6c3621bfc8ce41fc98110693bbf1a0bd87d777d74"
   },
   {
    "id": "sofa-02",
@@ -5843,8 +5843,8 @@
     0.577,
     0.82
    ],
-   "bytes": 352312,
-   "glb": "aed1bb8693df7d0c29975b12cbf6d3ff6b05690af872b43a17020384d58247ca",
+   "bytes": 351380,
+   "glb": "5625a17bdefb2265075f87355e0d7ed29ab2879fb3c6292783bda0a3782fe554",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sofa-02.webp",
    "builder": "sofa",
@@ -5854,8 +5854,8 @@
     0.82,
     0.71
    ],
-   "fbx": "6f2a0f12fda09448bc0def411c0db51a99114439ba7af88bfe605853b51b80a4",
-   "blend": "05e707b43e02145aacce2aa87c654815b26f4f9cbc7a8581cb5c8ba3e942154e"
+   "fbx": "aca137234b5a57c5000b024319bac7611f2faf6403b0c64d8d23ff1603452a3f",
+   "blend": "d65491af4ed902f3db6d9332f98ae9621c8599ec6c50cb70fff0d2390c125796"
   },
   {
    "id": "sofa-03",
@@ -5873,8 +5873,8 @@
     0.864,
     0.92
    ],
-   "bytes": 411688,
-   "glb": "9869a3a1da204bec73d9db6842cfb5a8faf30dcefb3421f0ce7dba3948e0bf86",
+   "bytes": 410756,
+   "glb": "bd0e42e6fcee1d4e52153c3601c1dc6f6c4c8ac9618693f68f9124a266de9410",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sofa-03.webp",
    "builder": "sofa",
@@ -5884,8 +5884,8 @@
     0.92,
     1.12
    ],
-   "fbx": "aa9fe1f96907e58044d2348b81689a81fbddc66949994016fdb7b85dd8565886",
-   "blend": "981d49f837b72d3735e49067043db1a702a97df52fd0641ac6308b86565cb5dd"
+   "fbx": "24d837c8737be0e60f4c251e14a006d577c87179e9412e939291bcafce190e7a",
+   "blend": "7eb28aaa84521e44f30a77358593aee0296042b8d7acbfd36e72832f09d8adf5"
   },
   {
    "id": "spinning-wheel-01",
@@ -5902,8 +5902,8 @@
     0.8,
     0.816
    ],
-   "bytes": 213508,
-   "glb": "0efbf731f74dd6e5bfe8ed4712eee9cecaa956adf9c2755c5ed5699ab488a2b5",
+   "bytes": 212576,
+   "glb": "cbd8d8fdbc9fe3cd31017cb048aefdaf82c28bddc6ef196c47717acc05940a57",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/spinning-wheel-01.webp",
    "builder": "craft",
@@ -5913,8 +5913,8 @@
     1.02,
     0.97
    ],
-   "fbx": "ab00d6afa806bc601cd4c4dd81dd18b3c7d3bae3b05ecbe5fff1e5c114a6bcbe",
-   "blend": "a703751d235c942c2526508756b42898117b63dffb37754e369b63a6d17d7d83"
+   "fbx": "a7fff86338c20d55947d2044cb164092a4dad923453beadd3b3f2115c3354cfc",
+   "blend": "053109341efdc9ca3c18967f555eea4c45c20ad5ee7f4ad3ca9e26b39865ed36"
   },
   {
    "id": "spray-paint-bottles",
@@ -5941,8 +5941,8 @@
     0.07,
     0.23
    ],
-   "fbx": "c8d24597df3eebd46cb9005ccfc53187d9e48aac734e21d31773cad623f08e8b",
-   "blend": "68f586e0defce8c1fb49ea3b261b994f9a8e5501a21b566ef4dbcc57718144d2"
+   "fbx": "288a9cd8eb7714d1c62e518e564669f4962aca509476f88b7a9a8008176652d7",
+   "blend": "db85c552b4baba5b4742b1fa76dd980b19e865760dadfe4676d8fc7b5123bac2"
   },
   {
    "id": "spray-paint-bottles-02",
@@ -5969,8 +5969,8 @@
     0.08,
     0.22
    ],
-   "fbx": "f06ca64af6df7693af36e3efbda0ab541d6ec697e065414bb6204322cfc926e0",
-   "blend": "74be0e0eb2663cc67610a68122ab9846183f02cc7f71f3bf61b78f0b7d910a86"
+   "fbx": "0d6ad6f00b585190954d980459768d8a1758b3d669de150d8fcd7885df0d4712",
+   "blend": "f496896d2e401114ceeb62a9f11258d2ad19a3abe4fe1222e2b7300135975655"
   },
   {
    "id": "standing-chalkboard-01",
@@ -5988,8 +5988,8 @@
     1.445,
     0.677
    ],
-   "bytes": 132616,
-   "glb": "0ccafce7bd17ac41dc95619690aa1248f5cd4fb17c58eb43cac548c8cf3884ff",
+   "bytes": 131684,
+   "glb": "c0f83f9688f4485457dbe9fa41a98415352c21aec04b54c3f82b46f9af81c870",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/standing-chalkboard-01.webp",
    "builder": "board",
@@ -5999,8 +5999,8 @@
     0.76,
     1.51
    ],
-   "fbx": "69f58c627dcb738b9a3d072a1bfee2796aef0e30ddce735bcde2c001fcef924a",
-   "blend": "9b60d97dccc10cb912d271f21cd45397d3596b5c3aedbb32e6c08ee6e166a821"
+   "fbx": "88325f35292d2e848fec46d21159f307bd6fb6bc079543b7724b67df60d8c71f",
+   "blend": "fb18a00907af88c622c30b942179d059338e942b14a255d6d09073b985d49581"
   },
   {
    "id": "standing-picture-frame-01",
@@ -6016,8 +6016,8 @@
     0.254,
     0.072
    ],
-   "bytes": 119288,
-   "glb": "6e20981d343556c99dcbc5dea7e6a45e27b1b862c6a4cfdc5a50931f02c6f088",
+   "bytes": 118356,
+   "glb": "2fb94481faf989736c67695b37f9e12dcbac3ec71a8b4d1f6608c1b91ebd1c9d",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/standing-picture-frame-01.webp",
    "builder": "stack",
@@ -6027,8 +6027,8 @@
     0.1,
     0.25
    ],
-   "fbx": "52ad4dcc920ea84dd72eb307f5863f35fab6ff70f635f53474ecd0cab0ff278f",
-   "blend": "ef65b5aad83574e3462e5a4ab03ecdfa3bbe3d3909013ed783ad6edef51e68cb"
+   "fbx": "dae008df4dcb2b5e19607245f423ac7e64dd05840a1b3dbb4d048dc63aa0622f",
+   "blend": "151f8c3df386d459f9f7e76051ca862f6426c10c737c920568dca4b7e28962a7"
   },
   {
    "id": "standing-picture-frame-02",
@@ -6044,8 +6044,8 @@
     0.273,
     0.072
    ],
-   "bytes": 119336,
-   "glb": "10395b71f9e92fbbf8f5c90b63448453f807303ff93375f7c2dc46efd72eeea1",
+   "bytes": 118404,
+   "glb": "8f41cd4ec4b6f7bb8a4d65dc82518906e229e471c843ab65b384941bfea7d827",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/standing-picture-frame-02.webp",
    "builder": "stack",
@@ -6055,8 +6055,8 @@
     0.1,
     0.27
    ],
-   "fbx": "9a1a4080ac0a0641b060ec028672b7e17ea68fe0a672ae18fed434413118ca90",
-   "blend": "c102a59d2bc48d674cdcff11725ee1964e6ef14320a1e4b8a1f6319b256260ec"
+   "fbx": "04a1d606ddc82ecccac129f27ac7c0845609e88a962a87b01f49543d40d205d0",
+   "blend": "b5921ab177cc7a07922d85db14438fb2487eefaccccd12bc2e56e5fd7b5faa93"
   },
   {
    "id": "stationery-supplies",
@@ -6085,8 +6085,8 @@
     0.08,
     0.16
    ],
-   "fbx": "bf815f7cae589868fc9b71356914a41afc56da5eeaf7e9c51c38bb18fe1aa614",
-   "blend": "c074237ee868cf116896a92b4288b25a97aa02a19b1483a0d856f95f8d61cbbd"
+   "fbx": "ec50be08cb4732d4f29d3aca7b6a1c188f074b300349f9b6b213763fc101256b",
+   "blend": "83ef3c7e8bfe0933ede17b6b0c303ac6ccb52c0ed1b51b784a66c895cce14f82"
   },
   {
    "id": "steel-frame-shelves-01",
@@ -6103,8 +6103,8 @@
     2.14,
     0.5
    ],
-   "bytes": 226856,
-   "glb": "6f0273c4fea6afe7eade70d6cdd9830eb7ad4ed264c425a5978ee77ab40e2f07",
+   "bytes": 225924,
+   "glb": "e0fd73c96b85af4db43fa90f1a18aedc28eecbf3da72cdb715e5716827b556be",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/steel-frame-shelves-01.webp",
    "builder": "shelves",
@@ -6114,8 +6114,8 @@
     0.5,
     2.14
    ],
-   "fbx": "823214bcdd4f540ecea7b202c8c05f2a20ddddf35797db7950f416b65567b255",
-   "blend": "403df92d29aa4472a827ac3fc86e49578fe522e1f6251977aa5d7cf032c85004"
+   "fbx": "8b6ec7ada5576fbe36d8b6112c7f5fe878001217d2511074d9713b0209e8208a",
+   "blend": "4561d7af7201f46e209b831366586dbb72ad896b520d06a9395274692979dafc"
   },
   {
    "id": "steel-frame-shelves-02",
@@ -6132,8 +6132,8 @@
     2.14,
     0.5
    ],
-   "bytes": 226944,
-   "glb": "d332e45953de266b925cb520e458981096c7e606eb127ed85d64e241f3e91608",
+   "bytes": 226012,
+   "glb": "b4abe862eab56a984a710a9d0d9372d1650d0cb1c729b74eb14ec2653e731c52",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/steel-frame-shelves-02.webp",
    "builder": "shelves",
@@ -6143,8 +6143,8 @@
     0.5,
     2.14
    ],
-   "fbx": "7f0b5fcbd7fc8bc8af2f8cee961d1958cc72ded1c1b842d26a5bfe5c4e5d1ad2",
-   "blend": "795e608d4483212f1bf3d00b153c8b8caa4795d34557e07e067a6ac7839c2b57"
+   "fbx": "8c3277351f6a3b963fa816aa218bcc95445c8f9779277139879a8eeccedddbb3",
+   "blend": "7a3b21577ba313a4dbf38a74778d9d8455734c7191a291b1cca362a75466a2b2"
   },
   {
    "id": "steel-frame-shelves-03",
@@ -6161,8 +6161,8 @@
     2.31,
     0.72
    ],
-   "bytes": 241596,
-   "glb": "02426440799ad45a0fd498b228088b04790b65a7596b6e62d2ebfecbd94cfcad",
+   "bytes": 240664,
+   "glb": "5e7a03c926e0545dc7aa007bd9dc2c2d4620258e4b70dd2467442ec41694383b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/steel-frame-shelves-03.webp",
    "builder": "shelves",
@@ -6172,8 +6172,8 @@
     0.72,
     2.31
    ],
-   "fbx": "6ef41aa0f91dfea4f1f227ff39c911577ddd0c99e6c1621fc1fdb94542148b22",
-   "blend": "30098db715a676acfd8c1ed49c9e6316e4284bf247c0433c7bcfe94b91582868"
+   "fbx": "8670d656968bc805263d4c5de12cf5e6bd8fc019746dbd2de575c9b0411d1f65",
+   "blend": "b44125b224f1ff36dfb147ef580b1dfb4dda3851a98d949d384d32212f1b2337"
   },
   {
    "id": "stick-grenade",
@@ -6190,8 +6190,8 @@
     0.325,
     0.064
    ],
-   "bytes": 129584,
-   "glb": "51b2646670ac7bd1f1494d8fdab072fd9b99e1beffbb1172c263a4b83e331e17",
+   "bytes": 128652,
+   "glb": "e5f4c7ce2fef82f6d90abcee54676b7b025368e41fb2838cb79458ceef3f63be",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/stick-grenade.webp",
    "builder": "weapon",
@@ -6201,8 +6201,8 @@
     0.08,
     0.38
    ],
-   "fbx": "45ff916dea2abfa52d4598bf6196140d85def36a20195271e12e9da355133326",
-   "blend": "3ef09100758f7056f768bd33264a0a2dba871ff3fe329553308989b6a80752cd"
+   "fbx": "026fd48a370f1906b291b6e60d3da21b15378b934d7a04d8c8fd427c8bc36d11",
+   "blend": "2bc760efbf2515d9fedce29724bd055ede1e5e005e9f30829445454feeb6b51e"
   },
   {
    "id": "stone-01",
@@ -6229,8 +6229,8 @@
     0.09,
     0.07
    ],
-   "fbx": "ebe1258649714775842cd91843fbb52107ba8e3c604ec7e24fce78591338c148",
-   "blend": "e35ab6e71b215ed43f670c5687ae146d9297e8344bb7f5fac542dbb77e4c8f76"
+   "fbx": "495177bcbc0d31a6ad751bbd3af79b9acd9d9d1f19276fc8f12df60a2b362178",
+   "blend": "78692abce76f33f1a5897c9ca48d9b0a17656aac7046b23940b4b862431a0a80"
   },
   {
    "id": "stone-fire-pit",
@@ -6257,8 +6257,8 @@
     1.43,
     0.39
    ],
-   "fbx": "bd918530dd760b13e6cc62a5b9bb335629e75cf4bb41b1dbc996f6aa51e4288c",
-   "blend": "1a58651d9060e8dcd49f3efba7381a056fbab72263c2af733d6cc435de04a6bd"
+   "fbx": "eb27a9281c93deec632b2f99abfe358386640db0acf9d3bab39ef7d8fcc844e3",
+   "blend": "7b78d4bd52bb6b9056693812973ee63085c5b37e73a0f2d4bff960b7205e3b4d"
   },
   {
    "id": "stone-walls-kit",
@@ -6285,8 +6285,8 @@
     0.5,
     2
    ],
-   "fbx": "6b11398021c267b5302e8eecd7298eea272d7bf1884577fb280b24fd2f347308",
-   "blend": "305240d8f37b61a08ae35dc1866793de8e998bbe2fd5afcaf12d67776f624d98"
+   "fbx": "a67a75432275b22008b3d3ce99ddaa001bef87456edaefb077190529496641dc",
+   "blend": "8d2afb603e0ade9cac4e103997a223a81583514cafbf85e93fd461d8360edeaa"
   },
   {
    "id": "strawberry-chocolate-cake",
@@ -6313,8 +6313,8 @@
     0.24,
     0.08
    ],
-   "fbx": "803b300896d2cc3ec4bd71ead93ff9516369f268ab0c3cd5f6e7012e28e869a6",
-   "blend": "f29fa40be438f4d2d57318723a54c84cb12464f415d7a5f12edb0336508eee80"
+   "fbx": "624cc9cd42639b9ce08237bc91bf35e1ea22205a8c952153f5595d05a3c7de1f",
+   "blend": "0ecf65e8c76a3c23829e2087c3e1cc8021040fd41cc3f13ec9cabc2c6b56321d"
   },
   {
    "id": "street-lamp-01",
@@ -6342,8 +6342,8 @@
     0.39,
     3.87
    ],
-   "fbx": "dbbae13d60e3851487026b94beba4b4297a7e8dc72e4cb54edc7a2c47d98e992",
-   "blend": "1ffc008aefde9c0b0077aa70b73f16d9ec8debe6613d3399db3e8a07d2d8576d"
+   "fbx": "868dc58ded292ac03bfce1894a407821951c45440c0bc9f627cca49a3b955640",
+   "blend": "40e016a140a1baac5694b041eb724d71bc35acd0761c799cef90b5ecacc9d6d1"
   },
   {
    "id": "street-lamp-02",
@@ -6371,8 +6371,8 @@
     0.81,
     1.68
    ],
-   "fbx": "d79a5b06dca9e060f33497e67581583ef18b92a318907f531e89727a0552ce42",
-   "blend": "5b499c3f6fdec08ca1d4dc255239ab18e4257ed18c3d81975c8b38e15547307e"
+   "fbx": "eb48123c91f7b5aedcc14c9ddd8a13c98d9aa93f37b4d09b519486ff1a325e49",
+   "blend": "2689d5af58831d3205e35733d8477ff0b256299f3a1974d1248a8ff83ff8ae9a"
   },
   {
    "id": "street-rat",
@@ -6399,8 +6399,8 @@
     0.22,
     0.08
    ],
-   "fbx": "f687fd7a142dfcfdefdd4b42387c9322cbde130aa20f3d6d56de6ca98ac313d4",
-   "blend": "1cfe42b7e6ee626069baa47938b5b7a68ee1bcafcd3936fbf6a5d962651d1c98"
+   "fbx": "ee154085c20185ede9d1b5397c87507ed1bee8b0cdbf2523fd07298aa29b62b9",
+   "blend": "014992569afb1293442b0d62a6985cf4992d5aef6604e145269946d44590fe3b"
   },
   {
    "id": "sungka-board",
@@ -6416,8 +6416,8 @@
     0.045,
     0.6
    ],
-   "bytes": 204288,
-   "glb": "14daf2d52cb736ab53852e6ad1a52724fe30facd11c2248729b1f34c86048f55",
+   "bytes": 203356,
+   "glb": "94579e599018dbf441303ae470e25ac40f3e0ed081b7e13d6bf81cdf4f18783e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sungka-board.webp",
    "builder": "craft",
@@ -6427,8 +6427,8 @@
     0.6,
     0.04
    ],
-   "fbx": "844cf930f5c2a595e560686b8965dd4f61c91ba84134e6b9b27930a639ec05b4",
-   "blend": "ffb9cf3c4b10bbe704511b5b24527106a3d9796fb814d7dd9b477fe19ae85a15"
+   "fbx": "a5ab31bf19c54f502d6cf04344d4fe81df4e9141b17248daa01ecb93f64fe415",
+   "blend": "152bb8a054a1ea545630f5458584da25cfaeafaab22e32a345fb69cfe91e0c03"
   },
   {
    "id": "sungka-board-02",
@@ -6445,8 +6445,8 @@
     0.035,
     0.18
    ],
-   "bytes": 204216,
-   "glb": "be28b0b3e21d3918e370e2a49bf5ac5fac6a33ac46eccb05082fc522243db867",
+   "bytes": 203284,
+   "glb": "aeb9c20c7eb318e48227d867ebb29be12748ea832b9c78fe487dfe12e3c41504",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/sungka-board-02.webp",
    "builder": "craft",
@@ -6456,8 +6456,8 @@
     0.18,
     0.03
    ],
-   "fbx": "9e0eeb4c5a6ac453c96d214d4ea7eeb68d567427b399d6ddfa157e0e613c340d",
-   "blend": "e88702c5ccf9cfceb21b21bc4a625562b8d85dfc5a8d7859f33b00d3a81cac39"
+   "fbx": "6dd22e4fe9b820211d2f0df5e32454af9bf5c815fa3d771eb77c94ca2b589501",
+   "blend": "9bb1cbf9e1291de1c6335d23b3b341f66827273796d14caffe5bef7e03f198e6"
   },
   {
    "id": "sweet-potato",
@@ -6484,8 +6484,8 @@
     0.06,
     0.1
    ],
-   "fbx": "b210b30a64a9b376a2c363a4deeb3c54e65098edc0dd64fd15a557cbb4299545",
-   "blend": "40961c411439de2a08e6c7556aed63cfb2c6b8615007ffcf62679168a142135e"
+   "fbx": "3c8e2787f17c3a00e5693c6025aaccf5a523a9ad3a1b08882136831658931dc8",
+   "blend": "47f86aad60c28a76ace56d3e83bdfeb60a3445d4f833822449ce17e056749446"
   },
   {
    "id": "tea-set-01",
@@ -6502,8 +6502,8 @@
     0.192,
     0.48
    ],
-   "bytes": 128696,
-   "glb": "ce4f50c3523d7b025a54e34a58fa5449e1a4732c22bdaf06035da8d02e6904d9",
+   "bytes": 127764,
+   "glb": "3e95c92c756c8cf7c50adf0d0807fa089294f828b8a0223bfa9897e945d89495",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/tea-set-01.webp",
    "builder": "utensil",
@@ -6513,8 +6513,8 @@
     0.48,
     0.16
    ],
-   "fbx": "181f6d2315c681c85a7a9335829ffcd54ca6db80b7a61210f1b3322f681c454b",
-   "blend": "c771e0e9a069137b0d04b091eb85e2a634c2f2ef7be261dfe662a5724f4b5194"
+   "fbx": "72924dabe5079c0219ff983cabd5e2b9cee042a09eaa6491306da6de695e640b",
+   "blend": "975bdc3218a195dc7432df7dbb22f1a464ebd76c64b8811b6e5a029c0091bb8c"
   },
   {
    "id": "television-01",
@@ -6532,8 +6532,8 @@
     0.437,
     0.494
    ],
-   "bytes": 212116,
-   "glb": "4ac0c381b46a2b79ac25fe23b198778d1bbb760689745d0cc47f1f518d03a4af",
+   "bytes": 211184,
+   "glb": "586c7e5ba0d58d3160e5feaf1973df202d3660a8e1c0107d4d7a6f497678efd7",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/television-01.webp",
    "builder": "appliance",
@@ -6543,8 +6543,8 @@
     0.47,
     0.46
    ],
-   "fbx": "aecbdfe8614ced9c3a7127b610595616d79319c8e6f0eb26cf8bee5cd5ccf4f3",
-   "blend": "5e9919e6f08efb28dbc34cae095601cde2462bf5d260965a17685a3dbaedd8e9"
+   "fbx": "e0a1aa379df9cd2ec1a5804d40448dfff77c0145058eaf723ddb2766e0211603",
+   "blend": "66cc37bd50bf1bd6f134cf99817fd14e717165730663d32b9b7b2e547d220a41"
   },
   {
    "id": "television-02",
@@ -6573,8 +6573,8 @@
     0.35,
     0.41
    ],
-   "fbx": "88cc550b3ed559784b203b2c486d2e8e09b3fb9e26cae88106dc6aeae5ffc8b6",
-   "blend": "4ff004a2b2a16f200d7badd5a97e5397b497ef9baabbfc9e8362df9d595678ba"
+   "fbx": "85873a29631d276e42b00c13612c41914fd173646f06f1c3a8f902a54aa1a727",
+   "blend": "79442743b17b0531fe00fac7ac75e6a3d01a042506fee164731835c345900be4"
   },
   {
    "id": "throw-pillows-01",
@@ -6590,8 +6590,8 @@
     0.43,
     0.63
    ],
-   "bytes": 322648,
-   "glb": "c864d11f4c4c7fb62ac88fd73278aef977829565f7014d1493251c86847fc8cd",
+   "bytes": 321716,
+   "glb": "6f86996a01f540f172534c515d16c3257fa36a8deadfa3155a2f5601005cbcfd",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/throw-pillows-01.webp",
    "builder": "sofa",
@@ -6601,8 +6601,8 @@
     0.63,
     0.45
    ],
-   "fbx": "262c01e5998b14204b0e172a58858194957d0884b2d0b50b080c61abc351c11f",
-   "blend": "7ba507c4e46b23572d3498b3bf1b133db6869e99c84a4d3643deb9d100ce102f"
+   "fbx": "fb3b5a23dcc647fa7b1ea2cec3f8bac6ef06766ed4677a818e78bef5d09e6b36",
+   "blend": "77938429cca0ae6836f2f3e3a47666c74e02650c8899fde7ce75b1ba4701cd21"
   },
   {
    "id": "tire-pump",
@@ -6631,8 +6631,8 @@
     0.1,
     0.58
    ],
-   "fbx": "17fde9fd49302b53d98ea2307c53380decfe0fdbbf8943069339bf813d17634d",
-   "blend": "32c6123b37dcfbca137231470c15eb7006e5d2c0382578ca442c7bb5958fc6b2"
+   "fbx": "addfc45498beaa68364842ab85dd482282540b3a673fda39e69c82f9fb031e8c",
+   "blend": "c0b5229fb2f76bd72cc27408250c94160054d7e08bbeabf40ea90b3c1aaef029"
   },
   {
    "id": "tongue-groove-pliers",
@@ -6660,8 +6660,8 @@
     0.24,
     0.01
    ],
-   "fbx": "ad95b227d2945bf5f8bb04cc09a1d563aa839e6afb167ed941f34417c6d0133b",
-   "blend": "62a2e0f25095156518a189b72222f2ce9625364b6b84a3453feb86778c42027b"
+   "fbx": "fdb6af811850f470f35158e3954f6a9f0f44e01d20e1b99d7d2e5895f248e71f",
+   "blend": "5448fcbe7b97e3a03b8a1f8d84dc36879b634bb684354a20bb34e47e4fea0fff"
   },
   {
    "id": "tool-cart",
@@ -6689,8 +6689,8 @@
     0.75,
     0.96
    ],
-   "fbx": "5928883135cd1013b8d3f0818243eefb91c450608241ea27def8cb61fcc08900",
-   "blend": "7a428a684b21c2f05096b2141d6c025f486e50ed3bc00ee917232a3bf139f7fd"
+   "fbx": "7f8efb31e4596d11cb230354cc1e69a94ab8916a5cb2c382a747db1620648172",
+   "blend": "2ff34780e4fc213b703f075d0601ed94736a7f9da8e36e539227d9fcac0f58a6"
   },
   {
    "id": "trashbag",
@@ -6717,8 +6717,8 @@
     0.46,
     0.57
    ],
-   "fbx": "618de7608b1e150883b8367c57baff7e53124bf82a05b9d01aae195a6676bc41",
-   "blend": "e2ab136bcd8f7ac10b5734c0d8abf3b625533fcf565753b442463001c35954bd"
+   "fbx": "b5af0ba513335616d61e9ceed86dc0f2d11e2f420c9ef353b67079794c34a314",
+   "blend": "59fb218f7286a56c1c89aabbd705fdb354c167e5f7969f998cdfb43b80097edd"
   },
   {
    "id": "treasure-chest",
@@ -6735,8 +6735,8 @@
     0.62,
     0.547
    ],
-   "bytes": 232196,
-   "glb": "15a90948d3bbc0782093eedd2983e12538eab20c633b4789a861a98eaed60f8e",
+   "bytes": 231264,
+   "glb": "277f2d668f05cf056c0cd49ea287364ff783000c055b4c260aee3f44505c171b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/treasure-chest.webp",
    "builder": "chest",
@@ -6746,8 +6746,8 @@
     0.52,
     0.62
    ],
-   "fbx": "130f051c661c5318908d21ab28b6103e888255eda1354e377f3fb6f7ad57795b",
-   "blend": "7cc9155b1eb608e546a090cedbbc1c2c342410c4c935258a4b08e361263dd167"
+   "fbx": "156dfed621ab93ae0be78f0871c6c1d7d45a03d06ba2fb440e5b11f8c56be121",
+   "blend": "a4f8def0c343e26541699d1118094ae56b6fd0a7eeb21d7c7e0d60a9754b5e46"
   },
   {
    "id": "tree-small-02",
@@ -6763,8 +6763,8 @@
     4.985,
     4.132
    ],
-   "bytes": 229324,
-   "glb": "cd9668a795f52842cec2d60ab569e7ce73f6e66dd7b88a2f634937bf2eaa5500",
+   "bytes": 228392,
+   "glb": "bd2bf26c9cc3482b86280e9eff9b522f0d80c64b64a49b7d94e342f8f9c1a61e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/tree-small-02.webp",
    "builder": "tree",
@@ -6774,8 +6774,8 @@
     4.29,
     4.56
    ],
-   "fbx": "e4b54e080ef64892c1fdf4f2e75917ec9e7c8c810663e30f8528b54e3bcd254d",
-   "blend": "e3b5b9f19e167848c91dfc86b40f99ac09c113ca699742b8e7b0a69bab4f4718"
+   "fbx": "4ef493d200ab6ab216398f7eb292a44250eb94fae843e545c494347fa745cafd",
+   "blend": "0d50ed7b017570a06d219dad8105ff7c9dd5481d3e802963b3505ece4ebf71cb"
   },
   {
    "id": "tree-stump",
@@ -6791,8 +6791,8 @@
     0.626,
     1.326
    ],
-   "bytes": 259176,
-   "glb": "8d619458ced2439c1fbb5f0c1f6c1a1e9ec5b36197e5fea7941baa798e25ece2",
+   "bytes": 258244,
+   "glb": "070ce3c4ef76977860fab6c6fa5417ea2a96462cd21c597241619ac5d693e620",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/tree-stump.webp",
    "builder": "stump",
@@ -6802,8 +6802,8 @@
     1.38,
     0.55
    ],
-   "fbx": "204f52f44a4bf15ca68af6dee3b2f66366e84ccba00bd833c5428de864ca1582",
-   "blend": "9e2609358a0a31cfdada9d35f677cee944b533a8a76745cb2b62f7e16fd4ff3e"
+   "fbx": "6421672b8decd8313c5e73bcf07dee3114aff73359634164101a6ad8c7e791a7",
+   "blend": "3a63d10c20ac2ed0565128b54d6a042fba78368ca3e39fbc666d5ccfb4edd50a"
   },
   {
    "id": "tree-stump-01",
@@ -6819,8 +6819,8 @@
     0.65,
     1.335
    ],
-   "bytes": 259284,
-   "glb": "0bbb1d4928f21f1a39310830b2e2f8ca75dcd91c6f42682995434ac7ab6c7888",
+   "bytes": 258352,
+   "glb": "13af74cad42870b9ecd6c1256c34e65b61e09ec38337c3403a558e8c4c73937a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/tree-stump-01.webp",
    "builder": "stump",
@@ -6830,8 +6830,8 @@
     1.59,
     0.57
    ],
-   "fbx": "ec0f58cc72e14d0db21c97fc86d87fd33b5ca2dec8ad75d8c2b55f6cdeefae81",
-   "blend": "a5fb7e52e2b9c347a2229cfd98bd4dec485941b2457edfce4b9a713ac3136356"
+   "fbx": "ec772b5adcd6653f9208dc3eda961664513953c51d34f5b0ac53e4187f2276c2",
+   "blend": "1c30e0a4e1fafc461bb61af066778eec4316af2a5c9f408f361c47f3c1737d6c"
   },
   {
    "id": "tree-stump-02",
@@ -6847,8 +6847,8 @@
     0.594,
     1.365
    ],
-   "bytes": 259292,
-   "glb": "2525cab53476e058fc10de2b3567f0bf8d301adb45fad89404675d12bdb610e2",
+   "bytes": 258360,
+   "glb": "1939042c875368ee1cf26fee375c1aa46d08a2454a6afe42114aea60af71916e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/tree-stump-02.webp",
    "builder": "stump",
@@ -6858,8 +6858,8 @@
     1.39,
     0.52
    ],
-   "fbx": "64244a21be470a86e141b949fae90d3144a6f56f07add0b844609dcf73bc5f21",
-   "blend": "633aa5c431321d076ebaf3485beb6363f3cf688474856f4fb80c258f532c02ca"
+   "fbx": "61786dafcadd702824da6652475ddaf11888811a623467c2667053b83ef87647",
+   "blend": "1c8908dd4203d2afb5291bf4a889d03abc237011de32fe4ca31b266cf528fab6"
   },
   {
    "id": "trowel-01",
@@ -6876,8 +6876,8 @@
     0.182,
     0.05
    ],
-   "bytes": 185976,
-   "glb": "c220feec532ae11e8609ef85f2741836a7f1901e631afb3b8b316af48feac41a",
+   "bytes": 185044,
+   "glb": "05ccf397d8e588200224d0f7a7fa448d9cc369148f4cbda59ae8dc8aae4a0338",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/trowel-01.webp",
    "builder": "spade",
@@ -6887,8 +6887,8 @@
     0.35,
     0.1
    ],
-   "fbx": "6e0805eba907a542ec733afe98801a915782fce12f7b9054bbf8a9ef49931a49",
-   "blend": "072c6e5b5b948a57dc31901562d08ce648fdbe0250b84b8966997de9f823f26b"
+   "fbx": "2efb6d1117d2520ac7f1f663447f27e83776a58ae18e018557b7a4968b4f14f6",
+   "blend": "a4550d4d8378f9a1451877a4fd0a6005c6b5a6367b318d091febd44fbf4b73e1"
   },
   {
    "id": "ukulele-01",
@@ -6905,8 +6905,8 @@
     0.055,
     0.496
    ],
-   "bytes": 188348,
-   "glb": "b8625ad6aa78c60ddd2d08fc27509cbf4c088717681cacd6426fc34e48ef6088",
+   "bytes": 187416,
+   "glb": "290c0063e2251f07d82a9053e80eeb72b4201843e323ee3e854eb25c81c18484",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/ukulele-01.webp",
    "builder": "craft",
@@ -6916,8 +6916,8 @@
     0.05,
     0.53
    ],
-   "fbx": "374c95b51dd40cb5739428ab44bf8d855f900a708cdc5a32277f5e950e9be44a",
-   "blend": "c3268449b5d433d38cfa99eadc18c57440480598d3dd8e8aa0b19820ff36b884"
+   "fbx": "60f5164ff80fdb51574d4b350dcfed1181769a640e96463951b4612930645412",
+   "blend": "f018a3765fb07c415cd75d29ab6ff3d304a681c6258a04961802bc62b778e94e"
   },
   {
    "id": "utility-box-01",
@@ -6944,8 +6944,8 @@
     0.43,
     1.12
    ],
-   "fbx": "295e4b25b030b9c43877fa20d4e08ed189d42368040c0ab4da1526e9e1a094c3",
-   "blend": "1d7d35d942619a2d5e04afb44b78d9a5d21392fd5c524e889358b2dd849f07ce"
+   "fbx": "6bff82326e2e541fbee3975a75d698aa03e940a1e531ef829cd9588e14ecee6d",
+   "blend": "4249258a875ac5516cca42ed2d197b36626c226ecbeed0225daedc260386967e"
   },
   {
    "id": "utility-box-02",
@@ -6972,8 +6972,8 @@
     0.43,
     1.12
    ],
-   "fbx": "072c0f951e5ae6cee07ca529227eae9f360a99f7de6ea772d29db80bda790699",
-   "blend": "c88c1080be97fe4a0f648b23d13bb9679d285c8d8df6b216bef1773794da6278"
+   "fbx": "74bb8d2d7440b08f5bd7b79b2e91746ac84dac642ef4160684dd16547aa2112b",
+   "blend": "fbe4b11968cb853996e1a138893452628fffdbd63016a94b34c5cee2ee835f42"
   },
   {
    "id": "vintage-binocular",
@@ -7003,8 +7003,8 @@
     0.2,
     0.07
    ],
-   "fbx": "5238252efa00162f65fc4017830f3e3a9b8ea50aad8e045250aa510d5a457b15",
-   "blend": "f0da5ec89175af8d128ac4035f24390d99b0999ce00ad6ca32ed1e90a245be5d"
+   "fbx": "21c5119321093b30a295a6c3fb4b217c68c437c18e46de9da4f6267cfdc429ad",
+   "blend": "aa8e0de62e3e1e2ea8f69e1d340e2abe37c1c32bb8deb18e5d92d9fb03af7196"
   },
   {
    "id": "vintage-cabinet-01",
@@ -7022,8 +7022,8 @@
     2.23,
     0.715
    ],
-   "bytes": 640604,
-   "glb": "2cd95dc358929181936884a3b86bdb234e0c85b60c7582b8a31e33f071837aed",
+   "bytes": 639672,
+   "glb": "e9b6f229ee986cbd87f7d5f21237e9bc832b5dbcab09113bd3a0f81adae48723",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-cabinet-01.webp",
    "builder": "cabinet",
@@ -7033,8 +7033,8 @@
     0.67,
     2.23
    ],
-   "fbx": "616230536463231510788c186441c2dc152073f80c762d64a5e2a66fa9c55105",
-   "blend": "0d1da5780d1e380a2799f12db780a448f6cc009e1d3956647e3c2bffc012f3bb"
+   "fbx": "1158fa466965fe943f09e581cab56dc133a09a8f39787d2e94e1ba4af3106dae",
+   "blend": "bad3b24870776fb98c11a0a04972b686627074ffe461fa7420ff9b18ceda5c9e"
   },
   {
    "id": "vintage-crutches-01",
@@ -7051,8 +7051,8 @@
     1.61,
     0.22
    ],
-   "bytes": 138768,
-   "glb": "1bf93c138e88651b0d8589c2663bf1474eed7da55f33e6e14b3754272ac753d4",
+   "bytes": 137836,
+   "glb": "d679b7480a5826444f80a9c8e2c1824cdda8d5823fbdc2450f0745a49bd4a481",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-crutches-01.webp",
    "builder": "crutches",
@@ -7062,8 +7062,8 @@
     0.22,
     1.61
    ],
-   "fbx": "d58f237b1aaba770937c64a6dcae12a077942c6b491cabbc0c2fd9fdc8ea6144",
-   "blend": "98e45950f88473e71fc4b922d898b08647e41f8fbd6378393111f25dd655c525"
+   "fbx": "abaf24fc38dd1a5b990efffc24d87d1c20ec47aea4490ef717a695ee3e7cd59a",
+   "blend": "cda1b3cd280d29f7af77026e072405e902d71a83a26dc2cdc06d412bf67ca72e"
   },
   {
    "id": "vintage-day-bed",
@@ -7080,8 +7080,8 @@
     1.13,
     1.6
    ],
-   "bytes": 237508,
-   "glb": "324046578a761395a694dbfa53a8db14229fb747b9e29279adfee5477fc0bfc7",
+   "bytes": 236576,
+   "glb": "c6c8c0f0ee12e836939639921a645be8698403a57940f465837f84e2e825d169",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-day-bed.webp",
    "builder": "bed",
@@ -7091,8 +7091,8 @@
     0.86,
     1.13
    ],
-   "fbx": "9d699e0b25fc0b9f8f08bba668db57dfdb61a2f0535ec7242083b337352461c3",
-   "blend": "774e97858402b9ebcbf48ee68a83fbe19d2e3ec5d96ee1b6e15b5926826dad38"
+   "fbx": "bf804279d0b2ac3d814bd67ce710dffcb8aee039d669a2c619f480c72dfe8fb0",
+   "blend": "4785570a6eb4ee707912066146ce8e596af7286929d06389ae980fcd91fbfd43"
   },
   {
    "id": "vintage-electric-kettle",
@@ -7110,8 +7110,8 @@
     0.256,
     0.2
    ],
-   "bytes": 253700,
-   "glb": "3512ef135508a1d01addf3b56a5809d56fbdc7ac564ca19df6b2b033370a1646",
+   "bytes": 252768,
+   "glb": "a6ab5d77990f0dc2d868c5d1d6b6313aac0c99391a3af63391f6bcb1ead555d3",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-electric-kettle.webp",
    "builder": "kettle",
@@ -7121,8 +7121,8 @@
     0.25,
     0.3
    ],
-   "fbx": "e1070ae6c35fa22198ab95ffda694cd8b9a8a9e36e1ec68aed1406cbb8487a32",
-   "blend": "8fadd3fcd6ab27e65884d854513b7e6e4b91ba128b04d2c0717a96761174d5f5"
+   "fbx": "120d313a7de06daf66931c9ee9e113c217aa343b35c108adb972838c37a764ec",
+   "blend": "c1f46df064e3ec78120d2d88e82a60e7e6a34a6b94a8d1f4c8c296735f924cc9"
   },
   {
    "id": "vintage-flashlight",
@@ -7151,8 +7151,8 @@
     0.3,
     0.14
    ],
-   "fbx": "a7df185c2d250f0197814efd54e3cd5041fa54868916b1945db6889060761a9a",
-   "blend": "427e08a9785462f697bf1fb3dff942a407163a2b4a11a06caaa1e2364c7b17ab"
+   "fbx": "be0f302ce7fe2ab33b7aceb299aabf23323de4686ea1e6c84d5cd07e4e9edb16",
+   "blend": "adeb9034237ca91b4fe9839abf554fe2ebf9f3aa16cc7d6f706200f1e06c15c8"
   },
   {
    "id": "vintage-grandfather-clock-01",
@@ -7170,8 +7170,8 @@
     2.168,
     0.448
    ],
-   "bytes": 396220,
-   "glb": "1e5aee20523fa75fc3aa81041d9efa9760bbb217afbf69925620349f9e3450ae",
+   "bytes": 395288,
+   "glb": "a363e964bd46f4edf1cbb67d59f01c13d4f72aac40f2bb2c59d1e04b185cb51d",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-grandfather-clock-01.webp",
    "builder": "clock",
@@ -7181,8 +7181,8 @@
     0.43,
     2.19
    ],
-   "fbx": "b3fd517d8cc6f15b2571923d2535eee2df5dd15d49bd779ad4a7c43e12ff9e47",
-   "blend": "ee7d1bc73ec176b36393bed04afd2343be8fb0afda3bab3e965f7a0059c26de4"
+   "fbx": "829e7f94535f897f7a6af5926f0dbad5b43d67ebae64bfd523db5e60765f5a91",
+   "blend": "192a763bf514265ae3824b6e8aba01cb357d2e5681e3c0e5a6d1ae432f56fe52"
   },
   {
    "id": "vintage-hand-drill",
@@ -7199,8 +7199,8 @@
     0.565,
     0.175
    ],
-   "bytes": 166348,
-   "glb": "35d59bce39818953ec21833b13c3776084407440c08b8b3afc59deb257467b9d",
+   "bytes": 165416,
+   "glb": "1a38aa48b6ae8e7c8ca3182de2a054d87ed69f9d2890ef3a032afc4ff7e6145c",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-hand-drill.webp",
    "builder": "drill",
@@ -7210,8 +7210,8 @@
     0.12,
     0.49
    ],
-   "fbx": "0e919d10b2807bafb77c27e276ec7a641b995abac7e00c0a848362eb63841fcc",
-   "blend": "a3515a82eee9575858b4a3378eafb52a54be87730358056f6671665d591175c4"
+   "fbx": "88265b5f033c725c47e6fcc3f0a34b4f45374a091f08fea2a714d1fcfbc13da5",
+   "blend": "cb63577e58d57f28d896389850fbfa372cd15f3a84ff05ee7713fa882f4c3dd6"
   },
   {
    "id": "vintage-lighter",
@@ -7239,8 +7239,8 @@
     0.01,
     0.07
    ],
-   "fbx": "f1dfb9237b056ce402544f5ef3a10fb5e4ad1074a46dd1a3ceb9c10d4491179d",
-   "blend": "1e0fa97be49b93270ca33486d40e3e665f5708ad588d8568c49d1a77f114d470"
+   "fbx": "d0dfb558000053f8245a4de70674aef4210259b57e5390891d8db8a283d132db",
+   "blend": "4103e2c0a94d781ecf230be9fd0a06e501b8ea930acd64d1e50226e94a66842b"
   },
   {
    "id": "vintage-microscope",
@@ -7269,8 +7269,8 @@
     0.18,
     0.4
    ],
-   "fbx": "1d36865ee6d6168279355db31f1e1017cce7bc07772e78e2cb277b41aae3854e",
-   "blend": "5262c8f264b6c2de07d41c8fbdb584574df0541741673f1ddc605fe61b8c3a25"
+   "fbx": "7e853d6bfc8cd65aa172e2ff0490998926777b56c9891d19a7a5a3fa946a5c21",
+   "blend": "45f669e4938c768dac76b7eb8a8a710ff11141679b6dae424ada4cf6ec1f36d4"
   },
   {
    "id": "vintage-microwave",
@@ -7300,8 +7300,8 @@
     0.75,
     0.53
    ],
-   "fbx": "232fd6f85abd3c9c1b026fa58ec7dee321b4aaf47fe5357c4049336b401febbd",
-   "blend": "2c77c4c05f5e6e6997cb783e0c80d8e3253fc7d468673cf44f21386d12798662"
+   "fbx": "8a462d6683dcb2d7c13e86ac3b448e093c3dc12c2c0c432b8514a42d4e0f7301",
+   "blend": "feca63a56ad9cf9f5556c91d3db611b44c75b12feb51f7b72ad389b52db3447c"
   },
   {
    "id": "vintage-oil-lamp",
@@ -7319,8 +7319,8 @@
     0.803,
     0.231
    ],
-   "bytes": 168128,
-   "glb": "d1f51190b81fceb9530d9bd2feafa443e8d49fe2e162a35b90c9b29878918aa9",
+   "bytes": 167196,
+   "glb": "287a80a19e7756dab8b7290d7f21f701f3dacc07fc24944fbbc65f5f453d0e98",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-oil-lamp.webp",
    "builder": "lantern",
@@ -7330,8 +7330,8 @@
     0.22,
     0.8
    ],
-   "fbx": "514d67fd91e3da765042788331b168ace43c14bf5743b7cacc93313b20314185",
-   "blend": "9583d389ea927f5f086f254d1efede4d02b31c93012cf1c6dac16496a9925462"
+   "fbx": "f281fa28295c5db60cdafd90e169daff2773c295ca436a1541e6f997f7c1a3dd",
+   "blend": "e9f348a778554613ed4a8467d31613dc899f28e0e9974123f5cddc56326c7df3"
   },
   {
    "id": "vintage-pocket-watch",
@@ -7358,8 +7358,8 @@
     0.01,
     0.08
    ],
-   "fbx": "e660384eac4c192236a4356caff2f759fcf9e776756ec2829dd2013ef599c62e",
-   "blend": "442e0026c495acb34228458203e51c93d19c7faf90315e02197412751e21f6a8"
+   "fbx": "1b47f279c7f8472dd3f0adc19d45b966d911ee9a5af3a6725f8d550c4474b0ee",
+   "blend": "79c05f4db9bc8579e95d891c6663e92372e99cd7d779f4459bc30d2c008207b8"
   },
   {
    "id": "vintage-radio-transceiver",
@@ -7387,8 +7387,8 @@
     0.42,
     0.43
    ],
-   "fbx": "1abd6319363cd50a5699c1e71ec985e1f14f77a0b6421efe265d1fbdbab3d38e",
-   "blend": "2d21d5a2cfea3e70edb50d7624c3f418f0e27ca7b3268f776c6ac652e7b3fd25"
+   "fbx": "54ec5459f8f88291d76515d56d7d2a20e453fec93643ceed5cca8c04db9450f6",
+   "blend": "8cf930e566ba2117e95900deec792a0062bf0f49b91905ced22de5b91ea9d02c"
   },
   {
    "id": "vintage-spacecraft-instrument",
@@ -7417,8 +7417,8 @@
     0.2,
     0.27
    ],
-   "fbx": "bd450ceb048e5489c0e3aa4f0517501f7b76664f1dabf05649e6d2ddeadda24f",
-   "blend": "752123e7ded42597fdd5d6f2e30ee93c58cf03b8ecb0be429377351e1d551c86"
+   "fbx": "f7975cbe8925a59442866087505b7b9d1ce7906a3feda040ce6be049dbb34774",
+   "blend": "0d300474d1367c66c7241ca3cf3209e27d6c7ec5c797b70a1e9da13115d31c6c"
   },
   {
    "id": "vintage-stapler",
@@ -7446,8 +7446,8 @@
     0.05,
     0.1
    ],
-   "fbx": "4719b37240c99ebfb42f7927fc50ae5487d251d57bac20a8c97377d79b532875",
-   "blend": "c867fb548114e486bede130c63d63170ce987e877343579a794309dd95c2fca6"
+   "fbx": "f1a192d7285fd00b38f4b6c304409fa0bf4333905a4a8f1a22ce9ebe6c54e8e2",
+   "blend": "1723f8188c555c5595b96f136e27f643a0dff343b7976bb18b2a078c132f1aa7"
   },
   {
    "id": "vintage-suitcase",
@@ -7475,8 +7475,8 @@
     0.24,
     0.57
    ],
-   "fbx": "63e2557f1953a1794b825c66d89e423e519ef481323ebf9ec900896047998a74",
-   "blend": "592cda31470e4b59956d8d590d1365fb57673109b24d7658858d907ef192c932"
+   "fbx": "8eab3ff3bf39376cdfb514e4328c8f92c8ad3462c7b94be8cd60ffc4b7d775a5",
+   "blend": "24e6c9dbabae72bfd1688c8f20665e710661688606d64d6e39faaf36751be3fd"
   },
   {
    "id": "vintage-telephone-wall-clock",
@@ -7504,8 +7504,8 @@
     0.19,
     0.5
    ],
-   "fbx": "a86b74b97ca5e60c0fd0cab8a2330843b7b9767a1aa82d21fc2d55b456146148",
-   "blend": "deaec8bbf20921fce3eb9831aef6bae4fd79f7599865e8f45ded47458e09476f"
+   "fbx": "9adc1a18b532d5a431a80dd26d194cbd9d1d9fd59b60c3c6bd245d3c5eea5000",
+   "blend": "0e182092b77d298bb3c9bb0f812f19bc8b354e62c7a3f2c3c7fbd39339ef3a09"
   },
   {
    "id": "vintage-video-camera",
@@ -7533,8 +7533,8 @@
     0.13,
     0.14
    ],
-   "fbx": "b4df9795e91e504fabf710a347c4ee1c9ec506c8bd1cfc24d1645a5a7c7dfdb6",
-   "blend": "a4a46f449f96bf148c9908338f3a4a6d5ddc1e0003c9c3221808cf4392d66c35"
+   "fbx": "4985c625cfc68d2b8161f3ddfa996d882a0a4501361d93efa28f3fb542ed47e8",
+   "blend": "9c422a3f4a0ab3f0aed2a55fa074556a499bc1bd0279d42a93885be3b4357841"
   },
   {
    "id": "vintage-wooden-drawer-01",
@@ -7551,8 +7551,8 @@
     1.09,
     0.945
    ],
-   "bytes": 372104,
-   "glb": "e6cefa625f3d19ca7e924777716af73f309426cadbc9b0f98f4ab7fc0d509d67",
+   "bytes": 371172,
+   "glb": "9fc76e9272c4797a0b305599ad211e2679ddd2a9e8fbcc2ab28ed173dfe5cfa0",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/vintage-wooden-drawer-01.webp",
    "builder": "cabinet",
@@ -7562,8 +7562,8 @@
     1.01,
     1.09
    ],
-   "fbx": "d3147c0a728589594c2dd2464c6210424cfd0fc66234996626f30780adda78c8",
-   "blend": "4f3595291ff762308f920e4ae66bf76781caa31f178ca51de0bd55ba9aed0ca2"
+   "fbx": "f7fce321ae7cb15016f3937f7159135ddec64d1b51112b4689cb74164f0d3d94",
+   "blend": "71896ed2db77ae7d32b5e29f666740ade4369b944f91d0037e5a9db0c2b463c1"
   },
   {
    "id": "wall-clock",
@@ -7591,8 +7591,8 @@
     0.05,
     0.32
    ],
-   "fbx": "d5cdaa5c301b0a289bcdf150e0935556ffeafeda41e99e04822c93c09ac1d6bf",
-   "blend": "3f2c7760bf89589c8d4391910714f57389c6fa7cd145897e61849b4213411e8c"
+   "fbx": "a847f1b3e21969ad1e909b89cef2eb727cf2f0a86ceba77b74d105df5c8605f0",
+   "blend": "bcdae58d645443fb1da24cd801ff6723d1d14604cff82642444188f0da16e47c"
   },
   {
    "id": "wall-torch",
@@ -7609,8 +7609,8 @@
     0.571,
     0.27
    ],
-   "bytes": 229936,
-   "glb": "17e5bf500e41b8cdf0038fb5a210dfd41c0288d2dd95acae6943c8324801f3c4",
+   "bytes": 229004,
+   "glb": "55fc5cf2b7d0951a388a3188bd2bdf8ebaf6ac7ae1b9e46da93230710e3a8898",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wall-torch.webp",
    "builder": "wallTorch",
@@ -7620,8 +7620,8 @@
     0.3,
     0.62
    ],
-   "fbx": "41269be59d178db37478b41f5fc93084d03fb540a3810c61ede7b355f1564043",
-   "blend": "92482f0f561a6ee6d3b5358116ea2f975170277ba5fc1754fa93da0602e0bf21"
+   "fbx": "f20e1738ef29d4a95518320ec8b8671b423d3d7f6a8791b5c35ae7ad5b84bb6f",
+   "blend": "a12493745980c02673b23cda8b079afbc0560eec24d40f9da0207bab222fe77e"
   },
   {
    "id": "water-manhole-cover",
@@ -7648,8 +7648,8 @@
     0.69,
     0.07
    ],
-   "fbx": "e5fe317e6b07ef1ddfc2d36e4019fcc421117bc796308ece0cd40837b646f797",
-   "blend": "0251503aa5e1a88365a12c49ef94cd2afea024b316eb36f782f2822150ac9775"
+   "fbx": "696539479837955587825065d25ceb32eb4a6f37aa9e8ccf2a57902377da0f20",
+   "blend": "661170b60842e72b15b3a374d37eeba2526c8f93df283e4134d7f454414d3467"
   },
   {
    "id": "watering-can-metal-01",
@@ -7676,8 +7676,8 @@
     0.45,
     0.2
    ],
-   "fbx": "fac6793303bf751d7f1695999e04dfbc6b3e831dcc05f36446ab86a653f5adfa",
-   "blend": "bed92775b600326eb6e3eec2276fdb582880e885fddc09b3c246df0811e064f6"
+   "fbx": "5aef71409f2aca26c51e3711b6cea45e689c347b99667680d9264a2abfd779b9",
+   "blend": "f0afd2b641fae80b775f9dd23d35bd86436f279f25e9c3c1f28f0bec3d2688d6"
   },
   {
    "id": "weed-plant-02",
@@ -7704,8 +7704,8 @@
     0.29,
     0.08
    ],
-   "fbx": "60931d1e42f6822a6b6883cb5eefe8c1a755febeb8ee7ecff29234b197e450e7",
-   "blend": "dcad1680185f71374e6403f630fa8a266979256f09e81dd9e68849739262177f"
+   "fbx": "61a9de75a23b3ca5d2a4d1827534d15bed0ce932a4c2d5cabb4ac301587aa2a3",
+   "blend": "942100c9ea3bc6ff8052803869b37ea4b841cd64d7207754a3a4f6ae1840648d"
   },
   {
    "id": "wetfloorsign-01",
@@ -7732,8 +7732,8 @@
     0.36,
     0.63
    ],
-   "fbx": "ba3dd419bfb597ae0f881f729e352b56d59eaaa06f5eafba0c9fb27645279f61",
-   "blend": "69d89f35194d70065b64af956185d7b9917768f3c04ef13473e1278d33cf473f"
+   "fbx": "ce92d2ebafa304b47049e5e20d52896c037b7d9336791852ee5b52323b48c876",
+   "blend": "92ef80a161e1b8aae1e7a48529e25d409a31d549c62226cfff8e4a0fb99a27e0"
   },
   {
    "id": "wheelchair-01",
@@ -7743,26 +7743,26 @@
     "metal",
     "plastic"
    ],
-   "triangles": 840,
-   "materials": 1,
+   "triangles": 2216,
+   "materials": 3,
    "size": [
-    0.754,
-    1.065,
-    0.81
+    0.808,
+    1.082,
+    0.842
    ],
-   "bytes": 182856,
-   "glb": "ebec55256c0a96a00d6166572a344195b0eb54f2257fd787646995e21560f9b4",
+   "bytes": 304744,
+   "glb": "ca3526008633b733aeb2f3209c3db76d0d657ab4f319224cb6ae25bb71a2e0c2",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wheelchair-01.webp",
-   "builder": "chair",
+   "builder": "wheelchair",
    "mat": "metal and plastic",
    "asked": [
     0.82,
     1.09,
     1.1
    ],
-   "fbx": "7893fd5edf6a1879537c50c79c476213df3011f5393629f38675e11f5df52f71",
-   "blend": "82e4bc10002338664e53d31934b8575c672329f3b020c89a2bf5d1cac0743ed0"
+   "fbx": "837d00cfeac40452b3555694a0a638f347dbccefb28d838ed02ba8786f1aa72d",
+   "blend": "f0e8be2697a693ad1a72570775f729e4a4d790fd1cdb5a011252b1a127f28bc5"
   },
   {
    "id": "wicker-basket-01",
@@ -7778,8 +7778,8 @@
     0.132,
     0.314
    ],
-   "bytes": 482780,
-   "glb": "1bef5531a8251debcd3676d26588cf62204df9b8c9b6f7789f990e94e81a7878",
+   "bytes": 481848,
+   "glb": "32f0d16a85a3406d9a039b6c03691947176217d5ca8a4093d780742c4d1ca092",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wicker-basket-01.webp",
    "builder": "basket",
@@ -7789,8 +7789,8 @@
     0.3,
     0.12
    ],
-   "fbx": "5825ec7b3af40a90cfca8b4d8fb5ecbeddf1ff41fa3e1261095643cfba4e71aa",
-   "blend": "4f18e6ea4c9d819fed8cce0eb689f1c369147b8766f1e819c1509abec6cdb02c"
+   "fbx": "6b2c38f7901733a8c5f3d1e54a6bb0c602be6afe5cdb7e9393caa7b5de0aea15",
+   "blend": "8e52d3da4a2c0ab2a3ed6394e432c85c2a0a13d638a4f937723cec0216587b48"
   },
   {
    "id": "wicker-basket-02",
@@ -7806,8 +7806,8 @@
     0.232,
     0.284
    ],
-   "bytes": 785060,
-   "glb": "f19549ec5249b96425068a375c4b31a92e38af0267d3f3983cdf13c6907d256d",
+   "bytes": 784128,
+   "glb": "19f8380db2391813c0a1b41757c40442495f5bc5fa053e35c67676e69033485a",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wicker-basket-02.webp",
    "builder": "basket",
@@ -7817,8 +7817,8 @@
     0.27,
     0.22
    ],
-   "fbx": "1443569d094cc18f211a2d8c7c0533708d59df89acf187ba7783a60a9519574a",
-   "blend": "54dbaca49e1285094fc18b1eb4b05a6b76bfa2c4e65020a8028bdc90bedfe25c"
+   "fbx": "56e455e2acc89e9e5c63c330c8bf12d7157275b7ae41d28f77833ae4aa7fb112",
+   "blend": "13e6833a59ec1a66f6aeb7365e79a7eec4fb2e33a5e9e9a7c3e66f447b5f8b58"
   },
   {
    "id": "wild-rooibos-bush",
@@ -7834,8 +7834,8 @@
     0.611,
     0.8
    ],
-   "bytes": 443312,
-   "glb": "822e5ae10810a9530d88c5f9d915f90ae659af52026c0781f61227504771e4c3",
+   "bytes": 442380,
+   "glb": "75394ed69fad40140d9ce367bd27159704ff3826de17843a1ad4d3b12cfaa2e2",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wild-rooibos-bush.webp",
    "builder": "shrub",
@@ -7845,8 +7845,8 @@
     0.84,
     0.54
    ],
-   "fbx": "d596b9e43386cf07ab52328508d45afd948c9c824ca5ec0a6ac6765cf12cc14b",
-   "blend": "ae213f7dc45f2b0b0daec5edb4d2d003a4ab0728f5fc47269ae98dbb19612ef5"
+   "fbx": "49f2a1809695b670364c893eb1a2450f14d2d493274a844ac675a627e6d3356d",
+   "blend": "5e1a519ca7844dfca5a20391f600f26dd951dd83cc9c6edcd25dee21a44e47b4"
   },
   {
    "id": "wine-barrel-01",
@@ -7863,8 +7863,8 @@
     0.87,
     0.74
    ],
-   "bytes": 268860,
-   "glb": "563c2c2973caf2daf3605f5ebead6379973b77aeb94314aa3ed8b1e24d75eb86",
+   "bytes": 267928,
+   "glb": "200cd1ea2669af3a9266fd6c46be4d99df04d3b123a8aa7e5315e686b76143c1",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wine-barrel-01.webp",
    "builder": "vessel",
@@ -7874,8 +7874,8 @@
     0.76,
     0.87
    ],
-   "fbx": "63fc4865df36643bf090abb9f6b82d530badd04b138540c93093f8c02a67feec",
-   "blend": "7ea9a67e9bc13102f378538765c55fa4b23c8375c29d53c2b4891f9591e13096"
+   "fbx": "43506a61900928086692175c7290812b7ae55b83a964380a03ed79fe3900072a",
+   "blend": "6e5b8c61b562e8075a19f2e8f46742b35eb134c73c23e06ad3d745edbdf6dbc5"
   },
   {
    "id": "wine-bottles-01",
@@ -7903,8 +7903,8 @@
     0.08,
     0.33
    ],
-   "fbx": "0eb3d41b33cd0d3a0d226464e2a2c5450c7abc487cae12d560d32d9d9adf3b8d",
-   "blend": "aaf6b3f6e9e5a3606501ca63d716868a22390b759a9daafff1cb5f26d0f7544e"
+   "fbx": "86fcc5275848a592a82dbc5fcdc4c4dabc3d9962508bf4132ddae202088ce89c",
+   "blend": "6f37f4c6e887725d1cffda27720b934d3629e4593bc46c77c2f7b187b94ec0f6"
   },
   {
    "id": "wolf-skull",
@@ -7931,8 +7931,8 @@
     0.25,
     0.12
    ],
-   "fbx": "050b22e6f29dd9ccfc1aed832352ca554d59d15e903ef78984323554ad9fe174",
-   "blend": "3cf5f773b3071585579902d5af95e3d0bfb7064de4c6d7551165544d45acfcbb"
+   "fbx": "da60b068ba5094b339dfb223e277e11bc52073670e2efaed361e77f1769fca1d",
+   "blend": "352562ca3db3f65b76a4be9b5601210dd5df06b61219ba2f0d461cd23f7010c5"
   },
   {
    "id": "wooden-axe",
@@ -7949,8 +7949,8 @@
     0.199,
     0.04
    ],
-   "bytes": 133896,
-   "glb": "afded36b30e783d8989eaa9aac0bb5fe8aa988a49aa9ccf52a6463b25520de5b",
+   "bytes": 132964,
+   "glb": "02cc95191e494ae3a0a2cd4c070a2e4f1d7075b51fc53c4e8f963d1682e1e423",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-axe.webp",
    "builder": "axe",
@@ -7960,8 +7960,8 @@
     0.21,
     0.63
    ],
-   "fbx": "ed7f20b06b6ef96448abe120c3127128d3550e85164eb88a4432cffcce646090",
-   "blend": "3d92465ca6975be75ae49933a935c54127f38845047d6cb4e330b2d2035dd17b"
+   "fbx": "eeac752b8a3430314ed33f34a0333043c6600979c756d50d05e98af3a2116178",
+   "blend": "b849d7f261bc56d8ae5e860e24fcf3cad5d262ab64e8c18aa5a83ded78f67ea9"
   },
   {
    "id": "wooden-axe-02",
@@ -7978,8 +7978,8 @@
     0.221,
     0.04
    ],
-   "bytes": 133876,
-   "glb": "d05a167e9e47558869d05c4c7a1be5553ef23d75fee1edb1affe27ea0f8a6260",
+   "bytes": 132944,
+   "glb": "9bb10110e58315590eb3239f7907f710dbecd52d76894650ce4245064f336b11",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-axe-02.webp",
    "builder": "axe",
@@ -7989,8 +7989,8 @@
     0.23,
     0.7
    ],
-   "fbx": "02ae95919734d9f91af0d802ee006907ea3dd86690bef525887742f04d6409f8",
-   "blend": "2431ad17b28d0b49fe7efa3786227d3ec0ec785f261b6f64f5d6dd5c9fc18487"
+   "fbx": "e7bb4f2464ce38dde01d6e2c9b7d45b1ef153e6ddb8877e3830a721a768bc336",
+   "blend": "0cb5236dc61cfb8265576cda50e81319b022559c5683a3793b65f5f95ac2ed7c"
   },
   {
    "id": "wooden-axe-03",
@@ -8007,8 +8007,8 @@
     0.199,
     0.04
    ],
-   "bytes": 133896,
-   "glb": "593280cb6cde3dfb9ecffb4018c932c1571916459615acbb7277451bc1c96705",
+   "bytes": 132964,
+   "glb": "e456fbf3ed3f98178973043a583b66abac38810fbc6907ea7ca116931aad52f5",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-axe-03.webp",
    "builder": "axe",
@@ -8018,8 +8018,8 @@
     0.16,
     0.63
    ],
-   "fbx": "7efd4bf45a2abfedd1275b15cf6b99562176edc64084e9aaab561e24dd617100",
-   "blend": "5b49d4bd255a9cf7bc0b96393901dcbda73e06c9bf7cd3281c31a47934076c14"
+   "fbx": "11214e43a9922430f169f00c3dc945e8b99ef53bcf78fe68cad345b1f96ff4be",
+   "blend": "ec4b89d7886fcf82e2afcbddd1aad5ab5f6595a6410e6b8a37ac6113682dd626"
   },
   {
    "id": "wooden-barrels-01",
@@ -8036,8 +8036,8 @@
     0.96,
     1.287
    ],
-   "bytes": 1240492,
-   "glb": "2eeb97d14eccaf33f28be566f53c8396bcbaf0bfb4ac95d46a186189a983b2a6",
+   "bytes": 1239560,
+   "glb": "95f152090411ffd64e653c34101715b06a832a66937afab5b1373ee39f953042",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-barrels-01.webp",
    "builder": "bottles",
@@ -8047,8 +8047,8 @@
     3.35,
     0.96
    ],
-   "fbx": "0457e1f89b4d47d6d48d21cd644cb3812f8b67e89e6bd16132526885e2dfb187",
-   "blend": "bf998918a045dd6b78f85567d1625f7bb0face26fbdeae200bd3e22b8f0c278a"
+   "fbx": "4d06711cf3f6c5ff6cea149c9b128348019e7c8a9f954d9f95534aaed5a3cd8c",
+   "blend": "80ee0e3a3c67058162ce06e97ddf0945a960c1df1f2e2332e7f28a40da37a7c1"
   },
   {
    "id": "wooden-bookshelf-worn",
@@ -8065,8 +8065,8 @@
     2.06,
     0.58
    ],
-   "bytes": 206108,
-   "glb": "25d684653a409ecee23c35b70fc9c377a303aee51bc40e7bc6edcd06e010bfaf",
+   "bytes": 205176,
+   "glb": "cbbbf646045f665fa00d34f22f0c255bb484062ee1af42964d069ca015e0665c",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bookshelf-worn.webp",
    "builder": "shelves",
@@ -8076,8 +8076,8 @@
     0.58,
     2.06
    ],
-   "fbx": "9f2b15e0baeede524ec1fff61b7dc86f72bf13b157c347be451fa290e384749f",
-   "blend": "0c6f5f6f41d91340527883ecd94d83165b213f6edcb2baf694f2cfb239e973d6"
+   "fbx": "af4e58462a3e3ca73f5bf2b0ccfe3b02a4c820574154bcee1c5ba3c0bcca4613",
+   "blend": "b2247d96f79e2437db0df58b39eff746f27a23e9e3a3d9b69af559d9e41f25de"
   },
   {
    "id": "wooden-bowl-01",
@@ -8093,8 +8093,8 @@
     0.09,
     0.31
    ],
-   "bytes": 117168,
-   "glb": "6f9b5f618a0ec4b66fc5deeb653b34e44caf876c541fee6385b4eecbbe701cb7",
+   "bytes": 116236,
+   "glb": "c6f8b8c6dd184a9cea6b28a21bd3f2debe80fbee62a4f2838733cfc4d1d46477",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bowl-01.webp",
    "builder": "vessel",
@@ -8104,8 +8104,8 @@
     0.31,
     0.09
    ],
-   "fbx": "8a44899a59adaf56faec76085d6724034c057cae98f37168c722e5a31d8074fb",
-   "blend": "0fed7bcbde4045c3d29ead0e880e69a8e22d1971dd8700020b557161cc076273"
+   "fbx": "5b11f2b3b4e22573c65c1054ec67a5f0943606fe12c557be262893e2410549c9",
+   "blend": "5ecccdd1cdaa0e50f3913738a4df5305b6f03ee89e2e4ee208f8671e87f9296b"
   },
   {
    "id": "wooden-bowl-02",
@@ -8121,8 +8121,8 @@
     0.07,
     0.12
    ],
-   "bytes": 117176,
-   "glb": "53f7f08d6abdb669f0f84a7d60831e486602667fbfa4c3f2cd1bdca89db7ee2c",
+   "bytes": 116244,
+   "glb": "50c3b1cd92a5e0ec1beefb2c5f616b99173ec55cfc2ec3b92903e7dee03ba1a6",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bowl-02.webp",
    "builder": "vessel",
@@ -8132,8 +8132,8 @@
     0.12,
     0.07
    ],
-   "fbx": "f46e4e97ee8f5a3b284caabd0f89f42df983c78bc28eaa0abeaa7f02248562fa",
-   "blend": "fb01c3bc5016a27edc8c3ddbd9ac93ef85ac894484dda0dfcb8053ffb872589d"
+   "fbx": "1dcce0940de077db5431f019e80d4e80fcebe8cae377bfe706652ea6191ade05",
+   "blend": "f5b8207d84b41d8279c93aa34135edaa05feb43a986fc0793a70498f8b6a175a"
   },
   {
    "id": "wooden-broom",
@@ -8150,8 +8150,8 @@
     0.103,
     0.28
    ],
-   "bytes": 248268,
-   "glb": "88639f2589489d3011513d4e08c081e40ae505600f17220d0afab393ed0cc019",
+   "bytes": 247336,
+   "glb": "9c3882e3e69d47eb489a6755ac397de816a70b210c2b7cb72060516a408e47ee",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-broom.webp",
    "builder": "broom",
@@ -8161,8 +8161,8 @@
     0.11,
     1.45
    ],
-   "fbx": "606c0d9ed4c9d28f822923cfef0341ddb517ba1359d0b7a8680dc79cec8811d6",
-   "blend": "85f8082126d1d7a3c47cbad033df0a6e0151c8b009e7ff3609d3d2ae9e2f39f8"
+   "fbx": "351e517082a14b442a9ae523195f5d8c56a07453f6b894ebd07ae4308fdf391f",
+   "blend": "e7acbe25634d567145e600d861c048e2ab557cc86d3c5b7edb8259857e1c9d15"
   },
   {
    "id": "wooden-bucket",
@@ -8179,8 +8179,8 @@
     0.623,
     0.339
    ],
-   "bytes": 282124,
-   "glb": "0c39b1b3d0a9da8111aba21e7e54b2d574fc94c7385017401913f30a1660db6a",
+   "bytes": 281192,
+   "glb": "e2afadc9d3589dc70cbea7e9ff7cf502de913e8302d67f37472651e7d11a60ec",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bucket.webp",
    "builder": "vessel",
@@ -8190,8 +8190,8 @@
     0.33,
     0.46
    ],
-   "fbx": "e85844be1cd1a17268ccc94c5d24dbb83ebafcc912e36ac40aba71e31a628e38",
-   "blend": "ed03971bb19fd38c795e635f4177dd2e3c6471a4e296e26da431a3acc571ca76"
+   "fbx": "ada80c40021e53e4f88677f19d75e36d5ba6470ffefd773768cc4444e2553acd",
+   "blend": "1edd3ecb3846b1559156ab34a07580f2b2f454c8f0cb8ef7f5d61f087f2d973c"
   },
   {
    "id": "wooden-bucket-01",
@@ -8208,8 +8208,8 @@
     0.718,
     0.348
    ],
-   "bytes": 282128,
-   "glb": "f3bca314f589e8ed01f1ab49fd77a26669fefb94afe3eaeb2c2bea3664864231",
+   "bytes": 281196,
+   "glb": "04c751957eac049443271482c2987c7cf716ea9a0723f97465a49e7796910903",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bucket-01.webp",
    "builder": "vessel",
@@ -8219,8 +8219,8 @@
     0.34,
     0.55
    ],
-   "fbx": "ea2a34c7567bd7e3395526fbb3ad07bc768859e118b0bcb3d49069e060db1379",
-   "blend": "916f4abc2fbcb90f1998f2b73ee796cfe7265dade1cdc5cb574de2f276516bad"
+   "fbx": "8d9fb1a1f0224ee165d9716c3cac788483163d6fe3dd065e91068cac0a8ccf34",
+   "blend": "03cdb6e95fdeae424c8cab2f5b139115c610c163cb92f792380ac7ec1c88cdc3"
   },
   {
    "id": "wooden-bucket-02",
@@ -8237,8 +8237,8 @@
     0.651,
     0.62
    ],
-   "bytes": 282112,
-   "glb": "352d42a28a67bc7b93cdd7e7e9dfe8c7eb05425597bcd1eeab0de7894da489ee",
+   "bytes": 281180,
+   "glb": "03f9bda00f6cd752489dfec455ed6e25f073389d58f6455f980701bf7af71863",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-bucket-02.webp",
    "builder": "vessel",
@@ -8248,8 +8248,8 @@
     0.62,
     0.35
    ],
-   "fbx": "4a3bf70efb06e5ab7d389d7ec50f08d532ab43cab1661c73473e8d980688e49e",
-   "blend": "f314788114f774548b03774ffa364ea2e55ad880a9990e67fa084769e03cbd6e"
+   "fbx": "4b092cd711dca1c0344204133366b1b88422090eca0157b043f8a243624caee1",
+   "blend": "843e69fd315099decd94aebf64445b08bb94893023b807ced81a59551a2d4696"
   },
   {
    "id": "wooden-candlestick",
@@ -8266,8 +8266,8 @@
     0.221,
     0.1
    ],
-   "bytes": 139464,
-   "glb": "b542b477ece5a9276fd383ded136c1c6df4d4c334a66333879557827dfc669e5",
+   "bytes": 138532,
+   "glb": "1550a1da3fab8d9c0b8a340578f4b30c67ffd837661b6c75a8274e5c9063e56e",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-candlestick.webp",
    "builder": "candlestick",
@@ -8277,8 +8277,8 @@
     0.1,
     0.22
    ],
-   "fbx": "3a6f421861d4efbe2a7236faaf33a89b6b2453662d059633af40954f2f504139",
-   "blend": "8c8092700676f4cfb216a0b2bef306ee6ed063de53e7c8ad4da7e06102511034"
+   "fbx": "f4b8d127ead2974900227b0a08b5a4867facd8b84691fab8315d34187aef5c3b",
+   "blend": "caf9a427cd37ed2cd2ec2f7ffb8c8af2121c92bc6a7d17499504d03974f82d5f"
   },
   {
    "id": "wooden-crate-01",
@@ -8295,8 +8295,8 @@
     0.375,
     0.422
    ],
-   "bytes": 383036,
-   "glb": "9c23732ba39051e88c92ca18b3f3448e3f620d89ac4c09c928eadac956e6e610",
+   "bytes": 382104,
+   "glb": "c7f28a14a3f65a112b23c0f59801a441941691d62efcdd19cf8e03fae795be8f",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-crate-01.webp",
    "builder": "crateWood",
@@ -8306,8 +8306,8 @@
     0.41,
     0.35
    ],
-   "fbx": "506c2473aaeb388f1e491475eb5111420c943b91ababa64d11f1e426d774b714",
-   "blend": "87b7816b0e43c1e1ba1121e625ac23448197476c66bfdfcb8b89d29e345e1328"
+   "fbx": "d69acb4e798484c0b967560a3da42344d6a29e34d7742033a267f85f27a0d1f6",
+   "blend": "80e2adcc0d465faf7b29e227a507c6c459e367a62ffc18424fa67347153a975c"
   },
   {
    "id": "wooden-crate-02",
@@ -8325,8 +8325,8 @@
     0.485,
     0.542
    ],
-   "bytes": 427764,
-   "glb": "a11f06d3e1285c08f1182fc0058658cd1b90c219ce44f6ab15827cb59caeb1c9",
+   "bytes": 426832,
+   "glb": "d8c001ad3c35c5faf9beab0066c7c16bc4e7c2acd90b60215988ce14d231ad83",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-crate-02.webp",
    "builder": "crateWood",
@@ -8336,8 +8336,8 @@
     0.53,
     0.46
    ],
-   "fbx": "12ef5ce2bd6f75848877b0bd0eb250b69e977fbebe768a0146ede676b9c52a31",
-   "blend": "7b248db45e2b0636cfbd39753858ebad52ebd7cbf38303fdee180f248b8c15da"
+   "fbx": "baf247720c47403411f126dde7bdfad75d9f33c110d745ccd4b9391e1eea9c92",
+   "blend": "988be6ab5f8adb47d74a93ef164bdb6dd70653cfa14f402ce1f0e9653947f09f"
   },
   {
    "id": "wooden-cutting-board",
@@ -8353,8 +8353,8 @@
     0.048,
     0.25
    ],
-   "bytes": 128672,
-   "glb": "2392ae75074cfecb397326a05bd35165816c25ed657a8767e94ac119c1894ed2",
+   "bytes": 127740,
+   "glb": "51fb1d8608bd3decbfc275581733f31c38176662f406a67b222e6431935cc826",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-cutting-board.webp",
    "builder": "utensil",
@@ -8364,8 +8364,8 @@
     0.25,
     0.04
    ],
-   "fbx": "86d7b38e4e186c63f1ace2a5580d1aeb5c994dd8e98073b594bf3d784ab6714f",
-   "blend": "05a260d1620decae03ea52aacfd54f118f4c6fc8a63f1956ad42d896b7f19ef0"
+   "fbx": "d6db8479b17f8b026573eaa15fe0ba9842a7874516e2da8c14907d01af928be2",
+   "blend": "02758743960d006dd77fce315db0f4ca9b36c29722cedd6eb551dd6bc5306268"
   },
   {
    "id": "wooden-display-shelves-01",
@@ -8381,8 +8381,8 @@
     1.56,
     0.37
    ],
-   "bytes": 194876,
-   "glb": "b17b5911e4da23835161908e32431b852465cca8934e8e365eb3d9f0de99e972",
+   "bytes": 193944,
+   "glb": "171bc35d07206df2a619cd8309da34a440f17612342ea585198d0c154c072a65",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-display-shelves-01.webp",
    "builder": "shelves",
@@ -8392,8 +8392,8 @@
     0.37,
     1.56
    ],
-   "fbx": "a011d6519bb9af3035a9484d3b9acc5402d0c8468ca58f7d8e24c12baf7a2433",
-   "blend": "4ad538d690353fac8f44c3fdcc66b7aea3137380fafed88ccdb1729b20e56154"
+   "fbx": "1bfabed261174990d2581d2775fd660d92f33273cf83446662623526d2d42e84",
+   "blend": "fb5f59741f8cc26699eeb453619bb61c5c4b8d0627326cd9297e138c1ec9b19a"
   },
   {
    "id": "wooden-hammer-01",
@@ -8410,8 +8410,8 @@
     0.042,
     0.037
    ],
-   "bytes": 147444,
-   "glb": "c09804b8d1ce19fc334d247e9827472eee70df4b08668dfa997ee11e6273baf2",
+   "bytes": 146512,
+   "glb": "3a107c0f380445091dadff1f4cf7b0d190c5c6711f12db1a15bf0941a11a8e2d",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-hammer-01.webp",
    "builder": "hammer",
@@ -8421,8 +8421,8 @@
     0.02,
     0.28
    ],
-   "fbx": "3dd5ad0bff6d0d36f9de0413b9245dd3fab921929ee1c234cc959211b15451cf",
-   "blend": "25a27ec08859705493bae3c0a6577005a3132269e4b852bb5933b993e0636470"
+   "fbx": "24d5abf696c447eef75851766e7d10cbba0638271511e2d33f1aba74f49264a1",
+   "blend": "79f89d688de62584d2c2480432eba1e55d3c19776c17c111d2d2fd33953f889f"
   },
   {
    "id": "wooden-handle-saber",
@@ -8439,8 +8439,8 @@
     0.118,
     0.145
    ],
-   "bytes": 205980,
-   "glb": "a48636176237eec835329e3cd49d9f4a75f9a0e86e54b08f02673261e66b7855",
+   "bytes": 205048,
+   "glb": "e72557f3ff2c5d478f008137da81a2e78841f57b17f17481f438e70afd4e961f",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-handle-saber.webp",
    "builder": "blade",
@@ -8450,8 +8450,8 @@
     0.12,
     0.94
    ],
-   "fbx": "dc490b59baecdbf78cffcc044679eaafe14cf2c1d56d5ba56383729ea6912092",
-   "blend": "4d47b8e51ac55b8071f22dbbf0bf0052bcbc97be552a9e0835c2d607414e44bf"
+   "fbx": "60532137eafdd561f3a3cc94f7e674d6809b8465c07c25e8eb56b8cd6197d0e8",
+   "blend": "4a2bf30218f2df8ce30e4a849df262ce2b991c31db1959a81e026937e1dff836"
   },
   {
    "id": "wooden-ladder",
@@ -8468,8 +8468,8 @@
     1.334,
     0.34
    ],
-   "bytes": 125456,
-   "glb": "ee5b08d9da21d9966c9620e69f54203ce19c7cc7c9a292c63bcbbc14e4b67350",
+   "bytes": 124524,
+   "glb": "1c7429392f22b363a05633736016aeda4e65a867916eafb7f40ea35f297036b8",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-ladder.webp",
    "builder": "ladder",
@@ -8479,8 +8479,8 @@
     0.5,
     1.33
    ],
-   "fbx": "dd54e84a357f1ee3d9b1a3975f68ea40d87fc63b70513af8a1dc73873db792bc",
-   "blend": "6dd040e11911ec4cf69d8a4073ac8def6f0b390172cd6316cfd7edb737173f65"
+   "fbx": "981836469ce92715aa9dbb125d00d7af07bc7d562e03c89e9183fe98dde0b79e",
+   "blend": "94382535cf06127347436f70091bdfcbff5236aac38ee876da19490c190be294"
   },
   {
    "id": "wooden-ladder-02",
@@ -8497,8 +8497,8 @@
     1.724,
     0.412
    ],
-   "bytes": 133624,
-   "glb": "716b14a39181f13a1aad5c322303efc7dc805e45f703dfdb4ce9468c4221c193",
+   "bytes": 132692,
+   "glb": "1965cc4aed79bacca2578b518517b5f0e8f09826676cbb8b59ff28bf92c98ff2",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-ladder-02.webp",
    "builder": "ladder",
@@ -8508,8 +8508,8 @@
     0.62,
     1.72
    ],
-   "fbx": "66947543b3f0a416063c58d559ff4373ef7367f440e8dab7e22915eb80e0a0ff",
-   "blend": "49d4ad6810ed4af7080a57e31a36f43dd26743db68f98e626737460a12314c6b"
+   "fbx": "6fe489844a1527dfd28411b5ceb9f8bc68ec84c1fda037a7d3898af07e4e5867",
+   "blend": "a0c8c21a4db015056957be26009cb2ded2ebdc9f54222180cc7e9209d5932a5e"
   },
   {
    "id": "wooden-lantern-01",
@@ -8528,8 +8528,8 @@
     0.56,
     0.231
    ],
-   "bytes": 168116,
-   "glb": "263fe6d4b24e430b6e009b60c052156ce345f38cb6a88c2abdc35b9468dbb110",
+   "bytes": 167184,
+   "glb": "ecdb3263edf4f23021e9d4a2bf335d84ad26d90a4637010f6881342c591a441f",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-lantern-01.webp",
    "builder": "lantern",
@@ -8539,8 +8539,8 @@
     0.24,
     0.53
    ],
-   "fbx": "1f72a081c67cdda03e343a7a843bcd47b6d9db5c7739dbc0477b3564f1ff629f",
-   "blend": "adc7b72169685f51ba5e4b0f3ff38692e4ab07ca3b2049a864809ac9d4d3e88b"
+   "fbx": "6a5cc201097754f515a9d5fc34d8eb3a32164f7d982ab2c9f2e7ca63a9c5a248",
+   "blend": "ffeec1ebc97517d59b2f5e96ed68cf379d720c18a80fdc4207913979e288a1ad"
   },
   {
    "id": "wooden-military-crate",
@@ -8557,8 +8557,8 @@
     0.485,
     0.532
    ],
-   "bytes": 427680,
-   "glb": "444f28cb77adff34013354a0cd8a14e21baa7e642b99fabe4c7a975647c7c7e8",
+   "bytes": 426748,
+   "glb": "9acb100105a634eb3456e2561ccab5192edf7dfeae54ef4648309d0e77b7b815",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-military-crate.webp",
    "builder": "crateWood",
@@ -8568,8 +8568,8 @@
     0.52,
     0.46
    ],
-   "fbx": "72ed22fd0c1b67d959575084a3627a6c684eeaecb9869806565a68615f754211",
-   "blend": "39be2dc57e4aabd2379c29d4b8e82c5e9d1574badee4578ccc5b13278e4827d7"
+   "fbx": "27f659628e3873d4efbca209316a69fb47749270e86ed08d83189e2f287f0da8",
+   "blend": "7daf0a649bbd4c2bf05fc430901a6257a8d4f7c1d34acd00cdf5d57536f377b0"
   },
   {
    "id": "wooden-picnic-table",
@@ -8586,8 +8586,8 @@
     0.75,
     1.6
    ],
-   "bytes": 137744,
-   "glb": "37390371fef0b4cd6d0ab95159ba7fbb7ced208b5e022f5b702f5b69ead8fa95",
+   "bytes": 136812,
+   "glb": "af785380f7d7413a7ecc764fc44d81c895a07c2dd24e24a6c86f551834c65065",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-picnic-table.webp",
    "builder": "table",
@@ -8597,8 +8597,8 @@
     3.02,
     0.75
    ],
-   "fbx": "bf40cd32ca214617a9b87401b4ccd6f2a32e5bedabfecead4da63c82b780db27",
-   "blend": "40bce69112bada929a322a71c7fc289a8f0ef1521c6d76aac03b913e58165278"
+   "fbx": "b5f544e112bea0dc4b56b380524f9d746e9a38310718d46caa431aa97f174d91",
+   "blend": "46b987fd02c7b7a93edc59b079e7f6e0db7b12b12826a9cd787dec41bd722230"
   },
   {
    "id": "wooden-spoon",
@@ -8614,8 +8614,8 @@
     0.024,
     0.267
    ],
-   "bytes": 129884,
-   "glb": "515dc7d37555c7996f8c8b519fd04a0b9d749685da859d77c37b37b9387b1dcd",
+   "bytes": 128952,
+   "glb": "e01600af6a1dbe454559832a4935213f9c45d3aef2b6d10c7de1a986a1ca3821",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-spoon.webp",
    "builder": "utensil",
@@ -8625,8 +8625,8 @@
     0.28,
     0.02
    ],
-   "fbx": "6854273f14f1d9eceec8948d576e10f81c2d4d8b2ac370ca3c81f43c5df36a28",
-   "blend": "235222360f38524fe7437225e8671bca29239799462eb5db7f3bbcd8cb45cea7"
+   "fbx": "b38f4bd4a3b9430ea0cbbd89b5f65b29642334eb396ac06a4628e56334e568b8",
+   "blend": "3a3f10f51559f06e492133178abecd148381354f2fc70c355c5e52c4b90afaa0"
   },
   {
    "id": "wooden-stool-01",
@@ -8642,8 +8642,8 @@
     0.443,
     0.42
    ],
-   "bytes": 174740,
-   "glb": "f018db3028d315d58068c03926e1a34d02f570ea2fbd861e02407549b144c478",
+   "bytes": 173808,
+   "glb": "1752f708b69a3e3b3e4c9d9839db2a63a66657e789e642925425b8aa2c201225",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-stool-01.webp",
    "builder": "stool",
@@ -8653,8 +8653,8 @@
     0.44,
     0.44
    ],
-   "fbx": "c10aaae3b7a5312539b79516e5710c501848cdf8c12f4d3c490db8fe37838b50",
-   "blend": "b50a421c0bd91cfe65f23874c036bba1abd983d05b7dbf6a2345d96a11dd7b49"
+   "fbx": "b8234b46e6f162db472dd4dcfc5c1ae540a53501b93cf137b623a22938bdd71b",
+   "blend": "8193933f69de6144b2f003274e70ae752b626d7b71e012bab43a1e35347784e4"
   },
   {
    "id": "wooden-stool-02",
@@ -8670,8 +8670,8 @@
     0.183,
     0.18
    ],
-   "bytes": 124656,
-   "glb": "50e74614b7f0d039649d3960a520af736d28c26b7133c2a8c953e7415354fd1e",
+   "bytes": 123724,
+   "glb": "5f7f0d00a709912cce8226044f4b9c33f482aaaeb77a38b8dfe0f1f6ba44790b",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-stool-02.webp",
    "builder": "stool",
@@ -8681,8 +8681,8 @@
     0.18,
     0.18
    ],
-   "fbx": "491b9d104d6e04fca803600a489db0caa6e0354221b9398e6afcfe7024a7d833",
-   "blend": "735bedc3f5019c0f56f5bf3dcf3ba594463da4e4de9b24fe630d6b3f20cb3ea9"
+   "fbx": "872b457c9832b22d2a29d0024dbf7e01642065bd470146aa20b6f89038e7b94d",
+   "blend": "f09fa4c1a73efdc7a1cadd8658258b1d0bc7fc33c9349136eb2b65b199f0a615"
   },
   {
    "id": "wooden-table-02",
@@ -8698,8 +8698,8 @@
     0.8,
     0.71
    ],
-   "bytes": 137792,
-   "glb": "8b9044a193335ad88aa740188d7d732ba0cfecef2c556170da7f7e5b898e4d14",
+   "bytes": 136860,
+   "glb": "cf7609156a6088bee7ee91f73a752484b02266c8614989bce4c44c2e2a5af332",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/wooden-table-02.webp",
    "builder": "table",
@@ -8709,8 +8709,8 @@
     0.71,
     0.8
    ],
-   "fbx": "ada6982f3d43e20851c71166c9f1aba2aea5b0c6e49edfa770007eeecc902a5a",
-   "blend": "dbbb95c2a65c83b3b5838ac8114db89199d1be9de5363e955a42adaa25ffc0d1"
+   "fbx": "403f64d6bc6704e6ba8c7c464f9cf5152181c89f1786ac3ad0ab36531c737f2c",
+   "blend": "fa8dedf8e7136e75272e464a85507c535218ff9cbe9e44a6b41eb62691701134"
   },
   {
    "id": "woodenchair-01",
@@ -8726,8 +8726,8 @@
     1.365,
     0.594
    ],
-   "bytes": 182808,
-   "glb": "d428962319e9365aaea2f5fe9b88f524abdcd4c10145508487d8fe7878737b0d",
+   "bytes": 181876,
+   "glb": "eada63f4c87607696c01232cb731e8427aaf8c928006c475c30e7d117860ef75",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/woodenchair-01.webp",
    "builder": "chair",
@@ -8737,8 +8737,8 @@
     0.66,
     2.27
    ],
-   "fbx": "1ae3ee2ff2daf7de54b86d3f61ea6e8283eba6ce7d77e1590b82007f23dbe4c9",
-   "blend": "4076e7273b693c25ecd22aa7a3c3968cccc10cb4142a8925df395aa84bcf2714"
+   "fbx": "63f7be3acae5260dfeedc36a1f5d1995a33c89079fabf5785fcc552955381e84",
+   "blend": "1622acbf1b57c605733f539a350e2c473e9f601a0e8ff40b73180d3bd9a652e4"
   },
   {
    "id": "woodentable-01",
@@ -8754,8 +8754,8 @@
     0.55,
     0.66
    ],
-   "bytes": 137788,
-   "glb": "828f3d51eb82aa6ce2931fb2aec6dc053260c347f8ccfc5511d0c20c44ed65dd",
+   "bytes": 136856,
+   "glb": "acdd6055a17e84019ead44acbf906853dfdf443de0de81412d45648277d551a3",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/woodentable-01.webp",
    "builder": "table",
@@ -8765,8 +8765,8 @@
     0.66,
     0.55
    ],
-   "fbx": "2f7cbbcd1f05a00bfd51f7e0f4475d434278eaa4158945b976907d32dbbf3ece",
-   "blend": "90dc0c19dd66cb81cdad5e9af14a154824baa6830118b9c87b4c67c889e516cc"
+   "fbx": "dfc6e737b63206ea038ac83a8c969ebdde9b3f3e11390d59ee7e41d8e2aa24f4",
+   "blend": "5722659118a66de9b9f364b7c68061543c903466bb03d9bcad547a52353535fe"
   },
   {
    "id": "woodentable-02",
@@ -8782,8 +8782,8 @@
     0.42,
     0.3
    ],
-   "bytes": 137900,
-   "glb": "89588204de30561d08a525a078d91867a860bbbbc0ee1e365b79dc3945ec6709",
+   "bytes": 136968,
+   "glb": "dd6ff90d80a4b64747ba25b2d8a50f694ade84cc846af5cecd435897bfcc1fae",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/woodentable-02.webp",
    "builder": "table",
@@ -8793,8 +8793,8 @@
     0.3,
     0.42
    ],
-   "fbx": "e7f78258e72e9f08744736081c9887d7095a0e4249cecada2fba5bcaeebc821a",
-   "blend": "5bdca33753dd8bc4a6d8ab3d2dd643bdbaaa19c87df69e09475f01c9ce99c0be"
+   "fbx": "4f84c261a34df4bafaf5d8b086db3006edb2949d7c75cd80124c7751d4e39f3f",
+   "blend": "74b018208d0e48794a8ac5e004daa285d6ae685e854dd1a9c341f48a0ebf3376"
   },
   {
    "id": "woodentable-03",
@@ -8811,8 +8811,8 @@
     0.83,
     0.56
    ],
-   "bytes": 137864,
-   "glb": "74a4440d31f6cacba914082afc3e9c7b26433f237591ad4f04800bf73815b316",
+   "bytes": 136932,
+   "glb": "f53900a82f875644bf9df174ba5d090b184d5f7ea66e05c1bf7639232fb8c0aa",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/woodentable-03.webp",
    "builder": "table",
@@ -8822,8 +8822,8 @@
     0.56,
     0.83
    ],
-   "fbx": "a82b39ea9d4426f9c7c2af14f600e5d61775b310d6a5da087198a3dbca9b5a58",
-   "blend": "921b88e6a92e913b69741e87b50f0d996f1c7264de08b4ae377178e388f9b83f"
+   "fbx": "4a1a483e20c3a832300f842836034ccea4f6dac81e6dcb32e5b323f73c40a9b8",
+   "blend": "342edf257cae5b2e30ed61b3f9fdb0357503962792ccad84487a311182deb28a"
   },
   {
    "id": "worn-metal-rack",
@@ -8839,8 +8839,8 @@
     1.9,
     0.6
    ],
-   "bytes": 227028,
-   "glb": "564052a7bdc60b8299375842819674c3945f4e19a3115f0fcb96399d1d35fe41",
+   "bytes": 226096,
+   "glb": "f3f012b59ac05824f79d49802eb40e28141eb540209dc85f0b345e9dd86c2038",
    "licence": "CC0 1.0 style, our own",
    "cover": "covers/worn-metal-rack.webp",
    "builder": "shelves",
@@ -8850,8 +8850,8 @@
     0.6,
     1.9
    ],
-   "fbx": "621765f2e11a69fb3f2b67f8d99efe2958702c0a8ebb4c2950b243fb3f7f23e7",
-   "blend": "6193399ed6c21bb8d5dc1bd186179d203cec189d2a95868f030b6b7ae941706d"
+   "fbx": "536299401f1ac25ed6c12b1b8ee1b22083acc3ba1efcbaabb4832d4afce2f32d",
+   "blend": "f54630ca5832070d9d0345552bbd303cd1064a97cc8bfaf071d65df07609eda8"
   },
   {
    "id": "yellow-onion",
@@ -8878,8 +8878,8 @@
     0.07,
     0.09
    ],
-   "fbx": "0b838d58b21d35ef7a3a0f35f61625be51e37076be43374c0581cc1140702cad",
-   "blend": "1909f4636c246af437fd01a00d71051a3d492c2f035d0ed778a78c34658701f2"
+   "fbx": "8f72ea025aadcc1783060b001ff5eb617099fef106208ce31357d6a707a2ca3e",
+   "blend": "d6f1a3b2423b4b5fb7a2f6a015a32cc58beda7509a0ed276ebf247223b8ca0db"
   }
  ]
 }

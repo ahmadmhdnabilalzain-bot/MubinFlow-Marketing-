@@ -1,0 +1,96 @@
+{
+ "effect": "projection-hall",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/projection-hall"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2659902,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The room is a bare box with flat, unlit walls. The screen shows a",
+   "blurry, low-resolution pastel smear, and its reflection has a hard",
+   "cut-off edge. The stills show only a tiny camera shift, so the piece",
+   "looks unfinished rather than deliberate."
+  ],
+  "rival": [
+   "The teal and magenta split is well handled and the haze, light shafts",
+   "and wet-floor reflections give the room real depth and finish. It is a",
+   "familiar neon-showroom stock look, though, and across the stills the",
+   "camera drifts only slightly while the screen texture barely changes."
+  ],
+  "verdict": [
+   "A is clearly better: its lighting, atmosphere, reflections and palette",
+   "control are far ahead of B's flat, blurry, unfinished render, though",
+   "neither shows much motion or originality."
+  ]
+ },
+ "at": "2026-12-18T01:27:37.990Z"
+}

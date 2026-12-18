@@ -1,0 +1,85 @@
+{
+ "prop": "metal-jug",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1972428,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat black glossy body with smeared, low-resolution baked streaks",
+   "that read as texture artefacts, not metal wear; the stepped bottle",
+   "silhouette is clean and centred but has no handles or rim, so it reads",
+   "more as a vase or canister than a jug."
+  ],
+  "rival": [
+   "Believable sage-painted steel with chipped edges, rust on the rim and",
+   "handle ends, and seam rings, so it reads at once as a vintage milk",
+   "can; the frame crops the base and a website pop-up covers the right",
+   "edge, which costs it on composition."
+  ],
+  "verdict": [
+   "B is far better: its paint, rust and dents look like real worn metal",
+   "and the form reads as a jug, while A is a dark, smeared, low-detail",
+   "shape that barely reads as the object."
+  ]
+ },
+ "at": "2026-12-18T01:27:03.018Z"
+}

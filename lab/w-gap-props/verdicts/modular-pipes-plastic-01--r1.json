@@ -1,0 +1,90 @@
+{
+ "prop": "modular-pipes-plastic-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.16455319999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": true
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 5.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Two long, plain off-white pipes with elbows, two black clips and one",
+   "red valve fit fully in the frame. They take up a thin strip of it, so",
+   "most of the frame is empty. The surfaces are flat with almost no",
+   "detail, so it reads as a basic placeholder model."
+  ],
+  "rival": [
+   "The materials read as real plumbing parts: grey PP-R fittings,",
+   "red-handled ball valves, a black valve body, a metal pipe and a green",
+   "pipe. But the pieces are small, packed into the lower middle, and the",
+   "long smeared shadow streaks look like render artefacts. A UI card",
+   "crowds the right edge, though it doesn't cover the parts."
+  ],
+  "verdict": [
+   "A is better. It shows several recognisable fittings in believable",
+   "colours, even with its shadow artefacts and cramped layout, while B is",
+   "a sparse, flat-shaded pair of pipes with little detail or appeal."
+  ]
+ },
+ "at": "2026-12-18T01:40:08.627Z"
+}

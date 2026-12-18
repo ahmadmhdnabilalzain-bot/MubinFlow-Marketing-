@@ -1,0 +1,89 @@
+{
+ "prop": "modular-industrial-pipes-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19950620000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The galvanised grey with brown rust patches reads as metal, but the",
+   "rust is low-resolution blotches stamped evenly over every surface. The",
+   "black flanges look flat. The three near-identical pipe runs stacked up",
+   "the frame read as repeated assets, not a composed set, and the red",
+   "valve wheel is a crude disc on a post. The elbows show visible",
+   "faceting and smeared texture stretching, and the lighting is flat."
+  ],
+  "rival": [
+   "The blue-grey paint has subtle rust at the flange edges and believable",
+   "wear. The kit (elbows, a cross, straights, an offset) reads clearly as",
+   "modular flanged pipe with correct proportions. The bolted flanges and",
+   "smooth bends are well modelled, but the frame is cropped hard on the",
+   "left and a UI card intrudes on the right."
+  ],
+  "verdict": [
+   "B is clearly better: its flanged parts are modelled and textured",
+   "believably and the set reads as a real modular kit, while A has crude",
+   "stretched textures, faceted elbows and repetitive staging. B's flaw is",
+   "the cropped, cluttered framing."
+  ]
+ },
+ "at": "2026-12-18T01:29:33.918Z"
+}

@@ -1,0 +1,84 @@
+{
+ "prop": "ornate-mirror-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1607452,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A plain rectangle with a stretched, plastic-looking wood-grain texture",
+   "and a bare gold ball on top. The glass is a flat blue-grey fill, and",
+   "it reads as a basic placeholder model, not an ornate mirror."
+  ],
+  "rival": [
+   "The arched frame has a worn gilt finish, and the speckled, aged",
+   "mercury glass gives it a convincing antique material feel. But the",
+   "shot cuts off the bottom of the mirror and the top ornament, and a UI",
+   "pop-up covers the right edge."
+  ],
+  "verdict": [
+   "B is clearly better: its materials, wear and arched shape read as a",
+   "real antique ornate mirror, while A looks like a simple textured box.",
+   "B's cropped, cluttered framing still holds back its layout score."
+  ]
+ },
+ "at": "2026-12-18T01:32:24.156Z"
+}

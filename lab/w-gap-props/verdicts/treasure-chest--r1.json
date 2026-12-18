@@ -1,0 +1,88 @@
+{
+ "prop": "treasure-chest",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2002148,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Clean, fully framed and instantly readable, but it is a basic",
+   "primitive with a stretched procedural wood texture, flat black straps",
+   "and a toy-like gold latch, with no wear, no edge detail and almost no",
+   "metalwork."
+  ],
+  "rival": [
+   "Convincing weathered planks and dark worn iron strapwork with ornate",
+   "hinge plates; the bottom of the chest is cut off by the frame edge and",
+   "a UI card covers the top right, which hurts the composition."
+  ],
+  "verdict": [
+   "A is clearly better: its materials, detail and finish are far more",
+   "believable and crafted, even though it is cropped and partly covered,",
+   "while B is a complete but very simple placeholder model."
+  ]
+ },
+ "at": "2026-12-18T01:39:29.203Z"
+}

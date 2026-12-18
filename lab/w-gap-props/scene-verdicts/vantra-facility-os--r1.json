@@ -1,0 +1,100 @@
+{
+ "effect": "vantra-facility-os",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/vantra-facility-os"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2672948,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.5,
+   "floor": 8.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Flat teal slabs on a cyan grid against near-black with sparse mint and",
+   "gold dots: the palette is coherent but thin, the six blocks sit in an",
+   "evenly spaced, centreless arrangement, the shading is basic and the",
+   "points look aliased. The only motion is a small camera drift and",
+   "scattered particles, so it reads like a default Three.js starter",
+   "scene."
+  ],
+  "rival": [
+   "A refined white, glass and lavender palette with restrained status",
+   "colours; a polished isometric hospital floor with soft lighting, depth",
+   "and frosted architecture, framed by a dense but well-ordered",
+   "dashboard. The motion is a slow, purposeful orbit of the floor plan",
+   "with the selected camera tile changing, but the stills look compressed",
+   "and the dense side panels crowd the centre slightly."
+  ],
+  "verdict": [
+   "B is clearly better. Its render quality, palette and purposeful",
+   "3D-in-UI concept are far ahead of A, which is a sparse, generic",
+   "grid-and-boxes scene with minimal motion."
+  ]
+ },
+ "at": "2026-12-18T01:30:07.740Z"
+}

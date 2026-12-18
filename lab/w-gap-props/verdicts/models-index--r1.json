@@ -1,0 +1,90 @@
+{
+ "prop": "models-index",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2158988,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat off-white page with a single yellow accent and identical",
+   "slate-blue tiles; it is coherent but dull, and the dark tiles fight",
+   "the light page. The filter chips and the dimension metadata are",
+   "useful, but the renders are low-poly, sit small in their frames, are",
+   "lit flatly and are inconsistently cropped, and the names read like",
+   "file names (\"HX … : Props\")."
+  ],
+  "rival": [
+   "B's soft neutral greys let the objects carry the colour, and its",
+   "large, evenly lit renders with soft ground shadows look like product",
+   "photography. The sidebar categories, search and tabs support browsing",
+   "well, but the promo banner, the sales card and the video pop-up that",
+   "covers a tile crowd the first screen and push previewing and",
+   "downloading out of view. The layout follows a familiar asset-store",
+   "pattern."
+  ],
+  "verdict": [
+   "B is clearly better: its imagery is close to premium and its palette",
+   "is calmer, though promotions clutter the page, while A is functional",
+   "but looks unfinished."
+  ]
+ },
+ "at": "2026-12-18T01:26:56.960Z"
+}

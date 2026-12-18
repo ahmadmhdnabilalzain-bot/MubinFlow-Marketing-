@@ -1,0 +1,89 @@
+{
+ "prop": "portable-generator",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1910238,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but it reads as a few primitive blocks:",
+   "flat slab end panels, a tank with a blurry low-res stain texture, a",
+   "black cube and a lone wheel. Nothing about it says engine, alternator,",
+   "controls or handle."
+  ],
+  "rival": [
+   "Believable worn yellow paint, scuffed black tube frame and grey metal",
+   "with a legible spec plate; but the generator is cut off at the bottom",
+   "and right, a web card covers part of the frame, and it sits off to one",
+   "side in what looks like a website screenshot."
+  ],
+  "verdict": [
+   "A is much better: its materials and wear look real and it clearly",
+   "reads as a generator, even though it is cropped and partly covered,",
+   "while B is a crude blockout with smeared textures."
+  ]
+ },
+ "at": "2026-12-18T01:42:02.583Z"
+}

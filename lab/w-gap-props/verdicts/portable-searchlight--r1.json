@@ -1,0 +1,90 @@
+{
+ "prop": "portable-searchlight",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1914958,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A crude, low-poly cylinder with a flat white disc for a lens, sitting",
+   "on a lumpy black block. The surface has blotchy shading and visible",
+   "faceting, and there is no handle, switch or bezel, so it barely reads",
+   "as a searchlight."
+  ],
+  "rival": [
+   "B is a believable olive moulded-plastic body with mottled wear, an",
+   "embossed PIXILITE logo, a ribbed black bezel, a vented carry handle",
+   "and a red switch, and it reads clearly as a searchlight. However, the",
+   "frame crops the bottom and the bezel's left edge, and a UI card covers",
+   "the right side."
+  ],
+  "verdict": [
+   "B is far better: it is a detailed, realistic, recognisable searchlight",
+   "model, while A is a primitive blockout, though B's framing is cropped",
+   "and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:41:55.267Z"
+}

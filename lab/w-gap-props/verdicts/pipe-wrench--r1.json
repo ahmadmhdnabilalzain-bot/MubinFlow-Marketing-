@@ -1,0 +1,89 @@
+{
+ "prop": "pipe-wrench",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2009028,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully in frame, but it is a flat, dark, low-poly block with a",
+   "split-fork head and blurry texture smears. It reads more as a forked",
+   "bar than a pipe wrench, has no believable metal or wear, and sits",
+   "small and off-centre in the frame."
+  ],
+  "rival": [
+   "The rusted steel with flaking red paint looks believable and the",
+   "surface detail is rich: teeth, knurled adjusting nut and embossed",
+   "lettering. The handle is cut off at the bottom, the top jaw touches",
+   "the frame edge, and a UI card covers the right side of the frame."
+  ],
+  "verdict": [
+   "A is far better: it is a convincing, detailed, weathered pipe wrench,",
+   "while B barely reads as the object, though A is cropped and partly",
+   "covered."
+  ]
+ },
+ "at": "2026-12-18T01:34:22.132Z"
+}

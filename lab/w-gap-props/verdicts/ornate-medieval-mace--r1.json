@@ -1,0 +1,85 @@
+{
+ "prop": "ornate-medieval-mace",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1978348,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A plain wood shaft with a flat dark box head and a ball pommel: the",
+   "materials read but the wood looks like a uniform texture and the metal",
+   "has little wear, and the boxy head reads more as a hammer than an",
+   "ornate mace, small and off-centre in the frame."
+  ],
+  "rival": [
+   "A dark worn-metal mace with a pierced, flanged head, a segmented shaft",
+   "and a twisted grip. The silhouette is ornate and clearly reads as a",
+   "mace, with good surface detail. The metal is close to monochrome, and",
+   "the crop and the interface overlay cut into the frame."
+  ],
+  "verdict": [
+   "B is clearly better: its ornate flanged head, detailed metal finish",
+   "and convincing silhouette deliver the 'ornate medieval mace' brief,",
+   "while A is a simple blocky hammer-like form with basic texturing."
+  ]
+ },
+ "at": "2026-12-18T01:32:11.997Z"
+}

@@ -1,0 +1,83 @@
+{
+ "prop": "metal-stool-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.16569720000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 5.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.67,
+   "floor": 6.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The whole stool is in frame, centred, and the four-leg bar-stool shape",
+   "with its foot ring reads at once. But it is plainly wooden, not the",
+   "metal stool asked for, and the legs are flat, smooth cylinders: grain",
+   "shows only on the seat and there is no wear."
+  ],
+  "rival": [
+   "Dark bronze metal with patina, rivets and a worn leather seat makes a",
+   "believable, crafted material set, and the arched legs with two rings",
+   "are more distinctive than A's form. The frame is badly cropped: the",
+   "seat top and the feet are cut off, and a website pop-up covers the",
+   "right edge, so it reads as a screenshot rather than a presentation",
+   "render."
+  ],
+  "verdict": [
+   "B is the better model, since it is a real metal stool with richer",
+   "materials and a more original form, but it needs a clean, uncropped",
+   "render; A is framed well but is wood, not metal, and is rendered",
+   "plainly."
+  ]
+ },
+ "at": "2026-12-18T01:27:25.999Z"
+}

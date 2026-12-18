@@ -1,0 +1,89 @@
+{
+ "prop": "vintage-electric-kettle",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1975788,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A complete kettle is in frame, but it is built from crude primitives:",
+   "a faceted dome body, a straight stick for a spout and a tube handle.",
+   "The metal has smeared, noisy texture artefacts, though the gold knob",
+   "and dark handle give some material contrast."
+  ],
+  "rival": [
+   "The aged brass and steel finish with turned wooden grips, patina and",
+   "wear is convincing, and the swing handle and gooseneck spout read as a",
+   "real vintage kettle. The bottom of the body is cropped by the frame",
+   "and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "B is the stronger model by far for material realism, detail and",
+   "believable form, but its picture is cropped and partly covered; A is",
+   "whole but crude."
+  ]
+ },
+ "at": "2026-12-18T01:40:00.555Z"
+}

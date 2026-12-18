@@ -1,0 +1,82 @@
+{
+ "prop": "modular-cliff-wall",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1592646,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 5,
+ "oursOverall": 2.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.33,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat brown box with a soft noise texture and a flat green strip on",
+   "top. It has no strata, wear or colour change, and the slab outline",
+   "doesn't read as a cliff."
+  ],
+  "rival": [
+   "The pale layered limestone is believable, with fine broken ledges and",
+   "real surface relief. It is a common scanned-rock look, though, and the",
+   "view is a cropped web page with UI on top that cuts the model off."
+  ],
+  "verdict": [
+   "B is clearly better: it reads as real stratified rock with convincing",
+   "detail, while A is a basic textured box that doesn't read as a cliff."
+  ]
+ },
+ "at": "2026-12-18T01:28:34.005Z"
+}

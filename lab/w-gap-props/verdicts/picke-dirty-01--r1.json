@@ -1,0 +1,87 @@
+{
+ "prop": "picke-dirty-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2016268,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole model is in frame, but its flat pointed blade reads as a",
+   "spade or shovel rather than a pickaxe. The low-poly geometry and",
+   "pixelated rust and wood textures look like an early game asset."
+  ],
+  "rival": [
+   "A realistic scanned look: the weathered wood and worn grey metal are",
+   "believable. The tip of the head and the foot of the handle fall",
+   "outside the frame, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is the better model for its believable material and surface detail,",
+   "even though it is cropped and partly covered, while B fails to read as",
+   "a pickaxe at all."
+  ]
+ },
+ "at": "2026-12-18T01:33:53.224Z"
+}

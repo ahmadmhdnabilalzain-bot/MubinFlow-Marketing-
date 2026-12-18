@@ -1,0 +1,84 @@
+{
+ "prop": "pocket-watch",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1933284,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole watch is centred and reads clearly. But the model is",
+   "low-poly: the bow has visible facets, the case is shaded flat with a",
+   "smeared brass texture, the dial is plain, and the hands are a crude X,",
+   "so it looks like a placeholder asset."
+  ],
+  "rival": [
+   "The brass looks real metal, with sharp highlights and a fine knurled",
+   "crosshatch on the band. But the watch is shown edge-on, its bottom is",
+   "cut off, and a UI pop-up covers the right side of the frame, so it",
+   "barely reads as a pocket watch."
+  ],
+  "verdict": [
+   "A is the better model by a wide margin, with believable metal and real",
+   "surface detail. B is the only one framed whole, but A's view needs",
+   "reframing to show the full face, without the crop and the pop-up."
+  ]
+ },
+ "at": "2026-12-18T01:40:31.310Z"
+}

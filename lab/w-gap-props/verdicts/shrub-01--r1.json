@@ -1,0 +1,89 @@
+{
+ "prop": "shrub-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1974588,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole model is in frame, but it is a flat green slab of smooth",
+   "blobs on spindly brown sticks. It reads more as a stylised flat-topped",
+   "tree than a shrub. The surfaces are plain, with no leaf detail or",
+   "material texture."
+  ],
+  "rival": [
+   "The shrub looks believably plant-like, with natural greens and small",
+   "blossoms. But it is thin and reads as a single stem rather than a",
+   "shrub. A UI card covers the right of the frame and the base is cut off",
+   "by the bottom edge."
+  ],
+  "verdict": [
+   "A is better: its plant looks real and finished, while B is a crude,",
+   "wrong-shaped blob. A is still let down by the crop and the card",
+   "covering part of the frame."
+  ]
+ },
+ "at": "2026-12-18T01:38:04.830Z"
+}

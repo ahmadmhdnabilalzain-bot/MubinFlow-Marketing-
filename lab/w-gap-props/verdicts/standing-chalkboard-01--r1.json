@@ -1,0 +1,84 @@
+{
+ "prop": "standing-chalkboard-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19065980000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 5,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole easel sits in frame and reads clearly as a standing",
+   "chalkboard. The bamboo-like wood texture looks repeated and flat, the",
+   "board is a plain dark green with no chalk dust or wear, and the legs",
+   "are simple cylinders that don't plausibly join the frame."
+  ],
+  "rival": [
+   "The wood frame has a believable warm grain with a dark edge and a",
+   "slate panel, but only the top of the A-frame shows: the board is",
+   "cropped at the bottom and the right side is covered by a webpage",
+   "popup."
+  ],
+  "verdict": [
+   "B is the better presentation because it shows the whole object and",
+   "reads clearly, though A's material finish looks richer in the part",
+   "that can be seen."
+  ]
+ },
+ "at": "2026-12-18T01:40:50.672Z"
+}

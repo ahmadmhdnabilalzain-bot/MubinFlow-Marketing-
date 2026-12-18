@@ -1,0 +1,88 @@
+{
+ "prop": "wooden-axe",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 2.324488,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Fully in frame with a shadow, but the head is a flat triangular wedge",
+   "that reads more like a scraper than an axe, with low-poly faceting, a",
+   "plastic-looking dowel handle and a visible seam stripe through the",
+   "head."
+  ],
+  "rival": [
+   "Believable weathered steel with pitting and a convincing grained",
+   "wooden haft; but the head is cropped at the top, the handle runs off",
+   "the bottom, and a UI card overlaps the right edge."
+  ],
+  "verdict": [
+   "A is clearly the better model, with realistic materials and a true axe",
+   "silhouette, though its framing is cropped and obstructed; B shows the",
+   "whole object but is crude and barely reads as an axe."
+  ]
+ },
+ "at": "2026-12-18T01:41:26.107Z"
+}

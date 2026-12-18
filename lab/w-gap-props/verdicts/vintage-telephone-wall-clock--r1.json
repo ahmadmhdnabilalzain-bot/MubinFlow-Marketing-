@@ -1,0 +1,85 @@
+{
+ "prop": "vintage-telephone-wall-clock",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1954484,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 5.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.67,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Clean, readable wall clock. The cream face, black hands and brass",
+   "bezel are believable, and the whole object is framed with a soft",
+   "shadow. The bezel looks lumpy and uneven, the face is flat and has no",
+   "detail, and nothing in the design suggests a vintage telephone clock",
+   "beyond a plain round clock."
+  ],
+  "rival": [
+   "The worn red-oxide paint, with scuffs and edge wear, is the most",
+   "convincing material of the two. The view is from behind and cropped at",
+   "the bottom, and a UI card covers the right side, so the piece never",
+   "reads as a clock or a telephone."
+  ],
+  "verdict": [
+   "A is better: it shows the complete object and reads clearly as a",
+   "clock, while B has the better paint finish but is cropped, partly",
+   "covered and unrecognisable from this angle."
+  ]
+ },
+ "at": "2026-12-18T01:41:19.059Z"
+}

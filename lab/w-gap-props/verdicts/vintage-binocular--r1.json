@@ -1,0 +1,88 @@
+{
+ "prop": "vintage-binocular",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19107639999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 1,
+ "rivalOriginality": 6,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 1,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Two plain dark cylinders with flat grey end caps; low-poly faceting on",
+   "the rims and a vague smudged texture. It reads as a pair of tubes, not",
+   "as a vintage binocular: there are no eyepieces, hinge or focus wheel."
+  ],
+  "rival": [
+   "Believable pebbled leather, brass trim with worn black paint and",
+   "ribbed eyecups give a convincing vintage finish with fine detail. The",
+   "silhouette reads clearly, but a UI card covers the right edge of the",
+   "frame and the object sits low and off-centre."
+  ],
+  "verdict": [
+   "B is far better: it reads unmistakably as a worn vintage binocular",
+   "with realistic materials, while A is two untextured-looking tubes,",
+   "though B's frame is partly covered by an overlay."
+  ]
+ },
+ "at": "2026-12-18T01:41:09.202Z"
+}

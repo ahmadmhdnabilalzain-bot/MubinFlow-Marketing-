@@ -1,0 +1,93 @@
+{
+ "prop": "wine-bottles-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 2.326868,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Three identical pale green glass bottles with flat cork tops; the",
+   "glass shows heavy faceting on the shoulders and base, simple specular",
+   "blobs and no refraction, so it reads as low-poly real-time output. The",
+   "form is stubby and reads more as an apothecary jar than a wine bottle,",
+   "though all three sit fully in a plain, centred frame."
+  ],
+  "rival": [
+   "Four varied bottles (sparkling with gold foil, red, rosé-brown, white)",
+   "with convincing tinted glass, foil capsules, labels and soft contact",
+   "shadows; proportions are true to real wine bottles. It is a cropped",
+   "website screenshot, though: a UI card overlaps the right edge and the",
+   "bottles sit low with their bases near the cut-off, so the subject is",
+   "not cleanly framed."
+  ],
+  "verdict": [
+   "B is clearly the better model, with believable glass, varied bottle",
+   "types, real proportions and soft lighting; A is faceted, generic and",
+   "less like wine bottles, but B loses marks for composition because a UI",
+   "overlay and the crop cover the frame."
+  ]
+ },
+ "at": "2026-12-18T01:41:27.078Z"
+}

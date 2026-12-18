@@ -1,0 +1,23 @@
+== rule for ladders removed
+not ok 2 - every spec has a real size and a family with a builder
+  error: 'no family for prop wooden-ladder (Wooden Ladder)'
+not ok 4 - every prop builds inside its budget at its real-world size
+  error: 'no family for prop wooden-ladder (Wooden Ladder)'
+== props built three times too big
+not ok 5 - the longest side of every prop is within half and double its size
+  error: 'lubricant-spray: built 0.50 m, row 0.16 m'
+not ok 9 - the filed glb hash is what the code builds today (sample)
+  error: |-
+== cropped rival no longer voids
+not ok 5 - a cropped rival picture voids the pair, never a win
+  error: |-
+# pass 7
+# fail 1
+== row points at a missing file
+not ok 1 - the catalogue holds: every URL, every row, every capture
+  error: |-
+not ok 10 - a URL with no row fails
+  error: |-
+== all faults removed
+# pass 35
+# fail 0

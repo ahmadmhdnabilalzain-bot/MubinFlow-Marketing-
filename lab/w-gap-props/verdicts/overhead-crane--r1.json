@@ -1,0 +1,86 @@
+{
+ "prop": "overhead-crane",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1976622,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 1,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 2,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 1,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2,
+   "floor": 7.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Flat mustard boxes with a tiled pattern texture and a black block",
+   "trolley read as a primitive gantry frame rather than an overhead",
+   "crane; no surface detail, wheels, rails or hook block, just a ring on",
+   "a line, with flat untextured shading."
+  ],
+  "rival": [
+   "Believable weathered grey steel with rust-orange wheel flanges and",
+   "dark mechanical parts reads as real metal; the bridge girder, trolley",
+   "and hoist with hook block carry convincing detail, though the frame",
+   "crops the girder ends and an unrelated UI card overlaps the right",
+   "edge."
+  ],
+  "verdict": [
+   "A is clearly better: it renders a detailed, believably weathered",
+   "single-girder crane with real mechanisms, while B is a",
+   "placeholder-level blockout with a toy-like texture."
+  ]
+ },
+ "at": "2026-12-18T01:32:51.225Z"
+}

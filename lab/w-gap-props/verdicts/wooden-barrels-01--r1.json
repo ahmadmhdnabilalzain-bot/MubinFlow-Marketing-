@@ -1,0 +1,85 @@
+{
+ "prop": "wooden-barrels-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1955244,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 7,
+ "oursOverall": 4.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 8
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A clean, fully framed group that reads as barrels, and the varied wood",
+   "tones help. But the cylinders are low-poly and visibly faceted, the",
+   "wood texture is stretched with seams, the hoops are thin plain lines",
+   "and nothing shows wear, so it looks like a basic placeholder."
+  ],
+  "rival": [
+   "Believable stained oak, worn tops and iron hoops, and the",
+   "exploded-stave idea goes beyond a plain barrel. But the front barrel",
+   "and broken pieces are cut off at the bottom edge, a UI card covers the",
+   "right side, and the scattered layout leaves the composition weak."
+  ],
+  "verdict": [
+   "A is the stronger model, with more realistic material, finer detail",
+   "and a more original exploded concept, but it fails as a presentable",
+   "image because it is cropped and partly covered; B is fully in frame",
+   "but is crude, low-detail work."
+  ]
+ },
+ "at": "2026-12-18T01:41:43.268Z"
+}

@@ -1,0 +1,81 @@
+{
+ "prop": "othonna-cerarioides",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20070280000000001,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 3,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 6
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 4
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A stylised, low-poly Y-shaped trunk with a tapered base that loosely",
+   "suggests a caudex. The wood texture is plausible, but the spiky grass",
+   "tufts don't read as Othonna's fleshy leaves, and the faceted cylinders",
+   "and flat shading look like a basic asset."
+  ],
+  "rival": [
+   "Realistic foliage with believable leaf colour and soft shadows, but",
+   "these are leafy shrubs that look like boxwood, not a succulent with a",
+   "swollen caudex. The frame is badly cropped, and a UI card covers the",
+   "right edge."
+  ],
+  "verdict": [
+   "Neither picture captures Othonna cerarioides. B is the better render,",
+   "but A reads closer to the plant's thick-stemmed form, so on fidelity",
+   "to the subject they are about even, with B ahead only on surface",
+   "realism."
+  ]
+ },
+ "at": "2026-12-18T01:32:34.575Z"
+}

@@ -1,0 +1,87 @@
+{
+ "prop": "planter-box-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1968188,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The box is fully in frame and reads as a planter, but the wood is a",
+   "flat stretched texture on a plain box with no planks, joints or wear.",
+   "The plants are low-poly faceted blobs."
+  ],
+  "rival": [
+   "Believable weathered wood planks with screws, end posts and a black",
+   "liner give a convincing material read. But the bottom is cut off by",
+   "the frame and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is much better: its plank construction, wear and material finish are",
+   "far more realistic, even though the frame crops it and a UI card",
+   "overlaps it, while B is a basic low-detail model."
+  ]
+ },
+ "at": "2026-12-18T01:34:29.436Z"
+}

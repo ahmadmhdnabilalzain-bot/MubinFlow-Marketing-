@@ -1,0 +1,84 @@
+{
+ "prop": "rubber-duck-toy",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19939079999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole duck is in frame and reads clearly as a rubber duck, but it",
+   "is built from basic spheres with visible faceting. The flat yellow has",
+   "a generic plastic sheen, and the left eye floats off the head. The",
+   "beak is a plain ellipsoid that does not sit into the face."
+  ],
+  "rival": [
+   "The soft peach vinyl and coral beak read as believable rubber with",
+   "smooth shading and gentle shadows. The duck is cut off by both frame",
+   "edges, a second cropped duck sits beside it, and a pop-up covers part",
+   "of the model."
+  ],
+  "verdict": [
+   "A is the better model, with believable material, smooth form and good",
+   "shading, but it is cropped and partly covered, while B is fully shown",
+   "but crude, faceted and built from primitives."
+  ]
+ },
+ "at": "2026-12-18T01:36:32.623Z"
+}

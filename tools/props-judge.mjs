@@ -25,11 +25,25 @@ export const POINTS = ['colour', 'layout', 'imagery'];
 const CAP_USD = 1000;
 
 /** The task: two pictures of a 3D model, blind, and the form. */
-export function judgeTask(names, subject) {
-  const form = [...POINTS, 'originality'].map((p) => `"${p}": n`).join(', ');
-  return [`Two pictures of a 3D model of ${subject}, unlabelled; you are `
+export function judgeTask(names, subject, page = false) {
+  const form = [...POINTS, 'originality'].map((p) => `"${p}": n`)
+    .concat('"whole": true or false').join(', ');
+  const what = page ? `the first screen of a web page that offers ${subject}`
+    : `a 3D model of ${subject}`;
+  return [`Two pictures of ${what}, unlabelled; you are `
     + `not told whose either is. Files: A: ${names.A}. B: ${names.B}.`,
-  'Score each from 0 to 10 on: colour (the colour and material look: '
+  page ? 'Score each from 0 to 10 on: colour (palette and how it '
+    + 'combines), layout (composition, hierarchy, how well it lets a '
+    + 'visitor browse, search, preview and download), imagery (quality '
+    + 'of the pictures and polish of the finish), and originality (how '
+    + 'far it goes beyond what is common). Judge only what you see and '
+    + 'use the whole scale: a good piece is 7, an award-winning one 9. '
+    + 'whole is true when the screen is complete: not blank, not cropped, '
+    + 'nothing covering it. '
+    + `Reply with one JSON object only: {"A": {${form}, "reason": "one or `
+    + 'two sentences"}, "B": {...}, "verdict": "one sentence on which is '
+    + 'better and why"}.'
+    : 'Score each from 0 to 10 on: colour (the colour and material look: '
     + 'believable paint, wood, metal, wear), layout (the form: silhouette, '
     + 'proportion, how well it reads as the object, composition in the '
     + 'frame), imagery (the quality of the model as rendered: surface '
@@ -37,6 +51,8 @@ export function judgeTask(names, subject) {
     + 'originality (how far it goes beyond what is common). Judge only '
     + 'what you see and use the whole scale: a good piece is 7, an '
     + 'award-winning one 9. Reply with one JSON object only: '
+    + 'whole is true only when the whole object is in the frame, uncropped '
+    + 'and with nothing covering it. '
     + `{"A": {${form}, "reason": "one or two sentences"}, "B": {...}, `
     + '"verdict": "one sentence on which is better and why"}.'].join('\n');
 }
@@ -52,6 +68,9 @@ export function parseAnswer(text) {
       if (!(typeof v === 'number' && v >= 0 && v <= 10)) {
         throw new Error(`props judge: ${l}.${p} is missing or not 0 to 10`);
       }
+    }
+    if (typeof j[l].whole !== 'boolean') {
+      throw new Error(`props judge: ${l}.whole is missing`);
     }
     if (!String(j[l].reason ?? '').trim()) {
       throw new Error(`props judge: ${l} has no reason`);
@@ -77,17 +96,23 @@ export function wrapLines(text, n = 70) {
   return line ? [...out, line] : out;
 }
 
+/** A cropped or covered rival picture cannot be beaten or lost to: the
+ * pair is void and is judged again on another row of the family. */
+export const outcomeOf = (falls, rivalWhole) => !rivalWhole ? 'void'
+  : falls.length === 0 ? 'win' : 'lose';
+
 const scoresOf = (c, a) => Object.fromEntries(c.map((k) =>
   [k, POINTS.includes(k) ? a[k] : null]));
 
 /** Judges one pair; `compare` is marketingFloorCompare, `ask` the seat. */
 export async function judgePair({ ask, compare, criteria, shuffle, id,
-  round, now }, ours, theirs, subject) {
+  round, now, page = false }, ours, theirs, subject) {
   const order = shuffle(['ours', 'rival']);
   const by = { ours, rival: theirs };
   const files = { A: { name: 'A-view1.jpg', bytes: by[order[0]] },
     B: { name: 'B-view1.jpg', bytes: by[order[1]] } };
-  const task = judgeTask({ A: files.A.name, B: files.B.name }, subject);
+  const task = judgeTask({ A: files.A.name, B: files.B.name }, subject,
+    page);
   const r = await ask({ task, files: [files.A, files.B] });
   const a = parseAnswer(r.text);
   const at = (who) => a[order[0] === who ? 'A' : 'B'];
@@ -99,7 +124,8 @@ export async function judgePair({ ask, compare, criteria, shuffle, id,
     shown: order, ours: o, rivalScores: t,
     oursOriginality: at('ours').originality,
     rivalOriginality: at('rival').originality, oursOverall: c.oursOverall,
-    falls: c.falls, outcome: c.falls.length === 0 ? 'win' : 'lose',
+    whole: { ours: at('ours').whole, rival: at('rival').whole },
+    falls: c.falls, outcome: outcomeOf(c.falls, at('rival').whole),
     reasons: { ours: wrapLines(String(at('ours').reason).slice(0, 700)),
       rival: wrapLines(String(at('rival').reason).slice(0, 700)),
       verdict: wrapLines(a.verdict.slice(0, 700)) }, at: now() };
@@ -118,11 +144,25 @@ function rivalPicture(slug) {
   return new Uint8Array(fs.readFileSync(out));
 }
 
+/** The first screen of a rival's page held at `rel` (any format). */
+function rivalPage(id, rel) {
+  const src = path.join(DIR, 'held', '_refs', `${id}-page${path.extname(rel)}`);
+  fs.mkdirSync(path.dirname(src), { recursive: true });
+  fs.writeFileSync(src, Buffer.from(readHeld(ROOT, rel)));
+  const out = path.join(DIR, 'held', '_refs', `${id}-page.jpg`);
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-i', src, '-vf',
+    'scale=1440:-2', out]);
+  if (r.status !== 0) throw new Error(String(r.stderr));
+  return new Uint8Array(fs.readFileSync(out));
+}
+
 export function parseArgs(argv) {
   const a = { round: 1 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--id', '--round', '--seed'].includes(k)) a[k.slice(2)] = argv[++i];
+    if (['--id', '--round', '--seed', '--page', '--rival'].includes(k)) {
+      a[k.slice(2)] = argv[++i];
+    }
     else throw new Error(`unknown argument ${k}`);
   }
   if (!a.id) throw new Error('--id names the prop');
@@ -155,13 +195,19 @@ export async function main(argv) {
       + `${r.text}\n`);
     return r;
   }, seat);
-  const ours = new Uint8Array(fs.readFileSync(path.join(DIR, 'held', a.id,
-    'judge.jpg')));
+  const pageMode = Boolean(a.page);
+  const oursFile = pageMode ? await (await import('./lib/scenes/shoot.mjs'))
+    .shootHtml(ROOT, a.page, path.join(DIR, 'held', '_refs',
+      `${a.id}-ours.jpg`)) : path.join(DIR, 'held', a.id, 'judge.jpg');
+  const ours = new Uint8Array(fs.readFileSync(oursFile));
   const verdict = await judgePair({ ask, compare: v.marketingFloorCompare,
-    criteria: v.MARKETING_FLOOR_CRITERIA, id: a.id, round: a.round,
+    page: pageMode, criteria: v.MARKETING_FLOOR_CRITERIA, id: a.id,
+    round: a.round,
     shuffle: fl.shuffler(a.seed === undefined ? undefined : Number(a.seed)),
-    now: () => new Date().toISOString() }, ours, rivalPicture(a.id),
-  a.id.replace(/-\d+$/, '').replace(/-/g, ' '));
+    now: () => new Date().toISOString() }, ours,
+  pageMode ? rivalPage(a.id, a.rival) : rivalPicture(a.id),
+  pageMode ? a.id.replace(/-/g, ' ') : a.id.replace(/-\d+$/, '')
+    .replace(/-/g, ' '));
   const f = path.join(dir, `${a.id}--r${a.round}.json`);
   fs.writeFileSync(f, `${JSON.stringify(verdict, null, 1)}\n`);
   console.log(`${a.id} r${a.round}: ${verdict.outcome}; ours `

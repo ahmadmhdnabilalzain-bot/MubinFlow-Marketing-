@@ -1,0 +1,90 @@
+{
+ "prop": "scifi-cargo-container",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19845079999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A plain black box with a yellow panel whose low-resolution blotchy",
+   "texture reads as a stretched pixelated stain rather than paint wear;",
+   "flat shading, blurry bolts and simple square cutouts make it look like",
+   "an early prototype, though it sits whole and centred in the frame."
+  ],
+  "rival": [
+   "Believable brushed and scuffed metal with clean orange-yellow plates",
+   "and hazard stripes, crisp bevels, rivets and panel layering; the",
+   "silhouette reads strongly as sci-fi cargo, but it follows a familiar",
+   "kitbash look and is cropped on the right and bottom, with a UI pop-up",
+   "covering part of the frame."
+  ],
+  "verdict": [
+   "B is clearly the better model, with real material, detail and finish",
+   "where A is a flat, low-resolution box, though B's image is cropped and",
+   "partly covered by a UI card."
+  ]
+ },
+ "at": "2026-12-18T01:37:02.555Z"
+}

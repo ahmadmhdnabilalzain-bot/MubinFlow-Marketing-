@@ -1,0 +1,75 @@
+{
+ "prop": "modern-ceiling-lamp-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2020662,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 3,
+ "oursOverall": 4.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 6.67
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The whole lamp sits centred in the frame and its silhouette reads",
+   "clearly. The finish looks cheap, though: the bulb is faceted, the",
+   "shade's dark scribble texture looks crude rather than like real metal,",
+   "and the grey interior is flatly shaded."
+  ],
+  "rival": [
+   "The brushed-metal dome, cable and canopy look believable, with soft",
+   "reflections and fine detail. But the frame cuts off most of the shade",
+   "and a UI card covers the right side, so the object cannot be read",
+   "whole, and the design itself is a common dome pendant."
+  ],
+  "verdict": [
+   "B is the better model, with realistic metal and a smooth finish, but A",
+   "is the better presentation because it shows the whole object cleanly,",
+   "while B is cropped and covered by a UI overlay."
+  ]
+ },
+ "at": "2026-12-18T01:27:54.197Z"
+}

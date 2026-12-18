@@ -36,9 +36,10 @@ export const MORE_KINDS = {
     const warp = tnoise(x, y, 11, 64, n) * 2.2;
     const ring = Math.sin((x * 0.35 + warp) * 2.2) * 0.5 + 0.5;
     const fine = tnoise(x, y * 0.12, 13, 1, n);
-    const v = 0.62 + ring * 0.22 + fine * 0.16;
-    return { c: [v, v * 0.93, v * 0.84], r: 0.7 + fine * 0.2, m: 0,
-      h: ring * 0.4 + fine * 0.6 };
+    const tone = tnoise(x, y, 17, 48, n);
+    const v = 0.58 + ring * 0.1 + fine * 0.14 + tone * 0.22;
+    return { c: [v, v * 0.92, v * 0.82], r: 0.62 + fine * 0.28, m: 0,
+      h: ring * 0.3 + fine * 0.7 };
   },
   rust: (x, y, n) => {
     const p = fbm(x, y, 21, n);

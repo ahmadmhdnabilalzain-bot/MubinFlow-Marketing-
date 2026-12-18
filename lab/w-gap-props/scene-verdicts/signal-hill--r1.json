@@ -1,0 +1,95 @@
+{
+ "effect": "signal-hill",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/signal-hill"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2655902,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.5,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B uses flat primitive shading: the grass blades are flat-coloured, the",
+   "ground plane is untextured and the hero object is a grey disc on a",
+   "stick. The sky is saturated and the sun flare looks cheap, and the",
+   "only motion is a small sun drift and a little blade sway."
+  ],
+  "rival": [
+   "A clean CG render with dense grass, a warm grade and gentle haze give",
+   "it real finish, and the palette holds together. The dish sits small",
+   "and centred as a stock-style hero, and the only motion across the",
+   "stills is a slight camera drift and grass sway."
+  ],
+  "verdict": [
+   "A is clearly better: it is a finished, lit render with depth and a",
+   "readable subject, while B looks like an unfinished prototype scene."
+  ]
+ },
+ "at": "2026-12-18T01:28:38.693Z"
+}

@@ -13,6 +13,7 @@ import {
 } from './lib/asset-3d/props/index.mjs';
 import { buildItem } from './lib/asset-3d/pipeline.mjs';
 import { propRow, writeProp } from './lib/asset-3d/props/docs.mjs';
+import { libraryPage } from './lib/asset-3d/props/library-page.mjs';
 import { openViewer, shoot, toWebp, encodeLoop } from
   './lib/asset-3d/render.mjs';
 
@@ -88,6 +89,7 @@ async function renderStills(items, loops = false) {
 /** The picture the judge sees: a three-quarter view, 768 px. */
 async function judgeShots(items) {
   const v = await openViewer(ROOT, HELD);
+  await v.page.evaluate(() => { window.mfLook = 'light'; });
   try {
     for (const it of items) {
       await v.page.evaluate(([u]) => window.mfLoad(u, false, null),
@@ -116,6 +118,8 @@ export async function writeCatalogue(items) {
   put('catalogue.json', { generated: new Date().toISOString().slice(0, 10),
     items: rows });
   put('sha256.json', sums);
+  fs.writeFileSync(path.join(MARKETING_PROPS_DIR, 'index.html'),
+    libraryPage(rows));
   return rows;
 }
 
