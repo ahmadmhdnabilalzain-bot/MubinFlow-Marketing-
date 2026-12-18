@@ -1,0 +1,101 @@
+{
+ "effect": "lagoon-siri-wave-203",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "siri-wave",
+  "url": "https://horizonx.so/shaders/siri-wave"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2216868,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 6,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 6,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Saturated cyan, magenta, red and violet neon ribbons on near-black,",
+   "clean glow and no visible banding; the strands interweave and change",
+   "phase across the stills, but it's a very familiar 'audio waveform'",
+   "look. The ribbons are cropped hard at both edges and fill the width,",
+   "so the piece has less space and focus than B."
+  ],
+  "rival": [
+   "Soft green, blue, orange and violet light folding into a white-hot",
+   "core reads as layered, luminous light. The form is centred and tapers",
+   "to fine points with generous dark space around it. The lobes swap and",
+   "morph convincingly from still to still, though the look is close to a",
+   "well-known voice-assistant orb and the stills show slight compression",
+   "softness."
+  ],
+  "verdict": [
+   "B is stronger: its additive, tapered light form has more depth, better",
+   "composition and more organic motion than A's busier, edge-cropped neon",
+   "waveform, though both stay close to familiar voice-assistant visuals."
+  ]
+ },
+ "at": "2026-12-18T01:34:04.789Z",
+ "url": "https://horizonx.so/shaders/siri-wave",
+ "look": "lagoon-siri-wave-203"
+}

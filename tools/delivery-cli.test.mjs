@@ -2,6 +2,7 @@
 // adjustments, approval and the live check call the packages' own
 // functions, and the website launch stays refused until all three
 // records exist. Each rule here fails when it is broken.
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

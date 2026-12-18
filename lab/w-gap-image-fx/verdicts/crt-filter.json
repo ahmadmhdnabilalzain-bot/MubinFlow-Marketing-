@@ -1,0 +1,87 @@
+{
+ "slug": "crt-filter",
+ "rounds": [
+  {
+   "effect": "crt-filter",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "crt-filter",
+    "url": "https://horizonx.so/textures/crt-filter"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2073828,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A portrait seen through a curved CRT with a visible phosphor grid. The",
+     "off-centre subject and the barrel-shaped frame make a balanced,",
+     "deliberate composition, and the face reads cleanly through the grid.",
+     "The rainbow bands muddy the shadows, and the stills show no detectable",
+     "motion."
+    ],
+    "rival": [
+     "A tightly cropped eye with scanlines, RGB split and light streaks. The",
+     "blue and teal palette with its red and green spot is moody but stock",
+     "VHS-glitch; the hard crop leaves the frame a little heavy. The two",
+     "stills are practically identical, so almost no motion shows."
+    ],
+    "verdict": [
+     "B is slightly better: its framing is more considered and the CRT-mask",
+     "render is cleaner and a little less clichéd than A's generic glitch",
+     "eye, though neither shows meaningful motion in the stills."
+    ]
+   },
+   "at": "2026-12-18T01:40:07.885Z",
+   "source": "portrait",
+   "oursSha": [
+    "c8dcd270af7c6681a2cf7855088775ea0b3da40eda7f6a9ddc7a56ef930838e3",
+    "c8dcd270af7c6681a2cf7855088775ea0b3da40eda7f6a9ddc7a56ef930838e3"
+   ],
+   "theirsSha": [
+    "6ef708008a87eea4b4b84b0725c5f6df006fe5d22d50452b29db46ec0d2bcab6",
+    "4d1e5d3424abfbbe54d5c25ab2ffa3303b1364f162ebfab73868850a51c4e201"
+   ],
+   "family": null
+  }
+ ]
+}

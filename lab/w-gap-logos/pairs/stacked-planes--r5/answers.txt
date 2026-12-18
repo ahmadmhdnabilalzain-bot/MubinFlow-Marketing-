@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.19375979999999998
+```json
+{"A": {"type": 6, "colour": 5, "layout": 6, "imagery": 5, "originality": 4, "reason": "The heavy geometric wordmark is solid and sits close to the mark, though its spacing is a little tight. The interlocking-triangle mark fades towards transparent, so its lower edges wash out and it would read poorly at small sizes, and the impossible-triangle idea is very familiar."},
+ "B": {"type": 7, "colour": 7, "layout": 7, "imagery": 7, "originality": 4, "reason": "The widely spaced capitals and the even three-step blue gradient give a calm, balanced lockup with clean edges that should hold up when small. The stacked isometric layers are a very common motif for tech and data brands, though, so it stands out little."},
+ "verdict": "B is better: it is the cleaner piece of work, with a controlled colour gradient and crisp shapes that read well small, while A's fading mark loses its edges and neither mark is distinctive."}
+```

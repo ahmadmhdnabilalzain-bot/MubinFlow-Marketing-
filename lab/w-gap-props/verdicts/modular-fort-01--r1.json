@@ -1,0 +1,89 @@
+{
+ "prop": "modular-fort-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1985508,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat, single-tone khaki with no wear, weathering or variation in the",
+   "material, and the faint brick texture reads as noise. The basic",
+   "rectangular enclosure with cylinder towers and evenly spaced merlons",
+   "reads as a fort. But the walls look paper-thin, and an odd gap in the",
+   "back wall and the bare primitive shapes leave it looking like a",
+   "blockout."
+  ],
+  "rival": [
+   "B has believable weathered stone with tonal variation, grime and soft",
+   "contact shadows, and the parts have real thickness and bevelled edges.",
+   "The kit offers a good range of modular pieces: arches, stairs, a round",
+   "tower, corner caps. The frame is cropped by a UI overlay on the right,",
+   "and the pieces are laid out as a catalogue rather than an assembled",
+   "fort."
+  ],
+  "verdict": [
+   "B is clearly better: it is a finished, textured modular kit with",
+   "convincing stone and varied pieces, while A is an untextured primitive",
+   "blockout."
+  ]
+ },
+ "at": "2026-12-18T01:29:24.057Z"
+}

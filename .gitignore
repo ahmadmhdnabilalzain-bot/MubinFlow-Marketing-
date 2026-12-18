@@ -77,3 +77,22 @@ lab/w-hx-d3/shots/
 lab/w-hx-d2/shots/
 lab/w-hx-d2/raw/
 lab/w-hx-d2/raw-copy/
+
+# Crops of HorizonX logo pages for the logo beat check are never
+# committed (LEDGER 4mg); they are cut again from the held captures by
+# tools/logo-beat.mjs.
+lab/w-gap-logos/pairs/*/rival-*.png
+lab/w-gap-logos/refs.sha256
+lab/w-gap-logos/packs/
+lab/w-gap-logos/pairs-packs/*/rival-*.png
+lab/*/pairs*/*/rival*.png
+lab/*/pairs*/*/rival*.webp
+lab/*/pairs*/*/rival*.jpg
+# w-ui-floor: rival component-library pictures (LEDGER 4mg); the
+# sha256 list is lab/w-ui-floor/rivals.sha256.
+lab/w-ui-floor/rivals/
+# w-ui-floor: our own work-in-progress rounds are kept out; the judged
+# round is filed as webp in lab/w-ui-floor/judged/.
+lab/w-ui-floor/ours/
+lab/owner-tests/videos/
+lab/w-hx-recapture/pairs/

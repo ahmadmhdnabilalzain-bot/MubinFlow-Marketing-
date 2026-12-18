@@ -1,0 +1,107 @@
+{
+ "slug": "luminous-surge",
+ "rounds": [
+  {
+   "effect": "luminous-surge",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "luminous-surge",
+    "url": "https://horizonx.so/textures/luminous-surge"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20643080000000003,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 3,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 2,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 6,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 4,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 3,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 2,
+     "floor": 5
+    },
+    {
+     "criterion": "motion",
+     "ours": 3,
+     "floor": 4
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3,
+     "floor": 5.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The over-saturated yellow and gold palette is garish. The desert scene",
+     "with a car on the horizon has a clear focal point, but hard horizontal",
+     "banding with stepped edges wrecks the image. The motion is a coarse",
+     "ripple that shifts the stripes without adding depth."
+    ],
+    "rival": [
+     "The muted bronze-on-black water palette is restrained and handsome,",
+     "but one still shows the render covering only the left third against",
+     "flat grey, which looks broken. The surface also carries a fine",
+     "diagonal scanline moiré that dirties the finish, and the motion",
+     "between the stills is only a slight drift."
+    ],
+    "verdict": [
+     "A is better: its palette and surface hold up, while B's banding and",
+     "harsh colour break the image, though A still needs its half-empty",
+     "frame and moiré fixed before it would pass."
+    ]
+   },
+   "at": "2026-12-18T01:39:02.582Z",
+   "source": "dunes",
+   "oursSha": [
+    "5174f889028e4cbd5f848ea913a66ec9a73de7cd8d1dfafdcc0e79290b37fa2a",
+    "465e9607d7a2fc902ad42bbd6b907aa6d087ff120c37ff2cbe012e7ac8b2b3f5"
+   ],
+   "theirsSha": [
+    "c06493d2b06f0ead03bcfac1ce5e9ee5254cabc6d68475e34324bf7a4df2bdc1",
+    "c6aa5415e56871ff0db581278ba70a21c4ada455b23517d85c4d8a232ed23142"
+   ],
+   "family": null
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "pair": "llms-catalog",
+ "rows": [
+  "https://horizonx.so/llms-catalog.txt"
+ ],
+ "date": "2026-12-18T01:34:52.445Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "Explicit note that the catalogue is truncated/paginated with no way to see the cut-off middle",
+    "Per-item preview or live-demo URLs and a link to the plans/licensing overview",
+    "Short, uniform summaries (some library/sound entries have long, cut-off, mid-sentence descriptions)",
+    "Item-type grouping for the many library technique notes beyond the raw id list"
+   ],
+   "rivalLacks": [
+    "A header explaining the line format and item identifiers",
+    "Install commands or any instruction on how to use or fetch each item",
+    "Weight/cost information for each item",
+    "Kind or type labels per item (products, tools, textures, shaders, cursors are only implied by URL or section)",
+    "Stable ids; items are identified only by title and URL, so an agent cannot refer to them reliably",
+    "Item categories to filter on and consistently structured entries (many descriptions are truncated with an ellipsis, and some have no Markdown link)"
+   ],
+   "reason": "A gives a format explanation, stable ids, kind and weight labels and a ready-to-run install command for every item, so an agent can act on any line directly. B is a list of titles, URLs and sometimes truncated descriptions with no install steps, ids or weights, so an agent cannot reliably use the items from it.",
+   "costUsd": 0.17317190000000002,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":5,\"missingInA\":[\"Explicit note that the catalogue is truncated/paginated with no way to see the cut-off middle\",\"Per-item preview or live-demo URLs and a link to the plans/licensing overview\",\"Short, uniform summaries (some library/sound entries have long, cut-off, mid-sentence descriptions)\",\"Item-type grouping for the many library technique notes beyond the raw id list\"],\"missingInB\":[\"A header explaining the line format and item identifiers\",\"Install commands or any instruction on how to use or fetch each item\",\"Weight/cost information for each item\",\"Kind or type labels per item (products, tools, textures, shaders, cursors are only implied by URL or section)\",\"Stable ids; items are identified only by title and URL, so an agent cannot refer to them reliably\",\"Item categories to filter on and consistently structured entries (many descriptions are truncated with an ellipsis, and some have no Markdown link)\"],\"reason\":\"A gives a format explanation, stable ids, kind and weight labels and a ready-to-run install command for every item, so an agent can act on any line directly. B is a list of titles, URLs and sometimes truncated descriptions with no install steps, ids or weights, so an agent cannot reliably use the items from it.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Public page or demo URL for each item",
+    "Clean truncation of descriptions, which are cut mid-sentence, and many entries repeat internal file references and verification notes",
+    "Per-kind totals, and licence or plan information",
+    "Access and authentication notes for the install URLs"
+   ],
+   "rivalLacks": [
+    "Item kind and category per line (products, tools, textures, shaders and cursors are only in headings or URL paths)",
+    "Weight or cost of each item on the page",
+    "Install command, or a stated way to fetch or use each item",
+    "Stable ids to use with a get or fetch tool",
+    "Legend explaining the line format",
+    "Markdown links for the tool, texture, shader and cursor items; only some items have them"
+   ],
+   "reason": "B opens with a legend (id format, weight tiers) and gives every item a kind, a weight and a ready-to-run install command, so an agent can pick a light or rich item and install it directly. A is a plain list of titles, links and summaries with no ids, install route or cost signal, and its Markdown links are inconsistent, so an agent still needs extra steps to use an item.",
+   "costUsd": 0.1535531,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Item kind and category per line (products, tools, textures, shaders and cursors are only in headings or URL paths)\",\"Weight or cost of each item on the page\",\"Install command, or a stated way to fetch or use each item\",\"Stable ids to use with a get or fetch tool\",\"Legend explaining the line format\",\"Markdown links for the tool, texture, shader and cursor items; only some items have them\"],\"missingInB\":[\"Public page or demo URL for each item\",\"Clean truncation of descriptions, which are cut mid-sentence, and many entries repeat internal file references and verification notes\",\"Per-kind totals, and licence or plan information\",\"Access and authentication notes for the install URLs\"],\"reason\":\"B opens with a legend (id format, weight tiers) and gives every item a kind, a weight and a ready-to-run install command, so an agent can pick a light or rich item and install it directly. A is a plain list of titles, links and summaries with no ids, install route or cost signal, and its Markdown links are inconsistent, so an agent still needs extra steps to use an item.\",\"reason_note\":\"B's descriptions are noisy in places, but the usable structure outweighs that.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.32672500000000004
+}

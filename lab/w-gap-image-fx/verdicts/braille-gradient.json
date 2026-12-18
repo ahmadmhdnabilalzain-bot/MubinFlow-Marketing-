@@ -1,0 +1,86 @@
+{
+ "slug": "braille-gradient",
+ "rounds": [
+  {
+   "effect": "braille-gradient",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "braille-gradient",
+    "url": "https://horizonx.so/textures/braille-gradient"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2033388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 3,
+    "layout": 2,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 2,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "motion",
+     "ours": 1,
+     "floor": 3
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A dot-matrix halftone portrait on warm off-white. The figure reads",
+     "clearly and the texture has character, but the two stills are",
+     "identical, so no motion shows, and the dither is rough around the",
+     "face."
+    ],
+    "rival": [
+     "A plain halftone gradient strip fills about 40% of the frame next to a",
+     "flat grey void. The only change between stills is a dark border",
+     "sliding in at the left, which looks like a glitch rather than designed",
+     "motion."
+    ],
+    "verdict": [
+     "A is better: it has a real subject and a composed, distinctive",
+     "texture, while B is a generic dot gradient beside empty space. Neither",
+     "piece shows convincing motion."
+    ]
+   },
+   "at": "2026-12-18T01:38:10.924Z",
+   "source": "softportrait",
+   "oursSha": [
+    "4a8c401aa26fa3207c57cd65eb11720259384b90e72eec95e34af4e9d4faa391",
+    "4a8c401aa26fa3207c57cd65eb11720259384b90e72eec95e34af4e9d4faa391"
+   ],
+   "theirsSha": [
+    "0f71e8e0e8d32b593453eb3b1f3525cde0ae38ca0cda9c42ade079baa1b026b5",
+    "ca2dfa8b2a748458cee00fb27efe53d41d534412025db91729d7252d31878f8b"
+   ],
+   "family": null
+  }
+ ]
+}

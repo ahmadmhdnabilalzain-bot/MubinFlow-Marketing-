@@ -1,0 +1,89 @@
+{
+ "effect": "morpho",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/morpho"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2759988,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 7,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A clean, centred particle bloom with a restrained pink-to-violet core",
+   "and a gold spark, but the warm brown haze muddies the palette, the",
+   "hard central gap reads as an error, and the form sits flat with little",
+   "depth. Across the stills only the spark moves and the shape barely",
+   "drifts, so the motion has almost no purpose."
+  ],
+  "rival": [
+   "A rich iridescent cyan-to-violet butterfly with a warm amber antenna",
+   "accent, built from dense particles and wings that deform in response",
+   "to the cursor. The motion and the idea go further than A, but the",
+   "blown-out white core, compression softness and the bright ellipse",
+   "lines cutting across the wings and UI crowd the frame, and in view 3",
+   "the wing tears apart instead of moving with intent."
+  ],
+  "verdict": [
+   "B is better: its palette is richer and its interactive wing motion has",
+   "real ambition, so it clearly beats A's almost-static bloom, though B's",
+   "crowded framing and blown highlights keep it from top marks."
+  ]
+ },
+ "at": "2026-12-18T01:26:04.130Z"
+}

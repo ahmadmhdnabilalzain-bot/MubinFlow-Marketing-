@@ -1,0 +1,367 @@
+{
+ "row": "script-accent",
+ "logo": "script-letter",
+ "rounds": [
+  {
+   "logo": "script-letter",
+   "row": "script-accent",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/script-accent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1922644,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wide-tracked navy sans wordmark is confident, and it balances well",
+     "against the boxed mark. The script N inside an app-icon square is a",
+     "common move, and its fine strokes will thin out at small sizes."
+    ],
+    "rival": [
+     "The thin light-grey lettering with a gradient has weak contrast and",
+     "looks unfinished. Putting the mark between the two words splits the",
+     "name. The flourishes on the script A that break out of its frame add",
+     "some character, but they get muddy at small sizes."
+    ],
+    "verdict": [
+     "A is better: its lockup is clearer, its contrast is stronger and its",
+     "type is better crafted. B's faint grey type and mark placed in the",
+     "middle of the name make it harder to read, and its slightly more",
+     "unusual mark does not make up for that."
+    ]
+   },
+   "at": "2026-12-18T01:10:19.325Z"
+  },
+  {
+   "logo": "script-letter",
+   "row": "script-accent",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/script-accent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.15345419999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 4,
+    "layout": 3,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 4,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tidy lockup: the widely tracked geometric sans in navy sits at a",
+     "sensible size and keeps good space from the blue rounded-square mark.",
+     "The script N clashes with the wordmark's style, though, and its",
+     "hairlines are thin enough that they will break up at small sizes. A",
+     "gradient outline on a rounded square looks like a stock app icon."
+    ],
+    "rival": [
+     "B's light-weight sans in a pale grey gradient lacks contrast, and the",
+     "mark sits between the words, so the name splits into two halves that",
+     "look unrelated. The script A in a loose blue frame has a hand-drawn",
+     "feel, but its uneven strokes and thin lines will not hold up small,",
+     "and the cool blue does not sit well with the grey."
+    ],
+    "verdict": [
+     "A is the better logo because its wordmark is clear and the mark and",
+     "name have a clean, balanced relationship, while B's weak contrast and",
+     "split layout outweigh its slightly more personal mark."
+    ]
+   },
+   "at": "2026-12-18T01:15:05.318Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "script-letter",
+   "row": "script-accent",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/script-accent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1930278,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, evenly spaced navy capitals are clear and sit well beside a",
+     "mark of balanced size, with clean space around both. The blue gradient",
+     "works with the navy but is a common choice. The thin script N inside a",
+     "rounded-square app tile is neatly made, but it is a familiar formula",
+     "and its hairlines will weaken at small sizes."
+    ],
+    "rival": [
+     "The thin, light grey letters in 'LOGO IPSUM' have weak contrast and",
+     "fade across the word. The mark is pushed into the middle of the name,",
+     "crowding the O and the I, so the name and mark compete instead of",
+     "reading as one unit. The script A with curls breaking out of its frame",
+     "looks loose and would blur at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo: its lettering is clear, its lockup is balanced",
+     "and its mark is cleanly finished. A's faint type and crowded mark make",
+     "it hard to read, though neither design goes beyond a familiar formula."
+    ]
+   },
+   "at": "2026-12-18T01:33:45.004Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "script-letter",
+   "row": "script-accent",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/script-accent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18814039999999999,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, tracked geometric caps in near-black make a clean, confident",
+     "wordmark, and the mark sits in proportion beside it with generous",
+     "space around the lockup. The blue gradient squircle is a stock",
+     "app-icon shape, and the thin script N inside it lacks contrast against",
+     "the light fill and will fill in or vanish at small sizes."
+    ],
+    "rival": [
+     "The thin humanist caps are elegant, but the wordmark fades from grey",
+     "to blue, which makes it look unevenly weighted, and the wide spacing",
+     "makes the name too long for the mark. The blue script A in a",
+     "hand-drawn rounded frame looks sketchy: the loops break out of the",
+     "frame and the line is too thin to read at small sizes, and dropping it",
+     "between the two words splits the name awkwardly."
+    ],
+    "verdict": [
+     "B is the better logo because its lockup is clean, balanced and",
+     "legible, while A's split name and fading wordmark weaken it, though",
+     "neither mark goes much beyond common script-in-a-frame tropes."
+    ]
+   },
+   "at": "2026-12-18T01:38:01.918Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "script-letter",
+   "row": "script-accent",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/script-accent"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1864844,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The spaced, bold geometric caps are tidy and well weighted against the",
+     "mark. The blue gradient on a rounded square is generic, though, and",
+     "the thin script N with its flourish feels unrelated to the sans name",
+     "and would break up at small sizes."
+    ],
+    "rival": [
+     "Putting the script A between the two words is a bolder idea. But the",
+     "thin humanist caps look weak and grey, the A's frame is a different",
+     "stroke weight from them, and the blue clashes with the grey gradient",
+     "text, so the lockup reads uneven and loses clarity when small."
+    ],
+    "verdict": [
+     "A is the better logo because its lockup is cleaner and more balanced",
+     "and its name is crisper, though both marks rely on fragile script",
+     "letterforms that fail at small sizes."
+    ]
+   },
+   "at": "2026-12-18T01:40:22.645Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -215121,10 +215121,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215273,10 +215281,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215449,10 +215465,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215766,10 +215790,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215884,10 +215916,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215923,10 +215964,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216018,10 +216067,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216066,10 +216123,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216339,10 +216404,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219441,10 +219515,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219554,10 +219636,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219803,10 +219893,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219882,10 +219980,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220016,10 +220122,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220112,10 +220226,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220151,10 +220273,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220308,10 +220438,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220365,10 +220503,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220405,10 +220551,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220597,10 +220751,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220636,10 +220798,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220693,10 +220863,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220845,10 +221023,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220902,10 +221088,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220941,10 +221135,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220981,10 +221183,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221254,10 +221464,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221349,10 +221567,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221854,10 +222080,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221893,10 +222128,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221932,10 +222176,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221971,10 +222224,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222010,10 +222272,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222049,10 +222320,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222088,10 +222368,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222127,10 +222416,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222166,10 +222464,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222205,10 +222512,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222244,10 +222560,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222283,10 +222608,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222322,10 +222656,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222361,10 +222704,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222400,10 +222752,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222787,10 +223148,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222875,10 +223244,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223044,10 +223421,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223084,10 +223469,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223163,10 +223556,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223590,10 +223991,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224315,10 +224724,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224489,10 +224906,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224568,10 +224993,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224625,10 +225058,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224899,10 +225340,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224938,10 +225387,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224978,10 +225435,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225152,10 +225617,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225229,10 +225702,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225364,10 +225846,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -226717,10 +227207,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227359,10 +227857,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227549,10 +228055,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227667,10 +228181,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -228978,10 +229500,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -229096,10 +229626,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -229231,10 +229769,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -230314,10 +230860,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231012,10 +231566,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231051,10 +231613,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231147,10 +231717,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231187,10 +231765,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231322,10 +231908,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232051,10 +232645,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232129,10 +232731,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232381,10 +232992,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232437,10 +233056,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232988,10 +233615,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233317,10 +233952,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233431,10 +234074,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233666,10 +234317,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234010,10 +234669,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234067,10 +234734,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234221,10 +234896,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234552,10 +235236,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234592,10 +235284,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234631,10 +235331,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235239,10 +235947,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235589,10 +236306,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235628,10 +236353,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235668,10 +236401,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235746,10 +236487,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236213,10 +236962,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236270,10 +237027,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236497,10 +237262,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236574,10 +237347,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236613,10 +237394,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236653,10 +237443,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236693,10 +237491,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237522,10 +238328,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237579,10 +238393,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237619,10 +238441,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237659,10 +238489,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237776,10 +238614,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237816,10 +238662,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238330,10 +239184,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238660,10 +239522,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238749,10 +239619,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239018,10 +239896,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239075,10 +239961,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239267,10 +240161,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239618,10 +240520,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239657,10 +240567,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239713,10 +240631,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239840,10 +240766,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239995,10 +240930,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240190,10 +241133,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -242199,10 +243150,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -242334,10 +243294,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -242724,10 +243692,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -242898,10 +243874,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243061,10 +244045,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243100,10 +244092,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243796,10 +244796,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243892,10 +244900,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243932,10 +244948,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243989,10 +245013,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244046,10 +245078,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244181,10 +245221,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244220,10 +245268,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244298,10 +245354,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244376,10 +245440,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244433,10 +245505,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244590,10 +245670,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244630,10 +245718,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244764,10 +245860,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244859,10 +245963,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244898,10 +246010,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244938,10 +246059,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245034,10 +246163,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245147,10 +246284,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245204,10 +246349,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245774,10 +246927,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245852,10 +247013,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246203,10 +247373,18 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246457,10 +247635,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "skills/graphic-designer/SKILL.md"
+   "skills/graphic-designer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246496,10 +247682,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "skills/web-developer/SKILL.md"
+   "skills/web-developer/SKILL.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246613,10 +247808,18 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246670,10 +247873,18 @@
   "ours": [
    "skills/web-library/SKILL.md",
    "skills/web-developer/SKILL.md",
-   "packages/site-workspace/src/service.ts"
+   "packages/site-workspace/src/service.ts",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "ready item with preview loop, cover and download pack"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  }
 ]

@@ -20,7 +20,9 @@ import {
 } from "@payroll/marketing-queue";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { withPictures } from "@payroll/marketing-vision";
-import { createRunner, type ModelSession } from "@payroll/marketing-runner";
+import {
+  createRunner, storedServices, type ModelSession,
+} from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
@@ -123,6 +125,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
+    services: storedServices(d.ports.store),
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
   const model = d.config.vendors.model;

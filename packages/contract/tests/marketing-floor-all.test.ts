@@ -1,10 +1,12 @@
 // The floor is the whole reference list (LEDGER 4nt), pinned.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { verdict as cdVerdict } from "./cd-kit";
 import {
   MARKETING_FLOOR_CRITERIA, MARKETING_FLOOR_PIECE_KINDS,
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_SITES, MARKETING_REFERENCES,
-  MarketingVisualVerdict, marketingAspectsOf, marketingPicturesOf,
+  MarketingCdVerdict, MarketingVisualVerdict, marketingAspectsOf,
+  marketingCdRequired, marketingPicturesOf,
   marketingFloorCompare, marketingReferencesOf, marketingVisualEvidenceOf,
   marketingVisualKindOf, marketingVisualKey, marketingVisualShownProblems,
   marketingVisualState, type MarketingFloorPieceKind,
@@ -61,7 +63,10 @@ describe("org/reference-floor.json holds the whole list", () => {
 const row = (n: number | null): MarketingFloorScores =>
   Object.fromEntries(MARKETING_FLOOR_CRITERIA.map((c) => [c, n])) as
   MarketingFloorScores;
-const at = "2026-12-17T09:00:00.000Z";
+// A verdict made before the cut (LEDGER 4op) does not count; `at` is a
+// day after it, `old` one before it.
+const at = "2026-12-18T09:00:00.000Z";
+const old = "2026-12-17T09:00:00.000Z";
 
 /** A verdict by the contract's own comparison: each reference listed
  * scores 6 everywhere (originality too), ours scores `ours`. */
@@ -88,7 +93,8 @@ export function verdict(o: { kind: MarketingFloorPieceKind; ours: number;
     version: o.version ?? "1", judge: "claude-test", costUsd: 0.1,
     references, notSeen, ours: row(o.ours), oursOriginality: o.ours,
     ...c, notes: [], outcome: pass ? "pass" as const : "fail" as const,
-    at };
+    at, ...(marketingCdRequired(o.kind, at) ? { cd: MarketingCdVerdict
+      .parse(cdVerdict({ kind: o.kind })) } : {}) };
 }
 
 /** Every reference with a picture and each aspect of the kind shown. */
@@ -293,5 +299,43 @@ describe("org/visual-evidence.json, as the lead filed it", () => {
     expect(st.judge).toContain("blinq.me");
     expect(st.notSeen.length + st.judge.length)
       .toBe(marketingReferencesOf("card-page").length);
+  });
+});
+
+describe("the rubric beside the floor (LEDGER 4oh)", () => {
+  const kind = "card-page" as const;
+  const refs = all(kind);
+  const day = "2026-12-18T09:00:00.000Z";
+  const base = { ...verdict({ kind, ours: 9, refs }), at: day,
+    cd: undefined };
+  const cd = (o: object = {}) => cdVerdict({ kind, ...o });
+  const ok = (v: object) => MarketingVisualVerdict.safeParse(v).success;
+  it("a pass of the day of 4oh needs a passing rubric", () => {
+    expect(base.outcome).toBe("pass");
+    expect(ok(base)).toBe(false);
+    expect(ok({ ...base, cd: cd({ score: 9,
+      piece: { results: ["r"] } }) })).toBe(true);
+  });
+  it("a pass beside a rubric that fails is refused", () => {
+    const low = cd({ score: 6, piece: { results: ["r"] } });
+    expect(ok({ ...base, cd: low })).toBe(false);
+    expect(ok({ ...base, cd: low, outcome: "fail" })).toBe(true);
+  });
+  it("a fail needs no rubric; an older pass stands until judged again",
+    () => {
+      expect(ok({ ...base, outcome: "fail" })).toBe(true);
+      expect(ok({ ...base, at: old })).toBe(true);
+    });
+  it("the gate holds a pass without the rubric from showing", () => {
+    const want = { kind, subject: "k1", version: "1" };
+    const ev = pics(kind);
+    const show = (v: object) => marketingVisualShownProblems([v as never],
+      want, ev, "shown");
+    expect(show({ ...base, outcome: "pass" })).toHaveLength(1);
+    expect(show({ ...base, cd: cd({ score: 9,
+      piece: { results: ["r"] } }) })).toEqual([]);
+    // LEDGER 4op: an older pass is void; it stands in the file only
+    expect(show({ ...base, at: old })).toHaveLength(1);
+    expect(show({ ...base, at: undefined })).toHaveLength(1);
   });
 });

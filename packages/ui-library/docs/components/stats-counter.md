@@ -13,7 +13,7 @@ Family: numbers. Wrap it in `MarketingProvider`.
 ## Props
 
 - `title` (string, required): Section heading.
-- `items` (MarketingStat[], required): value, suffix, label.
+- `items` (MarketingStat[], required): value, suffix, label, icon.
 
 ## Parts (semantic table)
 

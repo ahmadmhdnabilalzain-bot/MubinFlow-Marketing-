@@ -1,0 +1,96 @@
+{
+ "effect": "valle-volcanico",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/valle-volcanico"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2684702,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 3
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Everything is one orange-brown wash, so there is little contrast. The",
+   "lava fills the bottom half as a soft, featureless blur that ends in a",
+   "sawtooth line against untextured low-poly hills. The frames barely",
+   "change, and the jagged seam reads as an unfinished render."
+  ],
+  "rival": [
+   "A photoreal volcano with convincing golden-hour light, atmospheric",
+   "depth, a glowing lava rivulet and steam vents. The composition is",
+   "centred and balanced. Across the stills almost nothing moves beyond a",
+   "faint shimmer, and the scene looks like stock footage."
+  ],
+  "verdict": [
+   "A is clearly better: its lighting, depth and finish are much stronger,",
+   "while B has a harsh jagged seam and a flat palette. Both are weak on",
+   "motion."
+  ]
+ },
+ "at": "2026-12-18T01:29:53.392Z"
+}

@@ -1,0 +1,102 @@
+{
+ "slug": "engraving",
+ "rounds": [
+  {
+   "effect": "engraving",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "engraving",
+    "url": "https://horizonx.so/textures/engraving"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2080108,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 6,
+   "oursOverall": 4.75,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.75,
+     "floor": 6
+    },
+    {
+     "criterion": "originality",
+     "ours": 5,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A two-tone navy and cream palette with clean, even diagonal line",
+     "halftone. The subject is hard to read, though, and the line modulation",
+     "looks stepped in places. The two stills are identical, so no motion is",
+     "visible."
+    ],
+    "rival": [
+     "A tight, off-centre crop on the eye with an engraving-style hatch that",
+     "gives real tonal depth and detail. It is plain greyscale, with visible",
+     "moiré and noise across the skin and a stray rounded corner at the top",
+     "right. The two stills are identical, so no motion is visible."
+    ],
+    "verdict": [
+     "B is slightly better: its crop and engraved rendering read as a",
+     "deliberate, detailed portrait, while A is a cleaner but more familiar",
+     "line-halftone effect with an illegible subject; neither shows any",
+     "visible motion."
+    ]
+   },
+   "at": "2026-12-18T01:39:29.700Z",
+   "source": "bust",
+   "oursSha": [
+    "76c87cc0679790a8da7bc78d2ce355df9c9788516d902dcff19602e40d1deb60",
+    "76c87cc0679790a8da7bc78d2ce355df9c9788516d902dcff19602e40d1deb60"
+   ],
+   "theirsSha": [
+    "87ab88bc60928772490e554cac2690473f8280c63e40fc98b998339032349939",
+    "87ab88bc60928772490e554cac2690473f8280c63e40fc98b998339032349939"
+   ],
+   "family": null
+  }
+ ]
+}

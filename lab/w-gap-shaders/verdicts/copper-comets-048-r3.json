@@ -1,0 +1,90 @@
+{
+ "effect": "copper-comets-048",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "comet-streaks",
+  "url": "https://horizonx.so/shaders/comet-streaks"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22463080000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 3,
+ "oursOverall": 4.75,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.75,
+   "floor": 5.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 4
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The navy-to-white streaks read as a clear, cool palette, but the flat",
+   "rectangular white heads with square, slightly stepped ends look",
+   "unfinished. The frame is evenly scattered with no focal point. Motion",
+   "is visible across the stills, but it is the familiar",
+   "warp/meteor-shower streak effect."
+  ],
+  "rival": [
+   "The grey-on-charcoal palette is restrained, and the rounded, softly",
+   "glowing heads with fading tails look better finished. The clustered",
+   "diagonal band gives the composition more shape, though the image shows",
+   "compression grain. All three stills are identical, so no motion can be",
+   "seen."
+  ],
+  "verdict": [
+   "B has the better-finished render and the stronger composition, but A",
+   "is the stronger live piece because it visibly moves, while B appears",
+   "static across all three stills."
+  ]
+ },
+ "at": "2026-12-18T01:40:14.034Z",
+ "url": "https://horizonx.so/shaders/comet-streaks",
+ "look": "copper-comets-048"
+}

@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { marketingMockupJudge, marketingMockupParse,
+  marketingMockupTask } from "../src/index";
+
+const f = (n: string) => ({ name: n, bytes: new Uint8Array([1]) });
+const answer = (a: number, b: number) => JSON.stringify({
+  A: { colour: a, layout: a, imagery: a, originality: a, reason: "a" },
+  B: { colour: b, layout: b, imagery: b, originality: b, reason: "b" },
+  verdict: "v" });
+const deps = (text: string, first: "ours" | "rival" = "ours") => ({
+  judge: async () => ({ text, costUsd: 0.1, model: "m" }),
+  shuffle: <T,>(x: T[]) => (first === "ours" ? x : [...x].reverse()),
+  now: () => "t" });
+const input = { mockup: "device", round: 1, rival: { id: "hx", page: "p",
+  url: "https://x.test" }, ours: [f("o.png")], theirs: [f("r.png")] };
+
+describe("mockup judge", () => {
+  it("is blind: the task names only letters", () => {
+    expect(marketingMockupTask({ A: ["A-view1.png"], B: ["B-view1.png"] }))
+      .not.toMatch(/ours|rival|horizonx/i);
+  });
+  it("refuses an answer with a missing or out-of-range score", () => {
+    expect(() => marketingMockupParse("no json")).toThrow(/no scores/);
+    expect(() => marketingMockupParse(answer(11, 5))).toThrow(/0 to 10/);
+  });
+  it("ours wins only when it beats the rival by the margin", async () => {
+    const win = await marketingMockupJudge(deps(answer(9, 6)), input);
+    expect(win.outcome).toBe("win");
+    const close = await marketingMockupJudge(deps(answer(7, 7)), input);
+    expect(close.outcome).toBe("lose");
+    expect(close.falls.length).toBeGreaterThan(0);
+  });
+  it("reads the letters back through the shuffle", async () => {
+    const v = await marketingMockupJudge(deps(answer(9, 3), "rival"),
+      input);
+    expect(v.shown).toEqual(["rival", "ours"]);
+    expect(v.ours.imagery).toBe(3);
+    expect(v.outcome).toBe("lose");
+  });
+  it("asks again once when the first answer is broken", async () => {
+    let n = 0;
+    const d = { ...deps(""), judge: async () => ({ costUsd: 0.1, model: "m",
+      text: n++ === 0 ? "oops" : answer(9, 1) }) };
+    const v = await marketingMockupJudge(d, input);
+    expect(n).toBe(2);
+    expect(v.costUsd).toBeCloseTo(0.2);
+  });
+});

@@ -1,0 +1,108 @@
+import type { MarketingCopy, MarketingLang,
+  MarketingTemplateSettings } from "./types";
+import { MARKETING_SAMPLES } from "./copy";
+import { CSS_BASE } from "./css-base";
+import { CSS_BLOCKS } from "./css-blocks";
+import { CSS_APP } from "./css-app";
+import { marketingPalette } from "./colour";
+import { esc } from "./html";
+import { marketingArtDataUri, marketingArtId } from "./art";
+import { MARKETING_HEADS } from "./copy-heads";
+import { marketingBlockById, marketingTemplateById,
+  marketingTemplateControls } from "./registry";
+import { marketingNormalise } from "./schema";
+
+export const MARKETING_TEMPLATE_CSS = CSS_BASE + CSS_BLOCKS + CSS_APP;
+
+/** Reveal on scroll and the tab buttons; nothing else runs. */
+const SCRIPT = `(function(){var r=document.querySelector(".mt");
+r.classList.add("js");var q=matchMedia("(prefers-reduced-motion:reduce)");
+var els=r.querySelectorAll(".mt-rise");
+if(q.matches||!("IntersectionObserver" in window)){
+els.forEach(function(e){e.classList.add("in")});}
+else{var o=new IntersectionObserver(function(a){a.forEach(function(x){
+if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}
+})},{threshold:.1});els.forEach(function(e){o.observe(e)});}
+r.querySelectorAll(".mt-tabs").forEach(function(g){
+g.addEventListener("click",function(e){var b=e.target.closest("button");
+if(!b)return;g.querySelectorAll("button").forEach(function(x){
+x.setAttribute("aria-pressed",String(x===b))})})})})();`;
+
+export interface MarketingRenderOptions {
+  settings?: unknown;
+  /** Words to replace; unknown keys throw. */
+  copy?: Partial<MarketingCopy>;
+}
+
+export interface MarketingRendered {
+  id: string;
+  lang: MarketingLang;
+  settings: MarketingTemplateSettings;
+  /** The markup inside the wrapper. */
+  body: string;
+  /** A whole page: one file, no network. */
+  html: string;
+}
+
+function copyFor(sample: string, lang: MarketingLang,
+  over: Partial<MarketingCopy> | undefined): MarketingCopy {
+  const base = MARKETING_SAMPLES[sample]?.[lang];
+  if (!base) throw new Error(`unknown sample: ${sample}`);
+  const out: MarketingCopy = { ...base };
+  for (const [k, v] of Object.entries(over ?? {})) {
+    if (!(k in base)) throw new Error(`unknown copy field: ${k}`);
+    (out as unknown as Record<string, unknown>)[k] = v;
+  }
+  return out;
+}
+
+const vars = (s: MarketingTemplateSettings): string => {
+  const p = marketingPalette(s);
+  return `--ink:${p.ink};--paper:${p.paper};--surface:${p.surface};`
+    + `--accent:${p.accent};--accent-text:${p.accentText};`
+    + `--on-accent:${p.onAccent};`
+    + `--r:${s["radius"]}px;--d:${s["density"]};--m:${s["motion"]}`;
+};
+
+/** The template's parts, before they are put in a page or a project. */
+export interface MarketingParts {
+  id: string; lang: MarketingLang;
+  settings: MarketingTemplateSettings;
+  /** Wrapper class, direction, language, style (colours, no picture). */
+  cls: string; dir: string; style: string; inner: string;
+  /** The id of the picture the template wears, or null. */
+  artId: string | null; title: string;
+}
+
+export function marketingTemplateParts(id: string,
+  opts: MarketingRenderOptions = {}): MarketingParts {
+  const def = marketingTemplateById(id);
+  const settings = marketingNormalise(marketingTemplateControls(id),
+    opts.settings ?? {});
+  const lang = settings["lang"] as MarketingLang;
+  const t = copyFor(def.sample, lang, opts.copy);
+  const artId = marketingArtId(id, def.family, def.sample);
+  const heads = MARKETING_HEADS[def.sample]![lang];
+  const inner = def.blocks.map((b) => marketingBlockById(b).render({
+    s: settings, t, lang, h: heads, art: artId !== null })).join("\n");
+  const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
+    settings["display"] === "serif" ? " mt-serif" : ""}${
+    def.blocks.length === 1 ? " mt-solo" : ""}`;
+  return { id, lang, settings, cls, dir: lang === "ar" ? "rtl" : "ltr",
+    style: vars(settings), inner, artId, title: t.brand };
+}
+
+export function marketingTemplateRender(id: string,
+  opts: MarketingRenderOptions = {}): MarketingRendered {
+  const p = marketingTemplateParts(id, opts);
+  const art = p.artId ? `;--art:url(${marketingArtDataUri(p.artId)})` : "";
+  const body = `<div class="${p.cls}" dir="${p.dir}" lang="${p.lang}" `
+    + `style="${p.style}${art}">\n${p.inner}\n</div>`;
+  const html = `<!doctype html>\n<html lang="${p.lang}" dir="${p.dir}">\n`
+    + `<head><meta charset="utf-8"><meta name="viewport" `
+    + `content="width=device-width,initial-scale=1">\n`
+    + `<title>${esc(p.title)}</title>\n`
+    + `<style>body{margin:0}${MARKETING_TEMPLATE_CSS}</style></head>\n`
+    + `<body>\n${body}\n<script>${SCRIPT}</script></body></html>\n`;
+  return { id, lang: p.lang, settings: p.settings, body, html };
+}

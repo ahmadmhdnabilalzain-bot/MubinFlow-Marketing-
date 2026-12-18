@@ -7,17 +7,33 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { idsFor } from './reference-index.mjs';
+import { verdictCounts } from './verdict-void.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
 const floor = JSON.parse(fs.readFileSync(path.join(root,
   'org/reference-floor.json'), 'utf8'));
 const list = (v) => (Array.isArray(v) ? v : []);
+const rubric = JSON.parse(fs.readFileSync(path.join(root,
+  'org/cd-rubric.json'), 'utf8'));
 
-/** The ids of the references a kind of piece is judged beside. */
-export const referencesOf = (kind) => floor.groups.flatMap((g) =>
-  g.references.filter((r) => (r.kinds ?? g.kinds).includes(kind))
-    .map((r) => r.id));
+/** Whether a verdict is short of the creative director's rubric (LEDGER
+ * 4oh): none from the day it was asked for, or one that fails. Same
+ * rule as the contract's `marketingCdGateProblems`. */
+export const rubricMissing = (v) => {
+  if (v.cd === undefined) {
+    return (rubric.kinds[v.kind] ?? []).length > 0
+      && (v.at ?? '') >= rubric.from;
+  }
+  return !v.cd.pass;
+};
+
+/** The ids of the references a kind of piece is judged beside. With a
+ * sector (LEDGER 4oq): that sector's references and the general ones;
+ * an unknown sector throws. With none, the whole list of the kind. */
+export const referencesOf = (kind, sector, raw) => idsFor(kind, sector,
+  raw);
 
 /** The kind of piece a document's artifact makes, or null. */
 export const kindOfArtifact = (artifact) => floor.artifacts[artifact]
@@ -97,8 +113,8 @@ export const pictureVersion = (file) => 'sha256:' + crypto
 
 /** Why a verdict does not cover the references that have pictures now. */
 export function coverageProblems(v, evidence, unreachable = floor
-  .unreachable) {
-  const all = referencesOf(v.kind);
+  .unreachable, sector = undefined) {
+  const all = referencesOf(v.kind, sector);
   const have = list(v.references).map((r) => r.id);
   const out = [];
   const seen = all.filter((id) => (evidence[id] ?? []).length > 0);
@@ -143,10 +159,12 @@ export function visualShownProblems(verdicts, want, evidence, at,
     .trim();
   const own = list(verdicts).filter((v) => v.kind === want.kind
     && v.subject === want.subject && v.outcome === 'pass'
+    && verdictCounts(v) && !rubricMissing(v)
     && (want.version === null || v.version === want.version));
   if (own.length === 0) return [`floor of the whole list: ${name} has `
     + `no passing verdict; it is not ${at}`];
-  const gaps = own.map((v) => coverageProblems(v, evidence, unreachable));
+  const gaps = own.map((v) => coverageProblems(v, evidence, unreachable,
+    want.sector));
   if (gaps.some((g) => g.length === 0)) return [];
   return [`floor of the whole list: the passing verdict of ${name} is `
     + `out of date (${gaps[0].join('; ')}); it is not ${at}`];

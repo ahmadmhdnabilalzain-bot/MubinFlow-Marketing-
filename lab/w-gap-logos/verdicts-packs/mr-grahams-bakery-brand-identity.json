@@ -1,0 +1,116 @@
+{
+ "row": "mr-grahams-bakery-brand-identity",
+ "logo": "crumb-hearth",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "crumb-hearth",
+   "row": "mr-grahams-bakery-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/mr-grahams-bakery-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3242918,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 5.4,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "clarity",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8.5
+    },
+    {
+     "criterion": "usability",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The serif wordmark is clean and the striped loaf mark is pleasant, but",
+     "the suite holds five unrelated symbols (loaf, wheat, arch, sunburst,",
+     "squares), so there is no single identity. The flat clip-art",
+     "applications and the monotone orange-brown palette make the pack feel",
+     "like a template, not a finished brand."
+    ],
+    "rival": [
+     "A coherent nostalgic system: the red, butter, cream and cocoa palette",
+     "is carried across a convincing board of storefront, interior,",
+     "uniforms, gift wrap, icons and bag-and-cup, with the moustached baker",
+     "mascot and a script tagline. The photoreal scenes read as AI-made, and",
+     "the retro-bakery territory is familiar. Beyond the colour strip and",
+     "moodboard, the pack shows little type or logo system."
+    ],
+    "verdict": [
+     "A is the stronger identity: its palette, mascot and applications hold",
+     "together as one convincing bakery world, while B lays out a scattered",
+     "set of interchangeable marks on generic flat mockups."
+    ]
+   },
+   "at": "2026-12-18T01:26:36.901Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -51,3 +51,20 @@ tools tests 2773 pass, check-lines, gen:check, check:a green.
 The capture sometimes returns three identical ours frames (motion read
 as 1 or 2) when the machine is busy; tools/lib is out of scope, so the
 pair was simply re-run.
+
+## Follow-up: S-curve ribbon and capture fix (rounds 12 to 17)
+- Narrow frames (aspect under 1.7: tiles, phones) now draw an S-curve
+  ribbon of pictures and flat type plates with a path line; wide frames
+  keep the fan. Rounds 12 and 13 first judged a stale page (demo pages
+  were not rebuilt; the threshold also missed the tile's aspect) and were
+  re-run; the figures below are on the live ribbon.
+- spiral-flux, ribbon: r13 lose 7 (orig 6 v 6, falls originality only),
+  r14 5.75, r15 7.25 (orig 6 v 7), r16 6.25, r17 6.75 (orig 6 v 8).
+  Five rounds, no win: gap refiled with the next change.
+- Capture: `untilMoving` in tools/lib/effects-shoot.mjs retries a frozen
+  capture (all frames byte-identical) up to 4 times, then fails loudly.
+  `tools/effects-shoot.test.mjs`: planted fault (guard removed) failed 2
+  of 3 tests, restored, 3 pass.
+- Test: tests/gallery.test.ts tile case; planted fault (ribbon off) failed
+  "expected 19 to be greater than 400", restored, pass.
+- Spend this follow-up: about USD 2.6 (13 verdicts).

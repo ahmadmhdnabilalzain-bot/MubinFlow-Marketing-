@@ -1,0 +1,7 @@
+{
+  "name": "marketing-library",
+  "version": "0.2.0",
+  "description": "Live effects, web notes, sound notes and DESIGN.md.",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills"
+}

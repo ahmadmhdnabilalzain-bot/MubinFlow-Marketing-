@@ -1,0 +1,58 @@
+{
+ "pair": "copy-prompt",
+ "rows": [
+  "claim-086"
+ ],
+ "date": "2026-12-18T01:33:49.869Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 3,
+   "oursLacks": [
+    "Explicit statement of how default setting values and the full list of controls appear in the prompt (only colours, format and element id shown)",
+    "Output is long, with the shader code truncated in the display, so it is hard to verify the full code is complete",
+    "No explicit note on how to use the export beyond a one-line placement instruction"
+   ],
+   "rivalLacks": [
+    "An actual example of a generated prompt with real content",
+    "The exact input parameters and how to call or trigger Copy Prompt",
+    "The generated prompt text with settings, framework choice and code",
+    "Which pieces support it beyond components and shaders, and how to reach the export formats",
+    "Steps for an agent to use the output once produced"
+   ],
+   "reason": "A gives a real, callable tool with inputs and a full generated prompt including setup values, house rules and working embed code, so an agent can use it directly. B only describes in prose what the feature does, with no example output, inputs or actionable steps.",
+   "costUsd": 0.1104502,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":9,\"scoreB\":3,\"missingInA\":[\"Explicit statement of how default setting values and the full list of controls appear in the prompt (only colours, format and element id shown)\",\"Output is long, with the shader code truncated in the display, so it is hard to verify the full code is complete\",\"No explicit note on how to use the export beyond a one-line placement instruction\"],\"missingInB\":[\"An actual example of a generated prompt with real content\",\"The exact input parameters and how to call or trigger Copy Prompt\",\"The generated prompt text with settings, framework choice and code\",\"Which pieces support it beyond components and shaders, and how to reach the export formats\",\"Steps for an agent to use the output once produced\"],\"reason\":\"A gives a real, callable tool with inputs and a full generated prompt including setup values, house rules and working embed code, so an agent can use it directly. B only describes in prose what the feature does, with no example output, inputs or actionable steps.\",\"scoreA_note\":\"A is concrete and executable; B is descriptive documentation only.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 9,
+   "rival": 5,
+   "oursLacks": [
+    "Description of the tool's input schema (which parameters are required vs optional, e.g. format, other effect settings)",
+    "Explanation of the 'bytes' field and how long prompts are truncated",
+    "Note that the displayed shader code is cut mid-output in this excerpt"
+   ],
+   "rivalLacks": [
+    "Exact output format or example of the generated prompt",
+    "How to use or invoke it beyond clicking the button (no controls or inputs described)",
+    "Which settings the controls panel exposes and how they are named/grouped",
+    "The full text of the house rules (the bullet is cut off)",
+    "Any limits, such as prompt size or what happens when no framework is picked"
+   ],
+   "reason": "B shows a working call and the real output: a pasteable prompt with the setup values and the full runnable code, inside a documented tool order. A only describes in prose what the button does and what the prompt carries, so an agent cannot see the controls, inputs or actual output.",
+   "costUsd": 0.201415,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":5,\"scoreB\":9,\"missingInA\":[\"Exact output format or example of the generated prompt\",\"How to use or invoke it beyond clicking the button (no controls or inputs described)\",\"Which settings the controls panel exposes and how they are named/grouped\",\"The full text of the house rules (the bullet is cut off)\",\"Any limits, such as prompt size or what happens when no framework is picked\"],\"missingInB\":[\"Description of the tool's input schema (which parameters are required vs optional, e.g. format, other effect settings)\",\"Explanation of the 'bytes' field and how long prompts are truncated\",\"Note that the displayed shader code is cut mid-output in this excerpt\"],\"reason\":\"B shows a working call and the real output: a pasteable prompt with the setup values and the full runnable code, inside a documented tool order. A only describes in prose what the button does and what the prompt carries, so an agent cannot see the controls, inputs or actual output.\",\"_note\":\"scoreA 5, scoreB 9\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.3118652
+}

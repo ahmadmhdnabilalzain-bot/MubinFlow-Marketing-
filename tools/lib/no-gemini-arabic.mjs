@@ -19,6 +19,8 @@ export const SOURCE_ALLOWED = [
   'packages/media-gen/src/stt-gemini.ts',
   'packages/media-gen/src/stt-run.ts',
   'tools/lib/gemini-role.mjs',
+  // LEDGER 4or: Gemini Flash describes videos, in English only
+  'tools/lib/motion-gemini.mjs',
 ];
 export const SOURCE_ALLOWED_DIRS = ['packages/ai-visibility/'];
 
@@ -155,6 +157,7 @@ export const GOOGLE_ROUTES = [
   'packages/media-gen/src/relay.ts', 'packages/media-gen/src/stt-run.ts',
   'packages/media-gen/src/stt-gemini.ts',
   'tools/lib/usage-meter.mjs', 'tools/lib/gemini-role.mjs',
+  'tools/lib/motion-gemini.mjs',
   'tools/lib/no-gemini-arabic.mjs',
   // the card pictures of the demo atlas: Nano Banana 3, a picture route
   'tools/card-art.mjs',
@@ -162,6 +165,8 @@ export const GOOGLE_ROUTES = [
   'tools/effects-imagery.mjs',
   // the sample pictures of the client app screens: also Nano Banana 3
   'tools/app-art.mjs',
+  // the page-template pictures: also Nano Banana 3, a picture route
+  'tools/template-art.mjs',
 ];
 const CALL = new RegExp([
   'geminiReview\\(', 'geminiTranscribe\\(', 'marketingGeminiCouncilMember\\(',

@@ -28,20 +28,6 @@
    ]
   },
   {
-   "path": "tools/floor-all.mjs",
-   "export": "main",
-   "needs": [
-    "pack",
-    "guidelines",
-    "evidence",
-    "pictures"
-   ],
-   "call": "ensureReferences",
-   "before": [
-    "claudeAsk"
-   ]
-  },
-  {
    "path": "tools/floor-social.mjs",
    "export": "main",
    "needs": [
@@ -56,7 +42,32 @@
    ]
   },
   {
+   "path": "tools/floor-all.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "guidelines",
+    "evidence",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
    "path": "tools/effects-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/cursors-beat.mjs",
    "export": "main",
    "needs": [
     "pack"
@@ -273,6 +284,117 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/mockup-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/templates-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/props-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/scenes-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/logo-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/pack-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/interface-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack",
+    "pictures"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/cd-judge.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/shaders-beat.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "claudeAsk"
+   ]
+  },
+  {
+   "path": "tools/template-art.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "nb3Body"
+   ]
   }
  ],
  "exempt": [
@@ -280,6 +402,11 @@
    "path": "packages/marketing/src/marketing/services/queue-judge.ts",
    "export": "marketingJudge",
    "why": "judges release actions against engine rules; no piece, no picture"
+  },
+  {
+   "path": "tools/motion-notes.mjs",
+   "export": "main",
+   "why": "describes video for judges; judges nothing, makes no piece (4or)"
   }
  ]
 }

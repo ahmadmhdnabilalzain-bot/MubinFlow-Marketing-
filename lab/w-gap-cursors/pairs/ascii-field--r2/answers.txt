@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.18520520000000001
+```json
+{"A": {"colour": 6, "layout": 5, "imagery": 6, "motion": 6, "originality": 5, "reason": "The ASCII glyph-density render has real tonal range: dim punctuation at the rim, dense letters and @ toward the core, and a restrained orange hot spot that gives the form depth. Across the stills the shape morphs from a split blob into a tightening sphere, but it sits off-centre with a lot of dead space, and the ASCII-shader idea is familiar."},
+ "B": {"colour": 5, "layout": 4, "imagery": 4, "motion": 5, "originality": 4, "reason": "The teal-on-charcoal monochrome is clean but flat. The sparse glyph ribbon reads as a thin line with little volume or shading range, so the form looks patchy and broken at the edges. The ribbon does flex and fade across the stills, but the empty frame and the generic terminal look make it weaker."},
+ "verdict": "A is better: its denser character ramp and accent highlight give a genuinely three-dimensional form with a more purposeful morph, while B is a thinner, flatter take on the same ASCII idea."}
+```

@@ -10,13 +10,14 @@
 import {
   MARKETING_EXTRA_ASPECTS, MARKETING_FLOOR_CRITERIA,
   MARKETING_FLOOR_PICTURE_POINTS, MarketingVisualVerdict,
-  marketingAspectFalls, marketingAspectsOf, marketingFloorCompare,
-  marketingVisualState,
-  type MarketingFloorPieceKind, type MarketingFloorScores,
-  type MarketingVisualEvidence,
+  marketingAspectFalls, marketingAspectsOf, marketingCdGateProblems,
+  marketingFloorCompare, marketingVisualState,
+  type MarketingCdVerdict, type MarketingFloorPieceKind,
+  type MarketingFloorScores, type MarketingVisualEvidence,
 } from "@payroll/contract";
 import type { MarketingFloorFile } from "./floor-judge";
 import { marketingEnsureReferences } from "./references";
+import { marketingStandardsFor } from "./standards";
 import {
   marketingLiveJudge, type MarketingLiveInput, type MarketingLiveResult,
 } from "./floor-live-judge";
@@ -40,6 +41,9 @@ export type MarketingVisualJudgeInput = {
   /** What motion, interaction, speed and the phone are judged from
    * (floor-live-judge.ts); without it each of them is a gap. */
   live?: MarketingLiveInput;
+  /** The creative director's rubric of this piece (LEDGER 4oh), judged
+   * by the tool beforehand; a pass of a kind it covers needs it. */
+  cd?: MarketingCdVerdict;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -83,7 +87,7 @@ const scoresOf = (r: Row): MarketingFloorScores => Object.fromEntries(
 
 /** The task: the candidates, blind, and the form of the answer. */
 export function marketingVisualTask(kind: string, n: number,
-  names: string[]): string {
+  names: string[], standards = ""): string {
   const more = extrasOf(kind);
   const form = [...POINTS.map((c) => `"${c}": n${c === "navigation"
     ? " or null" : ""}`), ...more.map((c) => `"${c}": n or null`)]
@@ -107,7 +111,7 @@ export function marketingVisualTask(kind: string, n: number,
     + '"originality" (0 to 10) is how far it goes beyond what is common '
     + "in its field; a copy of another scores low. Reply with one JSON "
     + `object only: {"A": {${form}, "originality": n}, ...} for every `
-    + "letter."].join("\n");
+    + "letter.", ...(standards === "" ? [] : [standards])].join("\n");
 }
 
 type Call = { text: string; costUsd: number };
@@ -164,7 +168,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
       bytes: f.bytes })));
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
-        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`));
+        `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
+    marketingStandardsFor(i.kind, undefined, true));
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model;
     order.forEach((e, k) => {
@@ -180,8 +185,8 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   const live = await marketingLiveJudge(d, i.kind, ids, i.evidence,
     i.live ?? {});
   return finish(d, i, { ids, refs, ours, oursOr, extras,
-    cost: cost + live.costUsd, model: model || live.model, live,
-    notSeen: st.notSeen });
+    cost: cost + live.costUsd + (i.cd?.costUsd ?? 0),
+    model: model || live.model, live, notSeen: st.notSeen });
 }
 
 function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
@@ -200,14 +205,17 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
       (x) => [x.id, found.find((f) => f.id === x.id)!.extra[a]
         ?? null])) }]));
   const aspectFalls = marketingAspectFalls(aspects);
+  const at = d.now();
   const pass = c.falls.length === 0 && aspectFalls.length === 0
     && r.notSeen.length === 0 && references.length > 0
-    && r.live.gaps.length === 0;
+    && r.live.gaps.length === 0
+    && marketingCdGateProblems({ kind: i.kind, at, cd: i.cd }).length === 0;
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
     aspects, aspectFalls, liveAbsent: r.live.absent,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
+    ...(i.cd ? { cd: i.cd } : {}),
     notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),
-    outcome: pass ? "pass" : "fail", at: d.now() });
+    outcome: pass ? "pass" : "fail", at });
 }

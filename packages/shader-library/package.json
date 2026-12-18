@@ -10,7 +10,11 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
     "live": "tsx live/run.ts",
-    "catalogue": "tsx live/catalogue.ts"
+    "catalogue": "tsx live/catalogue.ts",
+    "looks": "tsx live/gen-looks.ts",
+    "looks:check": "tsx live/gen-looks.ts --check",
+    "editor": "tsx live/build-editor.ts",
+    "video": "tsx live/looks-video.ts"
   },
   "dependencies": {
     "@payroll/marketing-site-shaders": "workspace:*"

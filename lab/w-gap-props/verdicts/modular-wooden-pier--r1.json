@@ -1,0 +1,86 @@
+{
+ "prop": "modular-wooden-pier",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1976582,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Flat, uniform brown with no wood grain or wear, and the legs look like",
+   "plain cylinders. The long deck reads as a pier, but it is small in the",
+   "frame and the posts never reach a shared ground line, so the model",
+   "looks like a basic blockout."
+  ],
+  "rival": [
+   "The weathered wood, rope and metal fittings read as real, worn timber.",
+   "But the pieces sit spread out and broken up, with loose posts, a",
+   "floating plank and a cut-off ramp, and an interface card covers the",
+   "right edge, so the frame reads as a scattered kit, not a finished",
+   "pier."
+  ],
+  "verdict": [
+   "A is better: its materials and surface detail look like real weathered",
+   "wood, while B is a flat-shaded blockout, though A loses points for a",
+   "broken-up composition and the interface card over the frame."
+  ]
+ },
+ "at": "2026-12-18T01:29:54.870Z"
+}

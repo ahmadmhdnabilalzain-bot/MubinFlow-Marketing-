@@ -13,6 +13,42 @@ describe("tools", () => {
     expect(s.total).toBe(cat.items.length);
     expect(s.exportFormats).toContain("html");
     expect(s.billing).toMatch(/no paid/);
+    expect(s.quota).toMatchObject({ limited: false, exportsLeft: null,
+      downloadsLeft: null });
+  });
+  it("status lists the words search understands", () => {
+    const v = marketingStatus(cat).vocabulary;
+    expect(v.moods).toContain("calm");
+    expect(v.stacks).toContain("html");
+    expect(v.weights).toEqual(["light", "standard", "rich"]);
+    expect(v.moods).toEqual([...v.moods].sort());
+  });
+  it("browse and search say where the next page starts", () => {
+    const b = marketingBrowse(cat, { kind: "effect", limit: 5 });
+    if (!("nextOffset" in b)) throw new Error("no nextOffset");
+    expect(b.nextOffset).toBe(5);
+    if (!("total" in b)) throw new Error("no total");
+    const last = marketingBrowse(cat, { kind: "effect", offset: b.total
+      - 2, limit: 5 });
+    if (!("nextOffset" in last)) throw new Error("no nextOffset");
+    expect(last.nextOffset).toBeNull();
+    const s1 = marketingSearch(cat, { text: "gradient", limit: 2 });
+    expect(s1.nextOffset).toBe(2);
+    const s2 = marketingSearch(cat, { text: "gradient", offset:
+      s1.total - 1, limit: 2 });
+    expect(s2.nextOffset).toBeNull();
+  });
+  it("inspect lists an effect's controls and their ranges", () => {
+    const r = marketingInspect(cat, "effect/gallery");
+    if (!r.ok) throw new Error(r.error.message);
+    const by = Object.fromEntries((r.controls as { name: string;
+      min?: number; max?: number }[]).map((c) => [c.name, c]));
+    expect(by.colours).toMatchObject({ min: 2, max: 6 });
+    expect(by.atlas).toBeDefined();
+    const plain = marketingInspect(cat, "effect/orb");
+    if (!plain.ok) throw new Error(plain.error.message);
+    expect((plain.controls as { name: string }[]).map((c) => c.name))
+      .not.toContain("atlas");
   });
   it("browse lists the kinds, then a page of one kind", () => {
     const g = marketingBrowse(cat, {});

@@ -7173,3 +7173,234 @@ The owner's words are in
   through the flow from the business's own brief and carry the
   business they were made for; a template takes only pictures made
   for its business.
+- **4oh** (2026-12-18) Owner proposed a creative-director rubric
+  (hook and big idea, narrative arc, brand distinctiveness and art
+  direction, copy punch and voice, proof and risk reversal, editorial
+  restraint; deductions for a template look, buzzword headlines,
+  clutter and passive calls to action; a critique per category, the
+  score math and three creative-director notes), then: "do what you
+  think is best. eventually i need the judgement to cover all
+  aspects. otherwise he is not acting like a creative director".
+  Rule: the judge covers every aspect a creative director would,
+  copy and story as well as the look. Each verdict gives a critique
+  per aspect, its score math and three creative-director notes. A
+  piece passes only when it beats the references (4nt) and clears
+  the rubric. Countable faults (buzzwords, headline length, passive
+  calls to action, focal points) are counted by code, in English and
+  Arabic. Proof is never invented: no real result means the proof
+  aspect is not applicable. Aspects that a piece cannot have (copy in
+  a background effect) are not applicable for it, never scored
+  zero. Past passes are judged again with the rubric.
+- **4oi** (2026-12-18) Owner: "when the judge is scoring something,
+  is he informing the agent who generated what was the mistake? are
+  you sure they are in a loop communication and wiring?" and "the
+  standards that the judge is following need to be applied to the
+  agent generating and who ever is involved cause that would reduce
+  the amount of errors". Found: the judges write verdicts with
+  reasons, and the live flow only blocks on them; no code hands the
+  reasons back to the maker. Rule: in the live flow, a piece the
+  judge sends back goes back to the agent that made it, with the
+  judge's reasons, per-aspect shortfalls and creative-director notes
+  in its next input, and is judged again, up to the round limit, then
+  held for the operator. Every maker, reviewer and anyone else on the
+  piece works from the same standards the judge uses (aspects,
+  rubric, deductions, picture fit, the references) from the start.
+- **4oj** (2026-12-18) Owner: "i think we need to hold on judging
+  for a while". All paid judge calls (floor, scroll-set, pair,
+  effects, logo, picture-fit) are held until the owner lifts the
+  hold. Building and fixture tests go on; work that needs a judged
+  round stops at "ready to judge". A standing instruction until
+  lifted.
+- **4ok** (2026-12-18) Owner: "i dont want judging anymore until i
+  am confident the wiring is done correctly and the other agents are
+  briefed based on the judge parameters and benchmark". Rule: the
+  judging hold (4oj) is enforced in code and lifts only on the
+  owner's word, after (a) the judge-to-maker loop is wired in the
+  live flow (4oi) and (b) every maker, reviewer and worker brief is
+  built from the judge's parameters and benchmark (aspects, rubric,
+  deductions, picture fit, the references). The lead shows the owner
+  the wiring and the briefing before asking.
+- **4ol** (2026-12-18) Owner: "knowledge is shared, the only
+  difference is that the judge is on opus which makes him a bit
+  sharper in notes and reviews". Rule: the judge and the agents who
+  make and review a piece draw on the same knowledge (the same packs,
+  standards, references and benchmark); the judge differs only in
+  running on the Opus seat. No judge has knowledge a maker lacks.
+- **4om** (2026-12-18) Owner: "once all currents builds are passed,
+  green and merged update me again. no more judging till i say so"
+  and "current builds wont hold their job for judging. instead the
+  skip that part". Current units skip their judging steps, finish
+  the build with its tests and an unjudged live run, and report done;
+  rows that needed a verdict stay gaps marked "not judged (4oj)". The
+  lead merges every unit once green and then reports to the owner.
+- **4on** (2026-12-18) Owner: knowledge for one service (social media,
+  say) "doesnt need to be triggered if a client is doing a website".
+  Rule: an agent opens only the packs of the job's services plus the
+  shared ones; no fallback to all packs. Unit w-pack-scope.
+- **4oo** (2026-12-18) Owner: "whatever you told you will fix now do it
+  then prove it". Fact: the fixes reported on 18 Dec (shared judge and
+  maker knowledge, the judge loop, service-scoped packs, the rival
+  picture check) each end in a test and a live run shown to the owner.
+- **4op** (2026-12-18) Owner: "all previous judging scores are invalid".
+  Rule: no verdict dated before the cut counts anywhere (rows, gates,
+  wins, floor passes); old scores stay as history only. Unit
+  w-void-verdicts.
+- **4oq** (2026-12-18) Owner: "fix the business sector label. it will
+  save tokens". Rule: every reference carries its sector, and agents
+  and judges look references up by kind, sector and aspect instead of
+  reading them all. Unit w-ref-sector.
+- **4or** (2026-12-18) Owner: Gemini Flash "should watch all the
+  videos and mention a detailed description of them so that opus can
+  read them", once for the reference library when it is complete, and
+  for every client video a project involves; "frames for me dont make
+  sense". Rule: motion is judged by Opus from Gemini Flash's written
+  description plus figures measured by code (frame rate, duration,
+  dropped frames); Gemini judges nothing. A narrow exception to 4na.
+  Unit w-motion-notes.
+- **4os** (2026-12-18) Owner: "you need to set a minimum length". Rule:
+  a description has at least 300 words, plus 150 for every 10 seconds
+  after the first 20; its timeline leaves no gap over 2 seconds; every
+  fixed section is filled. One that falls short is redone, not used.
+- **4ot** (2026-12-18) Owner: the 4or and 4os rule "applies to anything
+  we have in videos no matter what service it is". Fact: every video in
+  every service (social, ads, UGC, film, website and app recordings,
+  effects, shaders, cursors, motion), ours and references alike.
+- **4ou** (2026-12-18) Owner: the description is "literally a full
+  breakdown of the video ... length with caption, hooks, transition
+  details, effects, sfx, vfx, literally everything". Rule: every note
+  carries the full section list (unit w-motion-notes); "none" only
+  where code confirms it; Arabic words are read by Claude, not Gemini.
+- **4ov** (2026-12-18) Owner, on the second test video (a product
+  launch film, kept in the private repo as
+  lab/owner-tests/videos/gpt-astra-intro.mp4): "gpt astra video is a
+  very good reference for the quality". Rule: it joins the reference
+  floor for every video kind (story, ad, video-deliverable), with its
+  motion note (4or) as its evidence, so every video we make is judged
+  beside it. Unit w-motion-notes.
+- **4ow** (2026-12-18) Owner, on a third film (a 28 s product film,
+  kept in the private repo as
+  lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also
+  good for test with google and as a reference". Fact: it joins the
+  Gemini test set (4or) and the video reference floor under 4ov, with
+  the same note-as-evidence check; 4ov's test covers both films.
+- **4ox** (2026-12-18) Owner: "since google is used for videos study,
+  make sure sonnet or opus are not wasting tokens by splitting into
+  frames". Rule: no Claude call receives frames cut from a video;
+  Claude reads the Gemini note and the code-measured figures only.
+  One narrow exception, from 4na: a cropped still of each on-screen
+  Arabic caption, so Claude, not Gemini, reads the Arabic words.
+  Every frame path (claude-ask filmFrames, floor-run, viewer-av,
+  ig-study, beat-gate) is removed or routed to notes, and a test
+  fails if any Claude input carries video frames. Unit w-motion-notes.
+- **4oy** (2026-12-18) Owner, on what the Gemini note hands to Opus
+  or Sonnet: first six parts (format and style anchor, colour and
+  lighting, time-coded choreography, camera and lens, typography and
+  assets, synced sound), then "actually this way better even", a
+  seven-part sheet that replaces them: (1) visual anchors: opening
+  frame, end frame, style and texture; (2) canvas and delivery: aspect
+  ratio, safe zones (critical action in the centre 70%), duration and
+  tempo; (3) locked art direction: background, surface and one accent
+  colour as hex, material and lighting physics, environment; (4)
+  second-by-second choreography: hook 0-2 s, core action, settle and
+  lock-up in the last 2 s, with motion physics verbs; (5) virtual
+  camera: rig and move kept apart from object motion, lens and depth;
+  (6) typography: exact on-screen words in quotes, entry and exit,
+  words baked in versus overlay space left; (7) audio: impact cues
+  with timestamps, music bed tempo (BPM) and instruments. Rule: every
+  motion note is written as this sheet, on top of the 4ou sections;
+  figures (aspect, duration, cuts, loudness) stay measured by code;
+  Arabic words stay with Claude (4na). The same sheet is the brief
+  our video makers hand to a video model, so judge and makers share
+  it (4ol). Unit w-motion-notes (notes); maker brief: w-video-brief.
+- **4oz** (2026-12-18) Owner: the 4oy sheet is "for motion graphics.
+  and these could also be used for other types", giving a universal
+  pre-production sheet for live-action, UGC and cinematic video:
+  archetype; continuity anchors (start frame, talent, product,
+  location); subject, wardrobe and performance; cinematography (lens,
+  move, lighting, grade); time-coded action and dialogue (about 2.5
+  words a second at most); audio (voice, foley, room); realism
+  guardrails; a pre-flight checklist. Rule: a note names the archetype
+  and writes the matching sheet (both for a mixed film, by time
+  range); makers brief video models with the same sheet. Text in
+  docs/standards/video-sheets.md. Units w-motion-notes and
+  w-video-brief.
+- **4pa** (2026-12-18) Owner: "the only models for videos that we
+  will use from now on are: the new muse from meta, the new happy wan
+  from ali baba. these are the best in terms of cost to value." Rule:
+  video is made only by Muse Video 2.0 and Happy Wan (not Prime),
+  enforced by an allow-list in code with no fallback; footage costing
+  moves from Seedance (4hi) to the dearer of the two. Unit
+  w-video-models (docs/briefs/w-video-models.md).
+- **4pb** (2026-12-18) Owner, on 4oz and 4pa: the live-action sheet
+  and the two video models are "for ugc / cinematic / live action
+  videos / multi shot narratives"; "for vector ui motion design tools,
+  and customised work with walk throughs and such stuff i believe the
+  code have enough tools yea?" Fact: Muse Video 2.0 and Happy Wan make
+  live-action, UGC, cinematic and multi-shot work; vector and UI
+  motion, walkthroughs and custom motion are made by our code tools
+  (motion-html, mockup-studio, scene-kit, cursor-library, site
+  shaders), briefed with sheet A. Lead's check: motion-html has five
+  templates (logo reveal, kinetic type, lower third, captions, end
+  card) and no UI walkthrough or screen-flow template; that gap goes
+  to unit w-ui-motion.
+- **4pc** (2026-12-18) Owner: "and for images just nano banana 3.
+  anything else in the code remove it". Rule: pictures are made only
+  by Nano Banana 3; every other picture model, and every video model
+  but the two of 4pa, is removed from the code (adapters, routing
+  rows, prices, prompt dialects), not just blocked, and a test fails
+  if a model off the two lists is named in a generation path.
+  Non-generating tools (vector tracing, upscale-free crops, ffmpeg,
+  Blender) stay. Unit w-video-models, widened to w-gen-models.
+- **4pd** (2026-12-18) Owner: each generation model is reached
+  through the API that gives the most control and functions over
+  it. Per model the richest provider is chosen by reading the real
+  input schemas (fal.ai, Higgsfield, the maker's own API), every
+  function it offers is wired as a typed operation (edit, extend,
+  references, frames, layers, segment, SVG, upsample), and the
+  choice is recorded in `org/gen-models.json`. Unit w-gen-models.
+- **4pe** (2026-12-18) Owner: no test clip is generated now; paid
+  generation waits for a real job ("why generate a useless clip").
+  The wiring is proved by schema validation and quotes only.
+- **4pf** (2026-12-18) Owner: the reference library is not described
+  in bulk. Gemini describes reference videos on demand, only when a
+  client order arrives and only for the references of that order's
+  exact sector, once each (notes are kept by sha256). A run over the
+  whole references clone is refused by the tool. Unit w-motion-notes.
+- **4pg** (2026-12-18) Owner: there is no "general" sector. Every
+  reference carries one or more of the 22 named sectors, and the
+  36 references labelled general are relabelled by what each site
+  is. A check fails on a "general" or missing sector label, and no
+  judge or maker reads a "General" reference group. Unit
+  w-ref-sector.
+- **4ph** (2026-12-18) Owner: the agent who takes a client's order
+  asks for the business sector at the start of the conversation,
+  before anything else is gathered. The order carries that sector
+  (one of the 22) as a required field; no order moves on without
+  it, and every later step reads it from the order rather than
+  guessing it from the brief. Unit w-ref-sector.
+- **4pi** (2026-12-18) Owner, amends 4ph: the intake agent never
+  shows the client a list of the sectors we cover. It asks an open
+  question and records the client's own words. If they match one of
+  our sectors, the order takes that sector; if not, we improvise: a
+  new sector is added to the list for that order (its guidelines
+  and references are gathered then), and the order is never refused
+  for being outside our list. The sector list is open, not fixed
+  at 22.
+- **4pj** (2026-12-18) Owner: the order conversation of each service
+  asks set questions in stages. Website: business and conversion
+  goal; brand vibe and taste (two or three sites they love become
+  the order's client benchmarks); scope and tools to connect;
+  technical and launch logistics; local details (trade licence, TRN,
+  sector permit numbers shown as given, never a compliance claim).
+  Guardrails: three style directions when they name no sites; an
+  assets-missing flag that leads to placeholder copy and Nano Banana
+  3 pictures; and a deliverable list the client must answer
+  "Confirmed" before building starts. Every other service follows
+  the same pattern. Unit w-intake-stages.
+- **4pk** (2026-12-18) Owner: Google's video reports are references
+  for how our agents think about motion, never templates. A maker
+  never copies a reference's timeline, captions or wording into a
+  client's piece; each client is treated on its own. A check refuses
+  a video spec, script or prompt that repeats a reference note's
+  wording beyond a small overlap. Units w-motion-notes (the check),
+  w-ui-motion and w-gen-models (wired where specs are accepted).

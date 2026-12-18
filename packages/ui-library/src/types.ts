@@ -7,5 +7,8 @@ export type MarketingFeature = {
 };
 export type IconName = "arrow" | "check" | "plus" | "minus" | "close"
   | "menu" | "star" | "play" | "chevron" | "chat" | "pin" | "clock"
-  | "spark" | "shield" | "chart" | "pen" | "phone";
+  | "spark" | "shield" | "chart" | "pen" | "phone" | "mail" | "user"
+  | "globe" | "bolt" | "lock" | "calendar" | "building" | "search"
+  | "heart" | "tag" | "link" | "download" | "bell" | "home" | "info"
+  | "camera";
 export type HeadingLevel = 1 | 2 | 3 | 4;

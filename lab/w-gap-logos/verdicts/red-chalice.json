@@ -1,0 +1,334 @@
+{
+ "row": "red-chalice",
+ "logo": "chalice",
+ "rounds": [
+  {
+   "logo": "chalice",
+   "row": "red-chalice",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chalice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1944478,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The serif wordmark has good weight and colour against the mark, and",
+     "the crimson, pink and plum palette works together well. Mixing a wine",
+     "glass with pen-tool handles is a clever idea, but the thin handle line",
+     "won't hold up small and the two ideas slightly confuse each other."
+    ],
+    "rival": [
+     "The red three-blade mark has clean, sharp edges, but it looks like a",
+     "stock automotive or sports badge. The wide geometric caps are tightly",
+     "stacked and feel generic, and the thin central stem will fade at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is better: it has a more considered serif lockup, a more harmonious",
+     "palette and a mark with an actual idea, while A is clean but generic",
+     "and could belong to any brand."
+    ]
+   },
+   "at": "2026-12-18T01:11:09.123Z"
+  },
+  {
+   "logo": "chalice",
+   "row": "red-chalice",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chalice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1867844,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A refined high-contrast serif with even spacing and a deep plum that",
+     "ties to the crimson gradient mark. The leaves-as-glass mark with a",
+     "vector-handle arc is a clever pun on naming, though the thin arc and",
+     "handles will vanish at small sizes."
+    ],
+    "rival": [
+     "The wide geometric sans uses cut-off strokes that look broken and",
+     "stack awkwardly into two lines, and the mark is tall next to a cramped",
+     "name. The swept red Y-shape is crisp but a generic automotive or",
+     "sports trope, and its very thin stem tapers away when small."
+    ],
+    "verdict": [
+     "A is better: its type, colour and mark work as one considered system",
+     "with a witty idea, while B's broken lettering and stock swoosh-style",
+     "mark feel generic and less resolved."
+    ]
+   },
+   "at": "2026-12-18T01:15:38.074Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chalice",
+   "row": "red-chalice",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chalice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19301239999999997,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The tulip, which doubles as a goblet, is topped by a Bézier handle, a",
+     "witty nod to design tools. The well-spaced high-contrast serif matches",
+     "its elegance, and the rose-to-crimson gradient with a near-black",
+     "wordmark is cohesive. The fine handle line and the gradient may soften",
+     "at very small sizes."
+    ],
+    "rival": [
+     "The red split-chevron mark is cleanly drawn and holds up well small.",
+     "The wide geometric wordmark stacked over two lines looks heavy and",
+     "doesn't relate to the mark's curves, and the long thin stem leaves a",
+     "weak gap between mark and name. The dark red and black palette is",
+     "competent but generic."
+    ],
+    "verdict": [
+     "B is the better logo: its mark carries an idea, and its type, colour",
+     "and proportion work as one system, while A is a tidy but generic",
+     "chevron set over a mismatched, clumsily stacked wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:34:23.411Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chalice",
+   "row": "red-chalice",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chalice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1941758,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The high-contrast serif in a near-black burgundy sits well under a",
+     "well-proportioned mark, the crimson tones sit together well, and the",
+     "spacing is generous. The tulip-glass with bezier handles is a clever",
+     "idea, but the gradient and the hairline handles and nodes will break",
+     "down at small sizes."
+    ],
+    "rival": [
+     "The wide geometric caps with cut-away strokes look deliberate, but the",
+     "heavy black two-line name outweighs the slimmer red mark, and the",
+     "broken letters make it harder to read. The three-blade red emblem is",
+     "cleanly drawn but familiar. Dark red with black is a safe, stock",
+     "pairing."
+    ],
+    "verdict": [
+     "B is the stronger logo because its type, colour and mark work as one",
+     "coherent system with a wittier idea, while A's heavy, fragmented",
+     "wordmark fights a generic emblem."
+    ]
+   },
+   "at": "2026-12-18T01:38:47.177Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "chalice",
+   "row": "red-chalice",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/red-chalice"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1925324,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 4,
+    "colour": 5,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 7,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A confident high-contrast serif in deep plum sits well with the mark.",
+     "The crimson tulip-glass that becomes a vector path with anchor points",
+     "is a clever double read, although the thin pink arc and its nodes will",
+     "break up at small sizes."
+    ],
+    "rival": [
+     "The wide geometric wordmark has broken, uneven letterforms, and the",
+     "stacked LOGO/IPSUM lines feel cramped. The mark's point nearly touches",
+     "the name, and the dark red tri-blade Y is crisp but a generic,",
+     "familiar shape."
+    ],
+    "verdict": [
+     "A is better: its mark carries a real idea, it pairs its type and",
+     "colour with care, and its lockup has room to breathe, while B is",
+     "cramped, uneven in its lettering and generic."
+    ]
+   },
+   "at": "2026-12-18T01:41:06.452Z"
+  }
+ ],
+ "latest": "win"
+}

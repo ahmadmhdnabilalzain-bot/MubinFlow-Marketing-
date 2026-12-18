@@ -1,0 +1,85 @@
+{
+ "prop": "ottoman-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1807494,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Reads as an ottoman with a clear silhouette and legs, but the material",
+   "is a noisy, blurry procedural texture with no stitching or seams. The",
+   "legs are flat yellow with streaky bands, and the result looks like an",
+   "early-stage CG test."
+  ],
+  "rival": [
+   "Believable dark leather with glossy highlights, grain and visible",
+   "stitching on piped seams, and soft lighting. The frame crops the base,",
+   "though, and a UI overlay intrudes at the right edge, which weakens the",
+   "composition."
+  ],
+  "verdict": [
+   "A is clearly better: its leather, stitching and soft forms are",
+   "convincingly real, while B's smeared texture and crude legs look",
+   "unfinished, even though A's framing is cropped and cluttered."
+  ]
+ },
+ "at": "2026-12-18T01:32:42.773Z"
+}

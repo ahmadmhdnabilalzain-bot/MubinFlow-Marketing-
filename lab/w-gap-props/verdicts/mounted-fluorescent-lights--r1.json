@@ -1,0 +1,76 @@
+{
+ "prop": "mounted-fluorescent-lights",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1977142,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 5
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Reads as a fixture: a long batten with a white diffuser tube and black",
+   "end caps, but the grey body uses a blotchy, stretched metal texture",
+   "with no believable sheen, and the object sits small and off-centre in",
+   "an empty frame. Flat shading and the low-resolution texture keep it",
+   "looking like a game asset."
+  ],
+  "rival": [
+   "Clean, soft shading and grounded shadows give a smoother render, but",
+   "seven grey extrusions with differing profiles read as rails or profile",
+   "samples, not mounted fluorescent lights; there are no tubes, diffusers",
+   "or fittings. A website pop-up covers part of the frame."
+  ],
+  "verdict": [
+   "A is better: it is the only one that reads as a mounted fluorescent",
+   "light, while B renders more cleanly but fails to show the object at",
+   "all."
+  ]
+ },
+ "at": "2026-12-18T01:30:40.741Z"
+}

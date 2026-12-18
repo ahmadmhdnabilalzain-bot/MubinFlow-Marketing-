@@ -1,0 +1,88 @@
+{
+ "prop": "scenes-index",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.21604679999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 6,
+ "oursOverall": 4.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A plain off-white page with a four-column grid of uneven three.js",
+   "thumbnails: some look polished (Salt mirror, Ripple garden), others",
+   "look like rough tests (Lunar basin, Prism vault). It has only a title",
+   "and a caption, with no search, filters, categories or download",
+   "controls, and one label, 'Public transport manager', doesn't fit the",
+   "set."
+  ],
+  "rival": [
+   "Calm neutrals let rich, consistent thumbnails stand out (Chrome Coin",
+   "Loop, Abyssal Signal, Cloud Gate). Search, tabs, category chips, a",
+   "sort menu, favourite hearts and 'New' badges make browsing easy. The",
+   "layout is a familiar marketplace pattern, though, and the promo bar",
+   "plus the upsell panel compete with the content."
+  ],
+  "verdict": [
+   "B is clearly better: its pictures are more polished and consistent,",
+   "and it gives visitors real ways to search, filter and save scenes,",
+   "while A is an unfiltered grid of uneven test renders."
+  ]
+ },
+ "at": "2026-12-18T01:27:10.955Z"
+}

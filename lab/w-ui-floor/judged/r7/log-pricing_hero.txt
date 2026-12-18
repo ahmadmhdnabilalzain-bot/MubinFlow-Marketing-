@@ -1,0 +1,2 @@
+pricing         type 7/8  colour 7/7  layout 6/8  imagery 5/8  clarity 6/9  nav 3.5/8  icons 6/8  texture 6/7  orig 4/7  USD 3.66
+hero            type 7/8  colour 6/7  layout 7/8  imagery 4/8  clarity 7/9  nav 6.5/9  icons 4/7  texture 6/7  orig 5/7  USD 3.64

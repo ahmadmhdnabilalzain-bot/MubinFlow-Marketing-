@@ -1,6 +1,7 @@
 // Original procedural PBR textures, written as PNG bytes. No picture
 // from anywhere else is read: every value comes from a seeded noise.
 import zlib from 'node:zlib';
+import { MORE_KINDS } from './textures-more.mjs';
 
 const crcTable = (b) => {
   const t = Buffer.alloc(4);
@@ -62,9 +63,40 @@ const KINDS = {
   speckle: (x, y) => (noise(x, y, 5, 3) > 0.72 ? 1 : 0.25),
 };
 
-export const MARKETING_TEXTURE_KINDS = Object.keys(KINDS);
+export const MARKETING_TEXTURE_KINDS = [
+  ...Object.keys(KINDS),
+  ...Object.keys(MORE_KINDS),
+];
+
+/** Maps of a MORE_KINDS entry: colour, metal-rough and normal. */
+function makeMore(kind, size) {
+  const fn = MORE_KINDS[kind];
+  const at = (x, y) => fn((x + size) % size, (y + size) % size, size);
+  const col = Buffer.alloc(size * size * 3);
+  const mr = Buffer.alloc(size * size * 3);
+  const nm = Buffer.alloc(size * size * 3);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const i = (y * size + x) * 3;
+      const t = at(x, y);
+      col.set(t.c.map((v) => Math.round(Math.min(1, v) * 255)), i);
+      mr.set([255, Math.round(t.r * 255), Math.round(t.m * 255)], i);
+      const dx = (at(x + 1, y).h - at(x - 1, y).h) * 3;
+      const dy = (at(x, y + 1).h - at(x, y - 1).h) * 3;
+      const len = Math.hypot(dx, dy, 1);
+      const px = (c) => Math.round(((c / len) * 0.5 + 0.5) * 255);
+      nm.set([px(-dx), px(-dy), px(1)], i);
+    }
+  }
+  return {
+    colour: encodePng(col, size),
+    mr: encodePng(mr, size),
+    normal: encodePng(nm, size),
+  };
+}
 
 export function makeTextures(kind, size = 128) {
+  if (MORE_KINDS[kind]) return makeMore(kind, size);
   const fn = KINDS[kind];
   if (!fn) throw new Error(`unknown texture kind: ${kind}`);
   const h = (x, y) => fn((x + size) % size, (y + size) % size);

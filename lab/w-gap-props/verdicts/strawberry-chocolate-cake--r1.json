@@ -1,0 +1,86 @@
+{
+ "prop": "strawberry-chocolate-cake",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2019548,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "This reads as a basic primitive cake. It is a smooth extruded cylinder",
+   "with plain CG chocolate shading, a flat pink band, and glossy",
+   "hemispheres that look more like cherries than strawberries. It is",
+   "fully in frame and centred, but it has almost no surface detail and",
+   "the proportions are generic."
+  ],
+  "rival": [
+   "This looks like a scanned model. The frosting texture, crumbled",
+   "cookie, sliced strawberries with seeds and mint leaves all look",
+   "convincing. The bottom of the cake is cut off by the frame and a UI",
+   "card covers the right edge, so the form and composition are",
+   "compromised."
+  ],
+  "verdict": [
+   "B is clearly the better model because its materials and surface detail",
+   "are far more realistic, but the shot is cropped and partly covered,",
+   "while A is complete in frame but primitive."
+  ]
+ },
+ "at": "2026-12-18T01:38:39.619Z"
+}

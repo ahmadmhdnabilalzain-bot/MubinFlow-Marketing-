@@ -1,0 +1,7 @@
+--- claude-opus-5-5, USD 0.5391142
+{"A": {"type": 5, "colour": 5, "layout": 3, "imagery": 1, "clarity": 3, "navigation": 5, "icons": 5, "texture": 4, "forms": 2, "originality": 2}, "B": {"type": 7, "colour": 7, "layout": 7, "imagery": 8, "clarity": 8, "navigation": 8, "icons": 7, "texture": 7, "forms": 6, "originality": 6}, "C": {"type": 8, "colour": 8, "layout": 8, "imagery": 5, "clarity": 8, "navigation": 8, "icons": 8, "texture": 6, "forms": 7, "originality": 6}, "D": {"type": 8, "colour": 8, "layout": 8, "imagery": 4, "clarity": 8, "navigation": 8, "icons": 7, "texture": 5, "forms": 6, "originality": 5}}
+--- claude-opus-5-5, USD 0.48886620000000003
+{"A": {"type": 5, "colour": 5, "layout": 4, "imagery": 1, "clarity": 4, "navigation": 5, "icons": 4, "texture": 4, "forms": 1, "originality": 3},
+"B": {"type": 7, "colour": 6, "layout": 7, "imagery": 4, "clarity": 8, "navigation": 8, "icons": 6, "texture": 5, "forms": 6, "originality": 5},
+"C": {"type": 8, "colour": 7, "layout": 7, "imagery": 5, "clarity": 7, "navigation": 8, "icons": 7, "texture": 7, "forms": 5, "originality": 5},
+"D": {"type": 8, "colour": 7, "layout": 8, "imagery": 5, "clarity": 8, "navigation": 8, "icons": 7, "texture": 6, "forms": 7, "originality": 5}}

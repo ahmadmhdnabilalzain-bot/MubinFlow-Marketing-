@@ -1,0 +1,6 @@
+--- claude-opus-5-5, USD 0.2075828
+```json
+{"A": {"colour": 3, "layout": 4, "imagery": 4, "motion": 1, "originality": 5, "reason": "A near-black monochrome with crushed shadows: the foliage and the ground merge into murk, so the scene is hard to read. The warped crescent-dot mesh has some distinctive texture, but the two stills are identical, so no motion shows."},
+ "B": {"colour": 5, "layout": 6, "imagery": 4, "motion": 1, "originality": 3, "reason": "A clear subject, the Art Deco towers against a coherent blue-grey sky, with balanced framing. The blurry checkerboard halftone overlay muddies the architecture and reads as a stock filter, and the two stills are identical, so no motion shows."},
+ "verdict": "B is slightly better because its subject and composition stay readable, while A sinks into murk; neither shows any motion, and both rely on overlay textures that make the image underneath worse."}
+```

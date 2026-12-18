@@ -1,0 +1,92 @@
+{
+ "effect": "prism-vault",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/prism-vault"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2714468,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 3.75,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.75,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "B is a flat-shaded rhombus in a beige cone of light. It has no visible",
+   "material, the beam gradient shows banding, and the reflection is",
+   "murky. The large blank wall on the left unbalances the frame, and the",
+   "slow spin of the shape adds little."
+  ],
+  "rival": [
+   "A clean monochrome crystal under a single shaft of light. The",
+   "refraction, the floor reflection and the faint prismatic caustics give",
+   "it real depth and finish. Across the stills it barely moves beyond a",
+   "small drift in the caustics, and the luxury crystal-in-a-dark-room",
+   "idea is common."
+  ],
+  "verdict": [
+   "A is clearly better: it has a finished, believable glass material,",
+   "light and reflection in a balanced composition, while B reads as an",
+   "unfinished blockout with banding and an unbalanced frame."
+  ]
+ },
+ "at": "2026-12-18T01:27:24.181Z"
+}

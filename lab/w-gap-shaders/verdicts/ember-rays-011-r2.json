@@ -1,0 +1,88 @@
+{
+ "effect": "ember-rays-011",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "apricot-pearl-vortex",
+  "url": "https://horizonx.so/shaders/apricot-pearl-vortex"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2205662,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 6,
+ "rivalOriginality": 2,
+ "oursOverall": 6.5,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A warm orange-to-near-black ray burst with real tonal range, film",
+   "grain and strong radial symmetry. The rays swirl and shift clearly",
+   "across the stills, but the converging centre point is pinched and a",
+   "little harsh, and the starburst idea is fairly familiar."
+  ],
+  "rival": [
+   "A soft radial glow from white to yellow-amber. It renders cleanly with",
+   "no banding, but the centre blows out to flat white, there is no focal",
+   "structure, and the three stills are almost identical, so there is",
+   "little or no visible motion."
+  ],
+  "verdict": [
+   "B is clearly better: it has depth, contrast, visible purposeful motion",
+   "and a composed radial structure, while A is a nearly static flat glow",
+   "with a blown-out centre."
+  ]
+ },
+ "at": "2026-12-18T01:22:52.516Z",
+ "url": "https://horizonx.so/shaders/apricot-pearl-vortex",
+ "look": "ember-rays-011",
+ "covers": [
+  "https://horizonx.so/shaders/apricot-pearl-vortex",
+  "https://horizonx.so/shaders/azure-crown-spires",
+  "https://horizonx.so/shaders/botanical-moss-folds",
+  "https://horizonx.so/shaders/coastal-mist-horizon",
+  "https://horizonx.so/shaders/cobalt-bowtie-wave",
+  "https://horizonx.so/shaders/crimson-rose-vortex",
+  "https://horizonx.so/shaders/cryo-tunnel-wave",
+  "https://horizonx.so/shaders/deep-teal-folds",
+  "https://horizonx.so/shaders/electric-cyan-aurora",
+  "https://horizonx.so/shaders/frost-horizontal-glaze",
+  "https://horizonx.so/shaders/glacier-iris-cloud",
+  "https://horizonx.so/shaders/hyperdrive-ice-vortex",
+  "https://horizonx.so/shaders/orchid-cobalt-arch",
+  "https://horizonx.so/shaders/periwinkle-starbloom-wave",
+  "https://horizonx.so/shaders/shadow-moon-sphere",
+  "https://horizonx.so/shaders/silver-laser-mist",
+  "https://horizonx.so/shaders/solar-honey-drift",
+  "https://horizonx.so/shaders/steel-storm-slash",
+  "https://horizonx.so/shaders/sunburst-apricot-wave"
+ ]
+}

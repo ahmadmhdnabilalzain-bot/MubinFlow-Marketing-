@@ -1,0 +1,400 @@
+{
+ "row": "blue-waves",
+ "logo": "wave-bands",
+ "rounds": [
+  {
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1576012,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The geometric sans wordmark is clean and well spaced, and the",
+     "three-tone blue wave inside a rounded square is tidy and reads well",
+     "small. But it is a stock app-icon pattern seen everywhere, and the",
+     "lockup is correct rather than considered."
+    ],
+    "rival": [
+     "The stacked, tightly set grotesk name has real weight and matches the",
+     "height of the mark well. The layered wave-banner mark has energy, but",
+     "its two flat blues are ordinary, and the overlapping light layer and",
+     "thin white gaps will fill in and blur at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and its heavy stacked type give it a",
+     "recognisable presence, while B is clean but generic and could belong",
+     "to any brand."
+    ]
+   },
+   "at": "2026-12-18T01:09:43.400Z"
+  },
+  {
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1875564,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6.25,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Clean, well-crafted app-icon lockup: the bold geometric wordmark is",
+     "well spaced and balanced against a neatly sized rounded square, and",
+     "the blue gradient is harmonious. But the wave-in-a-squircle mark is a",
+     "stock app-icon trope, and its soft gradients will lose definition at",
+     "small sizes."
+    ],
+    "rival": [
+     "The stacked grotesque wordmark is confident and tightly set, and the",
+     "flag-like waving ribbons have more character than a stock icon. But",
+     "the mark is about as tall as the two-line name and crowds it, and the",
+     "thin white gaps and fine ragged edges will fill in at small sizes. The",
+     "pale second blue looks washed out against the saturated primary blue."
+    ],
+    "verdict": [
+     "A is the better logo overall, with tidier craft, balance and",
+     "small-size legibility, though B takes more creative risk and would",
+     "gain most from refining its mark and spacing."
+    ]
+   },
+   "at": "2026-12-18T01:14:31.101Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1556388,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 7.25
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and balanced, with good spacing and a sensible",
+     "mark-to-name ratio, and the navy Poppins-style wordmark is legible.",
+     "But the gradient wave in an app-icon square looks like a stock",
+     "template and depends on gradients, so it will weaken in one colour or",
+     "at very small sizes."
+    ],
+    "rival": [
+     "The heavy, tightly set two-line grotesk is confident and well matched",
+     "in weight to the mark. The layered wave stripes have some energy, but",
+     "they crowd the wordmark, and the thin white gaps between bands may",
+     "close up at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and lettering have more character and",
+     "ownability, while B is tidy but generic and interchangeable with",
+     "countless app-icon logos."
+    ]
+   },
+   "at": "2026-12-18T01:33:20.769Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1931724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 5,
+   "oursOverall": 6,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 6,
+     "floor": 6.75
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-spaced pairing of a geometric bold name and a",
+     "rounded-square app tile with gradient waves, and it reads well small.",
+     "But the gradient wave tile with a Poppins-style wordmark is a very",
+     "common template look."
+    ],
+    "rival": [
+     "The tight, heavy grotesk is stacked on two lines and sits at the same",
+     "height as the layered wave mark, so the lockup holds together. The",
+     "blue and periwinkle overlap gives depth, but the ribbon edges are",
+     "uneven and the fine white gaps will close up at small sizes."
+    ],
+    "verdict": [
+     "B is the tidier, safer piece of craft, but A is slightly better",
+     "overall because its layered wave mark is more distinctive than B's",
+     "stock gradient app tile."
+    ]
+   },
+   "at": "2026-12-18T01:37:40.132Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "wave-bands",
+   "row": "blue-waves",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-waves"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.183007,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-spaced lockup: the geometric bold name in navy",
+     "is balanced against a tidy squircle, and the gradient blues sit",
+     "together well. But a rounded-square app tile with wave layers is one",
+     "of the most common marks there is, so it says little that is the",
+     "brand's own."
+    ],
+    "rival": [
+     "The mark is energetic: skewed wave bands that read like a fluttering",
+     "flag, and an electric blue with periwinkle has some punch. But the",
+     "hard diagonal crop and the overlapping bands look unresolved and will",
+     "clog at small sizes, and the heavy two-line wordmark crowds the mark",
+     "without a deliberate size relationship."
+    ],
+    "verdict": [
+     "B is the better-crafted and more usable logo on balance, but A has the",
+     "more ownable idea and would beat B if its mark were redrawn with",
+     "cleaner edges and a lockup that gives the mark room."
+    ]
+   },
+   "at": "2026-12-18T01:40:00.812Z"
+  }
+ ],
+ "latest": "lose"
+}

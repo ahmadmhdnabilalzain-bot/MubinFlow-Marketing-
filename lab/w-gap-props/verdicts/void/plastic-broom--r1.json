@@ -1,0 +1,63 @@
+{
+ "prop": "plastic-broom",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20110679999999997,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 2,
+ "oursOverall": 4,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole object is in frame, but it reads as a stick fixed to a",
+   "brick. The head has no bristles and looks like a dark pad on a checked",
+   "gold block. The handle has a wood grain rather than plastic. The",
+   "shading is clean but flat, the surface detail is thin, and the object",
+   "sits small and off-centre in a mostly empty frame."
+  ],
+  "rival": [
+   "Only a white pole with a red and black end cap is visible. The bottom",
+   "edge of the frame cuts off the head, and a website UI card covers the",
+   "right side, so nothing in view reads as a broom. The pole is a plain,",
+   "featureless cylinder with no surface detail."
+  ],
+  "verdict": [
+   "A is better: it shows a complete object with a head and handle, while",
+   "B is a cropped, partly covered pole that cannot be judged as a broom."
+  ]
+ },
+ "at": "2026-12-18T01:34:38.300Z"
+}

@@ -1,0 +1,74 @@
+{
+ "effect": "jade-flutes-049",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "concentric-fresnel-lens",
+  "url": "https://horizonx.so/shaders/concentric-fresnel-lens"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22224679999999997,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 2,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 1,
+  "motion": 1,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 2,
+ "oursOverall": 5.25,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A clean single-hue teal-to-mint fluted-glass gradient with believable",
+   "ribbed refraction and soft light pools. The ribs show slight aliasing,",
+   "the hue range is narrow, and across the stills the light drifts only",
+   "slightly, so it reads as a familiar reeded-glass backdrop."
+  ],
+  "rival": [
+   "The effect never renders. The canvas stays black with a loading",
+   "spinner, and only the editor sidebar and its palette swatches show, so",
+   "there is no lens, caustic or motion to judge. The stills are also soft",
+   "and low-resolution."
+  ],
+  "verdict": [
+   "A is clearly better: it is a working, finished render with gentle",
+   "movement, while B shows only a loading state and an editor panel, with",
+   "nothing of the effect itself."
+  ]
+ },
+ "at": "2026-12-18T01:40:32.714Z",
+ "url": "https://horizonx.so/shaders/concentric-fresnel-lens",
+ "look": "jade-flutes-049",
+ "covers": [
+  "https://horizonx.so/shaders/concentric-fresnel-lens",
+  "https://horizonx.so/shaders/fluted-cathedral-glass",
+  "https://horizonx.so/shaders/frosted-prism-louvers",
+  "https://horizonx.so/shaders/liquid-meniscus-lens",
+  "https://horizonx.so/shaders/ribbed-ice-glass"
+ ]
+}

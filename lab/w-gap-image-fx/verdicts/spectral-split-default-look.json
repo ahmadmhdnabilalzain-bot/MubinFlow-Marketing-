@@ -1,0 +1,106 @@
+{
+ "slug": "spectral-split-default-look",
+ "rounds": [
+  {
+   "effect": "spectral-split-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "spectral-split-default-look",
+    "url": "https://horizonx.so/textures/spectral-split-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2008684,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 6,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "Saturated RGB block noise fights the moody teal-and-orange photo and",
+     "buries the skater, so the subject is lost on the side that should",
+     "carry the effect. The stills show no change over time, and the",
+     "treatment reads as a stock glitch filter."
+    ],
+    "rival": [
+     "A cream monochrome portrait with tulle beside a pastel pixel-sort half",
+     "makes a calm pairing, and the veil-to-data idea gives the split a",
+     "reason. The two stills are identical, so no motion can be seen. The",
+     "split-face glitch is also a familiar device."
+    ],
+    "verdict": [
+     "A is better: its glitch works with the photo and carries an idea,",
+     "while B's noise covers the subject and clashes with the palette,",
+     "though neither shows any visible motion in the stills given."
+    ]
+   },
+   "at": "2026-12-18T01:41:00.447Z",
+   "source": "skater",
+   "oursSha": [
+    "05c87cf246fefb4c0a007736acd48edea10680a16ba58780599d469fd6cda954",
+    "05c87cf246fefb4c0a007736acd48edea10680a16ba58780599d469fd6cda954"
+   ],
+   "theirsSha": [
+    "96b4b9bba422ee65a72c1971ab42d67fcb7c3e1a5776c1e1783fe3994c5139bb",
+    "ffa34245570ddb9954b415eb1c8608233d10e45ec22d41d0c4075710bc886346"
+   ],
+   "family": null
+  }
+ ]
+}

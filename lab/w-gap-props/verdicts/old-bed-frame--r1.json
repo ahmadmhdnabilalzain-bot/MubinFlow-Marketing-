@@ -1,0 +1,81 @@
+{
+ "prop": "old-bed-frame",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20331880000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 5.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.33,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The bed is clean and fully in frame, but the wood is a flat repeating",
+   "grain with visible seams and no wear, so it reads as a new, generic",
+   "slab bed rather than an old frame. The block panels and simple shading",
+   "look like a basic CAD model."
+  ],
+  "rival": [
+   "The rusted tube metal, chipped white paint and sagging wire mesh are",
+   "believable and clearly read as an old bed frame with real surface",
+   "detail. The image is a cropped web screenshot, though: the frame is",
+   "cut off and a UI popup covers its right end, so the form can't be",
+   "judged whole."
+  ],
+  "verdict": [
+   "B is the better model of an old bed frame because its weathered metal",
+   "looks real and has character, but its cropped, obscured presentation",
+   "scores far below A's tidy yet generic and ageless render."
+  ]
+ },
+ "at": "2026-12-18T01:31:26.041Z"
+}

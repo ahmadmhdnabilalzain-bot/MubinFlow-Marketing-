@@ -1,0 +1,85 @@
+{
+ "prop": "mousetrap",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1972942,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Low-poly toy look: a flat orange slab with a smeared wood texture and",
+   "a faceted grey ring. It does not read as a mousetrap, since there is",
+   "no spring, bait plate or hold-down bar, and the hoop sits at an odd",
+   "angle."
+  ],
+  "rival": [
+   "It reads clearly as a mousetrap: believable raw pine, rusted wire with",
+   "grime, and a mouldy cheese bait that adds wear and story. The form and",
+   "finish are convincing, but it is cropped low in a busy web layout and",
+   "is a standard product-style render."
+  ],
+  "verdict": [
+   "B is clearly better: it is a recognisable, well-textured, realistic",
+   "mousetrap, while A is a crude, faceted model that barely reads as the",
+   "object."
+  ]
+ },
+ "at": "2026-12-18T01:30:48.931Z"
+}

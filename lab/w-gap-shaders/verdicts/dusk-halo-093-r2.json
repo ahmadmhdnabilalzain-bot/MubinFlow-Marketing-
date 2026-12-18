@@ -1,0 +1,99 @@
+{
+ "effect": "dusk-halo-093",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "halo-drift",
+  "url": "https://horizonx.so/shaders/halo-drift"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2250182,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "This is a pleasant sunset palette of navy into peach, but it is a",
+   "single radial-gradient orb with faint concentric banding. The only",
+   "motion is the orb sliding downward, a generic glow that many sites",
+   "use."
+  ],
+  "rival": [
+   "The near-black field with warm amber and lilac light leaks reads",
+   "cinematic and restrained. Over the stills the light grows organically",
+   "into a large swelling bloom that changes shape, which feels like real",
+   "optics. The capture is soft, with some compression grain, and the",
+   "composition is mostly empty dark space."
+  ],
+  "verdict": [
+   "A is better: its light evolves and changes shape with an optical,",
+   "filmic quality, while B is a stock gradient orb that only slides down",
+   "the frame."
+  ]
+ },
+ "at": "2026-12-18T01:28:38.367Z",
+ "url": "https://horizonx.so/shaders/halo-drift",
+ "look": "dusk-halo-093"
+}

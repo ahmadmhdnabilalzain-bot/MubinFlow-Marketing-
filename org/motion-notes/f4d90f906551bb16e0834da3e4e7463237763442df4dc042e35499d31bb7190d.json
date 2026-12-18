@@ -1,0 +1,264 @@
+{
+  "sha256": "f4d90f906551bb16e0834da3e4e7463237763442df4dc042e35499d31bb7190d",
+  "measured": {
+    "durationS": 13.84,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 346,
+    "duplicateFrames": 188,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.5,
+      "what": [
+        "Initial white screen fades out as the hero webpage content",
+        "appears."
+      ],
+      "direction": [
+        "inward fade"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.5,
+      "end": 1.1,
+      "what": [
+        "Various sample cards pop into grid layout on the right side of",
+        "hero section."
+      ],
+      "direction": [
+        "scale up/fade in"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.1,
+      "end": 3.9,
+      "what": [
+        "Webpage stays static showcasing Feedbird hero copy, buttons, and",
+        "visual cards."
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.9,
+      "end": 4.8,
+      "what": [
+        "Webpage scrolls vertically downward past the review score badges",
+        "to the 'Receive full deliverables' 3-step process section;",
+        "bottom demo popover banner slides up."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.8,
+      "end": 5.9,
+      "what": [
+        "Page continues scrolling downwards past 'Truly great content,",
+        "not AI slop' portfolio gallery showing various post previews."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.9,
+      "end": 7.4,
+      "what": [
+        "Page scrolls down into the pricing calculator and receipt",
+        "section titled 'Social media marketing pricing & plans.'"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.4,
+      "end": 8.4,
+      "what": [
+        "Page continues scrolling downwards past the 14-day guarantee",
+        "blue card into 'Every other way costs more' cost comparison",
+        "table."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 8.4,
+      "end": 9.4,
+      "what": [
+        "Page scrolls down through 'Real businesses. Real results.' case",
+        "studies grid with metric cards."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.4,
+      "end": 10.4,
+      "what": [
+        "Page scrolls past the video customer testimonials into the",
+        "verified customer review quote grid."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 10.4,
+      "end": 11.4,
+      "what": [
+        "Page scrolls downward through the accordion FAQ section",
+        "'Questions, answered.'"
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 11.4,
+      "end": 12.2,
+      "what": [
+        "Page scrolls into bottom call-to-action blue card 'Ready to get",
+        "social media off your plate?' and arrives at the footer."
+      ],
+      "direction": [
+        "upward scroll"
+      ],
+      "speed": [
+        "medium"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12.2,
+      "end": 13.84,
+      "what": [
+        "Page remains static on the comprehensive site footer showing",
+        "social media categories and locations."
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "The vertical page scroll operates smoothly with continuous",
+      "velocity and gradual deceleration stops, without noticeable",
+      "stutter or frame drops."
+    ],
+    "camera": [
+      "Locked 2D screen recording capture without camera perspective,",
+      "3D rotations, or optical zoom."
+    ],
+    "transitions": [
+      "Clean fade from blank white frame at the start, followed by",
+      "continuous scrolling movements across webpage sections."
+    ],
+    "text": [
+      "Text elements scroll strictly with page content; interactive",
+      "labels and fixed banner text remain crisp throughout."
+    ],
+    "loops": [
+      "Does not loop; begins with initial page load and terminates",
+      "static at the site footer."
+    ],
+    "rhythm": [
+      "Steady inspection rhythm with a static initial hero pause, swift",
+      "continuous downward page scroll, and a closing rest on the",
+      "footer."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:47:46.226+04:00",
+  "words": 332
+}

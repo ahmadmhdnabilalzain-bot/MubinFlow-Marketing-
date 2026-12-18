@@ -1,0 +1,121 @@
+{
+ "row": "natur-vitamins-brand-identity",
+ "logo": "verdant-daily",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "verdant-daily",
+   "row": "natur-vitamins-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/natur-vitamins-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3249318,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 3,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 4.6,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 8
+    },
+    {
+     "criterion": "clarity",
+     "ours": 5,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 8.25
+    },
+    {
+     "criterion": "usability",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The wordmark is a stock geometric sans in bold, and the four-leaf",
+     "pinwheel mark is tidy but generic. The all-green palette is",
+     "predictable, and the olive circle looks arbitrary. The logo suite",
+     "repeats near-identical cards. The applications are flat clip-art",
+     "containers with simple gradients and placeholder lines, so they do not",
+     "convince as real packaging. The pack has no palette spec, no type spec",
+     "and no construction."
+    ],
+    "rival": [
+     "The 'natur' wordmark is a careful monoline geometric design. Its",
+     "capsule crossbar on the t ties it to the product, and a construction",
+     "grid shows how it is built. The navy, blue, grey and aqua palette is",
+     "restrained, comes with named hex swatches and is held consistently",
+     "across a well-paced bento board. The photographic applications (phone,",
+     "app icon, capsule) look real and finished. The pack shows little of",
+     "the type system or secondary lettering, and a cool blue palette is a",
+     "common choice for health brands."
+    ],
+    "verdict": [
+     "A is clearly better: its wordmark comes from an ownable product idea,",
+     "it is executed with real craft and convincing photographic",
+     "applications, and B's leaf mark, green palette and clip-art mockups",
+     "are generic and unfinished."
+    ]
+   },
+   "at": "2026-12-18T01:26:39.839Z"
+  }
+ ],
+ "latest": "lose"
+}

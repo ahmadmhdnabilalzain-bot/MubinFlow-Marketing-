@@ -1,0 +1,89 @@
+{
+ "effect": "lagoon-iridescent-flow-106",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "iridescent-flow",
+  "url": "https://horizonx.so/shaders/iridescent-flow"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1874492,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 5.75,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.75,
+   "floor": 6.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A warm peach, cocoa and lilac palette with iridescent fringes reads",
+   "soft and cohesive. The composition is a cropped, edgeless fluid field",
+   "with no clear focus, a faint dotted texture shows in the brown masses,",
+   "and between stills it only drifts slightly."
+  ],
+  "rival": [
+   "Black with sky-blue, sand and white rims gives strong contrast and a",
+   "more graphic lava-lamp rhythm, and the forms morph visibly between",
+   "stills. The dark areas show clear contour banding rings with green and",
+   "purple tints, and some rim edges look slightly aliased."
+  ],
+  "verdict": [
+   "B is marginally the stronger piece: its contrast, more legible",
+   "composition and more visible motion carry it further than A's pleasant",
+   "but static, unfocused palette field, though B's banding keeps both at",
+   "the level of common fluid-shader backgrounds."
+  ]
+ },
+ "at": "2026-12-18T01:28:58.271Z",
+ "url": "https://horizonx.so/shaders/iridescent-flow",
+ "look": "lagoon-iridescent-flow-106"
+}

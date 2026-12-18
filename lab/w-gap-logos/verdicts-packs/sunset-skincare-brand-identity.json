@@ -1,0 +1,116 @@
+{
+ "row": "sunset-skincare-brand-identity",
+ "logo": "dune-glow",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "dune-glow",
+   "row": "sunset-skincare-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/sunset-skincare-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.3231358,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 5,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 8,
+    "layout": 8,
+    "navigation": null,
+    "imagery": 9,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 3,
+   "rivalOriginality": 6,
+   "oursOverall": 5.4,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 9
+    },
+    {
+     "criterion": "clarity",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 9
+    },
+    {
+     "criterion": "usability",
+     "ours": 5,
+     "floor": 8
+    },
+    {
+     "criterion": "originality",
+     "ours": 3,
+     "floor": 7
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The serif wordmark and the sun-over-dune mark are pleasant, and the",
+     "single orange palette is consistent. But the logo suite mixes five",
+     "unrelated generic symbols (a sparkle, a drop, a flower, a burst and",
+     "rings), which breaks coherence. The flat vector mockups of a jar,",
+     "bottle, box and bag look basic rather than real."
+    ],
+    "rival": [
+     "The widely spaced serif SUNSET wordmark and the arch-and-sun mark are",
+     "refined, and the mark comes with a construction grid. The terracotta,",
+     "olive, cream and near-black palette holds across bottles, a phone,",
+     "packaging and lifestyle photos that look photoreal and cohesive. The",
+     "arch-sunset Mediterranean look is familiar, though, and no type",
+     "specimen is shown."
+    ],
+    "verdict": [
+     "A is clearly better: it keeps one coherent mark and palette across",
+     "convincing, well-finished applications, while B's logo suite is",
+     "generic and inconsistent and its mockups are crude."
+    ]
+   },
+   "at": "2026-12-18T01:26:53.953Z"
+  }
+ ],
+ "latest": "lose"
+}

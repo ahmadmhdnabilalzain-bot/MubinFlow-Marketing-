@@ -1,0 +1,60 @@
+{
+ "pair": "setup-chatgpt",
+ "rows": [
+  "https://horizonx.so/mcp/chatgpt"
+ ],
+ "date": "2026-12-18T01:36:56.452Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "How OAuth or sign-in would work if the server used it (it only covers no-auth and bearer token)",
+    "Plan or limit information for ChatGPT connectors",
+    "Exact UI wording for how to supply the bearer token, since ChatGPT custom connectors may not expose a header field"
+   ],
+   "rivalLacks": [
+    "Where the setting lives in the ChatGPT UI beyond 'Select +' (no Settings/Connectors/developer mode path)",
+    "The server name to enter for the custom MCP server",
+    "A way to verify the connection worked (no check step or sample tool call)",
+    "Troubleshooting for failures such as connection refused, sign-in errors or missing tools",
+    "Names of the actual tools the agent will call",
+    "The FAQ section is empty, so the limits it points to are not explained"
+   ],
+   "reason": "B gives the exact settings path, the field values to enter, a verification step with a named tool, the bearer-token variant, the tool list and a failure-by-failure troubleshooting list, so an agent or person can complete setup. A is mostly marketing copy with a vague custom-server path, no verification and no troubleshooting, and its main route is a listing link with no concrete steps.",
+   "costUsd": 0.1047099,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Where the setting lives in the ChatGPT UI beyond 'Select +' (no Settings/Connectors/developer mode path)\",\"The server name to enter for the custom MCP server\",\"A way to verify the connection worked (no check step or sample tool call)\",\"Troubleshooting for failures such as connection refused, sign-in errors or missing tools\",\"Names of the actual tools the agent will call\",\"The FAQ section is empty, so the limits it points to are not explained\"],\"missingInB\":[\"How OAuth or sign-in would work if the server used it (it only covers no-auth and bearer token)\",\"Plan or limit information for ChatGPT connectors\",\"Exact UI wording for how to supply the bearer token, since ChatGPT custom connectors may not expose a header field\"],\"reason\":\"B gives the exact settings path, the field values to enter, a verification step with a named tool, the bearer-token variant, the tool list and a failure-by-failure troubleshooting list, so an agent or person can complete setup. A is mostly marketing copy with a vague custom-server path, no verification and no troubleshooting, and its main route is a listing link with no concrete steps.\",\"scoreA\":6,\"scoreB\":8}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 5,
+   "oursLacks": [
+    "Exact UI click path for current ChatGPT (plus menu, Add custom MCP server) and OAuth option",
+    "Any usage limits or plan requirements for connectors",
+    "Explanation of the bearer-token header format for ChatGPT, since the UI offers OAuth or none"
+   ],
+   "rivalLacks": [
+    "Server URL is a placeholder with no concrete connection details beyond one address",
+    "Troubleshooting for failures (connection, auth, tools missing)",
+    "Tool names and what each does (search, inspect, export)",
+    "Verification step to confirm the connection works",
+    "Control and input details such as setting ranges and export formats",
+    "Token or alternative auth route for headless machines"
+   ],
+   "reason": "A gives exact settings text, numbered steps, a verification step, tool names, example prompts and a troubleshooting list, so an agent can set it up and diagnose problems. B is mostly marketing copy with a short OAuth custom-server path and no troubleshooting or tool details.",
+   "costUsd": 0.1040759,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":5,\"missingInA\":[\"Exact UI click path for current ChatGPT (plus menu, Add custom MCP server) and OAuth option\",\"Any usage limits or plan requirements for connectors\",\"Explanation of the bearer-token header format for ChatGPT, since the UI offers OAuth or none\"],\"missingInB\":[\"Server URL is a placeholder with no concrete connection details beyond one address\",\"Troubleshooting for failures (connection, auth, tools missing)\",\"Tool names and what each does (search, inspect, export)\",\"Verification step to confirm the connection works\",\"Control and input details such as setting ranges and export formats\",\"Token or alternative auth route for headless machines\"],\"reason\":\"A gives exact settings text, numbered steps, a verification step, tool names, example prompts and a troubleshooting list, so an agent can set it up and diagnose problems. B is mostly marketing copy with a short OAuth custom-server path and no troubleshooting or tool details.\",\"scoreA_note\":\"Minor flaw: the bearer-token path for ChatGPT is underspecified\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2087858
+}

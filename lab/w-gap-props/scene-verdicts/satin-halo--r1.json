@@ -1,0 +1,99 @@
+{
+ "effect": "satin-halo",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/satin-halo"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2669068,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 2,
+   "floor": 4
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.25,
+   "floor": 7.25
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat grey ring sits on a dull grey floor in front of a washed-out",
+   "cream glow. It looks like an untextured placeholder: the floor shows",
+   "no depth, the reflection is muddy and a soft diamond-shaped artefact",
+   "floats in the ring. Across the stills only that highlight drifts",
+   "slightly, so the motion barely registers."
+  ],
+  "rival": [
+   "A glowing ring over satin-like dunes, with a mirrored floor in a",
+   "cohesive cool palette. The lighting and depth are convincing. The",
+   "sheen and haze feel finished and the composition balances its",
+   "reflection well, but the ring, dunes and mirror floor are a familiar",
+   "stock motif. Across the stills the ring only shifts slightly and the",
+   "scene barely changes."
+  ],
+  "verdict": [
+   "B is clearly better: it has a finished, atmospheric render with real",
+   "depth and a coherent palette, while A reads as an unlit placeholder",
+   "scene with an artefact and almost no motion."
+  ]
+ },
+ "at": "2026-12-18T01:28:23.643Z"
+}

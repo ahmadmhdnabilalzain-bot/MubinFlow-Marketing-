@@ -1,0 +1,2 @@
+cards-lists     type 7/8  colour 6/7  layout 7/8  imagery 4/8  clarity 6/9  nav -/9  icons 6/7  texture 6/7  orig 4/6  USD 5.44
+proof           type 7/8  colour 7/7  layout 7/8  imagery 5/8  clarity 6/8  nav -/8  icons 6/7  texture 6/6  orig 5/7  USD 3.91

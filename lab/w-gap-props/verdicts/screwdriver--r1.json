@@ -1,0 +1,84 @@
+{
+ "prop": "screwdriver",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2004868,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 6.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole tool sits clearly in frame with a soft shadow, but it is a",
+   "plain blue cylinder with a dark rod. It has no grip shaping, ferrule",
+   "or tip detail, the materials are flat, and a stray dark fragment sits",
+   "under the handle."
+  ],
+  "rival": [
+   "The worn coral handle, chrome ferrule and scuffed steel shaft look",
+   "believable and the surface detail is good. The frame crops the shaft",
+   "tip and the handle base, and a UI card covers the right side, so the",
+   "object is never seen whole."
+  ],
+  "verdict": [
+   "A is the better model, with realistic materials and wear, but its",
+   "framing is cropped and covered; B is framed properly but too primitive",
+   "to read as more than a placeholder screwdriver."
+  ]
+ },
+ "at": "2026-12-18T01:37:12.671Z"
+}

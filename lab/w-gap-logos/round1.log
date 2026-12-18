@@ -1,0 +1,76 @@
+copper-quarters <- quarter-split r1: lose; ours 5.75 originality 4 vs 5; falls aesthetics 5.75<6.75, originality 4<6; USD 0.19363020000000003
+blue-current <- current-three r1: lose; ours 6.75 originality 3 vs 3; falls originality 3<4; USD 0.1931062
+blue-pinwheel <- petal-quad r1: lose; ours 6.25 originality 3 vs 3; falls aesthetics 6.25<6.75, originality 3<4; USD 0.16009659999999998
+amber-bird <- finch r1: lose; ours 5.75 originality 4 vs 6; falls type 6<7, colour 6<7, layout 6<7, imagery 5<7, aesthetics 5.75<8, originality 4<7; USD 0.2004102
+blue-spire <- spire r1: lose; ours 6.75 originality 5 vs 5; falls originality 5<6; USD 0.2007702
+gold-sparkle <- sparkle-ring r1: lose; ours 7 originality 4 vs 6; falls originality 4<7; USD 0.1947702
+folded-layers <- fold-tiles r1: lose; ours 6.5 originality 4 vs 4; falls originality 4<5; USD 0.19995020000000002
+leaf-whirl <- leaf-turn r1: lose; ours 5.75 originality 3 vs 4; falls type 6<7, imagery 5<6, aesthetics 5.75<7.25, originality 3<5; USD 0.1593646
+green-sapling <- pixel-tree r1: lose; ours 6.25 originality 4 vs 5; falls aesthetics 6.25<6.5, originality 4<6; USD 0.20097020000000002
+lilac-compass <- compass-star r1: lose; ours 5.75 originality 3 vs 3; falls originality 3<4; USD 0.2029902
+lime-fold <- fold-corner r1: lose; ours 6.5 originality 4 vs 5; falls type 6<7, aesthetics 6.5<7.25, originality 4<6; USD 0.1986302
+lime-notch <- notch-block r1: lose; ours 6.75 originality 4 vs 4; falls aesthetics 6.75<7, originality 4<5; USD 0.1994182
+maroon-eight <- eight-tile r1: lose; ours 6 originality 3 vs 6; falls colour 5<7, imagery 5<6, aesthetics 6<7.5, originality 3<7; USD 0.1606046
+olive-diamonds <- diamond-grid r1: win; ours 6.5 originality 5 vs 3; falls none; USD 0.1976902
+open-cube <- open-cube r1: win; ours 6.5 originality 4 vs 3; falls none; USD 0.1993222
+orange-splat <- asterisk-hand r1: lose; ours 7 originality 5 vs 5; falls originality 5<6; USD 0.2009668
+pixel-cross <- pixel-plus r1: lose; ours 6.75 originality 5 vs 4; falls aesthetics 6.75<7; USD 0.19998680000000002
+red-glitch <- slash-glitch r1: lose; ours 6.25 originality 4 vs 5; falls originality 4<6; USD 0.1987588
+red-bow <- bow-frame r1: lose; ours 6 originality 3 vs 5; falls aesthetics 6<6.75, originality 3<6; USD 0.19992680000000002
+ringed-planet <- ringed-planet r1: lose; ours 5.75 originality 3 vs 4; falls imagery 5<6, aesthetics 5.75<7, originality 3<5; USD 0.20225880000000002
+stacked-planes <- plane-stack r1: lose; ours 6.5 originality 3 vs 4; falls originality 3<5; USD 0.2015068
+spark-streak <- flash-cross r1: lose; ours 6 originality 4 vs 5; falls aesthetics 6<6.25, originality 4<6; USD 0.2015708
+tan-quad <- quad-tan r1: lose; ours 6.25 originality 3 vs 4; falls aesthetics 6.25<6.75, originality 3<5; USD 0.1983668
+violet-frame <- view-circle r1: lose; ours 7 originality 4 vs 5; falls originality 4<6; USD 0.1972468
+twin-arches <- arch-twin r1: lose; ours 5.75 originality 4 vs 4; falls type 5<6, aesthetics 5.75<7, originality 4<5; USD 0.20228680000000002
+violet-knots <- knot-ring r1: lose; ours 6.5 originality 4 vs 4; falls originality 4<5; USD 0.1991388
+aqua-ripple <- ripple-twin r1: lose; ours 6 originality 3 vs 4; falls imagery 5<6, aesthetics 6<7, originality 3<5; USD 0.1998148
+blue-orbit <- orbit-swept r1: win; ours 6.75 originality 4 vs 3; falls none; USD 0.1607332
+blue-spiral <- spiral-wind r1: win; ours 6.25 originality 4 vs 3; falls none; USD 0.19931880000000002
+blue-waves <- wave-bands r1: lose; ours 6 originality 3 vs 6; falls type 6<7, layout 6<7, aesthetics 6<7.5, originality 3<7; USD 0.1576012
+ember-swoosh <- wing-pair r1: win; ours 6.75 originality 5 vs 4; falls none; USD 2.335684
+green-link <- link-loop r1: lose; ours 6.5 originality 3 vs 4; falls aesthetics 6.5<7, originality 3<5; USD 0.1932044
+gold-quill <- quill r1: lose; ours 6 originality 4 vs 4; falls layout 5<7, aesthetics 6<7.25, originality 4<5; USD 0.2029668
+leaf-whirl <- leaf-turn r1: lose; ours 6.25 originality 4 vs 3; falls aesthetics 6.25<6.5; USD 0.1920764
+lime-brackets <- view-brackets r1: lose; ours 6 originality 3 vs 5; falls aesthetics 6<7, originality 3<6; USD 0.19369640000000002
+lime-molecule <- molecule r1: lose; ours 6 originality 3 vs 5; falls imagery 5<7, aesthetics 6<7, originality 3<6; USD 2.340928
+node-chain <- chain-nodes r1: win; ours 6.75 originality 5 vs 4; falls none; USD 0.1870278
+olive-lattice <- lattice-weave r1: win; ours 6.5 originality 5 vs 4; falls none; USD 0.1882878
+loop-seal <- seal-loop r1: lose; ours 6.25 originality 3 vs 5; falls type 6<7, aesthetics 6.25<7, originality 3<6; USD 0.775492
+orange-loop <- orange-loop r1: lose; ours 6 originality 4 vs 4; falls originality 4<5; USD 0.1556542
+pink-burst <- dandelion r1: lose; ours 6.5 originality 4 vs 4; falls originality 4<5; USD 0.19506779999999999
+red-chevrons <- chevron-k r1: win; ours 7 originality 5 vs 4; falls none; USD 0.1859644
+red-bloom <- tulip-disc r1: lose; ours 6.75 originality 4 vs 5; falls originality 4<6; USD 0.1547342
+red-tile <- stripe-tile r1: lose; ours 6.75 originality 4 vs 5; falls originality 4<6; USD 0.1900964
+sprout-tile <- sprout-ribs r1: win; ours 6 originality 4 vs 3; falls none; USD 0.1865044
+script-accent <- script-letter r1: lose; ours 6.5 originality 4 vs 5; falls originality 4<6; USD 0.1922644
+tan-crescent <- crescent r1: lose; ours 5.75 originality 3 vs 4; falls type 6<7, layout 5<6, aesthetics 5.75<6.75, originality 3<5; USD 0.19795640000000003
+tilted-ring <- tilt-ring r1: lose; ours 6 originality 3 vs 4; falls type 6<7, aesthetics 6<7, originality 3<5; USD 0.771676
+violet-dragon <- ink-dragon r1: lose; ours 5.5 originality 4 vs 5; falls layout 5<6, aesthetics 5.5<6.75, originality 4<6; USD 0.1940044
+violet-knot-x <- knot-x r1: lose; ours 7 originality 5 vs 5; falls originality 5<6; USD 0.19190439999999998
+wire-cube <- wire-cube r1: lose; ours 6.25 originality 3 vs 6; falls colour 6<7, aesthetics 6.25<7.25, originality 3<7; USD 0.1912324
+aqua-infinity <- infinity-fade r1: lose; ours 7 originality 3 vs 3; falls originality 3<4; USD 0.1869044
+blue-swirl-badge <- fold-pair r1: lose; ours 6.75 originality 4 vs 5; falls originality 4<6; USD 0.1863364
+blue-loopcross <- loop-cross r1: win; ours 6.25 originality 5 vs 3; falls none; USD 0.1924844
+copper-script <- swash r1: lose; ours 5 originality 3 vs 4; falls aesthetics 5<5.5, originality 3<5; USD 0.1871364
+blue-slab <- slab-cut r1: lose; ours 6 originality 4 vs 4; falls type 5<6, aesthetics 6<6.25, originality 4<5; USD 0.1566708
+gold-column <- column-brackets r1: win; ours 6.75 originality 5 vs 4; falls none; USD 0.19133640000000002
+hex-cube <- hex-cube r1: lose; ours 6.75 originality 4 vs 3; falls aesthetics 6.75<7; USD 0.1915644
+lilac-shutter <- iris-six r1: win; ours 6.75 originality 5 vs 3; falls none; USD 0.1919844
+green-arrows <- arrow-pair r1: lose; ours 6.25 originality 3 vs 6; falls colour 6<7, aesthetics 6.25<7, originality 3<7; USD 0.19539640000000003
+lime-hub <- hub-square r1: win; ours 6.25 originality 4 vs 3; falls none; USD 0.18772439999999999
+lime-starburst <- starburst r1: lose; ours 6.25 originality 4 vs 4; falls originality 4<5; USD 0.1947524
+mint-snowflake <- frost-six r1: lose; ours 6.25 originality 3 vs 3; falls aesthetics 6.25<6.5, originality 3<4; USD 0.1862358
+olive-flourish <- flourish r1: lose; ours 6.5 originality 5 vs 5; falls originality 5<6; USD 0.18952779999999997
+pale-drop <- drop-arcs r1: lose; ours 6.5 originality 4 vs 3; falls aesthetics 6.5<6.75; USD 0.18676779999999998
+orange-core <- ring-core r1: lose; ours 5.5 originality 3 vs 4; falls colour 5<6, aesthetics 5.5<6.75, originality 3<5; USD 0.19308779999999998
+red-blackletter <- ornament r1: lose; ours 7 originality 6 vs 7; falls originality 6<8; USD 0.1552742
+red-chalice <- chalice r1: win; ours 6.75 originality 6 vs 3; falls none; USD 0.1944478
+red-ribbon-tile <- ribbon-tile r1: lose; ours 6.75 originality 4 vs 6; falls aesthetics 6.75<7.25, originality 4<7; USD 0.1926278
+split-ellipse <- split-oval r1: lose; ours 6.25 originality 3 vs 4; falls originality 3<5; USD 0.19251980000000002
+rust-fox <- facet-fox r1: lose; ours 6.25 originality 4 vs 6; falls type 6<7, colour 6<7, aesthetics 6.25<7.5, originality 4<7; USD 0.1571622
+striped-globe <- stripe-globe r1: lose; ours 7 originality 4 vs 5; falls originality 4<6; USD 0.19090439999999997
+violet-gem <- gem-notch r1: lose; ours 6.75 originality 4 vs 5; falls aesthetics 6.75<7, originality 4<6; USD 0.1868244
+teal-star <- north-star r1: lose; ours 6.75 originality 3 vs 3; falls originality 3<4; USD 0.1941644
+violet-arrowhead <- arrow-down r1: lose; ours 6 originality 3 vs 4; falls aesthetics 6<6.75, originality 3<5; USD 0.1929924
+violet-stride <- stride-h r1: lose; ours 6.75 originality 4 vs 5; falls originality 4<6; USD 0.1928044

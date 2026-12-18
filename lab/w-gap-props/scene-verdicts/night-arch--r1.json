@@ -1,0 +1,96 @@
+{
+ "effect": "night-arch",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/night-arch"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2675748,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "motion",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.25,
+   "floor": 7.75
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat violet gradient with a thin arch and ripple rings reads as a",
+   "stock tech backdrop. The second still shows a stair-stepped, aliased",
+   "band across the floor, and the motion amounts to rings that scale with",
+   "no clear purpose."
+  ],
+  "rival": [
+   "A frosted, glowing double arch over moving dark water gives real",
+   "depth, believable reflections and a clean, centred composition with a",
+   "strong horizon. The motion is subtle, mostly the water and a slight",
+   "drift in the arch, so it is calm but not rich."
+  ],
+  "verdict": [
+   "B is clearly better: its lit glass arch and textured water give depth",
+   "and finish, while A looks flat and generic and has a visible jagged",
+   "artefact in one frame."
+  ]
+ },
+ "at": "2026-12-18T01:26:20.930Z"
+}

@@ -1,0 +1,59 @@
+{
+ "pair": "llms",
+ "rows": [
+  "https://horizonx.so/llms.txt"
+ ],
+ "date": "2026-12-18T01:34:09.537Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "Per-tool input parameters and ranges (deferred to the manifest/llms-full)",
+    "Example tool call or sample brief for search/export",
+    "Effect controls and weight values not listed in the index",
+    "Direct links to individual items; item ids only via examples and the catalog file"
+   ],
+   "rivalLacks": [
+    "Tool input schemas and parameters for the nine MCP tools",
+    "Authentication detail for the API-key route (OAuth only mentioned for native connectors)",
+    "Rate limits, error handling and the exact download-link flow",
+    "Concise agent-focused structure: the index is bloated with marketing, affiliate and beginner-guide content, and its asset list is truncated"
+   ],
+   "reason": "A is a compact, agent-oriented index: it lists all nine tools with purposes, says no sign-in is needed, gives a copy-paste shadcn install command, per-client setup pages, and pointers to the manifest and full catalog. B has rich tool and license detail but buries the MCP section among pricing, affiliate and tutorial content, and gives no auth steps, input schemas or install steps beyond the registry hint.",
+   "costUsd": 0.1373622,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Per-tool input parameters and ranges (deferred to the manifest/llms-full)\",\"Example tool call or sample brief for search/export\",\"Effect controls and weight values not listed in the index\",\"Direct links to individual items; item ids only via examples and the catalog file\"],\"missingInB\":[\"Tool input schemas and parameters for the nine MCP tools\",\"Authentication detail for the API-key route (OAuth only mentioned for native connectors)\",\"Rate limits, error handling and the exact download-link flow\",\"Concise agent-focused structure: the index is bloated with marketing, affiliate and beginner-guide content, and its asset list is truncated\"],\"reason\":\"A is a compact, agent-oriented index: it lists all nine tools with purposes, says no sign-in is needed, gives a copy-paste shadcn install command, per-client setup pages, and pointers to the manifest and full catalog. B has rich tool and license detail but buries the MCP section among pricing, affiliate and tutorial content, and gives no auth steps, input schemas or install steps beyond the registry hint.\",\"scoreA\":8,\"scoreB\":6}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Detailed tool inputs and ranges (deferred to the manifest and llms-full)",
+    "Licence terms for the content, such as commercial use or the licence for exports",
+    "Exact MCP config text; it is only linked to per-client pages",
+    "Descriptions of how an agent chooses between effect, library and design items beyond one-line tool summaries",
+    "Concrete example item ids for each kind beyond one or two, and no pricing or limits detail beyond 'none'"
+   ],
+   "rivalLacks": [
+    "Tool input schemas and parameter ranges are not listed in the file (only tool names and purposes); the agent must read the manifest",
+    "Exact MCP client config snippets or commands; they are only linked to per-client guides",
+    "Authentication detail: OAuth is mentioned but the steps and scopes are not stated",
+    "Part of the asset list is cut off, and there is no per-category count of MCP search results"
+   ],
+   "reason": "A is richer: it gives exact plan limits and prices, licensing rules, MCP endpoint, discovery and OAuth URLs, a registry install command, setup guides, and many asset links with Markdown versions. B is clean and usable, with a catalogue and a shadcn install command, but it is narrower and defers tool inputs, licences and config text to other files.",
+   "costUsd": 0.1376442,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Tool input schemas and parameter ranges are not listed in the file (only tool names and purposes); the agent must read the manifest\",\"Exact MCP client config snippets or commands; they are only linked to per-client guides\",\"Authentication detail: OAuth is mentioned but the steps and scopes are not stated\",\"Part of the asset list is cut off, and there is no per-category count of MCP search results\"],\"missingInB\":[\"Detailed tool inputs and ranges (deferred to the manifest and llms-full)\",\"Licence terms for the content, such as commercial use or the licence for exports\",\"Exact MCP config text; it is only linked to per-client pages\",\"Descriptions of how an agent chooses between effect, library and design items beyond one-line tool summaries\",\"Concrete example item ids for each kind beyond one or two, and no pricing or limits detail beyond 'none'\"],\"reason\":\"A is richer: it gives exact plan limits and prices, licensing rules, MCP endpoint, discovery and OAuth URLs, a registry install command, setup guides, and many asset links with Markdown versions. B is clean and usable, with a catalogue and a shadcn install command, but it is narrower and defers tool inputs, licences and config text to other files.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2750064
+}

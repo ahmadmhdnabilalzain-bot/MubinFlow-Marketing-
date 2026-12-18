@@ -1,0 +1,2333 @@
+[
+ {
+  "slug": "amber-oil",
+  "name": "Amber Oil",
+  "controls": [
+   "-: Crop position 0..1 step 0.01 = 0.3",
+   "Brush: Brush size 0.008..0.08 step 0.001 = 0.034",
+   "Brush: Passes 1..4 step 1 = 3",
+   "Brush: Detail 0..1 step 0.01 = 0.6",
+   "Brush: Stroke length 0.5..8 step 0.1 = 4.5",
+   "Brush: Follow the form 0..1 step 0.01 = 0.75",
+   "Brush: Hand angle 0..180 step 1 = 60",
+   "Brush: Loose hand 0..1 step 0.01 = 0.4",
+   "Brush: Seed 0..99 step 1 = 7",
+   "Paint: Bristle marks 0..1 step 0.01 = 0.6",
+   "Paint: Impasto 0..1 step 0.01 = 0.6",
+   "Paint: Canvas weave 0..1 step 0.01 = 0.3",
+   "Paint: Colour richness -1..1 step 0.01 = 0.12",
+   "Light: Light direction 0..360 step 1 = 135",
+   "Light: Varnish gloss 0..1 step 0.01 = 0.35",
+   "Tone: Contrast -0.8..2 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "anaglyph-3d",
+  "name": "Anaglyph 3D",
+  "controls": [
+   "Lens: Separation 4..120 step 1 = 40",
+   "Lens: Focus depth 0..1 step 0.01 = 0.9",
+   "Lens: Light comes forward -1..1 step 0.01 = -0.4",
+   "Lens: Detail comes forward 0..1 step 0.01 = 0.7",
+   "Finish: Saturation 0..1.5 step 0.01 = 0.15",
+   "Finish: Grain 0..1 step 0.01 = 0.18"
+  ],
+  "choices": [
+   "choice mode: Chroma Shift | Anaglyph | Light Leak"
+  ],
+  "other": [
+   "color Leading fringe",
+   "color Trailing fringe"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "arena-glyph",
+  "name": "Arena Glyph",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 104",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 10",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "ascii-art-generator",
+  "name": "Image to ASCII Art Generator",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 240",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = -20",
+   "Tone: Contrast -60..100 step 1 = 15",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "astral-dust",
+  "name": "Astral Dust",
+  "controls": [
+   "Glint: Density 0..100 step 1 = 94",
+   "Glint: Highlight falloff 0.5..6 step 0.1 = 1.1",
+   "Glint: Intensity 0..100 step 1 = 88",
+   "Glint: Grain 1..12 step 0.5 = 1",
+   "Grating: Angle 0..180 step 1 = 110",
+   "Grating: Pitch 1..40 step 0.5 = 26",
+   "Grating: Sheen 0..100 step 1 = 6",
+   "Grating: Scatter 0..100 step 1 = 12",
+   "Color: Hue 0..360 step 1 = 24",
+   "Color: Spectrum spread 0..360 step 1 = 194",
+   "Color: Saturation 0..100 step 1 = 52",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Motion: Sparkle rate 0..24 step 1 = 4"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "bit-plate",
+  "name": "Bit Plate",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "black-ice",
+  "name": "Black Ice",
+  "controls": [
+   "Frost: Crystal density 0..100 step 1 = 40",
+   "Frost: Frost edge softness 0.5..6 step 0.1 = 3",
+   "Frost: Texture strength 0..100 step 1 = 100",
+   "Frost: Bubble size 1..12 step 0.5 = 2",
+   "Frost: Crystal width 1..40 step 0.5 = 22",
+   "Frost: Frost coverage 0..100 step 1 = 62",
+   "Frost: Crystal scatter 0..100 step 1 = 85",
+   "Color: Ice tint 0..360 step 1 = 216",
+   "Color: Tint strength 0..100 step 1 = 85",
+   "Tone: Contrast -80..100 step 1 = 28",
+   "Tone: Brightness -100..100 step 1 = -2"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Deep ice"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "blueprint",
+  "name": "Blueprint",
+  "controls": [
+   "Style: Pigment strength 0.3..1 step 0.01 = 0.94",
+   "Style: Mark scale 6..30 step 1 = 14",
+   "Style: Edge emphasis 0.1..1 step 0.01 = 0.75",
+   "Style: Paper texture 0.05..0.9 step 0.01 = 0.48"
+  ],
+  "choices": [
+   "choice mode: Crosshatch | Blueprint"
+  ],
+  "other": [
+   "color Ink",
+   "color Paper"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "braille-gradient",
+  "name": "Braille Gradient",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 64",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0.8",
+   "Tone: Brightness -60..60 step 1 = 4",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "chroma-shift",
+  "name": "Chroma Shift",
+  "controls": [
+   "Lens: Separation 4..120 step 1 = 40",
+   "Lens: Split angle 0..180 step 1 = 14",
+   "Lens: Lens falloff 0..1 step 0.01 = 0.3",
+   "Finish: Scanline drift 0..1 step 0.01 = 0.3",
+   "Finish: Scanlines 0..1 step 0.01 = 0.3",
+   "Finish: Saturation 0..1.5 step 0.01 = 1.4",
+   "Finish: Grain 0..1 step 0.01 = 0.12",
+   "Finish: Seed 1..999 step 1 = 17"
+  ],
+  "choices": [
+   "choice mode: Chroma Shift | Anaglyph | Light Leak"
+  ],
+  "other": [
+   "color Leading fringe",
+   "color Trailing fringe"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "chrome-scales-default-look",
+  "name": "Opal Veil",
+  "controls": [
+   "Scales: Scales across 10..240 step 1 = 160",
+   "Scales: Roundness 0..1 step 0.01 = 0.8",
+   "Scales: Seam width 0..0.4 step 0.01 = 0.08",
+   "Scales: Dome depth 0..1 step 0.01 = 0.7",
+   "Wave: Wave warp 0..1 step 0.01 = 0.6",
+   "Wave: Wave size 0.3..3 step 0.01 = 1.1",
+   "Chrome: Black chrome 0..1 step 0.01 = 0.8",
+   "Chrome: Iridescence 0..1 step 0.01 = 0.85",
+   "Chrome: Film hue 0..1 step 0.01 = 0",
+   "Chrome: Glint 0..1 step 0.01 = 0.7",
+   "Chrome: Light angle 0..359 step 1 = 135",
+   "Glass: Lens refraction 0..1 step 0.01 = 0.42",
+   "Glass: Prism split 0..12 step 0.5 = 3",
+   "Tone: Contrast -0.8..2 step 0.01 = 0.3",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice animate: off | on"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "code-mist",
+  "name": "Code Mist",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 76",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "contour-map-default-look",
+  "name": "Signal Atlas",
+  "controls": [
+   "Contours: Detail 2..16 step 0.1 = 6",
+   "Contours: Line bands 2..12 step 0.1 = 7.3",
+   "Tone: Brightness -1..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..1.4 step 0.01 = 0",
+   "Finish: Glow 0..1 step 0.01 = 0.9"
+  ],
+  "choices": [
+   "choice glyphSet: binary | arrows | symbols | mixed"
+  ],
+  "other": [
+   "color Foreground",
+   "color Background",
+   "color Hero ink"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "contour-type-default-look",
+  "name": "Ghost Script",
+  "controls": [
+   "Contours: Cell size 4..40 step 1 = 4",
+   "Contours: Edge threshold 0..0.5 step 0.01 = 0",
+   "Contours: Line glyphs 0..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..1.4 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Foreground",
+   "color Background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "cross-stitch",
+  "name": "Cross Stitch",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 120",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0.6",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "crt-filter",
+  "name": "CRT Filter for Images and Video",
+  "controls": [
+   "Screen: Grid size 1..12 step 0.1 = 4.1",
+   "Screen: Curvature 0..1 step 0.01 = 0.8",
+   "Screen: Zoom 1..3 step 0.01 = 1",
+   "Tone: Contrast -80..100 step 1 = 6",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice windowShape: Wide window | Small window (+3 more)"
+  ],
+  "other": [
+   "color Screen tint"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "cyanotype-grain",
+  "name": "Cyanotype Grain",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "drift-lines-default-look",
+  "name": "Ink Current",
+  "controls": [
+   "Line: Line spacing 6..160 step 1 = 42",
+   "Line: Dot size 0.6..8 step 0.1 = 1.4",
+   "Line: Zigzag 0..40 step 0.1 = 3.1",
+   "Ink: Catch 0..100 step 1 = 85",
+   "Ink: Concentration 0..200 step 1 = 100",
+   "Color: Color tint 0..100 step 1 = 90",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Motion: Drift speed 0..200 step 1 = 65",
+   "Surface: Background removal 0..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice animate: off | on",
+   "choice flipDrift: off | on"
+  ],
+  "other": [
+   "color Foreground",
+   "color Background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "echo-blur",
+  "name": "Echo Blur",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 4",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0",
+   "Inks: Ink strength 0..3 step 0.05 = 0",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Fade blur: Blur reach 0..100 step 1 = 0",
+   "Echo: Echo strength 0..200 step 1 = 110",
+   "Echo: Echo spread 0..100 step 1 = 32",
+   "Echo: Copies 1..8 step 1 = 1"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground",
+   "color Echo tint"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "emboss",
+  "name": "Emboss",
+  "controls": [
+   "Relief: Tone to edges 0..1 step 0.01 = 0.04",
+   "Relief: Height blur 0..18 step 0.1 = 1.2",
+   "Light: Light angle -180..179 step 1 = -132",
+   "Light: Light elevation 12..73 step 1 = 24",
+   "Light: Relief depth 1..12 step 0.1 = 11.5",
+   "Light: Light softness 0..16 step 0.1 = 2.2",
+   "Light: Crease shading 0..0.85 step 0.01 = 0.57",
+   "Paper: Paper fibre 0..1 step 0.01 = 0.62"
+  ],
+  "choices": [
+   "choice press: Emboss | Deboss",
+   "choice polarity: Light raised | Dark raised"
+  ],
+  "other": [
+   "color Paper colour",
+   "color Shadow tint"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "engraving",
+  "name": "Engraving",
+  "controls": [
+   "Lines: Line spacing 5..48 step 1 = 9",
+   "Lines: Line angle -89..89 step 1 = -35",
+   "Lines: Minimum weight 0..0.35 step 0.01 = 0.04",
+   "Lines: Maximum weight 0.4..1 step 0.01 = 0.7",
+   "Lines: Stroke jitter 0..1 step 0.01 = 0.3",
+   "Lines: Jitter seed 1..256 step 1 = 37",
+   "Tone: Contrast 0.4..2.8 step 0.05 = 1"
+  ],
+  "choices": [
+   "choice lineStyle: Straight | Wave | Contour-following (+1 more)",
+   "choice edgeMode: Smooth | Two-ink",
+   "choice carveMode: Print | Carve"
+  ],
+  "other": [
+   "color Ink",
+   "color Paper"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "fading-blur",
+  "name": "Fading Blur",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 4",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0",
+   "Inks: Ink strength 0..3 step 0.05 = 1",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 22",
+   "Fade blur: Blur reach 0..100 step 1 = 60",
+   "Fade blur: Fade starts at 0..95 step 1 = 48",
+   "Fade blur: Streak variation 0..100 step 1 = 85",
+   "Echo: Echo strength 0..200 step 1 = 0"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "film-grain-effect",
+  "name": "Film Grain Effect for Photos",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "flare-stipple",
+  "name": "Flare Stipple",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0.8"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "fluted-dusk",
+  "name": "Fluted Dusk",
+  "controls": [
+   "Light: Bevel 0.02..0.5 step 0.01 = 0.3",
+   "Light: Depth shadow 0..1 step 0.01 = 0.22",
+   "Light: Rim light 0..2 step 0.01 = 0.04",
+   "Light: Light angle 0..360 step 1 = 30",
+   "Grout: Grout width 0..0.2 step 0.005 = 0",
+   "Grout: Grout tone 0..1 step 0.01 = 0.05",
+   "Grain: Grain 0..1 step 0.01 = 0.32",
+   "Grain: Grain size 1..4 step 0.5 = 1.5",
+   "Glass: Columns 8..160 step 1 = 64",
+   "Glass: Magnify -3..2 step 0.05 = 2",
+   "Glass: Edge bend 0..1 step 0.01 = 0.6",
+   "Glass: Frost 0..3 step 0.05 = 1.8",
+   "Glass: Reed spread 0..1 step 0.01 = 0.5",
+   "Glass: Stretch 0..1 step 0.01 = 0.15",
+   "Ink: Source colour 0..1 step 0.01 = 0",
+   "Ink: Band strength 0..1 step 0.01 = 0.8",
+   "Ink: Band tone 0.05..0.95 step 0.01 = 0.24",
+   "Ink: Band width 0.02..0.4 step 0.01 = 0.12",
+   "Tone: Contrast -0.8..2 step 0.01 = 0.2",
+   "Tone: Brightness -1..1 step 0.01 = -0.06"
+  ],
+  "choices": [
+   "choice shape: Blocks | Flutes | Pane",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Shadow",
+   "color Light",
+   "color Band ink"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "fluted-glass",
+  "name": "Fluted Glass",
+  "controls": [
+   "Light: Bevel 0.02..0.5 step 0.01 = 0.3",
+   "Light: Depth shadow 0..1 step 0.01 = 0.25",
+   "Light: Rim light 0..2 step 0.01 = 0.1",
+   "Light: Light angle 0..360 step 1 = 30",
+   "Grout: Grout width 0..0.2 step 0.005 = 0.015",
+   "Grout: Grout tone 0..1 step 0.01 = 0.3",
+   "Grain: Grain 0..1 step 0.01 = 0.16",
+   "Grain: Grain size 1..4 step 0.5 = 1.5",
+   "Glass: Columns 8..160 step 1 = 64",
+   "Glass: Magnify -3..2 step 0.05 = 0.8",
+   "Glass: Edge bend 0..1 step 0.01 = 0.3",
+   "Glass: Frost 0..3 step 0.05 = 0.25",
+   "Glass: Reed spread 0..1 step 0.01 = 0.75",
+   "Glass: Stretch 0..1 step 0.01 = 0.8",
+   "Ink: Source colour 0..1 step 0.01 = 0.6",
+   "Ink: Band strength 0..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..2 step 0.01 = 0.45",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice shape: Blocks | Flutes | Pane",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Shadow",
+   "color Light"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "frosted-glass",
+  "name": "Frosted Glass",
+  "controls": [
+   "Pane: Pane cover 0.05..1 step 0.01 = 0.57",
+   "Pane: Haze 0..1 step 0.01 = 0.02",
+   "Pane: Frost grain 0..1 step 0.01 = 0.25",
+   "Pane: Glass colour 0..1 step 0.01 = 0.4",
+   "Pane: Rib steps 0..1 step 0.01 = 0.8",
+   "Pane: Glass glow 0..1 step 0.01 = 0.9",
+   "Pane: Bottom shade 0..1 step 0.01 = 0.5",
+   "Pane: Liquid strips 0..1 step 0.01 = 0",
+   "Light: Bevel 0.02..0.5 step 0.01 = 0.06",
+   "Light: Rim light 0..2 step 0.01 = 0.2",
+   "Light: Light angle 0..360 step 1 = 0",
+   "Grout: Grout width 0..0.2 step 0.005 = 0.005",
+   "Grout: Grout tone 0..1 step 0.01 = 0.75",
+   "Grain: Grain 0..1 step 0.01 = 0",
+   "Glass: Columns 8..160 step 1 = 11",
+   "Glass: Frost 0..3 step 0.05 = 1.6",
+   "Glass: Reed spread 0..1 step 0.01 = 0.35",
+   "Ink: Source colour 0..1 step 0.01 = 0.9",
+   "Ink: Band strength 0..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..2 step 0.01 = -0.2",
+   "Tone: Brightness -1..1 step 0.01 = 0.05"
+  ],
+  "choices": [
+   "choice shape: Blocks | Flutes | Pane",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Shadow",
+   "color Light"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "gilded-weave",
+  "name": "Gilded Weave",
+  "controls": [
+   "Woven surface: Thread count 0..100 step 1 = 75",
+   "Woven surface: Highlight sharpness 0.5..6 step 0.1 = 1.8",
+   "Woven surface: Light intensity 0..100 step 1 = 100",
+   "Woven surface: Thread thickness 1..12 step 0.5 = 5",
+   "Woven surface: Weave angle 0..180 step 1 = 24",
+   "Woven surface: Weave ratio 1..40 step 0.5 = 12",
+   "Woven surface: Metallic sheen 0..100 step 1 = 75",
+   "Woven surface: Fold depth 0..100 step 1 = 65",
+   "Color: Hue 0..360 step 1 = 43",
+   "Color: Saturation 0..100 step 1 = 88",
+   "Tone: Contrast -80..100 step 1 = 2",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "glass-block-default-look",
+  "name": "Pressed Glass",
+  "controls": [
+   "Light: Bevel 0.02..0.5 step 0.01 = 0.2",
+   "Light: Depth shadow 0..1 step 0.01 = 0.6",
+   "Light: Rim light 0..2 step 0.01 = 0.9",
+   "Light: Light angle 0..360 step 1 = 45",
+   "Grout: Grout width 0..0.2 step 0.005 = 0.015",
+   "Grout: Grout tone 0..1 step 0.01 = 0.08",
+   "Grain: Grain 0..1 step 0.01 = 0.12",
+   "Grain: Grain size 1..4 step 0.5 = 1.5",
+   "Glass: Columns 8..160 step 1 = 90",
+   "Glass: Block height 0.5..2 step 0.05 = 1",
+   "Glass: Magnify -3..2 step 0.05 = -1.8",
+   "Glass: Edge bend 0..1 step 0.01 = 0.25",
+   "Glass: Frost 0..3 step 0.05 = 0.9",
+   "Ink: Source colour 0..1 step 0.01 = 0",
+   "Ink: Band strength 0..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..2 step 0.01 = 0.55",
+   "Tone: Brightness -1..1 step 0.01 = 0.02"
+  ],
+  "choices": [
+   "choice shape: Blocks | Flutes | Pane",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Shadow",
+   "color Light"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "glass-drift-default-look",
+  "name": "Chrome Drift",
+  "controls": [
+   "Direction: Leading bars 0..1 step 0.01 = 0.2",
+   "Bars: Bars down the frame 8..120 step 1 = 34",
+   "Bars: Irregular thickness 0..1 step 0.01 = 0.75",
+   "Bars: Bar amount 0..1 step 0.01 = 0.8",
+   "Bars: Bar length 0..1 step 0.01 = 0.3",
+   "Bars: Cut into subject 0..1 step 0.01 = 0.5",
+   "Subject: Follow subject 0..1 step 0.01 = 0.9",
+   "Subject: Bar origin 0..1 step 0.01 = 0.5",
+   "Subject: Subject threshold 0.03..0.5 step 0.01 = 0.12",
+   "Glass: Smear 0..1 step 0.01 = 0.9",
+   "Glass: Refraction 0..1 step 0.01 = 0.35",
+   "Glass: Lens 0..1 step 0.01 = 0.3",
+   "Glass: Prism split 0..16 step 0.5 = 4",
+   "Glass: Prism tint 0..1 step 0.01 = 0.6",
+   "Glass: Edge light 0..1 step 0.01 = 0.8",
+   "Glass: Tail fade 0..1 step 0.01 = 0.4",
+   "Glass: Fragments 0..1 step 0.01 = 0.35",
+   "Tone: Contrast -0.8..2 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice direction: left | right",
+   "choice animate: off | on"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "grain-gradient",
+  "name": "Grain Gradient",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 2",
+   "Dither: Screen levels 2..8 step 1 = 3",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "graphite-plate",
+  "name": "Graphite Plate",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 4",
+   "Dither: Screen levels 2..8 step 1 = 4",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "grid-signal",
+  "name": "Grid Signal",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 96",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "halftone-generator",
+  "name": "Halftone Generator for Images",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 68",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "holo-default-look",
+  "name": "Prism Dust",
+  "controls": [
+   "Glint: Density 0..100 step 1 = 26",
+   "Glint: Highlight falloff 0.5..6 step 0.1 = 2.6",
+   "Glint: Intensity 0..100 step 1 = 92",
+   "Glint: Grain 1..12 step 0.5 = 2",
+   "Grating: Angle 0..180 step 1 = 90",
+   "Grating: Pitch 1..40 step 0.5 = 3.5",
+   "Grating: Sheen 0..100 step 1 = 26",
+   "Grating: Scatter 0..100 step 1 = 40",
+   "Color: Hue 0..360 step 1 = 186",
+   "Color: Spectrum spread 0..360 step 1 = 120",
+   "Color: Saturation 0..100 step 1 = 46",
+   "Tone: Contrast -80..100 step 1 = 18",
+   "Tone: Brightness -100..100 step 1 = -4",
+   "Motion: Sparkle rate 0..24 step 1 = 6"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "image-dithering",
+  "name": "Image Dithering Effect",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "infrared",
+  "name": "Infrared",
+  "controls": [
+   "Tone: Contrast 0.65..1.45 step 0.01 = 1",
+   "Finish: Tone smoothing 0..0.85 step 0.01 = 0",
+   "Finish: Grain 0..16 step 0.25 = 3"
+  ],
+  "choices": [
+   "choice placement: Full | Split"
+  ],
+  "other": [
+   "color Shadows",
+   "color Low tones",
+   "color Lower midtones",
+   "color Midtones",
+   "color Upper midtones",
+   "color High tones",
+   "color Highlights"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "ink-crosshatch",
+  "name": "Ink Crosshatch",
+  "controls": [
+   "Style: Pigment strength 0.3..1 step 0.01 = 0.94",
+   "Style: Mark scale 6..30 step 1 = 10",
+   "Style: Edge emphasis 0.1..1 step 0.01 = 0.75",
+   "Style: Paper texture 0.05..0.9 step 0.01 = 0.48"
+  ],
+  "choices": [
+   "choice mode: Crosshatch | Blueprint"
+  ],
+  "other": [
+   "color Ink",
+   "color Paper"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "ivory-melt",
+  "name": "Ivory Melt",
+  "controls": [
+   "Zone: Zone across 0..1 step 0.01 = 0.5",
+   "Zone: Zone down 0..1 step 0.01 = 0.47",
+   "Zone: Zone width 0.1..1.2 step 0.01 = 0.46",
+   "Zone: Zone height 0.1..1.2 step 0.01 = 0.9",
+   "Zone: Soft edge 0.05..1 step 0.01 = 0.6",
+   "Waves: Pull 0..0.15 step 0.001 = 0.04",
+   "Waves: Waves down the zone 2..40 step 1 = 12",
+   "Waves: Uneven folds 0..1 step 0.01 = 0.55",
+   "Waves: Sharp tips 0..1 step 0.01 = 0",
+   "Tongues: Tongue length 0..10 step 0.1 = 5",
+   "Tongues: Tongue sway 0..1 step 0.01 = 0.45",
+   "Liquid: Colour split 0..16 step 0.5 = 6",
+   "Liquid: Iridescence 0..1 step 0.01 = 1",
+   "Liquid: Gloss 0..1 step 0.01 = 0.7",
+   "Subject: Subject threshold 0.03..0.5 step 0.01 = 0.12",
+   "Tone: Contrast -0.8..2 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Film body",
+   "color Film tip"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "jumbotron",
+  "name": "Jumbotron",
+  "controls": [
+   "Grid: Cell size 3..40 step 1 = 10",
+   "Grid: Mark weight 5..40 step 1 = 34",
+   "Tone: Contrast -80..100 step 1 = 6",
+   "Tone: Brightness -100..100 step 1 = 6",
+   "Finish: Scanlines 0..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice matrixStyle: Marks | Jumbotron",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink",
+   "color Background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "knit",
+  "name": "Knit",
+  "controls": [
+   "Knit: Stitch size 10..52 step 1 = 44",
+   "Knit: Alternate row offset 0..0.5 step 0.01 = 0.07",
+   "Knit: Fibre 0..1 step 0.01 = 0.8",
+   "Knit: Yarn relief 0.2..1 step 0.01 = 1",
+   "Knit: Side light 0..1 step 0.01 = 0.84"
+  ],
+  "choices": [
+   "choice palette: Full colour | Rich yarn | Limited yarn"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "lantern-grid",
+  "name": "Lantern Grid",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 156",
+   "Field: Cell tiles 0..1 step 0.01 = 0.9",
+   "Field: Dark lattice 0..1 step 0.01 = 0.22",
+   "Field: Bloom 0..1 step 0.01 = 0.9",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 0.2",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "letterpress",
+  "name": "Letterpress",
+  "controls": [
+   "Letterpress: Ink level 0.15..0.85 step 0.01 = 0.6",
+   "Letterpress: Shadow ink level 0.15..0.95 step 0.01 = 0.5",
+   "Letterpress: Shape smoothing 0..1 step 0.01 = 0.3",
+   "Letterpress: Ink speckle 0..1 step 0.01 = 0.75",
+   "Letterpress: Deboss depth 0..1 step 0.01 = 0.4",
+   "Letterpress: Misregister 0..1 step 0.01 = 0.3",
+   "Paper: Paper grain 0..1 step 0.01 = 0.45",
+   "Tone: Contrast 0.6..1.8 step 0.01 = 1.1"
+  ],
+  "choices": [
+   "choice mode: Pop Dots | Letterpress",
+   "choice inks: 1 | 2"
+  ],
+  "other": [
+   "color Ink",
+   "color Shadow ink",
+   "color Paper colour"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "light-leak",
+  "name": "Light Leak",
+  "controls": [
+   "Leak: Leak position 0..1 step 0.01 = 0.2",
+   "Leak: Leak width 0.06..0.7 step 0.01 = 0.34",
+   "Leak: Leak strength 0.1..1.5 step 0.01 = 1.5",
+   "Leak: Leak warmth 0..1 step 0.01 = 0.8",
+   "Leak: Leak tilt -30..30 step 1 = 0",
+   "Leak: Bright streaks 0..1 step 0.01 = 0.6",
+   "Finish: Faded blacks 0..1 step 0.01 = 0.4",
+   "Finish: Saturation 0..1.5 step 0.01 = 1.05",
+   "Finish: Grain 0..1 step 0.01 = 0.24",
+   "Finish: Seed 1..999 step 1 = 17"
+  ],
+  "choices": [
+   "choice mode: Chroma Shift | Anaglyph | Light Leak"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "linocut",
+  "name": "Linocut",
+  "controls": [
+   "Lines: Line spacing 5..48 step 1 = 16",
+   "Lines: Line angle -89..89 step 1 = 82",
+   "Lines: Minimum weight 0..0.35 step 0.01 = 0",
+   "Lines: Maximum weight 0.4..1 step 0.01 = 0.94",
+   "Lines: Stroke jitter 0..1 step 0.01 = 0.28",
+   "Lines: Jitter seed 1..256 step 1 = 37",
+   "Tone: Contrast 0.4..2.8 step 0.05 = 1.15"
+  ],
+  "choices": [
+   "choice lineStyle: Straight | Wave | Contour-following (+1 more)",
+   "choice edgeMode: Smooth | Two-ink",
+   "choice carveMode: Print | Carve"
+  ],
+  "other": [
+   "color Ink",
+   "color Paper"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "liquid-code",
+  "name": "Liquid Code",
+  "controls": [
+   "Prism: Liquid distortion 0..100 step 1 = 20",
+   "Chrome: Surface blend 0..100 step 1 = 100",
+   "Chrome: Shadow falloff 0.5..6 step 0.1 = 0.7",
+   "Chrome: Intensity 0..100 step 1 = 100",
+   "Chrome: Fold scale 1..12 step 0.5 = 2",
+   "Grating: Angle 0..180 step 1 = 90",
+   "Grating: Pitch 1..40 step 0.5 = 5",
+   "Grating: Sheen 0..100 step 1 = 40",
+   "Grating: Contour flow 0..100 step 1 = 45",
+   "Typography: Glyph density 0..100 step 1 = 100",
+   "Typography: Glyph size 12..64 step 1 = 32",
+   "Color: Hue 0..360 step 1 = 160",
+   "Color: Spectrum spread 0..360 step 1 = 140",
+   "Color: Saturation 0..100 step 1 = 100",
+   "Tone: Contrast -80..100 step 1 = 18",
+   "Tone: Brightness -100..100 step 1 = -4"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Glyph color",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "liquid-glass-strips",
+  "name": "Liquid Glass Strips",
+  "controls": [
+   "Pane: Pane cover 0.05..1 step 0.01 = 0.57",
+   "Pane: Glass glow 0..1 step 0.01 = 0.9",
+   "Pane: Bottom shade 0..1 step 0.01 = 0.5",
+   "Pane: Liquid strips 0..1 step 0.01 = 0.78",
+   "Pane: Edge dispersion 0..1 step 0.01 = 0.48",
+   "Pane: Liquid blur 0..1 step 0.01 = 0.16",
+   "Pane: Dark rim 0..1 step 0.01 = 0.24",
+   "Light: Bevel 0.02..0.5 step 0.01 = 0.2",
+   "Light: Rim light 0..2 step 0.01 = 0.94",
+   "Light: Light angle 0..360 step 1 = 28",
+   "Grain: Grain 0..1 step 0.01 = 0",
+   "Glass: Columns 8..160 step 1 = 11",
+   "Glass: Reed spread 0..1 step 0.01 = 0.35",
+   "Ink: Source colour 0..1 step 0.01 = 0.9",
+   "Ink: Band strength 0..1 step 0.01 = 0",
+   "Tone: Contrast -0.8..2 step 0.01 = -0.2",
+   "Tone: Brightness -1..1 step 0.01 = 0.05"
+  ],
+  "choices": [
+   "choice shape: Blocks | Flutes | Pane",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Shadow",
+   "color Light"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "luminous-surge",
+  "name": "Luminous Surge",
+  "controls": [
+   "Liquid light: Shard density 0..100 step 1 = 82",
+   "Liquid light: Highlight falloff 0.5..6 step 0.1 = 1.4",
+   "Liquid light: Texture strength 0..100 step 1 = 100",
+   "Liquid light: Shard size 1..12 step 0.5 = 2",
+   "Liquid light: Feather spacing 1..40 step 0.5 = 6",
+   "Liquid light: Glow 0..100 step 1 = 45",
+   "Liquid light: Flow curvature 0..100 step 1 = 30",
+   "Color: Hue 0..360 step 1 = 32",
+   "Color: Spectrum spread 0..360 step 1 = 12",
+   "Color: Saturation 0..100 step 1 = 82",
+   "Tone: Contrast -80..100 step 1 = 10",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "marquee",
+  "name": "Marquee",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 16",
+   "Dither: Dither pixel size 1..8 step 1 = 2",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "mezzotint",
+  "name": "Mezzotint",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 3",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "nectar-scan",
+  "name": "Nectar Scan",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 164",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 15",
+   "Scan: Contour detail 0..1 step 0.01 = 0.75",
+   "Scan: Tonal body 0..1 step 0.01 = 0.4",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0.08",
+   "Finish: Paper grain 0..1 step 0.01 = 0.02"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Scan background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "newsprint-type",
+  "name": "Newsprint Type",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 2",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "numeral-field",
+  "name": "Numeral Field",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 7",
+   "Dither: Dither pixel size 1..8 step 1 = 2",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "opaline-echo",
+  "name": "Opaline Echo",
+  "controls": [
+   "Opaline light: Prismatic dust 0..100 step 1 = 58",
+   "Opaline light: Light falloff 0.5..6 step 0.1 = 1.2",
+   "Opaline light: Texture strength 0..100 step 1 = 100",
+   "Opaline light: Dust size 1..12 step 0.5 = 2",
+   "Opaline light: Fiber spacing 1..40 step 0.5 = 4",
+   "Opaline light: Pearl veil 0..100 step 1 = 62",
+   "Opaline light: Fiber irregularity 0..100 step 1 = 42",
+   "Color: Hue 0..360 step 1 = 34",
+   "Color: Spectrum spread 0..360 step 1 = 260",
+   "Color: Saturation 0..100 step 1 = 68",
+   "Tone: Contrast -80..100 step 1 = 4",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "pixel-art-converter",
+  "name": "Pixel Art Converter for Photos",
+  "controls": [
+   "Mosaic: Cell size 4..100 step 1 = 4",
+   "Color: Follow photo colors 0..1 step 0.01 = 0.85",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice dots: off | on",
+   "choice diagonal: off | on",
+   "choice checker: off | on",
+   "choice halftone: off | on",
+   "choice solid: off | on",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "color Paper color",
+   "color Color 1",
+   "color Color 2",
+   "color Color 3",
+   "color Color 4",
+   "color Color 5",
+   "color Color 6"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "pixel-sort",
+  "name": "Pixel Sort",
+  "controls": [
+   "Signal: Brightness threshold 0.14..0.64 step 0.01 = 0.24",
+   "Signal: Maximum span 32..1536 step 1 = 1350",
+   "Signal: Sort coverage 0.2..1 step 0.01 = 0.58",
+   "Signal: Span jitter 0..0.25 step 0.01 = 0.16"
+  ],
+  "choices": [
+   "choice mode: Pixel Sort | Slit Scan | VHS Tracking",
+   "choice axis: Rows | Columns",
+   "choice sortBy: Luminance | Hue",
+   "choice direction: Ascending | Descending"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "pool-light-default-look",
+  "name": "Shallow End",
+  "controls": [
+   "Water: Cells across 2..30 step 0.5 = 8",
+   "Water: Ripple 0..1.5 step 0.01 = 0.55",
+   "Water: Refraction 0..1 step 0.01 = 0.25",
+   "Water: Cell lens 0..1 step 0.01 = 0.6",
+   "Caustics: Line width 0.005..0.08 step 0.001 = 0.014",
+   "Caustics: Intensity 0..2 step 0.01 = 1.2",
+   "Caustics: Glow 0..1 step 0.01 = 0.55",
+   "Caustics: Ripple echo 0..1 step 0.01 = 0.5",
+   "Caustics: Colour fringe 0..1 step 0.01 = 0.25",
+   "Glints: Sparkle 0..1 step 0.01 = 0.5",
+   "Glints: Sparkle amount 0..1 step 0.01 = 0.35",
+   "Glints: Sparkle size 0.5..4 step 0.1 = 2.4",
+   "Floor: Water tint 0..1 step 0.01 = 0.35",
+   "Floor: Depth shade 0..1 step 0.01 = 0.2",
+   "Floor: Floor specks 0..1 step 0.01 = 0.1",
+   "Tone: Contrast -0.8..2 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0",
+   "Motion: Loop duration 2..30 step 0.5 = 10",
+   "Motion: Drift 0..1.5 step 0.01 = 0.3"
+  ],
+  "choices": [
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Water colour",
+   "color Light colour"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "press-screen",
+  "name": "Press Screen",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 4",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "prism-strands",
+  "name": "Prism Strands",
+  "controls": [
+   "Strands: Strand count 0..100 step 1 = 44",
+   "Strands: Light falloff 0.5..6 step 0.1 = 1",
+   "Strands: Intensity 0..100 step 1 = 100",
+   "Strands: Strand width 1..12 step 0.5 = 1.5",
+   "Wiggle: Wiggle scale 1..40 step 0.5 = 8",
+   "Wiggle: Glow 0..100 step 1 = 45",
+   "Wiggle: Wiggle 0..100 step 1 = 30",
+   "Color: Hue 0..360 step 1 = 20",
+   "Color: Spectrum spread 0..360 step 1 = 360",
+   "Color: Saturation 0..100 step 1 = 95",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "prismatic-veil",
+  "name": "Prismatic Veil",
+  "controls": [
+   "Glint: Density 0..100 step 1 = 96",
+   "Glint: Highlight falloff 0.5..6 step 0.1 = 0.8",
+   "Glint: Intensity 0..100 step 1 = 100",
+   "Glint: Grain 1..12 step 0.5 = 1",
+   "Grating: Angle 0..180 step 1 = 116",
+   "Grating: Pitch 1..40 step 0.5 = 22",
+   "Grating: Sheen 0..100 step 1 = 45",
+   "Grating: Scatter 0..100 step 1 = 20",
+   "Color: Hue 0..360 step 1 = 15",
+   "Color: Spectrum spread 0..360 step 1 = 360",
+   "Color: Saturation 0..100 step 1 = 88",
+   "Tone: Contrast -80..100 step 1 = 18",
+   "Tone: Brightness -100..100 step 1 = -3",
+   "Motion: Sparkle rate 0..24 step 1 = 3"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "rain-reveal-default-look",
+  "name": "Ivory Rain",
+  "controls": [
+   "Rain: Density 30..350 step 1 = 350",
+   "Rain: Threshold 0..0.9 step 0.01 = 0.15",
+   "Rain: Emerge 0..1.5 step 0.01 = 1.5",
+   "Tone: Contrast -0.8..1.4 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Foreground",
+   "color Background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "retro-matrix-default-look",
+  "name": "Midnight Terminal",
+  "controls": [
+   "Grid: Cell size 3..40 step 1 = 9",
+   "Grid: Mark weight 5..40 step 1 = 34",
+   "Tone: Contrast -80..100 step 1 = 26",
+   "Tone: Brightness -100..100 step 1 = -6",
+   "Motion: Rain 0..100 step 1 = 0",
+   "Finish: Scanlines 0..100 step 1 = 22"
+  ],
+  "choices": [
+   "choice matrixStyle: Marks | Jumbotron",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink",
+   "color Background"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "riso-glow-default-look",
+  "name": "Warm Press",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 4",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0",
+   "Inks: Ink strength 0..3 step 0.05 = 1.3",
+   "Inks: Plate offset 0..100 step 1 = 0",
+   "Inks: Plate balance -100..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 14",
+   "Motion: Speed 0.1..4 step 0.1 = 1",
+   "Motion: Amount 0..1.5 step 0.05 = 0.5",
+   "Fade blur: Blur reach 0..100 step 1 = 0",
+   "Echo: Echo strength 0..200 step 1 = 0"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice blending: Additive glow | Opaque inks (+2 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "riso-offset",
+  "name": "Riso Offset",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 1.5",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0",
+   "Inks: Ink strength 0..3 step 0.05 = 1.35",
+   "Inks: Plate offset 0..100 step 1 = 55",
+   "Inks: Plate balance -100..100 step 1 = 60",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 30",
+   "Fade blur: Blur reach 0..100 step 1 = 0",
+   "Echo: Echo strength 0..200 step 1 = 0"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice blending: Additive glow | Opaque inks (+2 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "satin-dots",
+  "name": "Satin Dots",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 18.5",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0.05",
+   "Inks: Ink strength 0..3 step 0.05 = 1",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Fade blur: Blur reach 0..100 step 1 = 0",
+   "Echo: Echo strength 0..200 step 1 = 0"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice blending: Additive glow | Opaque inks (+2 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "screen-print",
+  "name": "Screen Print",
+  "controls": [
+   "Blocks: Block size 1..24 step 0.5 = 6",
+   "Blocks: Block gap 0..0.9 step 0.05 = 0",
+   "Inks: Ink strength 0..3 step 0.05 = 1.4",
+   "Inks: Plate offset 0..100 step 1 = 15",
+   "Inks: Plate balance -100..100 step 1 = 40",
+   "Tone: Brightness -100..100 step 1 = 0",
+   "Tone: Contrast -80..100 step 1 = 50",
+   "Fade blur: Blur reach 0..100 step 1 = 0",
+   "Echo: Echo strength 0..200 step 1 = 0"
+  ],
+  "choices": [
+   "choice screenShape: Blocks | Round dots | Continuous (+1 more)",
+   "choice blending: Additive glow | Opaque inks (+2 more)",
+   "choice invert: off | on",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ink A",
+   "color Ink B",
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "silt-grain",
+  "name": "Silt Grain",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "silver-hound",
+  "name": "Silver Hound",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 1",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "silver-moire",
+  "name": "Silver Moiré",
+  "controls": [
+   "Moiré surface: Column count 0..100 step 1 = 65",
+   "Moiré surface: Light falloff 0.5..6 step 0.1 = 1.5",
+   "Moiré surface: Silver light 0..100 step 1 = 100",
+   "Moiré surface: Crescent size 1..12 step 0.5 = 6",
+   "Moiré surface: Pattern angle 0..180 step 1 = 90",
+   "Moiré surface: Row spacing 1..40 step 0.5 = 10",
+   "Moiré surface: Soft focus 0..100 step 1 = 25",
+   "Moiré surface: Fold curvature 0..100 step 1 = 50",
+   "Color: Hue 0..360 step 1 = 210",
+   "Color: Saturation 0..100 step 1 = 12",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [
+   "choice glintStyle: facets | veil | liquid | dust (+7 more)",
+   "choice animate: off | on"
+  ],
+  "other": [
+   "color Ground"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "sky-lattice",
+  "name": "Sky Lattice",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 5",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "slit-scan",
+  "name": "Slit Scan",
+  "controls": [
+   "Signal: Slit position 0.08..0.92 step 0.01 = 0.48",
+   "Signal: Displacement 0.02..0.42 step 0.01 = 0.13",
+   "Signal: Stretch 0.08..0.95 step 0.01 = 0.7",
+   "Signal: Clear start 0..0.75 step 0.01 = 0.34"
+  ],
+  "choices": [
+   "choice mode: Pixel Sort | Slit Scan | VHS Tracking",
+   "choice axis: Rows | Columns"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "solarize",
+  "name": "Solarize",
+  "controls": [
+   "Darkroom: Reversal / edge threshold 0.25..0.78 step 0.01 = 0.48",
+   "Darkroom: Effect strength 0.3..1 step 0.01 = 0.96",
+   "Darkroom: Photo brightness 0.1..1 step 0.01 = 0.85",
+   "Contours: Contour width 2..12 step 0.25 = 4",
+   "Contours: Halo radius 3..32 step 0.5 = 12"
+  ],
+  "choices": [],
+  "other": [
+   "color Contour color"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "spectral-split-default-look",
+  "name": "Veil Signal",
+  "controls": [
+   "Split: Cut position 0.1..0.9 step 0.01 = 0.47",
+   "Split: Cut glow 0..1 step 0.01 = 0.45",
+   "Blocks: Blocks across 6..60 step 1 = 20",
+   "Blocks: Block height 0.3..2 step 0.01 = 0.85",
+   "Blocks: Irregular sizes 0..1 step 0.01 = 0.6",
+   "Blocks: Block flatness 0..1 step 0.01 = 0.6",
+   "Spectrum: Spectral colour 0..1 step 0.01 = 0.9",
+   "Spectrum: Hue 0..1 step 0.01 = 0.55",
+   "Spectrum: Hue by tone 0..2 step 0.01 = 0.5",
+   "Spectrum: Hue per block 0..1 step 0.01 = 0.9",
+   "Spectrum: Exposure 0.5..2.5 step 0.01 = 1.5",
+   "Streaks: Streak length 0..1 step 0.01 = 0.35",
+   "Streaks: Streak amount 0..1 step 0.01 = 0.7",
+   "Tone: Contrast -0.8..2 step 0.01 = 0",
+   "Tone: Brightness -1..1 step 0.01 = 0",
+   "Scan: Line spacing 2..12 step 0.5 = 4",
+   "Scan: Line depth 0..1 step 0.01 = 0.65",
+   "Scan: Channel slip 0..12 step 0.5 = 3"
+  ],
+  "choices": [
+   "choice side: right | left",
+   "choice ground: auto | dark | light",
+   "choice animate: off | on"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "stained-glass",
+  "name": "Stained Glass",
+  "controls": [
+   "Panes: Cell size 32..144 step 1 = 108",
+   "Panes: Irregularity 0.12..1 step 0.01 = 0.94",
+   "Panes: Detail density 0..1 step 0.01 = 0.74",
+   "Panes: Seed 1..256 step 1 = 31",
+   "Lead: Lead width 1.5..12 step 0.1 = 5.6",
+   "Glass: Pane detail 0..1 step 0.01 = 0.5",
+   "Glass: Pane light falloff 0..1 step 0.01 = 0.92",
+   "Glass: Saturation 0..1.65 step 0.01 = 1.12",
+   "Glass: Sheen and glow 0..1 step 0.01 = 0.65",
+   "Glass: Glass texture 0..1 step 0.01 = 0.03",
+   "Glass: Backlight 0..1 step 0.01 = 0.12"
+  ],
+  "choices": [],
+  "other": [
+   "color Lead colour"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "stardust-rim",
+  "name": "Stardust Rim",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 1",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "thermal",
+  "name": "Thermal",
+  "controls": [
+   "Tone: Contrast 0.65..1.45 step 0.01 = 1",
+   "Finish: Tone smoothing 0..0.85 step 0.01 = 0.38",
+   "Finish: Grain 0..16 step 0.25 = 1.5"
+  ],
+  "choices": [
+   "choice placement: Full | Split"
+  ],
+  "other": [
+   "color Shadows",
+   "color Low tones",
+   "color Lower midtones",
+   "color Midtones",
+   "color Upper midtones",
+   "color High tones",
+   "color Highlights"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "trace-motion-default-look",
+  "name": "Chromatic Echo",
+  "controls": [
+   "Trace: Amount 0..100 step 1 = 48",
+   "Trace: Persistence (ms) 100..8000 step 50 = 1100",
+   "Trace: Weight 1..100 step 1 = 24",
+   "Trace: Sensitivity 0..100 step 1 = 74",
+   "Marks: Mark size 3..38 step 1 = 9",
+   "Marks: Fill 1..200 step 1 = 138",
+   "Marks: Age color 0..100 step 1 = 18",
+   "Tone: Contrast -80..100 step 1 = 0",
+   "Tone: Brightness -100..100 step 1 = 0"
+  ],
+  "choices": [],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "tulip-study",
+  "name": "Tulip Study",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 110",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0.08"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "vhs-tracking",
+  "name": "VHS Tracking",
+  "controls": [
+   "Signal: Chroma offset 2..38 step 1 = 14",
+   "Signal: Tracking bands 0.08..0.95 step 0.01 = 0.52",
+   "Signal: Line jitter 1..32 step 1 = 16",
+   "Signal: Noise 0.02..0.32 step 0.01 = 0.09",
+   "Signal: Colour bleed 1..28 step 1 = 5",
+   "Signal: Tracking stripes 0..1 step 0.01 = 0.96",
+   "Signal: Cyan scanline gain 0..1 step 0.01 = 0.88",
+   "Signal: Noise seed 1..256 step 1 = 37"
+  ],
+  "choices": [
+   "choice mode: Pixel Sort | Slit Scan | VHS Tracking"
+  ],
+  "other": [],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "vignette-bloom",
+  "name": "Vignette Bloom",
+  "controls": [
+   "-: Cell size 3..64 step 1 = 16",
+   "-: Coverage 0..100 step 1 = 100",
+   "-: Brightness -100..100 step 1 = 12",
+   "-: Contrast 0..250 step 1 = 115",
+   "Background: Background opacity 0..100 step 1 = 90",
+   "Animation: Speed 0..3 step 0.05 = 1",
+   "Animation: Motion intensity 0..100 step 1 = 60",
+   "Post effects: Bloom 0..100 step 1 = 25",
+   "Post effects: Vignette 0..100 step 1 = 38"
+  ],
+  "choices": [
+   "choice renderMode: characters | dither | mosaic (+22 more)",
+   "choice bgMode: solid | blurred | original | none",
+   "choice animate: on | off",
+   "choice animStyle: wave | pulse | shimmer | ripple (+1 more)",
+   "choice blurType: off | gaussian | directional | radial (+4 more)"
+  ],
+  "other": [
+   "color Background",
+   "text Advanced preset JSON (mask, lights, tone curve)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "wave-lines",
+  "name": "Wave Lines",
+  "controls": [
+   "Lines: Line spacing 5..48 step 1 = 28",
+   "Lines: Line angle -89..89 step 1 = 77",
+   "Lines: Wave amplitude 0..88 step 1 = 69",
+   "Lines: Wave frequency 0.5..9 step 0.1 = 1.4",
+   "Lines: Minimum weight 0..0.35 step 0.01 = 0.09",
+   "Lines: Maximum weight 0.4..1 step 0.01 = 0.91",
+   "Lines: Stroke jitter 0..1 step 0.01 = 0",
+   "Tone: Contrast 0.4..2.8 step 0.05 = 1.15"
+  ],
+  "choices": [
+   "choice lineStyle: Straight | Wave | Contour-following (+1 more)",
+   "choice edgeMode: Smooth | Two-ink",
+   "choice carveMode: Print | Carve"
+  ],
+  "other": [
+   "color Ink",
+   "color Paper"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "winged-reverie",
+  "name": "Winged Reverie",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 180",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = -10",
+   "Tone: Contrast -60..100 step 1 = 32",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "xerox",
+  "name": "Xerox",
+  "controls": [
+   "Type: Cell size 4..100 step 1 = 10",
+   "Dither: Dither pixel size 1..8 step 1 = 3",
+   "Dither: Screen levels 2..8 step 1 = 2",
+   "Dither: Star flares 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice typeStyle: Print | Marquee | Scaled",
+   "choice splitMode: Text in shadows | Text in highlights (+1 more)",
+   "choice ditherStyle: Bayer 2x2 | Bayer 4x4 | Bayer 8x8 (+6 more)",
+   "choice colorMode: Mono | Multi | Original | Tinted (+2 more)",
+   "choice invert: off | on"
+  ],
+  "other": [
+   "text Text",
+   "color Foreground",
+   "color Background",
+   "color Midtone (Toned)"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ },
+ {
+  "slug": "zero-bloom",
+  "name": "Zero Bloom",
+  "controls": [
+   "Grid: Columns 30..240 step 1 = 150",
+   "Field: Cell tiles 0..1 step 0.01 = 0",
+   "Field: Dark lattice 0..1 step 0.01 = 0",
+   "Field: Bloom 0..1 step 0.01 = 0",
+   "Field: Glyphs on tiles 0..1 step 0.01 = 1",
+   "Shape: Cloth grid 0..1 step 0.01 = 0",
+   "Shape: Size jitter 0..1 step 0.01 = 0",
+   "Tone: Brightness -60..60 step 1 = 0",
+   "Tone: Contrast -60..100 step 1 = 0",
+   "Finish: Glow 0..24 step 1 = 0",
+   "Finish: Scanlines 0..1 step 0.01 = 0",
+   "Finish: Paper grain 0..1 step 0.01 = 0"
+  ],
+  "choices": [
+   "choice invert: off | on",
+   "choice fieldFill: off | on",
+   "choice lightFrom: luminance | subject",
+   "choice cellShape: glyph | dot | cross",
+   "choice colorMode: mono | duotone | original",
+   "choice scanMode: off | monochrome"
+  ],
+  "other": [
+   "text Character ramp (dark to light)",
+   "color Field colour",
+   "color Ink",
+   "color Accent"
+  ],
+  "exports": [
+   "PNG"
+  ]
+ }
+]

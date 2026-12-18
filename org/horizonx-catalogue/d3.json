@@ -51,13 +51,12 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -115,11 +114,12 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -176,11 +176,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 5,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX click-burst. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -238,13 +240,12 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -302,11 +303,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 6,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX dot-trail. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -364,11 +367,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "5.5, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX flashlight. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -426,13 +431,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 4,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX ink-fluid. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -491,13 +496,12 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours 6,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX liquid-glass-trail. Next: show the",
+    "bend more and add colour fringing."
    ],
    "unit": "cursor-library"
   }
@@ -554,13 +558,18 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (win, round 3, ours 6,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX particle-web. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
-   "unit": "cursor-library"
+   "unit": "cursor-library",
+   "history": [
+    "org/cursor-verdicts.json#particle-web-r3"
+   ]
   }
  },
  {
@@ -615,15 +624,18 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (win, round 3, ours 6,",
+    "made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX rope. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
-   "unit": "cursor-library"
+   "unit": "cursor-library",
+   "history": [
+    "org/cursor-verdicts.json#rope-r3"
+   ]
   }
  },
  {
@@ -679,13 +691,13 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX spring-chain. Next: judging is on",
+    "hold (owner); next round: re-run the pair with the latest build and",
+    "fix what the judge named."
    ],
    "unit": "cursor-library"
   }
@@ -743,15 +755,18 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/hover-distort.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.75, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX swirl. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
-   "unit": "cursor-library"
+   "unit": "cursor-library",
+   "history": [
+    "org/cursor-verdicts.json#swirl-r3"
+   ]
   }
  },
  {
@@ -806,15 +821,18 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.75, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX y2k-arrow. Next: judging is on hold",
+    "(owner); next round: re-run the pair with the latest build and fix",
+    "what the judge named."
    ],
-   "unit": "cursor-library"
+   "unit": "cursor-library",
+   "history": [
+    "org/cursor-verdicts.json#y2k-arrow-r3"
+   ]
   }
  },
  {
@@ -869,13 +887,12 @@
   "licence": [],
   "tier": "paid (export is members only)",
   "status": "seen",
-  "ours": [
-   "packages/site-runtime/src/interact/cursor.ts"
-  ],
   "gap": {
    "reason": [
-    "No library of cursor effects tuned live and copied as HTML, Svelte",
-    "or React; ours is one ring cursor."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "4.25, made 2026-12-18); history only. Not judged (4oj). Built in",
+    "packages/cursor-library; HorizonX aero-arrow. Next: centre the art and",
+    "add a little idle motion."
    ],
    "unit": "cursor-library"
   }
@@ -929,12 +946,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours infinity-fade (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/aqua-infinity.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -988,12 +1009,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours loop-cross (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/blue-loopcross.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1048,12 +1073,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours slab-cut (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/blue-slab.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1108,12 +1137,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours fold-pair (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/blue-swirl-badge.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1167,12 +1200,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-brush.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Ours swash (packages/logo-library) is built; the verdicts are in ",
+    "lab/w-gap-logos/verdicts/copper-script.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1226,12 +1263,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours column-brackets (packages/logo-library) is built; the ",
+    "verdicts are in lab/w-gap-logos/verdicts/gold-column.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1286,12 +1327,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.25, made 2026-12-18); history only.",
+    "Ours arrow-pair (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/green-arrows.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1346,12 +1391,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-solid.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours hex-cube (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/hex-cube.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1405,12 +1454,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours iris-six (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/lilac-shutter.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1465,12 +1518,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v2.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours hub-square (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/lime-hub.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1525,12 +1582,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v2.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours starburst (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/lime-starburst.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1584,12 +1645,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours frost-six (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/mint-snowflake.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1644,12 +1709,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-brush.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours flourish (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/olive-flourish.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1703,12 +1772,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v3.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours ring-core (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/orange-core.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1763,12 +1836,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-stroke.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours drop-arcs (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/pale-drop.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1822,12 +1899,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v2.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours ornament (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/red-blackletter.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1882,12 +1963,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (win, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours chalice (packages/logo-library) is built; the verdicts are in ",
+    "lab/w-gap-logos/verdicts/red-chalice.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -1942,12 +2027,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Ours ribbon-tile (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/red-ribbon-tile.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2002,12 +2091,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-nature.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours facet-fox (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/rust-fox.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2061,12 +2154,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v3.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours split-oval (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/split-ellipse.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2121,12 +2218,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-v3.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Ours stripe-globe (packages/logo-library) is built; the verdicts ",
+    "are in lab/w-gap-logos/verdicts/striped-globe.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2180,12 +2281,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-radial.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6.75, made 2026-12-18); history only.",
+    "Ours north-star (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/teal-star.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2240,12 +2345,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours arrow-down (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/violet-arrowhead.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2299,12 +2408,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "6, made 2026-12-18); history only.",
+    "Ours gem-notch (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/violet-gem.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2359,12 +2472,16 @@
   "ours": [
    "packages/brand-kit/src/geometry.ts",
    "packages/vector-kit/src/svg.ts",
-   "skills/logo-designer/SKILL.md"
+   "skills/logo-designer/SKILL.md",
+   "packages/logo-library/src/marks-tile-b.ts",
+   "packages/logo-library/src/catalogue.ts"
   ],
   "gap": {
    "reason": [
-    "No browsable library of ready placeholder logos with copy as SVG",
-    "and recolour; we build a real mark on the grid."
+    "not judged (4op): the earlier judging is void (lose, round 5, ours",
+    "7, made 2026-12-18); history only.",
+    "Ours stride-h (packages/logo-library) is built; the verdicts are ",
+    "in lab/w-gap-logos/verdicts/violet-stride.json."
    ],
    "unit": "placeholder-logo-library"
   }
@@ -2441,8 +2558,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2517,8 +2635,8 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4oj); rival capture rendered; ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2593,8 +2711,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2661,10 +2780,16 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.67, made 2026-12-18); history only.",
+    "judged lose, round 1 (lab/w-gap-mockups/verdicts/coffee-pouch.json):",
+    "ours 3.67; next: lighting, materials, real",
+    "backdrop and model detail"
    ],
-   "unit": "mockup-studio"
+   "unit": "mockup-studio",
+   "history": [
+    "lab/w-gap-mockups/verdicts/coffee-pouch.json"
+   ]
   }
  },
  {
@@ -2734,8 +2859,8 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4oj); rival capture rendered; ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2807,8 +2932,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2874,8 +3000,9 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -2949,8 +3076,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3025,8 +3153,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3098,10 +3227,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4, made 2026-12-18); history only.",
+    "judged lose, round 1 (lab/w-gap-mockups/verdicts/night-laptop.json):",
+    "ours 4; next: lighting, materials, real",
+    "backdrop and model detail"
    ],
-   "unit": "mockup-studio"
+   "unit": "mockup-studio",
+   "history": [
+    "lab/w-gap-mockups/verdicts/night-laptop.json"
+   ]
   }
  },
  {
@@ -3165,8 +3300,8 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4oj); rival capture rendered; ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3241,8 +3376,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3314,8 +3450,8 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "not judged (4oj); rival capture rendered; ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3389,8 +3525,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3465,8 +3602,9 @@
   ],
   "gap": {
    "reason": [
-    "No scene editor that places a design on a device or pack with",
-    "camera, lights, shadow and motion and exports a still or a video."
+    "rival capture blank, recapture pending (the held editor",
+    "capture shows a loading spinner); ours exists in",
+    "packages/mockup-studio"
    ],
    "unit": "mockup-studio"
   }
@@ -3544,14 +3682,28 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-c.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Built as look jade-flute-glass-001 (technique flute-glass); judged",
+    "blind against the held capture, lost: colour 5 under 6, layout 4",
+    "under 6, imagery 4 under 7, motion 2 under 3, aesthetics 3.75",
+    "under 6.5, originality 4 under 6. Next: raise colour (5 to 6),",
+    "layout (4 to 6), imagery (4 to 7), motion (2 to 3), aesthetics",
+    "(3.75 to 6.5), originality (4 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-flute-glass-001-r2.json"
+   ]
+  },
+  "look": "jade-flute-glass-001"
  },
  {
   "url": "https://horizonx.so/shaders/alabaster-cyan-lagoon",
@@ -3636,13 +3788,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "slate-fluid-004",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -3730,15 +3890,25 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look orchid-folds-007 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "orchid-folds-007"
  },
  {
   "url": "https://horizonx.so/shaders/anodized-gunmetal-fold",
@@ -3811,15 +3981,28 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.75, made 2026-12-18); history only.",
+    "Built as look rose-crest-010 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
+   ]
+  },
+  "look": "rose-crest-010"
  },
  {
   "url": "https://horizonx.so/shaders/arctic-cerulean-aurora",
@@ -3893,14 +4076,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "saffron-arms-013",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
   }
  },
  {
@@ -3960,14 +4150,28 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "3.25, made 2026-12-18); history only.",
+    "Built as look cobalt-abyss-016 (technique abyss); judged blind",
+    "against the held capture, lost: colour 4 under 7, layout 4 under",
+    "8, imagery 3 under 8, motion 2 under 5, aesthetics 3.25 under 8,",
+    "originality 2 under 9. Next: raise colour (4 to 7), layout (4 to",
+    "8), imagery (3 to 8), motion (2 to 5), aesthetics (3.25 to 8),",
+    "originality (2 to 9)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/cobalt-abyss-016-r2.json"
+   ]
+  },
+  "look": "cobalt-abyss-016"
  },
  {
   "url": "https://horizonx.so/shaders/azure-peach-rise",
@@ -4052,13 +4256,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "meadow-shafts-019",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -4133,15 +4345,25 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look jade-folds-022 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "jade-folds-022"
  },
  {
   "url": "https://horizonx.so/shaders/botanical-moss-folds",
@@ -4227,14 +4449,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "lagoon-rays-025",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -4320,13 +4549,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "orchid-fluid-028",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -4412,14 +4649,25 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Built as look meadow-beam-031 (technique beam); judged blind",
+    "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
+    "raise aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
+  },
+  "look": "meadow-beam-031"
  },
  {
   "url": "https://horizonx.so/shaders/chladni-resonance-plate",
@@ -4504,14 +4752,27 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look jade-chladni-034 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
+  },
+  "look": "jade-chladni-034"
  },
  {
   "url": "https://horizonx.so/shaders/citrine-gold-plume",
@@ -4596,13 +4857,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-fluid-037",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -4690,14 +4959,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "slate-rays-040",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -4785,14 +5061,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "glacier-horizon-043",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
   }
  },
  {
@@ -4880,14 +5163,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "orchid-fluid-046",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -4960,13 +5250,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-flutes-049",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
+   ]
   }
  },
  {
@@ -5052,14 +5350,25 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look jade-folds-052 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "jade-folds-052"
  },
  {
   "url": "https://horizonx.so/shaders/crimson-laser-louvers",
@@ -5131,13 +5440,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "rose-pleat-055",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -5224,15 +5541,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look glacier-folds-058 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "glacier-folds-058"
  },
  {
   "url": "https://horizonx.so/shaders/cryo-tunnel-wave",
@@ -5319,14 +5646,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/ripple.ts",
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "copper-rays-061",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -5412,13 +5746,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "saffron-arms-064",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
   }
  },
  {
@@ -5491,13 +5833,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "rose-horizon-067",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
   }
  },
  {
@@ -5585,14 +5935,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "copper-rays-070",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -5679,15 +6036,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look ember-folds-073 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "ember-folds-073"
  },
  {
   "url": "https://horizonx.so/shaders/embossed-letterpress-card",
@@ -5772,13 +6139,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "lagoon-halftone-076",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+   ]
   }
  },
  {
@@ -5838,15 +6213,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-sphere.ts"
+   "packages/site-shaders/src/fx-sphere.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 3, ours",
+    "6.5, made 2026-12-18); history only.",
+    "Built as look jade-float-glass-079 (technique float-glass); judged",
+    "blind against the held capture, lost: originality 5 under 7. Next:",
+    "raise originality (5 to 7)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-float-glass-079-r3.json"
+   ]
+  },
+  "look": "jade-float-glass-079"
  },
  {
   "url": "https://horizonx.so/shaders/frost-horizontal-glaze",
@@ -5920,14 +6305,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "glacier-rays-082",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -5997,14 +6389,25 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Built as look rose-beam-085 (technique beam); judged blind against",
+    "the held capture, lost: aesthetics 5.5 under 5.75. Next: raise",
+    "aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
+  },
+  "look": "rose-beam-085"
  },
  {
   "url": "https://horizonx.so/shaders/glacier-iris-cloud",
@@ -6089,13 +6492,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "jade-rays-088",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -6183,14 +6594,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "cobalt-shafts-091",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -6277,15 +6695,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look glacier-folds-094 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "glacier-folds-094"
  },
  {
   "url": "https://horizonx.so/shaders/horizon-sunset-arc",
@@ -6370,14 +6798,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "orchid-horizon-097",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
   }
  },
  {
@@ -6465,14 +6900,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "meadow-fluid-100",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -6560,14 +7002,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "meadow-horizon-103",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
   }
  },
  {
@@ -6643,15 +7092,27 @@
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/flow-field.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-d.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Built as look lagoon-iridescent-flow-106 (technique",
+    "iridescent-flow); judged blind against the held capture, lost:",
+    "layout 5 under 6, motion 5 under 6, aesthetics 5.75 under 6.75,",
+    "originality 4 under 6. Next: raise layout (5 to 6), motion (5 to",
+    "6), aesthetics (5.75 to 6.75), originality (4 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-iridescent-flow-106-r2.json"
+   ]
+  },
+  "look": "lagoon-iridescent-flow-106"
  },
  {
   "url": "https://horizonx.so/shaders/kelvin-helmholtz-fluid-shear",
@@ -6736,14 +7197,27 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look slate-chladni-109 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
+  },
+  "look": "slate-chladni-109"
  },
  {
   "url": "https://horizonx.so/shaders/krypton-teal-silk",
@@ -6830,15 +7304,25 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look rose-folds-112 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "rose-folds-112"
  },
  {
   "url": "https://horizonx.so/shaders/lensed-einstein-lens",
@@ -6910,14 +7394,27 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look ember-chladni-115 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
+  },
+  "look": "ember-chladni-115"
  },
  {
   "url": "https://horizonx.so/shaders/liquid-meniscus-lens",
@@ -6990,14 +7487,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "saffron-flutes-118",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-flutes-049-r3.json"
+   ]
   }
  },
  {
@@ -7084,15 +7588,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look lagoon-folds-121 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "lagoon-folds-121"
  },
  {
   "url": "https://horizonx.so/shaders/magma-grid-river",
@@ -7177,13 +7691,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "meadow-pleat-124",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -7269,14 +7791,27 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look rose-chladni-127 (technique chladni); judged blind",
+    "against the held capture, lost: colour 5 under 8, layout 6 under",
+    "7, aesthetics 6 under 7.75, originality 5 under 6. Next: raise",
+    "colour (5 to 8), layout (6 to 7), aesthetics (6 to 7.75),",
+    "originality (5 to 6)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-chladni-015-r2.json"
+   ]
+  },
+  "look": "rose-chladni-127"
  },
  {
   "url": "https://horizonx.so/shaders/mezzotint-copperplate-relief",
@@ -7348,13 +7883,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "dusk-halftone-130",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+   ]
   }
  },
  {
@@ -7440,14 +7983,28 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.75, made 2026-12-18); history only.",
+    "Built as look dusk-crest-133 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
+   ]
+  },
+  "look": "dusk-crest-133"
  },
  {
   "url": "https://horizonx.so/shaders/molten-bronze-swell",
@@ -7532,14 +8089,25 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look slate-folds-136 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "slate-folds-136"
  },
  {
   "url": "https://horizonx.so/shaders/molten-rose-wave",
@@ -7625,15 +8193,28 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.75, made 2026-12-18); history only.",
+    "Built as look orchid-crest-139 (technique crest); judged blind",
+    "against the held capture, lost: colour 5 under 7, layout 5 under",
+    "7, imagery 5 under 6, motion 4 under 5, aesthetics 4.75 under",
+    "7.25, originality 3 under 7. Next: raise colour (5 to 7), layout",
+    "(5 to 7), imagery (5 to 6), motion (4 to 5), aesthetics (4.75 to",
+    "7.25), originality (3 to 7)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-crest-010-r2.json"
+   ]
+  },
+  "look": "orchid-crest-139"
  },
  {
   "url": "https://horizonx.so/shaders/neural-noise-cursor",
@@ -7704,15 +8285,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6.25, made 2026-12-18); history only.",
+    "Built as look orchid-neural-noise-142 (technique neural-noise);",
+    "judged blind against the held capture, lost: originality 5 under",
+    "7. Next: raise originality (5 to 7)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-neural-noise-142-r2.json"
+   ]
+  },
+  "look": "orchid-neural-noise-142"
  },
  {
   "url": "https://horizonx.so/shaders/nordic-slate-wave",
@@ -7798,14 +8389,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "meadow-horizon-145",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/glacier-horizon-043-r2.json"
+   ]
   }
  },
  {
@@ -7893,14 +8491,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "rose-fluid-148",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -7986,13 +8591,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "cobalt-pleat-151",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -8080,14 +8693,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "cobalt-fluid-154",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -8162,15 +8782,28 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/gpu/sim.ts",
-   "packages/site-runtime/src/scenes/particles.ts"
+   "packages/site-runtime/src/scenes/particles.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "4.75, made 2026-12-18); history only.",
+    "Built as look meadow-particle-veil-157 (technique particle-veil);",
+    "judged blind against the held capture, lost: colour 5 under 6,",
+    "layout 4 under 7, imagery 5 under 7, motion 5 under 6, aesthetics",
+    "4.75 under 7.5, originality 3 under 8. Next: raise colour (5 to",
+    "6), layout (4 to 7), imagery (5 to 7), motion (5 to 6), aesthetics",
+    "(4.75 to 7.5), originality (3 to 8)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-particle-veil-157-r2.json"
+   ]
+  },
+  "look": "meadow-particle-veil-157"
  },
  {
   "url": "https://horizonx.so/shaders/peridot-lagoon-citrine",
@@ -8256,15 +8889,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look meadow-folds-160 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "meadow-folds-160"
  },
  {
   "url": "https://horizonx.so/shaders/periwinkle-sapphire-mist",
@@ -8350,15 +8993,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look meadow-folds-163 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "meadow-folds-163"
  },
  {
   "url": "https://horizonx.so/shaders/phosphor-cobalt-ribbon",
@@ -8444,14 +9097,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "cobalt-fluid-166",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -8525,15 +9185,19 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-e.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "Built as look lagoon-pixel-beams-169 (technique pixel-beams); not",
+    "judged (4oj): judging is off, so no verdict file and the row stays",
+    "a gap."
    ],
    "unit": "shader-editor"
-  }
+  },
+  "look": "lagoon-pixel-beams-169"
  },
  {
   "url": "https://horizonx.so/shaders/prism-cobalt-shafts",
@@ -8620,14 +9284,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "orchid-shafts-172",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -8716,14 +9387,21 @@
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
-   "packages/site-shaders/src/fx-tunnel.ts"
+   "packages/site-shaders/src/fx-tunnel.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "meadow-fluid-175",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -8813,14 +9491,21 @@
    "packages/site-runtime/src/shaders/distortion.ts",
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-runtime/src/shaders/iridescent.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "copper-shafts-178",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -8893,15 +9578,27 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Built as look jade-radial-spectrum-181 (technique",
+    "radial-spectrum); judged blind against the held capture, lost:",
+    "motion 4 under 5, aesthetics 5.75 under 6, originality 4 under 8.",
+    "Next: raise motion (4 to 5), aesthetics (5.75 to 6), originality",
+    "(4 to 8)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/jade-radial-spectrum-181-r2.json"
+   ]
+  },
+  "look": "jade-radial-spectrum-181"
  },
  {
   "url": "https://horizonx.so/shaders/risograph-soy-overprint",
@@ -8974,14 +9671,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/film.ts"
+   "packages/site-runtime/src/shaders/film.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "jade-halftone-184",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/meadow-halftone-038-r2.json"
+   ]
   }
  },
  {
@@ -9067,14 +9771,25 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look orchid-folds-187 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "orchid-folds-187"
  },
  {
   "url": "https://horizonx.so/shaders/scallop-cyan-veil",
@@ -9159,13 +9874,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "glacier-shafts-190",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -9253,15 +9976,25 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look meadow-folds-193 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "meadow-folds-193"
  },
  {
   "url": "https://horizonx.so/shaders/shader-r",
@@ -9331,14 +10064,27 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.25, made 2026-12-18); history only.",
+    "Built as look slate-grain-texture-196 (technique grain-texture);",
+    "judged blind against the held capture, lost: colour 6 under 7,",
+    "layout 5 under 6, imagery 5 under 6, motion 5 under 6, aesthetics",
+    "5.25 under 7.25. Next: raise colour (6 to 7), layout (5 to 6),",
+    "imagery (5 to 6), motion (5 to 6), aesthetics (5.25 to 7.25)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-grain-texture-196-r2.json"
+   ]
+  },
+  "look": "slate-grain-texture-196"
  },
  {
   "url": "https://horizonx.so/shaders/silk-fold-velvet",
@@ -9426,14 +10172,21 @@
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
    "packages/site-shaders/src/fx-tunnel.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "rose-pleat-199",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -9507,14 +10260,28 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-f.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Built as look slate-silver-stream-202 (technique silver-stream);",
+    "judged blind against the held capture, lost: colour 4 under 6,",
+    "layout 4 under 7, imagery 3 under 6, motion 4 under 5, aesthetics",
+    "3.75 under 7, originality 2 under 8. Next: raise colour (4 to 6),",
+    "layout (4 to 7), imagery (3 to 6), motion (4 to 5), aesthetics",
+    "(3.75 to 7), originality (2 to 8)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-silver-stream-202-r2.json"
+   ]
+  },
+  "look": "slate-silver-stream-202"
  },
  {
   "url": "https://horizonx.so/shaders/solar-amber-beam",
@@ -9600,15 +10367,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-shaders/src/fx-beams.ts"
+   "packages/site-shaders/src/fx-beams.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Built as look orchid-beam-205 (technique beam); judged blind",
+    "against the held capture, lost: aesthetics 5.5 under 5.75. Next:",
+    "raise aesthetics (5.5 to 5.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-beam-014-r2.json"
+   ]
+  },
+  "look": "orchid-beam-205"
  },
  {
   "url": "https://horizonx.so/shaders/solar-honey-drift",
@@ -9693,13 +10470,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "saffron-rays-208",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -9787,15 +10572,25 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "6, made 2026-12-18); history only.",
+    "Built as look dusk-folds-211 (technique folds); judged blind",
+    "against the held capture, lost: colour 6 under 7, aesthetics 6",
+    "under 6.75. Next: raise colour (6 to 7), aesthetics (6 to 6.75)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/orchid-folds-005-r2.json"
+   ]
+  },
+  "look": "dusk-folds-211"
  },
  {
   "url": "https://horizonx.so/shaders/spectral-caustic-weave",
@@ -9881,14 +10676,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "copper-foil-214",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "7, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-foil-002-r2.json"
+   ]
   }
  },
  {
@@ -9962,14 +10764,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "lagoon-rays-217",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.5, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/ember-rays-011-r2.json"
+   ]
   }
  },
  {
@@ -10055,13 +10864,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "slate-pleat-220",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -10149,14 +10966,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "saffron-fluid-223",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -10244,14 +11068,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/fluid-gradient.ts",
-   "packages/site-shaders/src/presets.ts"
+   "packages/site-shaders/src/presets.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "ember-fluid-226",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -10337,14 +11168,21 @@
   "status": "seen",
   "ours": [
    "packages/site-shaders/src/fx-orb.ts",
-   "packages/site-shaders/src/fx-sphere.ts"
+   "packages/site-shaders/src/fx-sphere.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "orchid-drip-229",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "6, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
+   ]
   }
  },
  {
@@ -10428,13 +11266,21 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-b.ts",
+   "packages/shader-library/src/looks/export.ts"
+  ],
+  "look": "copper-drip-232",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 3, ours",
+    "6, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/lagoon-drip-044-r3.json"
+   ]
   }
  },
  {
@@ -10522,14 +11368,21 @@
   "status": "seen",
   "ours": [
    "packages/site-runtime/src/shaders/distortion.ts",
-   "packages/site-runtime/src/shaders/iridescent.ts"
+   "packages/site-runtime/src/shaders/iridescent.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "saffron-shafts-235",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-shafts-003-r2.json"
+   ]
   }
  },
  {
@@ -10616,14 +11469,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "ember-pleat-238",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -10710,14 +11570,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "lagoon-pleat-241",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/rose-pleat-018-r2.json"
+   ]
   }
  },
  {
@@ -10804,14 +11671,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "jade-fluid-244",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/slate-fluid-004-r2.json"
+   ]
   }
  },
  {
@@ -10887,15 +11761,25 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/ripple.ts"
+   "packages/site-runtime/src/shaders/ripple.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-c.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (lose, round 2, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Built as look dusk-wave-bands-247 (technique wave-bands); judged",
+    "blind against the held capture, lost: originality 4 under 5. Next:",
+    "raise originality (4 to 5)."
    ],
-   "unit": "shader-editor"
-  }
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/dusk-wave-bands-247-r2.json"
+   ]
+  },
+  "look": "dusk-wave-bands-247"
  },
  {
   "url": "https://horizonx.so/shaders/zephyr-cyan-vortex",
@@ -10981,14 +11865,21 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/flow-field.ts"
+   "packages/site-runtime/src/shaders/flow-field.ts",
+   "packages/shader-library/src/looks/looks.json",
+   "packages/shader-library/src/looks/engine-a.ts",
+   "packages/shader-library/src/looks/export.ts"
   ],
+  "look": "glacier-arms-250",
   "gap": {
    "reason": [
-    "No live editor with controls and ranges; no MP4, React or Svelte",
-    "export; no catalogue of named looks of this size."
+    "not judged (4op): the earlier judging is void (win, round 2, ours",
+    "6.75, made 2026-12-18); history only."
    ],
-   "unit": "shader-editor"
+   "unit": "shader-editor",
+   "history": [
+    "lab/w-gap-shaders/verdicts/saffron-arms-013-r2.json"
+   ]
   }
  },
  {
@@ -11072,10 +11963,20 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: colour 5<8",
+    "layout 6<7",
+    "imagery 3<8",
+    "aesthetics 4.25<7.5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/amber-oil.json"
+   ]
   }
  },
  {
@@ -11162,13 +12063,20 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/image-effects/src/engines/glyph.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5, made 2026-12-18); history only."
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/ascii-art-generator.json"
+   ]
   }
  },
  {
@@ -11246,13 +12154,20 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/image-effects/src/engines/glint.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5.25, made 2026-12-18); history only."
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/black-ice.json"
+   ]
   }
  },
  {
@@ -11329,10 +12244,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.75.",
+    "Falls: aesthetics 5.75<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/chroma-shift.json"
+   ]
   }
  },
  {
@@ -11407,14 +12328,20 @@
   "status": "seen",
   "ours": [
    "packages/studio/src/families/finish/glitch.ts",
-   "packages/studio/src/families/finish/grade.ts"
+   "packages/studio/src/families/finish/grade.ts",
+   "packages/image-effects/src/engines/matrix.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "4.75, made 2026-12-18); history only."
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/contour-map-default-look.json"
+   ]
   }
  },
  {
@@ -11490,10 +12417,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/crt-filter.json"
+   ]
   }
  },
  {
@@ -11576,10 +12509,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "6, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 6.",
+    "Falls: originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/echo-blur.json"
+   ]
   }
  },
  {
@@ -11660,10 +12599,16 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "6, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 6.",
+    "Falls: originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/echo-blur.json"
+   ]
   }
  },
  {
@@ -11757,10 +12702,18 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.75.",
+    "Falls: imagery 4<6",
+    "aesthetics 4.75<6",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/fluted-glass.json"
+   ]
   }
  },
  {
@@ -11842,10 +12795,18 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<6",
+    "aesthetics 4.5<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/gilded-weave.json"
+   ]
   }
  },
  {
@@ -11930,10 +12891,18 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.25, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.25.",
+    "Falls: layout 5<6",
+    "imagery 4<7",
+    "aesthetics 4.25<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/mezzotint.json"
+   ]
   }
  },
  {
@@ -12026,10 +12995,20 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 6<7",
+    "imagery 6<7",
+    "aesthetics 4.5<6.5",
+    "originality 5<8"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/halftone-generator.json"
+   ]
   }
  },
  {
@@ -12105,10 +13084,17 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/thermal.json"
+   ]
   }
  },
  {
@@ -12185,10 +13171,19 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: layout 4<6",
+    "imagery 3<5",
+    "aesthetics 3<5",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/retro-matrix-default-look.json"
+   ]
   }
  },
  {
@@ -12268,10 +13263,18 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: motion 2<3",
+    "aesthetics 5.5<6",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/letterpress.json"
+   ]
   }
  },
  {
@@ -12361,10 +13364,20 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 5<6",
+    "layout 4<5",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75",
+    "originality 3<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/liquid-code.json"
+   ]
   }
  },
  {
@@ -12440,13 +13453,20 @@
   "licence": [],
   "tier": "free to view; export dialog open",
   "status": "seen",
-  "ours": [],
+  "ours": [
+   "packages/image-effects/src/engines/dither.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
+  ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5.5, made 2026-12-18); history only."
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/marquee.json"
+   ]
   }
  },
  {
@@ -12528,10 +13548,19 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 3.75<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/newsprint-type.json"
+   ]
   }
  },
  {
@@ -12614,10 +13643,19 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 4.5<5.75",
+    "originality 3<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/pixel-art-converter.json"
+   ]
   }
  },
  {
@@ -12699,10 +13737,19 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: imagery 4<5",
+    "motion 1<4",
+    "aesthetics 3.75<5.75",
+    "originality 5<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/newsprint-type.json"
+   ]
   }
  },
  {
@@ -12776,14 +13823,20 @@
   "tier": "free to view; export dialog open",
   "status": "seen",
   "ours": [
-   "packages/site-runtime/src/shaders/reveal-masks.ts"
+   "packages/site-runtime/src/shaders/reveal-masks.ts",
+   "packages/image-effects/src/engines/liquid.ts",
+   "packages/image-effects/src/presets.ts",
+   "packages/image-effects/src/looks.json"
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (win, round 1, ours",
+    "5.75, made 2026-12-18); history only."
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/rain-reveal-default-look.json"
+   ]
   }
  },
  {
@@ -12868,10 +13921,17 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6.5"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/riso-offset.json"
+   ]
   }
  },
  {
@@ -12955,10 +14015,19 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.75.",
+    "Falls: colour 4<5",
+    "layout 5<6",
+    "imagery 4<6",
+    "aesthetics 3.75<5.75"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/image-dithering.json"
+   ]
   }
  },
  {
@@ -13037,10 +14106,20 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "3, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 3.",
+    "Falls: colour 3<4",
+    "layout 4<7",
+    "imagery 3<6",
+    "aesthetics 3<5.75",
+    "originality 5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/bit-plate.json"
+   ]
   }
  },
  {
@@ -13129,10 +14208,20 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.5.",
+    "Falls: colour 5<7",
+    "layout 5<7",
+    "imagery 5<7",
+    "aesthetics 4.5<7",
+    "originality 4<7"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/spectral-split-default-look.json"
+   ]
   }
  },
  {
@@ -13208,10 +14297,17 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.5, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.5.",
+    "Falls: imagery 6<7",
+    "aesthetics 5.5<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/thermal.json"
+   ]
   }
  },
  {
@@ -13286,10 +14382,16 @@
   ],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "5.75, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 5.75.",
+    "Falls: originality 3<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/vhs-tracking.json"
+   ]
   }
  },
  {
@@ -13378,10 +14480,20 @@
   "ours": [],
   "gap": {
    "reason": [
-    "No image or video in, effect out editor (ASCII, dither, riso and",
-    "the rest) with controls and PNG, JPEG, SVG, TXT export."
+    "not judged (4op): the earlier judging is void (lose, round 1, ours",
+    "4, made 2026-12-18); history only.",
+    "Own editor built (packages/image-effects); judged",
+    "round 1 beside the capture: ours 4.",
+    "Falls: colour 6<7",
+    "layout 5<7",
+    "imagery 3<7",
+    "aesthetics 4<6.75",
+    "originality 4<6"
    ],
-   "unit": "image-effect-editor"
+   "unit": "image-effect-editor",
+   "history": [
+    "lab/w-gap-image-fx/verdicts/arena-glyph.json"
+   ]
   }
  },
  {

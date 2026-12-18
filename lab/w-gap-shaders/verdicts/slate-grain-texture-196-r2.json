@@ -1,0 +1,94 @@
+{
+ "effect": "slate-grain-texture-196",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "shader-r",
+  "url": "https://horizonx.so/shaders/shader-r"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2211828,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 4,
+ "oursOverall": 5.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "motion",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.25,
+   "floor": 7.25
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A single copper-satin tone with soft folds reads as a warm, tactile",
+   "fabric, but the coarse uniform grain looks like a noise overlay and",
+   "flattens the highlights. Across the stills the folds barely shift, so",
+   "the motion is a slow, faint drift with little purpose."
+  ],
+  "rival": [
+   "Orange, cream and black give a bold, premium contrast with a clear",
+   "light source, and the grain is fine enough to hide banding. It is",
+   "still a stock blurred-gradient look; the light sweeps from top-left",
+   "towards a diagonal, which is visible motion but generic in intent."
+  ],
+  "verdict": [
+   "B is slightly stronger: its contrast, light direction and visible",
+   "sweep give it more presence, while A's monochrome satin has more",
+   "texture idea but noisier finish and almost no movement; neither goes",
+   "far beyond common gradient backgrounds."
+  ]
+ },
+ "at": "2026-12-18T01:33:12.234Z",
+ "url": "https://horizonx.so/shaders/shader-r",
+ "look": "slate-grain-texture-196"
+}

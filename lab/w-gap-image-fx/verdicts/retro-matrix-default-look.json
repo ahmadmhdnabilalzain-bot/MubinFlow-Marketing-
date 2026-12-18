@@ -1,0 +1,102 @@
+{
+ "slug": "retro-matrix-default-look",
+ "rounds": [
+  {
+   "effect": "retro-matrix-default-look",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "retro-matrix-default-look",
+    "url": "https://horizonx.so/textures/retro-matrix-default-look"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1957284,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 4,
+    "layout": 4,
+    "navigation": null,
+    "imagery": 3,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 3,
+   "falls": [
+    {
+     "criterion": "layout",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "imagery",
+     "ours": 3,
+     "floor": 5
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3,
+     "floor": 5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The terminal-green ASCII portrait is a familiar Matrix-style look, and",
+     "the face is hard to read: dense glyphs bunch at the top while the",
+     "lower half is mostly empty dots. Both stills are identical, so no",
+     "motion is visible."
+    ],
+    "rival": [
+     "A bold, high-contrast monochrome butterfly built from dithered",
+     "character cells reads clearly and fills the frame with real tonal",
+     "range, but the crop cuts off the wings awkwardly and the palette is",
+     "plain grey on black. Both stills are identical, so no motion is",
+     "visible."
+    ],
+    "verdict": [
+     "A is the stronger piece: its image is legible and its dithering has",
+     "more tonal range, while B is a common ASCII-portrait treatment with a",
+     "weak, unbalanced read. Neither shows any motion across its stills."
+    ]
+   },
+   "at": "2026-12-18T01:40:22.772Z",
+   "source": "portrait",
+   "oursSha": [
+    "36d9f4ac367a3cf0896d4a44f98d5a03f044ee9b0505449a81517694e004e30e",
+    "36d9f4ac367a3cf0896d4a44f98d5a03f044ee9b0505449a81517694e004e30e"
+   ],
+   "theirsSha": [
+    "075bf2c01f5630a651f73b7452ee45910075db013f0c658892f239512f3f1654",
+    "f58939ffef33b9ec8fc810d5e08e97baf91264f77f89c602239980d102c4558a"
+   ],
+   "family": null
+  }
+ ]
+}

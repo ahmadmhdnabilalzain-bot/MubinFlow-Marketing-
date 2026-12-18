@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.1822766
+```json
+{"A": {"colour": 5, "layout": 5, "imagery": 5, "motion": 6, "originality": 4, "reason": "A ghost-cursor trail on a dark dot grid. The muddy red-brown tint on the copies is dull against the navy-black, and the hard-edged, evenly spaced copies look stepped, not fluid. The trail does fade out cleanly once the cursor stops."}, "B": {"colour": 6, "layout": 5, "imagery": 6, "motion": 6, "originality": 4, "reason": "B is the same ghost-cursor idea with a warmer gold glow, softly blurred copies and a fine line. It finishes better and settles into a short glowing streak before it fades. The bottom toolbar takes a little from the composition, and the effect is still a familiar one."}, "verdict": "B is slightly better: its warm glow and softened copies give a smoother, more finished trail than A's stepped, muddy-toned cursors, though neither goes far beyond a common cursor-trail effect."}
+```

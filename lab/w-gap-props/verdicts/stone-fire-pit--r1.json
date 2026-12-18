@@ -1,0 +1,84 @@
+{
+ "prop": "stone-fire-pit",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2036948,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.33,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The pit is fully framed and centred, but its two identical bevelled",
+   "rings with one repeated flat stone texture look like a toy planter.",
+   "The surface has no wear, soot or varied stones, and the rendering is",
+   "soft and low-detail."
+  ],
+  "rival": [
+   "The photoscanned stones look believable, with natural grey basalt,",
+   "dusty ash in the bowl and good weathering. The pit sits too low, its",
+   "front stones appear clipped at the bottom edge, and an unrelated UI",
+   "card intrudes into the frame."
+  ],
+  "verdict": [
+   "A is clearly better as a fire pit: its scanned stones and ash look",
+   "real, while B is a generic procedural ring, though A needs a clean",
+   "reframe without the overlay or the crop."
+  ]
+ },
+ "at": "2026-12-18T01:38:29.105Z"
+}

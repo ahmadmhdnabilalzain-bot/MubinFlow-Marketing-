@@ -1,0 +1,67 @@
+{
+ "pair": "hub",
+ "rows": [
+  "https://horizonx.so/mcp",
+  "claim-075"
+ ],
+ "date": "2026-12-18T01:22:21.796Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Input types, required vs optional flags and allowed values for each tool (only bare parameter names listed)",
+    "Worked requests lack results and several argument values (colours format, id source)",
+    "Claude Code step is the only inline command; other clients only linked",
+    "No explanation of what 'colours', 'atlas', 'poster', 'elementId' or 'task' mean",
+    "No sort/limit ranges or pagination details (offset/limit semantics)",
+    "Links point to the loopback with no claim of what each guide contains",
+    "No error or auth-failure guidance"
+   ],
+   "rivalLacks": [
+    "FAQ section is empty (plans, limits, keys heading with no content)",
+    "Step 1 'pick your tool' gives no actual client-selection mechanism beyond the footer links",
+    "Tip says 'use one key per machine' but the page says there is no key to copy (contradiction)",
+    "No example JSON/argument payloads for worked requests beyond prose descriptions",
+    "No config for non-Claude-Code clients on this page (relies on linked guides)",
+    "Does not state the quota numbers or how limits reset"
+   ],
+   "reason": "A documents every tool with required/optional inputs, value enums, ranges and limit accounting, plus detailed worked requests with results and per-client guide links. B is concise and accurately lists its 9 tools and calls, but gives only bare input names with no types, ranges or required flags, so an agent has to guess usage.",
+   "costUsd": 0.1157099,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"FAQ section is empty (plans, limits, keys heading with no content)\",\"Step 1 'pick your tool' gives no actual client-selection mechanism beyond the footer links\",\"Tip says 'use one key per machine' but the page says there is no key to copy (contradiction)\",\"No example JSON/argument payloads for worked requests beyond prose descriptions\",\"No config for non-Claude-Code clients on this page (relies on linked guides)\",\"Does not state the quota numbers or how limits reset\"],\"missingInB\":[\"Input types, required vs optional flags and allowed values for each tool (only bare parameter names listed)\",\"Worked requests lack results and several argument values (colours format, id source)\",\"Claude Code step is the only inline command; other clients only linked\",\"No explanation of what 'colours', 'atlas', 'poster', 'elementId' or 'task' mean\",\"No sort/limit ranges or pagination details (offset/limit semantics)\",\"Links point to the loopback with no claim of what each guide contains\",\"No error or auth-failure guidance\"],\"reason\":\"A documents every tool with required/optional inputs, value enums, ranges and limit accounting, plus detailed worked requests with results and per-client guide links. B is concise and accurately lists its 9 tools and calls, but gives only bare input names with no types, ranges or required flags, so an agent has to guess usage.\",\"note\":\"A has minor flaws (empty FAQ, a stray 'one key per machine' tip contradicting the no-key sign-in flow), but still gives the agent much more usable detail.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Input types, required vs optional, allowed values and ranges (e.g. quality light/standard/rich, format html/react/svelte, limit bounds)",
+    "Expected return shapes or how paging works (offset/nextOffset)",
+    "Worked examples with concrete argument values and expected results; only tool names with placeholder args",
+    "Connect steps for non-Claude-Code clients on the page itself (only links)",
+    "Description of what `colours` format should be or how identity object is structured for design_md",
+    "Troubleshooting or a way to verify connection"
+   ],
+   "rivalLacks": [
+    "Concrete values for placeholders: the connect command shows 'the service' as the server name and an unusable multi-word name; a real name/URL is not given",
+    "Clear note on whether `claude mcp login` is needed/valid; the 'one key per machine' tip contradicts 'there is no key to copy'",
+    "FAQ content is empty (plans, limits, keys heading with no answers)",
+    "Connect snippets for other clients (only links to guides)",
+    "Whether `confirm_premium` flow or error behavior is described beyond one line"
+   ],
+   "reason": "B documents every tool with required/optional inputs, allowed values, ranges, paging, and quota impact, and gives worked requests with concrete arguments and results. A has a cleaner, directly runnable connect command, but its inputs are just bare names with no types or ranges and its examples use placeholders, leaving the agent to guess.",
+   "costUsd": 0.11520190000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Input types, required vs optional, allowed values and ranges (e.g. quality light/standard/rich, format html/react/svelte, limit bounds)\",\"Expected return shapes or how paging works (offset/nextOffset)\",\"Worked examples with concrete argument values and expected results; only tool names with placeholder args\",\"Connect steps for non-Claude-Code clients on the page itself (only links)\",\"Description of what `colours` format should be or how identity object is structured for design_md\",\"Troubleshooting or a way to verify connection\"],\"missingInB\":[\"Concrete values for placeholders: the connect command shows 'the service' as the server name and an unusable multi-word name; a real name/URL is not given\",\"Clear note on whether `claude mcp login` is needed/valid; the 'one key per machine' tip contradicts 'there is no key to copy'\",\"FAQ content is empty (plans, limits, keys heading with no answers)\",\"Connect snippets for other clients (only links to guides)\",\"Whether `confirm_premium` flow or error behavior is described beyond one line\"],\"reason\":\"B documents every tool with required/optional inputs, allowed values, ranges, paging, and quota impact, and gives worked requests with concrete arguments and results. A has a cleaner, directly runnable connect command, but its inputs are just bare names with no types or ranges and its examples use placeholders, leaving the agent to guess.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.2309118
+}

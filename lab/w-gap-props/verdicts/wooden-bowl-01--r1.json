@@ -1,0 +1,89 @@
+{
+ "prop": "wooden-bowl-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19135639999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3,
+ "whole": {
+  "ours": true,
+  "rival": true
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A wood-toned shell with smeared, procedural-looking streaks that read",
+   "more like a gradient than grain. The silhouette is a simple faceted",
+   "shallow bowl with visible polygon edges and no visible interior or rim",
+   "thickness, so it reads as a low-poly placeholder."
+  ],
+  "rival": [
+   "A photogrammetry-style scan of a rough, organic root-wood bowl with",
+   "believable weathered grain, cracks and rim wear. It reads clearly as a",
+   "hand-carved object, though a UI card intrudes at the frame edge (not",
+   "over the bowl) and the composition sits low and slightly off-centre."
+  ],
+  "verdict": [
+   "B is far better: B is a detailed, realistic and characterful scanned",
+   "wooden bowl, while A is a faceted low-poly shape with a flat, smeared",
+   "texture."
+  ]
+ },
+ "at": "2026-12-18T01:41:35.879Z"
+}

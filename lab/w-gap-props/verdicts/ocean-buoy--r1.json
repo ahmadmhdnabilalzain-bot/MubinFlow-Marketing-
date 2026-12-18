@@ -1,0 +1,88 @@
+{
+ "prop": "ocean-buoy",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1651766,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The red body has a blurry, low-resolution texture with a smeared,",
+   "face-like blotch, and the lantern is a flat yellow block. The form",
+   "doesn't hold together: the lantern floats above the frame, the legs",
+   "don't touch it or the hull, and the low-poly hull shows visible",
+   "faceting. It is centred well, but it reads as a rough placeholder."
+  ],
+  "rival": [
+   "The coral paint looks believable, with rust streaks, chipping and",
+   "grime at the waterline, and the lattice tower, lantern, rails and",
+   "bolts are modelled in convincing detail. The frame hurts it, though:",
+   "the buoy is cut off at the left and bottom edges, and a UI card",
+   "overlaps the second panel."
+  ],
+  "verdict": [
+   "A is clearly better: its model, materials and wear are near production",
+   "quality and it reads at once as a buoy, while B is a disconnected,",
+   "low-poly sketch with a smeared texture; A loses points only for its",
+   "cropping and the UI clutter around it."
+  ]
+ },
+ "at": "2026-12-18T01:31:01.419Z"
+}

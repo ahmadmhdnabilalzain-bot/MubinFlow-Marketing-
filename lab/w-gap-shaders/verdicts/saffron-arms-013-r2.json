@@ -1,0 +1,86 @@
+{
+ "effect": "saffron-arms-013",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "arctic-cerulean-aurora",
+  "url": "https://horizonx.so/shaders/arctic-cerulean-aurora"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.18459319999999999,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 5,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 2,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 3,
+ "oursOverall": 6.75,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "The warm amber-to-white palette reads clearly against its deep brown",
+   "shadows, and the centred spiral gives the frame a strong focal point.",
+   "The finish is smooth with no visible banding. The swirl rotates and",
+   "wisps across the three frames, but a fluid vortex is a common shader",
+   "idea, and the hot core risks blowing out to flat white."
+  ],
+  "rival": [
+   "The blue-cyan palette is pleasant but washed out, and the right",
+   "two-thirds is an almost flat pale field, so the composition has no",
+   "focal point. Heavy noise, soft mush and rounded corners make it look",
+   "like a camera capture of a screen, and the three frames barely change."
+  ],
+  "verdict": [
+   "A is clearly stronger: it has a deliberate focal composition, a richer",
+   "palette, a cleaner render and motion you can see, while B is a nearly",
+   "static, unfocused blur with a degraded finish."
+  ]
+ },
+ "at": "2026-12-18T01:23:14.864Z",
+ "url": "https://horizonx.so/shaders/arctic-cerulean-aurora",
+ "look": "saffron-arms-013",
+ "covers": [
+  "https://horizonx.so/shaders/arctic-cerulean-aurora",
+  "https://horizonx.so/shaders/cobalt-electric-ribbon",
+  "https://horizonx.so/shaders/crimson-amaranth-vortex",
+  "https://horizonx.so/shaders/deep-cyan-lagoon",
+  "https://horizonx.so/shaders/magenta-rose-jet",
+  "https://horizonx.so/shaders/midnight-indigo-flare",
+  "https://horizonx.so/shaders/molten-gold-horizon",
+  "https://horizonx.so/shaders/porcelain-azure-swell",
+  "https://horizonx.so/shaders/prism-plum-champagne",
+  "https://horizonx.so/shaders/sakura-orchid-wave",
+  "https://horizonx.so/shaders/solstice-copper-dawn",
+  "https://horizonx.so/shaders/sunset-coral-swirl",
+  "https://horizonx.so/shaders/verdigris-mint-lagoon",
+  "https://horizonx.so/shaders/warm-amber-silk",
+  "https://horizonx.so/shaders/wisteria-mist-sunburst",
+  "https://horizonx.so/shaders/zephyr-cyan-vortex"
+ ]
+}

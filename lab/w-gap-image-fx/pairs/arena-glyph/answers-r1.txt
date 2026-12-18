@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2070108
+```json
+{"A": {"colour": 7, "layout": 7, "imagery": 7, "motion": 2, "originality": 5, "reason": "A sharp, well-lit skate photo with a warm rim light against a teal sky. The ASCII texture is masked to the figure, but it's patchy and blotchy over the torso. Both stills are identical, so no motion shows."}, "B": {"colour": 6, "layout": 5, "imagery": 3, "motion": 2, "originality": 4, "reason": "A coarse, pixelated source with a heavy ASCII field that swamps the ground and leaves the small, murky figure without enough weight. Both stills are identical, so no motion shows."}, "verdict": "A is better: its photo, light and diagonal composition are far stronger, and its glyph effect is more controlled. Neither shows any movement across the two stills."}
+```

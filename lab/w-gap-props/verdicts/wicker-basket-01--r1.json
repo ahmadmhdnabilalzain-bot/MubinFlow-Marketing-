@@ -1,0 +1,89 @@
+{
+ "prop": "wicker-basket-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1946964,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 5,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The basket is fully in frame and centred. It reads as a stack of",
+   "smooth wood-grain rings rather than woven wicker: the material is",
+   "plausible but uniform, and the surface has no weave, stitching or",
+   "wear."
+  ],
+  "rival": [
+   "The woven body, twisted rim and believable dark rattan finish make",
+   "this a convincing wicker basket. The bottom of the basket meets the",
+   "bottom edge of the image and a UI pop-up covers the right side of the",
+   "frame, so the shot is not clean."
+  ],
+  "verdict": [
+   "B is the better model: it has real weave detail and a realistic rattan",
+   "finish, while A is a plain stack of rings, although B's frame is",
+   "cropped and partly covered."
+  ]
+ },
+ "at": "2026-12-18T01:41:16.736Z"
+}

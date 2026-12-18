@@ -1,6 +1,7 @@
 // LEDGER 4od: a picture the source refuses (bot check, 403) may be left
 // out of a gate only when listed with date and reason; LEDGER 4ny: any
 // other missing reference still stops the run.
+import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

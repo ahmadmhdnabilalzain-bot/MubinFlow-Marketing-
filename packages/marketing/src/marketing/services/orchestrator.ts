@@ -12,6 +12,7 @@ import {
 import {
   marketingDoor, marketingRefuseInternal, marketingSafely,
 } from "./common";
+import type { MarketingJudged } from "./judge-loop";
 import type { MarketingLessonStore } from "./lesson-store";
 import type { MarketingMeter } from "./meter";
 import {
@@ -39,6 +40,12 @@ export type MarketingOrchestratorDeps = {
     Promise<{ ok: true } | { ok: false; reason: string }>;
   /** Approved lessons shown at a task's start; none if unset. */
   lessons?: MarketingLessonStore;
+  /** Judges the piece a maker has made, files the verdict and gives it
+   * back, for the round asked (LEDGER 4oi). Unset: the flow does not
+   * judge (paid judging is held, LEDGER 4oj); the store's gates still
+   * refuse a visual piece without a passing verdict. */
+  judge?: (i: { client: string; step: MarketingStep; round: number }) =>
+    Promise<MarketingJudged>;
 };
 
 /** Its own choices. */
@@ -74,7 +81,9 @@ export type MarketingWalk = {
   left?: MarketingStep[];
   /** Pieces the expert could not approve for the client, and why. */
   held?: { artifact: string; version: number; key?: string | undefined;
-    why: string }[];
+    why: string;
+    /** Every round's verdict, when the judge's loop held the piece. */
+    verdicts?: readonly unknown[] }[];
 };
 
 const In = z.object({ client: MarketingClientId, period: MarketingPeriod });

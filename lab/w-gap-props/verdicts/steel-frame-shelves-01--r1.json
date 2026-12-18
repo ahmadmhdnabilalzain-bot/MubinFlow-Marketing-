@@ -1,0 +1,79 @@
+{
+ "prop": "steel-frame-shelves-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19703980000000001,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 3,
+ "oursOverall": 5,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole unit is in frame, and the zigzag diagonal bracing gives it",
+   "some character. The wood texture looks flat and tiled, the posts use a",
+   "noisy bump texture, and the lighting and shadow look basic, so the",
+   "render reads as low-fidelity."
+  ],
+  "rival": [
+   "The light oak boards with edge banding, matte black square tubing and",
+   "soft shadows look clean and believable. The top and bottom are cut",
+   "off, a UI card covers the right edge, and the design is a generic",
+   "catalogue shelf."
+  ],
+  "verdict": [
+   "B is the better-made render, with more convincing materials and",
+   "finish, but A is the more useful picture because it shows the whole",
+   "object uncropped and has a more distinctive braced frame."
+  ]
+ },
+ "at": "2026-12-18T01:40:47.857Z"
+}

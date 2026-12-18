@@ -1,0 +1,93 @@
+{
+ "mockup": "credit-card",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "credit-card-mockup",
+  "url": "https://horizonx.so/mockups/credit-card-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2029428,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 4,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4,
+   "floor": 7.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The blue-violet gradient on a warm grey ground is pleasant but",
+   "generic. The chip sits on top of the 'Leads' figure and hides it, the",
+   "bar chart runs past its panel, and the shadow is a flat offset slab",
+   "that doesn't match the card's tilt, so the object reads as a quick CSS",
+   "mockup rather than a real card."
+  ],
+  "rival": [
+   "The restrained navy-on-charcoal palette and soft raking light look",
+   "premium. The upright card sits centred on a ledge with plenty of",
+   "space, and it has a believable brushed-metal finish and contactless",
+   "chip. Points come off for the low-resolution, smeared texture, a chip",
+   "that looks pasted on, weak contact shadow and edge definition, and a",
+   "familiar fintech-card composition."
+  ],
+  "verdict": [
+   "B is clearly better: it reads as a real, premium physical card with",
+   "coherent lighting and clean composition, while A has a chip covering",
+   "its own data, spilling elements and an unconvincing shadow."
+  ]
+ },
+ "at": "2026-12-18T01:31:16.879Z"
+}

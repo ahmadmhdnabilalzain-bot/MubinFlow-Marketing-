@@ -1,0 +1,63 @@
+{
+ "pair": "setup-gemini-cli",
+ "rows": [
+  "https://horizonx.so/mcp/gemini-cli"
+ ],
+ "date": "2026-12-18T01:25:42.412Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": false,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "Sign-in/OAuth flow for a browser-based machine (/mcp auth)",
+    "Explanation of what the tools can do (find, tune, export, search library, palette)",
+    "Plan, limit and allowance information",
+    "A one-line CLI add command (gemini mcp add) as an alternative to editing JSON",
+    "Troubleshooting or FAQ content",
+    "Where to create the bearer token and how to set MARKETING_MCP_TOKEN"
+   ],
+   "rivalLacks": [
+    "Verification step to confirm the connection works (e.g. run /mcp list)",
+    "Restart or reload instruction after editing settings.json for the API-key path",
+    "Command to run the server locally, which is not needed for a hosted service",
+    "Space-free server name: the add command and the settings.json key use 'the service' as the name, which contains a space",
+    "Placement of the Authorization header example relative to the CLI add command (it only shows the JSON config, not the CLI --header equivalent)"
+   ],
+   "reason": "A gives a complete, ready-to-run flow: a one-line add command, OAuth sign-in steps, an API-key fallback with the exact settings.json, example prompts, capabilities and limits. B has a correct config and a useful status-check step, but it is thin and does not say how to obtain or set the bearer token.",
+   "costUsd": 0.10347390000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"Verification step to confirm the connection works (e.g. run /mcp list)\",\"Restart or reload instruction after editing settings.json for the API-key path\",\"Command to run the server locally, which is not needed for a hosted service\",\"Space-free server name: the add command and the settings.json key use 'the service' as the name, which contains a space\",\"Placement of the Authorization header example relative to the CLI add command (it only shows the JSON config, not the CLI --header equivalent)\"],\"missingInB\":[\"Sign-in/OAuth flow for a browser-based machine (/mcp auth)\",\"Explanation of what the tools can do (find, tune, export, search library, palette)\",\"Plan, limit and allowance information\",\"A one-line CLI add command (gemini mcp add) as an alternative to editing JSON\",\"Troubleshooting or FAQ content\",\"Where to create the bearer token and how to set MARKETING_MCP_TOKEN\"],\"reason\":\"A gives a complete, ready-to-run flow: a one-line add command, OAuth sign-in steps, an API-key fallback with the exact settings.json, example prompts, capabilities and limits. B has a correct config and a useful status-check step, but it is thin and does not say how to obtain or set the bearer token.\",\"caveat\":\"\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": true,
+   "outcome": "rival",
+   "ours": 6,
+   "rival": 8,
+   "oursLacks": [
+    "No explanation of how to add the server via a CLI command (gemini mcp add) as an alternative to hand-editing JSON",
+    "No guidance on how to set or provide the MARKETING_MCP_TOKEN environment variable or where a token comes from",
+    "No description of the available tools beyond marketing_library_status, or what the server can do",
+    "No mention of authentication/sign-in flow, or whether the default config needs auth",
+    "No troubleshooting or verification of success beyond one status call, and no note on merging with an existing settings.json",
+    "No link to Gemini CLI docs"
+   ],
+   "rivalLacks": [
+    "No note on merging the JSON into an existing settings.json (the entry sits under mcpServers) or restarting Gemini CLI after editing it",
+    "The server name contains a space ('the service') in both the CLI command and the JSON key, which may need quoting or a hyphenated name; the CLI command does not quote it",
+    "No verification step, such as a status-tool call or /mcp list, to confirm the connection works",
+    "No explanation of how to supply the API key via an environment variable instead of pasting it inline"
+   ],
+   "reason": "B gives a fuller, more usable setup: a one-line gemini mcp add command, an OAuth sign-in path, an API-key fallback with where to create the key, plan and limit info, capabilities and varied example prompts. A is accurate and concise, with a working JSON config, local start command and a verification step, but it says nothing about where the bearer token comes from and describes little of what the server does.",
+   "costUsd": 0.10409990000000001,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"No explanation of how to add the server via a CLI command (gemini mcp add) as an alternative to hand-editing JSON\",\"No guidance on how to set or provide the MARKETING_MCP_TOKEN environment variable or where a token comes from\",\"No description of the available tools beyond marketing_library_status, or what the server can do\",\"No mention of authentication/sign-in flow, or whether the default config needs auth\",\"No troubleshooting or verification of success beyond one status call, and no note on merging with an existing settings.json\",\"No link to Gemini CLI docs\"],\"missingInB\":[\"No note on merging the JSON into an existing settings.json (the entry sits under mcpServers) or restarting Gemini CLI after editing it\",\"The server name contains a space ('the service') in both the CLI command and the JSON key, which may need quoting or a hyphenated name; the CLI command does not quote it\",\"No verification step, such as a status-tool call or /mcp list, to confirm the connection works\",\"No explanation of how to supply the API key via an environment variable instead of pasting it inline\"],\"reason\":\"B gives a fuller, more usable setup: a one-line gemini mcp add command, an OAuth sign-in path, an API-key fallback with where to create the key, plan and limit info, capabilities and varied example prompts. A is accurate and concise, with a working JSON config, local start command and a verification step, but it says nothing about where the bearer token comes from and describes little of what the server does.\"}"
+  }
+ ],
+ "outcome": "rival",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.20757380000000003
+}

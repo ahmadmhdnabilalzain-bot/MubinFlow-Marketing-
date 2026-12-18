@@ -1,0 +1,89 @@
+{
+ "prop": "multi-cleaner-5-litre",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20097479999999998,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A plain green bottle with a gold cap, low-poly and almost flat-shaded",
+   "with a blotchy texture. It reads as a wine or soda bottle, not a 5",
+   "litre multi-purpose cleaner jug: there is no handle, no label and the",
+   "proportions are wrong."
+  ],
+  "rival": [
+   "A believable blue HDPE jerrycan with a moulded handle, a ribbed white",
+   "cap, a hazard label and light surface wear. It clearly reads as a 5",
+   "litre cleaner. The bottom is cut off by the frame, and a website UI",
+   "card sits at the right edge of the screenshot."
+  ],
+  "verdict": [
+   "B is much better: its material, form and label make it read as a 5",
+   "litre cleaner container, while A is a generic low-detail bottle of the",
+   "wrong type, although only A shows the whole object."
+  ]
+ },
+ "at": "2026-12-18T01:40:05.286Z"
+}

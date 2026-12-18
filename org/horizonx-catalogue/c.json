@@ -108,12 +108,26 @@
    "manifest": "lab/w-hx-c/shots/.well-known/api-catalog/manifest.json",
    "text": "lab/w-hx-c/shots/.well-known/api-catalog/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/5 (2026-12-18)",
+   "next": [
+    "a link to dedicated MCP documentation page (service-doc points",
+    " only to llms.txt); a link to brand facts; auth or sign-in gui",
+    "dance for the MCP endpoint"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/api-catalog.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -140,10 +154,25 @@
   },
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 9/7 vs 7/8 (2026-12-18)",
+   "next": [
+    "Authentication is declared 'none' with no mention of sign-in o",
+    "r a token, though the setup tool has a token flag, so how to a",
+    "uthenticate if the endpoint requires it is unclear; Premium or",
+    " confirmation flow for downloads and any link to docs/plan lim",
+    "its; Actual setup text is behind per-client URLs not included,",
+    " so an agent cannot configure the client from this file alone"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/manifest.json"
+   ]
   }
  },
  {
@@ -176,10 +205,24 @@
   },
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 6/6 vs 8/8 (2026-12-18)",
+   "next": [
+    "no sign-in information, since none is needed, so nothing for a",
+    "n agent that expects OAuth; protected-resource fields (authori",
+    "zation_servers, scopes_supported, bearer_methods_supported) ar",
+    "e empty; no detail on whether the open endpoint has rate limit",
+    "s or restrictions"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/signin.json"
+   ]
   }
  },
  {
@@ -243,13 +286,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -354,12 +403,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -501,12 +557,28 @@
     "reason": "MCP endpoint: needs sign-in, not called"
    }
   },
+  "ours": [
+   "packages/library-mcp/src/http.ts",
+   "packages/library-mcp/src/server.ts",
+   "packages/library-mcp/src/http-bin.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 5/5 (2026-12-18)",
+   "next": [
+    "No explicit auth/bearer details (acceptable for a free server)",
+    "; Export formats beyond html are conditional and only discover",
+    "able at runtime; No sample call or example output for export o",
+    "r inspect"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/endpoint.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -5953,13 +6025,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -6054,13 +6132,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -6117,13 +6201,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -6643,13 +6733,20 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -6996,12 +7093,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -7360,13 +7464,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7480,12 +7590,19 @@
   },
   "ours": [
    "packages/brand-kit/src/design-md.ts",
-   "skills/web-library/design-md.md"
+   "skills/web-library/design-md.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we write a DESIGN.md per brand; no shelf of ready design",
-    "systems to download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7726,13 +7843,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -7982,13 +8105,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -8102,12 +8231,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -8146,13 +8282,20 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -8734,12 +8877,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -9161,13 +9311,20 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -9340,13 +9497,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -9591,12 +9754,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -9643,13 +9813,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10573,12 +10749,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -10635,13 +10818,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10765,13 +10954,20 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -10952,13 +11148,20 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-top.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11068,13 +11271,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11327,12 +11536,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11386,13 +11602,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11738,12 +11960,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -11800,13 +12029,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -11922,12 +12157,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12026,12 +12268,19 @@
   },
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. chair-collection judged lose: ",
+    "ours 4 against 6.3; next: scan-grade surface detail: 2K ",
+    "maps and sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -12155,13 +12404,19 @@
   },
   "ours": [
    "skills/web-library/SKILL.md",
-   "library/shadcn/README.md"
+   "library/shadcn/README.md",
+   "packages/page-templates/src/templates.ts",
+   "packages/page-templates/src/render.ts",
+   "packages/page-templates/src/schema.ts",
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "gap": {
    "reason": [
-    "we build each page for the client; no shelf of ready",
-    "templates, sections, UI kits or dashboards to browse and",
-    "download"
+    "page-templates built (own art, HTML/React/Vite export);",
+    "not judged (4oj): no judge round since the last build"
    ],
    "unit": "w-hx-templates-library"
   }
@@ -12384,13 +12639,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -15622,12 +15883,26 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/llms-catalog.txt"
   },
+  "ours": [
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 5/6 (2026-12-18)",
+   "next": [
+    "Public page or demo URL for each item; Clean truncation of des",
+    "criptions, which are cut mid-sentence, and many entries repeat",
+    " internal file references and verification notes; Per-kind tot",
+    "als, and licence or plan information"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/llms-catalog.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -15652,12 +15927,26 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/llms-full.txt"
   },
+  "ours": [
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 9/9 vs 5/6 (2026-12-18)",
+   "next": [
+    "Concrete example of a successful tool response shape beyond th",
+    "e {ok:true} envelope; Sample brand identity object for marketi",
+    "ng_design_md (only field names listed); Pricing, licence and u",
+    "sage terms for exported effects"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/llms-full.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -15684,10 +15973,23 @@
   },
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 8/6 vs 6/8 (2026-12-18)",
+   "next": [
+    "Detailed tool inputs and ranges (deferred to the manifest and ",
+    "llms-full); Licence terms for the content, such as commercial ",
+    "use or the licence for exports; Exact MCP config text; it is o",
+    "nly linked to per-client pages"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/llms.json"
+   ]
   }
  },
  {
@@ -15886,12 +16188,27 @@
    "manifest": "lab/w-hx-c/shots/mcp/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "Per-input types, ranges and descriptions on the hub itself (de",
+    "ferred to the manifest and llms-full); Detail on what each too",
+    "l returns beyond the examples; Details of the identity object ",
+    "that marketing_design_md needs"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/hub.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -15926,12 +16243,27 @@
    "manifest": "lab/w-hx-c/shots/mcp/chatgpt/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/chatgpt/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/5 (2026-12-18)",
+   "next": [
+    "Exact UI click path for current ChatGPT (plus menu, Add custom",
+    " MCP server) and OAuth option; Any usage limits or plan requir",
+    "ements for connectors; Explanation of the bearer-token header ",
+    "format for ChatGPT, since the UI offers OAuth or none"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-chatgpt.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -15966,12 +16298,26 @@
    "manifest": "lab/w-hx-c/shots/mcp/claude/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/claude/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 5/5 (2026-12-18)",
+   "next": [
+    "Claude Desktop-specific steps or a one-click add link; Plan or",
+    " limit information; Explicit mention of the plan/connector ava",
+    "ilability required by Claude"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-claude.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16006,12 +16352,27 @@
    "manifest": "lab/w-hx-c/shots/mcp/claude-code/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/claude-code/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 9/9 vs 6/6 (2026-12-18)",
+   "next": [
+    "Browser sign-in (OAuth) path as an alternative to a token; Exa",
+    "mples of project vs user scope flags; Explicit note on how to ",
+    "authenticate inside Claude Code via /mcp for an OAuth-protecte",
+    "d server"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-claude-code.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16046,12 +16407,28 @@
    "manifest": "lab/w-hx-c/shots/mcp/codex/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/codex/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 5/6 (2026-12-18)",
+   "next": [
+    "A one-command setup (codex mcp add) as an alternative to hand-",
+    "editing config.toml; The note that the server must be deployed",
+    " or reachable at a real URL for non-local use (the loopback ad",
+    "dress is only a placeholder); Mention of sign-in or OAuth, whi",
+    "ch suits a server that needs no manual token handling"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-codex.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16086,12 +16463,29 @@
    "manifest": "lab/w-hx-c/shots/mcp/cursor/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/cursor/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 9/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "Config path for Windows / explicit scope note beyond global vs",
+    " project; How to complete or verify the token step when the cl",
+    "ient doesn't expand env vars beyond 'paste it in place' (parti",
+    "ally covered); Port mismatch: the config URL uses 40999 but tr",
+    "oubleshooting says default is 3917, with no guidance on aligni",
+    "ng them"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-cursor.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16126,12 +16520,27 @@
    "manifest": "lab/w-hx-c/shots/mcp/gemini-cli/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/gemini-cli/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "OAuth/browser sign-in flow (only bearer token and open server)",
+    "; A one-command CLI add (gemini mcp add) as a quicker alternat",
+    "ive to editing the JSON; Link to the official Gemini CLI MCP d",
+    "ocs"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-gemini-cli.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16166,12 +16575,27 @@
    "manifest": "lab/w-hx-c/shots/mcp/vs-code/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/vs-code/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/9 vs 6/6 (2026-12-18)",
+   "next": [
+    "Interactive OAuth/browser sign-in flow (not applicable to this",
+    " service); Link to official VS Code MCP docs; Explicit note on",
+    " where to place a user-level config as an alternative to the p",
+    "roject file"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-vs-code.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16206,12 +16630,26 @@
    "manifest": "lab/w-hx-c/shots/mcp/windsurf/manifest.json",
    "text": "lab/w-hx-c/shots/mcp/windsurf/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/clients.ts",
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 9/9 vs 5/6 (2026-12-18)",
+   "next": [
+    "Where to create or obtain the bearer token if the server is lo",
+    "cked (only says the owner gives it out); Windows path for the ",
+    "config file; Link to official Windsurf MCP docs"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/setup-windsurf.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -16643,9 +17081,28 @@
    "manifest": "lab/w-hx-c/shots/open-source/manifest.json",
    "text": "lab/w-hx-c/shots/open-source/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md"
+  ],
   "gap": {
-   "reason": "we publish no open-source drops, checklist or agent plugin",
-   "unit": "w-hx-mcp-server"
+   "reason": [
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
+   ],
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 7/7 vs 4/3 (2026-12-18)",
+   "next": [
+    "Component names or example slugs for <name>; How to get the MC",
+    "P server config or connect it (the /mcp/<client> path is only ",
+    "referenced); Names or a list of the 9 MCP tools"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/open-source.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -17188,12 +17645,27 @@
    "manifest": "lab/w-hx-c/shots/r/manifest.json",
    "text": "lab/w-hx-c/shots/r/page.md"
   },
+  "ours": [
+   "packages/library-mcp/src/registry.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "No import or usage snippet showing how to embed the html or th",
+    "e react component; Note names are only available via a separat",
+    "e llms-catalog.txt, not listed in the page; No explicit props ",
+    "or controls listed for each effect (colors are baked in, requi",
+    "res re-export via a tool)"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/registry.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -17218,12 +17690,27 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/r/registry.json"
   },
+  "ours": [
+   "packages/library-mcp/src/registry.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "No import or usage snippet showing how to embed the html or th",
+    "e react component; Note names are only available via a separat",
+    "e llms-catalog.txt, not listed in the page; No explicit props ",
+    "or controls listed for each effect (colors are baked in, requi",
+    "res re-export via a tool)"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/registry.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -18088,10 +18575,23 @@
   },
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 5/5 vs 8/7 (2026-12-18)",
+   "next": [
+    "No Disallow rules for any sensitive or non-public paths, if an",
+    "y exist; No sitemap-images or other sitemap detail beyond one ",
+    "generic file; No pointer to the MCP endpoint path or llms.txt,",
+    " only a mention of /mcp in a comment"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/robots.json"
+   ]
   }
  },
  {
@@ -18372,12 +18872,26 @@
   "capture": {
    "text": "lab/w-hx-c/shots/machine/sitemap.xml"
   },
+  "ours": [
+   "packages/library-mcp/src/discovery.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 7/7 vs 6/6 (2026-12-18)",
+   "next": [
+    "lastmod values for freshness; Sitemap index structure, so a si",
+    "ngle flat file with hundreds of URLs is not split and may grow",
+    " past the 50,000 URL or 50MB limit; Category or collection lan",
+    "ding pages, and blog or tool pages"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/sitemap.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -19244,10 +19758,24 @@
   "focus": "MCP access",
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/tools.json"
+   ]
   }
  },
  {
@@ -19736,9 +20264,28 @@
    "WebGL components you copy into your project with the",
    "shadcn CLI and own."
   ],
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md"
+  ],
   "gap": {
-   "reason": "we publish no open-source drops, checklist or agent plugin",
-   "unit": "w-hx-mcp-server"
+   "reason": [
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
+   ],
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 7/7 vs 4/3 (2026-12-18)",
+   "next": [
+    "Component names or example slugs for <name>; How to get the MC",
+    "P server config or connect it (the /mcp/<client> path is only ",
+    "referenced); Names or a list of the 9 MCP tools"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/open-source.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -19747,12 +20294,28 @@
   "family": "claim",
   "kind": "capability",
   "quote": "MCP server and skill",
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 7/7 vs 4/3 (2026-12-18)",
+   "next": [
+    "Component names or example slugs for <name>; How to get the MC",
+    "P server config or connect it (the /mcp/<client> path is only ",
+    "referenced); Names or a list of the 9 MCP tools"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/open-source.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -19969,12 +20532,28 @@
    "Windsurf and Gemini CLI connect through MCP, and there is",
    "a plugin for Codex and Claude Code."
   ],
+  "ours": [
+   "packages/library-mcp/src/open-source.ts",
+   "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+   "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+   "packages/library-mcp/plugin/brief-checklist.md"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 7/7 vs 4/3 (2026-12-18)",
+   "next": [
+    "Component names or example slugs for <name>; How to get the MC",
+    "P server config or connect it (the /mcp/<client> path is only ",
+    "referenced); Names or a list of the 9 MCP tools"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/open-source.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -20190,10 +20769,24 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/tools.json"
+   ]
   }
  },
  {
@@ -20211,10 +20804,24 @@
   "inputs": [],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/tools.json"
+   ]
   }
  },
  {
@@ -20235,10 +20842,24 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 7/7 vs 8/8 (2026-12-18)",
+   "next": [
+    "Per-effect parameter ranges: inspect shows only generic contro",
+    "ls (colours, format, elementId, poster), no numeric min/max; E",
+    "xported snippet shape and example output; no sample export cal",
+    "l or result; Auth/connection steps in the text itself (only a ",
+    "separate setup tool is listed)"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/tools.json"
+   ]
   }
  },
  {
@@ -20472,12 +21093,27 @@
    "https://horizonx.so/api/mcp ... Sign in and approve",
    "access; there is no key to copy."
   ],
+  "ours": [
+   "packages/library-mcp/src/discovery.ts",
+   "packages/library-mcp/src/http.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "Per-input types, ranges and descriptions on the hub itself (de",
+    "ferred to the manifest and llms-full); Detail on what each too",
+    "l returns beyond the examples; Details of the identity object ",
+    "that marketing_design_md needs"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/hub.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -20704,12 +21340,27 @@
    "ready to paste into Claude, Cursor, ChatGPT or another AI",
    "tool."
   ],
+  "ours": [
+   "packages/library-mcp/src/prompt.ts"
+  ],
   "gap": {
    "reason": [
-    "no Copy Prompt: nothing writes the current setup of a",
-    "piece as a ready prompt for an outside AI tool"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 9/9 vs 3/5 (2026-12-18)",
+   "next": [
+    "Description of the tool's input schema (which parameters are r",
+    "equired vs optional, e.g. format, other effect settings); Expl",
+    "anation of the 'bytes' field and how long prompts are truncate",
+    "d; Note that the displayed shader code is cut mid-output in th",
+    "is excerpt"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/copy-prompt.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -20772,13 +21423,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20812,12 +21469,19 @@
   "focus": "3D models",
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -20883,10 +21547,26 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 6/6 vs 7/8 (2026-12-18)",
+   "next": [
+    "The step that reads every setting and range is thin: controls ",
+    "list only colours with min/max, and other effects' tunable mot",
+    "ion settings (speed, density, intensity) aren't shown; No fram",
+    "ework variety: export offered as html only, so no React or Sve",
+    "lte for a page; Export applies only brand colours, so a moving",
+    " piece can't be tuned with the kind of settings the task asks ",
+    "for beyond colours and an element id"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/export.json"
+   ]
   }
  },
  {
@@ -21069,13 +21749,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. scenes-index judged lose: ours 4.67 against 7.7; ",
+    "next: truer proportion and silhouette detail for this ",
+    "object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21091,12 +21777,19 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. models-index judged lose: ours 4 ",
+    "against 7.0; next: scan-grade surface detail: 2K maps and ",
+    "sculpted wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21270,12 +21963,20 @@
   ],
   "ours": [
    "packages/asset-pipe/src/index.ts",
-   "packages/scene-kit/src/index.ts"
+   "packages/scene-kit/src/index.ts",
+   "lab/w-gap-props/index.html",
+   "lab/w-gap-props/catalogue.json",
+   "tools/lib/asset-3d/props/library-page.mjs"
   ],
   "gap": {
    "reason": [
-    "procedural models and a GLB pipeline exist; no library of",
-    "ready GLB models to browse, preview and download"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a browse page of 310 props with ",
+    "search, filter and files. we hold 310 props of the 520 it ",
+    "claims. models-index judged lose: ours 4 against 7.0; ",
+    "next: scan-grade surface detail: 2K maps and sculpted ",
+    "wear."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21335,13 +22036,19 @@
   "ours": [
    "lab/cap-gpgpu/README.md",
    "lab/cap-camera/README.md",
-   "skills/web-library/open-3d-threejs.md"
+   "skills/web-library/open-3d-threejs.md",
+   "tools/lib/scenes/presets.mjs",
+   "lab/w-gap-props/scenes/index.html",
+   "lab/w-gap-props/scenes/catalogue.json"
   ],
   "gap": {
    "reason": [
-    "lab proofs and know-how for real-time three.js scenes",
-    "exist; no library of finished scenes for heroes with a",
-    "live demo and source"
+    "not judged (4op): the earlier judging is void (no verdict kept);",
+    "history only.",
+    "Ours (w-gap-props): a scene index of 20 scenes with ",
+    "source. we hold 20 scenes of the 33 it claims. ",
+    "scenes-index judged lose: ours 4.67 against 7.7; next: ",
+    "truer proportion and silhouette detail for this object."
    ],
    "unit": "w-hx-3d-library"
   }
@@ -21356,12 +22063,27 @@
    "installable via `npx shadcn@latest add",
    "https://horizonx.so/r/<name>.json`"
   ],
+  "ours": [
+   "packages/library-mcp/src/registry.ts"
+  ],
   "gap": {
    "reason": [
-    "no shadcn-compatible registry of free components that an",
-    "outside project installs with one command"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 6/6 (2026-12-18)",
+   "next": [
+    "No import or usage snippet showing how to embed the html or th",
+    "e react component; Note names are only available via a separat",
+    "e llms-catalog.txt, not listed in the page; No explicit props ",
+    "or controls listed for each effect (colors are baked in, requi",
+    "res re-export via a tool)"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/registry.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -21389,12 +22111,28 @@
    "Streamable HTTP endpoint at https://horizonx.so/api/mcp;",
    "agent discovery manifest at [mcp.json]"
   ],
+  "ours": [
+   "packages/library-mcp/src/http.ts",
+   "packages/library-mcp/src/server.ts",
+   "packages/library-mcp/src/http-bin.ts"
+  ],
   "gap": {
    "reason": [
-    "we run no MCP server: an outside agent cannot search,",
-    "inspect or export our work through tools"
+    "not judged (4op): the earlier judging is void (ours, round 2, made",
+    "2026-12-18); history only."
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "ours: ours 8/8 vs 5/5 (2026-12-18)",
+   "next": [
+    "No explicit auth/bearer details (acceptable for a free server)",
+    "; Export formats beyond html are conditional and only discover",
+    "able at runtime; No sample call or example output for export o",
+    "r inspect"
+   ],
+   "history": [
+    "lab/w-gap-mcp/verdicts/endpoint.json"
+   ],
+   "rejudge": "not judged (4op)"
   }
  },
  {
@@ -21494,10 +22232,25 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 9/7 vs 7/8 (2026-12-18)",
+   "next": [
+    "Authentication is declared 'none' with no mention of sign-in o",
+    "r a token, though the setup tool has a token flag, so how to a",
+    "uthenticate if the endpoint requires it is unclear; Premium or",
+    " confirmation flow for downloads and any link to docs/plan lim",
+    "its; Actual setup text is behind per-client URLs not included,",
+    " so an agent cannot configure the client from this file alone"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/manifest.json"
+   ]
   }
  },
  {
@@ -21513,10 +22266,24 @@
   ],
   "gap": {
    "reason": [
+    "not judged (4op): the earlier judging is void (rival, round 2,",
+    "made 2026-12-18); history only.",
     "we run no MCP server: an outside agent cannot search,",
     "inspect or export our work through tools"
    ],
-   "unit": "w-hx-mcp-server"
+   "unit": "w-hx-mcp-server",
+   "scores": "rival: ours 6/6 vs 8/8 (2026-12-18)",
+   "next": [
+    "no sign-in information, since none is needed, so nothing for a",
+    "n agent that expects OAuth; protected-resource fields (authori",
+    "zation_servers, scopes_supported, bearer_methods_supported) ar",
+    "e empty; no detail on whether the open endpoint has rate limit",
+    "s or restrictions"
+   ],
+   "rejudge": "not judged (4op)",
+   "history": [
+    "lab/w-gap-mcp/verdicts/signin.json"
+   ]
   }
  },
  {

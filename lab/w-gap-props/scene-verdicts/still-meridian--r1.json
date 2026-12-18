@@ -1,0 +1,101 @@
+{
+ "effect": "still-meridian",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "card",
+  "url": "https://horizonx.so/explore/still-meridian"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2679188,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": 3,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 7,
+ "oursOverall": 3.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 3,
+   "floor": 5
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.5,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "This is a default-looking scene: grey primitives (two half-buried",
+   "spheres and a box) sit on a washed-out white plane under a stock",
+   "sunset skybox with a hard diamond sun flare, and the fog leaves",
+   "everything low in contrast. Across the four stills the only movement",
+   "is a slight camera drift, and the composition is symmetrical but",
+   "static, with the slab blocking the sun."
+  ],
+  "rival": [
+   "The palette is cohesive: deep ultramarine fabric dunes against a",
+   "peach-to-lavender gradient, mirrored in a glassy floor, with a thin",
+   "warm rim light on the frosted glass pane. The asymmetric placement of",
+   "the pane and the strong horizon reflection give it depth, and the",
+   "finish is clean. The motion is gentle and smooth but slight, mostly a",
+   "subtle drift of the pane and a shimmer in the fabric."
+  ],
+  "verdict": [
+   "B is clearly the better piece: it has a considered palette, real",
+   "material finish (glass, satin, reflection) and an intentional",
+   "asymmetric composition, while A reads as an unfinished test scene with",
+   "stock lighting and almost no motion."
+  ]
+ },
+ "at": "2026-12-18T01:29:23.842Z"
+}

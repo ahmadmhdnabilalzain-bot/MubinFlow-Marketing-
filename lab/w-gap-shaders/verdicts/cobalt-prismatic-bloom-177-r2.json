@@ -1,0 +1,96 @@
+{
+ "effect": "cobalt-prismatic-bloom-177",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "prismatic-bloom",
+  "url": "https://horizonx.so/shaders/prismatic-bloom"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1883532,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 5,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 7,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 7,
+ "oursOverall": 5.5,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.5,
+   "floor": 7.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 8
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The violet-to-blue core is rich, but toward the edges it fades into",
+   "muddy olive and brown tones. The full-bleed radial field is busy with",
+   "no point of rest, and the centre pinches into aliased, shimmering",
+   "lines. The noise-warped contour burst is a common shader look, and the",
+   "stills show only a small drift."
+  ],
+  "rival": [
+   "The palette is restrained: near-white mesh on black, with small",
+   "iridescent patches that read as refracted light. The sculptural form",
+   "sits well in generous negative space, but the fine mesh shows moiré",
+   "and slightly jagged edges, and the three stills barely change, so the",
+   "motion reads as almost static."
+  ],
+  "verdict": [
+   "A is the stronger piece because it has a distinct form, controlled",
+   "negative space and a more refined palette, while B is a familiar",
+   "full-screen noise shader with aliasing at its centre and dull edge",
+   "colours."
+  ]
+ },
+ "at": "2026-12-18T01:32:05.228Z",
+ "url": "https://horizonx.so/shaders/prismatic-bloom",
+ "look": "cobalt-prismatic-bloom-177"
+}

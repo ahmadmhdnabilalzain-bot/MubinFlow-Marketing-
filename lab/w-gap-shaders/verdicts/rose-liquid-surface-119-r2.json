@@ -1,0 +1,94 @@
+{
+ "effect": "rose-liquid-surface-119",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "liquid-surface",
+  "url": "https://horizonx.so/shaders/liquid-surface"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.22049819999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 5,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 5,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 6,
+ "oursOverall": 4.25,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 5,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.25,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "This is a full-frame holographic pastel gradient, mostly blown-out",
+   "white with no focal point, depth or structure. It moves smoothly, but",
+   "it is the stock iridescent mesh-gradient look that many sites already",
+   "use."
+  ],
+  "rival": [
+   "The dark graphite field with an oil-slick sheen on a satin landscape",
+   "is a restrained, premium palette, and the low horizon gives the",
+   "surface somewhere to sit. The render is soft and blurred, though, with",
+   "a lot of empty top space, and the motion is a slow drift with no clear",
+   "beat."
+  ],
+  "verdict": [
+   "A is better: it has a composed scene, a controlled dark palette and",
+   "real material depth, while B is a generic washed-out gradient with no",
+   "composition."
+  ]
+ },
+ "at": "2026-12-18T01:29:54.218Z",
+ "url": "https://horizonx.so/shaders/liquid-surface",
+ "look": "rose-liquid-surface-119"
+}

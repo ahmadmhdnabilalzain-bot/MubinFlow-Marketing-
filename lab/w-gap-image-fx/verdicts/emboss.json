@@ -1,0 +1,106 @@
+{
+ "slug": "emboss",
+ "rounds": [
+  {
+   "effect": "emboss",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "emboss",
+    "url": "https://horizonx.so/textures/emboss"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.16480519999999999,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 3,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": 1,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 3.25,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 3,
+     "floor": 4
+    },
+    {
+     "criterion": "layout",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 6
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 3.25,
+     "floor": 5.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A near-white embossed classical bust that looks like a standard emboss",
+     "filter on a photo: soft, washed-out relief with smeared detail on the",
+     "lower bust and plinth. The composition is centred but sits slightly",
+     "off-balance, and the two stills show no visible change."
+    ],
+    "rival": [
+     "A white-on-white embossed wreath of wheat and leaves with crisp,",
+     "layered relief and a strong circular frame that leaves clean negative",
+     "space for content. The light grey and white palette is elegant but",
+     "flat, and the stills show no visible motion."
+    ],
+    "verdict": [
+     "B is better: its relief is cleaner and more detailed and its framed",
+     "composition does a job, though neither piece shows motion across its",
+     "stills."
+    ]
+   },
+   "at": "2026-12-18T01:40:07.590Z",
+   "source": "bust",
+   "oursSha": [
+    "2b1acc2451c3eba8305528caebb743fcfd51d9818e438e8184fe94dc611cc63a",
+    "2b1acc2451c3eba8305528caebb743fcfd51d9818e438e8184fe94dc611cc63a"
+   ],
+   "theirsSha": [
+    "5f2d6c9a450637e2106ce8bee530151fe1ac33764e15bb859c5587d815f180cf",
+    "0bcbd79908eafc8cc3531f93188e5c2025da53a58cceb1a899cfdca7b80278aa"
+   ],
+   "family": null
+  }
+ ]
+}

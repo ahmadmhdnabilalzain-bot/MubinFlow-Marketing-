@@ -1,0 +1,85 @@
+{
+ "prop": "marble-bust-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1973108,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 4,
+ "oursOverall": 2.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Reads as abstract stacked ovoids on a plinth, not a bust; the blotchy",
+   "procedural marble looks like mottled clay, and the floating middle",
+   "form, low-poly faceting on the top ellipsoid and smeared texture make",
+   "it look unfinished."
+  ],
+  "rival": [
+   "A convincing classical marble bust with fine sculpted curls, a",
+   "believable ear, subtle veining and soft sheen; it is a fairly standard",
+   "Roman-style portrait, though, and the framing crops the bust",
+   "awkwardly, with a UI overlay cutting into the right edge."
+  ],
+  "verdict": [
+   "B is far better: it reads clearly as a marble bust with realistic",
+   "material and surface detail, while A is a crude, faceted abstraction",
+   "that barely reads as the object."
+  ]
+ },
+ "at": "2026-12-18T01:26:08.962Z"
+}

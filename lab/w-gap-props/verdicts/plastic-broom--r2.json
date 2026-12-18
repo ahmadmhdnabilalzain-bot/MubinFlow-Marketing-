@@ -1,0 +1,63 @@
+{
+ "prop": "plastic-broom",
+ "round": 2,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20210679999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 4,
+  "layout": 1,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 2,
+ "oursOverall": 4.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole broom is in frame with a clear handle-and-head silhouette,",
+   "though the head is a plain block and the composition sits low and",
+   "off-centre. The wood-grain handle contradicts the plastic brief, and",
+   "the bristles are a flat checker texture rather than modelled strands."
+  ],
+  "rival": [
+   "Only a thin white handle with a red and black cap is visible. It runs",
+   "off the bottom of the frame, there is no broom head, and a UI card",
+   "covers the right edge. The plastic colours are believable, but the",
+   "picture does not read as a broom."
+  ],
+  "verdict": [
+   "B is better because it shows a complete, readable broom, while A is",
+   "cropped, covered and missing the head, though B is still a basic model",
+   "whose materials do not match plastic."
+  ]
+ },
+ "at": "2026-12-18T01:33:18.567Z"
+}

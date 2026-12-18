@@ -1,0 +1,63 @@
+{
+ "pair": "setup-gemini-cli",
+ "rows": [
+  "https://horizonx.so/mcp/gemini-cli"
+ ],
+ "date": "2026-12-18T01:39:01.115Z",
+ "rounds": [
+  {
+   "round": 1,
+   "oursIsA": true,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "No one-line CLI add command (e.g. gemini mcp add) as an alternative to hand-editing settings.json",
+    "No instruction for handling an existing mcpServers block (merge vs. replace) or the file's absolute path on Windows",
+    "The bearer variant relies on $MARKETING_MCP_TOKEN expansion, which Gemini CLI may not perform; only a fallback note is given",
+    "No explicit port or URL substitution guidance for the owner's own deployment, beyond the troubleshooting note"
+   ],
+   "rivalLacks": [
+    "Server name is 'the service' with spaces, which is unsafe as an mcpServers key and as a CLI argument; no valid identifier given",
+    "The browser sign-in step has no concrete detail beyond 'sign in and approve', and there are no troubleshooting steps for a failure",
+    "No verification step to confirm it works (for example /mcp listing the tools, or a status call)",
+    "No exact tool names, so an agent cannot tell which tools exist or call them directly",
+    "No instructions for where the key comes from for a headless machine beyond a login link, and no way to confirm the key works",
+    "Prose is marketing-flavoured and the page has empty sections (FAQ), leaving gaps an agent can't fill"
+   ],
+   "reason": "A gives an exact config path and JSON, numbered steps, a verification check, a token variant, named tools and a troubleshooting list, so an agent can finish setup and confirm it. B provides a one-line command and an API-key fallback, but its server name with spaces is not a usable key, it has no verification or troubleshooting, and the FAQ is empty.",
+   "costUsd": 0.1065162,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"A\",\"scoreA\":8,\"scoreB\":6,\"missingInA\":[\"No one-line CLI add command (e.g. gemini mcp add) as an alternative to hand-editing settings.json\",\"No instruction for handling an existing mcpServers block (merge vs. replace) or the file's absolute path on Windows\",\"The bearer variant relies on $MARKETING_MCP_TOKEN expansion, which Gemini CLI may not perform; only a fallback note is given\",\"No explicit port or URL substitution guidance for the owner's own deployment, beyond the troubleshooting note\"],\"missingInB\":[\"Server name is 'the service' with spaces, which is unsafe as an mcpServers key and as a CLI argument; no valid identifier given\",\"The browser sign-in step has no concrete detail beyond 'sign in and approve', and there are no troubleshooting steps for a failure\",\"No verification step to confirm it works (for example /mcp listing the tools, or a status call)\",\"No exact tool names, so an agent cannot tell which tools exist or call them directly\",\"No instructions for where the key comes from for a headless machine beyond a login link, and no way to confirm the key works\",\"Prose is marketing-flavoured and the page has empty sections (FAQ), leaving gaps an agent can't fill\"],\"reason\":\"A gives an exact config path and JSON, numbered steps, a verification check, a token variant, named tools and a troubleshooting list, so an agent can finish setup and confirm it. B provides a one-line command and an API-key fallback, but its server name with spaces is not a usable key, it has no verification or troubleshooting, and the FAQ is empty.\"}"
+  },
+  {
+   "round": 2,
+   "oursIsA": false,
+   "outcome": "ours",
+   "ours": 8,
+   "rival": 6,
+   "oursLacks": [
+    "OAuth/browser sign-in flow (only bearer token and open server)",
+    "A one-command CLI add (gemini mcp add) as a quicker alternative to editing the JSON",
+    "Link to the official Gemini CLI MCP docs",
+    "How a person obtains a token beyond 'ask the owner' (no self-serve key creation steps)",
+    "Plan or allowance information that would affect what the agent can export"
+   ],
+   "rivalLacks": [
+    "Troubleshooting for failures (auth errors, connection problems, tools not appearing)",
+    "A verification step showing what success looks like (e.g. /mcp listing the server and its tools)",
+    "Tool names the agent will call",
+    "Clear sign-in/auth step: the 'mcp add' command puts a space-separated server name 'the service' that may be parsed as extra args, and /mcp auth is not shown as a distinct command with the server name quoted",
+    "Restart instruction and where the scope-user config ends up",
+    "Names of the allowed export formats and what the agent should do if a format is unavailable"
+   ],
+   "reason": "B gives the exact settings file, JSON, ordered steps, a verification check, tool names, token handling and a concrete failure table, so an agent can set it up and debug it directly. A offers a convenient CLI command and OAuth flow but lacks verification and troubleshooting, and its server name with a space makes the command and JSON ambiguous.",
+   "costUsd": 0.2118741,
+   "model": "claude-sonnet-5-5",
+   "answer": "{\"winner\":\"B\",\"scoreA\":6,\"scoreB\":8,\"missingInA\":[\"Troubleshooting for failures (auth errors, connection problems, tools not appearing)\",\"A verification step showing what success looks like (e.g. /mcp listing the server and its tools)\",\"Tool names the agent will call\",\"Clear sign-in/auth step: the 'mcp add' command puts a space-separated server name 'the service' that may be parsed as extra args, and /mcp auth is not shown as a distinct command with the server name quoted\",\"Restart instruction and where the scope-user config ends up\",\"Names of the allowed export formats and what the agent should do if a format is unavailable\"],\"missingInB\":[\"OAuth/browser sign-in flow (only bearer token and open server)\",\"A one-command CLI add (gemini mcp add) as a quicker alternative to editing the JSON\",\"Link to the official Gemini CLI MCP docs\",\"How a person obtains a token beyond 'ask the owner' (no self-serve key creation steps)\",\"Plan or allowance information that would affect what the agent can export\"],\"reason\":\"B gives the exact settings file, JSON, ordered steps, a verification check, tool names, token handling and a concrete failure table, so an agent can set it up and debug it directly. A offers a convenient CLI command and OAuth flow but lacks verification and troubleshooting, and its server name with a space makes the command and JSON ambiguous.\"}"
+  }
+ ],
+ "outcome": "ours",
+ "model": "claude-sonnet-5-5",
+ "costUsd": 0.3183903
+}

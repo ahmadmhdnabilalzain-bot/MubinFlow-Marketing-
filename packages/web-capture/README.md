@@ -65,3 +65,10 @@ Heavy and slow pages (each is noted in the manifest):
   as the reason: the check is never answered or got round.
 
 Library: `playwright-core` 1.63.0 (Apache-2.0) only.
+
+## GPU mode (`gpu: true`, `--gpu`)
+Software WebGL (SwiftShader through ANGLE) and a wait of up to 40 s until
+the page's biggest canvas has drawn more than one flat colour, before the
+first picture. The manifest view gets `canvas: {found, drawn, varied,
+waitedMs}`; a canvas still flat at the end is noted. Without it, a slow
+first frame is photographed as a spinner or a blank stage.

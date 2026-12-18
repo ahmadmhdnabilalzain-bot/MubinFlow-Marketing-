@@ -1,0 +1,94 @@
+{
+ "effect": "meadow-dust-vortex-069",
+ "round": 3,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "dust-vortex",
+  "url": "https://horizonx.so/shaders/dust-vortex"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2259148,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 7,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": 6,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 8,
+  "navigation": null,
+  "imagery": 8,
+  "motion": 7,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 5,
+ "rivalOriginality": 6,
+ "oursOverall": 5.75,
+ "falls": [
+  {
+   "criterion": "layout",
+   "ours": 6,
+   "floor": 8
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "motion",
+   "ours": 6,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 5.75,
+   "floor": 8.5
+  },
+  {
+   "criterion": "originality",
+   "ours": 5,
+   "floor": 7
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The warm cream-on-ink palette is appealing, but the render reads as",
+   "coarse dithered noise with pixel-stepped edges and little sense of",
+   "depth. The centred eye-shaped void and the sweeping bright crescent",
+   "feel heavy and less balanced. The rotation is visible but blunt."
+  ],
+  "rival": [
+   "A restrained white-on-black particle vortex with real depth: a soft",
+   "lit rim, particles that get finer toward the far edge, and a large",
+   "calm void giving a strong diagonal composition. The motion across the",
+   "stills is a slow, smooth drift. The particle-galaxy look is familiar,",
+   "but it is executed with finesse."
+  ],
+  "verdict": [
+   "A is better: it has similar motion and a stronger composition, and its",
+   "render is far more refined and three-dimensional, while B's grainy,",
+   "pixelated finish undermines its nice warm palette."
+  ]
+ },
+ "at": "2026-12-18T01:40:55.401Z",
+ "url": "https://horizonx.so/shaders/dust-vortex",
+ "look": "meadow-dust-vortex-069"
+}

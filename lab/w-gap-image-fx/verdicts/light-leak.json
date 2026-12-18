@@ -1,0 +1,106 @@
+{
+ "slug": "light-leak",
+ "rounds": [
+  {
+   "effect": "light-leak",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "light-leak",
+    "url": "https://horizonx.so/textures/light-leak"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.2072908,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": 3,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 4.5,
+   "falls": [
+    {
+     "criterion": "colour",
+     "ours": 5,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 7
+    },
+    {
+     "criterion": "motion",
+     "ours": 2,
+     "floor": 3
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 4.5,
+     "floor": 7
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The tyre tracks give strong leading lines to the vehicle, but the",
+     "flare clips into flat white-yellow on the left and heavy noise",
+     "roughens the finish. The two stills show no visible change, and a sun",
+     "flare with grain is a common look."
+    ],
+    "rival": [
+     "The warm orange-pink light leak works well against the clean blue sky",
+     "and green hill, and the small figure gives the frame a calm focal",
+     "point. The two stills are almost identical, so there is barely any",
+     "visible motion, and a film light leak is a very common effect."
+    ],
+    "verdict": [
+     "A is better: its palette is more balanced and the render is cleaner,",
+     "while B has blown highlights and harsh grain, and neither shows",
+     "meaningful motion."
+    ]
+   },
+   "at": "2026-12-18T01:39:41.596Z",
+   "source": "dunes",
+   "oursSha": [
+    "bff1eb590edaf5feb5639e5e19c55d806a87ec1a1b4170acdf2c61a89447373c",
+    "bff1eb590edaf5feb5639e5e19c55d806a87ec1a1b4170acdf2c61a89447373c"
+   ],
+   "theirsSha": [
+    "834938ea319bce825d02d6482da7ee12f2eb13a523f34ba8cab3e69009f920a3",
+    "92c47d451ab250d18ef2a01501cebb9a68f1480e895b0cc4b456c07641f9f787"
+   ],
+   "family": null
+  }
+ ]
+}

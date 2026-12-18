@@ -1,0 +1,105 @@
+{
+ "row": "mireva-skincare-brand-identity",
+ "logo": "noorla-skincare",
+ "rounds": [
+  {
+   "kind": "pack",
+   "logo": "noorla-skincare",
+   "row": "mireva-skincare-brand-identity",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/explore/mireva-skincare-brand-identity"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.32130840000000005,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": 7,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 7,
+    "colour": 8,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 8,
+    "motion": null,
+    "interaction": null,
+    "clarity": 6,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 5.8,
+   "falls": [
+    {
+     "criterion": "type",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "colour",
+     "ours": 6,
+     "floor": 8
+    },
+    {
+     "criterion": "layout",
+     "ours": 6,
+     "floor": 7
+    },
+    {
+     "criterion": "imagery",
+     "ours": 4,
+     "floor": 8
+    },
+    {
+     "criterion": "aesthetics",
+     "ours": 5.5,
+     "floor": 8.5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The logo suite page is clear and complete, showing the primary,",
+     "reversed, stacked, mark-only and one-colour versions. But the",
+     "tulip-in-a-gradient-circle mark is generic, the bold sans tagline jars",
+     "with the serif wordmark, and the flat vector packaging mockups look",
+     "like clip-art rather than real products."
+    ],
+    "rival": [
+     "A restrained, wide-tracked serif and a disciplined oxblood, blush and",
+     "cream palette carry through photoreal serum, carton and blind-emboss",
+     "applications that look like real production. The two-leaf symbol is",
+     "fairly familiar, though, and these views show the logo suite and the",
+     "colour and type pages only in part."
+    ],
+    "verdict": [
+     "A is stronger: its palette and type are more refined, and its",
+     "applications look like a real product range, while B explains its logo",
+     "system more clearly but looks generic and less finished."
+    ]
+   },
+   "at": "2026-12-18T01:26:17.511Z"
+  }
+ ],
+ "latest": "lose"
+}

@@ -1,0 +1,59 @@
+{
+ "prop": "retro-multimeter",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20122679999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 3,
+  "layout": 1,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 2,
+ "oursOverall": 3.67,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "It is centred and complete, and the dials with a display panel read",
+   "loosely as a retro meter. The yellow texture is flat and noisy, the",
+   "knobs are visibly faceted, and there is no wear, so it looks like a",
+   "toy blockout."
+  ],
+  "rival": [
+   "The matte black material is plausible, but the frame is a cropped",
+   "screenshot: a website overlay covers the right edge and the object is",
+   "cut off at the bottom. The tall narrow shape with a strap does not",
+   "read as a multimeter."
+  ],
+  "verdict": [
+   "B is better because it is a complete, centred object that loosely",
+   "reads as a retro multimeter, while A is a cropped screenshot whose",
+   "form does not suggest a meter at all."
+  ]
+ },
+ "at": "2026-12-18T01:30:18.087Z"
+}

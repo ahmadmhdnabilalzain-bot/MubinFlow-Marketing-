@@ -1,0 +1,85 @@
+{
+ "prop": "tire-pump",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1979268,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 3,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 5.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 4
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "The whole pump is in frame and reads as a T-handle floor pump, but it",
+   "looks primitive: a flat, blotchy blue cylinder texture, a stray red",
+   "line floating off the barrel, and a plain slab base. Shading is flat",
+   "and there is little believable material detail."
+  ],
+  "rival": [
+   "The materials are more convincing, with a brushed grey barrel, a",
+   "rubber hose with a metal fitting and a dark head, but the frame is a",
+   "cropped strip. The top and bottom are cut off and a website popup",
+   "covers the right side, so the object does not read as a whole."
+  ],
+  "verdict": [
+   "B is the better-made model, with more believable materials and finish,",
+   "but the picture fails as a presentation because it is cropped and",
+   "covered; A shows the whole object but is crude in material and",
+   "modelling."
+  ]
+ },
+ "at": "2026-12-18T01:38:58.600Z"
+}

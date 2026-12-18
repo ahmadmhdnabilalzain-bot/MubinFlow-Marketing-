@@ -35,6 +35,9 @@ export type CaptureOptions = {
   /** Leave video, audio and 3D drawing out. Set by the capture itself,
    * once, after a first try failed; the note says so. */
   lite?: boolean;
+  /** GPU mode: software WebGL, and a wait (up to 40 seconds) until the
+   * page's biggest canvas has drawn before the first picture. */
+  gpu?: boolean;
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
 };
@@ -82,6 +85,9 @@ export type ViewResult = {
   /** Section pictures left out because the page had grown shorter. */
   sectionsSkipped: number;
   firstScreenColours: { hex: string; share: number }[];
+  /** GPU mode only: what the wait for the page's canvas found. */
+  canvas?: { found: boolean; drawn: boolean; varied: number;
+    waitedMs: number };
 };
 
 export type Manifest = {

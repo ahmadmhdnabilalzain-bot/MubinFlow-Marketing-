@@ -1,0 +1,23 @@
+Run of 2026-12-18T02:54:59.937Z, no model call, USD 0.
+
+Dubai dental clinic, home page (kind page, sector health)
+  before: 47 references, 664 pictures, 286881 characters; sector unknown: judged beside every reference of the kind
+  after:  5 references, 112 pictures, 37453 characters; sector health: judged beside 5 references of the sector and general
+  returned: asktia.com, parsleyhealth.com, mavenclinic.com, nm.org, horizonx
+
+Dubai dental clinic, home page layout only (kind page, sector health, aspect layout)
+  before: 47 references, 71 pictures, 286881 characters; sector unknown: judged beside every reference of the kind
+  after:  5 references, 8 pictures, 37453 characters; sector health: judged beside 5 references of the sector and general
+  returned: asktia.com, parsleyhealth.com, mavenclinic.com, nm.org, horizonx
+
+Abu Dhabi restaurant, Instagram post (kind post, sector food-drink)
+  before: 14 references, 332 pictures, 108264 characters; sector unknown: judged beside every reference of the kind
+  after:  14 references, 332 pictures, 108264 characters; sector food-drink: judged beside 14 references of the sector and general
+  returned: feedbird, mixbloom, lyfemarketing, 99dollarsocial, superside, vaynermedia, wearesocial, jellyfish, monks, whalar, viralnation, ignitesocialmedia, ogilvy, edelman
+
+Abu Dhabi restaurant, website page (kind page, sector food-drink)
+  before: 47 references, 664 pictures, 286881 characters; sector unknown: judged beside every reference of the kind
+  after:  5 references, 84 pictures, 32533 characters; sector food-drink: judged beside 5 references of the sector and general
+  returned: deltacafes.com, casamalka.com, thunderbuns.nl, finedinemenu.com/en, horizonx
+
+all four jobs: 968907 characters before, 215703 after (78% less)

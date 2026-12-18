@@ -1,0 +1,91 @@
+{
+ "slug": "anaglyph-3d",
+ "rounds": [
+  {
+   "effect": "anaglyph-3d",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "name": "HorizonX",
+    "piece": "anaglyph-3d",
+    "url": "https://horizonx.so/textures/anaglyph-3d"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.20699420000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": null,
+    "colour": 5,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": null,
+    "colour": 4,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 4,
+    "motion": 2,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 4.25,
+   "falls": [
+    {
+     "criterion": "aesthetics",
+     "ours": 4.25,
+     "floor": 5
+    },
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A stereo anaglyph of the twin deco towers against a deep blue sky. The",
+     "framing is solid and the black border with grain adds some atmosphere.",
+     "The red/cyan fringing muddies the stone and the edges, and the two",
+     "stills look the same, so no motion is visible."
+    ],
+    "rival": [
+     "A mirrored pair of spires shot from below gives a strong symmetry. The",
+     "flat grey sky and the heavy red/cyan ghosting make it look washed out,",
+     "the towers are cropped hard at the bottom, and the two stills look the",
+     "same, so no motion is visible."
+    ],
+    "verdict": [
+     "A is slightly better: its blue sky gives the fringing some contrast,",
+     "and its composition reads as a finished frame. Both are common",
+     "anaglyph treatments with no motion that can be seen."
+    ]
+   },
+   "at": "2026-12-18T01:39:46.265Z",
+   "source": "tower",
+   "oursSha": [
+    "f924191d922e7c4308476c5483ae9683d38f63ad90382f8f94047c1494f4ccf0",
+    "f924191d922e7c4308476c5483ae9683d38f63ad90382f8f94047c1494f4ccf0"
+   ],
+   "theirsSha": [
+    "187142581ca85fc68359c609f6972ee544e974532a134806d7bebe1ff48db61a",
+    "9f1d864146376f693c8a8cc37f34f87f3af5238ca35f7e81407f67c04165d2e5"
+   ],
+   "family": null
+  }
+ ]
+}

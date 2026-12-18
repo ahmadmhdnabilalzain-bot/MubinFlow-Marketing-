@@ -1,0 +1,82 @@
+{
+ "prop": "woodentable-01",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.20200220000000002,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 4,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 6,
+ "oursOverall": 4.67,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 4.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 7
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "A plain, well-proportioned table that sits cleanly in the frame. The",
+   "honey wood is a repeating striped texture that reads as fake, and the",
+   "shading is flat, with no wear and no real grain."
+  ],
+  "rival": [
+   "The refectory form has more character: breadboard ends, rounded",
+   "corners, shaped brackets and a low stretcher. The top has real grain",
+   "and wear, but a washed-out white patch spoils it. The legs are cropped",
+   "at the bottom edge and a UI card covers the right side."
+  ],
+  "verdict": [
+   "B is the better model, with a richer form, more believable aged wood",
+   "and more detail; A is the only one shown whole and clean."
+  ]
+ },
+ "at": "2026-12-18T01:33:44.458Z"
+}

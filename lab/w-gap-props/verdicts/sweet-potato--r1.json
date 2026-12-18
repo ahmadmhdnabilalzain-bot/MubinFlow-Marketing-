@@ -1,0 +1,83 @@
+{
+ "prop": "sweet-potato",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19007639999999998,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "whole": {
+  "ours": true,
+  "rival": false
+ },
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "void",
+ "reasons": {
+  "ours": [
+   "Whole object centred in the frame, but it is a plain low-poly egg with",
+   "visible faceting, a smeared texture and a hard seam across the middle,",
+   "so it barely reads as a sweet potato."
+  ],
+  "rival": [
+   "Believable photo-scanned skin with blemishes and lenticel spots, but",
+   "the form reads more like a red potato or head shape than a sweet",
+   "potato, and the model is cropped at the bottom with a UI card covering",
+   "the right edge."
+  ],
+  "verdict": [
+   "A is the better model because its scanned surface detail and colour",
+   "are far more realistic, though it is cropped and covered while B is",
+   "complete but crude."
+  ]
+ },
+ "at": "2026-12-18T01:41:12.807Z"
+}

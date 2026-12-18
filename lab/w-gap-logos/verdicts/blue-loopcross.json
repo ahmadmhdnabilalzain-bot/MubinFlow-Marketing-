@@ -1,0 +1,333 @@
+{
+ "row": "blue-loopcross",
+ "logo": "loop-cross",
+ "rounds": [
+  {
+   "logo": "loop-cross",
+   "row": "blue-loopcross",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-loopcross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1924844,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 6.25,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The heavy geometric sans in deep navy matches the mark's stroke",
+     "weight, and the lockup has good proportion and space. The two-blue",
+     "looped mark is clean and reads well at small sizes, but the ribbon or",
+     "scissors 'X' is a familiar device."
+    ],
+    "rival": [
+     "The hairline wordmark is large and light next to a dense gradient",
+     "mark, so the weights clash, and the mark sits cramped against the",
+     "name. The swoosh 'X' has tapering points that will blur at small",
+     "sizes, and gradient orbit marks of this kind are among the most common",
+     "in stock logos."
+    ],
+    "verdict": [
+     "A is better: its mark and name are matched in weight and well spaced,",
+     "and its flat two-tone mark reads small, while B's thin type, cramped",
+     "lockup and generic gradient swoosh feel weaker and more templated."
+    ]
+   },
+   "at": "2026-12-18T01:10:35.483Z"
+  },
+  {
+   "logo": "loop-cross",
+   "row": "blue-loopcross",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-loopcross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18733640000000001,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, bold geometric sans in dark navy matches the mark's stroke",
+     "weight, with comfortable spacing and good balance. The blue two-tone",
+     "loop-crossed mark is neatly built and reads well small, but it feels",
+     "like a familiar monoline-icon idea, and the light-blue stroke loses",
+     "contrast on grey."
+    ],
+    "rival": [
+     "The very light, wide grotesque reads as stylish but too thin beside",
+     "the heavier mark, so the weights don't match. The mark is set too",
+     "close to the 'L', and the glossy orbiting swooshes with their gradient",
+     "are a stock look that will blur and lose detail at small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its weights match, its spacing is tidy and its",
+     "mark is simpler and holds up small, while B's hairline type, cramped",
+     "lockup and generic gradient swoosh feel like a template."
+    ]
+   },
+   "at": "2026-12-18T01:15:14.951Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "loop-cross",
+   "row": "blue-loopcross",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-loopcross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1866044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 6,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold sans in dark navy matches the mark's stroke weight, and the",
+     "gap and proportions are well judged. The looped X built from",
+     "ribbon-like strokes is clean, holds up at small sizes, and is a bit",
+     "more distinctive, though the three-tone blue is a safe choice."
+    ],
+    "rival": [
+     "The thin geometric wordmark looks refined, but it is too light next to",
+     "a heavy gradient mark, and the mark sits close to the name. The",
+     "crossed-orbit X is crisply drawn but common, and its thin tips and",
+     "gradient will blur at small sizes."
+    ],
+    "verdict": [
+     "B is better: its mark and name share one weight and spacing, so the",
+     "lockup holds together, while A sets a heavy mark beside a hairline",
+     "name and is crowded."
+    ]
+   },
+   "at": "2026-12-18T01:33:54.413Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "loop-cross",
+   "row": "blue-loopcross",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-loopcross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19191239999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 3,
+   "oursOverall": 7,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold geometric navy wordmark sits well beside an evenly weighted",
+     "mark of a single stroke. The two-blue overlap is clean and holds up at",
+     "small sizes, though the looped X is fairly familiar."
+    ],
+    "rival": [
+     "The very light, tightly set wordmark is out of scale with the mark and",
+     "visually outweighs it. The heavier gradient swoosh-X sits close to it",
+     "and clashes in weight; its tapered gradient blades will lose detail",
+     "when small, and it reads as a stock template mark."
+    ],
+    "verdict": [
+     "A is the better logo: its mark and name are matched in weight and",
+     "scale, and its flat two-tone mark is cleaner and holds up better at",
+     "small sizes than B's generic gradient swoosh paired with a thin,",
+     "oversized wordmark."
+    ]
+   },
+   "at": "2026-12-18T01:38:22.806Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "loop-cross",
+   "row": "blue-loopcross",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/blue-loopcross"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.180635,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A bold geometric sans in deep navy matches the weight of the monoline",
+     "mark, and the spacing between mark and name is generous and even. The",
+     "two-tone blue crossing with looped feet is cleanly drawn and holds up",
+     "small, though crossed-stroke marks with blue gradients are common in",
+     "tech."
+    ],
+    "rival": [
+     "The very light, oversized wordmark fights the heavy electric-blue",
+     "swoosh: the weights don't match and the name overpowers the mark. The",
+     "orbit-style X has smooth, tapered curves, but the hairline lettering",
+     "will break up at small sizes and the motif is stock."
+    ],
+    "verdict": [
+     "A is the stronger logo: the mark and name match in weight and",
+     "proportion and it reads clearly when small, while B's thin, outsized",
+     "wordmark and generic swoosh pull against each other."
+    ]
+   },
+   "at": "2026-12-18T01:40:39.403Z"
+  }
+ ],
+ "latest": "win"
+}

@@ -1,0 +1,92 @@
+{
+ "mockup": "cap",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "cap-mockup",
+  "url": "https://horizonx.so/mockups/cap-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2077308,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 7,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 7
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8.67
+  },
+  {
+   "criterion": "originality",
+   "ours": 3,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "The cap is built from basic shapes: a flat slab brim pushed through a",
+   "smooth sphere, with no stitching, panels or fabric. A UI card is",
+   "pasted onto the crown. Grey, indigo and beige go together but look",
+   "flat, and the off-centre brim and floating shadow make the frame feel",
+   "unsettled."
+  ],
+  "rival": [
+   "The single blue palette, running from the cap to the gradient",
+   "background, is strong, and the cream patch gives a clean focal point.",
+   "The corduroy texture, contrast stitching, leather patch and hands look",
+   "convincing, though the image is slightly soft. The symmetrical",
+   "hand-held framing is a common merch mockup format."
+  ],
+  "verdict": [
+   "B is clearly better: it reads as a real, well-lit product with a",
+   "unified palette, while A is an unfinished render that never looks like",
+   "a cap."
+  ]
+ },
+ "at": "2026-12-18T01:32:01.939Z"
+}

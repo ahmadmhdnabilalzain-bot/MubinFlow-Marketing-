@@ -1,0 +1,350 @@
+{
+ "row": "violet-knots",
+ "logo": "knot-ring",
+ "rounds": [
+  {
+   "logo": "knot-ring",
+   "row": "violet-knots",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knots"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1991388,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 4,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 5
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "A tight, heavy sans wordmark matches the weight of the mark, and the",
+     "lockup is balanced, with the mark close to the height of the name. The",
+     "ring of translucent purple pills is cleanly made, but it is a common",
+     "template shape, and the small dots and faint overlaps will blur at",
+     "small sizes."
+    ],
+    "rival": [
+     "The thin grey wordmark is too light against the chunky purple mark, so",
+     "the two halves look mismatched. The mark's faded, uneven clusters look",
+     "soft and muddy rather than intentional, and it would lose its shape at",
+     "small sizes."
+    ],
+    "verdict": [
+     "A is the better logo: its type and mark share one weight, and its",
+     "lockup and edges are cleaner, while B's light type and hazy mark do",
+     "not hold together, even though neither is original."
+    ]
+   },
+   "at": "2026-12-18T01:09:39.320Z"
+  },
+  {
+   "logo": "knot-ring",
+   "row": "violet-knots",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knots"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.19338840000000002,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The bold stacked sans matches the mark's weight, and the mark and name",
+     "are well balanced with good space around them. Lavender, violet and",
+     "deep navy work well together. The ring of pills with dots is tidy, but",
+     "the faint overlaps weaken it at small sizes, and the rotated-pill ring",
+     "is a familiar idea."
+    ],
+    "rival": [
+     "The light geometric sans is clean but large next to the mark, and its",
+     "weight is thinner than the mark's heavy strokes. The overlapping",
+     "translucent purple arms look muddy and busy. That complex, see-through",
+     "cluster will blur at small sizes, and the shape is a common",
+     "placeholder form."
+    ],
+    "verdict": [
+     "B is better because its type weight, colour and proportion of mark to",
+     "name hold together and read more cleanly than A's muddy, busy cluster."
+    ]
+   },
+   "at": "2026-12-18T01:14:28.971Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "knot-ring",
+   "row": "violet-knots",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knots"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18755239999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 6,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.5,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, tightly set two-line wordmark has a confident weight that",
+     "balances the mark. The proportion and spacing of the lockup are clear,",
+     "and the two-tone lavender is tidy. The rotating ring of pill shapes is",
+     "crisp and reads well small, but it is a very common hexagonal-spin",
+     "motif."
+    ],
+    "rival": [
+     "The geometric sans for 'Logo ipsum' is clean and well spaced, but its",
+     "light weight is too thin beside the heavy purple mark. The mark's",
+     "faded, overlapping translucent arms make the silhouette muddy, so it",
+     "will blur at small sizes, and the oversized mark crowds the name."
+    ],
+    "verdict": [
+     "B is the stronger logo: its weight balance, clean lockup and legible",
+     "mark beat A, whose translucent mark goes muddy and whose thin type",
+     "sits awkwardly beside it, even though B's mark is the more generic of",
+     "the two."
+    ]
+   },
+   "at": "2026-12-18T01:33:08.617Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "knot-ring",
+   "row": "violet-knots",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knots"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18706440000000002,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "The heavy, tightly stacked sans in a dark navy sits firmly beside the",
+     "mark and holds together well, and the lilac on dark navy is",
+     "restrained. The ring of six rounded pills with dots is cleanly drawn",
+     "but generic, and the pale pills and small dots may blur at small",
+     "sizes."
+    ],
+    "rival": [
+     "The light geometric sans is clean but thin next to a much heavier",
+     "mark, and the mark looms over the name. The overlapping translucent",
+     "shapes are muddy, so the edges blur and the symbol will not read",
+     "small, and the muted purple with grey looks dull."
+    ],
+    "verdict": [
+     "A is the better logo: its type and mark are balanced in weight, its",
+     "shapes are cleaner and it will hold up better at small sizes, while",
+     "B's translucent, overlapping mark is murky and too heavy for its light",
+     "lettering."
+    ]
+   },
+   "at": "2026-12-18T01:37:30.952Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "knot-ring",
+   "row": "violet-knots",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-knots"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.174647,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "Heavy geometric sans set in tight capitals stacks cleanly, and its",
+     "weight matches the dense mark well; the hexagon of rounded lilac pills",
+     "with violet dots is tidy and holds up small, but it is a familiar",
+     "'connected nodes' device."
+    ],
+    "rival": [
+     "Light geometric lowercase reads cleanly but is too thin against a mark",
+     "that is much heavier, and the muted greyed purple with",
+     "semi-transparent overlaps looks muddy; the mark is oversized for the",
+     "name, its blob strokes have soft edges, and it would clog at small",
+     "sizes."
+    ],
+    "verdict": [
+     "A is better: its type weight, palette and the proportion of mark to",
+     "name agree with each other, and its mark is crisper and reads better",
+     "small, while B's thin lettering, muddy overlaps and oversized mark",
+     "pull against each other."
+    ]
+   },
+   "at": "2026-12-18T01:39:53.480Z"
+  }
+ ],
+ "latest": "win"
+}

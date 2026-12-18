@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2072908
+```json
+{"A": {"colour": 7, "layout": 7, "imagery": 7, "motion": 3, "originality": 4, "reason": "The warm orange-pink light leak works well against the clean blue sky and green hill, and the small figure gives the frame a calm focal point. The two stills are almost identical, so there is barely any visible motion, and a film light leak is a very common effect."}, "B": {"colour": 5, "layout": 7, "imagery": 4, "motion": 2, "originality": 4, "reason": "The tyre tracks give strong leading lines to the vehicle, but the flare clips into flat white-yellow on the left and heavy noise roughens the finish. The two stills show no visible change, and a sun flare with grain is a common look."}, "verdict": "A is better: its palette is more balanced and the render is cleaner, while B has blown highlights and harsh grain, and neither shows meaningful motion."}
+```

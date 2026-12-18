@@ -812,18 +812,173 @@
   "added": "2026-12-17"
  },
  {
-  "id": "4og",
-  "grade": "partial",
-  "unit": "w-social-templates",
+  "id": "4ou",
+  "grade": "missing",
+  "unit": "w-motion-notes",
   "plan": [
-   "Now: tools/lib/picture-fit.mjs asks the Claude seat whether each",
-   "picture shows the business in the copy; floor-social fails on a no;",
-   "a planted dental picture on a tea-house post fails. Then every",
-   "judge (floor-all, effects-beat, app screens) uses it and past",
-   "passes are judged again."
+   "every section filled or code-confirmed none",
+   "test fails on a missing section"
   ],
   "files": [
-   "docs/briefs/w-social-templates.md"
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-20",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ov",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "Astra film in the video reference floor; its note is evidence",
+  "files": [
+   "org/reference-floor.json",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ox",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "remove every frame path to Claude; test fails on frames",
+  "files": [
+   "tools/lib/claude-ask.mjs",
+   "tools/lib/floor-run.mjs",
+   "packages/viewer-av/src/frames.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oy",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "7-part sheet in every note; makers brief video models with it",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "skills/judge-standards"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4oz",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "archetype picks the sheet; makers brief with the same sheet",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "docs/standards/video-sheets.md"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pa",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "allow-list of two video models at every picking site",
+  "files": [
+   "org/video-models.json",
+   "packages/media-gen/src/hf-routing.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pc",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "remove every generation model but Nano Banana 3, Muse, Happy Wan",
+  "files": [
+   "packages/media-gen/src",
+   "tools/lib/usage-prices.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pd",
+  "grade": "missing",
+  "unit": "w-gen-models",
+  "plan": "compare fal, Higgsfield, maker APIs; wire the richest per model",
+  "files": [
+   "packages/media-gen/src",
+   "org/gen-models.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pf",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "describe a sector's films when an order names it",
+  "files": [
+   "tools/motion-notes.mjs",
+   "tools/lib/motion-notes.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pg",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "relabel 36 general references; a check refuses general",
+  "files": [
+   "org/visual-evidence.json",
+   "tools/lib/reference-index.mjs"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4ph",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "intake asks sector first; order sector required; flow reads it",
+  "files": [
+   "packages/contract/src",
+   "skills"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pi",
+  "grade": "missing",
+  "unit": "w-ref-sector",
+  "plan": "open sector question; unknown sector added to the list",
+  "files": [
+   "packages/contract/src",
+   "skills",
+   "org/floor-guidelines.json"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pj",
+  "grade": "missing",
+  "unit": "w-intake-stages",
+  "plan": "question sets per service; gates; guardrails; live chats",
+  "files": [
+   "org/intake",
+   "packages/contract/src/marketing-intake-chat.ts"
+  ],
+  "due": "2026-12-19",
+  "added": "2026-12-18"
+ },
+ {
+  "id": "4pk",
+  "grade": "missing",
+  "unit": "w-motion-notes",
+  "plan": "overlap check against reference notes; wired into specs",
+  "files": [
+   "tools/lib/motion-notes.mjs",
+   "packages/contract/src"
   ],
   "due": "2026-12-19",
   "added": "2026-12-18"

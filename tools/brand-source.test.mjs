@@ -1,6 +1,7 @@
 // The brand source of a website job (LEDGER 4lu, 4lc): an existing
 // brand is kept; with none, the logo job comes first. Each rule fails
 // when it is broken (planted faults are filed in lab/w-brand-source).
+import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

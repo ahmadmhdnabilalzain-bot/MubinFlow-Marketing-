@@ -1,0 +1,8 @@
+actions-inputs  type 6/8  colour 6/8  layout 6/8  imagery 4/8  clarity 6/8  nav 4/8  icons 5/8  texture 6/7  forms 6/7  orig 3/6  USD 1.31
+navigation      type 5/8  colour 5/8  layout 3/8  imagery 1/8  clarity 3/8  nav 5/8  icons 4/8  texture 4/7  forms 1/7  orig 2/6  USD 1.03
+cards-lists     type 6/8  colour 5/7  layout 6/8  imagery 2/7  clarity 5/8  nav 2/8  icons 6/7  texture 5/6  forms 2/7  orig 3/7  USD 1.77
+proof           type 6/8  colour 6/7  layout 6/8  imagery 2/8  clarity 5/8  nav 5/8  icons 6/8  texture 4/7  forms 2/7  orig 3/7  USD 1.20
+overlays        type 6/8  colour 6/7  layout 4/8  imagery 1/8  clarity 6/9  nav -/8  icons 5/8  texture 4/7  forms 5/7  orig 3/6  USD 1.03
+data-display    type 6/8  colour 5/8  layout 4/8  imagery 2/8  clarity 3/9  nav 2/9  icons 3/8  texture 4/7  forms 1/8  orig 3/7  USD 1.37
+pricing         type 7/8  colour 7/7  layout 6/8  imagery 2/7  clarity 8/8  nav 4/8  icons 6/8  texture 6/6  forms 6/7  orig 4/6  USD 1.10
+hero            type 6/8  colour 5/7  layout 6/8  imagery 3/7  clarity 7/8  nav 5/8  icons 5/8  texture 4/7  forms 5/6  orig 3/6  USD 1.15

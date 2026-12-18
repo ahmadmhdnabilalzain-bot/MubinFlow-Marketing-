@@ -91,3 +91,32 @@ describe("pictures and loops", () => {
     expect(big).toEqual([]);
   });
 });
+
+describe("the fixed palette (LEDGER 4if)", () => {
+  const css = decodeURIComponent(MARKETING_CSS.replace(/%(?![0-9A-F]{2})/g,
+    "%25"));
+  const PALETTE = ["0.194 0.016 256.8", "0.286 0.023 256.4",
+    "0.972 0.003 247.9", "0.854 0.15 88.7", "0.5 0.024 257.5"];
+  it("has no hex or named colour", () => {
+    const bare = css.replace(/url\("data:[^"]*"\)/g, "");
+    expect(bare.match(/#[0-9a-fA-F]{3,8}\b/g)).toBeNull();
+    expect(bare.match(/\b(rgb|rgba|hsl|hsla)\(/g)).toBeNull();
+  });
+  it("uses only palette colours, with faint black or white lights", () => {
+    const re = /oklch\(([0-9.]+ [0-9.]+ [0-9.]+)(?: \/[^)]*)?\)/g;
+    const lits = [...css.matchAll(re)].map((m) => m[1]!);
+    const lights = ["0 0 0", "1 0 0", "0.12 0.02 257"];
+    for (const l of lits)
+      expect([...PALETTE, ...lights], `colour ${l}`).toContain(l);
+    expect(lits.length).toBeGreaterThan(5);
+  });
+});
+
+describe("pricing stays period-based (LEDGER 4nr)", () => {
+  it("has no monthly or yearly switch", () => {
+    const src = readFileSync(join(ROOT, "src/components/pricing.tsx"),
+      "utf8");
+    expect(src).not.toMatch(/role=["']switch["']|yearly|annual|billing/i);
+    expect(MARKETING_CSS).not.toMatch(/mf-billing|mf-toggle/);
+  });
+});

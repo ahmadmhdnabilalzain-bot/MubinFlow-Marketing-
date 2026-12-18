@@ -1,0 +1,79 @@
+{
+ "effect": "glacier-horizon-043",
+ "round": 2,
+ "rival": {
+  "id": "horizonx",
+  "name": "HorizonX",
+  "piece": "cobalt-magenta-prism",
+  "url": "https://horizonx.so/shaders/cobalt-magenta-prism"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2194702,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 6,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 6,
+  "motion": 4,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 1,
+  "layout": 2,
+  "navigation": null,
+  "imagery": 0,
+  "motion": 0,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 3,
+ "rivalOriginality": 1,
+ "oursOverall": 5.25,
+ "falls": [],
+ "outcome": "win",
+ "reasons": {
+  "ours": [
+   "A restrained, smooth navy-to-white glow with fine grain and no visible",
+   "banding, but the composition is a bare horizon blob, and across the",
+   "stills it only shifts slightly in a gentle undulation."
+  ],
+  "rival": [
+   "The shader never renders: all three stills show a black canvas with a",
+   "loading spinner beside a blurry editor panel, so there is no effect to",
+   "judge and nothing moves."
+  ],
+  "verdict": [
+   "A is better because it actually renders a clean, softly moving",
+   "gradient, while B shows only a loading state and an editor UI in every",
+   "frame."
+  ]
+ },
+ "at": "2026-12-18T01:25:13.218Z",
+ "url": "https://horizonx.so/shaders/cobalt-magenta-prism",
+ "look": "glacier-horizon-043",
+ "covers": [
+  "https://horizonx.so/shaders/cobalt-magenta-prism",
+  "https://horizonx.so/shaders/deep-trench-dawn",
+  "https://horizonx.so/shaders/horizon-arc-cobalt",
+  "https://horizonx.so/shaders/horizon-sunset-arc",
+  "https://horizonx.so/shaders/indigo-floor-horizon",
+  "https://horizonx.so/shaders/magma-ridge-wave",
+  "https://horizonx.so/shaders/metallic-cobalt-swell",
+  "https://horizonx.so/shaders/nordic-slate-wave",
+  "https://horizonx.so/shaders/orchid-limb-glow",
+  "https://horizonx.so/shaders/scarlet-satin-wave",
+  "https://horizonx.so/shaders/sunset-thermal-crown",
+  "https://horizonx.so/shaders/violet-orchid-arch"
+ ]
+}

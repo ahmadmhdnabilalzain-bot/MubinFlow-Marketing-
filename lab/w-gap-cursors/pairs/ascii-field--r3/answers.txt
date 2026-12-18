@@ -1,0 +1,4 @@
+--- claude-opus-5-5, USD 0.2257588
+```json
+{"A": {"colour": 6, "layout": 5, "imagery": 6, "motion": 5, "originality": 5, "reason": "A clean monospace ASCII render of a two-lobed form with a restrained grey palette and an orange hot core that has real tonal depth. The composition sits low and right with dead space above, and the motion is mostly a fade and shrink rather than a transformation."}, "B": {"colour": 6, "layout": 4, "imagery": 6, "motion": 6, "originality": 4, "reason": "A wider glyph set builds a convincing dense-to-sparse sphere with an orange hotspot, and the motion shows a diffuse cloud condensing into a ball. The first still reads as muddy, the tool bar and coordinate tag crowd the frame, and an ASCII sphere is a familiar trope."}, "verdict": "A is slightly better: its form is more distinctive and its frame is cleaner, though B has the more purposeful motion."}
+```

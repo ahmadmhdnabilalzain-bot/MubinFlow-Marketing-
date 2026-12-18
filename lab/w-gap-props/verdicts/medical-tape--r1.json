@@ -1,0 +1,79 @@
+{
+ "prop": "medical-tape",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.1972742,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 6,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 6,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 4,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 6
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 6.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 5
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A clean, centred cylinder in a flat beige with a basic gradient and no",
+   "texture, no core hole, no tape end and no fibre detail; it looks like",
+   "a primitive shape more than a roll of tape."
+  ],
+  "rival": [
+   "A believable matte, slightly translucent white roll with soft surface",
+   "variation and real light falloff, but it is a cropped, washed-out view",
+   "with a cut-off silhouette, a stray UI pop-up over the frame and no",
+   "visible core or tape edge, so it barely reads as medical tape."
+  ],
+  "verdict": [
+   "A is the stronger render because its material and lighting feel more",
+   "real, though neither clearly reads as medical tape: A is badly framed",
+   "and partly covered by a pop-up, and B is too simple."
+  ]
+ },
+ "at": "2026-12-18T01:26:27.652Z"
+}

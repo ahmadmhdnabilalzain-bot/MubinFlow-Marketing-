@@ -1,0 +1,355 @@
+{
+ "row": "violet-stride",
+ "logo": "stride-h",
+ "rounds": [
+  {
+   "logo": "stride-h",
+   "row": "violet-stride",
+   "round": 1,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-stride"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1928044,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 6,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 6.75,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The lockup is clean and balanced: the bold dark name and the two-tone",
+     "violet H are similar in weight, and the gap between them is generous.",
+     "The rounded-stroke H is crisp and should read well small, but the",
+     "stroke-built letter in a stock grotesque is a very common startup",
+     "look."
+    ],
+    "rival": [
+     "The geometric wordmark is well drawn, but it is far heavier and larger",
+     "than the mark, so the lockup tips towards the name. The overlapping",
+     "two-tone stems give the H some depth, though the soft blobby shapes",
+     "and the transparent overlap may blur at small sizes."
+    ],
+    "verdict": [
+     "B is the stronger logo because its proportions are better balanced and",
+     "the mark will hold up at small sizes, though A's overlapping mark is",
+     "slightly less generic."
+    ]
+   },
+   "at": "2026-12-18T01:11:24.803Z"
+  },
+  {
+   "logo": "stride-h",
+   "row": "violet-stride",
+   "round": 2,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-stride"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1882318,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 5,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 3,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted geometric sans (it looks like Inter) that sits",
+     "comfortably with the mark, with balanced spacing and a sensible",
+     "mark-to-name ratio. The rounded-stroke slanted H with its two-tone",
+     "purple is crisp and should read well small, but this style of",
+     "gradient-purple letter mark is very common in SaaS."
+    ],
+    "rival": [
+     "The wordmark is set too light and too large for the mark, so the name",
+     "overpowers it, and the grey 'Lo' clashes with the black 'goipsum'. The",
+     "blobby H uses a dark purple top and a washed-out lilac bottom, which",
+     "makes the edges look soft and the form muddy at small sizes, and it is",
+     "the stock Logoipsum placeholder."
+    ],
+    "verdict": [
+     "A is better: its type, colour and lockup proportions are coherent and",
+     "well crafted, while B's oversized light wordmark, mismatched greys and",
+     "murky two-tone mark make it weaker, even though neither is especially",
+     "original."
+    ]
+   },
+   "at": "2026-12-18T01:15:55.587Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stride-h",
+   "row": "violet-stride",
+   "round": 3,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-stride"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18658039999999998,
+   "shown": [
+    "ours",
+    "rival"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 5,
+    "colour": 4,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 4,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 5,
+   "rivalOriginality": 4,
+   "oursOverall": 6.75,
+   "falls": [],
+   "outcome": "win",
+   "reasons": {
+    "ours": [
+     "A clean, well-weighted grotesk sits evenly beside a two-tone purple H.",
+     "The mark-to-name ratio and spacing are balanced, but the slanted-pill",
+     "H is a familiar tech-startup shape."
+    ],
+    "rival": [
+     "A light geometric wordmark with a stretched 'L' and a lowercase name",
+     "reads thin beside a heavy mark. The grey 'Lo' clashes with the black",
+     "remainder, and the violet blob H has a hard crop line that looks",
+     "unfinished and blurs at small sizes."
+    ],
+    "verdict": [
+     "A is better: its lockup is coherent, with a mark and name that match",
+     "in weight, colour and finish, while B's mismatched greys, unbalanced",
+     "weights and rough mark feel unresolved."
+    ]
+   },
+   "at": "2026-12-18T01:34:31.493Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stride-h",
+   "row": "violet-stride",
+   "round": 4,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-stride"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.1954724,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 6,
+    "navigation": null,
+    "imagery": 5,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "This is a clean, well-balanced lockup. The bold grotesque in deep navy",
+     "sits at the right weight and size against the mark, and two tones of",
+     "violet give the H depth. The rounded slanted strokes with a short",
+     "crossbar are crisp and read well small. The weakness is that it is a",
+     "stock slanted-H-in-purple idea seen on many tech brands."
+    ],
+    "rival": [
+     "The light geometric wordmark is pleasant, but it is set large and",
+     "loose, so it competes with the mark rather than locking up with it.",
+     "The H made of two soft slanted blobs, deep violet on top and lilac",
+     "below, has an interesting overlap. Its shapes are lumpy, though, and",
+     "the strokes lack a crossbar, so the H reads less clearly and would get",
+     "muddy at small sizes."
+    ],
+    "verdict": [
+     "B is the better logo because it is more tightly crafted, more legible",
+     "and better proportioned, while A's looser mark and oversized wordmark",
+     "don't make up for being only slightly more distinctive."
+    ]
+   },
+   "at": "2026-12-18T01:39:03.160Z"
+  },
+  {
+   "kind": "logo",
+   "logo": "stride-h",
+   "row": "violet-stride",
+   "round": 5,
+   "rival": {
+    "id": "horizonx",
+    "url": "https://horizonx.so/logos/violet-stride"
+   },
+   "judge": "claude-opus-5-5",
+   "costUsd": 0.18034699999999998,
+   "shown": [
+    "rival",
+    "ours"
+   ],
+   "ours": {
+    "type": 7,
+    "colour": 7,
+    "layout": 7,
+    "navigation": null,
+    "imagery": 7,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "rivalScores": {
+    "type": 6,
+    "colour": 6,
+    "layout": 5,
+    "navigation": null,
+    "imagery": 6,
+    "motion": null,
+    "interaction": null,
+    "clarity": null,
+    "speed": null,
+    "phone": null
+   },
+   "oursOriginality": 4,
+   "rivalOriginality": 5,
+   "oursOverall": 7,
+   "falls": [
+    {
+     "criterion": "originality",
+     "ours": 4,
+     "floor": 6
+    }
+   ],
+   "outcome": "lose",
+   "reasons": {
+    "ours": [
+     "The bold, near-black sans is well weighted against the mark, and the",
+     "gap and proportion are balanced. The two-tone violet H is cleanly",
+     "built and holds up small. It is a very familiar startup formula,",
+     "though: a gradient monogram next to an Inter-style name."
+    ],
+    "rival": [
+     "The wordmark is a clean geometric sans with a pleasant 'g' and even",
+     "spacing, but the mark sits very close to the 'L'. The italic H is made",
+     "of two stacked, translucent strokes with no crossbar, which gives it a",
+     "little character, but the overlapping tints will turn muddy at small",
+     "sizes."
+    ],
+    "verdict": [
+     "B is the better logo because its lockup is more balanced and its mark",
+     "is cleaner and holds up at small sizes, even though A takes a slightly",
+     "more unusual approach to the mark."
+    ]
+   },
+   "at": "2026-12-18T01:41:17.233Z"
+  }
+ ],
+ "latest": "lose"
+}

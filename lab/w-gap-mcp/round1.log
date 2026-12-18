@@ -1,0 +1,4 @@
+manifest: rival; ours 7/6 vs 8/9; USD 1.339
+api-catalog: ours; ours 8/8 vs 6/4; USD 0.196
+signin: rival; ours 6/6 vs 8/8; USD 0.174
+Cannot find package '@modelcontextprotocol/sdk' imported from /home/user/MubinFlow-Marketing-/tools/interface-beat.mjs

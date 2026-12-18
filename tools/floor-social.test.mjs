@@ -29,10 +29,19 @@ test('social floor: the call needs ours, two rivals, a job and an out',
   () => {
     assert.throws(() => parseArgs(['--job', 'j']), /required/);
     assert.throws(() => parseArgs(['--job', 'j', '--subject', 's',
-      '--out', 'o', '--ours', 'a.jpg', '--rivals', 'r.jpg']),
+      '--out', 'o', '--business', 'B', '--copy', 'c', '--piece', 'p',
+      '--brief', 'b', '--ours', 'a.jpg', '--rivals', 'r.jpg']),
     /two --rivals/);
-    assert.equal(parseArgs(['--job', 'j', '--subject', 's', '--out', 'o',
-      '--ours', 'a.jpg', '--rivals', 'r.jpg', 'q.jpg']).rivals.length, 2);
+    const ok = ['--job', 'j', '--subject', 's', '--out', 'o',
+      '--ours', 'a.jpg', '--rivals', 'r.jpg', 'q.jpg'];
+    assert.throws(() => parseArgs(ok), /--business is required/);
+    const more = [...ok, '--business', 'B', '--copy', 'c'];
+    assert.throws(() => parseArgs(more), /--piece is required/);
+    const full = [...more, '--piece', 'p.json', '--brief', 'b.json'];
+    assert.equal(parseArgs(full).rivals.length, 2);
+    assert.equal(parseArgs(full).kind, 'post');
+    assert.throws(() => parseArgs([...full, '--kind', 'page']),
+      /post, story or ad/);
   });
 
 test('social floor: three runs give the median of each point', () => {

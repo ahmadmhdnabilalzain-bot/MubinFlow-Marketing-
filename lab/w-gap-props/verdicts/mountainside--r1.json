@@ -1,0 +1,85 @@
+{
+ "prop": "mountainside",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.19750220000000002,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 5,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 3.33,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 5
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.33,
+   "floor": 8
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "Flat procedural noise texture on smooth, blobby twin peaks. The",
+   "geometry is low detail, there are stray spiked polygons at the base",
+   "edges, and it looks like a default displaced plane rather than real",
+   "terrain."
+  ],
+  "rival": [
+   "Photoscanned rock with believable weathered stone, lichen and crevice",
+   "detail. But it reads as a single spire, not a mountainside, it is",
+   "cropped at the bottom and right, and a UI popup covers part of the",
+   "frame."
+  ],
+  "verdict": [
+   "A is clearly better: its scanned surface detail and material realism",
+   "far exceed B's smooth, artefact-ridden procedural mesh, even though",
+   "A's framing and fit to 'mountainside' are weak."
+  ]
+ },
+ "at": "2026-12-18T01:30:32.757Z"
+}

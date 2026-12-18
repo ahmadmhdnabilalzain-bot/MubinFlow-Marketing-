@@ -1,0 +1,681 @@
+{
+ "ledger": [
+  "4oa",
+  "4nh"
+ ],
+ "note": [
+  "Each pair: the rival's piece (held captures, claim quotes,",
+  "excerpts) beside ours made by the real server. tools/interface-beat.mjs",
+  "judges two rounds, one in each order; a row moves to ours only when",
+  "both rounds name ours."
+ ],
+ "pairs": [
+  {
+   "id": "manifest",
+   "what": [
+    "The machine file an agent reads first to learn what the server is, wher",
+    "e it is, how to sign in and what tools it has."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/.well-known/mcp.json"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/.well-known/mcp.json"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/.well-known/mcp.json",
+    "claim-129"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/tool-docs.ts"
+   ]
+  },
+  {
+   "id": "api-catalog",
+   "what": [
+    "The API catalogue file (a linkset) that points an agent at the server a",
+    "nd its related files."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/.well-known/api-catalog/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/.well-known/api-catalog"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/.well-known/api-catalog"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
+   ]
+  },
+  {
+   "id": "signin",
+   "what": [
+    "How an outside agent learns to sign in to the server: the authorisation",
+    " metadata it can read."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/.well-known/oauth-authorization-server"
+    ],
+    "claims": [
+     "claim-130"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/.well-known/oauth-protected-resource",
+     "/.well-known/oauth-authorization-server"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/.well-known/oauth-authorization-server",
+    "claim-130"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
+   ]
+  },
+  {
+   "id": "endpoint",
+   "what": [
+    "The server endpoint itself: an agent opens a streamable HTTP session, l",
+    "ists the tools and calls one."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/api/mcp",
+     "lab/w-hx-c/shots/machine/.well-known/mcp.json"
+    ],
+    "claims": [
+     "claim-123"
+    ]
+   },
+   "ours": {
+    "mcp": {
+     "list": true,
+     "calls": [
+      {
+       "name": "marketing_library_status",
+       "arguments": {}
+      }
+     ]
+    }
+   },
+   "rows": [
+    "https://horizonx.so/api/mcp",
+    "claim-123"
+   ],
+   "files": [
+    "packages/library-mcp/src/http.ts",
+    "packages/library-mcp/src/server.ts",
+    "packages/library-mcp/src/http-bin.ts"
+   ]
+  },
+  {
+   "id": "tools",
+   "what": [
+    "The tool set an agent gets: what each tool does, its inputs and ranges,",
+    " discovery, quota, search and export."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/.well-known/mcp.json"
+    ],
+    "claims": [
+     "claim-009",
+     "claim-063",
+     "claim-064",
+     "claim-065"
+    ]
+   },
+   "ours": {
+    "mcp": {
+     "list": true,
+     "calls": [
+      {
+       "name": "marketing_library_status",
+       "arguments": {}
+      },
+      {
+       "name": "marketing_browse",
+       "arguments": {}
+      },
+      {
+       "name": "marketing_search",
+       "arguments": {
+        "mood": [
+         "dark"
+        ],
+        "kinds": [
+         "effect"
+        ],
+        "limit": 3
+       }
+      },
+      {
+       "name": "marketing_inspect",
+       "arguments": {
+        "id": "effect/orb"
+       }
+      }
+     ]
+    }
+   },
+   "rows": [
+    "claim-009",
+    "claim-063",
+    "claim-064",
+    "claim-065"
+   ],
+   "files": [
+    "packages/library-mcp/src/server.ts",
+    "packages/library-mcp/src/tool-docs.ts",
+    "packages/library-mcp/src/handlers.ts"
+   ]
+  },
+  {
+   "id": "export",
+   "what": [
+    "Tuning and exporting a piece as code: read every setting and range, the",
+    "n export with the settings applied, for a moving piece the agent puts i",
+    "n a page."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/.well-known/mcp.json"
+    ],
+    "excerpts": [
+     {
+      "file": "lab/w-hx-c/shots/mcp/page.md",
+      "around": "Customize it before export",
+      "chars": 1500
+     }
+    ],
+    "claims": [
+     "claim-097"
+    ]
+   },
+   "ours": {
+    "mcp": {
+     "calls": [
+      {
+       "name": "marketing_inspect",
+       "arguments": {
+        "id": "effect/gallery"
+       }
+      },
+      {
+       "name": "marketing_export_effect",
+       "arguments": {
+        "id": "effect/glow",
+        "colours": [
+         "#101820",
+         "#2d6bff",
+         "#ffee2d",
+         "#ffffff"
+        ],
+        "format": "html",
+        "elementId": "hero-fx"
+       }
+      }
+     ]
+    }
+   },
+   "rows": [
+    "claim-097"
+   ],
+   "files": [
+    "packages/library-mcp/src/handlers.ts",
+    "packages/library-mcp/src/export.ts",
+    "packages/library-mcp/src/server.ts"
+   ]
+  },
+  {
+   "id": "copy-prompt",
+   "what": [
+    "Copy Prompt: write the current setup of a piece in plain words, ready t",
+    "o paste into an outside AI tool."
+   ],
+   "rival": {
+    "excerpts": [
+     {
+      "file": "lab/w-hx-c/shots/docs/page.md",
+      "around": "Copy Prompt: hand your setup",
+      "chars": 900
+     }
+    ],
+    "claims": [
+     "claim-086"
+    ]
+   },
+   "ours": {
+    "mcp": {
+     "calls": [
+      {
+       "name": "marketing_copy_prompt",
+       "arguments": {
+        "id": "effect/orb",
+        "colours": [
+         "#101820",
+         "#2d6bff",
+         "#ffee2d"
+        ],
+        "elementId": "hero-fx"
+       }
+      }
+     ]
+    }
+   },
+   "rows": [
+    "claim-086"
+   ],
+   "files": [
+    "packages/library-mcp/src/prompt.ts"
+   ]
+  },
+  {
+   "id": "llms",
+   "what": [
+    "The llms.txt index an AI agent reads to learn what the site offers and ",
+    "where each part is."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/llms.txt"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/llms.txt"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/llms.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "llms-full",
+   "what": [
+    "The llms-full.txt structured overview with the detail an agent needs to",
+    " use the service."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/llms-full.txt"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/llms-full.txt"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/llms-full.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "llms-catalog",
+   "what": "The llms-catalog.txt exhaustive catalogue, one line per item.",
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/llms-catalog.txt"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/llms-catalog.txt"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/llms-catalog.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "robots",
+   "what": "The robots.txt a crawler or AI agent reads.",
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/robots.txt"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/robots.txt"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/robots.txt"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "sitemap",
+   "what": "The sitemap a crawler reads to find every page and file.",
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/sitemap.xml"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/sitemap.xml"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/sitemap.xml"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "hub",
+   "what": [
+    "The setup hub page: connect in steps, the tools with inputs, worked req",
+    "uests, links to each client's guide."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/page.md"
+    ],
+    "claims": [
+     "claim-075"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp",
+    "claim-075"
+   ],
+   "files": [
+    "packages/library-mcp/src/discovery.ts",
+    "packages/library-mcp/src/http.ts"
+   ]
+  },
+  {
+   "id": "registry",
+   "what": [
+    "The component registry: an index and the page about it, so a project in",
+    "stalls a component with one command."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/machine/r/registry.json",
+     "lab/w-hx-c/shots/r/page.md"
+    ],
+    "claims": [
+     "claim-121"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/r",
+     "/r/registry.json",
+     "/r/effect-orb.json"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/r",
+    "https://horizonx.so/r/registry.json",
+    "claim-121"
+   ],
+   "files": [
+    "packages/library-mcp/src/registry.ts"
+   ]
+  },
+  {
+   "id": "open-source",
+   "what": [
+    "The open-source page: what is free to install, read or fork, including ",
+    "the registry, a checklist and an agent plugin for coding agents."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/open-source/page.md"
+    ],
+    "claims": [
+     "claim-036",
+     "claim-037",
+     "claim-050"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/open-source"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/open-source",
+    "claim-036",
+    "claim-037",
+    "claim-050"
+   ],
+   "files": [
+    "packages/library-mcp/src/open-source.ts",
+    "packages/library-mcp/plugin/.claude-plugin/plugin.json",
+    "packages/library-mcp/plugin/skills/marketing-library/SKILL.md",
+    "packages/library-mcp/plugin/brief-checklist.md"
+   ]
+  },
+  {
+   "id": "setup-chatgpt",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/chatgpt/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/chatgpt"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/chatgpt"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-claude",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/claude/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/claude"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/claude"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-claude-code",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/claude-code/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/claude-code"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/claude-code"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-codex",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/codex/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/codex"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/codex"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-cursor",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/cursor/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/cursor"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/cursor"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-gemini-cli",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/gemini-cli/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/gemini-cli"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/gemini-cli"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-vs-code",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/vs-code/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/vs-code"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/vs-code"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  },
+  {
+   "id": "setup-windsurf",
+   "what": [
+    "The setup guide for one coding agent or chat app: where the setting liv",
+    "es, the exact text, the steps, examples."
+   ],
+   "rival": {
+    "files": [
+     "lab/w-hx-c/shots/mcp/windsurf/page.md"
+    ]
+   },
+   "ours": {
+    "http": [
+     "/mcp/windsurf"
+    ]
+   },
+   "rows": [
+    "https://horizonx.so/mcp/windsurf"
+   ],
+   "files": [
+    "packages/library-mcp/src/clients.ts",
+    "packages/library-mcp/src/discovery.ts"
+   ]
+  }
+ ]
+}

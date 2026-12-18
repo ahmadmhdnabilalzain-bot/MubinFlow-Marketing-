@@ -25,9 +25,13 @@ export function verdictFile(dir, name, o) {
   return f;
 }
 
+/** A date after the cut of old verdicts (LEDGER 4op): a verdict made
+ * before it, or undated, does not count. */
+export const FRESH = '2026-12-18T09:00:00.000Z';
+
 /** A passing row, as the flow keeps it on an order. */
 export const passRow = (kind, subject) => ({ kind, subject, round: 1,
-  outcome: 'pass' });
+  outcome: 'pass', at: FRESH });
 
 // The floor beside the whole reference list (LEDGER 4nt), for tests.
 import {
@@ -37,7 +41,8 @@ import {
 /** A passing row of the whole list, as the flow keeps it on an order:
  * it names every reference of the kind. */
 export const passVisualRow = (kind, subject, version = 'v1') => ({
-  kind, subject, version, outcome: 'pass', notSeen: [],
+  kind, subject, version, outcome: 'pass', notSeen: [], at: FRESH,
+  cd: { pass: true },
   ours: Object.fromEntries(Object.values(POINT).map((c) => [c, 9])),
   aspects: Object.fromEntries(aspectsOf(kind).filter((a) => !POINT[a])
     .map((a) => [a, { ours: 9, refs: Object.fromEntries(

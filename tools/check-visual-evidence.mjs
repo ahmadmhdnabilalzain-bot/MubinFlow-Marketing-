@@ -6,6 +6,7 @@ import { checkVisual, requiredRefs, unflaggedLooks }
   from './lib/visual-evidence.mjs';
 import { floorSites } from './lib/floor-sites.mjs';
 import { offDisk } from './lib/references.mjs';
+import { readRefused } from './lib/refused.mjs';
 
 const load = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 /** References named by the direction papers (HorizonX, 4nl). */
@@ -46,7 +47,8 @@ export function hashedPictures(root = 'lab') {
   return held;
 }
 
-const HELD = hashedPictures();
+const HELD = new Set([...hashedPictures(),
+  ...readRefused().map((r) => r.path)]);
 /** The entry of a reference, by id. */
 export const entryOf = (a, id) => a.ev.entries.find((e) => e.id === id);
 

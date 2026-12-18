@@ -1,0 +1,85 @@
+{
+ "prop": "metal-detector",
+ "round": 1,
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.2024782,
+ "shown": [
+  "rival",
+  "ours"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 3,
+  "layout": 3,
+  "navigation": null,
+  "imagery": 2,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 7,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 7,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 2,
+ "rivalOriginality": 5,
+ "oursOverall": 2.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 3,
+   "floor": 7
+  },
+  {
+   "criterion": "layout",
+   "ours": 3,
+   "floor": 4
+  },
+  {
+   "criterion": "imagery",
+   "ours": 2,
+   "floor": 7
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 2.67,
+   "floor": 7
+  },
+  {
+   "criterion": "originality",
+   "ours": 2,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "It is built from flat primitives: a plain rod, a yellow block, a black",
+   "block floating apart from the rest, and a disc for the coil. It has no",
+   "surface detail and no believable materials. The whole object fits in",
+   "the frame, but the disconnected parts make it read as a placeholder."
+  ],
+  "rival": [
+   "The dark painted metal, rubber grip, coiled cable and gold-labelled",
+   "control box look believable, with smooth shading and fine detail. The",
+   "framing hurts it: the shaft runs out of the frame before the search",
+   "coil shows, and a UI card covers the right edge."
+  ],
+  "verdict": [
+   "A is clearly better: it is a detailed, believable render, while B is a",
+   "disconnected blockout, though A needs reframing to show the coil and",
+   "lose the overlay."
+  ]
+ },
+ "at": "2026-12-18T01:26:45.368Z"
+}

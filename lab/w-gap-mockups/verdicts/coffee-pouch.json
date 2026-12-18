@@ -1,0 +1,93 @@
+{
+ "mockup": "coffee-pouch",
+ "round": 1,
+ "rival": {
+  "id": "horizonx",
+  "page": "coffee-pouch-mockup",
+  "url": "https://horizonx.so/mockups/coffee-pouch-mockup"
+ },
+ "judge": "claude-opus-5-5",
+ "costUsd": 0.17136059999999997,
+ "shown": [
+  "ours",
+  "rival"
+ ],
+ "ours": {
+  "type": null,
+  "colour": 4,
+  "layout": 4,
+  "navigation": null,
+  "imagery": 3,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "rivalScores": {
+  "type": null,
+  "colour": 8,
+  "layout": 6,
+  "navigation": null,
+  "imagery": 8,
+  "motion": null,
+  "interaction": null,
+  "clarity": null,
+  "speed": null,
+  "phone": null
+ },
+ "oursOriginality": 4,
+ "rivalOriginality": 5,
+ "oursOverall": 3.67,
+ "falls": [
+  {
+   "criterion": "colour",
+   "ours": 4,
+   "floor": 8
+  },
+  {
+   "criterion": "layout",
+   "ours": 4,
+   "floor": 6
+  },
+  {
+   "criterion": "imagery",
+   "ours": 3,
+   "floor": 8
+  },
+  {
+   "criterion": "aesthetics",
+   "ours": 3.67,
+   "floor": 8.33
+  },
+  {
+   "criterion": "originality",
+   "ours": 4,
+   "floor": 6
+  }
+ ],
+ "outcome": "lose",
+ "reasons": {
+  "ours": [
+   "A flat cobalt pouch on a grey backdrop with no accent beyond one",
+   "yellow bar, centred in a lot of dead space. The render looks like CG:",
+   "the tear-notch tabs float off the seal, the gloss is uniform plastic,",
+   "the shadow is detached, and the dashboard UI printed on a snack pouch",
+   "confuses the object rather than reading as an idea."
+  ],
+  "rival": [
+   "The forest green and gold set against cream and terracotta, warmed by",
+   "the striped mustard cloth, is a rich and well-matched palette, and the",
+   "sunlight, valve detail, matte film and hand give it convincing",
+   "realism. The tight crop cuts both wordmarks, though, a stray blue ring",
+   "sits in the middle of the frame, and the engraved-landscape coffee bag",
+   "is a familiar look."
+  ],
+  "verdict": [
+   "B is clearly stronger because it shows a believable, well-lit product",
+   "in a harmonious palette, while A is a thin CG render whose subject and",
+   "finish do not hold together."
+  ]
+ },
+ "at": "2026-12-18T01:31:48.748Z"
+}

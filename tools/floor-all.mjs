@@ -7,12 +7,20 @@
 // visual-floor` and `owner-show.mjs`. Exit code 3 when it fails.
 //   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
-//     [--seed n] [--capture dir] [--probe dir] [--film file]
+//     [--seed n] [--runs n] [--capture dir] [--probe dir] [--film file]
+// With --runs n the judge runs n times (orders differ) and the verdict
+// is the median of the runs (each run is kept as <out>.run<i>.json).
 // Motion, interaction, speed and the phone (LEDGER 4nt) are judged from
 // what ours is measured as: --capture is a capture.mjs --video folder
 // (recording and lab figures), --probe a visual-probe.mjs folder (hover,
 // focus, menu, the phone at 390 and 360), --film the rendered mp4 of a
 // story or an ad. Without them each of those is a gap and fails.
+// The creative director's rubric (LEDGER 4oh, tools/cd-judge.mjs) is
+// asked of every kind it covers: --brief brief.json, --lang en|ar, and
+// the piece's words from --piece piece.json (a page's from --capture).
+// Every kind with pictures and copy also needs --business and --copy,
+// so that each picture is checked to show the business (LEDGER 4og);
+// a "no" fails.
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the cap.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,21 +30,52 @@ import {
   ensureReferences, evidencePictures,
 } from './lib/ensure-references.mjs';
 import { checkedSeat, seatModel, shuffler } from './lib/floor-run.mjs';
+import { judgeRuns } from './lib/floor-runs.mjs';
+import { readRefused, splitRefused } from './lib/refused.mjs';
 import {
   evidenceNow, pictureVersion, referencesOf,
 } from './lib/visual-floor.mjs';
+import { judgeCd, pieceFromCapture, readBrief, readPiece }
+  from './lib/cd-judge.mjs';
+import { sectorNote } from './lib/reference-index.mjs';
+import { misfits, pictureFit } from './lib/picture-fit.mjs';
+import rubric from '../org/cd-rubric.json' with { type: 'json' };
 
+const CD_KINDS = Object.keys(rubric.kinds);
+// An effect is asked about its picture in tools/effects-beat.mjs; every
+// other kind the rubric covers, an app screen included, is asked here.
+export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
-  '--capture', '--probe', '--film'];
+  '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
+  '--lang', '--business', '--sector'];
+const LOOSE = ['--ours', '--copy'];
+
+function checkRubricArgs(a) {
+  if (a.runs !== undefined && !(Number.isInteger(Number(a.runs))
+    && Number(a.runs) >= 1 && Number(a.runs) <= 9)) {
+    throw new Error('--runs is a whole number from 1 to 9');
+  }
+  a.lang ??= 'en';
+  if (!['en', 'ar'].includes(a.lang)) throw new Error('--lang is en or ar');
+  const covered = CD_KINDS.includes(a.kind);
+  if (covered && !a.brief) throw new Error('--brief is required: the '
+    + `creative director's rubric covers a ${a.kind}`);
+  if (covered && !a.piece && !a.capture) {
+    throw new Error('--piece (or --capture) gives the words of the piece');
+  }
+  if (FIT_KINDS.includes(a.kind) && (!a.business || a.copy.length === 0)) {
+    throw new Error(`--business and --copy are required for a ${a.kind}`);
+  }
+}
 
 export function parseArgs(argv) {
-  const a = { ours: [] };
+  const a = { ours: [], copy: [] };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (k === '--ours') {
+    if (LOOSE.includes(k)) {
       while (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
-        a.ours.push(argv[++i]);
+        a[k.slice(2)].push(argv[++i]);
       }
     } else if (FLAGS.includes(k)) a[k.slice(2)] = argv[++i];
     else throw new Error(`unknown argument ${k}`);
@@ -45,7 +84,9 @@ export function parseArgs(argv) {
     if (!a[k]) throw new Error(`--${k} is required`);
   }
   if (a.ours.length === 0) throw new Error('--ours names the pictures');
-  if (referencesOf(a.kind).length === 0) {
+  if (a.sector !== undefined) referencesOf(a.kind, a.sector);
+  checkRubricArgs(a);
+  if (referencesOf(a.kind, a.sector).length === 0) {
     throw new Error(`no reference judges a ${a.kind}`);
   }
   return a;
@@ -56,13 +97,16 @@ const file = (p) => ({ name: path.basename(p),
 
 /** The pictures of each reference that has some on disk: a path that
  * does not exist is no picture, so that reference is not seen. */
-export function picturesOf(kind, evidence, base = root) {
+export function picturesOf(kind, evidence, base = root,
+  refused = readRefused().map((r) => r.path), sector = undefined) {
   const out = {};
   const seen = {};
-  for (const id of referencesOf(kind)) {
-    const ok = [...(evidence[id] ?? []), ...(evidence[id]?.aspectPictures
-      ?? [])].map((p) => path.resolve(base, p))
-      .filter((p) => fs.existsSync(p));
+  for (const id of referencesOf(kind, sector)) {
+    const left = (evidence[id] ?? []).filter((p) => !refused.includes(p));
+    if ((evidence[id] ?? []).length > 0 && left.length === 0) continue;
+    const ok = [...left, ...(evidence[id]?.aspectPictures
+      ?? [])].filter((p) => !refused.includes(p))
+      .map((p) => path.resolve(base, p)).filter((p) => fs.existsSync(p));
     if (ok.length > 0) { out[id] = ok.map(file); seen[id] = ok; }
     else if ((evidence[id] ?? []).length > 0) {
       const held = hashedPictures();
@@ -73,12 +117,29 @@ export function picturesOf(kind, evidence, base = root) {
   return { pictures: out, evidence: seen };
 }
 
+/** Picture fit (LEDGER 4og) and the rubric (4oh) of the kinds that
+ * need them: { fit, cd }; cd is undefined for a kind it does not cover. */
+async function rubricStep(a, seat, judge) {
+  if (!CD_KINDS.includes(a.kind)) return { fit: [], cd: undefined };
+  const fit = FIT_KINDS.includes(a.kind) ? await pictureFit({
+    business: a.business, copy: a.copy[0], copies: a.copy, files: a.ours,
+    ask: async (task, f) => (await judge({ task, files: [file(f)] })).text,
+  }) : [];
+  if (misfits(fit).length > 0) return { fit, cd: undefined };
+  const piece = a.capture ? pieceFromCapture(JSON.parse(fs.readFileSync(
+    path.join(a.capture, 'manifest.json'), 'utf8'))) : readPiece(a.piece);
+  const cd = await judgeCd({ kind: a.kind, lang: a.lang, judge: seat,
+    piece, brief: readBrief(a.brief), files: a.ours.map(file),
+    ask: (task, files) => judge({ task, files }) });
+  return { fit, cd };
+}
+
 export async function main(argv) {
   const a = parseArgs(argv);
   const ev = evidenceNow();
   await ensureReferences({ pack: ['creative-director'],
-    guidelines: true, evidence: true, pictures: evidencePictures(ev,
-      referencesOf(a.kind), root) });
+    guidelines: true, evidence: true, pictures: splitRefused(
+      evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach });
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
@@ -88,7 +149,13 @@ export async function main(argv) {
   const { gatherLive } = await import('./lib/live-gather.mjs');
   const { refsDir } = await import('./lib/references.mjs');
   const seat = seatModel();
-  const { pictures, evidence } = picturesOf(a.kind, ev);
+  const { pictures, evidence } = picturesOf(a.kind, ev,
+    root, undefined, a.sector);
+  // A reference whose every picture the source refuses (4od) is left
+  // out and named; it does not block the pass.
+  const refusedIds = referencesOf(a.kind, a.sector).filter((id) =>
+    (ev[id] ?? []).length > 0 && !pictures[id]);
+  for (const id of refusedIds) console.log(`refused at source: ${id}`);
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: a.job, step: 'floor-all',
       role: 'creative-director' }, () => claudeAsk({ model: seat, system,
@@ -97,16 +164,32 @@ export async function main(argv) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
+  const { fit, cd } = await rubricStep(a, seat, judge);
+  if (misfits(fit).length > 0) {
+    fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
+      subject: a.subject, judge: seat, outcome: 'fail', reason: 'a '
+      + 'picture does not show the business', fit }, null, 2) + '\n');
+    console.log(`floor ${a.kind} ${a.subject}: FAIL, a picture does not `
+      + `show ${a.business}`);
+    for (const x of misfits(fit)) console.log(`  ${x}`);
+    process.exitCode = 3;
+    return;
+  }
   const live = await gatherLive({ ids: Object.keys(pictures), m, root,
     refDir: refsDir(), ours: { capture: a.capture, probe: a.probe,
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await m.marketingVisualJudge({ judge, now: () =>
-    new Date().toISOString(), shuffle: shuffler(a.seed === undefined
-      ? undefined : Number(a.seed)) }, { kind: a.kind, subject: a.subject,
-    version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
-    evidence, live });
+  const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
+    deps: { judge, now: () => new Date().toISOString() },
+    shuffleFor: (i) => shuffler(a.seed === undefined
+      ? undefined : Number(a.seed) + i),
+    input: { kind: a.kind, subject: a.subject,
+      version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
+      evidence, live, unreachable: refusedIds,
+      ...(cd ? { cd } : {}) } });
+  v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
+    .slice(0, 12);
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `
@@ -116,6 +199,8 @@ export async function main(argv) {
   for (const f of v.falls) console.log(`  falls short: ${f.criterion} `
     + `${f.ours} < ${f.floor}`);
   for (const g of v.liveGaps) console.log(`  not judged: ${g}`);
+  if (v.cd) console.log(`  creative director: ${v.cd.pass ? 'pass'
+    : 'FAIL'}, total ${v.cd.math.total}`);
   for (const n of v.notes) console.log(`  note: ${n}`);
   if (v.outcome !== 'pass') process.exitCode = 3;
 }
