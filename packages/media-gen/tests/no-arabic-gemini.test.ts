@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import {
   hasArabicScript, isArabicCode,
 } from "../src/arabic-guard";
+import { assertDoor, doorRefusal, geminiHttp } from "../src/gemini-door";
+import { createInteraction } from "../src/google-common";
 import { googleFilm } from "../src/google-film";
 import { googleImage } from "../src/google-image";
 import { googleNanoBanana3 } from "../src/google-current-image";
@@ -49,5 +51,42 @@ describe("Gemini refuses Arabic", () => {
         http: bad }, AUDIO, o);
       expect(r).toMatchObject({ ok: false, code: "invalid-input" });
     }
+  });
+});
+
+describe("the Gemini door (twin of tools/lib/gemini-door.mjs)", () => {
+  const post = (o: object) => ({ method: "POST" as const, headers: {},
+    url: "https://r/generativelanguage.googleapis.com/v1beta/x",
+    body: JSON.stringify(o) });
+  it("throws on Arabic letters, before any call", async () => {
+    const c: any = { http: bad };
+    const r = post({ input: [{ type: "text", text: AR }] });
+    expect(() => assertDoor(r)).toThrow(/gemini door: no Arabic script/);
+    await expect(geminiHttp(c, r)).rejects.toThrow(/Arabic script/);
+  });
+  it("throws on an Arabic language code", () => {
+    for (const code of ["ar", "ar-XX", "ara", "ARB"]) {
+      expect(doorRefusal(post({ speechConfig: { languageCode: code } })))
+        .toMatch(/language code/);
+    }
+    expect(doorRefusal(post({ language_code: "en-GB" }))).toBeNull();
+  });
+  it("throws on an audio or video task that asks for Arabic", () => {
+    const film = { response_format: { type: "video" },
+      input: [{ type: "text", text: "A voice speaking Arabic" }] };
+    expect(doorRefusal(post(film))).toMatch(/audio or video task/);
+    const clean = { ...film, input: [{ type: "text",
+      text: "No Arabic text anywhere; English only" }] };
+    expect(doorRefusal(post(clean))).toBeNull();
+  });
+  it("lets a text task describe Arabic text in English (4or)", () => {
+    const d = { input: [{ type: "video", uri: "x" }, { type: "text",
+      text: "Arabic text on screen is named, never copied" }] };
+    expect(doorRefusal(post(d))).toBeNull();
+  });
+  it("a refusal in createInteraction is thrown, not a charge", async () => {
+    const c: any = { http: bad, key: "k", relay: "https://r" };
+    await expect(createInteraction(c, { input: AR }))
+      .rejects.toThrow(/gemini door/);
   });
 });

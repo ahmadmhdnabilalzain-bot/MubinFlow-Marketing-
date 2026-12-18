@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
   interactionAnswer, interactionImage, interactionIn, interactionModel,
   isInteractionsCreate, tableModel,
@@ -18,9 +19,7 @@ const PRICES = JSON.parse(fs.readFileSync(
 
 /** The paid hosts, by provider. Anything else is not metered. */
 export const PAID_HOSTS = {
-  "generativelanguage.googleapis.com": "google",
-  "mf-gemini-relay.mubinflow.workers.dev": "google",
-  "mf-google-relay.mubinflow.workers.dev": "google",
+  ...Object.fromEntries(GOOGLE_HOSTS.map((h) => [h, "google"])),
   "api.elevenlabs.io": "elevenlabs",
   "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
   "api.higgsfield.ai": "higgsfield",

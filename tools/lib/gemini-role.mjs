@@ -5,6 +5,7 @@
 // script go to any Google model, whoever asks. Google's picture, film
 // and speech-to-text tools are not text seats: they need no role, but
 // the Arabic rule holds for them too.
+import { doorRefusal } from './gemini-door.mjs';
 import { kindOf } from './usage-kind.mjs';
 
 export const MEASURE_ROLE = 'ai-visibility';
@@ -14,16 +15,13 @@ export const MOTION_ROLE = 'motion-notes';
 /** Speech-to-text is a tool (it writes down what is said; it neither
  * reasons nor decides): its route stays, under the Arabic rule. */
 const STT = /transcribe/i;
-const ARABIC = new RegExp('[\\u0600-\\u06FF\\u0750-\\u077F'
-  + '\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]');
 
 /** The reason a Google call must not go, or null. `body` is the
  * request body when it is text. */
-export function geminiRefusal({ role, provider, model, body }) {
+export function geminiRefusal({ role, provider, model, body, url }) {
   if (provider !== 'google') return null;
-  if (typeof body === 'string' && ARABIC.test(body)) {
-    return 'no Arabic script goes to a Google model (LEDGER 4mn)';
-  }
+  const door = doorRefusal({ url, body });
+  if (door) return door;
   if (kindOf({ provider, model }) !== 'models') return null;
   if (STT.test(String(model))) return null;
   if (role === MEASURE_ROLE || role === MOTION_ROLE) return null;

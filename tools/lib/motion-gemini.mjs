@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { geminiRefusal } from './gemini-role.mjs';
-import { gatedFetch, withUsage } from './usage.mjs';
+import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
+import { withUsage } from './usage.mjs';
 import { measureVideo } from './motion-measure.mjs';
 import { voiceOf } from './motion-voice.mjs';
 import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
@@ -24,8 +25,7 @@ export const MOTION_JOB = 'INT-motion-notes';
 export const MOTION_ROLE = 'motion-notes';
 export const REDOS = 3;
 const FPS = 10;
-const RELAY = 'https://mf-gemini-relay.mubinflow.workers.dev/'
-  + 'generativelanguage.googleapis.com/v1beta/models/';
+const RELAY = `${GEMINI_V1BETA}/models/`;
 const MIME = { '.mp4': 'video/mp4', '.webm': 'video/webm',
   '.mov': 'video/quicktime' };
 
@@ -149,7 +149,7 @@ async function ask(bytes, mime, prompt, usage) {
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   return withUsage(usage, async () => {
-    const res = await gatedFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
+    const res = await geminiFetch(`${RELAY}${MOTION_MODEL}:generateContent`,
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
       body: bodyOf(bytes, mime, prompt) });

@@ -11,6 +11,7 @@
 // given in the prompt, in words), or Arabic speech in film.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuseArabic } from "./arabic-guard";
+import { geminiHttp } from "./gemini-door";
 import { providerWords, refuse, charged, scrub } from "./answer";
 import {
   createInteraction, failedWords, findContent, GOOGLE_BASE, googleUrl,
@@ -76,11 +77,11 @@ Promise<Uint8Array | Failure> {
   const head = keyHeader(c);
   const tries = Math.ceil(c.timeoutMs / 5000);
   for (let i = 0; i < tries; i++) {
-    const s = await c.http({ method: "GET", headers: head,
+    const s = await geminiHttp(c, { method: "GET", headers: head,
       url: googleUrl(c, `${GOOGLE_BASE}/files/${id}`) });
     const state = (JSON.parse(new TextDecoder().decode(s.body)) as
       { state?: string }).state;
-    if (state === "ACTIVE") return (await c.http({ method: "GET",
+    if (state === "ACTIVE") return (await geminiHttp(c, { method: "GET",
       headers: head, url: googleUrl(c,
         `${GOOGLE_BASE}/files/${id}:download?alt=media`) })).body;
     if (state === "FAILED") return providerWords("google: the film failed");

@@ -241,7 +241,8 @@ export async function gatedFetch(url, init = {}) {
   if (!r) return fetch(url, init);
   const c = context();
   const why = r.method !== "POST" ? null : geminiRefusal({ role: c.role,
-    provider: r.provider, model: modelOf(r), body: bodyOf(init) });
+    provider: r.provider, model: modelOf(r), body: bodyOf(init),
+    url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
   const dir = folder(c);
