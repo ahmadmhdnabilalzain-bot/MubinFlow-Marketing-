@@ -740,9 +740,15 @@
   {
     "id": "4oi",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner: judge reasons go back to the maker in a loop (4oi)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/marketing/tests/marketing/judge-loop.test.ts",
+      "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+      "packages/marketing/tests/marketing/standards.test.ts",
+      "packages/runner/tests/standards.test.ts",
+      "packages/piece-make/tests/judge-fixes.test.ts"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4oj",
@@ -756,16 +762,21 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/judging-hold.test.mjs"
+      "tools/judging-hold.test.mjs",
+      "tools/judge-standards.test.mjs"
     ],
     "why": "owner: no judging until the wiring and briefing are done (4ok)"
   },
   {
     "id": "4ol",
     "class": "rule",
-    "grade": "partial",
-    "evidence": [],
-    "why": "owner: judge and makers share one knowledge (4ol)"
+    "grade": "enforced",
+    "evidence": [
+      "packages/contract/tests/marketing-knowledge.test.ts",
+      "packages/marketing/tests/marketing/services/brief-line.test.ts",
+      "tools/judge-standards.test.mjs"
+    ],
+    "fix": "None needed"
   },
   {
     "id": "4om",
@@ -774,7 +785,11 @@
     "evidence": [],
     "why": "owner: units skip judging, finish, merge (4om)"
   },
-  { "id": "4on", "class": "rule", "grade": "missing", "evidence": [],
+  { "id": "4on", "class": "rule", "grade": "partial",
+    "evidence": [
+      "packages/runner/tests/pack-scope.test.ts",
+      "tools/pack-services.test.mjs"
+    ],
     "why": "owner: packs follow the job's services (4on)" },
   { "id": "4oo", "class": "fact", "grade": "n/a", "evidence": [],
     "why": "owner: fix what was reported, then prove it (4oo)" },
@@ -784,6 +799,38 @@
       "tools/horizonx-catalogue.test.mjs: 4op ours on an old verdict",
       "packages/social-templates/tests/held.test.ts"
     ] },
-  { "id": "4oq", "class": "rule", "grade": "missing", "evidence": [],
-    "why": "owner: references labelled by sector (4oq)" }
+  {
+    "id": "4oq",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/reference-index.test.mjs",
+      "tools/visual-floor.test.mjs"
+    ],
+    "why": "owner: references labelled by sector (4oq)"
+  },
+  { "id": "4or", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: Gemini Flash describes videos for Opus (4or)" },
+  { "id": "4os", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: motion notes have a minimum length (4os)" },
+  { "id": "4ot", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: 4or covers every video in every service (4ot)" },
+  { "id": "4ou", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a full breakdown of every video (4ou)" },
+  { "id": "4ov", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: the Astra film is a video quality reference (4ov)" },
+  { "id": "4ow", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: the Solace film is a second video reference (4ow)" },
+  { "id": "4ox", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: no video frames sent to Claude (4ox)" },
+  { "id": "4oy", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: motion notes and video briefs use the 7-part sheet" },
+  { "id": "4oz", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: a live-action sheet beside the motion one (4oz)" },
+  { "id": "4pa", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: video only from Muse Video 2.0 and Happy Wan (4pa)" },
+  { "id": "4pb", "class": "fact", "grade": "n/a", "evidence": [],
+    "why": "owner: code tools for UI motion; models for live action" },
+  { "id": "4pc", "class": "rule", "grade": "missing", "evidence": [],
+    "why": "owner: pictures only by Nano Banana 3; others removed (4pc)" }
 ]

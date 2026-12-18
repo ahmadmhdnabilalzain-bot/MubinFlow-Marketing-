@@ -11,6 +11,7 @@ import { register } from 'tsx/esm/api';
 register();
 const c = await import('../../packages/contract/src/index.ts');
 const { MARKETING_CD_DEFINITIONS: DEFS } = c;
+const RAW_BRIEF = ['business', 'facts', 'results'];
 
 /** The aspects asked of a piece: those its kind carries, less proof
  * where the brief holds no real result. */
@@ -19,7 +20,12 @@ export const aspectsAsked = (kind, results) => c.marketingCdScored(kind,
 
 /** What the brief holds, from a file: { business, facts, results }. */
 export function readBrief(file) {
-  const b = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // A stored client brief (its body, or the document) is read by the
+  // contract's one function, the same the makers' tasks use (LEDGER 4ol).
+  const body = raw.body ?? raw;
+  const b = body.snapshot !== undefined && RAW_BRIEF.every((k) =>
+    raw[k] === undefined) ? c.marketingBriefFacts(body) : raw;
   for (const k of ['business', 'facts', 'results']) {
     if (b[k] === undefined) throw new Error(`${file}: the brief has no ${k}`);
   }

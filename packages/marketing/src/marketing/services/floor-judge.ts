@@ -20,6 +20,7 @@ import {
   type MarketingFloorCriterion, type MarketingFloorScores,
 } from "@payroll/contract";
 import { marketingEnsureReferences } from "./references";
+import { marketingStandardsFor } from "./standards";
 
 export type MarketingFloorFile = { name: string; bytes: Uint8Array };
 /** A capture: its pictures (and film, where it has one) and measures. */
@@ -124,7 +125,8 @@ const ORIGINALITY = '"originality" (0 to 10, never null) is how far the '
 
 /** The judge's task: the four, blind, and the form of the answer. */
 export function marketingFloorTask(order: Entry[], kind: string,
-  guidelines: { id: string; sentence: string }[] = []): string {
+  guidelines: { id: string; sentence: string }[] = [],
+  standards = ""): string {
   const names = (e: Entry, i: number) => `${LABELS[i]}: ${e.cap.files
     .map((f) => blindName(i, f)).join(", ")}`;
   const form = MARKETING_FLOOR_JUDGED.map((c) => `\"${c}\": n or null`)
@@ -138,8 +140,8 @@ export function marketingFloorTask(order: Entry[], kind: string,
     + ABSENT + ORIGINALITY,
   ...marketingFloorGuidelineAsk(order, guidelines),
   ...marketingFloorReskinAsk(oursLetter(order),
-    floorSites(order).map((f) => f.letter))]
-    .join("\n");
+    floorSites(order).map((f) => f.letter)),
+  ...(standards === "" ? [] : [standards])].join("\n");
 }
 
 const oursLetter = (order: Entry[]) => LABELS[order.findIndex((e) =>
@@ -281,7 +283,8 @@ export async function marketingFloorJudge(d: MarketingFloorJudgeDeps,
   const want = i.guidelines ?? [];
   const still = i.kind === "pictures";
   const { j, marks, reskin, absent, r } = await askAndRead(d, order,
-    marketingFloorTask(order, i.kind, want), want, still);
+    marketingFloorTask(order, i.kind, want, marketingStandardsFor(
+      still ? "concept" : "page", undefined, true)), want, still);
   const by = (who: string) => {
     const at = order.findIndex((e) => e.who === who);
     return scoresOf(j[LABELS[at] as string] ?? {}, order[at]!.cap,

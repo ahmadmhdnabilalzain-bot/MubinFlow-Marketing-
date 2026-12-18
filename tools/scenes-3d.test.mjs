@@ -1,6 +1,7 @@
 // Tests for the real-time scene library (unit env-3d): the scenes are
 // the catalogue's env rows, each renders something, and no two match.
 import test from 'node:test';
+import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,13 @@ import { fileURLToPath } from 'node:url';
 import { SCENE_IDS } from './lib/scenes/presets.mjs';
 import { shootScenes } from './lib/scenes/shoot.mjs';
 import { MARKETING_SCENE_DIR, SOURCE, sceneRow } from './scenes-3d.mjs';
+
+// CI's quick job has no browser: skip the browser tests there.
+const chromium = (() => {
+  try { return createRequire(import.meta.url)('playwright').chromium; }
+  catch { return null; }
+})();
+const it = chromium ? test : test.skip;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rows = JSON.parse(fs.readFileSync(
@@ -30,7 +38,7 @@ test('each scene row names source files that exist', () => {
     'tools/lib/scenes/player.html?scene=morpho');
 });
 
-test('every scene renders its own, non-blank picture', async () => {
+it('every scene renders its own, non-blank picture', async () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'scenes-'));
   const done = await shootScenes(ROOT, SCENE_IDS, [2], out);
   const seen = new Map();
@@ -43,7 +51,7 @@ test('every scene renders its own, non-blank picture', async () => {
   }
 });
 
-test('an unknown scene fails loudly in the page', async () => {
+it('an unknown scene fails loudly in the page', async () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'scenes-'));
   await assert.rejects(() => shootScenes(ROOT, ['no-such-scene'], [2], out),
     /unknown scene|Timeout/);

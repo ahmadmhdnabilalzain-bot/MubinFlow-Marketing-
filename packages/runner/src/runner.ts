@@ -13,9 +13,11 @@ import {
 import { Budget } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
+import { packsInScope } from "./pack-scope";
 import { PackAccess } from "./packs";
 import { stepPreload, type ArtifactInfo } from "./preload";
-import { asData, buildSystemPrompt, buildTaskMessage } from "./prompt";
+import { asData, buildSystemPrompt } from "./prompt";
+import { buildFirstMessage } from "./standards";
 import { scrub, scrubText } from "./scrub";
 import { toolNamesFor } from "./subsets";
 import { makeDispatch, nativeTools, sessionTools } from "./tools";
@@ -44,6 +46,11 @@ export type RunnerConfig = {
   /** The jobs folder of the usage gateway (LEDGER 4la): every paid
    * call a run makes is metered under the task's job and step. */
   jobsRoot?: string;
+  /** The services of the job (`org/services.json` ids), or a lookup
+   * of them for a task: the agent opens only the packs that serve them
+   * (LEDGER 4on). Unset or empty, a run is refused: no fallback. */
+  services?: readonly string[]
+    | ((t: MarketingTask) => Promise<readonly string[]>);
 };
 
 const sharedBlock = (text?: string): string => text
@@ -115,6 +122,16 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "the agent's file cannot "
           + "be read");
       }
+      try {
+        const services = typeof cfg.services === "function"
+          ? await cfg.services(t) : cfg.services ?? [];
+        agent = { ...agent, packs: packsInScope(cfg.root, agent.id,
+          agent.packs, services) };
+      } catch (e) {
+        return marketingRefuse("unavailable", "the job's services do not "
+          + `give the agent its packs: ${e instanceof Error ? e.message
+            : "failed"}`);
+      }
       return marketingOk({ run: await one(cfg, stamp, agent, t, tools) });
     },
   };
@@ -134,7 +151,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
-  const first = buildTaskMessage(t, stepPreload(know, t,
+  const first = buildFirstMessage(cfg.root, t, stepPreload(know, t,
     artifactInfo(cfg.root, t.artifact)));
   const only = toolNamesFor(cfg.root, agent.id, t);
   const tools = sessionTools(agent, only);

@@ -47,7 +47,7 @@ function inside(dir, abs) {
 }
 
 // Generated skills are not packs, yet any pack may link to their entry.
-const GENERATED = ['studio-catalogue'];
+const GENERATED = ['studio-catalogue', 'judge-standards'];
 
 // The shared pack id when abs is inside <skills>/<id>/, else null. A
 // shared pack may be linked at any file; a generated skill, entry only.

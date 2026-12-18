@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { judgingHeld, assertJudgingOpen }
@@ -74,3 +75,55 @@ test('4ok: ensureReferences keeps its gate call', () => {
     + 'ensureReferences'));
   assert.match(body.slice(0, 200), /assertJudgingOpen\(/);
 });
+
+function tmp(name, obj) {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'jh-'));
+  const f = path.join(d, name);
+  fs.writeFileSync(f, JSON.stringify(obj));
+  return f;
+}
+
+async function withMap(hold, map, fn) {
+  const was = process.env.MF_JUDGING_MAP_FILE;
+  process.env.MF_JUDGING_MAP_FILE = tmp('map.json', map);
+  try { return await withFile(tmp('hold.json', hold), fn); } finally {
+    if (was === undefined) delete process.env.MF_JUDGING_MAP_FILE;
+    else process.env.MF_JUDGING_MAP_FILE = was;
+  }
+}
+
+const row = (id, grade) => ({ id, class: 'rule', grade });
+
+test('4oq: real hold file lists the rules it needs', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(here, '..', 'org',
+    'judging-hold.json'), 'utf8'));
+  assert.deepEqual(real.needs, ['4og', '4oh', '4oi', '4ol', '4on',
+    '4op', '4oq', '4or', '4os', '4ou', '4ov', '4ox', '4oy', '4oz']);
+});
+
+test('4oq: held:false with an unproven need stays held, names it', () =>
+  withMap({ held: false, needs: ['4aa', '4bb'] },
+    [row('4aa', 'enforced'), row('4bb', 'partial')], () => {
+      assert.equal(judgingHeld(), true);
+      assert.throws(() => assertJudgingOpen('a judge'),
+        /rules still unproven: 4bb$/);
+    }));
+
+test('4oq: a need absent from the map counts as unproven', () =>
+  withMap({ held: false, needs: ['4zz'] }, [], () => {
+    assert.equal(judgingHeld(), true);
+    assert.throws(() => assertJudgingOpen('x'), /unproven: 4zz/);
+  }));
+
+test('4oq: held:false with every need enforced is open', () =>
+  withMap({ held: false, needs: ['4aa', '4bb'] },
+    [row('4aa', 'enforced'), row('4bb', 'enforced')], () => {
+      assert.equal(judgingHeld(), false);
+      assert.doesNotThrow(() => assertJudgingOpen('a judge'));
+    }));
+
+test('4oq: held:false with no needs list stays held', () =>
+  withMap({ held: false }, [row('4aa', 'enforced')], () => {
+    assert.equal(judgingHeld(), true);
+    assert.throws(() => assertJudgingOpen('x'), HOLD);
+  }));

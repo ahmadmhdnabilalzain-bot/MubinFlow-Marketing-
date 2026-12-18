@@ -47,7 +47,7 @@ async function run(url: string, o: CaptureOptions, out: string,
     for (const [i, size] of sizes.entries()) {
       const sc = await openScene(l, o, url, size, hosts, gate, ms);
       try {
-        const v = await captureView(l, sc, size, out);
+        const v = await captureView(l, sc, size, out, o.gpu === true);
         views.push(v);
         if (sc.langNote) langNotes.push(`${size}: ${sc.langNote}`);
         if (i === 0) measures = await readMeasures(sc.page);
@@ -123,6 +123,9 @@ function notes(views: ViewResult[]): string[] {
       + "loader");
     else if (!v.ready) n.push(`${v.size}: the page was still changing `
       + "when the wait ran out; the pictures may be partial");
+    if (v.canvas?.found && !v.canvas.drawn) n.push(`${v.size}: the `
+      + `page's canvas stayed one flat colour for ${Math.round(
+        v.canvas.waitedMs / 1000)} seconds; the pictures show it blank`);
     if (v.sectionsSkipped > 0) n.push(`${v.size}: ${v.sectionsSkipped} `
       + "section pictures were left out; the page grew shorter");
     if (v.truncated) n.push(`${v.size}: the page is ${v.pageHeightPx}px `
