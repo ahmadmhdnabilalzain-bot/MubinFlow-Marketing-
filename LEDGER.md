@@ -7455,3 +7455,16 @@ The owner's words are in
   the 4pv sign-off the mubinflow.ae order runs on without a stop:
   assessment-website, the council, then the concepts (strategies); the
   next stop is the owner's pick of a concept.
+- **4px** (2026-12-18) Owner: "it should be in the code that the brief
+  for any client should be shared with everybody, and the study that
+  the agent makes in the onboarding stage is also shared with
+  everybody involved. Otherwise, the judgment will be different. We
+  said they share the same stuff, knowledge, access, brief, literally
+  everything. The difference is that the creative director is on
+  Opus." Rule (extends 4ol to each order): every agent call made on
+  an order (council seats, maker, reviewer, bench, judge and every
+  flow step) receives the same order context, built by one function:
+  the signed client brief with its deliverables, the onboarding
+  website study and the business read. No call on an order may leave
+  it out; a test fails if one does. Found: the concept review saw
+  only the suite record and brand, not the signed brief.
