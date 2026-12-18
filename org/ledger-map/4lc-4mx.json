@@ -800,6 +800,7 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
+      "tools/order-sector.test.mjs",
       "tools/reference-index.test.mjs",
       "tools/visual-floor.test.mjs"
     ],

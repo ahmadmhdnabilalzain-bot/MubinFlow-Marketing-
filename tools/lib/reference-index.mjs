@@ -54,6 +54,13 @@ export function sectorProblems(raw, known = SECTORS) {
   });
 }
 
+/** Why a sector given at onboarding is not one; [] when it is one of
+ * the 22 sector ids or `general`. A job has exactly one. */
+export const sectorProblem = (sector) => (sector === undefined
+  ? ['no sector: the client\'s business sector is not given']
+  : sector === GENERAL || SECTORS.includes(sector) ? []
+    : [`unknown sector ${sector}`]);
+
 function checkSector(sector) {
   if (sector !== GENERAL && !SECTORS.includes(sector)) {
     throw new Error(`unknown sector ${sector}`);
@@ -120,15 +127,22 @@ export function referencesFor({ kind, sector, aspect } = {},
     pictures: entries.flatMap((x) => x.pictures) };
 }
 
-/** The pictures the blank check of the recapture unit marks blank:
- * every picture path named in its list (lab/w-hx-recapture/blank.md, or
- * the file MF_BLANK_LIST names). None while that unit has filed none. */
+/** The pictures the recapture unit's blank check lists as blank or
+ * spinner (lab/w-hx-recapture/still-blank.md, or the file MF_BLANK_LIST
+ * names). A line "- <part> <family>/<slug> <kind> <verdict>" is the
+ * catalogue picture lab/w-hx-<part>/shots/<family>/<slug>/<kind>.png;
+ * a picture path written in a line counts as itself. */
 export function blankListNow(env = process.env) {
   const f = env.MF_BLANK_LIST
-    ?? path.join(root, 'lab/w-hx-recapture/blank.md');
+    ?? path.join(root, 'lab/w-hx-recapture/still-blank.md');
   if (!fs.existsSync(f)) return [];
-  return [...fs.readFileSync(f, 'utf8').matchAll(
-    /[\w./-]+\.(?:webp|png|jpe?g)/g)].map((m) => m[0]);
+  const text = fs.readFileSync(f, 'utf8');
+  const rows = [...text.matchAll(
+    /^- (\w+) ([\w-]+\/[\w.-]+) (desktop|phone) (?:blank|spinner)/gm)]
+    .map((m) => `lab/w-hx-${m[1]}/shots/${m[2]}/${m[3]}.png`);
+  const paths = [...text.matchAll(/[\w./-]+\.(?:webp|png|jpe?g)/g)]
+    .map((m) => m[0]);
+  return [...rows, ...paths];
 }
 
 /** Why an entry points at a picture marked blank: one line for each

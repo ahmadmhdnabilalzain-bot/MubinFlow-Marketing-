@@ -22,7 +22,8 @@ export async function visualFloorCommand(file, verdictFile, opts = {}) {
     return refuse(ok.error.issues.map((i) => `floor of the whole list: `
       + i.message));
   }
-  const gaps = coverageProblems(v, evidenceNow());
+  const gaps = coverageProblems(v, evidenceNow(), undefined,
+    order.sector);
   if (gaps.length > 0) {
     return refuse(gaps.map((g) => `floor of the whole list: ${g}`));
   }

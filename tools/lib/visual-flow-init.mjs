@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import { sectorProblem } from './reference-index.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -55,10 +56,16 @@ export function init(file, opts) {
   const bad = intakeProblems(intake);
   if (bad.length > 0) return refuse(bad);
   const signed = opts.intake ? read(opts.intake) : undefined;
+  // A client job's sector is the signed intake's (required there); our
+  // own site may name one (--sector) or none: the whole list is used.
+  const sector = signed?.sector ?? opts.sector;
+  const sbad = sector === undefined ? [] : sectorProblem(sector);
+  if (sbad.length > 0) return refuse(sbad);
   const cross = signed ? brandCrossProblems(signed.brandSource,
     optionBrand(opts)) : [];
   if (cross.length > 0) return refuse(cross);
-  write(file, { ...brandOf(opts, signed), client: opts.client ?? 'fictional',
+  write(file, { ...brandOf(opts, signed), sector,
+    client: opts.client ?? 'fictional',
     signed: (opts.signed ?? '').split(',').filter(Boolean),
     orderId: opts['order-id'] ?? `${opts.client ?? 'fictional'}-site`,
     payments: [], job: opts.job ?? 'client',

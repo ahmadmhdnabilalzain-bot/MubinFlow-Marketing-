@@ -8,6 +8,7 @@ import { z } from "zod";
 import { MarketingBrandSource } from "./marketing-brand-source";
 import { MarketingClientId, marketingData } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
+import { MarketingSector } from "./marketing-reference-index";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website"] as const;
@@ -133,6 +134,8 @@ export const MarketingSignedIntake = z.strictObject({
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
   brandSource: MarketingBrandSource,
+  /** The client's business sector, set at onboarding (LEDGER 4oq). */
+  sector: MarketingSector.optional(),
   noLogoConfirmedAt: Timestamp.optional(),
   websiteStudy: MarketingWebsiteStudy.nullable(),
   review: MarketingIntakeReview.extend({ enough: z.literal(true) }),

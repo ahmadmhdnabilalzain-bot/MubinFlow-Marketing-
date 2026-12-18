@@ -192,7 +192,23 @@ test('the shown rule follows the sector, and fails closed', () => {
 });
 
 test('no evidence aspect points at a picture marked blank', () => {
-  assert.deepEqual(blankProblems(raw, blankListNow()), []);
+  const blank = blankListNow();
+  assert.ok(blank.length > 200, 'the merged list is read');
+  assert.ok(blank.includes('lab/w-hx-d/shots/shaders/azure-lilac-vortex/'
+    + 'phone.png'));
+  assert.deepEqual(blankProblems(raw, blank), []);
+});
+
+test('fault: a blank-list line of the merged format is read', () => {
+  const f = path.join(dir, 'still.md');
+  fs.writeFileSync(f, '- d2 cursors/aero-arrow desktop blank: x\n');
+  assert.deepEqual(blankListNow({ MF_BLANK_LIST: f }),
+    ['lab/w-hx-d2/shots/cursors/aero-arrow/desktop.png']);
+  const r = copy();
+  r.entries[0].pictures.push('lab/w-hx-d2/shots/cursors/aero-arrow/'
+    + 'desktop.png');
+  assert.equal(blankProblems(r, blankListNow({ MF_BLANK_LIST: f })).length,
+    1);
 });
 
 test('fault: an aspect that points at a blank picture fails', () => {

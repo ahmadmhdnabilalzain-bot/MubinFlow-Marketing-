@@ -3,6 +3,7 @@
 // same answers. Each entry of org/visual-evidence.json carries
 // `sectors`, ids of the sector guideline study or `general`. An unknown
 // kind, sector or aspect throws; there is no fallback to everything.
+import { z } from "zod";
 import floor from "../../../org/reference-floor.json";
 import guide from "../../../org/floor-guidelines.json";
 
@@ -10,6 +11,11 @@ export const MARKETING_GENERAL_SECTOR = "general";
 /** The 22 sector ids of the sector guideline study. */
 export const MARKETING_SECTORS: readonly string[] = (guide.sectors as
   { sector: string }[]).map((s) => s.sector);
+
+/** A client's business sector on an order or intake: one of the 22
+ * sector ids, or `general`. */
+export const MarketingSector = z.enum([...MARKETING_SECTORS,
+  MARKETING_GENERAL_SECTOR] as unknown as [string, ...string[]]);
 
 type Row = { id?: string; sectors?: string[]; pictures?: unknown;
   aspects?: Record<string, { pictures?: unknown; absent?: unknown }>;
