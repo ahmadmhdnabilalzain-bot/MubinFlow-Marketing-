@@ -22,14 +22,13 @@ export const PAID_HOSTS = {
   "mf-gemini-relay.mubinflow.workers.dev": "google",
   "mf-google-relay.mubinflow.workers.dev": "google",
   "api.elevenlabs.io": "elevenlabs",
-  "queue.fal.run": "fal", "queue.falrun.com": "fal", "fal.run": "fal",
   "api.higgsfield.ai": "higgsfield",
   "api.runpod.ai": "runpod", "api.runpod.io": "runpod",
   "rest.runpod.io": "runpod",
 };
 /** What a call with no price row is estimated at, in micros. */
 export const FALLBACK_MICROS = {
-  google: 50_000, elevenlabs: 500_000, fal: 1_000_000,
+  google: 50_000, elevenlabs: 500_000,
   higgsfield: 500_000, runpod: 10_000, anthropic: 400_000 };
 const GOOGLE_PAID = new RegExp(":(generateContent|streamGenerateContent"
   + "|predict|predictLongRunning|embedContent|batchEmbedContents)$");

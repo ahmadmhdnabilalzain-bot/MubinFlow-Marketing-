@@ -1,11 +1,12 @@
 {
-  "note": "Two social packages as data (4hi, 4hj). Per week, dearest models.",
+  "note": "Two social packages as data (4hi, 4hj, 4pa). Per week.",
   "weeksPerMonth": 4,
   "costBasis": {
-    "footage": { "model": "Seedance 2.5", "usdPerSecond": 1 },
+    "footage": { "model": "Happy Wan", "size": "1080p",
+      "usdPerSecond": 0.2 },
     "picture": { "model": "Nano Banana 3", "size": "4K", "usd": 0.113 },
     "music": "top option",
-    "notCosted": "Happy Wan, whose physics are not yet trusted (4hi)"
+    "footageNote": "4pa: the dearer of Muse (0.05 a s, 720p) and Happy Wan"
   },
   "cinematicReel": {
     "seconds": 45, "shots": 9, "shotSeconds": 5, "takesPerShot": 2.5,

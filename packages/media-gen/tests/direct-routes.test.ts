@@ -1,4 +1,5 @@
-// The Sync and Nano Banana 3 adapters through the router. Stand-ins only: no live call, no real key.
+// The Sync and Nano Banana 3 adapters through the router. Stand-ins
+// only: no live call, no real key.
 import { describe, expect, it } from "vitest";
 import { defaultSlotName } from "../src";
 import { adapterFor } from "../src/prepare";

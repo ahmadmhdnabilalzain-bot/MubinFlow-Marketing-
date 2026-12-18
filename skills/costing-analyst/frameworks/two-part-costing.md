@@ -45,8 +45,8 @@ figure below. A 30 s piece scales the shot count.
 Add to each piece, from the pages named, never copied:
 - **Pictures**: Nano Banana 3 at 4K per [rate card](rate-card.md);
   one still is one generation.
-- **Film**: Seedance seconds at USD 1 (owner's figure, 4hi; the
-  card's BytePlus 1080p rate is the reference)
+- **Film**: Happy Wan 1080p seconds at USD 0.20, the dearer of the
+  two allowed models (4hi, 4pa; Muse is USD 0.05 at 720p)
   ([rate card](rate-card.md); [coverage and film seconds](
   coverage-and-film-seconds.md)).
 - **GPU time**: Blender renders and RunPod, frames x seconds a
@@ -67,11 +67,11 @@ Costed on the dearest model of each kind, rates read 2026-12-14; USD,
 before part one and before the price is shown.
 
 Unit costs:
-- Picture, Nano Banana 3 at 4K: 0.113 [S35494]; dearer than GPT
-  Image 2.6 at 0.098, so used.
-- Footage, Seedance 2.5: USD 1 a second, **the owner's figure**,
-  until the agency has its own ByteDance access. BytePlus 0.569 is
-  the published reference ([rate card](rate-card.md)).
+- Picture, Nano Banana 3 at 4K: 0.113 [S35494]; the only picture
+  model (4pc).
+- Footage, Happy Wan at 1080p: USD 0.20 a second, the dearer of the
+  two allowed models (4pa), read from the Higgsfield estimate
+  endpoint on 2026-12-18 ([rate card](rate-card.md)).
 - ElevenLabs [S4]: music 0.15 a minute, effects 0.12, voice 0.08 per
   1,000 characters.
 - RunPod L40S 1.09 an hour [S6]; boot allowance 20%, no 0.9.

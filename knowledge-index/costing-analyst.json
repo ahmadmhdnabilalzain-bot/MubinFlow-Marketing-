@@ -505,20 +505,20 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"9829172c06",
+   "hash":"6ceee68de6",
    "tags":[
    "price","line","sheet","cost","package","total","rate","film"
   ],"sections":[
    [1,1,"Method and formula"],
    [10,2,"The six steps"],
    [30,2,"Two owner rules on every line (LEDGER 4db, 4dc)"],
-   [41,2,"One piece, every platform (LEDGER 4df)"],
-   [46,2,"Formula"],
-   [67,2,"What the formula never does"],
-   [78,2,"When the standard move is wrong"],
-   [90,2,"Other ways in"],
-   [99,2,"Check first when a sheet looks wrong"],
-   [107,2,"Choosing"]
+   [42,2,"One piece, every platform (LEDGER 4df)"],
+   [47,2,"Formula"],
+   [68,2,"What the formula never does"],
+   [79,2,"When the standard move is wrong"],
+   [91,2,"Other ways in"],
+   [100,2,"Check first when a sheet looks wrong"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",
@@ -591,14 +591,14 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"13bf2f5271",
+   "hash":"c5d23b0a85",
    "tags":[
-   "read","rate","page","second","monthly","priced","credits","price"
+   "read","rate","page","second","credits","monthly","priced","price"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [34,2,"Seedance 2.5: BytePlus ModelArk (official route), verif…"],
-   [50,2,"Costing rates: dearest model of each kind (owner, LEDGE…"],
+   [50,2,"Costing rates: dearer allowed model of each kind (LEDGE…"],
    [61,2,"Higgsfield film: Seedance 2.5 (API), reference"],
    [90,2,"Higgsfield pictures: GPT Image 2.6"],
    [110,2,"Gemini (Google AI Studio, paid tier)"],
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"24436b9fa2",
+   "hash":"d4c8bbdba6",
    "tags":[
    "costing","price","generation","rate","card","planned","margin","reel"
   ],"sections":[

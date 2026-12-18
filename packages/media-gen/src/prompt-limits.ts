@@ -3,8 +3,9 @@
 // 2026-12-10). Prompt lengths are marked by `basis`: "maker" where the
 // maker's own API page states the cap, "ours" where no figure was
 // found (none for the three models of org/gen-models.json, read
-// 2026-12-18) and the cap is set low enough that detail is not lost. A host that learns a maker's real limit
-// changes the row here and nowhere else.
+// 2026-12-18) and the cap is set low enough that detail is not lost.
+// A host that learns a maker's real limit changes the row here and
+// nowhere else.
 import type { Family } from "./prompt-types";
 
 export type Limit = {

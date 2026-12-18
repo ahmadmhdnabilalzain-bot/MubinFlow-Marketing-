@@ -1,0 +1,60 @@
+// LEDGER 4pa, 4pb, 4pc: pictures only by Nano Banana 3, video only by
+// Muse Video 2.0 and Happy Wan. Fails when the allow-list changes shape,
+// when a removed model's name appears in a generation path outside a
+// listed exemption, or when the scan itself stops seeing a planted one.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {
+  listProblems, offListHits, OFF_LIST,
+} from './lib/gen-models.mjs';
+
+const list = () => JSON.parse(fs.readFileSync('org/gen-models.json'));
+
+test('4pa, 4pc: the allow-list is exactly the three models', () => {
+  assert.deepEqual(listProblems(list()), []);
+  const bad = list();
+  bad.video.push({ id: 'kling_3', ledger: '4pa', names: ['kling_3'] });
+  assert.match(listProblems(bad).join(), /must be exactly happy_wan/);
+  const pic = list();
+  pic.picture[0].id = 'gpt_image';
+  assert.match(listProblems(pic).join(), /exactly nano_banana_3/);
+});
+
+test('4pa, 4pc: no removed model is named in a generation path', () => {
+  assert.deepEqual(offListHits('.', list().exemptions ?? []), []);
+});
+
+test('4pa, 4pc: the scan sees a planted model in each generation path',
+  () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));
+    for (const [rel, text] of [
+      ['packages/x/src/a.ts', 'const m = "seedance-2.5";'],
+      ['packages/x/scripts/b.ts', 'model: "gpt-image-2.6"'],
+      ['tools/c.mjs', "const v = 'kling-video/v4.0';"],
+      ['org/d.json', '{"model": "veo-3.1"}'],
+      ['packages/x/src/e.ts', 'prices["alibaba/wan-3.0/text-to-video"]']]) {
+      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+      fs.writeFileSync(path.join(root, rel), text);
+    }
+    const hits = offListHits(root, []);
+    assert.equal(hits.length, 5, hits.join('\n'));
+    // An exemption with a reason lifts one file only.
+    assert.equal(offListHits(root, [{ path: 'org/d.json' }]).length, 4);
+    // Tests may name a removed model, to assert it is refused.
+    fs.mkdirSync(path.join(root, 'packages/x/tests'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'packages/x/tests/f.test.ts'),
+      'seedance');
+    assert.equal(offListHits(root, []).length, 5);
+    fs.rmSync(root, { recursive: true });
+  });
+
+test('4pa, 4pc: the allowed models are not on the off-list', () => {
+  for (const e of [...list().picture, ...list().video]) {
+    for (const n of e.names) {
+      assert.equal(OFF_LIST.find((r) => r.test(n)), undefined, n);
+    }
+  }
+});

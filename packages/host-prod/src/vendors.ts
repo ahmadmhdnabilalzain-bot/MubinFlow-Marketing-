@@ -120,9 +120,9 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
   const m = d.config.vendors.media;
   const slots: Partial<Record<ProviderId, { name: string; ref?: string }>>
     = {};
-  for (const [name, id] of [["google", "google"], ["openai", "openai"],
-    ["fal", "fal"], ["higgsfield", "higgsfield"],
-    ["elevenlabs", "elevenlabs"], ["runpod", "runpod"]] as const) {
+  for (const [name, id] of [["google", "google"],
+    ["higgsfield", "higgsfield"], ["elevenlabs", "elevenlabs"],
+    ["runpod", "runpod"]] as const) {
     const c = m[name];
     if (gate(d, `vendor:media:${name}`, !!c?.on, c?.keySecret)) {
       slots[id] = slot(d.vault, c?.keySecret);
@@ -144,10 +144,6 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
   return Object.keys(slots).length === 0 ? inner : createGeneratingMedia({
     inner, firstShot, files: d.ports.files, clock: d.clock, keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
-    ...(rp?.on && rp.endpointId ? { runpodStudioEndpoint: rp.endpointId }
-      : {}),
-    ...(rp?.secondsPerImage ? { ceilings: { runpodStudioSecondsPerImage:
-      rp.secondsPerImage } } : {}),
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 

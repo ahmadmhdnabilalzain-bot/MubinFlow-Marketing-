@@ -1,0 +1,72 @@
+{
+ "day": "2026-12-18T03:57:24.325Z",
+ "happyWan": {
+  "route": {
+   "ok": true,
+   "model": "muse_video_2_0",
+   "source": {
+    "kind": "page",
+    "readOn": "2026-12-18",
+    "name": "Higgsfield connector models_get for muse_video_2_0 and happy_wan; lead's quotes of 2026-12-18"
+   },
+   "why": "muse_video_2_0: the cheaper per second, and nothing here needs Happy Wan"
+  },
+  "body": {
+   "duration": 5,
+   "resolution": "720p",
+   "aspect_ratio": "9:16",
+   "prompt": "Shot 1 [0-5 s] Medium shot. A baker lifts a loaf from the oven tray and sets it on the rack.",
+   "generate_audio": true
+  },
+  "status": 200,
+  "answer": "{\"type\":\"description\",\"pricing_description\":\"USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.\"}",
+  "quoteMicros": 500000,
+  "tableCapMicros": 500000
+ },
+ "muse": {
+  "request": {
+   "ok": true,
+   "quoteMicros": 250000,
+   "request": {
+    "model": "muse_video_2_0",
+    "prompt": "Shot 1 [0-5 s] Medium shot. A baker lifts a loaf from the oven tray and sets it on the rack.",
+    "params": {
+     "mode": "generate",
+     "duration": 5,
+     "aspect_ratio": "9:16"
+    },
+    "medias": []
+   }
+  },
+  "restProbe": {
+   "status": 404,
+   "text": "{\"detail\":\"model_not_found\"}"
+  }
+ },
+ "nanoBanana3": {
+  "body": {
+   "model": "gemini-nano-banana-3",
+   "input": [
+    {
+     "type": "text",
+     "text": "A plain loaf on a wooden table, soft window light."
+    }
+   ],
+   "response_format": {
+    "type": "image",
+    "aspect_ratio": "1:1",
+    "image_size": "1K"
+   },
+   "generation_config": {
+    "thinking_level": "minimal"
+   },
+   "store": false,
+   "stream": false,
+   "background": false
+  },
+  "estimate": {
+   "ok": true,
+   "estimate": 48675
+  }
+ }
+}

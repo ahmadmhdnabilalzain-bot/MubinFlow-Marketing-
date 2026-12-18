@@ -1,7 +1,7 @@
 // The catalogue holds the two video models of LEDGER 4pa and picks
 // between them by what a shot needs.
 import { describe, expect, it } from "vitest";
-import { CATALOGUE, CATALOGUE_EXCLUDED, chooseForFilm, chooseForShot }
+import { CATALOGUE, chooseForFilm, chooseForShot }
   from "../src/catalogue-index";
 import { genModelIds } from "../src";
 
@@ -13,8 +13,6 @@ describe("catalogue", () => {
   it("holds exactly the allowed video models", () => {
     expect(CATALOGUE.map((r) => r.id).sort())
       .toEqual(genModelIds("video").sort());
-    for (const r of CATALOGUE)
-      expect(CATALOGUE_EXCLUDED[r.id]).toBeUndefined();
   });
   it("takes Muse, the cheaper, and records the reason", () => {
     const c: any = chooseForShot(base, price);
@@ -44,11 +42,13 @@ describe("catalogue", () => {
       : null);
     expect(d.model).toBe("happy_wan");
   });
-  it("refuses Happy Wan Prime named in a plan", () => {
-    const c: any = chooseForShot({ ...base, planned: "happy_wan_prime" },
-      price);
-    expect(c.ok).toBe(false);
-    expect(c.message).toContain("4pa");
+  it("refuses a model off the list named in a plan (4pa)", () => {
+    for (const planned of ["alibaba/happy-wan-prime/text-to-video",
+      "seedance_2_5", "kling3_0"]) {
+      const c: any = chooseForShot({ ...base, planned }, price);
+      expect(c.ok, planned).toBe(false);
+      expect(c.message).toContain("not an allowed video model");
+    }
   });
   it("gathers swaps across a film", () => {
     const f = chooseForFilm([base, { ...base, shot: "s2",

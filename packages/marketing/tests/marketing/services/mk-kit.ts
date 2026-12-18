@@ -31,14 +31,14 @@ const conf = () => ({ key: "confirmed", value: confirmedNow
 /** The plan body: still, film from it, and a voice that costs more. */
 export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "still-one", kind: "picture", attempts: 2,
-    model: "gpt-image-2.6-sunburst", estimate: 80_000, settings: [
+    model: "gemini-nano-banana-3", estimate: 80_000, settings: [
       { key: "size", value: "1080x1920" }, { key: "seed", value: "7" },
       conf()] }),
   asset({ id: "shot-one", kind: "film-from-still", after: ["still-one"],
-    model: "bytedance/seedance-2.5/image-to-video", estimate: 600_000,
+    model: "happy_wan", estimate: 600_000,
     settings: [{ key: "seconds", value: "4" }, conf()] }),
   asset({ id: "shot-two", kind: "film-from-words",
-    model: "bytedance/seedance-2.5/text-to-video", estimate: 600_000,
+    model: "muse_video_2_0", estimate: 600_000,
     settings: [{ key: "seconds", value: "4" }, conf()] }),
   asset({ id: "voice-one", kind: "voice", model: "eleven_v4",
     estimate: 10_000, promptData: "A short line to be spoken.",

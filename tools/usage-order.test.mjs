@@ -83,10 +83,11 @@ test("a call is sorted into its kind", () => {
   const k = (provider, model) => kindOf({ provider, model });
   assert.equal(k("google", "gemini-4-carbon"), "models");
   assert.equal(k("google", "nano-banana-3"), "pictures");
-  assert.equal(k("fal", "fal-ai/veo3.1"), "video");
-  assert.equal(k("fal", "bytedance/seedream/v5.5/text-to-image"),
-    "pictures");
+  assert.equal(k("higgsfield", "alibaba/happy-wan/text-to-video"),
+    "video");
+  assert.equal(k("higgsfield", "muse_video_2_0"), "video");
+  assert.equal(k("google", "gemini-nano-banana-3"), "pictures");
   assert.equal(k("elevenlabs", "eleven_v4"), "voice");
   assert.equal(k("runpod", "pod"), "hosting");
-  assert.equal(k("fal", "something-new"), "other");
+  assert.equal(k("higgsfield", "something-new"), "other");
 });

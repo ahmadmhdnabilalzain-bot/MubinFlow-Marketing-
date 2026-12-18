@@ -7,7 +7,7 @@ import {
   priceOf,
 } from "@payroll/marketing-media-gen";
 import { coverShot } from "./coverage";
-import { FOUR_K_MICROS_PER_S, outputFor, type Output } from "./network";
+import { outputFor, type Output } from "./network";
 import type { PieceSpec } from "./shapes";
 import { COSTING_MICROS_PER_S, planShots } from "./shots";
 
@@ -49,16 +49,14 @@ const media = (key: string, label: string, qty: number, unit: string,
  * the film kept (LEDGER 4de, 4fx). */
 function filmLines(spec: PieceSpec, rate: number, out: Output):
 Line[] {
+  if (out.fourK && spec.kind === "reel") throw new Error("a 4K film is "
+    + "not made: Happy Wan makes 1080p at most and Muse Video 2.0 720p "
+    + "(LEDGER 4pa); cost the reel at its delivered size");
   return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
     const gen = Math.min(c.generatedS,
       Math.floor(lineCap(c.filmS, rate) * 100 + 1e-6) / 100);
     const unit = Math.max(s.route.micros, COSTING_MICROS_PER_S);
-    if (out.fourK) {
-      return media(`video4k:${s.id}`, `${s.model} ${s.cls} 4K`
-        + ` (${c.clips} clips)`, gen, "second",
-      Math.ceil(FOUR_K_MICROS_PER_S * gen));
-    }
     return media(`video:${s.id}`, `${s.model} ${s.cls} ${s.mode}`
       + ` ${out.width}x${out.height} (${c.clips} clips)`,
     gen, "second", Math.ceil(unit * gen), s.route.floor);

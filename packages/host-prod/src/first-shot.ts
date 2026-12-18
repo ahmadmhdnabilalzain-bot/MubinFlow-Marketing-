@@ -4,8 +4,8 @@
 // best route of each kind (4db). Every paid call passes it, in the
 // tools and in the media adapters, because both take the one gate.
 import {
-  checkRules, createFirstShot, HF_ROUTES, latest, RULES_TABLE,
-  type FirstShotDeps, type FirstShotGate, type HfJob, type Registry,
+  checkRules, createFirstShot, latest, RULES_TABLE,
+  type FirstShotDeps, type FirstShotGate, type Registry,
   type RulesRequest,
 } from "@payroll/marketing-media-gen";
 import type { MarketingPorts, ShotSpec } from "@payroll/marketing/marketing";
@@ -33,21 +33,22 @@ export function rulesOf(s: ShotSpec): RulesRequest | undefined {
   const m = RULES_TABLE.find((r) => r.id === norm(s.model));
   if (!m) return undefined;
   const modes = Object.keys(m.modes);
-  const mode = s.kind === "film-from-words" && modes.includes("t2v")
-    ? "t2v" : modes.includes("default") ? "default" : undefined;
+  const mode = s.kind === "film-from-still" && modes.includes("i2v")
+    ? "i2v" : modes.includes("t2v") ? "t2v"
+      : modes.includes("generate") ? "generate" : undefined;
   if (!mode) return undefined;
   return { model: m.id, mode, media: { images: s.references.length },
     fields: fieldsOf(s.size) ?? {} };
 }
 
-/** The best model of a kind on the Higgsfield route table (4db): the
- * first row the interface serves. Only a spec routed there is judged. */
+/** The best model of a kind (4db, 4pc): every picture is Nano Banana 3.
+ * A film's model is one of two by what the clip needs (the rule of
+ * org/gen-models.json and hf-routing.ts), which the gate checks as the
+ * allow-list, not as one best row. */
 export function bestOf(s: ShotSpec):
 { provider: string; model: string } | undefined {
-  if (s.provider !== "higgsfield") return undefined;
-  const rows = HF_ROUTES[s.kind as HfJob]?.rows ?? [];
-  const best = rows.find((r) => !r.model.startsWith("not-served:"));
-  return best ? { provider: "higgsfield", model: best.model } : undefined;
+  return s.kind === "picture" ? { provider: "google",
+    model: "gemini-nano-banana-3" } : undefined;
 }
 
 /** The lock book: each client's registry, kept in the database and read

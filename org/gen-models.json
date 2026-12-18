@@ -1,14 +1,17 @@
 {
- "note": "The only models that make pictures or video (LEDGER 4pa, 4pb, 4pc). Every place that picks a generation model refuses a name that is not here; there is no fallback. tools/gen-models.test.mjs and packages/media-gen/tests/gen-models.test.ts enforce it.",
+ "note": "The only picture and video models (4pa to 4pc); no fallback.",
  "readAt": "2026-12-18",
  "picture": [
   {
    "id": "nano_banana_3",
    "ledger": "4pc",
    "maker": "Google",
-   "names": ["nano_banana_3", "gemini-nano-banana-3"],
-   "path": "Google relay (provider google, packages/media-gen/src/google-current-image.ts)",
-   "why": "one path: the adapter, its price rows and its tests exist; Higgsfield's REST catalogue does not list it (read 2026-12-18)"
+   "names": [
+    "nano_banana_3",
+    "gemini-nano-banana-3"
+   ],
+   "path": "Google relay: packages/media-gen/src/google-current-image.ts",
+   "why": "one path: adapter, prices and tests exist; REST lists no row"
   }
  ],
  "video": [
@@ -16,8 +19,10 @@
    "id": "muse_video_2_0",
    "ledger": "4pa",
    "maker": "Meta",
-   "names": ["muse_video_2_0"],
-   "path": "Higgsfield connector only: not in api.higgsfield.ai/models (118 rows, read 2026-12-18) and every estimate guess answers model_not_found",
+   "names": [
+    "muse_video_2_0"
+   ],
+   "path": "Higgsfield connector only; no REST row (read 2026-12-18)",
    "why": "cheaper per second; 4 to 30 s, 720p, no start or end frame"
   },
   {
@@ -30,18 +35,30 @@
     "alibaba/happy-wan/image-to-video",
     "alibaba/happy-wan/reference-to-video"
    ],
-   "path": "Higgsfield REST (api.higgsfield.ai/alibaba/happy-wan/...)",
+   "path": "Higgsfield REST: api.higgsfield.ai/alibaba/happy-wan/...",
    "why": "start and end frames, 1080p, 2 to 45 s"
   }
  ],
  "exemptions": [
   {
-   "area": "lipsync (sync, packages/media-gen/src/adapter-sync.ts)",
-   "reason": "moves the mouth in footage the client or Muse/Happy Wan already made; it makes no scene. Lead to confirm or remove."
+   "path": "packages/contract/src/marketing-hidden-names.ts",
+   "reason": "names a client must never read; keeps removed ones"
   },
   {
-   "area": "matte and vector tools",
-   "reason": "cut-out and tracing are not generation"
+   "path": "tools/lib/gen-models.mjs",
+   "reason": "the scan's own list of removed model names"
+  },
+  {
+   "area": "lipsync (provider sync: adapter-sync.ts, lipsync-*.ts)",
+   "reason": "moves a mouth in footage already made; lead to confirm"
+  },
+  {
+   "area": "matte, tracing, ffmpeg, Blender, site films",
+   "reason": "cut-out, tracing, capture and rendering are not generation"
+  },
+  {
+   "area": "tests and lab history",
+   "reason": "tests name removed models to prove refusal; labs are history"
   }
  ]
 }

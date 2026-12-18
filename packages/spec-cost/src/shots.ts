@@ -2,7 +2,7 @@
 // with a class, a size, an angle, a lens, a move and seconds, and the
 // model chosen from media-gen's route table (cheapest allowed route).
 import {
-  cheapestRoute, LENS_OF, routeTable,
+  cheapestRoute, HIGGSFIELD_PRICES, LENS_OF, priceOf, routeTable,
   type Angle, type Move, type RouteRow, type Size,
 } from "@payroll/marketing-media-gen";
 import type { PieceSpec } from "./shapes";
@@ -37,13 +37,16 @@ const LOOK: Record<ShotClass, { size: Size; angle: Angle; move: Move }> = {
   plate: { size: "wide", angle: "high", move: "pan" },
 };
 
-/** The footage model every package is costed on: the dearest, so a
- * cheaper model is never the basis of a price (LEDGER 4hi). */
-export const COSTING_MODEL = "Seedance 2.5";
+/** The footage model every package is costed on: the dearer of the two
+ * allowed models at the settings a package uses (LEDGER 4hi, 4pa). A
+ * package's reels are 1080 pixels wide or more, which only Happy Wan
+ * makes, at USD 0.20 a second; Muse Video 2.0 is USD 0.05 at 720p. */
+export const COSTING_MODEL = "Happy Wan";
 
-/** USD micros a second the footage is costed at, until the agency has
- * its own ByteDance access; a dearer route price still wins (4hi). */
-export const COSTING_MICROS_PER_S = 1_000_000;
+/** USD micros a second the footage is costed at: Happy Wan at 1080p,
+ * from the price table (read 2026-12-18), never below it (4hi). */
+export const COSTING_MICROS_PER_S = priceOf(HIGGSFIELD_PRICES,
+  "alibaba/happy-wan/text-to-video@1080p", 1);
 
 /** Product and hero shots start from a still of the product; people
  * and plates from words. */

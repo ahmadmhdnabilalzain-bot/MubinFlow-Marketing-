@@ -57,10 +57,5 @@ export const CATALOGUE: readonly CatalogueRow[] = [
     rank: 2, source: CON },
 ];
 
-/** Models never offered, and why. Only the two of 4pa exist. */
-export const CATALOGUE_EXCLUDED: Readonly<Record<string, string>> = {
-  happy_wan_prime: "not on the list: the owner named Happy Wan (4pa)",
-};
-
 export const catalogueRow = (id: string) =>
   CATALOGUE.find((r) => r.id === id);

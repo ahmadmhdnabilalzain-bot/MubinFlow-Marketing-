@@ -17,7 +17,7 @@ import {
 const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
 const spec = (o: Partial<ShotSpec> = {}): ShotSpec => ({ piece: "p1",
   asset: "still-one", agent: "generation-specialist", service: "logo",
-  kind: "picture", provider: "google", model: "gemini-nano-banana-2.1",
+  kind: "picture", provider: "google", model: "gemini-nano-banana-3",
   prompt: "A loaf on a wooden table, warm side light", size: "1080x1080",
   references: [], confirmed: [...ALL], ...o });
 // What a host that has the owner's go-ahead supplies. Only a test
@@ -76,6 +76,21 @@ describe("the gate: every refusal names what is missing", () => {
     expect(said(await none.admit(CLIENT, spec())))
       .toMatch(/not in the registry/);
   });
+  it("refuses a model off the allow-list, picture or film (4pa, 4pc)",
+    async () => {
+      const g = gate();
+      for (const o of [{ model: "gpt-image-2.6-sunburst" },
+        { model: "gemini-nano-banana-2.1" },
+        { kind: "film-from-words", provider: "higgsfield",
+          model: "bytedance/seedance-2.5/text-to-video" },
+        { kind: "film-from-still", provider: "higgsfield",
+          model: "alibaba/happy-wan-prime/image-to-video" }]) {
+        expect(said(await g.admit(CLIENT, spec(o))), JSON.stringify(o))
+          .toMatch(/not an allowed (picture|video) model/);
+      }
+      expect((await g.admit(CLIENT, spec({ kind: "film-from-words",
+        provider: "higgsfield", model: "muse_video_2_0" }))).ok).toBe(true);
+    });
   it("refuses a route that is not the best one (4db)", async () => {
     const g = gate({ best: () => ({ provider: "openai",
       model: "gpt-image-2.6-sunburst" }) });
