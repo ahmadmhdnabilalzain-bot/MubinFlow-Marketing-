@@ -45,6 +45,13 @@ test("the ai-visibility measurement may call a Google text model",
     assert.equal(sent, 1);
   });
 
+test("4or: the motion notes role may call a Google text model, "
+  + "and no Arabic goes", async () => {
+  assert.equal((await as("motion-notes", text)).status, 200);
+  await assert.rejects(as("motion-notes", () => text("مخبز")),
+    /Arabic script/);
+});
+
 test("every other role, or none, is refused and nothing is sent",
   async () => {
     for (const role of ["creative-director", "seo-specialist", "copywriter",

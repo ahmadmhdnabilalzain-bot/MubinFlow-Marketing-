@@ -1,0 +1,130 @@
+{
+  "sha256": "7a48eb0a20c626110956565afe307badab74990e24a293344012b42fe51d8481",
+  "measured": {
+    "durationS": 10,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 250,
+    "duplicateFrames": 217,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.6,
+      "what": [
+        "Blank white background remains static until the full BrandCrowd",
+        "webpage UI abruptly appears without animation at 00:00.600."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instantaneous switch"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 0.6,
+      "end": 4.5,
+      "what": [
+        "The webpage display remains completely static at the top hero",
+        "section showing Logo Design header, search bar, and sample",
+        "graphics."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "stationary"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.5,
+      "end": 8.7,
+      "what": [
+        "The entire web page view scrolls continuously downward, bringing",
+        "intermediate sections like 'Make a design...', 'Business Card",
+        "Maker', 'Facebook Cover Maker', 'Facebook Post Maker',",
+        "'Instagram Story Maker', 'Instagram Post Maker', 'YouTube Banner",
+        "Maker', 'LinkedIn Banner Maker', 'Email Signature Maker', and",
+        "'Letterhead Maker' into frame from the bottom while upper",
+        "sections exit at the top."
+      ],
+      "direction": [
+        "upward vertical scroll (content travels up)"
+      ],
+      "speed": [
+        "moderate continuous scrolling velocity"
+      ],
+      "easing": [
+        "starts abruptly, scrolls with minor linear adjustments, eases to",
+        "a brief stop"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 8.7,
+      "end": 10,
+      "what": [
+        "The page reaches the dark footer section containing detailed",
+        "link columns and copyright information, remaining stationary",
+        "until the end of the recording."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "stationary"
+      ],
+      "easing": [
+        "abrupt stop into rest"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "The initial transition from white to webpage occurs in a single",
+      "jump cut. The vertical page scroll between 00:04.500 and",
+      "00:08.700 moves steadily with consistent frame updates and",
+      "minimal stutter, concluding cleanly at the footer."
+    ],
+    "camera": [
+      "No physical camera motion. The presentation is a direct digital",
+      "screen capture exhibiting standard vertical scrolling along the",
+      "y-axis."
+    ],
+    "transitions": [
+      "A single hard cut takes place from the initial blank white",
+      "canvas to the loaded web interface at 00:00.600. No further",
+      "graphic wipes, fades, or cuts occur."
+    ],
+    "text": [
+      "Text across all webpage modules remains fixed relative to its",
+      "document position, scrolling upward across the screen viewport",
+      "as the browser window moves downwards."
+    ],
+    "loops": [
+      "The video does not loop; it starts on a blank white screen and",
+      "finishes positioned statically over the dark footer of the page."
+    ],
+    "rhythm": [
+      "Pacing consists of a brief 0.6s blank delay, a 3.9s static hold",
+      "on the hero banner, a steady 4.2s downward scroll displaying",
+      "product features, and a final 1.3s pause at the site footer."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:46:43.383+04:00",
+  "words": 309
+}

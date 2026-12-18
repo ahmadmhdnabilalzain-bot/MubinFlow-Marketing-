@@ -32,13 +32,14 @@ test('a capture folder gives the desktop page, the phone and measures',
     assert.deepEqual(r.measures, { lcpMs: 2000, loadMs: 900 });
   });
 
-test('a film that cannot be made into mp4 is left out and said so', () => {
-  write('scroll.webm', 'not a film');
+test('a film goes as it was recorded: no mp4, no stills (4or)', () => {
+  write('scroll.webm', 'a film');
   const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json')));
   write('manifest.json', JSON.stringify({ ...m, video: 'scroll.webm' }));
   const r = captureFiles(dir);
-  assert.equal(r.files.some((f) => f.name === 'film.mp4'), false);
-  assert.match(r.notes.join(' '), /film could not be made into mp4/);
+  const film = r.files.find((f) => f.name === 'film.webm');
+  assert.equal(new TextDecoder().decode(film.bytes), 'a film');
+  assert.equal(r.files.some((f) => /mp4|frame/.test(f.name)), false);
 });
 
 test('our pictures are stills with no measures', () => {

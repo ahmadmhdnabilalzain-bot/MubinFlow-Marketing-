@@ -1,0 +1,252 @@
+{
+  "sha256": "ef68a0a5bb065e78c8993683959a7376dd359cc3120074bd213f9d173c781af4",
+  "measured": {
+    "durationS": 13.72,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 343,
+    "duplicateFrames": 211,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.4,
+      "what": [
+        "Initial white screen fades out rapidly revealing a full-bleed",
+        "bright red web page grid."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.4,
+      "end": 1.3,
+      "what": [
+        "Video tiles populate across a 5x4 grid over the solid red",
+        "background."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.3,
+      "end": 1.7,
+      "what": [
+        "The white 'Ogilvy' serif logo appears prominently centered over",
+        "the grid as a cookie consent banner slides in from the bottom",
+        "edge."
+      ],
+      "direction": [
+        "upwards for banner, static for logo"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.7,
+      "end": 3,
+      "what": [
+        "Cookie banner sits anchored at the screen bottom while center",
+        "logo remains fixed; background video thumbnails play loops."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3,
+      "end": 3.4,
+      "what": [
+        "Cookie banner is dismissed and disappears downwards off-screen;",
+        "logo briefly clears."
+      ],
+      "direction": [
+        "downwards"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "ease-in"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.4,
+      "end": 3.8,
+      "what": [
+        "'Ogilvy' logo re-centers cleanly over the red media grid."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 3.8,
+      "end": 4.5,
+      "what": [
+        "Page begins scrolling downwards; logo shrinks and migrates",
+        "towards top-center header, grid thumbnails scroll up and fade",
+        "into red, and body copy text rises from the bottom."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.5,
+      "end": 5.1,
+      "what": [
+        "Red screen is centered on large black body copy: 'People expect",
+        "more of brands than ever before...'"
+      ],
+      "direction": [
+        "static"
+      ],
+      "speed": [
+        "paused"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.1,
+      "end": 5.7,
+      "what": [
+        "Page scrolls down further; background color transitions from",
+        "bright red to pure white via gradient fade, text moves up",
+        "off-screen, and a 3-column portfolio grid scrolls up from below."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate to fast"
+      ],
+      "easing": [
+        "ease-in-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.7,
+      "end": 12,
+      "what": [
+        "Page continuously scrolls down through a dense 3-column grid of",
+        "rich video/image project thumbnails on a white background with a",
+        "sticky top navigation bar and red 'Ogilvy' logo."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12,
+      "end": 13.72,
+      "what": [
+        "Scrolling decelerates to a stop, showcasing a 3x3 layout of",
+        "client work cases including Vaseline, Hellmann's, and",
+        "interactive campaigns."
+      ],
+      "direction": [
+        "upwards to stop"
+      ],
+      "speed": [
+        "decelerating"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "Screen recording displays continuous browser-native smooth",
+      "scrolling, with minor frame stepping during fast scroll phases."
+    ],
+    "camera": [
+      "Fixed viewport simulating desktop browser display; all motion is",
+      "driven by vertical page scroll rather than physical camera",
+      "movement."
+    ],
+    "transitions": [
+      "Opening fade from white to red; transition from red intro hero",
+      "to white portfolio feed via vertical scroll wipe and color fade."
+    ],
+    "text": [
+      "Header links ('Work', 'About', 'Team', 'Ideas', 'Careers',",
+      "'Contact') remain pinned at top. Hero 'Ogilvy' brand logotype",
+      "transitions from center display to reduced top header position.",
+      "Middle manifesto copy scrolls vertically into frame then",
+      "disappears upward."
+    ],
+    "loops": [
+      "The video ends at a paused scroll position and does not form a",
+      "loop."
+    ],
+    "rhythm": [
+      "Fast introduction of grid tiles, followed by a brief 1.5-second",
+      "pause on the hero brand mark and cookie bar, quick downward",
+      "scroll into manifesto paragraph, and a prolonged continuous",
+      "scroll down the work portfolio."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:48:21.910+04:00",
+  "words": 387
+}

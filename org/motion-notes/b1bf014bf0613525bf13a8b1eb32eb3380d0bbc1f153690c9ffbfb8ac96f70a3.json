@@ -1,0 +1,204 @@
+{
+  "sha256": "b1bf014bf0613525bf13a8b1eb32eb3380d0bbc1f153690c9ffbfb8ac96f70a3",
+  "measured": {
+    "durationS": 13.44,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 336,
+    "duplicateFrames": 241,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 4.3,
+      "what": [
+        "Static blank white screen displayed before the web interface",
+        "loads."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.3,
+      "end": 4.4,
+      "what": [
+        "Sudden hard appearance of Clay website interface with top",
+        "navigation bar, multiple information card containers arranged in",
+        "a four-column grid, and a bottom cookie consent banner overlay."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": false
+    },
+    {
+      "start": 4.4,
+      "end": 5.8,
+      "what": [
+        "Downward vertical webpage scrolling movement shifting cards from",
+        "'How to find company market share' upward and out of frame while",
+        "revealing lower grid rows."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 5.8,
+      "end": 7.3,
+      "what": [
+        "Continued downward page scrolling passing rows including 'How to",
+        "refresh stale data', moving content smoothly upward while cookie",
+        "modal remains static in foreground."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 7.3,
+      "end": 9.2,
+      "what": [
+        "Constant vertical scrolling progressing past company search and",
+        "technographic lead cards toward intent and headcount query",
+        "blocks."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.2,
+      "end": 11,
+      "what": [
+        "Smooth upward advancement of page content displaying sections on",
+        "B2B lead generation, enrichment, and executive search prompts."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 11,
+      "end": 12.2,
+      "what": [
+        "Vertical scroll deceleration and arrival at niche vertical cards",
+        "such as print-on-demand, MSP leads, healthcare leads, and B2B",
+        "email search."
+      ],
+      "direction": [
+        "upward"
+      ],
+      "speed": [
+        "decelerating"
+      ],
+      "easing": [
+        "ease-out"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 12.2,
+      "end": 13.44,
+      "what": [
+        "Static rest state holding on bottom rows featuring logistics,",
+        "elearning, SaaS prospects, and franchise lead generation tiles",
+        "with static cookie pop-up."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "none"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "The initial 4.3 seconds present a solid white image followed by",
+      "an abrupt pop-in of the web page. Once the page content appears,",
+      "the vertical scroll progresses uniformly with minimal stutter,",
+      "finishing with a brief deceleration into a full hold."
+    ],
+    "camera": [
+      "The capture camera is strictly static with zero rotation, zoom,",
+      "tilt, or pan. All visible movement comes directly from standard",
+      "browser viewport scrolling."
+    ],
+    "transitions": [
+      "A single direct jump cut connects the opening blank white field",
+      "to the website interface at 00:04.400. No optical wipes,",
+      "dissolves, or graphic transitions are employed."
+    ],
+    "text": [
+      "All typography across the top navigation bar, card headlines,",
+      "descriptive body copy, and the cookie banner is rendered in dark",
+      "grey and black sans-serif font. The text remains locked relative",
+      "to its parent containers, scrolling uniformly upward through the",
+      "screen before resting stationary at the end."
+    ],
+    "loops": [
+      "The video does not form a loop. It opens on empty white space,",
+      "scrolls down a web directory, and stops indefinitely on a",
+      "distinct row of cards without returning to the beginning."
+    ],
+    "rhythm": [
+      "The pacing consists of three phases: a long static freeze on",
+      "white for over four seconds, an unbroken continuous downward",
+      "scroll lasting roughly seven seconds, and a final static pause",
+      "on the bottom card items for over one second."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:51:48.219+04:00",
+  "words": 389
+}

@@ -1,0 +1,199 @@
+{
+  "sha256": "871a4a9aa9df54119ce82a9e70784b810ed8a5cb4b11c1344e39d9e0ec3e4abd",
+  "measured": {
+    "durationS": 18.28,
+    "fpsStated": 25,
+    "fpsAverage": 25,
+    "width": 1440,
+    "height": 900,
+    "frames": 457,
+    "duplicateFrames": 131,
+    "droppedFrames": 0
+  },
+  "timeline": [
+    {
+      "start": 0,
+      "end": 0.3,
+      "what": [
+        "Blank white screen transitions as the HiHello customer story",
+        "webpage loads into view."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "instant"
+      ],
+      "easing": [
+        "abrupt"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 0.3,
+      "end": 1.1,
+      "what": [
+        "The webpage hero section displays stationary content including",
+        "the CHRISTUS Health headline and digital business card mockup."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "none"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 1.1,
+      "end": 2.3,
+      "what": [
+        "A cookie consent banner pop-up appears in the lower-left corner",
+        "titled 'We Take Privacy Seriously' and remains static until",
+        "dismissed."
+      ],
+      "direction": [
+        "fade in"
+      ],
+      "speed": [
+        "fast"
+      ],
+      "easing": [
+        "softly"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 2.3,
+      "end": 4.6,
+      "what": [
+        "The page begins scrolling downward smoothly, moving the hero",
+        "headline off-screen upwards while revealing the impact metrics",
+        "and 'Creating a consistent brand experience' challenge section."
+      ],
+      "direction": [
+        "upwards (page content moves up as viewport scrolls down)"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear with smooth start"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 4.6,
+      "end": 9.4,
+      "what": [
+        "Continuous downward scrolling brings up the 'A small spark that",
+        "rippled upward' section, large quote callouts from Trey Blair",
+        "and Chris Dickerman, and imagery of digital cards and badges."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate to steady"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 9.4,
+      "end": 13.5,
+      "what": [
+        "The viewport scrolls past the 'Enterprise scale deployment'",
+        "subsection, showcasing a floating Microsoft Entra ID graphic",
+        "overlay, further customer quotes, and an email signature",
+        "template mockup."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "linear"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 13.5,
+      "end": 17.2,
+      "what": [
+        "Scrolling proceeds across 'Modern, scalable foundation' and",
+        "quantitative result boxes (23,000+ digital impressions, ~200",
+        "initial users, 100%, seamless automated provisioning) down to a",
+        "purple CTA banner."
+      ],
+      "direction": [
+        "upwards"
+      ],
+      "speed": [
+        "moderate"
+      ],
+      "easing": [
+        "decelerating towards rest"
+      ],
+      "smooth": true
+    },
+    {
+      "start": 17.2,
+      "end": 18.28,
+      "what": [
+        "The page reaches the footer area containing company links, legal",
+        "terms, and social icons, coming to a complete standstill."
+      ],
+      "direction": [
+        "none"
+      ],
+      "speed": [
+        "static"
+      ],
+      "easing": [
+        "soft stop"
+      ],
+      "smooth": true
+    }
+  ],
+  "sections": {
+    "smoothness": [
+      "The vertical page scroll proceeds with fluid, continuous",
+      "web-browser motion without frame stuttering or sudden tearing."
+    ],
+    "camera": [
+      "Static frontal digital screen capture; all movement is driven",
+      "entirely by vertical document scrolling with no focal zoom or",
+      "tilt."
+    ],
+    "transitions": [
+      "Starts with an initial cut from empty white to the webpage hero;",
+      "subsequent layout shifts are continuous translation wipes caused",
+      "by vertical scrolling."
+    ],
+    "text": [
+      "All typographic elements (headlines, body text, impact metrics,",
+      "quotes) scroll synchronously alongside page graphics from bottom",
+      "to top."
+    ],
+    "loops": [
+      "The clip does not loop; it ends statically at the bottom footer",
+      "of the website."
+    ],
+    "rhythm": [
+      "Steady, unhurried reading pace that maintains an even velocity",
+      "throughout the case study overview before halting softly at the",
+      "base."
+    ]
+  },
+  "model": "gemini-3.8-flash",
+  "date": "2026-12-18T06:46:59.789+04:00",
+  "words": 328
+}

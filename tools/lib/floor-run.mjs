@@ -3,11 +3,6 @@
 // the film, and a seeded random order a run can replay.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
-
-/** A film over this size is left out of the request (the judge sees
- * stills only). */
-export const FILM_LIMIT_BYTES = 12 * 1024 * 1024;
 
 /** A repeatable shuffle (mulberry32), or a random one with no seed. */
 export function shuffler(seed) {
@@ -27,21 +22,6 @@ export function shuffler(seed) {
     }
     return all;
   };
-}
-
-/** The scroll film as a small mp4 (the judge takes mp4, not webm), or
- * null with the reason when ffmpeg cannot make it. */
-export function filmAsMp4(dir, rel) {
-  const out = path.join(dir, 'film.mp4');
-  try {
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', path.join(dir, rel),
-      '-vf', 'scale=640:-2,fps=8', '-an', '-c:v', 'libx264', '-pix_fmt',
-      'yuv420p', '-movflags', '+faststart', out], { timeout: 120_000 });
-    return { file: 'film.mp4' };
-  } catch (e) {
-    return { why: `the film could not be made into mp4 (${String(e.message)
-      .split('\n')[0].slice(0, 120)})` };
-  }
 }
 
 const bytesOf = (f) => new Uint8Array(fs.readFileSync(f));
@@ -68,13 +48,13 @@ export const checkedSeat = (judge, seat) => async (i) => {
 };
 
 /** A capture folder (its manifest.json) as the judge's files and
- * measures: the desktop page, the phone's first screen and, where there
- * is a film and the request stays small, the film. */
+ * measures: the desktop page, the phone's first screen and the film as
+ * it was recorded. The judge is given the film's motion note and
+ * figures, never frames (LEDGER 4or; tools/lib/claude-ask.mjs). */
 export function captureFiles(dir) {
   const m = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'),
     'utf8'));
   const files = [];
-  const notes = [];
   const add = (name, rel) => {
     if (rel && fs.existsSync(path.join(dir, rel))) {
       files.push({ name, bytes: bytesOf(path.join(dir, rel)) });
@@ -84,16 +64,10 @@ export function captureFiles(dir) {
   const p = m.views.find((v) => v.size === 'phone');
   add('desktop.png', d?.pictures.full);
   add('phone.png', p?.pictures.full);
-  if (m.video && fs.existsSync(path.join(dir, m.video))) {
-    const film = filmAsMp4(dir, m.video);
-    const size = film.file ? fs.statSync(path.join(dir, film.file)).size : 0;
-    if (film.file && size <= FILM_LIMIT_BYTES) add('film.mp4', film.file);
-    else notes.push(film.why ?? `a film of ${Math.round(size / 1e6)} MB `
-      + 'was left out; the judge saw stills only');
-  }
+  if (m.video) add(`film${path.extname(m.video)}`, m.video);
   if (files.length === 0) throw new Error(`no pictures in ${dir}`);
   const ms = m.measures;
-  return { files, notes, measures: ms ? { lcpMs: ms.lcpMs ?? null,
+  return { files, notes: [], measures: ms ? { lcpMs: ms.lcpMs ?? null,
     loadMs: ms.loadMs ?? null } : null };
 }
 
