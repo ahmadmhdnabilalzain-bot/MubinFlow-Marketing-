@@ -284,6 +284,17 @@
    "before": [
     "claudeAsk"
    ]
+  },
+  {
+   "path": "tools/template-art.mjs",
+   "export": "main",
+   "needs": [
+    "pack"
+   ],
+   "call": "ensureReferences",
+   "before": [
+    "nb3Body"
+   ]
   }
  ],
  "exempt": [

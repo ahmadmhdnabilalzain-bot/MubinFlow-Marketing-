@@ -1,4 +1,4 @@
-import type { MarketingCopy, MarketingLang, MarketingTemplateFile,
+import type { MarketingCopy, MarketingLang,
   MarketingTemplateSettings } from "./types";
 import { MARKETING_SAMPLES } from "./copy";
 import { CSS_BASE } from "./css-base";
@@ -6,6 +6,7 @@ import { CSS_BLOCKS } from "./css-blocks";
 import { CSS_APP } from "./css-app";
 import { marketingPalette } from "./colour";
 import { esc } from "./html";
+import { marketingArtDataUri, marketingArtId } from "./art";
 import { MARKETING_HEADS } from "./copy-heads";
 import { marketingBlockById, marketingTemplateById,
   marketingTemplateControls } from "./registry";
@@ -59,50 +60,49 @@ const vars = (s: MarketingTemplateSettings): string => {
   const p = marketingPalette(s);
   return `--ink:${p.ink};--paper:${p.paper};--surface:${p.surface};`
     + `--accent:${p.accent};--accent-text:${p.accentText};`
-    + `--on-accent:${p.onAccent};--r:${s["radius"]}px;`
-    + `--d:${s["density"]};--m:${s["motion"]}`;
+    + `--on-accent:${p.onAccent};`
+    + `--r:${s["radius"]}px;--d:${s["density"]};--m:${s["motion"]}`;
 };
 
-export function marketingTemplateRender(id: string,
-  opts: MarketingRenderOptions = {}): MarketingRendered {
+/** The template's parts, before they are put in a page or a project. */
+export interface MarketingParts {
+  id: string; lang: MarketingLang;
+  settings: MarketingTemplateSettings;
+  /** Wrapper class, direction, language, style (colours, no picture). */
+  cls: string; dir: string; style: string; inner: string;
+  /** The id of the picture the template wears, or null. */
+  artId: string | null; title: string;
+}
+
+export function marketingTemplateParts(id: string,
+  opts: MarketingRenderOptions = {}): MarketingParts {
   const def = marketingTemplateById(id);
   const settings = marketingNormalise(marketingTemplateControls(id),
     opts.settings ?? {});
   const lang = settings["lang"] as MarketingLang;
   const t = copyFor(def.sample, lang, opts.copy);
+  const artId = marketingArtId(id, def.family, def.sample);
   const heads = MARKETING_HEADS[def.sample]![lang];
-  const inner = def.blocks.map((b) => marketingBlockById(b)
-    .render({ s: settings, t, lang, h: heads })).join("\n");
-  const dir = lang === "ar" ? "rtl" : "ltr";
-  const dark = settings["dark"] === true ? " mt-dark" : "";
-  const solo = def.blocks.length === 1 ? " mt-solo" : "";
-  const serif = settings["display"] === "serif" ? " mt-serif" : "";
-  const body = `<div class="mt${dark}${serif}${solo}" dir="${dir}" `
-    + `lang="${lang}" `
-    + `style="${vars(settings)}">\n${inner}\n</div>`;
-  const html = `<!doctype html>\n<html lang="${lang}" dir="${dir}">\n`
-    + `<head><meta charset="utf-8"><meta name="viewport" `
-    + `content="width=device-width,initial-scale=1">\n`
-    + `<title>${esc(t.brand)}</title>\n`
-    + `<style>body{margin:0}${MARKETING_TEMPLATE_CSS}</style></head>\n`
-    + `<body>\n${body}\n<script>${SCRIPT}</script></body></html>\n`;
-  return { id, lang, settings, body, html };
+  const inner = def.blocks.map((b) => marketingBlockById(b).render({
+    s: settings, t, lang, h: heads, art: artId !== null })).join("\n");
+  const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
+    settings["display"] === "serif" ? " mt-serif" : ""}${
+    def.blocks.length === 1 ? " mt-solo" : ""}`;
+  return { id, lang, settings, cls, dir: lang === "ar" ? "rtl" : "ltr",
+    style: vars(settings), inner, artId, title: t.brand };
 }
 
-const LICENCE = "CC0 1.0: made by MubinFlow, free to use, change and "
-  + "ship, with or without credit.\n";
-
-/** The files a download holds: the page, a README and the settings. */
-export function marketingTemplateExport(id: string,
-  opts: MarketingRenderOptions = {}): MarketingTemplateFile[] {
-  const r = marketingTemplateRender(id, opts);
-  const def = marketingTemplateById(id);
-  const readme = `# ${def.name}\n\n${def.about}\n\nOpen index.html. `
-    + `Settings used are in settings.json; change a value and render `
-    + `again, or edit the CSS variables on the .mt element.\n`;
-  return [{ path: "index.html", text: r.html },
-    { path: "settings.json", text: `${JSON.stringify(r.settings, null,
-      2)}\n` },
-    { path: "README.md", text: readme },
-    { path: "LICENCE.txt", text: LICENCE }];
+export function marketingTemplateRender(id: string,
+  opts: MarketingRenderOptions = {}): MarketingRendered {
+  const p = marketingTemplateParts(id, opts);
+  const art = p.artId ? `;--art:url(${marketingArtDataUri(p.artId)})` : "";
+  const body = `<div class="${p.cls}" dir="${p.dir}" lang="${p.lang}" `
+    + `style="${p.style}${art}">\n${p.inner}\n</div>`;
+  const html = `<!doctype html>\n<html lang="${p.lang}" dir="${p.dir}">\n`
+    + `<head><meta charset="utf-8"><meta name="viewport" `
+    + `content="width=device-width,initial-scale=1">\n`
+    + `<title>${esc(p.title)}</title>\n`
+    + `<style>body{margin:0}${MARKETING_TEMPLATE_CSS}</style></head>\n`
+    + `<body>\n${body}\n<script>${SCRIPT}</script></body></html>\n`;
+  return { id, lang: p.lang, settings: p.settings, body, html };
 }

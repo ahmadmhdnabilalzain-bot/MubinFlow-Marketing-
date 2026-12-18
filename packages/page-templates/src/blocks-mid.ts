@@ -9,38 +9,51 @@ const COLS: MarketingBlock["controls"] = [{ kind: "range", key: "columns",
 const cols = (c: MarketingBlockCtx): number =>
   typeof c.s["columns"] === "number" ? c.s["columns"] : 3;
 
-const feature = (f: { title: string; text: string }, i: number): string =>
-  `<article class="mt-card mt-rise">${icon(ICON_ORDER[i % 8] ?? "star")}`
+const feature = (f: { title: string; text: string }, i: number,
+  pic = false): string =>
+  `<article class="mt-card mt-rise${pic ? " pic" : ""}">`
+  + `${icon(ICON_ORDER[i % 8] ?? "star")}`
   + `<h3>${esc(f.title)}</h3><p class="mt-muted">${esc(f.text)}</p>`
   + `</article>`;
 
 const features = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec" id="${esc(c.t.nav[0] ?? "a")}"><div `
   + `class="mt-wrap"><h2>${esc(c.h.features)}</h2><div class="mt-grid" `
-  + `style="--cols:${cols(c)}">${c.t.features.map(feature).join("")}`
+  + `style="--cols:${cols(c)}">`
+  + `${c.t.features.map((f, i) => feature(f, i)).join("")}`
   + `</div></div></section>`;
 
 const bento = (six: boolean) => (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.bento)}`
   + `</h2><div class="mt-bento${six ? " six" : ""}">`
-  + `${c.t.features.slice(0, six ? 6 : 4).map(feature).join("")}`
+  + `${c.t.features.slice(0, six ? 6 : 4).map((f, i) =>
+    feature(f, i, i === 0 && c.art)).join("")}`
   + `</div></div></section>`;
 
-const quote = (q: { text: string; name: string; role: string }): string =>
-  `<figure class="mt-card mt-rise" style="margin:0"><blockquote `
-  + `class="mt-q" style="margin:0">${esc(q.text)}</blockquote>`
-  + `<figcaption class="mt-who"><b>${esc(q.name)}</b> `
-  + `<span class="mt-muted">${esc(q.role)}</span></figcaption></figure>`;
+const initials = (n: string): string => n.replace(/\./g, "")
+  .split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? "").join("");
+
+type Quote = { text: string; name: string; role: string };
+
+const quote = (q: Quote, i = 1, big = false): string =>
+  `<figure class="mt-card mt-rise mt-quote${big ? " big" : ""}" `
+  + `style="margin:0"><span class="mt-mark" aria-hidden="true">\u201c`
+  + `</span><span class="mt-stars" aria-label="5 / 5">\u2605\u2605`
+  + `\u2605\u2605\u2605</span><blockquote class="mt-q" style="margin:0">`
+  + `${esc(q.text)}</blockquote><figcaption class="mt-who">`
+  + `<span class="mt-av" aria-hidden="true">${esc(initials(q.name))}`
+  + `</span><span><b>${esc(q.name)}</b><br><span class="mt-muted">`
+  + `${esc(q.role)}</span></span></figcaption></figure>`;
 
 const wall = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.h.quotes)}`
   + `</h2><div class="mt-wall">`
-  + `${c.t.quotes.map(quote).join("")}`
+  + `${c.t.quotes.map((q, i) => quote(q, i, i === 0)).join("")}`
   + `</div></div></section>`;
 
 const single = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap" style="max-width:760px">`
-  + `${quote(c.t.quotes[0] ?? { text: "", name: "", role: "" })}`
+  + `${quote(c.t.quotes[0] ?? { text: "", name: "", role: "" }, 0, true)}`
   + `</div></section>`;
 
 type Plan = MarketingBlockCtx["t"]["plans"][0];

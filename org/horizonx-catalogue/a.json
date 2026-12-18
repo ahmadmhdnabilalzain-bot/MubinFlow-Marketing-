@@ -215125,12 +215125,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215283,12 +215285,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215465,12 +215469,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215788,12 +215794,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215913,12 +215921,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -215958,12 +215968,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216059,12 +216071,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216113,12 +216127,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -216393,12 +216409,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219501,12 +219519,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219620,12 +219640,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219875,12 +219897,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -219960,12 +219984,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220100,12 +220126,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220202,12 +220230,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220247,12 +220277,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220410,12 +220442,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220473,12 +220507,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220519,12 +220555,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220717,12 +220755,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220762,12 +220802,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220825,12 +220867,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -220983,12 +221027,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221046,12 +221092,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221091,12 +221139,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221137,12 +221187,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221416,12 +221468,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -221517,12 +221571,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222029,12 +222085,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222075,12 +222133,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222121,12 +222181,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222167,12 +222229,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222213,12 +222277,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222259,12 +222325,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222305,12 +222373,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222351,12 +222421,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222397,12 +222469,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222443,12 +222517,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222489,12 +222565,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222535,12 +222613,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222581,12 +222661,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222627,12 +222709,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -222673,12 +222757,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223066,12 +223152,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223160,12 +223248,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223335,12 +223425,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223381,12 +223473,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223466,12 +223560,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -223899,12 +223995,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224630,12 +224728,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224810,12 +224910,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224895,12 +224997,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -224958,12 +225062,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225238,12 +225344,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225283,12 +225391,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225329,12 +225439,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225509,12 +225621,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225593,12 +225707,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -225734,12 +225850,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227093,12 +227211,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227741,12 +227861,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -227937,12 +228059,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -228061,12 +228185,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -229378,12 +229504,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -229502,12 +229630,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -229643,12 +229773,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -230732,12 +230864,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231436,12 +231570,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231481,12 +231617,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231583,12 +231721,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231629,12 +231769,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -231770,12 +231912,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232505,12 +232649,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232590,12 +232736,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232848,12 +232996,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -232910,12 +233060,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233467,12 +233619,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233802,12 +233956,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -233922,12 +234078,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234163,12 +234321,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234513,12 +234673,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234576,12 +234738,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -234737,12 +234901,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235074,12 +235240,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235120,12 +235288,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235165,12 +235335,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -235780,12 +235952,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236136,12 +236310,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236181,12 +236357,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236227,12 +236405,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236311,12 +236491,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236784,12 +236966,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -236847,12 +237031,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237080,12 +237266,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237163,12 +237351,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237209,12 +237399,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237255,12 +237447,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -237301,12 +237495,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238136,12 +238332,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238199,12 +238397,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238245,12 +238445,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238291,12 +238493,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238414,12 +238618,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238460,12 +238666,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -238980,12 +239188,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239316,12 +239526,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239411,12 +239623,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239686,12 +239900,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239749,12 +239965,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -239947,12 +240165,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240304,12 +240524,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240349,12 +240571,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240411,12 +240635,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240545,12 +240771,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240706,12 +240934,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -240907,12 +241137,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -242923,12 +243155,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243064,12 +243298,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243460,12 +243696,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243640,12 +243878,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243809,12 +244049,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -243854,12 +244096,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244556,12 +244800,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244658,12 +244904,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244704,12 +244952,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244767,12 +245017,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244830,12 +245082,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -244971,12 +245225,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245016,12 +245272,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245100,12 +245358,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245184,12 +245444,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245247,12 +245509,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245410,12 +245674,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245456,12 +245722,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245596,12 +245864,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245697,12 +245967,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245743,12 +246015,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245789,12 +246063,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -245891,12 +246167,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246010,12 +246288,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246073,12 +246353,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246649,12 +246931,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -246734,12 +247018,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -247091,12 +247377,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-dash.ts"
+   "packages/page-templates/src/blocks-dash.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -247351,12 +247639,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -247397,12 +247687,14 @@
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
    "packages/page-templates/src/blocks-top.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -247520,12 +247812,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-screen.ts"
+   "packages/page-templates/src/blocks-screen.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  },
  {
@@ -247583,12 +247877,14 @@
    "packages/page-templates/src/templates.ts",
    "packages/page-templates/src/render.ts",
    "packages/page-templates/src/schema.ts",
-   "packages/page-templates/src/blocks-mid.ts"
+   "packages/page-templates/src/blocks-mid.ts",
+   "packages/page-templates/src/art.ts",
+   "packages/page-templates/src/export.ts",
+   "packages/page-templates/src/jsx.ts"
   ],
   "lacks": [
-   "built in packages/page-templates (38 originals, EN+AR); not",
-   "judged against its capture yet: next change is a floor-all run",
-   "with the reference pulled; then a verdict file moves this row"
+   "page-templates built (own art, HTML/React/Vite export);",
+   "not judged (4oj): no judge round since the last build"
   ]
  }
 ]

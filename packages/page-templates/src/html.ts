@@ -78,3 +78,28 @@ export function series(n: number, seed: number): number[] {
   }
   return out;
 }
+
+/** A line chart with gridlines, a labelled x axis and an end dot. */
+export function lineChart(v: number[], labels: string[]): string {
+  const w = 640; const h = 220; const L = 8; const B = 28;
+  const lo = Math.min(...v); const hi = Math.max(...v);
+  const span = hi - lo || 1;
+  const x = (i: number) => Math.round(L + i * (w - L - 8) / (v.length - 1));
+  const y = (n: number) => Math.round(12 + (hi - n) / span * (h - B - 24));
+  const grid = [0, 1, 2, 3].map((k) => {
+    const gy = Math.round(12 + k * (h - B - 24) / 3);
+    return `<line x1="${L}" x2="${w - 8}" y1="${gy}" y2="${gy}" `
+      + `class="mt-grid-line"/>`;
+  }).join("");
+  const pts = v.map((n, i) => `${i ? "L" : "M"}${x(i)} ${y(n)}`).join("");
+  const step = Math.max(1, Math.floor(v.length / labels.length));
+  const ticks = labels.map((t, i) => `<text x="${x(Math.min(v.length - 1,
+    i * step))}" y="${h - 8}" class="mt-tick-t">${esc(t)}</text>`).join("");
+  const last = v.length - 1;
+  return `<svg class="mt-lc" viewBox="0 0 ${w} ${h}" role="img" `
+    + `aria-label="${esc(labels.join(", "))}">${grid}`
+    + `<path d="${pts}L${x(last)} ${h - B}L${x(0)} ${h - B}z" `
+    + `class="mt-area"/><path d="${pts}" class="mt-line"/>`
+    + `<circle cx="${x(last)}" cy="${y(v[last] ?? 0)}" r="5" `
+    + `class="mt-dot"/>${ticks}</svg>`;
+}
