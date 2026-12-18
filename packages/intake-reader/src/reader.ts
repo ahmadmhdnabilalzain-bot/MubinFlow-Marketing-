@@ -7,6 +7,7 @@ import type { MarketingIntakeReader } from "@payroll/marketing/marketing";
 import { compose } from "./compose";
 import { kindOf, planOf } from "./plan";
 import { rangeNote } from "./pdf";
+import { svgRefusal } from "./svg";
 import { seePages, type Budget } from "./session";
 import {
   DEFAULT_LIMITS, type FileKind, type FileRecord, type Plan,
@@ -62,6 +63,11 @@ async function run(
   if (i.bytes.length > lim.maxBytes) {
     rec.leftOut.push("file larger than the reader's size limit");
     return { ok: false, reason: "too-large" };
+  }
+  const refused = rec.extension === "svg" ? svgRefusal(i.bytes) : null;
+  if (refused) {
+    rec.leftOut.push(refused);
+    return { ok: false, reason: "unreadable" };
   }
   const plan = await planOf(i.bytes, rec.extension, lim);
   if (!plan) return { ok: false, reason: "unreadable" };
