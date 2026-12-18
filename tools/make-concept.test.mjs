@@ -14,7 +14,11 @@ import { suiteProblems } from './lib/concept-facts.mjs';
 import { goCommand, showCommand } from './lib/concept-show.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
-import { docProblems, keptProblems } from './lib/make-concept.mjs';
+import {
+  docProblems, keptProblems, makerShared, reviewTask,
+} from './lib/make-concept.mjs';
+import { orderContext } from './lib/order-context.mjs';
+import { overlap } from './lib/make-concept-kept.mjs';
 import {
   assessInput, briefInput, inOrder, openOrder, read, readText, says,
   signs, submits, workdir, write, writesRead,
@@ -187,6 +191,96 @@ test('a concept\'s keys in another order are the same concept',
     const body = { landingConcepts: kept.map(swap) };
     assert.deepEqual(keptProblems(body, kept), []);
   });
+
+test('am-14: a maker that corrects footer, suite status and an action keeps '
+  + 'the idea and lists its corrections', async () => {
+  const kept = await keptOf();
+  const fix = (c) => ({ ...c,
+    heroTreatment: 'Hero shows the harbour with Book a demo only.',
+    layout: [...c.layout.slice(0, -1), 'Footer: maker, licence, '
+      + 'copyright, Privacy, Terms'],
+    suite: { ...c.suite, how: 'Marketing: not live yet.' },
+    headline: 'The velvet harbour', corrections: [
+      { field: 'heroTreatment', was: 'Ask to be told', now: 'removed',
+        rule: 'no action the brief does not hold' },
+      { field: 'layout', was: 'footer lacked copyright', now: 'S7 footer',
+        rule: 'S7' },
+      { field: 'suite', was: 'no status', now: 'Not live yet',
+        rule: 'S2' }] });
+  const body = { landingConcepts: [fix(kept[0]), ...kept.slice(1)] };
+  assert.deepEqual(keptProblems(body, kept), []);
+  const bare = structuredClone(body);
+  delete bare.landingConcepts[0].corrections;
+  const got = keptProblems(bare, kept).join();
+  assert.match(got, /heroTreatment differs .* not listed/);
+  assert.match(got, /suite differs/);
+  const thin = structuredClone(body);
+  thin.landingConcepts[0].corrections[0].rule = '';
+  assert.match(keptProblems(thin, kept).join(), /has no rule/);
+});
+
+test('am-14: an idea rewritten into another is not the council\'s',
+  async () => {
+  const kept = await keptOf();
+    const other = { ...kept[0], centralIdea: 'A wholly different notion '
+      + 'about tickets and queues', message: 'Pay less, sign faster today.' };
+    const got = keptProblems({ landingConcepts: [other, ...kept.slice(1)] },
+      kept).join();
+    assert.match(got, /centralIdea is not the council's idea/);
+    assert.match(got, /message is not the council's idea/);
+    assert.equal(overlap('The velvet harbour way', 'The velvet harbour'), 1);
+    assert.ok(overlap('Quiet orchard', 'Granite meadow plan') < 0.6);
+    const fixed = { ...kept[0], logo: 'other.svg' };
+    assert.match(keptProblems({ landingConcepts: [fixed] }, [kept[0]])
+      .join(), /logo is not the council's/);
+  });
+
+test('am-15: the review is given the suite record and the signed facts', () => {
+  const rec = { live: ['Insurance Brokers'], next: ['Marketing'],
+    comingCount: 6 };
+  const task = reviewTask({ landingConcepts: [] }, rec, { logo: 'a.svg',
+    colours: ['10151C'] }, '\nTAIL');
+  assert.match(task, /Suite record \(signed brief\): .*Insurance Brokers/);
+  assert.match(task, /Kept brand: .*10151C/);
+  assert.match(task, /corrections/);
+  assert.match(task, /TAIL$/);
+  assert.match(reviewTask({}, undefined, undefined), /none recorded/);
+});
+
+test('am-15: maker start and review carry the brief, deliverables '
+  + 'and website study', async () => {
+  const w = await prepare('brief');
+  const file = path.join(w.dir, 'ctx-intake.json');
+  const mk = (study) => {
+    write(file, { brief: { Scope: 'Email form only, no prices.' },
+      deliverables: { list: ['Home page with eight product cards.',
+        'Contact page with a demo request.'] },
+      transcript: { text: `${'old '.repeat(6000)}LATEST: Start goes to `
+        + 'Contact.' },
+      ...(study ? { websiteStudy: { found: study } } : {}) });
+    return { ...read(w.file), intake: { kind: 'chat', file } };
+  };
+  const order = mk('The current site has a blue banner');
+  const task = reviewTask({}, undefined, undefined, '',
+    orderContext(order));
+  const start = makerShared('S', order, [], 0, 'b.json', 'none');
+  for (const t of [task, start]) {
+    assert.match(t, /Home page with eight product cards/);
+    assert.match(t, /Contact page with a demo request/);
+    assert.match(t, /blue banner/);
+  }
+  assert.match(task, /against the signed client brief/);
+  for (const t of [task, start]) {
+    assert.match(t, /LATEST: Start goes to Contact/, 'the talk, tail kept');
+    assert.ok(t.length < 120_000);
+  }
+  assert.doesNotMatch(task, /(old ){5000}/, 'the old part is cut');
+  const none = mk(null);
+  assert.doesNotMatch(makerShared('S', none, [], 0, 'b', 'n'),
+    /blue banner/);
+  assert.match(reviewTask({}, undefined, undefined, '',
+    orderContext(none)), /website study: none recorded/);
+});
 
 test('no council run, no concept', async () => {
   const w = await prepare();

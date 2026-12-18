@@ -12,6 +12,8 @@ import {
   floorProblem, liveProblems, orderHash, seededRng, worstLines, writeStamp,
 } from './council-gate.mjs';
 import { resumable } from './council-resume.mjs';
+import { amendedSuite, comingNamed } from './visual-flow-amend.mjs';
+import { isCountedGroup } from './counted-group.mjs';
 import {
   heldUsd, jobDir, readCap, readUsage,
 } from './usage.mjs';
@@ -78,13 +80,32 @@ export function oldCopyLines(src) {
 const floorRootOf = (opts) => opts?.['floor-root']
   ?? process.env.MF_FLOOR_ROOT ?? root;
 
-const NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
-  seven: 7, eight: 8, nine: 9, ten: 10 };
+/** The names of the coming-soon products a brief's service lines give:
+ * "Legal (coming soon)" or "Coming soon: Legal, F&B". A counted line
+ * ("Six sector products (coming soon)") gives none and is a fault,
+ * unless the order's amendments name the coming products (`named`). */
+function comingNamesOf(lines, named) {
+  const names = [];
+  for (const l of lines.map(String).filter((x) => /coming soon/i.test(x))) {
+    if (isCountedGroup(l)) {
+      if (named) continue;
+      throw new Error(`the signed brief counts its `
+        + `coming-soon products without naming them ("${l.slice(0, 60)}"): `
+        + 'ask the client for the names (mistake am-13)');
+    }
+    const list = /coming soon\s*:\s*(.+)$/i.exec(l)?.[1];
+    names.push(...(list ? list.split(/,|;|\band\b/) : [l.replace(
+      /\s*[(\-].*$/, '')]).map((n) => n.trim()).filter(Boolean));
+  }
+  return names;
+}
 
 /** The suite as the order's signed client brief records it: the hero
- * stock (in stock = live, not = live next) and the product lines that
- * are coming soon (a count, such as "Six sector products (coming
- * soon)", never names). Undefined when the brief records none. */
+ * stock (in stock = live, not = live next) and the coming-soon products
+ * by name, with the order's amendments applied over it (LEDGER 4py).
+ * Never a bare count (am-13): a counted line is a fault unless the
+ * amendments name the coming products. Undefined when the brief records
+ * no hero stock or nothing is live. */
 export function suiteRecordOf(order) {
   const rec = (order.records ?? []).find((r) => r.artifact === 'client-brief'
     && r.files?.[0] && fs.existsSync(r.files[0]));
@@ -93,15 +114,14 @@ export function suiteRecordOf(order) {
   const stock = body.offerAndSalesProcess?.heroStock;
   if (!Array.isArray(stock) || stock.length === 0) return undefined;
   const name = (x) => String(x.product).trim().slice(0, 60);
-  const live = stock.filter((x) => x.inStock === true).map(name);
-  const next = stock.filter((x) => x.inStock === false).map(name);
   const lines = body.snapshot?.serviceLines ?? body.serviceLines ?? [];
-  const coming = lines.map((l) => /^\s*(\d+|[a-z]+)\b.*\(coming soon/i
-    .exec(String(l))?.[1]).filter(Boolean).map((w) => Number(w)
-    || NUMBERS[w.toLowerCase()]).filter(Boolean);
-  const count = coming.reduce((a, b) => a + b, 0);
-  return live.length === 0 ? undefined : { live, next, coming: [],
-    ...(count > 0 ? { comingCount: count } : {}) };
+  const named = comingNamed(order);
+  const { live, next, coming } = amendedSuite({
+    live: stock.filter((x) => x.inStock === true).map(name),
+    next: stock.filter((x) => x.inStock === false).map(name),
+    coming: comingNamesOf(lines, named) }, order);
+  return live.length === 0 ? undefined : { live, next, coming,
+    ...(coming.length > 0 ? { comingCount: coming.length } : {}) };
 }
 
 /** The council's input from the order: its intake, brand and core. */

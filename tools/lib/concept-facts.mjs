@@ -17,6 +17,50 @@ export const SUITE = PRODUCTS.map((p) => ({ id: p.id, live: p.live,
 const find = (name) => SUITE.find((p) => key(p.name) === key(name)
   || key(name) === key(p.name.replace(/&/g, 'and')));
 
+const NEVER = /\b(button|link|href|action|hover|description|click)/i;
+const NEGATED = /\b(no|not|never|without|only|nothing)\b/i;
+const FIELDS = ['description', 'button', 'link', 'href', 'action', 'cta',
+  'hover', 'url'];
+
+/** Coming-soon products against the family file (LEDGER 4ir, 4is): all
+ * six named truly, none carrying a description, button, link or action,
+ * none shown as live. A client order records none: any is refused. */
+function comingProblems(c, rec) {
+  const at = `concept ${c.id}`;
+  const out = [];
+  const shown = list(c.suite?.coming);
+  const names = shown.map((x) => (typeof x === 'string' ? x : x?.name));
+  if (list(rec.coming).length === 0) {
+    if (shown.length > 0) out.push(`${at}: the signed brief names no `
+      + 'coming product');
+    return out;
+  }
+  const want = new Set(list(rec.coming).map(key));
+  for (const n of names) {
+    if (!want.has(key(n))) out.push(`${at}: coming product "${n}" is not `
+      + 'in the MubinFlow family');
+  }
+  const got = new Set(names.map(key));
+  for (const n of list(rec.coming)) {
+    if (!got.has(key(n))) out.push(`${at}: ${n} is coming soon and the `
+      + 'concept leaves it out');
+  }
+  for (const x of shown) {
+    const bad = typeof x === 'object' && x
+      ? FIELDS.filter((f) => x[f]) : [];
+    if (bad.length) out.push(`${at}: coming product ${x.name} carries `
+      + `${bad.join(', ')}; a coming-soon card is name and mark only`);
+  }
+  const how = String(c.suite?.how ?? '').split(/(?<=[.;])\s+/);
+  for (const s of how) {
+    if (/coming/i.test(s) && NEVER.test(s) && !NEGATED.test(s)) {
+      out.push(`${at}: coming products shown with more than name and `
+        + `mark ("${s.slice(0, 60)}")`);
+    }
+  }
+  return out;
+}
+
 /** The same against the suite as the order's signed client brief records
  * it (LEDGER 4lk, am-11): the live and the not-yet-live products by name
  * and a count of the coming ones, never their names. */
@@ -27,19 +71,22 @@ function recordedSuiteProblems(c, rec) {
     const want = new Set(list(rec[side]).map(key));
     const got = new Set(list(c.suite?.[side]).map(key));
     for (const n of list(c.suite?.[side])) {
-      if (!want.has(key(n))) out.push(`${at}: "${n}" is not ${side} in `
-        + 'the signed brief');
+      const later = [...list(rec.coming), ...list(rec.next)].map(key);
+      if (side === 'live' && later.includes(key(n))) {
+        out.push(`${at}: "${n}" is not live yet, shown as live`);
+      } else if (!want.has(key(n))) {
+        out.push(`${at}: "${n}" is not ${side} in the signed brief`);
+      }
     }
     for (const n of list(rec[side])) {
       if (!got.has(key(n))) out.push(`${at}: ${n} is ${side} in the signed `
         + 'brief and the concept leaves it out');
     }
   }
-  if (list(c.suite?.coming).length > 0) {
-    out.push(`${at}: the signed brief names no coming product`);
-  }
+  out.push(...comingProblems(c, rec));
   if (rec.comingCount !== undefined
-    && c.suite?.comingCount !== rec.comingCount) {
+    && (c.suite?.comingCount ?? list(c.suite?.coming).length)
+      !== rec.comingCount) {
     out.push(`${at}: the signed brief says ${rec.comingCount} are coming`);
   }
   return out;

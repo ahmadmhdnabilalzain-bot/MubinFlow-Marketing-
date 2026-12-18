@@ -205,3 +205,16 @@ describe("client-brief", () => {
     });
   });
 });
+
+describe("client-brief: stored briefs replay (am-13)", () => {
+  // The counted-line rule is made at the make gate, not here: a brief
+  // signed before the rule must still open.
+  it("accepts a counted service line and hero stock row", () => {
+    const line = "body.snapshot.serviceLines.0";
+    expect(path(line, "Six sector products (coming soon)")).toBe("");
+    const at = "body.offerAndSalesProcess.heroStock";
+    const row = { product: "3 packages", inStock: false,
+      source: "the store's stock sheet", date: "2026-12-10" };
+    expect(path(at, [row])).toBe("");
+  });
+});

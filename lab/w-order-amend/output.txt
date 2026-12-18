@@ -1,0 +1,119 @@
+# w-order-amend dry run: a copy of jobs/mubinflow-ae-site (and its signed
+# intake) taken from origin/claude/w-site-mubinflow with git archive.
+# No paid call. The copy lives outside the repository; packages/ is a
+# symlink to this repository (fixtures), nothing else is shared.
+
+## 1. amend on the copy as it is (its store replayed under this tree)
+$ node tools/visual-flow.mjs amend jobs/mubinflow-ae-site/order.json --said ... --by ... --changes changes.json
+product store: damaged: /tmp/claude-0/s/384377234420/scratchpad/amend-dry/jobs/mubinflow-ae-site/order.json.store/store/mubinflow-ae-site.jsonl line 16: does not play again (invalid-record)
+exit 2
+
+The stored signed brief counts "Six sector products", which the am-13
+contract rule now in this working tree refuses when the store replays
+it, so every store command (make, signoff, amend) stops on this order.
+To go on, the copy's store folder (order.json.store) was deleted so the
+command opens a fresh one from the signed intake; docs, records and the
+order file are untouched.
+
+## 2. changes.json (names from org/mubinflow-family.json; the two live
+##    products renamed from the names the signed brief used)
+{
+  "changes": [
+    {
+      "kind": "product",
+      "action": "change",
+      "name": "MubinFlow - Insurance Brokers",
+      "was": "MubinFlow for Insurance Brokers",
+      "status": "live"
+    },
+    {
+      "kind": "product",
+      "action": "change",
+      "name": "MubinFlow - Marketing",
+      "was": "MubinFlow Marketing",
+      "status": "live"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - Projects Management",
+      "status": "coming"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - Legal",
+      "status": "coming"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - F&B",
+      "status": "coming"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - Event Management",
+      "status": "coming"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - Facilities Management",
+      "status": "coming"
+    },
+    {
+      "kind": "product",
+      "action": "add",
+      "name": "MubinFlow - Factories",
+      "status": "coming"
+    }
+  ]
+}
+## 3. suiteRecordOf BEFORE the amendment
+THROWS: the signed brief counts its coming-soon products without naming them ("Six sector products (coming soon, cards only)"): ask the client for the names (mistake am-13)
+
+## 4. the command
+$ node tools/visual-flow.mjs amend jobs/mubinflow-ae-site/order.json \
+    --said "6 coming soon products and 2 live (mubinflow marketing and mubinflow for insurance brokers)" \
+    --by "MubinFlow owner" --changes changes.json
+AMENDED jobs/mubinflow-ae-site/order.json: amendment 1, 8 change(s)
+exit 0
+
+## 5. amendments on the order file
+{"date":"2026-12-18","by":"MubinFlow owner","said":"6 coming soon products and 2 live (mubinflow marketing and mubinflow for insurance brokers)","n":8}
+
+## 6. amendmentsText(order)
+Amendment 1, 2026-12-18, by MubinFlow owner:
+  Client said: 6 coming soon products and 2 live (mubinflow marketing and mubinflow for insurance brokers)
+  - change product "MubinFlow - Insurance Brokers" (was "MubinFlow for Insurance Brokers") [live]
+  - change product "MubinFlow - Marketing" (was "MubinFlow Marketing") [live]
+  - add product "MubinFlow - Projects Management" [coming]
+  - add product "MubinFlow - Legal" [coming]
+  - add product "MubinFlow - F&B" [coming]
+  - add product "MubinFlow - Event Management" [coming]
+  - add product "MubinFlow - Facilities Management" [coming]
+  - add product "MubinFlow - Factories" [coming]
+
+## 7. suiteRecordOf AFTER the amendment
+{
+  "live": [
+    "MubinFlow - Insurance Brokers",
+    "MubinFlow - Marketing"
+  ],
+  "next": [],
+  "coming": [
+    "MubinFlow - Projects Management",
+    "MubinFlow - Legal",
+    "MubinFlow - F&B",
+    "MubinFlow - Event Management",
+    "MubinFlow - Facilities Management",
+    "MubinFlow - Factories"
+  ],
+  "comingCount": 6
+}
+
+## 8. the job history line in the store
+{"n":8,"ops":[{"args":["job-history",{"at":"2026-12-18T16:06:17.418Z","by":{"id":"MubinFlow owner","kind":"client"},"client":"mubinflow-ae-site","jobNumber":"C-0001-J001","kind":"order-file","ref":"amendment-1","seq":2,"what":"MubinFlow owner amended the order: 8 change(s) recorded verbatim"}],"op":"create"}],"sum":"2273561f308a28d1755ed0e25b4c89cf"}
+

@@ -19,7 +19,7 @@ import {
   MAX_RUNS, dirOf, docOf, json, logEvent, openMakeHost, outOfStep,
   refuse, rel, runStep, specOf, uae,
 } from './make-util.mjs';
-import { producedFaults } from './make-facts.mjs';
+import { briefFaults, producedFaults } from './make-facts.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 
@@ -97,7 +97,8 @@ async function makeDoc(w, artifact, life, base, deps) {
     if (next?.kind === 'sign-off') {
       // LEDGER 4pt (am-4, am-5): the signer sees no document that is
       // out of step with the record or speaks of the agent's tools
-      const bad = producedFaults(w.m, base.order, doc.record.body);
+      const bad = [...producedFaults(w.m, base.order, doc.record.body),
+        ...briefFaults(artifact, doc.record.body)];
       if (bad.length > 0 && revised) return outOfStep(artifact, bad, runs);
       if (bad.length > 0) {
         revised = true;

@@ -121,6 +121,7 @@ export * from "./marketing-cd-verdict";
 export * from "./marketing-consult";
 export * from "./marketing-council";
 export * from "./marketing-council-family";
+export * from "./marketing-counted-group";
 export * from "./marketing-entry";
 export * from "./marketing-envelope";
 export * from "./marketing-expert-decides";

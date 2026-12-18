@@ -258,6 +258,71 @@
     "file": "packages/marketing/tests/marketing/council-facts.test.ts",
     "name": "am-12:"
    }
+  },
+  {
+   "id": "am-14",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The concept maker was barred from correcting rule faults in the ",
+    "council's five, so a fixable fault (names, suite status, footer, ",
+    "actions, alike pictures) refused the step."
+   ],
+   "fix": [
+    "tools/lib/make-concept-kept.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept.test.mjs",
+    "name": "am-14:"
+   }
+  },
+  {
+   "id": "am-15",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "creative-director",
+   "what": [
+    "The concept review was not given the signed client brief, its ",
+    "deliverables and the website study, so it judged scope and facts ",
+    "from memory."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/lib/make-concept.mjs",
+    "tools/lib/make-concept-run.mjs"
+   ],
+   "test": {
+    "file": "tools/make-concept.test.mjs",
+    "name": "am-15:"
+   }
+  },
+  {
+   "id": "am-13",
+   "seen": "2026-12-18",
+   "order": "mubinflow-ae-site",
+   "agent": "client-onboarding, creative-director",
+   "what": [
+    "The client brief recorded the coming-soon products as a count ",
+    "(\"Six sector products (coming soon)\") without naming them, so ",
+    "the council's suite record carried a bare count and the concepts ",
+    "could not name the products. Any client could hit the same fault."
+   ],
+   "fix": [
+    "packages/contract/src/marketing-counted-group.ts",
+    "packages/contract/src/marketing-art-client-brief.ts",
+    "tools/lib/counted-group.mjs",
+    "tools/lib/intake-gate.mjs",
+    "tools/lib/visual-flow-council.mjs",
+    "tools/lib/family.mjs",
+    "org/mubinflow-family.json"
+   ],
+   "test": {
+    "file": "tools/family-suite.test.mjs",
+    "name": "am-13:"
+   }
   }
  ]
 }

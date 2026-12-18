@@ -1,0 +1,28 @@
+{
+  "ledger": ["4ih", "4ir", "4is"],
+  "note": [
+    "The owner's eight MubinFlow products.",
+    "An order's signed brief wins on live or not yet live;",
+    "this file holds the names and the display rule."
+  ],
+  "products": [
+    { "name": "MubinFlow - Insurance Brokers", "sector": "insurance",
+      "state": "live" },
+    { "name": "MubinFlow - Marketing", "sector": "marketing",
+      "state": "live" },
+    { "name": "MubinFlow - Projects Management", "sector": "projects",
+      "state": "coming" },
+    { "name": "MubinFlow - Legal", "sector": "legal", "state": "coming" },
+    { "name": "MubinFlow - F&B", "sector": "fnb", "state": "coming" },
+    { "name": "MubinFlow - Event Management", "sector": "events",
+      "state": "coming" },
+    { "name": "MubinFlow - Facilities Management",
+      "sector": "facilities", "state": "coming" },
+    { "name": "MubinFlow - Factories", "sector": "factories",
+      "state": "coming" }
+  ],
+  "comingDisplay": {
+    "shows": ["name", "Coming soon mark"],
+    "never": ["description", "button", "link", "action", "hover"]
+  }
+}

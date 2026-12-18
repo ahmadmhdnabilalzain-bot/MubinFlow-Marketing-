@@ -15,10 +15,11 @@ import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
 import { producedFaults } from './make-facts.mjs';
 import { makeTodo } from './make-text.mjs';
+import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
 import {
-  brandHeader, CONCEPT_TODO, conceptShared, conceptsOf, docProblems,
-  keptProblems, reviewOf,
+  brandHeader, CONCEPT_TODO, conceptsOf, docProblems, keptProblems,
+  makerShared, reviewOf, reviewTask,
 } from './make-concept.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
@@ -59,22 +60,14 @@ async function bench(job, five, deps, file) {
   return rec;
 }
 
-const TASK = 'You are the creative director. Review the website concept '
-  + 'document below, written for our own site. Judge whether the five '
-  + 'approved concepts are whole page designs that differ from one '
-  + 'another, true to the fixed facts and the suite, and whether the '
-  + 'document keeps what the council chose. Your reply starts with '
-  + '`VERDICT: approved` or `VERDICT: changes-asked`, then your reasons '
-  + 'in a few lines.\n\n';
-
 /** The creative director's review of the document, filed; its text and
  * verdict, and what it cost. */
 async function review(order, job, doc, deps, file) {
   const { text: system, sent } = buildSystem('creative-director', {
     business: order.businessRead?.file });
-  const body = JSON.stringify(doc.record.body).slice(0, 80_000);
-  const r = await ask(deps, ART, job, `${TASK}${body}${FORMAT_NOTE}`,
-    system);
+  const r = await ask(deps, ART, job, reviewTask(doc.record.body,
+    suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
+    orderContext(order)), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
@@ -92,8 +85,8 @@ async function startOf(w, order, base, kept, extra, bench0, version) {
   const screens = [...new Set(kept.flatMap((c) => c.screenIds))].join(', ');
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
-    shared: `${base.shared}\n\n${conceptShared(kept, extra,
-      reviewOf(bench0), brandHeader(order), screens || 'none named')}` };
+    shared: makerShared(base.shared, order, kept, extra, bench0,
+      screens || 'none named') };
 }
 
 /** The maker's runs and the reviews, over the product store: a fault
