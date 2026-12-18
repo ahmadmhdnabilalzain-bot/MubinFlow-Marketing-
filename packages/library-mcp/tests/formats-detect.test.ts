@@ -1,4 +1,4 @@
-// A package that stops returning code for a format: the format must
+// A package that answers a format with another one: the format must
 // disappear from what the tools offer, and an export of it is refused.
 import { describe, expect, it, vi } from "vitest";
 
@@ -8,12 +8,13 @@ vi.mock("@payroll/marketing-site-shaders", async (orig) => {
   return { ...real, marketingExportEffect: (
     ...a: Parameters<typeof real.marketingExportEffect>) => {
     const r = real.marketingExportEffect(...a);
-    return a[2]?.format === "svelte" ? { ...r, code: "" } : r;
+    return a[2]?.format === "svelte" ? { ...r, format: "html" as const,
+      code: "<p>not svelte</p>" } : r;
   } };
 });
 
 describe("feature detection", () => {
-  it("drops a format whose code comes back empty", async () => {
+  it("drops a format the package answers with another", async () => {
     const m = await import("../src");
     expect(m.marketingOfferedFormats()).toEqual(["html", "react"]);
     const cat = m.marketingBuildCatalogue();
